@@ -13,7 +13,7 @@ namespace {
 // Struct_1407a2190_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a2190_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a2190_arr) == 0x10, "Struct_1407a2190_arr layout");
 }
@@ -36,7 +36,7 @@ extern "C" unsigned sub_1407a2190(Struct_1407a2190_arr* arr /* src: GUESS (mediu
     allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFFu) {
         // high bit set means inline storage, otherwise heap pointer at +8
-        char* data = ((*(unsigned*)arr & 0x80000000u) == 0) ? arr->unk08 : (char*)&arr->unk08;  // src: GUESS (medium)
+        char* data = ((*(unsigned*)arr & 0x80000000u) == 0) ? arr->entries : (char*)&arr->entries;  // src: GUESS (medium)
         BSFixedString_ctor_b1040((char*)&((Struct_1407a2190_data_el*)data)[(size_t)idx], src);
     }
     return result;

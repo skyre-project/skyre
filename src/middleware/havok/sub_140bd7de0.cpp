@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140bd7de0_a1) == 0x18, "Struct_140bd7de0_a1 layout")
 namespace {
 // Struct_140bd7de0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd7de0_v5 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -34,7 +34,7 @@ extern "C" void sub_140bd7de0(Struct_140bd7de0_a1* self) {
                 do {
                     Struct_140bd7de0_v5* object = (Struct_140bd7de0_v5*)*cursor;
                     if (object && _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) == 1)
-                        (*(void (**)(void*, int))(object->unk00))(object, 1);
+                        (*(void (**)(void*, int))(object->vtbl))(object, 1);
                     ++cursor;
                     --remaining;
                 } while (remaining);

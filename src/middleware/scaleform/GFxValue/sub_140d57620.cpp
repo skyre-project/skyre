@@ -14,7 +14,7 @@ namespace {
 // Struct_140d57620_v21: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d57620_v21 {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double number;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d57620_v21) == 0x10, "Struct_140d57620_v21 layout");
 }
@@ -66,12 +66,12 @@ extern "C" void sub_140d57620(GASFnCall* fnCall) {
         buffer[0] = 3;
         b49[0] = 0;
         pt[1] = out[1];
-        ((Struct_140d57620_v21*)buffer)->unk08 = (double)out[0] / 20.0;
+        ((Struct_140d57620_v21*)buffer)->number = (double)out[0] / 20.0;
         (*(void (**)(void*, void*, long long, void*, void*))(*(char**)pointObject + 0x50))(pointObject, unkF0, *unkF0 + 0x418, buffer, b49);
         GASValue_dtor(buffer);
         buffer[0] = 3;
         b49[0] = 0;
-        ((Struct_140d57620_v21*)buffer)->unk08 = (double)pt[1] / 20.0;
+        ((Struct_140d57620_v21*)buffer)->number = (double)pt[1] / 20.0;
         (*(void (**)(void*, void*, long long, void*, void*))(*(char**)pointObject + 0x50))(pointObject, unkF0, *unkF0 + 0x420, buffer, b49);
         GASValue_dtor(buffer);
     }

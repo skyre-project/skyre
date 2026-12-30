@@ -5,8 +5,8 @@ namespace {
 // Struct_14026cf70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026cf70_self {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
+    float amplitude;                        // 6C  src: GUESS (medium)
+    float frequency;                        // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_14026cf70_self) == 0x78, "Struct_14026cf70_self layout");
@@ -16,6 +16,6 @@ extern "C" char DAT_1417ed6a0[];
 extern "C" float sub_14026cf70(Struct_14026cf70_self* self /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     // scale is applied to a global float, then to the field at +0x70 before the wrapped math call
     float scaled /* src: GUESS (low) */ = scale * *(float*)kFloat_6p283185;
-    scaled = scaled * self->unk70;
-    return crt_sinf(scaled) * self->unk6C;
+    scaled = scaled * self->frequency;
+    return crt_sinf(scaled) * self->amplitude;
 }

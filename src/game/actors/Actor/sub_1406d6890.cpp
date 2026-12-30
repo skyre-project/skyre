@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1406d6890_unk00) == 0xB0, "Struct_1406d6890_unk00 la
 namespace {
 // Struct_1406d6890_slotObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d6890_slotObj {
-    Struct_1406d6890_unk00* unk00;  // 00
+    Struct_1406d6890_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     long long activeItem;  // 28  src: GUESS (low)
 };
@@ -46,7 +46,7 @@ extern "C" bool sub_1406d6890(Struct_1406d6890_self* self /* src: GUESS (medium)
         Struct_1406d6890_slotObj* slotObj = (Struct_1406d6890_slotObj*)*slotCursor;  // src: GUESS (low)
         if (slotObj) {
             // vfunc slot 0x15 yields a bit index; bit is set only if the object at +0x28 is non-null
-            unsigned char bitIndex = (*(unsigned char (**)(void*))(slotObj->unk00)->unkA8)(slotObj);  // src: GUESS (low)
+            unsigned char bitIndex = (*(unsigned char (**)(void*))(slotObj->vtbl)->unkA8)(slotObj);  // src: GUESS (low)
             if (slotObj->activeItem)
                 slotMask = (unsigned char)slotMask | (1u << bitIndex);
         }

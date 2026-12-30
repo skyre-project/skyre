@@ -12,7 +12,7 @@ namespace {
 // Struct_140a3b6a0_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3b6a0_frame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3b6a0_frame) == 0x3C, "Struct_140a3b6a0_frame layout");
 }
@@ -76,7 +76,7 @@ __forceinline unsigned GetVarType(unsigned* slot /* src: GUESS (medium) */) {
 unsigned int NativeFunction2::Invoke(int* argList /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned long long* outVar /* src: GUESS (medium) */, char** frame /* src: GUESS (medium) */) {
     SKD_FN(140a3b6a0);
     unsigned idx = BSScript_Stack_GetPageForFrame(*frame, frame);  // src: GUESS (medium)
-    unsigned argCount = ((Struct_140a3b6a0_frame*)frame)->unk38;  // src: GUESS (medium)
+    unsigned argCount = ((Struct_140a3b6a0_frame*)frame)->argCount;  // src: GUESS (medium)
     void* handleArg = 0;  // src: GUESS (low)
 
     if (argCount != 0) {
@@ -100,7 +100,7 @@ unsigned int NativeFunction2::Invoke(int* argList /* src: GUESS (low) */, void* 
                 }
             }
         }
-        argCount = ((Struct_140a3b6a0_frame*)frame)->unk38;
+        argCount = ((Struct_140a3b6a0_frame*)frame)->argCount;
     }
 
     int intArg = 0;  // src: GUESS (low)

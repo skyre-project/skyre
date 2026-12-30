@@ -75,7 +75,7 @@ extern "C" bool sub_14033d780(TESObjectREFR* self /* src: GUESS (medium) */, uns
                 double res = deg;  // src: GUESS (medium)
                 *outAngle = res;
                 ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
-                if (threadLocal->unk600) {
+                if (threadLocal->systemOutput) {
                     ConsoleLog_PrintLine(g_pConsoleLog, "GetPathingCurrentSpeedAngle: %c >> %0.2f", axis, res);
                 }
                 return true;

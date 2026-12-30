@@ -9,7 +9,7 @@ namespace {
 // Struct_140daf120_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140daf120_unkF0 {
     unsigned char _pad_0[0x4F0];
-    unsigned long long unk4F0;  // 4F0
+    unsigned long long lengthName;  // 4F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daf120_unkF0) == 0x4F8, "Struct_140daf120_unkF0 layout");
 }
@@ -21,7 +21,7 @@ extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140daf120(GASPointObject* pointObject /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, GASString* nameString /* src: GUESS (medium) */, GASValue* dst /* src: GUESS (medium) */) {
-    if ((unsigned long long)nameString->pNode != ((Struct_140daf120_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F0) {
+    if ((unsigned long long)nameString->pNode != ((Struct_140daf120_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->lengthName) {
         typedef char (*tailfn)(char*, char*);
         return ((tailfn)&GASObjectInterface_GetMember)((char*)pointObject, (char*)environment);
     }

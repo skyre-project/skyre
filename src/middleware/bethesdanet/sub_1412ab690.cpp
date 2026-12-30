@@ -6,7 +6,7 @@
 namespace {
 // Struct_1412ab690_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ab690_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     unsigned char callback[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -38,7 +38,7 @@ extern "C" void** sub_1412ab690(void** object /* src: GUESS (low) */, void* owne
     Struct_1412ab690_self* self = (Struct_1412ab690_self*)object;
     try {
         BSAsyncRequestBase_ctor(object, owner);
-        self->unk00 = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_vftable;
+        self->vtbl = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_vftable;
         Struct_1412ab690_d* d = (Struct_1412ab690_d*)&self->callback;
         d->impl = 0;
         char* unk38 = source->function;

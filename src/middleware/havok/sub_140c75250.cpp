@@ -7,7 +7,7 @@ namespace {
 // Struct_140c75250_graph: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c75250_graph {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int next;  // 04  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ extern "C" int sub_140c75250(int node, int** order, char** graph, int k, ArrData
         } else if (st == -1) {
             k = sub_140c75250(child, order, graph, k, stack, patches);
         }
-        e = ((Struct_140c75250_graph*)((char*)(*graph) + off))->unk04;
+        e = ((Struct_140c75250_graph*)((char*)(*graph) + off))->next;
     }
 
     --stack->size;

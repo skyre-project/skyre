@@ -29,7 +29,7 @@ struct Opaque_140559c60_h;
 namespace {
 // Struct_14032a3e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14032a3e0_entry {
-    unsigned int unk00;  // 00
+    unsigned int typeKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* handler;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -211,7 +211,7 @@ void BGSSoundDescriptorForm::ClearData() {
             unsigned idx = (table->bucketCount - 1) & hash;  // src: GUESS (low)
             Struct_14032a3e0_entry* entry = &((Struct_14032a3e0_entry*)buckets)[(unsigned long long)idx];  // src: GUESS (low)
             if (entry->next) {
-                while (entry->unk00 != typeKey) {
+                while (entry->typeKey != typeKey) {
                     entry = (Struct_14032a3e0_entry*)entry->next;
                     if ((char*)entry == (char*)table->endMarker)
                         goto done;
@@ -393,7 +393,7 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm::DeletingDtor(unsigned int flags 
         if (buckets) {
             node = &((Struct_14032a3e0_entry*)buckets)[((unsigned long long)(table->bucketCount - 1) & hash)];
             for (done = node->next == 0; !done; done = (char*)node == (char*)table->endMarker) {
-                if (node->unk00 == descKey) {
+                if (node->typeKey == descKey) {
                     handler = node->handler;
                     if (handler)
                         ((void (*)(void*, void*))(*(AutoRegisterCreator_vtbl**)handler)->Destroy)(handler, descriptor);  // class: RECORDED (receiver seen in the original game)

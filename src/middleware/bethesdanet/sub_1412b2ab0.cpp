@@ -8,7 +8,7 @@ namespace {
 // Struct_1412b2ab0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b2ab0_n {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b2ab0_n) == 0x28, "Struct_1412b2ab0_n layout");
 }
@@ -35,7 +35,7 @@ extern "C" unsigned char sub_1412b2ab0(long long a, unsigned long long b) {
             key[0] = a;
             key[1] = b;
             Struct_1412b2ab0_n* n = (Struct_1412b2ab0_n*)std_map_Buynode(g_BSAsyncRequestMap, key);
-            std_Tree_Insert_nohint_b32b0(g_BSAsyncRequestMap, key, 0, &n->unk20, n);
+            std_Tree_Insert_nohint_b32b0(g_BSAsyncRequestMap, key, 0, &n->key, n);
         }
         return key[1];
     }

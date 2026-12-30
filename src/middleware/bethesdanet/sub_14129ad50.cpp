@@ -6,7 +6,7 @@ namespace {
 // Struct_14129ad50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129ad50_a1 {
     unsigned char _pad_0[0x68];
-    char unk68;  // 68
+    char hasData;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129ad50_a1) == 0x69, "Struct_14129ad50_a1 layout");
 }
@@ -17,12 +17,12 @@ extern "C" char DAT_141acd2d8[];
 extern "C" char DAT_141acd2e8[];
 
 extern "C" __int64 sub_14129ad50(Struct_14129ad50_a1* self /* src: GUESS (medium) */) {
-    if (!self->unk68 &&
+    if (!self->hasData &&
         bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe,
                           str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x164)) {
         __debugbreak();
     }
-    if (!self->unk68 &&
+    if (!self->hasData &&
         bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe,
                           str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x16A)) {
         __debugbreak();

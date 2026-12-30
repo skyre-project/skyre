@@ -14,8 +14,8 @@ namespace {
 // Struct_140f76da0_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f76da0_pkObject {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int controlPointCount;                          // 20  src: GUESS (low) (field of NiBSplineData)
+    int compactControlPointCount;                          // 24  src: GUESS (low) (field of NiBSplineData)
 };
 static_assert(sizeof(Struct_140f76da0_pkObject) == 0x28, "Struct_140f76da0_pkObject layout");
 }
@@ -130,9 +130,9 @@ bool NiBSplineData::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     SKD_FN(140f76da0);
     if (!this->NiObject::IsEqual(pkObject))
         return false;
-    if (((Struct_140f76da0_pkObject*)pkObject)->unk20 != (int)this->controlPointCount)
+    if (((Struct_140f76da0_pkObject*)pkObject)->controlPointCount != (int)this->controlPointCount)
         return false;
-    return ((Struct_140f76da0_pkObject*)pkObject)->unk24 == (int)this->compactControlPointCount;
+    return ((Struct_140f76da0_pkObject*)pkObject)->compactControlPointCount == (int)this->compactControlPointCount;
 }
 
 // sub_140f76eb0  name: NiBSplineData::NiBSplineData  // src: FO4_PDB (NiBSplineData::NiBSplineData, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.931), agrees with candidate rank 1)

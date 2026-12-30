@@ -16,7 +16,7 @@ struct Struct_Holder_cap_el {
 namespace {
 // Struct_1405414f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405414f0_entry {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long ref;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
@@ -37,7 +37,7 @@ extern "C" bool sub_1405414f0(clib::BSTScatterTable* self /* src: GUESS (medium)
         unsigned long long bucketIdx = (self->capacity - 1U) & hash[0];  // src: GUESS (medium) mask-based bucket index
         Struct_1405414f0_entry* entry = (Struct_1405414f0_entry*)&((Struct_Holder_cap_el*)buckets)[bucketIdx];  // src: GUESS (medium) first node in bucket
         if (((Struct_Holder_cap_el*)buckets)[bucketIdx].unk10 != 0) {
-            while (entry->unk00 != *key) {
+            while (entry->key != *key) {
                 entry = (Struct_1405414f0_entry*)entry->next;
                 if ((long long*)entry == (long long*)self->sentinel) return false;  // sentinel reached: key absent
             }

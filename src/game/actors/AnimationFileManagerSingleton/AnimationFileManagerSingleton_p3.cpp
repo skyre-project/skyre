@@ -85,7 +85,7 @@ namespace {
 // Struct_140be75d0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be75d0_src {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140be75d0_src) == 0x20, "Struct_140be75d0_src layout");
@@ -207,8 +207,8 @@ void* AnimationFileManagerSingleton::RequestAnimationSet(int id /* src: GUESS (m
     Opaque_140be75d0_ctx1* ctx1 /* src: GUESS (low) */ = (Opaque_140be75d0_ctx1*)ctx1__p;
     TagScope tag(0x3a);
     SP_140be75d0 sp;  // src: GUESS (medium) (returned entry)
-    if (src->unk18 > 0 && fn) {
-        sp = (Obj_140be75d0*)new Entry(id, (char*)src, (void*)fn, (void*)ctx0, (void*)ctx1, limited && src->unk18 <= uiMaxPermanentSetSize_Animation);
+    if (src->count > 0 && fn) {
+        sp = (Obj_140be75d0*)new Entry(id, (char*)src, (void*)fn, (void*)ctx0, (void*)ctx1, limited && src->count <= uiMaxPermanentSetSize_Animation);
         BSAnimationSetRequest_IsCompleted(sp.p);
         Guard_140be75d0 g((SpinLock_140be75d0*)&this->lockA);
         KeyPtr_140be75d0 kp = {key, sp};  // src: GUESS (medium) (map node value)

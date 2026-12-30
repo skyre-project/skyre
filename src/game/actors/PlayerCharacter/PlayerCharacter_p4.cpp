@@ -666,7 +666,7 @@ namespace {
 // Struct_1407544e0_mountRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407544e0_mountRef {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_1407544e0_mountRef) == 0xD0, "Struct_1407544e0_mountRef layout");
@@ -2188,8 +2188,8 @@ void PlayerCharacter::CheckBorderRegion() {
             goto L_call;
         {
             Struct_1407544e0_mountRef* mountRef = (Struct_1407544e0_mountRef*)guard.mount;  // src: GUESS (medium)
-            if (!mountRef || (mountRef->unkC8 & 0x1c0000) == 0 ||
-                (mountRef->unkC8 & 0x1c0000) == 0x140000) {
+            if (!mountRef || (mountRef->stateFlags & 0x1c0000) == 0 ||
+                (mountRef->stateFlags & 0x1c0000) == 0x140000) {
                 SendHUDMessage_ShowHUDMessage((const char*)sPlayerLeavingBorderRegion, nullptr, true);
                 this->ReturnToLastKnownGoodPosition(0);
             }

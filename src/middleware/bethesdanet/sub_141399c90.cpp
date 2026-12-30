@@ -7,7 +7,7 @@ namespace {
 // Struct_141399c90_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141399c90_obj_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char connection[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141399c90_obj_2) == 0x38, "Struct_141399c90_obj_2 layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_141399c90_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141399c90_obj {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x19];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk49[0x7];           // 49  src: SHAPE (embedded object: address only)
+    unsigned char connection[0x19];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isCancelled[0x7];           // 49  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141399c90_obj) == 0x50, "Struct_141399c90_obj layout");
 }
@@ -76,10 +76,10 @@ extern "C" void sub_141399c90(char* userRef /* src: GUESS (medium) */, uint16_t 
     SharedPtrGuard sp(userRef);
     Struct_141399c90_obj* obj = (Struct_141399c90_obj*)sp.ptr;
     if (obj) {
-        char* sub = *reinterpret_cast<char**>((char*)((Struct_141399c90_obj_2*)obj)->unk30);
+        char* sub = *reinterpret_cast<char**>((char*)((Struct_141399c90_obj_2*)obj)->connection);
         if (sub) {
             bool flag = reinterpret_cast<bool (*)(char*)>(sub_141418960)(sub);
-            if (!flag && *(uint8_t*)&obj->unk49 == 0) {
+            if (!flag && *(uint8_t*)&obj->isCancelled == 0) {
                 EventPayload payload;
                 payload.w0 = packetType;
                 payload.w1 = packetFlags;

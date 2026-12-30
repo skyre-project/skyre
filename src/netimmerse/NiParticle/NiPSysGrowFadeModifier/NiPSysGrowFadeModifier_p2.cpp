@@ -32,7 +32,7 @@ NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::Create() {
     SKD_FN(140fb1ad0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    TlsTagGuard tagGuard((unsigned*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TlsTagGuard tagGuard((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPSysGrowFadeModifier* obj = (NiPSysGrowFadeModifier*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)

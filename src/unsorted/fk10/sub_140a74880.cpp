@@ -8,7 +8,7 @@ namespace {
 // Struct_140a74880_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a74880_a1 {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char iosBase[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a74880_a1) == 0xB8, "Struct_140a74880_a1 layout");
 }
@@ -19,7 +19,7 @@ extern "C" void (*DAT_1417c8790)(void*);
 extern "C" void (*DAT_1417c8620)(void*);
 
 extern "C" void sub_140a74880(Struct_140a74880_a1* self) {
-    char* iosBase = (char*)&self->unkB0;
+    char* iosBase = (char*)&self->iosBase;
     *(void**)(*(int*)(*(char**)self + 4) + iosBase - 0xB0) = vtbl_1419b3f48;
     int off = *(int*)(*(char**)(iosBase - 0xB0) + 4);
     *(int*)(off + iosBase - 0xB4) = off - 0xB0;

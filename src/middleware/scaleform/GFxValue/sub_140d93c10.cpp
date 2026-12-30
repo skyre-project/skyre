@@ -26,7 +26,7 @@ namespace {
 // Struct_140d93c10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d93c10_self {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d93c10_self) == 0x60, "Struct_140d93c10_self layout");
 }
@@ -51,6 +51,6 @@ inline bool same_name(long long* env, long long* pname, int off) {
 extern "C" unsigned long long sub_140d93c10(Struct_140d93c10_self* self, GASStringContext* env, GASString* pname, GASValue* out) {
     bool isA = same_name((long long*)env, (long long*)pname, 0x290);
     if (isA || same_name((long long*)env, (long long*)pname, 0x288))
-        return GASPrototypeBase_GetMemberRawConstructor((long long)&self->unk58, (long long)((char*)self - 0x20), (long long)env, (long long*)pname, (unsigned char*)out, isA);
+        return GASPrototypeBase_GetMemberRawConstructor((long long)&self->prototypeBase, (long long)((char*)self - 0x20), (long long)env, (long long*)pname, (unsigned char*)out, isA);
     return GASObject_GetMemberRaw((long long)self, (long long*)env, (long long*)pname, (unsigned char*)out);
 }

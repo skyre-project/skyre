@@ -9,7 +9,7 @@ namespace {
 // Struct_140835370_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140835370_unk48 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140835370_unk48) == 0x18, "Struct_140835370_unk48 layout");
 }
@@ -26,7 +26,7 @@ long long CombatMagicCasterRestore::Unequip(Struct_140835370* combatController /
         int tag;
         float amount;
     } packed;  // src: GUESS (medium) packed tag/amount pair passed to sub_14084a5b0
-    float value = CombatAIFormulas_CalcRestoreRestrictTime(*(unsigned int*)(((Struct_140835370_unk48*)combatController->unk48)->unk10 + 0xC4));  // src: GUESS (low)
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(*(unsigned int*)(((Struct_140835370_unk48*)combatController->unk48)->baseEffect + 0xC4));  // src: GUESS (low)
     MagicItem* magicItem = this->magicItem;
     packed.tag = AITimer_fTimer;
     packed.amount = value;

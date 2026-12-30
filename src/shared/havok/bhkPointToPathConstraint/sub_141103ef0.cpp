@@ -7,7 +7,7 @@ namespace {
 // Struct_141103ef0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141103ef0_self {
     unsigned char _pad_0[0x298];
-    char* unk298;  // 298
+    char* inStream;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141103ef0_self) == 0x2A0, "Struct_141103ef0_self layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_141103ef0_target) == 0x18, "Struct_141103ef0_target 
 }
 
 extern "C" int sub_141103ef0(bhkPointToPathConstraint* self /* src: GUESS (high) */, __int64 param2 /* src: GUESS (low) */) {
-    bhkSerializable* target = (bhkSerializable*)((Struct_141103ef0_self*)self)->unk298;  // src: GUESS (low) (object held at +0x298, layout not in header)
+    bhkSerializable* target = (bhkSerializable*)((Struct_141103ef0_self*)self)->inStream;  // src: GUESS (low) (object held at +0x298, layout not in header)
     int flag = 1;  // src: GUESS (medium) (passed by pointer as an in/out flag)
     int result = (((int (*)(void*, long long, int, int*, int))target->referencedObject))(target, param2, 1, &flag, 1);  // src: GUESS (low)
     *(int*)&target->_refCount += result;

@@ -5,9 +5,9 @@ namespace {
 // Struct_1411c4b20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c4b20_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c4b20_self) == 0x20, "Struct_1411c4b20_self layout");
 }
@@ -17,9 +17,9 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (medium
 extern "C" void BSPathingNode_dtor(void* self);  // 141203e30
 
 extern "C" void sub_1411c4b20(Struct_1411c4b20_self* self /* src: GUESS (medium) */) {
-    unsigned int* countPtr = (unsigned int*)&self->unk18;  // src: GUESS (medium) element count at +0x18
+    unsigned int* countPtr = (unsigned int*)&self->count;  // src: GUESS (medium) element count at +0x18
     try {
-        char* entry = self->unk08;  // src: GUESS (medium) first 0x48-byte record at +8
+        char* entry = self->entries;  // src: GUESS (medium) first 0x48-byte record at +8
         if (entry) {
             if (*countPtr) {
                 size_t remaining = *countPtr;  // src: GUESS (high) loop counter

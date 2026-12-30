@@ -227,7 +227,7 @@ struct Guard_140cefbe0 {
 namespace {
 // Struct_140cf03e0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf03e0_block {
-    long long unk00;                    // 00
+    long long entries;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -241,7 +241,7 @@ namespace {
 // Struct_140cf0a60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf0a60_self {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
+    unsigned char linkedMappings[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf0a60_self) == 0xF8, "Struct_140cf0a60_self layout");
 }
@@ -441,7 +441,7 @@ namespace {
 // Struct_140cf12f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf12f0_self {
     unsigned char _pad_0[0x60];
-    Struct_140cf12f0_unk60_el* unk60;                        // 60
+    Struct_140cf12f0_unk60_el* controlMap;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf12f0_self) == 0x68, "Struct_140cf12f0_self layout");
 }
@@ -781,7 +781,7 @@ void* ControlMap::ClearControlMap() {
   do {
     Struct_140cf03e0_block* slotArray = (Struct_140cf03e0_block*)*slotPtr;  // src: GUESS (medium)
     if (slotArray) {
-      long long entry = slotArray->unk00;  // src: GUESS (medium)
+      long long entry = slotArray->entries;  // src: GUESS (medium)
       if (entry) {
         unsigned int count = slotArray->count;  // src: GUESS (medium)
         if (count) {
@@ -851,7 +851,7 @@ void ControlMap::AddToLinkedMappings(void* order__p, void* keyStr__p, int recA /
             sscanf_d6b20(name.data(), str_D_2, &rec.num);
             rec.value = FixedStr(value.data());
 
-            RecArray* recs = (RecArray*)&self->unkF0;  // src: GUESS (high) record array at +0xF0
+            RecArray* recs = (RecArray*)&self->linkedMappings;  // src: GUESS (high) record array at +0xF0
             {
                 AllocFunctor f(recs);  // src: GUESS (medium) allocator functor for the array
                 unsigned i = ((unsigned (*)(void* sizeField, void* allocFunctor, unsigned cap, unsigned elemSize))BSTArrayBase_AddUninitialized)(&recs->size, &f, recs->cap, 0x20u);  // src: GUESS (medium) new slot index
@@ -937,7 +937,7 @@ void ControlMap::SetMappings(int deviceIndex /* src: GUESS (medium) */, const ui
         return;
 
     uint16_t pos = 3;  // src: GUESS (medium) -- read cursor into record
-    EntryArray* arr = (EntryArray*)(((Struct_140cf12f0_self*)this)->unk60)[deviceIndex].unk00;  // src: GUESS (medium)
+    EntryArray* arr = (EntryArray*)(((Struct_140cf12f0_self*)this)->controlMap)[deviceIndex].unk00;  // src: GUESS (medium)
     uint16_t endPos = (uint16_t(hi) << 8) | record[2];  // src: GUESS (medium) -- BE length
     if (pos >= endPos)
         return;

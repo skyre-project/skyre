@@ -31,7 +31,7 @@ extern "C" char sub_140361ee0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             double value = (stateCode > 1) ? 0.0 : 1.0;  // src: GUESS (medium)
             *afReturnValue = value;
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-            if (tlsBlock->unk600)
+            if (tlsBlock->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, "GetObjectiveFailed >> %0.2f", value);
         }
     }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140330a00_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140330a00_objectReference {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140330a00_objectReference) == 0xF0, "Struct_140330a00_objectReference layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140330a00_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140330a00_actor {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140330a00_actor) == 0xC0, "Struct_140330a00_actor layout");
 }
@@ -39,9 +39,9 @@ extern "C" char sub_140330a00(TESObjectREFR* self /* src: GUESS (medium) */, uns
     if (!actor) return 1;
     char* valueOwner;  // src: GUESS (low) (chosen by flag 0x800 at 0x10)
     if (actor->formFlags & 0x800)
-        valueOwner = (char*)((Struct_140330a00_objectReference*)actor->data.objectReference)->unkE8;
+        valueOwner = (char*)((Struct_140330a00_objectReference*)actor->data.objectReference)->actorValueOwner;
     else
-        valueOwner = (char*)((Struct_140330a00_actor*)actor)->unkB8;
+        valueOwner = (char*)((Struct_140330a00_actor*)actor)->actorValueOwner;
     float floatValue = (*(float (**)(void*))(*(char**)valueOwner + 0x10))(valueOwner);  // src: GUESS (medium) (virtual getter result)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (thread-local storage base)
     double value = floatValue;  // src: GUESS (medium) (widened copy of the float)

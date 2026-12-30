@@ -16,7 +16,7 @@ namespace {
 // Struct_14098ee80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098ee80_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* uiSaveLoadManagerVtbl;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098ee80_self) == 0x10, "Struct_14098ee80_self layout");
 }
@@ -171,7 +171,7 @@ UISaveLoadManager* UISaveLoadManager::Shutdown() {
     else
         UISaveLoadManager_pInstance = 0;
     *(void**)self = UISaveLoadManager_vftable;
-    ((Struct_14098ee80_self*)self)->unk08 = UISaveLoadManager_vftable_BSTEventSink;
+    ((Struct_14098ee80_self*)self)->uiSaveLoadManagerVtbl = UISaveLoadManager_vftable_BSTEventSink;
     sub_14116f410(&self->screenshotTexture);
     this->entryList.objectInterface = nullptr;
     this->entryList.type = 0;

@@ -92,7 +92,7 @@ struct Struct_140507350_self_v {
     unsigned char _pad_0[0xD0];
     long long unkD0;  // D0
     unsigned char _pad_D8[0x160];
-    long long unk238;  // 238
+    long long cacheSlotTable;  // 238  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140507350_self_v) == 0x240, "Struct_140507350_self_v layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_14051e710_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051e710_self_2 {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char asyncRequestManager[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051e710_self_2) == 0xD8, "Struct_14051e710_self_2 layout");
 }
@@ -119,7 +119,7 @@ namespace {
 // Struct_14042d470_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042d470_base {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042d470_base) == 0x130, "Struct_14042d470_base layout");
 }
@@ -195,7 +195,7 @@ namespace {
 // Struct_140509890_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140509890_this {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140509890_this) == 0x118, "Struct_140509890_this layout");
 }
@@ -233,7 +233,7 @@ static_assert(sizeof(Struct_140fd7ea0_this) == 0x138, "Struct_140fd7ea0_this lay
 namespace {
 // Struct_1402454a0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402454a0_base {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC8];
     unsigned char taskQueue[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int bucketIndex;                // 1F0  src: GUESS (low)
@@ -246,7 +246,7 @@ static_assert(sizeof(Struct_1402454a0_base) == 0x240, "Struct_1402454a0_base lay
 namespace {
 // Struct_14042b4e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042b4e0_base {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC8];
     unsigned char jobManager[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int loadQueueCursor;                // 1F0  src: GUESS (low) (field of EntryDB)
@@ -592,7 +592,7 @@ struct Guard_140fd8740 {
 EntryDB* EntryDB::DeletingDtor_1402454a0(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1402454a0);
     Struct_1402454a0_base* base = (Struct_1402454a0_base*)this;  // src: GUESS (medium) byte view of self for field offsets
-    base->unk00 = BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable;
+    base->vtbl = BSResource_EntryDB_LipSynchAnimDB_DBTraits_vftable;
     s64 remaining = 8;  // src: GUESS (medium) loop count over the 8 buckets
     _m_prefetchw(&base->bucketIndex);
     do {
@@ -840,7 +840,7 @@ EntryDB* EntryDB::DeletingDtor_14042b4e0(unsigned int flags /* src: GUESS (low) 
     SKD_FN(14042b4e0);
     EntryDB* self /* src: GUESS (medium) */ = this;
     Struct_14042b4e0_base* base = (Struct_14042b4e0_base*)self;  // src: GUESS (medium)
-    base->unk00 = BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_vftable;
+    base->vtbl = BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_vftable;
     void** tail = (void**)&base->jobManager;  // src: GUESS (medium)
     int slotsLeft = 8;  // src: GUESS (medium)
     _m_prefetchw(&base->loadQueueCursor);
@@ -1074,7 +1074,7 @@ void EntryDB::FlushReleases_DBTraits() {
     SKD_FN(14042d470);
     Struct_14042d470_base* base = (Struct_14042d470_base*)((Struct_1402460f0_this*)this)->unkD0;  // src: GUESS (medium)
     Table* tab = (Table*)base;  // src: GUESS (medium)
-    BSResource_RetireQueue_Drain(&base->unk128, (void**)&tab);  // RetireQueue::Drain; queue sits at self+0x1f8
+    BSResource_RetireQueue_Drain(&base->releaseQueue, (void**)&tab);  // RetireQueue::Drain; queue sits at self+0x1f8
 }
 
 // sub_140507350  name: BSResource::EntryDB<BGSBtoDB::DBTraits>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSResource::IEntryDB; 4 of 4 other sourced functions in this slot have the name)
@@ -1130,7 +1130,7 @@ long long* EntryDB::DeletingDtor_140507350(unsigned int flags /* src: GUESS (med
                 break;
             child = (BSResourceCacheSlot*)node->unk10;
             node->unk10 = 0;
-            BSResource_ClaimCacheSlot(&((Struct_140507350_self_v*)self)->unk238, child);
+            BSResource_ClaimCacheSlot(&((Struct_140507350_self_v*)self)->cacheSlotTable, child);
             // CAS-update node flags: keep low 27 bits, set 0x5 in top nibble
             oldFlags = node->unk0C;
             do {
@@ -1273,7 +1273,7 @@ __int64 EntryDB::InsertEntry(void* key /* src: GUESS (medium) */, void* value /*
     SKD_FN(140509890);
     EntryRecordPath_140509890 path;
     BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (Struct_140ec9c20*)key, (void**)value);
-    ((EntryTableView_140509890*)((Struct_140509890_this*)this)->unk110)->Remove(key);
+    ((EntryTableView_140509890*)((Struct_140509890_this*)this)->entryTable)->Remove(key);
     return 0;
 }
 
@@ -1402,7 +1402,7 @@ long long EntryDB::Remove(void* key /* src: GUESS (medium) */, void* streamOut /
     SKD_FN(14050f180);
     EntryRecordPath_14050f180 path;
     BSResource_Table_FindOrCreateRecord((Struct_140ec8080*)path.d, (Struct_140ec9c20*)key, (void**)streamOut);
-    ((EntryTableView_14050f180*)((Struct_140509890_this*)this)->unk110)->Remove(key);
+    ((EntryTableView_14050f180*)((Struct_140509890_this*)this)->entryTable)->Remove(key);
     return 0;
 }
 
@@ -1457,7 +1457,7 @@ long long* EntryDB::DeletingDtor_140512df0(unsigned int flags /* src: GUESS (med
                 break;
             child = (BSResourceCacheSlot*)node->unk10;
             node->unk10 = 0;
-            BSResource_ClaimTableSlot(&((Struct_140507350_self_v*)self)->unk238, child);
+            BSResource_ClaimTableSlot(&((Struct_140507350_self_v*)self)->cacheSlotTable, child);
             // Release the node's refcount field, keeping the low 27 bits.
             oldRefs = node->unk0C;
             do {
@@ -1606,7 +1606,7 @@ unsigned long long* EntryDB::DeletingDtor_14051e710(unsigned int flags /* src: G
     } while (slotsLeft);
     BSResource_FlushDeferredBuckets((char*)self, 1);  // BSResource::FlushDeferredBuckets
     g_pBSResource_EntryDB = slotsLeft;
-    BSResource_AsyncRequestManager_dtor(&(*(unsigned char(*)[288])((Struct_14051e710_self_2*)self)->unkD0));  // ~AsyncRequestManager
+    BSResource_AsyncRequestManager_dtor(&(*(unsigned char(*)[288])((Struct_14051e710_self_2*)self)->asyncRequestManager));  // ~AsyncRequestManager
     BSResource_IEntryDB_dtor_cd4c0((void**)self);  // ~IEntryDB
     if (flags & 1)
         operator_delete_sized(self, 0x9a0);  // scalar delete of 0x9a0-byte object

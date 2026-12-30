@@ -8,7 +8,7 @@ namespace {
 // Struct_1412531b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412531b0_a1 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char bizIntEventHelper[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412531b0_a1) == 0x60, "Struct_1412531b0_a1 layout");
 }
@@ -39,7 +39,7 @@ extern "C" long long sub_1412531b0(Struct_1412531b0_a1* self /* src: GUESS (medi
         TmpStr t;
         t.p = nullptr;
         t.n = 0;
-        BSBizIntEventHelper_GetPersistentUuid(&self->unk58, &t);
+        BSBizIntEventHelper_GetPersistentUuid(&self->bizIntEventHelper, &t);
         const char* src = str_Empty_19;
         if (t.p)
             src = t.p;

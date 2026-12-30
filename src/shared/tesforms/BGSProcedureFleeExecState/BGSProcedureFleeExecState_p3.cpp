@@ -35,7 +35,7 @@ namespace {
 struct Struct_14046c110_lockData {
     unsigned char _pad_0[0x8];
     void* lockKey;                        // 08  src: GUESS (low)
-    unsigned char unk10;                // 10
+    unsigned char flags;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 }
@@ -148,7 +148,7 @@ char BGSProcedureFleeExecState::EvaluateReferenceforTeleportDoor(TESObjectREFR* 
     if (distToCached <= maxDist * maxDist && distToCached <= distToTarget) return 0;
     Struct_14046c110_lockData* lockData = (Struct_14046c110_lockData*)self_->GetLock();  // src: GUESS (high) (GetLock)
     if (lockData) {
-        if (lockData->unk10 & 1) {
+        if (lockData->flags & 1) {
             if (!self_->IsAnOwner((long long*)targetRef, 1, 0)) {
                 TESObjectMISC* lockKey = (TESObjectMISC*)lockData->lockKey;  // src: GUESS (low)
                 if (!lockKey || !Actor_HasObjects(targetRef, (TESKey*)lockKey, 0, 1, 0, (Opaque_14068be80_extra*)&lockGranted))

@@ -8,8 +8,8 @@ namespace {
 // Struct_141305250_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141305250_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char lock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* session;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141305250_a1) == 0x18, "Struct_141305250_a1 layout");
 }
@@ -30,12 +30,12 @@ struct ShLockRelease {
 }
 
 extern "C" const char* sub_141305250(RTL_SRWLOCK* self /* src: GUESS (medium) */) {
-    void* unk08 = ((Struct_141305250_a1*)self)->unk08;
+    void* unk08 = ((Struct_141305250_a1*)self)->lock;
     ShLockRelease g;
     g.p = unk08;
     if (self != (RTL_SRWLOCK*)0xFFFFFFFFFFFFFFF8LL)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(unk08);
-    void* Ptr = ((Struct_141305250_a1*)self)->unk10;
+    void* Ptr = ((Struct_141305250_a1*)self)->session;
     const char* text;
     if (Ptr)
         text = bnet_Session_GetText_Locked_08c90(Ptr);

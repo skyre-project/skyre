@@ -26,7 +26,7 @@ namespace {
 // Struct_14117e540_slot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14117e540_slot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_14117e540_slot) == 0x18, "Struct_14117e540_slot layout");
@@ -277,9 +277,9 @@ void BSScaleformTranslator::Shutdown() {
             Struct_14117e540_slot* slot = (Struct_14117e540_slot*)&((BSStringPool__Entry*)entries)->_crc;  // src: GUESS (low)
             do {
                 --count;
-                if (slot->unk08 != 0) {
+                if (slot->next != 0) {
                     BSTScatterTableKernel_NoOpFunctor_72a80(entries, slot);
-                    slot->unk08 = 0;
+                    slot->next = 0;
                     BSFixedStringW_dtor((BSStringPool__Entry*)slot);
                     BSFixedStringW_dtor((BSStringPool__Entry*)entries);
                 }

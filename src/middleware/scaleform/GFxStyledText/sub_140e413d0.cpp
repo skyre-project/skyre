@@ -6,7 +6,7 @@ namespace {
 // Struct_140e413d0_recordList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e413d0_recordList {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e413d0_recordList) == 0xC, "Struct_140e413d0_recordList layout");
 }
@@ -27,7 +27,7 @@ extern "C" void* sub_140e413d0(GFxStyledText* self /* src: GUESS (high) */, void
     GString_ctor_fc9d0(outStr);  // src: GUESS (low)
     Struct_140e413d0_recordList* recordList = (Struct_140e413d0_recordList*)&(self->Paragraphs);  // src: GUESS (medium) -- array ptr at +0x18, count at +0x20
     long long recordIndex = 0;  // src: GUESS (medium)
-    while (recordList && recordIndex >= 0 && recordIndex < recordList->unk08) {
+    while (recordList && recordIndex >= 0 && recordIndex < recordList->count) {
         Struct_140e413d0_record* record = (Struct_140e413d0_record*)((char**)(*(char**)recordList))[recordIndex];  // src: GUESS (medium)
         unsigned long long length = record->length;  // src: GUESS (medium)
         const unsigned short* chars = (const unsigned short*)record->chars;  // src: GUESS (medium)
@@ -42,7 +42,7 @@ extern "C" void* sub_140e413d0(GFxStyledText* self /* src: GUESS (high) */, void
                 --length;
         }
         GString_AppendString_fde30(outStr, chars, length);  // src: GUESS (low)
-        if (recordIndex < *(long long*)&recordList->unk08)
+        if (recordIndex < *(long long*)&recordList->count)
             ++recordIndex;
     }
     return outStr;  // src: GUESS (low)

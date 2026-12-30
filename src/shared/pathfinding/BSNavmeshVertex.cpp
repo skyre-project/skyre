@@ -6,8 +6,8 @@ namespace {
 // Struct_14124af90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124af90_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char y[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char z[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124af90_self) == 0x10, "Struct_14124af90_self layout");
 }
@@ -31,6 +31,6 @@ __int64 BSNavmeshVertex::Read(PathingStreamMasterFileRead* arStream /* name src:
     Opaque_14124af90_self* self = (Opaque_14124af90_self*)this;
     // vtable +8 is slot 1, the archive's per-field write callback
     ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoRead_1)(arStream, self);
-    ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoRead_1)(arStream, ((Struct_14124af90_self*)self)->unk04);
-    return ((__int64 (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoRead_1)(arStream, ((Struct_14124af90_self*)self)->unk08);
+    ((void (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoRead_1)(arStream, ((Struct_14124af90_self*)self)->y);
+    return ((__int64 (*)(void*, void*))(*(PathingStreamMasterFileRead_vtbl**)(arStream))->DoRead_1)(arStream, ((Struct_14124af90_self*)self)->z);
 }

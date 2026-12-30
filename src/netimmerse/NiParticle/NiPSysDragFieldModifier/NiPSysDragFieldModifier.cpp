@@ -147,7 +147,7 @@ struct MemoryManager;
 namespace {
 // Struct_140fab9d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fab9d0_v3 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4C];
     float direction;                        // 54  src: GUESS (low) (field of NiPSysDragFieldModifier)
     float unk58;                        // 58
@@ -508,7 +508,7 @@ unsigned long long NiPSysDragFieldModifier::CopyMembers_140fab800(NiPSysDragFiel
 NiPSysDragFieldModifier* NiPSysDragFieldModifier::CreateObject() {
     SKD_FN(140fab9d0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);
-    TagScope_140fab9d0 g((unsigned*)&tls->allocTag, 0x42);
+    TagScope_140fab9d0 g((unsigned*)&tls->memContext, 0x42);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiPSysDragFieldModifier* p = (NiPSysDragFieldModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60ULL, 0u, false);
@@ -516,7 +516,7 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier::CreateObject() {
     if (p) {
         p->Construct_140fc12a0();
         modifier = (Struct_140fab9d0_v3*)p;
-        modifier->unk00 = NiPSysDragFieldModifier_vftable;
+        modifier->vtbl = NiPSysDragFieldModifier_vftable;
         ((unsigned char*)modifier)[0x50] = 0;
         modifier->direction = NiPoint3_ZERO;
         modifier->unk58 = g_HighProcessData_ctor_float;

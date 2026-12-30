@@ -52,7 +52,7 @@ namespace {
 // Struct_1404678e0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404678e0_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
     unsigned char _pad_14[0xE4];
     char* refExtra;  // F8  src: GUESS (low)
 };
@@ -73,7 +73,7 @@ struct Struct_140467d70_owned_vtbl {
 // Struct_140467d70_owned: a record only this function uses (the refcounted object at +0x28: vtable, count at +8); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140467d70_owned {
     Struct_140467d70_owned_vtbl* unk00;  // 00
-    int unk08;                           // 08  refcount
+    int refCount;                           // 08  refcount  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140467d70_owned) == 0x10, "Struct_140467d70_owned layout");
@@ -186,7 +186,7 @@ namespace {
 // Struct_1404671b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404671b0_holder {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404671b0_holder) == 0x10, "Struct_1404671b0_holder layout");
@@ -494,7 +494,7 @@ int BGSProcedureEscortExecState::CleanUp(void** owner /* src: GUESS (low) */) {
         Struct_1404678e0_ref* ref = 0;  // src: GUESS (medium) entry object
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(cur, (char**)&ref);
         RefHold guard(((char*)ref));  // src: GUESS (low)
-        if (ref && !((ref->unk10 >> 11) & 1)) {
+        if (ref && !((ref->formFlags >> 11) & 1)) {
             AIProcess* refExtra = (AIProcess*)ref->refExtra;  // src: GUESS (low)
             if (refExtra) {
                 long long refInfo = (long long)refExtra->GetPackageThatIsRunning();  // src: GUESS (low)
@@ -529,7 +529,7 @@ BGSProcedureEscortExecState* BGSProcedureEscortExecState::DeletingDtor(unsigned 
     this->destination = 0;
     Struct_140467d70_owned* owned = (Struct_140467d70_owned*)this->pathRequest;  // src: GUESS (medium)
     // refcount at +8 of the owned object; release it when this was the last reference
-    if (owned && _InterlockedExchangeAdd((volatile long*)&owned->unk08, -1) == 1)
+    if (owned && _InterlockedExchangeAdd((volatile long*)&owned->refCount, -1) == 1)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
     if (*(void**)&this->escortedActorsA) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->escortedActorsA);
@@ -558,7 +558,7 @@ void** BGSProcedureEscortExecState::Destruct() {
     }
     this->destination = 0;
     Struct_1404671b0_holder* holder = (Struct_1404671b0_holder*)this->pathRequest;  // src: GUESS (medium)
-    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->unk08, -1) == 1)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     if (*(void**)&this->escortedActorsA) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->escortedActorsA);

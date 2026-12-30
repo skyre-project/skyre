@@ -73,7 +73,7 @@ struct TagRestore {
 extern "C" long long sub_140a1ca70(void** frame /* src: GUESS (low) */) {
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);
     // TLS tag slot at +0x768; saved and restored by the guard below
-    int* tlsTag = (int*)&tlsArr[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tlsTag = (int*)&tlsArr[g_tls_index]->memContext;  // src: GUESS (medium)
     TagRestore tagGuard = {tlsTag, *tlsTag};  // src: GUESS (low)
     *tlsTag = 0x19;
 

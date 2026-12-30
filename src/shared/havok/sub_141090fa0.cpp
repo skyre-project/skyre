@@ -6,7 +6,7 @@ namespace {
 // Struct_141090fa0_value: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141090fa0_value {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long entity;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090fa0_value) == 0x38, "Struct_141090fa0_value layout");
 }
@@ -16,7 +16,7 @@ extern "C" long long sub_141090fa0(bhkRefObject* self, Struct_141093370* out /* 
     sub_141093370(self, out);
     Struct_141090fa0_value* value = (Struct_141090fa0_value*)self->referencedObject;  // src: GUESS (low)
     if (value) {
-        value = (Struct_141090fa0_value*)value->unk30;
+        value = (Struct_141090fa0_value*)value->entity;
         out->entity = (long long)value;
     } else {
         out->entity = 0;

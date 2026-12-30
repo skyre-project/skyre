@@ -6,11 +6,11 @@ namespace {
 // Struct_140b455a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b455a0_a1 {
     unsigned char _pad_0[0x48];
-    int unk48;  // 48
+    int childCount;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b455a0_a1) == 0x4C, "Struct_140b455a0_a1 layout");
 }
 extern "C" int sub_140b455a0(hkpConvexListShape* self /* src: LE_MAP */, int oldKey) {
     int next = oldKey + 1;
-    return next < ((Struct_140b455a0_a1*)self)->unk48 ? next : -1;
+    return next < ((Struct_140b455a0_a1*)self)->childCount ? next : -1;
 }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140e60010_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e60010_a1 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long childCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e60010_a1) == 0x40, "Struct_140e60010_a1 layout");
 }
@@ -81,12 +81,12 @@ extern "C" long long sub_140e60010(GFxAmpMemItem* self, GStringBuffer* report, u
         GMsgFormat_dtor(formatStorage);
     }
     GStringBuffer_AppendChar((long long*)report, 0xA);
-    if (((Struct_140e60010_a1*)self)->unk38) {
+    if (((Struct_140e60010_a1*)self)->childCount) {
         childIndent = indentWidth + 4;
         do {
             sub_140e60010((GFxAmpMemItem*)(((char**)(*(char**)&self->Children))[index]), report, childIndent);
             index++;
-        } while (index < ((Struct_140e60010_a1*)self)->unk38);
+        } while (index < ((Struct_140e60010_a1*)self)->childCount);
     }
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     long long ret = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(obj, padBuffer);

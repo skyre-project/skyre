@@ -23,8 +23,8 @@ namespace {
 // Struct_1410ad080_init: a record only this function uses (the init data: child shape at +8, transform from +0x10); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1410ad080_init {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08  child shape
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only; the transform)
+    void* childShape;                        // 08  child shape  src: GUESS (medium)
+    unsigned char transform[0x8];           // 10  src: SHAPE (embedded object: address only; the transform); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ad080_init) == 0x18, "Struct_1410ad080_init layout");
 // Struct_1410ad080_refShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -83,7 +83,7 @@ void bhkConvexTransformShape::CreateHavokShape(char* initData /* src: GUESS (low
     TagScope scope(0x35);  // src: GUESS (medium)
 
     Opaque_1410ad080_raw* raw = (Opaque_1410ad080_raw*)HkObj::operator new(0x80);  // src: GUESS (high)
-    RefObj* obj = (RefObj*)hkpConvexTransformShape_ctor(raw, ((Struct_1410ad080_init*)initData)->unk08, ((Struct_1410ad080_init*)initData)->unk10, 1);  // src: GUESS (high)
+    RefObj* obj = (RefObj*)hkpConvexTransformShape_ctor(raw, ((Struct_1410ad080_init*)initData)->childShape, ((Struct_1410ad080_init*)initData)->transform, 1);  // src: GUESS (high)
 
     this->SetReferencedObject((hkReferencedObject*)obj);
     hkReferencedObject_RemoveReference((hkReferencedObject*)obj);

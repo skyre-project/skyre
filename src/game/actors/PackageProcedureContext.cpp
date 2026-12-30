@@ -7,7 +7,7 @@ namespace {
 // Struct_140725330_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140725330_obj {
     unsigned char _pad_0[0xD4];
-    float unkD4;  // D4
+    float entryPositionX;  // D4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140725330_obj) == 0xD8, "Struct_140725330_obj layout");
 }
@@ -27,7 +27,7 @@ long long PackageProcedureContext::GetSubObjectField228() {
 float* PackageProcedureContext::GetFurnitureEntryPosition() {
     SKD_FN(140725330);
     Struct_140725330_obj* obj = (Struct_140725330_obj*)this->owner;  // src: GUESS (medium) pointer stored at this+8
-    if (obj) return &obj->unkD4;
+    if (obj) return &obj->entryPositionX;
     return &NiPoint3_ZERO;
 }
 

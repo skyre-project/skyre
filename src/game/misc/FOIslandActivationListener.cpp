@@ -45,7 +45,7 @@ namespace {
 // Struct_1403fcdc0_formFlags: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403fcdc0_formFlags {
     unsigned char _pad_0[0x18];
-    signed char unk18;  // 18
+    signed char flags;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fcdc0_formFlags) == 0x19, "Struct_1403fcdc0_formFlags layout");
 }
@@ -269,12 +269,12 @@ void FOIslandActivationListener::ProcessIslandEntities(hkpSimulationIsland* owne
             lockState = (TESModel*)ExtraDataList_GetModelSwap(&obj3d->extraList);
             baseForm = (BSFadeNode*)obj3d->Get3D2();
             char* formFlags = NiObjectNET_GetTypedExtraData(baseForm);  // src: GUESS (low)
-            if (formFlags && (((Struct_1403fcdc0_formFlags*)formFlags)->unk18 & 8)) flagBit3 = true;
+            if (formFlags && (((Struct_1403fcdc0_formFlags*)formFlags)->flags & 8)) flagBit3 = true;
         }
         bool flagBit7 = false;  // src: GUESS (low)
         if (obj3d) {
             char* formFlags = NiObjectNET_GetTypedExtraData(baseForm);  // src: GUESS (low)
-            if (formFlags && (((Struct_1403fcdc0_formFlags*)formFlags)->unk18 & 0x80)) flagBit7 = true;
+            if (formFlags && (((Struct_1403fcdc0_formFlags*)formFlags)->flags & 0x80)) flagBit7 = true;
         }
 
         if (obj3d) {

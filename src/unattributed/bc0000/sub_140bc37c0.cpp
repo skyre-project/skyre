@@ -15,7 +15,7 @@ namespace {
 // Struct_140bc37c0_arr_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc37c0_arr_3 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc37c0_arr_3) == 0x1C, "Struct_140bc37c0_arr_3 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140bc37c0_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc37c0_arr_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc37c0_arr_2) == 0x10, "Struct_140bc37c0_arr_2 layout");
 }
@@ -38,8 +38,8 @@ extern "C" void* sub_140bc37c0(Struct_140bc37c0_arr_2* arr /* src: GUESS (medium
     char* entry;  // src: GUESS (medium) current 0x10-byte entry
     unsigned int* count;  // src: GUESS (high) count at offset 0x18, zeroed at the end
     try {
-        entry = arr->unk08;
-        count = &((Struct_140bc37c0_arr_3*)arr)->unk18;
+        entry = arr->entries;
+        count = &((Struct_140bc37c0_arr_3*)arr)->count;
         if (entry) {
             if (*count) {
                 unsigned int remaining = *count;  // src: GUESS (high) loop counter

@@ -28,10 +28,10 @@ struct Struct_140fd0510_buf_el {
 namespace {
 // Struct_140fcf520_clone: a record only this function uses, as far as it is known; src: SHAPE (used as BSMultiBoundOBB by the code it comes from or goes to, field names from there)
 struct Struct_140fcf520_clone {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     unsigned char rotation[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char rotationRows[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fcf520_clone) == 0x58, "Struct_140fcf520_clone layout");
 }
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140fcf520_clone) == 0x58, "Struct_140fcf520_clone la
 namespace {
 // Struct_140fd0410_planes_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd0410_planes_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char planeEquation[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140fd0410_planes_el) == 0x10, "Struct_140fd0410_planes_el layout");
@@ -49,8 +49,8 @@ namespace {
 // Struct_140fd02b0_planes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd02b0_planes {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x58];  // +08
-    int unk60;  // 60
+    unsigned char planes[0x58];  // +08  src: GUESS (medium)
+    int activePlanes;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd02b0_planes) == 0x64, "Struct_140fd02b0_planes layout");
 }
@@ -148,14 +148,14 @@ NiObject* BSMultiBoundOBB::CreateClone(void* cloning /* src: GUESS (medium) */) 
     clone = (Struct_140fcf520_clone*)allocated;
     if (allocated) {
         allocated->Construct_140fcea20();
-        clone->unk00 = BSMultiBoundOBB_vftable;
+        clone->vtbl = BSMultiBoundOBB_vftable;
         ((BSMultiBoundOBB*)clone)->isAxisAligned = true;
     } else {
         clone = 0;
     }
     this->BSMultiBoundAABB::CopyTo((BSMultiBoundOBB*)clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)&clone->rotation, _mm_loadu_si128((__m128i*)&this->rotation));
-    _mm_storeu_si128((__m128i*)&clone->unk50, _mm_loadu_si128((__m128i*)&this->rotation.entry[1][1]));  // src: GUESS (confidence: medium) (read off the code: member BSMultiBoundOBB (member rotation.entry[1][1]))
+    _mm_storeu_si128((__m128i*)&clone->rotationRows, _mm_loadu_si128((__m128i*)&this->rotation.entry[1][1]));  // src: GUESS (confidence: medium) (read off the code: member BSMultiBoundOBB (member rotation.entry[1][1]))
     ((BSMultiBoundOBB*)clone)->rotation.entry[2][2] = this->rotation.entry[2][2];  // src: GUESS (confidence: medium) (read off the code: clone -> BSMultiBoundOBB)
     ((BSMultiBoundOBB*)clone)->isAxisAligned = this->isAxisAligned;
     return (NiObject*)(clone);  // src: GUESS (low)
@@ -409,7 +409,7 @@ unsigned int BSMultiBoundOBB::WithinFrustum(char* planes /* src: GUESS (medium) 
     memset(corners, 0, sizeof(corners));
     this->GetVertices(corners);
     int zHalfBits = *(int*)&this->size.z;  // src: GUESS (low) raw bits of z half extent
-    float* plane = (float*)&((Struct_140fd02b0_planes*)planes)->unk08[0];  // src: GUESS (medium) current {nx,ny,nz,d} plane
+    float* plane = (float*)&((Struct_140fd02b0_planes*)planes)->planes[0];  // src: GUESS (medium) current {nx,ny,nz,d} plane
     char visible = 1;  // src: GUESS (medium) cleared once a plane rejects the box
     int planeBit = 1;  // src: GUESS (medium) bit of the active-plane mask
     __int64 cornerStart = (zHalfBits == 0);  // src: GUESS (medium) 1 when z extent is zero
@@ -418,7 +418,7 @@ unsigned int BSMultiBoundOBB::WithinFrustum(char* planes /* src: GUESS (medium) 
     for (planeIdx = 0; planeIdx < 6; ++planeIdx) {
         if (!visible)
             break;
-        if ((planeBit & ((Struct_140fd02b0_planes*)planes)->unk60) != 0) {
+        if ((planeBit & ((Struct_140fd02b0_planes*)planes)->activePlanes) != 0) {
             char allBehind = 1;  // src: GUESS (medium) every tested corner so far is behind this plane
             s64 cornerIdx = cornerStart;  // src: GUESS (medium)
             float* corner = corners + 3 * cornerStart + 2;  // src: GUESS (medium)
@@ -456,7 +456,7 @@ char BSMultiBoundOBB::CompletelyWithinFrustum_140fd0410(void* frustum /* src: GU
         long mask = planes->mask;  // src: GUESS (medium) active-plane bitmask
         if (!_bittest(&mask, plane))
             continue;
-        float* planeEq = (float*)((Struct_140fd0410_planes_el*)planes)[plane].unk00;  // src: GUESS (medium) plane equation block
+        float* planeEq = (float*)((Struct_140fd0410_planes_el*)planes)[plane].planeEquation;  // src: GUESS (medium) plane equation block
         float x = planeEq[0], y = planeEq[1], z = planeEq[2], w = planeEq[3];  // src: GUESS (low) plane normal + distance
         for (int k = 0; k < 8; ++k) {  // src: GUESS (low) corner index
             float* c = corners + 3 * k;  // src: GUESS (medium) corner pointer

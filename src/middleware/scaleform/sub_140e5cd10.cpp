@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140e5cd10_table) == 0x10, "Struct_140e5cd10_table la
 namespace {
 // Struct_140e5cd10_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5cd10_item {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long name;           // 10  src: GUESS (medium)
     int unk18;                          // 18
@@ -158,9 +158,9 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */,
                 ((uint64_t*)item)[3] = 0;
                 item->unk20 = 0;
                 ((uint64_t*)item)[5] = 0;
-                item->unk00 = vtbl_1418ef390;
+                item->vtbl = vtbl_1418ef390;
                 *((int*)item + 2) = 1;
-                item->unk00 = vtbl_141a3b328;
+                item->vtbl = vtbl_141a3b328;
                 GStringLH_ctor_fd1b0(&item->name);
             } else {
                 item = nullptr;

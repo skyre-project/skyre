@@ -10,7 +10,7 @@ namespace {
 // Struct_140de83d0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de83d0_block {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de83d0_block) == 0x10, "Struct_140de83d0_block layout");
 }
@@ -21,7 +21,7 @@ extern "C" __int64 sub_140de83d0(Struct_140de83d0* slots /* src: GUESS (medium) 
     Struct_140de83d0_block* block = (Struct_140de83d0_block*)slots->table;  // src: GUESS (medium) slot array block, its size is at +8
     if (block) {
         __int64 offset = 0;  // src: GUESS (medium) byte offset of current 0x20-byte entry
-        __int64 remaining = block->unk08 + 1;  // src: GUESS (medium) entries left to visit
+        __int64 remaining = block->sizeMask + 1;  // src: GUESS (medium) entries left to visit
         do {
             __int64 current = slots->table;  // src: GUESS (medium) block base re-read each pass
             if (*(__int64*)(offset + current + 0x10) != (__int64)0xFFFFFFFFFFFFFFFEULL) {

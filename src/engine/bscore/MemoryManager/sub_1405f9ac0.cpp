@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1405f9ac0_holder) == 0x10, "Struct_1405f9ac0_holder 
 namespace {
 // Struct_1405f9ac0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9ac0_obj {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned char weakCount[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -99,8 +99,8 @@ extern "C" void sub_1405f9ac0(Struct_1405f9ac0_self* self /* src: GUESS (high) *
     // Drop the temporary ref taken above; destroy the control block if it was the last one.
     if (holder && _InterlockedExchangeAdd((long volatile*)&holder->refCount, -1) == 1) {
         Struct_1405f9ac0_obj* obj = (Struct_1405f9ac0_obj*)pairOut.b;  // src: GUESS (medium)
-        (*(void (**)(void*))(obj->unk00))(obj);
+        (*(void (**)(void*))(obj->vtbl))(obj);
         if (_InterlockedExchangeAdd((long volatile*)&obj->weakCount, -1) == 1)
-            (*(void (**)(void*))(obj->unk00 + 8))(obj);
+            (*(void (**)(void*))(obj->vtbl + 8))(obj);
     }
 }

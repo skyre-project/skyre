@@ -217,7 +217,7 @@ NiFloatExtraDataController* NiFloatExtraDataController::CreateObject() {
     SKD_FN(140f690c0);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread's block
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread block
-    volatile int* tagSlot = (volatile int*)&tlsBlock->allocTag;  // src: GUESS (medium) tag word inside the thread block
+    volatile int* tagSlot = (volatile int*)&tlsBlock->memContext;  // src: GUESS (medium) tag word inside the thread block
     TagScope tagScope(tagSlot);  // src: GUESS (medium) RAII guard that sets the tag for the duration of the call and restores it
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager

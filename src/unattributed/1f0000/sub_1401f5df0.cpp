@@ -11,7 +11,7 @@ namespace {
 // Struct_1401f5df0_multiTech: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f5df0_multiTech {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char sentinel[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f5df0_multiTech) == 0x40, "Struct_1401f5df0_multiTech layout");
 }
@@ -120,7 +120,7 @@ extern "C" void sub_1401f5df0(void) {
             *(char**)multiTech = BGSMultiTechniqueAttach_vftable;
             *(unsigned long long*)&multiTech->attachObjMap.capacity = 0;
             multiTech->attachObjMap.good = 0;
-            multiTech->attachObjMap.sentinel = ((Struct_1401f5df0_multiTech*)multiTech)->unk38;
+            multiTech->attachObjMap.sentinel = ((Struct_1401f5df0_multiTech*)multiTech)->sentinel;
             multiTech->attachObjMap.entries = nullptr;
             crt_atexit(BGSMultiTechniqueAttach_StaticInit);
             crt_Init_thread_footer(&engine_guard_5);

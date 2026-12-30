@@ -44,7 +44,7 @@ namespace {
 // Struct_14019a6e0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019a6e0_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int tlsIndex;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019a6e0_table) == 0x8, "Struct_14019a6e0_table layout");
 }
@@ -163,6 +163,6 @@ SynchronizedPriorityQueue* SynchronizedPriorityQueue::Init(unsigned count /* src
         entries = 0;
     }
     this->queues = entries;
-    ((Struct_14019a6e0_table*)this)->unk04 = TlsAlloc();
+    ((Struct_14019a6e0_table*)this)->tlsIndex = TlsAlloc();
     return this;  // src: GUESS (low)
 }

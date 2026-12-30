@@ -6,8 +6,8 @@
 namespace {
 // Struct_14147c510_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14147c510_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long vtbl;                    // 00  src: GUESS (medium)
+    long long operationId;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14147c510_a1) == 0x10, "Struct_14147c510_a1 layout");
 }
@@ -16,7 +16,7 @@ extern "C" char vtbl_141b1f708[];
 extern "C" volatile long long DAT_1420d6250;
 
 extern "C" void* sub_14147c510(Struct_14147c510_a1* operation /* src: GUESS (medium) */) {
-    operation->unk00 = (long long)vtbl_141b1f708;
-    operation->unk08 = _InterlockedExchangeAdd64(&g_bnet_AsyncOperation_ctor_data, 1);
+    operation->vtbl = (long long)vtbl_141b1f708;
+    operation->operationId = _InterlockedExchangeAdd64(&g_bnet_AsyncOperation_ctor_data, 1);
     return operation;
 }

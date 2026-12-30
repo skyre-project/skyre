@@ -24,7 +24,7 @@ namespace {
 // Struct_140962e80_strPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140962e80_strPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140962e80_strPtr2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140962e80_strPtr2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char refCount[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -40,14 +40,14 @@ namespace {
 // Struct_140962a90_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140962a90_a0 {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;                 // 38
+    unsigned int warningType;                 // 38  src: GUESS (low) (field of MessageBoxData)
 };
 }
 
 namespace {
 // Struct_1409624b0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of IMenu, field names from there)
 struct Struct_1409624b0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char uiMovie[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
@@ -161,11 +161,11 @@ namespace {
 // Struct_140962f50_message: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140962f50_message {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;                 // 38
+    unsigned int warningType;                 // 38  src: GUESS (low) (field of MessageBoxData)
     unsigned char _pad_3C[0x4];
     void* callbackRef;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x4];
-    unsigned char unk4C;                // 4C
+    unsigned char buttonPressOffset;                // 4C  src: GUESS (low) (field of MessageBoxData)
     unsigned char _pad_4D[0x3];
 };
 static_assert(sizeof(Struct_140962f50_message) == 0x50, "Struct_140962f50_message layout");
@@ -207,7 +207,7 @@ MessageBoxMenu* MessageBoxMenu::Construct() {
     Struct_1409624b0_self* self /* src: GUESS (high) */ = (Struct_1409624b0_self*)this;
     IMenu_ctor((char*)self);
     // vtable pointer set after base ctor
-    self->unk00 = MessageBoxMenu_vftable;
+    self->vtbl = MessageBoxMenu_vftable;
     ((char*)self)[0x30] = 0;
     // register this menu with the Scaleform manager
     BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->uiMovie, str_MessageBox, 2, 0.0f);
@@ -258,7 +258,7 @@ long long MessageBoxMenu::Accept_140962e80(FxDelegateHandler__CallbackProcessor*
     processor->Process(&methodNameHandle, (void*)MessageBoxMenu_buttonPress);
     // Handle pointer is tagged in its low 2 bits; strip before touching the refcount.
     char* strPtr = (char*)((uintptr_t)methodNameHandle & ~(uintptr_t)3);  // src: GUESS (low)
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr*)strPtr)->unk08[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr*)strPtr)->refCount[0], -1) == 1) {
       void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
       ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, strPtr);
     }
@@ -266,7 +266,7 @@ long long MessageBoxMenu::Accept_140962e80(FxDelegateHandler__CallbackProcessor*
     GString_ctor_fc860(&methodNameHandle2, str_PlaySound);
     long long result = ((long long (*)(void*, void*, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &methodNameHandle2, (void*)PlayMenuAcceptSound);
     char* strPtr2 = (char*)((uintptr_t)methodNameHandle2 & ~(uintptr_t)3);  // src: GUESS (low)
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr2*)strPtr2)->unk08[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr2*)strPtr2)->refCount[0], -1) == 1) {
       void* mgr = GMemory_pGlobalHeap;  // src: GUESS (low)
       return ((long long (*)(void *, void *))(*(const GMemoryHeap_vtbl**)mgr)->Free)(mgr, strPtr2);
     }
@@ -378,7 +378,7 @@ unsigned char MessageBoxMenu::QueueMessage() {
     TagScope_140962a90 guard(0x46);
     if (this == nullptr)
         return 0;
-    unsigned flags = ((Struct_140962a90_a0*)this)->unk38;  // src: GUESS (medium)
+    unsigned flags = ((Struct_140962a90_a0*)this)->warningType;  // src: GUESS (medium)
     if (*(char*)&g_tes->runningCellTests != '\0' || *(char*)&g_tes->runningCellTests2 != '\0' ||
         g_pUIMessageQueue == 0 || (0x13 < (*(int*)&g_MessageBoxMenu_BSTArrayBase) && flags != 0x19) ||
         0x1e < flags || (&(*(unsigned char*)&g_MessageBoxMenu_data))[flags] != '\0')
@@ -502,7 +502,7 @@ void MessageBoxMenu::buttonPress(FxDelegateArgs* self /* src: GUESS (low) */) {
     uint32_t count = (*(uint32_t*)&g_MessageBoxMenu_BSTArrayBase);
     if (count != 0) {
         Struct_140962f50_message* message = (Struct_140962f50_message*)g_MessageBoxMenu_BSTArrayHeapAllocator[count - 1];  // src: GUESS (medium)
-        g_MessageBoxMenu_buttonPress_int = message->unk38;
+        g_MessageBoxMenu_buttonPress_int = message->warningType;
         RefObj* callbackRef = (RefObj*)message->callbackRef;  // src: GUESS (medium)
         if (callbackRef != nullptr) {
             cb = callbackRef;
@@ -511,7 +511,7 @@ void MessageBoxMenu::buttonPress(FxDelegateArgs* self /* src: GUESS (low) */) {
         }
         Struct_140962f50_callArgs* callArgs = (Struct_140962f50_callArgs*)*(char**)&self->_args;  // src: GUESS (low)
         int idx = callArgs->index;
-        btnIdx = message->unk4C + (uint8_t)idx;
+        btnIdx = message->buttonPressOffset + (uint8_t)idx;
 
         UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuOK.data);
         menu->RemoveMessageFromQueue((MessageBoxData*)message);

@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140d99480_v5) == 0x25E8, "Struct_140d99480_v5 layout
 namespace {
 // Struct_140d99480_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d99480_a1 {
-    Struct_140d99480_unk00* unk00;  // 00
+    Struct_140d99480_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     long long docView;  // 118  src: GUESS (medium)
 };
@@ -69,7 +69,7 @@ extern "C" long long sub_140d99480(Struct_140d99480_a1* character /* src: GUESS 
         if (unk28) {
             ++unk28->refCount;
             sub_140e53830(unk28, styledText);
-            Struct_140d99480_v5* movieRoot = (Struct_140d99480_v5*)(*(char* (**)(void*))(character->unk00)->unkA8)(character);
+            Struct_140d99480_v5* movieRoot = (Struct_140d99480_v5*)(*(char* (**)(void*))(character->vtbl)->unkA8)(character);
             if (movieRoot)
                 movieRoot->flags |= 0x400u;
             return GRefCountNTSImpl_Release(unk28);

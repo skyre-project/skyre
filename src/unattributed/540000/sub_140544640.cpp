@@ -7,7 +7,7 @@ namespace {
 // Struct_140544640_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140544640_array {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char count[0x8];  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140544640_array) == 0x18, "Struct_140544640_array layout");
 }
@@ -21,7 +21,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" long long sub_140544640(clib::BSTArray<void>* array /* src: GUESS (high) */) {
-    unsigned int* count = (unsigned int*)((Struct_140544640_array*)array)->unk10;  // src: GUESS (high) element count at +0x10
+    unsigned int* count = (unsigned int*)((Struct_140544640_array*)array)->count;  // src: GUESS (high) element count at +0x10
     try {
         char* element = (char*)array->data;  // src: GUESS (high) first element of buffer
         if (element) {

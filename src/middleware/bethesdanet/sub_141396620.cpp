@@ -5,11 +5,11 @@ namespace {
 // Struct_141396620_base: the one field this function reads (unk<offset>); src: SHAPE (a view, class not known)
 struct Struct_141396620_base {
     unsigned char _pad_0[0x19];
-    unsigned char unk19;  // 19
+    unsigned char isStopped;  // 19  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141396620_base) == 0x1A, "Struct_141396620_base layout");
 }
 
 extern "C" bool sub_141396620(Struct_141396620_base* self /* src: GUESS (high) */) {
-    return self->unk19 != 0;
+    return self->isStopped != 0;
 }

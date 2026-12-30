@@ -15,9 +15,9 @@ namespace {
 // Struct_1404e3890_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e3890_a3 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
-    void* unk128;  // 128
+    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1404e3890_a3) == 0x130, "Struct_1404e3890_a3 layout");
 }
@@ -85,8 +85,8 @@ PathingSpace* PathingSpace::Construct_1404e3890(TESWorldSpace* worldSpace, void*
         return this;
     }
 
-    if ((object->unk40 & 1) == 0) {
-        Opaque_1404e3890_v4* unk128 = (Opaque_1404e3890_v4*)(object->unk128);
+    if ((object->cellFlags & 1) == 0) {
+        Opaque_1404e3890_v4* unk128 = (Opaque_1404e3890_v4*)(object->worldSpace);
         if (unk128) {
             this->type = 1;
             this->interiorCell = unk128;

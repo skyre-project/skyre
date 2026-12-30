@@ -67,7 +67,7 @@ namespace {
 // Struct_140efc290_newShaderProperty: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140efc290_newShaderProperty {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140efc290_newShaderProperty) == 0xC, "Struct_140efc290_newShaderProperty layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140efc290_newSkinInstance: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140efc290_newSkinInstance {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiSkinInstance)
 };
 static_assert(sizeof(Struct_140efc290_newSkinInstance) == 0xC, "Struct_140efc290_newSkinInstance layout");
 }
@@ -94,7 +94,7 @@ namespace {
 // Struct_1403cc770_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403cc770_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1403cc770_rtti* unk08;  // 08
+    Struct_1403cc770_rtti* baseRTTI;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cc770_rtti) == 0x10, "Struct_1403cc770_rtti layout");
 }
@@ -353,7 +353,7 @@ void BSGeometry::HideHeadPartGeometry(TESRace* other /* src: GUESS (medium) form
         if (attachedObj) {
             bool derives = false;  // src: GUESS (medium) RTTI match result
             for (Struct_1403cc770_rtti* rtti = (Struct_1403cc770_rtti*)(char*)((NiObject*)attachedObj)->GetRTTI(); rtti;  // src: GUESS (medium) RTTI chain cursor
-                 rtti = rtti->unk08) {
+                 rtti = rtti->baseRTTI) {
                 if ((char*)rtti == BSDismemberSkinInstance_ms_RTTI) {
                     derives = true;
                     break;
@@ -433,7 +433,7 @@ void BSGeometry::LinkObject(NiStream* stream) {
     NiSkinInstance* oldSkinInstance = this->skinInstance;  // src: GUESS (medium) previously held skin instance
     if (((volatile long*)oldSkinInstance) != (volatile long*)newSkinInstance) {
         if (newSkinInstance)
-            _InterlockedIncrement((volatile long*)&newSkinInstance->unk08);
+            _InterlockedIncrement((volatile long*)&newSkinInstance->_refCount);
         *(char**)&this->skinInstance = (char*)newSkinInstance;
         if (oldSkinInstance && _InterlockedExchangeAdd((volatile long*)oldSkinInstance + 2, -1) == 1)
             oldSkinInstance->DeleteThis();
@@ -444,7 +444,7 @@ void BSGeometry::LinkObject(NiStream* stream) {
     BSShaderProperty* oldShaderProperty = this->shaderProperty;  // src: GUESS (medium) previously held shader property
     if (((volatile long*)oldShaderProperty) != (volatile long*)newShaderProperty) {
         if (newShaderProperty)
-            _InterlockedIncrement((volatile long*)&newShaderProperty->unk08);
+            _InterlockedIncrement((volatile long*)&newShaderProperty->refCount);
         *(char**)&this->shaderProperty = (char*)newShaderProperty;
         if (oldShaderProperty && _InterlockedExchangeAdd((volatile long*)oldShaderProperty + 2, -1) == 1)
             oldShaderProperty->DeleteThis();

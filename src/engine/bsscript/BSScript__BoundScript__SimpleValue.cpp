@@ -89,9 +89,9 @@ extern "C" void BSFixedString_Release(void* str);
 namespace {
 // Struct_141497640_variant: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141497640_variant {
-    unsigned short unk00;  // 00
+    unsigned short type;  // 00  src: GUESS (low) (field of BSScript__BoundScript__SimpleValue)
     unsigned char _pad_2[0x6];
-    long long unk08;  // 08
+    long long data;  // 08  src: GUESS (low) (field of BSScript__BoundScript__SimpleValue)
 };
 static_assert(sizeof(Struct_141497640_variant) == 0x10, "Struct_141497640_variant layout");
 }
@@ -446,8 +446,8 @@ long long BSScript__BoundScript__SimpleValue::FromArray(VariantBufferDescriptor*
 void BSScript__BoundScript__SimpleValue::AsObjectHandle(s64* out /* src: GUESS (medium) */) {
     SKD_FN(141497640);
     Struct_141497640_variant* variant /* src: GUESS (medium) */ = (Struct_141497640_variant*)this;
-    if (variant->unk00 == 1)
-        *out = variant->unk08;
+    if (variant->type == 1)
+        *out = variant->data;
     else
         *out = 0;
 }

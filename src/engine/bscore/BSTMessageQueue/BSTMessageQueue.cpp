@@ -9,7 +9,7 @@ namespace {
 // Struct_14062c390_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062c390_this {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
+    void* waitHandle;                        // 58  src: GUESS (medium)
     char* unk60;                        // 60
 };
 static_assert(sizeof(Struct_14062c390_this) == 0x68, "Struct_14062c390_this layout");
@@ -22,7 +22,7 @@ struct Struct_1411f5490_this {
     unsigned char messages[0x40];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk50;                        // 50
     unsigned char _pad_58[0x818];
-    void* unk870;  // 870
+    void* bstMessageQueueNiPointerNiAVObjectVtbl;  // 870  src: GUESS (medium)
     unsigned char _pad_878[0x828];
     unsigned char refEntries[0x28];        // 10A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char refCountedEntries[0x8];         // 10C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -49,7 +49,7 @@ extern "C" char DAT_141b29938[];
 void BSTMessageQueue::Destruct() {
     SKD_FN(14062c390);
     ((Struct_14062c390_this*)this)->unk60 = BSTMessageQueue_saveload_Request_BSTSmartPointerIntrusiveRefCount_vftable;
-    CloseHandle(((Struct_14062c390_this*)this)->unk58);
+    CloseHandle(((Struct_14062c390_this*)this)->waitHandle);
     BSThread_dtor_e3fe0((BSThread*)this);
 }
 
@@ -112,7 +112,7 @@ void BSTMessageQueue::Construct_1411f5490() {
     SKD_FN(1411f5490);
     ReleaseRefCountedArrayEntries_f7590(((Struct_1411f5490_this*)this)->refCountedEntries);
     ClearRefEntryArray(((Struct_1411f5490_this*)this)->refEntries);
-    ((Struct_1411f5490_this*)this)->unk870 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
+    ((Struct_1411f5490_this*)this)->bstMessageQueueNiPointerNiAVObjectVtbl = BSTMessageQueue_NiPointer_NiAVObject_vftable;
     ((Struct_1411f5490_this*)this)->unk50 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
     BSTArray_dtor_f7630(((Struct_1411f5490_this*)this)->messages);
 }

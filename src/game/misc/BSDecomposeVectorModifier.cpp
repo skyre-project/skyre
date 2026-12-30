@@ -11,7 +11,7 @@
 namespace {
 // Struct_140bb63a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb63a0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSDecomposeVectorModifier)
 };
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140bb63a0_self) == 0x40, "Struct_140bb63a0_self layo
 namespace {
 // Struct_140bb6310_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb6310_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSDecomposeVectorModifier)
     unsigned long long vector;           // 50  src: GUESS (low) (field of BSDecomposeVectorModifier)
@@ -61,7 +61,7 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 namespace {
 // Struct_140bb6470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6470_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     unsigned long long userData;  // 30  src: GUESS (low) (field of BSDecomposeVectorModifier)
     unsigned char _pad_38[0x10];
@@ -90,13 +90,13 @@ BSDecomposeVectorModifier* BSDecomposeVectorModifier::Construct_140bb6310() {
     this->cachedBindables.size = 0;
     this->cachedBindables.capacityAndFlags = 0x80000000;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     this->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&self->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
-    self->unk00 = BSDecomposeVectorModifier_vftable;
+    self->vtbl = BSDecomposeVectorModifier_vftable;
     self->vector = 0;
     self->unk58 = 0;
     this->userData |= 2;
@@ -114,11 +114,11 @@ BSDecomposeVectorModifier* BSDecomposeVectorModifier::Construct_140bb63a0() {
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
     this->userData |= 2ull;
     this->id = 0xFFFF;
-    self->unk00 = BSDecomposeVectorModifier_vftable;
+    self->vtbl = BSDecomposeVectorModifier_vftable;
     return (BSDecomposeVectorModifier*)self;  // src: GUESS (low)
 }
 
@@ -159,9 +159,9 @@ void* BSDecomposeVectorModifier::Construct_140bb6470(BSDecomposeVectorModifier* 
     SKD_FN(140bb6470);
     Struct_140bb6470_self* self /* src: GUESS (high) */ = (Struct_140bb6470_self*)this;  // src: GUESS (confidence: medium) (read off the code: src -> BSDecomposeVectorModifier)
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
-    self->unk00 = hkbModifier_vftable;
+    self->vtbl = hkbModifier_vftable;
     self->enable = mod->enable;
-    self->unk00 = BSDecomposeVectorModifier_vftable;
+    self->vtbl = BSDecomposeVectorModifier_vftable;
     _mm_store_ps(&self->vector, _mm_load_ps((float*)&mod->vector));
     self->x = mod->x;
     self->y = mod->unk64;

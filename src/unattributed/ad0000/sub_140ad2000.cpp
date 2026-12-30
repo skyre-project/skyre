@@ -6,7 +6,7 @@ namespace {
 struct Struct_140ad2000_self {
     unsigned char _pad_0[0x8];
     int length;                          // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad2000_self) == 0x10, "Struct_140ad2000_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" void hkMemUtil_MemMove(void* dst, void* src, int nbytes);  // 140aaaa
 extern "C" void sub_140ad2000(Struct_140ad2000_self* self, Opaque_140ad1fc0_b* ctx /* src: GUESS (medium) */, int pos /* src: GUESS (medium) */, int cnt /* src: GUESS (medium) */, unsigned short* src /* src: GUESS (medium) */, int n /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: src -> unsigned short*)
     int len = ((long long*)self)[1];  // src: GUESS (medium) current string length
     s64 ln = n;  // src: GUESS (medium) chars left to copy
-    unsigned int cap = self->unk0C & 0x3fffffff;  // src: GUESS (medium) capacity, flag bits masked
+    unsigned int cap = self->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium) capacity, flag bits masked
     s64 lp = pos;  // src: GUESS (medium) position widened for pointer math
     int newLen = (len - cnt) + n;  // src: GUESS (medium) length after replace
     if ((int)cap < newLen) {

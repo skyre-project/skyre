@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140e2c900_v14) == 0x20, "Struct_140e2c900_v14 layout
 namespace {
 // Struct_140e2c900_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2c900_v13 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* ownerStorage;                        // 10  src: GUESS (low)
@@ -85,9 +85,9 @@ extern "C" void sub_140e2c900(void* ownerStorage /* src: GUESS (low) */, void* o
         Struct_140e2c900_v13* packerObj = (Struct_140e2c900_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x228, 0);
         if (packerObj) {
             packerObj->ownerStorage = ownerStorage;
-            packerObj->unk00 = GRefCountImplCore_vftable;
+            packerObj->vtbl = GRefCountImplCore_vftable;
             packerObj->refCount = 1;
-            packerObj->unk00 = GFxFontGlyphPacker_vftable;
+            packerObj->vtbl = GFxFontGlyphPacker_vftable;
             packerObj->nominalGlyphSize = 0x30;
             packerObj->glyphPadding = 3;
             packerObj->textureWidth = 0x400;

@@ -6,7 +6,7 @@
 namespace {
 // Struct_14010ec50_r: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14010ec50_r {
-    unsigned long long unk00;           // 00
+    unsigned long long rawBlock;           // 00  src: GUESS (medium)
 };
 }
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
@@ -34,7 +34,7 @@ extern "C" unsigned long long sub_14010ec50(size_t n) {
   unsigned long long l = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, u, 0, 0);
   if (l != 0) {
     unsigned long long r = (l + 0x27) & 0xffffffffffffffe0ULL;
-    ((Struct_14010ec50_r*)r)[-1].unk00 = l;
+    ((Struct_14010ec50_r*)r)[-1].rawBlock = l;
     return r;
   }
   _invalid_parameter_noinfo_noreturn();

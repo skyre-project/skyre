@@ -14,7 +14,7 @@ struct Opaque_1405ad6a0_vecRef;
 namespace {
 // Struct_1405ad6a0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ad6a0_container {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -56,7 +56,7 @@ extern "C" void sub_1405ad6a0(Rec* srcRec /* src: GUESS (medium) */, int doRecor
     if (!doRecords) {
         unsigned count = container->count;  // src: GUESS (low)
         if (count) {
-            char* elem = (char*)container->unk00;  // src: GUESS (low)
+            char* elem = (char*)container->entries;  // src: GUESS (low)
             char* end = elem + 0x2A8ull * count;  // src: GUESS (low)
             if (elem != end) {
                 status = 0;

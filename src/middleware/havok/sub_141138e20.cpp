@@ -6,7 +6,7 @@
 namespace {
 // Struct_141138e20_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141138e20_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* hits;                        // 08  src: GUESS (medium)
     int hitCount;                          // 10  src: GUESS (medium)
     int capacityAndFlags;                          // 14  src: GUESS (medium)
@@ -18,7 +18,7 @@ extern "C" char DAT_141a98488[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_141138e20(Struct_141138e20_a1* self) {
-    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_AllHitsCollector_vftable;
+    self->vtbl = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_AllHitsCollector_vftable;
     int unk14 = self->capacityAndFlags;
     self->hitCount = 0;
     if (unk14 >= 0) {
@@ -27,6 +27,6 @@ extern "C" void** sub_141138e20(Struct_141138e20_a1* self) {
     }
     self->hits = 0;
     self->capacityAndFlags = 0x80000000;
-    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
+    self->vtbl = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
     return (void**)hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
 }

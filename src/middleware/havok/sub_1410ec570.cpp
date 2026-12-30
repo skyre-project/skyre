@@ -6,9 +6,9 @@
 namespace {
 // Struct_1410ec570_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ec570_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x68];
-    void* unk70;  // 70
+    void* childShape;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ec570_a1) == 0x78, "Struct_1410ec570_a1 layout");
 }
@@ -18,12 +18,12 @@ extern "C" unsigned DAT_14369a278;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpMoppBvTreeShape_dtor_41370(char* p);  // 140b41370
 extern "C" void* sub_1410ec570(Struct_1410ec570_a1* self /* src: GUESS (high) */) {
-    self->unk00 = hkScaledMoppBvTreeShape_vftable;
+    self->vtbl = hkScaledMoppBvTreeShape_vftable;
     try {
         int* slot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
         int old = *slot;
         *slot = 0x39;
-        RefObj* obj = (RefObj*)self->unk70;
+        RefObj* obj = (RefObj*)self->childShape;
         if (obj)
             hkReferencedObject_RemoveReference(obj);
         *slot = old;

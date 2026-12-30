@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140e3ccc0_slot) == 0x18, "Struct_140e3ccc0_slot layo
 namespace {
 // Struct_140e3ccc0_helper: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3ccc0_helper {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -74,9 +74,9 @@ extern "C" void sub_140e3ccc0(GFxStyledText* self /* src: GUESS (high) */) {
                 Struct_140e3ccc0_helper* helper = (Struct_140e3ccc0_helper*)((void* (*)(void*, unsigned long long, unsigned int))(*(const GMemoryHeap_vtbl**)factory)->Alloc_A)(factory, 0x88, 0);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 Struct_140e3ccc0_helper* newHelper = 0;  // src: GUESS (medium)
                 if (helper != 0) {
-                    helper->unk00 = GRefCountImplCore_vftable;
+                    helper->vtbl = GRefCountImplCore_vftable;
                     helper->refCount = 1;
-                    helper->unk00 = GFxTextAllocator_vftable;
+                    helper->vtbl = GFxTextAllocator_vftable;
                     helper->unk10 = 0;
                     helper->unk18 = 0;
                     helper->unk20 = 100;

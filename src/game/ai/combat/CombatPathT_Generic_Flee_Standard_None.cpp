@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1408a4600_request) == 0x138, "Struct_1408a4600_reque
 namespace {
 // Struct_1408a4710_newCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a4710_newCopy {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk118;                // 118
     unsigned int unk11C;                // 11C
@@ -276,7 +276,7 @@ void* CombatPathT_Generic_Flee_Standard_None::DetachRequest() {
     if (newCopy) {
         Struct_1408a4710_oldObj* oldObj = (Struct_1408a4710_oldObj*)this->request;  // src: GUESS (medium)
         CombatPathingRequest_ctor_87c50(newCopy, oldObj);  // src: GUESS (low)
-        newCopy->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath_vftable;
+        newCopy->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath_vftable;
         newCopy->unk118 = oldObj->unk118;
         newCopy->unk11C = oldObj->unk11C;
         newCopy->unk120 = oldObj->unk120;

@@ -39,7 +39,7 @@ struct Struct_140c88cf0_rayOutput {  // hkpShapeRayCastOutput
     __m128 normal;                      // 00
     float hitFraction;                  // 10
     int extraInfo;                      // 14
-    int unk18;                          // 18 set with extraInfo
+    int shapeKey;                          // 18 set with extraInfo  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned int shapeKeys[8];          // 20
     int shapeKeyIndex;                  // 40
@@ -86,7 +86,7 @@ extern "C" void sub_140c88cf0(void* self /* src: GUESS (high) unused */, const h
         rayOutput.shapeKeyIndex = 0;
         rayOutput.hitFraction = 1.0f;
         rayOutput.extraInfo = -1;
-        rayOutput.unk18 = -1;
+        rayOutput.shapeKey = -1;
         rayOutput.shapeKeys[0] = kInvalidShapeKey;
         rayInput.from = TransformPoint(bFromA, Vec(ray->start));
         rayInput.to = TransformPoint(bFromA, Vec(ray->end));

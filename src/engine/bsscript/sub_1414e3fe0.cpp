@@ -8,7 +8,7 @@ struct Opaque_1414e3fe0_buckets;
 namespace {
 // Struct_1414e3fe0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e3fe0_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long outp;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -28,7 +28,7 @@ extern "C" unsigned char sub_1414e3fe0(clib::BSTScatterTable* self, void** key /
         if (bucket->next) {
             unsigned long long k = (unsigned long long)*key;  // src: GUESS (medium)
             do {
-                if (bucket->unk00 == k) {
+                if (bucket->key == k) {
                     *outp = bucket->outp;
                     found = true;
                 } else {

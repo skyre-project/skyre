@@ -6,7 +6,7 @@ namespace {
 // Struct_1403e81f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e81f0_a1 {
     unsigned char _pad_0[0x410];
-    unsigned char unk410[0x8];  // 410  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 410  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e81f0_a1) == 0x418, "Struct_1403e81f0_a1 layout");
 }
@@ -29,7 +29,7 @@ struct PtrArray {
 }  // namespace
 
 extern "C" void sub_1403e81f0(Struct_1403e81f0_a1* listOwner /* src: GUESS (medium) */, Opaque_1403e81f0_a2* entry /* src: GUESS (medium) */) {
-    PtrArray* arr = (PtrArray*)&listOwner->unk410;
+    PtrArray* arr = (PtrArray*)&listOwner->entries;
     uint32_t n = arr->size;
     uint32_t i = 0;
     uint32_t idx = 0xFFFFFFFF;

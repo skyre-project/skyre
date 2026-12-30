@@ -8,7 +8,7 @@ namespace {
 // Struct_140ca3b70_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ca3b70_a2 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char declarations[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ca3b70_a2) == 0x80, "Struct_140ca3b70_a2 layout");
 }
@@ -23,7 +23,7 @@ extern "C" char sub_140ca3b70(hkxVertexBuffer* self, Struct_140ca3b70* other, ch
     unsigned int unk60;
     int unk74, unk70, unk6C, unk68, unk64;
     unsigned int i;
-    result = hkxVertexDescription_equals((char*)&self->desc.decls.data, (char*)((Struct_140ca3b70_a2*)other)->unk78);
+    result = hkxVertexDescription_equals((char*)&self->desc.decls.data, (char*)((Struct_140ca3b70_a2*)other)->declarations);
     curResult = result;
     if (resize)
         result = hkxVertexBuffer_setNumVertices(self, other->vertexCount, (char*)&self->desc.decls.data);

@@ -14,7 +14,7 @@ struct Struct_14014a630_effectSounds_data_el {
 namespace {
 // Struct_14014a630_g_EffectSetting_InitItemImpl_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14014a630_g_EffectSetting_InitItemImpl_data_el {
-    unsigned int unk00;                 // 00
+    unsigned int flags;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];         // 04
 };
 }
@@ -131,7 +131,7 @@ extern "C" void sub_14014a630(EffectSetting* self) {
     link_form((char*)self, 0x138, desc_1420dc138);
     {
         unsigned int arraySize = self->data.archetype;
-        if (((((Struct_14014a630_g_EffectSetting_InitItemImpl_data_el*)g_EffectSetting_InitItemImpl_data)[(unsigned long long)arraySize].unk00 >> 1) & 1) != 0 &&
+        if (((((Struct_14014a630_g_EffectSetting_InitItemImpl_data_el*)g_EffectSetting_InitItemImpl_data)[(unsigned long long)arraySize].flags >> 1) & 1) != 0 &&
             self->data.primaryAV > 0xa4) {
             self->data.primaryAV = 0x18;
         }

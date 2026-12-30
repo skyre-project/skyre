@@ -10,7 +10,7 @@ namespace {
 // Struct_140d48340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d48340_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pData[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxPlaceObject2)
 };
 static_assert(sizeof(Struct_140d48340_self) == 0x10, "Struct_140d48340_self layout");
 }
@@ -74,7 +74,7 @@ extern "C" char DAT_141b580c4[];
 unsigned short GFxPlaceObject2::ReadVariableOffsetU16() {
     SKD_FN(140d48340);
     Struct_140d48340_self* self /* src: GUESS (low) */ = (Struct_140d48340_self*)this;
-    unsigned char* cursor = (unsigned char*)&self->unk08;  // src: GUESS (medium) byte cursor at +8
+    unsigned char* cursor = (unsigned char*)&self->pData;  // src: GUESS (medium) byte cursor at +8
     // Negative flag byte shifts the cursor forward by 8.
     cursor += ((long long)(char)*cursor >> 63) & 8;
     return (cursor[2] << 8) | cursor[1];

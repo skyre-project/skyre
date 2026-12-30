@@ -8,7 +8,7 @@ namespace {
 // Struct_1411c71b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c71b0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -20,7 +20,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 extern "C" void sub_1411c71b0(Struct_1411c71b0_self* self /* src: GUESS (medium) */, int index /* src: GUESS (low) */, int count /* src: GUESS (medium) */) {
     int storedCount = self->count;  // src: GUESS (medium)
     int* countPtr = &self->count;  // src: GUESS (medium)
-    Opaque_1411c71b0_base* base = (Opaque_1411c71b0_base*)self->unk08;  // src: GUESS (medium)
+    Opaque_1411c71b0_base* base = (Opaque_1411c71b0_base*)self->entries;  // src: GUESS (medium)
     if (count == storedCount) {
         // Removing everything: just clear the count when there is a backing buffer.
         if (base)

@@ -42,7 +42,7 @@ namespace {
 // Struct_14085e9a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085e9a0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085e9a0_obj) == 0x10, "Struct_14085e9a0_obj layout");
 }
@@ -78,7 +78,7 @@ static_assert(sizeof(Struct_14085ea10_request) == 0x150, "Struct_14085ea10_reque
 namespace {
 // Struct_14085eb50_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085eb50_clone {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0xF8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk100;                // 100
     unsigned int unk104;                // 104
@@ -302,7 +302,7 @@ unsigned int CombatPathT_Generic_FindTargetLocation_Standard_Ref::TryResolveDest
     Struct_14085e9a0_obj* obj = (Struct_14085e9a0_obj*)this->request;  // src: GUESS (medium) ref-counted object at +0x38
     void* outRef = obj;  // src: GUESS (medium) out-ref passed to the lookup
     if (obj)
-        _InterlockedIncrement((volatile long*)obj->unk08);
+        _InterlockedIncrement((volatile long*)obj->refCount);
     bool found = CombatPathManager_QueueRequest(CombatPathManager_pInstance, this, &outRef);  // src: GUESS (medium) lookup result
     g.p = outRef;
     return (unsigned int)(bool)(found);
@@ -359,7 +359,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
     if (newReq) {
         Struct_14085eb50_srcReq* srcReq = (Struct_14085eb50_srcReq*)this->request;  // src: GUESS (medium)
         newReq->Construct_1404e32b0(srcReq);
-        clone->unk00 = CombatPathingRequest_vftable;
+        clone->vtbl = CombatPathingRequest_vftable;
         clone->unk100 = srcReq->unk100;
         clone->unk104 = srcReq->unk104;
         clone->unk108 = srcReq->unk108;
@@ -370,7 +370,7 @@ void* CombatPathT_Generic_FindTargetLocation_Standard_Ref::CloneRequest_14085eb5
             if (refCount)
                 _InterlockedIncrement(refCount);
         }
-        clone->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocat_vftable;
+        clone->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocat_vftable;
         clone->unk118 = srcReq->unk118;
         clone->unk120 = srcReq->unk120;
         clone->unk128 = srcReq->unk128;

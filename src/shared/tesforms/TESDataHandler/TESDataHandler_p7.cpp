@@ -16,7 +16,7 @@ namespace {
 // Struct_1401c2be0_aiProcess: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c2be0_aiProcess {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char merchantContainer[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 struct TESDataHandler;
@@ -65,7 +65,7 @@ char TESDataHandler::FillBarterContainer(TESObjectREFR* self, Actor* owner /* sr
             (((result = (int*)(ulonglong)(refFlags >> 0xe), (refFlags >> 0xe & 1) == 0 &&
                                                                 ((refFlags >> 0xb & 1) == 0)) &&
               (aiProcess = (int*)owner->vendorFaction, aiProcess != (int*)0x0)))) {
-            aiOwnerRef = *(longlong*)((Struct_1401c2be0_aiProcess*)aiProcess)->unkD0;
+            aiOwnerRef = *(longlong*)((Struct_1401c2be0_aiProcess*)aiProcess)->merchantContainer;
             tracker = *(undefined8*)((long long)g_pTESDataHandler + 0xdb8);
             trackedEntry = (InventoryEntryData*)InventoryChanges_GetObjectInList(tracker, ((undefined8)self->data.objectReference), 1, 0);
             if (((trackedEntry != 0) && (entryData = (longlong*)trackedEntry->extraLists, entryData != (longlong*)0x0)) &&

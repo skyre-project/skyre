@@ -157,7 +157,7 @@ unsigned long long ActorEquipManager::UnequipObject(Actor* actor /* src: GUESS (
     ctx.f2c = 0;
 
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);
-    long long* slot = (long long*)&tls->unk680;
+    long long* slot = (long long*)&tls->slotCurrentlyBeingReplaced;
     s64 old = *slot;
     if (slotToReplace != 0)
         *slot = slotToReplace;

@@ -10,7 +10,7 @@ namespace {
 // Struct_1411b8f70_fromPoint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b8f70_fromPoint {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411b8f70_fromPoint) == 0x10, "Struct_1411b8f70_fromPoint layout");
@@ -37,7 +37,7 @@ unsigned int FindTriangleForLocationFilterCheckDeltaZ::IsValidTri_1411b8f70(void
     Struct_1411b8f70_fromPoint* fromPoint /* src: GUESS (medium) */ = (Struct_1411b8f70_fromPoint*)fromPoint__p;
     Struct_1411b8f70_fromPoint* toPoint /* src: GUESS (medium) */ = (Struct_1411b8f70_fromPoint*)toPoint__p;
     // z delta between the two points (+8 is the z float in both)
-    float dz = fromPoint->unk08 - toPoint->unk08;  // src: GUESS (high)
+    float dz = fromPoint->z - toPoint->z;  // src: GUESS (high)
     if (!(dz >= 0.0f))
         goto neg;
     // upward step: accept while within this[2]

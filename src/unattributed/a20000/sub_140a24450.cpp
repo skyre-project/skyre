@@ -9,8 +9,8 @@ namespace {
 // Struct_140a24450_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a24450_handle {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a24450_handle) == 0x30, "Struct_140a24450_handle layout");
 }
@@ -45,8 +45,8 @@ extern "C" long long sub_140a24450(BSScript__Internal__VirtualMachine* self /* s
         if (found) result = (long long)handle;
         if (handle) {
             // release the handle's refcount; free the block when it drops to zero
-            char* handleCounter = (char*)&handle->unk20;  // src: GUESS (medium)
-            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&handle->unk28, -1);  // src: GUESS (medium)
+            char* handleCounter = (char*)&handle->handleRefObject;  // src: GUESS (medium)
+            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&handle->refCount, -1);  // src: GUESS (medium)
             if ((((unsigned)prevRefCount - 1) & 0x3ff) == 0)
                 ((NiRefObject*)handleCounter)->DeleteThis();
         }

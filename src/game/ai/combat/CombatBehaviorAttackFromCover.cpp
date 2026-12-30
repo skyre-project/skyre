@@ -81,7 +81,7 @@ namespace {
 // Struct_1408d3d20_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3d20_tlsData {
     unsigned char _pad_0[0x6A0];
-    Struct_1408d3d20_aiState* aiState;  // 6A0  src: GUESS (low)
+    Struct_1408d3d20_aiState* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408d3d20_tlsData) == 0x6A8, "Struct_1408d3d20_tlsData layout");
 }
@@ -240,7 +240,7 @@ void CombatBehaviorAttackFromCover::Enter() {
     SKD_FN(1408d3d20);
     CombatBehaviorAttackFromCover* out /* src: GUESS (low) */ = this;
     Struct_1408d3d20_tlsData* tlsData = (Struct_1408d3d20_tlsData*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS slot lookup)
-    Struct_1408d3d20_aiState_2* aiState = (Struct_1408d3d20_aiState_2*)tlsData->aiState;  // src: GUESS (low) (TLS sub-object)
+    Struct_1408d3d20_aiState_2* aiState = (Struct_1408d3d20_aiState_2*)tlsData->currentThread;  // src: GUESS (low) (TLS sub-object)
     Buf buf;
     buf.x = _mm_loadu_si128((const __m128i*)((Struct_1408d3d20_aiState_3*)aiState)->contextStack);
     Struct_1408d3d20_handleSlot* handleSlot = 0;  // src: GUESS (medium) (handle slot pointer)

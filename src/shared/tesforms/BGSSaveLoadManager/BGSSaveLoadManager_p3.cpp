@@ -63,7 +63,7 @@ namespace {
 // Struct_1406236e0_params: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406236e0_params {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char flags;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406236e0_params) == 0x5, "Struct_1406236e0_params layout");
 }
@@ -208,7 +208,7 @@ static_assert(sizeof(Struct_140629e70_buffer) == 0x18, "Struct_140629e70_buffer 
 namespace {
 // Struct_140625a10_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140625a10_request {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int priority;                          // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
@@ -1046,7 +1046,7 @@ __int64 BGSSaveLoadManager::WriteSaveFile(int* params /* src: GUESS (low) */) {
     *(unsigned short*)&flushFlags = 0;
     BSTEventSource_BGSSaveLoadManagerEvent_Notify((char*)&this->sinks, &flushFlags);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(int*)&g_tls_index)];  // src: GUESS (low)
-    unsigned* tagSlot = &tls->allocTag;  // src: GUESS (medium) (TLS tag slot)
+    unsigned* tagSlot = &tls->memContext;  // src: GUESS (medium) (TLS tag slot)
     {
         TagScope_1406236e0 tg(tagSlot);
         if (this->isSaveListBuilt)
@@ -1056,7 +1056,7 @@ __int64 BGSSaveLoadManager::WriteSaveFile(int* params /* src: GUESS (low) */) {
         pathArgs[1] = this;
         pathArgs[2] = &this->saveGameList;
         memset(savePath, 0, 0x104);
-        unsigned char ignoreIni = ((Struct_1406236e0_params*)params)->unk04 & 1;  // src: GUESS (low) (flag bit 0 of params[4])
+        unsigned char ignoreIni = ((Struct_1406236e0_params*)params)->flags & 1;  // src: GUESS (low) (flag bit 0 of params[4])
         BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) (SaveDataSystemUtility singleton)
         ((void (*)(void*, char*, unsigned char))(*(BSWin32SaveDataSystemUtility_vtbl**)(saveUtil))->CreateSaveDirectory)(saveUtil, savePath, ignoreIni);
         strcat_s(savePath, 0x104, str_Char2A);
@@ -1638,7 +1638,7 @@ void BGSSaveLoadManager::PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src
     Struct_140625a10_request* request = (Struct_140625a10_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
     if (request) {
         BGSSaveLoadRequest_ctor((bgs__saveload__Request*)request, 0x50001000, 1);
-        request->unk00 = bgs_saveload_LoadEntryRequest_vftable;
+        request->vtbl = bgs_saveload_LoadEntryRequest_vftable;
         request->fileEntry = (char*)entry;
     } else {
         request = 0;

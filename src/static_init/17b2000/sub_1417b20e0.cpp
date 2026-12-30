@@ -9,7 +9,7 @@ namespace {
 // Struct_1417b20e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1417b20e0_p {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417b20e0_p) == 0xC, "Struct_1417b20e0_p layout");
 }
@@ -19,7 +19,7 @@ extern "C" __int64 sub_1417b20e0() {
     try {
         Struct_1417b20e0_p* p = (Struct_1417b20e0_p*)NiSequence_static_pRefObj;
         if (p) {
-            unsigned r = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->unk08, -1);
+            unsigned r = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1);
             if (r == 1)
                 return ((long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
             return (__int64)r;

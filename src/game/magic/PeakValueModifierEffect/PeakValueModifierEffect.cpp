@@ -18,7 +18,7 @@
 namespace {
 // Struct_1405d9ec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d9ec0_node {
-    void* unk00;                        // 00
+    void* activeEffect;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d9ec0_node) == 0x10, "Struct_1405d9ec0_node layout");
@@ -28,9 +28,9 @@ namespace {
 // Struct_1405da260_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405da260_cur {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int flags;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x18];
-    void* unk98;  // 98
+    void* next;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405da260_cur) == 0xA0, "Struct_1405da260_cur layout");
 }
@@ -116,9 +116,9 @@ long long PeakValueModifierEffect::ClearTargetImpl_1405d9ec0() {
         Struct_1405d9ec0_node* node = (Struct_1405d9ec0_node*)target->GetActiveEffectList();  // src: GUESS (low)
         PeakValueModifierEffect* matched;  // src: GUESS (low)
         do {
-            if (!node || !node->unk00)
+            if (!node || !node->activeEffect)
                 break;
-            matched = (PeakValueModifierEffect*)RTDynamicCast_a97da(node->unk00, 0, ActiveEffect_TypeDescriptor, PeakValueModifierEffect_TypeDescriptor, 0);  // src: GUESS (low)
+            matched = (PeakValueModifierEffect*)RTDynamicCast_a97da(node->activeEffect, 0, ActiveEffect_TypeDescriptor, PeakValueModifierEffect_TypeDescriptor, 0);  // src: GUESS (low)
             if (matched) {
                 if ((char*)matched->next == (char*)this)
                     matched->next = this->next;
@@ -236,8 +236,8 @@ void PeakValueModifierEffect::EvaluateConditions_1405da260(float afTimeDelta /* 
                 if (cur) {
                     // Clear the 0x800 flag down the +0x98 chain.
                     do {
-                        cur->unk7C &= ~0x800u;
-                        cur = (Struct_1405da260_cur*)cur->unk98;
+                        cur->flags &= ~0x800u;
+                        cur = (Struct_1405da260_cur*)cur->next;
                     } while (cur);
                     flags = this->flags;
                     chainFlags = flags;

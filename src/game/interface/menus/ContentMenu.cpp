@@ -48,7 +48,7 @@ namespace {
 // Struct_14056fc10_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14056fc10_base {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14056fc10_base) == 0x40, "Struct_14056fc10_base layout");
 }
@@ -195,10 +195,10 @@ long long ContentMenu::Destruct() {
     if (subObj)
         ret = ((long long (*)(void*))subObj->vtbl->Release)(subObj);
     Struct_14056fc10_base* base = (Struct_14056fc10_base*)&this->unk08;  // src: GUESS (medium)
-    void* slot = base->unk38;  // src: GUESS (medium)
+    void* slot = base->callback;  // src: GUESS (medium)
     if (slot) {
         ret = ((long long (*)(void*, char))(*(StdFunctionImpl_vtbl**)slot)->DeleteThis)(slot, slot != (void*)base);
-        base->unk38 = 0;
+        base->callback = 0;
     }
     return ret;  // src: GUESS (low)
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_1402db7c0_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1402db7c0_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 }
 extern "C" char vtbl_1417e16e8[];
@@ -21,7 +21,7 @@ struct AllocFunctor {
 extern "C" void sub_1402db7c0(long long* self, TESObjectREFR* val /* src: GUESS (medium) */) {
     // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
     AllocFunctor fn = {vtbl_1417e16e8, self};
-    unsigned idx = BSTArrayBase_AddUninitialized(self + 2, &fn, ((Struct_1402db7c0_a0*)self)->unk08, 8);
+    unsigned idx = BSTArrayBase_AddUninitialized(self + 2, &fn, ((Struct_1402db7c0_a0*)self)->capacity, 8);
     if (idx != 0xffffffffu) {
         ((TESObjectREFR**)(*self))[(unsigned long long)idx] = val;
         // AddRef: refcount lives at offset 0x28 (_refCount)

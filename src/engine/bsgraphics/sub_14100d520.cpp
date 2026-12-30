@@ -9,8 +9,8 @@ struct Opaque_14100d520_context;
 namespace {
 // Struct_14100d520_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100d520_state {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long vertexBuffer;                    // 00  src: GUESS (medium)
+    long long indexBuffer;                    // 08  src: GUESS (medium)
     long long stateKey;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100d520_state) == 0x18, "Struct_14100d520_state layout");
@@ -49,12 +49,12 @@ extern "C" long long sub_14100d520(Opaque_14100d520_context* context /* src: GUE
         g_BSGraphics_RenderLocalMap_pStateCache = flagsCache | 0x800;
     }
     BSGraphics_State_FlushDeferredState(0);
-    ((void (*)(void*, long long, int, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetIndexBuffer)(BSGraphics_pContext, state->unk08, 0x39, 0);
+    ((void (*)(void*, long long, int, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetIndexBuffer)(BSGraphics_pContext, state->indexBuffer, 0x39, 0);
     stateKey = state->stateKey;
     zeroField = 0;
     valueField = stateValue;
     offsets[0] = (4 * (unsigned char)stateKey) & 0x3C;
-    handles[0] = state->unk00;
+    handles[0] = state->vertexBuffer;
     offsets[1] = (stateKey >> 2) & 0x3C;
     handles[1] = g_BSGraphics_DispatchCurrentTableEntry_data[g_AllocateDynamicBufferRange_index];
     ((void (*)(void*, int, int, long long*, int*, int*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetVertexBuffers)(

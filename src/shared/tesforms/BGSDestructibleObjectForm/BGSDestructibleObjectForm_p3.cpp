@@ -359,14 +359,14 @@ namespace {
 // Struct_1401d5ec0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d5ec0_found {
     unsigned char _pad_0[0xCC];
-    float unkCC;  // CC
+    float damage;  // CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d5ec0_found) == 0xD0, "Struct_1401d5ec0_found layout");
 }
 namespace {
 // Struct_1401d5ec0_outEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d5ec0_outEntry {
-    Struct_1401d5ec0_found* unk00;  // 00
+    Struct_1401d5ec0_found* explosion;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d5ec0_outEntry) == 0x8, "Struct_1401d5ec0_outEntry layout");
 }
@@ -952,7 +952,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
                 if (entryForm) {
                     if (((float (*)(BGSExplosion* p))BGSExplosion_GetOuterRadius)(entryForm) >= threshold) {
                         found = (Struct_1401d5ec0_found*)entry->entryForm;
-                        if (limit <= found->unkCC)
+                        if (limit <= found->damage)
                             break;
                     }
                 }
@@ -964,7 +964,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
                 return -1.0f;
         }
         if (outEntry)
-            outEntry->unk00 = found;
+            outEntry->explosion = found;
         return accum;  // src: GUESS (low)
     }
     return -1.0f;

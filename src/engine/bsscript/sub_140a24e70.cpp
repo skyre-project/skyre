@@ -8,8 +8,8 @@ namespace {
 // Struct_140a24e70_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a24e70_resolved {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a24e70_resolved) == 0x2C, "Struct_140a24e70_resolved layout");
 }
@@ -25,9 +25,9 @@ extern "C" void* sub_140a24e70() {
         resolved = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(handle, &resolved);
         if (resolved) {
-            char* refObj = (char*)&resolved->unk20;  // src: GUESS (low) embedded object at +0x20
+            char* refObj = (char*)&resolved->handleRef;  // src: GUESS (low) embedded object at +0x20
             // refcount at +0x28; mask 0x3ff tests for the last reference
-            if (((_InterlockedExchangeAdd((volatile long*)&resolved->unk28, -1) - 1) & 0x3ff) == 0)
+            if (((_InterlockedExchangeAdd((volatile long*)&resolved->refCount, -1) - 1) & 0x3ff) == 0)
                 ((NiRefObject*)refObj)->DeleteThis();
         }
         return resolved;

@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140faea20_resultObj) == 0x10, "Struct_140faea20_resu
 namespace {
 // Struct_140faea20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140faea20_entry {
-    Struct_140faea20_unk00* unk00;  // 00
+    Struct_140faea20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -167,7 +167,7 @@ bool NiPSysEmitterLifeSpanCtlr::InterpTargetIsCorrectType(NiObjectNET* subject /
         if (!chainNode)
             return 0;
     }
-    Struct_140faea20_resultObj* resultObj = (Struct_140faea20_resultObj*)(*(void* (**)(void*))(entry->unk00)->unk10)(entry);  // src: GUESS (low) virtual getter on entry
+    Struct_140faea20_resultObj* resultObj = (Struct_140faea20_resultObj*)(*(void* (**)(void*))(entry->vtbl)->unk10)(entry);  // src: GUESS (low) virtual getter on entry
     if (!resultObj)
         return 0;
     // walk the next-link chain until it reaches the sentinel object

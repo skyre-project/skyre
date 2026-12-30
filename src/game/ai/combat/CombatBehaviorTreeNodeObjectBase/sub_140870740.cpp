@@ -48,7 +48,7 @@ extern "C" long long CombatBehaviorThread_Load(BGSLoadGameBuffer* a, long long b
 extern "C" long long sub_140870740(Struct_140870740_self* self /* src: GUESS (high) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     stream->LoadDataEndian(&self->unk18, 4);
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) TLS block
-    Struct_140870740_ctx* ctx = (Struct_140870740_ctx*)threadBlock->unk6A0;  // src: GUESS (low) passed as factory context
+    Struct_140870740_ctx* ctx = (Struct_140870740_ctx*)threadBlock->currentThread;  // src: GUESS (low) passed as factory context
     long long ret = stream->ReadVarCount();  // src: GUESS (medium) read count
     unsigned count = ret;  // src: GUESS (medium) element count from stream
     // Grow the slot array only when the count actually changes capacity.

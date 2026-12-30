@@ -8,9 +8,9 @@ namespace {
 // Struct_140a6b3e0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6b3e0_found {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* names;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    int unk40;  // 40
+    int nameCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140a6b3e0_found) == 0x48, "Struct_140a6b3e0_found layout");
@@ -40,8 +40,8 @@ extern "C" void* sub_140a6b3e0(char* container /* src: GUESS (medium) */, Rec* k
     Opaque_140a6b3e0_first* first = (Opaque_140a6b3e0_first*)BSPlatform_ContentId_ContentId_Copy(&keyCopy, key);  // src: GUESS (medium)
     Struct_140a6b3e0_found* found = (Struct_140a6b3e0_found*)FindEntryByNameAndId(first, container + 0x10);  // src: GUESS (medium)
     if (found) {
-        if (found->unk40)
-            found = (Struct_140a6b3e0_found*)FindEntryByName_76ee0((const char*)*(void**)found->unk30, container + 0x10);  // src: GUESS (low)
+        if (found->nameCount)
+            found = (Struct_140a6b3e0_found*)FindEntryByName_76ee0((const char*)*(void**)found->names, container + 0x10);  // src: GUESS (low)
         if (!found) {
             Opaque_140a6b3e0_second* second = (Opaque_140a6b3e0_second*)BSPlatform_ContentId_ContentId_Copy(&keyCopy, key);  // src: GUESS (low)
             found = (Struct_140a6b3e0_found*)FindEntryByNameAndId(second, container + 0x28);  // src: GUESS (low)

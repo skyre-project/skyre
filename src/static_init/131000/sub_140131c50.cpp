@@ -6,7 +6,7 @@ namespace {
 // Struct_140131c50_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140131c50_b {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* target;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140131c50_b) == 0x40, "Struct_140131c50_b layout");
 }
@@ -41,8 +41,8 @@ extern "C" void sub_140131c50(char** v, char* nf, long long nlast, long long nen
         if ((char*)b != v[1]) {
             char* e = v[1];
             do {
-                char* o = b->unk38;
-                if (o) { vdel(o, o != (char*)b); *(void**)&b->unk38 = 0; }
+                char* o = b->target;
+                if (o) { vdel(o, o != (char*)b); *(void**)&b->target = 0; }
                 ++b;
             } while ((char*)b != e);
             b = (Struct_140131c50_b*)v[0];

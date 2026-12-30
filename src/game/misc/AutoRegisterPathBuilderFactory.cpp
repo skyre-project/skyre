@@ -14,7 +14,7 @@ namespace {
 // Struct_1408e4b50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e4b50_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pathBuilder[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e4b50_this) == 0x10, "Struct_1408e4b50_this layout");
 }
@@ -58,7 +58,7 @@ unsigned int AutoRegisterPathBuilderFactory::BuildPath_CombatPathingRequestStand
             RefHold hold14(held);  // src: GUESS (low)
             {
                 RefHold hold12(held);  // src: GUESS (low)
-                result = CombatPathingRequestBuilder_BuildPath(((Struct_1408e4b50_this*)this)->unk08, (__int64*)&hold12.p, aspRetSolution);  // src: GUESS (low)
+                result = CombatPathingRequestBuilder_BuildPath(((Struct_1408e4b50_this*)this)->pathBuilder, (__int64*)&hold12.p, aspRetSolution);  // src: GUESS (low)
             }
         } else {
             result = 0;
@@ -106,7 +106,7 @@ __int64 AutoRegisterPathBuilderFactory::BuildPath_1408e4c70(__int64* aspRequest 
         holdRef = (__int64)held;
         if (held)
             _InterlockedIncrement((volatile long*)&held->refCount);
-        result = CombatPathingRequestBuilder_BuildPath(((Struct_1408e4b50_this*)this)->unk08, &holdRef, aspRetSolution);
+        result = CombatPathingRequestBuilder_BuildPath(((Struct_1408e4b50_this*)this)->pathBuilder, &holdRef, aspRetSolution);
         if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
             ((PolymorphicObject*)held)->DeletingDtor(1);
         if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) - 1 == 0)

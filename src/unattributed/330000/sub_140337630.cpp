@@ -11,7 +11,7 @@ namespace {
 // Struct_140337630_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140337630_target {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140337630_target) == 0xCC, "Struct_140337630_target layout");
 }
@@ -39,7 +39,7 @@ extern "C" char sub_140337630(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         if (target) {
             double value = 0.0;  // src: GUESS (low) becomes 1.0 for the flagged case
             // flag mask 0x1e00000 == 0xc00000 marks the restrained state
-            if ((target->unkC8 & 0x1e00000) == 0xc00000) {
+            if ((target->stateFlags & 0x1e00000) == 0xc00000) {
                 value = kDouble_1;
                 *((unsigned long long*)outBits) = 0x3ff0000000000000ULL;
             }

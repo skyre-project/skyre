@@ -6,7 +6,7 @@
 namespace {
 // Struct_141608fd0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141608fd0_a3 {
-    void* unk00;  // 00
+    void* button;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     unsigned int unk14;  // 14
 };
@@ -20,7 +20,7 @@ extern "C" bool sub_141608fd0(UI_button2* uiButton, const float* point /* src: G
         if (x <= self->right && x >= self->left) {
             float y = point[1];
             if (y <= self->bottom && y >= self->top) {
-                out->unk00 = self;
+                out->button = self;
                 out->unk14 = self->unk50;
                 return true;
             }

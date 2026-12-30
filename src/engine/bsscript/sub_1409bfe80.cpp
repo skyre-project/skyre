@@ -5,9 +5,9 @@ namespace {
 // Struct_1409bfe80_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409bfe80_arr {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long elements;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409bfe80_arr) == 0x20, "Struct_1409bfe80_arr layout");
@@ -19,8 +19,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
 extern "C" void sub_1409bfe80(ScrapArray* arr /* src: GUESS (medium) */) {
     try {
-        long long elements = ((Struct_1409bfe80_arr*)arr)->unk08;  // src: GUESS (medium)
-        unsigned* count = &((Struct_1409bfe80_arr*)arr)->unk18;  // src: GUESS (medium)
+        long long elements = ((Struct_1409bfe80_arr*)arr)->elements;  // src: GUESS (medium)
+        unsigned* count = &((Struct_1409bfe80_arr*)arr)->count;  // src: GUESS (medium)
         if (elements) {
             if (*count) {
                 unsigned long long remaining = *count;  // src: GUESS (medium)

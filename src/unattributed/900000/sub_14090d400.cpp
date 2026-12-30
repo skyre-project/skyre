@@ -18,7 +18,7 @@ struct TagScope {
 
 extern "C" void* sub_14090d400() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread block indexed by TLS slot)
-    unsigned* tagSlot = &tlsBlock->allocTag;  // src: GUESS (medium) (thread-local field at 0x768)
+    unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium) (thread-local field at 0x768)
     TagScope tagScope(tagSlot, 0x46);  // src: GUESS (medium) (temporarily sets tag 0x46, restored on exit)
     Console* obj = (Console*)((void* (*)(void*, unsigned, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x50, 0);  // src: GUESS (low) (factory call through vtable slot 0x50)
     if (obj)

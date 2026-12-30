@@ -20,7 +20,7 @@ namespace {
 // Struct_140a9cd20_statDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a9cd20_statDesc {
     long long stree;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long extraBits;                    // 08  src: GUESS (medium)
     long long extraBase;                    // 10  src: GUESS (low)
     long long maxLength;                    // 18  src: GUESS (low)
 };
@@ -38,7 +38,7 @@ extern "C" void sub_140a9cd20(Struct_140a97980* self /* src: GUESS (high) deflat
     Ct* tree = (Ct*)treeDesc->tree;  // src: GUESS (medium) dyn_tree nodes
     int maxCode = treeDesc->maxCode;  // src: GUESS (medium) max_code
     Ct* stree = (Ct*)statDesc->stree;  // src: GUESS (medium) static_tree
-    int* extra = (int*)statDesc->unk08;  // src: GUESS (medium) extra_bits
+    int* extra = (int*)statDesc->extraBits;  // src: GUESS (medium) extra_bits
     int extraBase = statDesc->extraBase;  // src: GUESS (medium) extra_base
     int maxLen = statDesc->maxLength;  // src: GUESS (medium) max_length
     unsigned short* blCount = &self->unkB88;  // src: GUESS (medium) bl_count

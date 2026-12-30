@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_1406d8eb0_process_a_e68) == 0x18, "Struct_1406d8eb0_
 // Struct_1406d8eb0_process_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1406d8eb0_process_a {
     unsigned char _pad_0[0x68];
-    Struct_1406d8eb0_process_a_e68 unk68[1];  // 68
+    Struct_1406d8eb0_process_a_e68 variations[1];  // 68  src: GUESS (medium)
 };
 }
 
@@ -108,7 +108,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
         unsigned int shoutLevel = this->GetCurrentShoutLevel();  // src: GUESS (medium)
         stageId = (shoutLevel != 1) + 0x35;
         if (shoutLevel <= 3) {
-            shoutWord = *(char**)&((Struct_1406d8eb0_process_a*)process)->unk68[(int)shoutLevel].unk00;
+            shoutWord = *(char**)&((Struct_1406d8eb0_process_a*)process)->variations[(int)shoutLevel].unk00;
         }
         if (!shoutWord) {
         LABEL_23:

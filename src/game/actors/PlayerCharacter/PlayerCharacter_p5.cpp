@@ -187,7 +187,7 @@ namespace {
 // Struct_1407514f0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407514f0_entries {
     Struct_1407514f0_entries* next;    // 00  src: GUESS (medium)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char timestamp[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407514f0_entries) == 0x10, "Struct_1407514f0_entries layout");
 }
@@ -232,7 +232,7 @@ namespace {
 // Struct_140744320_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140744320_p {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140744320_p) == 0xCC, "Struct_140744320_p layout");
 }
@@ -262,7 +262,7 @@ namespace {
 // Struct_140751a50_DAT_1420a9af8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140751a50_DAT_1420a9af8 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float dropDistance;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140751a50_DAT_1420a9af8) == 0xC, "Struct_140751a50_DAT_1420a9af8 layout");
 }
@@ -370,7 +370,7 @@ namespace {
 // Struct_140758200_shout: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140758200_shout {
     unsigned char _pad_0[0x68];
-    char* unk68;  // 68
+    char* variationSpell;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140758200_shout) == 0x70, "Struct_140758200_shout layout");
 }
@@ -415,7 +415,7 @@ namespace {
 // Struct_14075c770_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075c770_form {
     unsigned char _pad_0[0x3E];
-    unsigned short unk3E;  // 3E
+    unsigned short hoursUntilReset;  // 3E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075c770_form) == 0x40, "Struct_14075c770_form layout");
 }
@@ -444,7 +444,7 @@ namespace {
 // Struct_140760600_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140760600_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 static_assert(sizeof(Struct_140760600_DAT_1431a5690) == 0x124, "Struct_140760600_DAT_1431a5690 layout");
 }
@@ -453,7 +453,7 @@ namespace {
 // Struct_1407607f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407607f0_self {
     unsigned char _pad_0[0x7DC];
-    unsigned char unk7DC[0x4];  // 7DC  src: SHAPE (embedded object: address only)
+    unsigned char nextMarkerIndex[0x4];  // 7DC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407607f0_self) == 0x7E0, "Struct_1407607f0_self layout");
 }
@@ -484,7 +484,7 @@ namespace {
 // Struct_1407588d0_filterRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407588d0_filterRes {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short systemGroup;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407588d0_filterRes) == 0x4, "Struct_1407588d0_filterRes layout");
 }
@@ -594,7 +594,7 @@ namespace {
 // Struct_140758200_childObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140758200_childObj {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;  // 12
+    unsigned char knownFlags;  // 12  src: GUESS (low)
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_140758200_childObj) == 0x18, "Struct_140758200_childObj layout");
@@ -1406,7 +1406,7 @@ extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
 namespace {
 // Struct_14075b060_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14075b060_entry {
-    void* unk00;                        // 00
+    void* faction;                        // 00  src: GUESS (medium)
     unsigned long long slotValue;           // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -1977,8 +1977,8 @@ bool PlayerCharacter::CanFastTravel(bool quiet /* src: GUESS (medium) */) {
             if (!guard.p)
                 goto check_lock;
             if (!Actor_CanFly(guard.p) ||
-                (((Struct_140744320_p*)guard.p)->unkC8 & 0x1C0000) == 0 ||
-                (((Struct_140744320_p*)guard.p)->unkC8 & 0x1C0000) == 0x140000) {
+                (((Struct_140744320_p*)guard.p)->stateFlags & 0x1C0000) == 0 ||
+                (((Struct_140744320_p*)guard.p)->stateFlags & 0x1C0000) == 0x140000) {
                 canActivate = false;
                 if (!quiet) {
                     SendHUDMessage_ShowHUDMessage(sTESVDLC2DragonUnableToFlyMessage, nullptr, true);
@@ -2425,7 +2425,7 @@ void PlayerCharacter::RecordBowUseTimestamp() {
     if ((char*)entries == entriesEnd)
         return;
 
-    unsigned long long* stamp = (unsigned long long*)&entries->unk08;  // src: GUESS (medium)
+    unsigned long long* stamp = (unsigned long long*)&entries->timestamp;  // src: GUESS (medium)
     while (*stamp != 0) {
         unsigned long long* nextStamp = stamp + 1;  // src: GUESS (medium)
         stamp += 2;
@@ -2448,7 +2448,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
     float baseRadius = TESBoundObject_GetBoundSize(boundObject) * 2.0f;
     bhkCharacterController* hkChar = (bhkCharacterController*)CallGetsub_140675310((char*)g_pPlayer);
     float charRadius = bhkCharacterController_GetRadius(hkChar) * 69.991249f;
-    float scaleFactor = ((Struct_140751a50_DAT_1420a9af8*)Setting_fPlayerDropDistance)->unk08;
+    float scaleFactor = ((Struct_140751a50_DAT_1420a9af8*)Setting_fPlayerDropDistance)->dropDistance;
     float distBase = this->GetScale() * scaleFactor;
 
     Vec3 origin = {0.0f, 0.0f, 0.0f};
@@ -3588,12 +3588,12 @@ bool PlayerCharacter::TryActivateShout(TESForm* shout /* src: GUESS (medium) */)
     lastIndex = TESShout_GetHighestKnownVariation(shout);
     if (lastIndex < 0)
         goto L24;
-    entry = &((Struct_140758200_shout*)shout)->unk68;
+    entry = &((Struct_140758200_shout*)shout)->variationSpell;
     remaining = (long long)lastIndex + 1;
     do {
         childObj = (Struct_140758200_childObj*)entry[-1];
         if (childObj) {
-            if ((childObj->unk12 & 1) != 0) {
+            if ((childObj->knownFlags & 1) != 0) {
                 target = (TESForm*)*entry;
                 ++qualifyingCount;
                 if (target) {
@@ -3724,7 +3724,7 @@ unsigned int* PlayerCharacter::UpdatePlacementTarget(unsigned int* outRef /* src
 
     unsigned int tmpFilter = 0;  // src: GUESS (medium)
     Struct_1407588d0_filterRes* filterRes = (Struct_1407588d0_filterRes*)g_pPlayer->GetCollisionFilter(&tmpFilter);  // src: GUESS (medium)
-    uint32_t filterInfo = ((uint32_t)(filterRes->unk02) << 16) | 0x29;  // src: GUESS (medium)
+    uint32_t filterInfo = ((uint32_t)(filterRes->systemGroup) << 16) | 0x29;  // src: GUESS (medium)
 
     PickData pick;  // src: GUESS (medium)
     pick.collectorVtbl = vtbl_141867638;
@@ -4185,7 +4185,7 @@ unsigned PlayerCharacter::GetOwnerFactionFriendshipValue(TESFaction* key) {
             Struct_14075b060_entry* entry = &((Struct_14075b060_entry*)buckets)[bucketIndex];  // src: GUESS (medium)
             if (entry->next != nullptr) {
                 do {
-                    if ((char*)entry->unk00 == (char*)key) {
+                    if ((char*)entry->faction == (char*)key) {
                         slotValue = entry->slotValue;
                         break;
                     }
@@ -4595,7 +4595,7 @@ void PlayerCharacter::PurgeExpiredDroppedRefs() {
             goto do_erase;
 
         {
-            float exp_hour = (float)(((Struct_14075c770_form*)form)->unk3E) * 0.00036621653f + base_hour;
+            float exp_hour = (float)(((Struct_14075c770_form*)form)->hoursUntilReset) * 0.00036621653f + base_hour;
             int exp_day = packed_date & 0x1FF;
             int exp_month = (packed_date >> 9) & 0xF;
             int exp_year = (packed_date >> 13) & 0x3FFF;
@@ -5148,7 +5148,7 @@ char PlayerCharacter::AIControlledActivate(char* unusedArg /* src: GUESS (low) *
     PlayerCharacter* const player = this;  // src: GUESS (medium) same object, typed view
     bool failed = false;  // src: GUESS (medium) result of the activate check
     if ((int)((UI*)UI_pInstance)->numPausesGame == 0 && *(int*)&player->boolBits >= 0) {
-        bool notFlag2 = ((((Struct_140760600_DAT_1431a5690*)ControlMap_pInstance)->unk120 >> 2) & 1) == 0;  // src: GUESS (low)
+        bool notFlag2 = ((((Struct_140760600_DAT_1431a5690*)ControlMap_pInstance)->enabledControls >> 2) & 1) == 0;  // src: GUESS (low)
         unsigned checkResult = Actor_GetAttackState((char*)this);  // src: GUESS (low)
         bool allowFlag = notFlag2;  // src: GUESS (low)
         if (checkResult != 0xFFFFFFFFu)
@@ -5203,7 +5203,7 @@ void PlayerCharacter::UpdateNearbyMapMarkers() {
     // world space of the player's current location; compared against each candidate ref's world
     TESWorldSpace* worldSpace = ((TESObjectREFR*)*(void***)&g_pPlayer)->GetWorldSpace();  // src: GUESS (medium)
     if (worldSpace) {
-        unsigned int idx = ((clib::PlayerActionObject*)((Struct_1407607f0_self*)self_)->unk7DC)[0].next;
+        unsigned int idx = ((clib::PlayerActionObject*)((Struct_1407607f0_self*)self_)->nextMarkerIndex)[0].next;
         float scale = fMapMarkerUpdateTime_GamePlay;
         g_PlayerCharacter_UpdateNearbyMapMarkers_int = 0;
         g_PlayerCharacter_UpdateNearbyMapMarkers_qword = BSPrecisionTimer_GetTimer();
@@ -5258,7 +5258,7 @@ void PlayerCharacter::UpdateNearbyMapMarkers() {
         }
         _ReadWriteBarrier();
         count = (*(clib::BSTArray<void>*)(&self_->currentMapMarkers.capacity)).capacity;
-        ((clib::PlayerActionObject*)((Struct_1407607f0_self*)self_)->unk7DC)[0].next = (idx < count) ? idx : 0;
+        ((clib::PlayerActionObject*)((Struct_1407607f0_self*)self_)->nextMarkerIndex)[0].next = (idx < count) ? idx : 0;
     }
 }
 

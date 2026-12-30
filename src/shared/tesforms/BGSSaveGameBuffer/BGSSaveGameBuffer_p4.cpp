@@ -8,7 +8,7 @@ namespace {
 // Struct_1407dab90_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dab90_record {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407dab90_record) == 0x18, "Struct_1407dab90_record layout");
@@ -37,10 +37,10 @@ bool BGSSaveGameBuffer::WriteMovementRecord(void* target /* src: GUESS (low) */,
     bool result = false;  // src: GUESS (medium)
     SaveGuard guard((void*)this);  // src: GUESS (low)
     unsigned char flagValue;  // src: GUESS (medium)
-    if (target || record->unk10) {
+    if (target || record->count) {
         flagValue = 1;
         ((void (*)(void*, unsigned char*))(*(void**)AnimationStreamSaveGame_vftable_slot6))(&guard, &flagValue);
-        if (record->unk10) {
+        if (record->count) {
             flagValue = 1;
             ((void (*)(void*, unsigned char*))(*(const IAnimationStreamWrite_vtbl**)&guard)->WriteImpl_6)(&guard, &flagValue);
             sub_140be7f20(g_pAnimationFileManagerSingleton, record, &guard, flags);  // src: GUESS (low)

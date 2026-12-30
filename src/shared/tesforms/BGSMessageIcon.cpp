@@ -48,7 +48,7 @@ namespace {
 // Struct_1401d92f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d92f0_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long textureName;  // 10  src: GUESS (medium)
 };
 }
 typedef unsigned long long u64;
@@ -114,8 +114,8 @@ u64* BGSMessageIcon::SetMessageIconTextureName(const char* str /* src: GUESS (me
     unsigned tlsIndex = ((*(unsigned int*)&g_tls_index));  // src: GUESS (medium)
     // Per-thread data block is looked up through the TEB thread-local slot array.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    TagScope_1401d92f0 tagGuard((unsigned*)&tlsBase->allocTag, 0x65);  // src: GUESS (medium)
-    return ((u64 * (*)(u64 * self, const char* str)) BSFixedString_write)(&((Struct_1401d92f0_self*)self)->unk10, str);
+    TagScope_1401d92f0 tagGuard((unsigned*)&tlsBase->memContext, 0x65);  // src: GUESS (medium)
+    return ((u64 * (*)(u64 * self, const char* str)) BSFixedString_write)(&((Struct_1401d92f0_self*)self)->textureName, str);
 }
 
 // sub_1401d9200  name: BGSMessageIcon::InitializeDataComponent  // src: FO4_PDB (order: between 1401d9150 and 1401d9250; same size, bytes nearly identical, several like it, taken in order, 2 direct neighbours paired; FO4 size 12, here 12)

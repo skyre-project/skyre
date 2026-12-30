@@ -5,9 +5,9 @@ namespace {
 // Struct_141291b80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141291b80_a1 {
     unsigned char _pad_0[0x30];
-    short unk30;  // 30
+    short uuidLength;  // 30  src: GUESS (low)
     unsigned char _pad_32[0xE];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141291b80_a1) == 0x48, "Struct_141291b80_a1 layout");
 }
@@ -26,7 +26,7 @@ struct CSLock {
 
 // sub_141291b80: lock this+0x40, conditionally run sub_1412915e0(this,this), unlock.
 extern "C" void sub_141291b80(Struct_141291b80_a1* text /* src: GUESS (medium) */, char forceFlag /* src: GUESS (medium) */) {
-    CSLock g((CRITICAL_SECTION*)&text->unk40);
-    if (((char*)text)[0x38] && !forceFlag && text->unk30 == 0)
+    CSLock g((CRITICAL_SECTION*)&text->lock);
+    if (((char*)text)[0x38] && !forceFlag && text->uuidLength == 0)
         BSBizIntEventHelper_GetPersistentUuid(text, text);
 }

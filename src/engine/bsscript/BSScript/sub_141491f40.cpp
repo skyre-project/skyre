@@ -5,7 +5,7 @@
 namespace {
 // Struct_141491f40_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141491f40_target {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141491f40_target) == 0x8, "Struct_141491f40_target layout");
 }
@@ -16,7 +16,7 @@ extern "C" bool sub_141491f40(Struct_141492010* node /* src: GUESS (low) */, Str
 extern "C" bool sub_141491f40(Struct_141492010* node /* src: GUESS (low) */, Struct_141491f40_target* target /* src: GUESS (low) */, bool strict /* src: GUESS (low) */) {
     unsigned flags = node->packedLinkState & 3;  // src: GUESS (low)
     // Probe this node first; if it doesn't match, walk up to the parent.
-    if ((flags != 3 && (strict || flags != 2)) || !BSScript_ObjectTypeInfo_FindLinkedVariable(node, (const char*)target->unk00)) {
+    if ((flags != 3 && (strict || flags != 2)) || !BSScript_ObjectTypeInfo_FindLinkedVariable(node, (const char*)target->name)) {
         Struct_141492010* parent = (Struct_141492010*)node->parentType;  // src: GUESS (low)
         if (!parent || !sub_141491f40(parent, target, strict))
             return false;

@@ -25,7 +25,7 @@ namespace {
 // Struct_140bc1c10_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc1c10_target {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc1c10_target) == 0x10, "Struct_140bc1c10_target layout");
 }
@@ -763,7 +763,7 @@ bool BSAnimationGraphManager::RegisterSubGraph(volatile int** handleSlot /* src:
     if (target && (volatile int*)target != (volatile int*)this && foundIdx == 0xFFFFFFFFu) {
         volatile int* targetCopy = *handleSlot;  // src: GUESS (low)
         // take a reference before inserting into the subManager table
-        _InterlockedIncrement((volatile long*)target->unk08);
+        _InterlockedIncrement((volatile long*)target->refCount);
         sub_140bc1b10(&this->subManagers, &targetCopy, doNotify);
         if (doNotify) {
             Guard g2((char*)*handleSlot + 0xa0);  // src: GUESS (low)

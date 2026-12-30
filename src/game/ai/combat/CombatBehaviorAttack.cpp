@@ -12,7 +12,7 @@ namespace {
 // Struct_1408b9550_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b9550_tlsBase {
     unsigned char _pad_0[0x6A0];
-    void* combatThread;  // 6A0  src: GUESS (medium)
+    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408b9550_tlsBase) == 0x6A8, "Struct_1408b9550_tlsBase layout");
 }
@@ -135,7 +135,7 @@ struct ArraySlice {
 void CombatBehaviorAttack::Enter() {
     SKD_FN(1408b9550);
     Opaque_1408b9550_tlsBase* tlsBase = (Opaque_1408b9550_tlsBase*)*(char***)((char*)__readgsqword(0x58) + (unsigned long long)_tls_index * 8);
-    void** slot = &((Struct_1408b9550_tlsBase*)tlsBase)->combatThread;
+    void** slot = &((Struct_1408b9550_tlsBase*)tlsBase)->currentThread;
 
     Struct_1408b9550_c* ctx = (Struct_1408b9550_c*)*slot;
     Struct_1408b9550_frame* frame = ctx->behaviorController->unk20;

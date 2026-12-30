@@ -5,7 +5,7 @@
 namespace {
 // Struct_140520ad0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140520ad0_table {
-    long long unk00;                    // 00
+    long long buckets;                    // 00  src: GUESS (medium)
     long long probesLeft;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140520ad0_table) == 0x10, "Struct_140520ad0_table layout");
@@ -16,8 +16,8 @@ extern "C" long long* sub_140520ad0(Struct_140520ad0_table* table /* src: GUESS 
     unsigned mask = probesLeft - 1;  // src: GUESS (medium)
     unsigned idx = keyWords[0] & mask;  // src: GUESS (medium)
     do {
-        unsigned* node = *(unsigned**)(table->unk00 + (unsigned long long)idx * 8);  // src: GUESS (medium)
-        long long* candidate = (long long*)(table->unk00 + (unsigned long long)idx * 8);  // src: GUESS (medium)
+        unsigned* node = *(unsigned**)(table->buckets + (unsigned long long)idx * 8);  // src: GUESS (medium)
+        long long* candidate = (long long*)(table->buckets + (unsigned long long)idx * 8);  // src: GUESS (medium)
         long long* prevSlot = slot;  // src: GUESS (low)
         if (node == 0) {
             // empty bucket: prefer the first free slot seen so far

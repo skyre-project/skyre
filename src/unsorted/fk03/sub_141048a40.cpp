@@ -7,8 +7,8 @@ namespace {
 // Struct_141048a40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141048a40_a1 {
     unsigned char _pad_0[0xB0];
-    void* unkB0;                        // B0
-    void* unkB8;                        // B8
+    void* pickData;                        // B0  src: GUESS (low)
+    void* hitCollector;                        // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141048a40_a1) == 0xC0, "Struct_141048a40_a1 layout");
 }
@@ -16,12 +16,12 @@ extern "C" void sub_14107f400(hkpAllRayHitTempCollector* a1);
 extern "C" void bhkPickData_SortHitsByDistance(void* recordList);  // 1410a0670
 
 extern "C" void sub_141048a40(Struct_141048a40_a1* holder /* src: GUESS (low) */) {
-    hkpAllRayHitTempCollector* p = (hkpAllRayHitTempCollector*)holder->unkB8;
+    hkpAllRayHitTempCollector* p = (hkpAllRayHitTempCollector*)holder->hitCollector;
     if (p) {
         sub_14107f400(p);
         return;
     }
-    Struct_14104be80* q = (Struct_14104be80*)holder->unkB0;
+    Struct_14104be80* q = (Struct_14104be80*)holder->pickData;
     if (q) {
         bhkPickData_SortHitsByDistance(q);
     }

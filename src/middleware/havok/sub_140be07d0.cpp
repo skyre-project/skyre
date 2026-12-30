@@ -10,7 +10,7 @@ struct Struct_140be07d0_self {
     unsigned char _pad_0[0x38];
     int unk38;  // 38
     unsigned char _pad_3C[0x1C];
-    int unk58;  // 58
+    int characterId;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be07d0_self) == 0x5C, "Struct_140be07d0_self layout");
 }
@@ -30,7 +30,7 @@ extern "C" long long* sub_140be07d0(Struct_140be07d0_self* self, int id, long lo
     MemoryManager_AutoScrapBuffer_ctor((long long*)self + 8, 0x1000, 8);
     ((long long*)self)[9] = 0;
     ((long long*)self)[10] = (long long)((long long*)self + 9);
-    self->unk58 = id;
+    self->characterId = id;
     long long cnt = 0x40;
     long long* p = (long long*)((long long*)self)[8];
     do {

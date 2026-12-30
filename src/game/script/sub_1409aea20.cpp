@@ -20,7 +20,7 @@ struct Opaque_1409aea20_key;
 namespace {
 // Struct_1409aea20_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409aea20_target {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     int unk38;  // 38
     unsigned char _pad_3C[0x10];
@@ -72,7 +72,7 @@ extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low)
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&target->_refCount, -1);
         if ((unsigned int)result == 1) {
             Struct_1409aea20_target* released = (Struct_1409aea20_target*)out;  // src: GUESS (medium) same object as target
-            return (*(__int64 (**)(void*, int))(released->unk00))(released, 1);
+            return (*(__int64 (**)(void*, int))(released->vtbl))(released, 1);
         }
     }
     return result;

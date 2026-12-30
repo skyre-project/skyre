@@ -8,7 +8,7 @@ namespace {
 // Struct_141104da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141104da0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char commandListeners[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141104da0_a1) == 0x18, "Struct_141104da0_a1 layout");
 }
@@ -57,7 +57,7 @@ extern "C" void* sub_141104da0(Struct_141104da0_a1* display /* src: GUESS (mediu
     f.s1 = 0;
     if (f.s2 >= 0)
         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(f.s, (unsigned)(f.s2 & 0x3fffffff));
-    CallFunctionPointer_At8((char*)&display->unk10, (char*)&f);
+    CallFunctionPointer_At8((char*)&display->commandListeners, (char*)&f);
     hkStringPtr_dtor((char*)&f.o2);
     return hkStringPtr_dtor((char*)&f.o1);
 }

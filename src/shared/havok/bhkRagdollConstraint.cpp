@@ -17,7 +17,7 @@
 namespace {
 // Struct_1410b9a10_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b9a10_cinfo {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -154,7 +154,7 @@ __int64 bhkRagdollConstraint::GetOrCreateCinfo(bool* outWasNull /* src: GUESS (m
         cinfo->unk10 = 1;
         cinfo->unk18 = 0;
         cinfo->unk20 = 0;
-        cinfo->unk00 = hkRagdollConstraintCinfo_vftable;
+        cinfo->vtbl = hkRagdollConstraintCinfo_vftable;
         *(char**)&this->serializable = (char*)&cinfo->unk08;
         if (this->referencedObject) {
             u64 cinfoPtr = (u64)&cinfo->unk08;  // src: GUESS (low)

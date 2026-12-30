@@ -16,7 +16,7 @@ namespace {
 // Struct_140833370_caster: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140833370_caster {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140833370_caster) == 0xC0, "Struct_140833370_caster layout");
 }
@@ -50,7 +50,7 @@ unsigned int CombatMagicItemSkillChecker::operator()(Effect* apEffect /* name sr
     if ((int)(rec->data).associatedSkill == -1)
         return (unsigned int)(bool)(this->valid != 0);
     int threshold = (rec->data).minimumSkill;  // src: GUESS (high) (compared against the float getter result)
-    ActorValueOwner* valueOwner = (ActorValueOwner*)((Struct_140833370_caster*)this->caster)->unkB8;  // src: GUESS (low) (object at unk10+0xB8 whose vtbl slot 1 is the getter)
+    ActorValueOwner* valueOwner = (ActorValueOwner*)((Struct_140833370_caster*)this->caster)->actorValueOwner;  // src: GUESS (low) (object at unk10+0xB8 whose vtbl slot 1 is the getter)
     // retail +0xd: edx = [rax+0x78] (the actor value id) stays live into the call at +0x2e
     float value = valueOwner->GetActorValue((rec->data).associatedSkill);  // src: GUESS (medium) (getter result)
     bool r = value >= (float)threshold;  // src: GUESS (medium) (cached comparison result)

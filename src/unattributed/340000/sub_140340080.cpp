@@ -34,7 +34,7 @@ extern "C" char sub_140340080(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     double hours = (double)(float)(tickFloat * kFloat_2p777778em7);  // src: GUESS (medium) ms -> hours
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) TLS block
     *elapsedHours = hours;
-    if (tlsData->unk600)  // per-thread debug-log enable flag
+    if (tlsData->systemOutput)  // per-thread debug-log enable flag
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetRealHoursPassedF, hours);
     return 1;
 }

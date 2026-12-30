@@ -237,7 +237,7 @@ struct PairTab {
 namespace {
 // Struct_14044c610_namePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044c610_namePtr {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044c610_namePtr) == 0x8, "Struct_14044c610_namePtr layout");
 }
@@ -625,7 +625,7 @@ void BGSPackageDataList::SaveGameAllData(BGSSaveGameBuffer* buf /* src: GUESS (m
             char kind = *(char*)(i + (char*)self->unk08);  // src: GUESS (low) (per-entry byte from array at self+8)
             Struct_14044c610_namePtr* namePtr = (Struct_14044c610_namePtr*)(*(void* (**)(void*))(*(char**)entry + 0x58))(entry);  // src: GUESS (low) (result of vcall slot 0x58)
             buf->SaveDataEndian(&kind, 1);
-            buf->SaveString((char*)namePtr->unk00);
+            buf->SaveString((char*)namePtr->name);
             (*(void (**)(void*, char*))(*(char**)entry + 0x38))(entry, (char*)buf);
             count = self->dataSize;
             ++i;

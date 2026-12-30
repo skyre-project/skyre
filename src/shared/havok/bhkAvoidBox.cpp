@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14108eaa0_info) == 0x44, "Struct_14108eaa0_info layo
 namespace {
 // Struct_14108eaa0_newObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108eaa0_newObj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndFlags;               // 08  src: GUESS (low) (field of hkAvoidBox)
     unsigned char _pad_A[0x126];
     void* arrayStorage;                       // 130  src: GUESS (low)
@@ -79,7 +79,7 @@ int bhkAvoidBox::Init(unsigned int* info /* src: GUESS (low) */) {
     Struct_14108eaa0_newObj* newObj = (Struct_14108eaa0_newObj*)(*(void* (**)(void*, unsigned int))(*(char**)allocator + 8))(allocator, 0x1F0);  // src: GUESS (medium) newly allocated object
     newObj->memSizeAndFlags = 0x1F0;
     hkpAabbPhantom_ctor_4e380((char*)newObj, &((Struct_14108eaa0_info*)info)->aabbMin, *info);
-    newObj->unk00 = hkAvoidBox_vftable;
+    newObj->vtbl = hkAvoidBox_vftable;
     newObj->arrayStorage = 0;
     newObj->arrayCount = 0;
     newObj->arrayCapacity = 0x80000000u;

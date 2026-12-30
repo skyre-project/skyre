@@ -7,7 +7,7 @@ namespace {
 // Struct_140dc7180_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc7180_r14 {
     unsigned char _pad_0[0x2BE0];
-    void* unk2BE0;  // 2BE0
+    void* viewStats;  // 2BE0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc7180_r14) == 0x2BE8, "Struct_140dc7180_r14 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140dc7180_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc7180_obj) == 0x18, "Struct_140dc7180_obj layout");
@@ -37,9 +37,9 @@ extern "C" char sub_140dc7180(char* self, char* environment, long long* name, ch
         return GASObject_SetMember(self, environment, name, value, flags);
     long long markerName;
     GASValue_ToStringImpl(value, &markerName, (long long)environment, -1, 0);
-    GFxAmpViewStats_AddMarker(r14->unk2BE0, *(void**)markerName);
+    GFxAmpViewStats_AddMarker(r14->viewStats, *(void**)markerName);
     Struct_140dc7180_obj* obj = (Struct_140dc7180_obj*)markerName;
-    if (--obj->unk10 == 0)
+    if (--obj->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)obj);
     return 1;
 }

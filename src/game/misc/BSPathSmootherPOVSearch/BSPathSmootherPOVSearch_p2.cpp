@@ -295,7 +295,7 @@ namespace {
 // Struct_14123bfb0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123bfb0_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int entryCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -428,7 +428,7 @@ void BSPathSmootherPOVSearch::CheckAndAddNodeConnections(void* list__p, unsigned
         do {
             if (failureCount >= maxFailures)
                 break;
-            Opaque_14123bfb0_entry* entry = (Opaque_14123bfb0_entry*)*(void**)((char*)list->unk08 + entryOffset);  // src: GUESS (medium)
+            Opaque_14123bfb0_entry* entry = (Opaque_14123bfb0_entry*)*(void**)((char*)list->entries + entryOffset);  // src: GUESS (medium)
             if (!entry || !BSPathSmootherPOVSearch_CheckAndAddNodeConnection(this, searchState, entry, resultArray))
                 ++failureCount;
             ++index;

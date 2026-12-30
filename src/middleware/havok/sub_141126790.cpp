@@ -7,7 +7,7 @@ namespace {
 // Struct_141126790_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141126790_a2 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long collidable;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141126790_a2) == 0x28, "Struct_141126790_a2 layout");
 }
@@ -15,6 +15,6 @@ extern "C" void hkCpuWorldRayCastCollector_testCollidable(void* self, void* out,
 
 extern "C" float sub_141126790(hkCpuWorldRayCastCollector* self, Struct_141126790_a2* leaf) {
     char castResult;
-    hkCpuWorldRayCastCollector_testCollidable((char*)self - 0x10, &castResult, leaf->unk20);
+    hkCpuWorldRayCastCollector_testCollidable((char*)self - 0x10, &castResult, leaf->collidable);
     return self->unk18;
 }

@@ -4,7 +4,7 @@
 namespace {
 // Struct_141418510_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141418510_old {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -24,9 +24,9 @@ extern "C" __int64 sub_141418510(__int64* self /* src: GUESS (high) */, unsigned
         long r = _InterlockedExchangeAdd((volatile long*)&old->useCount, -1);
         result = (unsigned int)r;
         if (r == 1) {
-            result = (*(__int64 (**)(void*))(old->unk00))(old);
+            result = (*(__int64 (**)(void*))(old->vtbl))(old);
             if (_InterlockedExchangeAdd((volatile long*)&old->weakCount, -1) == 1)
-                return (*(__int64 (**)(void*))(old->unk00 + 8))(old);
+                return (*(__int64 (**)(void*))(old->vtbl + 8))(old);
         }
     }
     return result;

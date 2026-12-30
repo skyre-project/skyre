@@ -14,8 +14,8 @@ namespace {
 // Struct_140668c80_msg: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140668c80_msg {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10;                // 10
+    char* actor;                        // 08  src: GUESS (medium)
+    unsigned char isHavokWeapon;                // 10  src: GUESS (low)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140668b90_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140668b90_obj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668b90_obj) == 0x2C, "Struct_140668b90_obj layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140668de0_m: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140668de0_m {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* actor;  // 08  src: GUESS (medium)
 };
 }
 struct Opaque_140668de0_q;
@@ -94,7 +94,7 @@ void TaskQueueInterface::QueueSetOpenState(void* obj__p, unsigned char flagB /* 
     F_(unsigned char, &m, 0x10) = flagB;
     F_(unsigned char, &m, 0x18) = flagC;
     // The message holds a reference to obj, so bump its refcount before posting.
-    if (obj) _InterlockedIncrement((volatile long*)&obj->unk28);
+    if (obj) _InterlockedIncrement((volatile long*)&obj->refCount);
     TaskQueueInterface_TryQueueTask(taskQueue, &m);
 }
 
@@ -104,8 +104,8 @@ void TaskQueueInterface::QueueActorSetHavokWeapon(Actor* obj /* src: GUESS (medi
     void* msgQueue /* src: GUESS (low) */ = (void*)this;
     Msg msg;  // src: GUESS (medium)
     msg.type = 0x29;
-    ((Struct_140668c80_msg*)(&msg))->unk08 = (char*)obj;
-    ((Struct_140668c80_msg*)(&msg))->unk10 = flag;
+    ((Struct_140668c80_msg*)(&msg))->actor = (char*)obj;
+    ((Struct_140668c80_msg*)(&msg))->isHavokWeapon = flag;
     if (obj) _InterlockedIncrement((volatile long*)&obj->_refCount);  // take a reference for the queued message
     TaskQueueInterface_TryQueueTask(msgQueue, &msg);
 }
@@ -150,7 +150,7 @@ void TaskQueueInterface::PostAddRefMessage(Actor* obj /* src: GUESS (high) */) {
     Opaque_140668de0_q* q /* src: GUESS (medium) */ = (Opaque_140668de0_q*)this;
     Msg m;  // src: GUESS (medium)
     m.type = 0x30;
-    ((Struct_140668de0_m*)(&m))->unk08 = (char*)obj;
+    ((Struct_140668de0_m*)(&m))->actor = (char*)obj;
     if (obj) _InterlockedIncrement((volatile long*)&obj->_refCount);  // refcount lives at +0x28
     TaskQueueInterface_TryQueueTask(q, &m);
 }

@@ -31,7 +31,7 @@ namespace {
 // Struct_141089d10_cinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141089d10_cinfo {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float radius;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141089d10_cinfo) == 0x8, "Struct_141089d10_cinfo layout");
 }
@@ -231,7 +231,7 @@ bhkSerializable* bhkSphereShape::GetOrCreateSerializable(bool* outCreated /* src
 void bhkSphereShape::ReleaseSerializable(char flag /* src: GUESS (medium) */) {
     SKD_FN(141089c60);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + g_tls_index * 8);  // src: GUESS (low) -- per-thread block
-    TagScope_141089c60 tagScope((int*)&tls->allocTag, 0x35);  // src: GUESS (medium) -- scoped TLS tag
+    TagScope_141089c60 tagScope((int*)&tls->memContext, 0x35);  // src: GUESS (medium) -- scoped TLS tag
     if (flag) {
         u64 serial = (u64)this->serializable;  // src: GUESS (medium) -- serializable handle at +0x18
         if (serial) {
@@ -256,7 +256,7 @@ void bhkSphereShape::Init_141089d10(char* cinfo /* src: GUESS (medium) */) {
     hkMemoryAllocator* heapAlloc = tlsRouter->heap;  // src: GUESS (medium)
     hkpSphereShape* shapeMem = (hkpSphereShape*)heapAlloc->blockAlloc(0x38);  // src: GUESS (medium)
     shapeMem->memSizeAndFlags = 0x38;
-    hkReferencedObject* shape = (hkReferencedObject*)hkpSphereShape_ctor(shapeMem, ((Struct_141089d10_cinfo*)cinfo)->unk04);  // src: GUESS (medium)
+    hkReferencedObject* shape = (hkReferencedObject*)hkpSphereShape_ctor(shapeMem, ((Struct_141089d10_cinfo*)cinfo)->radius);  // src: GUESS (medium)
     this->SetReferencedObject(shape);
     hkReferencedObject_RemoveReference(shape);
     this->PostInit(cinfo);

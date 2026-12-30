@@ -16,7 +16,7 @@ namespace {
 // Struct_14121f040_scrapArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121f040_scrapArray {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121f040_scrapArray) == 0x10, "Struct_14121f040_scrapArray layout");
 }
@@ -30,7 +30,7 @@ extern "C" void sub_14121f040(Struct_14121f040_scrapArray* scrapArray /* src: GU
                               unsigned index /* src: GUESS (medium) */,
                               unsigned count /* src: GUESS (high) */,
                               const char* elem /* src: GUESS (medium) */) {
-    char* dst = (char*)(((unsigned long long)index << 6) + scrapArray->unk08);  // src: GUESS (medium)
+    char* dst = (char*)(((unsigned long long)index << 6) + scrapArray->entries);  // src: GUESS (medium)
     unsigned done = 0;  // src: GUESS (medium)
     if (count >= 4) {
         unsigned blocks = ((count - 4) >> 2) + 1;  // src: GUESS (medium)

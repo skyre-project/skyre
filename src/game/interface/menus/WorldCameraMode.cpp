@@ -80,7 +80,7 @@ namespace {
 // Struct_1409a0600_flaggedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a0600_flaggedObj {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short flags;  // 10  src: GUESS (low) (field of TESWaterReflections)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1409a0600_flaggedObj) == 0x18, "Struct_1409a0600_flaggedObj layout");
@@ -247,7 +247,7 @@ void WorldCameraMode::UndoCameraMoveTransition() {
         (*(void**)&g_WorldCameraMode_ptr) = 0;
         flaggedObj = (Struct_1409a0600_flaggedObj*)TESWaterSystem_FindWaterReflectionCubeMap(TESWaterSystem_pInstance, 0);
         if (flaggedObj)
-            flaggedObj->unk10 &= 0xefff;
+            flaggedObj->flags &= 0xefff;
         TESWaterSystem_pInstance->worldSpace = nullptr;
         WorldCameraMode_bUndidCameraMoveTransition = 1;
     }

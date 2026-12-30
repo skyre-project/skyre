@@ -11,7 +11,7 @@ namespace {
 // Struct_1413290e0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413290e0_ptr {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413290e0_ptr) == 0x4C0, "Struct_1413290e0_ptr layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1413290e0_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413290e0_v27 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413290e0_v27) == 0x1A78, "Struct_1413290e0_v27 layout");
 }
@@ -166,7 +166,7 @@ struct StringPair {
 extern "C" void* sub_1413290e0(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, char** requestTexts /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     Holder holder;
     (*(void (**)(void*, Holder*))(*(void***)factory + 3))(factory, &holder);
-    ((Struct_1413290e0_ptr*)holder.ptr)->unk4B8 = key;
+    ((Struct_1413290e0_ptr*)holder.ptr)->userID = key;
 
     Out out;
     bnet_UserRegistry_Find(&out, key);
@@ -274,7 +274,7 @@ extern "C" void* sub_1413290e0(char* object /* src: GUESS (low) */, unsigned lon
         taskHolder.deleter = &bnet_DeleteObject_27d30;
 
         Struct_1413290e0_v27* globalContext = (Struct_1413290e0_v27*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(globalContext->unk1A70, object, &taskHolder);
+        bnet_Network_StartRequest(globalContext->network, object, &taskHolder);
         if (taskHolder.deleter)
             taskHolder.deleter(taskHolder.ptr);
         taskHolder.ptr = nullptr;

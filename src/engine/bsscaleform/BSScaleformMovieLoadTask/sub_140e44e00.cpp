@@ -7,7 +7,7 @@ namespace {
 // Struct_140e44e00_tag: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140e44e00_tag {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x48];          // 20
+    unsigned char textFormat[0x48];          // 20  src: GUESS (medium)
     unsigned char unk68[0x20];          // 68
 };
 static_assert(sizeof(Struct_140e44e00_tag) == 0x88, "Struct_140e44e00_tag layout");
@@ -34,7 +34,7 @@ extern "C" void sub_140e44e00(Struct_140e44b80* array /* src: GUESS (medium) */,
         u64 remaining = oldCount - newCount;  // src: GUESS (medium)
         if (oldCount != newCount) {
             // shrink: destroy elements from the tail, last to first
-            char* elem = (char*)((Struct_140e44e00_tag*)array->entries)[oldCount - 1].unk20;  // src: GUESS (medium)
+            char* elem = (char*)((Struct_140e44e00_tag*)array->entries)[oldCount - 1].textFormat;  // src: GUESS (medium)
             do {
                 GFxTextParagraphFormat_FreeTabStops(elem + 0x48);
                 GFxTextFormat_dtor(elem);

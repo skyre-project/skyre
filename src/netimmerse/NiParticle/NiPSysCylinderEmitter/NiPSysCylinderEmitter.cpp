@@ -17,7 +17,7 @@ namespace {
 // Struct_140f9f2c0_clone: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f9f2c0_clone {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int emitterHeight;  // 7C  src: GUESS (low) (field of NiPSysCylinderEmitter)
 };
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -87,7 +87,7 @@ NiObject* NiPSysCylinderEmitter::CreateClone(void* cloningProcess /* src: GUESS 
     NiPSysCylinderEmitter_140f9f2c0* clone = new NiPSysCylinderEmitter_140f9f2c0();  // src: GUESS (medium)
     NiPSysVolumeEmitter_CopyMembers(reinterpret_cast<__int64>((char*)this), reinterpret_cast<__int64>(clone), reinterpret_cast<__int64>(cloningProcess));
     *(uint32_t*)&clone->radiusAndHeight = *reinterpret_cast<uint32_t*>((char*)&this->emitterRadius);
-    ((Struct_140f9f2c0_clone*)clone)->unk7C = *reinterpret_cast<uint32_t*>((char*)&this->emitterHeight);
+    ((Struct_140f9f2c0_clone*)clone)->emitterHeight = *reinterpret_cast<uint32_t*>((char*)&this->emitterHeight);
     return (NiObject*)(clone);
 }
 

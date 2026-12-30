@@ -46,7 +46,7 @@ namespace {
 // Struct_1405ea0c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESAudio::ScriptedMusicState by the code it comes from or goes to, field names from there)
 struct Struct_1405ea0c0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char musicTypeCapacity[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESAudio__ScriptedMusicState)
     unsigned int currentTypesSize;                 // 28
 };
 static_assert(sizeof(Struct_1405ea0c0_self) == 0x2C, "Struct_1405ea0c0_self layout");
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1405ea0c0_self) == 0x2C, "Struct_1405ea0c0_self layo
 namespace {
 // Struct_1405ea0c0_entryArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ea0c0_entryArr {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* values;  // 08  src: GUESS (low)
 };
@@ -79,7 +79,7 @@ TESAudio__ScriptedMusicState* TESAudio__ScriptedMusicState::sub_1405eaf70(unsign
 void TESAudio__ScriptedMusicState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, __int64 aw3 /* src: GUESS (low) */, __int64 aw4 /* src: GUESS (low) */) {
     SKD_FN(1405ea0c0);
     Struct_1405ea0c0_self* self = (Struct_1405ea0c0_self*)this;
-    Struct_1405ea0c0_entryArr* entryArr = (Struct_1405ea0c0_entryArr*)&self->unk10;  // src: GUESS (low) inline array at +0x10
+    Struct_1405ea0c0_entryArr* entryArr = (Struct_1405ea0c0_entryArr*)&self->musicTypeCapacity;  // src: GUESS (low) inline array at +0x10
     uint32_t count = entryArr ? self->currentTypesSize : 0;  // src: GUESS (medium) element count at +0x28
     buf->SaveVariableSizedValue(count, (void*)aw3, (void*)aw4);
     if (count) {
@@ -87,7 +87,7 @@ void TESAudio__ScriptedMusicState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
         u64 rem = count;  // src: GUESS (high) loop counter
         do {
             char* values = (char*)&entryArr->values;  // src: GUESS (low) inline storage when flag is non-negative
-            if (entryArr->unk00 >= 0) {
+            if (entryArr->capacity >= 0) {
                 values = (char*)entryArr->values;  // heap pointer used when flag is negative
             }
             buf->WriteTag3(*(unsigned long long*)(values + off));

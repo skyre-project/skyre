@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1411da590_src) == 0x80, "Struct_1411da590_src layout
 namespace {
 // Struct_1411da590_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411da590_dst {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x74];
     unsigned int oldCount;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
@@ -128,7 +128,7 @@ extern "C" char sub_1411da590(Struct_1411da590_src* src, Struct_1411da590_dst* d
     }
 
     // Grow destination capacity before copying (high bit of +0 is a flag)
-    unsigned dstCap = dst->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium) current capacity
+    unsigned dstCap = dst->capacity & 0x7FFFFFFFu;  // src: GUESS (medium) current capacity
     if (dstCap < srcCount) {
         SmallAllocFunctorNoReset fn(((void*)dst));
         unsigned char allocOk = BSTArrayBase_SetAllocSize(&dst->oldCount, &fn, dstCap, srcCount, 0x38);  // src: GUESS (medium) growth result
@@ -150,7 +150,7 @@ extern "C" char sub_1411da590(Struct_1411da590_src* src, Struct_1411da590_dst* d
                 unsigned newElemIdx;  // src: GUESS (medium) slot allocated for a new element
                 {
                     SmallAllocFunctor fn(((void*)dst));
-                    newElemIdx = BSTArrayBase_AddUninitialized(&dst->oldCount, &fn, dst->unk00 & 0x7FFFFFFFu, 0x38);
+                    newElemIdx = BSTArrayBase_AddUninitialized(&dst->oldCount, &fn, dst->capacity & 0x7FFFFFFFu, 0x38);
                 }
                 if (newElemIdx != 0xFFFFFFFFu) {
                     Struct_1411b6600* dstElem = (Struct_1411b6600*)&((Struct_1411da590_srcElem_el*)(getData(dst)))[newElemIdx];  // src: GUESS (medium) destination record

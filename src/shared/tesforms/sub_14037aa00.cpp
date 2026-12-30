@@ -21,7 +21,7 @@ namespace {
 // Struct_14037aa00_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14037aa00_table {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int eventCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14037aa00_table) == 0x18, "Struct_14037aa00_table layout");
@@ -77,7 +77,7 @@ extern "C" char sub_14037aa00(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         unsigned int i = 0;  // src: GUESS (medium)
         do {
             Struct_14037aa00_table* table = (Struct_14037aa00_table*)get_singleton_1431dfd00();  // src: GUESS (medium)
-            if (i >= table->unk10) {
+            if (i >= table->eventCount) {
                 if (eventIndex == 0xFFFFFFFF)
                     return 0;
                 break;

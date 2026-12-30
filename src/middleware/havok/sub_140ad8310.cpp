@@ -8,8 +8,8 @@
 namespace {
 // Struct_140ad8310_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad8310_self {
-    void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    void* tracks;                        // 00  src: GUESS (medium)
+    unsigned char isOwner;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140ad8310_self) == 0x10, "Struct_140ad8310_self layout");
@@ -49,14 +49,14 @@ __forceinline void lifoFree(char* p, int n) {
 }
 }
 extern "C" void** sub_140ad8310(Struct_140ad8310_self* self, unsigned a, unsigned b, unsigned c, unsigned d, int count, unsigned e) {
-    self->unk08 = 1;
+    self->isOwner = 1;
     int bytes = (count * 3 * 2 + 0x7f) & ~0x7f;
     char* tmp = lifoAlloc(bytes);
     hkbGeneratorOutput_InitTrackDescriptors(a, b, c, d, e, count, tmp);
     unsigned size = hkbGeneratorOutput_ComputeSize(count, tmp);
     void* heap = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
     void* data = hkMemoryRouter_easyAlloc(heap, size & 0xfffffff0);
-    self->unk00 = data;
+    self->tracks = data;
     hkbGeneratorOutput_BuildHeader(size, count, tmp, data);
     lifoFree(tmp, bytes);
     return (void**)self;

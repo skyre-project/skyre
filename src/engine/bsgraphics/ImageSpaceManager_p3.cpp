@@ -16,7 +16,7 @@ namespace {
 // Struct_1414edbf0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414edbf0_subObj {
     unsigned char _pad_0[0x88];
-    bool unk88;  // 88
+    bool isEnabled;  // 88  src: GUESS (low)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_1414edbf0_subObj) == 0x90, "Struct_1414edbf0_subObj layout");
@@ -126,11 +126,11 @@ void ImageSpaceManager::RenderEffectPasses(unsigned int rtA /* src: GUESS (low) 
             BSGraphics_Renderer_ApplyState(BSGraphics_gRenderer, 0);
             Struct_1414edbf0_subObj* subObj = (Struct_1414edbf0_subObj*)(((Struct_1414ea2d0*)this->effects.data))->unk110;
             if (!g_DynamicResolution_Execute_int && subObj) {
-                subObj->unk88 = false;
+                subObj->isEnabled = false;
             }
             ImageSpaceManager_RenderEffect_ee060(this, 0x22, nextTarget, 0x4B, nullptr);
             if (!g_DynamicResolution_Execute_int && subObj) {
-                subObj->unk88 = true;
+                subObj->isEnabled = true;
             }
             g_Main_Swap_int_2 = savedFlag;
             if (g_ImageSpaceManager_RenderEffectPasses_data != nextTarget || g_ImageSpaceManager_RenderEffectPasses_data_2 != 3) {

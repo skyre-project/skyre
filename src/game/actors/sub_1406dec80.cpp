@@ -54,7 +54,7 @@ extern "C" void UIUtils_PlayMenuSound_920a0(const char* sound);  // 1409920a0: P
 
 // The slot that is being filled, for functions this one calls indirectly.
 static __forceinline void*& SlotInProgress() {
-    return ((ModuleTlsBlock**)__readgsqword(0x58))[_tls_index]->unk680;
+    return ((ModuleTlsBlock**)__readgsqword(0x58))[_tls_index]->slotCurrentlyBeingReplaced;
 }
 
 static __forceinline bool IsSpellOrWeapon(const TESForm* form) {

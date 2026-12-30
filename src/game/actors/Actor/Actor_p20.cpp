@@ -23,7 +23,7 @@ namespace {
 // Struct_1406d6d40_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d6d40_info {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char flags;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_1406d6d40_info) == 0x40, "Struct_1406d6d40_info layout");
@@ -73,7 +73,7 @@ void Actor::SetSelectedSpell(int aeWhichHand /* name src: FO4_PDB */, SpellItem*
     if (obj != 0) {
         Struct_1406d6d40_info* info = (Struct_1406d6d40_info*)(char*)obj->GetEquipSlot();  // src: GUESS (low)
         // flag bit 0x38 set: fall back to slot 0 before the tail call
-        if (info != 0 && (info->unk38 & 1) != 0) {
+        if (info != 0 && (info->flags & 1) != 0) {
             Actor_DoSetSelectedSpell(this, 0, apSelectedSpell);
             slotIdx = 1;
         }

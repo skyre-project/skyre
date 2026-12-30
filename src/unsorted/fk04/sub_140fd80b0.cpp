@@ -7,7 +7,7 @@ namespace {
 // Struct_140fd80b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd80b0_self_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd80b0_self_2) == 0x130, "Struct_140fd80b0_self_2 layout");
 }
@@ -45,7 +45,7 @@ extern "C" void sub_140fd80b0(Struct_140fd80b0_self* self, Struct_140fd6a60* nod
         } else {
             cur = _InterlockedCompareExchange(state, 0x40000000, expected);
             if (cur == expected) {
-                BSResource_EntryBucketQueue_Push_64e40(((Struct_140fd80b0_self_2*)self)->unk128, node, self->unk428 + 0x1F);
+                BSResource_EntryBucketQueue_Push_64e40(((Struct_140fd80b0_self_2*)self)->releaseQueue, node, self->unk428 + 0x1F);
                 return;
             }
         }

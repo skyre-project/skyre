@@ -25,7 +25,7 @@ namespace {
 struct Struct_140c63470_oldObj {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c63470_oldObj) == 0x10, "Struct_140c63470_oldObj layout");
 }
@@ -66,7 +66,7 @@ extern "C" unsigned long DAT_14325a844;
 namespace {
 // Struct_140c5d680_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5d680_p {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char vtbl[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5d680_p) == 0x8, "Struct_140c5d680_p layout");
 }
@@ -138,7 +138,7 @@ void PointerArrayImplementation::setObject(int index /* src: GUESS (high) */, ch
     if (old) {
         // Release the previous entry; the last reference deletes it
         Struct_140c63470_oldObj* oldObj = (Struct_140c63470_oldObj*)old;
-        if (--oldObj->unk0C == 0)
+        if (--oldObj->refCount == 0)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     ((char**)this->elements)[index] = newObj;
@@ -160,7 +160,7 @@ void* PointerArrayImplementation::Construct_140c5d680(hkPooledAllocator* a2, hkD
     p->elements = 0;
     p->elementCount = 0;
     p->capacityAndFlags = 0x80000000u;
-    *reinterpret_cast<void**>((char*)((Struct_140c5d680_p*)p)->unk00) = vtbl_141a18288;
+    *reinterpret_cast<void**>((char*)((Struct_140c5d680_p*)p)->vtbl) = vtbl_141a18288;
     p->allocator = a2;
     if (classDict) {
         ++*reinterpret_cast<uint32_t*>(&classDict->count);

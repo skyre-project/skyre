@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140bad2c0_unk00) == 0x60, "Struct_140bad2c0_unk00 la
 namespace {
 // Struct_140bad2c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bad2c0_self {
-    Struct_140bad2c0_unk00* unk00;  // 00
+    Struct_140bad2c0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC8];
     unsigned long long motor;  // D0  src: GUESS (medium)
 };
@@ -31,7 +31,7 @@ extern "C" void* DAT_14325a898;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140bad2c0(Struct_140bad2c0_self* self, unsigned long long* motor0 /* name src: FO4_PDB */, unsigned long long* motor1 /* name src: FO4_PDB */, unsigned long long* motor2 /* name src: FO4_PDB */) {
-    int v = (*(int (**)(void*))(self->unk00)->unk58)(self);
+    int v = (*(int (**)(void*))(self->vtbl)->unk58)(self);
     if (v == 2) {
         *motor0 = self->motor;
         *motor1 = 0;

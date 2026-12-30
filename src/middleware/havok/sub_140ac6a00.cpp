@@ -10,7 +10,7 @@ namespace {
 // Struct_140ac6a00_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac6a00_tls {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* heap;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac6a00_tls) == 0x60, "Struct_140ac6a00_tls layout");
 }
@@ -50,7 +50,7 @@ extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
     char* text = (char*)self->ragdollPoseHiResLocal;
     if (text) {
         Struct_140ac6a00_tls* tls = (Struct_140ac6a00_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryAllocator_SizedHeaderFree(tls->unk58, text);
+        hkMemoryAllocator_SizedHeaderFree(tls->heap, text);
     }
     hkMapBase_clearAndDeallocate_a66b0(&self->rigidBodyMap, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();

@@ -246,7 +246,7 @@ namespace {
 // Struct_1407e45b0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e45b0_objectReference {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e45b0_objectReference) == 0x48, "Struct_1407e45b0_objectReference layout");
 }
@@ -255,7 +255,7 @@ namespace {
 // Struct_1407e45b0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e45b0_refObj {
     unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
+    void* placedObject;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e45b0_refObj) == 0xC0, "Struct_1407e45b0_refObj layout");
 }
@@ -1130,14 +1130,14 @@ void Explosion::Initialize() {
     desc.f4 = 3;
     desc.f8 = 0x1010001;
 
-    char* subObj = (char*)((Struct_1407e45b0_objectReference*)this->data.objectReference)->unk40;  // src: GUESS (low) sub-object of the reference
+    char* subObj = (char*)((Struct_1407e45b0_objectReference*)this->data.objectReference)->model;  // src: GUESS (low) sub-object of the reference
     const char* name = ((TESModel*)subObj)->GetModel();  // src: GUESS (medium) name from sub-object vtable slot 4
     BSModelDB_Request(name, &this->explosionDBHandle, &desc, 0);
 
     unsigned int flags = pSaveLoadGame->globalFlags;  // src: GUESS (low) global settings word
     if (((unsigned char)(flags >> 1) & 1) == 0) {
         TESBoundObject* refObj = this->data.objectReference;  // src: GUESS (medium) base reference of this
-        undefined** resourceTable = (undefined**)((Struct_1407e45b0_refObj*)refObj)->unkB8;  // src: GUESS (low) resource table at +0xB8
+        undefined** resourceTable = (undefined**)((Struct_1407e45b0_refObj*)refObj)->placedObject;  // src: GUESS (low) resource table at +0xB8
         if (resourceTable) {
             undefined8* parentCellArg = (undefined8*)this->parentCell;  // src: GUESS (medium) parent cell passed to the creator
             undefined8 handleArg = g_pTESDataHandler;  // src: GUESS (low) handle constant
@@ -2367,7 +2367,7 @@ long long Explosion::Release3DRelatedData() {
     NiAVObject* obj3D = this->Get3D2();  // src: GUESS (medium)
     if (obj3D) {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-        unsigned* tlsTag = &tls[g_tls_index]->allocTag;  // src: GUESS (low)
+        unsigned* tlsTag = &tls[g_tls_index]->memContext;  // src: GUESS (low)
         TagScope_1407e8b70 tg(tlsTag, 0x60);  // src: GUESS (medium) RAII restore of the TLS tag on scope exit
         NiNode* rootNode = obj3D->AsNode();  // src: GUESS (medium)
         if (rootNode && TESObjectREFR_HasAddonFlags(rootNode))

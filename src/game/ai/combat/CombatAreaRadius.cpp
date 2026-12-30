@@ -25,8 +25,8 @@ namespace {
 // Struct_14080ea70_resolvedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080ea70_resolvedRef {
     unsigned char _pad_0[0x20];
-    Struct_14080ea70_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14080ea70_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080ea70_resolvedRef) == 0x30, "Struct_14080ea70_resolvedRef layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_14080e8e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080e8e0_a2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long locationSpace;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080e8e0_a2) == 0x18, "Struct_14080e8e0_a2 layout");
 }
@@ -186,10 +186,10 @@ long long CombatAreaRadius::SetupPathingRequest(Struct_14080ea70* request /* src
         request->unkAC = adjustedRadius;
     }
     if (resolvedRef) {
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&resolvedRef->unk28, -1);  // src: GUESS (medium) refcount decrement
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&resolvedRef->refCount, -1);  // src: GUESS (medium) refcount decrement
         retval = (unsigned)(prevCount - 1);
         if ((((unsigned)(prevCount - 1)) & 0x3FF) == 0)
-            ((NiRefObject*)&resolvedRef->unk20)->DeleteThis();
+            ((NiRefObject*)&resolvedRef->handleRefObject)->DeleteThis();
     }
     return retval;
 }
@@ -243,7 +243,7 @@ CombatAreaRadius* CombatAreaRadius::DeletingDtor(unsigned int flags /* src: GUES
 bool CombatAreaRadius::CheckLocation_14080e8e0(void* a2__p) {
     SKD_FN(14080e8e0);
     Struct_14080e8e0_a2* location = (Struct_14080e8e0_a2*)a2__p;
-    if (location->unk10 == this->locationSpace)
+    if (location->locationSpace == this->locationSpace)
         return ((bool (*)(void*, void*))(*(CombatAreaRadius_vtbl**)this)->CheckLocation_6)(this, location);
     return false;
 }

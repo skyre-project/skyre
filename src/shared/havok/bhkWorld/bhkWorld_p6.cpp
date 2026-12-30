@@ -23,7 +23,7 @@ namespace {
 // Struct_14104cb90_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14104cb90_owner {
     unsigned char _pad_0[0x18];
-    signed char unk18;  // 18
+    signed char flags;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104cb90_owner) == 0x19, "Struct_14104cb90_owner layout");
 }
@@ -52,7 +52,7 @@ bool bhkWorld::SetMotion(NiAVObject* self, int value /* src: GUESS (medium) */, 
     if (force == 0) {
         Struct_14104cb90_owner* owner = (Struct_14104cb90_owner*)NiObjectNET_GetTypedExtraData((NiNode*)self);  // src: GUESS (medium) -- owner lookup result
         if (owner == 0) return false;
-        if ((owner->unk18 & 2) == 0) return false;
+        if ((owner->flags & 2) == 0) return false;
     }
     Ev e;
     e.q = 0;

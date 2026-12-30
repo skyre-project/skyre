@@ -8,7 +8,7 @@ namespace {
 // Struct_140c052e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c052e0_p {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char ownerOffset;  // 05  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c052e0_p) == 0x6, "Struct_140c052e0_p layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140c052e0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c052e0_v4 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int type;  // 18  src: GUESS (low) (field of hkpShape)
 };
 static_assert(sizeof(Struct_140c052e0_v4) == 0x1C, "Struct_140c052e0_v4 layout");
 }
@@ -28,7 +28,7 @@ extern "C" float sub_140c052e0(hkpWorldLinearCaster* caster /* src: GUESS (mediu
     hkpWorldLinearCaster* self = (hkpWorldLinearCaster*)caster;
     Struct_140c052e0_p* p = (Struct_140c052e0_p*)candidate;
     char tmp;
-    char* partner = (char*)p + p->unk05;
+    char* partner = (char*)p + p->ownerOffset;
     Struct_140c052e0_v4* partnerShape = (Struct_140c052e0_v4*)*(char**)partner;
     if (partnerShape != 0) {
         char* ownCollidable = (char*)self->collidableA;
@@ -37,7 +37,7 @@ extern "C" float sub_140c052e0(hkpWorldLinearCaster* caster /* src: GUESS (mediu
             char* res = ((char* (*)(void*, char*, void*, void*))(*(hkpCollidableCollidableFilter_vtbl**)vt)->isCollisionEnabled)((char*)vt, &tmp, ownCollidable, partner);
             if (*res) {
                 char* base = (char*)self->shapeInput.dispatcher;
-                unsigned char b = *(unsigned char*)(base + partnerShape->unk18 + ((long long)self->typeA << 5) + 0x2b0);
+                unsigned char b = *(unsigned char*)(base + partnerShape->type + ((long long)self->typeA << 5) + 0x2b0);
                 (*(void (**)(void*, void*, void*, void*, void*))(base + 0x28 * ((long long)b + 0x45)))(
                     (void*)self->collidableA, partner, (char*)&self->shapeInput,
                     (void*)self->castCollector, (void*)self->startPointCollector);

@@ -6,7 +6,7 @@ namespace {
 // Struct_1412558d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412558d0_a1 {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* userContentManager;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412558d0_a1) == 0xD0, "Struct_1412558d0_a1 layout");
 }
@@ -24,7 +24,7 @@ extern "C" long long sub_1412bdc00(void* a, void* b);
 extern "C" long long sub_1412558d0(Struct_1412558d0_a1* self /* src: GUESS (medium) */, Struct_1412558d0_a2* object /* src: GUESS (low) */) {
     long long userContentManager = -1;
     if (((char*)self)[9]) {
-        void* unkC8 = self->unkC8;
+        void* unkC8 = self->userContentManager;
         if (unkC8) {
             // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v9) +0x0, v10 +0x38} as ONE object (were separate locals)
             alignas(16) unsigned char slf_buf[0x8 + 0x40];
@@ -38,7 +38,7 @@ extern "C" long long sub_1412558d0(Struct_1412558d0_a1* self /* src: GUESS (medi
             void* unk38 = object->function;
             if (unk38) {
                 copy = (*(void* (**)(void*, char*))(*(char**)unk38))(unk38, buf);
-                unkC8 = self->unkC8;
+                unkC8 = self->userContentManager;
             }
             userContentManager = sub_1412bdc00(unkC8, buf);
         }

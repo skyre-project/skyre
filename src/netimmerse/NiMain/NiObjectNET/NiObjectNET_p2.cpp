@@ -25,7 +25,7 @@ namespace {
 // Struct_140eeb7a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eeb7a0_entry {
     unsigned char _pad_0[0x8];
-    Struct_140eeb7a0_entry* unk08;  // 08
+    Struct_140eeb7a0_entry* parentRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eeb7a0_entry) == 0x10, "Struct_140eeb7a0_entry layout");
 }
@@ -314,7 +314,7 @@ NiMultiTargetTransformController* NiObjectNET::GetController(void* pkRTTI /* nam
     SKD_FN(140eeb7a0);
     NiTimeController* ctrl = this->controllers;  // head of the controller chain at +0x18  // src: GUESS (medium)
     while (ctrl) {
-        for (Struct_140eeb7a0_entry* entry = (Struct_140eeb7a0_entry*)(void**)ctrl->GetRTTI(); entry; entry = entry->unk08)  // src: GUESS (low)
+        for (Struct_140eeb7a0_entry* entry = (Struct_140eeb7a0_entry*)(void**)ctrl->GetRTTI(); entry; entry = entry->parentRtti)  // src: GUESS (low)
             if (entry == pkRTTI) return (NiMultiTargetTransformController*)ctrl;
         ctrl = ctrl->next;  // next controller at +0x40  // src: GUESS (medium)
     }

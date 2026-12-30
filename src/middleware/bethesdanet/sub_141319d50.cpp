@@ -10,7 +10,7 @@ namespace {
 // Struct_141319d50_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141319d50_ptr {
     unsigned char _pad_0[0x4C0];
-    unsigned long long unk4C0;  // 4C0
+    unsigned long long userID;  // 4C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141319d50_ptr) == 0x4C8, "Struct_141319d50_ptr layout");
 }
@@ -68,7 +68,7 @@ extern "C" long long* sub_141319d50(long long* object /* src: GUESS (low) */, un
     } else {
         Unique u20;
         (*(void* (**)(void*, Unique*))(*(char**)callback + 0x18))(callback, &u20);
-        ((Struct_141319d50_ptr*)u20.ptr)->unk4C0 = key;
+        ((Struct_141319d50_ptr*)u20.ptr)->userID = key;
         Out out;
         bnet_UserRegistry_Find(&out, key);
         if (g_bnet_Legal_NoSession == out.ptr) {

@@ -5,7 +5,7 @@ namespace {
 // Struct_1413c88a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c88a0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capturedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413c88a0_a1) == 0x10, "Struct_1413c88a0_a1 layout");
 }
@@ -16,7 +16,7 @@ struct SubTmp {
 extern "C" void* bnet_std_Functional_ctor_c8280(void* out, void** key, void* buffer, unsigned long long room);  // 1413c8280
 
 extern "C" void** sub_1413c88a0(Struct_1413c88a0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    void* unk08 = self->unk08;
+    void* unk08 = self->capturedState;
     SubTmp t;
     try {
         void** r = (void**)bnet_std_Functional_ctor_c8280(&t, &unk08, buffer, room);

@@ -6,7 +6,7 @@ namespace {
 // Struct_140e53470_movieDef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e53470_movieDef {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int RefCount;  // 08  src: GUESS (low) (field of GFxTextCompositionString)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e53470_movieDef) == 0x10, "Struct_140e53470_movieDef layout");
@@ -19,7 +19,7 @@ extern "C" void sub_140e53470(GFxTextEditorKit* self /* src: GUESS (high) */) {
     Struct_140e53470_movieDef* movieDef = ((Struct_140e53470_movieDef*)self->pComposStr);  // src: GUESS (medium)
     if (movieDef) {
         // extra ref keeps the object alive while the slot is cleared
-        ++movieDef->unk08;
+        ++movieDef->RefCount;
         char* ref = (char*)((self->pComposStr));  // src: GUESS (medium)
         if (ref)
             GRefCountNTSImpl_Release(ref);

@@ -10,7 +10,7 @@ struct Struct_14101e300_self {
     unsigned char half;  // 67  src: GUESS (low)
     unsigned char _pad_68[0xC4];
     unsigned char unk12C;               // 12C
-    unsigned char unk12D;               // 12D
+    unsigned char shouldDecrease;               // 12D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101e300_self) == 0x12E, "Struct_14101e300_self layout");
 }
@@ -31,5 +31,5 @@ extern "C" void sub_14101e300(Struct_14101e300_self* self, float val) {
     if (half)
         high *= 0.5f;
     self->unk12C = 0;
-    self->unk12D = val > high;
+    self->shouldDecrease = val > high;
 }

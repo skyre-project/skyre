@@ -7,7 +7,7 @@ namespace {
 struct Struct_14146e1d0_a1 {
     unsigned char _pad_0[0x8];
     long long written;                    // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146e1d0_a1) == 0x18, "Struct_14146e1d0_a1 layout");
 }
@@ -17,7 +17,7 @@ extern "C" long long sub_14146e1d0(Struct_14146e1d0_a1* self /* src: GUESS (medi
     char* ap = (char*)&format + 8;
     int written;
     if ((int)((int (*)(char*, unsigned, char*, char*))bnet_FormatText_Thunk)(nullptr, 0, format, ap) >= 0) {
-        written = ((int (*)(char*, unsigned, char*, char*))bnet_FormatText_Thunk)((char*)&self->unk10, 0xC8u, format, ap);
+        written = ((int (*)(char*, unsigned, char*, char*))bnet_FormatText_Thunk)((char*)&self->text, 0xC8u, format, ap);
         if (written >= 0 && (unsigned long long)(long long)written <= 0xC7) {
             self->written = written;
             return (long long)self;

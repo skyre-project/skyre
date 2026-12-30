@@ -8,7 +8,7 @@ namespace {
 // Struct_1405e8570_v0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8570_v0 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e8570_v0) == 0x38, "Struct_1405e8570_v0 layout");
 }
@@ -22,7 +22,7 @@ BSEventNotifyControl DefaultObjectInitListener::ProcessEvent() {
     SKD_FN(1405e8570);
     TESForm* defaultObj = BGSDefaultObjectManager_GetDefaultObject(0x89);  // src: GUESS (confidence: high)
     if (defaultObj)
-        NonDialogSubCategory_pNonDialogVoiceCategory = ((Struct_1405e8570_v0*)defaultObj)->unk30;
+        NonDialogSubCategory_pNonDialogVoiceCategory = ((Struct_1405e8570_v0*)defaultObj)->soundCategory;
     else
         NonDialogSubCategory_pNonDialogVoiceCategory = 0;
     return BSEventNotifyControl::kContinue;

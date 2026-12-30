@@ -9,7 +9,7 @@ namespace {
 // Struct_140bc8920_v28a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc8920_v28a {
     unsigned char _pad_0[0x400];
-    unsigned long long unk400;  // 400
+    unsigned long long next;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc8920_v28a) == 0x408, "Struct_140bc8920_v28a layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140bc8920_v21: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc8920_v21 {
     unsigned char _pad_0[0x400];
-    long long unk400;  // 400
+    long long next;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc8920_v21) == 0x408, "Struct_140bc8920_v21 layout");
 }
@@ -74,7 +74,7 @@ extern "C" void sub_140bc8920(Struct_140bc70d0* self /* src: GUESS (medium) (buc
                 if (!list_tail || (newSlot = q.v28b, q.v28b == list_tail + 0x80)) {
                     newSlot = (P)q.v28a;
                     if (q.v28a)
-                        q.v28a = ((Struct_140bc8920_v28a*)q.v28a)->unk400;
+                        q.v28a = ((Struct_140bc8920_v28a*)q.v28a)->next;
                     else
                         newSlot = (P)AllocateFromScrapHeap(&q, 0x408);
                     newSlot[0x80] = 0;
@@ -185,7 +185,7 @@ extern "C" void sub_140bc8920(Struct_140bc70d0* self /* src: GUESS (medium) (buc
     freeList = q.v28a;
     if (q.v28a) {
         do {
-            unk400 = ((Struct_140bc8920_v21*)freeList)->unk400;
+            unk400 = ((Struct_140bc8920_v21*)freeList)->next;
             DeallocateFromScrapHeap(&q, (void*)freeList);
             freeList = unk400;
             q.v28a = unk400;

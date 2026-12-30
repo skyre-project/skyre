@@ -15,7 +15,7 @@ namespace {
 // Struct_14085aad0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085aad0_target {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int ownerHandle;  // 10  src: GUESS (low) (field of CombatTargetLocation)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14085aad0_target) == 0x18, "Struct_14085aad0_target layout");
@@ -114,7 +114,7 @@ namespace {
 // Struct_14085b170_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085b170_t {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int ownerHandle;  // 10  src: GUESS (low) (field of CombatTargetLocation)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14085b170_t) == 0x18, "Struct_14085b170_t layout");
@@ -263,7 +263,7 @@ namespace {
 // Struct_14085b750_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085b750_owner {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int ownerHandle;  // 10  src: GUESS (low) (field of CombatTargetLocation)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14085b750_owner) == 0x18, "Struct_14085b750_owner layout");
@@ -352,7 +352,7 @@ namespace {
 // Struct_14085aa80_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085aa80_subobj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char sectorCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085aa80_subobj) == 0x18, "Struct_14085aa80_subobj layout");
 }
@@ -360,7 +360,7 @@ namespace {
 // Struct_14085aa80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085aa80_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sectors[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085aa80_self) == 0x10, "Struct_14085aa80_self layout");
 }
@@ -385,7 +385,7 @@ namespace {
 // Struct_14085bcc0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085bcc0_unk08_el {
     unsigned char _pad_0[0x10];
-    Struct_14085bcc0_entry* unk10;  // 10
+    Struct_14085bcc0_entry* location;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085bcc0_unk08_el) == 0x18, "Struct_14085bcc0_unk08_el layout");
 }
@@ -393,7 +393,7 @@ namespace {
 // Struct_14085bcc0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085bcc0_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int ownerHandle;  // 10  src: GUESS (low) (field of CombatTargetLocation)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14085bcc0_entry) == 0x18, "Struct_14085bcc0_entry layout");
@@ -425,7 +425,7 @@ bool CombatTargetReservation::FindTargetReservations(unsigned int* targetIdPtr /
     if (count != 0) {
         while (true) {
             Struct_14085aad0_target* target = (Struct_14085aad0_target*)tempArr.data[idx].target;  // src: GUESS (medium)
-            if (target && target->unk10 == targetId) {
+            if (target && target->ownerHandle == targetId) {
                 CombatTargetReservationUtilities_ClearReservation((char*)&tempArr, idx);
                 count = tempArr.base.size;
                 break;
@@ -532,7 +532,7 @@ void* CombatTargetReservation::ReserveTarget(int* targetIdPtr /* src: GUESS (med
     if (count) {
         while (true) {
             Struct_14085b170_t* t = (Struct_14085b170_t*)data[idx].target;
-            if (t && t->unk10 == targetId) {
+            if (t && t->ownerHandle == targetId) {
                 CombatTargetReservationUtilities_ClearReservation(reinterpret_cast<char*>(&arr), idx);
                 count = arr.base.size;
                 data = arr.data;
@@ -707,7 +707,7 @@ char CombatTargetReservation::GetUnreservedAngle(uint32_t* targetId /* src: GUES
 
     while (true) {
         Struct_14085b750_owner* owner = (Struct_14085b750_owner*)entries[idx].owner;  // src: GUESS (medium)
-        if (owner && owner->unk10 == target)
+        if (owner && owner->ownerHandle == target)
             break;
         if (++idx >= count)
             goto check_existing;
@@ -850,9 +850,9 @@ int* CombatTargetReservation::Construct_14085aa80(int value /* src: GUESS (low) 
     Struct_14085aa80_self* self /* src: GUESS (medium) */ = (Struct_14085aa80_self*)this;
     try {
         *(int*)self = value;
-        Struct_14085aa80_subobj* subobj = (Struct_14085aa80_subobj*)self->unk08;  // src: GUESS (medium) sub-object at +0x8
+        Struct_14085aa80_subobj* subobj = (Struct_14085aa80_subobj*)self->sectors;  // src: GUESS (medium) sub-object at +0x8
         BSTArrayHeapAllocator_ctor(subobj);
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&subobj->unk10);  // the array's count at +0x18 (retail: lea rcx,[rbx+0x10])
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&subobj->sectorCount);  // the array's count at +0x18 (retail: lea rcx,[rbx+0x10])
         return (int*)self;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -891,11 +891,11 @@ long long CombatTargetReservation::ClearReservation(Struct_14085bcc0* table /* s
     (void)ctx;
     if (count) {
         for (;;) {
-            Struct_14085bcc0_entry* entry = ((Struct_14085bcc0_unk08_el*)table->entries)[(unsigned long long)index].unk10;  // src: GUESS (medium)
+            Struct_14085bcc0_entry* entry = ((Struct_14085bcc0_unk08_el*)table->entries)[(unsigned long long)index].location;  // src: GUESS (medium)
             if (entry) {
                 keyVal = *key;
                 // match on the entry's 32-bit key field
-                if (entry->unk10 == (unsigned int)keyVal)
+                if (entry->ownerHandle == (unsigned int)keyVal)
                     break;
             }
             index = index + 1;

@@ -13,7 +13,7 @@ namespace {
 // Struct_1415e2370_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e2370_entry {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char itemNames[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e2370_entry) == 0x160, "Struct_1415e2370_entry layout");
 }
@@ -103,7 +103,7 @@ extern "C" void sub_1415e2370(Opaque_1415e2370_ctx* ctx /* src: GUESS (low) */, 
                 BSScrapArrayAllocator_Deallocate(&scrapArr);
                 scrapN[0] = 0;
             }
-            BSTArray_BSString_assign(&entry->unk158, &scrapArr);
+            BSTArray_BSString_assign(&entry->itemNames, &scrapArr);
             unsigned count = scrapN[0];  // src: GUESS (medium)
             void** cur = scrapArr.data;  // src: GUESS (medium)
             if (scrapN[0]) {

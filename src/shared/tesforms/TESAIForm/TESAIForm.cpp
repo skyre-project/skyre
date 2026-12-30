@@ -14,7 +14,7 @@ namespace {
 // Struct_1401de750_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401de750_this {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int aiFlags;  // 08  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_1401def00_apSaveGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401def00_apSaveGameBuffer {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
 };
 static_assert(sizeof(Struct_1401def00_apSaveGameBuffer) == 0x20, "Struct_1401def00_apSaveGameBuffer layout");
 }
@@ -85,7 +85,7 @@ void* TESAIForm::Construct() {
     *((long long*)this) = (long long)vtbl_1417f8f80;
     sub_1404a2600((long long*)&this->aiPackages);  // src: GUESS (low)
     // keep the reserved bits of the flags word, set bits 0x6010
-    ((Struct_1401de750_this*)((long long*)this))->unk08 = (((Struct_1401de750_this*)((long long*)this))->unk08 & 0xffe06010u) | 0x6010;
+    ((Struct_1401de750_this*)((long long*)this))->aiFlags = (((Struct_1401de750_this*)((long long*)this))->aiFlags & 0xffe06010u) | 0x6010;
     *(unsigned*)&this->aiData.aggroRadius[0] = 0;
     this->aiData.aggroRadius[2] = 0;
     return this;  // src: GUESS (low)
@@ -208,7 +208,7 @@ void TESAIForm::SetAIData(unsigned char* pAIData /* name src: FO4_PDB */) {
 // sub_1401def00: if bit 3 of *(u32*)(a2+0x1B) is set, pack a1's fields into a 20-byte record and call sub_140639f00; else return *(u32*)(a2+0x1B) >> 3.
 __int64 TESAIForm::SaveGame(char* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1401def00);
-    unsigned int bits = *(unsigned int*)((Struct_1401def00_apSaveGameBuffer*)apSaveGameBuffer)->unk1B >> 3;  // src: GUESS (medium)
+    unsigned int bits = *(unsigned int*)((Struct_1401def00_apSaveGameBuffer*)apSaveGameBuffer)->headerChangeFlags >> 3;  // src: GUESS (medium)
     if ((unsigned char)bits & 1) {
         unsigned int packed = *(unsigned int*)&this->aiData.aggression1;  // src: GUESS (medium)
         // record layout: 8 packed bytes, then three 32-bit words, filled from this

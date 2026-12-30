@@ -19,8 +19,8 @@ namespace {
 // Struct_141099760_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141099760_refObj {
     unsigned char _pad_0[0x10];
-    Struct_141099760_unk10* unk10;      // 10
-    int unk18;                          // 18
+    Struct_141099760_unk10* refBase;      // 10  src: GUESS (low)
+    int refCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141099760_refObj) == 0x20, "Struct_141099760_refObj layout");
@@ -52,8 +52,8 @@ extern "C" bool sub_141099760(ScrapArr* arr /* src: GUESS (medium) */, unsigned 
                 do {
                     if (*elem) {
                         Struct_141099760_refObj* refObj = (Struct_141099760_refObj*)*elem;  // src: GUESS (medium)
-                        if (_InterlockedExchangeAdd((volatile long*)&refObj->unk18, -1) == 1)
-                            ((NiRefObject*)&refObj->unk10)->DeleteThis();
+                        if (_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
+                            ((NiRefObject*)&refObj->refBase)->DeleteThis();
                     }
                     elem++;
                     remaining--;

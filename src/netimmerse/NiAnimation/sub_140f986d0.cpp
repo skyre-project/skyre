@@ -7,7 +7,7 @@ namespace {
 // Struct_140f986d0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f986d0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f986d0_obj) == 0x10, "Struct_140f986d0_obj layout");
 }
@@ -26,5 +26,5 @@ void WriteKeyTime_140f986d0(NiBinaryStream* out, const void* key) {
 // body: MUDCRAB (unmapped/support/FreeFunction_f986d0.cpp)
 extern "C" long long sub_140f986d0(Opaque_140f986d0_obj* obj /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */) {
     WriteKeyTime_140f986d0(stream->oStr, obj);  // src: GUESS (low)
-    return stream->SaveFixedString((long long*)((Struct_140f986d0_obj*)obj)->unk08);
+    return stream->SaveFixedString((long long*)((Struct_140f986d0_obj*)obj)->text);
 }

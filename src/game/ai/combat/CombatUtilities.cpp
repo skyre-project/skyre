@@ -192,7 +192,7 @@
 namespace {
 // Struct_14086b240_entry_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086b240_entry_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char form[0x10];  // 00  src: GUESS (low)
 };
 }
 extern "C" void* DAT_1431df300;
@@ -287,7 +287,7 @@ namespace {
 // Struct_140866220_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140866220_holder {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140866220_holder) == 0x10, "Struct_140866220_holder layout");
@@ -571,6 +571,6 @@ LABEL_16:
 __int64 CombatUtilities::Init() {
     SKD_FN(140866220);
     Struct_140866220_holder* holder = (Struct_140866220_holder*)bhkWorld_GetGravity(*(void**)ExteriorCellSingleton_pInstance);  // src: GUESS (low)
-    *(float*)CombatUtilities_fWorldGravity = holder->unk08 * -69.991249f;
+    *(float*)CombatUtilities_fWorldGravity = holder->z * -69.991249f;
     return (__int64)holder;
 }

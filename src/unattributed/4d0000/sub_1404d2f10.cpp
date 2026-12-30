@@ -6,7 +6,7 @@ namespace {
 // Struct_1404d2f10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d2f10_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char map[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d2f10_self) == 0x10, "Struct_1404d2f10_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void EmptyFunction_d45b0();  // 1404d45b0
 
 extern "C" void sub_1404d2f10(Struct_1404d2f10_self* self /* src: GUESS (medium) */) {
     try {
-        BSTScatterTableBase_KillTable_d1bf0(&self->unk08, (void*)&EmptyFunction_d45b0, true);
+        BSTScatterTableBase_KillTable_d1bf0(&self->map, (void*)&EmptyFunction_d45b0, true);
     } catch (...) {
         throw;
     }

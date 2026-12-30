@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_1408984c0_q) == 0x28, "Struct_1408984c0_q layout");
 // Struct_1408984c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408984c0_p {
     unsigned char _pad_0[0x158];
-    Struct_1408984c0_q* unk158;  // 158
+    Struct_1408984c0_q* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408984c0_p) == 0x160, "Struct_1408984c0_p layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_1408984c0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408984c0_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_1408984c0_p* unk6A0;  // 6A0
+    Struct_1408984c0_p* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408984c0_tls) == 0x6A8, "Struct_1408984c0_tls layout");
 }
@@ -225,8 +225,8 @@ __int64 CombatBehaviorStalk::Enter() {
     SKD_FN(1408984c0);
     CombatBehaviorStalk* self /* src: GUESS (medium) */ = this;
     Struct_1408984c0_tls* tls = (Struct_1408984c0_tls*)*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
-    Struct_1408984c0_p* p = tls->unk6A0;  // src: GUESS (low)
-    Struct_1408984c0_q* q = p->unk158;  // src: GUESS (low)
+    Struct_1408984c0_p* p = tls->currentThread;  // src: GUESS (low)
+    Struct_1408984c0_q* q = p->controller;  // src: GUESS (low)
     CombatController* targetInfo = (CombatController*)q->targetInfo;  // src: GUESS (low)
     CombatTrackTargetAimController* found = 0;  // src: GUESS (low)
     unsigned formId;  // src: GUESS (low)

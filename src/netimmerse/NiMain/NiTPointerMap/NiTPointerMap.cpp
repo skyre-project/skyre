@@ -13,7 +13,7 @@ namespace {
 // Struct_140f7e000_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f7e000_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* sequence;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e000_self) == 0x18, "Struct_140f7e000_self layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140f7e000_self) == 0x18, "Struct_140f7e000_self layo
 namespace {
 // Struct_1403148c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403148c0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* buckets;  // 10  src: GUESS (medium)
 };
@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_140f7deb0_self) == 0x18, "Struct_140f7deb0_self layo
 namespace {
 // Struct_140fecf90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fecf90_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* buckets;  // 10  src: GUESS (medium)
 };
@@ -139,7 +139,7 @@ struct MemberRelease {
 namespace {
 // Struct_14052edb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052edb0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char* buckets;  // 10  src: GUESS (medium)
 };
@@ -149,7 +149,7 @@ namespace {
 // Struct_140fecdc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fecdc0_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fecdc0_self) == 0x18, "Struct_140fecdc0_self layout");
 }
@@ -179,9 +179,9 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_UInt_TESObjectREFR(unsigned int freeO
     SKD_FN(1403148c0);
     Struct_1403148c0_self* self /* src: GUESS (high) */ = (Struct_1403148c0_self*)this;
     try {
-        self->unk00 = NiTPointerMap_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
+        self->vtbl = NiTPointerMap_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
         NiTMapBase_RemoveAll_15600((char*)self);  // src: GUESS (low)
-        self->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
+        self->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
         NiTMapBase_RemoveAll_15600((char*)self);  // src: GUESS (low)
         crt_NiFree(self->buckets);  // src: GUESS (low)
         if (freeObject & 1)
@@ -420,9 +420,9 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_Char_NiSequence(unsigned int flags /*
 // sub_140f7e000  name: NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >::DeleteItem  // src: FO4_PDB (NiTPointerMap<char const * __ptr64,NiPointer<NiSequence> >::DeleteItem, vtable sim 0.76)
 long long NiTPointerMap::DeleteItem(char* self /* src: GUESS (medium) */) {
     SKD_FN(140f7e000);
-    NiRefObject* refObj = (NiRefObject*)*(volatile long**)&((Struct_140f7e000_self*)self)->unk10;  // src: GUESS (medium)
+    NiRefObject* refObj = (NiRefObject*)*(volatile long**)&((Struct_140f7e000_self*)self)->sequence;  // src: GUESS (medium)
     if (refObj) {
-        ((Struct_140f7e000_self*)self)->unk10 = 0;
+        ((Struct_140f7e000_self*)self)->sequence = 0;
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
             refObj->DeleteThis();
     }
@@ -450,9 +450,9 @@ NiTPointerMap* NiTPointerMap::DeletingDtor_UInt(unsigned int deleteFlags /* src:
     SKD_FN(140fecf90);
     Struct_140fecf90_self* self /* src: GUESS (high) */ = (Struct_140fecf90_self*)this;
     try {
-        self->unk00 = NiTPointerMap_int_bool_vftable;
+        self->vtbl = NiTPointerMap_int_bool_vftable;
         NiTMapBase_RemoveAll_ed360((char*)self);  // src: GUESS (low)
-        self->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
+        self->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_bool_vftable;
         NiTMapBase_RemoveAll_ed360((char*)self);  // src: GUESS (low)
         crt_NiFree(self->buckets);  // src: GUESS (low)
         // bit 0 of the flags selects whether the object memory is freed (size 0x20)
@@ -545,9 +545,9 @@ void NiTPointerMap::Destruct_14052edb0() {
     Struct_14052edb0_self* self /* src: GUESS (high) */ = (Struct_14052edb0_self*)this;
     try {
         // vtable is reset to the base class before each base teardown
-        self->unk00 = NiTPointerMap_6_WadingWaterData_Ptr_vftable;
+        self->vtbl = NiTPointerMap_6_WadingWaterData_Ptr_vftable;
         ((long long (*)(void* map /* src: GUESS (medium) */))NiTPointerMap_RemoveAll_2f8d0)(self);
-        self->unk00 = NiTMapBase_6_WadingWaterData_Ptr_vftable;
+        self->vtbl = NiTMapBase_6_WadingWaterData_Ptr_vftable;
         ((long long (*)(void* map /* src: GUESS (medium) */))NiTPointerMap_RemoveAll_2f8d0)(self);
         // bucket array pointer at +0x10 is freed last
         ((void (*)(const char* buckets /* src: GUESS (medium) */))crt_NiFree)(self->buckets);
@@ -567,7 +567,7 @@ void NiTPointerMap::Destruct_140fecdc0() {
         *(void**)this = NiTMapBase_NiTPointerAllocator_int64_NiNode_Ptr_int_vftable;
         ((long long (*)(void* map /* src: GUESS (medium) */))BSTHashMap_Clear_ed410)(this);
         // Free the bucket buffer stored at +0x10.
-        ((void (*)(const char* buffer /* src: GUESS (medium) */))crt_NiFree)(((Struct_140fecdc0_self*)this)->unk10);
+        ((void (*)(const char* buffer /* src: GUESS (medium) */))crt_NiFree)(((Struct_140fecdc0_self*)this)->buckets);
     } catch (...) {
         throw;
     }

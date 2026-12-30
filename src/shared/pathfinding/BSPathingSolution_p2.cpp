@@ -244,14 +244,14 @@ struct Struct_1411d7a50_obj;
 namespace {
 // Struct_1411d7a50_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d7a50_holder {
-    Struct_1411d7a50_obj* unk00;  // 00
+    Struct_1411d7a50_obj* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d7a50_holder) == 0x8, "Struct_1411d7a50_holder layout");
 }
 namespace {
 // Struct_1411d7a50_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d7a50_obj {
-    void* unk00;  // 00
+    void* _refCount;  // 00  src: GUESS (low) (field of BSPathingCell)
 };
 static_assert(sizeof(Struct_1411d7a50_obj) == 0x8, "Struct_1411d7a50_obj layout");
 }
@@ -535,8 +535,8 @@ bool BSPathingSolution::IsValid() {
                 unsigned long long nextIdx = (unsigned)idx + 1;  // src: GUESS (medium)
                 if (*BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + nextIdx * 0x38) != 0) {
                     Struct_1411d7a50_holder* holder = (Struct_1411d7a50_holder*)BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + idx * 0x38);  // src: GUESS (low)
-                    Struct_1411d7a50_obj* obj = holder->unk00;  // src: GUESS (low)
-                    Struct_1411d7a50_vtbl* vtbl = (Struct_1411d7a50_vtbl*)obj->unk00;  // src: GUESS (medium)
+                    Struct_1411d7a50_obj* obj = holder->cell;  // src: GUESS (low)
+                    Struct_1411d7a50_vtbl* vtbl = (Struct_1411d7a50_vtbl*)obj->_refCount;  // src: GUESS (medium)
                     Opaque_1411d7a50_other* other = (Opaque_1411d7a50_other*)BSPathingLocation_GetCell(Data((Struct_1411d7a50_Data_base*)self) + nextIdx * 0x38);  // src: GUESS (low)
                     if (((char (*)(void*, void*))((const BSPathingCell_vtbl*)vtbl)->IsInSameSpace)(obj, other) != 0) {  // class: GUESS (confidence: medium) (read, not recorded)
                         ok = true;

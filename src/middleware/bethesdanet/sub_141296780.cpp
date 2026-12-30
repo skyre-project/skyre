@@ -6,7 +6,7 @@ namespace {
 // Struct_141296780_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141296780_dst {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141296780_dst) == 0x40, "Struct_141296780_dst layout");
 }
@@ -23,7 +23,7 @@ extern "C" void sub_141296780(Struct_141296780_dst* dst, Struct_141296780_src* s
     void* unk38 = src->function;
     if (unk38) {
         if (unk38 == (void*)src) {
-            dst->unk38 = (*(void* (**)(void*, void*))(*(char**)unk38 + 8))(unk38, dst);
+            dst->callable = (*(void* (**)(void*, void*))(*(char**)unk38 + 8))(unk38, dst);
             void* function = src->function;
             if (function) {
                 bool b = function != (void*)src;
@@ -31,7 +31,7 @@ extern "C" void sub_141296780(Struct_141296780_dst* dst, Struct_141296780_src* s
                 src->function = 0;
             }
         } else {
-            dst->unk38 = unk38;
+            dst->callable = unk38;
             src->function = 0;
         }
     }

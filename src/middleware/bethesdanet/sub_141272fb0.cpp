@@ -5,7 +5,7 @@
 namespace {
 // Struct_141272fb0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141272fb0_p {
-    void* unk00;                        // 00
+    void* elements;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
@@ -28,7 +28,7 @@ extern "C" bool sub_141272fb0(void* self, unsigned n) {
     unsigned cap;
     __int64 k;
     if (n == 0) {
-        data = (void**)p->unk00;
+        data = (void**)p->elements;
         if (data) {
             cnt = p->count;
             if (cnt) {

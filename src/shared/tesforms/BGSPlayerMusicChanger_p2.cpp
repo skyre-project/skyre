@@ -15,7 +15,7 @@ namespace {
 // Struct_140737650_musicType: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140737650_musicType {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140737650_musicType) == 0x28, "Struct_140737650_musicType layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140737650_oldMusicType: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140737650_oldMusicType {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140737650_oldMusicType) == 0x28, "Struct_140737650_oldMusicType layout");
 }
@@ -96,10 +96,10 @@ void BGSPlayerMusicChanger::LoadGame(BGSLoadGameBuffer* idString /* src: GUESS (
     if ((char*)oldMusicType != (char*)musicType) {
         MusicArg arg;  // src: GUESS (medium)
         arg.flag = 2;
-        arg.ptr = oldMusicType ? (char*)&oldMusicType->unk20 : nullptr;
+        arg.ptr = oldMusicType ? (char*)&oldMusicType->musicType : nullptr;
         BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &arg);
 
-        arg.ptr = musicType ? (char*)&musicType->unk20 : nullptr;
+        arg.ptr = musicType ? (char*)&musicType->musicType : nullptr;
         arg.flag = 0;
         BSTEventSource_SendEvent_44ca0(&this->musicEventSource, &arg);
 

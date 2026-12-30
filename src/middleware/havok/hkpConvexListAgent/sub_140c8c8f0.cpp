@@ -10,7 +10,7 @@
 namespace {
 // Struct_140c8c8f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8c8f0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned char gskCache[0xC];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk24;                 // 24
@@ -52,7 +52,7 @@ extern "C" void hkpGskCache_init(void*, long long, long long, void*);  // 140c95
 struct Opaque_140c8c8f0_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140c8c8f0(Struct_140c8c8f0_a1* self, Struct_140c8c8f0_a2* bodyA, Struct_140c8c8f0_a3* bodyB, long long* input, Opaque_140c8c8f0_a5* mgr) {
     hkpGskfAgent_ctor(self, bodyA, bodyB, mgr);
-    self->unk00 = hkpConvexListAgent_vftable;
+    self->vtbl = hkpConvexListAgent_vftable;
     self->dispatcher = *input;
     self->unk98 = 1;
     long long shapeA = bodyA->shapeA;

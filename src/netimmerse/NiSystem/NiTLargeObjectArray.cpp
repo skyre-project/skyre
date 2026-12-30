@@ -18,7 +18,7 @@ struct Struct_Holder_cap_el {
 namespace {
 // Struct_140eea120_oldArray: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140eea120_oldArray {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_141084eb0_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141084eb0_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ struct Struct_141084fb0_oldData {
 namespace {
 // Struct_140ee9c10_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee9c10_slot {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee9c10_slot) == 0x8, "Struct_140ee9c10_slot layout");
 }
@@ -231,9 +231,9 @@ void NiTLargeObjectArray::ClearObjectArray() {
     }
     do {
         Struct_140ee9c10_slot* slot = &((Struct_140ee9c10_slot*)this->_data)[(unsigned long long)index];  // src: GUESS (medium) array element address
-        long long* obj = (long long*)slot->unk00;  // src: GUESS (medium) refcounted object in this slot
+        long long* obj = (long long*)slot->refObject;  // src: GUESS (medium) refcounted object in this slot
         if (obj != 0) {
-            slot->unk00 = 0;
+            slot->refObject = 0;
             Rel ref;  // src: GUESS (medium) scope guard that drops one reference
             ref.p = obj;
         }
@@ -296,8 +296,8 @@ void NiTLargeObjectArray::Resize(unsigned newCap /* src: GUESS (high) */) {
         this->_data = nullptr;
     }
     if (oldArray) {
-        CRT_EHVectorDestructorIterator(oldArray, 8, ((Struct_140eea120_oldArray*)oldArray)[-1].unk00, BSFixedString_Release);
-        operator_delete_array_sized(oldArray - 8, 8ull * ((Struct_140eea120_oldArray*)oldArray)[-1].unk00 + 8);
+        CRT_EHVectorDestructorIterator(oldArray, 8, ((Struct_140eea120_oldArray*)oldArray)[-1].count, BSFixedString_Release);
+        operator_delete_array_sized(oldArray - 8, 8ull * ((Struct_140eea120_oldArray*)oldArray)[-1].count + 8);
     }
 }
 
@@ -328,7 +328,7 @@ unsigned int NiTLargeObjectArray::SetAt(unsigned int index /* src: GUESS (medium
         Rel_141084eb0 oldRef;  // src: GUESS (medium)
         oldRef.p = (volatile long*)slot->ref;
         if (newRef)
-            _InterlockedIncrement((volatile long*)&((Struct_141084eb0_newRef*)newRef)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_141084eb0_newRef*)newRef)->refCount[0]);
         slot->ref = newRef;
     }
     unsigned int srcDword = src->capacity;  // src: GUESS (medium)

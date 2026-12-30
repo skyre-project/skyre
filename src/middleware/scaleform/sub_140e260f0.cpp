@@ -8,7 +8,7 @@
 namespace {
 // Struct_140e260f0_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e260f0_unk20_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char edge[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0xC];
 };
 static_assert(sizeof(Struct_140e260f0_unk20_el) == 0x14, "Struct_140e260f0_unk20_el layout");
@@ -46,7 +46,7 @@ extern "C" void sub_140e260f0(GFxPathPacker* self /* src: GUESS (medium) */, int
     v.pad[0] = v.pad[1] = v.pad[2] = 0;
     unsigned long long filled = self->EdgesIndex;
     if (filled < self->edgeCount) {
-        *(Rec20*)((Struct_140e260f0_unk20_el*)self->Edges)[filled].unk00 = v;
+        *(Rec20*)((Struct_140e260f0_unk20_el*)self->Edges)[filled].edge = v;
     } else {
         unsigned long long cur = self->edgeCount;
         unsigned long long cap = self->unk30;

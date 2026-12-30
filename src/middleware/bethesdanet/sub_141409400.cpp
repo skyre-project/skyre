@@ -5,7 +5,7 @@
 namespace {
 // Struct_141409400_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141409400_v0 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -20,6 +20,6 @@ extern "C" char* sub_141409400() {
     Struct_141409400_v0* doubleValue = (Struct_141409400_v0*)g_bnet_ModDetails_dtor_pItem(0x18);
     sub_141458770((char*)doubleValue, (char*)7);
     doubleValue->unk10 = 0;
-    doubleValue->unk00 = bnet_CustomData_DoubleValue_vftable;
+    doubleValue->vtbl = bnet_CustomData_DoubleValue_vftable;
     return (char*)doubleValue;
 }

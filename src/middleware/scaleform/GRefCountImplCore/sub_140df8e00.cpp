@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140df8e00_v9) == 0x40, "Struct_140df8e00_v9 layout")
 namespace {
 // Struct_140df8e00_resObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df8e00_resObj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -223,8 +223,8 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
                 Struct_140df8e00_resObj* resObj = (Struct_140df8e00_resObj*)(*(char* (**)(void*, uintptr_t, uintptr_t))(*(char**)icInfo.heap + 0x50))(icInfo.heap, 0x38, 0);
                 if (resObj) {
                     int savedUse = icInfo.use;
-                    resObj->unk00 = vtbl_141a2b938;
-                    resObj->unk00 = vtbl_141a3be78;
+                    resObj->vtbl = vtbl_141a2b938;
+                    resObj->vtbl = vtbl_141a3be78;
                     resObj->refCount = 1;
                     resObj->unk10 = nullptr;
                     resObj->img = nullptr;

@@ -5,7 +5,7 @@
 namespace {
 // Struct_14147f2b0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147f2b0_r {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_14147f2b0_r) == 0x10, "Struct_14147f2b0_r layout");
@@ -15,7 +15,7 @@ extern "C" char DAT_141b21068[];
 
 extern "C" void* sub_14147f2b0(void** source /* src: GUESS (medium) */) {
     Struct_14147f2b0_r* r = (Struct_14147f2b0_r*)((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x10);
-    r->unk00 = bnet_std_Functional_SecureSocket_IsTokenComplete_vftable;
+    r->vtbl = bnet_std_Functional_SecureSocket_IsTokenComplete_vftable;
     r->unk08 = *source;
     return r;
 }

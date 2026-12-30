@@ -7,13 +7,13 @@ namespace {
 // Struct_140b453c0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b453c0_dst {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char vertexId[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b453c0_dst) == 0x10, "Struct_140b453c0_dst layout");
 }
 extern "C" void sub_140b453c0(hkpConvexListShape* self, unsigned short* src, int count, Struct_140b453c0_dst* dst) {
     if (count > 0) {
-        char* d = (char*)&dst->unk0C;
+        char* d = (char*)&dst->vertexId;
         int n = count;
         do {
             unsigned int hi = *src >> 8;

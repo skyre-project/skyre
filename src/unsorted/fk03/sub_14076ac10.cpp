@@ -7,7 +7,7 @@ namespace {
 // Struct_14076ac10_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14076ac10_p {
     unsigned char _pad_0[0xBEA];
-    unsigned char unkBEA;  // BEA
+    unsigned char flags;  // BEA  src: GUESS (low)
     unsigned char _pad_BEB[0x5];
 };
 static_assert(sizeof(Struct_14076ac10_p) == 0xBF0, "Struct_14076ac10_p layout");
@@ -18,6 +18,6 @@ static_assert(sizeof(Struct_14076ac10_p) == 0xBF0, "Struct_14076ac10_p layout");
 extern "C" unsigned int sub_14076ac10(_A0x2e811767__PlayerControlsEGMClear* object /* src: GUESS (low) */) {
     Struct_14076ac10_p* p = (Struct_14076ac10_p*)*(uint8_t**)(&static_cast<BSTSingletonExplicit&>(*object));
     if (p)
-        return (unsigned int)(bool)(p->unkBEA & 1);
+        return (unsigned int)(bool)(p->flags & 1);
     return (unsigned int)(bool)(true);
 }

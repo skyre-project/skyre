@@ -5,7 +5,7 @@
 namespace {
 // Struct_14117b180_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117b180_slot {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117b180_slot) == 0x8, "Struct_14117b180_slot layout");
 }
@@ -20,7 +20,7 @@ extern "C" void* RefCountImpl_Release(void* p);  // 140cf3250
 
 extern "C" void* sub_14117b180(Struct_14117b180_slot* slot /* src: GUESS (medium) */) {
     try {
-        Opaque_14117b180_target* target = (Opaque_14117b180_target*)slot->unk00;  // src: GUESS (medium)
+        Opaque_14117b180_target* target = (Opaque_14117b180_target*)slot->refObject;  // src: GUESS (medium)
         if (target)
             return RefCountImpl_Release(target);
         Opaque_14117b180_value* value;  // src: GUESS (low) uninitialised return path kept as-is

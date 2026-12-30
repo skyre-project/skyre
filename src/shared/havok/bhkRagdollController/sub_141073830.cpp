@@ -9,7 +9,7 @@ namespace {
 // Struct_141073830_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141073830_unk40 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141073830_unk40) == 0x34, "Struct_141073830_unk40 layout");
 }
@@ -23,7 +23,7 @@ extern "C" void bhkRagdollController_SetDynamicWithoutCollisions(void* self);  /
 extern "C" void sub_141073830(bhkRagdollController* self /* src: GUESS (medium) */) {
     Struct_14106df60* owner = self->ragdollInstance;  // src: GUESS (medium)
     if (!owner) return;
-    for (int index = 0; index < ((Struct_141073830_unk40*)owner->unk40)->unk30; ++index) {  // src: GUESS (medium)
+    for (int index = 0; index < ((Struct_141073830_unk40*)owner->unk40)->boneCount; ++index) {  // src: GUESS (medium)
         long long entryIndex = ((int*)owner->boneToBodyMap)[index];  // src: GUESS (medium)
         if ((int)entryIndex >= 0) {
             Opaque_141073830_entry* entry = (Opaque_141073830_entry*)((char**)owner->rigidBodies)[entryIndex];  // src: GUESS (medium)

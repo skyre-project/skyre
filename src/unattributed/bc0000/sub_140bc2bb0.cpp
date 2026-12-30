@@ -13,7 +13,7 @@ namespace {
 // Struct_140bc2bb0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc2bb0_ref {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bc2bb0_ref) == 0x10, "Struct_140bc2bb0_ref layout");
@@ -124,7 +124,7 @@ extern "C" unsigned char sub_140bc2bb0(BSAnimationGraphManager* self /* src: GUE
                     left = remaining;
                     do {
                         ref = (Struct_140bc2bb0_ref*)*cur;
-                        if (*cur && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1) {
+                        if (*cur && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1) {
                             void** vt = (void**)ref->unk00;  // src: GUESS (high) (vtable of refcounted entry)
                             ((PolymorphicObject*)ref)->DeletingDtor(1);
                         }

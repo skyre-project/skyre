@@ -76,7 +76,7 @@ namespace {
 // Struct_1404d7630_rec0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d7630_rec0 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d7630_rec0) == 0x18, "Struct_1404d7630_rec0 layout");
 }
@@ -316,7 +316,7 @@ namespace {
 // Struct_1404dac70_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404dac70_rhs {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short portalCount;  // 22  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404dac70_rhs) == 0x24, "Struct_1404dac70_rhs layout");
 }
@@ -360,7 +360,7 @@ namespace {
 // Struct_1404db170_altObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404db170_altObj {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404db170_altObj) == 0x18, "Struct_1404db170_altObj layout");
 }
@@ -383,7 +383,7 @@ namespace {
 // Struct_1404db6f0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404db6f0_request {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int doorID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404db6f0_request) == 0x18, "Struct_1404db6f0_request layout");
 }
@@ -541,10 +541,10 @@ long long Pathing::MakePathingLocation_1404d7630(long long outHandle /* src: GUE
     RelGuard refGuard{handle};  // src: GUESS (low)
     BGSWorldLocation_GetCellOrWorld(pos, &rec1, &rec0);
     if (rec0) {
-        key[0] = ((Struct_1404d7630_rec0*)rec0)->unk14;
+        key[0] = ((Struct_1404d7630_rec0*)rec0)->formID;
         key[1] = TESWorldSpace_GetKeyForWorldCoord(pos);
     } else {
-        key[1] = ((Struct_1404d7630_rec0*)rec1)->unk14;
+        key[1] = ((Struct_1404d7630_rec0*)rec1)->formID;
     }
     this->GetPathingCell(key, &handle);
     *tlsTag = savedTag;
@@ -1100,7 +1100,7 @@ char Pathing::CheckNavmeshesConnected(Struct_1404dab30* lhs /* src: GUESS (mediu
     SKD_FN(1404dac70);
     if (lhs == rhs)
         return 1;
-    if (lhs->unk22 == 0 || ((Struct_1404dac70_rhs*)rhs)->unk22 == 0)
+    if (lhs->unk22 == 0 || ((Struct_1404dac70_rhs*)rhs)->portalCount == 0)
         return 0;
     // splitlocal_fix: retail stack record rsp+0x38..0x4c {v8 +0x0, v9 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v8[0x8 + 0x20];
@@ -1153,10 +1153,10 @@ bool Pathing::GetPathingCell_1404db170(float* pos /* src: GUESS (medium) */, s64
     Struct_1404db170_altObj* altObj = 0;  // src: GUESS (low)
     BGSWorldLocation_GetCellOrWorld(pos, &altObj, &hitObj);
     if (hitObj) {
-        searchKey[0] = hitObj->unk14;
+        searchKey[0] = hitObj->formID;
         searchKey[1] = TESWorldSpace_GetKeyForWorldCoord(pos);
     } else {
-        searchKey[1] = altObj->unk14;
+        searchKey[1] = altObj->formID;
     }
     return this->GetPathingCell(searchKey, outParam);
 }
@@ -1174,7 +1174,7 @@ PathingDoor* Pathing::MakePathingDoor_1404db6f0(void* request__p) {
         PathingDoor* alloc = (PathingDoor*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
         if (alloc)
             // Forward into sub_1404e0e00 (PathingDoor ctor), passing request->+0x14.
-            return alloc->Construct(request->unk14);
+            return alloc->Construct(request->doorID);
         return nullptr;
     } catch (...) {
         throw;

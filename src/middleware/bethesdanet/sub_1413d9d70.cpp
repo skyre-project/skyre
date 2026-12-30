@@ -7,7 +7,7 @@ namespace {
 // Struct_1413d9d70_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d9d70_r {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d9d70_r) == 0x1A78, "Struct_1413d9d70_r layout");
 }
@@ -52,7 +52,7 @@ extern "C" void* sub_1413d9d70(void* object /* src: GUESS (low) */, long long ca
         f.v17 = 0;
         f.v18 = 0;
         Struct_1413d9d70_r* r = (Struct_1413d9d70_r*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(r->unk1A70, object, &f.v13);
+        bnet_Network_StartRequest(r->network, object, &f.v13);
         if (f.v14) f.v14(f.v13);
         f.v13 = 0;
         if (f.v16) f.v16(f.v15);

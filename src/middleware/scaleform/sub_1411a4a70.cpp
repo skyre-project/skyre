@@ -13,7 +13,7 @@ namespace {
 // Struct_1411a4a70_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a4a70_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28;  // 28
+    unsigned char isArray;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
     void* survivor;  // 30  src: GUESS (low)
 };
@@ -31,7 +31,7 @@ extern "C" void* crt_memmove(void*, const void*, size_t);  // 1415a97f2
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1411a4a70(Struct_1411a4a70_a1* self /* src: GUESS (medium) */, Opaque_1411a4a70_a2* removed /* src: GUESS (low) */) {
-    if (self->unk28) {
+    if (self->isArray) {
         Arr* unk30 = (Arr*)self->survivor;
         unsigned int index = 0;
         if (unk30->count) {
@@ -70,7 +70,7 @@ extern "C" void sub_1411a4a70(Struct_1411a4a70_a1* self /* src: GUESS (medium) *
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             }
             self->survivor = survivor;
-            self->unk28 = 0;
+            self->isArray = 0;
         }
     } else if (self->survivor == removed) {
         self->survivor = nullptr;

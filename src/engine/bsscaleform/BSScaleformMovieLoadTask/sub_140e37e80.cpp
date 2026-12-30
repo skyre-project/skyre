@@ -5,7 +5,7 @@
 namespace {
 // Struct_140e37e80_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e37e80_container {
-    long long unk00;                    // 00
+    long long entries;                    // 00  src: GUESS (medium)
     long long count;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e37e80_container) == 0x10, "Struct_140e37e80_container layout");
@@ -16,7 +16,7 @@ extern "C" long long sub_140e37e80(Struct_140e37e80_container* container /* src:
     while (count > 0) {
         long long half = count >> 1;  // src: GUESS (medium) (half of remaining range)
         long long mid = half + first;  // src: GUESS (medium) (probe index)
-        if (pred(((long long*)container->unk00)[mid], *key)) {
+        if (pred(((long long*)container->entries)[mid], *key)) {
             first = mid + 1;
             count += -1 - half;
         } else {

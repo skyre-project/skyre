@@ -6,7 +6,7 @@ namespace {
 // Struct_1400ef310_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1400ef310_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char factoryMap[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400ef310_p) == 0x10, "Struct_1400ef310_p layout");
 }
@@ -36,7 +36,7 @@ extern "C" int sub_1400ef310() {
         void* factoryRef = &DAT_14333b048;
         Struct_1400ef310_p* p = (Struct_1400ef310_p*)MessageDataFactoryManager_GetSingleton();
         char inserted;
-        BSTScatterTable_Insert_8e860((char*)&p->unk08, rb, &factoryRef, &inserted);
+        BSTScatterTable_Insert_8e860((char*)&p->factoryMap, rb, &factoryRef, &inserted);
         DAT_14333b048 = AutoRegisterCreator_BSUIMessageData_BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_vftable;
     }
     return crt_atexit(sub_1417b5280);

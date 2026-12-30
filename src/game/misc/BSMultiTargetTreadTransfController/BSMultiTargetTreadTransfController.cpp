@@ -179,7 +179,7 @@ namespace {
 // Struct_140f5f180_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5f180_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long target;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5f180_entry) == 0x10, "Struct_140f5f180_entry layout");
 }
@@ -187,7 +187,7 @@ namespace {
 // Struct_140f5f180_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5f180_inner {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5f180_inner) == 0x18, "Struct_140f5f180_inner layout");
 }
@@ -455,7 +455,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::Deleting
 BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateObject() {
     SKD_FN(140f5e830);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned*)&g_tls_index) * 8);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBlock->memContext;  // src: GUESS (medium)
     // Temporarily set the allocation tag for this thread; restored on scope exit.
     TagScope_140f5e830 tag(tagSlot, 0x3F);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -527,8 +527,8 @@ uint16_t BSMultiTargetTreadTransfController::GetInterpolatorIndexFx_140f5f180(co
         void* const* data = (void* const*)this->linksA;
         do {
             const Struct_140f5f180_entry* entry = (Struct_140f5f180_entry*)data[i];
-            const Struct_140f5f180_inner* inner = (Struct_140f5f180_inner*)entry->unk08;
-            if (inner && (const uint64_t)inner->unk10 == (const uint64_t)(*key))
+            const Struct_140f5f180_inner* inner = (Struct_140f5f180_inner*)entry->target;
+            if (inner && (const uint64_t)inner->name == (const uint64_t)(*key))
                 return i;
             ++i;
         } while (i < count);
@@ -544,7 +544,7 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateCl
     // per-thread storage block, indexed by a global TLS slot
     ModuleTlsBlock* tlsbase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
     // tag the thread-local slot while the allocation runs, restored on scope exit
-    TagScope tag((int*)&tlsbase->allocTag);  // src: GUESS (medium)
+    TagScope tag((int*)&tlsbase->memContext);  // src: GUESS (medium)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     BSMultiTargetTreadTransfController* controller = (BSMultiTargetTreadTransfController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)

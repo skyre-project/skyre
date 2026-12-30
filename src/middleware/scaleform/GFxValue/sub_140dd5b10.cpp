@@ -9,7 +9,7 @@ namespace {
 // Struct_140dd5b10_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd5b10_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long activeTextField;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd5b10_result) == 0x10, "Struct_140dd5b10_result layout");
 }
@@ -38,7 +38,7 @@ extern "C" long long sub_140dd5b10(GFxIMEManager* self, GFxMovieView* pmovie, lo
     Struct_140dd5b10_result* result = (Struct_140dd5b10_result*)((long long (*)(GFxIMEManager*))self->vtbl->IsMovieActive)(self);
     if ((char)(char*)result) {
         result = (Struct_140dd5b10_result*)self->pImpl;
-        long long unk08 = result->unk08;
+        long long unk08 = result->activeTextField;
         if (unk08) {
             if ((long long)pitemUnderMousePtr == unk08) {
                 result = (Struct_140dd5b10_result*)(((long long (*)(GFxIMEManager*))self->vtbl->OnFinalize)(self));

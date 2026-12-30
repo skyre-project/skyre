@@ -8,7 +8,7 @@ namespace {
 // Struct_141367380_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141367380_v8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141367380_v8) == 0x28, "Struct_141367380_v8 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141367380_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141367380_a3 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char isLocalized[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141367380_a3) == 0x160, "Struct_141367380_a3 layout");
 }
@@ -40,7 +40,7 @@ extern "C" void* sub_141367380(void* self, unsigned int platform /* src: GUESS (
     Struct_141367380_v8* address = (Struct_141367380_v8*)bnet_UgcBundleQuery_BuildAddress(urlStorage, query);
     unsigned long long unk20 = ((unsigned long long*)address)[0];
     if (((unsigned long long*)address)[2] == unk20)
-        unk20 = (unsigned long long)&address->unk20;
+        unk20 = (unsigned long long)&address->inlineBuffer;
     bnet_Mods_SearchContentListRequest_Base_ctor(self, 10, unk20, 0, contentType, false, false);
     if (urlStorage[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -51,7 +51,7 @@ extern "C" void* sub_141367380(void* self, unsigned int platform /* src: GUESS (
     }
     *(char**)self = DAT_141af8150;
     bnet_Request_AddStandardHeaders(self);
-    if (*(char*)&query->unk158)
+    if (*(char*)&query->isLocalized)
         bnet_Request_AddLanguageHeader(self, platform);
     crt_security_check_cookie(ck ^ (unsigned long long)&ck);
     return self;

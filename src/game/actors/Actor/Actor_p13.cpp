@@ -77,7 +77,7 @@ namespace {
 // Struct_1406a7bd0_posA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a7bd0_posA {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406a7bd0_posA) == 0x10, "Struct_1406a7bd0_posA layout");
@@ -99,7 +99,7 @@ namespace {
 // Struct_1406a7ce0_returnValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a7ce0_returnValue {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low) (field of CachedValues)
 };
 static_assert(sizeof(Struct_1406a7ce0_returnValue) == 0x30, "Struct_1406a7ce0_returnValue layout");
 }
@@ -174,7 +174,7 @@ namespace {
 // Struct_1406a9700_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a9700_source {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* reference;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a9700_source) == 0x18, "Struct_1406a9700_source layout");
 }
@@ -268,7 +268,7 @@ struct Struct_1406ab930_defaultObjects {
     unsigned char _pad_0[0x4F8];
     void* keyword;  // 4F8  src: GUESS (low)
     unsigned char _pad_500[0x75B];
-    char unkC5B;  // C5B
+    char isKeywordSet;  // C5B  src: GUESS (medium)
     unsigned char _pad_C5C[0x4];
 };
 static_assert(sizeof(Struct_1406ab930_defaultObjects) == 0xC60, "Struct_1406ab930_defaultObjects layout");
@@ -279,7 +279,7 @@ struct Struct_1406abaa0_defaultObjMgr {
     unsigned char _pad_0[0x4F8];
     void* keyword;  // 4F8  src: GUESS (low)
     unsigned char _pad_500[0x75B];
-    char unkC5B;  // C5B
+    char isKeywordSet;  // C5B  src: GUESS (medium)
     unsigned char _pad_C5C[0x4];
 };
 static_assert(sizeof(Struct_1406abaa0_defaultObjMgr) == 0xC60, "Struct_1406abaa0_defaultObjMgr layout");
@@ -288,7 +288,7 @@ namespace {
 // Struct_1406abc00_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406abc00_result {
     unsigned char _pad_0[0x78];
-    int unk78;  // 78
+    int scale;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406abc00_result) == 0x7C, "Struct_1406abc00_result layout");
 }
@@ -408,9 +408,9 @@ namespace {
 // Struct_1406ae890_defaultObjMgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ae890_defaultObjMgr {
     unsigned char _pad_0[0x178];
-    long long unk178;  // 178
+    long long swimAction;  // 178  src: GUESS (medium)
     unsigned char _pad_180[0xA6B];
-    unsigned char unkBEB[0x5];  // BEB  src: SHAPE (embedded object: address only)
+    unsigned char isDefaultObjectSet[0x5];  // BEB  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ae890_defaultObjMgr) == 0xBF0, "Struct_1406ae890_defaultObjMgr layout");
 }
@@ -426,7 +426,7 @@ namespace {
 // Struct_1406aeff0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406aeff0_vec {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406aeff0_vec) == 0x10, "Struct_1406aeff0_vec layout");
@@ -437,7 +437,7 @@ namespace {
 // Struct_1406af270_scrapArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406af270_scrapArr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* elements;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406af270_scrapArr) == 0x10, "Struct_1406af270_scrapArr layout");
 }
@@ -526,7 +526,7 @@ namespace {
 struct Struct_1406afef0_object3D {
     void* unk00;  // 00
     unsigned char _pad_8[0x338];
-    unsigned int unk340;  // 340
+    unsigned int globalFlags;  // 340  src: GUESS (medium)
     unsigned char _pad_344[0x4];
 };
 static_assert(sizeof(Struct_1406afef0_object3D) == 0x348, "Struct_1406afef0_object3D layout");
@@ -717,7 +717,7 @@ float Actor::CalculateCachedEyeLevel() {
     if (useScale == 0) {
         Struct_1406a7bd0_posA* posA = (Struct_1406a7bd0_posA*)this->GetBoundMax((void*)outA);  // src: GUESS (low)
         Struct_1406a7bd0_posA* posB = (Struct_1406a7bd0_posA*)this->GetBoundMin((float*)outB);  // src: GUESS (low)
-        scale = (posA->unk08 - posB->unk08) * 0.75f;
+        scale = (posA->z - posB->z) * 0.75f;
     } else {
         float factor = g_pPlayer->eyeHeight;  // src: GUESS (low) global tuning value
         scale = this->GetScale() * factor;  // src: GUESS (low)
@@ -760,7 +760,7 @@ void* Actor::SyncProcessMovementSpeed() {
         if (obj) {
             obj->cachedFastWalkSpeed = updateValue;
             returnValue = (Struct_1406a7ce0_returnValue*)node->cachedValues;
-            returnValue->unk2C |= 0x400u;
+            returnValue->flags |= 0x400u;
         }
     }
     return returnValue;  // src: GUESS (low)
@@ -971,7 +971,7 @@ long long Actor::ProcessActionRequest(void* actionData__p) {
 unsigned int Actor::OnApproachDoor(void* source__p) {
     SKD_FN(1406a9700);
     Struct_1406a9700_source* source /* src: GUESS (low) */ = (Struct_1406a9700_source*)source__p;
-    NiPtr sourceRef(((char*)source->unk10));  // holds a ref on the source object for the call (src: GUESS (low))
+    NiPtr sourceRef(((char*)source->reference));  // holds a ref on the source object for the call (src: GUESS (low))
     char* refObj = sourceRef.p;  // src: GUESS (low)
     if (refObj && this->currentProcess) {
         float val = (*(float (**)(char*))(*(char**)refObj + 0x70))(refObj);  // src: GUESS (low)
@@ -1053,7 +1053,7 @@ char Actor::UsesHorseControls() {
     // Default-object lookup; byte at +0xc5b gates whether the keyword at +0x4f8 is used.
     Struct_1406ab930_defaultObjects* defaultObjects = (Struct_1406ab930_defaultObjects*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
     BGSKeyword* keyword;  // src: GUESS (medium)
-    if (defaultObjects->unkC5B)
+    if (defaultObjects->isKeywordSet)
         keyword = (BGSKeyword*)defaultObjects->keyword;
     else
         keyword = 0;
@@ -1073,7 +1073,7 @@ bool Actor::QMountCanEnterCombat() {
     SKD_FN(1406abaa0);
     Struct_1406abaa0_defaultObjMgr* defaultObjMgr = (Struct_1406abaa0_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
     BGSKeyword* keyword;  // src: GUESS (medium)
-    if (defaultObjMgr->unkC5B)
+    if (defaultObjMgr->isKeywordSet)
         keyword = (BGSKeyword*)defaultObjMgr->keyword;
     else
         keyword = 0;
@@ -1107,7 +1107,7 @@ long long Actor::SetCart(int* id /* src: GUESS (medium) */) {
         result = (Struct_1406abc00_result*)self->Get3D2();
         // Scale 1.0f (0x3f800000) on the returned node.
         if (result)
-            result->unk78 = 0x3f800000;
+            result->scale = 0x3f800000;
     }
     return (long long)result;
 }
@@ -1638,8 +1638,8 @@ char Actor::SetSwimming(char enable /* src: GUESS (medium) */) {
         if (((char*)this) == (char*)TESObjectREFR_pPlayerRefr)
             return PlayerControls_pInstance->DoAction(0x2B, 2);
         defaultObjMgr = BGSDefaultObjectManager_func();
-        if (*((unsigned char*)((Struct_1406ae890_defaultObjMgr*)defaultObjMgr)->unkBEB))
-            extraArg = ((Struct_1406ae890_defaultObjMgr*)defaultObjMgr)->unk178;
+        if (*((unsigned char*)((Struct_1406ae890_defaultObjMgr*)defaultObjMgr)->isDefaultObjectSet))
+            extraArg = ((Struct_1406ae890_defaultObjMgr*)defaultObjMgr)->swimAction;
         else
             extraArg = 0;
         ((void (*)(void* self, int k, Actor* a, long long b, long long c))ActionInput_ctor)(&req, 2, this, extraArg, 0);
@@ -1676,7 +1676,7 @@ bool Actor::GetTurning() {
         iface = ((long long* (*)(void*, void*))(*(const IMovementQueryDeltas_vtbl**)iface)->GetRotationSpeed)(iface, IMovementQueryDeltas_TypeString);
         if (iface != 0) {
             Struct_1406aeff0_vec* vec = (Struct_1406aeff0_vec*)((long long (*)(void*))(*(const IMovementQueryDeltas_vtbl**)iface)->GetRotationSpeed)(iface);  // src: GUESS (low) (pointer to a vector-like struct)
-            return 0.017453292f <= fabsf(vec->unk08);  // compares the +8 component against 1 degree in radians
+            return 0.017453292f <= fabsf(vec->z);  // compares the +8 component against 1 degree in radians
         }
     }
     return false;
@@ -1757,7 +1757,7 @@ __m128i_hack:;
         result = 0;
     }
     BSFixedString_Release(&rec.str);  // retail 0x1406af3bd: rcx = &record.str (rbp-0x48), copy-built at 0x1406af316
-    char* scrapCur /* src: GUESS (medium) */ = ((Struct_1406af270_scrapArr*)scrapArr)->unk08;
+    char* scrapCur /* src: GUESS (medium) */ = ((Struct_1406af270_scrapArr*)scrapArr)->elements;
     if (scrapCur) {
         if (*(unsigned*)scrapN != 0) {
             unsigned remaining /* src: GUESS (medium) */ = *(unsigned*)scrapN;
@@ -1880,7 +1880,7 @@ void Actor::UpdateAnimGraphHandVariables() {
 void* Actor::UpdateSceneGraph() {
     SKD_FN(1406afef0);
     Struct_1406afef0_object3D* object3D;  // src: GUESS (medium) 3D object from Get3D2, reused as a config pointer on the other branch
-    if (uiSkipThreadQueue != 0 || ((object3D = (Struct_1406afef0_object3D*)pSaveLoadGame), (object3D->unk340 & 2) != 0)) {
+    if (uiSkipThreadQueue != 0 || ((object3D = (Struct_1406afef0_object3D*)pSaveLoadGame), (object3D->globalFlags & 2) != 0)) {
         object3D = (Struct_1406afef0_object3D*)this->Get3D2();
         if (object3D) {
             char* nodeVtbl = (char*)object3D->unk00;  // src: GUESS (medium) vtable pointer of the 3D node

@@ -216,7 +216,7 @@ namespace {
 // Struct_1414d6330_refData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d6330_refData {
     unsigned char _pad_0[0x8];
-    long unk08;  // 08
+    long refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x3C];
     unsigned int instructionDataBitCount;                 // 48  src: GUESS (medium)
     unsigned char jumpBitCount;                // 4C  src: GUESS (medium)
@@ -847,7 +847,7 @@ namespace {
 // Struct_1414d2fa0_topFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d2fa0_topFrame {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int bitPosition;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d2fa0_topFrame) == 0x24, "Struct_1414d2fa0_topFrame layout");
 }
@@ -1690,7 +1690,7 @@ void BSScript__Internal__CodeTasklet::InitFunctionState(void* out__p) {
         Struct_1414d6330_refData* refData = obj->refData;  // src: GUESS (medium)
         if (refData) {
             hold.p = (char*)refData;
-            _InterlockedIncrement((volatile long*)&refData->unk08);
+            _InterlockedIncrement((volatile long*)&refData->refCount);
             if ((uintptr_t)&refData->instructionDataBitCount) {
                 unsigned long long listPtr = refData->listPtr;  // src: GUESS (low)
                 *(unsigned long long*)&this->instructionDataStart = listPtr;
@@ -1923,7 +1923,7 @@ bool BSScript__Internal__CodeTasklet::HandleCall(int* akArgStream /* name src: F
     SKD_FN(1414d2fa0);
     // bit index = (key[2] - 6) + 8 * (key[0] - this->+0x48)
     unsigned bitKey = akArgStream[2] - 6 + 8 * (akArgStream[0] - *(int*)&this->instructionDataStart);  // src: GUESS (medium)
-    ((Struct_1414d2fa0_topFrame*)this->topFrame)->unk20 = bitKey;
+    ((Struct_1414d2fa0_topFrame*)this->topFrame)->bitPosition = bitKey;
     int refResult;  // src: GUESS (medium)
     {
         // hold a reference to this for the duration of the dispatch call

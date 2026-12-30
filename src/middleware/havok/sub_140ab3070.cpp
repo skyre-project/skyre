@@ -8,7 +8,7 @@ namespace {
 // Struct_140ab3070_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ab3070_rbx {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* symbolCleanup;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ab3070_rbx) == 0x28, "Struct_140ab3070_rbx layout");
 }
@@ -17,8 +17,8 @@ extern "C" void sub_140ab3070(hkStackTracer* tracer);
 
 extern "C" void sub_140ab3070(hkStackTracer* tracer /* src: GUESS (high) */) {
     Struct_140ab3070_rbx* rbx = (Struct_140ab3070_rbx*)tracer->impl;
-    if (rbx->unk20) {
+    if (rbx->symbolCleanup) {
         void* p = GetCurrentProcess();
-        (((void (*)(void*))rbx->unk20))(p);
+        (((void (*)(void*))rbx->symbolCleanup))(p);
     }
 }

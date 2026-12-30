@@ -6,7 +6,7 @@
 namespace {
 // Struct_1412ce600_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ce600_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callback[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char params[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -46,7 +46,7 @@ struct Held {
 
 extern "C" void** sub_1412ce600(Struct_1412ce600_src* src, void** out) {
     Struct_1412ce600_obj* obj = (Struct_1412ce600_obj*)imp_alloc_143356368(0x4d0);
-    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
+    obj->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
     void** dst = (void**)&obj->callback;
     dst[0] = 0;
     dst[1] = 0;
@@ -71,7 +71,7 @@ extern "C" void** sub_1412ce600(Struct_1412ce600_src* src, void** out) {
     }
     bnet_CallbackParams_ctor_cd910(&obj->params, &src->params);
     ((char*)obj)[0x4c8] = ((char*)src)[0x4c8];
-    obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
+    obj->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
     out[0] = obj;
     out[1] = (void*)bnet_DeleteObject_cd390;
     return out;

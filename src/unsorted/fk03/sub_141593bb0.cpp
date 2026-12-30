@@ -6,7 +6,7 @@ namespace {
 // Struct_141593bb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141593bb0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141593bb0_self) == 0x10, "Struct_141593bb0_self layout");
 }
@@ -21,7 +21,7 @@ struct Elem12 {
 }
 
 extern "C" void sub_141593bb0(Struct_141593bb0_self* self, uint32_t start, uint32_t count) {
-    Elem12* p = (Elem12*)self->unk08 + start;
+    Elem12* p = (Elem12*)self->entries + start;
     if (count) {
         size_t n = count;
         do {

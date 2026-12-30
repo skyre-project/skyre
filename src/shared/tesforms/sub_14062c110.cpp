@@ -8,7 +8,7 @@ struct Opaque_14062c110_obj;
 namespace {
 // Struct_14062c110_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062c110_slot {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062c110_slot) == 0x8, "Struct_14062c110_slot layout");
 }
@@ -16,7 +16,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void sub_14062c110(Struct_14062c110_slot* slot /* src: GUESS (medium) */) {
-    Opaque_14062c110_obj* obj = (Opaque_14062c110_obj*)slot->unk00;  // src: GUESS (medium)
+    Opaque_14062c110_obj* obj = (Opaque_14062c110_obj*)slot->name;  // src: GUESS (medium)
     if (obj) {
         BSFixedString_Release(obj);
         ((void (*)(void*, unsigned))operator_delete_sized)(obj, 8);

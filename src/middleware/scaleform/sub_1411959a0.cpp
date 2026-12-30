@@ -17,7 +17,7 @@ namespace {
 // Struct_1411959a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GZLibFile at the same offsets
 struct Struct_1411959a0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* pImpl;  // 10
@@ -66,8 +66,8 @@ extern "C" int zlib_inflateInit(ZStream* strm, const char* version, int stream_s
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1411959a0(Struct_1411959a0_self* a1, void* psourceFile) {
     Struct_1411959a0_self* self = a1;
-    self->unk00 = GRefCountImplCore_vftable;
-    self->unk00 = Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember;
+    self->vtbl = GRefCountImplCore_vftable;
+    self->vtbl = Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember;
     self->refCount = 1;
     self->pImpl = 0;
     if (psourceFile && (*(unsigned char (**)(void*))(*(char**)psourceFile + 0x10))(psourceFile)) {

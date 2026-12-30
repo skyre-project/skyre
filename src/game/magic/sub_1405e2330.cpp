@@ -8,7 +8,7 @@ namespace {
 // Struct_1405e2330_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e2330_self {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x50];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char weights[0x50];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int weight;                 // F0  src: GUESS (low)
     unsigned int count;                 // F4  src: GUESS (low)
 };
@@ -47,7 +47,7 @@ extern "C" unsigned long long* sub_1405e2330(Struct_1405e2330_self* self /* src:
     unsigned index = 0;  // src: GUESS (medium)
     unsigned count = self->count;  // src: GUESS (medium)
     if (count) {
-        unsigned* entry = (unsigned*)&self->unkA0;  // src: GUESS (medium)
+        unsigned* entry = (unsigned*)&self->weights;  // src: GUESS (medium)
         while (roll >= *entry) {
             roll -= *entry;
             ++index;

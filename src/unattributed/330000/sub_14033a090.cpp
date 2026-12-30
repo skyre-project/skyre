@@ -19,7 +19,7 @@ extern "C" char sub_14033a090(TESObjectREFR* self /* src: GUESS (low) */, BGSKey
     if (self && second && self->HasEffectKeyword(second))
         *((unsigned long long*)result) = 0x3FF0000000000000ULL;
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_HasMagicEffeKeywordF, *(double*)result);
     return 1;
 }

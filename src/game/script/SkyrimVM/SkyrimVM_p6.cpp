@@ -18,7 +18,7 @@ namespace {
 // Struct_1409e1f40_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e1f40_ref {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int intervalMs;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e1f40_ref) == 0x10, "Struct_1409e1f40_ref layout");
 }
@@ -56,7 +56,7 @@ bool SkyrimVM::GetUpdateInterval(long long key /* src: GUESS (medium) */, float*
             ref = (Struct_1409e1f40_ref*)entry;
             _InterlockedIncrement(entry);
         }
-        *outScale = (float)ref->unk0C * 0.001f;  // scaled by 1/1000
+        *outScale = (float)ref->intervalMs * 0.001f;  // scaled by 1/1000
     }
     if (lock) {
         _mm_lfence();
@@ -116,7 +116,7 @@ bool SkyrimVM::GetUpdateGameTimeInterval(void* key /* src: GUESS (medium) */, fl
             entry = (Struct_1409e1f40_ref*)refCounted;
             _InterlockedIncrement(refCounted);
         }
-        *outScale = (float)entry->unk0C * 0.024f;
+        *outScale = (float)entry->intervalMs * 0.024f;
     }
     if (spinLock) {
         _mm_lfence();

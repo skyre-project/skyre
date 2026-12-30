@@ -6,7 +6,7 @@ namespace {
 // Struct_141216930_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141216930_obj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141216930_obj) == 0x10, "Struct_141216930_obj layout");
@@ -17,7 +17,7 @@ namespace {
 struct Struct_141216930_base {
     unsigned char _pad_0[0x8];
     void* dataPtr;                        // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141216930_base) == 0x18, "Struct_141216930_base layout");
 }
@@ -31,7 +31,7 @@ extern "C" void sub_141216930(int* self /* src: GUESS (medium) */) {
     char* dataPtr = (char*)&base->dataPtr;  // src: GUESS (medium) (inline storage at +0x8)
     if (flags >= 0)
         dataPtr = (char*)base->dataPtr;
-    int* countPtr = (int*)&base->unk10;  // src: GUESS (medium) (element count at +0x10)
+    int* countPtr = (int*)&base->count;  // src: GUESS (medium) (element count at +0x10)
     if (dataPtr) {
         char* elem = (char*)&base->dataPtr;  // src: GUESS (medium) (walks the element array)
         if (flags >= 0)
@@ -44,7 +44,7 @@ extern "C" void sub_141216930(int* self /* src: GUESS (medium) */) {
                 *tagged &= ~1ULL;
                 Struct_141216930_obj* obj = (Struct_141216930_obj*)*(char**)elem;  // src: GUESS (medium) (refcounted object)
                 // release the reference; free when the count drops to zero
-                if (!wasUntagged && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                if (!wasUntagged && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 elem += 8;
                 --remaining;

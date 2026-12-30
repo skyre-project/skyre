@@ -10,7 +10,7 @@ namespace {
 // Struct_1412a4010_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a4010_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a4010_a2) == 0x40, "Struct_1412a4010_a2 layout");
 }
@@ -112,7 +112,7 @@ extern "C" uint64_t sub_1412a4010(uint64_t* request /* src: GUESS (medium) */, S
                 BSPlatform_BSAsyncRequestMap_SetRequestName((void*)id, "bnet::Account::ResumeLogin", 0, 0);
             }
         } else {
-            void* unk38 = callback->unk38;
+            void* unk38 = callback->callback;
             if (unk38) {
                 uint64_t noOperation = ~0ULL;
                 int errorStatus = 0x58;

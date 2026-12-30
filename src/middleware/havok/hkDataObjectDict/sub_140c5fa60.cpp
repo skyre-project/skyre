@@ -6,7 +6,7 @@ namespace {
 // Struct_140c5fa60_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5fa60_base_el {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
+    float memberValue;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -25,5 +25,5 @@ extern "C" float sub_140c5fa60(hkDataObjectDict* self /* src: LE_MAP */, Opaque_
     Out60 o;
     hkDataObjectDict_readAccess(self, &o, handle, 3);
     char* base = (char*)self->memberEntries;
-    return ((Struct_140c5fa60_base_el*)base)[(long long)o.v5].unk08;
+    return ((Struct_140c5fa60_base_el*)base)[(long long)o.v5].memberValue;
 }

@@ -43,7 +43,7 @@ unsigned int BSEffectShaderPropertyFloatController::CopyMembers(BSEffectShaderPr
 BSEffectShaderPropertyFloatController* BSEffectShaderPropertyFloatController::Create() {
     SKD_FN(14157c120);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (unsigned)g_tls_index);  // src: GUESS (medium)
-    int* tag = (int*)&base->allocTag;  // src: GUESS (medium)
+    int* tag = (int*)&base->memContext;  // src: GUESS (medium)
     TagScope g(tag, 0x3d);  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

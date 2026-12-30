@@ -6,7 +6,7 @@ namespace {
 // Struct_1413b41e0_object: the one field this function reads; src: SHAPE (unk<offset>, class not known)
 struct Struct_1413b41e0_object {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float progress;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b41e0_object) == 0x44, "Struct_1413b41e0_object layout");
 }
@@ -15,7 +15,7 @@ extern "C" float DAT_1417ff7d0;  // upper threshold of the value, src: GUESS (me
 extern "C" float DAT_141b5be28;  // value returned above the threshold, src: GUESS (medium) (1.0f)
 
 extern "C" float sub_1413b41e0(Struct_1413b41e0_object* object /* src: GUESS (high) */) {
-    const float value = object->unk40;
+    const float value = object->progress;
     if (value > kFloat_0p99)
         return kFloat_1_copy10;
     return value;

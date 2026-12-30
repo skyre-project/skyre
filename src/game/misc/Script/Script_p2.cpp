@@ -11,7 +11,7 @@ namespace {
 // Struct_140343190_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140343190_slot {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140343190_slot) == 0x20, "Struct_140343190_slot layout");
 }
@@ -157,7 +157,7 @@ bool Script::Load(TESFile* mod /* src: GUESS (high) */) {
                     ScrapBuf buf(FLD<int>(mod, 0x2a0), 8);  // src: GUESS (medium) scratch buffer
                     void* p = buf.p;  // src: GUESS (medium) variable record payload
                     mod->ReadData(p, 0x200);
-                    BSString_Set_0d710(((Struct_140343190_slot*)slot)->unk18, p, 0);
+                    BSString_Set_0d710(((Struct_140343190_slot*)slot)->name, p, 0);
                 }
                 break;
             }

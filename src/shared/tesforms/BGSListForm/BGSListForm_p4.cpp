@@ -11,7 +11,7 @@ namespace {
 // Struct_1401daec0_entryId: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401daec0_entryId {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401daec0_entryId) == 0x18, "Struct_1401daec0_entryId layout");
 }
@@ -40,7 +40,7 @@ bool BGSListForm::AllEntriesMatchForm(TESForm* form /* src: GUESS (high) */) {
                 TESForm_AddCompileIndex((TESForm*)&idValue, resolvedId);
                 if (idValue != form->formID) return false;
             } else {
-                if (entryId->unk14 != form->formID) return false;
+                if (entryId->formID != form->formID) return false;
             }
         }
         cursor++;

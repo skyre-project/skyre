@@ -9,7 +9,7 @@ namespace {
 // Struct_140332b20_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140332b20_actor {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140332b20_actor) == 0x208, "Struct_140332b20_actor layout");
 }
@@ -36,14 +36,14 @@ extern "C" char sub_140332b20(TESObjectREFR* self /* src: GUESS (medium) (actor 
     if (self && self->formType == 0x3e)
         actor = (Struct_140332b20_actor*)self;
     double bleedoutValue;  // src: GUESS (medium) (1.0 or 0.0 based on flag 0x20 at +0x204)
-    if (actor && ((actor->unk204 & 0x20) != 0))
+    if (actor && ((actor->boolFlags & 0x20) != 0))
         bleedoutValue = kDouble_1;
     else
         bleedoutValue = 0.0;
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index)
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer array)
     *bleedoutOut = bleedoutValue;
-    if (tlsSlots[tlsIndex]->unk600) {
+    if (tlsSlots[tlsIndex]->systemOutput) {
         ConsoleLog* logTarget = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) (debug log object)
         void* actorName = TESObjectREFR_GetBaseFullName(actor);  // src: GUESS (low) (name returned for actor)
         ConsoleLog_PrintLine(logTarget, str_SNoBleedoutRecoveryIsF, actorName, bleedoutValue);

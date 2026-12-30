@@ -14,7 +14,7 @@
 namespace {
 // Struct_1414ac6d0_block: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414ac6d0_block {
-    char* unk00;  // 00
+    char* heap;  // 00  src: GUESS (medium)
 };
 }
 struct ScrapHeap;
@@ -48,8 +48,8 @@ namespace {
 // Struct_1414aca90_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414aca90_owner {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1414aca90_owner) == 0x18, "Struct_1414aca90_owner layout");
@@ -74,7 +74,7 @@ void BSScript__Internal__WritableTypeTable::Destruct_1414ac6d0() {
         if (block) {
             BSScript_ClearEntryArray((void*)(block + 8));
             // ScrapHeap::Deallocate: the heap pointer is stored in the 8 bytes before the block
-            ScrapHeap_Deallocate((ScrapHeap*)((Struct_1414ac6d0_block*)block)[-1].unk00, (void*)(block - 8));
+            ScrapHeap_Deallocate((ScrapHeap*)((Struct_1414ac6d0_block*)block)[-1].heap, (void*)(block - 8));
             *slot = 0;
         }
     } catch (...) {
@@ -201,7 +201,7 @@ __int64 BSScript__Internal__WritableTypeTable::Write(SaveStorageWrapper* ref /* 
     s64* slot /* src: GUESS (medium) */ = (s64*)this;
     Struct_1414aca90_owner* owner = (Struct_1414aca90_owner*)(*slot);  // src: GUESS (medium)
     if (owner) {
-        unsigned range = owner->unk0C - owner->unk10;  // src: GUESS (low)
+        unsigned range = owner->capacity - owner->freeCount;  // src: GUESS (low)
         unsigned rangeFailed = BSStream_WriteUInt32(ref, range);  // src: GUESS (low)
         if (rangeFailed)
             return 0;

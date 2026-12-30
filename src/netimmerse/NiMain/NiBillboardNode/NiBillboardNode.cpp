@@ -436,7 +436,7 @@ NiBillboardNode* NiBillboardNode::Create() {
     SKD_FN(140f04220);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (high) (index into TLS slot table)
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread data block)
-    TagScope tag((unsigned*)&threadData->allocTag, 0x3d);
+    TagScope tag((unsigned*)&threadData->memContext, 0x3d);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiBillboardNode* node = (NiBillboardNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium) (NiBillboardNode instance)

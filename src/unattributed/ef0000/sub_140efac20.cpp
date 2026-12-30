@@ -10,7 +10,7 @@ namespace {
 // Struct_140efac20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140efac20_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* buffer;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140efac20_self) == 0x38, "Struct_140efac20_self layout");
 }
@@ -19,10 +19,10 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_140efac20(Struct_140efac20_self* self /* src: GUESS (medium) */) {
     // Block owned at +0x30; taken before the singleton init check, as in the original order.
-    Opaque_140efac20_block* block = (Opaque_140efac20_block*)self->unk30;  // src: GUESS (medium)
+    Opaque_140efac20_block* block = (Opaque_140efac20_block*)self->buffer;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Free through the memory manager (aligned allocation), then clear the slot.
     MemoryManager_Instance_cbuffer.Deallocate(block, true);
-    self->unk30 = 0;
+    self->buffer = 0;
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140d818b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d818b0_v4 {
     void* pAllocations;                        // 00  src: GUESS (medium)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d818b0_v4) == 0x10, "Struct_140d818b0_v4 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d818b0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d818b0_v8 {
     void* pAllocations;                        // 00  src: GUESS (medium)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d818b0_v8) == 0x10, "Struct_140d818b0_v8 layout");
 }
@@ -28,7 +28,7 @@ extern "C" void* sub_140d818b0(GFxDataAllocator* self, unsigned long long bytes)
         if (bigBlock) {
             bigBlock->pAllocations = self->pAllocations;
             *(void**)&self->pAllocations = bigBlock;
-            return &bigBlock->unk08;
+            return &bigBlock->payload;
         }
         return 0;
     }
@@ -41,7 +41,7 @@ extern "C" void* sub_140d818b0(GFxDataAllocator* self, unsigned long long bytes)
         Struct_140d818b0_v8* newPage = (Struct_140d818b0_v8*)((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x1FF8, 0);
         if (!newPage)
             return 0;
-        current = (char*)&newPage->unk08;
+        current = (char*)&newPage->payload;
         newPage->pAllocations = self->pAllocations;
         bytesLeft = 0x1FF0;
         *(void**)&self->pAllocations = newPage;

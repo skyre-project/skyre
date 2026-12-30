@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_141305380_v10) == 0x20, "Struct_141305380_v10 layout
 namespace {
 // Struct_141305380_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141305380_v8 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -94,9 +94,9 @@ extern "C" __int64 sub_141305380(__int64 session /* src: GUESS (medium) */) {
             char* unk28 = unk10->session;
             if (unk30) {
                 if (_InterlockedExchangeAdd((volatile long*)&unk30->refCount, -1) == 1) {
-                    (*(void (**)(char*))(unk30->unk00))((char*)unk30);
+                    (*(void (**)(char*))(unk30->vtbl))((char*)unk30);
                     if (_InterlockedExchangeAdd((volatile long*)&unk30->weakCount, -1) == 1)
-                        (*(void (**)(char*))(unk30->unk00 + 8))((char*)unk30);
+                        (*(void (**)(char*))(unk30->vtbl + 8))((char*)unk30);
                 }
             }
             if (unk28 == (char*)session)

@@ -7,7 +7,7 @@
 namespace {
 // Struct_1414e20c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e20c0_ctx {
-    void* unk00;  // 00
+    void* functor;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e20c0_ctx) == 0x8, "Struct_1414e20c0_ctx layout");
 }
@@ -44,7 +44,7 @@ extern "C" unsigned int sub_1414e20c0(Struct_1414e20c0_self* self /* src: GUESS 
             sub_1414e20c0(parent, ctx, pass);
     }
 
-    unsigned int res = BSScript_ObjectTypeInfo_ForEachStateFunction_e23c0(self, &sEmptyStateNameC_3, ctx->unk00, 1);  // src: GUESS (medium)
+    unsigned int res = BSScript_ObjectTypeInfo_ForEachStateFunction_e23c0(self, &sEmptyStateNameC_3, ctx->functor, 1);  // src: GUESS (medium)
 
     uint32_t packedCounts = self->initialValueCount;  // src: GUESS (medium)
     uint32_t packedFlags = self->linkedValid;  // src: GUESS (medium)
@@ -58,7 +58,7 @@ extern "C" unsigned int sub_1414e20c0(Struct_1414e20c0_self* self /* src: GUESS 
     char* end = cur + 0x10ULL * ((packedRange >> 11) & 0x7F);  // src: GUESS (low)
 
     for (; cur != end && res == 1; cur += 0x10) {
-        res = BSScript_ObjectTypeInfo_ForEachStateFunction_e23c0(self, cur, ctx->unk00, res);
+        res = BSScript_ObjectTypeInfo_ForEachStateFunction_e23c0(self, cur, ctx->functor, res);
     }
 
     // Second pass continues up the parent chain while still successful.

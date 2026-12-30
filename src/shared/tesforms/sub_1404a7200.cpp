@@ -6,7 +6,7 @@ namespace {
 // Struct_1404a7200_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a7200_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char paramStrings[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a7200_self) == 0x10, "Struct_1404a7200_self layout");
 }
@@ -32,7 +32,7 @@ extern "C" void sub_1404a7200(Struct_1404a7200_self* self /* src: GUESS (medium)
     unsigned int count = TESParameters_GetParamCount(self);  // src: GUESS (medium)
     if (count > 2)
         count = 2;  // only the first two owned slots are handled
-    StrHolder** slot = (StrHolder**)&self->unk08;  // src: GUESS (medium)
+    StrHolder** slot = (StrHolder**)&self->paramStrings;  // src: GUESS (medium)
     for (unsigned int i = 0; i < count; ++i, ++slot)  // src: GUESS (low)
     {
         if (*slot && sub_1404a8e90(self, (void*)i)) {

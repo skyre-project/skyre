@@ -11,7 +11,7 @@ namespace {
 // Struct_1412c51e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c51e0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c51e0_a1) == 0x10, "Struct_1412c51e0_a1 layout");
 }
@@ -139,7 +139,7 @@ struct Arg3Guard {
 extern "C" uint64_t sub_1412c51e0(Struct_1412c51e0_a1* owner /* src: GUESS (medium) */, void* collection /* src: GUESS (low) */, char* onResult /* src: GUESS (low) */) {
     Arg3Guard g3{onResult};
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->platform)) {
         ReqData req(collection);
         ResultObj res;
         {

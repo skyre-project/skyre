@@ -45,7 +45,7 @@ extern "C" unsigned sub_1407812e0(Struct_14077be80* listOwner /* src: GUESS (med
 
     if (foundIdx == -1 && actor->currentProcess != nullptr) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium) (TLS block)
-        unsigned* tagScope = &tlsBase->allocTag;  // src: GUESS (medium) (TLS tag-scope slot)
+        unsigned* tagScope = &tlsBase->memContext;  // src: GUESS (medium) (TLS tag-scope slot)
         unsigned savedTag = *tagScope;  // src: GUESS (medium)
         *tagScope = 0x73;
         TESForm_SetNeedToChangeProcess((long long)actor, 0x701);

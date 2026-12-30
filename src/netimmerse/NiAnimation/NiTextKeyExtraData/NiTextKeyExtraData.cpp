@@ -24,7 +24,7 @@ namespace {
 // Struct_140f88ad0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f88ad0_block {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f88ad0_block) == 0x10, "Struct_140f88ad0_block layout");
 }
@@ -46,10 +46,10 @@ struct TagScope {
     unsigned old;  // src: GUESS (low)
     TagScope() {
         tls = ((char**)__readgsqword(0x58))[g_tls_index];
-        old = ((ModuleTls*)tls)->allocTag;
-        ((ModuleTls*)tls)->allocTag = 0x3f;
+        old = ((ModuleTls*)tls)->memContext;
+        ((ModuleTls*)tls)->memContext = 0x3f;
     }
-    ~TagScope() { ((ModuleTls*)tls)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)tls)->memContext = old; }
 };
 }
 extern "C" void* sub_140f98660(void* a1, NiStream* ioStream);
@@ -155,7 +155,7 @@ unsigned long long NiTextKeyExtraData::LoadBinary_140f88ad0(NiStream* stream /* 
         char* keys;  // src: GUESS (medium) element array base
         if (block) {
             block->count = count;
-            keys = (char*)&block->unk08;
+            keys = (char*)&block->keys;
             EHVectorConstructorIterator(keys, i + 0x10, count, sub_140f88f40,
                                         reinterpret_cast<void(__cdecl*)(void*)>(BSFixedString_Release_AtOffset_0x8));
         } else {

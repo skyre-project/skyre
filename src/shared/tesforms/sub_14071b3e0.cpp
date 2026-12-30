@@ -7,7 +7,7 @@
 namespace {
 // Struct_14071b3e0_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071b3e0_outObj {
-    void* unk00;  // 00
+    void* listForm;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071b3e0_outObj) == 0x8, "Struct_14071b3e0_outObj layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_14071b3e0(BGSLoadGameBuffer* text /* src: GUESS (low) */, St
     bool ok = text->ReadTag3(&key);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)key);  // src: GUESS (medium) form for key
     // RTDynamicCast of the resolved form into the out pointer's type
-    outObj->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSListForm_TypeDescriptor, 0);
+    outObj->listForm = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSListForm_TypeDescriptor, 0);
     return ok;  // src: GUESS (low)
 }

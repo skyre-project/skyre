@@ -9,7 +9,7 @@ namespace {
 struct Struct_140aa6d30_self {
     long long fresh;                    // 00  src: GUESS (low)
     unsigned int flags;                 // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int hashMask;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa6d30_self) == 0x10, "Struct_140aa6d30_self layout");
 }
@@ -19,7 +19,7 @@ extern "C" void sub_140aa6d30(Struct_140aa6d30_self* self, void** alloc, int n) 
     long long* old = (long long*)self->fresh;
     int cap = 8;
     if (8 < n) cap = n;
-    int oldN = self->unk0C + 1;
+    int oldN = self->hashMask + 1;
     long long fresh = ((long long (*)(void*, unsigned))VT_(alloc, 8))(alloc, (unsigned)cap << 4);
     self->fresh = fresh;
     if (0 < cap) {
@@ -32,7 +32,7 @@ extern "C" void sub_140aa6d30(Struct_140aa6d30_self* self, void** alloc, int n) 
         } while (left != 0);
     }
     self->flags = 0;
-    self->unk0C = cap - 1;
+    self->hashMask = cap - 1;
     long long cnt = oldN;
     long long* p = old;
     if (0 < oldN) {

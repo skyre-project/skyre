@@ -9,7 +9,7 @@ namespace {
 // Struct_140ddb2d0_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddb2d0_res {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140ddb2d0_res) == 0x25E8, "Struct_140ddb2d0_res layout");
@@ -36,7 +36,7 @@ extern "C" void* sub_140ddb2d0(GFxButtonCharacter* self, __m128i* grid /* src: G
         self->Flags &= 0xFFFE;
     }
     res = (Struct_140ddb2d0_res*)((void* (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-    res->unk25E0 |= 0x400;
+    res->flags |= 0x400;
     if ((grid != 0) != hadGrid)
         return ((void* (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->PropagateScale9GridExists)(self);
     return res;

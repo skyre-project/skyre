@@ -6,9 +6,9 @@ namespace {
 // Struct_14010f7b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010f7b0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14010f7b0_a1) == 0x20, "Struct_14010f7b0_a1 layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned char sub_14010f7b0(Struct_14010f7b0_a1* object /* src: GUESS
   try {
     allocFunctor[0] = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocFunctor[1] = (void**)object;  // functor+8 = the array (retail: the first argument)
-    return BSTArrayBase_SetAllocSize((unsigned*)&object->unk18, (void***)&allocFunctor, object->unk10, auiNewAllocSize, 0x10);
+    return BSTArrayBase_SetAllocSize((unsigned*)&object->count, (void***)&allocFunctor, object->capacity, auiNewAllocSize, 0x10);
   } catch (...) {
     throw;
   }

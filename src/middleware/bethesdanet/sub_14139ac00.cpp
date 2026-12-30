@@ -8,7 +8,7 @@ namespace {
 // Struct_14139ac00_self: src: SHAPE
 struct Struct_14139ac00_self {
     unsigned char _pad_00[0x30];
-    void* unk30;  // 30
+    void* webSocket;  // 30  src: GUESS (medium)
     unsigned char _pad_38[8];
     unsigned char lock[8];              // 40  src: SHAPE (embedded object: address only)
     bool ready;                         // 48  // src: GUESS (low)
@@ -50,6 +50,6 @@ extern "C" Opaque_14139ac00_result* sub_14139ac00(Struct_14139ac00_self* self /*
         return result;
     }
     bnet_Connection_Touch(self);
-    NotificationWebSocket_Send_206f0(self->unk30, result, unk3, unk4, unk5, unk6, unk7);
+    NotificationWebSocket_Send_206f0(self->webSocket, result, unk3, unk4, unk5, unk6, unk7);
     return result;
 }

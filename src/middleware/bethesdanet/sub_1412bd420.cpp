@@ -6,7 +6,7 @@ namespace {
 // Struct_1412bd420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd420_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bd420_self) == 0x10, "Struct_1412bd420_self layout");
 }
@@ -26,7 +26,7 @@ struct Guard {
 
 extern "C" void* sub_1412bd420(Struct_1412bd420_self* self, void* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_bb3a0(&g, &self->unk08, buffer, room);
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_bb3a0(&g, &self->callable, buffer, room);
     unsigned long long* a2 = (unsigned long long*)out;
     a2[0] = v[0];
     a2[1] = v[1];

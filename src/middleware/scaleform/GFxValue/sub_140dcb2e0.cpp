@@ -8,8 +8,8 @@ namespace {
 // Struct_140dcb2e0_loader: the part of the loader the native reads; src: SHAPE (class not known)
 struct Struct_140dcb2e0_loader {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x538];         // 18  its address is passed on as a key
-    char* unk550;                       // 550 the package name
+    unsigned char className[0x538];         // 18  its address is passed on as a key  src: GUESS (low)
+    char* packageName;                       // 550 the package name  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcb2e0_loader) == 0x558, "Struct_140dcb2e0_loader layout");
 
@@ -95,7 +95,7 @@ extern "C" char sub_140dcb2e0(Struct_140dcb2e0_call* self /* src: GUESS (high) *
     Struct_140dcb2e0_env* env = self->env;
     Struct_140dcb2e0_loader* loader = env->loader;
     Struct_140dcb2e0_object* object = static_cast<Struct_140dcb2e0_object*>(
-        GASEnvironment_OperatorNew_2c5e0(env, loader->unk550, loader->unk18, 0, -1));
+        GASEnvironment_OperatorNew_2c5e0(env, loader->packageName, loader->className, 0, -1));
     GASSharedObject_SetDataObject(shared, env, object);
 
     void* key = CreateById(GASEnvironment_GetMovieRoot(env), 0x25);

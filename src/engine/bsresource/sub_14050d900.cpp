@@ -6,7 +6,7 @@ namespace {
 // Struct_14050d900_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050d900_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* refObject;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050d900_self) == 0x28, "Struct_14050d900_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" long long sub_14050d900(Struct_14050d900_self* self /* src: GUESS (me
     };
     unsigned int result = 0;  // src: GUESS (medium) previous refcount, returned as the status value
     try {
-        RefObj* refObj = (RefObj*)self->unk20;  // src: GUESS (medium)
+        RefObj* refObj = (RefObj*)self->refObject;  // src: GUESS (medium)
         if (refObj) {
             result = _InterlockedExchangeAdd(&refObj->rc, -1);
             if (result == 1)

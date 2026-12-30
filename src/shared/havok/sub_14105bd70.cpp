@@ -7,15 +7,15 @@ namespace {
 // Struct_14105bd70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105bd70_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105bd70_self) == 0x18, "Struct_14105bd70_self layout");
 }
 extern "C" int sub_14105bd70(Struct_14105bd70_self* self /* src: GUESS (medium) */, Opaque_14105bd70_data* data /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     int stride = 0x10;  // src: GUESS (low) element size passed by pointer
-    int result = (((int (*)(void*, void*, unsigned int, int*, int))self->unk10))(self, data, count << 4, &stride, 1);  // src: GUESS (medium)
-    self->unk08 += result;
+    int result = (((int (*)(void*, void*, unsigned int, int*, int))self->readFn))(self, data, count << 4, &stride, 1);  // src: GUESS (medium)
+    self->position += result;
     return result;
 }

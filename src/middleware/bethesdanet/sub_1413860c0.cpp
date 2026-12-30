@@ -5,7 +5,7 @@
 namespace {
 // Struct_1413860c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413860c0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC8];
@@ -45,7 +45,7 @@ extern "C" void bnet_JobShard_dtor_f9f20(void* self);  // 1412f9f20
 extern "C" void sub_1413860c0(void** self) {
     if (!self) return;
     Struct_1413860c0_p* p = (Struct_1413860c0_p*)self;
-    p->unk00 = bnet_UserProcessor_vftable;
+    p->vtbl = bnet_UserProcessor_vftable;
     p->jobCollectionVtable = bnet_UserProcessor_vftable_for_IJobCollection;
     p->userTimers = bnet_UserProcessor_vftable_for_UserTimers;
     p->counterBase = bnet_UserProcessor_vftable_for_CounterBase;

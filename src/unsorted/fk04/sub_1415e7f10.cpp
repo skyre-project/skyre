@@ -9,7 +9,7 @@ namespace {
 // Struct_1415e7f10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e7f10_a2 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char upArrow;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x13];
     unsigned char down;  // 4C  src: GUESS (low)
     unsigned char _pad_4D[0x12B];
@@ -42,8 +42,8 @@ extern "C" void sub_1415e7f10(UI_DialogYesNo* dialog /* src: GUESS (medium) */, 
         return;
     }
 
-    unsigned char up = input->unk38;
-    input->unk38 = 0;
+    unsigned char up = input->upArrow;
+    input->upArrow = 0;
     if (up) {
         int next = dialog->selectedIndex - 1;
         UIListMenu_SetSelectedIndex(dialog, next > 0 ? next : 0);

@@ -14,7 +14,7 @@ namespace {
 // Struct_140432a20_headEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140432a20_headEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char modelPath[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140432a20_headEntry) == 0x10, "Struct_140432a20_headEntry layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140432a20_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140432a20_ref {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char morphModel[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140432a20_ref) == 0xE8, "Struct_140432a20_ref layout");
 }
@@ -58,9 +58,9 @@ extern "C" void sub_140432a20(BSFaceGenManager* owner /* src: GUESS (medium) */,
     Opaque_140432a20_refKey* refKey = (Opaque_140432a20_refKey*)(void*)static_cast<TESModelTextureSwap&>(*ref).GetModel();  // src: GUESS (low)
     BSFaceGenManager_GetFaceGenModel(owner, refKey, 0, (RefObj**)&((char*)cachedData), true, false);
     if (cachedData) {
-        Struct_140432a20_headEntry* headEntry = (Struct_140432a20_headEntry*)((Struct_140432a20_ref*)ref)->unkE0;  // src: GUESS (low)
+        Struct_140432a20_headEntry* headEntry = (Struct_140432a20_headEntry*)((Struct_140432a20_ref*)ref)->morphModel;  // src: GUESS (low)
         if (headEntry) {
-            if ((int)BSFixedString_length(&headEntry->unk08))
+            if ((int)BSFixedString_length(&headEntry->modelPath))
                 BSFaceGenModel_ApplyMorphToExistingMesh((BSFaceGenModel*)cachedData, key, headEntry, (void**)&((char*)resolvedRef), scale, 1);
         }
     }

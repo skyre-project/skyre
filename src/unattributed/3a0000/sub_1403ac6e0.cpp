@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1403ac6e0_param2) == 0xA0, "Struct_1403ac6e0_param2 
 namespace {
 // Struct_1403ac6e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ac6e0_self {
-    Struct_1403ac6e0_unk00* unk00;  // 00
+    Struct_1403ac6e0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     unsigned int processed;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -95,7 +95,7 @@ extern "C" long long sub_1403ac6e0(Struct_1403ac6e0_self* self, Struct_1403ac6e0
     }
 LABEL_16:
     if (processed >= self->packageCount) {
-        (*(void (**)(char*, void*))(self->unk00)->unk88)((char*)self, param2);
+        (*(void (**)(char*, void*))(self->vtbl)->unk88)((char*)self, param2);
         result = self->packageCount;
         if ((unsigned int)result) {
             result = (unsigned int)(result - 1);

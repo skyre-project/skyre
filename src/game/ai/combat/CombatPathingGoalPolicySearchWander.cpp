@@ -142,7 +142,7 @@ namespace {
 // Struct_1408ca110_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ca110_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char centerPosition[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ca110_self) == 0x18, "Struct_1408ca110_self layout");
 }
@@ -297,7 +297,7 @@ void CombatPathingGoalPolicySearchWander::LoadGame(BGSLoadGameBuffer* loadBuffer
     Opaque_1408ca110_self* self /* src: GUESS (low) */ = (Opaque_1408ca110_self*)this;
     loadBuffer->LoadFormID_140442b40((unsigned int*)self);
     // 12 bytes = one 3-float vector field, read straight into self+0x10
-    return loadBuffer->LoadDataEndian(((Struct_1408ca110_self*)self)->unk10, 12u);
+    return loadBuffer->LoadDataEndian(((Struct_1408ca110_self*)self)->centerPosition, 12u);
 }
 
 // sub_1408ce880  name: CombatPathingGoalPolicySearchWander::~CombatPathingGoalPolicySearchWander  // src: FO4_PDB (??1CombatPathingGoalPolicySearchWander@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 13.4, gap 8.1)

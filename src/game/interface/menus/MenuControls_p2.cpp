@@ -122,7 +122,7 @@ __forceinline void** get_event_str(char* ev /* src: GUESS (medium) */) {
 namespace {
 // Struct_140960440_handler: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140960440_handler {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned short unk0C;               // 0C
     unsigned char _pad_E[0x2];
@@ -477,7 +477,7 @@ void MenuControls::CreateInputHandlers() {
     if (handler) {
         handler->unk08 = 0;
         handler->unk0C = 0x100;
-        handler->unk00 = vtbl_14197c278;
+        handler->vtbl = vtbl_14197c278;
     }
     this->clickHandler = (ClickHandler*)handler;
 
@@ -485,7 +485,7 @@ void MenuControls::CreateInputHandlers() {
     if (handler) {
         handler->unk08 = 0;
         handler->unk0C = 0;
-        handler->unk00 = vtbl_14197c2c0;
+        handler->vtbl = vtbl_14197c2c0;
         handler->unk10 = 0;
         handler->longRepeatDelay = fMenuKeyRepeatLong_Interface;
         handler->shortRepeatDelay = fMenuKeyRepeatShort_Interface;
@@ -500,7 +500,7 @@ void MenuControls::CreateInputHandlers() {
     if (handler) {
         handler->unk08 = 0;
         handler->unk0C = 0x100;
-        handler->unk00 = vtbl_14197c308;
+        handler->vtbl = vtbl_14197c308;
     }
     this->consoleOpenHandler = (ConsoleOpenHandler*)handler;
 
@@ -508,7 +508,7 @@ void MenuControls::CreateInputHandlers() {
     if (handler) {
         handler->unk08 = 0;
         handler->unk0C = 0;
-        handler->unk00 = vtbl_14197c428;
+        handler->vtbl = vtbl_14197c428;
     }
     this->quickSaveLoadHandler = (QuickSaveLoadHandler*)handler;
 
@@ -516,7 +516,7 @@ void MenuControls::CreateInputHandlers() {
     if (handler) {
         handler->unk08 = 0;
         handler->unk0C = 0;
-        handler->unk00 = vtbl_14197c350;
+        handler->vtbl = vtbl_14197c350;
         *(unsigned char*)&handler->unk10 = 1;
     }
     this->menuOpenHandler = (MenuOpenHandler*)handler;
@@ -525,7 +525,7 @@ void MenuControls::CreateInputHandlers() {
     if (handler) {
         handler->unk08 = 0;
         handler->unk0C = 0;
-        handler->unk00 = vtbl_14197c398;
+        handler->vtbl = vtbl_14197c398;
     }
     this->favoritesHandler = (FavoritesHandler*)handler;
 
@@ -533,7 +533,7 @@ void MenuControls::CreateInputHandlers() {
     if (handler) {
         handler->unk08 = 0;
         handler->unk0C = 0x100;
-        handler->unk00 = vtbl_14197c3e0;
+        handler->vtbl = vtbl_14197c3e0;
         *(unsigned short*)&handler->unk10 = 0;
     }
     this->screenshotHandler = (ScreenshotHandler*)handler;

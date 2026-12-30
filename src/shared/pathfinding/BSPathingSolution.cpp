@@ -269,7 +269,7 @@ struct Struct_1411d8460_unk90_a {
 namespace {
 // Struct_1411c7090_unk90_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c7090_unk90_el {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
+    unsigned char node[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_1411c7090_unk90_el) == 0x48, "Struct_1411c7090_unk90_el layout");
@@ -963,5 +963,5 @@ void* BSPathingSolution::GetLastNode_1411c7090() {
     unsigned int count = solution->nodeCount;
     if (!count)
         return 0;
-    return ((Struct_1411c7090_unk90_el*)solution->unk90)[count - 1].unk00;
+    return ((Struct_1411c7090_unk90_el*)solution->unk90)[count - 1].node;
 }

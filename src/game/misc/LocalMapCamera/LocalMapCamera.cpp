@@ -23,7 +23,7 @@ namespace {
 // Struct_140247d20_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140247d20_old {
     char* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140247d20_old) == 0x10, "Struct_140247d20_old layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140248100_defaultState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140248100_defaultState {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float initialPosition;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140248100_defaultState) == 0x24, "Struct_140248100_defaultState layout");
 }
@@ -162,7 +162,7 @@ LocalMapCamera* LocalMapCamera::Ctor() {
         if (st)
             _InterlockedIncrement((volatile long*)&st->_refCount);
         this->defaultState = st;
-        if (old && _InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+        if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
             ((PolymorphicObject*)old)->DeletingDtor(1);
     }
     this->SetState((TESCameraState*)this->defaultState);
@@ -207,7 +207,7 @@ void LocalMapCamera::Reset() {
 void LocalMapCamera::SetInitialPosition(const float* pos /* src: GUESS (high) */) {
     SKD_FN(140248100);
     float z = fMapLocalHeight_MapMenu + pos[2];
-    float* p = &((Struct_140248100_defaultState*)this->defaultState)->unk20;  // src: GUESS (medium)
+    float* p = &((Struct_140248100_defaultState*)this->defaultState)->initialPosition;  // src: GUESS (medium)
     float x = pos[0];
     float y = pos[1];
     p[2] = z;

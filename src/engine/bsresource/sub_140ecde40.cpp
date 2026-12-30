@@ -8,7 +8,7 @@ namespace {
 // Struct_140ecde40_lock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecde40_lock {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* cursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecde40_lock) == 0x18, "Struct_140ecde40_lock layout");
 }
@@ -27,9 +27,9 @@ extern "C" void sub_140ecde40(volatile Struct_140ecde40_lock* lock /* src: GUESS
         } while (_InterlockedCompareExchange((volatile long*)lock, 1, 0) != 0);
     }
     _mm_mfence();
-    s64* cursor = *(long long**)&lock->unk10;
+    s64* cursor = *(long long**)&lock->cursor;
     *cursor = value;
-    *(unsigned long long*)&lock->unk10 = newCursor;
+    *(unsigned long long*)&lock->cursor = newCursor;
     // Release the lock.
     *(volatile long*)lock = 0;
     _mm_mfence();

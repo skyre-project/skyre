@@ -15,7 +15,7 @@ namespace {
 // Struct_140a01580_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a01580_newPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a01580_newPtr) == 0xC, "Struct_140a01580_newPtr layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140a01580_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a01580_oldPtr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a01580_oldPtr) == 0x10, "Struct_140a01580_oldPtr layout");
@@ -34,7 +34,7 @@ namespace {
 // Struct_140a093c0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a093c0_holder {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a093c0_holder) == 0x10, "Struct_140a093c0_holder layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_140a014e0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a014e0_record {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140a014e0_record) == 0x18, "Struct_140a014e0_record layout");
 }
@@ -121,7 +121,7 @@ char SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::MatchEventForHandle(SaveS
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->actorToMoveHandle, (char**)&record);
         RecRef recGuard(((char*)record));  // src: GUESS (high) RAII refcount release
         if (record)
-            key = record->unk14;
+            key = record->formID;
         char matched = GameScript_WriteFormIDToSave(query, key);  // src: GUESS (medium) match result
         return matched;  // src: GUESS (low)
     }
@@ -151,9 +151,9 @@ unsigned int SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::UpdateFormAndRefP
     Struct_140a01580_newPtr* newPtr = (Struct_140a01580_newPtr*)*(char**)(*(char**)GameVM_pInstance + 0x210);  // src: GUESS (medium)
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->unk08);
+            _InterlockedIncrement((volatile long*)&newPtr->refCount);
         *(char**)&self->inGameFormFlags = (char*)newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return (unsigned int)(bool)(ok);
@@ -165,7 +165,7 @@ SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor* SkyrimScript___A0x0d8d4b7e__Mo
     SKD_FN(140a093c0);
     Struct_140a093c0_holder* holder = (Struct_140a093c0_holder*)this->vm;  // src: GUESS (medium) refcounted member at +0x18
     // Drop one reference; release through the object's slot 0 when the count hits 1.
-    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->unk08, -1) == 1)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     SkyrimScript_DelayFunctor_dtor_b2650((void**)this);  // src: GUESS (low)
     if ((flags & 1) != 0)

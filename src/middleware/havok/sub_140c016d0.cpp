@@ -6,7 +6,7 @@ namespace {
 // Struct_140c016d0_r19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c016d0_r19 {
     unsigned char _pad_0[0x1E];
-    unsigned short unk1E;  // 1E
+    unsigned short offset;  // 1E  src: GUESS (low) (field of hkClassMember)
 };
 static_assert(sizeof(Struct_140c016d0_r19) == 0x20, "Struct_140c016d0_r19 layout");
 }
@@ -36,7 +36,7 @@ extern "C" long long sub_140c016d0(char* key /* src: GUESS (medium) */, Opaque_1
             char* memberFlags = hkClass_getDeclaredMember(key, (char*)(long long)(rr + 2));
             Struct_140c016d0_r19* r19 = (Struct_140c016d0_r19*)hkClass_getMember_b19d0(hkClassMemberClass, 4);
             result = (long long)r19;
-            *(memberFlags + r19->unk1E) = 0x19;
+            *(memberFlags + r19->offset) = 0x19;
         }
     }
     return result;

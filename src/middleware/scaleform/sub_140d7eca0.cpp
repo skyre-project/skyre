@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140d7eca0_q) == 0x38, "Struct_140d7eca0_q layout");
 namespace {
 // Struct_140d7eca0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7eca0_v9 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* pheap;                        // 10  src: GUESS (low)
@@ -84,8 +84,8 @@ extern "C" char* sub_140d7eca0(GFxMovieDefImpl* self, const char* heapName, Stru
     char* stringManager = 0;
     char* refCountCollector;
     if (unk38) {
-        unk38->unk00 = GRefCountImplCore_vftable;
-        unk38->unk00 = DAT_141a2e140;
+        unk38->vtbl = GRefCountImplCore_vftable;
+        unk38->vtbl = DAT_141a2e140;
         unk38->refCount = 1;
         unk38->refCountCollector = 0;
         unk38->stringManager = 0;

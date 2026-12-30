@@ -12,8 +12,8 @@ namespace {
 // Struct_140bda050_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bda050_table {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int queueGeneration;                         // 228  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bda050_table) == 0x22C, "Struct_140bda050_table layout");
 }
@@ -51,7 +51,7 @@ extern "C" void sub_140bda050(s64* slots /* src: GUESS (medium) */,
                 }
             }
             if (!done) {
-                BSResource_EntryQueue_Push_c8620(&table->unk1F8, (void*)obj, table->unk228 + 1);
+                BSResource_EntryQueue_Push_c8620(&table->releaseQueue, (void*)obj, table->queueGeneration + 1);
             }
         }
         slot += 4;

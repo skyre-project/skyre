@@ -5,9 +5,9 @@ namespace {
 // Struct_141216a90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141216a90_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* polygons;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char polygonCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141216a90_self) == 0x20, "Struct_141216a90_self layout");
 }
@@ -17,8 +17,8 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void VelocityObstacle_ObstaclePolygon_dtor(void* record /* src: GUESS (medium) */);  // 141247d70
 
 extern "C" void sub_141216a90(Struct_141216a90_self* self /* src: GUESS (medium) */) {
-    char* entry = self->unk08;  // src: GUESS (medium) array base at +8
-    unsigned int* count = (unsigned int*)&self->unk18;  // src: GUESS (medium) count at +0x18
+    char* entry = self->polygons;  // src: GUESS (medium) array base at +8
+    unsigned int* count = (unsigned int*)&self->polygonCount;  // src: GUESS (medium) count at +0x18
     try {
         if (entry) {
             if (*count) {

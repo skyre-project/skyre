@@ -15,7 +15,7 @@ namespace {
 // Struct_1407abe20_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407abe20_tlsBase {
     unsigned char _pad_0[0x690];
-    void* cache;  // 690  src: GUESS (low)
+    void* pathingStreamScrapMaps;  // 690  // src: LE_MAP (PathingStreamScrapMaps::pInstance)
 };
 static_assert(sizeof(Struct_1407abe20_tlsBase) == 0x698, "Struct_1407abe20_tlsBase layout");
 }
@@ -274,7 +274,7 @@ bool PathingStreamLoadGame::ReadPathString(void* outStr /* src: GUESS (medium) *
 unsigned int PathingStreamLoadGame::DoReadPathingRequest(void** outObj /* src: GUESS (medium) */) {
     SKD_FN(1407abe20);
     Struct_1407abe20_tlsBase* tlsBase = (Struct_1407abe20_tlsBase*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
-    CacheArray* cache = (CacheArray*)tlsBase->cache;  // src: GUESS (medium) per-thread lookup cache
+    CacheArray* cache = (CacheArray*)tlsBase->pathingStreamScrapMaps;  // src: GUESS (medium) per-thread lookup cache
     uint8_t loadOk = 1;  // src: GUESS (low) success flag returned in al
 
     uint32_t ver = ((uint32_t (*)(void*))(*(const PathingStreamLoadGame_vtbl**)this)->GetDynamicDataVersionNumber)(this);  // src: GUESS (medium) stream version
@@ -347,7 +347,7 @@ not_found:
 unsigned int PathingStreamLoadGame::DoReadPathingSolution(void** outRef /* src: GUESS (medium) */) {
     SKD_FN(1407abfa0);
     Struct_1407abe20_tlsBase* tlsBase = (Struct_1407abe20_tlsBase*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
-    CacheHolder* cache = (CacheHolder*)tlsBase->cache;  // src: GUESS (medium)
+    CacheHolder* cache = (CacheHolder*)tlsBase->pathingStreamScrapMaps;  // src: GUESS (medium)
     uint8_t res = 1;  // src: GUESS (low)
 
     uint32_t version = ((uint32_t (*)(void*))(*(const PathingStreamLoadGame_vtbl**)this)->GetDynamicDataVersionNumber)(this);  // src: GUESS (medium)

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140a6c5c0_a1) == 0x18, "Struct_140a6c5c0_a1 layout")
 namespace {
 // Struct_140a6c5c0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6c5c0_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140a6c5c0_v2) == 0x10, "Struct_140a6c5c0_v2 layout");
@@ -36,7 +36,7 @@ extern "C" void* sub_140a6c5c0(Struct_140a6c5c0_a1* source /* src: GUESS (low) *
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     closure = (Struct_140a6c5c0_v2*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x28, 0, false);
-    closure->unk00 = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
+    closure->vtbl = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
     closure->unk08 = source->unk08;
     BSTHashMap_CopyFrom_84950((void**)closure + 2, &source->hashMap);
     return closure;

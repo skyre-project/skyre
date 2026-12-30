@@ -5,7 +5,7 @@ namespace {
 // Struct_14013e1e0_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013e1e0_vt {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int baseOffset;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013e1e0_vt) == 0x8, "Struct_14013e1e0_vt layout");
 }
@@ -15,7 +15,7 @@ extern "C" long long sub_14013e1e0(long long** handle /* src: GUESS (low) */) {
         char* obj = (char*)*handle;
         Struct_14013e1e0_vt* vt = (Struct_14013e1e0_vt*)*(char**)obj;
         long long result = (long long)vt;
-        long long tiedObj = *(long long*)(obj + vt->unk04 + 0x48);
+        long long tiedObj = *(long long*)(obj + vt->baseOffset + 0x48);
         if (tiedObj)
             return (*(long long(**)(long long))(*(char**)tiedObj + 0x10))(tiedObj);
         return result;

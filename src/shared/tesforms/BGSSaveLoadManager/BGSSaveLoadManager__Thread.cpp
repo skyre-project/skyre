@@ -28,7 +28,7 @@ namespace {
 // Struct_14062a030_requestObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062a030_requestObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062a030_requestObj) == 0xC, "Struct_14062a030_requestObj layout");
 }
@@ -150,7 +150,7 @@ uint32_t BGSSaveLoadManager__Thread::ThreadProc() {
         }
         this->isBusy = false;
         Struct_14062a030_requestObj* requestObj = (Struct_14062a030_requestObj*)request;  // src: GUESS (medium)
-        if (request && _InterlockedExchangeAdd((volatile long*)&requestObj->unk08, -1) == 1)
+        if (request && _InterlockedExchangeAdd((volatile long*)&requestObj->refCount, -1) == 1)
             ((void (*)(void*, int))(*(const bgs__saveload__Request_vtbl**)requestObj)->__vecDelDtor)(requestObj, 1);
     }
     return 0;

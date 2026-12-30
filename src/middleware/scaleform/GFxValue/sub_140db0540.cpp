@@ -9,8 +9,8 @@ namespace {
 // Struct_140db0540_prov: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db0540_prov {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x4A0];         // 88  src: SHAPE (embedded object: address only)
-    char* unk528;                       // 528
+    unsigned char rectangleName[0x4A0];         // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* geomPackage;                       // 528  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db0540_prov) == 0x530, "Struct_140db0540_prov layout");
 }
@@ -23,7 +23,7 @@ extern "C" char* sub_140db0540(GASStageCtorFunction* stageCtor /* src: GUESS (me
     double v[4];
     *(char*)stageCtor = 0;
     Struct_140db0540_prov* prov = (Struct_140db0540_prov*)(void*)environment->StringContext_pContext;
-    GASObject* rbx = GASEnvironment_OperatorNew_2c5e0(environment, prov->unk528, &prov->unk88, 0, 0xFFFFFFFF);
+    GASObject* rbx = GASEnvironment_OperatorNew_2c5e0(environment, prov->geomPackage, &prov->rectangleName, 0, 0xFFFFFFFF);
     v[0] = rectInput[0];
     v[1] = rectInput[1];
     v[2] = rectInput[2];

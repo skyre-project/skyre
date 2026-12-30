@@ -16,7 +16,7 @@ namespace {
 // Struct_14065f070_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065f070_i {
     unsigned char _pad_0[0xA4];
-    int unkA4;  // A4
+    int pauseCount;  // A4  src: GUESS (low) (field of IOManager)
 };
 static_assert(sizeof(Struct_14065f070_i) == 0xA8, "Struct_14065f070_i layout");
 }
@@ -69,7 +69,7 @@ extern "C" void sub_14065f070(int code /* src: GUESS (medium) */) {
                 BGSMoviePlayer_Destroy();
                 // Drain the pending-idle list: pump the idle callback while the item's flag at +0xa4 is set.
                 for (Struct_14065f070_i* i = (Struct_14065f070_i*)pIOManager; pIOManager; i = (Struct_14065f070_i*)pIOManager) {  // src: GUESS (medium)
-                    if (i->unkA4 == 0)
+                    if (i->pauseCount == 0)
                         break;
                     IOManager_Resume((IOManager*)pIOManager);
                 }

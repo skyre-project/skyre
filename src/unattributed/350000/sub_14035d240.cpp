@@ -26,7 +26,7 @@ extern "C" char sub_14035d240() {
     if (levelAfter > levelBefore) {
         // TLS block; flag at +0x600 gates the level-advance log
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-        if (tlsBlock->unk600) {
+        if (tlsBlock->systemOutput) {
             ConsoleLog_PrintLine(g_pConsoleLog, str_PlayerLevelAdvancedFromDToD, (unsigned int)levelBefore, (unsigned int)levelAfter);
         }
     }

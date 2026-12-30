@@ -6,7 +6,7 @@ namespace {
 // Struct_1409924d0_setting: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409924d0_setting {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float floatValue;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409924d0_setting) == 0x38, "Struct_1409924d0_setting layout");
 }
@@ -14,6 +14,6 @@ extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int id);  // 140154
 
 extern "C" bool sub_1409924d0() {
     TESForm* setting = BGSDefaultObjectManager_GetDefaultObject(0x148);  // src: GUESS (medium)
-    if (setting != 0 && 1.0f == ((Struct_1409924d0_setting*)setting)->unk34) return true;
+    if (setting != 0 && 1.0f == ((Struct_1409924d0_setting*)setting)->floatValue) return true;
     return false;
 }

@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140c44d70_unk00) == 0x10, "Struct_140c44d70_unk00 la
 namespace {
 // Struct_140c44d70_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c44d70_rec {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndRefCount;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     int listenerId;                          // 10  src: GUESS (low)
@@ -157,7 +157,7 @@ extern "C" char sub_140c44d70(_A0x3a66ea0e__iStateTaggingFunctor* unusedArg /* s
                     int listenerFlags = listener->listenerFlags;  // src: GUESS (low)
                     int listenerId = listener->listenerId;  // src: GUESS (low)
                     *(unsigned*)&rec->memSizeAndRefCount = 0x1FFFF;
-                    rec->unk00 = BSiStateTaggingUtils_BSiStateTaggingStateListener_vftable;
+                    rec->vtbl = BSiStateTaggingUtils_BSiStateTaggingStateListener_vftable;
                     rec->listenerId = listenerId;
                     rec->listenerFlags = listenerFlags;
                     hkbStateMachine_StateInfo_addListener(stateInfo, rec);

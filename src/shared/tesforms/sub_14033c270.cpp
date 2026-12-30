@@ -9,7 +9,7 @@ namespace {
 // Struct_14033c270_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033c270_target {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorStateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033c270_target) == 0xCC, "Struct_14033c270_target layout");
 }
@@ -31,7 +31,7 @@ extern "C" char sub_14033c270(TESObjectREFR* self /* src: GUESS (medium) */, Opa
     if (self) {
         if (target) {
             // flight state lives in bits 18-20 of the flags at +0xC8
-            unsigned int flightFlags = target->unkC8 & 0x1C0000;  // src: GUESS (medium)
+            unsigned int flightFlags = target->actorStateFlags & 0x1C0000;  // src: GUESS (medium)
             double flyingValue;  // src: GUESS (medium)
             if (flightFlags == 0 || flightFlags == 0x140000) {
                 flyingValue = 0.0;
@@ -41,7 +41,7 @@ extern "C" char sub_14033c270(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             }
             // thread-local block for this thread, indexed by a global slot
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-            if (tlsBlock->unk600) {
+            if (tlsBlock->systemOutput) {
                 // debug log gated by a thread-local flag
                 ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
                 void* name = sub_1402f0b30_r((char*)target);  // src: GUESS (medium)

@@ -8,7 +8,7 @@ namespace {
 struct Struct_140a56190_dst {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a56190_dst) == 0x10, "Struct_140a56190_dst layout");
 }
@@ -44,6 +44,6 @@ extern "C" unsigned sub_140a56190(clib::BSTArray<void>* self, const char* entry 
     }
     Struct_140a56190_dst* dst = (Struct_140a56190_dst*)(*(char**)self + ((uint64_t)idx << 4));  // src: GUESS (medium) element address (16-byte stride)
     dst->unk00 = *(const uint32_t*)entry;
-    BSFixedString_ctor_b1040(&dst->unk08, (void*)(entry + 8));
+    BSFixedString_ctor_b1040(&dst->name, (void*)(entry + 8));
     return idx;
 }

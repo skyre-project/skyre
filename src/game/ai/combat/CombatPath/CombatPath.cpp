@@ -642,9 +642,9 @@ namespace {
 // Struct_1408d9290_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d9290_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4C];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char goalLocation[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d9290_ref) == 0x60, "Struct_1408d9290_ref layout");
 }
@@ -783,7 +783,7 @@ namespace {
 // Struct_1408ede90_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ede90_owner {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long adaptedRequest;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ede90_owner) == 0x120, "Struct_1408ede90_owner layout");
 }
@@ -817,7 +817,7 @@ namespace {
 // Struct_1408d9f10_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d9f10_controller {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* speedController;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d9f10_controller) == 0x100, "Struct_1408d9f10_controller layout");
 }
@@ -858,7 +858,7 @@ namespace {
 // Struct_1408d95e0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408d95e0_a2 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float normalizedSpeed;  // 08  src: GUESS (medium)
 };
 }
 extern "C" void CombatPath_SetNormalizedSpeed(void* self, float a2);  // 1408d96b0
@@ -1377,10 +1377,10 @@ long long CombatPath::GetPathDestination(void* dst__p) {
     unsigned char ok /* src: GUESS (high) */ = 0;
     Struct_1408d9290_ref* ref /* src: GUESS (medium) */ = (Struct_1408d9290_ref*)((void* (*)(void*))(*(CombatPath_vtbl**)(this))->GetRequest)(this);
     refGuard.obj = (char*)ref;
-    refGuard.rc = (volatile long*)&ref->unk08;
+    refGuard.rc = (volatile long*)&ref->refCount;
     if (ref) {
         _InterlockedIncrement(refGuard.rc);
-        BSPathingLocation_assign(dst, (const Rec*)&ref->unk58);
+        BSPathingLocation_assign(dst, (const Rec*)&ref->goalLocation);
         ok = 1;
     }
     return ok;  // src: GUESS (low)
@@ -1575,7 +1575,7 @@ CombatPathingRequest* CombatPath::ResolveCombatOwner() {
             }
             int cachedValue = CombatPathUtilities_GetPathingRequest_static_int;  // src: GUESS (medium) (cached value from init)
             if ((int)((BSPathingRequest*)owner)->GetType() == cachedValue)
-                return (CombatPathingRequest*)(owner->unk118);
+                return (CombatPathingRequest*)(owner->adaptedRequest);
             return (CombatPathingRequest*)owner;
         }
         return (CombatPathingRequest*)owner;
@@ -1630,7 +1630,7 @@ void CombatPath::GetSpeedName(char* outBuf /* src: GUESS (medium) */, unsigned i
             label = "SPRINTING";
         } else {
             float curSpeed = 0.0f;  // src: GUESS (medium)
-            void* subObj = controller->unkF8;  // src: GUESS (low)
+            void* subObj = controller->speedController;  // src: GUESS (low)
             if (subObj) {
                 float scale = (*(float (**)(void*))(*(char**)subObj + 8))(subObj);  // src: GUESS (low)
                 curSpeed = IMovementState_DenormalizeSpeed((IMovementState*)(actor.p + 0xC0), scale);
@@ -1679,6 +1679,6 @@ void CombatPath::SetSpeed_1408d95e0(int speedIndex /* src: GUESS (medium) */) {
     Struct_1408ae960* pathState = (Struct_1408ae960*)this;
     if (pathState->unk1C != speedIndex) {
         pathState->unk1C = speedIndex;
-        CombatPath_SetNormalizedSpeed(pathState, ((Struct_1408d95e0_a2*)g_pSettingT_8[speedIndex])->unk08);
+        CombatPath_SetNormalizedSpeed(pathState, ((Struct_1408d95e0_a2*)g_pSettingT_8[speedIndex])->normalizedSpeed);
     }
 }

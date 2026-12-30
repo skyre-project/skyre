@@ -105,7 +105,7 @@ extern "C" char DAT_143699270[];
 namespace {
 // Struct_1415948a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415948a0_entry {
-    long long unk00;  // 00
+    long long startTime;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     float accum;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -124,7 +124,7 @@ namespace {
 // Struct_141594a90_base_3: the part of an object this function uses; src: SHAPE (a view, used as BSSystemMonitor by the code it comes from or goes to, field names from there)
 struct Struct_141594a90_base_3 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x80];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char threadSocket[0x80];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSSystemMonitor)
     unsigned char threadMemOps[0x8];           // 98  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141594a90_base_3) == 0xA0, "Struct_141594a90_base_3 layout");
@@ -149,7 +149,7 @@ namespace {
 // Struct_141594ad0_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141594ad0_cursor {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int recordSize;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141594ad0_cursor) == 0x8, "Struct_141594ad0_cursor layout");
 }
@@ -415,11 +415,11 @@ __forceinline void SendModels(Struct_141594b50_monitor* monitor) {
 
 __forceinline void RunCallback(const Struct_141594b50_monitor& monitor) {
     ModuleTlsBlock* const threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    const unsigned int outerTag = threadBlock->allocTag;  // src: GUESS (high)
-    threadBlock->allocTag = 0x5C;
+    const unsigned int outerTag = threadBlock->memContext;  // src: GUESS (high)
+    threadBlock->memContext = 0x5C;
     if (monitor.callback)
         monitor.callback();
-    threadBlock->allocTag = outerTag;
+    threadBlock->memContext = outerTag;
 }
 }
 namespace {
@@ -921,7 +921,7 @@ long long BSSystemMonitor::StartTimer(int aeTimerC /* name src: FO4_PDB */) {
 long long BSSystemMonitor::StopTimer(int aeTimerC /* name src: FO4_PDB */) {
     SKD_FN(1415948a0);
     Struct_1415948a0_entry* entry = &((Struct_1415948a0_entry*)TimerAS)[(long long)aeTimerC];  // src: GUESS (medium) entry in 24-byte table
-    s64 delta = BSPrecisionTimer_GetTimer() - entry->unk00;  // src: GUESS (medium) elapsed since stored timestamp [retyped delta -> s64: GUESS (confidence: low), read off the code]
+    s64 delta = BSPrecisionTimer_GetTimer() - entry->startTime;  // src: GUESS (medium) elapsed since stored timestamp [retyped delta -> s64: GUESS (confidence: low), read off the code]
     float accum = (float)delta * BSPrecisionTimer_fFrequencyMSRecip + entry->accum;  // src: GUESS (medium) running scaled total
     entry->accum = accum;
     if (!aeTimerC) {
@@ -971,7 +971,7 @@ void BSSystemMonitor::TerminateThreads() {
     Struct_141594a90_base_2* base /* src: GUESS (medium) byte base for the field offsets below */ = (Struct_141594a90_base_2*)this;
     SetEvent(*(HANDLE*)base->clientMemOpMessageEvent);
     ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(((Struct_141594a90_base_3*)base)->threadMemOps);
-    ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(((Struct_141594a90_base_3*)base)->unk18);
+    ((void (*)(void* thread /* src: GUESS (medium) BSThread::Shutdown argument */))BSThread_Close)(((Struct_141594a90_base_3*)base)->threadSocket);
 }
 
 // sub_141594ad0  name: BSSystemMonitor::ProcessSocketBuffer  // src: FO4_PDB (order: between 141594a90 and 141595840; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 130, here 117)
@@ -983,11 +983,11 @@ unsigned long long BSSystemMonitor::ProcessSocketBuffer(void* cursor__p, size_t 
     if (totalBytes >= 0xC) {
         bool loopAgain;  // src: GUESS (low)
         do {
-            unsigned long long recordSize = cursor->unk04;  // src: GUESS (medium) u32 size field at +4
+            unsigned long long recordSize = cursor->recordSize;  // src: GUESS (medium) u32 size field at +4
             loopAgain = remaining >= recordSize;
             if (remaining >= recordSize) {
                 BSSystemMonitor_ProcessClientMessage(context, (char*)cursor);
-                unsigned long long consumed = cursor->unk04;  // src: GUESS (medium) same size field, re-read after call
+                unsigned long long consumed = cursor->recordSize;  // src: GUESS (medium) same size field, re-read after call
                 cursor = (Struct_141594ad0_cursor*)((char*)cursor + consumed);
                 remaining -= consumed;
                 loopAgain = remaining >= 0xC;  // minimum record header size is 12 bytes

@@ -32,7 +32,7 @@ struct Struct_14049f0d0_templateForm {
     unsigned char _pad_0[0x1A];
     signed char formType;  // 1A
     unsigned char _pad_1B[0x9];
-    signed char unk24;  // 24
+    signed char packageType;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f0d0_templateForm) == 0x25, "Struct_14049f0d0_templateForm layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_14049f0d0_oldNameMap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049f0d0_oldNameMap {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f0d0_oldNameMap) == 0x10, "Struct_14049f0d0_oldNameMap layout");
 }
@@ -459,7 +459,7 @@ long long TESCustomPackageData::InitItem_14049f0d0(TESForm* form /* src: COMMONL
         TESForm_AddCompileIndex(&uid, resolveCtx);
         TESForm* templateForm = TESForm_GetFormByNumericID(uid);  // src: GUESS (medium) form looked up by id
         if (templateForm) {
-            if (((Struct_14049f0d0_templateForm*)templateForm)->formType == 0x4f && ((Struct_14049f0d0_templateForm*)templateForm)->unk24 == 0x13) {
+            if (((Struct_14049f0d0_templateForm*)templateForm)->formType == 0x4f && ((Struct_14049f0d0_templateForm*)templateForm)->packageType == 0x13) {
                 TESCustomPackageData* templateData = ((TESPackage*)templateForm)->GetCustomPackageData();  // src: GUESS (medium)
                 if (templateData) {
                     *(char**)&this->templateParent = (char*)templateForm;
@@ -475,7 +475,7 @@ long long TESCustomPackageData::InitItem_14049f0d0(TESForm* form /* src: COMMONL
                             _InterlockedIncrement(newNameMap);
                         *(long volatile**)&this->nameMap = newNameMap;
                         if (oldNameMap && _InterlockedExchangeAdd(oldNameMap, -1) == 1) {
-                            BSTArray_dtor_9fd40(&((Struct_14049f0d0_oldNameMap*)oldNameMap)->unk08);
+                            BSTArray_dtor_9fd40(&((Struct_14049f0d0_oldNameMap*)oldNameMap)->entries);
                             operator_delete_sized((void*)oldNameMap, 0x20);
                         }
                     }

@@ -24,7 +24,7 @@ namespace {
 // Struct_140a5ee40_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5ee40_key {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5ee40_key) == 0x10, "Struct_140a5ee40_key layout");
 }
@@ -140,8 +140,8 @@ extern "C" unsigned long long* sub_140a5ee40(unsigned long long* out /* src: GUE
     void* typeInfo = vm->GetObjectHandlePolicy1();  // src: GUESS (low) (type info from VM)
     void* nameId = (void*)((BSScript__IObjectHandlePolicy*)typeInfo)->GetHandleForObject(0x4D, name);  // src: GUESS (low) (name id for member)
     // a record that is already bound (+0xE0 succeeds) goes straight to the variant (retail +0x11a jne +0x20f)
-    if (!vm->FindBoundObject((uint64_t)nameId, (const char*)(*(uintptr_t*)&key->unk08), &recGuard.p) &&
-        vm->CreateObject2(&key->unk08, &recGuard.p)) {
+    if (!vm->FindBoundObject((uint64_t)nameId, (const char*)(*(uintptr_t*)&key->name), &recGuard.p) &&
+        vm->CreateObject2(&key->name, &recGuard.p)) {
         if (recGuard.p) {
             BSScript__IObjectHandlePolicy* typeInfo2 = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (low) (second type info)
             unsigned int outFlags = 0;  // src: GUESS (low) (flags out-param)

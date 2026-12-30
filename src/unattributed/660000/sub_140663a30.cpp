@@ -10,7 +10,7 @@ struct Struct_140663a30_list {
     unsigned char _pad_0[0x18];
     unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only)
     unsigned char pendingUnregisters[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char pendingUnregisterCount[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only)
     unsigned char notifying;                // 50
 };
@@ -129,7 +129,7 @@ LABEL_18:
         moveCount = 1;
         if (countT - foundT == 1)
             moveCount = countT - foundT - 1;
-        BSTArrayBase_MoveItems(&list->unk40, t->data, foundT, countT - moveCount, moveCount, 8);
+        BSTArrayBase_MoveItems(&list->pendingUnregisterCount, t->data, foundT, countT - moveCount, moveCount, 8);
         --t->count;
     }
 }

@@ -35,7 +35,7 @@ struct Loc {
 
 extern "C" void sub_140148b40(Struct_140148b40_a1* textHost /* src: GUESS (low) */, BSStr* str /* src: GUESS (medium) */, void* extraA /* src: GUESS (low) */, void* extraB /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    unsigned* tag = (unsigned*)&tls[g_tls_index]->allocTag;
+    unsigned* tag = (unsigned*)&tls[g_tls_index]->memContext;
     unsigned old = *tag;
     *tag = 0x5f;
     {

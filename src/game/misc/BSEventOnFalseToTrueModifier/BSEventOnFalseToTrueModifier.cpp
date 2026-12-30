@@ -151,7 +151,7 @@ struct Opaque_140bb7d70_oldRef90;
 namespace {
 // Struct_140bb7d70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb7d70_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     unsigned long long userData;  // 30  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
     unsigned char _pad_38[0x10];
@@ -285,9 +285,9 @@ void* BSEventOnFalseToTrueModifier::Construct_140bb7d70(BSEventOnFalseToTrueModi
     // base class copy constructor runs first
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)arToCopy);
     // vtable pointers are set to the base, then the derived type
-    self->unk00 = hkbModifier_vftable;
+    self->vtbl = hkbModifier_vftable;
     self->enable = (*(unsigned char*)&arToCopy->enable);
-    self->unk00 = BSEventOnFalseToTrueModifier_vftable;
+    self->vtbl = BSEventOnFalseToTrueModifier_vftable;
     self->isFirstEventEnabled = arToCopy->enableEvent1;
     self->firstVariableToTest = arToCopy->variableToTest1;
     self->firstEventId = arToCopy->eventToSend1Id;

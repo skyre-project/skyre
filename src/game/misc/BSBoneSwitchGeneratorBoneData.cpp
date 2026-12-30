@@ -13,7 +13,7 @@
 namespace {
 // Struct_140bb3880_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3880_dst {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of BSBoneSwitchGeneratorBoneData)
     unsigned char _pad_C[0x4];
 };
@@ -60,7 +60,7 @@ BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::Construct(BSBoneSw
     SKD_FN(140bb3880);
     Struct_140bb3880_dst* dst /* src: GUESS (medium) */ = (Struct_140bb3880_dst*)this;
     dst->memSizeAndFlags = 0x1ffff;
-    dst->unk00 = hkbBindable_vftable;
+    dst->vtbl = hkbBindable_vftable;
     hkbVariableBindingSet* prevRef = src->variableBindingSet;  // src: GUESS (medium)
     if (prevRef)
         prevRef->AddReference();
@@ -69,7 +69,7 @@ BSBoneSwitchGeneratorBoneData* BSBoneSwitchGeneratorBoneData::Construct(BSBoneSw
     this->cachedBindables.size = 0;
     this->cachedBindables.capacityAndFlags = 0x80000000;
     *(unsigned char*)&this->areBindablesCached = 0;
-    dst->unk00 = BSBoneSwitchGeneratorBoneData_vftable;
+    dst->vtbl = BSBoneSwitchGeneratorBoneData_vftable;
     this->generator = src->generator;
     this->boneWeight = 0;
     hkReferencedObject_AddReference((char*)this->generator);  // src: GUESS (low)

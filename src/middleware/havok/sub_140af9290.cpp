@@ -11,7 +11,7 @@ namespace {
 // Struct_140af9290_data_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af9290_data_b {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int stateId;  // 68  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140af9290_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af9290_data {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int stateId;  // 68  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ extern "C" unsigned int sub_140af9290(hkbStateMachine* self /* src: GUESS (high)
     self->stateIdToIndexMap = idMap;
     if (n) {
         hkMapBase_unsigned_long_long_unsigned_long_long_reserve(idMap, hkContainerHeapAllocator_s_alloc, n);
-        long long k = ((Struct_140af9290_data_b*)(*(char**)self->states.data))->unk68;
+        long long k = ((Struct_140af9290_data_b*)(*(char**)self->states.data))->stateId;
         if (k)
             hkMapBase_insert_a6a60((Map*)self->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc, k, 0);
         int stateIdx = 1;
@@ -64,7 +64,7 @@ extern "C" unsigned int sub_140af9290(hkbStateMachine* self /* src: GUESS (high)
                 if (!item->stateIndex)
                     item->stateIndex = stateIdx;
                 hkMapBase_insert_a6a60((Map*)self->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc,
-                                       (unsigned long long)(long long)((Struct_140af9290_data*)(*(char**)(stateOff + (char*)self->states.data)))->unk68,
+                                       (unsigned long long)(long long)((Struct_140af9290_data*)(*(char**)(stateOff + (char*)self->states.data)))->stateId,
                                        (unsigned long long)(long long)stateIdx++);
                 stateOff += 8;
             } while (stateIdx < self->states.size);

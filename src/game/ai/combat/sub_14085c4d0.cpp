@@ -16,8 +16,8 @@ namespace {
 // Struct_14085c4d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085c4d0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char reservations[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085c4d0_self) == 0x38, "Struct_14085c4d0_self layout");
 }
@@ -127,7 +127,7 @@ struct MapBucket {
 }  // namespace
 
 extern "C" unsigned int sub_14085c4d0(clib::BSTScatterTable* self /* src: GUESS (medium) */, CombatTargetLocation* query /* src: GUESS (low) */) {
-    LockGuard guard((char*)((Struct_14085c4d0_self*)self)->unk30);
+    LockGuard guard((char*)((Struct_14085c4d0_self*)self)->lock);
 
     unsigned key = query->targetID;
     unsigned hash;
@@ -156,7 +156,7 @@ extern "C" unsigned int sub_14085c4d0(clib::BSTScatterTable* self /* src: GUESS 
         Entry* val = entry;
         unsigned k = query->targetID;
         Opaque_14085c4d0_dummy* dummy;
-        BSTScatterTable_Insert_5fd60(((Struct_14085c4d0_self*)self)->unk08, &k, &val, &dummy);
+        BSTScatterTable_Insert_5fd60(((Struct_14085c4d0_self*)self)->reservations, &k, &val, &dummy);
     }
 
 found:

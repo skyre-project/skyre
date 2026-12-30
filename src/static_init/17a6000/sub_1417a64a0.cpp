@@ -8,7 +8,7 @@ namespace {
 // Struct_1417a64a0_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1417a64a0_object {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417a64a0_object) == 0xC, "Struct_1417a64a0_object layout");
 }
@@ -17,6 +17,6 @@ extern "C" char* DAT_143256690;
 
 extern "C" void sub_1417a64a0() {
     Struct_1417a64a0_object* object = (Struct_1417a64a0_object*)g_GiftMenu_ptr;
-    if (object && _InterlockedExchangeAdd((volatile long*)&object->unk08, -1) == 1)
+    if (object && _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) == 1)
         ((PolymorphicObject*)object)->DeletingDtor(1);
 }

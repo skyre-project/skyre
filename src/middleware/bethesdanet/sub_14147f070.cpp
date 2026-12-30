@@ -6,7 +6,7 @@
 namespace {
 // Struct_14147f070_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147f070_r {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
 };
@@ -19,9 +19,9 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 
 extern "C" void* sub_14147f070(void* source /* src: GUESS (medium) */) {
     Struct_14147f070_r* r = (Struct_14147f070_r*)g_bnet_ModDetails_dtor_pItem(0x18);
-    r->unk00 = DAT_141b21280;
+    r->vtbl = DAT_141b21280;
     __m128 v = _mm_loadu_ps((float*)source);
-    r->unk00 = bnet_std_Functional_SecureSocket_OnConnected_vftable;
+    r->vtbl = bnet_std_Functional_SecureSocket_OnConnected_vftable;
     _mm_storeu_ps(&r->unk08, v);
     return r;
 }

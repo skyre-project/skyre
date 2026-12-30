@@ -25,9 +25,9 @@ namespace {
 // Struct_140f6e620_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f6e620_record {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int keyCounts;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x14];
-    unsigned char unk2C[0x4];  // 2C  src: SHAPE (embedded object: address only)
+    unsigned char keySizes[0x4];  // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6e620_record) == 0x30, "Struct_140f6e620_record layout");
 }
@@ -37,7 +37,7 @@ struct Opaque_140f6e620_record;
 namespace {
 // Struct_140f6e7e0_outFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6e7e0_outFlag {
-    unsigned char unk00;  // 00
+    unsigned char keySize;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140f6e7e0_outFlag) == 0x8, "Struct_140f6e7e0_outFlag layout");
@@ -120,8 +120,8 @@ int NiKeyBasedInterpolator::GetAllocatedSize(unsigned short index /* src: GUESS 
         unsigned int sum = 0;  // src: GUESS (medium)
         if (record) {
             sum = 0x58;
-            unsigned char* weight = ((Struct_140f6e620_record*)record)->unk2C;  // src: GUESS (medium)
-            int* value = &((Struct_140f6e620_record*)record)->unk14;  // src: GUESS (medium)
+            unsigned char* weight = ((Struct_140f6e620_record*)record)->keySizes;  // src: GUESS (medium)
+            int* value = &((Struct_140f6e620_record*)record)->keyCounts;  // src: GUESS (medium)
             int i = 3;
             do {
                 unsigned int w = *weight++;
@@ -146,6 +146,6 @@ long long NiKeyBasedInterpolator::GetAnim(unsigned int* outFirst /* src: GUESS (
     Struct_140f6e7e0_outFlag* outFlag /* src: GUESS (low) */ = (Struct_140f6e7e0_outFlag*)outFlag__p;
     *outFirst = (*(unsigned int (**)(void*, unsigned short))(*(char**)self + 0x1d0))(self, arg);
     *outSecond = (*(unsigned int (**)(void*, unsigned short))(*(char**)self + 0x1d8))(self, arg);
-    outFlag->unk00 = (*(unsigned char (**)(void*, unsigned short))(*(char**)self + 0x1f0))(self, arg);
+    outFlag->keySize = (*(unsigned char (**)(void*, unsigned short))(*(char**)self + 0x1f0))(self, arg);
     return (*(long long (**)(void*, unsigned short))(*(char**)self + 0x1e8))(self, arg);
 }

@@ -5,8 +5,8 @@ namespace {
 // Struct_1414cca40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414cca40_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414cca40_self) == 0x18, "Struct_1414cca40_self layout");
 }
@@ -25,8 +25,8 @@ extern "C" void sub_1414cca40(Opaque_1414cca40_self* self /* src: GUESS (medium)
         Struct_1414cca40_self* obj = (Struct_1414cca40_self*)self;
         // Atomic decrement; the old value of 1 means this release dropped the last reference.
         if (_InterlockedExchangeAdd((volatile long*)obj, -1) == 1) {
-            BSTArray_dtor_c6d50(obj->unk10);
-            BSFixedString_Release(obj->unk08);
+            BSTArray_dtor_c6d50(obj->entries);
+            BSFixedString_Release(obj->name);
             operator_delete_sized(obj, 0x28);
         }
     }

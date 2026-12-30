@@ -9,7 +9,7 @@ struct Struct_141486650_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x58];
-    char* unk68;  // 68
+    char* stream;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141486650_self) == 0x70, "Struct_141486650_self layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long sub_141486650(void* socketTask /* src: GUESS (medium) */, l
     Struct_141486650_self* self = (Struct_141486650_self*)socketTask;
     if (self->unk08 == 0) {
         FixedString_ctor_90280(v, text);
-        FixedString_assign_79d10(self->unk68 + 0xd8, v);
+        FixedString_assign_79d10(self->stream + 0xd8, v);
         if (v[0]) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
                 ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(v[0]);

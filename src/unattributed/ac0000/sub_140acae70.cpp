@@ -14,7 +14,7 @@ namespace {
 // Struct_140acae70_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acae70_result {
     unsigned char _pad_0[0x138];
-    long long unk138;  // 138
+    long long rootNode;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140acae70_result) == 0x140, "Struct_140acae70_result layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long sub_140acae70(RagdollContactModifierHolder* self /* src: GU
     if (!result) {
         result = (Struct_140acae70_result*)((Struct_RagdollContactModifierHolder_unk00*)self->character)->unk78;
         if (result)
-            return result->unk138;
+            return result->rootNode;
     }
     return (long long)result;
 }

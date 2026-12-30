@@ -6,7 +6,7 @@ namespace {
 // Struct_140c06d60_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c06d60_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* sectors;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c06d60_a1) == 0x10, "Struct_140c06d60_a1 layout");
 }
@@ -15,7 +15,7 @@ extern "C" char sub_140c06d60(Struct_140c06d60_a1* sectorSet /* src: GUESS (medi
     long long n = ((int*)sectorSet)[4];
     if ((int)n <= 0)
         return 0;
-    uint64_t* cursor = (uint64_t*)sectorSet->unk08;
+    uint64_t* cursor = (uint64_t*)sectorSet->sectors;
     long long index = 0;
     int lastSector = n;
     int innerIndex = 1;

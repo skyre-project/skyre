@@ -9,8 +9,8 @@ namespace {
 // Struct_141468c30_formattedLine: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468c30_formattedLine {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char text[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141468c30_formattedLine) == 0x18, "Struct_141468c30_formattedLine layout");
 }
@@ -114,7 +114,7 @@ extern "C" void sub_141468c30(void* logSink /* src: GUESS (medium) */, const wch
             formattedLine = (Struct_141468c30_formattedLine*)FixedString_Format_d7100(&lineMasked, "\n\tHeader: %s: %s", keyStr.buf, shortVal.buf);
         }
 
-        FixedString_Append_63cd0((char*)&logBuf, (const char*)&formattedLine->unk10, formattedLine->unk08);
+        FixedString_Append_63cd0((char*)&logBuf, (const char*)&formattedLine->text, formattedLine->length);
     }
 
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {

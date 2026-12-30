@@ -54,7 +54,7 @@ namespace {
 // Struct_1407e8cf0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e8cf0_ptr {
     unsigned char _pad_0[0x5C];
-    float unk5C;  // 5C
+    float waterHeight;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8cf0_ptr) == 0x60, "Struct_1407e8cf0_ptr layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1407e8cf0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e8cf0_handle {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char ownerOffset;  // 05  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8cf0_handle) == 0x6, "Struct_1407e8cf0_handle layout");
 }
@@ -360,7 +360,7 @@ bool Explosion::TestExplosionUnderWater() {
 
                 for (int i = 0; i < pairs.size; ++i) {  // src: GUESS (high) loop index
                     Struct_1407e8cf0_handle* handle = pairs.data[i].b;  // src: GUESS (medium) broadphase handle
-                    NiAVObject* collidable = (NiAVObject*)((char*)handle + (int8_t)handle->unk05);  // src: GUESS (medium) collidable from handle
+                    NiAVObject* collidable = (NiAVObject*)((char*)handle + (int8_t)handle->ownerOffset);  // src: GUESS (medium) collidable from handle
                     if (*(void**)collidable) {
                         TESObjectREFR* node = (TESObjectREFR*)TESHavokUtilities_FindCollidableObject(collidable);  // src: GUESS (medium) 3D node of the collidable
                         if (node) {
@@ -368,7 +368,7 @@ bool Explosion::TestExplosionUnderWater() {
                             if (refr.ptr &&
                                 ((TESForm*)refr.ptr)->IsWater()) {
                                 float curZ = (this->radius * scale) + this->data.location.z;  // src: GUESS (medium) probe height
-                                if (!(curZ >= ((Struct_1407e8cf0_ptr*)refr.ptr)->unk5C))
+                                if (!(curZ >= ((Struct_1407e8cf0_ptr*)refr.ptr)->waterHeight))
                                     submerged = true;
                             }
                         }

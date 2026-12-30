@@ -27,7 +27,7 @@ namespace {
 struct Struct_14099a1a0_entry {
     unsigned int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    Struct_14099a1a0_entry_unk08* unk08;  // 08
+    Struct_14099a1a0_entry_unk08* handleRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099a1a0_entry) == 0x10, "Struct_14099a1a0_entry layout");
 }
@@ -146,7 +146,7 @@ char MapMarker::CreatePlayerMarker() {
     unsigned tag = key & 0x3f00000;  // src: GUESS (medium) tag bits 20-25
     Struct_14099a1a0_entry* entry = ARRAY_ELEMENT(Struct_14099a1a0_entry, BSPointerHandleManager_5_HandleEntries, slot);  // src: GUESS (medium) 16-byte cache entry
     unsigned flags = entry->flags;  // src: GUESS (medium) entry flags word
-    if ((flags & 0x4000000) != 0 && (flags & 0x3f00000) == tag && (entry->unk08->unk08 >> 11) == slot) {
+    if ((flags & 0x4000000) != 0 && (flags & 0x3f00000) == tag && (entry->handleRef->unk08 >> 11) == slot) {
         return 0;
     }
     // One-time init of the allocator guarded by DAT_14369ac98 (2 = done).

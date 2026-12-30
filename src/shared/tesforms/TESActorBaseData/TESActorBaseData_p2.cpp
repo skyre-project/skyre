@@ -10,7 +10,7 @@ namespace {
 // Struct_1401dd650_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401dd650_entry {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int factionFlags;  // 58  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1401dd650_entry_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401dd650_entry_2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long rank;  // 08  src: GUESS (medium)
 };
 }
 
@@ -48,8 +48,8 @@ unsigned char TESActorBaseData::GetFactionRank(TESFaction* target /* src: GUESS 
         }
         if (stepped) stepped = false;
         if (!more) return result;
-        if (((long long)target) == *entry && (!strict || !((((Struct_1401dd650_entry*)(*entry))->unk58 >> 2) & 1))) {
-            result = ((Struct_1401dd650_entry_2*)entry)->unk08;
+        if (((long long)target) == *entry && (!strict || !((((Struct_1401dd650_entry*)(*entry))->factionFlags >> 2) & 1))) {
+            result = ((Struct_1401dd650_entry_2*)entry)->rank;
             more = true;
             entry += 2;
         } else {

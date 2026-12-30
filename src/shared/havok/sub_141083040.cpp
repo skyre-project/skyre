@@ -15,7 +15,7 @@ namespace {
 // Struct_141083040_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141083040_owner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141083040_owner) == 0x18, "Struct_141083040_owner layout");
 }
@@ -33,7 +33,7 @@ struct CleanupGuard {
 
 extern "C" void sub_141083040(Struct_141083040_owner* owner /* src: GUESS (medium) */) {
     try {
-        Struct_140b4b0c0* inner = (Struct_140b4b0c0*)owner->unk10;  // src: GUESS (medium) object at +0x10 of owner
+        Struct_140b4b0c0* inner = (Struct_140b4b0c0*)owner->entity;  // src: GUESS (medium) object at +0x10 of owner
         if (inner) {
             CleanupGuard guard;  // src: GUESS (medium) RAII cleanup for the child
             Struct_141083040_child* child = (Struct_141083040_child*)inner->world;  // src: GUESS (medium) child at +0x10 of inner

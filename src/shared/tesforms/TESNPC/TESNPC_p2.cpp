@@ -712,9 +712,9 @@ namespace {
 // Struct_1403c62f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c62f0_node {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int actorBaseFlags;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x1C4];
-    char* unk200;  // 200
+    char* sounds;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c62f0_node) == 0x208, "Struct_1403c62f0_node layout");
 }
@@ -788,7 +788,7 @@ struct BGSHeadPart;
 namespace {
 // Struct_1403bf7f0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bf7f0_v11 {
-    void* unk00;  // 00
+    void* headPart;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bf7f0_v11) == 0x8, "Struct_1403bf7f0_v11 layout");
 }
@@ -848,7 +848,7 @@ struct Opaque_1403bfa30_a2;
 namespace {
 // Struct_1403bfa30_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bfa30_elem {
-    void* unk00;  // 00
+    void* headPart;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bfa30_elem) == 0x8, "Struct_1403bfa30_elem layout");
 }
@@ -924,7 +924,7 @@ struct Opaque_1403c58e0_unusedCtx;
 namespace {
 // Struct_1403c58e0_formSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c58e0_formSlot {
-    void* unk00;  // 00
+    void* headParts;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c58e0_formSlot) == 0x8, "Struct_1403c58e0_formSlot layout");
 }
@@ -1024,7 +1024,7 @@ namespace {
 // Struct_1403c7640_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c7640_a1 {
     unsigned char _pad_0[0x1BA];
-    unsigned char unk1BA[0x6];  // 1BA  src: SHAPE (embedded object: address only)
+    unsigned char farAwayModelDistance[0x6];  // 1BA  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c7640_a1) == 0x1C0, "Struct_1403c7640_a1 layout");
 }
@@ -1070,7 +1070,7 @@ namespace {
 // Struct_1403c86b0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c86b0_e {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short layerID;  // 04  src: GUESS (medium)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_1403c86b0_e) == 0x8, "Struct_1403c86b0_e layout");
@@ -1984,8 +1984,8 @@ long long TESNPC::GetActiveAudioNode(BSAnimationGraphEvent* out /* src: GUESS (m
     Struct_1403c62f0_node* node = (Struct_1403c62f0_node*)(*(char**)&this->sounds);  // src: GUESS (medium)
     if (!((this->actorData.actorBaseFlags >> 8) & 1)) {
         // node is not a TESNPC here (0x200 holds a pointer in the node layout), so offsets stay raw
-        if (!node || !((node->unk38 >> 8) & 1)) return 0;
-        node = (Struct_1403c62f0_node*)node->unk200;
+        if (!node || !((node->actorBaseFlags >> 8) & 1)) return 0;
+        node = (Struct_1403c62f0_node*)node->sounds;
     }
     if (!node) return 0;
     return sub_1403af760((char*)node, out);
@@ -2148,7 +2148,7 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
                     newIndex = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&vec.base.size, &f, vec.alloc.cap, 8);
                 }
                 if (newIndex != 0xFFFFFFFF)
-                    vec.alloc.data[newIndex] = partSlot->unk00;
+                    vec.alloc.data[newIndex] = partSlot->headPart;
             }
             ++index;
         } while (index < ((Struct_14043d490*)this)->headPartCount);
@@ -2191,8 +2191,8 @@ void TESNPC::RemoveHeadPart(void* a2__p) {
     if (count) {
         do {
             Struct_1403bfa30_elem* elem = &((Struct_1403bfa30_elem*)this->headParts)[i];
-            if (headPart != elem->unk00) {
-                arr.push_back_1403bfa30(elem->unk00);
+            if (headPart != elem->headPart) {
+                arr.push_back_1403bfa30(elem->headPart);
             }
             ++i;
             count = this->numHeadParts;
@@ -2220,14 +2220,14 @@ __int64 TESNPC::ClearHeadParts_1403c58e0(void* formSlot__p, int* countSlot /* sr
     SKD_FN(1403c58e0);
     Struct_1403c58e0_formSlot* formSlot /* src: GUESS (medium) */ = (Struct_1403c58e0_formSlot*)formSlot__p;
     s64 result;  // src: GUESS (low)
-    Opaque_1403c58e0_obj* obj = (Opaque_1403c58e0_obj*)formSlot->unk00;  // src: GUESS (medium)
+    Opaque_1403c58e0_obj* obj = (Opaque_1403c58e0_obj*)formSlot->headParts;  // src: GUESS (medium)
     try {
         if (obj) {
             // one-time MM init guard; state 2 means already initialised
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(obj, false);
-            formSlot->unk00 = 0;
+            formSlot->headParts = 0;
             *countSlot = 0;
             return 0;
         }
@@ -2449,7 +2449,7 @@ void TESNPC::SaveGame_1403c7640(BGSSaveGameBuffer* buffer /* src: GUESS (high) *
         data.health = this->playerSkills.health;
         data.magicka = this->playerSkills.magicka;
         data.stamina = this->playerSkills.stamina;
-        data.farAwayModelDistance = *reinterpret_cast<uint16_t*>((char*)((Struct_1403c7640_a1*)this)->unk1BA);
+        data.farAwayModelDistance = *reinterpret_cast<uint16_t*>((char*)((Struct_1403c7640_a1*)this)->farAwayModelDistance);
         data.gearedUpWeapons = this->gearedUpWeapons;
 
         for (int i = 0; i < 18; ++i) {
@@ -2565,7 +2565,7 @@ Struct_1403c86b0* TESNPC::FindTintLayerById(unsigned short id /* src: GUESS (med
         unsigned n = arr->size;
         for (unsigned i = 0; !found && i < n; ++i) {
             Struct_1403c86b0_e* e = (Struct_1403c86b0_e*)(((char**)arr->data))[i];
-            if (e->unk04 == id)
+            if (e->layerID == id)
                 found = e;
         }
     }

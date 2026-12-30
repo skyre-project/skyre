@@ -40,7 +40,7 @@ extern "C" char sub_140337e10(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
     *out = valueD;
     // TLS flag +0x600 enables the hit-count log
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         PlayerCharacter* logForm = g_pPlayer;  // src: GUESS (medium)
         ConsoleLog* logTarget = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
         const char* actorName = actor->GetFullName();  // src: GUESS (medium)

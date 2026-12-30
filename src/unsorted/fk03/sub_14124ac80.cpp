@@ -11,7 +11,7 @@ namespace {
 // Struct_14124ac80_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124ac80_arr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124ac80_arr) == 0x10, "Struct_14124ac80_arr layout");
 }
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14124ac80_p) == 0xC, "Struct_14124ac80_p layout");
 }
 
 extern "C" void sub_14124ac80(Struct_14124ac80_arr* arr, uint32_t index, uint32_t count) {
-    char* base = (char*)arr->unk08;
+    char* base = (char*)arr->entries;
     if (*(int*)arr >= 0)
         base = *(char**)base;
     Struct_14124ac80_p* p = (Struct_14124ac80_p*)(base + 12ull * index);

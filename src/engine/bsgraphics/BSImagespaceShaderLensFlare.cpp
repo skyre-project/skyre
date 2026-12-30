@@ -73,7 +73,7 @@ namespace {
 // Struct_14152f520_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14152f520_tls {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_14152f520_tls) == 0x770, "Struct_14152f520_tls layout");
@@ -90,7 +90,7 @@ namespace {
 struct TagScope {
     char* tls;
     unsigned int old;
-    ~TagScope() { ((ModuleTls*)tls)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)tls)->memContext = old; }
 };
 }
 // Opaque_14152f670_entry: an object the code only passes on; src: SHAPE (class not known)
@@ -188,8 +188,8 @@ void* BSImagespaceShaderLensFlare::InitLensFlare() {
     Struct_14152f520_tls* tls = (Struct_14152f520_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (TLS block pointer from gs:[0x58])
     TagScope tagGuard;  // src: GUESS (medium) (restores old tag on scope exit)
     tagGuard.tls = (char*)tls;
-    tagGuard.old = tls->unk768;
-    tls->unk768 = 0x21;
+    tagGuard.old = tls->memContext;
+    tls->memContext = 0x21;
 
     __m128i descriptorBlocks[3];  // src: GUESS (low) (three 16-byte descriptor blocks)
     __m128i descriptorPair[2];  // src: GUESS (low) (two 16-byte descriptor blocks)

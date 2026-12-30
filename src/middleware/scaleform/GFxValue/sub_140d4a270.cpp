@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140d4a270_v4) == 0x10, "Struct_140d4a270_v4 layout")
 namespace {
 // Struct_140d4a270_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4a270_v5 {
-    Struct_140d4a270_unk00* unk00;      // 00
+    Struct_140d4a270_unk00* vtbl;      // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x24];
     void* parent;  // 30  src: GUESS (medium)
@@ -82,7 +82,7 @@ extern "C" void sub_140d4a270(GFxMovieRoot* self, unsigned int controllerIdx) {
                 ++unk08->refCount;
                 ++unk08->refCount;
                 GRefCountNTSImpl_Release(unk08);
-                if (unk08->parent && !(*(unsigned char (**)(void*, unsigned int, unsigned int, int))(unk08->unk00)->unk1E0)(unk08, 0, controllerIdx, 2)) {
+                if (unk08->parent && !(*(unsigned char (**)(void*, unsigned int, unsigned int, int))(unk08->vtbl)->unk1E0)(unk08, 0, controllerIdx, 2)) {
                     GRefCountNTSImpl_Release(unk08);
                     return;
                 }

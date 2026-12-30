@@ -58,7 +58,7 @@ namespace {
 // Struct_14161c500_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161c500_entry {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int entryType;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161c500_entry) == 0x54, "Struct_14161c500_entry layout");
 }
@@ -87,7 +87,7 @@ static_assert(sizeof(Struct_14161c710_list) == 0x10, "Struct_14161c710_list layo
 namespace {
 // Struct_14161ce30_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161ce30_item {
-    Struct_14161ce30_unk00* unk00;  // 00
+    Struct_14161ce30_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x90];
     unsigned int textColor;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0xC];
@@ -101,7 +101,7 @@ static_assert(sizeof(Struct_14161ce30_item) == 0xE0, "Struct_14161ce30_item layo
 namespace {
 // Struct_14161ce30_layoutElem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161ce30_layoutElem {
-    Struct_14161ce30_unk00* unk00;  // 00
+    Struct_14161ce30_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float leftX;                        // 0C  src: GUESS (medium)
     float topY;                        // 10  src: GUESS (low)
@@ -208,7 +208,7 @@ void FilterSideBar::OnEntryFocusChanged(Struct_14161c500* evt /* src: GUESS (low
     SKD_FN(14161c500);
     Struct_14161c500_entry* entry = (Struct_14161c500_entry*)evt->unk00;  // src: GUESS (medium)
     if (entry) {
-        if (entry->unk50 != 0xe) {
+        if (entry->entryType != 0xe) {
             char* itemsBegin = (char*)this->itemsBegin;  // src: GUESS (medium)
             long long index = evt->unk0C;  // src: GUESS (medium)
             if ((unsigned long long)(((long long)this->itemsEnd - (long long)itemsBegin) >> 3) > (unsigned long long)index && **(char***)(itemsBegin + 8 * index) == (char*)entry && this->selectedIndex != (int)index) {
@@ -557,13 +557,13 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
     r.bottom = bottomY;
 
     // Default-vtable elements get the rect written directly; others go through their virtual.
-    if ((char*)layoutElem->unk00 == vtbl_141b59880) {
+    if ((char*)layoutElem->vtbl == vtbl_141b59880) {
         layoutElem->topY = topY;
         layoutElem->bottomY = bottomY;
         layoutElem->leftX = 30.0f;
         layoutElem->rightX = 990.0f;
     } else {
-        (*(void (**)(void*, Rect*))(layoutElem->unk00)->unk40)(layoutElem, &r);
+        (*(void (**)(void*, Rect*))(layoutElem->vtbl)->unk40)(layoutElem, &r);
     }
 
     float curY = this->listTop + this->scrollOffset;  // src: GUESS (medium)
@@ -581,7 +581,7 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
             r.bottom = endY;
             r.left = 45.0f;
             r.right = 945.0f;
-            (*(void (**)(void*, Rect*))(item->unk00)->unk40)(item, &r);
+            (*(void (**)(void*, Rect*))(item->vtbl)->unk40)(item, &r);
 
             float curSize = item->fontSize;  // src: GUESS (medium)
             // The selected entry (index unk9C) gets the larger size and the sentinel style.

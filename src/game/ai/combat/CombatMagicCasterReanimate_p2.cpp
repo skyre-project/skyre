@@ -28,8 +28,8 @@ struct MagicItem;
 namespace {
 // Struct_1408377d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408377d0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int valueOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -96,8 +96,8 @@ bool CombatMagicCasterReanimate::CheckShouldEquip(CombatController* apCombatCont
             Struct_1408377d0_node* node = &((Struct_1408377d0_node*)bucket)[(hashVal & (unsigned)(world->capacity - 1))];  // src: GUESS (low)
             bool i;  // src: GUESS (low) (loop-termination flag over the bucket chain)
             for (i = node->next == nullptr; !i; i = (char*)node == (char*)world->sentinel) {
-                if (node->unk00 == reinterpret_cast<unsigned long long>(MagicReanimateRestrictionTimerKey)) {
-                    pos = (float*)((char*)world->valueStorage + node->unk08);
+                if (node->key == reinterpret_cast<unsigned long long>(MagicReanimateRestrictionTimerKey)) {
+                    pos = (float*)((char*)world->valueStorage + node->valueOffset);
                     goto LABEL_15;
                 }
                 node = (Struct_1408377d0_node*)node->next;

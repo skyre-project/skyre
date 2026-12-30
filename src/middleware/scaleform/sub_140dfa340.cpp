@@ -11,7 +11,7 @@ namespace {
 // Struct_140dfa340_reloadedCreatedFonts: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dfa340_reloadedCreatedFonts {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (low)
 };
 }
 // sub_140dfa340: object teardown (vtable reset, release refcounted members, slot array clear, optional free)
@@ -45,7 +45,7 @@ extern "C" void** sub_140dfa340(GFxFontManager* self, char flags) {
         unsigned long long remaining = createdFonts->unk08 + 1;
         do {
             char* reloadedCreatedFonts = (char*)self->CreatedFonts;
-            if (((Struct_140dfa340_reloadedCreatedFonts*)((char*)reloadedCreatedFonts + offset))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+            if (((Struct_140dfa340_reloadedCreatedFonts*)((char*)reloadedCreatedFonts + offset))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)(reloadedCreatedFonts + offset + 0x10) = 0xFFFFFFFFFFFFFFFEull;
             offset += 0x18;
             --remaining;

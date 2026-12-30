@@ -9,7 +9,7 @@ namespace {
 // Struct_140605a40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140605a40_self {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* messageBox;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x4];
     unsigned int percent;  // 94  src: GUESS (low)
 };
@@ -44,7 +44,7 @@ extern "C" void sub_140605a40(Struct_140605a40_self* self /* src: GUESS (medium)
     const char* name;  // src: GUESS (low)
     const char* toFree;  // src: GUESS (medium)
 
-    if (self->unk88 == nullptr) return;
+    if (self->messageBox == nullptr) return;
     statusName = 0;
     statusFlags = 0;
     if (sub_140649320(g_GlobalSingleton_ctor_ptr, &statusName, &level, &percent) != 3) {
@@ -53,7 +53,7 @@ extern "C" void sub_140605a40(Struct_140605a40_self* self /* src: GUESS (medium)
         if (statusName) name = statusName;
         if (g_Static_ReleaseGlobalObject_data) fallbackName = (const char*)g_Static_ReleaseGlobalObject_data;
         snprintf_9b5e0(Buffer, 0x200u, str_SSD, fallbackName, name, level);
-        MessageBoxMenu_SetMessageText(self->unk88, Buffer);
+        MessageBoxMenu_SetMessageText(self->messageBox, Buffer);
         // keep the cached minimum percent at +0x94
         if (percent < self->percent)
             self->percent = percent;

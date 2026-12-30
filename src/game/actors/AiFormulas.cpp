@@ -180,14 +180,14 @@ namespace {
 // Struct_14041dae0_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14041dae0_idx {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float energyValue;  // 08  src: GUESS (low)
 };
 }
 namespace {
 // Struct_14041dae0_idx_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14041dae0_idx_b {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float durationValue;  // 08  src: GUESS (low)
 };
 }
 extern "C" float DAT_141b5be28;
@@ -410,8 +410,8 @@ float AiFormulas::ComputeRandomSandboxSubProcessDuration(float scale /* src: GUE
     SKD_FN(14041dae0);
     float one = kFloat_1_copy10;  // src: GUESS (medium)
     float rangeMult = fSandboxDurationRangeMult;  // src: GUESS (low)
-    float v = fSandboxEnergyMult * ((Struct_14041dae0_idx*)g_pSettingT_6[idx])->unk08;  // src: GUESS (low)
-    float w = fSandboxDurationBase * ((Struct_14041dae0_idx_b*)g_pSettingT_5[idx])->unk08;  // src: GUESS (low)
+    float v = fSandboxEnergyMult * ((Struct_14041dae0_idx*)g_pSettingT_6[idx])->energyValue;  // src: GUESS (low)
+    float w = fSandboxDurationBase * ((Struct_14041dae0_idx_b*)g_pSettingT_5[idx])->durationValue;  // src: GUESS (low)
     v = v * scale;
     v = (v + one) * w;
     return BSRandom_Float((one - rangeMult) * v, (rangeMult + one) * v);

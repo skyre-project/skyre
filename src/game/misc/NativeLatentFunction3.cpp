@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140a54760_unk30) == 0x30, "Struct_140a54760_unk30 la
 namespace {
 // Struct_140a54760_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::NF_util::NativeFunctionBase, field names from there)
 struct Struct_140a54760_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long _retType;           // 28
     Struct_140a54760_unk30* params;      // 30  src: GUESS (medium)
@@ -46,7 +46,7 @@ NativeLatentFunction3* NativeLatentFunction3::LatentNativeFunction3(const char* 
     SKD_FN(140a54760);
     Struct_140a54760_self* self = (Struct_140a54760_self*)this;
     BSScript_NF_util_NativeFunctionBase_ctor(self, name, cls, false, 3);
-    self->unk00 = vtbl_1419aeec0;
+    self->vtbl = vtbl_1419aeec0;
     *(void**)&this->stub = stubHandler;
     unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium) TLS alloc-tag slot
     Slot slot;  // src: GUESS (medium) scratch value used to build 8-byte slot contents
@@ -65,7 +65,7 @@ NativeLatentFunction3* NativeLatentFunction3::LatentNativeFunction3(const char* 
     *(volatile unsigned*)&slot = 4;
     self->params->unk28 = slot.q;
     *tlsTag = oldTag;
-    self->unk00 = vtbl_1419aef80;
+    self->vtbl = vtbl_1419aef80;
     self->_retType = 0;
     *(unsigned char*)&this->_isLatent = 1;
     return (NativeLatentFunction3*)self;

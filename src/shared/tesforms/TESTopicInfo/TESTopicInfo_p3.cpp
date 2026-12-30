@@ -50,7 +50,7 @@ namespace {
 // Struct_1403f2630_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f2630_node {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2630_node) == 0x48, "Struct_1403f2630_node layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_1403f2a70_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f2a70_target {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2a70_target) == 0x110, "Struct_1403f2a70_target layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_1403f2b00_parentCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f2b00_parentCtx {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2b00_parentCtx) == 0x110, "Struct_1403f2b00_parentCtx layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1403f28a0_lookupForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f28a0_lookupForm {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float skillBonus;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f28a0_lookupForm) == 0x38, "Struct_1403f28a0_lookupForm layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1403f28a0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f28a0_DAT_143230778 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f28a0_DAT_143230778) == 0xC0, "Struct_1403f28a0_DAT_143230778 layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_1403f2a70_condParams: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f2a70_condParams {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* ownerQuest;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f2a70_condParams) == 0x18, "Struct_1403f2a70_condParams layout");
 }
@@ -197,7 +197,7 @@ struct Struct_1403f2930_node;
 namespace {
 // Struct_1403f2630_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f2630_list {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2630_list) == 0x8, "Struct_1403f2630_list layout");
 }
@@ -205,8 +205,8 @@ static_assert(sizeof(Struct_1403f2630_list) == 0x8, "Struct_1403f2630_list layou
 namespace {
 // Struct_1403f2930_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f2930_node {
-    const void* unk00;                  // 00
-    long long unk08;                    // 08
+    const void* key;                  // 00  src: GUESS (medium)
+    long long soundOutput;                    // 08  src: GUESS (medium)
     Struct_1403f2930_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2930_node) == 0x18, "Struct_1403f2930_node layout");
@@ -430,7 +430,7 @@ namespace {
 // Struct_1403f2f20_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f2f20_cursor {
     void* unk00;                        // 00
-    Struct_1403f2f20_cursor* unk08;     // 08
+    Struct_1403f2f20_cursor* next;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f2f20_cursor) == 0x10, "Struct_1403f2f20_cursor layout");
 }
@@ -471,7 +471,7 @@ namespace {
 // Struct_1403f44a0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f44a0_sub {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
 };
 static_assert(sizeof(Struct_1403f44a0_sub) == 0x10, "Struct_1403f44a0_sub layout");
 }
@@ -479,7 +479,7 @@ namespace {
 // Struct_1403f5850_bytes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f5850_bytes {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f5850_bytes) == 0x10, "Struct_1403f5850_bytes layout");
 }
@@ -494,8 +494,8 @@ struct HNode {
 namespace {
 // Struct_1405ed570_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ed570_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedEntry;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ed570_entry) == 0x18, "Struct_1405ed570_entry layout");
@@ -589,13 +589,13 @@ void TESTopicInfo::GetInfoDisplayText(Opaque_1403f2630_outStr__p* outStr__p, boo
         list = (Struct_1403f2630_list*)shared->GetResponseList(0);
         BSString_Append_497e0(outStr, str_Shared);
     }
-    Struct_1403f2630_node* node = (Struct_1403f2630_node*)list->unk00;  // src: GUESS (medium)
+    Struct_1403f2630_node* node = (Struct_1403f2630_node*)list->head;  // src: GUESS (medium)
     if (node) {
         const char* sep = str_Punctuation_copy2;  // src: GUESS (medium)
         do {
             const char* text = ((const char* (*)(char*))sub_1403eccf0)((char*)node);  // src: GUESS (medium)
             BSString_Append_497e0(outStr, text);
-            char** nextPtr = (char**)&node->unk40;  // src: GUESS (medium)
+            char** nextPtr = (char**)&node->next;  // src: GUESS (medium)
             if (*nextPtr) {
                 AppendSep(outStr, sep);
             }
@@ -631,10 +631,10 @@ long long TESTopicInfo::GetFavorSkillBonus() {
             // The looked-up form's +0x34 float supplies the bonus.
             TESForm* lookupForm = BGSDefaultObjectManager_GetDefaultObject(skillIndex);  // src: GUESS (low)
             if (lookupForm)
-                bonus = ((Struct_1403f28a0_lookupForm*)lookupForm)->unk34;
+                bonus = ((Struct_1403f28a0_lookupForm*)lookupForm)->skillBonus;
         }
     label9: {
-        ActorValueOwner* subObj = (ActorValueOwner*)((Struct_1403f28a0_DAT_143230778*)g_pPlayer)->unkB8;  // src: GUESS (low)
+        ActorValueOwner* subObj = (ActorValueOwner*)((Struct_1403f28a0_DAT_143230778*)g_pPlayer)->actorValueOwner;  // src: GUESS (low)
         float scale = subObj->GetActorValue(0x11);  // src: GUESS (low)
         float bonusF = (float)(unsigned int)bonus;  // src: GUESS (low)
         return AiFormulas_ApplySpeechCraftFavorModifier(bonusF, scale);
@@ -662,8 +662,8 @@ BGSSoundOutput* TESTopicInfo::BSTHashMap_Find() {
             char* end = g_TESTopicInfo_InitItemImpl_ptr_2;  // src: GUESS (medium) (chain terminator sentinel)
             bool found = false;
             do {
-                if (entry->unk00 == key) {
-                    result = (BGSSoundOutput*)entry->unk08;
+                if (entry->key == key) {
+                    result = (BGSSoundOutput*)entry->soundOutput;
                     found = true;
                 } else {
                     entry = entry->next;
@@ -706,8 +706,8 @@ char TESTopicInfo::CheckConditions(Actor* subjectActor /* src: GUESS (low) */, A
     alignas(8) char condParams[0x40];  // ConditionCheckParams: ctor sub_1404a6660 writes to +0x38 (retail room 0x40)
     char result = 0;  // src: GUESS (medium) (default result when no condition path passes)
     ConditionCheckParams_ctor_a6660((Struct_1403ba390*)condParams, subjectActor, objectActor, (TESPackage*)this->parentTopic->ownerQuest);
-    Struct_1403f2a70_target* target = (Struct_1403f2a70_target*)((Struct_1403f2a70_condParams*)condParams)->unk10;  // src: GUESS (low) (owner pointer stored in params at +0x10)
-    if (!target || ((TESCondition*)&target->unk108)->IsTrue((ConditionEvalContext*)condParams))
+    Struct_1403f2a70_target* target = (Struct_1403f2a70_target*)((Struct_1403f2a70_condParams*)condParams)->ownerQuest;  // src: GUESS (low) (owner pointer stored in params at +0x10)
+    if (!target || ((TESCondition*)&target->conditions)->IsTrue((ConditionEvalContext*)condParams))
         return ((TESCondition*)&this->objConditions)->IsTrue((ConditionEvalContext*)condParams);
     return result;
 }
@@ -721,8 +721,8 @@ bool TESTopicInfo::EvaluateConditions(char* pout /* src: GUESS (low) */, Actor* 
     bool matched = false;  // src: GUESS (medium)
     alignas(16) char checkParams[0x40];  // src: GUESS (medium) ConditionCheckParams: ctor sub_1404a6660 writes to +0x38 (retail room 0x40)
     ConditionCheckParams_ctor_a6660((Struct_1403ba390*)checkParams, a, b, (TESPackage*)this->parentTopic->ownerQuest);
-    Struct_1403f2b00_parentCtx* parentCtx = (Struct_1403f2b00_parentCtx*)((Struct_1403f2a70_condParams*)checkParams)->unk10;  // src: GUESS (low)
-    if (parentCtx == 0 || ((TESCondition*)&parentCtx->unk108)->IsTrue((ConditionEvalContext*)checkParams)) matched = ((TESCondition*)&this->objConditions)->IsTrue((ConditionEvalContext*)checkParams);  // src: GUESS (low)
+    Struct_1403f2b00_parentCtx* parentCtx = (Struct_1403f2b00_parentCtx*)((Struct_1403f2a70_condParams*)checkParams)->ownerQuest;  // src: GUESS (low)
+    if (parentCtx == 0 || ((TESCondition*)&parentCtx->conditions)->IsTrue((ConditionEvalContext*)checkParams)) matched = ((TESCondition*)&this->objConditions)->IsTrue((ConditionEvalContext*)checkParams);  // src: GUESS (low)
     *pout = checkParams[0x28];
     return matched;  // src: GUESS (low)
 }
@@ -1281,7 +1281,7 @@ void TESTopicInfo::AddValueToKeyedList(void* value__p) {
     }
     // walk to the last node in the chain
     Struct_1403f2f20_cursor* cursor;  // src: GUESS (high)
-    for (cursor = (Struct_1403f2f20_cursor*)head->next; cursor; cursor = cursor->unk08) head = (TESTopicKeyEntry*)cursor;
+    for (cursor = (Struct_1403f2f20_cursor*)head->next; cursor; cursor = cursor->next) head = (TESTopicKeyEntry*)cursor;
     if (head->value) {
         // slot taken: allocate a new node and link it after the tail
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1375,7 +1375,7 @@ void TESTopicInfo::ReleaseOwnedRefs() {
     char* container = (char*)this->sourceFiles.array;  // src: GUESS (low)
     if (container) {
         Struct_1403f44a0_sub* sub = (Struct_1403f44a0_sub*)(container + 0x20);  // src: GUESS (low)
-        long old = _InterlockedExchangeAdd((volatile long*)&sub->unk08, -1);  // src: GUESS (medium)
+        long old = _InterlockedExchangeAdd((volatile long*)&sub->_refCount, -1);  // src: GUESS (medium)
         // Release the nested object when its refcount drops to a 0x400 boundary
         if (((old - 1) & 0x3ff) == 0)
             ((NiRefObject*)sub)->DeleteThis();
@@ -1400,7 +1400,7 @@ unsigned int TESTopicInfo::Erase(u64* key /* src: GUESS (medium) */) {
     unsigned char removed = 0;  // src: GUESS (low)
     HNode* buckets = (HNode*)this->dataInfo;  // src: GUESS (low) bucket array
     if (buckets) {
-        unsigned long long bucketIndex = hash & (unsigned int)(((Struct_1403f5850_bytes*)bytes)->unk0C - 1);  // src: GUESS (medium) hash masked to bucket count
+        unsigned long long bucketIndex = hash & (unsigned int)(((Struct_1403f5850_bytes*)bytes)->capacity - 1);  // src: GUESS (medium) hash masked to bucket count
         HNode* node = buckets + bucketIndex;  // src: GUESS (medium) head node of the bucket
         if (node->next) {
             HNode* prev = nullptr;  // src: GUESS (medium) node before the match
@@ -1478,12 +1478,12 @@ unsigned long long TESTopicInfo::LookupLockedMapping() {
     if (g_pEntry_2) {
         Struct_1405ed570_entry* entry = &((Struct_1405ed570_entry*)g_pEntry_2)[(bucket & (unsigned)((g_TESTopicInfo_KillSDM_int)-1))];  // src: GUESS (medium) hash-table node
         if (entry->next) {
-            while (entry->unk00 != (unsigned long long)this) {
+            while (entry->key != (unsigned long long)this) {
                 entry = (Struct_1405ed570_entry*)entry->next;
                 if ((unsigned long long)entry == ((unsigned long long)g_pEntry))
                     return result;
             }
-            result = entry->unk08;
+            result = entry->mappedEntry;
         }
     }
     return result;

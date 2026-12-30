@@ -15,8 +15,8 @@ struct MemoryManager;
 namespace {
 // Struct_140ef5eb0_partitions_el: the part of an object this function uses; src: SHAPE (a view, used as DismemberPartitionEntry by the code it comes from or goes to, field names from there)
 struct Struct_140ef5eb0_partitions_el {
-    unsigned char unk00[0x1];           // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk01[0x1];           // 01  src: SHAPE (embedded object: address only)
+    unsigned char editorVisible[0x1];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char startNetBoneSet[0x1];           // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned short bodyPart;               // 02
 };
 static_assert(sizeof(Struct_140ef5eb0_partitions_el) == 0x4, "Struct_140ef5eb0_partitions_el layout");
@@ -54,9 +54,9 @@ long long BSDismemberSkinInstance::CopyPartitionState(BSDismemberSkinInstance* d
         if (this->numPartitions) {
             do {
                 unsigned idx = i++;  // src: GUESS (medium)
-                *((unsigned char*)((Struct_140ef5eb0_partitions_el*)dst->partitions)[(size_t)idx].unk00) =
+                *((unsigned char*)((Struct_140ef5eb0_partitions_el*)dst->partitions)[(size_t)idx].editorVisible) =
                     *(unsigned char*)((char*)this->partitions + (size_t)idx * 4);
-                *((unsigned char*)((Struct_140ef5eb0_partitions_el*)dst->partitions)[(size_t)idx].unk01) =
+                *((unsigned char*)((Struct_140ef5eb0_partitions_el*)dst->partitions)[(size_t)idx].startNetBoneSet) =
                     *(unsigned char*)((char*)this->partitions + (size_t)idx * 4 + 1);
                 ((Struct_140ef5eb0_partitions_el*)dst->partitions)[(size_t)idx].bodyPart =
                     *(unsigned short*)((char*)this->partitions + (size_t)idx * 4 + 2);

@@ -10,7 +10,7 @@ namespace {
 // Struct_140beb520_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140beb520_owner {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140beb520_owner) == 0x118, "Struct_140beb520_owner layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140beb520_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140beb520_table {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int foundCount;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x4];
     int lockState;  // 1C  src: GUESS (low)
 };
@@ -31,7 +31,7 @@ extern "C" long long HashTable_FindSlot(void* t, void* key, void* sentinel);  //
 extern "C" char DAT_1420c5a50[];
 
 extern "C" bool sub_140beb520(Struct_140beb520_owner* owner /* src: GUESS (low) */, unsigned* key /* src: GUESS (medium) */, s64* out /* src: GUESS (medium) */) {
-    Struct_140beb520_table* table = (Struct_140beb520_table*)&owner->unk110;  // src: GUESS (medium)
+    Struct_140beb520_table* table = (Struct_140beb520_table*)&owner->entryTable;  // src: GUESS (medium)
     unsigned spins = 0;  // src: GUESS (medium)
     Struct_140bc6940* found = 0;  // the found entry (a pointer; `long` is 32-bit on Windows) // src: GUESS (high) [retyped found -> Struct_140bc6940: GUESS (confidence: low), read off the code]
     long lockState = table->lockState;  // src: GUESS (medium)
@@ -54,7 +54,7 @@ extern "C" bool sub_140beb520(Struct_140beb520_owner* owner /* src: GUESS (low) 
         if (node) {
             if ((long long)node != (long long)g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry && node->unk08 == key[2] && (long long)node->unk00 == *(long long*)key && (((node->stateAndRefCount & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
                 _InterlockedIncrement((volatile long*)&node->stateAndRefCount);
-                ++*(long*)&table->unk14;
+                ++*(long*)&table->foundCount;
                 found = node;
             }
         }

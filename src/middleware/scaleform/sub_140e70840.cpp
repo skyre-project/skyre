@@ -8,7 +8,7 @@ namespace {
 struct Struct_140e70840_p {
     unsigned char _pad_0[0x49];
     unsigned char unk49[0xACF];         // 49  src: SHAPE (embedded object: address only)
-    unsigned char unkB18[0x398];        // B18  src: SHAPE (embedded object: address only)
+    unsigned char rasterCache[0x398];        // B18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkEB0[0x8];          // EB0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e70840_p) == 0xEB8, "Struct_140e70840_p layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140e70840_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e70840_i {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e70840_i) == 0x10, "Struct_140e70840_i layout");
 }
@@ -30,9 +30,9 @@ extern "C" void sub_140e70840(GFxFontCacheManagerImpl* p) {
     if (p->LockAllInFrame) {
         if (--p->LockedFrame == 0) {
             p->LockedFrame = p->NumLockedFrames;
-            for (Struct_140e70840_i* i = (Struct_140e70840_i*)p->glyphShapeListFirst; (char*)i != (char*)&p->VectorGlyphShapeList; i = (Struct_140e70840_i*)i->unk08)
+            for (Struct_140e70840_i* i = (Struct_140e70840_i*)p->glyphShapeListFirst; (char*)i != (char*)&p->VectorGlyphShapeList; i = (Struct_140e70840_i*)i->next)
                 ((char*)i)[0x1b] &= 0x7f;
-            GFxGlyphRasterCache_UnlockAllGlyphs(((Struct_140e70840_p*)p)->unkB18);
+            GFxGlyphRasterCache_UnlockAllGlyphs(((Struct_140e70840_p*)p)->rasterCache);
         }
     }
     *(unsigned short*)&p->RasterCacheWarning = 0x101;

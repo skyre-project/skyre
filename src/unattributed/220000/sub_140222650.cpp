@@ -7,7 +7,7 @@
 namespace {
 // Struct_140222650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140222650_self {
-    void* unk00;                        // 00
+    void* node;                        // 00  src: GUESS (medium)
     unsigned int count;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
@@ -17,7 +17,7 @@ extern "C" void* ClonedObjectCache_GetInstance(char create);  // 140222b20
 extern "C" void sub_1402220e0(void** head, NiAVObject* key, unsigned count);
 
 extern "C" void* sub_140222650(Struct_140222650_self* self, BSFadeNode* data /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
-    self->unk00 = data;
+    self->node = data;
     self->count = count;
     self->unk0C = 0;
     if (data && count) {

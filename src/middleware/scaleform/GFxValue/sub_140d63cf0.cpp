@@ -7,7 +7,7 @@ namespace {
 // Struct_140d63cf0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d63cf0_self {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ struct Rec210 {
 extern "C" int sub_140d63cf0(GFxSprite* self) {
     char result = GFxSprite_ActsAsButton(self);
     if (result) {
-        unsigned int rootFlags = ((Struct_140d63cf0_self*)(((void* (*)(GFxSprite*))self->vtbl->vf15)(self)))->unk25E0;
+        unsigned int rootFlags = ((Struct_140d63cf0_self*)(((void* (*)(GFxSprite*))self->vtbl->vf15)(self)))->flags;
         int focusRectMode = (rootFlags >> 0x1c) & 3;
         if (focusRectMode == 3)
             focusRectMode = -1;

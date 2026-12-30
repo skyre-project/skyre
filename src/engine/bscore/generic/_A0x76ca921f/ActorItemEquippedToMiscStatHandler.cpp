@@ -9,7 +9,7 @@
 namespace {
 // Struct_14066d1e0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066d1e0_pair {
-    unsigned long long unk00;           // 00
+    unsigned long long item;           // 00  src: GUESS (medium)
     unsigned long long typeId;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14066d1e0_pair) == 0x10, "Struct_14066d1e0_pair layout");
@@ -26,7 +26,7 @@ BSEventNotifyControl ActorItemEquippedToMiscStatHandler::ProcessEvent(void* pair
     SKD_FN(14066d1e0);
     _A0x76ca921f__ActorItemEquippedToMiscStatHandler* self /* src: GUESS (low) */ = (_A0x76ca921f__ActorItemEquippedToMiscStatHandler*)this;
     Struct_14066d1e0_pair* pair /* src: GUESS (medium) */ = (Struct_14066d1e0_pair*)pair__p;
-    MagicItem* obj = (MagicItem*)pair->unk00;  // src: GUESS (medium) object from first qword of pair
+    MagicItem* obj = (MagicItem*)pair->item;  // src: GUESS (medium) object from first qword of pair
     if (obj) {
         unsigned long long typeId = pair->typeId;  // src: GUESS (low) second qword compared to a global id
         if (typeId) {

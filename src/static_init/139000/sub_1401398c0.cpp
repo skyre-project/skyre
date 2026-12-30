@@ -6,7 +6,7 @@ namespace {
 // Struct_1401398c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401398c0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* last;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401398c0_self) == 0x10, "Struct_1401398c0_self layout");
 }
@@ -37,6 +37,6 @@ static inline void msvc_free_block(char* p, size_t n) {
 
 extern "C" void UI_Text_ctor_f4b00(void* e, void*);  // 1415f4b00
 extern "C" void sub_1401398c0(Struct_1401398c0_self* self, void* source /* src: GUESS (medium) */) {
-    UI_Text_ctor_f4b00(self->unk08, source);
-    *(char**)&self->unk08 += 0xe8;
+    UI_Text_ctor_f4b00(self->last, source);
+    *(char**)&self->last += 0xe8;
 }

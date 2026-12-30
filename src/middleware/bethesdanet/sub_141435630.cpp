@@ -8,7 +8,7 @@
 namespace {
 // Struct_141435630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141435630_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long callback;        // 23028  src: GUESS (medium)
@@ -75,7 +75,7 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     const wchar_t* jsonType = L"application/json";
 
     bnet_Request_ctor_d39a0(object, 0x10, str_logout, 1, 0, 1);
-    self->unk00 = bnet_HttpRequest_void_t_vftable;
+    self->vtbl = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
     self->callback = pay[0];
     self->callbackDeleter = pay[1];
@@ -84,7 +84,7 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     self->error = 0;
     bnet_Request_AddAgentHeader_4a520(self);
     bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&jsonType);
-    self->unk00 = DAT_141b16378;
+    self->vtbl = DAT_141b16378;
     bnet_Request_AddMaskedField_d4330((long long)self, str_sessionToken);
     void** operationCopy = std_shared_ptr_shared_ptr_FromAt8(src, &r1);
     unsigned long long key = bnet_UserRegistry_FindKey((long long)*operationCopy);

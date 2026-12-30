@@ -13,7 +13,7 @@ namespace {
 // Struct_1406bbab0_dataNode_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406bbab0_dataNode_3 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bbab0_dataNode_3) == 0x28, "Struct_1406bbab0_dataNode_3 layout");
 }
@@ -97,7 +97,7 @@ extern "C" long long sub_1406bbab0(Opaque_1406bbab0_ctx* ctx /* src: GUESS (low)
             if (targetData) {
                 Struct_1406bbab0_dataNode_2* dataNode = (Struct_1406bbab0_dataNode_2*)targetData->dataNode;  // src: GUESS (low)
                 unsigned flagsWord = 0;  // src: GUESS (low)
-                char* dataAddr = dataNode ? (char*)((Struct_1406bbab0_dataNode_3*)dataNode)->unk20 : 0;  // src: GUESS (low)
+                char* dataAddr = dataNode ? (char*)((Struct_1406bbab0_dataNode_3*)dataNode)->collidable : 0;  // src: GUESS (low)
                 if (dataNode)
                     flagsWord = dataNode->flagsWord;
                 if ((flagsWord & 0x7F) == 0x1E) {

@@ -99,7 +99,7 @@ namespace {
 // Struct_14105ca20_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105ca20_referenced {
     unsigned char _pad_0[0x21B];
-    unsigned char unk21B[0x5];  // 21B  src: SHAPE (embedded object: address only)
+    unsigned char maxAngularVelocity[0x5];  // 21B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105ca20_referenced) == 0x220, "Struct_14105ca20_referenced layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_14105ca70_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105ca70_refObj {
     unsigned char _pad_0[0x21A];
-    unsigned char unk21A;  // 21A
+    unsigned char maxLinearVelocity;  // 21A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105ca70_refObj) == 0x21B, "Struct_14105ca70_refObj layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_14105ca20_alt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105ca20_alt {
     unsigned char _pad_0[0xCB];
-    unsigned char unkCB[0x5];  // CB  src: SHAPE (embedded object: address only)
+    unsigned char maxAngularVelocity[0x5];  // CB  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105ca20_alt) == 0xD0, "Struct_14105ca20_alt layout");
 }
@@ -157,7 +157,7 @@ namespace {
 // Struct_14105ca70_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105ca70_resolved {
     unsigned char _pad_0[0xCA];
-    unsigned char unkCA;  // CA
+    unsigned char maxLinearVelocity;  // CA  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105ca70_resolved) == 0xCB, "Struct_14105ca70_resolved layout");
 }
@@ -615,8 +615,8 @@ float bhkRefObject::GetMaxAngularVelocity() {
         // index into the DAT table; each branch reads its own byte directly
         Struct_14105ca20_alt* alt = (Struct_14105ca20_alt*)hkpRigidBody_getStoredDynamicMotion((char*)referenced);  // src: GUESS (low) (result only null-checked)
         if (alt)
-            return str_Empty_11[*(unsigned char*)&alt->unkCB];
-        return str_Empty_11[*(unsigned char*)((Struct_14105ca20_referenced*)referenced)->unk21B];
+            return str_Empty_11[*(unsigned char*)&alt->maxAngularVelocity];
+        return str_Empty_11[*(unsigned char*)((Struct_14105ca20_referenced*)referenced)->maxAngularVelocity];
     }
     return 0.0f;
 }
@@ -629,7 +629,7 @@ float bhkRefObject::GethkMaxLinearVelocity() {
     if (!refObj)
         return 0.0f;
     Struct_14105ca70_resolved* resolved = (Struct_14105ca70_resolved*)hkpRigidBody_getStoredDynamicMotion((char*)refObj);  // src: GUESS (medium) (result of lookup on refObj)
-    unsigned idx = resolved ? resolved->unkCA : refObj->unk21A;  // src: GUESS (high) (table index)
+    unsigned idx = resolved ? resolved->maxLinearVelocity : refObj->maxLinearVelocity;  // src: GUESS (high) (table index)
     return str_Empty_11[idx];
 }
 

@@ -7,7 +7,7 @@ namespace {
 // Struct_1412fdcd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fdcd0_a1 {
     unsigned char _pad_0[0xD9D0];
-    unsigned char unkD9D0[0x8];  // D9D0  src: SHAPE (embedded object: address only)
+    unsigned char uuid[0x8];  // D9D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fdcd0_a1) == 0xD9D8, "Struct_1412fdcd0_a1 layout");
 }
@@ -30,7 +30,7 @@ extern "C" void sub_1412fdcd0(Struct_1412fdcd0_a1* self /* src: GUESS (medium) *
     unsigned long long uuidStorage[10];
     Buf* buffer = (Buf*)bnet_Utilities_GenerateUUID(uuidStorage);
     Buf* source = buffer;
-    Buf* unkD9D0 = (Buf*)&self->unkD9D0;
+    Buf* unkD9D0 = (Buf*)&self->uuid;
     unkD9D0->f[3] = 0;
     unkD9D0->tail = 0;
     unkD9D0->f[1] = unkD9D0->f[0];

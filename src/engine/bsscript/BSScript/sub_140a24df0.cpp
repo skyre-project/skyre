@@ -12,7 +12,7 @@ namespace {
 // Struct_140a24df0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a24df0_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a24df0_ref) == 0x28, "Struct_140a24df0_ref layout");
 }
@@ -25,7 +25,7 @@ extern "C" char* sub_140a24df0(BSScript__Internal__VirtualMachine*, unsigned /*s
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref);
     if (!ref)
         return nullptr;
-    NiRefObject* rc = (NiRefObject*)&ref->unk20;
+    NiRefObject* rc = (NiRefObject*)&ref->handleRef;
     if (((_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) - 1) & 0x3ff) == 0)
         rc->DeleteThis();
     return (char*)ref;

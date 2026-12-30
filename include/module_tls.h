@@ -7,5 +7,5 @@
 
 struct ModuleTls {  // src: GUESS (confidence: medium) (the name is ours)
     char pad000[0x768];
-    unsigned allocTag;  // +768 src: GUESS (confidence: medium) (same variable as core1_tlsAllocTag: a scope sets it to a small constant and restores it)
+    unsigned memContext;  // +768 src: LE_MAP (etMemContextS) (same variable as core1_tlsAllocTag: a scope sets it to a small constant and restores it)
 };

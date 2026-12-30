@@ -7,7 +7,7 @@ namespace {
 // Struct_140ba5aa0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba5aa0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* hkpDisableEntityCollisionFilterVtbl;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -27,7 +27,7 @@ extern "C" char DAT_1419fa640[];
 extern "C" hkpDisableEntityCollisionFilter* sub_140ba5aa0(hkpDisableEntityCollisionFilter* self /* src: GUESS (high) */) {
     hkpCollisionFilter_ctor((char*)self);
     *(void**)(self) = hkpDisableEntityCollisionFilter_vftable;
-    ((Struct_140ba5aa0_a1*)self)->unk10 = hkpDisableEntityCollisionFilter_vftable_10;
+    ((Struct_140ba5aa0_a1*)self)->hkpDisableEntityCollisionFilterVtbl = hkpDisableEntityCollisionFilter_vftable_10;
     ((Struct_140ba5aa0_a1*)self)->unk18 = hkpDisableEntityCollisionFilter_vftable_18;
     ((Struct_140ba5aa0_a1*)self)->unk20 = hkpDisableEntityCollisionFilter_vftable_20;
     ((Struct_140ba5aa0_a1*)self)->unk28 = hkpDisableEntityCollisionFilter_vftable_28;

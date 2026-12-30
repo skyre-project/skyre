@@ -10,8 +10,8 @@ namespace {
 // Struct_1410a08b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a08b0_obj {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x204];  // +90
-    float unk294;  // 294
+    unsigned char upAxis[0x204];  // +90  src: GUESS (low)
+    float height;  // 294  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a08b0_obj) == 0x298, "Struct_1410a08b0_obj layout");
 }
@@ -55,9 +55,9 @@ void* bhkBipedOrientationController::AdjustMovingBumpedObjectImpl(char* obj /* s
     __m128* vcallResult = ((__m128 * (*)(void*, __m128*, bool))(*(const bhkCharacterController_vtbl**)obj)->GetPositionImpl)(obj, &pos, true);  // src: GUESS (medium)
     __m128 delta = _mm_sub_ps(*targetPos, pos);  // src: GUESS (high)
     float deltaZ = _mm_cvtss_f32(_mm_shuffle_ps(delta, delta, 0xAA));  // src: GUESS (high)
-    if (deltaZ > ((Struct_1410a08b0_obj*)obj)->unk294 * 0.9f) {
+    if (deltaZ > ((Struct_1410a08b0_obj*)obj)->height * 0.9f) {
         // normalize the vector stored at obj+0x90 and scale it into outVec
-        __m128 up = _mm_loadu_ps((float*)&((Struct_1410a08b0_obj*)obj)->unk90[0]);  // src: GUESS (medium)
+        __m128 up = _mm_loadu_ps((float*)&((Struct_1410a08b0_obj*)obj)->upAxis[0]);  // src: GUESS (medium)
         __m128 upSq = _mm_mul_ps(up, up);  // src: GUESS (medium)
         float xyLenSq = _mm_cvtss_f32(_mm_shuffle_ps(upSq, upSq, 0x55)) + _mm_cvtss_f32(upSq);  // src: GUESS (medium)
         __m128 lenSqVec = _mm_shuffle_ps(upSq, upSq, 0xAA);  // src: GUESS (medium)

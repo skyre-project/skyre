@@ -10,7 +10,7 @@
 namespace {
 // Struct_141442f70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141442f70_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long callback;        // 23028  src: GUESS (medium)
@@ -149,7 +149,7 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GU
 
     bnet_Request_ctor_d39a0(self, 0x13, v10, 0, 0, 0);
 
-    self->unk00 = vtbl_141b18a40;
+    self->vtbl = vtbl_141b18a40;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
 
     self->callback = body[0];
@@ -172,7 +172,7 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GU
         bigBuf.p10 = 0;
     }
 
-    self->unk00 = vtbl_141b18ac8;
+    self->vtbl = vtbl_141b18ac8;
     self->language = bnet_User_GetLanguage_Locked((char*)pair[0]);
 
     if (includeDetails) {

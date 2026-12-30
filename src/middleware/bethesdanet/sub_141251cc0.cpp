@@ -4,7 +4,7 @@ namespace {
 // Struct_141251cc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141251cc0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int want;  // 10  src: GUESS (low)
 };
@@ -22,7 +22,7 @@ extern "C" unsigned char sub_141251cc0(Struct_141251cc0_a1* self /* src: GUESS (
     unk10 = self->want;
     if (want == unk10)
         goto store;
-    unk08 = self->unk08;
+    unk08 = self->capacity;
     if (want > unk08) {
         bool ok;
         if (unk08)

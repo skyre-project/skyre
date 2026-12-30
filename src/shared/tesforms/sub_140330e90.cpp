@@ -27,7 +27,7 @@ extern "C" char sub_140330e90(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
         }
     }
     ModuleTlsBlock** threadLocal = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    if (threadLocal[g_tls_index]->unk600)  // debug flag in TLS block
+    if (threadLocal[g_tls_index]->systemOutput)  // debug flag in TLS block
         ConsoleLog_PrintLine(g_pConsoleLog, "GetDisease >> %0.2f", *(double*)outBits);
     return 1;
 }

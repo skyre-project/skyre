@@ -58,7 +58,7 @@ NiSequenceStreamHelper* NiSequenceStreamHelper::Create() {
     SKD_FN(140f881b0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread-local block
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local storage array
-    TagScope tagGuard((int*)&tlsBlocks[tlsIndex]->allocTag);  // src: GUESS (medium) RAII restore of TLS tag
+    TagScope tagGuard((int*)&tlsBlocks[tlsIndex]->memContext);  // src: GUESS (medium) RAII restore of TLS tag
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** helper;  // src: GUESS (medium) returned sequence helper object
@@ -81,7 +81,7 @@ NiSequenceStreamHelper* NiSequenceStreamHelper::Create_140f88260() {
     unsigned int tlsIndex = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium) (TLS slot index global)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread TLS block)
     // Tag the thread-local allocator state while allocating, restore on exit.
-    TagScope_140f88260 tag((int*)&tlsBase->allocTag, 0x3F);
+    TagScope_140f88260 tag((int*)&tlsBase->memContext, 0x3F);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** helper = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (high) (0x30-byte object)

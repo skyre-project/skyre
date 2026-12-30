@@ -5,7 +5,7 @@ namespace {
 // Struct_14124fd30_chunk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124fd30_chunk {
     unsigned char _pad_0[0x5000];
-    unsigned char unk5000[0x8];  // 5000  src: SHAPE (embedded object: address only)
+    unsigned char nextChunk[0x8];  // 5000  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14124fd30_chunk) == 0x5008, "Struct_14124fd30_chunk layout");
 }
@@ -84,7 +84,7 @@ extern "C" char* sub_14124fd30(Pool** poolRef /* src: GUESS (medium) */, s64 fir
     Pool* pool = *poolRef;  // src: GUESS (medium)
     Struct_14124fd30_chunk* chunk = (Struct_14124fd30_chunk*)pool->curChunk;  // src: GUESS (high)
     Struct_14124fd30_node* node = (Struct_14124fd30_node*)pool->cursor;  // src: GUESS (medium)
-    if (!chunk || (char*)node == (char*)&chunk->unk5000) {
+    if (!chunk || (char*)node == (char*)&chunk->nextChunk) {
         Struct_14124fd30_newChunk* newChunk = (Struct_14124fd30_newChunk*)pool->freeChunks;  // src: GUESS (high)
         if (newChunk)
             pool->freeChunks = newChunk->freeChunks;

@@ -8,7 +8,7 @@ namespace {
 // Struct_14154f7f0_DAT_1420cff50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14154f7f0_DAT_1420cff50 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char textureProjOffset[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14154f7f0_DAT_1420cff50) == 0x48, "Struct_14154f7f0_DAT_1420cff50 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14154f7f0_stateBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14154f7f0_stateBlock {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* mappedMemory;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154f7f0_stateBlock) == 0x10, "Struct_14154f7f0_stateBlock layout");
 }
@@ -42,7 +42,7 @@ extern "C" char DAT_141b47890[];
 extern "C" char DAT_1417eab80[];
 
 extern "C" void* sub_14154f7f0(Opaque_14154f7f0_unused* unused /* src: GUESS (high) */, Struct_14154f7f0_stateBlock* stateBlock /* src: GUESS (low) */, float* worldView /* src: GUESS (low) */) {
-    float* dest = (float*)stateBlock->unk08 + *((unsigned char*)((Struct_14154f7f0_DAT_1420cff50*)g_BSGraphics_SetPixelShader_pBSPixelShaderState)->unk40);  // src: GUESS (medium)
+    float* dest = (float*)stateBlock->mappedMemory + *((unsigned char*)((Struct_14154f7f0_DAT_1420cff50*)g_BSGraphics_SetPixelShader_pBSPixelShaderState)->textureProjOffset);  // src: GUESS (medium)
     float tmpMatrix[16];  // src: GUESS (medium)
     NiTransform_ToCameraRelativeMatrix(tmpMatrix, worldView);
     // flag selects which constant matrix is multiplied in

@@ -11,7 +11,7 @@ namespace {
 // Struct_140994510_handleBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140994510_handleBlock {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140994510_handleBlock) == 0xC, "Struct_140994510_handleBlock layout");
 }
@@ -30,7 +30,7 @@ extern "C" long long sub_140994510(void* unusedArg /* src: GUESS (low) */, FxDel
         owner->Process(&handle, (void*)sub_140994580);
         // low 2 bits of the handle are tag bits; the refcount lives at block+8
         Struct_140994510_handleBlock* handleBlock = (Struct_140994510_handleBlock*)((uintptr_t)handle & ~(uintptr_t)3);  // src: GUESS (medium)
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&handleBlock->unk08, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&handleBlock->refCount, -1);  // src: GUESS (medium)
         s64 retval = (unsigned int)oldRefCount;  // src: GUESS (low)
         if (oldRefCount == 1)
             return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, handleBlock);

@@ -6,7 +6,7 @@ namespace {
 // Struct_140fff290_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fff290_buffer {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fff290_buffer) == 0x10, "Struct_140fff290_buffer layout");
 }
@@ -19,5 +19,5 @@ extern "C" void* sub_140fff290(Opaque_140fff290_buffer* buffer /* src: GUESS (lo
     int size = 4;  // src: GUESS (low) (element size passed by pointer to the stream's read vfunc)
     // Read through the stream's vfunc at +0x10, then accumulate the byte count at +8.
     *(int*)&stream->_absoluteCurrentPos += ((int (*)(void*, void*, int, int*, int))(stream->_readFn))(stream, buffer, 4, &size, 1);
-    return self->LoadFixedString((long long*)((Struct_140fff290_buffer*)buffer)->unk08);
+    return self->LoadFixedString((long long*)((Struct_140fff290_buffer*)buffer)->name);
 }

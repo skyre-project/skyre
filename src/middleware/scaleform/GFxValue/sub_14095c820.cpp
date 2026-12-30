@@ -11,7 +11,7 @@ namespace {
 // Struct_14095c820_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095c820_a1 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char functionHandler[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14095c820_a1) == 0x48, "Struct_14095c820_a1 layout");
 }
@@ -50,7 +50,7 @@ extern "C" long long sub_14095c820(IMenu* self /* src: GUESS (medium) */) {
             codeObject.ptr = 0;
             codeObject.flags = 0;
             mv = (char*)self->uiMovie;
-            (*(void (**)(char*, Val*, char*, int))(*(char**)mv + 0x78))(mv, &codeObject, (char*)((Struct_14095c820_a1*)self)->unk40, 0);
+            (*(void (**)(char*, Val*, char*, int))(*(char**)mv + 0x78))(mv, &codeObject, (char*)((Struct_14095c820_a1*)self)->functionHandler, 0);
             GFxValue_ObjectInterface_SetMember((void**)value.ptr, (char*)value.data, "initLogin", &codeObject, (value.flags & 0x8F) == 8);
             if ((codeObject.flags & 0x40) != 0) GFxValue_ObjectInterface_ObjectRelease((void*)codeObject.ptr, (char*)&codeObject, (int*)codeObject.data);
             bindHandler((char*)self, value, codeObject, "BeginLogin", 1);

@@ -5,7 +5,7 @@ namespace {
 // Struct_1413aff00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413aff00_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sessionLogin;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413aff00_a1) == 0x10, "Struct_1413aff00_a1 layout");
 }
@@ -34,7 +34,7 @@ extern "C" __int64 sub_1413aff00(Struct_1413aff00_a1* self /* src: GUESS (medium
         f.v8 = loginData[3];
         bnet_DownloadParams_DownloadParams_Move(f.v9, (char*)(loginData + 4));
         f.v10 = loginData[0x89];
-        SessionLogin_OnLoggedIn(self->unk08, (void*)&f.v5);
+        SessionLogin_OnLoggedIn(self->sessionLogin, (void*)&f.v5);
         if (f.v7)
             return ((__int64 (*)(__int64))f.v7)(f.v6);
         return f.v7;

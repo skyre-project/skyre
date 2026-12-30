@@ -73,7 +73,7 @@ namespace {
 // Struct_141518b80_mat: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141518b80_mat {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* textureSet;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141518b80_mat) == 0x80, "Struct_141518b80_mat layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_14151c400_shaderData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14151c400_shaderData {
     unsigned char _pad_0[0x30];
-    unsigned short unk30;  // 30
+    unsigned short flags;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151c400_shaderData) == 0x32, "Struct_14151c400_shaderData layout");
 }
@@ -323,7 +323,7 @@ namespace {
 // Struct_141518700_emissiveData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141518700_emissiveData {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int blue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141518700_emissiveData) == 0xC, "Struct_141518700_emissiveData layout");
 }
@@ -474,7 +474,7 @@ bool BSLightingShaderProperty::RegisterStreamables(NiStream* kStream /* name src
     BSShaderMaterial* mat = this->material;  // src: GUESS (medium) material is BSShaderMaterial, no member layout for +0x78
     if (mat) {
         // texture set pointer is held at material+0x78 (no header layout yet)
-        Struct_141518b80_ts* ts = (Struct_141518b80_ts*)*(void***)&((Struct_141518b80_mat*)mat)->unk78;  // src: GUESS (medium) texture set pointer held at material+0x78
+        Struct_141518b80_ts* ts = (Struct_141518b80_ts*)*(void***)&((Struct_141518b80_mat*)mat)->textureSet;  // src: GUESS (medium) texture set pointer held at material+0x78
         ((void (*)(void*, void*))((void**)ts->unk00)[0xd0 / 8])(ts, kStream);
     }
     return true;
@@ -491,7 +491,7 @@ void BSLightingShaderProperty::SaveBinary(NiStream* kStream /* name src: FO4_PDB
     int written = (*(int (**)(void*, void*, int, void*, int))(&sink->_writeFn))(sink, &value, 4, &elemSize, 1);  // src: GUESS (low)
     *(int*)&sink->_absoluteCurrentPos += written;
     this->BSShaderProperty::SaveBinary(kStream);
-    kStream->SaveLinkID((NiObject*)(((Struct_141518b80_mat*)this->material)->unk78));
+    kStream->SaveLinkID((NiObject*)(((Struct_141518b80_mat*)this->material)->textureSet));
     NiColor* emissiveColor = this->emissiveColor;  // src: GUESS (medium)
     if (emissiveColor) {
         NiColor_SaveBinary(emissiveColor, kStream);
@@ -1561,7 +1561,7 @@ short BSLightingShaderProperty::Unk_3B(void* techIdList__p /* src: GUESS (medium
     }
 
     if (shaderData) {
-        if (((Struct_14151c400_shaderData*)shaderData)->unk30 & 0x200) {
+        if (((Struct_14151c400_shaderData*)shaderData)->flags & 0x200) {
             techId |= 0x100000;
             BSLightingShaderProperty_AddTechniqueLightSet(techIdList, techId);
             BSLightingShaderProperty_AddTechniqueLightSet(techIdList, techId | 0x800000);
@@ -1591,7 +1591,7 @@ short BSLightingShaderProperty::Unk_3B(void* techIdList__p /* src: GUESS (medium
     }
 
     unsigned utilityDecl = this->DetermineUtilityShaderDecl();  // src: GUESS (medium)
-    if (shaderData && (((Struct_14151c400_shaderData*)shaderData)->unk30 & 0x200))
+    if (shaderData && (((Struct_14151c400_shaderData*)shaderData)->flags & 0x200))
         utilityDecl |= 0x80;
     unsigned propId = utilityDecl | 0x4000000;  // src: GUESS (medium)
     if ((this->flags & 0x2000000000000000ULL) == 0)  // re-read after the virtual call
@@ -1775,7 +1775,7 @@ unsigned int BSLightingShaderProperty::CopyMembers_141518700(BSLightingShaderPro
         // flag set on this: copy payload into dst's existing buffer
         BSLightingEmissiveSettings* dstData = (BSLightingEmissiveSettings*)dst->emissiveColor;  // this: GUESS (medium)
         dstData->redGreen = *(double*)emissiveData;
-        dstData->blue = ((Struct_141518700_emissiveData*)emissiveData)->unk08;
+        dstData->blue = ((Struct_141518700_emissiveData*)emissiveData)->blue;
     } else {
         // flag not set on this: release dst's buffer if it owns one, then take this's pointer
         if (*(unsigned int*)&dstBytes->flags & 0x400000)

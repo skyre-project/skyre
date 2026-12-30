@@ -8,15 +8,15 @@ namespace {
 // Struct_140fb4560_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb4560_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fb4560_self) == 0x20, "Struct_140fb4560_self layout");
 }
 extern "C" int sub_140fb4560(Struct_140fb4560_self* self /* src: GUESS (medium) */, Opaque_140fb4560_other* other /* src: GUESS (low) */) {
     int value = 4;  // src: GUESS (low)
-    int delta = (((int (*)(void*, void*, int, int*, int))self->unk18))(self, other, 4, &value, 1);  // src: GUESS (medium)
-    self->unk08 += delta;
+    int delta = (((int (*)(void*, void*, int, int*, int))self->writeFunc))(self, other, 4, &value, 1);  // src: GUESS (medium)
+    self->position += delta;
     return delta;  // src: GUESS (low)
 }

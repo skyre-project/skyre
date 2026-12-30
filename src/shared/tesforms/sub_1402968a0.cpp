@@ -5,7 +5,7 @@ namespace {
 // Struct_1402968a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402968a0_obj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402968a0_obj) == 0x20, "Struct_1402968a0_obj layout");
 }
@@ -15,5 +15,5 @@ struct Opaque_1402968a0_out;
 extern "C" long long sub_140296f50(long long, unsigned int, void*, long long, void*, int);
 
 extern "C" long long sub_1402968a0(long long flags /* src: GUESS (low) */, Struct_1402968a0_obj* obj /* src: GUESS (medium) */, long long ctx /* src: GUESS (low) */, Opaque_1402968a0_out* out /* src: GUESS (low) */, int mode /* src: GUESS (low) */) {
-    return sub_140296f50(flags, *((unsigned char*)obj->unk1A), obj, ctx, out, mode);
+    return sub_140296f50(flags, *((unsigned char*)obj->formType), obj, ctx, out, mode);
 }

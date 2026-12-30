@@ -21,7 +21,7 @@ struct Opaque_141176d30_out;
 namespace {
 // Struct_141176d30_lookupResult: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141176d30_lookupResult {
-    Struct_141176d30_unk00* unk00;  // 00
+    Struct_141176d30_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
@@ -78,7 +78,7 @@ extern "C" int sub_141176d30(BSResourceLoadContext* self /* src: GUESS (medium) 
     if (lookupResult) {
         scratch[0] = 0;
         if (!keyArg) {
-            bool ok = (*(unsigned char (**)(void*, __int64*))(lookupResult->unk00)->unk50)(lookupResult, scratch) != 0;
+            bool ok = (*(unsigned char (**)(void*, __int64*))(lookupResult->vtbl)->unk50)(lookupResult, scratch) != 0;
             keyArg = ok ? scratch[0] : keyArg;
         }
         sub_141175c40(self, (void**)&lookupResult, keyArg, (__int64*)out, holder, mode);

@@ -6,7 +6,7 @@ namespace {
 // Struct_1412b1410_where: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b1410_where {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float capture;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b1410_where) == 0xC, "Struct_1412b1410_where layout");
 }
@@ -19,6 +19,6 @@ void* std___Func_impl_no_alloc::_Func_impl_no_alloc_1412b1410(void* where__p) {
     const char* self = (const char*)this;
     Struct_1412b1410_where* where = (Struct_1412b1410_where*)where__p;
     *(void**)where = vtbl_141ad87b0;
-    _mm_storeu_ps(&where->unk08, _mm_loadu_ps((const float*)(self + 8)));
+    _mm_storeu_ps(&where->capture, _mm_loadu_ps((const float*)(self + 8)));
     return where;
 }

@@ -10,7 +10,7 @@ namespace {
 struct Struct_1406441d0_params {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0xC];           // 08  src: SHAPE (embedded object: address only)
-    float unk14;                        // 14
+    float magnitude;                        // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406441d0_params) == 0x18, "Struct_1406441d0_params layout");
 }
@@ -41,7 +41,7 @@ extern "C" char sub_1406441d0(BGSMaterialType* self /* src: GUESS (high) */, BGS
     if (!dataSet) return 0;
     BGSImpactData* impactData = dataSet->GetImpactData(key);  // src: GUESS (medium)
     if (!impactData) return 0;
-    bool soundInRange = impactData->sound2 != nullptr && fCollisionSoundHeavyThreshold_Audio <= params->unk14;  // src: GUESS (low)
+    bool soundInRange = impactData->sound2 != nullptr && fCollisionSoundHeavyThreshold_Audio <= params->magnitude;  // src: GUESS (low)
     Ctx ctx;  // src: GUESS (low)
     ctx.a = impactData;
     ctx.f = soundInRange;

@@ -10,7 +10,7 @@ namespace {
 // Struct_1409c4eb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c4eb0_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c4eb0_self) == 0x8, "Struct_1409c4eb0_self layout");
 }
@@ -35,7 +35,7 @@ extern "C" int sub_1409c4eb0(SkyrimScript__Profiler* self /* src: GUESS (high) *
         BSScatterTable_Resize_c5b40(self);
     }
     {
-        unsigned mask = ((Struct_1409c4eb0_self*)self)->unk04 - 1;  // src: GUESS (medium) -- capacity - 1 (power of two)
+        unsigned mask = ((Struct_1409c4eb0_self*)self)->capacity - 1;  // src: GUESS (medium) -- capacity - 1 (power of two)
         u64* home = entries + 3ull * (hv & mask);  // src: GUESS (medium) -- home bucket for key
         if (home[2]) {
             u64* e = home;  // src: GUESS (medium) -- chain walker
@@ -60,7 +60,7 @@ extern "C" int sub_1409c4eb0(SkyrimScript__Profiler* self /* src: GUESS (high) *
             self->lock.owningThread = freeCount - 1;
             unsigned homeHash;  // src: GUESS (medium) -- hash of occupant key
             BSCRC32_CRC_8Bytes(&homeHash, *home);
-            u64* homeOfOcc = entries + 3ull * (homeHash & (((Struct_1409c4eb0_self*)self)->unk04 - 1));  // src: GUESS (medium) -- occupant's home bucket
+            u64* homeOfOcc = entries + 3ull * (homeHash & (((Struct_1409c4eb0_self*)self)->capacity - 1));  // src: GUESS (medium) -- occupant's home bucket
             if (home == homeOfOcc) {
                 u64 next = home[2];  // src: GUESS (medium) -- old chain link
                 BSFixedString_ctor_b1040(freeSlot, key);

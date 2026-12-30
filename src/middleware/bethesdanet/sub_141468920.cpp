@@ -7,7 +7,7 @@ namespace {
 // Struct_141468920_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468920_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long webSocketJob;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141468920_a1) == 0x10, "Struct_141468920_a1 layout");
 }
@@ -38,7 +38,7 @@ extern "C" long long sub_141468920(Struct_141468920_a1* self /* src: GUESS (medi
     Buf b;
     FixedString_FixedString_Move_60320(b.v, keyRecord + 4);
     b.v[0x44] = keyRecord[0x48];
-    long long r = bnet_WebSocketJob_OnReceive(self->unk08, &k);
+    long long r = bnet_WebSocketJob_OnReceive(self->webSocketJob, &k);
     if (b.v[0] && g_bnet_ModDetails_dtor_pItem) {
         r = g_bnet_ModDetails_dtor_ptr;
         if (g_bnet_ModDetails_dtor_ptr)

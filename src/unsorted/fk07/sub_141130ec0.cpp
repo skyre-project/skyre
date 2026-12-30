@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141130ec0_self_2) == 0x78, "Struct_141130ec0_self_2 
 namespace {
 // Struct_141130ec0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141130ec0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -38,7 +38,7 @@ extern "C" __m128 DAT_1419ba670;
 extern "C" __m128 DAT_14181fe60;
 
 extern "C" void* sub_141130ec0(Struct_141130ec0_self* self) {
-    self->unk00 = vtbl_141a98478;
+    self->vtbl = vtbl_141a98478;
     self->unk20 = 0;
     self->unk28 = 0;
     self->unk2C = 0x80000000u;

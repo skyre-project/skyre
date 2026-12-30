@@ -9,7 +9,7 @@ namespace {
 // Struct_140a92fa0_a2c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a92fa0_a2c {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* comments;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a92fa0_a2c) == 0x18, "Struct_140a92fa0_a2c layout");
 }
@@ -56,13 +56,13 @@ extern "C" void sub_140a92fa0(void* object /* src: GUESS (low) */, void* valuePa
         Struct_140a92fa0* builtStyledStreamWriter = (Struct_140a92fa0*)object;
         Struct_140a92fa0_a2c* value = (Struct_140a92fa0_a2c*)valueParam;
         if (builtStyledStreamWriter->unk70) {
-            char** unk10 = (char**)value->unk10;
+            char** unk10 = (char**)value->comments;
             if (unk10) {
                 if (*unk10) {
                     Str s;
                     if (!(builtStyledStreamWriter->unkD8 & 2)) {
                         Json_BuiltStyledStreamWriter_writeIndent(object);
-                        unk10 = (char**)value->unk10;
+                        unk10 = (char**)value->comments;
                     }
                     char* text;
                     unsigned long long index;

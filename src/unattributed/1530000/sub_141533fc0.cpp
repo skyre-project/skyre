@@ -9,7 +9,7 @@ namespace {
 struct Struct_141533fc0_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141533fc0_node) == 0x38, "Struct_141533fc0_node layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long sub_141533fc0(BSFadeNode* self /* src: GUESS (medium) */, B
     long long vcallResult;  // src: GUESS (medium)
     Pack33fc0 pack;  // src: GUESS (medium)
     // Walk the +0x30 link until the vcall at +0x28 reports success; node ends on the last one visited.
-    for (node = (Struct_141533fc0_node*)self; node; node = (Struct_141533fc0_node*)node->unk30) {
+    for (node = (Struct_141533fc0_node*)self; node; node = (Struct_141533fc0_node*)node->parent) {
         if (((NiObject*)node)->AsFadeNode())
             break;
     }

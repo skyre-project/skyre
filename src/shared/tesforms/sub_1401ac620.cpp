@@ -21,7 +21,7 @@ namespace {
 // Struct_1401ac620_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ac620_table {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int length;  // 10  src: GUESS (low) (field of GridCellArray)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401ac620_table) == 0x18, "Struct_1401ac620_table layout");
@@ -69,7 +69,7 @@ extern "C" unsigned int sub_1401ac620(Struct_1401ac620_owner* owner /* src: GUES
     Struct_1401ac620_table* table = (Struct_1401ac620_table*)owner->table;  // src: GUESS (medium)
     TESObjectCELL* ownerCell = 0;  // src: GUESS (low)
     unsigned int row = 0;  // src: GUESS (low)
-    unsigned int count = table->unk10;  // src: GUESS (medium)
+    unsigned int count = table->length;  // src: GUESS (medium)
     unsigned int resultDefault = 1;  // src: GUESS (low)
     unsigned int status = 1;  // src: GUESS (low)
     float centerY = point[1];  // src: GUESS (low)
@@ -95,7 +95,7 @@ extern "C" unsigned int sub_1401ac620(Struct_1401ac620_owner* owner /* src: GUES
                             status = TESObjectCELL_ForEachReference_abe70(&ctxPtr, cell);  // src: GUESS (low)
                     }
                 }
-                entryCount = table->unk10;
+                entryCount = table->length;
                 ++col;
             }
             ++row;

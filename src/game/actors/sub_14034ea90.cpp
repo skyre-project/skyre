@@ -53,7 +53,7 @@ extern "C" char sub_14034ea90(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 return 1;
             }
             ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (thread-local storage block)
-            if (tls->unk600) {
+            if (tls->systemOutput) {
                 ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) (console/log object)
                 const char* name = (const char*)ActorValueList_GetActorValueEditorName((char*)(unsigned long long)(unsigned)modIndex);  // src: GUESS (medium) (actor-value name for error)
                 console->PrintLine(str_ActorValueSCannotBeModifiedInScriptsOrThe, name);

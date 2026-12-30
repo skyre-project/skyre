@@ -28,14 +28,14 @@ namespace {
 // Struct_1410deca0_refCounter: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410deca0_refCounter {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1410de750_cinfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410de750_cinfo {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int memSizeAndFlags;                          // 08  src: GUESS (low) (field of bhkCharacterProxyCinfo)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
@@ -81,7 +81,7 @@ namespace {
 // Struct_1410de3e0_linkedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410de3e0_linkedObj {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long referencedObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410de3e0_linkedObj) == 0x18, "Struct_1410de3e0_linkedObj layout");
 }
@@ -187,10 +187,10 @@ struct TagScope_1410de990 {
     char* tb;
     int old;
     TagScope_1410de990(char* t, int nv) : tb(t) {
-        old = ((ModuleTls*)t)->allocTag;
-        ((ModuleTls*)t)->allocTag = nv;
+        old = ((ModuleTls*)t)->memContext;
+        ((ModuleTls*)t)->memContext = nv;
     }
-    ~TagScope_1410de990() { ((ModuleTls*)tb)->allocTag = old; }
+    ~TagScope_1410de990() { ((ModuleTls*)tb)->memContext = old; }
 };
 }
 extern "C" void bhkRefObject_AdjustRefCount(bhkRefObject* self, char increment);  // 141082620
@@ -241,7 +241,7 @@ void bhkCharacterProxy::LinkObject(NiStream* stream) {
     // slotResult points at a field 0x38 past the target; 0x58 is the fallback offset when it is null.
     char* fieldDst = slotResult ? (slotResult - 0x38) : reinterpret_cast<char*>(0x58ULL);  // src: GUESS (low)
     if (linkedObj) {
-        *reinterpret_cast<uint64_t*>(fieldDst) = linkedObj->unk10;
+        *reinterpret_cast<uint64_t*>(fieldDst) = linkedObj->referencedObject;
     }
     bhkSerializable_LinkObject(this);
 }
@@ -378,7 +378,7 @@ long long bhkCharacterProxy::CreateCinfo(bool* outIsNull /* src: GUESS (medium) 
             cinfo->unk7C = 0x3f800000u;
             cinfo->unk80 = 0xa;
             cinfo->unk84 = 0;
-            cinfo->unk00 = bhkCharacterProxyCinfo_vftable;
+            cinfo->vtbl = bhkCharacterProxyCinfo_vftable;
         }
         // Object pointer is the cinfo block offset by 0x90; null if allocation failed.
         char* serializableObj = cinfo ? (char*)&cinfo->unk90 : 0;  // src: GUESS (medium)
@@ -475,12 +475,12 @@ void bhkCharacterProxy::AdjustRefCount(char increment /* src: GUESS (low) */) {
             if (worldObj) {
                 char* refCounter = (char*)worldObj->userData;  // src: GUESS (medium) (refcount block pointed to by userData)
                 if (refCounter)
-                    _InterlockedIncrement((volatile long*)&((Struct_1410deca0_refCounter*)refCounter)->unk08[0]);
+                    _InterlockedIncrement((volatile long*)&((Struct_1410deca0_refCounter*)refCounter)->refCount[0]);
             }
         }
     } else {
         ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS block for this thread)
-        unsigned* tlsSlot = &threadLocals->allocTag;  // src: GUESS (low) (per-thread tag slot)
+        unsigned* tlsSlot = &threadLocals->memContext;  // src: GUESS (low) (per-thread tag slot)
         TagScope_1410deca0 g(tlsSlot, 0x36);
         hkReferencedObject* ref = this->referencedObject;  // src: GUESS (medium) (re-read of referencedObject)
         if (ref) {

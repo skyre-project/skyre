@@ -6,7 +6,7 @@
 namespace {
 // Struct_141461f30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141461f30_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
@@ -21,11 +21,11 @@ extern "C" char DAT_141b1c828[];
 extern "C" __int64 DAT_143351410;
 
 extern "C" __int64 sub_141461f30(Struct_141461f30_p* p) {
-    p->unk00 = bnet_Socket_vftable;
+    p->vtbl = bnet_Socket_vftable;
     p->unk08 = bnet_Socket_vftable_for_CounterBase;
     bnet_OwnedPointer_dtor_79b50(&p->unk10);
     p->unk08 = bnet_Socket_CounterBase_vftable;
     __int64 r = _InterlockedExchangeAdd64(&g_bnet_PlainSocketCount, -1);
-    p->unk00 = bnet_SocketInterface_vftable;
+    p->vtbl = bnet_SocketInterface_vftable;
     return r;
 }

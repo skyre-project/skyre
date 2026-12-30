@@ -8,8 +8,8 @@ namespace {
 // Struct_140e3b120_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3b120_p2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char textFormat[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3b120_p2) == 0x40, "Struct_140e3b120_p2 layout");
 }
@@ -25,7 +25,7 @@ extern "C" void** sub_140e3b120(GFxStyledText* t, Struct_140e3b120_p2* table /* 
     *(void* volatile*)t = vtbl_1418ef390;
     *(void**)t = vtbl_141a3ed20;
     t->RefCount = 1;
-    if (table) (*(volatile unsigned int*)&table->unk08)++;
+    if (table) (*(volatile unsigned int*)&table->refCount)++;
     ((void**)t)[2] = table;
     ((void**)t)[3] = 0;
     ((void**)t)[4] = 0;
@@ -51,7 +51,7 @@ extern "C" void** sub_140e3b120(GFxStyledText* t, Struct_140e3b120_p2* table /* 
     }
     ((void**)t)[6] = r;
     GFxTextParagraphFormat_FreeTabStops(&loc);
-    void* r2 = GFxTextAllocator_AllocateTextFormat(table, &table->unk38);
+    void* r2 = GFxTextAllocator_AllocateTextFormat(table, &table->textFormat);
     old = (unsigned*)((void**)t)[7];
     if (old && (*old += -1, *old == 0)) {
         GFxTextFormat_dtor(old);

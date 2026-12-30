@@ -134,9 +134,9 @@ namespace {
 // Struct_140517aa0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140517aa0_unk00 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int segmentedBlockLevel;  // 28  src: GUESS (low) (field of BGSTerrainManager)
     unsigned char _pad_2C[0x74];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char lockedLOD[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSTerrainManager)
 };
 static_assert(sizeof(Struct_140517aa0_unk00) == 0xA8, "Struct_140517aa0_unk00 layout");
 }
@@ -216,9 +216,9 @@ struct Struct_140518070_owner {
     unsigned char _pad_0[0x8];
     char* context;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x90];
-    unsigned char unkA0;  // A0
+    unsigned char lockedLOD;  // A0  src: GUESS (low) (field of BGSTerrainManager)
     unsigned char _pad_A1[0x3];
-    unsigned int unkA4;  // A4
+    unsigned int mapModeLevel;  // A4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140518070_owner) == 0xA8, "Struct_140518070_owner layout");
 }
@@ -474,7 +474,7 @@ namespace {
 // Struct_1405196a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405196a0_node {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405196a0_node) == 0x10, "Struct_1405196a0_node layout");
 }
@@ -482,7 +482,7 @@ namespace {
 // Struct_1405196a0_typeInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405196a0_typeInfo {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int minLevel;  // 20  src: GUESS (low) (field of BGSTerrainManager)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1405196a0_typeInfo) == 0x28, "Struct_1405196a0_typeInfo layout");
@@ -841,7 +841,7 @@ set_flag2:
             unsigned int curFlags = self->nodeState;  // src: GUESS (medium)
             int curSpan = (curFlags >> 0x15) & 0x3FC;  // src: GUESS (medium)
             if ((curFlags & 0x100u) == 0) {
-                if (curSpan == ((Struct_140517aa0_unk00*)self->manager)->unk28)
+                if (curSpan == ((Struct_140517aa0_unk00*)self->manager)->segmentedBlockLevel)
                     BGSTerrainNode_UpdateBlockVisibility(self);
                 if (curSpan == (g_BGSTerrainNode_int_2) && self->mapBlockHandle == nullptr) {
                     if (self->blockHandle != nullptr)
@@ -855,7 +855,7 @@ set_flag2:
     }
 
     // Owner flag forces both visibility bits on
-    if (*((char*)((Struct_140517aa0_unk00*)self->manager)->unkA0) != 0) {
+    if (*((char*)((Struct_140517aa0_unk00*)self->manager)->lockedLOD) != 0) {
         vis0 = true;
         vis1 = true;
     }
@@ -1065,8 +1065,8 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
         bool cond;  // src: GUESS (medium)
         if (level == ((BGSTerrainManager*)owner)->minLevel) {
             cond = false;
-        } else if (owner->unkA0 != 0) {
-            cond = (level != owner->unkA4);
+        } else if (owner->lockedLOD != 0) {
+            cond = (level != owner->mapModeLevel);
         } else if (((self->nodeState >> 15) & 1) != 0) {
             cond = true;
         } else {
@@ -1641,7 +1641,7 @@ long long BGSTerrainNode::LoadMapData() {
             unsigned char nodeMissing = 0;  // src: GUESS (low)
             int useSlow504 = 0;  // src: GUESS (low)
             if (node) {
-                unsigned int masked = ((node->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu;  // src: GUESS (low)
+                unsigned int masked = ((node->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu;  // src: GUESS (low)
                 if (masked != 0)
                     useSlow504 = 1;
                 else
@@ -1659,7 +1659,7 @@ long long BGSTerrainNode::LoadMapData() {
     }
     Struct_1405196a0_typeInfo* typeInfo = (Struct_1405196a0_typeInfo*)self->terrainManager;  // src: GUESS (medium)
     long long result = (long long)typeInfo;  // src: GUESS (medium)
-    if (((self->levelAndFlags >> 0x15) & 0x3FCu) > typeInfo->unk20) {
+    if (((self->levelAndFlags >> 0x15) & 0x3FCu) > typeInfo->minLevel) {
         unsigned int childIndex = 0;  // src: GUESS (high)
         do {
             char* childArray = (char*)self->children;  // src: GUESS (medium)

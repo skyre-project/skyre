@@ -6,7 +6,7 @@ namespace {
 // Struct_140cbf310_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cbf310_self {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbf310_self) == 0x10, "Struct_140cbf310_self layout");
 }
@@ -15,6 +15,6 @@ extern "C" int hkMapBase_hkDataObject_Handle_int_findKey_669b0(void* self, void*
 
 extern "C" bool* sub_140cbf310(Struct_140cbf310_self* self, bool* out, void* key) {
     __m128 v = _mm_loadu_ps((const float*)key);
-    *out = hkMapBase_hkDataObject_Handle_int_findKey_669b0(self, &v) <= self->unk0C;
+    *out = hkMapBase_hkDataObject_Handle_int_findKey_669b0(self, &v) <= self->hashMask;
     return out;
 }

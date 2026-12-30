@@ -191,7 +191,7 @@ struct Opaque_1401efe00_ctx;
 namespace {
 // Struct_1401efe00_outData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401efe00_outData {
-    void* unk00;  // 00
+    void* reactionForm;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401efe00_outData) == 0x8, "Struct_1401efe00_outData layout");
 }
@@ -228,7 +228,7 @@ namespace {
 // Struct_1401efe90_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401efe90_a1_3 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* nextReaction;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401efe90_a1_3) == 0x18, "Struct_1401efe90_a1_3 layout");
 }
@@ -367,7 +367,7 @@ void** TESReactionForm::Destruct() {
 TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs) {
     SKD_FN(1401ef9e0);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int* tlsTag = (int*)&tlsBlock->allocTag;  // src: GUESS (medium)
+    int* tlsTag = (int*)&tlsBlock->memContext;  // src: GUESS (medium)
     int savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x65;  // TLS tag set for the duration of the copy
     char* ret = (char*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESReactionForm_TypeDescriptor, 0);  // src: GUESS (medium)
@@ -463,7 +463,7 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
     SKD_FN(1401f05e0);
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium)
-    TagScope_1401f05e0 tag((int*)&tls->allocTag, 0x65);
+    TagScope_1401f05e0 tag((int*)&tls->memContext, 0x65);
     if ((unsigned char)(((Struct_1401f05e0_reader*)reader)->changeFlags >> 2) & 1) {
         this->ClearReactionList();  // clears the existing reaction list before reloading
         unsigned count = BGSLoadGameBuffer_ReadVarCount(reader);  // src: GUESS (high)
@@ -547,7 +547,7 @@ int TESReactionForm::GetHighestReaction(void* outData__p, unsigned char (*pred)(
             if (!entry) break;
             if ((!pred || pred(entry->data, ctx)) && entry->prio > bestPrio) {
                 bestPrio = entry->prio;
-                if (outData) outData->unk00 = entry->data;
+                if (outData) outData->reactionForm = entry->data;
             }
             link = link->next;
         } while (link);
@@ -610,7 +610,7 @@ void TESReactionForm::SetReaction(void* reactTarget /* src: GUESS (medium) */, i
             break;
         if (it->key == reactTarget) {
             if (reactValue == 0 && it->val2 == 0) {
-                ListNode_1401efe90* nextHead = (ListNode_1401efe90*)(((Struct_1401efe90_a1_3*)reactHolder)->unk10);
+                ListNode_1401efe90* nextHead = (ListNode_1401efe90*)(((Struct_1401efe90_a1_3*)reactHolder)->nextReaction);
                 if (nextHead || head->item != nullptr) {
                     ListNode_1401efe90* prev = head;
                     ListNode_1401efe90* n = head;
@@ -618,7 +618,7 @@ void TESReactionForm::SetReaction(void* reactTarget /* src: GUESS (medium) */, i
                         if (n->item == it) {
                             if (n == head) {
                                 if (nextHead) {
-                                    (((Struct_1401efe90_a1_3*)reactHolder)->unk10) = nextHead->next;
+                                    (((Struct_1401efe90_a1_3*)reactHolder)->nextReaction) = nextHead->next;
                                     head->item = nextHead->item;
                                     delete nextHead;
                                 } else {

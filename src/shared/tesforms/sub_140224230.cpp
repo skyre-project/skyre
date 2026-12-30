@@ -16,9 +16,9 @@ namespace {
 // Struct_140224230_children: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140224230_children {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140224230_children) == 0x128, "Struct_140224230_children layout");
@@ -74,12 +74,12 @@ LABEL_10:
             if (result)
                 break;
             {
-                Opaque_140224230_child* child = (Opaque_140224230_child*)((void**)childHolder->unk118)[index];  // src: GUESS (medium)
+                Opaque_140224230_child* child = (Opaque_140224230_child*)((void**)childHolder->children)[index];  // src: GUESS (medium)
                 if (child)
                     result = sub_140224230((NiAVObject*)child);
             }
             ++index;
-        } while (index < childHolder->unk122);
+        } while (index < childHolder->childCount);
     }
     return (NiCamera*)result;
 }

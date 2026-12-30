@@ -11,7 +11,7 @@ namespace {
 // Struct_1408c0e50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c0e50_owner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c0e50_owner) == 0xC, "Struct_1408c0e50_owner layout");
 }
@@ -61,9 +61,9 @@ extern "C" CombatPathBuilderOpen* sub_1408c0e50(Struct_1408c0e50_owner* owner /*
     CombatPathBuilderOpen* result;  // src: GUESS (medium)
     if (builder) {
         g.first = (char*)owner;
-        if (owner) _InterlockedIncrement((volatile long*)&owner->unk08);
+        if (owner) _InterlockedIncrement((volatile long*)&owner->refCount);
         g.second = (char*)owner;
-        if (owner) _InterlockedIncrement((volatile long*)&owner->unk08);
+        if (owner) _InterlockedIncrement((volatile long*)&owner->refCount);
         g.flags = 3;
         builder->Construct((void**)(&g.second), (volatile long**)passThrough);
         *(void**)builder = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicyExitWater_CombatPathi_vftable;

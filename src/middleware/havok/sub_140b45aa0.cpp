@@ -8,7 +8,7 @@ namespace {
 // Struct_140b45aa0_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b45aa0_src {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int radius;  // 20  src: GUESS (low)
 };
 }
 
@@ -33,7 +33,7 @@ extern "C" void sub_140b45aa0(hkpConvexListShape* self, char** src, int count) {
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, d, count, 8);
     }
     self->childShapes.size = n;
-    *(int32_t*)&self->radius = ((Struct_140b45aa0_src*)src[0])->unk20;
+    *(int32_t*)&self->radius = ((Struct_140b45aa0_src*)src[0])->radius;
     if (n > 0) {
         long long neg = -(long long)src;
         int i = n;

@@ -605,7 +605,7 @@ namespace {
 // Struct_1408d1150_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d1150_subObj {
     unsigned char _pad_0[0x10A];
-    unsigned char unk10A;  // 10A
+    unsigned char flags;  // 10A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d1150_subObj) == 0x10B, "Struct_1408d1150_subObj layout");
 }
@@ -615,7 +615,7 @@ namespace {
 // Struct_1408d1150_tlsSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d1150_tlsSlot {
     unsigned char _pad_0[0x6A0];
-    Struct_1408d1150_unk6A0* tlsObj;  // 6A0  src: GUESS (low)
+    Struct_1408d1150_unk6A0* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408d1150_tlsSlot) == 0x6A8, "Struct_1408d1150_tlsSlot layout");
 }
@@ -944,7 +944,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
     unsigned childCount = stream->ReadVarCount();  // src: GUESS (medium) count read from stream
 
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    void** tlsSlot = &tls->unk6A0;
+    void** tlsSlot = &tls->currentThread;
     Opaque_140873750_oldTlsVal* oldTlsVal = (Opaque_140873750_oldTlsVal*)*tlsSlot;
     *tlsSlot = self;
 
@@ -1244,7 +1244,7 @@ void CombatBehaviorThread::UpdateTimedAction() {
     float default_value = 0.0f;  // src: GUESS (medium) fallback when key is missing
     unsigned int hash_result;  // src: GUESS (high) filled by sub_140ce25f0 and used as bucket index
 
-    Struct_14088d8b0_timer_ctx* timer_ctx = (Struct_14088d8b0_timer_ctx*)*(char**)(((Struct_14088d8b0_unk6A0*)tls_base->unk6A0)->behaviorController + 0x20);  // src: GUESS (low) timing context
+    Struct_14088d8b0_timer_ctx* timer_ctx = (Struct_14088d8b0_timer_ctx*)*(char**)(((Struct_14088d8b0_unk6A0*)tls_base->currentThread)->behaviorController + 0x20);  // src: GUESS (low) timing context
     Struct_14088d8b0_hash_table* hash_table = timer_ctx->blackboard;  // src: GUESS (medium) scatter table
 
     // Hash the lookup key (sub_140ce25f0 is CRC32Calculator::SizeOf64) into hash_result.
@@ -1288,7 +1288,7 @@ found:
     }
 
     // Fallback path: refresh state, then ascend (CombatBehaviorThread::Ascend).
-    Opaque_14088d8b0_thread_state* thread_state = (Opaque_14088d8b0_thread_state*)tls_base->unk6A0;  // src: GUESS (medium) passed to update and ascend calls
+    Opaque_14088d8b0_thread_state* thread_state = (Opaque_14088d8b0_thread_state*)tls_base->currentThread;  // src: GUESS (medium) passed to update and ascend calls
     CombatBehaviorThread_SetStatus((char*)thread_state, (char*)1);
     CombatBehaviorThread_Ascend((char*)thread_state);
 }
@@ -1333,19 +1333,19 @@ void CombatBehaviorThread::Update() {
     SKD_FN(1408d1150);
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_1408d1150_tlsSlot* tlsSlot = (Struct_1408d1150_tlsSlot*)tlsBase[(_tls_index)];  // src: GUESS (medium)
-    Opaque_1408d1150_curObj* tlsObj = (Opaque_1408d1150_curObj*)tlsSlot->tlsObj;  // src: GUESS (medium)
+    Opaque_1408d1150_curObj* tlsObj = (Opaque_1408d1150_curObj*)tlsSlot->currentThread;  // src: GUESS (medium)
 
     HandleEntry ownerEntry = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsObj);  // src: GUESS (medium)
     RefPair ownerGuard(ownerEntry);  // src: GUESS (medium)
 
     if (Actor_CanSpeakVoiceLine(ownerGuard.ptr)) {
-        ArraySlice slice = *(ArraySlice*)(tlsSlot->tlsObj)->unk128;  // src: GUESS (medium)
+        ArraySlice slice = *(ArraySlice*)(tlsSlot->currentThread)->unk128;  // src: GUESS (medium)
         CombatBehaviorTreeNodeObjectBase* target = (CombatBehaviorTreeNodeObjectBase*)(slice.base ? (*slice.base + slice.offset) : nullptr);  // src: GUESS (medium)
 
         if (CombatBehaviorContextMagic_CheckRange((char*)target) && CombatBehaviorContextMagic_CheckDetection(target)) {
             unsigned char ok = 0;  // src: GUESS (medium)
             {
-                HandleEntry helperEntry = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsSlot->tlsObj);  // src: GUESS (medium)
+                HandleEntry helperEntry = GetHandleEntry((Struct_1408731b0_GetHandleEntry_tlsObj*)tlsSlot->currentThread);  // src: GUESS (medium)
                 RefPair helperGuard(helperEntry);  // src: GUESS (medium)
                 if (!Actor_GetCurrentVoiceState(helperGuard.ptr)) {
                     ok = CombatBehaviorContextMagic_CheckStartCast(target);
@@ -1355,7 +1355,7 @@ void CombatBehaviorThread::Update() {
                 float val = fCombatMagicProjectileFiringArc;  // src: GUESS (low)
                 Actor* actor = (Actor*)(ownerGuard.ptr);  // src: GUESS (medium)
                 Struct_1408d1150_subObj* subObj = (Struct_1408d1150_subObj*)*(char**)&actor->race;  // src: GUESS (low)
-                if ((subObj->unk10A & 1) != 0) {
+                if ((subObj->flags & 1) != 0) {
                     float f = Actor_GetHeadTrackConeAngle(actor);  // src: GUESS (low)
                     float scale = actor->IsMoving() ? fCombatShoutHeadTrackingAngleMovingMult : fCombatShoutHeadTrackingAngleMult;  // src: GUESS (low)
                     float prod = scale * f;  // src: GUESS (low)
@@ -1373,7 +1373,7 @@ void CombatBehaviorThread::Update() {
     }
 
     // Failure path: reset the TLS actor state and run cleanup.
-    Opaque_1408d1150_curObj* curObj = (Opaque_1408d1150_curObj*)tlsSlot->tlsObj;  // src: GUESS (medium)
+    Opaque_1408d1150_curObj* curObj = (Opaque_1408d1150_curObj*)tlsSlot->currentThread;  // src: GUESS (medium)
     CombatBehaviorThread_SetStatus((char*)curObj, (char*)1);
     CombatBehaviorThread_Ascend((char*)curObj);
 }

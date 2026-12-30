@@ -12,7 +12,7 @@ namespace {
 // Struct_14085a890_targetLocationSearch: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085a890_targetLocationSearch {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char resultLock[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatTargetLocationSearch)
 };
 static_assert(sizeof(Struct_14085a890_targetLocationSearch) == 0x78, "Struct_14085a890_targetLocationSearch layout");
 }
@@ -61,7 +61,7 @@ char CombatTargetLocationSearchResult::GetResult(void** outRef /* src: GUESS (me
     }
     if (this->targetLocation) {
         // Guard the swap below with the lock owned by unk10 + 0x70.
-        LockGuard g((volatile unsigned long*)((Struct_14085a890_targetLocationSearch*)this->targetLocationSearch)->unk70);
+        LockGuard g((volatile unsigned long*)((Struct_14085a890_targetLocationSearch*)this->targetLocationSearch)->resultLock);
         char* prevObj = (char*)*outRef;  // src: GUESS (medium)
         CombatProjectileAimController* newObj = this->targetLocation;  // src: GUESS (medium)
         if (prevObj != (char*)newObj) {

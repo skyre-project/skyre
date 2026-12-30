@@ -6,7 +6,7 @@ namespace {
 // Struct_141430270_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141430270_a2 {
     unsigned char _pad_0[0x808];
-    unsigned char unk808[0x8];  // 808  src: SHAPE (embedded object: address only)
+    unsigned char url[0x8];  // 808  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141430270_a2) == 0x810, "Struct_141430270_a2 layout");
 }
@@ -28,5 +28,5 @@ extern "C" int sub_141430270(char* root /* src: GUESS (medium) */, Struct_141430
     r = ((int (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(links, str_vpcSiteHref, json);
     if (r)
         return r;
-    return UnescapeJsonText_2d670(json, &linkInfo->unk808);
+    return UnescapeJsonText_2d670(json, &linkInfo->url);
 }

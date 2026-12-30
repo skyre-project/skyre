@@ -8,7 +8,7 @@ namespace {
 // Struct_140c8a5c0_transformShape: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8a5c0_transformShape {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long childShape;  // 08  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ extern "C" long long sub_140c8a5c0(hkpTransformAgent* self, __m128** bodyA, long
     OutArg o;
     o.p = childToWorld;
     o.q = bodyA;
-    o.v = ((Struct_140c8a5c0_transformShape*)(transformShape + 2))->unk08;
+    o.v = ((Struct_140c8a5c0_transformShape*)(transformShape + 2))->childShape;
     o.f = 0;
     return ((long long (*)(void*, void*, long long, long long, long long))(*(hkpCollisionAgent_vtbl**)obj)->updateShapeCollectionFilter)(obj, &o, bodyB, input, constraintOwner);
 }

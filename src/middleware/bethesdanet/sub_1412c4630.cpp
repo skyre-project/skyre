@@ -9,7 +9,7 @@ namespace {
 // Struct_1412c4630_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c4630_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c4630_a1) == 0x10, "Struct_1412c4630_a1 layout");
 }
@@ -28,7 +28,7 @@ extern "C" unsigned sub_1412c4630(Struct_1412c4630_a1* self /* src: GUESS (mediu
     unsigned result;
     int status = 2;
     try {
-        if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
+        if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
             unsigned char buffer[40];
             unsigned long long callbackStorage[11];
             callbackStorage[0] = (unsigned long long)std_Func_impl_no_alloc_lambda_bfb1ab4e1b67fe4917494ce948904dda_void_BSPlatform_BNetResult_unsigned_int64_vftab;

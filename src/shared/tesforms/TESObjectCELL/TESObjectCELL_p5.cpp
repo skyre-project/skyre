@@ -177,7 +177,7 @@ namespace {
 // Struct_1402c5490_tmp: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402c5490_tmp {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char refCount[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -204,7 +204,7 @@ namespace {
 struct Struct_1402c5490_ref {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c5490_ref) == 0x38, "Struct_1402c5490_ref layout");
 }
@@ -212,7 +212,7 @@ static_assert(sizeof(Struct_1402c5490_ref) == 0x38, "Struct_1402c5490_ref layout
 namespace {
 // Struct_1402bae30_DAT_1431df150_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402bae30_DAT_1431df150_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char animationJob[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1402bae30_DAT_1431df150_el) == 0x10, "Struct_1402bae30_DAT_1431df150_el layout");
@@ -240,7 +240,7 @@ namespace {
 // Struct_1402bb860_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402bb860_form {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402bb860_form) == 0x38, "Struct_1402bb860_form layout");
 }
@@ -281,7 +281,7 @@ namespace {
 // Struct_1402bb860_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402bb860_resolved {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* zoneOwner;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402bb860_resolved) == 0x28, "Struct_1402bb860_resolved layout");
 }
@@ -687,7 +687,7 @@ static_assert(sizeof(Struct_1402c1230_entry) == 0x18, "Struct_1402c1230_entry la
 namespace {
 // Struct_1402c1230_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c1230_list {
-    Struct_1402c1230_unk00* unk00;  // 00
+    Struct_1402c1230_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
@@ -720,7 +720,7 @@ namespace {
 // Struct_1402cc620_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cc620_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of bhkWorld)
 };
 static_assert(sizeof(Struct_1402cc620_refObj) == 0xC, "Struct_1402cc620_refObj layout");
 }
@@ -740,17 +740,17 @@ struct TagScope_1402cc620 {
     char* slot;
     unsigned old;
     TagScope_1402cc620(char* s) : slot(s) {
-        old = ((ModuleTls*)s)->allocTag;
-        ((ModuleTls*)s)->allocTag = 0x6A;
+        old = ((ModuleTls*)s)->memContext;
+        ((ModuleTls*)s)->memContext = 0x6A;
     }
-    ~TagScope_1402cc620() { ((ModuleTls*)slot)->allocTag = old; }
+    ~TagScope_1402cc620() { ((ModuleTls*)slot)->memContext = old; }
 };
 }
 namespace {
 // Struct_1402ccce0_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ccce0_unk118 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* collisionNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ccce0_unk118) == 0x18, "Struct_1402ccce0_unk118 layout");
 }
@@ -1375,7 +1375,7 @@ void TESObjectCELL::DispatchChunkedWork(void* ctx /* src: GUESS (low) */) {
                         slot = BSTArrayBase_AddUninitialized(&g_ResetGlobalHolder_BSTArrayBase, (IAllocatorFunctor*)&fn, g_CELLJobs_int, 0x10);
                     }
                     if (slot != 0xFFFFFFFFu)
-                        *(Ent*)((Struct_1402bae30_DAT_1431df150_el*)g_ReleaseAndReinitGlobalHolder_BSTArrayHeapAllocator)[(unsigned long long)slot].unk00 = ent;
+                        *(Ent*)((Struct_1402bae30_DAT_1431df150_el*)g_ReleaseAndReinitGlobalHolder_BSTArrayHeapAllocator)[(unsigned long long)slot].animationJob = ent;
                     ((void (*)(void*, void*, unsigned, unsigned))BSJobs_JobList_AddJob)(
                         ctx, (void*)UpdateAnimationJob, slot, 0);
                     step = uiTESAnimationBatchSize_Jobs;
@@ -1530,7 +1530,7 @@ unsigned char TESObjectCELL::IsActorBaseCellOwner(TESForm* form /* src: GUESS (m
         }
         if (!resolved) goto L13;
     L11:
-        if ((char*)resolved != BGSEncounterZone_pNoZone) target = (TESForm*)resolved->unk20;
+        if ((char*)resolved != BGSEncounterZone_pNoZone) target = (TESForm*)resolved->zoneOwner;
     }
 L13:
     if (target && form) {
@@ -1551,7 +1551,7 @@ L13:
             if (targetType != 0xb) target = 0;
             if (target) {
                 bool strict = form->formID == 7;  // src: GUESS (low) (formID 7 check)
-                if ((int)(signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)((Struct_1402bb860_form*)form)->unk30, (TESFaction*)target, strict) >= threshold) {
+                if ((int)(signed char)TESActorBaseData_GetFactionRank((TESActorBaseData*)((Struct_1402bb860_form*)form)->actorBaseData, (TESFaction*)target, strict) >= threshold) {
                     ok = 1;
                     goto done;
                 }
@@ -1664,14 +1664,14 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile* file) {
                     }
                     char* tmp;
                     Struct_1402d45f0* found = (Struct_1402d45f0*)*TESObjectCELL_FindNavMeshByFormID(arr, &tmp, form->formID);
-                    if (tmp && _InterlockedExchangeAdd((volatile long*)&((Struct_1402c5490_tmp*)tmp)->unk30[0], -1) == 1) {
+                    if (tmp && _InterlockedExchangeAdd((volatile long*)&((Struct_1402c5490_tmp*)tmp)->refCount[0], -1) == 1) {
                         typedef void (*Fn)(void*, int);
                         ((PolymorphicObject*)tmp)->DeletingDtor(1);
                     }
                     if (!found) {
                         FormRef keep((char*)form);
                         Struct_1402c5490_ref* ref = (Struct_1402c5490_ref*)form;
-                        _InterlockedIncrement((volatile long*)&ref->unk30);
+                        _InterlockedIncrement((volatile long*)&ref->refCount);
                         NavMeshArray_AddNavMesh(arr, &ref, 0);
                     }
                 }
@@ -1938,7 +1938,7 @@ __int64 TESObjectCELL::ClearLocationMarkers() {
                                 if (name) {
                                     // match against the marker name; no match calls the list virtual
                                     if (!crt_strcmp(name, str_CellLocationMarker))
-                                        (*(void (**)(void*, unsigned))(list->unk00)->unk1D0)(list, index);
+                                        (*(void (**)(void*, unsigned))(list->vtbl)->unk1D0)(list, index);
                                 }
                             }
                             index = index + 1;
@@ -2036,7 +2036,7 @@ long long TESObjectCELL::InitStatics() {
         ExteriorCellSingleton_pInstance = obj;
         *obj = refObj;
         if (refObj)
-            _InterlockedIncrement((volatile long*)&refObj->unk08);
+            _InterlockedIncrement((volatile long*)&refObj->_refCount);
     } else {
         obj = 0;
     }
@@ -2075,7 +2075,7 @@ void TESObjectCELL::DetachHavok() {
                 Struct_1401d3420* inner = (Struct_1401d3420*)*(char**)&owner->sourceFiles.array;  // src: GUESS (low)
                 if (inner) {
                     if (inner->childCount > 2) {
-                        NiNode* target = (NiNode*)((Struct_1402ccce0_unk118*)inner->unk118)->unk10;  // src: GUESS (low)
+                        NiNode* target = (NiNode*)((Struct_1402ccce0_unk118*)inner->unk118)->collisionNode;  // src: GUESS (low)
                         if (target)
                             bhkWorld_RemoveObjects(target, 1, 0);
                     }

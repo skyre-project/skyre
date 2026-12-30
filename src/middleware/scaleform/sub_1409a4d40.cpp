@@ -7,7 +7,7 @@ namespace {
 // Struct_1409a4d40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a4d40_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -67,7 +67,7 @@ extern "C" uint64_t sub_1409a4d40(Struct_1409a4d40_a1* sourceRecord /* src: GUES
     LocalArray arr;
     uint32_t count = sourceRecord->count;
     for (uint32_t i = 0; i < count; ++i) {
-        uint64_t* src = (uint64_t*)sourceRecord->unk08;
+        uint64_t* src = (uint64_t*)sourceRecord->entries;
         uint32_t found = 0xFFFFFFFF;
         uint32_t j = 0;
         uint32_t sz = arr.size;

@@ -12,7 +12,7 @@ namespace {
 // Struct_140f1fd10_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f1fd10_idx {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float distance;  // 20  src: GUESS (medium)
 };
 }
 extern "C" void* NiBSScrapAdapter_AllocateFromBSScrap(unsigned long long);  // 14156aca0
@@ -22,7 +22,7 @@ namespace {
 // Struct_140f1fc40_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1fc40_candidate {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float distance;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1fc40_candidate) == 0x24, "Struct_140f1fc40_candidate layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140f1fc40_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1fc40_element {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float distance;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1fc40_element) == 0x24, "Struct_140f1fc40_element layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140f1fd10_minEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f1fd10_minEntry {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float distance;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1fd10_minEntry) == 0x24, "Struct_140f1fd10_minEntry layout");
 }
@@ -189,7 +189,7 @@ inner:
     slots = (char**)container->_data;
     candidate = (Struct_140f1fc40_candidate*)slots[j];
     // compare float key at +0x20; swap when element is greater
-    if (element->unk20 > candidate->unk20) goto swap;
+    if (element->distance > candidate->distance) goto swap;
 l13:
     size = container->resultsCount;
     if (++j >= size) goto l14;
@@ -241,7 +241,7 @@ void NiPick__Results::FindClosest() {
             // find the entry whose float key at +0x20 is smallest
             do {
                 minIndex = prevMinIndex;
-                if (((Struct_140f1fd10_idx*)slots[idx])->unk20 < ((Struct_140f1fd10_minEntry*)minEntry)->unk20) {
+                if (((Struct_140f1fd10_idx*)slots[idx])->distance < ((Struct_140f1fd10_minEntry*)minEntry)->distance) {
                     minIndex = idx;
                     minEntry = slots[idx];
                 }

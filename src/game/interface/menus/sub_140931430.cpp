@@ -12,7 +12,7 @@ namespace {
 // Struct_140931430_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140931430_entry {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int duration;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140931430_entry) == 0x20, "Struct_140931430_entry layout");
@@ -37,12 +37,12 @@ extern "C" void sub_140931430(HelpMessageManager* self /* src: GUESS (high) */, 
     if (found < count) {
         Struct_140931430_entry* entry = (Struct_140931430_entry*)((char*)self->activeArray.data + 0x20ULL * found);  // src: GUESS (medium)
         if (found == self->currentMessageIndex) {
-            entry->unk18 = 0;
+            entry->duration = 0;
             if (self->currentMessageIndex < self->activeArray.size) {
                 Opaque_140931430_obj* obj = (Opaque_140931430_obj*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
                 UIMessageQueue_CreateAndAddHUDMessage(obj);
                 Struct_140931430_entry* nextEntry = (Struct_140931430_entry*)((char*)self->activeArray.data + 0x20ULL * self->currentMessageIndex);  // src: GUESS (medium)
-                if (!nextEntry->unk18)
+                if (!nextEntry->duration)
                     BSTArray_AppendPointer_2e490(&self->completedEvents, nextEntry);
                 self->currentMessageIndex = 0xFFFFFFFFu;
             }

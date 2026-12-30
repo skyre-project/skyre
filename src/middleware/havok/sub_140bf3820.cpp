@@ -13,8 +13,8 @@ namespace {
 // Struct_140bf3820_srcConstraint: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf3820_srcConstraint {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long entityA;           // 28  src: GUESS (medium)
+    unsigned long long entityB;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf3820_srcConstraint) == 0x38, "Struct_140bf3820_srcConstraint layout");
 }
@@ -152,8 +152,8 @@ extern "C" hkaRagdollInstance* /* src: LE_MAP */ sub_140bf3820(hkaRagdollInstanc
 
     for (intptr_t j = 0; j < numConstraints; ++j) {
         Struct_140bf3820_srcConstraint* srcConstraint = (Struct_140bf3820_srcConstraint*)((char**)source->constraints.data)[j];
-        unsigned long long b1 = srcConstraint->unk30;
-        void* mapped0 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&bodyMap, srcConstraint->unk28, 0);
+        unsigned long long b1 = srcConstraint->entityB;
+        void* mapped0 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&bodyMap, srcConstraint->entityA, 0);
         void* mapped1 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&bodyMap, b1, 0);
         void** dstSlot = &constraints.data[j];
         *dstSlot = hkpConstraintInstance_clone(((char**)source->constraints.data)[j], mapped0, mapped1, cloneMode);

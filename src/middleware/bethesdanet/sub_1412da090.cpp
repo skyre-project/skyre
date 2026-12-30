@@ -9,7 +9,7 @@ namespace {
 // Struct_1412da090_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412da090_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412da090_v10) == 0xC, "Struct_1412da090_v10 layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long sub_1412da090(void** sharedRef /* src: GUESS (medium) */, l
         void* hi;
     } copy = {0, 0};
     if (controlBlock) {
-        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        _InterlockedIncrement((volatile long*)&controlBlock->refCount);
         controlBlock = (Struct_1412da090_v10*)sharedRef[1];
     }
     long long version = *a3;

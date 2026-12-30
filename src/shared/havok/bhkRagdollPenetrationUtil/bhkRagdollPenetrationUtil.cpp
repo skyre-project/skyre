@@ -32,7 +32,7 @@ struct Struct_141060190_entry {
     void* refA;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* refB;                        // 18  src: GUESS (low)
-    char* unk20;                        // 20
+    char* constrainedSystem;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141060190_entry) == 0x28, "Struct_141060190_entry layout");
 }
@@ -188,7 +188,7 @@ void bhkRagdollPenetrationUtil::Clear() {
         if (obj)
             ((PolymorphicObject*)obj)->DeletingDtor(1);
         *tag.p = savedTag;
-        bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(&entry->unk20);
+        bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(&entry->constrainedSystem);
         operator_delete_sized(entry, 0x38);
     }
     if (this->activeSystems.data) {

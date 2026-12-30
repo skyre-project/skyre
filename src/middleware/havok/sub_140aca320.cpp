@@ -10,7 +10,7 @@ namespace {
 // Struct_140aca320_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aca320_v10 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long world;  // 10  src: GUESS (low) (field of hkpRigidBody)
 };
 static_assert(sizeof(Struct_140aca320_v10) == 0x18, "Struct_140aca320_v10 layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_140aca320(hkbRagdollDriver* self, long long context /* src: 
         }
         if (((char*)self)[0x1C]) {
             Struct_140aca320_v10* firstBody = (Struct_140aca320_v10*)**(long long**)&self->ragdoll->rigidBodies.data;
-            if (!firstBody || !firstBody->unk10) {
+            if (!firstBody || !firstBody->world) {
                 ((void (*)(long long))sub_140acb120)(context);
                 long long world = hkbContext_getWorld(context);
                 hkaRagdollInstance_InitRagdollInstance((long long)self->ragdoll, world, true);

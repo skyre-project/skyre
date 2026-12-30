@@ -11,7 +11,7 @@ namespace {
 // Struct_140183bd0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140183bd0_node {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140183bd0_node) == 0x10, "Struct_140183bd0_node layout");
 }
@@ -25,7 +25,7 @@ namespace {
 struct Struct_140183e60_self {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char nextNode[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140183e60_self) == 0x20, "Struct_140183e60_self layout");
 }
@@ -95,7 +95,7 @@ void** ExtraWaterLightRefs::Destruct() {
     *(void**)this = ExtraWaterLightRefs_vftable;
     Struct_140183bd0_node* node;  // src: GUESS (medium)
     for (node = (Struct_140183bd0_node*)this->refs.next; node; *(long long**)& this->refs.next = (long long*)node) {
-        long long* nextSlot = &node->unk08;  // src: GUESS (low)
+        long long* nextSlot = &node->next;  // src: GUESS (low)
         node = (Struct_140183bd0_node*)*nextSlot;
         *nextSlot = 0;
         char* child = (char*)this->refs.next;  // src: GUESS (low)
@@ -106,7 +106,7 @@ void** ExtraWaterLightRefs::Destruct() {
     }
     this->refs.item = nullptr;
     for (node = (Struct_140183bd0_node*)this->refs.next; node; *(long long**)& this->refs.next = (long long*)node) {
-        long long* nextSlot = &node->unk08;  // src: GUESS (low)
+        long long* nextSlot = &node->next;  // src: GUESS (low)
         node = (Struct_140183bd0_node*)*nextSlot;
         *nextSlot = 0;
         char* child = (char*)this->refs.next;  // src: GUESS (low)
@@ -126,7 +126,7 @@ void ExtraWaterLightRefs::ClearReferenceData() {
     SKD_FN(140183e60);
     Struct_140183e60_self* self = (Struct_140183e60_self*)this;
     TagScope allocTag(0x61);  // src: GUESS (low) RAII tag restore
-    Node** listHead = (Node**)&self->unk18;  // src: GUESS (medium) list head slot
+    Node** listHead = (Node**)&self->nextNode;  // src: GUESS (medium) list head slot
     for (Node* node = *listHead; node; *listHead = node) {  // src: GUESS (medium) walk cursor
         Node** nextField = &node->next;  // src: GUESS (medium) next link of node
         node = *nextField;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1403f9040_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f9040_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* node;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f9040_self) == 0x18, "Struct_1403f9040_self layout");
 }
@@ -23,7 +23,7 @@ extern "C" void sub_1403f9040(Struct_1403f9040_self* self /* src: GUESS (medium)
         unsigned* tag = (unsigned*)((char*)((void**)__readgsqword(0x58))[idx] + 0x768);  // src: GUESS (medium) (per-thread tag word)
         unsigned old = *tag;  // src: GUESS (high) (saved so it can be restored below)
         *tag = 0x32;
-        NiNode* obj = (NiNode*)self->unk10;  // src: GUESS (medium) (child pointer at +0x10)
+        NiNode* obj = (NiNode*)self->node;  // src: GUESS (medium) (child pointer at +0x10)
         if (obj) {
             bhkWorld_RemoveObjects(obj, 1, 1);
         }

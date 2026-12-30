@@ -19,7 +19,7 @@ extern "C" long long sub_1403698e0(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */
     unsigned char isPowerAttacking = Script_IsPowerAttackingConditionFunction(self, 0, 0, powerValue);  // src: GUESS (high)
     // TLS slot holds the per-thread block; flag +0x600 gates the debug log.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsBase->unk600)
+    if (tlsBase->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsPowerAttackingF, *powerValue);
     return isPowerAttacking;  // src: GUESS (low)
 }

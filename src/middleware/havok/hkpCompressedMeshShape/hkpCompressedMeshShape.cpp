@@ -56,7 +56,7 @@ namespace {
 // Struct_1410e55b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e55b0_this {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* hkpCompressedMeshShapeVtbl;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e55b0_this) == 0x28, "Struct_1410e55b0_this layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_1410e5f50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e5f50_self {
     unsigned char _pad_0[0xF0];
-    unsigned int unkF0;  // F0
+    unsigned int defaultFilterInfo;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e5f50_self) == 0xF4, "Struct_1410e5f50_self layout");
 }
@@ -257,7 +257,7 @@ char* hkpCompressedMeshShape::ctor(int indexBits /* src: GUESS (high) */, float 
     this->bitsPerWIndex = indexBits + 1;
     *(char**)this = hkpCompressedMeshShape_vftable;
     this->radius = value;
-    ((Struct_1410e55b0_this*)this)->unk20 = hkpCompressedMeshShape_vftable_20;
+    ((Struct_1410e55b0_this*)this)->hkpCompressedMeshShapeVtbl = hkpCompressedMeshShape_vftable_20;
     this->bitsPerIndex = indexBits;
     this->wIndexMask = (1 << (indexBits + 1)) - 1;
     this->indexMask = (1 << indexBits) - 1;
@@ -415,5 +415,5 @@ unsigned int hkpCompressedMeshShape::GetCollisionFilterInfo(long long key /* src
     unsigned int* p = (unsigned int*)hkpCompressedMeshShape_GetElementFromKey(self, key);
     if (p)
         return *p;
-    return self->unkF0;
+    return self->defaultFilterInfo;
 }

@@ -20,7 +20,7 @@ namespace {
 // Struct_140170ff0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140170ff0_src {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char factionChanges[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraFactionChanges)
     long long crimeFaction;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140170ff0_src) == 0x30, "Struct_140170ff0_src layout");
@@ -61,7 +61,7 @@ extern "C" void sub_140170ff0(ExtraDataList* self /* src: GUESS (high) */, Struc
         ExtraDataList_Add((char*)self, newExtra);
     } else {
         // existing entry: refresh its payload and the 8-byte field at +0x28
-        ExtraFactionChanges_AddFactionChanges((char*)extra, (char*)&src->unk10);
+        ExtraFactionChanges_AddFactionChanges((char*)extra, (char*)&src->factionChanges);
         *(long long*)&extra->crimeFaction = src->crimeFaction;
     }
 }

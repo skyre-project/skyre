@@ -14,7 +14,7 @@ namespace {
 // Struct_1415f3690_entryArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f3690_entryArray {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f3690_entryArray) == 0x10, "Struct_1415f3690_entryArray layout");
 }
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_1415f3440_slot) == 0xAC, "Struct_1415f3440_slot layo
 namespace {
 // Struct_1415f2ee0_rectA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f2ee0_rectA {
-    Struct_1415f2ee0_unk00* unk00;  // 00
+    Struct_1415f2ee0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int left;                 // 0C  src: GUESS (low) (field of UI_image3)
     unsigned int top;                 // 10  src: GUESS (low) (field of UI_image3)
@@ -193,13 +193,13 @@ long long StorageSpaceBar::Update(float dt) {
     ev.b = 80.0f;
     ev.c = barWidth;
     ev.d = kFloat_140;
-    if (rectA->unk00 == (void*)UI_image3_vftable) {
+    if (rectA->vtbl == (void*)UI_image3_vftable) {
         rectA->barWidth = barWidth;
         rectA->left = 0u;
         rectA->top = 0x42a00000u;
         rectA->bottom = 0x430c0000u;
     } else {
-        (*(void (**)(void*, void*))(rectA->unk00)->unk40)(rectA, &ev);
+        (*(void (**)(void*, void*))(rectA->vtbl)->unk40)(rectA, &ev);
     }
 
     UI_image* rectB = this->usedBar;  // src: GUESS (medium) UI_image3 rect
@@ -331,7 +331,7 @@ void StorageSpaceBar::Destruct_1415f3690() {
         unsigned int entryCount = this->listeners.size;  // src: GUESS (medium)
         if (entryCount) {
             // entries are 16 bytes apart; the pointer of interest sits at +8 of each
-            void** entry = (void**)&entryArray->unk08;  // src: GUESS (medium)
+            void** entry = (void**)&entryArray->controlBlock;  // src: GUESS (medium)
             s64 remaining = entryCount;  // src: GUESS (low)
             do {
                 // each non-null entry is released via SharedPtrControlBlock_Decref

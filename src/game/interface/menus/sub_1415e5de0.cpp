@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_1415e5de0_info) == 0x10, "Struct_1415e5de0_info layo
 namespace {
 // Struct_1415e5de0_ic: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e5de0_ic {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     unsigned int width;                 // 14  src: GUESS (low)
     unsigned int height;                 // 18  src: GUESS (low)
@@ -227,7 +227,7 @@ extern "C" void sub_1415e5de0(UI_bottomBar* menu /* src: GUESS (medium) */, cons
     UIContainer_SetContent(cont, icon);
     {
         Struct_1415e5de0_ic* ic = (Struct_1415e5de0_ic*)(F_(void*, cont, 0x70));  // src: GUESS (medium) (secondary child widget)
-        if (ic->unk00 == vtbl_141b59880) {
+        if (ic->vtbl == vtbl_141b59880) {
             F_(unsigned long long, ic, 0xc) = 0;
             F_(unsigned, ic, 0x14) = 0x428c0000;
             F_(unsigned, ic, 0x18) = 0x428c0000;
@@ -236,7 +236,7 @@ extern "C" void sub_1415e5de0(UI_bottomBar* menu /* src: GUESS (medium) */, cons
             rc[1] = 0.f;
             rc[2] = 70.0f;
             rc[3] = 70.0f;
-            (*(void (**)(void*, float*))((Struct_1415e5de0_unk00*)ic->unk00)->unk40)(ic, rc);
+            (*(void (**)(void*, float*))((Struct_1415e5de0_unk00*)ic->vtbl)->unk40)(ic, rc);
         }
     }
     UI_Button3_AddCallback(cont, fn);

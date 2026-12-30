@@ -29,8 +29,8 @@ namespace {
 // Struct_1408e5be0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e5be0_entry {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char radius[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char cost[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e5be0_entry) == 0x40, "Struct_1408e5be0_entry layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_1408e5530_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e5530_elem {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float radius;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1408e5530_elem) == 0x38, "Struct_1408e5530_elem layout");
@@ -392,7 +392,7 @@ bool CombatPathingRequestMultiGoal::StartSearch(AStarSearch* apSearch /* name sr
 
                 uintptr_t offset = static_cast<uintptr_t>(i) << 6;
                 Struct_1408e5530_elem* elem = (Struct_1408e5530_elem*)(*reinterpret_cast<char**>((void**)&this->goalArray) + offset);
-                if (elem->unk30 >= 0.0f) {
+                if (elem->radius >= 0.0f) {
                     if (reinterpret_cast<bool(__fastcall*)(char*)>(BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)elem) &&
                         BSPathingLocation_GetFastNavMeshTriLocation(reinterpret_cast<unsigned*>(*reinterpret_cast<char**>((void**)&this->goalArray) + offset),
                                                                     reinterpret_cast<long long*>(&item))) {
@@ -556,8 +556,8 @@ void CombatPathingRequestMultiGoal::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer
         do {
             Struct_1408e5be0_entry* entry = (Struct_1408e5be0_entry*)((char*)(*(void**)&this->goalArray) + byteOffset);  // src: GUESS (medium) current entry record
             BSPathingLocation_Read(entry, scope.v);  // RefHandleSaveData::Load
-            apLoadGameBuffer->LoadDataEndian(&entry->unk30, 4);  // BGSLoadGameBuffer::LoadDataEndian
-            apLoadGameBuffer->LoadDataEndian(&entry->unk38, 4);  // BGSLoadGameBuffer::LoadDataEndian
+            apLoadGameBuffer->LoadDataEndian(&entry->radius, 4);  // BGSLoadGameBuffer::LoadDataEndian
+            apLoadGameBuffer->LoadDataEndian(&entry->cost, 4);  // BGSLoadGameBuffer::LoadDataEndian
             byteOffset += 0x40;
             --remaining;
         } while (remaining);

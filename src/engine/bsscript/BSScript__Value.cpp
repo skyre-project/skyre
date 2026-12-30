@@ -8,7 +8,7 @@ struct BSScript__ObjectTypeInfo;
 namespace {
 // Struct_1414c9aa0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c9aa0_src {
-    Struct_1414b40e0* unk00;  // 00
+    Struct_1414b40e0* scriptObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c9aa0_src) == 0x8, "Struct_1414c9aa0_src layout");
 }
@@ -40,7 +40,7 @@ char* BSScript__Value::Value(void* src__p) {
     BSScript__Value* self = this;
     Struct_1414c9aa0_src* src = (Struct_1414c9aa0_src*)src__p;
     RefHolder h = {0, 0};  // src: GUESS (medium) scoped owner of the extra reference
-    Struct_1414b40e0* srcHandle = src->unk00;  // src: GUESS (medium) value read from *src
+    Struct_1414b40e0* srcHandle = src->scriptObject;  // src: GUESS (medium) value read from *src
     if (srcHandle) {
         volatile long* ctrlBlock = (volatile long*)srcHandle->typeInfo;  // src: GUESS (medium) control block at +8
         if (ctrlBlock) {

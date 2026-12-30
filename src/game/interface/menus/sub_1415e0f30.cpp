@@ -9,7 +9,7 @@ namespace {
 // Struct_1415e0f30_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e0f30_handle {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415e0f30_handle) == 0x10, "Struct_1415e0f30_handle layout");
@@ -30,7 +30,7 @@ extern "C" void* DAT_14369ade0;
 extern "C" void* sub_1415e0f30(Struct_1415e0f30_self* self /* src: GUESS (low) */) {
     Struct_1415e0f30_handle* handle = self->ref;  // src: GUESS (medium)
     if (handle)
-        ++handle->unk08;  // add a reference to the new handle
+        ++handle->refCount;  // add a reference to the new handle
     if (g_pGFxDrawTextManager)
         GRefCountNTSImpl_Release(g_pGFxDrawTextManager);  // release the previous global handle
     Struct_1415e0f30_handle* newRef = self->ref;  // src: GUESS (medium)

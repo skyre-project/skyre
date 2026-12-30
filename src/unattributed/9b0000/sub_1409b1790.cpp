@@ -13,7 +13,7 @@ namespace {
 // Struct_1409b1790_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b1790_obj {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* animGraphHolder;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b1790_obj) == 0x40, "Struct_1409b1790_obj layout");
 }
@@ -45,8 +45,8 @@ extern "C" BSTEventSource* sub_1409b1790(unsigned key /* src: GUESS (medium) */)
     {
         RefGuard g;  // src: GUESS (medium)
         g.p = 0;
-        void** vt = (void**)obj->unk38;  // src: GUESS (medium)
-        ((IAnimationGraphManagerHolder*)&obj->unk38)->GetAnimationGraphManagerImpl((void*)&g.p);  // class: RECORDED (receiver seen in the original game)
+        void** vt = (void**)obj->animGraphHolder;  // src: GUESS (medium)
+        ((IAnimationGraphManagerHolder*)&obj->animGraphHolder)->GetAnimationGraphManagerImpl((void*)&g.p);  // class: RECORDED (receiver seen in the original game)
         found = GetAnimationGraphEventSource(&g.p, 0, &result);
     }
     return (BSTEventSource*)(found ? result : 0);

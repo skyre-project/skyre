@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140992cc0_list_head) == 0x8, "Struct_140992cc0_list_
 namespace {
 // Struct_140992cc0_remaining: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140992cc0_remaining {
-    Struct_140992cc0_remaining* unk00;  // 00
+    Struct_140992cc0_remaining* next;  // 00  src: GUESS (medium)
     Struct_140992cc0_remaining* unk08;  // 08
 };
 static_assert(sizeof(Struct_140992cc0_remaining) == 0x10, "Struct_140992cc0_remaining layout");
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140992cc0_remaining) == 0x10, "Struct_140992cc0_rema
 namespace {
 // Struct_140992cc0_sentinel: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140992cc0_sentinel {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* sentinel;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140992cc0_sentinel) == 0x10, "Struct_140992cc0_sentinel layout");
@@ -41,7 +41,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_140992cc0(Struct_140992cc0_list_head* list_head /* src: GUESS (medium) */) {
     Struct_140992cc0_sentinel* sentinel = (Struct_140992cc0_sentinel*)list_head->sentinel;  // src: GUESS (medium)
     if (sentinel) {
-        void** node = (void**)sentinel->unk00;  // src: GUESS (medium)
+        void** node = (void**)sentinel->next;  // src: GUESS (medium)
         if (node != (void**)sentinel) {
             void** next;  // src: GUESS (medium)
             do {

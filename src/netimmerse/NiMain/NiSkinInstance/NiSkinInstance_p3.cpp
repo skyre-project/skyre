@@ -19,9 +19,9 @@ namespace {
 // Struct_140f09cb0_boneData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f09cb0_boneData {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float boundCenter;  // 34  src: GUESS (medium)
     unsigned char _pad_38[0x5C];
-    float unk94;  // 94
+    float nextBoundCenter;  // 94  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f09cb0_boneData) == 0x98, "Struct_140f09cb0_boneData layout");
 }
@@ -177,12 +177,12 @@ void NiSkinInstance::UpdateModelBound(float* sphere /* src: GUESS (medium) */) {
     NiSkinData* skinBase = this->skinData;  // src: GUESS (high) skin data block
     Struct_140f09cb0_boneData* boneData = (Struct_140f09cb0_boneData*)skinBase->boneData;  // src: GUESS (medium) bone-data array
     if (bones[0]) {
-        NiBound_Update(sphere, &boneData->unk34, bones[0]);
+        NiBound_Update(sphere, &boneData->boundCenter, bones[0]);
         skinBase = this->skinData;
     }
     unsigned boneCount = skinBase->bones;  // src: GUESS (medium) number of bones
     if (boneCount > 1) {
-        float* boundPtr = &boneData->unk94;  // src: GUESS (medium) current bone bound
+        float* boundPtr = &boneData->nextBoundCenter;  // src: GUESS (medium) current bone bound
         u64 remaining = boneCount - 1;  // src: GUESS (medium) bones left to merge
         u64 boneIdx = 1;  // src: GUESS (medium) index of bone being merged
         do {

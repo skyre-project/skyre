@@ -9,7 +9,7 @@ namespace {
 // Struct_140ea6580_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea6580_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int deviceId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* dev;  // 10  src: GUESS (low)
 };
@@ -46,7 +46,7 @@ struct HidCapsLocal {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ea6580(int deviceId /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, unsigned short size /* src: GUESS (medium) */) {
     Struct_140ea6580_p* p = (Struct_140ea6580_p*)g_PadDevices;
-    while (!*(void**)p || p->unk08 != deviceId) {
+    while (!*(void**)p || p->deviceId != deviceId) {
         p = (Struct_140ea6580_p*)((__int64)p + 0x1e8);
         if ((__int64)p >= (__int64)g_PadDeviceThreads)
             return 0x8001002D;

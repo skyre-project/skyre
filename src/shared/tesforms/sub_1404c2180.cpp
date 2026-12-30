@@ -10,7 +10,7 @@ namespace {
 struct Struct_1404c2180_element {
     char* unk00;  // 00
     unsigned char _pad_8[0x28];
-    int unk30;  // 30
+    int refCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404c2180_element) == 0x38, "Struct_1404c2180_element layout");
@@ -41,7 +41,7 @@ extern "C" void sub_1404c2180(clib::BSTArray<void>* array /* src: GUESS (medium)
             do {
                 Struct_1404c2180_element* element = (Struct_1404c2180_element*)*elements;  // src: GUESS (medium) refcounted object
                 // Drop the refcount; the last reference releases the object via vtable slot 0.
-                if (element && _InterlockedExchangeAdd((volatile long*)&element->unk30, -1) == 1)
+                if (element && _InterlockedExchangeAdd((volatile long*)&element->refCount, -1) == 1)
                     ((PolymorphicObject*)element)->DeletingDtor(1);
                 ++elements;
                 --remaining;

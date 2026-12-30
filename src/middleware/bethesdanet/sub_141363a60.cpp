@@ -9,8 +9,8 @@ namespace {
 // Struct_141363a60_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141363a60_ctx {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x480];         // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk500;               // 500
+    unsigned char uploadID[0x480];         // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isDone;               // 500  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141363a60_ctx) == 0x501, "Struct_141363a60_ctx layout");
 }
@@ -97,7 +97,7 @@ extern "C" uint64_t* sub_141363a60(uint64_t* client /* src: GUESS (medium) */, u
                 (*(void (**)(uint64_t*, uint64_t*, unsigned long long))(*client + 0x20))(client, out, parseErr);
             } else {
                 Struct_141363a60_ctx* ctx = (Struct_141363a60_ctx*)client[0x4605];
-                Buf* dst = (Buf*)&ctx->unk80;
+                Buf* dst = (Buf*)&ctx->uploadID;
                 dst->len = 0;
                 dst->sso[0] = 0;
                 dst->p1 = dst->p0;
@@ -124,7 +124,7 @@ extern "C" uint64_t* sub_141363a60(uint64_t* client /* src: GUESS (medium) */, u
                 tmp.len = 0;
                 tmp.sso[0] = 0;
                 tmp.p1 = tmp.p0;
-                ctx->unk500 = 1;
+                ctx->isDone = 1;
                 *(uint64_t*)(client[0x4605] + 0xC8) = 0;
                 uint64_t resultObject = client[0x4605];
                 client[0x4605] = 0;

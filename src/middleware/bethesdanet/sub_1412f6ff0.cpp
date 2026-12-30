@@ -11,8 +11,8 @@ namespace {
 struct Struct_1412f6ff0_v7 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f6ff0_v7) == 0x10, "Struct_1412f6ff0_v7 layout");
 }
@@ -56,9 +56,9 @@ extern "C" long long sub_1412f6ff0(long long self /* src: GUESS (medium) */, lon
         bnet_StartSessionRequest_f5e40((void*)self, 1, sp.p, &out, (void*)ticks, (void*)callback);
         volatile Struct_1412f6ff0_v7* controlBlock = (Struct_1412f6ff0_v7*)sp.c;
         if (controlBlock) {
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
                 (*(void (**)(void*))(*(char**)controlBlock + 0))((void*)controlBlock);
-                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                     (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
             }
         }

@@ -87,10 +87,10 @@ struct TagScope {
     char* base;
     unsigned old;
     TagScope(char* b, unsigned v) : base(b) {
-        old = ((ModuleTls*)b)->allocTag;
-        ((ModuleTls*)b)->allocTag = v;
+        old = ((ModuleTls*)b)->memContext;
+        ((ModuleTls*)b)->memContext = v;
     }
-    ~TagScope() { ((ModuleTls*)base)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)base)->memContext = old; }
 };
 }
 

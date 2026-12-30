@@ -6,7 +6,7 @@
 namespace {
 // Struct_140179ef0_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140179ef0_val {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140179ef0_val) == 0x8, "Struct_140179ef0_val layout");
 }
@@ -19,7 +19,7 @@ extern "C" unsigned sub_140179ef0(clib::BSTArray<void>* arr /* src: GUESS (mediu
         do {
             found = idx;
             if (prevFound != 0xFFFFFFFFu) return prevFound;
-            if (((void**)arr->data)[idx] != val->unk00) found = 0xFFFFFFFFu;
+            if (((void**)arr->data)[idx] != val->element) found = 0xFFFFFFFFu;
             idx++;
             prevFound = found;
         } while (idx < count);
@@ -32,7 +32,7 @@ extern "C" unsigned sub_140179ef0(clib::BSTArray<void>* arr /* src: GUESS (mediu
         try {
             found = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);
         } catch (...) { throw; }
-        if (found != 0xFFFFFFFFu) ((void**)arr->data)[found] = val->unk00;
+        if (found != 0xFFFFFFFFu) ((void**)arr->data)[found] = val->element;
     }
     return found;  // src: GUESS (low)
 }

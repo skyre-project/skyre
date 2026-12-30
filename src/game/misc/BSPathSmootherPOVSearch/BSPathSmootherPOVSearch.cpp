@@ -115,7 +115,7 @@ namespace {
 // Struct_14123b640_x1A8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14123b640_x1A8 {
     unsigned char _pad_0[0xC0];
-    float unkC0;  // C0
+    float radius;  // C0  src: GUESS (medium)
 };
 }
 
@@ -429,7 +429,7 @@ namespace {
 struct Struct_14123a350_pt {
     unsigned int positionX;                 // 00  src: GUESS (low)
     unsigned int positionY;                 // 04  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int positionZ;                 // 08  src: GUESS (medium)
     float radius;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123a350_pt) == 0x10, "Struct_14123a350_pt layout");
@@ -1251,7 +1251,7 @@ namespace {
 struct Struct_141239d30_e {
     unsigned int positionX;                 // 00  src: GUESS (low)
     unsigned int positionY;                 // 04  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int positionZ;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
     float radius;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
@@ -1692,7 +1692,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromStaticAvoidNodes() {
                             corner->kind = 4;
                             *(u32*)&corner->positionX = pt->positionX;
                             *(u32*)&corner->positionY = pt->positionY;
-                            *(u32*)&corner->positionZ = pt->unk08;
+                            *(u32*)&corner->positionZ = pt->positionZ;
                             corner->radius =
                                 (this->request->actorAttributes.radius + pt->radius) + 5.0f;
                             Struct_14123a350_arr* arr = (Struct_14123a350_arr*)&self->avoidNodePOVs;
@@ -1792,7 +1792,7 @@ bool BSPathSmootherPOVSearch::RemoveShortOrBlockedEdges() {
                         float startDy = startPt.y - by;  // src: GUESS (medium)
                         float startDz = startPt.z - bz;  // src: GUESS (medium)
 
-                        float r = ((Struct_14123b640_x1A8*)(*(char**)&this->request))->unkC0 + b->r + 5.0f;  // src: GUESS (medium)
+                        float r = ((Struct_14123b640_x1A8*)(*(char**)&this->request))->radius + b->r + 5.0f;  // src: GUESS (medium)
                         float rSq = r * r;  // src: GUESS (medium)
 
                         if ((startDy * startDy + startDx * startDx) + startDz * startDz < rSq) {
@@ -2586,7 +2586,7 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             avoidNode->kind = (e->kind == 2) + 4;
             *(u32*)&avoidNode->positionX = e->positionX;
             *(u32*)&avoidNode->positionY = e->positionY;
-            *(u32*)&avoidNode->positionZ = e->unk08;
+            *(u32*)&avoidNode->positionZ = e->positionZ;
             avoidNode->avoidRadius = (((PathingRequest*)this->request)->actorAttributes.radius + e->radius) + 5.0f;
             PushPtr_141239d30((char*)&this->avoidNodePOVs, (char*)avoidNode);
             void* lst = this->tracker;

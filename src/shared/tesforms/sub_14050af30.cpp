@@ -18,7 +18,7 @@ namespace {
 // Struct_14050af30_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050af30_payload {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050af30_payload) == 0x10, "Struct_14050af30_payload layout");
 }
@@ -81,7 +81,7 @@ extern "C" long long sub_14050af30(Rec* src /* src: GUESS (high) */) {
         dst->p = src->p;
         Opaque_14050af30_payload* payload = (Opaque_14050af30_payload*)src->p;  // src: GUESS (medium) refcounted object pointer
         if (payload)
-            _InterlockedIncrement((volatile long*)((Struct_14050af30_payload*)payload)->unk08);  // addref at +8
+            _InterlockedIncrement((volatile long*)((Struct_14050af30_payload*)payload)->refCount);  // addref at +8
         dst->p = payload;
     }
     unsigned last = g_BGSDistantTreeBlock_BSTArrayBase - 1;  // src: GUESS (medium) index of last element

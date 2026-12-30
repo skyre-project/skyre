@@ -7,11 +7,11 @@
 namespace {
 // Struct_140d74830_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d74830_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* handlerList;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* gSemaphoreWaitableIncrementVtbl;                        // 18  src: GUESS (medium)
     void* waitObject;                        // 20  src: GUESS (medium)
     int waitValue;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -42,9 +42,9 @@ extern "C" void sub_140d75f10(char* a);
 
 extern "C" void* sub_140d74830(Struct_140d74830_self* waitable /* src: GUESS (medium) */, void* object /* src: GUESS (low) */, int waitValue /* src: GUESS (medium) */) {
     Struct_140d74830_self* self = waitable;
-    self->unk00 = GRefCountImplCore_vftable;
+    self->vtbl = GRefCountImplCore_vftable;
     self->refCount = 1;
-    self->unk00 = GWaitable_vftable;
+    self->vtbl = GWaitable_vftable;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     Struct_140d74830_v6* unk10 = (Struct_140d74830_v6*)obj->vtbl->Alloc_A(obj, 0x48, 0);
     if (unk10) {
@@ -57,9 +57,9 @@ extern "C" void* sub_140d74830(Struct_140d74830_self* waitable /* src: GUESS (me
         unk10 = 0;
     }
     self->handlerList = unk10;
-    self->unk00 = GSemaphoreWaitableIncrement_vftable;
+    self->vtbl = GSemaphoreWaitableIncrement_vftable;
     self->waitObject = object;
-    self->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
+    self->gSemaphoreWaitableIncrementVtbl = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
     self->waitValue = waitValue;
     GWaitable_AddWaitHandler(object, (void*)&sub_140d75f10, waitable);
     return waitable;

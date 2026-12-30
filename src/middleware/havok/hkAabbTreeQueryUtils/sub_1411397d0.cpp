@@ -7,7 +7,7 @@ namespace {
 // Struct_1411397d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411397d0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* hits;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411397d0_a1) == 0x10, "Struct_1411397d0_a1 layout");
 }
@@ -22,7 +22,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 extern "C" void* sub_1411397d0(Struct_1411397d0_a1* self /* src: GUESS (medium) */, void* hit /* src: GUESS (medium) */) {
-    ArrData* unk08 = (ArrData*)self->unk08;
+    ArrData* unk08 = (ArrData*)self->hits;
     if (unk08->count == (int)(unk08->cap & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk08, 8);
     void** result = unk08->data;

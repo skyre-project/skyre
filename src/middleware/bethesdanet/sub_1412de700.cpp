@@ -10,7 +10,7 @@ namespace {
 // Struct_1412de700_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412de700_ptr {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412de700_ptr) == 0x4C0, "Struct_1412de700_ptr layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1412de700_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412de700_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412de700_ctx) == 0x1A78, "Struct_1412de700_ctx layout");
 }
@@ -112,7 +112,7 @@ extern "C" char* sub_1412de700(char* object /* src: GUESS (low) */, unsigned lon
     } else {
         Holder holder;
         factory->vtbl->fn3(factory, &holder);
-        ((Struct_1412de700_ptr*)holder.ptr)->unk4B8 = key;
+        ((Struct_1412de700_ptr*)holder.ptr)->userID = key;
 
         Out out;
         bnet_UserRegistry_Find(&out, key);
@@ -125,7 +125,7 @@ extern "C" char* sub_1412de700(char* object /* src: GUESS (low) */, unsigned lon
 
                 Holder request((uintptr_t)obj, (void (*)(uintptr_t))bnet_DeleteObject_d7540);
                 Struct_1412de700_ctx* ctx = (Struct_1412de700_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, object, &request);
+                bnet_Network_StartRequest(ctx->network, object, &request);
                 if (request.deleter) {
                     request.deleter(request.ptr);
                 }

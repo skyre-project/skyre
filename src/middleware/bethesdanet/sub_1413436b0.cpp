@@ -4,9 +4,9 @@
 namespace {
 // Struct_1413436b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413436b0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* winHttpTransportVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
     void* unk120;  // 120
     unsigned char _pad_128[0x20];
@@ -28,8 +28,8 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 // Object init: set vtables at +0x0/+0x18/+0x120/+0x148, init members at +0x11d0 and +0x210, base init, optional thunk call (flag bit 0).
 extern "C" void* sub_1413436b0(Struct_1413436b0_self* self, char flags /* src: GUESS (medium) */) {
-    self->unk00 = bnet_WinHttpTransport_vftable;
-    self->unk18 = bnet_WinHttpTransport_vftable_for_IJobCollection;
+    self->vtbl = bnet_WinHttpTransport_vftable;
+    self->winHttpTransportVtbl = bnet_WinHttpTransport_vftable_for_IJobCollection;
     self->unk120 = bnet_WinHttpTransport_vftable_for_Observable;
     self->unk148 = bnet_WinHttpTransport_vftable_for_ChunkWriter;
     bnet_Buffer_Close_43500(&self->otherBuffer);

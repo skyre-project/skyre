@@ -11,7 +11,7 @@ namespace {
 // Struct_140651300_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140651300_DAT_143230530 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char wnd[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
 };
 static_assert(sizeof(Struct_140651300_DAT_143230530) == 0x20, "Struct_140651300_DAT_143230530 layout");
 }
@@ -64,7 +64,7 @@ extern "C" long long sub_140651300(Opaque_140651300_hInstance* hInstance /* src:
         PlacementMode_Exit(bActivateFromSave_General);
         wasInactive = 0;
         memset(&Msg, 0, sizeof(Msg));
-        mainWindow = *(HWND*)((Struct_140651300_DAT_143230530*)appMain)->unk18;
+        mainWindow = *(HWND*)((Struct_140651300_DAT_143230530*)appMain)->wnd;
         for (;;) {
             while (PeekMessageA(&Msg, nullptr, 0, 0, 1u)) {
                 TranslateMessage(&Msg);

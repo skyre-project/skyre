@@ -14,8 +14,8 @@ namespace {
 // Struct_1405dc0c0_handleObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405dc0c0_handleObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // +20
-    unsigned char unk28[0x8];  // 28
+    unsigned char handleRefObject[0x8];  // +20  src: GUESS (medium)
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -23,8 +23,8 @@ namespace {
 // Struct_1405dc170_handleRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405dc170_handleRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // +20
-    unsigned char unk28[0x8];  // 28
+    unsigned char handleRefObject[0x8];  // +20  src: GUESS (medium)
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 struct TESForm;
@@ -59,8 +59,8 @@ __int64 OwnedController::GetHandleTarget() {
     try {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->targetHandle, &handleObj);
         if (handleObj) {
-            NiRefObject* heldObj = (NiRefObject*)&((Struct_1405dc0c0_handleObj*)handleObj)->unk20[0];  // src: GUESS (low)
-            long remaining = _InterlockedExchangeAdd((volatile long*)&((Struct_1405dc0c0_handleObj*)handleObj)->unk28[0], -1) - 1;  // src: GUESS (medium)
+            NiRefObject* heldObj = (NiRefObject*)&((Struct_1405dc0c0_handleObj*)handleObj)->handleRefObject[0];  // src: GUESS (low)
+            long remaining = _InterlockedExchangeAdd((volatile long*)&((Struct_1405dc0c0_handleObj*)handleObj)->refCount[0], -1) - 1;  // src: GUESS (medium)
             if ((remaining & 0x3FF) == 0)
                 heldObj->DeleteThis();
             return (__int64)handleObj;
@@ -79,9 +79,9 @@ __int64 OwnedController::GetFacingTarget_1405dc170() {
         char* handleRef = 0;  // src: GUESS (medium) out-param of sub_14017ed00
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&this->facingTargetHandle, &handleRef);
         if (handleRef) {
-            NiRefObject* refSlot = (NiRefObject*)&((Struct_1405dc170_handleRef*)handleRef)->unk20[0];  // src: GUESS (low) address of the object pointer field
+            NiRefObject* refSlot = (NiRefObject*)&((Struct_1405dc170_handleRef*)handleRef)->handleRefObject[0];  // src: GUESS (low) address of the object pointer field
             // Refcount is at +0x28; the low 10 bits gate the final release.
-            if ((_InterlockedDecrement((volatile long*)&((Struct_1405dc170_handleRef*)handleRef)->unk28[0]) & 0x3ff) == 0)
+            if ((_InterlockedDecrement((volatile long*)&((Struct_1405dc170_handleRef*)handleRef)->refCount[0]) & 0x3ff) == 0)
                 refSlot->DeleteThis();
         }
         return (__int64)handleRef;

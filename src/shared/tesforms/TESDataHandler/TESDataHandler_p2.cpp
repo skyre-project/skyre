@@ -410,7 +410,7 @@ namespace {
 // Struct_1401b7200_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b7200_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char formCounts[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401b7200_owner) == 0x28, "Struct_1401b7200_owner layout");
 }
@@ -434,7 +434,7 @@ struct Opaque_1401c21e0_node;
 namespace {
 // Struct_1401c21e0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c21e0_slot {
-    void* unk00;                        // 00
+    void* file;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c21e0_slot) == 0x10, "Struct_1401c21e0_slot layout");
@@ -534,8 +534,8 @@ __forceinline unsigned int FindInArray(const FormArray* arr /* src: GUESS (high)
 namespace {
 // Struct_14045e9d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045e9d0_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long procedureName;           // 00  src: GUESS (medium)
+    void* procedure;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045e9d0_node) == 0x18, "Struct_14045e9d0_node layout");
@@ -546,7 +546,7 @@ extern "C" unsigned long long DAT_1431ec680;
 namespace {
 // Struct_140490db0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140490db0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long procedureName;           // 00  src: GUESS (medium)
     unsigned long long entryObj;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -595,7 +595,7 @@ namespace {
 // Struct_1401c2b70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c2b70_self {
     unsigned char _pad_0[0xDB8];
-    void* unkDB8;  // DB8
+    void* inventoryChanges;  // DB8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c2b70_self) == 0xDC0, "Struct_1401c2b70_self layout");
 }
@@ -2250,7 +2250,7 @@ __int64 TESDataHandler::GetObjectCounts() {
     SKD_FN(1401b7200);
     Struct_1401b7200_owner* owner /* src: GUESS (low) */ = (Struct_1401b7200_owner*)this;
     unsigned char entryIndex = 0;  // src: GUESS (high) loop counter, 0..0x89
-    char* entry = (char*)&owner->unk20;  // src: GUESS (medium) first table entry
+    char* entry = (char*)&owner->formCounts;  // src: GUESS (medium) first table entry
     __int64 result = 0;  // src: GUESS (medium) last value returned
     do {
         result = (__int64)(entry - 0x10);
@@ -2377,7 +2377,7 @@ char TESDataHandler::UpdateReferenceTile(TESObjectCELL* form /* src: GUESS (medi
         if (!tile) {
             // Factory creation is skipped while the thread-local guard is set.
             ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-            if ((char)tlsData->unk5D8 == 0)
+            if ((char)tlsData->saveLoad == 0)
                 tile = (TESObjectCELL*)this->NewCell((Opaque_1401bab60_form*)str_Empty_19, tileX, tileY, owner);  // src: GUESS (low)
         }
         result = (char*)tile;
@@ -2400,10 +2400,10 @@ void* TESDataHandler::SetMasterFileLargeBuffer(unsigned int updateFlags /* src: 
     void* lastResult = 0;  // src: GUESS (medium) last callee return value
     Struct_1401c21e0_slot* slot = (Struct_1401c21e0_slot*)&this->files;  // src: GUESS (medium) list head slot inside this
     if (slot) {
-        Opaque_1401c21e0_node* node = (Opaque_1401c21e0_node*)slot->unk00;  // src: GUESS (medium) current list node
+        Opaque_1401c21e0_node* node = (Opaque_1401c21e0_node*)slot->file;  // src: GUESS (medium) current list node
         if (node) {
             for (;;) {
-                node = (Opaque_1401c21e0_node*)slot->unk00;
+                node = (Opaque_1401c21e0_node*)slot->file;
                 if (!node) break;
                 lastResult = (void*)(intptr_t)((bool (*)(char* a))TESFile_GetMaster)((char*)node);  // src: GUESS (low)
                 if ((char)(intptr_t)lastResult)
@@ -2523,12 +2523,12 @@ long long TESDataHandler::FindAddRefedByHashedKey() {
         Struct_14045e9d0_node* node = (Struct_14045e9d0_node*)(buckets + 0x18 * index);  // src: GUESS (medium) bucket entry, 0x18 bytes each
         if (node->next) {
             found = BGSProcedureTyped_BGSProcedureBase_kProcedureAcquireParamTypes_ProcedureTypeName;
-            while (node->unk00 != (unsigned long long)found) {
+            while (node->procedureName != (unsigned long long)found) {
                 node = (Struct_14045e9d0_node*)node->next;
                 if ((char*)node == (char*)singleton->endMarker)  // end-of-chain sentinel
                     return found;  // src: GUESS (low)
             }
-            char* entry = (char*)node->unk08;  // src: GUESS (medium) value stored in matching node
+            char* entry = (char*)node->procedure;  // src: GUESS (medium) value stored in matching node
             if (entry) {
                 char* addRefed = (*(char* (**)(void*))(*(char**)entry + 8))(entry);  // src: GUESS (low) AddRef'd result via vtable slot 1
                 found = (long long)addRefed;
@@ -2557,7 +2557,7 @@ long long TESDataHandler::GetCachedFormByKey() {
             u64 key = BGSProcedureTyped_kProcedureUseMagicParamTypes_ProcedureTypeName;  // src: GUESS (medium)
             found = key;
             for (;;) {
-                if (entry->unk00 == key) break;
+                if (entry->procedureName == key) break;
                 entry = (Struct_140490db0_entry*)entry->next;
                 if ((char*)entry == (char*)self->endMarker) return found;
             }
@@ -2633,7 +2633,7 @@ void* TESDataHandler::GetTaggedSubObjectHeap() {
     BarterMenu* self /* src: GUESS (medium) */ = (BarterMenu*)this;
     TagScope_1401c2b70 t;
     void* tlsBase = (void*)__readgsqword(0x58);  // src: GUESS (medium)
-    Opaque_1401c2b70_subObj* subObj = (Opaque_1401c2b70_subObj*)((Struct_1401c2b70_self*)self)->unkDB8;  // src: GUESS (low)
+    Opaque_1401c2b70_subObj* subObj = (Opaque_1401c2b70_subObj*)((Struct_1401c2b70_self*)self)->inventoryChanges;  // src: GUESS (low)
     if (subObj)
         tlsBase = InventoryChanges_ClearAllChangeItems(subObj);  // src: GUESS (low)
     return tlsBase;  // src: GUESS (low)

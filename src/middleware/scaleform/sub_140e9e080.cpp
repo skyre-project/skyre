@@ -72,7 +72,7 @@ struct Struct_140e9e080_self {
     unsigned char _pad_4F0[0x20];
     void* unk510;  // 510
     unsigned char _pad_518[0x20];
-    void* unk538;  // 538
+    void* gTextureChangeHandlerVtbl;  // 538  src: GUESS (medium)
     unsigned char _pad_540[0x18];
     void* unk558;  // 558
     unsigned char _pad_560[0x18];
@@ -113,7 +113,7 @@ extern "C" void* sub_140e9e080(Struct_140e9e080_self* self) {
         GRefCountNTSImpl_Release(self->KnockOutCopy);
     if (self->unk558)
         GRefCountNTSImpl_Release(self->unk558);
-    self->unk538 = GTexture_ChangeHandler_vftable;
+    self->gTextureChangeHandlerVtbl = GTexture_ChangeHandler_vftable;
     self->unk510 = GTexture_ChangeHandler_vftable;
     self->unk4E8 = GTexture_ChangeHandler_vftable;
     self->unk4C0 = GTexture_ChangeHandler_vftable;

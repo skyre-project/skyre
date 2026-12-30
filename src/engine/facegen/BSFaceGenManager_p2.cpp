@@ -16,7 +16,7 @@ namespace {
 // Struct_140432b90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140432b90_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* headParts;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -34,7 +34,7 @@ namespace {
 // Struct_140433050_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140433050_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* headParts;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -59,7 +59,7 @@ bool BSFaceGenManager::CreateFaceGenHead(void* self__p, BSFaceGenNiNode* ctx /* 
     TagScope tag(0x51);  // src: GUESS (low) allocation-tag scope guard
     unsigned count = self->count;  // src: GUESS (medium) array length at +0x18
     if (count) {
-        void** entry = (void**)self->unk08;  // src: GUESS (medium) array base at +8
+        void** entry = (void**)self->headParts;  // src: GUESS (medium) array base at +8
         void** end = entry + count;  // src: GUESS (medium)
         for (; entry != end; ++entry)
             if (*entry) BSFaceGenManager_PrepareHeadPart(BSFaceGenManager_pInstance, ctx, (BGSHeadPart*)*entry, state, false);
@@ -79,7 +79,7 @@ void BSFaceGenManager::PrepareHeadForShaders(void* self__p, BSFaceGenNiNode* b /
     if (b) {
         unsigned count = self->count;  // src: GUESS (medium)
         if (count) {
-            void** entry = (void**)self->unk08;  // src: GUESS (medium)
+            void** entry = (void**)self->headParts;  // src: GUESS (medium)
             void** end = entry + count;  // src: GUESS (medium)
             if (entry != end) {
                 do {

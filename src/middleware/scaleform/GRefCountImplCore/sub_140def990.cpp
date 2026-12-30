@@ -7,8 +7,8 @@
 namespace {
 // Struct_140def990_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140def990_v {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* vtbl;                        // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140def990_v) == 0x10, "Struct_140def990_v layout");
@@ -55,9 +55,9 @@ extern "C" long long sub_140def990(GFxDisplayContext* self) {
     if (v) RefCountImpl_Release(v);
     v = (Struct_140def990_v*)(displayContext->pFilterRTT);
     if (v) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&v->unk08, -1);
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&v->refCount, -1);
         if ((unsigned int)result == 1)
-            return (*(long long (**)(void*, long long))(v->unk00))(v, 1);
+            return (*(long long (**)(void*, long long))(v->vtbl))(v, 1);
     }
     return result;
 }

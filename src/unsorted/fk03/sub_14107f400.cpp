@@ -8,8 +8,8 @@ namespace {
 // Struct_14107f400_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14107f400_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* hits;                        // 10  src: GUESS (medium)
+    unsigned int hitCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14107f400_a1) == 0x20, "Struct_14107f400_a1 layout");
@@ -22,9 +22,9 @@ struct EmptyComp {};
 extern "C" void QuickSortRecordsByFloatKey(void* data, int lo, int hi, EmptyComp comp);  // 14107f530
 
 extern "C" void sub_14107f400(hkpAllRayHitTempCollector* collector /* src: GUESS (low) */) {
-    int count = ((Struct_14107f400_a1*)collector)->unk18;
+    int count = ((Struct_14107f400_a1*)collector)->hitCount;
     if (count > 1) {
         EmptyComp comp;
-        QuickSortRecordsByFloatKey((((Struct_14107f400_a1*)collector)->unk10), 0, count - 1, comp);
+        QuickSortRecordsByFloatKey((((Struct_14107f400_a1*)collector)->hits), 0, count - 1, comp);
     }
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_1412ef960_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ef960_mgr {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ef960_mgr) == 0x1A78, "Struct_1412ef960_mgr layout");
 }
@@ -35,6 +35,6 @@ extern "C" void* sub_1412ef960(void* self /* src: GUESS (medium) */, void* downl
     sp.ptr = bnet_FileDownloadRequest_ctor_78260(mem, download, a3, fileWriter, callback);
     sp.del = &bnet_DeleteObject_ede90;
     Struct_1412ef960_mgr* mgr = (Struct_1412ef960_mgr*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(mgr->unk1A70, self, &sp);
+    bnet_Network_StartRequest(mgr->network, self, &sp);
     return self;
 }

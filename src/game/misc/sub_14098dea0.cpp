@@ -16,9 +16,9 @@ namespace {
 // Struct_14098dea0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14098dea0_node {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refHandle;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* boundObject;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14098dea0_node) == 0x20, "Struct_14098dea0_node layout");
 }
@@ -43,8 +43,8 @@ extern "C" void sub_14098dea0(TESObjectREFR* self, TESBoundObject* extra /* src:
         } else {
             value = BSUntypedPointerHandle_16_10_hNull;
         }
-        node->unk10 = value;
-        if (extra) node->unk18 = extra;
+        node->refHandle = value;
+        if (extra) node->boundObject = extra;
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->topMenu, 8, (IUIMessageData*)node);
     }
 }

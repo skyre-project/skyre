@@ -14,7 +14,7 @@ struct Struct_GFxConstShapeWithStyles_pLineStyles_el {
 namespace {
 // Struct_140e252e0_unk48_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e252e0_unk48_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char fillStyle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_140e252e0_unk48_el) == 0x38, "Struct_140e252e0_unk48_el layout");
@@ -48,7 +48,7 @@ extern "C" void sub_140e252e0(GFxConstShapeWithStyles* constShapeWithStyles) {
     unsigned int index = 0;
     (*(void**)self) = DAT_141a3e758;
     for (; index < self->FillStylesNum; ++index)
-        GFxFillStyle_dtor(((Struct_140e252e0_unk48_el*)self->pFillStyles)[(size_t)index].unk00);
+        GFxFillStyle_dtor(((Struct_140e252e0_unk48_el*)self->pFillStyles)[(size_t)index].fillStyle);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->pFillStyles);
     unsigned int i = 0;
     for (; i < self->LineStylesNum; ++i) {

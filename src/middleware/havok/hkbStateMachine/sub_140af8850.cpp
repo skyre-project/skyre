@@ -7,7 +7,7 @@ namespace {
 // Struct_140af8850_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af8850_e {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* transitions;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af8850_e) == 0x58, "Struct_140af8850_e layout");
 }
@@ -19,7 +19,7 @@ extern "C" void sub_140af8850(hkbStateMachine* machine /* src: GUESS (high) */, 
     idx >>= 1;
     char* base = (char*)(*(clib::hkArray*)&self_->states).data;
     Struct_140af8850_e* e = (Struct_140af8850_e*)((char**)base)[idx];
-    void* r8 = e->unk50;
+    void* r8 = e->transitions;
     hkbStateMachine_updateTransitionIntervalsForEvent_f87b0(machine, eventId, r8, &machine->transitionFlags);
     hkbStateMachine__TransitionInfoArray* v = self_->wildcardTransitions;
     if (v)

@@ -10,7 +10,7 @@ namespace {
 // Struct_140b87b80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87b80_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpHingeConstraintData)
 };
 static_assert(sizeof(Struct_140b87b80_a1) == 0x28, "Struct_140b87b80_a1 layout");
 }
@@ -36,6 +36,6 @@ extern "C" void* sub_140b87b80(Struct_140b87b80_a1* src /* src: GUESS (high) */)
     Struct_140b87b80_blk* blk = (Struct_140b87b80_blk*)obj->blockAlloc(sz);
     blk->size = sz;
     hkpHingeConstraintData* r = (hkpHingeConstraintData*)hkpHingeConstraintData_ctor(blk);
-    hkString_memCpy((char*)&r->atoms, (char*)&src->unk20, (char*)(uintptr_t)0xB4);
+    hkString_memCpy((char*)&r->atoms, (char*)&src->atoms, (char*)(uintptr_t)0xB4);
     return r;
 }

@@ -13,13 +13,13 @@ static_assert(sizeof(Struct_141182e10_owner) == 0x20, "Struct_141182e10_owner la
 // Struct_141182e10_state: the sub-object at +0x18, only its flags byte is read; src: SHAPE (unk<offset>, class not known)
 struct Struct_141182e10_state {
     unsigned char _pad_0[0x1C4];
-    unsigned char unk1C4;  // 1C4  bits 2-3 are the mode
+    unsigned char alignmentFlags;  // 1C4  bits 2-3 are the mode  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141182e10_state) == 0x1C5, "Struct_141182e10_state layout");
 }
 
 extern "C" unsigned long long sub_141182e10(GFxDrawTextImpl* owner /* src: GUESS (high) */) {
-    const int mode = ((((struct Struct_141182e10_state*)owner->docView)->unk1C4 >> 2) & 3) - 2;
+    const int mode = ((((struct Struct_141182e10_state*)owner->docView)->alignmentFlags >> 2) & 3) - 2;
     if (mode == 0)
         return 2;
     if (mode == 1)

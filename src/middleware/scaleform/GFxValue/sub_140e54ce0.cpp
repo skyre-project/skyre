@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140e54ce0_v15) == 0x18, "Struct_140e54ce0_v15 layout
 namespace {
 // Struct_140e54ce0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e54ce0_v8 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
@@ -67,8 +67,8 @@ extern "C" char sub_140e54ce0(GASFnCall* object /* src: GUESS (low) */) {
         Struct_140e54ce0_v8* loader = (Struct_140e54ce0_v8*)o->vtbl->Alloc_A(o, 0x28, 0);
         if (loader) {
             loader->unk10 = 0;
-            loader->unk00 = GRefCountImplCore_vftable;
-            loader->unk00 = GFxCSSFileLoaderAndParserImpl_vftable;
+            loader->vtbl = GRefCountImplCore_vftable;
+            loader->vtbl = GFxCSSFileLoaderAndParserImpl_vftable;
             loader->refCount = 1;
             loader->unk18 = 0;
             loader->unk20 = 0;

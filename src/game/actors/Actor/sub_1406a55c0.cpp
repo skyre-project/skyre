@@ -18,7 +18,7 @@ struct Opaque_1406a55c0_value;
 namespace {
 // Struct_1406a55c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a55c0_slot {
-    void* unk00;  // 00
+    void* pathingCell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a55c0_slot) == 0x8, "Struct_1406a55c0_slot layout");
 }
@@ -31,7 +31,7 @@ extern "C" void sub_1406a55c0(Actor* self /* src: GUESS (low) */, void* containe
     // known name: Actor::AddAvoidanceSphere
     AIProcess_AddAvoidNodesForActor(self->currentProcess, self, &value);
     Struct_1406a55c0_slot* slot = (Struct_1406a55c0_slot*)BSPathingLocation_GetCell(container);  // src: GUESS (medium)
-    PathingCell* obj = (PathingCell*)(slot->unk00);  // src: GUESS (medium)
+    PathingCell* obj = (PathingCell*)(slot->pathingCell);  // src: GUESS (medium)
     TESForm* form = (TESForm*)PathingCell_GetWorldSpace(obj);  // src: GUESS (medium)
     TESObjectCELL* cell = obj->GetCell();  // src: GUESS (medium)
     // known name: Actor::GetMountRoot

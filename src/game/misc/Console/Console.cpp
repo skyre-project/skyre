@@ -53,7 +53,7 @@ namespace {
 // Struct_1409091d0_sub30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409091d0_sub30 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char pickRefCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409091d0_sub30) == 0x18, "Struct_1409091d0_sub30 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1409092d0_v11: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409092d0_v11 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char modifiers[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409092d0_v11) == 0x10, "Struct_1409092d0_v11 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140909e00_dataBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140909e00_dataBlock {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int typeFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140909e00_dataBlock) == 0xC, "Struct_140909e00_dataBlock layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_1409092d0_v35: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409092d0_v35 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int refHandle;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* scriptStream;                        // 20  src: GUESS (low)
     int actionCode;                          // 28  src: GUESS (low)
@@ -420,7 +420,7 @@ namespace {
 // Struct_14090a610_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090a610_base {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_14090a610_base) == 0x76C, "Struct_14090a610_base layout");
 }
@@ -439,9 +439,9 @@ namespace {
 // Struct_14090a680_v6: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090a680_v6 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int refHandle;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
-    unsigned int unk28;  // 28
+    unsigned int actionCode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090a680_v6) == 0x2C, "Struct_14090a680_v6 layout");
 }
@@ -641,7 +641,7 @@ Console* Console::Construct() {
     IMenu_ctor((char*)self);
     (*(char**)self) = Console_vftable;
     BSTArrayHeapAllocator_ctor((char*)sub30);
-    BSTArrayBase_ctor((char*)&sub30->unk10);
+    BSTArrayBase_ctor((char*)&sub30->pickRefCount);
     (*(unsigned short*)&self->minimized) = 0x100;
     ((char*)self)[0x4E] = 0;
     TagScope tag;  // src: GUESS (medium) TLS-tagged scope for registration
@@ -682,7 +682,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
         }
         int nextAction = actionCode - 1;
         if (nextAction == 0) {
-            int h = messageData->unk18;
+            int h = messageData->refHandle;
             if (!h)
                 return 0;
             int handleCopy = h;
@@ -777,7 +777,7 @@ unsigned int Console::ProcessMessage_1409092d0(UIMessage* message /* src: GUESS 
                                 CharEvent ev;
                                 ev.type = 0xD;
                                 ev.wcharCode = pData[i];
-                                ev.modifiers = *((unsigned char*)((Struct_1409092d0_v11*)eventWords)->unk08);
+                                ev.modifiers = *((unsigned char*)((Struct_1409092d0_v11*)eventWords)->modifiers);
                                 GFxMovieRoot* m = (GFxMovieRoot*)this->uiMovie;  // src: GUESS (medium)
                                 ((void (*)(void*, CharEvent*))(*(const GFxMovieRoot_vtbl**)m)->vf2D)(m, &ev);  // class: GUESS (confidence: medium) (read, not recorded)
                             }
@@ -961,7 +961,7 @@ long long Console::ExecuteCommand() {
     TESForm_SetTemporary((char*)obj);
     FxDelegate* dataBlock = this->fxDelegate;  // src: GUESS (low) request sub-block
     char* commandText;  // src: GUESS (medium) command string pointer
-    if ((unsigned char)(((Struct_140909e00_dataBlock*)dataBlock)->unk08 >> 6) & 1)
+    if ((unsigned char)(((Struct_140909e00_dataBlock*)dataBlock)->typeFlags >> 6) & 1)
         commandText = **(char***)&dataBlock->stateType;
     else
         commandText = *(char**)&dataBlock->stateType;
@@ -1287,7 +1287,7 @@ void Console::HideComplete() {
     SKD_FN(14090a610);
     unsigned int idx = (*(unsigned int*)&g_tls_index);  // src: GUESS (medium) thread slot index
     Struct_14090a610_base* base = (Struct_14090a610_base*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium) per-thread data block
-    TagScope_14090a610 tag((int*)&base->unk768, 0x46);  // tag held only for the duration of the call
+    TagScope_14090a610 tag((int*)&base->memContext, 0x46);  // tag held only for the duration of the call
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->console, 3, 0);
 }
 
@@ -1337,8 +1337,8 @@ void Console::SetTargetREFR(unsigned int* refHandle /* src: GUESS (medium) */) {
     }
 
 done_lookup:
-    consoleMessage->unk28 = 1;
-    consoleMessage->unk18 = *refHandle;
+    consoleMessage->actionCode = 1;
+    consoleMessage->refHandle = *refHandle;
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->console, 0, (IUIMessageData*)consoleMessage);
 }
 

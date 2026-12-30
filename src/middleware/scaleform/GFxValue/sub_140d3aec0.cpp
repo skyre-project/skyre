@@ -7,7 +7,7 @@ namespace {
 // Struct_140d3aec0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3aec0_i {
     unsigned char _pad_0[0x96];
-    unsigned short unk96;  // 96
+    unsigned short flags;  // 96  src: GUESS (medium)
 };
 }
 extern "C" __int64 GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -21,7 +21,7 @@ extern "C" __int64 sub_140d3aec0(GFxDisplayList* self, unsigned int targetFrame)
         if (!entry || ((result = (__int64)(unsigned int)(entry[2] + 1)), entry[2] = result,
                     entry[9] <= 0x3FFFu && entry[10] > targetFrame)) {
             result = (long long)self->DisplayObjectArray;
-            ((Struct_140d3aec0_i*)(((__int64*)self->DisplayObjectArray)[i]))->unk96 |= 0x40;
+            ((Struct_140d3aec0_i*)(((__int64*)self->DisplayObjectArray)[i]))->flags |= 0x40;
         }
         if (entry)
             result = GRefCountNTSImpl_Release(entry);

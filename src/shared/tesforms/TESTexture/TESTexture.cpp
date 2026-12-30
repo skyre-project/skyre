@@ -125,7 +125,7 @@ namespace {
 // Struct_1401f3240_castResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f3240_castResult {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* textureName;  // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1420db9f8[];
@@ -134,7 +134,7 @@ namespace {
 // Struct_1401f32b0_messageIcon: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f32b0_messageIcon {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* iconName;  // 10  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1420dbb88[];
@@ -244,7 +244,7 @@ const char* TESTexture::GetTextureName(TESForm* self, TESObjectREFR* ctx /* src:
     SKD_FN(1401f3240);
     Struct_1401f3240_castResult* castResult = (Struct_1401f3240_castResult*)RTDynamicCast_a97da(self, 0, TESForm_TypeDescriptor, TESTexture_TypeDescriptor, 0);  // src: GUESS (medium)
     if (castResult)
-        return (const char*)castResult->unk08;
+        return (const char*)castResult->textureName;
     TESBipedModelForm* fallback = (TESBipedModelForm*)TESBipedModelForm_GetIcon_df5b0(self, ctx);  // src: GUESS (medium)
     const char* defaultName = str_Empty_19;  // src: GUESS (medium)
     if (fallback)
@@ -259,7 +259,7 @@ const char* TESTexture::GetMessageIconName(TESForm* self, TESObjectREFR* arg /* 
     // RTTI check: if obj is a BGSMessageIcon, its string is used directly
     Struct_1401f32b0_messageIcon* messageIcon = (Struct_1401f32b0_messageIcon*)RTDynamicCast_a97da(self, 0, TESForm_TypeDescriptor, BGSMessageIcon_TypeDescriptor, 0);  // src: GUESS (medium)
     if (messageIcon)
-        return (const char*)messageIcon->unk10;
+        return (const char*)messageIcon->iconName;
     // fallback lookup when obj is not a message icon
     TESBipedModelForm* fallbackStr = TESBipedModelForm::GetMessageIcon(self, arg);  // src: GUESS (medium)
     const char* defaultStr = str_Empty_19;  // src: GUESS (medium)

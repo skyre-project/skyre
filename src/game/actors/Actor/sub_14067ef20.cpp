@@ -21,9 +21,9 @@ namespace {
 // Struct_14067ef20_defaultObjMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14067ef20_defaultObjMgr {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* mountKeyword;  // 4F8  src: GUESS (low)
     unsigned char _pad_500[0x75B];
-    char unkC5B;  // C5B
+    char isInitialized;  // C5B  src: GUESS (low)
     unsigned char _pad_C5C[0x4];
 };
 static_assert(sizeof(Struct_14067ef20_defaultObjMgr) == 0xC60, "Struct_14067ef20_defaultObjMgr layout");
@@ -72,7 +72,7 @@ extern "C" TESObjectREFR* sub_14067ef20(TESObjectREFR* self /* src: GUESS (high)
     }
     if (playerCtxOk && tgtIsPlayer) {
         Struct_14067ef20_defaultObjMgr* defaultObjMgr = (Struct_14067ef20_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) BGSDefaultObjectManager
-        BGSKeyword* keywordCtx = (BGSKeyword*)(defaultObjMgr->unkC5B ? defaultObjMgr->unk4F8 : 0);  // src: GUESS (low) keyword passed to HasKeywordHelper
+        BGSKeyword* keywordCtx = (BGSKeyword*)(defaultObjMgr->isInitialized ? defaultObjMgr->mountKeyword : 0);  // src: GUESS (low) keyword passed to HasKeywordHelper
         if (!self->HasKeywordHelper(keywordCtx)) playerCtxOk = false;
     }
     if (!ref) {

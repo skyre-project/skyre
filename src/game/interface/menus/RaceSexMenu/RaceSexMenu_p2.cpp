@@ -24,7 +24,7 @@ namespace {
 // Struct_14096b4e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096b4e0_node {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char world[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_14096b4e0_node) == 0x80, "Struct_14096b4e0_node layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140967d40_ctxHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140967d40_ctxHandle {
     unsigned char _pad_0[0xD8];
-    unsigned char unkD8[0x8];  // D8  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140967d40_ctxHandle) == 0xE0, "Struct_140967d40_ctxHandle layout");
 }
@@ -183,7 +183,7 @@ void RaceSexMenu::PostCreate() {
         resp.Add(GFxValue());
 
         Struct_140967d40_ctxHandle* ctxHandle = (Struct_140967d40_ctxHandle*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
-        TESFullName* ctxSub = (TESFullName*)&ctxHandle->unkD8;  // src: GUESS (low)
+        TESFullName* ctxSub = (TESFullName*)&ctxHandle->fullName;  // src: GUESS (low)
         void* nameText = (void*)ctxSub->GetFullName();  // src: GUESS (low)
         resp.Add(GFxValue(nameText));
 
@@ -233,7 +233,7 @@ bool RaceSexMenu::ProcessMouseMove_14096b4e0(Struct_14096b4e0* mouseEvent /* src
         Struct_14096b4e0_node* node = (Struct_14096b4e0_node*)(char*)player->Get3D2();  // src: GUESS (medium)
         float oneF = kFloat_1_copy10;  // src: GUESS (high)
         basis[8] = 1.0f;
-        memcpy(nodeRotation, &node->unk7C, 0x24);
+        memcpy(nodeRotation, &node->world, 0x24);
         memcpy(basis, kVec4_Neg4p371139em8_Neg1_0_1, 0x10);
         memcpy(basis + 4, kVec4_Neg4p371139em8_0_0_0, 0x10);
 

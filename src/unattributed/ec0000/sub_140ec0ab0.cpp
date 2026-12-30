@@ -9,7 +9,7 @@ namespace {
 // Struct_140ec0ab0_request_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ec0ab0_request_v {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int isDone;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec0ab0_request_v) == 0xC, "Struct_140ec0ab0_request_v layout");
 }
@@ -30,6 +30,6 @@ extern "C" void __stdcall sub_140ec0ab0(unsigned long dwErrorCode, unsigned long
         BSSystemFileAsyncFunctor* request = (BSSystemFileAsyncFunctor*)lpOverlapped->hEvent;  // src: GUESS (medium) hEvent holds the request object
         // vtable slot +8 is the completion callback
         ((void (*)(void*, unsigned int, unsigned long))(*(const BSSystemFileAsyncFunctor_vtbl**)request)->Call)(request, status, dwNumberOfBytesTransfered);
-        (((Struct_140ec0ab0_request_v*)request)->unk08) = 1;  // mark request as done
+        (((Struct_140ec0ab0_request_v*)request)->isDone) = 1;  // mark request as done
     }
 }

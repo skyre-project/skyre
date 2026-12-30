@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140e17dd0_sub28) == 0x18, "Struct_140e17dd0_sub28 la
 namespace {
 // Struct_140e17dd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e17dd0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -40,9 +40,9 @@ extern "C" char vtbl_141a3e078[];
 extern "C" char vtbl_141a3e080[];
 
 extern "C" void* sub_140e17dd0(Struct_140e17dd0_self* self) {
-    self->unk00 = vtbl_1418ef390;
+    self->vtbl = vtbl_1418ef390;
     _ReadWriteBarrier();
-    self->unk00 = vtbl_141a3e080;
+    self->vtbl = vtbl_141a3e080;
     self->refCount = 1;
     self->unk10 = 0;
     self->unk18 = 0;

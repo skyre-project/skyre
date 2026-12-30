@@ -6,7 +6,7 @@
 namespace {
 // the part of the Composite this constructor writes; src: SHAPE (unk<offset>)
 struct Struct_141460280_composite {
-    const void* unk00;  // 00  vtable
+    const void* vtbl;  // 00  vtable  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     const void* unk18;  // 18  second vtable
     unsigned char _pad_20[0xC0];
@@ -38,10 +38,10 @@ extern "C" const void* vtbl_141ae6478[];
 
 extern "C" void* sub_141460280(Struct_141460280_composite* self /* src: GUESS (high) */) {
     bnet_TaskList_ctor(self);
-    self->unk00 = vtbl_141ae6418;
+    self->vtbl = vtbl_141ae6418;
     self->unk18 = vtbl_141ae6468;
     bnet_SharedMutex_ctor(self->lock);
-    self->unk00 = vtbl_141ae64a8;
+    self->vtbl = vtbl_141ae64a8;
     self->unk18 = vtbl_141ae64f8;
     self->unkE8 = vtbl_141ae6478;
     self->unkF0 = 0;

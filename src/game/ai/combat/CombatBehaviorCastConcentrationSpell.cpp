@@ -15,7 +15,7 @@ namespace {
 // Struct_1408b5490_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b5490_unk6A0 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408b5490_unk6A0) == 0x130, "Struct_1408b5490_unk6A0 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1408b5580_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b5580_threadCtx {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b5580_combatState* combatState;  // 6A0  src: GUESS (low)
+    Struct_1408b5580_combatState* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408b5580_threadCtx) == 0x6A8, "Struct_1408b5580_threadCtx layout");
 }
@@ -86,7 +86,7 @@ char CombatBehaviorCastConcentrationSpell::Enter() {
             unsigned int off;
         } s;
     } probe;  // src: GUESS (medium) cached pointer pair loaded in one 16-byte read
-    probe.v = _mm_loadu_si128((__m128i*)((Struct_1408b5490_unk6A0*)tlsBase->unk6A0)->unk128);
+    probe.v = _mm_loadu_si128((__m128i*)((Struct_1408b5490_unk6A0*)tlsBase->currentThread)->currentContextPtr);
     CombatBehaviorTreeNodeObjectBase* state;  // src: GUESS (low) object resolved from the cached pair
     if (probe.s.p)
         state = (CombatBehaviorTreeNodeObjectBase*)(*(uintptr_t*)probe.s.p + probe.s.off);
@@ -100,7 +100,7 @@ char CombatBehaviorCastConcentrationSpell::Enter() {
         return probeResult;  // src: GUESS (low)
     } else {
         // reset path: flag the cached block and ascend the combat behaviour thread
-        char* resetTarget = (char*)tlsBase->unk6A0;  // src: GUESS (medium)
+        char* resetTarget = (char*)tlsBase->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus(resetTarget, (char*)1);
         CombatBehaviorThread_Ascend(resetTarget);
         return probeResult;  // src: GUESS (low)
@@ -114,7 +114,7 @@ void CombatBehaviorCastConcentrationSpell::Update() {
     float* timer /* src: GUESS (low) (pair of timestamp and duration) */ = (float*)this;
     if ((DAT_14324430C - timer[0]) > timer[1]) {
         Struct_1408b5580_threadCtx* threadCtx = (Struct_1408b5580_threadCtx*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) (TLS thread-local data)
-        Struct_1408b5580_combatState_2* combatState = (Struct_1408b5580_combatState_2*)threadCtx->combatState;  // src: GUESS (low) (per-thread combat state)
+        Struct_1408b5580_combatState_2* combatState = (Struct_1408b5580_combatState_2*)threadCtx->currentThread;  // src: GUESS (low) (per-thread combat state)
         union {
             __m128i x;
             struct {
@@ -131,7 +131,7 @@ void CombatBehaviorCastConcentrationSpell::Update() {
         // Any failed check below aborts the cast and ascends the combat thread.
         if (!*(int*)(*(char**)node + 0x30) || ((bool (*)(void*, void*))(*(CombatBehaviorTreeNode_vtbl**)(node->parent))->LoadGame)(node->parent, ((Struct_1408b5580_unk158*)combatState->controller)->threadContext) || (node->children != nullptr && !CombatProjectileAimController_CheckRange(node->children)) || !CombatBehaviorContextMagic_CheckAim(node, fCombatMagicConcentrationFiringArcMult * fCombatMagicProjectileFiringArc)) {
             CombatBehaviorContextMagic_StopCast(node);
-            CombatBehaviorThread_Ascend(threadCtx->combatState);  // Ascend the combat thread
+            CombatBehaviorThread_Ascend(threadCtx->currentThread);  // Ascend the combat thread
         }
         *(float*)timer = DAT_14324430C;  // restart the throttle window
         timer[1] = 0.25f;

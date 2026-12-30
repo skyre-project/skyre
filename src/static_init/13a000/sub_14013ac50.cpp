@@ -6,7 +6,7 @@ namespace {
 // Struct_14013ac50_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013ac50_vt {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int baseOffset;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013ac50_vt) == 0x8, "Struct_14013ac50_vt layout");
 }
@@ -25,7 +25,7 @@ extern "C" char* sub_14013ac50(char* ioBase /* src: GUESS (medium) */, char free
   long long d = (long long)*(int*)(*(char**)obj + 4);
   *(void**)(obj + d) = (void*)std_basic_stringstream_char_std_char_traits_char_std_allocator_char_vftable_98;
   Struct_14013ac50_vt* vt = (Struct_14013ac50_vt*)*(char**)obj;
-  long long d2 = (long long)vt->unk04;
+  long long d2 = (long long)vt->baseOffset;
   *(int*)(ioBase + d2 - 0x9c) = (int)(d2 - 0x98);
   std_basic_stringbuf_char_dtor(ioBase - 0x80);
   sub_10000000000000139(ioBase - 0x78);

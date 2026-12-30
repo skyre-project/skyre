@@ -11,7 +11,7 @@
 namespace {
 // Struct_140c8e110_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8e110_tbl_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char createFunc[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c8e110_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8e110_item {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8e110_item) == 0x1C, "Struct_140c8e110_item layout");
 }
@@ -100,7 +100,7 @@ extern "C" uint64_t sub_140c8e110(hkpShapeCollectionAgent* self /* src: GUESS (m
                 slot->id = i;
 
                 hkpCollisionDispatcher* tbl = collisionIn->dispatcher;
-                int64_t rowIdx = ((Struct_140c8e110_item*)ctx.item)->unk18;
+                int64_t rowIdx = ((Struct_140c8e110_item*)ctx.item)->shapeType;
                 int64_t colIdx = *(int32_t*)&bodyB->shape->type;
                 uint64_t baseOff = (uint64_t)&tbl->agent2TypesPred[0];
                 if ((uint32_t)collisionIn->createPredictiveAgents == 0) {
@@ -108,7 +108,7 @@ extern "C" uint64_t sub_140c8e110(hkpShapeCollectionAgent* self /* src: GUESS (m
                 }
                 uint8_t typeIdx = *(uint8_t*)(baseOff + (rowIdx << 5) + colIdx);
                 typedef void*(__fastcall * CreateFn)(IterContext*, uint64_t, uint64_t*, uint64_t);
-                CreateFn fn = *(CreateFn*)&((Struct_140c8e110_tbl_el*)&tbl->agent2Func)[(uint64_t)typeIdx].unk00[0];
+                CreateFn fn = *(CreateFn*)&((Struct_140c8e110_tbl_el*)&tbl->agent2Func)[(uint64_t)typeIdx].createFunc[0];
                 slot->obj = fn(&ctx, (uint64_t)bodyB, (uint64_t*)collisionIn, (uint64_t)self->contactMgr);
             } else {
                 void* entryObj = arr->data[idx64].obj;

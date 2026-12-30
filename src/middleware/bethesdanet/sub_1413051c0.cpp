@@ -7,8 +7,8 @@ namespace {
 // Struct_1413051c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413051c0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char lock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* session;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413051c0_a1) == 0x18, "Struct_1413051c0_a1 layout");
 }
@@ -27,10 +27,10 @@ struct ReadLockRelease {
 }
 
 extern "C" const char* sub_1413051c0(Struct_1413051c0_a1* self /* src: GUESS (medium) */) {
-    void* unk08 = &self->unk08;
+    void* unk08 = &self->lock;
     if (unk08) ((void (*)(void*))bnet_SharedMutex_lock_shared)(unk08);
     ReadLockRelease g{unk08};
-    void* Ptr = self->unk10;
+    void* Ptr = self->session;
     const char* text;
     if (Ptr)
         text = bnet_Session_GetText_Locked_08740(Ptr);

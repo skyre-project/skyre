@@ -13,7 +13,7 @@ namespace {
 // Struct_140ce3a50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce3a50_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long lastPerformanceCount;  // 08  src: GUESS (low) (field of BSTimer)
 };
 static_assert(sizeof(Struct_140ce3a50_self) == 0x10, "Struct_140ce3a50_self layout");
 }
@@ -70,7 +70,7 @@ long long BSTimer::Enable() {
         fields[0xD] = remaining;
         if (!remaining) {
             // counter hit zero: recompute the scaled delta fields
-            double scaled = (double)(long long)(BSTimer_GetHighPrecisionTime(self) - self->unk08)  // src: GUESS (low)
+            double scaled = (double)(long long)(BSTimer_GetHighPrecisionTime(self) - self->lastPerformanceCount)  // src: GUESS (low)
                             / (double)g_fTimerTicksPerMs;  // src: GUESS (low) (scaled delta value)
             int delta = (int)(long long)scaled;  // src: GUESS (low) (truncated scaled delta)
             remaining = delta - fields[0xB];

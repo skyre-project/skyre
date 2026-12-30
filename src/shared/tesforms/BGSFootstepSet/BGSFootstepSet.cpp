@@ -27,7 +27,7 @@ namespace {
 // Struct_14031ce20_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14031ce20_v3 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031ce20_v3) == 0x34, "Struct_14031ce20_v3 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14031cc70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14031cc70_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSFootstepSet)
 };
 static_assert(sizeof(Struct_14031cc70_self) == 0x28, "Struct_14031cc70_self layout");
 }
@@ -150,7 +150,7 @@ long long BGSFootstepSet::Construct() {
         self->TESForm::Construct();  // base ctor (TESForm)
         (*(void**)self) = BGSFootstepSet_vftable;  // BGSFootstepSet vtable
         // +0x20: array of 5 elements, 0x18 bytes each, built through the EH vector ctor/dtor pair
-        EHVectorConstructorIterator(((Struct_14031cc70_self*)self)->unk20, 0x18, 5, sub_14031d250, BGSFootstepSet_dtor_1d290);
+        EHVectorConstructorIterator(((Struct_14031cc70_self*)self)->entries, 0x18, 5, sub_14031d250, BGSFootstepSet_dtor_1d290);
         self->formType = 0x6f;
     } catch (...) {
         throw;
@@ -202,7 +202,7 @@ bool BGSFootstepSet::Load(TESFile* mod /* src: COMMONLIB (Load a_mod) */) {
                         file->ReadUInt32Array_1401d8e30(buf, dwordCount);
 
                         unsigned int* pCount = counts;
-                        unsigned int* pSize = &setRecord->unk30;
+                        unsigned int* pSize = &setRecord->count;
                         u64 nArr = 5;
                         do {
                             void** pData = (void**)((char*)pSize - 0x10);

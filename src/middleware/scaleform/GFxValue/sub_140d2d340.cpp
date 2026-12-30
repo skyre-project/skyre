@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140d2d340_v13) == 0x20, "Struct_140d2d340_v13 layout
 namespace {
 // Struct_140d2d340_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2d340_v8 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* bytes;                        // 10  src: GUESS (medium)
@@ -102,9 +102,9 @@ extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUE
     unsigned long long opcodePosition = 0;
     if (bufferData) {
         bufferData->bytes = 0;
-        bufferData->unk00 = GRefCountImplCore_vftable;
+        bufferData->vtbl = GRefCountImplCore_vftable;
         _ReadWriteBarrier();
-        bufferData->unk00 = GASActionBufferData_vftable;
+        bufferData->vtbl = GASActionBufferData_vftable;
         bufferData->refCount = 1;
         bufferData->byteCount = 0;
         bufferData->unk20 = 0;

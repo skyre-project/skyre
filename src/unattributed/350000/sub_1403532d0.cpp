@@ -16,10 +16,10 @@ namespace {
 // Struct_1403532d0_item: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Script, field names from there)
 struct Struct_1403532d0_item {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0xC];
     unsigned char header[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403532d0_item) == 0x30, "Struct_1403532d0_item layout");
 }
@@ -48,13 +48,13 @@ extern "C" char sub_1403532d0(SCRIPT_PARAMETER* self /* src: GUESS (low) (unused
                 char* handle = 0;  // src: GUESS (medium) (out param of BSPointerHandle::get)
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)handles + handleIdx, &handle);
                 Struct_1403532d0_item* item = (Struct_1403532d0_item*)handle;  // src: GUESS (medium) (resolved reference, null when handle is empty)
-                if (item && (char*)item != excludedRef && !((unsigned char)(item->unk10 >> 11) & 1)) {
+                if (item && (char*)item != excludedRef && !((unsigned char)(item->formFlags >> 11) & 1)) {
                     Script_AddPendingDisabledReference((TESObjectREFR*)item, 0);
                     ((char*)ctx)[8] |= 1;
                 }
                 if (item) {
                     // refcount release; on last release, drop the held object
-                    unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&item->unk28, -1) - 1;  // src: GUESS (medium) (value after atomic decrement)
+                    unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&item->refCount, -1) - 1;  // src: GUESS (medium) (value after atomic decrement)
                     if ((newRefCount & 0x3FF) == 0) {
                         char* releaseTarget = (char*)&item->header;  // src: GUESS (low) (embedded object with a release vfunc at +8)
                         ((NiRefObject*)releaseTarget)->DeleteThis();

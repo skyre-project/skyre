@@ -15,7 +15,7 @@ namespace {
 // Struct_1403a97a0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a97a0_owner {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* parentQuest;  // 98  src: GUESS (low) (field of BGSScene)
 };
 static_assert(sizeof(Struct_1403a97a0_owner) == 0xA0, "Struct_1403a97a0_owner layout");
 }
@@ -47,7 +47,7 @@ int BGSScene__SetCurrentActionCompleteFunctor::sub_1403a97a0(BGSSceneAction* act
     Ctx* ctx /* src: GUESS (medium) */ = (Ctx*)this;
     if (!action) return 1;
     int refHandle;  // src: GUESS (medium)
-    TESQuest_GetAliasedRef((TESQuest*)((Struct_1403a97a0_owner*)ctx->owner)->unk98, &refHandle, action->actorID);
+    TESQuest_GetAliasedRef((TESQuest*)((Struct_1403a97a0_owner*)ctx->owner)->parentQuest, &refHandle, action->actorID);
     TESObjectREFR* refObj = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(&refHandle, &refObj);
     Ref refGuard;  // src: GUESS (low)

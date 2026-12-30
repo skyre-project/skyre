@@ -11,7 +11,7 @@ namespace {
 // Struct_1401893c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401893c0_this {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long inlineRefID;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401893c0_this) == 0x20, "Struct_1401893c0_this layout");
 }
@@ -82,7 +82,7 @@ void ExtraMissingLinkedRefIDs::Append(BGSKeyword* elemA /* src: GUESS (medium) *
         SmallArray16_AllocateBuffer(hdr);
     } else {
         unsigned long long oldHdr0 = (unsigned long long)*hdr;  // src: GUESS (medium) saved header word 0
-        unsigned long long oldHdr1 = ((Struct_1401893c0_this*)this)->unk18;  // src: GUESS (medium) saved header word 1
+        unsigned long long oldHdr1 = ((Struct_1401893c0_this*)this)->inlineRefID;  // src: GUESS (medium) saved header word 1
         u64 hi = 0;  // src: GUESS (high) high half of 128-bit multiply
         unsigned long long size = _umul128(0x10, newc, &hi);  // src: GUESS (high) byte size of new buffer
         if (hi != 0) {

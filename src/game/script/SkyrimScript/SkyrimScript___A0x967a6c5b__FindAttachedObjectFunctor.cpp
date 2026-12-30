@@ -11,7 +11,7 @@ namespace {
 // Struct_1409c0a40_chain: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c0a40_chain {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* type;  // 08  src: GUESS (low) (field of BSScript__Object)
 };
 static_assert(sizeof(Struct_1409c0a40_chain) == 0x10, "Struct_1409c0a40_chain layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1409c0a40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c0a40_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* name;                        // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c0a40_cur) == 0x18, "Struct_1409c0a40_cur layout");
@@ -41,7 +41,7 @@ unsigned SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::sub_1409c0a40(ch
     SKD_FN(1409c0a40);
     Struct_1409c0a40_cur* cur = 0;  // src: GUESS (medium)  node currently being examined
     char* held = 0;  // src: GUESS (medium)  node whose reference this walk holds
-    char* first = ((Struct_1409c0a40_chain*)chain)->unk08;  // src: GUESS (medium)  head of the chain
+    char* first = ((Struct_1409c0a40_chain*)chain)->type;  // src: GUESS (medium)  head of the chain
     if (first) {
         cur = (Struct_1409c0a40_cur*)first;
         _InterlockedIncrement((volatile long*)first);
@@ -50,7 +50,7 @@ unsigned SkyrimScript___A0x967a6c5b__FindAttachedObjectFunctor::sub_1409c0a40(ch
             // Stop once a match has already been stored.
             if (this->foundObject != nullptr)
                 break;
-            if (cur->unk08 == (char*)(*(void**)&this->scriptTypeName)) {
+            if (cur->name == (char*)(*(void**)&this->scriptTypeName)) {
                 if (chain) {
                     BSScript_Object_IncRef((BSScript__Object*)chain);
                     this->foundObject = chain;

@@ -131,7 +131,7 @@ static_assert(sizeof(Struct_140f71d40_kfData4) == 0x40, "Struct_140f71d40_kfData
 namespace {
 // Struct_140f71d40_interp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f71d40_interp {
-    Struct_140f71d40_unk00* unk00;  // 00
+    Struct_140f71d40_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned short flags;  // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
@@ -298,7 +298,7 @@ static_assert(sizeof(Struct_140f722e0_targetObj) == 0x10, "Struct_140f722e0_targ
 namespace {
 // Struct_140f722e0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f722e0_target {
-    Struct_140f722e0_unk00* unk00;  // 00
+    Struct_140f722e0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     void* rollInterpolator;  // 58  src: GUESS (medium)
 };
@@ -556,7 +556,7 @@ void NiOldAnimationConverter::ConvertLookAtController(NiTimeControllerRecord* pk
     }
 
     (*(void (**)(void*, void*, uint32_t))((char*)*ctrl + 0x1a0))(ctrl, interp, 0);
-    (*(void (**)(void*))(interp->unk00)->unk188)(interp);
+    (*(void (**)(void*))(interp->vtbl)->unk188)(interp);
     if (created)
         (*(void (**)(void*, void*))((char*)*ctrl + 0x140))(ctrl, target);
     if (target)
@@ -631,10 +631,10 @@ void NiOldAnimationConverter::ConvertRollController(NiTimeControllerRecord* self
             goto LABEL_21;
         }
         NiOldAnimationConverter_SynchronizeTimeControllers(self, child);
-        (*(void (**)(char*, float*, float*))(target->unk00)->unk190)((char*)target, &timingB, &timingA);
+        (*(void (**)(char*, float*, float*))(target->vtbl)->unk190)((char*)target, &timingB, &timingA);
         ((NiInterpolator*)target)->GuaranteeTimeRange(timingB, timingA);
         (*(void (**)(char*))(*(char**)child + 0x1a8))((char*)child);
-        (*(void (**)(char*))(target->unk00)->unk188)((char*)target);
+        (*(void (**)(char*))(target->vtbl)->unk188)((char*)target);
     }
 LABEL_25:
     NiObjectNET_RemoveController(ownerNode, (NiTimeController*)self);

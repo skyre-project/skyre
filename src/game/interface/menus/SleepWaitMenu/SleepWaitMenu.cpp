@@ -92,7 +92,7 @@ namespace {
 // Struct_140974e00_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140974e00_data {
     unsigned char _pad_0[0x20];
-    bool unk20;  // 20
+    bool isSleeping;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140974e00_data) == 0x21, "Struct_140974e00_data layout");
 }
@@ -297,7 +297,7 @@ __int64 SleepWaitMenu::ProcessMessage(UIMessage* msg) {
             Struct_140974e00_data* data = (Struct_140974e00_data*)*(char**)&msg->data;
             bool b;
             if (data) {
-                b = data->unk20;
+                b = data->isSleeping;
                 this->isSleeping = b;
             } else {
                 b = this->isSleeping;

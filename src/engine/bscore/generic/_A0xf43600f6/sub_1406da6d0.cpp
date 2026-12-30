@@ -10,7 +10,7 @@ struct Opaque_1406da6d0_magicFunctor;
 namespace {
 // Struct_1406da6d0_listData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406da6d0_listData {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -26,7 +26,7 @@ extern "C" long long sub_1406da6d0(_A0xf43600f6__CastAliasSpellVisitor* self /* 
     unsigned count = listData->count;  // src: GUESS (medium)
     if (!count)
         return 1;
-    long long* begin = (long long*)listData->unk00;  // src: GUESS (medium)
+    long long* begin = (long long*)listData->entries;  // src: GUESS (medium)
     long long* end = begin + count;  // src: GUESS (medium)
     if (begin != end) {
         do {

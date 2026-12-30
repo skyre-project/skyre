@@ -20,7 +20,7 @@ namespace {
 // Struct_140f6ecb0_keys: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f6ecb0_keys {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float keyValue;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6ecb0_keys) == 0x8, "Struct_140f6ecb0_keys layout");
 }
@@ -82,7 +82,7 @@ float NiFloatKey::GenInterp(float sampleTime /* src: GUESS (medium) */, char* ke
     unsigned int loBits = 0xFF7FFFFFu;  // src: GUESS (high) bit pattern of -FLT_MAX
     float negMax = *(float*)&loBits;  // src: GUESS (high) bit pattern of -FLT_MAX
     if (keyCount == 1 || sampleTime == negMax)
-        return ((Struct_140f6ecb0_keys*)keys)->unk04;
+        return ((Struct_140f6ecb0_keys*)keys)->keyValue;
 
     unsigned int lastIndex = keyCount - 1;  // src: GUESS (high) loop bound
     float cachedKey = *(float*)(keys + (unsigned int)((unsigned int)keyStride * (unsigned int)*cachedIndex));  // src: GUESS (medium) key at cache

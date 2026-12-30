@@ -11,7 +11,7 @@ struct TESForm;
 namespace {
 // Struct_1403aefc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403aefc0_entry {
-    void* unk00;  // 00
+    void* sounds;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -30,7 +30,7 @@ extern "C" void sub_1403aefc0(long long* slots /* src: GUESS (medium) */, TESNPC
             if (entry) {
                 unsigned long long count = entry->count;  // src: GUESS (medium) entry count
                 if ((unsigned int)count) {
-                    unsigned int** begin = (unsigned int**)entry->unk00;  // src: GUESS (medium) entry array start
+                    unsigned int** begin = (unsigned int**)entry->sounds;  // src: GUESS (medium) entry array start
                     unsigned int** end = &begin[count];  // src: GUESS (medium) one past last element
                     for (; begin != end; ++begin) {
                         unsigned int* record = *begin;  // src: GUESS (medium) referenced record

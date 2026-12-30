@@ -9,7 +9,7 @@ namespace {
 // Struct_141425980_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141425980_a1 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141425980_a1) == 0x21FC0, "Struct_141425980_a1 layout");
 }
@@ -99,7 +99,7 @@ extern "C" uint64_t* sub_141425980(Struct_141425980_a1* self, void* owner /* src
         }
         bnet_Request_ctor_d39a0(self, 1, urlText, 1, 0, 0);
         *(uint64_t*)self = (uint64_t)bnet_HttpRequest_bool_vftable;
-        JsonWriter_ctor_ffec0(&self->unk21FB8);
+        JsonWriter_ctor_ffec0(&self->jsonWriter);
         ((uint64_t*)self)[0x4605] = callback[0];
         ((uint64_t*)self)[0x4606] = callback[1];
         callback[0] = 0;

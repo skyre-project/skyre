@@ -30,7 +30,7 @@ extern "C" char sub_1403327d0(TESObjectREFR* self /* src: GUESS (low) */, __int6
     }
     *snowFlag = snowAmount;
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[_tls_index];  // src: GUESS (high) (per-thread debug block)
-    if (tlsData->unk600) {  // debug logging enabled
+    if (tlsData->systemOutput) {  // debug logging enabled
         ConsoleLog_PrintLine(g_pConsoleLog, "GetIsSnowing >> %0.2f", snowAmount);
     }
     return 1;

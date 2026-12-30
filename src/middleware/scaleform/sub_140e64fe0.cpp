@@ -16,7 +16,7 @@ namespace {
 // Struct_140e64fe0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e64fe0_a1 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char subShapes[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e64fe0_a1) == 0x88, "Struct_140e64fe0_a1 layout");
 }
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_140e64fe0(GFxMeshSet* meshSet /* src: GUESS (medium)
     arr->size = newSize;
     GFxTexture9Grid_ctor((char*)&((Struct_140e64fe0_a0_el*)base)[newSize], other);
 
-    ArrayHeader* arr2 = (ArrayHeader*)((Struct_140e64fe0_a1*)meshSet)->unk80;
+    ArrayHeader* arr2 = (ArrayHeader*)((Struct_140e64fe0_a1*)meshSet)->subShapes;
     uint64_t oldSize2 = arr2->size;
     uint64_t cap2 = arr2->capacity;
     uint64_t newSize2 = oldSize2 + 1;

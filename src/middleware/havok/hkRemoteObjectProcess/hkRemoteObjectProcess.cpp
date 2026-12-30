@@ -9,7 +9,7 @@
 namespace {
 // Struct_141124000_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141124000_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -42,7 +42,7 @@ void* hkRemoteObjectProcess::Construct_141124000() {
     Struct_141124000_p* p = self;
     p->memSizeAndFlags = 0x1FFFF;
     p->unk18 = 1;
-    p->unk00 = vtbl_141a98580;
+    p->vtbl = vtbl_141a98580;
     p->unk10 = vtbl_141a985a0;
     p->entries = 0;
     p->entryCount = 0;

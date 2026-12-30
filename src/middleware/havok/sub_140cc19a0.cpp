@@ -11,7 +11,7 @@ namespace {
 struct Struct_140cc19a0_a1 {
     unsigned char _pad_0[0x28];
     void* keys;                        // 28
-    int unk30;                          // 30
+    int keyCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140cc19a0_a1) == 0x38, "Struct_140cc19a0_a1 layout");
@@ -36,7 +36,7 @@ extern "C" void* sub_140cc19a0(Struct_140cc19a0_a1* parser /* name src: FO4_PDB 
     void* r = hkXmlStreamParser_getBlockName((char*)parser, &nameBuf);
     result = write_hkOstream_hkSubString_const(stream, r);
     index = 0;
-    if (parser->unk30 > 0) {
+    if (parser->keyCount > 0) {
         offset = 0;
         do {
             key = *(void**)((char*)parser->keys + offset);
@@ -48,7 +48,7 @@ extern "C" void* sub_140cc19a0(Struct_140cc19a0_a1* parser /* name src: FO4_PDB 
             result = write_hkOstream_hkSubString_const(stream, 0);
             ++index;
             offset += 8;
-        } while (index < parser->unk30);
+        } while (index < parser->keyCount);
     }
     return result;
 }

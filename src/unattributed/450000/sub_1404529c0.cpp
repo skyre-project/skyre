@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1404529c0_unk00_el) == 0x30, "Struct_1404529c0_unk00
 namespace {
 // Struct_1404529c0_listBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404529c0_listBase {
-    Struct_1404529c0_unk00_el* unk00;  // 00
+    Struct_1404529c0_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404529c0_listBase) == 0x8, "Struct_1404529c0_listBase layout");
 }
@@ -53,7 +53,7 @@ __forceinline void fillRec(Rec* r, char* src /* src: GUESS (medium) */) {
 extern "C" long long sub_1404529c0(Struct_1404529c0_listBase* listBase /* src: GUESS (medium) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (high) */, ObjectListItem* src /* src: GUESS (medium) */) {
     long long lastValue = startIndex;  // src: GUESS (low)
     unsigned int unrolledCount = 0;  // src: GUESS (medium)
-    Rec* dst = (Rec*)(listBase->unk00)[(size_t)startIndex].unk00;  // src: GUESS (medium)
+    Rec* dst = (Rec*)(listBase->entries)[(size_t)startIndex].unk00;  // src: GUESS (medium)
     if (count >= 4) {
         unsigned int blockIters = ((count - 4) >> 2) + 1;  // src: GUESS (medium)
         u64 blockCounter = blockIters;  // src: GUESS (medium)

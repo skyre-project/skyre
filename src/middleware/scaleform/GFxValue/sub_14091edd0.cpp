@@ -6,7 +6,7 @@ namespace {
 // Struct_14091edd0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091edd0_v2 {
     unsigned char _pad_0[0x170];
-    long long unk170;  // 170
+    long long craftItem;  // 170  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091edd0_v2) == 0x178, "Struct_14091edd0_v2 layout");
 }
@@ -89,6 +89,6 @@ struct FxResponseArgs1 : FxResponseArgsBase {
 extern "C" void sub_14091edd0(Struct_14117a8a0* self /* src: GUESS (medium) */) {
     Struct_14091edd0_v2* unk18 = (Struct_14091edd0_v2*)self->menu;
     FxResponseArgs1 args;
-    args.Add(GFxValue(unk18->unk170 == 0));
+    args.Add(GFxValue(unk18->craftItem == 0));
     FxDelegateArgs_Respond(self, (long long*)&args);
 }

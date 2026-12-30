@@ -15,7 +15,7 @@ namespace {
 // Struct_1408061c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408061c0_entry {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int targetHandle;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408061c0_entry) == 0x10, "Struct_1408061c0_entry layout");
 }
@@ -79,7 +79,7 @@ bool VATS::CalculateProbableKillShot(Actor* actor /* src: GUESS (high) */) {
                     char** end = it + count;  // src: GUESS (medium)
                     for (; it != end; ++it) {
                         Struct_1408061c0_entry* entry = (Struct_1408061c0_entry*)*it;  // src: GUESS (medium)
-                        if (entry && entry->unk0C == ctx.formId) {
+                        if (entry && entry->targetHandle == ctx.formId) {
                             float contrib = HitData_PredictVATSCommandHealthDamage(entry);  // src: GUESS (medium)
                             ctx.total = ctx.total - Actor_DifficultyLevelAdjustHealthModifier(ctx.actor, -contrib, 0.0f);
                         }

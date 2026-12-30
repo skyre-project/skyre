@@ -21,7 +21,7 @@ namespace {
 // Struct_141066c60_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141066c60_p10 {
     unsigned char _pad_0[0x230];
-    unsigned char unk230[0x8];  // 230  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141066c60_p10) == 0x238, "Struct_141066c60_p10 layout");
 }
@@ -113,7 +113,7 @@ void bhkCharacterController::ProcessHurtfulBody(hkpWorldObject* hurtBody /* src:
     }
 
     Struct_141066c60_p10* ownerState = (Struct_141066c60_p10*)obj->pad10;
-    const __m128* srcVec = ownerState ? (const __m128*)&ownerState->unk230 : &kVec4_Zero_copy2;
+    const __m128* srcVec = ownerState ? (const __m128*)&ownerState->linearVelocity : &kVec4_Zero_copy2;
     __m128 srcVel = *srcVec;
 
     volatile float savedX, s1, s2;

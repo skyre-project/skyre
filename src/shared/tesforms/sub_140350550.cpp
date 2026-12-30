@@ -33,7 +33,7 @@ extern "C" char sub_140350550(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         return 1;
     } else {
         ModuleTlsBlock* threadLocal = *(ModuleTlsBlock**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS block
-        if (threadLocal->unk600) {
+        if (threadLocal->systemOutput) {
             ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) log output sink
             const char* editorID = form->GetFormEditorID();  // src: GUESS (medium) form editor ID for message
             logSink->PrintLine(str_SCannotBeMoved, editorID);

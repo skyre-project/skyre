@@ -16,7 +16,7 @@ namespace {
 // Struct_141174fc0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141174fc0_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* refObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141174fc0_entry) == 0x28, "Struct_141174fc0_entry layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_141174fc0(clib::BSTScatterTable* self /* src: GUESS (medium)
                 if (table[1]) {
                     Struct_141174fc0_entry* entry = (Struct_141174fc0_entry*)table[0];  // src: GUESS (medium)
                     if (entry) {
-                        Struct_141174fc0_refObj* refObj = (Struct_141174fc0_refObj*)entry->unk20;  // src: GUESS (medium)
+                        Struct_141174fc0_refObj* refObj = (Struct_141174fc0_refObj*)entry->refObject;  // src: GUESS (medium)
                         if (refObj) {
                             long refCount = refObj->refCount;  // src: GUESS (medium)
                             long expected, desired;  // src: GUESS (low)

@@ -27,7 +27,7 @@ extern "C" char sub_14033c980(TESObjectREFR* self /* src: GUESS (medium) */, uns
     double matchValue = matchF;  // src: GUESS (medium)
     *result = matchValue;
     // debug log gated by per-thread flag at +0x600
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "IsWardState>> %0.2f", matchValue);  // ConsoleLog::PrintLine
     return 1;
 }

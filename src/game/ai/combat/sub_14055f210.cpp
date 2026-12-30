@@ -42,7 +42,7 @@ extern "C" void CombatBehaviorThread_Descend(void* a, void* b);  // 140872ff0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" void sub_14055f210(Struct_14055f210_self* self /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS slot array
-    Struct_14055f210_threadSlot* threadSlot = (Struct_14055f210_threadSlot*)&tls[g_tls_index]->unk6A0;  // src: GUESS (low) pointer to slot at +0x6a0
+    Struct_14055f210_threadSlot* threadSlot = (Struct_14055f210_threadSlot*)&tls[g_tls_index]->currentThread;  // src: GUESS (low) pointer to slot at +0x6a0
     unsigned int newState = sub_14086fae0(&self->unk01, threadSlot->context->unk138, (char*)(uintptr_t)self->state);  // src: GUESS (low) value written back to self+4
     self->state = newState;
     Opaque_14055f210_ctx* ctx = (Opaque_14055f210_ctx*)threadSlot->context;  // src: GUESS (low) object for dispatch

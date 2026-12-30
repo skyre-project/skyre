@@ -10,7 +10,7 @@ namespace {
 // Struct_140b66c20_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b66c20_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* collidable;  // 08  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ extern "C" __declspec(safebuffers) void** sub_140b66c20(hkpCachingShapePhantom* 
         char* off = 0;
         do {
             void* obj = *(void**)((char*)A->collisionDetails.data + (size_t)off);
-            void* sec = ((Struct_140b66c20_data*)((char*)A->collisionDetails.data + (size_t)off))->unk08;
+            void* sec = ((Struct_140b66c20_data*)((char*)A->collisionDetails.data + (size_t)off))->collidable;
             result = (*(void** (**)(void*, void*, void*, void*, void*))(*(char**)obj + 0x40))(
                 obj, (char*)&A->collidable, sec, inputCopy, &ownerRef);
             ++i;

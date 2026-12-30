@@ -6,7 +6,7 @@ namespace {
 // Struct_1412efab0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412efab0_obj {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412efab0_obj) == 0x1A78, "Struct_1412efab0_obj layout");
 }
@@ -33,6 +33,6 @@ extern "C" void* sub_1412efab0(void* self /* src: GUESS (medium) */, long long a
     rec.v = sub_141378710(p, a2, a3, a4, callback, 0);
     rec.f = bnet_DeleteObject_ede90;
     Struct_1412efab0_obj* obj = (Struct_1412efab0_obj*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(obj->unk1A70, self, &rec.v);
+    bnet_Network_StartRequest(obj->network, self, &rec.v);
     return self;
 }

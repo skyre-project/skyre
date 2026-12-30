@@ -53,7 +53,7 @@ namespace {
 // Struct_1408f8680_stateB8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f8680_stateB8 {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float cameraOffset;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f8680_stateB8) == 0x6C, "Struct_1408f8680_stateB8 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1408f8680_curState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f8680_curState {
     unsigned char _pad_0[0xD4];
-    float unkD4;  // D4
+    float yawOffset;  // D4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f8680_curState) == 0xD8, "Struct_1408f8680_curState layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_1408f9bb0_nextState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f9bb0_nextState {
     unsigned char _pad_0[0xD4];
-    float unkD4;                        // D4
+    float yawOffset;                        // D4  src: GUESS (medium)
     unsigned int unkD8;                 // D8
 };
 static_assert(sizeof(Struct_1408f9bb0_nextState) == 0xDC, "Struct_1408f9bb0_nextState layout");
@@ -765,7 +765,7 @@ namespace {
 // Struct_1408fc120_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408fc120_src {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fc120_src) == 0x50, "Struct_1408fc120_src layout");
 }
@@ -944,7 +944,7 @@ void PlayerCamera::Update() {
                 Struct_1408f8680_stateB8* stateB8 = (Struct_1408f8680_stateB8*)this->cameraStates[0];
                 TESCameraState* curState = this->currentState;
                 if (((char*)curState) == (char*)stateB8) {
-                    float f = stateB8->unk68;
+                    float f = stateB8->cameraOffset;
                     float v = obj2->GetHeading(0);
                     this->yaw = v + f;
                 } else {
@@ -954,7 +954,7 @@ void PlayerCamera::Update() {
                     }
                     if (cond) {
                         float v = obj2->GetHeading(0);
-                        this->yaw = v + ((Struct_1408f8680_curState*)curState)->unkD4;
+                        this->yaw = v + ((Struct_1408f8680_curState*)curState)->yawOffset;
                     }
                 }
             }
@@ -1104,7 +1104,7 @@ void PlayerCamera::ProcessStateTransition() {
 
         Struct_1408f9bb0_nextState* nextState = (Struct_1408f9bb0_nextState*)self->cameraStates[9];  // src: GUESS (medium) next state
         if ((char*)sp.p == (char*)nextState) {
-            nextState->unkD4 = fHorseDismountYawCorrection_Camera;
+            nextState->yawOffset = fHorseDismountYawCorrection_Camera;
             nextState->unkD8 = 0;
             player = g_pPlayer;
         }
@@ -1701,7 +1701,7 @@ void* PlayerCamera::GetTargetPosition(void* out__p) {
     *(float*)&out->z = defZ;
     // Default vector is written first; a valid source overrides it below.
     if (src) {
-        *out = *(const Vec3_1408fc120*)src->unk48;
+        *out = *(const Vec3_1408fc120*)src->position;
     }
     return out;
 }

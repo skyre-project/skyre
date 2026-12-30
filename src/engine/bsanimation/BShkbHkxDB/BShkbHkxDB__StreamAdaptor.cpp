@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140bc9620_unk00) == 0x38, "Struct_140bc9620_unk00 la
 namespace {
 // Struct_140bc69c0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc69c0_inner {
-    Struct_140bc69c0_unk00* unk00;  // 00
+    Struct_140bc69c0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int refCountAndFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
@@ -61,7 +61,7 @@ void** BShkbHkxDB__StreamAdaptor::Destruct_140bc69c0() {
     do {
         flags = inner->refCountAndFlags;
     } while (flags != _InterlockedCompareExchange((volatile long*)&inner->refCountAndFlags, flags & (long)0xFFFFFFF1u, flags));
-    (*(void (**)(void*))(inner->unk00)->unk10)(inner);
+    (*(void (**)(void*))(inner->vtbl)->unk10)(inner);
     Struct_140bc69c0_inner* refHolder = (Struct_140bc69c0_inner*)((void**)this)[2];  // src: GUESS (low)
     if (refHolder) {
         long refCount = refHolder->refCountAndFlags;  // src: GUESS (low)

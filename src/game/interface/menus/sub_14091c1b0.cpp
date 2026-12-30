@@ -5,7 +5,7 @@
 namespace {
 // Struct_14091c1b0_ownerSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091c1b0_ownerSlot {
-    void* unk00;  // 00
+    void* entryData;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091c1b0_ownerSlot) == 0x8, "Struct_14091c1b0_ownerSlot layout");
 }
@@ -14,7 +14,7 @@ extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_14091c1b0(Struct_14091c1b0_ownerSlot* ownerSlot /* src: GUESS (low) */) {
-    Owner* owner = (Owner*)ownerSlot->unk00;  // src: GUESS (medium)
+    Owner* owner = (Owner*)ownerSlot->entryData;  // src: GUESS (medium)
     if (owner) {
         InventoryEntryData_dtor(owner);
         operator_delete_sized(owner, 0x18);

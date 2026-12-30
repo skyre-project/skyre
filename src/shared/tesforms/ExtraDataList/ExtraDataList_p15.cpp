@@ -20,23 +20,23 @@ namespace {
 // Struct_140172810_extraData_presence: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140172810_extraData_presence {
     unsigned char _pad_0[0x14];
-    unsigned char unk14;  // 14
+    unsigned char presenceBits;  // 14  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140162e90_refObj_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140162e90_refObj_v {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70
+    unsigned char extraList[0x8];  // 70  src: GUESS (low) (field of TESObjectREFR)
 };
 }
 namespace {
 // Struct_140162e90_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140162e90_refObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x4];
 };
 }
@@ -57,9 +57,9 @@ namespace {
 // Struct_140172d30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140172d30_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // +10
+    unsigned int formFlags;  // +10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140172d30_obj) == 0x78, "Struct_140172d30_obj layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140172d30_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140172d30_handleObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140172d30_handleObj) == 0x18, "Struct_140172d30_handleObj layout");
@@ -76,7 +76,7 @@ namespace {
 // Struct_1401692e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401692e0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
 };
 static_assert(sizeof(Struct_1401692e0_self) == 0x20, "Struct_1401692e0_self layout");
 }
@@ -105,8 +105,8 @@ ExtraTextDisplayData* ExtraDataList::GetTextData() {
     guard.p = smartPtrObj;
     Struct_140162e90_refObj_v* refObj = (Struct_140162e90_refObj_v*)smartPtrObj;  // src: GUESS (medium) (ref-counted object)
     BSExtraData* record;  // src: GUESS (medium) (record 0x99 result)
-    if (refObj && Bit_(refObj->unk10, 5)) {
-        record = (BSExtraData*)BaseExtraList_GetExtraByType(refObj->unk70, 0x99);
+    if (refObj && Bit_(refObj->formFlags, 5)) {
+        record = (BSExtraData*)BaseExtraList_GetExtraByType(refObj->extraList, 0x99);
         if (!record) record = self->GetExtraByType(0x99);
     } else {
         record = self->GetExtraByType(0x99);
@@ -161,7 +161,7 @@ bool ExtraDataList::GetExtraFlag(unsigned mask /* src: GUESS (medium) */) {
     unsigned char hasFlag = 0;  // src: GUESS (medium) -- bit 0 of presence+0x14
     {
         Lk inner((char*)&this->_lock);  // src: GUESS (low) -- nested re-entrant lock guard
-        if (this->_extraData.presence) hasFlag = ((Struct_140172810_extraData_presence*)this->_extraData.presence)->unk14 & 1;
+        if (this->_extraData.presence) hasFlag = ((Struct_140172810_extraData_presence*)this->_extraData.presence)->presenceBits & 1;
     }
     bool result = false;  // src: GUESS (medium)
     if (hasFlag) {
@@ -185,7 +185,7 @@ bool ExtraDataList::HasQuestObjectAlias() {
     Struct_140172d30_obj* obj = (Struct_140172d30_obj*)handleObj;  // src: GUESS (medium)
     BaseExtraList* base = (BaseExtraList*)this;  // src: GUESS (medium) [retyped base -> BaseExtraList: GUESS (confidence: medium), read off the code]
     // bit 5 of the handle object's flags redirects the lookup to its +0x70 list
-    if (obj && Bit_(obj->unk10, 5)) base = (BaseExtraList*)&obj->unk70;
+    if (obj && Bit_(obj->formFlags, 5)) base = (BaseExtraList*)&obj->extraList;
     ExtraAliasInstanceArray* rec = (ExtraAliasInstanceArray*)base->GetExtraByType(0x88);
     bool found = false;  // src: GUESS (high)
     if (rec && rec->HasQuestObject()) found = true;  // src: GUESS (low)
@@ -198,7 +198,7 @@ Struct_1402e6e50* ExtraDataList::GetExtraDataByType() {
     SKD_FN(1401692e0);
     Struct_1401692e0_self* self = (Struct_1401692e0_self*)this;
     // Hold the lock at self+0x18 until the record lookup returns.
-    Lk_1401692e0 g((char*)&self->unk18);  // src: GUESS (medium)
+    Lk_1401692e0 g((char*)&self->_lock);  // src: GUESS (medium)
     BSExtraData* rec = (BSExtraData*)BaseExtraList_GetExtraByType(self, 0x71);  // src: GUESS (medium)
     return (Struct_1402e6e50*)rec;  // src: GUESS (low)
 }

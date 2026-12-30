@@ -13,8 +13,8 @@ namespace {
 // Struct_140622390_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140622390_obj {
     unsigned char _pad_0[0x180];
-    unsigned char unk180[0x930];        // 180  src: SHAPE (embedded object: address only)
-    unsigned char unkAB0[0x8];          // AB0  src: SHAPE (embedded object: address only)
+    unsigned char slotTag[0x930];        // 180  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char saveName[0x8];          // AB0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140622390_obj) == 0xAB8, "Struct_140622390_obj layout");
 }
@@ -59,10 +59,10 @@ void** BGSSaveLoadManager::SaveGameOnMemory(void** out /* src: GUESS (medium) */
     BSWin32SaveDataSystemUtility_OpenSaveFile(BSWin32SaveDataSystemUtility_GetSingleton(this), out, key, flag);
     Struct_140622390_obj* obj = (Struct_140622390_obj*)*out;  // src: GUESS (medium)
     if (obj) {
-        BSString_Assign_30430(&obj->unkAB0, name, 0);
+        BSString_Assign_30430(&obj->saveName, name, 0);
         if ((short)kb.flag) {
             const char* s = kb.name ? kb.name : str_Empty_19;  // src: GUESS (medium)
-            BSString_Assign_30430(&obj->unk180, s, 0);
+            BSString_Assign_30430(&obj->slotTag, s, 0);
         }
         if (!((BSFile*)(*out))->Open(nullptr, 0)) {
             void** o = (void**)*out;  // src: GUESS (medium)

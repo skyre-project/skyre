@@ -40,7 +40,7 @@ namespace {
 // Struct_140f58b80_cloningProcess: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f58b80_cloningProcess {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char cloneMap[0x8];  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f58b80_cloningProcess) == 0x10, "Struct_140f58b80_cloningProcess layout");
 }
@@ -261,7 +261,7 @@ namespace {
 // Struct_140f52d70_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f52d70_threadCtx {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_140f52d70_threadCtx) == 0x76C, "Struct_140f52d70_threadCtx layout");
 }
@@ -551,7 +551,7 @@ __forceinline void SetCounted(NiObject*& pointer, NiObject* object) { refs::Assi
 void NiControllerSequence::ProcessClone(long long cloningProcess /* src: COMMONLIB */) {
     SKD_FN(140f58b80);
     this->NiObject::ProcessClone(cloningProcess);
-    const Clones& clones = *(const Clones*)((Struct_140f58b80_cloningProcess*)cloningProcess)->unk08;
+    const Clones& clones = *(const Clones*)((Struct_140f58b80_cloningProcess*)cloningProcess)->cloneMap;
     const Clones::Entry* const self = clones.Find(this);
     NiControllerSequence* const copy = self ? (NiControllerSequence*)self->copy : nullptr;
     ControlledItem* const& items = *(ControlledItem* const*)&this->interpArray.unk00;
@@ -605,7 +605,7 @@ long long NiControllerSequence::Create() {
     SKD_FN(140f52d70);
     char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB thread-local block
     Struct_140f52d70_threadCtx* threadCtx = (Struct_140f52d70_threadCtx*)*ARRAY_ELEMENT(char*, tlsBlock, (unsigned)g_tls_index);  // src: GUESS (medium) per-thread context
-    TagScope scope((int*)&threadCtx->unk768);  // src: GUESS (medium) tag slot restored on return
+    TagScope scope((int*)&threadCtx->memContext);  // src: GUESS (medium) tag slot restored on return
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));  // lazy one-time init of MM singleton
     long long allocated = (long long)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xC8u, 0, false);  // src: GUESS (medium) 0xC8-byte object
@@ -620,7 +620,7 @@ long long NiControllerSequence::Create() {
 NiControllerSequence* NiControllerSequence::AllocateAndConstruct() {
     SKD_FN(140f5add0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium) (per-thread block base)
-    TagScope_140f5add0 g((unsigned*)&tls->allocTag, 0x3F);  // src: GUESS (medium) (tag guard for the duration of the allocation)
+    TagScope_140f5add0 g((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (medium) (tag guard for the duration of the allocation)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiControllerSequence* sequence = (NiControllerSequence*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium)

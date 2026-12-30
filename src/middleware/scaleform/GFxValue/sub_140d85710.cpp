@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140d85710_self) == 0x78, "Struct_140d85710_self layo
 namespace {
 // Struct_140d85710_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d85710_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d85710_p) == 0x8, "Struct_140d85710_p layout");
 }
@@ -34,7 +34,7 @@ extern "C" GVClass_141a2e5a8* sub_140d85710(GVClass_141a2e5a8* self, char flags)
     *(void**)self = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20;
     Struct_140d85710_p* p = (Struct_140d85710_p*)((Struct_140d85710_self*)self)->prototypeBase;
-    p->unk00 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_70;
+    p->vtbl = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)p);
     GHashSetBase_dtor_854c0(((Struct_140d85710_self*)self)->unk68);
     GASObject_dtor((char*)self);

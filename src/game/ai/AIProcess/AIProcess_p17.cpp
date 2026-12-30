@@ -138,7 +138,7 @@ namespace {
 // Struct_1407221c0_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407221c0_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -201,7 +201,7 @@ namespace {
 // Struct_1406edb80_targetRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406edb80_targetRef {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406edb80_targetRef) == 0x48, "Struct_1406edb80_targetRef layout");
 }
@@ -250,8 +250,8 @@ namespace {
 // Struct_14070abf0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14070abf0_p {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    unsigned long long unk28;           // 28
+    long long info;                    // 20  src: GUESS (low) (field of DialogueItem)
+    unsigned long long topic;           // 28  src: GUESS (low) (field of DialogueItem)
 };
 static_assert(sizeof(Struct_14070abf0_p) == 0x30, "Struct_14070abf0_p layout");
 }
@@ -477,7 +477,7 @@ namespace {
 // Struct_140709000_packageSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140709000_packageSlot {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int packageFlags;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140709000_packageSlot) == 0x28, "Struct_140709000_packageSlot layout");
 }
@@ -2041,7 +2041,7 @@ void AIProcess::ProcessAcquire_Low(Actor* actor /* src: GUESS (medium) */) {
         TESPackage* pkg = this->currentPackage.package;  // src: GUESS (medium)
         PackageTarget* packTarg = pkg->packTarg;  // src: GUESS (medium)
         if (targetRef && (((unsigned char)(((char*)pkg)[0x24] - 8)) & 0xF7) == 0) {
-            char* baseForm = ((Struct_1406edb80_targetRef*)targetRef)->unk40;  // src: GUESS (medium)
+            char* baseForm = ((Struct_1406edb80_targetRef*)targetRef)->baseObject;  // src: GUESS (medium)
             switch ((unsigned char)baseForm[0x1a]) {
             case 0x18:
             case 0x1c:
@@ -2500,8 +2500,8 @@ long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium)
 
     {
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
-        unsigned savedAllocTag = tlsBlock->allocTag;  // src: GUESS (medium)
-        tlsBlock->allocTag = 0x70;
+        unsigned savedAllocTag = tlsBlock->memContext;  // src: GUESS (medium)
+        tlsBlock->memContext = 0x70;
 
         ActorKnowledge* block = (ActorKnowledge*)MemoryManager_Allocate_0b9f0(0x48);  // src: GUESS (low)
         entry = 0;
@@ -2566,7 +2566,7 @@ long long* AIProcess::CreateActorKnowledge(Actor* refAddr /* src: GUESS (medium)
             if (_InterlockedExchangeAdd((long*)&entry->_refCount, -1) == 1)
                 ((NiRefObject*)entry)->DeleteThis();
         }
-        tlsBlock->allocTag = savedAllocTag;
+        tlsBlock->memContext = savedAllocTag;
     }
 
 done:
@@ -3025,7 +3025,7 @@ char AIProcess::ProcessFollowOneHour_High(TESObjectREFR* target /* src: GUESS (m
         Struct_140709000_packageSlot* packageSlot = (Struct_140709000_packageSlot*)((this->currentPackage.package != nullptr) ? ((char*)&this->currentPackage) : nullptr);  // src: GUESS (low)
         if (packageSlot) {
             TESObjectCELL* parentCell = target->parentCell;
-            if ((packageSlot->unk24 & 0x201) == 0x201 && parentCell && parentCell->IsActorCellOwner(target) && candidateRef &&
+            if ((packageSlot->packageFlags & 0x201) == 0x201 && parentCell && parentCell->IsActorCellOwner(target) && candidateRef &&
                 Actor_RequestLOS((char*)target, candidateRef, 3)) {
                 return 0;
             }
@@ -3088,11 +3088,11 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
                     BSFaceGenAnimationData* faceAnim = this->middleHigh->faceAnimationData;
                     PlaySoundFile(this->high, (char*)responseItem, ref, faceAnim);
                 } else if (TestBit32(ref->boolBits, 7)) {
-                    TESTopicInfo* topicInfoPtr = (TESTopicInfo*)((Struct_14070abf0_p*)smartPtr.p)->unk20;
+                    TESTopicInfo* topicInfoPtr = (TESTopicInfo*)((Struct_14070abf0_p*)smartPtr.p)->info;
                     if (TestBit16(topicInfoPtr->data.flags, 13)) {
                         payloadKey = BSTHashMap_Find_f2930(topicInfoPtr);
                     }
-                    Actor_SetEditorLocCoord((char*)this, ((Struct_14070abf0_p*)smartPtr.p)->unk28);  // src: GUESS (low)
+                    Actor_SetEditorLocCoord((char*)this, ((Struct_14070abf0_p*)smartPtr.p)->topic);  // src: GUESS (low)
                     this->high->StartSpeech(responseItem, ref, target, payloadKey, flag);
                 }
 
@@ -3341,8 +3341,8 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
                 unsigned h = *(unsigned*)(((char* (*)(char* a1))AIProcess_GetActorPackage)((char*)this) + 0x18);  // src: GUESS (low) (handle)
                 Struct_1406edb80_targetRef* r = nullptr;  // src: GUESS (low) (resolved ref)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, (char**)&r);
-                if (r && weapon != r->unk40) {
-                    Equip((char*)actor, r->unk40);
+                if (r && weapon != r->baseObject) {
+                    Equip((char*)actor, r->baseObject);
                     RefRelease((char*)r);
                     ret = true;
                     goto release_target;
@@ -5024,7 +5024,7 @@ void AIProcess::SetRagdollPenetrationUtil(long long* newRef /* src: GUESS (mediu
         long long oldObj = (long long)middleHigh->penetrationDetectUtil;  // src: GUESS (medium)
         if (newObj != oldObj) {
             // Take a reference on the new object before dropping the old one.
-            if (newObj) _InterlockedIncrement((volatile long*)&((Struct_1407221c0_newRef*)newObj)->unk08[0]);
+            if (newObj) _InterlockedIncrement((volatile long*)&((Struct_1407221c0_newRef*)newObj)->refCount[0]);
             *(long long*)&middleHigh->penetrationDetectUtil = newObj;
             if (oldObj) {
                 if (_InterlockedExchangeAdd((volatile long*)&((bhkRagdollPenetrationUtil*)oldObj)->_refCount, -1) == 1)

@@ -6,8 +6,8 @@ namespace {
 // Struct_1405d9440_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d9440_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
+    unsigned char entries[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int entryCount;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d9440_self) == 0x1C, "Struct_1405d9440_self layout");
 }
@@ -25,8 +25,8 @@ struct TagScope {
 
 extern "C" void sub_1405d9440(Struct_1405d9440_self* self) {
     TagScope outer(0x5F);  // src: GUESS (medium) holds alloc tag for the whole clear
-    unsigned* countPtr = &self->unk18;  // src: GUESS (medium) element count at +0x18
-    char** dataPtr = (char**)&self->unk08;  // src: GUESS (medium) element buffer at +0x8
+    unsigned* countPtr = &self->entryCount;  // src: GUESS (medium) element count at +0x18
+    char** dataPtr = (char**)&self->entries;  // src: GUESS (medium) element buffer at +0x8
     while (*countPtr != 0) {
         TagScope inner(0x5F);  // src: GUESS (medium) re-applies alloc tag per erase pass
         unsigned count = *countPtr;  // src: GUESS (medium) current element count

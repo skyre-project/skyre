@@ -37,7 +37,7 @@ namespace {
 // Struct_140459510_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140459510_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* execState;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140459510_entry) == 0x10, "Struct_140459510_entry layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14045ad00_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045ad00_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* execState;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045ad00_entry) == 0x10, "Struct_14045ad00_entry layout");
 }
@@ -301,7 +301,7 @@ long long BGSProcedureTreeSimultaneousExecState::CleanUp(long long arContext /* 
         Struct_140459510_entry* entry = (Struct_140459510_entry*)(*(void**)&this->childInfoA);  // src: GUESS (medium) walks 0x10-byte entries
         char* entryEnd = (char*)ARRAY_ELEMENT(Struct_140459510_entry_el, entry, (unsigned int)result);  // src: GUESS (medium) one past last entry
         for (; (char*)entry != entryEnd; ++entry)
-            result = ((long long (*)(void*, long long))(*(const IProcedureTreeExecState_vtbl**)entry->unk08)->CleanUp)(entry->unk08, arContext);
+            result = ((long long (*)(void*, long long))(*(const IProcedureTreeExecState_vtbl**)entry->execState)->CleanUp)(entry->execState, arContext);
     }
     return result;
 }
@@ -319,7 +319,7 @@ long long BGSProcedureTreeSimultaneousExecState::GetDialogueTopicSelection() {
             // stop at the first nonzero handler result
             if (result)
                 break;
-            char* obj = entry->unk08;  // src: GUESS (medium) object stored at entry+8
+            char* obj = entry->execState;  // src: GUESS (medium) object stored at entry+8
             if (obj)
                 result = (*(long long (**)(void*))(*(char**)obj + 0x18))(obj);
         }
@@ -340,7 +340,7 @@ long long BGSProcedureTreeSimultaneousExecState::GetHoldPositionLocation() {
             // stop at the first nonzero result
             if (result)
                 break;
-            void* obj = entry->unk08;  // src: GUESS (medium)
+            void* obj = entry->execState;  // src: GUESS (medium)
             if (obj)
                 result = (*(long long (**)(void*))(*(char**)obj + 0x20))(obj);
         }
@@ -520,7 +520,7 @@ long long BGSProcedureTreeSimultaneousExecState::InitLoadGame(BGSLoadGameBuffer*
         Struct_14045ad00_entry* entry = (Struct_14045ad00_entry*)(*(void**)&this->childInfoA);  // src: GUESS (medium)
         char* entryEnd = (char*)((Struct_14045ad00_entry_el*)entry)[(unsigned int)lastResult].unk00;  // src: GUESS (medium)
         for (; (char*)entry != entryEnd; ++entry) {
-            IProcedureTreeExecState* child = (IProcedureTreeExecState*)entry->unk08;  // src: GUESS (medium) [retyped child -> BGSProcedureTravelExecState: GUESS (confidence: medium), read off the code]
+            IProcedureTreeExecState* child = (IProcedureTreeExecState*)entry->execState;  // src: GUESS (medium) [retyped child -> BGSProcedureTravelExecState: GUESS (confidence: medium), read off the code]
             if (child)
                 lastResult = ((long long (*)(void*, void*))(*(const IProcedureTreeExecState_vtbl**)child)->InitLoadGame)(child, ctx);  // vslot 8
         }

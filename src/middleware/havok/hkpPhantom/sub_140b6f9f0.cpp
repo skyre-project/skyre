@@ -17,7 +17,7 @@ namespace {
 // Struct_140b6f9f0_x: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b6f9f0_x {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char collidableFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b6f9f0_x) == 0x18, "Struct_140b6f9f0_x layout");
 }
@@ -58,7 +58,7 @@ extern "C" void sub_140b6f9f0(hkpWorldObject* self, hkAabb* arg) {
         hkpTypedBroadPhaseDispatcher_removeDuplicates(&A, &B);
         hkpTypedBroadPhaseDispatcher_removePairs(self->world->broadPhaseDispatcher, B.data, B.size);
         hkpCollisionFilter* x = (hkpCollisionFilter*)*(char**)&self->world->collisionFilter;
-        hkpTypedBroadPhaseDispatcher_addPairs(self->world->broadPhaseDispatcher, A.data, A.size, x ? (char*)((Struct_140b6f9f0_x*)x)->unk10 : 0);
+        hkpTypedBroadPhaseDispatcher_addPairs(self->world->broadPhaseDispatcher, A.data, A.size, x ? (char*)((Struct_140b6f9f0_x*)x)->collidableFilter : 0);
         sub_140b6fe70(self);
     }
     bp = (hkpBroadPhase*)*(char**)&self->world->broadPhase;

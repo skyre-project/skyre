@@ -6,7 +6,7 @@
 namespace {
 // Struct_140768680_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140768680_handle {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140768680_handle) == 0x8, "Struct_140768680_handle layout");
 }
@@ -23,5 +23,5 @@ struct RcRelease {
 
 extern "C" void sub_140768680(Struct_140768680_handle* handle /* src: GUESS (medium) (pointer to a slot holding the object) */) {
     RcRelease releaseGuard;  // src: GUESS (medium) (RAII guard that drops the reference on scope exit)
-    releaseGuard.obj = (char*)handle->unk00;
+    releaseGuard.obj = (char*)handle->refObject;
 }

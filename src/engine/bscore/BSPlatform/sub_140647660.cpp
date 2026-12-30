@@ -6,8 +6,8 @@ namespace {
 // Struct_140647660_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140647660_self {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x38];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+    unsigned char version[0x38];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140647660_self) == 0xD8, "Struct_140647660_self layout");
 }
@@ -21,8 +21,8 @@ extern "C" long long sub_140647660(Struct_140647660_self* self /* src: GUESS (hi
     try {
         int copyA[6];  // src: GUESS (low) copy of the record at +0x98
         char copyB[56];  // src: GUESS (low) copy of the record at +0xD0
-        Rec_ctor_e7ac0(copyA, &self->unk98);
-        BSPlatform_ContentId_ContentId_Copy(copyB, &self->unkD0);
+        Rec_ctor_e7ac0(copyA, &self->version);
+        BSPlatform_ContentId_ContentId_Copy(copyB, &self->contentId);
         return BuildManifestPath(copyB, copyA, g_pszCreations, extraArg);
     } catch (...) {
         throw;

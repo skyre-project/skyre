@@ -8,7 +8,7 @@
 namespace {
 // Struct_141087020_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141087020_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* triangleCount;                        // 10  src: GUESS (low) (field of hkPackedNiTriStripsData)
     unsigned short unk18;               // 18
@@ -37,7 +37,7 @@ extern "C" hkPackedNiTriStripsData* sub_141087020() {
         Struct_141087020_obj* obj = (Struct_141087020_obj*)alloc;  // src: GUESS (medium) object under construction
         if (alloc) {
             NiObject_ctor(alloc);  // src: GUESS (low)
-            obj->unk00 = hkPackedNiTriStripsData_vftable;  // vtable pointer
+            obj->vtbl = hkPackedNiTriStripsData_vftable;  // vtable pointer
             obj->triangleCount = 0;
             obj->unk18 = 0;
             obj->triangles = 0;

@@ -8,7 +8,7 @@ namespace {
 // Struct_141327db0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141327db0_q {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141327db0_q) == 0xC, "Struct_141327db0_q layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long sub_141327db0(long long* sharedSession /* src: GUESS (mediu
     Struct_141327db0_q* q = (Struct_141327db0_q*)sharedSession[1];
     Pair v = {0, 0};
     if (q) {
-        _InterlockedIncrement((volatile long*)&q->unk08);
+        _InterlockedIncrement((volatile long*)&q->refCount);
         q = (Struct_141327db0_q*)sharedSession[1];
     }
     v.q = (long long)q;

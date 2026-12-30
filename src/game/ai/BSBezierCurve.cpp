@@ -6,14 +6,14 @@ namespace {
 // Struct_141574900_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141574900_data_el {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float length;  // 0C  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_141574900_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141574900_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long samples;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -29,8 +29,8 @@ float BSBezierCurve::QApproximateLength() {
     const Struct_141574900_a1* curve = (const Struct_141574900_a1*)this;
     uint32_t count = curve->count;
     if (count) {
-        const char* data = (const char* const)curve->unk18;
-        return ((Struct_141574900_data_el*)data)[(count - 1)].unk0C;
+        const char* data = (const char* const)curve->samples;
+        return ((Struct_141574900_data_el*)data)[(count - 1)].length;
     }
     return 0.0f;
 }

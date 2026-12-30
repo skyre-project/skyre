@@ -8,7 +8,7 @@ namespace {
 // Struct_14161f150_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161f150_child {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int elementType;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161f150_child) == 0x54, "Struct_14161f150_child layout");
 }
@@ -27,7 +27,7 @@ char UI_topBar::FindChildContainingPoint(float* point /* src: GUESS (medium) */,
     if ((((unsigned long long)this->childrenEnd - (unsigned long long)children) >> 3) == 0) return 0;
     for (;;) {
         Struct_14161f150_child* child = (Struct_14161f150_child*)children[index];  // src: GUESS (high)
-        if (child->unk50 != 5) {
+        if (child->elementType != 5) {
             if ((*(unsigned char (**)(char*, float*, char*))(*(char**)child + 0x20))((char*)child, point, (char*)out))
                 break;
         }

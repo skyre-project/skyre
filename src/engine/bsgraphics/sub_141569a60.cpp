@@ -8,7 +8,7 @@ namespace {
 // Struct_141569a60_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141569a60_arr {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141569a60_arr) == 0x10, "Struct_141569a60_arr layout");
 }
@@ -23,6 +23,6 @@ extern "C" void sub_141569a60(clib::BSTArray<void>* arr /* src: GUESS (medium) *
     Functor f;  // src: GUESS (medium) (callee's functor argument)
     f.vt = vtbl_1417e16e8;
     f.arr = arr;
-    char ok = BSTArrayBase_InsertUninitialized(&arr->size, &f, arr->data, ((Struct_141569a60_arr*)arr)->unk08, idx, 8);  // src: GUESS (medium) (nonzero return means slot was reserved)
+    char ok = BSTArrayBase_InsertUninitialized(&arr->size, &f, arr->data, ((Struct_141569a60_arr*)arr)->capacity, idx, 8);  // src: GUESS (medium) (nonzero return means slot was reserved)
     if (ok != 0) ((long long*)arr->data)[(unsigned long long)idx] = *src;
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140d3e530_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxLoadXMLTask at the same offsets
 struct Struct_140d3e530_a1 {
-    unsigned long long unk00;           // 00
+    unsigned long long vtbl;           // 00  src: GUESS (medium)
     unsigned int RefCount;                 // 08
     unsigned char _pad_C[0x4];
     unsigned int ThisTaskId;                 // 10
@@ -45,9 +45,9 @@ extern "C" char* sub_140d3e530(Struct_140d3e530_a1* self, char* pls /* src: GUES
     char* unk20;
     char* oldHolder;
     self->ThisTaskId = 0x20001;
-    *(void* volatile*)&self->unk00 = GRefCountImplCore_vftable;
-    *(void* volatile*)&self->unk00 = GFxTask_vftable;
-    *(void* volatile*)&self->unk00 = DAT_141a2ad88;
+    *(void* volatile*)&self->vtbl = GRefCountImplCore_vftable;
+    *(void* volatile*)&self->vtbl = GFxTask_vftable;
+    *(void* volatile*)&self->vtbl = DAT_141a2ad88;
     self->RefCount = 1;
     self->CurrentState = 0;
     if (pls)

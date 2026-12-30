@@ -6,7 +6,7 @@ namespace {
 // Struct_1413a86b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a86b0_self {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char jobShards[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413a86b0_self) == 0xF8, "Struct_1413a86b0_self layout");
 }
@@ -23,7 +23,7 @@ extern "C" void sub_1413a86b0(Struct_1413a86b0_self* self) {
         bnet_Operation_dtor_03f90((void**)self + 0x2B);
         ((void**)self)[0x24] = bnet_impl_Observable_AsyncOperation_vftable;
         bnet_Subscription_Detach((char*)((void**)self + 0x24));
-        CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
+        CRT_EHVectorDestructorIterator(&self->jobShards, 0x18, 2, std_vector_dtor_0a340);
         ((void**)self)[0x1C] = bnet_IProducerConsumerQueue_Job_vftable;
     } catch (...) {
         throw;

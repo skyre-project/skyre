@@ -6,7 +6,7 @@ namespace {
 // Struct_140ab37d0_si: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ab37d0_si {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int processorCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab37d0_si) == 0x24, "Struct_140ab37d0_si layout");
 }
@@ -19,7 +19,7 @@ extern "C" void sub_140ab37d0(unsigned* out) {
     char si[0x30];
     GetSystemInfo(si);
     unsigned n = 0xc;
-    if ((int)((Struct_140ab37d0_si*)si)->unk20 < 0xc) n = ((Struct_140ab37d0_si*)si)->unk20;
+    if ((int)((Struct_140ab37d0_si*)si)->processorCount < 0xc) n = ((Struct_140ab37d0_si*)si)->processorCount;
     *out = n;
     void* h = LoadLibraryW(L"kernel32.dll");
     if (h != 0) {

@@ -5,14 +5,14 @@ namespace {
 // Struct_140dbf710_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbf710_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* result;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbf710_a1) == 0x10, "Struct_140dbf710_a1 layout");
 }
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
 extern "C" char sub_140dbf710(Struct_140dbf710_a1* fnCall /* src: GUESS (medium) */) {
-    unsigned char* unk08 = (unsigned char*)fnCall->unk08;
+    unsigned char* unk08 = (unsigned char*)fnCall->result;
     char result;
     GASValue_DropRefs(unk08);
     *unk08 = 0;

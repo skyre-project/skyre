@@ -232,7 +232,7 @@ static_assert(sizeof(Struct_140bca620_firstElem) == 0x14, "Struct_140bca620_firs
 namespace {
 // Struct_140bd6920_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd6920_unk20_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char quad[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140bd6920_unk20_el) == 0x10, "Struct_140bd6920_unk20_el layout");
@@ -262,7 +262,7 @@ static_assert(sizeof(Struct_140ba4350_self) == 0x50, "Struct_140ba4350_self layo
 namespace {
 // Struct_140bc9aa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc9aa0_self {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char sinks[0x58];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
@@ -403,7 +403,7 @@ static_assert(sizeof(Struct_140bca490_slot) == 0x18, "Struct_140bca490_slot layo
 namespace {
 // Struct_140bd3040_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd3040_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_140bd3040_node* next;  // 10  src: GUESS (medium)
@@ -488,7 +488,7 @@ static_assert(sizeof(Struct_140bd4cb0_constraintInstance) == 0x60, "Struct_140bd
 namespace {
 // Struct_140bd4f20_rbList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd4f20_rbList {
-    Struct_140bd36a0_cur0* unk00;  // 00
+    Struct_140bd36a0_cur0* firstRigidBody;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd4f20_rbList) == 0x8, "Struct_140bd4f20_rbList layout");
 }
@@ -506,7 +506,7 @@ static_assert(sizeof(Struct_140bca490_arrHdr) == 0x10, "Struct_140bca490_arrHdr 
 namespace {
 // Struct_140bd34e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd34e0_entry {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long index;                    // 08  src: GUESS (low)
     Struct_140bd34e0_entry* next;      // 10  src: GUESS (medium)
 };
@@ -550,7 +550,7 @@ static_assert(sizeof(Struct_140bca620_entry) == 0x18, "Struct_140bca620_entry la
 namespace {
 // Struct_140bd3100_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd3100_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -1640,7 +1640,7 @@ BShkbAnimationGraph* BShkbAnimationGraph::Construct(TESObjectREFR* parent /* src
     Struct_140bc9aa0_self* self /* src: GUESS (high) */ = (Struct_140bc9aa0_self*)this;
     Struct_140bc9aa0_subobjs* subobjs;  // src: GUESS (medium)
     // first vtable; replaced by the derived one further down
-    self->unk00 = BSIRagdollDriver_vftable;
+    self->vtbl = BSIRagdollDriver_vftable;
     self->unk08 = 0;
     subobjs = (Struct_140bc9aa0_subobjs*)&self->sinks;
     __assume(subobjs != 0);
@@ -1654,7 +1654,7 @@ BShkbAnimationGraph* BShkbAnimationGraph::Construct(TESObjectREFR* parent /* src
     new ((char*)&self->unk98) Slot;
     self->unkB0 = 0;
     self->unkB8 = 0;
-    self->unk00 = BShkbAnimationGraph_vftable;
+    self->vtbl = BShkbAnimationGraph_vftable;
     hkbCharacter_ctor_d72f0((char*)&self->characterInstance);
     new ((char*)&self->boneNodes) Slot;
     new ((char*)&self->fadeControllers) Slot;
@@ -1704,7 +1704,7 @@ int* BShkbAnimationGraph::GetVariableSlot(long long* key /* src: GUESS (medium) 
             Struct_140bd34e0_entry* node = &((Struct_140bd34e0_entry*)buckets)[bucketIdx];  // src: GUESS (medium) node: key, index, next
             if (node->next != 0) {
                 do {
-                    if (node->unk00 == *key) {
+                    if (node->key == *key) {
                         int index = node->index;  // src: GUESS (medium) stored index into entries
                         if (index < 0) return 0;
                         if (entries->count <= index) return 0;  // bounds check against element count
@@ -1937,7 +1937,7 @@ bool BShkbAnimationGraph::SetGraphVariableBool(long long* key /* src: GUESS (med
             Struct_140bd3040_node* node = (Struct_140bd3040_node*)&((Struct_140bca010_unk10_el*)buckets)[bucket];  // src: GUESS (medium)
             if (((Struct_140bca010_unk10_el*)buckets)[bucket].unk10 != 0) {
                 do {
-                    if (node->unk00 == *key) {
+                    if (node->key == *key) {
                         int index = node->index;  // src: GUESS (medium)
                         if (index >= 0 && index < behaviorData->count) {
                             ((unsigned*)behaviorData->data)[(long long)index] = val;
@@ -1970,7 +1970,7 @@ bool BShkbAnimationGraph::SetGraphVariableFloat(long long* key /* src: GUESS (me
     Struct_140bd3100_node* node = &((Struct_140bd3100_node*)bucketTable)[bucketIndex];  // src: GUESS (medium)
     if (node->next == nullptr) return false;
     for (;;) {
-        if (node->unk00 == *key) break;
+        if (node->key == *key) break;
         node = (Struct_140bd3100_node*)node->next;
         if ((char*)node == (char*)projectDB->entries) return false;
     }
@@ -1998,7 +1998,7 @@ bool BShkbAnimationGraph::SetGraphVariableInt(long long* key, int val) {
     Struct_140bd3100_node* node = &((Struct_140bd3100_node*)buckets)[bucketIndex];  // src: GUESS (medium)
     if (node->next == nullptr) return false;
     do {
-        if (node->unk00 == *key) {
+        if (node->key == *key) {
             long long slot = node->index;  // src: GUESS (low)
             if (slot >= 0 && (int)slot < resolvedArray->count) {
                 ((int*)resolvedArray->data)[slot] = val;
@@ -2091,7 +2091,7 @@ bool BShkbAnimationGraph::GetGraphVariableInt(long long* key__p /* src: GUESS (m
             Struct_140bd34e0_entry* entry = (Struct_140bd34e0_entry*)&((Struct_140bca010_unk10_el*)buckets)[bucketIndex];  // src: GUESS (medium)
             if (((Struct_140bca010_unk10_el*)buckets)[bucketIndex].unk10 != 0) {
                 do {
-                    if (entry->unk00 == (long long)key->variableName) {
+                    if (entry->key == (long long)key->variableName) {
                         int index = entry->index;  // src: GUESS (medium)
                         if (-1 < index && index < graphVars->count) {
                             *out = ((int*)graphVars->data)[(long long)index];
@@ -2615,7 +2615,7 @@ void BShkbAnimationGraph::UpdateRagdollConstraintStateImpl() {
     hkaRagdollInstance* ragdoll = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(itemTable);  // src: GUESS (medium)
     if (!ragdoll) return;
     Struct_140bd4f20_rbList* rbList = (Struct_140bd4f20_rbList*)*(char**)&ragdoll->rigidBodies.data;  // src: GUESS (low)
-    Struct_140bd36a0_cur0* rb = rbList->unk00;  // src: GUESS (low)
+    Struct_140bd36a0_cur0* rb = rbList->firstRigidBody;  // src: GUESS (low)
     if (!rb) return;
     char* guardObj = (char*)rb->unk10;  // src: GUESS (low)
     if (!guardObj) return;
@@ -2734,7 +2734,7 @@ char BShkbAnimationGraph::LookupAndStoreValue(unsigned long long* key /* src: GU
     }
     __m128i val = _mm_loadu_si128((__m128i*)value);  // src: GUESS (medium)
     int slotIndex = ((int*)behaviorData->data)[entry->variableIndex];  // src: GUESS (medium)
-    _mm_storeu_si128((__m128i*)((Struct_140bd6920_unk20_el*)behaviorData->quadValues)[slotIndex].unk00, val);
+    _mm_storeu_si128((__m128i*)((Struct_140bd6920_unk20_el*)behaviorData->quadValues)[slotIndex].quad, val);
     return 1;
 }
 

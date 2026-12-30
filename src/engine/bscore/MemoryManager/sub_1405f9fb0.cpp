@@ -6,7 +6,7 @@ namespace {
 // Struct_1405f9fb0_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f9fb0_DAT_1432049c0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9fb0_DAT_1432049c0) == 0x10, "Struct_1405f9fb0_DAT_1432049c0 layout");
 }
@@ -41,6 +41,6 @@ extern "C" void sub_1405f9fb0(int key /* src: GUESS (low) */, __int64 ctx /* src
     Slot4& pathBuf = o.pathBuf;  // src: GUESS (low)
     BSStringRecord_InitEmpty(&o);
     // sub_1405f7950 is known as NodeTable_FindAndRemoveByKey (comment only)
-    if (BNETRequestList_Take(((Struct_1405f9fb0_DAT_1432049c0*)g_pRequester)->unk08, (void*)ctx, &o))
+    if (BNETRequestList_Take(((Struct_1405f9fb0_DAT_1432049c0*)g_pRequester)->requestList, (void*)ctx, &o))
         sub_1405f84b0(g_pRequester, key, &o, (const char*)outFlag);
 }

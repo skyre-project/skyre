@@ -10,9 +10,9 @@
 namespace {
 // Struct_140abe1e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140abe1e0_a3 {
-    int unk00;  // 00
+    int start;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int end;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abe1e0_a3) == 0xC, "Struct_140abe1e0_a3 layout");
 }
@@ -39,7 +39,7 @@ extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkTrackerTypeTreeNode* sub_140abe1e0(hkTrackerTypeTreeCache* self, unsigned int type, Struct_140abe1e0_a3* name) {
-    int nameLen = name->unk08 - name->unk00;
+    int nameLen = name->end - name->start;
     LPVOID Value = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedLen = (nameLen + 0x80) & 0xFFFFFF80;
     char* unk18 = (char*)((hkMemoryRouter*)Value)->stack.cur;

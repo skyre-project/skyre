@@ -17,7 +17,7 @@ namespace {
 // Struct_140f68a10_keys: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f68a10_keys {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float normalizedWeight;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -183,7 +183,7 @@ char NiBlendFloatInterpolator::Update(float time /* src: GUESS (medium) */, NiOb
                             if (entryTime != kFloat_NegMax_copy2) {
                                 unsigned char ok = entryObj->Update5(entryTime, interpTarget, &entryValue);  // src: GUESS (medium) entry evaluation success
                                 keys = (char*)this->interpArray;
-                                weight = ((Struct_140f68a10_keys*)((char*)keys + offset))->unk0C;
+                                weight = ((Struct_140f68a10_keys*)((char*)keys + offset))->normalizedWeight;
                                 failed = !ok;
                             }
                         }

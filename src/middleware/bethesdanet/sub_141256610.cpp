@@ -6,7 +6,7 @@ namespace {
 // Struct_141256610_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141256610_a1 {
     unsigned char _pad_0[0xD0];
-    void* unkD0;  // D0
+    void* categoryManager;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141256610_a1) == 0xD8, "Struct_141256610_a1 layout");
 }
@@ -24,7 +24,7 @@ extern "C" long long BSPlatform_Mods_GetCuratedList_9be00(void*, void*, void*); 
 extern "C" long long sub_141256610(Struct_141256610_a1* self /* src: GUESS (medium) */, void* listId /* src: GUESS (medium) */, Struct_141256610_a3* object /* src: GUESS (low) */) {
     long long result = -1;
     if (((char*)self)[9]) {
-        if (self->unkD0) {
+        if (self->categoryManager) {
             // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v11) +0x0, v12 +0x38} as ONE object (were separate locals)
             alignas(16) unsigned char slf_buf[0x8 + 0x40];
             using slf_buf_t0 = char[0x38];
@@ -39,7 +39,7 @@ extern "C" long long sub_141256610(Struct_141256610_a1* self /* src: GUESS (medi
                 copy = ((long long (*)(void*, void*))((*(void***)unk38)[0]))(unk38, buf);
                 (void)copy;
             }
-            result = BSPlatform_Mods_GetCuratedList_9be00(self->unkD0, listId, buf);
+            result = BSPlatform_Mods_GetCuratedList_9be00(self->categoryManager, listId, buf);
         }
     }
     void* function = object->function;

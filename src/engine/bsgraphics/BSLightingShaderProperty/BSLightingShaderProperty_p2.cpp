@@ -53,7 +53,7 @@ namespace {
 // Struct_141519430_matBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141519430_matBytes {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char specularColor[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSLightingShaderMaterialBase)
 };
 static_assert(sizeof(Struct_141519430_matBytes) == 0x40, "Struct_141519430_matBytes layout");
 }
@@ -138,7 +138,7 @@ namespace {
 // Struct_14151c3b0_renderPass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151c3b0_renderPass {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char shadowLightCount;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_14151c3b0_renderPass) == 0x28, "Struct_14151c3b0_renderPass layout");
@@ -294,7 +294,7 @@ void BSLightingShaderProperty::MakeValidForRendering(BSGeometry* geom /* src: GU
     }
     if (has(shaderFlags, 1)) {
         Struct_141519430_matBytes* matBytes = (Struct_141519430_matBytes*)self->material;  // src: GUESS (low)
-        Pt c = *(Pt*)matBytes->unk38;
+        Pt c = *(Pt*)matBytes->specularColor;
         if (c * ((BSLightingShaderMaterialBase*)matBytes)->specularColorScale == *(Pt*)NiColor_BLACK) self->SetFlags(0, false);
     }
 }
@@ -429,7 +429,7 @@ char BSLightingShaderProperty::NeedsLightingUpdate() {
     Struct_14151c3b0_renderPass* renderPass = (Struct_14151c3b0_renderPass*)*(char**)&self->renderPassList.head;  // src: GUESS (low) first qword of renderPassList
     bool mismatch = false;  // src: GUESS (medium)
     if (renderPass)
-        mismatch = (renderPass->unk20 != lightResult);
+        mismatch = (renderPass->shadowLightCount != lightResult);
     if (lightResult || mismatch)
         return 1;
     return 0;

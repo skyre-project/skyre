@@ -16,7 +16,7 @@ namespace {
 // Struct_140e83210_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e83210_a1 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float absWidth;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e83210_a1) == 0x8, "Struct_140e83210_a1 layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_140e83210(Struct_140e83210_a1* self, char* dstShape /* src: 
     float firstEndY = joinVertex[1] + firstOffsetY;
     float firstStartX = previousVertex[0] + firstOffsetX;
     float secondEndY = nextVertex[1] + secondOffsetY;
-    float distanceLimit = miterLimit * self->unk04;
+    float distanceLimit = miterLimit * self->absWidth;
     float secondStartX = joinVertex[0] + secondOffsetX;
     float secondEndX = nextVertex[0] + secondOffsetX;
     float secondStartY = joinVertex[1] + secondOffsetY;

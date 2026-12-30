@@ -15,7 +15,7 @@ namespace {
 // Struct_140321760_streamBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140321760_streamBuf {
     unsigned char _pad_0[0x260];
-    void* unk260;  // 260
+    void* topObjects;  // 260  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140321760_streamBuf) == 0x268, "Struct_140321760_streamBuf layout");
 }
@@ -89,7 +89,7 @@ long long BGSMaterialObject::LoadPropertiesFromFileData() {
                 if (NiStream_Load_e4230((void**)streamBuf,
                                         *(void**)(fileOffset + (long long)this->fileData.data),
                                         *(unsigned*)(fileOffset + (long long)this->fileData.data + 8))) {
-                    Struct_140321760_streamProps* streamProps = (Struct_140321760_streamProps*)*(void***)&((Struct_140321760_streamBuf*)streamBuf)->unk260;  // src: GUESS (low)
+                    Struct_140321760_streamProps* streamProps = (Struct_140321760_streamProps*)*(void***)&((Struct_140321760_streamBuf*)streamBuf)->topObjects;  // src: GUESS (low)
                     NiObject* propRef = (NiObject*)streamProps->propRef;  // src: GUESS (medium)
                     if (propRef) {
                         Struct_140321760_child* child = (Struct_140321760_child*)propRef->GetRTTI();  // src: GUESS (low)

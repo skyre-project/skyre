@@ -75,7 +75,7 @@ namespace {
 // Struct_140966320_newSequence: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140966320_newSequence {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiControllerSequence)
 };
 static_assert(sizeof(Struct_140966320_newSequence) == 0xC, "Struct_140966320_newSequence layout");
 }
@@ -115,7 +115,7 @@ namespace {
 // Struct_140965340_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140965340_this {
     unsigned char _pad_0[0xF2];
-    unsigned char unkF2;  // F2
+    unsigned char canRotate;  // F2  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140965340_this) == 0xF3, "Struct_140965340_this layout");
 }
@@ -150,7 +150,7 @@ static_assert(sizeof(Struct_1409644d0_defaultObjMgr) == 0xCD0, "Struct_1409644d0
 namespace {
 // Struct_140966320_bucketEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140966320_bucketEntry {
-    void* unk00;                          // 00
+    void* name;                          // 00  src: GUESS (medium)
     Struct_140966320_newSequence* sequence;  // 08  src: GUESS (low)
     Struct_140966320_bucketEntry* next;  // 10  src: GUESS (medium)
 };
@@ -707,7 +707,7 @@ long long MistMenu::PostDisplay(long long unusedArg /* src: GUESS (low) */) {
 char MistMenu::ProcessMouseMove(char* args /* src: GUESS (low) */) {
     SKD_FN(140965340);
     // byte at +0xF2 is a gate flag; it falls inside loadScreenModel (F0) and is not a named member
-    if (!((Struct_140965340_this*)this)->unkF2)
+    if (!((Struct_140965340_this*)this)->canRotate)
         return 0;
     MouseMoveEvent* ev = (MouseMoveEvent*)args;  // src: GUESS (confidence: medium) (read off the code: args -> MouseMoveEvent)
     float t = (float)ev->mouseInputX * fTimeDelta * fUILogoModel_MouseToRotateSpeed_Interface;  // src: GUESS (low)
@@ -889,7 +889,7 @@ void MistMenu::InitCamera(char* pathName /* src: GUESS (medium) */) {
                     if (bucketArr) {
                         Struct_140966320_bucketEntry* bucketEntry = &((Struct_140966320_bucketEntry*)bucketArr)[(hashOut[0] & (pathController->stringMap.capacity - 1))];  // src: GUESS (low)
                         if (bucketEntry->next) {
-                            while (bucketEntry->unk00 != nameGuard.p) {
+                            while (bucketEntry->name != nameGuard.p) {
                                 bucketEntry = bucketEntry->next;
                                 if ((void**)bucketEntry == (void**)pathController->stringMap.sentinel)
                                     goto label_22;
@@ -903,7 +903,7 @@ void MistMenu::InitCamera(char* pathName /* src: GUESS (medium) */) {
                 NiControllerSequence* oldSequence = self_->cameraPathSequence;  // src: GUESS (medium)
                 if (((char*)oldSequence) != (char*)newSequence) {
                     if (newSequence)
-                        _InterlockedIncrement((volatile long*)&newSequence->unk08);
+                        _InterlockedIncrement((volatile long*)&newSequence->_refCount);
                     *(char**)&self_->cameraPathSequence = (char*)newSequence;
                     if (oldSequence && _InterlockedExchangeAdd((volatile long*)&oldSequence->_refCount, -1) == 1) {
                         oldSequence->DeleteThis();

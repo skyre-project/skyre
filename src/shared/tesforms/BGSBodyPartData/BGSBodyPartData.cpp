@@ -37,7 +37,7 @@ namespace {
 // Struct_14038b2f0_part: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038b2f0_part {
     unsigned char _pad_0[0x7D];
-    unsigned char unk7D;  // 7D
+    unsigned char partIndex;  // 7D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038b2f0_part) == 0x7E, "Struct_14038b2f0_part layout");
 }
@@ -233,7 +233,7 @@ bool BGSBodyPartData::Load(TESFile* mod) {
                 skipNext = true;
             }
             if (part) {
-                unsigned char idx = ((Struct_14038b2f0_part*)part)->unk7D;  // src: GUESS (medium)
+                unsigned char idx = ((Struct_14038b2f0_part*)part)->partIndex;  // src: GUESS (medium)
                 if (idx < 6u) {
                     size_t slot = idx;  // src: GUESS (medium)
                     BodyPart* old = ((BodyPart**)this->parts)[slot];  // src: GUESS (medium)

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1414ed280_objSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ed280_objSlot {
-    void* unk00;  // 00
+    void* refCounted;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ed280_objSlot) == 0x8, "Struct_1414ed280_objSlot layout");
 }
@@ -16,7 +16,7 @@ extern "C" long long sub_1414ed280(Struct_1414ed280_objSlot* objSlot /* src: GUE
 extern "C" long long sub_1414ed280(Struct_1414ed280_objSlot* objSlot /* src: GUESS (medium) */) {
     unsigned int prevCount = 0;  // src: GUESS (medium)
     try {
-        volatile long* refObj = (volatile long*)objSlot->unk00;  // src: GUESS (medium)
+        volatile long* refObj = (volatile long*)objSlot->refCounted;  // src: GUESS (medium)
         if (refObj) {
             // Atomic decrement of the refcount at +8; the old value tells whether this was the last ref.
             prevCount = _InterlockedExchangeAdd(refObj + 2, 0xFFFFFFFF);

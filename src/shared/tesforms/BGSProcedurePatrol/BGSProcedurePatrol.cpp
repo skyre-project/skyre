@@ -136,7 +136,7 @@ namespace {
 // Struct_14047a550_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14047a550_p {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047a550_p) == 0x48, "Struct_14047a550_p layout");
 }
@@ -1178,7 +1178,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
         pkgHandle->SetActorsAnimation(actor, code, bDistOk);
 
         if (objGuard.p) {
-            TESForm* furniture = (TESForm*)((Struct_14047a550_p*)objGuard.p)->unk40;
+            TESForm* furniture = (TESForm*)((Struct_14047a550_p*)objGuard.p)->baseForm;
             if (furniture->formType == FormType::kFurniture && state->sitSleepExecState == nullptr) {
                 Opaque_14047a550_mgr* mgr = (Opaque_14047a550_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
                 u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &(*(u64*)&BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName));

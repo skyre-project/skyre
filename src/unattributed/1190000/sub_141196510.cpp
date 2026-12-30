@@ -7,7 +7,7 @@ namespace {
 // Struct_141196510_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141196510_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char map[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141196510_self) == 0x10, "Struct_141196510_self layout");
 }
@@ -21,5 +21,5 @@ extern "C" char BSTHashMap_Insert_965d0(char* map, void* key, void* value, char*
 
 extern "C" char sub_141196510(Struct_141196510_self* self /* src: GUESS (medium) */, Opaque_141196510_key* key /* src: GUESS (medium) */, Opaque_141196510_value* value /* src: GUESS (medium) */) {
     char tag;  // src: GUESS (low)
-    return BSTHashMap_Insert_965d0((char*)&self->unk08, key, value, &tag);
+    return BSTHashMap_Insert_965d0((char*)&self->map, key, value, &tag);
 }

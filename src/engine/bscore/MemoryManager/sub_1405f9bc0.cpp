@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1405f9bc0_dst) == 0x50, "Struct_1405f9bc0_dst layout
 namespace {
 // Struct_1405f9bc0_rcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9bc0_rcObj {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int weakCount;  // 0C  src: GUESS (medium)
 };
@@ -116,9 +116,9 @@ extern "C" void sub_1405f9bc0(Opaque_1405f9bc0_dst* dst /* src: GUESS (low) */, 
     if (rc) {
         if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1) {
             Struct_1405f9bc0_rcObj* rcObj = (Struct_1405f9bc0_rcObj*)pairOut.rc;  // src: GUESS (medium)
-            (*(void (**)(void*))(rcObj->unk00))(rcObj);
+            (*(void (**)(void*))(rcObj->vtbl))(rcObj);
             if (_InterlockedExchangeAdd((volatile long*)&rcObj->weakCount, -1) == 1)
-                (*(void (**)(void*))(rcObj->unk00 + 8))(rcObj);
+                (*(void (**)(void*))(rcObj->vtbl + 8))(rcObj);
         }
     }
     // Same release pattern for the vararg-supplied reference.

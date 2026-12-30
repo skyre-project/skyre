@@ -14,7 +14,7 @@ struct Opaque_140e3c060_node;
 namespace {
 // Struct_140e3c060_prevNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3c060_prevNode {
-    unsigned long long unk00;           // 00
+    unsigned long long text;           // 00  src: GUESS (medium)
     unsigned long long length;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
     unsigned long long offset;  // 38  src: GUESS (low)
@@ -37,10 +37,10 @@ extern "C" void* sub_140e3c060(GFxStyledText* self, Struct_140e426f0* payload /*
         if (prevLen) {
             unsigned long long lastIdx = prevLen - 1;  // src: GUESS (low) (index of last character)
             unsigned short* lastChar;  // src: GUESS (low) (last character pointer)
-            if (!prevNode->unk00 || lastIdx >= prevLen)
+            if (!prevNode->text || lastIdx >= prevLen)
                 lastChar = 0;
             else
-                lastChar = (unsigned short*)(prevNode->unk00 + 2 * lastIdx);
+                lastChar = (unsigned short*)(prevNode->text + 2 * lastIdx);
             if (!*lastChar)
                 --prevLen;
         }

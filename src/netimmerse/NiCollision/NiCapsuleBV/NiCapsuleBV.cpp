@@ -27,7 +27,7 @@ namespace {
 // Struct_140f387a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f387a0_this {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int centerY;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f387a0_this) == 0x10, "Struct_140f387a0_this layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140f38bb0_sphere: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f38bb0_sphere {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float radius;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f38bb0_sphere) == 0x18, "Struct_140f38bb0_sphere layout");
 }
@@ -132,7 +132,7 @@ NiCapsuleBV* NiCapsuleBV::Construct(float halfHeight /* src: GUESS (low) */, flo
     this->capsuleDirection.z = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->capsuleRadius = 0;  // overwritten below; kept for identical codegen
     *(uint32_t*)&this->center = minPt[0];
-    ((Struct_140f387a0_this*)this)->unk0C = minPt[1];
+    ((Struct_140f387a0_this*)this)->centerY = minPt[1];
     this->centerZ = minPt[2];
     this->axisX = maxPt[0];
     this->axisY = maxPt[1];
@@ -167,7 +167,7 @@ NiCapsuleBV* NiCapsuleBV::CreateCopy() {
         *(int*)&obj->capsuleRadius = 0;
         _ReadWriteBarrier();
         *(uint32_t*)&obj->center = *(uint32_t*)&this->center;
-        ((Struct_140f387a0_this*)obj)->unk0C = ((Struct_140f387a0_this*)this)->unk0C;
+        ((Struct_140f387a0_this*)obj)->centerY = ((Struct_140f387a0_this*)this)->centerY;
         obj->centerZ = this->centerZ;
         obj->axisX = this->axisX;
         obj->axisY = this->axisY;
@@ -292,7 +292,7 @@ bool NiCapsuleBV::CapsuleSphereTestIntersect(float scale /* src: GUESS (medium) 
         seg[1] = *(float*)&sphere->pad0C;
         thr = NiSqrDistance_Compute_46c30(seg, &capsule->capsuleOrigin.x, &to, scratch);
     }
-    float rsum = capsule->capsuleRadius + ((Struct_140f38bb0_sphere*)sphere)->unk14;  // src: GUESS (medium)
+    float rsum = capsule->capsuleRadius + ((Struct_140f38bb0_sphere*)sphere)->radius;  // src: GUESS (medium)
     return (rsum * rsum) >= thr;
 }
 

@@ -63,7 +63,7 @@ namespace {
 // Struct_140eb5600_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb5600_newRef {
     unsigned char _pad_0[0x188];
-    int unk188;  // 188
+    int _refCount;  // 188  src: GUESS (low) (field of Archive)
 };
 static_assert(sizeof(Struct_140eb5600_newRef) == 0x18C, "Struct_140eb5600_newRef layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140eb5600_arc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb5600_arc {
     unsigned char _pad_0[0x1B0];
-    unsigned short unk1B0;  // 1B0
+    unsigned short archiveType;  // 1B0  src: GUESS (low) (field of Archive)
 };
 static_assert(sizeof(Struct_140eb5600_arc) == 0x1B2, "Struct_140eb5600_arc layout");
 }
@@ -312,14 +312,14 @@ char* ArchiveManager::GetArchiveForFile(char* path /* src: GUESS (high) */, unsi
                         if (found)
                             break;
                         Struct_140eb5600_arc* arc = (Struct_140eb5600_arc*)*arcIt;  // src: GUESS (medium) (archive being tested)
-                        if (arc && (char*)arc != (char*)cached && ((unsigned short)mask & arc->unk1B0) &&
+                        if (arc && (char*)arc != (char*)cached && ((unsigned short)mask & arc->archiveType) &&
                             Archive_FindDirectory(arc, &nameKey, &fileIndex, fullPath) &&
                             Archive_FindFileInDirectory(arc, fileIndex, &nameHash, tmp, fullPath, 0)) {
                             Struct_140eb5600_newRef* newRef = (Struct_140eb5600_newRef*)*arcIt;  // src: GUESS (medium) (new cached archive)
                             char* oldRef = ArchiveManager_spLastArchive;  // src: GUESS (medium) (previous cached archive)
                             if (oldRef != (char*)newRef) {
                                 if (newRef)
-                                    _InterlockedIncrement((volatile long*)&newRef->unk188);
+                                    _InterlockedIncrement((volatile long*)&newRef->_refCount);
                                 ArchiveManager_spLastArchive = (char*)newRef;
                                 if (oldRef)
                                     relRef(oldRef);

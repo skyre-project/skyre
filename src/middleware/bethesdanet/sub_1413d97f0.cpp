@@ -7,7 +7,7 @@ namespace {
 // Struct_1413d97f0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d97f0_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d97f0_ctx) == 0x1A78, "Struct_1413d97f0_ctx layout");
 }
@@ -62,7 +62,7 @@ extern "C" void* sub_1413d97f0(void* out /* src: GUESS (medium) */, long long op
         pkt.pad3 = nullptr;
 
         Struct_1413d97f0_ctx* ctx = (Struct_1413d97f0_ctx*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(ctx->unk1A70, out, &pkt);
+        bnet_Network_StartRequest(ctx->network, out, &pkt);
         if (pkt.dtor)
             pkt.dtor(pkt.ptr);
         pkt.ptr = nullptr;

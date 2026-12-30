@@ -7,11 +7,11 @@ namespace {
 // Struct_140df5be0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df5be0_tbl {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df5be0_tbl) == 0x18, "Struct_140df5be0_tbl layout");
 }
 extern "C" char* sub_140df5be0(GFxLoaderImpl__GFxStateBag* self /* src: GUESS (high) */) {
     Struct_140df5be0_tbl* tbl = (Struct_140df5be0_tbl*)self->unk18;
-    return tbl ? (char*)&tbl->unk10 : 0;
+    return tbl ? (char*)&tbl->stateBag : 0;
 }

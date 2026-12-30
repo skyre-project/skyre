@@ -24,8 +24,8 @@ namespace {
 // Struct_1406d85d0_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d85d0_outRef {
     unsigned char _pad_0[0x20];
-    Struct_1406d85d0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1406d85d0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d85d0_outRef) == 0x30, "Struct_1406d85d0_outRef layout");
 }
@@ -82,9 +82,9 @@ extern "C" void sub_1406d85d0(Actor* self /* src: GUESS (medium) */) {
             if (outRef)
                 self->InitCommandedActor((Actor*)outRef, nullptr);
             if (ref) {
-                long newCount = _InterlockedExchangeAdd((volatile long*)&ref->unk28, -1) - 1;  // src: GUESS (medium)
+                long newCount = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) - 1;  // src: GUESS (medium)
                 if ((newCount & 0x3FF) == 0)
-                    ((NiRefObject*)&ref->unk20)->DeleteThis();
+                    ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
             }
         }
         base[0] = (long long)BGSActionData_vftable;

@@ -6,9 +6,9 @@ namespace {
 // Struct_140ab7620_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ab7620_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int memSizeAndFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int crc;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab7620_obj) == 0x14, "Struct_140ab7620_obj layout");
 }
@@ -20,8 +20,8 @@ struct Opaque_140ab7620_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" unsigned int sub_140ab7620(Opaque_140ab7620_a1* klass /* src: GUESS (medium) */) {
     char obj[0x18];
     *(void**)(obj) = hkCrc32StreamWriter_vftable;
-    ((Struct_140ab7620_obj*)obj)->unk08 = 0x1ffff;
-    ((Struct_140ab7620_obj*)obj)->unk10 = 0xffffffffu;
+    ((Struct_140ab7620_obj*)obj)->memSizeAndFlags = 0x1ffff;
+    ((Struct_140ab7620_obj*)obj)->crc = 0xffffffffu;
     hkClassEnum_writeSignature(klass, obj);
     return sub_140ab2590(obj);
 }

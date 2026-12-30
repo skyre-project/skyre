@@ -8,8 +8,8 @@ namespace {
 // Struct_140d74ec0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d74ec0_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x28];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char mutex[0x28];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char waitCondition[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d74ec0_self) == 0x58, "Struct_140d74ec0_self layout");
 }
@@ -25,8 +25,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a2d3c0* sub_140d74ec0(GVClass_141a2d3c0* self /* src: GUESS (medium) */, char flags) {
     *(void**)self = DAT_141a2d3c0;
     self->acquireInterface = DAT_141a2d3d8;
-    GWaitConditionImpl_dtor(((Struct_140d74ec0_self*)self)->unk50);
-    GMutex_dtor(((Struct_140d74ec0_self*)self)->unk28);
+    GWaitConditionImpl_dtor(((Struct_140d74ec0_self*)self)->waitCondition);
+    GMutex_dtor(((Struct_140d74ec0_self*)self)->mutex);
     self->acquireInterface = GAcquireInterface_vftable;
     GWaitable_dtor(self);
     if (flags & 1) {

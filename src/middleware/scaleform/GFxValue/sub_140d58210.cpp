@@ -8,7 +8,7 @@ namespace {
 // Struct_140d58210_stateOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d58210_stateOwner {
     unsigned char _pad_0[0x24E0];
-    unsigned char unk24E0[0x8];  // 24E0  src: SHAPE (embedded object: address only)
+    unsigned char dragState[0x8];  // 24E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d58210_stateOwner) == 0x24E8, "Struct_140d58210_stateOwner layout");
 }
@@ -104,6 +104,6 @@ extern "C" void sub_140d58210(GASFnCall* fnCall /* src: GUESS (high) */) {
     GFxMovieRoot_DragState_InitCenterDelta((char*)&st, flag);
 
     Struct_140d58210_stateOwner* stateOwner = (Struct_140d58210_stateOwner*)(*(char* (**)(long long))(*(long long*)obj + 0xa8))(obj);
-    *(DragState*)&stateOwner->unk24E0 = st;
+    *(DragState*)&stateOwner->dragState = st;
     GFxASCharacter_ModifyOptimizedPlayList_599d0(obj, (char*)stateOwner);
 }

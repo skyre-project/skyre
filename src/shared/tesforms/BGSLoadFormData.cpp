@@ -13,7 +13,7 @@ namespace {
 // Struct_140637490_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140637490_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char flags;  // 20  src: GUESS (medium)
 };
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned k);
@@ -26,7 +26,7 @@ TESForm* BGSLoadFormData::GetForm() {
     // +0x10 is formFlags in the header, but self code uses it as a cache pointer; +0x20 bit1 gates filling
     TESForm* cached = (TESForm*)*(void**)&self->formFlags;  // src: GUESS (medium)
     if (cached == nullptr) {
-        if (((((Struct_140637490_this*)self)->unk20 >> 1) & 1) != 0) {
+        if (((((Struct_140637490_this*)self)->flags >> 1) & 1) != 0) {
             cached = TESForm_GetFormByNumericID(*(unsigned*)self);  // src: GUESS (low)
             *(void**)&self->formFlags = cached;
             return cached;  // src: GUESS (low)

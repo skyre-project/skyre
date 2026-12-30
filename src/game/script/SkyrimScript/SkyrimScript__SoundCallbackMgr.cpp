@@ -14,7 +14,7 @@ namespace {
 // Struct_1409ce300_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ce300_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char callbacks[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ce300_this) == 0x28, "Struct_1409ce300_this layout");
 }
@@ -244,7 +244,7 @@ SkyrimScript__SoundCallbackMgr* SkyrimScript__SoundCallbackMgr::Destruct_1409ce3
     SKD_FN(1409ce300);
     *(void**)this = SkyrimScript_SoundCallbackMgr_vftable;
     // ReleaseSlotRefs: tears down the embedded base at +0x20
-    SkyrimScript_SoundCallbackMgr_ClearCallbacks(((Struct_1409ce300_this*)this)->unk20, (void*)EmptyFunction_ce440, true);
+    SkyrimScript_SoundCallbackMgr_ClearCallbacks(((Struct_1409ce300_this*)this)->callbacks, (void*)EmptyFunction_ce440, true);
     *(void**)GameScript_SoundCallbackMgr_pInstance = 0;
     if (flags & 1)
         operator_delete_sized(this, 0x48);

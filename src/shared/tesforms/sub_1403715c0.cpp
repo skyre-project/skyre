@@ -19,7 +19,7 @@ namespace {
 // Struct_1403715c0_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403715c0_extra {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -221,7 +221,7 @@ extern "C" char sub_1403715c0() {
                 SpinLockGuard slg(&g_BSTArray_Contains_data);
                 uint32_t count = extra->count;
                 if (count) {
-                    void** it = (void**)extra->unk10;
+                    void** it = (void**)extra->entries;
                     void** itEnd = it + count;
                     while (it != itEnd) {
                         if (*it) {

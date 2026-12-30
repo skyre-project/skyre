@@ -11,7 +11,7 @@ namespace {
 // Struct_14098e030_msg: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e030_msg {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* form;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098e030_msg) == 0x18, "Struct_14098e030_msg layout");
 }
@@ -38,7 +38,7 @@ extern "C" void sub_14098e030(void* msgTarget /* src: GUESS (low) */, unsigned i
     TagScope tag(0x46);
     if (g_pUIMessageQueue != 0) {
         Struct_14098e030_msg* msg = (Struct_14098e030_msg*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->tesFormUIData);  // src: GUESS (medium)
-        msg->unk10 = payload;
+        msg->form = payload;
         g_pUIMessageQueue->AddMessage(msgTarget, msgType, (IUIMessageData*)msg);
     }
 }

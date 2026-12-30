@@ -24,7 +24,7 @@ namespace {
 // Struct_14087ff30_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087ff30_tlsBase {
     unsigned char _pad_0[0x6A0];
-    Struct_14087ff30_tlsCtx* tlsContext;  // 6A0  src: GUESS (low)
+    Struct_14087ff30_tlsCtx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14087ff30_tlsBase) == 0x6A8, "Struct_14087ff30_tlsBase layout");
 }
@@ -81,7 +81,7 @@ struct RefPair {
 
 extern "C" void sub_14087ff30() {
     Struct_14087ff30_tlsBase* tlsBase = (Struct_14087ff30_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread data block
-    Struct_14087ff30_tlsCtx* tlsCtx = tlsBase->tlsContext;  // src: GUESS (low) context stored at TLS +0x6A0
+    Struct_14087ff30_tlsCtx* tlsCtx = tlsBase->currentThread;  // src: GUESS (low) context stored at TLS +0x6A0
     Struct_14087ff30_subObj* subObj = (tlsCtx->behaviorController)->unk20;  // src: GUESS (low) nested object at ctx+0x158 -> +0x20
 
     char* target;  // src: GUESS (medium) pointer passed to sub_14080e4c0

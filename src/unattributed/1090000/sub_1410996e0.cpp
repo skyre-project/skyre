@@ -7,7 +7,7 @@ namespace {
 // Struct_1410996e0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410996e0_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410996e0_owner) == 0x10, "Struct_1410996e0_owner layout");
 }
@@ -16,7 +16,7 @@ extern "C" long long sub_1410996e0(Struct_1410996e0_owner* owner /* src: GUESS (
     long long result = 0;  // src: GUESS (low)
     try {
         if (count) {
-            char** slot = (char**)owner->unk08 + startIndex;  // src: GUESS (medium)
+            char** slot = (char**)owner->entries + startIndex;  // src: GUESS (medium)
             unsigned int remaining = count;  // src: GUESS (high)
             do {
                 if (*slot) {

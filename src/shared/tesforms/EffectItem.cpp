@@ -31,7 +31,7 @@ namespace {
 // Struct_1401488a0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401488a0_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -63,7 +63,7 @@ uint32_t EffectItem::GetDuration() {
 float EffectItem::GetMagnitude() {
     SKD_FN(1401488a0);
     const void* item = (const void*)this;
-    const Struct_1401488a0_sub* sub = (Struct_1401488a0_sub*)((Struct_1401488a0_a1*)item)->unk10;
+    const Struct_1401488a0_sub* sub = (Struct_1401488a0_sub*)((Struct_1401488a0_a1*)item)->baseEffect;
     uint32_t flags = sub->flags;
     if ((uint8_t)(flags >> 10) & 1)
         return 0.0f;

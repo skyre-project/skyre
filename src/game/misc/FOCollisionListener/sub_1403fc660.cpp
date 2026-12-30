@@ -9,7 +9,7 @@ namespace {
 // Struct_1403fc660_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403fc660_record {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* actorCause;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fc660_record) == 0x18, "Struct_1403fc660_record layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_1403fc660(clib::BSTArray<void>* self) {
         if (*count) {
             ptrdiff_t remaining = (unsigned int)*count;  // src: GUESS (medium)
             do {
-                ActorCause* child = (ActorCause*)record->unk10;  // src: GUESS (low)
+                ActorCause* child = (ActorCause*)record->actorCause;  // src: GUESS (low)
                 if (child)
                     child->DecRefCount();
                 // Drop one reference on the record's refcounted handle; destroy when it reaches zero.

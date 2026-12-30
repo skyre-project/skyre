@@ -5,7 +5,7 @@
 namespace {
 // Struct_140af9940_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af9940_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -21,7 +21,7 @@ extern "C" char vtbl_1419e3f58[];
 extern "C" void* sub_140af9940(void* self) {
     Struct_140af9940_p* p = (Struct_140af9940_p*)self;
     p->unk08 = 0x1FFFFu;
-    p->unk00 = vtbl_1419e3f58;
+    p->vtbl = vtbl_1419e3f58;
     p->unk10 = 0;
     p->unk18 = 0;
     p->unk20 = 0;

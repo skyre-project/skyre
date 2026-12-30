@@ -7,7 +7,7 @@ struct MagicTarget;
 namespace {
 // Struct_1405e7de0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e7de0_handle {
-    void* unk00;  // 00
+    void* magicTarget;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e7de0_handle) == 0x8, "Struct_1405e7de0_handle layout");
 }
@@ -20,7 +20,7 @@ extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0: M
 extern "C" char Actor_GetHasBeenEaten(Actor* p);  // 140686520: Actor::GetHasBeenEaten
 
 extern "C" bool sub_1405e7de0(Struct_1405e7de0_handle* handle /* src: GUESS (medium) */) {
-    Opaque_1405e7de0_refPtr* refPtr = (Opaque_1405e7de0_refPtr*)handle->unk00;  // src: GUESS (low)
+    Opaque_1405e7de0_refPtr* refPtr = (Opaque_1405e7de0_refPtr*)handle->magicTarget;  // src: GUESS (low)
     if (refPtr) {
         Actor* actor = MagicTarget_GetTargetAsActor((MagicTarget*)refPtr);  // src: GUESS (medium)
         if (actor) {

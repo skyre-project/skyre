@@ -41,14 +41,14 @@ struct Struct_141233ae0_v11 {
 namespace {
 // Struct_141233bd0_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141233bd0_a {
-    void*** unk00;  // 00
+    void*** movementState;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141233cd0_a: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141233cd0_a {
-    void*** unk00;  // 00
+    void*** movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -430,7 +430,7 @@ MovementStateTweener* MovementStateTweener::DeletingDtor(unsigned int freeFlags 
 void MovementStateTweener::DoGetCurrentMaxSpeeds_141233bd0() {
     SKD_FN(141233bd0);
     char* a = (char*)this;
-    void*** o = ((Struct_141233bd0_a*)a)[-1].unk00;
+    void*** o = ((Struct_141233bd0_a*)a)[-1].movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetCurrentMaxSpeeds)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -438,7 +438,7 @@ void MovementStateTweener::DoGetCurrentMaxSpeeds_141233bd0() {
 void MovementStateTweener::DoGetIdleThresholds_141233cd0() {
     SKD_FN(141233cd0);
     char* a = (char*)this;
-    void*** o = ((Struct_141233cd0_a*)a)[-1].unk00;
+    void*** o = ((Struct_141233cd0_a*)a)[-1].movementState;
     ((void (*)(void*))((const IMovementState_vtbl*)(*o))->DoGetIdleThresholds)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 

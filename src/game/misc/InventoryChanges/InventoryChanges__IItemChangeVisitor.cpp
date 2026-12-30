@@ -36,7 +36,7 @@ namespace {
 // Struct_140955bf0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140955bf0_this {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char itemChanges[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140955bf0_this) == 0x18, "Struct_140955bf0_this layout");
 }
@@ -128,7 +128,7 @@ void** InventoryChanges__IItemChangeVisitor::Reset() {
 // sub_140955bf0: constructor; runs base ctor on this+0x10, sets vptr at [this], returns vftable.
 void** InventoryChanges__IItemChangeVisitor::InventoryChanges_140955bf0() {
     SKD_FN(140955bf0);
-    BSTHashMap_unsigned_int_ItemChange_dtor(((Struct_140955bf0_this*)this)->unk10);
+    BSTHashMap_unsigned_int_ItemChange_dtor(((Struct_140955bf0_this*)this)->itemChanges);
     *(void**)this = InventoryChanges_IItemChangeVisitor_vftable;
     return (void**)InventoryChanges_IItemChangeVisitor_vftable;
 }

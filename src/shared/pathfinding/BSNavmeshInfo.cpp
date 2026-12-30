@@ -267,7 +267,7 @@ namespace {
 // Struct_1411eaad0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411eaad0_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* bounds;  // 30  src: GUESS (low) (field of BSNavmeshInfo)
 };
 static_assert(sizeof(Struct_1411eaad0_self) == 0x38, "Struct_1411eaad0_self layout");
 }
@@ -713,7 +713,7 @@ bool BSNavmeshInfo::GetBounds(void* context__p) {
     SKD_FN(1411eaad0);
     Struct_1404dd150* self /* src: GUESS (medium) */ = (Struct_1404dd150*)this;
     Struct_1411eaad0_context* context /* src: GUESS (low) */ = (Struct_1411eaad0_context*)context__p;
-    Opaque_1411eaad0_child* child = (Opaque_1411eaad0_child*)((Struct_1411eaad0_self*)self)->unk30;  // src: GUESS (medium)
+    Opaque_1411eaad0_child* child = (Opaque_1411eaad0_child*)((Struct_1411eaad0_self*)self)->bounds;  // src: GUESS (medium)
     bool hasChild = child != 0;  // src: GUESS (high)
     if (child) ((void (*)(void* p, void* a2))BSCompressedNavmeshBounds_ToBSNavmeshBounds)(child, context);
     return hasChild;  // src: GUESS (low)

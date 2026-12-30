@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140573b00_r) == 0x120, "Struct_140573b00_r layout");
 namespace {
 // Struct_140573b00_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140573b00_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xF0];
     unsigned char isLoggedIn;  // F8  src: GUESS (medium)
     unsigned char _pad_F9[0x2];
@@ -51,7 +51,7 @@ extern "C" long long sub_140573b00(Struct_140573b00_p* menu /* src: GUESS (mediu
             }
             return result;
         } else if (IsLoginError(code)) {
-            return (*(long long (**)(void*, unsigned int, unsigned long long))(menu->unk00))(menu, code, 0);
+            return (*(long long (**)(void*, unsigned int, unsigned long long))(menu->vtbl))(menu, code, 0);
         } else {
             return ContentMenu_OnLoginError(menu, code);
         }

@@ -11,7 +11,7 @@ namespace {
 // Struct_14063cd20_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063cd20_owner {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14063cd20_owner) == 0x10, "Struct_14063cd20_owner layout");
@@ -23,7 +23,7 @@ namespace {
 namespace {
 // Struct_14063d780_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063d780_bucket {
-    unsigned int unk00;                 // 00
+    unsigned int directoryHash;                 // 00  src: GUESS (medium)
     unsigned int lastDirPriority;                 // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
@@ -63,7 +63,7 @@ AppResourceCaching___A0xae50f340__Manager* AppResourceCaching___A0xae50f340__Man
     }
     Struct_14063cd20_owner* owner = (Struct_14063cd20_owner*)this->task;  // src: GUESS (low) (refcounted member at 0x110)
     // drop one reference; destroy the object when this was the last one
-    if (owner && _InterlockedExchangeAdd((volatile long*)&owner->unk08, -1) == 1)
+    if (owner && _InterlockedExchangeAdd((volatile long*)&owner->refCount, -1) == 1)
         ((PolymorphicObject*)owner)->DeletingDtor(1);
     sub_14063c660((char*)&this->unkB0[0]);  // src: GUESS (low)
     BSResourceEntryArray_Clear_3c8a0((char*)&this->unk88[0]);  // src: GUESS (low)
@@ -94,7 +94,7 @@ BSEventNotifyControl AppResourceCaching___A0xae50f340__Manager::ProcessEvent(Str
         if (bucketTable) {
             Struct_14063d780_bucket* bucket = (Struct_14063d780_bucket*)(bucketTable + 0x10ULL * (hash & (this->directoryMapCapacity - 1)));  // src: GUESS (medium)
             if (bucket->next) {
-                while (bucket->unk00 != hash) {
+                while (bucket->directoryHash != hash) {
                     bucket = (Struct_14063d780_bucket*)bucket->next;
                     if ((char*)bucket == (char*)this->directoryMapSentinel) {
                         this->isElement = 0;

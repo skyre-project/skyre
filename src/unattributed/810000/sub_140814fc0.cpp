@@ -7,7 +7,7 @@ namespace {
 // Struct_140814fc0_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140814fc0_table_el {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ struct QueryItem {
 extern "C" bool sub_140814fc0(unsigned short* entry /* src: GUESS (low) */, CombatCoverSearch* ctx /* src: GUESS (low) */) {
     Struct_140814fc0_entryObj* entryObj = (Struct_140814fc0_entryObj*)*(char**)entry;  // src: GUESS (medium)
     char* table = (char*)entryObj->table;  // src: GUESS (medium)
-    unsigned int entryFlags = ((Struct_140814fc0_table_el*)table)[(uintptr_t)entry[4]].unk0C;  // src: GUESS (medium)
+    unsigned int entryFlags = ((Struct_140814fc0_table_el*)table)[(uintptr_t)entry[4]].flags;  // src: GUESS (medium)
     if ((entryFlags & 0xFBE0000u) == 0)
         return false;
 

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140226250_unk00) == 0x50, "Struct_140226250_unk00 la
 namespace {
 // Struct_140226250_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140226250_node {
-    Struct_140226250_unk00* unk00;  // 00
+    Struct_140226250_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -52,7 +52,7 @@ extern "C" char DAT_141803858[];
 
 extern "C" char sub_140226250(Struct_140226250_node* node /* src: GUESS (medium) */, long long target /* src: GUESS (medium) */, int* count /* src: GUESS (medium) */, unsigned char skipUnnamed /* src: GUESS (low) */, char requireName /* src: GUESS (low) */) {
     if (!node) return 0;
-    Struct_140226250_ownerAlias* ownerNode = (Struct_140226250_ownerAlias*)(*(char* (**)(char*))(node->unk00)->unk48)((char*)node);  // src: GUESS (low)
+    Struct_140226250_ownerAlias* ownerNode = (Struct_140226250_ownerAlias*)(*(char* (**)(char*))(node->vtbl)->unk48)((char*)node);  // src: GUESS (low)
     unsigned int childIndex = 0;  // src: GUESS (medium)
     Struct_140226250_ownerAlias* ownerAlias = ownerNode;  // src: GUESS (low)
     if (ownerNode) {
@@ -74,7 +74,7 @@ extern "C" char sub_140226250(Struct_140226250_node* node /* src: GUESS (medium)
             (!requireName || strncmp((char*)node->name, str_Block, 7) == 0))
             ++*count;
     }
-    Struct_140226250_childArray* children = (Struct_140226250_childArray*)(*(char* (**)(char*))(node->unk00)->unk18)((char*)node);  // src: GUESS (low)
+    Struct_140226250_childArray* children = (Struct_140226250_childArray*)(*(char* (**)(char*))(node->vtbl)->unk18)((char*)node);  // src: GUESS (low)
     Struct_140226250_childArray* childArray = children;  // src: GUESS (low)
     if (!children || !children->childCount) return 0;
     char found;  // src: GUESS (medium)

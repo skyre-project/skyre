@@ -10,7 +10,7 @@ namespace {
 // Struct_1413599a0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413599a0_v7 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413599a0_v7) == 0x28, "Struct_1413599a0_v7 layout");
 }
@@ -51,7 +51,7 @@ extern "C" Client* sub_1413599a0(Client* self, SP* object /* src: GUESS (low) */
         Struct_1413599a0_v7* curatedRequest = (Struct_1413599a0_v7*)CuratedRequest_ctor(s.v, parameters);
         void* p = (void*)((unsigned long long*)curatedRequest)[0];
         if (((unsigned long long*)curatedRequest)[2] == ((unsigned long long*)curatedRequest)[0])
-            p = &curatedRequest->unk20;
+            p = &curatedRequest->inlineBuffer;
         bnet_Mods_GetCuratedListRequest_Base_ctor(self, 0xA, p, 0, contentType, 0, 0);
     }
     *(char**)self = DAT_141af5210;

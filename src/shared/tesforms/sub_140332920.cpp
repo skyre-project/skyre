@@ -23,7 +23,7 @@ extern "C" char sub_140332920(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     double percent = weather->currentWeatherPct;  // src: GUESS (medium) weather percent field
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS slot lookup
     *outPercent = percent;
-    if (threadData->unk600)  // debug flag check
+    if (threadData->systemOutput)  // debug flag check
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetCurrentWeatherPercentF, percent);
     return 1;
 }

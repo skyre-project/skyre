@@ -8,7 +8,7 @@ namespace {
 // Struct_141184310_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141184310_unk10 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long pHeap;  // 20  src: GUESS (low) (field of GFxDrawTextManager)
 };
 static_assert(sizeof(Struct_141184310_unk10) == 0x28, "Struct_141184310_unk10 layout");
 }
@@ -22,7 +22,7 @@ extern "C" long long sub_141184310(GFxDrawTextImpl* self, unsigned short* text /
     long long args[4];  // src: GUESS (low)
     // ReleaseProviderHandles on the provider record held at unk10
     GFxDrawTextManager_CheckFontStatesChange((char*)self->drawTextManager);
-    args[3] = ((Struct_141184310_unk10*)self->drawTextManager)->unk20;
+    args[3] = ((Struct_141184310_unk10*)self->drawTextManager)->pHeap;
     args[0] = 0;
     args[1] = 0;
     args[2] = 0;

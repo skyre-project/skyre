@@ -7,7 +7,7 @@
 namespace {
 // Struct_141392a00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141392a00_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* callback;                        // 28  src: GUESS (medium)
     unsigned char callbackDeleter[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -27,17 +27,17 @@ extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 
 extern "C" char* sub_141392a00(Struct_141392a00_a1* self, char flags) {
     void (*function)(void*);
-    self->unk00 = bnet_FailedOperation_vftable;
+    self->vtbl = bnet_FailedOperation_vftable;
     self->observable = bnet_FailedOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->observable);
     self->observable = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->observable);
-    self->unk00 = bnet_BaseCallbackJob_Job_vftable;
+    self->vtbl = bnet_BaseCallbackJob_Job_vftable;
     function = *(void (**)(void*))(&self->callbackDeleter);
     if (function)
         function(self->callback);
     self->callback = 0;
-    self->unk00 = bnet_Job_vftable;
+    self->vtbl = bnet_Job_vftable;
     if (flags & 1)
         operator_delete_sized((char*)self, 0x68);
     return (char*)self;

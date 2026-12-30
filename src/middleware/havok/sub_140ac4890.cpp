@@ -5,7 +5,7 @@ namespace {
 // Struct_140ac4890_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSTScatterTable at the same offsets
 struct Struct_140ac4890_a1 {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned int capacity;                 // 0C
 };
@@ -17,7 +17,7 @@ extern "C" void BSTScatterTable_Clear_c4ba0(void* self);  // 140ac4ba0
 extern "C" void* sub_140ac4890(Struct_140ac4890_a1* table /* src: GUESS (high) */) {
     void* v = (*(void* (**)(void*, unsigned int))((char*)hkContainerHeapAllocator_s_alloc + 0x8))(&hkContainerHeapAllocator_s_alloc, 0x100);
     table->unk08 = 0;
-    table->unk00 = v;
+    table->entries = v;
     table->capacity = 0xF;
     BSTScatterTable_Clear_c4ba0(table);
     return table;

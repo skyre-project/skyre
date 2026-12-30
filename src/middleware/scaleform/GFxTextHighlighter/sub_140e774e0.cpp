@@ -6,7 +6,7 @@ namespace {
 // Struct_140e774e0_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140e774e0_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
 };
 static_assert(sizeof(Struct_140e774e0_entry) == 0x40, "Struct_140e774e0_entry layout");
@@ -22,7 +22,7 @@ extern "C" char sub_140e774e0(GFxTextHighlighter* self /* src: GUESS (medium) */
         unsigned long long entryKey = *(unsigned long long*)entry;  // src: GUESS (high) entry key
         if (entryKey <= key) {
             // key falls inside [entryKey, entryKey + size) => hit
-            if (key < entryKey + entry->unk08) return 1;
+            if (key < entryKey + entry->length) return 1;
             if (entryKey < key) goto next;
         }
         if (entryKey < limit) return 1;

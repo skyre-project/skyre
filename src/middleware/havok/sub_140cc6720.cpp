@@ -9,7 +9,7 @@ namespace {
 // Struct_140cc6720_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc6720_r {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* attributeValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc6720_r) == 0x18, "Struct_140cc6720_r layout");
 }
@@ -32,12 +32,12 @@ extern "C" int sub_140cc6720(hkxAttributeGroup* self, Opaque_140cc6720_a2* name,
     char assertBuf[512] /* name src: FO4_PDB */;
     Struct_140cc6720_r* r = (Struct_140cc6720_r*)sub_140cc6f10((char*)self, name);
     if (r) {
-        *(char*)boolOut = *r->unk10;
+        *(char*)boolOut = *r->attributeValue;
         return 0;
     }
     r = (Struct_140cc6720_r*)sub_140cc6f30((char*)self, name);
     if (r) {
-        *(char*)boolOut = *(int*)(r->unk10) != 0;
+        *(char*)boolOut = *(int*)(r->attributeValue) != 0;
         return 0;
     }
     if (warnIfNotFound) {

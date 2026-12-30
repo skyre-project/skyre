@@ -14,7 +14,7 @@ namespace {
 // Struct_14013e350_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14013e350_a1 {
     char* stream;                        // 00  src: GUESS (low)
-    char unk08;                         // 08
+    char isOk;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14013e350_a1) == 0x10, "Struct_14013e350_a1 layout");
@@ -30,6 +30,6 @@ extern "C" char* sub_14013e350(Struct_14013e350_a1* self /* src: GUESS (medium) 
     char* tie = *(char**)(stream + off + 0x48);
     if (tie)
         (*(void (**)(void*))(*(char**)tie + 8))(tie);
-    self->unk08 = sub_10000000000000136((void*)self->stream, true);
+    self->isOk = sub_10000000000000136((void*)self->stream, true);
     return (char*)self;
 }

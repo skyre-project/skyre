@@ -17,7 +17,7 @@ namespace {
 // Struct_14048d5d0_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14048d5d0_arContext {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* packageData;  // 10  src: GUESS (low)
 };
 }
 
@@ -141,7 +141,7 @@ void* BGSProcedureUseIdleMarker::InitExecState(Struct_14048d500* arContext /* na
 // sub_14048d5d0: dispatch on sub_14045c380 result; tail-call sub_1404964f0 unless result is 0 or 8.
 char* BGSProcedureUseIdleMarker::InitActorLocation(void** arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(14048d5d0);
-    char* lookupResult = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_14048d5d0_arContext*)(*arContext))->unk10);  // src: GUESS (medium)
+    char* lookupResult = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)((Struct_14048d5d0_arContext*)(*arContext))->packageData);  // src: GUESS (medium)
     if (lookupResult) {
         // 8 is a sentinel result that is returned unchanged
         if (lookupResult != (char*)8)

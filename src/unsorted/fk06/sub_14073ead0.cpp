@@ -15,7 +15,7 @@ namespace {
 // Struct_14073ead0_defCol: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073ead0_defCol {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int color;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073ead0_defCol) == 0x34, "Struct_14073ead0_defCol layout");
 }
@@ -271,7 +271,7 @@ extern "C" BGSTextureSet* sub_14073ead0(SelfObj* tintState /* src: GUESS (low) *
         TintValue* tv = new TintValue();
         tv->templateEntry = entry->entryData;
         Struct_14073ead0_defCol* defCol = (Struct_14073ead0_defCol*)entry->defaultColor;
-        tv->color = defCol ? defCol->unk30 : 0;
+        tv->color = defCol ? defCol->color : 0;
         uint32_t found = 0xFFFFFFFFu;
         uint32_t n = entry->colorsSize;
         uint32_t k = 0;
@@ -361,7 +361,7 @@ extern "C" BGSTextureSet* sub_14073ead0(SelfObj* tintState /* src: GUESS (low) *
                 TintValue* tv = new TintValue();
                 tv->templateEntry = entry->entryData;
                 Struct_14073ead0_defCol* defCol = (Struct_14073ead0_defCol*)entry->defaultColor;
-                tv->color = defCol ? defCol->unk30 : 0;
+                tv->color = defCol ? defCol->color : 0;
                 uint32_t found = 0xFFFFFFFFu;
                 uint32_t n = entry->colorsSize;
                 uint32_t k = 0;

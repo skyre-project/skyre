@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140528a80_src) == 0x10, "Struct_140528a80_src layout
 namespace {
 // Struct_140528a80_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140528a80_child {
-    Struct_140528a80_unk00_2* unk00;  // 00
+    Struct_140528a80_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA4];
     float height;  // AC  src: GUESS (low)
 };
@@ -96,7 +96,7 @@ extern "C" void sub_140528a80(Struct_140528a80_self* self /* src: GUESS (medium)
             Struct_140528a80_child* child = root->child;  // src: GUESS (low)
             if (child) {
                 // Only the child matching the expected type id gets the new value.
-                if ((*(void* (**)(void*))(child->unk00)->unk10)(child) == (void*)g_SetShaderPropertyValueRecursive_data)
+                if ((*(void* (**)(void*))(child->vtbl)->unk10)(child) == (void*)g_SetShaderPropertyValueRecursive_data)
                     child->height = src->posZ;
             }
         }

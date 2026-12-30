@@ -18,7 +18,7 @@ namespace {
 // Struct_140997390_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140997390_refObj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140997390_refObj) == 0x10, "Struct_140997390_refObj layout");
@@ -57,8 +57,8 @@ namespace {
 // Struct_1405590f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405590f0_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x1C];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x1C];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char translation[0x4];           // 4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405590f0_self) == 0x50, "Struct_1405590f0_self layout");
 }
@@ -140,7 +140,7 @@ TransitionState* TransitionState::DeletingDtor(unsigned int flags /* src: GUESS 
     SKD_FN(140997390);
     Struct_140997390_refObj* refObj = (Struct_140997390_refObj*)this->targetState;  // src: GUESS (medium)
     // Drop one reference on the member at +0x70; the last release destroys it via vtable slot 0.
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     // Reset the vtable pointer to TransitionState's own vtable.
     *(void**)this = TESCameraState_vftable;
@@ -187,9 +187,9 @@ __int64 TransitionState::SetTarget(s64* newRef /* src: GUESS (medium) */, float 
     }
     TESCameraState* obj = self->rootNode;  // src: GUESS (medium)
     if (obj) {
-        obj->GetRotation(((Struct_1405590f0_self*)self)->unk30);
+        obj->GetRotation(((Struct_1405590f0_self*)self)->rotation);
         ret = ((__int64 (*)(__int64, char*))(*(TESCameraState_vtbl**)(self->rootNode))->GetTranslation)(
-            (long long)self->rootNode, (char*)((Struct_1405590f0_self*)self)->unk4C);
+            (long long)self->rootNode, (char*)((Struct_1405590f0_self*)self)->translation);
     }
     self->transitionDuration = value;
     return ret;  // src: GUESS (low)

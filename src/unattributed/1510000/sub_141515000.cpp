@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_141515000_state) == 0x20, "Struct_141515000_state la
 namespace {
 // Struct_141515000_stateObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141515000_stateObj {
-    Struct_141515000_unk00* unk00;  // 00
+    Struct_141515000_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int index;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -125,7 +125,7 @@ extern "C" X16* sub_141515000(X16* out /* src: GUESS (medium) */, Struct_1415150
                         if (planeVisible) {
                             BSOcclusionPlane_UpdateFrustumPlanes((char*)entry, (const Pt*)&ctxSub->world.translate.x);
                             fr = (char*)&ctx->frustum;
-                            if ((*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->cachedPlanes))
+                            if ((*(unsigned char (**)(char*, char*))(stateObj->vtbl)->unk150)((char*)stateObj, (char*)&entry->cachedPlanes))
                                 unresolved = 0;
                         } else {
                             fr = (char*)&ctx->frustum;
@@ -138,7 +138,7 @@ extern "C" X16* sub_141515000(X16* out /* src: GUESS (medium) */, Struct_1415150
                                 boxVisible = BSOcclusionBox_UpdateFrustumPlanes((char*)entry, (char*)ctxSub);
                             entry->visibility = (boxVisible ^ 1) + 1;
                         }
-                        if (boxVisible && (*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->frustumPlanes) && (*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->extraPlanes))
+                        if (boxVisible && (*(unsigned char (**)(char*, char*))(stateObj->vtbl)->unk150)((char*)stateObj, (char*)&entry->frustumPlanes) && (*(unsigned char (**)(char*, char*))(stateObj->vtbl)->unk150)((char*)stateObj, (char*)&entry->extraPlanes))
                             unresolved = 0;
                     }
                 }

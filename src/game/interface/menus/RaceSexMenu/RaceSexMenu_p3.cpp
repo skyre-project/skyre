@@ -130,9 +130,9 @@ namespace {
 // Struct_14096c5e0_recordOffset: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14096c5e0_recordOffset {
     unsigned char _pad_0[0x124];
-    int unk124;  // 124
+    int morphIndex;  // 124  src: GUESS (medium)
     unsigned char _pad_128[0x8];
-    float unk130;  // 130
+    float sliderValue;  // 130  src: GUESS (medium)
 };
 }
 
@@ -1130,7 +1130,7 @@ void RaceSexMenu::SetOptionSliderValue(float value /* src: GUESS (medium) */, un
     TESNPC* handleA = (TESNPC*)((unsigned long long (*)(char* owner /* src: GUESS (low) */))Actor_GetActorBase)((char*)g_pPlayer);  // src: GUESS (low)
     BSFaceGenNiNode* subject = g_pPlayer->GetFaceNodeSkinned();  // src: GUESS (low)
     unsigned long long recordOffset = 0x138ull * index;  // src: GUESS (medium)
-    int recordIndex = ((Struct_14096c5e0_recordOffset*)((char*)(chainPtr((char*)this)) + recordOffset))->unk124;  // src: GUESS (medium)
+    int recordIndex = ((Struct_14096c5e0_recordOffset*)((char*)(chainPtr((char*)this)) + recordOffset))->morphIndex;  // src: GUESS (medium)
     unsigned long long handleB = ((unsigned long long (*)(char* owner /* src: GUESS (low) */))Actor_GetActorBase)((char*)g_pPlayer);  // src: GUESS (low)
     float current = sub_1403bf300((char*)handleB, (char*)(uintptr_t)(unsigned)recordIndex);  // src: GUESS (medium)
     if (current == floatMax)
@@ -1159,7 +1159,7 @@ L6:
         BSFaceGenManager_ApplyCharGenMorphToHead_329a0((Struct_140376100*)BSFaceGenManager_pInstance, subject, handleA, inputLabel.d, delta);
 L12:
     TESNPC_SetFaceMorphValue((char*)((unsigned long long (*)(char* owner /* src: GUESS (low) */))Actor_GetActorBase)((char*)g_pPlayer), recordIndex, value);
-    ((Struct_14096c5e0_recordOffset*)((char*)(chainPtr((char*)this)) + recordOffset))->unk130 = value;
+    ((Struct_14096c5e0_recordOffset*)((char*)(chainPtr((char*)this)) + recordOffset))->sliderValue = value;
 }
 
 // sub_14096c830  name: RaceSexMenu::ChangePreset  // src: LE_MAP (?ChangePreset@RaceSexMenu@@IAEXII@Z, matched within its source file (tools: small pool), confidence: medium: score 17.7, gap 5.8)

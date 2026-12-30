@@ -324,7 +324,7 @@ struct BSAudioManager;
 namespace {
 // Struct_1405232d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405232d0_obj {
-    void* unk00;  // 00
+    void* soundIDs;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int itemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -364,7 +364,7 @@ namespace {
 // Struct_140ccb5f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccb5f0_self {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char outputOverrides[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccb5f0_self) == 0xC8, "Struct_140ccb5f0_self layout");
 }
@@ -1163,7 +1163,7 @@ void BSAudioManager::ShutdownGlobalEntries() {
                             unsigned* cursor = nullptr;  // src: GUESS (low)
                             unsigned* end;  // src: GUESS (low)
                             if (itemCount) {
-                                cursor = (unsigned int*)obj->unk00;
+                                cursor = (unsigned int*)obj->soundIDs;
                                 end = cursor + itemCount;
                             } else {
                                 end = nullptr;
@@ -1176,7 +1176,7 @@ void BSAudioManager::ShutdownGlobalEntries() {
                                 BSAudioManager* audioManager2 = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
                                 BSAudioManager_ReleaseSound(audioManager2, value);
                             }
-                            if (obj->unk00) {
+                            if (obj->soundIDs) {
                                 BSTArrayHeapAllocator_Deallocate(obj);
                                 obj->itemCount = 0;
                             }
@@ -1212,7 +1212,7 @@ unsigned int BSAudioManager::SetObjectOutputOverride(BSFadeNode* inA /* src: GUE
     {
         Scope g;
         ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&g_BSAudioManager_ProcessWithRecursiveLock_lock, 0);
-        BSTScatterTable_Insert_d2040(&self->unkC0, &argA, &argB, &outFlag);
+        BSTScatterTable_Insert_d2040(&self->outputOverrides, &argA, &argB, &outFlag);
     }
     _mm_lfence();
     threadId = ((unsigned long (*)())GetCurrentThreadId)();

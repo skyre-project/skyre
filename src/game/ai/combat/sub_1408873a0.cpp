@@ -11,7 +11,7 @@ namespace {
 // Struct_1408873a0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408873a0_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408873a0_refObj) == 0x10, "Struct_1408873a0_refObj layout");
 }
@@ -44,7 +44,7 @@ struct TmpRefs {
             }
         }
         if ((f & 1) != 0 && refObj &&
-            _InterlockedExchangeAdd((volatile long*)((Struct_1408873a0_refObj*)refObj)->unk08, -1) == 1)
+            _InterlockedExchangeAdd((volatile long*)((Struct_1408873a0_refObj*)refObj)->refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
     }
 };
@@ -59,10 +59,10 @@ extern "C" CombatPathBuilderT* sub_1408873a0(Opaque_1408873a0_refObj* refObj /* 
     if (builder) {
         g.refObj = refObj;
         if (refObj)
-            _InterlockedIncrement((volatile long*)((Struct_1408873a0_refObj*)refObj)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1408873a0_refObj*)refObj)->refCount);
         g.tmp = refObj;
         if (refObj)
-            _InterlockedIncrement((volatile long*)((Struct_1408873a0_refObj*)refObj)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1408873a0_refObj*)refObj)->refCount);
         g.f = 3;
         builder->Construct(&g.tmp, (volatile long**)outSlot);  // src: GUESS (low)
         *(void**)builder = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicyRetreat_CombatPathing_vftable;

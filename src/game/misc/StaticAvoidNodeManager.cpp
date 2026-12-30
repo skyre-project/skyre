@@ -20,7 +20,7 @@ namespace {
 // Struct_1407b5b90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b5b90_this {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b5b90_this) == 0x50, "Struct_1407b5b90_this layout");
 }
@@ -55,8 +55,8 @@ static_assert(sizeof(Struct_1407b5a30_node) == 0x18, "Struct_1407b5a30_node layo
 namespace {
 // Struct_1407b5e70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b5e70_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long navmeshInfo;           // 00  src: GUESS (medium)
+    void* avoidNodes;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b5e70_node) == 0x18, "Struct_1407b5e70_node layout");
@@ -223,7 +223,7 @@ namespace {
 // Struct_1407b5f50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b5f50_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b5f50_self) == 0x50, "Struct_1407b5f50_self layout");
 }
@@ -372,7 +372,7 @@ void StaticAvoidNodeManager::AddAvoidNode(float* pos, float radius) {
     if (!BSPathingLocation_ResolveNavMeshInfoOnly(pos))
         return;
 
-    SpinLockGuard guard((volatile unsigned long*)((Struct_1407b5b90_this*)this)->unk48);
+    SpinLockGuard guard((volatile unsigned long*)((Struct_1407b5b90_this*)this)->lock);
 
     NodeView* node = nullptr;
     unsigned long long key = BSPathingLocation_GetBestNavMeshInfo((char*)pos);
@@ -465,7 +465,7 @@ int StaticAvoidNodeManager::GetAvoidNodesForNavmesh(unsigned long long arNavmesh
     int result;  // src: GUESS (medium) -- returned value, set to lock tid in dtor path
     {
         LockRel rel = {0, &result};
-        BSAutoLock_BSSpinLock_ctor(&rel.g, (volatile unsigned long*)((Struct_1407b5b90_this*)this)->unk48);
+        BSAutoLock_BSSpinLock_ctor(&rel.g, (volatile unsigned long*)((Struct_1407b5b90_this*)this)->lock);
         unsigned hash;  // src: GUESS (medium) -- CRC32 of key
         BSCRC32_CRC_8Bytes(&hash, arNavmeshInfo);  // CRC32Calculator::SizeOf64
         char* buckets = (char*)(this->avoidNodeMap.entries);  // src: GUESS (medium) -- bucket array base
@@ -474,8 +474,8 @@ int StaticAvoidNodeManager::GetAvoidNodesForNavmesh(unsigned long long arNavmesh
             Struct_1407b5e70_node* node = &((Struct_1407b5e70_node*)buckets)[bucketIndex];  // src: GUESS (medium) -- 0x18-byte entries
             for (bool atEnd = node->next == 0; !atEnd;  // src: GUESS (low) -- chain-end flag
                  atEnd = (char*)node == (char*)(this->avoidNodeMap.sentinel)) {
-                if (node->unk00 == arNavmeshInfo) {
-                    result = BSScrapArray_CopyFromBSTArray(node->unk08, arOutStaticNodes);
+                if (node->navmeshInfo == arNavmeshInfo) {
+                    result = BSScrapArray_CopyFromBSTArray(node->avoidNodes, arOutStaticNodes);
                     break;
                 }
                 node = (Struct_1407b5e70_node*)node->next;
@@ -531,7 +531,7 @@ bool StaticAvoidNodeManager::IsLocationInAvoidNode(const float* point /* src: GU
 
     if (this->avoidNodeMap.capacity != this->avoidNodeMap.free) {
         // BSAutoLock<BSSpinLock> guard over the sphere table
-        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockPtr, ((Struct_1407b5f50_self*)this)->unk48);
+        ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockPtr, ((Struct_1407b5f50_self*)this)->lock);
 
         Slot* table = (Slot*)this->avoidNodeMap.entries;  // src: GUESS (medium)
         Slot* cur = nullptr;  // src: GUESS (medium)

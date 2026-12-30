@@ -9,7 +9,7 @@ struct Opaque_14098c7c0_container;
 namespace {
 // Struct_14098c7c0_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098c7c0_outPtr {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098c7c0_outPtr) == 0x8, "Struct_14098c7c0_outPtr layout");
 }
@@ -30,8 +30,8 @@ extern "C" void* sub_14098c7c0(clib::BSTArray<void>* self /* src: GUESS (medium)
         count = --*(int*)&self->size;
     }
     if (count)
-        outPtr->unk00 = (char*)self->data + 4 * (unsigned int)index;
+        outPtr->position = (char*)self->data + 4 * (unsigned int)index;
     else
-        outPtr->unk00 = 0;
+        outPtr->position = 0;
     return outPtr;  // src: GUESS (low)
 }

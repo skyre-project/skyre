@@ -7,7 +7,7 @@ namespace {
 // Struct_140c07010_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c07010_a1 {
     unsigned char _pad_0[0x78];
-    int unk78;  // 78
+    int count;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c07010_a1) == 0x7C, "Struct_140c07010_a1 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140c07010_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c07010_a2 {
     unsigned char _pad_0[0x78];
-    int unk78;  // 78
+    int count;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c07010_a2) == 0x7C, "Struct_140c07010_a2 layout");
 }
@@ -42,7 +42,7 @@ struct PairEntry {
 extern "C" void* sub_140c07010(Struct_140c07010_a1* ownerA /* src: GUESS (medium) */, Struct_140c07010_a2* ownerB /* src: GUESS (medium) */) {
     char* target = (char*)ownerB;
     Struct_140c07010_src* src;
-    if (ownerA->unk78 <= ownerB->unk78) {
+    if (ownerA->count <= ownerB->count) {
         src = (Struct_140c07010_src*)ownerA;
     } else {
         src = (Struct_140c07010_src*)ownerB;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1404d3ad0_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404d3ad0_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ extern "C" long long sub_1404d3ad0(clib::BSTArray<void>* arr /* src: GUESS (low)
             *entry = *item;
             long long refPtr = *item;  // src: GUESS (medium) refcounted object
             if (refPtr)
-                _InterlockedIncrement((volatile long*)&((Struct_1404d3ad0_item*)refPtr)->unk08[0]);  // addref
+                _InterlockedIncrement((volatile long*)&((Struct_1404d3ad0_item*)refPtr)->refCount[0]);  // addref
             *entry = refPtr;
         }
     } catch (...) {

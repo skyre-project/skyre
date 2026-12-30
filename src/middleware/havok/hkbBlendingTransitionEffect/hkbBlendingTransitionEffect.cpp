@@ -28,7 +28,7 @@ struct Struct_140acbb50_unk00_el {
 namespace {
 // Struct_140b1b5d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b1b5d0_this {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1b5d0_this) == 0x8, "Struct_140b1b5d0_this layout");
 }
@@ -153,7 +153,7 @@ static __forceinline void AssignPose(TransformArray& pose, const TransformArray&
 void* hkbBlendingTransitionEffect::ctor() {
     SKD_FN(140b1b5d0);
     hkbTransitionEffect_ctor_00150(this);
-    ((Struct_140b1b5d0_this*)this)->unk00 = hkbBlendingTransitionEffect_vftable;
+    ((Struct_140b1b5d0_this*)this)->vtbl = hkbBlendingTransitionEffect_vftable;
     *(unsigned long long*)&this->duration = 0;
     *(unsigned int*)&this->flags = 0;
     this->fromGenerator = 0;

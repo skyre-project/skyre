@@ -11,7 +11,7 @@ namespace {
 // Struct_140dcd6a0_140dcd6a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140dcd6a0_140dcd6a0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -28,14 +28,14 @@ extern "C" long long sub_140dcd6a0(void* finalizedObject /* src: GUESS (high) */
     }
     {
         char* q = (char*)((uintptr_t)self->unk68 & ~(uintptr_t)3);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dcd6a0_140dcd6a0*)q)->unk08[0], -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dcd6a0_140dcd6a0*)q)->refCount[0], -1) == 1) {
             void* obj = GMemory_pGlobalHeap;
             ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, q);
         }
     }
     {
         char* q = (char*)((uintptr_t)self->unk70 & ~(uintptr_t)3);
-        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dcd6a0_140dcd6a0*)q)->unk08[0], -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dcd6a0_140dcd6a0*)q)->refCount[0], -1) == 1) {
             void* obj = GMemory_pGlobalHeap;
             ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, q);
         }

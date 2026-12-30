@@ -40,7 +40,7 @@ namespace {
 // Struct_14032bcc0_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032bcc0_subobj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032bcc0_subobj) == 0x18, "Struct_14032bcc0_subobj layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_14032c2d0_attenuation: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032c2d0_attenuation {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float maxDist;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032c2d0_attenuation) == 0x10, "Struct_14032c2d0_attenuation layout");
 }
@@ -188,7 +188,7 @@ BGSStandardSoundDef* BGSStandardSoundDef::Construct() {
         *(char**)self = BGSStandardSoundDef_vftable;  // primary vtable
         Struct_14032bcc0_subobj* subobj = (Struct_14032bcc0_subobj*)&self->soundFiles;  // src: GUESS (medium) (embedded sub-object at +0x18)
         BSTArrayHeapAllocator_ctor((char*)subobj);
-        BSTArrayBase_ctor((char*)&subobj->unk10);
+        BSTArrayBase_ctor((char*)&subobj->count);
         this->soundCharacteristics.__vftable = BGSStandardSoundDef_SoundPlaybackCharacteristics_vftable;  // secondary vtable
         *(uint16_t*)&self->soundCharacteristics.frequencyShift = 0;
         *(uint32_t*)&self->soundCharacteristics.priority = 0x80;
@@ -390,7 +390,7 @@ bool BGSStandardSoundDef::DoAudibilityTest(float distance /* src: GUESS (medium)
     Struct_14032c2d0_attenuation* attenuation = 0;  // src: GUESS (medium)
     // Passes when the output has no attenuation flag, or the distance is inside the attenuation range.
     if ((((unsigned char*)&outputModel->data)[0] & 1) == 0 ||
-        ((attenuation = (Struct_14032c2d0_attenuation*)outputModel->attenuation) != 0 && distance < attenuation->unk0C)) {
+        ((attenuation = (Struct_14032c2d0_attenuation*)outputModel->attenuation) != 0 && distance < attenuation->maxDist)) {
         TESCondition* conditions = this->conditions;
         if (!conditions || (unsigned char)conditions->TESCondition::IsTrue(g_pPlayer, g_pPlayer))
             return true;

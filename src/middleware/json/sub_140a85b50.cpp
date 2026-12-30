@@ -6,19 +6,19 @@ namespace {
 // Struct_140a85b50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a85b50_a1 {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
-    void* unk78;                        // 78
+    void* begin;                        // 70  src: GUESS (medium)
+    void* end;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a85b50_a1) == 0x80, "Struct_140a85b50_a1 layout");
 }
 extern "C" char* sub_140a85b50(Struct_140a85b50_a1* self /* src: GUESS (medium) */, unsigned long long location /* src: GUESS (medium) */, int* line /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
-    char* result = (char*)self->unk70;
+    char* result = (char*)self->begin;
     *line = 0;
     int curResult = (int)(unsigned int)(unsigned long long)result;
     if ((unsigned long long)result < location) {
         for (;;) {
             char* savedResult = result;
-            if (result == (char*)self->unk78)
+            if (result == (char*)self->end)
                 break;
             char ch = *result++;
             if (ch == 0xD) {

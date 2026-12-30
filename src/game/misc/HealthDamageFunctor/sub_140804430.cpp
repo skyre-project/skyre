@@ -10,11 +10,11 @@ namespace {
 // Struct_140804430_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140804430_obj {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* projectileBase;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xE0];
     unsigned int ownerHandle;  // 128  src: GUESS (low)
     unsigned char _pad_12C[0x3C];
-    int unk168;  // 168
+    int castingSource;  // 168  src: GUESS (medium)
     unsigned char _pad_16C[0x4];
 };
 static_assert(sizeof(Struct_140804430_obj) == 0x170, "Struct_140804430_obj layout");
@@ -61,9 +61,9 @@ extern "C" unsigned sub_140804430(clib::BSTArray<void>* handles /* src: GUESS (m
                 if (obj) {
                     unsigned ownerHandle = obj->ownerHandle;  // src: GUESS (low)
                     Ref2 ownerRef2(&ownerHandle);  // src: GUESS (low)
-                    if (obj->unk40 == (void*)query->projectileBase && ownerRef2.p == (char*)query->shooter) {
+                    if (obj->projectileBase == (void*)query->projectileBase && ownerRef2.p == (char*)query->shooter) {
                         int queryKind = query->castingSource;  // src: GUESS (medium)
-                        if (queryKind == 4 || obj->unk168 == queryKind) matched = true;
+                        if (queryKind == 4 || obj->castingSource == queryKind) matched = true;
                     }
                 }
             }

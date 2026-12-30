@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140faee20_node) == 0x18, "Struct_140faee20_node layo
 namespace {
 // Struct_140faee20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140faee20_entry {
-    Struct_140faee20_unk00* unk00;  // 00
+    Struct_140faee20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -146,7 +146,7 @@ bool NiPSysEmitterPlanarAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p
         }
         if (!node) goto fail;
     }
-    Struct_140faee20_rtti* rtti = (Struct_140faee20_rtti*)(*(void* (**)(void*))(entry->unk00)->unk10)(entry);  // src: GUESS (low)
+    Struct_140faee20_rtti* rtti = (Struct_140faee20_rtti*)(*(void* (**)(void*))(entry->vtbl)->unk10)(entry);  // src: GUESS (low)
     if (!rtti) goto fail;
     while ((char*)rtti != NiPSysEmitter_ms_RTTI) {
         rtti = rtti->next;
@@ -174,7 +174,7 @@ NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr::CreateObject() {
     SKD_FN(140faed10);
     unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (high) (TLS slot index global)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium) (thread-local block)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium) (tag word inside TLS block)
+    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium) (tag word inside TLS block)
     TagScope_140faed10 tagScope(tagSlot, 0x42);  // src: GUESS (medium) (restores previous tag on exit)
     void** result;  // src: GUESS (medium) (returned object or null)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)

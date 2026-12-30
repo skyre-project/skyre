@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1401b3120_self_2) == 0x20, "Struct_1401b3120_self_2 
 namespace {
 // Struct_1401b3120_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b3120_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     void* notifyVtable;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x18];
@@ -88,11 +88,11 @@ extern "C" char* sub_1401b3120(BSAutoQueuedResourceCollection* self /* src: GUES
         // Base-class init (BSQueuedResourceCollectionBase ctor), then set vtables and flags.
         ((void* (*)(char*, unsigned, unsigned long long))BSQueuedResourceCollectionBase_ctor_c8380)(
             (char*)obj, (((Struct_1401b3120_self_2*)self)->unk18), (((Struct_1401b3120_self_2*)self)->unk10));
-        obj->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
+        obj->vtbl = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
         obj->notifyVtable = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
         obj->handlesCapacity = 0x80000000;
         BSTArrayBase_ctor(&obj->handles);
-        obj->unk00 = TESModelDB_TESQueuedHandles_vftable;
+        obj->vtbl = TESModelDB_TESQueuedHandles_vftable;
         obj->notifyVtable = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
         result = (Struct_1401b3120_result*)obj;
     } else {

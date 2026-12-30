@@ -8,7 +8,7 @@ namespace {
 // Struct_141101bc0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141101bc0_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* collapsedShape;  // 08  src: GUESS (low)
 };
 }
 
@@ -43,7 +43,7 @@ extern "C" int sub_141101bc0(hkpShape* shape /* src: GUESS (medium) */, hkpTrans
             void* c = *(void**)((char*)v.data + off);
             if (c)
                 hkReferencedObject_RemoveReference((RefObj*)c);
-            void* d = ((Struct_141101bc0_data*)((char*)v.data + off))->unk08;
+            void* d = ((Struct_141101bc0_data*)((char*)v.data + off))->collapsedShape;
             if (d)
                 hkReferencedObject_RemoveReference((RefObj*)d);
             ++i;

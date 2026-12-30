@@ -8,7 +8,7 @@ namespace {
 // Struct_14000307c_w: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14000307c_w {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int sampleRate;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14000307c_w) == 0x8, "Struct_14000307c_w layout");
 }
@@ -36,11 +36,11 @@ extern "C" long sub_14000307c(void* /*unused*/, short* w, int fix)
         hr = 0x88970001;
         if (fix) w[1] = 0x40;
     }
-    unsigned rate = *(unsigned*)&((Struct_14000307c_w*)w)->unk04;
+    unsigned rate = *(unsigned*)&((Struct_14000307c_w*)w)->sampleRate;
     unsigned clamp = 1000;
     if (rate < 1000 || (clamp = 200000, rate > 200000)) {
         hr = 0x88970001;
-        if (fix) *(unsigned*)&((Struct_14000307c_w*)w)->unk04 = clamp;
+        if (fix) *(unsigned*)&((Struct_14000307c_w*)w)->sampleRate = clamp;
     }
     if (w[7] != 0x20) {
         hr = 0x88970001;

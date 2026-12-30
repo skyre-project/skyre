@@ -7,9 +7,9 @@
 namespace {
 // Struct_140da0140_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da0140_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* gasPrototypeGASColorObjectGASEnvironmentVtbl;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
     void* targetProxy;                        // 68  src: GUESS (medium)
     unsigned char prototypeBase[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -27,8 +27,8 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 
 extern "C" void* sub_140da0140(Struct_140da0140_p* self, char flags /* src: GUESS (medium) */) {
     Struct_140da0140_p* p = self;
-    p->unk00 = GASPrototype_GASColorObject_GASEnvironment_vftable;
-    p->unk20 = GASPrototype_GASColorObject_GASEnvironment_vftable_20;
+    p->vtbl = GASPrototype_GASColorObject_GASEnvironment_vftable;
+    p->gasPrototypeGASColorObjectGASEnvironmentVtbl = GASPrototype_GASColorObject_GASEnvironment_vftable_20;
     void** sub = (void**)&self->prototypeBase;
     *sub = GASPrototype_GASColorObject_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)sub);

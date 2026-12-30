@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140e73cd0_a2) == 0xC, "Struct_140e73cd0_a2 layout");
 namespace {
 // Struct_140e73cd0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e73cd0_v11 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* resource;                        // 10  src: GUESS (low)
@@ -43,8 +43,8 @@ extern "C" void* sub_140e73cd0(void* object /* src: GUESS (low) */, Struct_140e7
         heap = heapOverride;
     Struct_140e73cd0_v11* keyObj = (Struct_140e73cd0_v11*)(*(void* (**)(void*, unsigned, unsigned))(*(char**)heap + 0x50))(heap, 0x30, 0);
     if (keyObj) {
-        keyObj->unk00 = GRefCountImplCore_vftable;
-        keyObj->unk00 = DAT_141a3fe78;
+        keyObj->vtbl = GRefCountImplCore_vftable;
+        keyObj->vtbl = DAT_141a3fe78;
         keyObj->refCount = 1;
         keyObj->resource = 0;
         keyObj->imageCreator = 0;

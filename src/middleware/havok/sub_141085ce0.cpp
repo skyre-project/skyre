@@ -8,7 +8,7 @@
 namespace {
 // Struct_141085ce0_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141085ce0_v1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* triangleCount;                        // 10  src: GUESS (low)
     unsigned short vertexCount;               // 18  src: GUESS (low)
@@ -38,7 +38,7 @@ extern "C" hkPackedNiTriStripsData* sub_141085ce0() {
         newObj = (Struct_141085ce0_v1*)result;
         if (result) {
             NiObject_ctor((void**)newObj);
-            newObj->unk00 = hkPackedNiTriStripsData_vftable;
+            newObj->vtbl = hkPackedNiTriStripsData_vftable;
             newObj->triangleCount = 0;
             newObj->vertexCount = 0;
             newObj->triangles = 0;

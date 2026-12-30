@@ -10,7 +10,7 @@
 namespace {
 // Struct_1413b1b40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b1b40_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x100];
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1413b1b40_a1) == 0x160, "Struct_1413b1b40_a1 layout"
 namespace {
 // Struct_1413b1b40_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b1b40_v10 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     char* callable;                        // 08  src: GUESS (medium)
     void* callableDeleter;                        // 10  src: GUESS (medium)
     void* callableStorage;                        // 18  src: GUESS (medium)
@@ -102,7 +102,7 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** session /* src:
     shared.p = session[0];
     shared.c = controlBlock;
     StepsOperation_ctor(self, &shared, function, a5, callback, 0);
-    self->unk00 = vtbl_141b04b80;
+    self->vtbl = vtbl_141b04b80;
     self->unk18 = vtbl_141b04bd0;
     self->unk120 = vtbl_141b04be0;
     unsigned baseLanguage = bnet_User_GetBaseLanguage_Locked((char*)session[0]);
@@ -122,7 +122,7 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** session /* src:
     object->unk2C0 = 0;
     object->unk4C0 = 0;
     object->unk4C8 = 0;
-    object->unk00 = vtbl_141ae91c0;
+    object->vtbl = vtbl_141ae91c0;
     Pair pair;
     pair.obj = object;
     pair.fn = (void (*)(void*))bnet_DeleteObject_0b720;

@@ -22,7 +22,7 @@ namespace {
 struct Struct_14042a910_element {
     unsigned char _pad_0[0x20];
     long long refObject;                    // 20  src: GUESS (low)
-    long long unk28;                    // 28
+    long long triData;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042a910_element) == 0x30, "Struct_14042a910_element layout");
 }
@@ -56,7 +56,7 @@ extern "C" void sub_14042a910(clib::BSTScatterTable* owner /* src: GUESS (medium
                 if (pairs[1]) {
                     Struct_14042a910_element* element = (Struct_14042a910_element*)*pairs;  // src: GUESS (medium) stored element pointer
                     if (element) {
-                        BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)element->unk28);
+                        BSFaceGenDB_TRI_TriData_Release((BSResourceEntryRecord*)element->triData);
                         Struct_14042a910_refObject* refObject = (Struct_14042a910_refObject*)element->refObject;  // src: GUESS (medium) refcounted object
                         if (refObject) {
                             long refCount = refObject->refCount;  // src: GUESS (medium) refcount field

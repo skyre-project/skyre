@@ -18,7 +18,7 @@ namespace {
 // Struct_14034cbb0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14034cbb0_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034cbb0_item) == 0x10, "Struct_14034cbb0_item layout");
 }
@@ -119,7 +119,7 @@ extern "C" bool sub_14034cbb0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
             do {
                 if (!node->item || count >= 3)
                     break;
-                if (TESCondition_IsTrue_a6e20(((Struct_14034cbb0_item*)node->item)->unk08, g_pPlayer, nullptr)) {
+                if (TESCondition_IsTrue_a6e20(((Struct_14034cbb0_item*)node->item)->conditions, g_pPlayer, nullptr)) {
                     *dst = SkipIDTagPrefix(node->item);
                     allEmpty = false;
                 } else {

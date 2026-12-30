@@ -9,8 +9,8 @@ namespace {
 // Struct_140296720_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140296720_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x140];         // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk180[0x8];          // 180  src: SHAPE (embedded object: address only)
+    unsigned char containerRefMap[0x140];         // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char teleportRefMap[0x8];          // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140296720_self) == 0x188, "Struct_140296720_self layout");
 }
@@ -20,10 +20,10 @@ extern "C" char* GetFormTypeSlot(void*, int);  // 1402967b0
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR*);  // 140301090
 extern "C" void sub_140296720(Struct_140296720_self* self, TESObjectREFR* obj /* src: GUESS (medium) */) {
     unsigned char baseFormType = ((TESBoundObject*)obj->data.objectReference)->formType;  // src: GUESS (medium)
-    if (TESContainer_ContainerCanHoldType(baseFormType)) LoadedReferenceMap_RemoveReference(&self->unk40, obj);
+    if (TESContainer_ContainerCanHoldType(baseFormType)) LoadedReferenceMap_RemoveReference(&self->containerRefMap, obj);
     Struct_140295d80* dispatchResult = (Struct_140295d80*)GetFormTypeSlot(self, baseFormType);  // src: GUESS (low)
     if (dispatchResult) LoadedReferenceMap_RemoveReference(dispatchResult, obj);
     if (baseFormType == 0x1d) {
-        if (TESObjectREFR_GetTeleport(obj)) LoadedReferenceMap_RemoveReference(&self->unk180, obj);
+        if (TESObjectREFR_GetTeleport(obj)) LoadedReferenceMap_RemoveReference(&self->teleportRefMap, obj);
     }
 }

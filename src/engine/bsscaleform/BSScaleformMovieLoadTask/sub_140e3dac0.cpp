@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140e3dac0_parent) == 0x3C, "Struct_140e3dac0_parent 
 namespace {
 // Struct_140e3dac0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3dac0_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* allocator;                        // 10  src: GUESS (medium)
@@ -60,9 +60,9 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
     StyledTextContextRecord* parent = GFxStyledText_GetAllocator(self);  // src: GUESS (medium)
     Struct_140e3dac0_obj* obj = (Struct_140e3dac0_obj*)(*(unsigned long long (**)(void*, unsigned long long, void*))(*(char**)parent->textBuffer + 0x50))(parent->textBuffer, 0x48, 0);  // src: GUESS (medium) Alloc(size, info=0): retail xor r8d
     if (obj) {
-        obj->unk00 = GRefCountImplCore_vftable;
+        obj->vtbl = GRefCountImplCore_vftable;
         obj->refCount = 1;
-        obj->unk00 = Scaleform_vftable_with_Destruct_3bd50;
+        obj->vtbl = Scaleform_vftable_with_Destruct_3bd50;
         ++parent->refCount;
         obj->allocator = parent;
         obj->unk18 = 0;

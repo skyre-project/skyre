@@ -18,7 +18,7 @@ namespace {
 // Struct_1402b6780_a0: the fields this code uses; src: SHAPE (2 accesses, used as TESLandTexture by the code it comes from or goes to, field names from there)
 struct Struct_1402b6780_a0 {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;  // 28
+    unsigned short havokData;  // 28  src: GUESS (low) (field of TESLandTexture)
     unsigned char _pad_2A[0xE];
     signed char specularExponent;  // 38
 };
@@ -152,7 +152,7 @@ TESLandTexture* TESLandTexture::Construct() {
     *(&this->formType) = 0x14;
     TESForm_SetInitialized(this, true);
     this->textureSet = nullptr;
-    ((Struct_1402b6780_a0*)((void**)this))->unk28 = 0x1e1e;
+    ((Struct_1402b6780_a0*)((void**)this))->havokData = 0x1e1e;
     this->materialType = nullptr;
     ((Struct_1402b6780_a0*)((void**)this))->specularExponent = 0x1e;
     this->shaderTextureIndex = 0;

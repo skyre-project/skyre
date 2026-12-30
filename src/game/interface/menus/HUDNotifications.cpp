@@ -44,7 +44,7 @@ namespace {
 // Struct_140936de0_objectivesData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140936de0_objectivesData {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* detailText;  // 10  src: GUESS (medium)
 };
 }
 
@@ -569,7 +569,7 @@ void HUDNotifications::Update() {
                             GFxValue textElem(objectiveText);
                             GFxValue_ObjectInterface_SetElement((long long*)hud->objectives.objectInterface, hud->objectives.value, slot, (__int64)&textElem);
                         }
-                        const char* objectiveDetail = ((Struct_140936de0_objectivesData*)((char*)it->objectivesData + off))->unk10;
+                        const char* objectiveDetail = ((Struct_140936de0_objectivesData*)((char*)it->objectivesData + off))->detailText;
                         if (!objectiveDetail) objectiveDetail = defStr;
                         {
                             GFxValue detailElem(objectiveDetail);

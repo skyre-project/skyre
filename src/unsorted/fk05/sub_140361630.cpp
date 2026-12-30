@@ -15,7 +15,7 @@ namespace {
 // Struct_140361630_subForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140361630_subForm {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_140361630_subForm) == 0x18, "Struct_140361630_subForm layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140361630_extra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140361630_extra {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int outfitFormID;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140361630_extra) == 0x18, "Struct_140361630_extra layout");
@@ -112,7 +112,7 @@ got_ref_name:
                             break;
                         Struct_140361630_extra* extra = (Struct_140361630_extra*)BaseExtraList_GetExtraByType_0x8e((char*)*node);
                         if (extra) {
-                            TESForm* outfitForm = TESForm_GetFormByNumericID(extra->unk10);
+                            TESForm* outfitForm = TESForm_GetFormByNumericID(extra->outfitFormID);
                             if (outfitForm) {
                                 const char* outfitId = outfitForm->GetFormEditorID();
                                 crt_sprintf_s_18990(outfitBuf, 0x100, " - Outfit '%s'", outfitId);
@@ -160,7 +160,7 @@ got_ref_name:
                                 g_pConsoleLog,
                                 "  ---> %s (%08X)",
                                 edid,
-                                subForm->unk14);
+                                subForm->formID);
                         }
                     }
                 } else if (formType == 0x29) {

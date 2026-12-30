@@ -9,8 +9,8 @@ namespace {
 // Struct_140817e20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140817e20_self {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float startTime;                        // 18  src: GUESS (medium)
+    float duration;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140817e20_self) == 0x20, "Struct_140817e20_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" float BGSWorldLocation_GetDistanceSquared(const void* self, const voi
 
 extern "C" float sub_140817e20(Struct_140817e20_self* self /* src: GUESS (medium) */, Opaque_140817e20_other* other /* src: GUESS (low) */) {
     float baseK = *(float*)AITimer_fTimer;  // src: GUESS (medium) global constant K
-    float remaining = self->unk1C - (baseK - self->unk18);  // src: GUESS (medium) remaining value
+    float remaining = self->duration - (baseK - self->startTime);  // src: GUESS (medium) remaining value
     float rawValue = BGSWorldLocation_GetDistanceSquared(other, self);  // src: GUESS (medium) raw value from helper
     float upperClamp = *(float*)kFloat_1p677722e7;  // src: GUESS (medium) upper clamp
     if (rawValue >= upperClamp) rawValue = upperClamp;

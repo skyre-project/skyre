@@ -5,7 +5,7 @@
 namespace {
 // Struct_14094c790_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14094c790_arr {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int elemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -24,7 +24,7 @@ extern "C" bool sub_14094c790(Struct_14094c790_arr* arr /* src: GUESS (medium) *
         while (foundIdx == -1) {
             foundIdx = i;
             long long idx64 = i++;  // src: GUESS (low)
-            if (*(long long*)(arr->unk00 + 8 * idx64) != *needle)
+            if (*(long long*)(arr->entries + 8 * idx64) != *needle)
                 foundIdx = -1;
             if (i >= elemCount) {
                 if (foundIdx == -1)
@@ -32,7 +32,7 @@ extern "C" bool sub_14094c790(Struct_14094c790_arr* arr /* src: GUESS (medium) *
                 break;
             }
         }
-        long long base = arr->unk00;  // src: GUESS (medium)
+        long long base = arr->entries;  // src: GUESS (medium)
         if (elemCount == 1) {
             if (base)
                 *countField = 0;

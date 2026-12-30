@@ -44,7 +44,7 @@ namespace {
 // Struct_1401a7df0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a7df0_self {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* gridCells;  // 78  src: GUESS (low) (field of TES)
 };
 static_assert(sizeof(Struct_1401a7df0_self) == 0x80, "Struct_1401a7df0_self layout");
 }
@@ -52,7 +52,7 @@ struct MemoryManager;
 namespace {
 // Struct_1401a83d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a83d0_slot {
-    void* unk00;  // 00
+    void* queuedHandles;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a83d0_slot) == 0x8, "Struct_1401a83d0_slot layout");
 }
@@ -160,7 +160,7 @@ void TES::ResizeGrid(unsigned newSize /* src: GUESS (high) */) {
 void TES::InitGridCellArray(bool flag /* src: GUESS (medium) */) {
     SKD_FN(1401a7df0);
     Struct_1401a7df0_self* self /* src: GUESS (medium) */ = (Struct_1401a7df0_self*)this;
-    void** slot = &self->unk78;  // src: GUESS (high) field at +0x78
+    void** slot = &self->gridCells;  // src: GUESS (high) field at +0x78
     void* oldObj = *slot;  // src: GUESS (medium) previous object at +0x78
     if (oldObj)
         ((PolymorphicObject*)oldObj)->DeletingDtor(1);  // release old object via vtbl[0]
@@ -169,7 +169,7 @@ void TES::InitGridCellArray(bool flag /* src: GUESS (medium) */) {
     GridCellArray* newObj = (GridCellArray*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) allocate 0x30 bytes from MM
     if (newObj)
         newObj = newObj->Construct();  // src: GUESS (low) init allocated object
-    self->unk78 = newObj;
+    self->gridCells = newObj;
     newObj->Init(flag);
 }
 
@@ -210,7 +210,7 @@ void TES::PreloadAddonNodes() {
                     request.b = 3;
                     request.c = 0x1010001;
                     Struct_1401a83d0_slot* slot = (Struct_1401a83d0_slot*)BSAutoQueuedResourceCollection_arrow_b3120(&coll);  // src: GUESS (low) (slot returned by the handle getter)
-                    TESModelDB_TESQueuedHandles_AddRequest(slot->unk00, &static_cast<TESModelTextureSwap&>(*formRec), &request);
+                    TESModelDB_TESQueuedHandles_AddRequest(slot->queuedHandles, &static_cast<TESModelTextureSwap&>(*formRec), &request);
                 } else {
                     formRec->AddMasterParticleSystemToManager(0);
                 }

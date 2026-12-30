@@ -7,7 +7,7 @@ namespace {
 // Struct_140ea2910_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea2910_result {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* prevActive;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea2910_result) == 0x30, "Struct_140ea2910_result layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long sub_140ea2910(GFxGlyphSlotQueue* glyphSlotQueue, Struct_140
     *(void**)&r->nextActive = self->activeSlotsTail;
     *(void**)&r->prevActive = &self->ActiveSlots;
     Struct_140ea2910_result* result = (Struct_140ea2910_result*)self->activeSlotsTail;
-    result->unk28 = r;
+    result->prevActive = r;
     self->activeSlotsTail = r;
     return (long long)result;
 }

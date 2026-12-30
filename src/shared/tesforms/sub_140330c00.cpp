@@ -21,7 +21,7 @@ extern "C" char sub_140330c00(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
         // Per-thread data block; the flag at +0x600 gates debug logging.
         ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
         *scaleOut = (float)(self->refScale) * kFloat_0p01_copy3;
-        if (tlsData->unk600) {
+        if (tlsData->systemOutput) {
             ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
             float scale = self->GetScale();  // src: GUESS (medium)
             ConsoleLog_PrintLine(logger, str_GetScaleFWithBaseF, *scaleOut, (double)scale);

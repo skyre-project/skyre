@@ -17,7 +17,7 @@ namespace {
 // Struct_141265b10_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141265b10_v21 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long sortKey;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141265b10_v21) == 0x20, "Struct_141265b10_v21 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_141265b10_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141265b10_v5 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long sortKey;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141265b10_v5) == 0x20, "Struct_141265b10_v5 layout");
 }
@@ -80,7 +80,7 @@ extern "C" int64_t* sub_141265b10(int64_t* rangeStart /* src: GUESS (medium) */,
                 _InterlockedIncrement(&refBlock->uses);
                 firstValue = (Struct_141265b10_v9*)saved;
             }
-            int64_t unk18 = insertedValue->unk18;
+            int64_t unk18 = insertedValue->sortKey;
             int64_t firstKey = firstValue->firstKey;
             ReleaseRef(refBlock);
             ReleaseRef(firstBlock);
@@ -122,7 +122,7 @@ extern "C" int64_t* sub_141265b10(int64_t* rangeStart /* src: GUESS (medium) */,
                         previousValue = (Struct_141265b10_v21*)savedPrevious;
                     }
                     int64_t insertedKey = comparedValue->insertedKey;
-                    int64_t previousKey = previousValue->unk18;
+                    int64_t previousKey = previousValue->sortKey;
                     ReleaseRef(refBlock);
                     ReleaseRef(previousBlock);
                     if (insertedKey >= previousKey)

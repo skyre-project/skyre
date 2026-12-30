@@ -9,5 +9,5 @@ extern "C" void sub_14064f270(long long, char value /* src: GUESS (medium) */) {
     // Find this thread's TLS slot: TEB->ThreadLocalStoragePointer[_tls_index].
     unsigned long tlsIndex = _tls_index;  // src: GUESS (high)
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    threadBlock->unk678 = value;
+    threadBlock->collectGarbage = value;
 }

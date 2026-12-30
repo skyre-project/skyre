@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1414c9d60_node) == 0x20, "Struct_1414c9d60_node layo
 namespace {
 // Struct_1409f12c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f12c0_node {
-    void* unk00;                        // 00
+    void* item;                        // 00  src: GUESS (medium)
     void* freeList;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f12c0_node) == 0x10, "Struct_1409f12c0_node layout");
@@ -274,7 +274,7 @@ char BSTCommonLLMessageQueue::PushInternal_BSTSmartPointer(void* itemSlot__p) {
             _InterlockedIncrement(&p->refCount);
             p = itemSpill;
         }
-        node->unk00 = p;
+        node->item = p;
         if (p) {
             _InterlockedIncrement(&p->refCount);
             if (_InterlockedExchangeAdd(&p->refCount, -1) == 1) {

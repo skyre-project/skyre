@@ -9,7 +9,7 @@ namespace {
 // Struct_140c6d670_unk78_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6d670_unk78_el {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int writtenId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c6d670_unk78_el) == 0x18, "Struct_140c6d670_unk78_el layout");
 }
@@ -39,6 +39,6 @@ extern "C" char* sub_140c6d670(Struct_140c6cf30* object /* src: GUESS (low) */, 
     }
     handleVal = *(__m128i*)hkDataObject_getHandle(&wrappedRef, (char*)&resolvedObject);
     int resolvedIdx = hkMapBase_getWithDefault_6bf10((char*)&object->unk58, (char*)&handleVal, -1);
-    Writer_writeInt((char*)object, ((Struct_140c6d670_unk78_el*)object->unk78)[resolvedIdx].unk14);
+    Writer_writeInt((char*)object, ((Struct_140c6d670_unk78_el*)object->unk78)[resolvedIdx].writtenId);
     return hkRefPtr_Release((char*)&wrappedRef);
 }

@@ -21,7 +21,7 @@ namespace {
 // Struct_140473390_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140473390_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* execState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140473390_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140473390_arContext {
     unsigned char _pad_0[0x34];
-    unsigned int unk34;  // 34
+    unsigned int processLevel;  // 34  src: GUESS (low)
 };
 }
 
@@ -189,7 +189,7 @@ void BGSProcedureGuard::Process(void** arContext /* name src: FO4_PDB */) {
     SKD_FN(140473390);
     if (Main_iSceneIsComplex)
         return;
-    Struct_140473620* entry = (Struct_140473620*)((Struct_140473390_a1*)arContext)->unk08;  // src: GUESS (low) (pointer read from a2[1])
+    Struct_140473620* entry = (Struct_140473620*)((Struct_140473390_a1*)arContext)->execState;  // src: GUESS (low) (pointer read from a2[1])
     IAIWorldLocation* target = entry->guardLocation;  // src: GUESS (low) (object at entry+8, tested by vfunc +0x90)
     if (!(target && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)target)->IsValid)(target))) {
         ((void (*)(void*, void*))(*(const BGSProcedureGuard_vtbl**)(this))->InitExecState)(this, arContext);  // fallback vcall (slot 9 = +0x48)
@@ -197,7 +197,7 @@ void BGSProcedureGuard::Process(void** arContext /* name src: FO4_PDB */) {
         if (!(target && ((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)target)->IsValid)(target)))
             return;
     }
-    if (((Struct_140473390_arContext*)(*arContext))->unk34 <= 1u)
+    if (((Struct_140473390_arContext*)(*arContext))->processLevel <= 1u)
         BGSProcedureGuardExecState_ProcessHigh(this, arContext);
 }
 

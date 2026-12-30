@@ -7,7 +7,7 @@
 namespace {
 // Struct_141293b10_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141293b10_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -43,7 +43,7 @@ extern "C" void sub_1412948f0(void* self);
 
 extern "C" void* sub_141293b10(void* self /* src: GUESS (medium) */) {
     Struct_141293b10_p* p = (Struct_141293b10_p*)self;
-    p->unk00 = BSPlatform_BSBNETFile_download_vftable;
+    p->vtbl = BSPlatform_BSBNETFile_download_vftable;
     p->unk08 = 0;
     p->unk10 = 0;
     BSPlatform_ContentId_ctor_5ac80(&p->contentId);
@@ -53,7 +53,7 @@ extern "C" void* sub_141293b10(void* self /* src: GUESS (medium) */) {
     p->unk70 = 0;
     p->unk78 = 0;
     BSPlatform_BSBNETFile_download_Clear(p);
-    p->unk00 = BSPlatform_BSBNETFile_marketplaceDownload_vftable;
+    p->vtbl = BSPlatform_BSBNETFile_marketplaceDownload_vftable;
     p->unk80 = 0;
     p->unk88 = 0;
     p->unk90 = 0;

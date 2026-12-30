@@ -12,7 +12,7 @@ namespace {
 // Struct_140858a40_pCombatManager: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140858a40_pCombatManager {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* targetMap;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140858a40_pCombatManager) == 0x40, "Struct_140858a40_pCombatManager layout");
 }
@@ -38,7 +38,7 @@ void** CombatTargetLocation::Destruct() {
     SKD_FN(140858a40);
     try {
         (*(void**)this) = CombatTargetLocation_vftable;
-        CombatTargetMap_UnreserveTarget(((Struct_140858a40_pCombatManager*)pCombatManager)->unk38, this);
+        CombatTargetMap_UnreserveTarget(((Struct_140858a40_pCombatManager*)pCombatManager)->targetMap, this);
     } catch (...) {
         throw;
     }
@@ -64,7 +64,7 @@ long long CombatTargetLocation::Load(BGSLoadGameBuffer* buf /* src: GUESS (low) 
     buf->ReadTag3(&this->targetID);  // ReadTag3: reads an int into unk14
     CombatTargetLocationAngle_LoadGame(&this->angleAngle, buf);
     buf->LoadDataEndian(&this->locationOffset[0], 12u);  // LoadDataEndian: 12-byte vector
-    return sub_14085c4d0(((Struct_140858a40_pCombatManager*)pCombatManager)->unk38, this);
+    return sub_14085c4d0(((Struct_140858a40_pCombatManager*)pCombatManager)->targetMap, this);
 }
 
 // sub_14085d260  name: CombatTargetLocation::`scalar deleting destructor'  // src: LE_MAP (??_GCombatTargetLocation@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatTargetLocation)
@@ -72,7 +72,7 @@ long long CombatTargetLocation::Load(BGSLoadGameBuffer* buf /* src: GUESS (low) 
 CombatTargetLocation* CombatTargetLocation::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14085d260);
     (*(void**)this) = CombatTargetLocation_vftable;  // reset vtable to CombatTargetLocation before base cleanup
-    CombatTargetMap_UnreserveTarget(((Struct_140858a40_pCombatManager*)pCombatManager)->unk38, this);  // src: GUESS (low)
+    CombatTargetMap_UnreserveTarget(((Struct_140858a40_pCombatManager*)pCombatManager)->targetMap, this);  // src: GUESS (low)
     NiRefObject_dtor_54f30(this);  // src: GUESS (low)
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned long long))operator_delete_sized)(this, 0x38);

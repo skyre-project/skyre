@@ -10,7 +10,7 @@ namespace {
 // Struct_140f24aa0_entriesB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f24aa0_entriesB {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char velocity[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f24aa0_entriesB) == 0x28, "Struct_140f24aa0_entriesB layout");
 }
@@ -66,7 +66,7 @@ extern "C" __int64 sub_140f24aa0(float f, Struct_140f228e0* listA /* src: GUESS 
                     typedef bool (*F2)(void*, unsigned, void*, void*, void*);
                     if (((F1)NiCollisionData_GetWorldTriangle)(entriesA, indexA, &aPair[0], &aPair[1], &sharedPair[0])) {
                         if (((F2)NiCollisionData_GetWorldTriangle)(entriesB, indexB, &bPair[0], &bPair[1], &sharedPair[1])) {
-                            TriTriContext_ctor(scratch, &scratchA, &entriesA->unk24, &scratchB, ((Struct_140f24aa0_entriesB*)entriesB)->unk24);
+                            TriTriContext_ctor(scratch, &scratchA, &entriesA->unk24, &scratchB, ((Struct_140f24aa0_entriesB*)entriesB)->velocity);
                             if (TestTriangleCollision(scratch, f))
                                 break;
                         }

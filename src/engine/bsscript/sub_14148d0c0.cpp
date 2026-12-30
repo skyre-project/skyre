@@ -6,9 +6,9 @@
 namespace {
 // Struct_14148d0c0_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148d0c0_state {
-    int unk00;  // 00
+    int kind;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* boundScript;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148d0c0_state) == 0x10, "Struct_14148d0c0_state layout");
 }
@@ -17,8 +17,8 @@ extern "C" void BSScript_BoundScript_DecRef(void* self /* src: GUESS (medium) */
 extern "C" long long sub_14148d0c0(Struct_14148d0c0_state* state /* src: GUESS (low) */) {
     try {
         s64 ret;  // src: GUESS (medium) (uninitialised on the else path, as in the original)
-        if (state->unk00 == 1)
-            BSScript_BoundScript_DecRef(state->unk08);
+        if (state->kind == 1)
+            BSScript_BoundScript_DecRef(state->boundScript);
         return ret;  // src: GUESS (low)
     } catch (...) {
         throw;

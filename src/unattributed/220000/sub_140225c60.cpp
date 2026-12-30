@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140225c60_secondList) == 0x18, "Struct_140225c60_sec
 namespace {
 // Struct_140225c60_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140225c60_container {
-    Struct_140225c60_unk00* unk00;  // 00
+    Struct_140225c60_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140225c60_secondList* target;  // 10  src: GUESS (low)
 };
@@ -67,7 +67,7 @@ extern "C" long long sub_140225c60(Struct_140225c60_container* container /* src:
     if ((ret & 1) == 0 || !container)
         goto LABEL_7;
 
-    ret = (*(long long (**)(void*))(container->unk00)->unk10)(container);
+    ret = (*(long long (**)(void*))(container->vtbl)->unk10)(container);
     if (!ret)
         goto LABEL_6;
     while (ret != (long long)g_strWeaponObject) {

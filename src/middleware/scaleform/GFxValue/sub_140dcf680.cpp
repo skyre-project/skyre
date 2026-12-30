@@ -7,7 +7,7 @@ namespace {
 // Struct_140dcf680_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcf680_d {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char snapshotData[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf680_d) == 0x70, "Struct_140dcf680_d layout");
 }
@@ -53,7 +53,7 @@ extern "C" char sub_140dcf680(GASFnCall* fnCall /* src: GUESS (medium) */) {
             f1 *= s;
             f0 *= s;
             f2 *= s;
-            int number = TextLayout_GetCharIndexAtPoint(&d->unk68, f0, f1, f2);
+            int number = TextLayout_GetCharIndexAtPoint(&d->snapshotData, f0, f1, f2);
             return GASValue_SetNumber(fnCall->Result, number);
         }
     } else {

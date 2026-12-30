@@ -6,7 +6,7 @@ namespace {
 // Struct_140dfd600_srcData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfd600_srcData {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long tabStops;                    // 08  src: GUESS (medium)
     unsigned short blockIndent;               // 10  src: GUESS (medium)
     unsigned short indent;               // 12  src: GUESS (medium)
     unsigned short leading;               // 14  src: GUESS (medium)
@@ -27,6 +27,6 @@ extern "C" unsigned* sub_140dfd600(GFxTextParagraphFormat* dst /* src: GUESS (me
     dst->LeftMargin = srcData->leftMargin;
     dst->RightMargin = srcData->rightMargin;
     dst->PresentMask = srcData->presentMask;
-    GFxTextParagraphFormat_CopyTabStops(dst, srcData->unk08);  // SetCountedPayload (known name); src: GUESS (low)
+    GFxTextParagraphFormat_CopyTabStops(dst, srcData->tabStops);  // SetCountedPayload (known name); src: GUESS (low)
     return (unsigned*)dst;  // src: GUESS (low)
 }

@@ -27,7 +27,7 @@ namespace {
 // Struct_14051c670_unk38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051c670_unk38 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051c670_unk38) == 0x48, "Struct_14051c670_unk38 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_14051c670_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051c670_entry {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int flags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_14051c670_entry) == 0x48, "Struct_14051c670_entry layout");
@@ -64,7 +64,7 @@ namespace {
 // Struct_14051ada0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051ada0_cur {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* next;                        // 38  src: GUESS (medium)
     unsigned int flags;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
@@ -118,7 +118,7 @@ void BGSQueuedTerrainInitialLoad::Complete() {
         unsigned flags = cur->flags;  // src: GUESS (low)
         if (!(flags & 2)) break;
         cur->flags = (flags & 0xffffffe9u) | 8u;
-        cur = (Struct_14051ada0_cur*)cur->unk38;
+        cur = (Struct_14051ada0_cur*)cur->next;
     }
 }
 
@@ -172,13 +172,13 @@ BGSQueuedTerrainInitialLoad* BGSQueuedTerrainInitialLoad::DeletingDtor(unsigned 
 unsigned int BGSQueuedTerrainInitialLoad::IsInitialLoadComplete() {
     SKD_FN(14051c670);
     Struct_14051ada0* record = this->node;  // src: GUESS (medium)
-    if (((Flags*)((Struct_14051c670_unk38*)record->unk38)->unk40)->b2) return 0;
+    if (((Flags*)((Struct_14051c670_unk38*)record->unk38)->flags)->b2) return 0;
     char* entries = (char*)record->unk30;  // src: GUESS (medium)
     for (uint32_t i = 0; i < 4; i++) {  // src: GUESS (low)
         if (!entries) continue;
         Struct_14051c670_entry* entry = (Struct_14051c670_entry*)&((Struct_14051ada0_unk30_el*)entries)[(uint64_t)i];  // src: GUESS (medium)
         if (!entry) continue;
-        if (!((Flags*)&entry->unk40)->b1) return 0;
+        if (!((Flags*)&entry->flags)->b1) return 0;
     }
     return 1;
 }

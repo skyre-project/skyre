@@ -6,7 +6,7 @@
 namespace {
 // Struct_140577dd0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140577dd0_refObj {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -48,9 +48,9 @@ extern "C" void* sub_140577dd0(Struct_140577dd0_self* self, unsigned int flags) 
     Struct_140577dd0_refObj* refObj = (Struct_140577dd0_refObj*)self->sharedState;
     if (refObj) {
         if (_InterlockedExchangeAdd((volatile long*)&refObj->useCount, -1) == 1) {
-            (*(void (**)(void*))(refObj->unk00))(refObj);
+            (*(void (**)(void*))(refObj->vtbl))(refObj);
             if (_InterlockedExchangeAdd((volatile long*)&refObj->weakCount, -1) == 1) {
-                (*(void (**)(void*))(refObj->unk00 + 0x8))(refObj);
+                (*(void (**)(void*))(refObj->vtbl + 0x8))(refObj);
             }
         }
     }

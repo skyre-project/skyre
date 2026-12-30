@@ -7,7 +7,7 @@ namespace {
 // Struct_140e76280_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e76280_base_el {
     unsigned char _pad_0[0x28];
-    int unk28;                          // 28
+    int sortKey;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];        // 2C
 };
 }
@@ -38,7 +38,7 @@ extern "C" GFxTextHighlightDesc* sub_140e76280(GFxTextHighlighter* self /* src: 
         span = count;
         // Lower-bound search: first record whose key at +0x28 is >= key.
         while (span > 0) {
-            if (((Struct_140e76280_base_el*)base)[((span >> 1) + lo)].unk28 - key >= 0) {
+            if (((Struct_140e76280_base_el*)base)[((span >> 1) + lo)].sortKey - key >= 0) {
                 span >>= 1;
             } else {
                 lo += (span >> 1) + 1;

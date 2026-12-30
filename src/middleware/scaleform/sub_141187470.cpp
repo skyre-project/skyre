@@ -8,7 +8,7 @@
 namespace {
 // Struct_141187470_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141187470_v3 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -32,7 +32,7 @@ extern "C" long long sub_141187470(Struct_141187470_a1* self) {
     for (; unk08; --unk08) {
         Struct_141187470_v3* object = (Struct_141187470_v3*)*i;
         if (object && _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) == 1 && object)
-            (*(void (**)(void*, int))(object->unk00))(object, 1);
+            (*(void (**)(void*, int))(object->vtbl))(object, 1);
         i--;
     }
     GMemoryHeap* obj = GMemory_pGlobalHeap;

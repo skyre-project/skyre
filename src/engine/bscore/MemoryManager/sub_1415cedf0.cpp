@@ -7,7 +7,7 @@ namespace {
 // Struct_1415cedf0_item: the part of a list entry this function reads; src: SHAPE (unk<offset>, no class identity)
 struct Struct_1415cedf0_item {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50  // src: GUESS (confidence: medium) (type id; 6 is the one searched for)
+    int categoryType;  // 50  // src: GUESS (confidence: medium) (type id; 6 is the one searched for); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415cedf0_item) == 0x54, "Struct_1415cedf0_item layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_1415cedf0(void* unused1 /* src: GUESS (high) */, void* unuse
         list = g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator;
         for (unsigned int i = 0; i < count; ++i) {
             Struct_1415cedf0_item* candidate = (Struct_1415cedf0_item*)list[i];
-            if (candidate->unk50 == 6) {
+            if (candidate->categoryType == 6) {
                 item = candidate;
                 break;
             }

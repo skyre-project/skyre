@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140d3b4c0_a2) == 0x60, "Struct_140d3b4c0_a2 layout")
 namespace {
 // Struct_140d3b4c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3b4c0_a3 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x18];
     int depth;  // 24  src: GUESS (medium)
@@ -136,7 +136,7 @@ extern "C" __int64 sub_140d3b4c0(Struct_140d3a5a0* self, Struct_140d3b4c0_a2* po
     if (object)
         ++object->refCount;
     ch->depth = key;
-    (*(void (**)(void*))((Struct_140d3b4c0_unk00*)ch->unk00)->unkF0)(ch);
+    (*(void (**)(void*))((Struct_140d3b4c0_unk00*)ch->vtbl)->unkF0)(ch);
     object->displayFlags &= 0xFFBF;
     void* old = arr[insertIndex];
     if (old)
@@ -150,7 +150,7 @@ extern "C" __int64 sub_140d3b4c0(Struct_140d3a5a0* self, Struct_140d3b4c0_a2* po
     __m128i x1 = _mm_loadu_si128((__m128i*)&unk18->colorAdd);
     _mm_storeu_si128((__m128i*)&ch->colorMultiply, x0);
     _mm_storeu_si128((__m128i*)&ch->colorAdd, x1);
-    (*(void (**)(void*))((Struct_140d3b4c0_unk00*)ch->unk00)->unk08)(ch);
+    (*(void (**)(void*))((Struct_140d3b4c0_unk00*)ch->vtbl)->unk08)(ch);
     unsigned char hasMatrix = position->placeFlags & 4;
     int* unk38 = (int*)&position->matrix;
     if (!hasMatrix) unk38 = (int*)&object->matrix;
@@ -180,8 +180,8 @@ extern "C" __int64 sub_140d3b4c0(Struct_140d3a5a0* self, Struct_140d3b4c0_a2* po
         unk5E = (*(unsigned (**)(void*))(*(char**)object + 0x28))(object);
     else
         unk5E = position->blendMode;
-    (*(void (**)(void*, unsigned int))((Struct_140d3b4c0_unk00*)ch->unk00)->unk48)(ch, unk5E);
-    Struct_140d3b4c0_vt3* vt3 = (Struct_140d3b4c0_vt3*)ch->unk00;
+    (*(void (**)(void*, unsigned int))((Struct_140d3b4c0_unk00*)ch->vtbl)->unk48)(ch, unk5E);
+    Struct_140d3b4c0_vt3* vt3 = (Struct_140d3b4c0_vt3*)ch->vtbl;
     ch->ratio = position->ratio;
     ch->clipDepth = position->clipDepth;
     __int64 buf[7];

@@ -8,7 +8,7 @@ namespace {
 // Struct_141189220_mgr_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141189220_mgr_h {
     unsigned char _pad_0[0x3B8];
-    unsigned char unk3B8[0x8];  // 3B8
+    unsigned char samplerStates[0x8];  // 3B8  src: GUESS (medium)
 };
 }
 
@@ -24,5 +24,5 @@ extern "C" long long sub_141189220(GVClass_141ab7618* self, unsigned int firstSl
     GVClass_141ab7768* mgr = self->renderer;
     char* obj2 = (char*)mgr->deviceContext;
     long long idx = (long long)(int)(samplerCol + 2 * samplerRow);
-    return ((long long (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj2)->PSSetSamplers)(obj2, firstSlot, 1, (char*)&((Struct_141189220_mgr_el*)((Struct_141189220_mgr_h*)mgr)->unk3B8)[idx]);
+    return ((long long (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj2)->PSSetSamplers)(obj2, firstSlot, 1, (char*)&((Struct_141189220_mgr_el*)((Struct_141189220_mgr_h*)mgr)->samplerStates)[idx]);
 }

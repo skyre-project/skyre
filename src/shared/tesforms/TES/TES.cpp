@@ -49,7 +49,7 @@ namespace {
 // Struct_1401aa380_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401aa380_a0 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* cellGrid;  // 10  src: GUESS (medium)
 };
 }
 
@@ -855,7 +855,7 @@ BSEventNotifyControl TES::ProcessEvent(PositionPlayerEvent* state /* src: GUESS 
         else
             cell = ((TESObjectCELL * (*)(TES * self, int x, int y)) TES_GetGridCellCell)(tes, tes->currentGridX, tes->currentGridY);
     }
-    SettlePhysicsWorld(cell, origCell, ((Struct_1401aa380_a0*)this)->unk10);
+    SettlePhysicsWorld(cell, origCell, ((Struct_1401aa380_a0*)this)->cellGrid);
     return BSEventNotifyControl::kContinue;
 }
 

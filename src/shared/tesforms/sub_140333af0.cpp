@@ -11,7 +11,7 @@ namespace {
 // Struct_140333af0_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140333af0_baseForm {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140333af0_baseForm) == 0x20, "Struct_140333af0_baseForm layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140333af0_baseObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140333af0_baseObj {
     unsigned char _pad_0[0x1C0];
-    char* unk1C0;  // 1C0
+    char* npcClass;  // 1C0  src: GUESS (low) (field of TESNPC)
 };
 static_assert(sizeof(Struct_140333af0_baseObj) == 0x1C8, "Struct_140333af0_baseObj layout");
 }
@@ -42,12 +42,12 @@ extern "C" char sub_140333af0(TESObjectREFR* self /* src: GUESS (low) */, TESCla
     *((unsigned long long*)outValue) = 0;
     if (sourceRef) {
         Struct_140333af0_baseForm* baseForm = (Struct_140333af0_baseForm*)*(char**)&sourceRef->data.objectReference;  // src: GUESS (medium)
-        if (*(char*)&baseForm->unk1A == 0x2b)
+        if (*(char*)&baseForm->formType == 0x2b)
             baseObj = (Struct_140333af0_baseObj*)baseForm;
     }
     if (compareForm && (char)compareForm->formType == 0x0a)
         candidate = (char*)compareForm;
-    if (baseObj && candidate && baseObj->unk1C0 == candidate) {
+    if (baseObj && candidate && baseObj->npcClass == candidate) {
         resultValue = 1.0;
         *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;
     }

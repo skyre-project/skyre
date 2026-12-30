@@ -5,7 +5,7 @@ namespace {
 // Struct_1405ae1f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ae1f0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ae1f0_a1) == 0x10, "Struct_1405ae1f0_a1 layout");
 }
@@ -20,7 +20,7 @@ long long sub_1405aeed0(void* p);
 extern "C" long long sub_1405ae1f0(Struct_1405ae1f0_a1* source /* src: GUESS (low) */) {
     try {
         Rec tmp;
-        void* v = BSPlatform_ContentId_ContentId_Copy(&tmp, (const Rec*)&source->unk08);
+        void* v = BSPlatform_ContentId_ContentId_Copy(&tmp, (const Rec*)&source->contentId);
         return sub_1405aeed0(v);
     } catch (...) {
         throw;

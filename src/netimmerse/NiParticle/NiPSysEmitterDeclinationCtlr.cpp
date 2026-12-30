@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140fade20_entry) == 0x18, "Struct_140fade20_entry la
 namespace {
 // Struct_140fade20_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fade20_item {
-    Struct_140fade20_unk00* unk00;  // 00
+    Struct_140fade20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -159,7 +159,7 @@ bool NiPSysEmitterDeclinationCtlr::InterpTargetIsCorrectType(NiObjectNET* nodeOw
         if (!entry)
             goto fail;
     }
-    result = (Struct_140fade20_result*)(*(char* (**)(void*))(item->unk00)->unk10)(item);
+    result = (Struct_140fade20_result*)(*(char* (**)(void*))(item->vtbl)->unk10)(item);
     if (result) {
         // scan the result chain for the reference singleton
         while ((char*)result != NiPSysEmitter_ms_RTTI) {
@@ -190,7 +190,7 @@ NiPSysEmitterDeclinationCtlr* NiPSysEmitterDeclinationCtlr::CreateObject() {
     SKD_FN(140fadd10);
     // per-thread block selected by the TLS index
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBlock->memContext;  // src: GUESS (medium)
     // restores the previous tag when the scope ends
     TagScope_140fadd10 tagGuard(tagSlot, 0x42);  // src: GUESS (medium)
     NiPSysEmitterDeclinationCtlr* result;  // src: GUESS (medium) [retyped result -> NiPSysEmitterDeclinationCtlr: GUESS (confidence: low), read off the code]

@@ -7,7 +7,7 @@ namespace {
 // Struct_141615070_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141615070_owner {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* sourceList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141615070_owner) == 0x38, "Struct_141615070_owner layout");
 }
@@ -18,7 +18,7 @@ extern "C" void sub_141615070(SearchResultsPage* self /* src: GUESS (high) */, i
     Struct_141615070_owner* owner = (Struct_141615070_owner*)*(char**)request;  // src: GUESS (low)
     if (!owner) return;
     InfiniteList* target = self->resultList;  // src: GUESS (medium)
-    if ((char*)owner->unk30 != (char*)target) return;
+    if ((char*)owner->sourceList != (char*)target) return;
     if (request[5] == 3) {
         InfiniteList_SetFocusedIndex(target, request[3]);  // UIGridMenu::SetFocusedIndex
         // Reload after the call: the callee may have replaced the entry.

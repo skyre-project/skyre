@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140d401a0_a1_2) == 0x10, "Struct_140d401a0_a1_2 layo
 namespace {
 // Struct_140d401a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d401a0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d401a0_a1) == 0x8, "Struct_140d401a0_a1 layout");
 }
@@ -47,9 +47,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 
 extern "C" void* sub_140d401a0(Struct_140d401a0_a1* self) {
-    self->unk00 = DAT_141a2ab68;
+    self->vtbl = DAT_141a2ab68;
     if ((signed char)((char*)self)[8] >= 0) {
-        self->unk00 = GASExecuteTag_vftable;
+        self->vtbl = GASExecuteTag_vftable;
         return GASExecuteTag_vftable;
     }
     Struct_140d401a0_v2* object = (Struct_140d401a0_v2*)*(void***)((Struct_140d401a0_a1_2*)self)->handlerArray;
@@ -70,9 +70,9 @@ extern "C" void* sub_140d401a0(Struct_140d401a0_a1* self) {
         }
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->entries);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
-        self->unk00 = GASExecuteTag_vftable;
+        self->vtbl = GASExecuteTag_vftable;
         return GASExecuteTag_vftable;
     }
-    self->unk00 = GASExecuteTag_vftable;
+    self->vtbl = GASExecuteTag_vftable;
     return GASExecuteTag_vftable;
 }

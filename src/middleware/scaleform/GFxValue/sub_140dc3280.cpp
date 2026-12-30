@@ -15,7 +15,7 @@ namespace {
 // Struct_140dc3280_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc3280_v28 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc3280_v28) == 0x14, "Struct_140dc3280_v28 layout");
 }
@@ -90,7 +90,7 @@ extern "C" char sub_140dc3280(GASFnCall* fnCall) {
             char variable = GASEnvironment_FindVariable((char*)reloadedEnvironment, &blk, 0, 0);
             long long textNode = (long long)targetText;
             char savedVariable = variable;
-            if ((targetText->unk10)-- == 1)
+            if ((targetText->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)textNode);
             if (savedVariable) {
                 if (buffer[0] == 7) {

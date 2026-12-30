@@ -7,7 +7,7 @@ namespace {
 // Struct_140e4d560_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4d560_ptr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4d560_ptr) == 0xC, "Struct_140e4d560_ptr layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned long long sub_140e4d560(GFxTextDocView* self /* src: GUESS (
     unsigned long long pos = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
     // unk10 is the table pointer; read as void* to match the callee's parameter
     GFxStyledText_GetParagraphByIndex(self->pDocument, entry, key, &pos);
-    if (ptr && index >= 0 && index < ((Struct_140e4d560_ptr*)ptr)->unk08)
+    if (ptr && index >= 0 && index < ((Struct_140e4d560_ptr*)ptr)->count)
         return key - pos;
     return 0xFFFFFFFFFFFFFFFFull;
 }

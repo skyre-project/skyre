@@ -388,7 +388,7 @@ namespace {
 // Struct_140808760_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140808760_element {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char hitData[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140808760_element) == 0x20, "Struct_140808760_element layout");
 }
@@ -954,7 +954,7 @@ void VATS::ClearCommandList() {
             Struct_140808760_element* element = (Struct_140808760_element*)*elements;  // src: GUESS (medium)
             if (element != 0) {
                 // element's embedded subobject at +0x18 is torn down first (Actor::ReleaseHeldRef), then the 0xB8-byte block is freed
-                HitData_ctor_ef9e0(&element->unk18);
+                HitData_ctor_ef9e0(&element->hitData);
                 ((void (*)(void*, unsigned long long))operator_delete_sized)(element, 0xb8);
             }
         }

@@ -7,7 +7,7 @@ namespace {
 // Struct_1416134c0_DAT_1420db8a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416134c0_DAT_1420db8a0 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int screenHeight;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416134c0_DAT_1420db8a0) == 0x8, "Struct_1416134c0_DAT_1420db8a0 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1416134c0_DAT_1420db8b0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416134c0_DAT_1420db8b0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float scale;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416134c0_DAT_1420db8b0) == 0xC, "Struct_1416134c0_DAT_1420db8b0 layout");
 }
@@ -61,8 +61,8 @@ extern "C" void sub_1416134c0(GridContainer* self, float delta /* src: GUESS (me
 
     float baseY;  // src: GUESS (medium)
     if ((float)maxRow < 3.0f) {
-        int32_t screenH = ((Struct_1416134c0_DAT_1420db8a0*)g_MenuManager_UpdateViewportLayout_vector_5)->unk04;  // src: GUESS (medium)
-        float scale = ((Struct_1416134c0_DAT_1420db8b0*)g_MenuManager_UpdateViewportLayout_vector_6)->unk08;  // src: GUESS (low)
+        int32_t screenH = ((Struct_1416134c0_DAT_1420db8a0*)g_MenuManager_UpdateViewportLayout_vector_5)->screenHeight;  // src: GUESS (medium)
+        float scale = ((Struct_1416134c0_DAT_1420db8b0*)g_MenuManager_UpdateViewportLayout_vector_6)->scale;  // src: GUESS (low)
         baseY = ((float)screenH / scale) * 0.5f - (self->rowHeight * 0.5f) * (float)maxRow;
     } else {
         baseY = 620.0f;

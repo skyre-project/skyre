@@ -7,9 +7,9 @@ namespace {
 // Struct_141199360_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141199360_a1 {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (medium)
     unsigned char _pad_154[0x74];
-    int unk1C8;  // 1C8
+    int windowBits;  // 1C8  src: GUESS (medium)
     unsigned char _pad_1CC[0x4];
 };
 static_assert(sizeof(Struct_141199360_a1) == 0x1D0, "Struct_141199360_a1 layout");
@@ -36,7 +36,7 @@ L7:
         result = png_warning_a16f0((char*)object, str_CompressionWindowIsBeingResetTo512);
         unk1C8 = 9;
     }
-    object->unk150 |= 8u;
-    object->unk1C8 = unk1C8;
+    object->flags |= 8u;
+    object->windowBits = unk1C8;
     return result;
 }

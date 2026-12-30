@@ -8,7 +8,7 @@ namespace {
 // Struct_140181e30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140181e30_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* ragDollData;  // 10  src: GUESS (low) (field of ExtraRagDollData)
 };
 static_assert(sizeof(Struct_140181e30_self) == 0x18, "Struct_140181e30_self layout");
 }
@@ -56,6 +56,6 @@ bool ExtraRagDollData::IsNotEqual(BSExtraData* rhs /* src: GUESS (medium) */) {
     // +0x10 is past the header's known members (vtbl, next), so it is read by raw offset
     void* data = self->ragDollData;  // src: GUESS (low) field at +0x10 of this ExtraData
     if (data)
-        return RagDollData_Compare(data, ((Struct_140181e30_self*)rhs)->unk10) != 0;
-    return ((Struct_140181e30_self*)rhs)->unk10 != 0;
+        return RagDollData_Compare(data, ((Struct_140181e30_self*)rhs)->ragDollData) != 0;
+    return ((Struct_140181e30_self*)rhs)->ragDollData != 0;
 }

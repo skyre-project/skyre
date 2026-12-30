@@ -47,7 +47,7 @@ namespace {
 struct Struct_14152d9e0_obj {
     long long unk00;  // 00
     unsigned char _pad_8[0x120];
-    long long unk128;  // 128
+    long long shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152d9e0_obj) == 0x130, "Struct_14152d9e0_obj layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_14152d9e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14152d9e0_node {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -80,7 +80,7 @@ NiObject* BSBloodSplatterShaderProperty::CreateClone(NiCloningProcess* cloning__
     SKD_FN(14152d580);
     NiCloningProcess* cloning = cloning__p;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope_14152d580 tag((unsigned*)&tlsBase->allocTag, 0x1E);  // src: GUESS (medium)
+    TagScope_14152d580 tag((unsigned*)&tlsBase->memContext, 0x1E);  // src: GUESS (medium)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     BSBloodSplatterShaderProperty* clone = (BSBloodSplatterShaderProperty*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium)
@@ -249,7 +249,7 @@ void BSBloodSplatterShaderProperty::SetFadeSourceRecurse(void* apObject__p, long
     if (apObject != 0) {
         // slot 0x38 is non-null for leaf objects: they carry the payload at +0x128
         if (((NiObject*)apObject)->AsGeometry() != 0) {  // class: RECORDED (receiver seen in the original game)
-            Struct_14152d9e0_payload* payload = (Struct_14152d9e0_payload*)apObject->unk128;  // src: GUESS (medium)
+            Struct_14152d9e0_payload* payload = (Struct_14152d9e0_payload*)apObject->shaderProperty;  // src: GUESS (medium)
             // slot 0x10 is the RTTI getter; match the payload's type against DAT_143435bf8
             if (payload != 0 && ((NiObject*)payload)->GetRTTI() == (void*)BSBloodSplatterShaderProperty_ms_RTTI) {  // class: RECORDED (receiver seen in the original game)
                 payload->apfAlphaSource = apfAlphaSource;  // +0xa8 (alphaSource slot of the shader property)
@@ -261,7 +261,7 @@ void BSBloodSplatterShaderProperty::SetFadeSourceRecurse(void* apObject__p, long
             if (node != 0) {
                 unsigned short childCount = node->childCount;  // src: GUESS (medium)
                 for (unsigned short i = 0; i < childCount; ++i) {  // src: GUESS (high) (loop index over childCount)
-                    Opaque_14152d9e0_child* child = (Opaque_14152d9e0_child*)((long long**)node->unk118)[(unsigned long long)i];  // src: GUESS (medium)
+                    Opaque_14152d9e0_child* child = (Opaque_14152d9e0_child*)((long long**)node->children)[(unsigned long long)i];  // src: GUESS (medium)
                     if (child != 0) BSBloodSplatterShaderProperty_SetFadeSourceRecurse((Struct_14152d9e0_obj*)child, apfAlphaSource);
                 }
             }

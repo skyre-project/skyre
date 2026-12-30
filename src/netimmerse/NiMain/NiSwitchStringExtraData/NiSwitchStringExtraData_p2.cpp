@@ -119,7 +119,7 @@ long long NiSwitchStringExtraData::SetValue(unsigned int auiSize /* name src: FO
 NiSwitchStringExtraData* NiSwitchStringExtraData::Create_140f16ef0() {
     SKD_FN(140f16ef0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope g((int*)&tls->allocTag);  // src: GUESS (medium)
+    TagScope g((int*)&tls->memContext);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiSwitchStringExtraData* object = (NiSwitchStringExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30u, 0, 0);  // src: GUESS (medium)

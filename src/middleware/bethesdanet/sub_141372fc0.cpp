@@ -8,7 +8,7 @@ namespace {
 // Struct_141372fc0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141372fc0_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141372fc0_c) == 0xC, "Struct_141372fc0_c layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141372fc0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141372fc0_d {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141372fc0_d) == 0xC, "Struct_141372fc0_d layout");
 }
@@ -70,7 +70,7 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** account /* src: GU
     tokenSession[1] = 0;
     Struct_141372fc0_c* c = (Struct_141372fc0_c*)account[1];
     if (c) {
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
         c = (Struct_141372fc0_c*)account[1];
     }
     tokenSession[0] = account[0];
@@ -84,7 +84,7 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** account /* src: GU
     userSession[1] = 0;
     Struct_141372fc0_d* d = (Struct_141372fc0_d*)account[1];
     if (d) {
-        _InterlockedIncrement((volatile long*)&d->unk08);
+        _InterlockedIncrement((volatile long*)&d->refCount);
         d = (Struct_141372fc0_d*)account[1];
     }
     userSession[0] = account[0];

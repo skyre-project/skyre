@@ -8,7 +8,7 @@
 namespace {
 // Struct_1412a6de0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412a6de0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char entitlement[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_1412a6de0_data_el) == 0x38, "Struct_1412a6de0_data_el layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_1412a6de0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6de0_v21 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a6de0_v21) == 0x88, "Struct_1412a6de0_v21 layout");
 }
@@ -166,7 +166,7 @@ extern "C" void sub_1412a6de0(void* unusedArg /* src: GUESS (low) */, uint64_t* 
                             FunctorScope func(&arr);
                             idx = BSTArrayBase_AddUninitialized(&arr.size, &func.f, arr.cap, 0x38);
                         }
-                        Entitlement* dst = (Entitlement*)((Struct_1412a6de0_data_el*)arr.data)[idx].unk00;
+                        Entitlement* dst = (Entitlement*)((Struct_1412a6de0_data_el*)arr.data)[idx].entitlement;
                         __assume(dst != nullptr);
                         new (dst) Entitlement(*src);
                         cur += 0x530;
@@ -176,7 +176,7 @@ extern "C" void sub_1412a6de0(void* unusedArg /* src: GUESS (low) */, uint64_t* 
                     status = curStatus;
                 }
             }
-            void* fn = typedRequest->unk80;
+            void* fn = typedRequest->callback;
             if (fn) {
                 copy = operationId;
                 curStatus = status;

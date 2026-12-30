@@ -34,9 +34,9 @@ static_assert(sizeof(Struct_1405900b0_refArr) == 0x10, "Struct_1405900b0_refArr 
 namespace {
 // Struct_1405902a0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405902a0_d {
-    char* unk00;  // 00
+    char* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405902a0_d) == 0x20, "Struct_1405902a0_d layout");
 }
@@ -366,8 +366,8 @@ long long MarketplaceContentCollection::GetString(char* dst__p /* src: GUESS (me
     MarketplaceContentCollection_ctor(tmp.d, &strData);
     if (MarketplaceContentCollection_TryActivateContent(tmp.d)) {
         srcStr = tmp.d;
-        if (((Struct_1405902a0_d*)tmp.d)->unk18 >= 0x10u)
-            srcStr = ((Struct_1405902a0_d*)tmp.d)->unk00;
+        if (((Struct_1405902a0_d*)tmp.d)->capacity >= 0x10u)
+            srcStr = ((Struct_1405902a0_d*)tmp.d)->text;
         BSString_Set_0d710(dst, srcStr, 0);
         return 0;
     }

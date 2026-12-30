@@ -11,7 +11,7 @@ namespace {
 // Struct_140d6f7c0_newEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6f7c0_newEntries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6f7c0_newEntries) == 0x18, "Struct_140d6f7c0_newEntries layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d6f7c0_oldEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6f7c0_oldEntry {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6f7c0_oldEntry) == 0x18, "Struct_140d6f7c0_oldEntry layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140d6f7c0(clib::BSTScatterTableBody* table /* src: GUESS (me
     table->free = newCap;
     table->good = newCap;
     if (newEntries && newCap) {
-        unsigned long long* nextField = &newEntries->unk10;  // src: GUESS (medium) (walks next links, clears them)
+        unsigned long long* nextField = &newEntries->next;  // src: GUESS (medium) (walks next links, clears them)
         do {
             *nextField = 0;
             nextField += 3;
@@ -58,7 +58,7 @@ extern "C" void sub_140d6f7c0(clib::BSTScatterTableBody* table /* src: GUESS (me
     Struct_140d6f7c0_oldEntry* oldEntry = (Struct_140d6f7c0_oldEntry*)oldEntries;  // src: GUESS (medium) (cursor over old entries)
     while (oldCount) {
         --oldCount;
-        if (oldEntry->unk10) {
+        if (oldEntry->next) {
             unsigned hash;  // src: GUESS (medium) (key hash)
             BSCRC32_CRC_4Bytes(&hash, *(unsigned*)oldEntry);
             char* entries = (char*)table->entries;  // src: GUESS (medium) (current entries block)

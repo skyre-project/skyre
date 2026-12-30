@@ -18,7 +18,7 @@ namespace {
 // Struct_140b63aa0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b63aa0_v9 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* transform;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b63aa0_v9) == 0x38, "Struct_140b63aa0_v9 layout");
 }
@@ -33,7 +33,7 @@ extern "C" void sub_140b63aa0(hkpConstraintInstance* self, clib::hkVector4f* piv
     __m128 pivotA = *(__m128*)hkpConstraintPivotsUtil_getPivotA((char*)(void*)c->data);
     __m128 pivotInB = *(__m128*)hkpConstraintDataUtils_getPivotTransform_Address((char*)(void*)c->data);
     Struct_140b63aa0_v9* unk28 = (Struct_140b63aa0_v9*)(void*)c->entities[0];
-    char* p = unk28->unk30;
+    char* p = unk28->transform;
     Struct_140b63aa0_v6* unk30 = (Struct_140b63aa0_v6*)(void*)c->entities[1];
     char* mat = unk30->mat;
     hkVector4_setTransformedPos_a71c0(pivotAinW, p, &pivotA);

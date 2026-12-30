@@ -13,16 +13,16 @@ namespace {
 // Struct_140ee88b0_subsystem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee88b0_subsystem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee88b0_subsystem) == 0x20, "Struct_140ee88b0_subsystem layout");
 }
 extern "C" int sub_140ee88b0(Struct_140ee88b0_self* self /* src: GUESS (medium) */, long long a2) {
     Struct_140ee88b0_subsystem* subsystem = (Struct_140ee88b0_subsystem*)self->subsystem;  // src: GUESS (medium)
     int flag = 1;  // src: GUESS (low)
-    int result = (((int (*)(void*, long long, int, int*, int))subsystem->unk18))(subsystem, a2, 1, &flag, 1);  // src: GUESS (medium)
-    subsystem->unk08 += result;  // accumulate call result into the subsystem's counter
+    int result = (((int (*)(void*, long long, int, int*, int))subsystem->writeFn))(subsystem, a2, 1, &flag, 1);  // src: GUESS (medium)
+    subsystem->position += result;  // accumulate call result into the subsystem's counter
     return result;
 }

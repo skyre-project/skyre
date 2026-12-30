@@ -20,7 +20,7 @@ namespace {
 // Struct_140efa110_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140efa110_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAdditionalGeometryData)
 };
 static_assert(sizeof(Struct_140efa110_newRef) == 0x10, "Struct_140efa110_newRef layout");
 }
@@ -248,7 +248,7 @@ __int64 NiGeometryData::LinkObject_140efa110(NiStream* stream) {
     NiAdditionalGeometryData* oldRef = this->additionalGeomData;  // src: GUESS (medium)
     if ((__int64)oldRef != newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)((Struct_140efa110_newRef*)newRef)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_140efa110_newRef*)newRef)->_refCount);
         *(__int64*)&this->additionalGeomData = newRef;
         if (oldRef) {
             newRef = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1);

@@ -9,7 +9,7 @@ namespace {
 // Struct_140e2c3a0_entries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e2c3a0_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140e2c3a0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2c3a0_v2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long hashMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e2c3a0_v2) == 0x10, "Struct_140e2c3a0_v2 layout");
 }
@@ -37,10 +37,10 @@ extern "C" void sub_140e2c3a0(GVClass_141a3ebc8* self) {
     Struct_140e2c3a0_v2* unk218 = (Struct_140e2c3a0_v2*)self->unk218;
     if (unk218) {
         ptrdiff_t offset = 0;
-        size_t remaining = (size_t)unk218->unk08 + 1;
+        size_t remaining = (size_t)unk218->hashMask + 1;
         do {
             void* entries = self->unk218;
-            if (((Struct_140e2c3a0_entries*)((char*)entries + offset))->unk10 != -2)
+            if (((Struct_140e2c3a0_entries*)((char*)entries + offset))->nextInChain != -2)
                 *(long long*)((char*)entries + offset + 0x10) = -2;
             offset += 0x30;
             --remaining;

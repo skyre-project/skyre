@@ -120,7 +120,7 @@ namespace {
 // Struct_140387df0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140387df0_entry {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;  // 12
+    unsigned char wordFlags;  // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_140387df0_entry) == 0x18, "Struct_140387df0_entry layout");
@@ -357,7 +357,7 @@ int TESShout::GetHighestUnlockedVariation() {
     int i = 0;
     for (; i < kVariations; ++i) {
         const Struct_140387df0_entry* const word = *(Struct_140387df0_entry* const*)&this->variations[i];
-        if (word && (word->unk12 & kUnlocked) == 0) break;
+        if (word && (word->wordFlags & kUnlocked) == 0) break;
     }
     return i - 1;
 }

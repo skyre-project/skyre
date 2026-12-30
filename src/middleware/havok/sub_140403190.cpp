@@ -5,7 +5,7 @@ namespace {
 // Struct_140403190_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140403190_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140403190_obj) == 0xC, "Struct_140403190_obj layout");
 }
@@ -15,7 +15,7 @@ extern "C" long long sub_140403190(void** refSlot /* src: GUESS (high) */) {
     try {
         Struct_140403190_obj* obj = (Struct_140403190_obj*)*refSlot;
         if (obj) {
-            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
+            result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
             if ((int)result == 1)
                 return (*(long long (**)(void*))(*(char**)obj + 8))(obj);
         }

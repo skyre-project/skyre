@@ -21,7 +21,7 @@ namespace {
 // Struct_140f9e970_particleData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9e970_particleData {
     unsigned char _pad_0[0xA8];
-    Struct_140f9e970_srcData* unkA8;  // A8
+    Struct_140f9e970_srcData* meshNode;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9e970_particleData) == 0xB0, "Struct_140f9e970_particleData layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140f9e820_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9e820_subObject {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140f9e820_subObject) == 0xF8, "Struct_140f9e820_subObject layout");
 }
@@ -89,7 +89,7 @@ namespace {
 struct Struct_140f9e970_srcData {
     unsigned char _pad_0[0xE4];
     unsigned int centerXBits;                 // E4  src: GUESS (low)
-    unsigned int unkE8;                 // E8
+    unsigned int centerYBits;                 // E8  src: GUESS (medium)
     unsigned int centerZBits;                 // EC  src: GUESS (low)
     float radius;                        // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
@@ -275,7 +275,7 @@ void* NiMeshParticleSystem::SetSelectiveUpdateFlags(char* selectiveUpdate /* src
     (*(void (**)(void*, char*, bool, char*))(*(char**)(particleData->subObject) + 0x158))(particleData->subObject, selectiveUpdate, true, rigid);
     *rigid = 0;
     Struct_140f9e820_subObject* subObject = (Struct_140f9e820_subObject*)particleData->subObject;  // src: GUESS (medium)
-    subObject->unkF4 &= ~0x10u;
+    subObject->flags &= ~0x10u;
     return subObject;  // src: GUESS (low)
 }
 
@@ -316,11 +316,11 @@ unsigned int NiMeshParticleSystem::UpdateWorldBound() {
     SKD_FN(140f9e970);
     ((BSGeometry*)this)->UpdateWorldBound_140efc810();
     // particle data's +0xA8 field holds the bound source used for this system's world bound
-    Struct_140f9e970_srcData* srcData = ((Struct_140f9e970_particleData*)this->particleData)->unkA8;  // src: GUESS (low)
+    Struct_140f9e970_srcData* srcData = ((Struct_140f9e970_particleData*)this->particleData)->meshNode;  // src: GUESS (low)
     unsigned int centerXBits = srcData->centerXBits;  // src: GUESS (low)
     float radius = srcData->radius;  // src: GUESS (medium)
     *(unsigned int*)&this->worldBound.center.x = centerXBits;
-    *(unsigned int*)&this->worldBound.center.y = srcData->unkE8;
+    *(unsigned int*)&this->worldBound.center.y = srcData->centerYBits;
     unsigned int centerZBits = srcData->centerZBits;  // src: GUESS (low)
     *(unsigned int*)&this->worldBound.center.z = centerZBits;
     this->worldBound.radius = radius;

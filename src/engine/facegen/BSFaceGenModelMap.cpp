@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140436700_next) == 0x18, "Struct_140436700_next layo
 namespace {
 // Struct_1404365a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404365a0_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long entry;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404365a0_entry) == 0x18, "Struct_1404365a0_entry layout");
@@ -83,7 +83,7 @@ namespace {
 // Struct_140436690_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140436690_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char map[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char lock[0x8];            // 30  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSFaceGenModelMap::Lock)
 };
 static_assert(sizeof(Struct_140436690_self) == 0x38, "Struct_140436690_self layout");
@@ -140,9 +140,9 @@ bool BSFaceGenModelMap::FindAndAssign(long long* pkey, long long** pout) {
         Struct_1404365a0_entry* entry = &((Struct_1404365a0_entry*)buckets)[(unsigned long long)(((int)this->map.capacity - 1u) & hash)];  // src: GUESS (medium) (bucket index masked by size-1 at +0xc)
         if (entry->next != 0) {
             do {
-                if (entry->unk00 == *pkey) {
+                if (entry->key == *pkey) {
                     long long* prevValue = *pout;  // src: GUESS (medium) (old value being replaced)
-                    long long* newValue = (long long*)entry->unk08;  // src: GUESS (medium) (value stored in entry)
+                    long long* newValue = (long long*)entry->entry;  // src: GUESS (medium) (value stored in entry)
                     if (prevValue != newValue) {
                         if (newValue != 0) _InterlockedIncrement((volatile long*)(newValue + 1));
                         *pout = newValue;
@@ -228,7 +228,7 @@ unsigned char BSFaceGenModelMap::SetAt_140436690(void* arg2__p, volatile long** 
     unsigned char result;  // src: GUESS (medium)
     try {
         BSReadWriteLock_LockForWrite(lock);
-        result = BSTScatterTable_Insert_36870(&self->unk08, keyName, entryRef, &unusedOut);
+        result = BSTScatterTable_Insert_36870(&self->map, keyName, entryRef, &unusedOut);
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
     } catch (...) {

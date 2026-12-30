@@ -27,7 +27,7 @@ namespace {
 // Struct_140c68df0_reader: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c68df0_reader {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c68df0_reader) == 0x10, "Struct_140c68df0_reader layout");
 }
@@ -160,7 +160,7 @@ static __forceinline void tmpFree(Arr& a, int elem) {
 }  // namespace
 
 extern "C" void sub_140c68df0(Struct_140c68df0_reader* reader, void** arr, int n) {
-    char* const stream = (char*)reader->unk08;
+    char* const stream = (char*)reader->stream;
     switch (hkDataArray_getType(arr)) {
     case 1: {  // bytes
         Arr a;

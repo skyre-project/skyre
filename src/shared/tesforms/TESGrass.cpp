@@ -13,7 +13,7 @@ namespace {
 // Struct_140270520_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140270520_this {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int colorRange;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140270520_this) == 0x70, "Struct_140270520_this layout");
 }
@@ -132,7 +132,7 @@ bool TESGrass::Load(TESFile* mod) {
                 this->data.underwater = _byteswap_ulong(this->data.underwater);
                 *(uint32_t*)&this->data.positionRange = _byteswap_ulong((*(uint32_t*)&this->data.positionRange));
                 *(uint32_t*)&this->data.heightRange = _byteswap_ulong((*(uint32_t*)&this->data.heightRange));
-                ((Struct_140270520_this*)this)->unk6C = _byteswap_ulong((*(uint32_t*)&this->data.colorRange));
+                ((Struct_140270520_this*)this)->colorRange = _byteswap_ulong((*(uint32_t*)&this->data.colorRange));
                 *(uint32_t*)&this->data.wavePeriod = _byteswap_ulong(*(uint32_t*)((char*)this + offsetof(TESGrass, data.wavePeriod)));
             }
             break;

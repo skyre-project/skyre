@@ -5,15 +5,15 @@ namespace {
 // Struct_14012ef10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012ef10_self {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long last;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012ef10_self) == 0x10, "Struct_14012ef10_self layout");
 }
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 
 extern "C" void* sub_14012ef10(Struct_14012ef10_self* self, __int64* out, __int64 it) {
-  crt_memmove((void*)it, (const void*)(it + 4), (unsigned long long)(self->unk08 - (it + 4)));
-  self->unk08 -= 4;
+  crt_memmove((void*)it, (const void*)(it + 4), (unsigned long long)(self->last - (it + 4)));
+  self->last -= 4;
   *out = it;
   return out;
 }

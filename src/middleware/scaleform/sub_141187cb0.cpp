@@ -9,7 +9,7 @@ namespace {
 // Struct_141187cb0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141187cb0_owner {
     unsigned char _pad_0[0x640];
-    unsigned char unk640[0x8];  // 640  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 640  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141187cb0_owner) == 0x648, "Struct_141187cb0_owner layout");
 }
@@ -40,14 +40,14 @@ extern "C" GVClass_141ab7728* sub_141187cb0(GVClass_141ab7728* self, unsigned in
     if (((void**)self)[9] != 0) {
         GRenderTargetD3D1x_ReleaseTargets(self);
         Struct_141187cb0_owner* owner = (Struct_141187cb0_owner*)((void**)self)[9];
-        EnterCriticalSection((LPCRITICAL_SECTION)&owner->unk640);
+        EnterCriticalSection((LPCRITICAL_SECTION)&owner->lock);
         if (((void**)self)[3] != 0) {
             *((void**)((void**)self)[2] + 1) = ((void**)self)[3];
             *(void**)((void**)self)[3] = ((void**)self)[2];
             ((void**)self)[2] = 0;
             ((void**)self)[3] = 0;
         }
-        LeaveCriticalSection((LPCRITICAL_SECTION)&owner->unk640);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&owner->lock);
     }
     ReleaseRef((RefObj*)((void**)self)[8]);
     ReleaseRef((RefObj*)((void**)self)[7]);

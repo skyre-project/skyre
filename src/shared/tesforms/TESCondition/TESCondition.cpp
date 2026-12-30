@@ -37,7 +37,7 @@ namespace {
 struct Struct_1403ba390_condNode {
     long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
-    unsigned char unk30;  // 30
+    unsigned char conditionFlags;  // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_1403ba390_condNode) == 0x38, "Struct_1403ba390_condNode layout");
@@ -165,7 +165,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
                 if ((((orGroupOpen == 0) && (record->isOrGroupTrue == 0)) || (orGroupOpen = 1, record->isOrGroupTrue == 0)) && (lastNodeResult == 0)) groupFailed = true;
             }
             // node+0x30 bit 0 set: this node is still part of the current OR group
-            if ((condNode->unk30 & 1) != 0) goto L49d;
+            if ((condNode->conditionFlags & 1) != 0) goto L49d;
             inOrGroup = false;
             if (!ok || lastNodeResult == 0) {
                 ok = false;
@@ -180,7 +180,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
             ok = true;
         } else {
             lastNodeResult = TESConditionItem_EvaluateStateCondition(ctx, condNode, record);
-            if ((condNode->unk30 & 1) == 0) {
+            if ((condNode->conditionFlags & 1) == 0) {
                 if (ok && lastNodeResult != 0)
                     ok = true;
                 else
@@ -350,7 +350,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
                 nodeResult = TESConditionItem_IsTrue_a7b10(node, ctx);
                 if ((((savedVerdict == 0) && (ctx->isOrGroupTrue == 0)) || (savedVerdict = 1, ctx->isOrGroupTrue == 0)) && (nodeResult == 0)) failedAfterFlag = true;
             }
-            if ((node->unk30 & 1) != 0) goto L_aa;
+            if ((node->conditionFlags & 1) != 0) goto L_aa;
             inFlagged = false;
             if (result == false || nodeResult == 0) {
                 result = false;
@@ -365,7 +365,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
             result = true;
         } else {
             nodeResult = TESConditionItem_IsTrue_a7b10(node, ctx);
-            if ((node->unk30 & 1) == 0) {
+            if ((node->conditionFlags & 1) == 0) {
                 if (result && nodeResult != 0)
                     result = true;
                 else

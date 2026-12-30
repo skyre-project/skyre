@@ -6,15 +6,15 @@
 namespace {
 // Struct_140cc6610_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140cc6610_data_el {
-    unsigned char unk00[0x8];           // 00
-    unsigned char unk08[0x8];           // 08
+    unsigned char name[0x8];           // 00  src: GUESS (medium)
+    unsigned char attributeValue[0x8];           // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140cc6610_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc6610_unk08_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140cc6610_unk08_el) == 0x10, "Struct_140cc6610_unk08_el layout");
@@ -36,7 +36,7 @@ extern "C" void* sub_140cc6610(hkxAttributeGroup* destGroup /* src: GUESS (mediu
     if (i >= 0) {
         do {
             char* data = (char*)(Struct_140cc6610_unk08_el*)self->attributes.data;
-            void** slot = (void**)&((Struct_140cc6610_data_el*)data)[i].unk08[0];
+            void** slot = (void**)&((Struct_140cc6610_data_el*)data)[i].attributeValue[0];
             if ((*slot))
                 hkReferencedObject_RemoveReference((RefObj*)*slot);
             *slot = 0;
@@ -45,7 +45,7 @@ extern "C" void* sub_140cc6610(hkxAttributeGroup* destGroup /* src: GUESS (mediu
         } while (i >= 0);
     }
     int neg = -self->attributes.size;
-    char* p = (char*)((Struct_140cc6610_unk08_el*)self->attributes.data)[(long long)self->attributes.size].unk00;
+    char* p = (char*)((Struct_140cc6610_unk08_el*)self->attributes.data)[(long long)self->attributes.size].name;
     if (neg > 0) {
         unsigned int k = neg;
         do {

@@ -26,7 +26,7 @@ namespace {
 // Struct_140a644a0_lookup_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a644a0_lookup_key {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a644a0_lookup_key) == 0x10, "Struct_140a644a0_lookup_key layout");
 }
@@ -152,8 +152,8 @@ extern "C" unsigned long long* sub_140a644a0(unsigned long long* result /* src: 
     BSScript__IObjectHandlePolicy* policy = (BSScript__IObjectHandlePolicy*)vm_obj->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* resolved_form = (void*)policy->GetHandleForObject(0x36, form);  // src: GUESS (low)
 
-    if (!vm_obj->FindBoundObject((uint64_t)resolved_form, (const char*)(lookup_key->unk08), &bound_obj)) {
-        if (!vm_obj->CreateObject2(&lookup_key->unk08, &bound_obj)) {
+    if (!vm_obj->FindBoundObject((uint64_t)resolved_form, (const char*)(lookup_key->name), &bound_obj)) {
+        if (!vm_obj->CreateObject2(&lookup_key->name, &bound_obj)) {
             goto done_lookup;
         }
         if (!bound_obj) {

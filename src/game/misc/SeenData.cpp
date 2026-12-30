@@ -10,7 +10,7 @@ namespace {
 // Struct_140666370_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140666370_this_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char seenBits[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct BGSSaveGameBuffer;
@@ -73,7 +73,7 @@ bool SeenData::IsSeenBitTrue(unsigned int col /* src: GUESS (medium) */, unsigne
     SKD_FN(140666370);
     unsigned int bitIndex = col + (row << 4);  // src: GUESS (medium) row stride is 16 bits
     unsigned int wordIndex = bitIndex >> 5;  // src: GUESS (medium) 32-bit words
-    long bits = ((const long*)((Struct_140666370_this_h*)this)->unk08)[(uint64_t)wordIndex];
+    long bits = ((const long*)((Struct_140666370_this_h*)this)->seenBits)[(uint64_t)wordIndex];
     return _bittest(&bits, (unsigned char)(bitIndex - (wordIndex << 5))) != 0;
 }
 

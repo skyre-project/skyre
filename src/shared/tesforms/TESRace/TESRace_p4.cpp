@@ -144,7 +144,7 @@ namespace {
 // Struct_1403e7490_list: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e7490_list {
     unsigned char _pad_0[0x208];
-    char* unk208;  // 208
+    char* armorAddons;  // 208  src: GUESS (medium)
     unsigned char _pad_210[0x8];
     unsigned int count;  // 218  src: GUESS (low)
     unsigned char _pad_21C[0x4];
@@ -368,7 +368,7 @@ void TESRace::PreloadDecapitateArmor() {
         if (list) {
             unsigned int count = list->count;  // src: GUESS (medium)
             for (unsigned int j = 0; j < count; ++j) {
-                TESObjectARMA* item = (TESObjectARMA*)((char**)list->unk208)[(unsigned long long)j];  // src: GUESS (medium) armor addon [retyped item -> TESObjectARMA: GUESS (confidence: medium), read off the code]
+                TESObjectARMA* item = (TESObjectARMA*)((char**)list->armorAddons)[(unsigned long long)j];  // src: GUESS (medium) armor addon [retyped item -> TESObjectARMA: GUESS (confidence: medium), read off the code]
                 if (item->UseModel(this)) {
                     TESModel* subObj = item->GetBipedTESModel(i);  // src: GUESS (medium) sub-object
                     if (subObj) {
@@ -386,7 +386,7 @@ void TESRace::PreloadDecapitateArmor() {
         if (list) {
             unsigned int count = list->count;  // src: GUESS (medium)
             for (unsigned int j = 0; j < count; ++j) {
-                TESObjectARMA* item = (TESObjectARMA*)((char**)list->unk208)[(unsigned long long)j];  // src: GUESS (medium) armor addon
+                TESObjectARMA* item = (TESObjectARMA*)((char**)list->armorAddons)[(unsigned long long)j];  // src: GUESS (medium) armor addon
                 if (item->UseModel(this)) {
                     TESModel* subObj = item->GetBipedTESModel(i);  // src: GUESS (medium) sub-object
                     if (subObj) {

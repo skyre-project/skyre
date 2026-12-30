@@ -13,7 +13,7 @@ namespace {
 // Struct_140361e10_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140361e10_owner {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC;  // DC
+    unsigned char questFlags;  // DC  src: GUESS (medium)
     unsigned char _pad_DD[0x3];
 };
 static_assert(sizeof(Struct_140361e10_owner) == 0xE0, "Struct_140361e10_owner layout");
@@ -37,7 +37,7 @@ extern "C" char sub_140361e10(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             record = (TESQuestObjective*)TESQuest_GetObjective((TESQuest*)pquest, formId);
             if (record) {
                 // owner flag bit 1 gates the record update
-                if ((pquest->unkDC & 2) == 0) {
+                if ((pquest->questFlags & 2) == 0) {
                     if (mode) {
                         recType = record->flags;
                         if ((unsigned char)(recType - 2) > 3u) {

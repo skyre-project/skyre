@@ -13,7 +13,7 @@ namespace {
 // Struct_140a3d660_id: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3d660_id {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3d660_id) == 0x10, "Struct_140a3d660_id layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140a3d660_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3d660_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3d660_p) == 0x10, "Struct_140a3d660_p layout");
 }
@@ -118,14 +118,14 @@ extern "C" unsigned long long* sub_140a3d660(unsigned long long* out /* src: GUE
     void* ctxSubKey = (*(void* (**)(void*, unsigned int, void*))(*(char**)ctxSub + 0x20))(ctxSub, 0x5B, key);  // src: GUESS (low)
 
     if (!(*(bool (**)(void*, void*, uintptr_t, char**, int))((char*)*ctx + 0xE0))(
-            ctx, ctxSubKey, *(uintptr_t*)((Struct_140a3d660_id*)id)->unk08, &guard.p, 1) &&
+            ctx, ctxSubKey, *(uintptr_t*)((Struct_140a3d660_id*)id)->name, &guard.p, 1) &&
         (*(bool (**)(void*, uintptr_t, char**))((char*)*ctx + 0xA8))(ctx, id + 8, &guard.p)) {
         if (guard.p) {
             void** ctxSub2 = (void**)(*(void* (**)(void*))((char*)*ctx + 0x168))(ctx);  // src: GUESS (low)
             unsigned int typeCode = 0;  // src: GUESS (low)
             volatile long* counted = nullptr;  // src: GUESS (medium) refcounted object
             volatile long* counter = nullptr;  // src: GUESS (medium)
-            volatile long* recObj = *(volatile long**)&((Struct_140a3d660_p*)guard.p)->unk08;  // src: GUESS (low)
+            volatile long* recObj = *(volatile long**)&((Struct_140a3d660_p*)guard.p)->typeInfo;  // src: GUESS (low)
             if (recObj) {
                 counted = recObj;
                 _InterlockedIncrement(recObj);

@@ -58,7 +58,7 @@ struct Struct_140da35a0_v7 {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
+    void* gasPrototypeGASMatrixObjectGASEnvironmentVtbl;                        // 68  src: GUESS (medium)
     long long unk70;                    // 70
     long long unk78;                    // 78
     char unk80;                         // 80
@@ -163,13 +163,13 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* src /* src: GUESS (medi
         pthis->unkA0 = 0;
         pthis->__vftable = GASPrototype_GASMatrixObject_GASEnvironment_vftable;
         pthis->objectInterfaceVtable = GASPrototype_GASMatrixObject_GASEnvironment_vftable_20;
-        pthis->unk68 = GASPrototype_GASMatrixObject_GASEnvironment_vftable_68;
-        GASObject_SetConstMemberRaw((char*)&pthis->unk68, (char*)pthis, (long long**)&stringContext, src);
+        pthis->gasPrototypeGASMatrixObjectGASEnvironmentVtbl = GASPrototype_GASMatrixObject_GASEnvironment_vftable_68;
+        GASObject_SetConstMemberRaw((char*)&pthis->gasPrototypeGASMatrixObjectGASEnvironmentVtbl, (char*)pthis, (long long**)&stringContext, src);
         *(unsigned char*)&flagsOrObject = 1;
         pthis->__vftable = DAT_141a30fe0;
         pthis->objectInterfaceVtable = DAT_141a31028;
-        pthis->unk68 = DAT_141a310d0;
-        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk68, (long long)pthis, (long long*)&stringContext, (long long*)DAT_141a30c90, (unsigned long long)&flagsOrObject);
+        pthis->gasPrototypeGASMatrixObjectGASEnvironmentVtbl = DAT_141a310d0;
+        GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->gasPrototypeGASMatrixObjectGASEnvironmentVtbl, (long long)pthis, (long long*)&stringContext, (long long*)DAT_141a30c90, (unsigned long long)&flagsOrObject);
         pthis->RefCount = (pthis->RefCount + 1) & 0x8FFFFFFFu;
     } else {
         pthis = nullptr;

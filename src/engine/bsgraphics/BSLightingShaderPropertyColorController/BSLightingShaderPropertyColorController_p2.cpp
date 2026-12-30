@@ -43,7 +43,7 @@ void* BSLightingShaderPropertyColorController::Create() {
     SKD_FN(14157ba60);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread storage block
     unsigned int idx = g_tls_index;  // src: GUESS (medium) per-thread slot index
-    int* tagSlot = (int*)&tls[idx]->allocTag;  // src: GUESS (medium) per-thread allocation tag word
+    int* tagSlot = (int*)&tls[idx]->memContext;  // src: GUESS (medium) per-thread allocation tag word
     int savedTag = *tagSlot;  // src: GUESS (medium) value restored on scope exit
     TagScope g(tagSlot, savedTag);  // src: GUESS (medium) RAII restore of the tag word
     *tagSlot = 0x3D;

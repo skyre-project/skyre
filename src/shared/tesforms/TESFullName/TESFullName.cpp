@@ -14,7 +14,7 @@
 namespace {
 // Struct_140281350_fullName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140281350_fullName {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140281350_fullName) == 0x10, "Struct_140281350_fullName layout");
@@ -179,7 +179,7 @@ namespace {
 // Struct_1401e8370_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e8370_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESFullName)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x1];
     unsigned short unk12;  // 12
@@ -248,14 +248,14 @@ TESFullName* TESFullName::TESObjectCONT_140281350() {
         TESBoundAnimObject_ctor((char*)this);
         TESContainer_ctor((char*)&((Struct_140281350_this*)this)->container);
         Struct_140281350_fullName* fullName = (Struct_140281350_fullName*)((Struct_140281350_this*)this)->fullName;  // src: GUESS (medium) TESFullName sub-object at +0x48
-        fullName->unk00 = vtbl_1417e1430;
+        fullName->vtbl = vtbl_1417e1430;
         BGSLocalizedString_ctor(&fullName->fullName);
         BGSModelMaterialSwap_ctor(&((Struct_140281350_this*)this)->modelSwap);
         TESWeightForm_ctor((char*)&((Struct_140281350_this*)this)->weightForm);
         BGSDestructibleObjectForm_ctor((char*)&((Struct_140281350_this*)this)->unkA0);
         *(void**)this = vtbl_141817558;
         ((Struct_140281350_this*)this)->container = vtbl_1418177f8;
-        fullName->unk00 = vtbl_141817820;
+        fullName->vtbl = vtbl_141817820;
         ((Struct_140281350_this*)this)->modelSwap = vtbl_141817858;
         ((Struct_140281350_this*)this)->weightForm = vtbl_141817898;
         ((Struct_140281350_this*)this)->unkA0 = vtbl_1418178c0;
@@ -304,7 +304,7 @@ TESFullName* TESFullName::TESForm_140282800() {
 long long TESFullName::SetFullName(const char* apFullName /* name src: FO4_PDB */) {
     SKD_FN(14036dd20);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)((char**)__readgsqword(0x58) + (*(unsigned int*)&g_tls_index));
-    TagScope_14036dd20 g((int*)&base->allocTag);  // scoped tag word, restored on return
+    TagScope_14036dd20 g((int*)&base->memContext);  // scoped tag word, restored on return
     return UpdateTaggedString((void*)((long long)this + 8), apFullName);
 }
 
@@ -343,7 +343,7 @@ bool TESFullName::CompareComponent(BaseFormComponent* form /* src: GUESS (medium
     Struct_1401e8370_self* self /* src: GUESS (medium) */ = (Struct_1401e8370_self*)this;
     bool different = true;
     if (TESFullName* component = (TESFullName*)RTDynamicCast_a97da(form, 0, BaseFormComponent_TypeDescriptor, TESFullName_TypeDescriptor, 0)) {  // src: GUESS (high)
-        different = !BGSLocalizedString_GetEquals(&self->unk08, (char*)component->GetFullName());
+        different = !BGSLocalizedString_GetEquals(&self->fullName, (char*)component->GetFullName());
     }
     return different;
 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140533db0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140533db0_entry {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int eventKey;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140533db0_entry) == 0x8, "Struct_140533db0_entry layout");
 }
@@ -41,7 +41,7 @@ int BGSStoryEventScriptFunctions::GetEventData(void* entry__p, int kind /* src: 
     SKD_FN(140533db0);
     Struct_140533db0_entry* entry /* src: GUESS (low) */ = (Struct_140533db0_entry*)entry__p;
     if (!entry || kind >= 5) return 0;
-    unsigned key = entry->unk04;  // src: GUESS (medium)
+    unsigned key = entry->eventKey;  // src: GUESS (medium)
     if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
         crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
         if (Papyrus_Actor_SetRelationshipRank_guard == -1) {

@@ -7,8 +7,8 @@ namespace {
 // Struct_140db1060_P: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db1060_P {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x4B0];         // A0  src: SHAPE (embedded object: address only)
-    char* unk550;                       // 550
+    unsigned char stageName[0x4B0];         // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* globalObject;                       // 550  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db1060_P) == 0x558, "Struct_140db1060_P layout");
 }
@@ -22,8 +22,8 @@ extern "C" void sub_140db1060(GASFnCall* self) {
     char buffer[40];
     buffer[0] = 0;
     Struct_140db1060_P* P = (Struct_140db1060_P*)(*(int64_t*)&environment->StringContext_pContext);
-    char* O = P->unk550 + 0x20;
-    unsigned char ok = (*(unsigned char (**)(void*, void*, void*, char*))(*(char**)O + 0x58))(O, &environment->StringContext_pContext, &P->unkA0, buffer);
+    char* O = P->globalObject + 0x20;
+    unsigned char ok = (*(unsigned char (**)(void*, void*, void*, char*))(*(char**)O + 0x58))(O, &environment->StringContext_pContext, &P->stageName, buffer);
     if (ok) {
         if (buffer[0] != 0xB) {
             long long objectInterface = GASValue_ToObject(buffer, (long long*)self->Env);

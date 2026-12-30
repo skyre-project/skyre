@@ -14,7 +14,7 @@ namespace {
 // Struct_140d31370_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d31370_v2 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int depth;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d31370_v2) == 0x28, "Struct_140d31370_v2 layout");
 }
@@ -27,7 +27,7 @@ extern "C" unsigned long long sub_140d31370(GASFnCall* fnCall) {
     if (!unkE8)
         unkE8 = (Struct_140d31370_v2*)fnCall->Env->Target;
     GASValue* resultValue = fnCall->Result;
-    unsigned int unk24 = unkE8->unk24;
+    unsigned int unk24 = unkE8->depth;
     if (resultValue->T >= 5)
         GASValue_DropRefs((unsigned char*)resultValue);
     unsigned int result = unk24 - 0x4000;

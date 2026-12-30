@@ -22,12 +22,12 @@ static_assert(sizeof(Struct_140df3430_src) == 0x78, "Struct_140df3430_src layout
 namespace {
 // Struct_140df3430_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3430_v10 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int RefCount;                          // 08  src: GUESS (low) (field of GFxLog)
     unsigned char _pad_C[0x4];
     unsigned int SType;  // 10  src: GUESS (low) (field of GFxLog)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* gFxLogVtbl;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df3430_v10) == 0x20, "Struct_140df3430_v10 layout");
 }
@@ -39,9 +39,9 @@ struct Struct_140df3430_v7 {
     void* __vftable;                        // 00
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* gFxLoaderImplVtbl;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* gFxStateBagImplVtbl;                        // 20  src: GUESS (medium)
     void* delegateState;                        // 28  src: GUESS (medium)
     void* unk30;                        // 30
     unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -99,8 +99,8 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
         stateBag->__vftable = GRefCountImplCore_vftable;
         stateBag->refCount = 1;
         stateBag->__vftable = GFxStateBagImpl_vftable;
-        stateBag->unk10 = GFxStateBagImpl_vftable_GFxStateBag;
-        stateBag->unk20 = GFxStateBagImpl_vftable_GFxLogBase;
+        stateBag->gFxLoaderImplVtbl = GFxStateBagImpl_vftable_GFxStateBag;
+        stateBag->gFxStateBagImplVtbl = GFxStateBagImpl_vftable_GFxLogBase;
         stateBag->delegateState = 0;
         stateBag->unk30 = 0;
         GLock_ctor(&stateBag->lock, 0);
@@ -131,11 +131,11 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
             parseControlMemory = (Struct_140df3430_v10*)mm->vtbl->Alloc_A(mm, 0x20, 0);
             parseControl = parseControlMemory;
             if (parseControlMemory) {
-                parseControlMemory->unk00 = GRefCountImplCore_vftable;
+                parseControlMemory->vtbl = GRefCountImplCore_vftable;
                 parseControlMemory->RefCount = 1;
                 parseControlMemory->SType = 4;
-                parseControlMemory->unk00 = GFxLog_vftable;
-                parseControlMemory->unk18 = GFxLog_vftable_18;
+                parseControlMemory->vtbl = GFxLog_vftable;
+                parseControlMemory->gFxLogVtbl = GFxLog_vftable_18;
             } else {
                 parseControl = 0;
             }

@@ -46,7 +46,7 @@ namespace {
 // Struct_140756950_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140756950_self {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140756950_self) == 0xC8, "Struct_140756950_self layout");
 }
@@ -214,7 +214,7 @@ void PlayerCharacter::ShowStealthMeter(float scale /* src: GUESS (medium) */) {
         amount = v;
         skip = !Actor_IsMoving(self);
     }
-    char* flags = (char*)((Struct_140756950_self*)self)->unkC0;  // src: GUESS (medium) -- flag word block of self
+    char* flags = (char*)((Struct_140756950_self*)self)->actorState;  // src: GUESS (medium) -- flag word block of self
     bool b;  // src: GUESS (medium) -- visibility/state result passed to sub_140935340
     if (!ActorState_DoGetMoveModeBits(flags, 0x200) || ActorState_DoGetMoveModeBits(flags, 0x400) || Actor_IsOnHorse(self))
         b = false;

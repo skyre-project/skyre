@@ -10,7 +10,7 @@ namespace {
 // Struct_140873e50_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140873e50_node {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140873e50_node) == 0x18, "Struct_140873e50_node layout");
 }
@@ -33,7 +33,7 @@ CombatBehaviorTree__TreeBuilder* CombatBehaviorTree__TreeBuilder::AppendLastNode
     SKD_FN(140873e50);
     // Offsets here do not match CombatBehaviorTree's layout, so raw pointers are kept.
     char* tail = *(char**)(*srcRef);  // src: GUESS (high)
-    for (Struct_140873e50_node* node = (Struct_140873e50_node*)*(char**)&((CombatBehaviorTreeNode*)tail)->parent; node; node = (Struct_140873e50_node*)node->unk10)  // src: GUESS (high)
+    for (Struct_140873e50_node* node = (Struct_140873e50_node*)*(char**)&((CombatBehaviorTreeNode*)tail)->parent; node; node = (Struct_140873e50_node*)node->next)  // src: GUESS (high)
         tail = (char*)node;
     AllocFunctor alloc((char*)this);  // src: GUESS (low)
     unsigned slot = BSTArrayBase_AddUninitialized(&this->nodeArray.size, &alloc, this->nodeArray.capacity, 8);  // src: GUESS (medium)

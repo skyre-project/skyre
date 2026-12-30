@@ -25,7 +25,7 @@ extern "C" void* sub_140582510() {
     unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
     // TLS block for the current thread, indexed by the global slot number.
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBlock->allocTag, 0x46);  // src: GUESS (medium)
+    TagScope tagScope((unsigned*)&tlsBlock->memContext, 0x46);  // src: GUESS (medium)
     GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (low)
     // Virtual slot 0x50 is an allocator taking (size 0x58, flags 0).
     Opaque_140582510_object* object = (Opaque_140582510_object*)(((void* (*)(void*, unsigned, int))allocator->vtbl->Alloc_A)(allocator, 0x58, 0));  // src: GUESS (medium)

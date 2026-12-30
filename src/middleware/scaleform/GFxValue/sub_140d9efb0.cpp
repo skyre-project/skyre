@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140d9efb0_v4) == 0x70, "Struct_140d9efb0_v4 layout")
 namespace {
 // Struct_140d9efb0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9efb0_v3 {
-    long long unk00;                    // 00
+    long long vtbl;                    // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -190,8 +190,8 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
             }
 
             *(ColorTransform*)((Struct_140d9efb0_v3_2*)colorTarget)->colorTransform = ct;
-            (*(void (**)(void*))(colorTarget->unk00 + 0x8))(colorTarget);
-            (*(void (**)(void*, int))(colorTarget->unk00 + 0x40))(colorTarget, 0);
+            (*(void (**)(void*))(colorTarget->vtbl + 0x8))(colorTarget);
+            (*(void (**)(void*, int))(colorTarget->vtbl + 0x40))(colorTarget, 0);
             GASValue_dtor((char*)&val);
         }
     }

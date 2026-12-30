@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140efb5f0_block) == 0x20, "Struct_140efb5f0_block la
 namespace {
 // Struct_140efb5f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140efb5f0_self {
-    Struct_140efb5f0_block* unk00;  // 00
+    Struct_140efb5f0_block* textures;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140efb5f0_self) == 0x8, "Struct_140efb5f0_self layout");
 }
@@ -65,6 +65,6 @@ void* NiGeometryData::AllocateTextures(unsigned count /* src: GUESS (medium) */,
     // one-time init of the memory manager singleton (state 2 = ready)
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_140efb5f0_block* block = (Struct_140efb5f0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteSize, alignment, true);  // src: GUESS (medium)
-    self->unk00 = block;
+    self->textures = block;
     return self;
 }

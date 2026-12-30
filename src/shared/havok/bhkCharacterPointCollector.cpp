@@ -83,7 +83,7 @@ namespace {
 // Struct_1410dd3d0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dd3d0_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineHits[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dd3d0_this) == 0x28, "Struct_1410dd3d0_this layout");
 }
@@ -176,10 +176,10 @@ struct TagScope {
     unsigned int old;
     // Sets the per-thread tag to 0x37 for the walk and restores the old value on exit.
     explicit TagScope(char* t) : tls(t) {
-        old = ((ModuleTls*)t)->allocTag;
-        ((ModuleTls*)t)->allocTag = 0x37;
+        old = ((ModuleTls*)t)->memContext;
+        ((ModuleTls*)t)->memContext = 0x37;
     }
-    ~TagScope() { ((ModuleTls*)tls)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)tls)->memContext = old; }
 };
 }
 namespace {
@@ -243,7 +243,7 @@ bhkCharacterPointCollector* bhkCharacterPointCollector::Construct(bhkCharacterPo
     SKD_FN(1410dd3d0);
     try {
         // inline buffer lives at +0x20; header fields are set before the subobjects are built
-        this->hits.data = ((Struct_1410dd3d0_this*)this)->unk20;
+        this->hits.data = ((Struct_1410dd3d0_this*)this)->inlineHits;
         this->hits.capacityAndFlags = 0x80000008;
         this->hits.size = 0;
         this->earlyOutDistance = 3.40282e38f;

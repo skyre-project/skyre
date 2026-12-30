@@ -5,7 +5,7 @@ namespace {
 // Struct_140772380_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140772380_container {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140772380_container) == 0x14, "Struct_140772380_container layout");
 }
@@ -15,7 +15,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void sub_140772380(s64* container /* src: GUESS (low) */, int index /* src: GUESS (low) */, unsigned int removeCount /* src: GUESS (low) */) {
     // array header: data pointer at +0, element count at +0x10
-    int* countPtr = &((Struct_140772380_container*)container)->unk10;  // src: GUESS (medium)
+    int* countPtr = &((Struct_140772380_container*)container)->count;  // src: GUESS (medium)
     int oldCount = *countPtr;  // src: GUESS (medium)
     unsigned int count = removeCount;  // src: GUESS (medium)
     unsigned int freeSpace = (unsigned int)oldCount - (unsigned int)index - removeCount;  // src: GUESS (medium)

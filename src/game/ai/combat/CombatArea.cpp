@@ -15,7 +15,7 @@ namespace {
 // Struct_14080e750_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080e750_this {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float updateTimer;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     unsigned char priority[0x4];        // 28  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatArea::ePriority)
     unsigned char enabled[0x1];         // 2C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatArea::bEnabled)
@@ -42,7 +42,7 @@ void CombatArea::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     buf->SaveDataEndian(((Struct_14080e750_this*)this)->priority, 4u);
     buf->SaveDataEndian(((Struct_14080e750_this*)this)->enabled, 1u);
     buf->SaveDataEndian(((Struct_14080e750_this*)this)->active, 1u);
-    AITimer_SaveGame(&((Struct_14080e750_this*)this)->unk20, buf);
+    AITimer_SaveGame(&((Struct_14080e750_this*)this)->updateTimer, buf);
 }
 
 // sub_14080e7f0  name: CombatArea::LoadGame  // src: LE_MAP (?LoadGame@CombatArea@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0x4 of CombatArea)
@@ -58,7 +58,7 @@ void CombatArea::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     stream->LoadDataEndian(((Struct_14080e750_this*)this)->priority, 4u);
     stream->LoadDataEndian(((Struct_14080e750_this*)this)->enabled, 1u);
     stream->LoadDataEndian(((Struct_14080e750_this*)this)->active, 1u);
-    return AITimer_LoadGame(&((Struct_14080e750_this*)this)->unk20, stream);
+    return AITimer_LoadGame(&((Struct_14080e750_this*)this)->updateTimer, stream);
 }
 
 // sub_14080f870  name: CombatArea::`scalar deleting destructor'  // src: LE_MAP (??_GCombatArea@@UAEPAXI@Z, matched by vtable slot 0x0 of CombatArea)

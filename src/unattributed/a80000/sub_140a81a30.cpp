@@ -9,7 +9,7 @@ namespace {
 struct Struct_140a81a30_result {
     unsigned char _pad_0[0x8];
     void* blockTable;                        // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long blockCount;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a81a30_result) == 0x18, "Struct_140a81a30_result layout");
 }
@@ -31,7 +31,7 @@ extern "C" uint64_t sub_140a81a30(Struct_140a88ca0* container /* src: GUESS (hig
         head = **segment;
     if (head)
         result = (Struct_140a81a30_result*)(*head);
-    uint64_t blockMask = result->unk10 - 1;  // src: GUESS (medium)
+    uint64_t blockMask = result->blockCount - 1;  // src: GUESS (medium)
     uint64_t** blockTable = (uint64_t**)result->blockTable;  // src: GUESS (medium)
     // Index splits into block (high bits) and slot (low bit) within the block.
     return blockTable[(lastIndex >> 1) & blockMask][lastIndex & 1];

@@ -58,7 +58,7 @@ namespace {
 // Struct_14093fef0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093fef0_form {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* keywordForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093fef0_form) == 0x48, "Struct_14093fef0_form layout");
 }
@@ -321,9 +321,9 @@ unsigned StandardItemData::GetFilterFlag() {
             if (!lookup) {
                 flags = 8;
             } else {
-                char* rdi = ((Struct_14093fef0_form*)form)->unk40;  // src: GUESS (low)
+                char* rdi = ((Struct_14093fef0_form*)form)->keywordForm;  // src: GUESS (low)
                 TESForm* q = BGSDefaultObjectManager_GetDefaultObject(0xE9);  // src: GUESS (low)
-                unsigned char r = ((unsigned char (*)(void*, void*))((const BGSKeywordForm_vtbl*)rdi)->HasKeyword)(&((Struct_14093fef0_form*)form)->unk40, q);
+                unsigned char r = ((unsigned char (*)(void*, void*))((const BGSKeywordForm_vtbl*)rdi)->HasKeyword)(&((Struct_14093fef0_form*)form)->keywordForm, q);
                 flags = r ? 0x200 : 8;
             }
         }

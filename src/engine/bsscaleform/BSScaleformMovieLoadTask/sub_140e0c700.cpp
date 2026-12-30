@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140e0c700_slot) == 0x10, "Struct_140e0c700_slot layo
 namespace {
 // Struct_140e0c700_importNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0c700_importNode {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int importIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -223,7 +223,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
         nodePool->BytesLeft = nodePoolLeft - 0x10;
     }
     importNode->importIndex = 0;
-    importNode->unk00 = vtbl_141a3cdd8;
+    importNode->vtbl = vtbl_141a3cdd8;
     importNode->importIndex = ((Struct_140e0c700_importRec*)importRec)->importIndex;
 
     Struct_140e0c700_imports* imports = (Struct_140e0c700_imports*)&loader->unk3D0;  // src: GUESS (medium) loader's import-node array

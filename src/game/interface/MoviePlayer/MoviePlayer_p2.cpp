@@ -15,7 +15,7 @@ namespace {
 // Struct_1411b3970_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b3970_this {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int mode;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b3970_this) == 0x28, "Struct_1411b3970_this layout");
 }
@@ -156,7 +156,7 @@ unsigned long MoviePlayer::ThreadLoadMovie(Opaque_1411b27f0_threadParam* threadP
 bool MoviePlayer::PlayMovie(const char* str /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */) {
     SKD_FN(1411b3970);
     // +0x24 is mid-field inside pausedMovie, and +0x28 is accessed as a byte flag rather than as threadLoadedMovie, so raw offsets stay
-    ((Struct_1411b3970_this*)this)->unk24 = 2;
+    ((Struct_1411b3970_this*)this)->mode = 2;
     *((unsigned char*)&this->threadLoadedMovie) = 1;
     bool result = Movie_LoadBink(this, str, true, flag, false);  // src: GUESS (medium)
     *((unsigned char*)&this->threadLoadedMovie) = 0;
@@ -168,7 +168,7 @@ bool MoviePlayer::PlayMovie(const char* str /* src: GUESS (low) */, bool flag /*
 unsigned char MoviePlayer::Open(const char* movieName /* src: GUESS (low) */, bool loopFlag /* src: GUESS (low) */, bool sequenceFlag /* src: GUESS (low) */, bool flag5 /* src: GUESS (low) */) {
     SKD_FN(1411b3a50);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope g /* src: GUESS (low) */ ((int*)&tls->allocTag, 0x49);
+    TagScope g /* src: GUESS (low) */ ((int*)&tls->memContext, 0x49);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_1411b3a50_allocated* allocated /* src: GUESS (medium) */ = (Opaque_1411b3a50_allocated*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
@@ -190,7 +190,7 @@ unsigned char MoviePlayer::Open(const char* movieName /* src: GUESS (low) */, bo
 bool MoviePlayer::PlayBackground(const char* path /* src: GUESS (low) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(1411b3cd0);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1411b3cd0 tag(tagSlot);  // src: GUESS (medium)
     MoviePlaybackEntry* movie = this->currentMovie;  // src: GUESS (medium)
     if (movie) {
@@ -269,7 +269,7 @@ unsigned long MoviePlayer::StartSequence(void* threadParam__p, char letterBoxed 
     SKD_FN(1411b2560);
     Opaque_1411b2560_threadParam* threadParam /* src: GUESS (medium) */ = (Opaque_1411b2560_threadParam*)threadParam__p;
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsSlots[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsSlots[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1411b2560 tagScope(tagSlot);  // src: GUESS (low)
     DWORD threadId;  // src: GUESS (medium)
     // thread is created suspended and resumed after the sequence is configured

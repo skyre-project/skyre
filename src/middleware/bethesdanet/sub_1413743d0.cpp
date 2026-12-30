@@ -5,7 +5,7 @@ namespace {
 // Struct_1413743d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413743d0_a1 {
     unsigned char _pad_0[0x21FB8];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413743d0_a1) == 0x21FC0, "Struct_1413743d0_a1 layout");
 }
@@ -15,7 +15,7 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413743d0(Struct_1413743d0_a1* self /* src: GUESS (medium) */) {
-    char* jsonWriter = (char*)&self->unk21FB8;
+    char* jsonWriter = (char*)&self->jsonWriter;
     JsonWriter_BeginObject(jsonWriter);
     return JsonWriter_EndObject((Q*)jsonWriter);
 }

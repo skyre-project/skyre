@@ -31,7 +31,7 @@ namespace {
 // Struct_140474830_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140474830_a2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* execState;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140474830_a2) == 0x10, "Struct_140474830_a2 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140474aa0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140474aa0_obj {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorState;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_140474aa0_obj) == 0xD0, "Struct_140474aa0_obj layout");
@@ -242,7 +242,7 @@ namespace {
 // Struct_1404751f0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404751f0_unk00 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* packageData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404751f0_unk00) == 0x18, "Struct_1404751f0_unk00 layout");
 }
@@ -341,7 +341,7 @@ struct InitData {
 char BGSProcedureHover::InitExecState(char* context /* src: GUESS (low) */) {
     SKD_FN(140474830);
     // context -> +8 -> +8 is the predicate object chain
-    Struct_140462800* node = (Struct_140462800*)((Struct_140474830_a2*)context)->unk08;  // src: GUESS (medium)
+    Struct_140462800* node = (Struct_140462800*)((Struct_140474830_a2*)context)->execState;  // src: GUESS (medium)
     IAIWorldLocation* pred = node->location;  // src: GUESS (medium)
     char ok = 0;  // src: GUESS (high)
     if (!pred || (ok = ((char (*)(char*))(*(IAIWorldLocation_vtbl**)pred)->IsValid)((char*)pred), !ok)) {
@@ -424,7 +424,7 @@ long long BGSProcedureHover::InitActorAnimPose(Struct_140474aa0* arContext /* na
     if ((unsigned char)checkOk) {
         Struct_140474aa0_holder* holder = (Struct_140474aa0_holder*)arContext->execState;  // src: GUESS (low)
         // flag bits 0x1C0000 == 0xC0000 select mode 3, otherwise 2
-        Actor_StartFlight((long long)obj, (obj->unkC8 & 0x1C0000) == 0xC0000 ? 3 : 2);
+        Actor_StartFlight((long long)obj, (obj->actorState & 0x1C0000) == 0xC0000 ? 3 : 2);
         long long heldRef = (long long)holder->ref;  // src: GUESS (medium)
         if (heldRef) {
             holder->ref = 0;
@@ -682,7 +682,7 @@ void BGSProcedureHover::ProcessLow(Struct_140474b30* args /* src: GUESS (low) */
     vPos.y = targetPos[1];
     vPos.z = targetPos[2];
 
-    Struct_1404751f0_offsetNode* offsetNode = (Struct_1404751f0_offsetNode*)((char* (*)(void* a1, unsigned a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&((BGSProcedureBase*)this)->parameters, 1u, ((Struct_1404751f0_unk00*)args->processParams)->unk10);  // src: GUESS (low)
+    Struct_1404751f0_offsetNode* offsetNode = (Struct_1404751f0_offsetNode*)((char* (*)(void* a1, unsigned a2, void* a3))BGSProcedureBase_ParameterArray_GetParam)(&((BGSProcedureBase*)this)->parameters, 1u, ((Struct_1404751f0_unk00*)args->processParams)->packageData);  // src: GUESS (low)
     float offsetZ = 0.0f;
     if (offsetNode) {
         offsetZ = offsetNode->offsetZ;

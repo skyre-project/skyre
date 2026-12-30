@@ -8,7 +8,7 @@ namespace {
 // Struct_140927d50_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140927d50_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int Type;  // 08  src: GUESS (low) (field of GFxValue)
 };
 static_assert(sizeof(Struct_140927d50_a3) == 0xC, "Struct_140927d50_a3 layout");
 }
@@ -38,7 +38,7 @@ extern "C" void sub_140927d50(CraftingSubMenus__CraftingSubMenu* self /* src: GU
     arr[0].b = 4;
     arr[0].c = key;
     arr[1].a = 0;
-    arr[1].b = ingredientList->unk08;
+    arr[1].b = ingredientList->Type;
     arr[1].c = ((long long*)ingredientList)[2];
     if ((arr[1].b & 0x40) != 0) {
         arr[1].a = ((long long*)ingredientList)[0];

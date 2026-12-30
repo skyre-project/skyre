@@ -7,7 +7,7 @@ namespace {
 // Struct_140dd01b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd01b0_p {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x60];          // 68  src: SHAPE (embedded object: address only)
+    unsigned char charRefs[0x60];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* bufferBlock;                        // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd01b0_p) == 0xD0, "Struct_140dd01b0_p layout");
@@ -25,6 +25,6 @@ extern "C" long long sub_140dd01b0(Struct_140dd01b0_p* p) {
         o = GMemory_pGlobalHeap;
         o->vtbl->Free(o, p->bufferBlock);
     }
-    GArray_GFxStaticTextSnapshotData_CharRef_dtor(&p->unk68);
+    GArray_GFxStaticTextSnapshotData_CharRef_dtor(&p->charRefs);
     return GASObject_Finalize_GC(p);
 }

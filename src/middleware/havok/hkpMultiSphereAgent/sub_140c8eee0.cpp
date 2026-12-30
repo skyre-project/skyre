@@ -11,8 +11,8 @@ namespace {
 // Struct_140c8eee0_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c8eee0_a0 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    void* sphereEntries;                        // 18  src: GUESS (medium)
+    int size;                          // 20  src: GUESS (medium)
 };
 }
 
@@ -90,8 +90,8 @@ extern "C" void sub_140c8eee0(void* owner /* src: GUESS (medium) */, void** pair
     TempSphereShape sphereShape;
     hkpSphereShape_ctor(reinterpret_cast<char*>(&sphereShape), 0.0f);
 
-    SphereEntry* entry = *(SphereEntry**)&((Struct_140c8eee0_a0*)owner)->unk18;
-    int count = ((Struct_140c8eee0_a0*)owner)->unk20 - 1;
+    SphereEntry* entry = *(SphereEntry**)&((Struct_140c8eee0_a0*)owner)->sphereEntries;
+    int count = ((Struct_140c8eee0_a0*)owner)->size - 1;
 
     TempCdBody cdBody;
     cdBody.parent = pairIn;

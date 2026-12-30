@@ -180,7 +180,7 @@ namespace {
 // Struct_1408aa3c0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa3c0_threadData {
     unsigned char _pad_0[0x6A0];
-    Struct_1408aa3c0_ctx* context;  // 6A0  src: GUESS (low)
+    Struct_1408aa3c0_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408aa3c0_threadData) == 0x6A8, "Struct_1408aa3c0_threadData layout");
 }
@@ -428,7 +428,7 @@ void CombatBehaviorHover::Exit() {
     // Gate: only proceed when the float at +0x14 is non-zero.
     if (self->hoverTimer.targetTime != 0.0f) {
         Struct_1408aa3c0_threadData* threadData = (Struct_1408aa3c0_threadData*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) TLS slot for this thread
-        Struct_1408aa3c0_ctx* ctx = threadData->context;  // src: GUESS (medium) per-thread context
+        Struct_1408aa3c0_ctx* ctx = threadData->currentThread;  // src: GUESS (medium) per-thread context
         Struct_1408aa3c0_obj* obj = (Struct_1408aa3c0_obj*)ctx->controller->unk20;  // src: GUESS (medium) actor-related object
 
         char* target;  // src: GUESS (medium) pointer to resolved reference

@@ -14,8 +14,8 @@ namespace {
 // Struct_1403794f0_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403794f0_dest {
     unsigned char _pad_0[0x15C];
-    int unk15C;                         // 15C
-    int unk160;                         // 160
+    int leafAmplitude;                         // 15C  src: GUESS (medium)
+    int leafFrequency;                         // 160  src: GUESS (medium)
     unsigned char _pad_164[0x4];
 };
 static_assert(sizeof(Struct_1403794f0_dest) == 0x168, "Struct_1403794f0_dest layout");
@@ -47,8 +47,8 @@ extern "C" char sub_1403794f0(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
             Struct_1403794f0_dest* dest = (Struct_1403794f0_dest*)self->Get3D2();  // src: GUESS (medium) result of virtual call on self
             if (treeData) {
                 BSTreeManager_SetTreeFlexibility(BSTSingletonSDMBase_QInstancePtr_pinstanceS, treeData, value, 2);
-                dest->unk15C = *(int*)&treeData->data.leafAmplitude;
-                dest->unk160 = *(int*)&treeData->data.leafFrequency;
+                dest->leafAmplitude = *(int*)&treeData->data.leafAmplitude;
+                dest->leafFrequency = *(int*)&treeData->data.leafFrequency;
             }
         }
         return 1;

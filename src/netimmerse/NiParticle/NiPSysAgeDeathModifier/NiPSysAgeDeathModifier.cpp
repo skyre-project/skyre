@@ -94,7 +94,7 @@ struct NiPSysModifier;
 namespace {
 // Struct_140fa66b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa66b0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     void* unk38;  // 38
 };
@@ -319,7 +319,7 @@ NiPSysAgeDeathModifier* NiPSysAgeDeathModifier::CreateObject() {
     Struct_140fa66b0_p* p = (Struct_140fa66b0_p*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
     if (p) {
         ((NiPSysModifier * (*)(NiPSysModifier * self)) NiPSysModifier_ctor_a12b0)((NiPSysModifier*)p);
-        p->unk00 = NiPSysAgeDeathModifier_vftable;
+        p->vtbl = NiPSysAgeDeathModifier_vftable;
         ((char*)p)[0x30] = 0;
         p->unk38 = 0;
         return (NiPSysAgeDeathModifier*)p;

@@ -17,7 +17,7 @@
 namespace {
 // Struct_1410c3980_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410c3980_block {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -111,7 +111,7 @@ void** bhkGenericConstraint::CreateAndAttachRefObject(void* arg /* src: GUESS (l
     SKD_FN(1410c3880);
     u64 idx /* src: GUESS (medium) */ = g_tls_index;  // TLS slot index
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    TlsTag tag /* src: GUESS (medium) */ ((volatile int*)&tls->allocTag);  // RAII flag set for the alloc
+    TlsTag tag /* src: GUESS (medium) */ ((volatile int*)&tls->memContext);  // RAII flag set for the alloc
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkConstraint* obj /* src: GUESS (medium) */ = (bhkConstraint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
@@ -148,7 +148,7 @@ bhkSerializable* bhkGenericConstraint::GetOrCreateCinfo(bool* wasNull /* src: GU
         block->unk10 = 1;
         block->unk18 = 0;
         block->unk20 = 0;
-        block->unk00 = hkGenericConstraintCinfo_vftable;
+        block->vtbl = hkGenericConstraintCinfo_vftable;
         this->serializable = (bhkSerializable*)&block->unk08;
         if (this->referencedObject) {
             u64 tagged = (u64)&block->unk08;  // src: GUESS (low)
@@ -202,7 +202,7 @@ void bhkGenericConstraint::ReleaseSerializable(char releaseFlag /* src: GUESS (l
 void** bhkGenericConstraint::Create_1410c37b0() {
     SKD_FN(1410c37b0);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) thread-local block base
-    TagScope tlsTagGuard((int*)&tlsBase->allocTag, 0x32);  // src: GUESS (medium) alloc-in-progress tag, restored on exit
+    TagScope tlsTagGuard((int*)&tlsBase->memContext, 0x32);  // src: GUESS (medium) alloc-in-progress tag, restored on exit
     void** constraint = nullptr;  // src: GUESS (medium) returned bhkGenericConstraint or null
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

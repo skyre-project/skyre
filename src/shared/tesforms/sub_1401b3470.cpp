@@ -5,7 +5,7 @@ namespace {
 // Struct_1401b3470_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401b3470_slot {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_1401b3470_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b3470_container {
     void* list;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* innerVisitor;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401b3470_container) == 0x10, "Struct_1401b3470_container layout");
 }
@@ -41,7 +41,7 @@ extern "C" unsigned long long sub_1401b3470(Struct_1401b3470_container* containe
     if (count != 0) {
         void** entries = (void**)list->entries;  // src: GUESS (medium)
         // key is the +0x40 field of the slot's target
-        Opaque_1401b3470_wanted* wanted = (Opaque_1401b3470_wanted*)((Struct_1401b3470_slot*)(*slot))->unk40;  // src: GUESS (medium)
+        Opaque_1401b3470_wanted* wanted = (Opaque_1401b3470_wanted*)((Struct_1401b3470_slot*)(*slot))->baseForm;  // src: GUESS (medium)
         unsigned int idx = 0;  // src: GUESS (medium)
         do {
             if (entries[idx] == wanted) {
@@ -51,6 +51,6 @@ extern "C" unsigned long long sub_1401b3470(Struct_1401b3470_container* containe
             idx++;
         } while (idx < count);
     }
-    if (found) return sub_1401b3c70(container->unk08, slot);
+    if (found) return sub_1401b3c70(container->innerVisitor, slot);
     return 1;
 }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140227e60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140227e60_node {
-    void* unk00;                        // 00
+    void* entry;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140227e60_node) == 0x10, "Struct_140227e60_node layout");
@@ -31,7 +31,7 @@ extern "C" unsigned long long sub_140227e60() {
     Struct_140227e60_node* node = (Struct_140227e60_node*)(listHead ? (void**)*listHead : (void**)0);  // src: GUESS (medium)
     do {
         if (!node) break;
-        if (!node->unk00) break;
+        if (!node->entry) break;
         node = (Struct_140227e60_node*)node->next;
         ret = (unsigned)((unsigned (*)(void*))(visitor.vt[1]))(&visitor);
     } while ((unsigned)ret == 1);

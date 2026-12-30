@@ -39,7 +39,7 @@ namespace {
 // Struct_1406ee580_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ee580_p {
     unsigned char _pad_0[0x90];
-    float unk90;  // 90
+    float speedScale;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ee580_p) == 0x94, "Struct_1406ee580_p layout");
 }
@@ -159,9 +159,9 @@ namespace {
 // Struct_140722e10_defaultObjs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140722e10_defaultObjs {
     unsigned char _pad_0[0x1D8];
-    void* unk1D8;  // 1D8
+    void* getUpAction;  // 1D8  src: GUESS (low)
     unsigned char _pad_1E0[0xA17];
-    char unkBF7;  // BF7
+    char hasGetUpAction;  // BF7  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140722e10_defaultObjs) == 0xBF8, "Struct_140722e10_defaultObjs layout");
 }
@@ -367,7 +367,7 @@ void AIProcess::ProcessCustom(Actor* actor /* src: GUESS (high) */, bool force /
         actor->GetControllingActor((Actor**)&r);
         float speedScale = Actor_GetNormalizedSpeedFromMoveMode(r.p, 0, 0);  // src: GUESS (low) (speed scale)
         if (!keep) speedScale = 0.0f;
-        ((Struct_1406ee580_p*)mc.p)->unk90 = speedScale;
+        ((Struct_1406ee580_p*)mc.p)->speedScale = speedScale;
     }
     if (!noAdvance && done && AIProcess_GetActorPackage(this) == (char*)procState) {
         TESPackage* curPackage = (TESPackage*)AIProcess_GetRunOncePackage(this);  // src: GUESS (medium) (package being advanced)
@@ -470,7 +470,7 @@ bool AIProcess::ProcessGetUp(Actor* actor /* src: GUESS (medium) */) {
         if (actionType != 0) {
             if (actionType == 3 || actionType == 7) {
                 Struct_140722e10_defaultObjs* defaultObjs = (Struct_140722e10_defaultObjs*)BGSDefaultObjectManager_func();  // src: GUESS (low)
-                BGSKeyword* actionTarget = (BGSKeyword*)(defaultObjs->unkBF7 ? defaultObjs->unk1D8 : nullptr);  // src: GUESS (low)
+                BGSKeyword* actionTarget = (BGSKeyword*)(defaultObjs->hasGetUpAction ? defaultObjs->getUpAction : nullptr);  // src: GUESS (low)
                 TESActionData actionData(2, (char*)actor, (void*)actionTarget, (char*)furnRef);
                 if (TESActionData_Process((char*)&actionData)) {
                     if (actionType == 7) {

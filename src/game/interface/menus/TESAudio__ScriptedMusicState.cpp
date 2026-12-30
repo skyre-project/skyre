@@ -12,7 +12,7 @@ struct BSMusicManager;
 namespace {
 // Struct_1405e9f70_arrayField: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e9f70_arrayField {
-    int unk00;  // 00
+    int capacityAndFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* dataPtr;  // 08  src: GUESS (low)
 };
@@ -59,7 +59,7 @@ __int64 TESAudio__ScriptedMusicState::Add(BGSMusicType* item /* src: GUESS (low)
         if (insertIndex != 0xFFFFFFFF) {
             char* dataPtr;  // src: GUESS (medium) (array data pointer, inline or heap)
             // high bit clear means the data is heap-allocated; set means it sits inline
-            if (arrayField->unk00 >= 0)
+            if (arrayField->capacityAndFlags >= 0)
                 dataPtr = (char*)arrayField->dataPtr;
             else
                 dataPtr = (char*)&arrayField->dataPtr;

@@ -28,7 +28,7 @@ extern "C" char sub_14032fbb0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // 1.0 as double bits
     // TLS block lookup for the per-thread logging flag
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (tlsData->unk600)
+    if (tlsData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_ActorHasBeenEatenF, *(double*)outValue);
     return 1;
 }

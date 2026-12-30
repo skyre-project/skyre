@@ -6,7 +6,7 @@
 namespace {
 // Struct_140bc9690_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc9690_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned char smartPointers[0xF0];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char pointerArray[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -22,7 +22,7 @@ extern "C" char DAT_141a06300[];
 extern "C" void* sub_140bc9690(Struct_140bc9690_self* self /* src: GUESS (medium) */, char flags) {
     BSTArray_NiPointer_dtor_d7de0(&self->pointerArray);
     CRT_EHVectorDestructorIterator(&self->smartPointers, 8, 0x1E, NiPointer_Release_55d00);
-    self->unk00 = bhkIWorldStepListener_vftable;
+    self->vtbl = bhkIWorldStepListener_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x128);
     return self;

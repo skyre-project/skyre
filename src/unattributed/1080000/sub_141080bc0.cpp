@@ -8,7 +8,7 @@ namespace {
 // Struct_141080bc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141080bc0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* node;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141080bc0_self) == 0x18, "Struct_141080bc0_self layout");
 }
@@ -31,7 +31,7 @@ struct TagScope {
 
 extern "C" void sub_141080bc0(Struct_141080bc0_self* self) throw(...) {
     TagScope scope(0x45);  // src: GUESS (medium) (RAII guard around the child call)
-    NiNode* child = (NiNode*)self->unk10;  // src: GUESS (high) (pointer loaded from +0x10, then passed to reset call)
+    NiNode* child = (NiNode*)self->node;  // src: GUESS (high) (pointer loaded from +0x10, then passed to reset call)
     if (child) {
         bhkWorld_RemoveObjects(child, 1, 1);
     }

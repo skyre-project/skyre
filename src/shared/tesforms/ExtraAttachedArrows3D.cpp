@@ -16,7 +16,7 @@
 namespace {
 // Struct_14018a010_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018a010_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char item[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14018a010_data_el) == 0x18, "Struct_14018a010_data_el layout");
@@ -231,7 +231,7 @@ void ExtraAttachedArrows3D::Destruct() {
 // sub_14018a010: advance ring-buffer indices (+0x28 primary, +0x2a secondary) with wrap at +0x20.
 unsigned int ExtraAttachedArrows3D::Add(BSFadeNode* ctxNode /* src: GUESS (low) forwarded to sub_14018a750 */, BGSProjectile* proj /* src: GUESS (low) forwarded to sub_14018a750 */) {
     SKD_FN(14018a010);
-    if (ExtraAttachedArrows3D_DataItem_ReplaceWith(((Struct_14018a010_data_el*)this->data.data)[this->nextStorage].unk00, ctxNode, proj)) {
+    if (ExtraAttachedArrows3D_DataItem_ReplaceWith(((Struct_14018a010_data_el*)this->data.data)[this->nextStorage].item, ctxNode, proj)) {
         if (++this->oldestStorage == this->data.size)
             this->oldestStorage = 0;
     }

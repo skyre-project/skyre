@@ -6,7 +6,7 @@ namespace {
 // Struct_140d39ca0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d39ca0_r {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d39ca0_r) == 0x25E8, "Struct_140d39ca0_r layout");
@@ -17,6 +17,6 @@ extern "C" void* sub_140d39ca0(GFxASCharacter* self, bool flag) {
         v = self->stateFlags & 0xfffffffeu;
     self->stateFlags = v;
     Struct_140d39ca0_r* r = (Struct_140d39ca0_r*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf15)(self);
-    r->unk25E0 |= 0x400u;
+    r->flags |= 0x400u;
     return r;
 }

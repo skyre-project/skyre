@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140bb2370_unk00) == 0x88, "Struct_140bb2370_unk00 la
 namespace {
 // Struct_140bb1d00_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSRagdollContactListenerModifier by the code it comes from or goes to, field names from there)
 struct Struct_140bb1d00_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
     void* __vftable_hkpContactListener_;                        // 50
@@ -92,13 +92,13 @@ BSRagdollContactListenerModifier* BSRagdollContactListenerModifier::Construct_14
     this->cachedBindablesSize = 0;
     this->cachedBindablesCapacityAndFlags = 0x80000000;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     this->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&self->unk38);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
-    self->unk00 = BSRagdollContactListenerModifier_vftable;
+    self->vtbl = BSRagdollContactListenerModifier_vftable;
     self->__vftable_hkpContactListener_ = BSRagdollContactListenerModifier_vftable_hkpContactListener;
     this->contactEventId = 0xFFFFFFFF;
     this->contactEventPayload = 0;

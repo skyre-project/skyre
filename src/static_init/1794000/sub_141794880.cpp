@@ -8,7 +8,7 @@ namespace {
 // Struct_141794880_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141794880_p {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141794880_p) == 0xC, "Struct_141794880_p layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned long long sub_141794880() {
         unsigned r;
         Struct_141794880_p* p = (Struct_141794880_p*)Main_sp3DMenuRoot;
         if (p) {
-            r = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->unk08, -1);
+            r = (unsigned)_InterlockedExchangeAdd((volatile long*)&p->refCount, -1);
             if (r == 1)
                 return ((unsigned long long (*)(void *))(*(const NiRefObject_vtbl**)p)->DeleteThis)(p);
         }

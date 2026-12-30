@@ -28,7 +28,7 @@ namespace {
 // Struct_1405e99c0_globalHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e99c0_globalHolder {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* reverbType;  // 40  src: GUESS (low) (field of BGSAcousticSpace)
 };
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
@@ -40,7 +40,7 @@ extern "C" float DAT_1420b4af0;
 namespace {
 // Struct_1405e9cd0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e9cd0_entries {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* dataBase;  // 08  src: GUESS (low)
 };
@@ -56,7 +56,7 @@ void TESAudio::SetReverbOverride() {
     Struct_1405e99c0_obj* obj = 0;  // src: GUESS (low) 0x98-byte object, only its shape is known
     Struct_1405e99c0_globalHolder* globalHolder = (Struct_1405e99c0_globalHolder*)pCurrentSpace;  // src: GUESS (low) global whose +0x40 holds the object
     if (globalHolder)
-        obj = (Struct_1405e99c0_obj*)globalHolder->unk40;
+        obj = (Struct_1405e99c0_obj*)globalHolder->reverbType;
     // Reuse the cached object; allocate one on first use.
     if (!obj) {
         obj = (Struct_1405e99c0_obj*)BGSDefaultObjectManager_GetDefaultObject(0x98);
@@ -84,7 +84,7 @@ void TESAudio::SaveGame(BGSSaveGameBuffer* self, __int64 a2, __int64 a3, __int64
         size_t remaining = count;  // src: GUESS (medium) entries left to write
         do {
             char* dataBase = (char*)&entries->dataBase;  // src: GUESS (low) entry storage base
-            if (entries->unk00 >= 0) {
+            if (entries->capacity >= 0) {
                 dataBase = (char*)entries->dataBase;
             }
             self->WriteTag3(*(unsigned long long*)(dataBase + offset));

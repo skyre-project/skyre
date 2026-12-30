@@ -5,13 +5,13 @@ namespace {
 // Struct_1414220a0_record: the fields this predicate reads (unk<offset>); src: SHAPE (a view, class not known)
 struct Struct_1414220a0_record {
     unsigned char _pad_0[0x11];
-    unsigned char unk11;  // 11  // src: GUESS (confidence: low) (nonzero flag)
+    unsigned char isCancelled;  // 11  // src: GUESS (confidence: low) (nonzero flag); name src: GUESS (low)
     unsigned char _pad_12[0x3E];
-    void* unk50;  // 50  // src: GUESS (confidence: low) (null when no owner is set)
+    void* request;  // 50  // src: GUESS (confidence: low) (null when no owner is set); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414220a0_record) == 0x58, "Struct_1414220a0_record layout");
 }
 
 extern "C" bool sub_1414220a0(Struct_1414220a0_record* record /* src: GUESS (high) */) {
-    return record->unk11 != 0 && record->unk50 == nullptr;
+    return record->isCancelled != 0 && record->request == nullptr;
 }

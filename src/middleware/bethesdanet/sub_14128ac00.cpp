@@ -7,7 +7,7 @@
 namespace {
 // Struct_14128ac00_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14128ac00_b {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long callableDeleter;                    // 10  src: GUESS (medium)
     unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -53,7 +53,7 @@ extern "C" long long* sub_14128ac00(long long* dest /* src: GUESS (medium) */, l
     Fn t1;
     Fn t2;
     Struct_14128ac00_b* b = (Struct_14128ac00_b*)g_bnet_ModDetails_dtor_pItem(0x6D8);
-    b->unk00 = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
+    b->vtbl = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     long long* movedPair;
     long long unk08;
     unsigned char cleanupFlags;
@@ -94,7 +94,7 @@ extern "C" long long* sub_14128ac00(long long* dest /* src: GUESS (medium) */, l
     b->unk6D0 = 0;
     b->unk78 = source[0xF];
     b->unk6C8 = source[0xD9];
-    b->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
+    b->vtbl = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     *dest = (long long)b;
     dest[1] = (long long)bnet_DeleteObject_8ae50;
     return dest;

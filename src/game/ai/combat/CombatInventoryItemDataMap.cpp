@@ -8,7 +8,7 @@ namespace {
 // Struct_1408247e0_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408247e0_obj {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* item;  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -45,7 +45,7 @@ bool CombatInventoryItemDataMap::GetCount(TESObjectWEAP* target /* src: GUESS (m
             if (found != 0xFFFFFFFFu) break;
             found = i;
             Slot* slot = (Slot*)self->items.data;  // src: GUESS (medium) entry array at +0x178
-            if (((Struct_1408247e0_obj*)slot[i].obj)->unk10 != (void*)target)
+            if (((Struct_1408247e0_obj*)slot[i].obj)->item != (void*)target)
                 found = 0xFFFFFFFFu;
             i++;
         } while (i < count);

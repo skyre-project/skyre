@@ -5,7 +5,7 @@
 namespace {
 // Struct_140df16d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df16d0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -24,7 +24,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140df16d0(Struct_140df16d0_self* manager /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     Struct_140df16d0_self* self = manager;
-    self->unk00 = GFxMeshCacheManager_vftable;
+    self->vtbl = GFxMeshCacheManager_vftable;
     void* p = self->meshCache;
     if (p) {
         ListNode_Remove(p);
@@ -38,7 +38,7 @@ extern "C" void* sub_140df16d0(Struct_140df16d0_self* manager /* src: GUESS (hig
         void* m = self->unk18;
         (*(void (**)(void*))(*(char**)m + 0x40))(m);
     }
-    self->unk00 = GFxState_vftable;
+    self->vtbl = GFxState_vftable;
     GRefCountImplCore_dtor_f3100((void**)manager);
     if (flags & 1) {
         if (!(flags & 4)) {

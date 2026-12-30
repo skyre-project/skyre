@@ -125,7 +125,7 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     SKD_FN(1408c45b0);
     Struct_1408c45b0_outRef* outRef /* src: GUESS (medium) */ = (Struct_1408c45b0_outRef*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408c45b0_m* mgr = (Struct_1408c45b0_m*)tlsBase->unk6A0;  // src: GUESS (medium)
+    Struct_1408c45b0_m* mgr = (Struct_1408c45b0_m*)tlsBase->currentThread;  // src: GUESS (medium)
     Struct_1408c45b0_ctx1* ctx1 = (mgr->behaviorController)->unk20;  // src: GUESS (medium)
 
     Actor* srcRef;  // src: GUESS (medium)
@@ -146,7 +146,7 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     if (srcHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&srcPair.h, &srcGuard.ref);  // BSPointerHandle::get
         srcRef = (Actor*)srcGuard.ref;
-        mgr = (Struct_1408c45b0_m*)tlsBase->unk6A0;
+        mgr = (Struct_1408c45b0_m*)tlsBase->currentThread;
     }
     srcGuard.ptr = (char*)srcRef;
 
@@ -169,7 +169,7 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     if (tgtHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&tgtPair.h, &tgtGuard.ref);  // BSPointerHandle::get
         tgtRef = (Struct_1408c45b0_tgtRef*)tgtGuard.ref;
-        mgr = (Struct_1408c45b0_m*)tlsBase->unk6A0;
+        mgr = (Struct_1408c45b0_m*)tlsBase->currentThread;
     }
     tgtGuard.ptr = (char*)tgtRef;
 
@@ -240,7 +240,7 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     }
 
     if (outRef->path == nullptr) {
-        Struct_1408c45b0_m* m = (Struct_1408c45b0_m*)tlsBase->unk6A0;  // src: GUESS (medium)
+        Struct_1408c45b0_m* m = (Struct_1408c45b0_m*)tlsBase->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)m, (char*)1);
         CombatBehaviorThread_Ascend((char*)m);  // CombatBehaviorThread::Ascend
     }

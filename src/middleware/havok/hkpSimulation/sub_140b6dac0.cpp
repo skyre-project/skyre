@@ -11,9 +11,9 @@ namespace {
 // Struct_140b6dac0_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6dac0_ent {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
     unsigned char _pad_161[0xF];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char motionState[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6dac0_ent) == 0x178, "Struct_140b6dac0_ent layout");
 }
@@ -60,9 +60,9 @@ extern "C" void sub_140b6dac0(hkpSimulation* simulation /* src: GUESS (high) */,
     if (flags & 1) {
         for (int64_t i = 0; i < count; ++i) {
             Struct_140b6dac0_ent* ent = (Struct_140b6dac0_ent*)entities[i];
-            if (ent->unk160 != 5) {
+            if (ent->motionType != 5) {
                 float curT = hkpWorld_getCurrentPsiTime((char*)world);
-                hkSweptTransformUtil_freezeMotionState_02bd0(curT, (__m128*)&ent->unk170);
+                hkSweptTransformUtil_freezeMotionState_02bd0(curT, (__m128*)&ent->motionState);
             }
         }
         hkRigidMotionUtilStep_833f0(&timing, entities, count, 0x150);

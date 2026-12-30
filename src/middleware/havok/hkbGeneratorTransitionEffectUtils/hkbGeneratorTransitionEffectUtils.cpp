@@ -7,7 +7,7 @@ namespace {
 struct Struct_140b29ef0_self {
     unsigned char _pad_0[0x7C];
     float capacity;                        // 7C  src: GUESS (low)
-    float unk80;                        // 80
+    float blendInDuration;                        // 80  src: GUESS (medium)
     float outB;                        // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b29ef0_self) == 0x88, "Struct_140b29ef0_self layout");
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140b29ef0_self) == 0x88, "Struct_140b29ef0_self layo
 void hkbGeneratorTransitionEffectUtils::getCappedBlendInAndBlendOutDuration(void* self__p, float* outA, float* outB) {
     SKD_FN(140b29ef0);
     const Struct_140b29ef0_self* self = (const Struct_140b29ef0_self*)self__p;
-    float a = self->unk80;
+    float a = self->blendInDuration;
     float cap = self->capacity;
     float sum = a + *(const float*)((const char*)self + 0x84);
     if (sum > cap) {

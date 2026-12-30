@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_14127c200_req_base_2) == 0x35A, "Struct_14127c200_re
 namespace {
 // Struct_14127c200_cb_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14127c200_cb_buf {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* callbackContext;                        // 08  src: GUESS (low)
     void* destroyContext;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
@@ -373,7 +373,7 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
     ((Struct_14127c200_cb_buf*)cb_buf)->unk2C0 = 0;
     ((Struct_14127c200_cb_buf*)cb_buf)->unk4C0 = 0;
     ((Struct_14127c200_cb_buf*)cb_buf)->unk4C8 = 0;
-    ((Struct_14127c200_cb_buf*)cb_buf)->unk00 = vtbl_141ad18c8;
+    ((Struct_14127c200_cb_buf*)cb_buf)->vtbl = vtbl_141ad18c8;
 
     u64* ctx_ptr = ((uint64_t* (*)())sub_1412b71c0)();
     ResultObj res;

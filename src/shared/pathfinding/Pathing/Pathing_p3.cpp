@@ -168,7 +168,7 @@ namespace {
 // Struct_1404da580_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404da580_heldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404da580_heldRef) == 0x10, "Struct_1404da580_heldRef layout");
@@ -186,7 +186,7 @@ static_assert(sizeof(Struct_1404db240_local_78) == 0xC, "Struct_1404db240_local_
 namespace {
 // Struct_1404d7d70_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d7d70_slot {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d7d70_slot) == 0x8, "Struct_1404d7d70_slot layout");
 }
@@ -742,7 +742,7 @@ namespace {
 // Struct_1404d6b80_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d6b80_table {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 }
 // Opaque_1404d6b80_table: an object the code only passes on; src: SHAPE (class not known)
@@ -879,7 +879,7 @@ void Pathing::FindClosePoint(PathingQueryObject** queryPoint /* src: GUESS (low)
     outPoint[1] = sinv * radius + baseY;
 
     Struct_1404d7d70_slot* slot = (Struct_1404d7d70_slot*)BSPathingLocation_GetCell((char*)&((PathingQueryObject*)(*queryPoint))->pos.x);  // src: GUESS (low)
-    TESObjectCELL* lookupObj = PathingCell_GetCell(slot->unk00);  // src: GUESS (low)
+    TESObjectCELL* lookupObj = PathingCell_GetCell(slot->cell);  // src: GUESS (low)
     if (lookupObj != nullptr) {
         float refined[2];  // src: GUESS (low)
         if (lookupObj->GetLandHeight(outPoint, (unsigned*)refined))
@@ -1370,7 +1370,7 @@ bool Pathing::GetNavMeshZForLocation(void* key /* src: GUESS (medium) */, TESObj
     this->GetPathingCell(key, lookupA, lookupB, tempRef);
     BSPathingLocation_ctor_b6810((Struct_1411b6f20*)&keyGuard.o, (unsigned*)key, (char**)tempRef);
     Struct_1404da580_heldRef* heldRef = (Struct_1404da580_heldRef*)tempRef[0];  // src: GUESS (medium) -- refcount lives at +8
-    if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->unk08, -1) == 1)
+    if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
         ((PolymorphicObject*)heldRef)->DeletingDtor(1);
     bool result = BSPathing_GetNavMeshZForLocation(this, &keyGuard.o, out);  // src: GUESS (medium)
     return result;
@@ -1641,7 +1641,7 @@ BSPathing* Pathing::Construct() {
         // Zero the key slot (+0x10) of each 0x18-byte entry.
         slotCount = self->loadedCells.capacity;
         if (slotCount) {
-            slot = &((Struct_1404d6b80_table*)table)->unk10;
+            slot = &((Struct_1404d6b80_table*)table)->next;
             do {
                 *slot = 0;
                 slot += 3;

@@ -84,7 +84,7 @@ static_assert(sizeof(Struct_1406b9ee0_arr) == 0x2F8, "Struct_1406b9ee0_arr layou
 namespace {
 // Struct_1406b9ee0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b9ee0_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* entries;                        // 10  src: GUESS (medium)
@@ -99,7 +99,7 @@ extern "C" char vtbl_1417fde48[];
 
 extern "C" void* sub_1406b9ee0(Struct_1406b9ee0_p* self) {
     Struct_1406b9ee0_p* p = self;
-    p->unk00 = vtbl_1417fde48;
+    p->vtbl = vtbl_1417fde48;
     Struct_1406b9ee0_arr* arr = (Struct_1406b9ee0_arr*)&p->inlineEntries;
     p->entries = arr;
     p->capacityAndFlags = 0x80000008;

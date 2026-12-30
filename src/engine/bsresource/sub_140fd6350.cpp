@@ -19,7 +19,7 @@ namespace {
 // Struct_140fd6350_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd6350_node {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* path;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd6350_node) == 0x28, "Struct_140fd6350_node layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140fd6350_argNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd6350_argNode {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* path;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd6350_argNode) == 0x28, "Struct_140fd6350_argNode layout");
 }
@@ -62,7 +62,7 @@ extern "C" void sub_140fd6350(Struct_140fd6350_node* node /* src: GUESS (low) */
         // Hold a reference on node for the duration of the call.
         RefGuard g(((char*)node));
         Struct_140fd6350_sysBase* sysBase = (Struct_140fd6350_sysBase*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (low) global subobject owner
-        Struct_140ec9c20* result = (Struct_140ec9c20*)BSResource_ID_ctor(resultBuf, node->unk20);  // src: GUESS (low)
+        Struct_140ec9c20* result = (Struct_140ec9c20*)BSResource_ID_ctor(resultBuf, node->path);  // src: GUESS (low)
         sub_140fd8830(&sysBase->unkD0, result, &argNode, &outNode, false);
     }
     return ReleasePooledNodeRef((NiRefObject*)outNode);

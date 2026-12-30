@@ -29,7 +29,7 @@ namespace {
 // Struct_1402236d0_target: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402236d0_target {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0
+    unsigned char position[0x8];  // 1A0  src: GUESS (medium)
 };
 }
 namespace {
@@ -74,7 +74,7 @@ namespace {
 // Struct_1404047c0_baseForm_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404047c0_baseForm_2 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404047c0_baseForm_2) == 0x158, "Struct_1404047c0_baseForm_2 layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_140405a80_subobject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140405a80_subobject {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpRigidBody)
 };
 static_assert(sizeof(Struct_140405a80_subobject) == 0x158, "Struct_140405a80_subobject layout");
 }
@@ -195,7 +195,7 @@ namespace {
 // Struct_140405c60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140405c60_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* referencedObject;  // 10  src: GUESS (low) (field of bhkRefObject)
 };
 static_assert(sizeof(Struct_140405c60_self) == 0x18, "Struct_140405c60_self layout");
 }
@@ -259,7 +259,7 @@ NiAVObject* TESHavokUtilities::FindCollidableObject(NiAVObject* p /* src: GUESS 
             char* target = (char*)p + *(signed char*)&p->extra;  // src: GUESS (low) extra-slot target
             if (target != 0) {
                 float pos[3];  // src: GUESS (low) world position scaled for lookup
-                __m128 x = _mm_loadu_ps((float*)&((Struct_1402236d0_target*)target)->unk1A0[0]);  // src: GUESS (low) raw position lanes
+                __m128 x = _mm_loadu_ps((float*)&((Struct_1402236d0_target*)target)->position[0]);  // src: GUESS (low) raw position lanes
                 __m128 k = _mm_set_ss(69.99125f);  // src: GUESS (low) scale factor
                 __m128 y = _mm_shuffle_ps(x, x, 0x55);  // src: GUESS (low) y lane
                 __m128 z = _mm_shuffle_ps(x, x, 0xaa);  // src: GUESS (low) z lane
@@ -343,7 +343,7 @@ float TESHavokUtilities::ScaleGameplayImpulseForce(float impulse /* src: GUESS (
     if (scaleBySpeed) {
         float speedValue;  // src: GUESS (low)
         if (baseForm)
-            speedValue = bhkRigidBody_GetInverseMass((char*)((Struct_1404047c0_baseForm_2*)baseForm)->unk150);
+            speedValue = bhkRigidBody_GetInverseMass((char*)((Struct_1404047c0_baseForm_2*)baseForm)->motion);
         else
             speedValue = 0.0f;
         // Slow objects get their scale reduced below the threshold
@@ -476,7 +476,7 @@ void TESHavokUtilities::PushTemporaryMass(bhkRigidBody* self /* src: GUESS (high
     Struct_140405a80_subobject* subobject = (Struct_140405a80_subobject*)self->referencedObject;  // src: GUESS (medium)
     float massValue = 0.0f;  // src: GUESS (low)
     if (subobject) {
-        massValue = bhkRigidBody_GetInverseMass((char*)&subobject->unk150);
+        massValue = bhkRigidBody_GetInverseMass((char*)&subobject->motion);
         subobject = (Struct_140405a80_subobject*)self->referencedObject;
     }
     unsigned massBits;  // src: GUESS (low)
@@ -509,10 +509,10 @@ void TESHavokUtilities::PopTemporaryMass(bhkRefObject* self /* src: GUESS (high)
 float TESHavokUtilities::GetNonSelfDamagingThrownObjectSource(void* self__p) {
     SKD_FN(140405c60);
     Struct_140405c60_self* self /* src: GUESS (high) */ = (Struct_140405c60_self*)self__p;
-    if (!self || !hkpWorldObject_hasProperty((char*)self->unk10, 0x4cb2f))
+    if (!self || !hkpWorldObject_hasProperty((char*)self->referencedObject, 0x4cb2f))
         return 0.0f;
     u64 out;  // src: GUESS (medium)
-    hkpWorldObject_GetProperty_47d80(&out, (char*)self->unk10, 0x4cb2f);
+    hkpWorldObject_GetProperty_47d80(&out, (char*)self->referencedObject, 0x4cb2f);
     unsigned int bits = out;  // src: GUESS (medium)
     return *(float*)&bits;
 }

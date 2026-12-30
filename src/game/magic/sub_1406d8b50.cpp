@@ -15,7 +15,7 @@ namespace {
 // Struct_1406d8b50_resolved1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d8b50_resolved1 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d8b50_resolved1) == 0xA8, "Struct_1406d8b50_resolved1 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1406d8b50_resolved2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d8b50_resolved2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d8b50_resolved2) == 0xA8, "Struct_1406d8b50_resolved2 layout");
 }
@@ -102,12 +102,12 @@ extern "C" void sub_1406d8b50(Actor* actor /* src: GUESS (medium) */, Actor* tar
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle2, &guard2.p);
             Struct_1406d8b50_resolved2* resolved2 = (Struct_1406d8b50_resolved2*)guard2.p;  // src: GUESS (medium)
             if (resolved2)
-                MagicTarget_VisitEffects(&resolved2->unkA0, &visitor);
+                MagicTarget_VisitEffects(&resolved2->magicTarget, &visitor);
             found = (ActiveEffect*)visitor.found;
         }
         resolved1 = (Struct_1406d8b50_resolved1*)guard1.p;
         if (found)
-            sub_1405d2ca0(&resolved1->unkA0, found, &static_cast<MagicTarget&>(*target));
+            sub_1405d2ca0(&resolved1->magicTarget, found, &static_cast<MagicTarget&>(*target));
         actor->InitCommandedActor(target, found);
     }
 }

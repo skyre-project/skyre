@@ -8,7 +8,7 @@ namespace {
 // Struct_141291070_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141291070_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141291070_b) == 0x10, "Struct_141291070_b layout");
 }
@@ -52,7 +52,7 @@ extern "C" unsigned long long sub_141291070(unsigned long long key /* src: GUESS
         heldPair.a = 0;
         heldPair.b = 0;
         if (pair.b)
-            _InterlockedIncrement((volatile long*)((Struct_141291070_b*)pair.b)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_141291070_b*)pair.b)->refCount);
         heldPair = pair;
         bnet_User_Destroy(&heldPair);
         result = 0;

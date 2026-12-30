@@ -21,7 +21,7 @@ namespace {
 // Struct_141241490_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141241490_a2 {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float angle;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141241490_a2) == 0x10, "Struct_141241490_a2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_141241490_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141241490_a3 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float angle;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141241490_a3) == 0x28, "Struct_141241490_a3 layout");
@@ -74,5 +74,5 @@ bool GroundPathRayValidator::ValidateCastResult_141241490(void* a2__p, void* a3_
     SKD_FN(141241490);
     Struct_141241490_a2* startAngle = (Struct_141241490_a2*)a2__p;
     Struct_141241490_a3* endAngle = (Struct_141241490_a3*)a3__p;
-    return fabsf(endAngle->unk20 - startAngle->unk0C) < 180.0f;
+    return fabsf(endAngle->angle - startAngle->angle) < 180.0f;
 }

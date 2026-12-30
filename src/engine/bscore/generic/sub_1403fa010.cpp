@@ -13,7 +13,7 @@ namespace {
 struct Struct_1403fa010_body {
     unsigned char _pad_0[0x150];
     unsigned char motion[0x90];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk1E0[0x8];          // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];          // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403fa010_body) == 0x1E8, "Struct_1403fa010_body layout");
 }
@@ -33,7 +33,7 @@ extern "C" void sub_1403fa010(Struct_1403fa010_self* self /* src: GUESS (medium)
     Struct_1403fa010_body* body = (Struct_1403fa010_body*)self->body;  // src: GUESS (medium) (object at self+0x30, per header comment)
     const __m128 axisMask = _mm_set_ps(0.0f, 1.0f, 0.0f, 0.0f);  // src: GUESS (low) (lane mask with y = 1)
     const __m128 halfNeg = _mm_set1_ps(-0.5f);  // src: GUESS (low) (constant -0.5 broadcast)
-    __m128 quat = _mm_loadu_ps((const float*)&body->unk1E0);  // src: GUESS (high) (quaternion loaded from body+0x1e0)
+    __m128 quat = _mm_loadu_ps((const float*)&body->rotation);  // src: GUESS (high) (quaternion loaded from body+0x1e0)
     __m128 scaledQuat = _mm_mul_ps(quat, axisMask);  // src: GUESS (medium) (quaternion masked to y lane)
     __m128 quatW = _mm_shuffle_ps(quat, quat, 0xFF);  // src: GUESS (medium) (w component broadcast)
     __m128 quatShufA = _mm_shuffle_ps(quat, quat, 0xD2);  // src: GUESS (low) (permuted quaternion)

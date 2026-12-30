@@ -7,7 +7,7 @@
 namespace {
 // Struct_141521980_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141521980_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141521980_node) == 0x8, "Struct_141521980_node layout");
 }
@@ -41,7 +41,7 @@ void BSMap::Destruct() {
             for (remaining = (void**)this->buckets; remaining[bucketIndex]; remaining = (void**)this->buckets) {
                 char* buckets = (char*)this->buckets;  // src: GUESS (medium) bucket array
                 Struct_141521980_node* node = (Struct_141521980_node*)((void***)buckets)[bucketIndex];  // src: GUESS (medium) entry being removed
-                ((void**)buckets)[bucketIndex] = node->unk00;
+                ((void**)buckets)[bucketIndex] = node->next;
                 // vfuncs +0x20 and +0x30 of the map's current vtable release each entry
                 ((void (*)(char*, void**))(*(const BSMapBase_vtbl**)this)->ClearValue)((char*)this, (void**)node);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((void (*)(char*, void**))(*(const BSMapBase_vtbl**)this)->DeleteItem)((char*)this, (void**)node);  // class: GUESS (confidence: medium) (read, not recorded)

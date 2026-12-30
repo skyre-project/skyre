@@ -10,7 +10,7 @@ namespace {
 // Struct_1406bdec0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bdec0_v2 {
     unsigned char _pad_0[0x230];
-    float unk230;  // 230
+    float linearVelocity;  // 230  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bdec0_v2) == 0x234, "Struct_1406bdec0_v2 layout");
 }
@@ -23,7 +23,7 @@ extern "C" float sub_1406bdec0(bhkNiCollisionObject* niCollisionObject) {
         bhkWorldObject* body = niCollisionObject->body;
         if (body) {
             Struct_1406bdec0_v2* referencedObject = (Struct_1406bdec0_v2*)body->referencedObject;
-            const float* velocity = referencedObject ? (const float*)&referencedObject->unk230 : kVec4_Zero_copy2;
+            const float* velocity = referencedObject ? (const float*)&referencedObject->linearVelocity : kVec4_Zero_copy2;
             __m128 squared = _mm_loadu_ps(velocity);
             squared = _mm_mul_ps(squared, squared);
             __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(squared, squared, 0x55), squared);

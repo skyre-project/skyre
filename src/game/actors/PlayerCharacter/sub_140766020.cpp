@@ -5,7 +5,7 @@
 namespace {
 // Struct_140766020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140766020_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -24,13 +24,13 @@ extern "C" bool sub_140766020(Struct_140766020_self* self /* src: GUESS (medium)
         while (matchIdx == -1) {
             matchIdx = i;
             unsigned int idx = i++;  // src: GUESS (high)
-            if (((unsigned long long*)self->unk00)[(unsigned long long)idx] != *key)
+            if (((unsigned long long*)self->entries)[(unsigned long long)idx] != *key)
                 matchIdx = -1;
             if (i >= count)
                 break;
         }
         if (matchIdx != -1) {
-            char* data = (char*)self->unk00;  // src: GUESS (high)
+            char* data = (char*)self->entries;  // src: GUESS (high)
             if (count == 1) {
                 // Only element removed: clear the count if the buffer exists.
                 if (data)

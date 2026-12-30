@@ -32,8 +32,8 @@
 namespace {
 // Struct_14108cad0_DAT_1420d2260_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14108cad0_DAT_1420d2260_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int heirGain;                 // 00  src: GUESS (medium)
+    unsigned int velGain;                 // 04  src: GUESS (medium)
 };
 }
 
@@ -73,7 +73,7 @@ namespace {
 // Struct_14108cdd0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108cdd0_this {
     unsigned char _pad_0[0x19];
-    unsigned char unk19;  // 19
+    unsigned char flags;  // 19  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108cdd0_this) == 0x1A, "Struct_14108cdd0_this layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_14108d310_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108d310_src {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int flags;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108d310_src) == 0x8, "Struct_14108d310_src layout");
 }
@@ -131,7 +131,7 @@ namespace {
 // Struct_14108d310_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108d310_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char flags;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_14108d310_owner) == 0x28, "Struct_14108d310_owner layout");
@@ -254,7 +254,7 @@ namespace {
 // Struct_14108d610_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108d610_referenced {
     unsigned char _pad_0[0x4C];
-    int unk4C;  // 4C
+    int collisionFilterInfo;  // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108d610_referenced) == 0x50, "Struct_14108d610_referenced layout");
 }
@@ -270,7 +270,7 @@ namespace {
 // Struct_14108d780_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108d780_ref {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char motionType[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108d780_ref) == 0x168, "Struct_14108d780_ref layout");
 }
@@ -392,8 +392,8 @@ unsigned int bhkBlendCollisionObject::LinkObject(BSStream* initArg /* src: GUESS
     if (refObj && refObj != 0xFFFFFFFFFFFFFFE0ULL)
         key = ((hkpWorldObject*)refObj)->collidable.broadPhaseHandle.collisionFilterInfo;
     unsigned int index = (key >> 8) & 0x1F;  // src: GUESS (low)
-    *(unsigned int*)&this->heirGain = ((Struct_14108cad0_DAT_1420d2260_el*)g_bhkBlendCollisionObject_LinkObject_data)[(unsigned long long)index].unk00;
-    unsigned int tableHi = ((Struct_14108cad0_DAT_1420d2260_el*)g_bhkBlendCollisionObject_LinkObject_data)[(unsigned long long)index].unk04;  // src: GUESS (low)
+    *(unsigned int*)&this->heirGain = ((Struct_14108cad0_DAT_1420d2260_el*)g_bhkBlendCollisionObject_LinkObject_data)[(unsigned long long)index].heirGain;
+    unsigned int tableHi = ((Struct_14108cad0_DAT_1420d2260_el*)g_bhkBlendCollisionObject_LinkObject_data)[(unsigned long long)index].velGain;  // src: GUESS (low)
     *(unsigned int*)&this->velGain = tableHi;
     return tableHi;  // src: GUESS (low)
 }
@@ -477,7 +477,7 @@ void bhkBlendCollisionObject::Update() {
     }
 
     float blend = this->heirGain;
-    unsigned char hasFlag = ((Struct_14108cdd0_this*)this)->unk19 & 1;
+    unsigned char hasFlag = ((Struct_14108cdd0_this*)this)->flags & 1;
     int newState = 1;
     float one = kFloat_1_copy10;
     int* tls = &boot_tls9e8;
@@ -622,7 +622,7 @@ void bhkBlendCollisionObject::UpdateWorldData(char* src /* src: GUESS (low) */) 
     unsigned short flagsWord = *(unsigned short*)&this->flags;  // src: GUESS (medium)
     unsigned short setFlags = flagsWord | 0x20;  // src: GUESS (medium)
     unsigned short clearFlags = flagsWord & 0xFFDF;  // src: GUESS (medium)
-    if ((((Struct_14108d310_src*)src)->unk04 & 0x2000) == 0)
+    if ((((Struct_14108d310_src*)src)->flags & 0x2000) == 0)
         setFlags = clearFlags;
     *(unsigned short*)&this->flags = setFlags;
     if ((setFlags & 0x80) == 0)
@@ -630,16 +630,16 @@ void bhkBlendCollisionObject::UpdateWorldData(char* src /* src: GUESS (low) */) 
     {
         // Per-thread state block, fetched from the TLS array via the gs: segment.
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        if (tls->unk9E8 == 3)
+        if (tls->syncMode == 3)
             return;
         Struct_14108d310_owner* owner = (Struct_14108d310_owner*)bhkCollisionObject_func(this);  // src: GUESS (medium)
         if (owner) {
-            if (owner->unk20 & 0x40)
+            if (owner->flags & 0x40)
                 goto L15;
         }
         unsigned short flagsNow = *(unsigned short*)&this->flags;  // src: GUESS (medium)
         if (flagsNow & 0x40) {
-            if (tls->unk9E8 != 2) {
+            if (tls->syncMode != 2) {
                 this->bhkCollisionObject::NitohkTransform();
                 *(unsigned short*)&this->flags = *(unsigned short*)&this->flags & 0xFFBF;
                 return;
@@ -749,7 +749,7 @@ void bhkBlendCollisionObject::ForceUpdateWorldData() {
     if (flagBits & 0x80) {
         // per-thread state block, indexed by a global TLS slot
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        unsigned int tlsState = tlsBlock->unk9E8;  // src: GUESS (medium)
+        unsigned int tlsState = tlsBlock->syncMode;  // src: GUESS (medium)
         if (tlsState == 3)
             return;
         if (flagBits & 0x40) {
@@ -776,8 +776,8 @@ bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
     SKD_FN(14108cc30);
     try {
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        unsigned savedTlsValue = tlsBlock->allocTag;  // src: GUESS (medium)  // saved so it can be restored below
-        tlsBlock->allocTag = 0x45;
+        unsigned savedTlsValue = tlsBlock->memContext;  // src: GUESS (medium)  // saved so it can be restored below
+        tlsBlock->memContext = 0x45;
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         bhkBlendCollisionObject* blendObj = (bhkBlendCollisionObject*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (high)
@@ -794,7 +794,7 @@ bhkBlendCollisionObject* bhkBlendCollisionObject::Create() {
         } else {
             blendObj = nullptr;
         }
-        tlsBlock->allocTag = savedTlsValue;
+        tlsBlock->memContext = savedTlsValue;
         return blendObj;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -827,7 +827,7 @@ void bhkBlendCollisionObject::UpdateAddedToWorld() {
         if (target) {
             hkReferencedObject* referenced = target->referencedObject;  // src: GUESS (low)
             if (referenced && (unsigned long long)referenced != 0xFFFFFFFFFFFFFFE0ull)
-                typeFlags = ((Struct_14108d610_referenced*)referenced)->unk4C;
+                typeFlags = ((Struct_14108d610_referenced*)referenced)->collisionFilterInfo;
             int kind = typeFlags & 0x7F;  // src: GUESS (low)
             if (kind == 8 || (unsigned)(kind - 0x20) <= 1) {
                 // world pointer is passed in rdx in retail
@@ -867,14 +867,14 @@ void bhkBlendCollisionObject::SynchronizeMotionType() {
             int typeCode = this->prevType;  // src: GUESS (medium) (type code at +0x30)
             if (typeCode == 4) {
                 hkReferencedObject* ref = target->referencedObject;  // src: GUESS (medium) (referenced object at +0x10)
-                if (ref && *((unsigned char*)((Struct_14108d780_ref*)ref)->unk160) == (unsigned char)typeCode)
+                if (ref && *((unsigned char*)((Struct_14108d780_ref*)ref)->motionType) == (unsigned char)typeCode)
                     return;
                 ((char (*)(bhkRefObject* p, int v))bhkRigidBody_SetMotionType)(target, typeCode);
                 return;
             }
             if (typeCode == 1) {
                 hkReferencedObject* ref = target->referencedObject;  // src: GUESS (medium) (referenced object at +0x10)
-                if (!ref || (unsigned char)(*((unsigned char*)((Struct_14108d780_ref*)ref)->unk160) - 4) <= 1u) {
+                if (!ref || (unsigned char)(*((unsigned char*)((Struct_14108d780_ref*)ref)->motionType) - 4) <= 1u) {
                     ((char (*)(bhkRefObject* p, int v))bhkRigidBody_SetMotionType)(target, typeCode);
                     return;
                 }

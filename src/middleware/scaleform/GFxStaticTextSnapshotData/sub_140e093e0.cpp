@@ -7,7 +7,7 @@ namespace {
 // Struct_140e093e0_segOffset: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e093e0_segOffset {
     unsigned char _pad_0[0x1E0];
-    long long unk1E0;  // 1E0
+    long long highlighter;  // 1E0  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140e093e0_StaticTextCharRefs: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e093e0_StaticTextCharRefs {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long charCount;  // 08  src: GUESS (medium)
 };
 }
 extern "C" void GString_ctor_fc9d0(void* a);  // 140cfc9d0
@@ -47,7 +47,7 @@ extern "C" long long* sub_140e093e0(GFxStaticTextSnapshotData* segments /* src: 
     if (segments->StaticTextCharRefs_Size) {
         segOffset = 0;
         do {
-            seg = ((Struct_140e093e0_segOffset*)(*(long long*)((char*)segments->StaticTextCharRefs + segOffset)))->unk1E0;
+            seg = ((Struct_140e093e0_segOffset*)(*(long long*)((char*)segments->StaticTextCharRefs + segOffset)))->highlighter;
             if (seg) {
                 GFxTextHighlighter_GetRangeIterator((void*)seg, iter, 0, -1);
                 while (!GHighlighterRangeIterator_IsFinished(iter)) {
@@ -86,7 +86,7 @@ extern "C" long long* sub_140e093e0(GFxStaticTextSnapshotData* segments /* src: 
                     }
                     GHighlighterRangeIterator_plus(iter);
                 }
-                baseOffset += ((Struct_140e093e0_StaticTextCharRefs*)((char*)segments->StaticTextCharRefs + segOffset))->unk08;
+                baseOffset += ((Struct_140e093e0_StaticTextCharRefs*)((char*)segments->StaticTextCharRefs + segOffset))->charCount;
             }
             ++segIndex;
             segOffset += 0x10;

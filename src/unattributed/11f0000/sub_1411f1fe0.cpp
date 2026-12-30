@@ -12,7 +12,7 @@ struct MemoryManager;
 namespace {
 // Struct_1411f1fe0_elemSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f1fe0_elemSlot {
-    void* unk00;  // 00
+    void* navmeshInfo;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f1fe0_elemSlot) == 0x8, "Struct_1411f1fe0_elemSlot layout");
 }
@@ -118,9 +118,9 @@ extern "C" char sub_1411f1fe0(PathingStreamMasterFileRead* self /* src: GUESS (m
                     ((void (*)(void*, unsigned int*))(*(PathingStreamMasterFileRead_vtbl**)(self))->DoReadNumericID_C)(self, &id);
                     if (id) {
                         BSNavmeshInfoMap* mgr = (BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance;  // src: GUESS (medium)
-                        elemSlot->unk00 = mgr->GetNavmeshInfo(id);
+                        elemSlot->navmeshInfo = mgr->GetNavmeshInfo(id);
                     } else {
-                        elemSlot->unk00 = nullptr;
+                        elemSlot->navmeshInfo = nullptr;
                     }
                     ++j;
                 } while (j < innerCount);

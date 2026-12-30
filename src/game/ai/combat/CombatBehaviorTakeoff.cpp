@@ -36,7 +36,7 @@ namespace {
 // Struct_1408a93b0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a93b0_threadData {
     unsigned char _pad_0[0x6A0];
-    Struct_1408a93b0_tlsCtx* tlsContext;  // 6A0  src: GUESS (low)
+    Struct_1408a93b0_tlsCtx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408a93b0_threadData) == 0x6A8, "Struct_1408a93b0_threadData layout");
 }
@@ -54,7 +54,7 @@ struct Struct_1408a93b0_aiState {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
     void* actor;  // D0  src: GUESS (low)
 };
@@ -89,12 +89,12 @@ void CombatBehaviorTakeoff::Enter() {
     Rel r;  // src: GUESS (low) scope guard for holder release
     r.p = 0;
     Struct_1408a93b0_threadData* threadData = (Struct_1408a93b0_threadData*)*(char**)((char*)__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // src: GUESS (medium) TLS slot block
-    Struct_1408a93b0_tlsCtx* tlsCtx = threadData->tlsContext;  // src: GUESS (low) per-thread context
+    Struct_1408a93b0_tlsCtx* tlsCtx = threadData->currentThread;  // src: GUESS (low) per-thread context
     Struct_1408a93b0_playerCtx* playerCtx = tlsCtx->playerContext;  // src: GUESS (low) context sub-object
     Struct_1408a93b0_aiState* aiState = (Struct_1408a93b0_aiState*)playerCtx->aiState;  // src: GUESS (low) state object
     unsigned handleId;  // src: GUESS (medium) handle value
     Actor* actor;  // src: GUESS (medium) resolved actor
-    if (aiState->unkC8 != 0) {
+    if (aiState->cacheCount != 0) {
         actor = (Actor*)aiState->actor;
         handleId = 0;
     } else {

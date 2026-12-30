@@ -165,7 +165,7 @@ struct FunctorGuard {
 namespace {
 // Struct_14098b3f0_itemHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098b3f0_itemHandle {
-    void* unk00;  // 00
+    void* imageSpaceMod;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098b3f0_itemHandle) == 0x8, "Struct_14098b3f0_itemHandle layout");
 }
@@ -483,7 +483,7 @@ void UI3DSceneManager::AddImageSpaceMod(void* valueSlot__p) {
 void UI3DSceneManager::PopLightScheme_14098b3f0(void* itemHandle__p) {
     SKD_FN(14098b3f0);
     Struct_14098b3f0_itemHandle* itemHandle /* src: GUESS (medium) */ = (Struct_14098b3f0_itemHandle*)itemHandle__p;
-    char* item = (char*)itemHandle->unk00;  // src: GUESS (medium)
+    char* item = (char*)itemHandle->imageSpaceMod;  // src: GUESS (medium)
     if (!item)
         return;
     unsigned count = this->imageSpaceMods.size;  // src: GUESS (medium)

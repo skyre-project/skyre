@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140917950_unk00_el) == 0x10, "Struct_140917950_unk00
 namespace {
 // Struct_140917950_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140917950_a1 {
-    Struct_140917950_unk00_el* unk00;  // 00
+    Struct_140917950_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -32,7 +32,7 @@ extern "C" int sub_140917950(Struct_140917950_a1* sorted /* src: GUESS (medium) 
         return lo;
     while (found == -1) {
         int mid = lo + ((hi - lo) >> 1);
-        int r = a3(key, (sorted->unk00)[(long long)mid].unk00);
+        int r = a3(key, (sorted->entries)[(long long)mid].unk00);
         if (r <= 0) {
             if (r >= 0) {
                 found = mid;

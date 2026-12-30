@@ -16,7 +16,7 @@ namespace {
 // Struct_140bac890_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bac890_data {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bac890_data) == 0x28, "Struct_140bac890_data layout");
 }
@@ -108,7 +108,7 @@ extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* sourceIns
 
         hkpRagdollConstraintData* raw = (hkpRagdollConstraintData*)hkThreadAlloc(0x180);  // src: GUESS (confidence: low) (read off the code: raw -> hkpRagdollConstraintData (ragdoll branch) and hkpLimitedHingeConstraintDa)
         newData = (hkpLimitedHingeConstraintData*)hkpRagdollConstraintData_ctor_64e80(raw);
-        hkpRagdollConstraintData_Atoms_ctor_ada00(((Struct_140bac890_data*)data)->unk20, &newData->atoms);
+        hkpRagdollConstraintData_Atoms_ctor_ada00(((Struct_140bac890_data*)data)->atoms, &newData->atoms);
         sub_140b657f0(newData, motorSpec);
         sub_140b65840(newData, motorSpec);
         sub_140b65810(newData, motorSpec);
@@ -116,7 +116,7 @@ extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* sourceIns
     } else {
         hkpLimitedHingeConstraintData* raw = (hkpLimitedHingeConstraintData*)hkThreadAlloc(0x110);
         newData = (hkpLimitedHingeConstraintData*)hkpLimitedHingeConstraintData_ctor(raw);
-        hkpLimitedHingeConstraintData_Atoms_ctor_ad9d0(((Struct_140bac890_data*)data)->unk20, &newData->atoms);
+        hkpLimitedHingeConstraintData_Atoms_ctor_ad9d0(((Struct_140bac890_data*)data)->atoms, &newData->atoms);
         hkpLimitedHingeConstraintData_setMotor(newData, motorSpec);
         hkpLimitedHingeConstraintData_setMotorEnabled(newData, nullptr, (char*)(uintptr_t)enableFlag);
     }

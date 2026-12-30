@@ -7,7 +7,7 @@ namespace {
 // Struct_140313520_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140313520_self {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char fixedRefMap[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313520_self) == 0xB8, "Struct_140313520_self layout");
 }
@@ -69,5 +69,5 @@ struct Spin {
 extern "C" void sub_140313520(Struct_140313520_self* self, Opaque_140313520_arg* arg) {
     Spin globalLock(&TESWorldSpace_PersistentDataLock);  // src: GUESS (medium) (RAII guard for the global spin lock)
     Opaque_140313520_arg* argCopy = arg;  // src: GUESS (low) (local copy whose address is passed on)
-    sub_140313650(&self->unkB0, &argCopy);
+    sub_140313650(&self->fixedRefMap, &argCopy);
 }

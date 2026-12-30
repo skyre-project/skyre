@@ -57,7 +57,7 @@ namespace {
 // Struct_140b42640_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b42640_this {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char inlineChildShape[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b42640_this) == 0x58, "Struct_140b42640_this layout");
 }
@@ -271,7 +271,7 @@ long long hkpConvexTranslateShape::calcSizeForSpu_140b42640(long long sizeInput 
     int childShapeSize = obj->calcSizeForSpu((void*)sizeInput, remainingSize);
     if (childShapeSize < 0 || childShapeSize > remainingSize)
         return 0xFFFFFFFFu;
-    if ((char*)this->childShape.childShape == (char*)((Struct_140b42640_this*)this)->unk50) {
+    if ((char*)this->childShape.childShape == (char*)((Struct_140b42640_this*)this)->inlineChildShape) {
         this->childShapeSize = 0;
         return (long long)childShapeSize + 0x50;
     }

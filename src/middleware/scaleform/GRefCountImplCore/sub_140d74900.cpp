@@ -11,7 +11,7 @@ namespace {
 // Struct_140d74900_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d74900_blk {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d74900_blk) == 0x28, "Struct_140d74900_blk layout");
 }
@@ -31,7 +31,7 @@ extern "C" void** sub_140d74900(GWaitable* self, char flag) {
             blk->unk08 = 0;
             blk->unk10 = 0;
             blk->unk18 = 0;
-            GLock_ctor(((Struct_140d74900_blk*)blk)->unk20, 0);
+            GLock_ctor(((Struct_140d74900_blk*)blk)->lock, 0);
             blk->unk00 = 1;
             *(void**)&self->pHandlers = blk;
             return (void**)self;

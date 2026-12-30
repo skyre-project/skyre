@@ -11,7 +11,7 @@
 namespace {
 // Struct_140a34c40_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a34c40_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int param;                          // 0C  src: GUESS (low)
     int factionID;                          // 10  src: GUESS (medium)
@@ -53,7 +53,7 @@ extern "C" unsigned int sub_140a34c40(BSScript__Internal__VirtualMachine* self /
         int sourceField = source->formID;  // src: GUESS (low)
         functor->refCount = 0;
         functor->param = param;
-        functor->unk00 = SkyrimScript_SendPlayerToJailFunctor_vftable;
+        functor->vtbl = SkyrimScript_SendPlayerToJailFunctor_vftable;
         functor->factionID = sourceField;
         functor->flags = 0;
         functor->virtualMachine = self;

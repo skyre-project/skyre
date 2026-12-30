@@ -12,7 +12,7 @@ namespace {
 // Struct_14106cbc0_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106cbc0_unk50 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* skeleton;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106cbc0_unk50) == 0x48, "Struct_14106cbc0_unk50 layout");
 }
@@ -125,7 +125,7 @@ extern "C" void sub_14106cbc0(Struct_141075be0* self /* src: GUESS (high) */, fl
             }
         }
         unsigned char hasResult = 0;  // src: GUESS (medium)
-        int count = *(int*)(((Struct_14106cbc0_unk50*)self->ragdollInstance)->unk40 + 0x30);  // src: GUESS (low)
+        int count = *(int*)(((Struct_14106cbc0_unk50*)self->ragdollInstance)->skeleton + 0x30);  // src: GUESS (low)
         LifoBuf buf(count);  // src: GUESS (medium)
         Opaque_14106cbc0_arg2* trackedPose = nullptr;  // src: GUESS (medium)
         if (bPoseMatching_RagdollAnim && self->unk37B) {

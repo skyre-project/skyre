@@ -11,7 +11,7 @@
 namespace {
 // Struct_14122cb80_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122cb80_self {
-    void* unk00;  // 00
+    void* actorState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -54,7 +54,7 @@ void MovementHandlerAgentStrafing::UpdateSmallDelta(float** owner /* src: GUESS 
         cursor += 2;
         --count;
     } while (count);
-    ActorState* target = *(ActorState**)&((Struct_14122cb80_self*)self)[-1].unk00;  // src: GUESS (medium) [retyped target -> ActorState: GUESS (confidence: medium), read off the code]
+    ActorState* target = *(ActorState**)&((Struct_14122cb80_self*)self)[-1].actorState;  // src: GUESS (medium) [retyped target -> ActorState: GUESS (confidence: medium), read off the code]
     probe[10] = 0.0f;
     // query through the object's vtable slot 0x40
     if (target->DoGetCurrentMaxSpeeds(probe)) {

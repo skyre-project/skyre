@@ -9,7 +9,7 @@
 namespace {
 // Struct_14136ae20_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136ae20_v11 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -95,9 +95,9 @@ extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** session /* src: GU
     releasedBlock = (Struct_14136ae20_v11*)session[1];
     if (releasedBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->refCount, -1) == 1) {
-            (*(void (**)(void*))(releasedBlock->unk00))(releasedBlock);
+            (*(void (**)(void*))(releasedBlock->vtbl))(releasedBlock);
             if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1)
-                (*(void (**)(void*))(releasedBlock->unk00 + 8))(releasedBlock);
+                (*(void (**)(void*))(releasedBlock->vtbl + 8))(releasedBlock);
         }
     }
     return (char*)self;

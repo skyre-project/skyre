@@ -13,7 +13,7 @@ namespace {
 // Struct_14035b410_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14035b410_p {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035b410_p) == 0x18, "Struct_14035b410_p layout");
 }
@@ -48,7 +48,7 @@ extern "C" char sub_14035b410(SCRIPT_PARAMETER* self /* src: GUESS (low) unused 
         g.p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(p, &g.p);
         if (g.p) {
-            refId = ((Struct_14035b410_p*)g.p)->unk14;
+            refId = ((Struct_14035b410_p*)g.p)->formID;
             Script_PutNumericIDInFloat(&refId, outRefId);
         }
     }

@@ -9,7 +9,7 @@ namespace {
 // Struct_14022acc0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022acc0_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* extraLists;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022acc0_owner) == 0x10, "Struct_14022acc0_owner layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14022acc0_owner) == 0x10, "Struct_14022acc0_owner la
 namespace {
 // Struct_14022acc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14022acc0_node {
-    void* unk00;                        // 00
+    void* extraList;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022acc0_node) == 0x10, "Struct_14022acc0_node layout");
@@ -27,13 +27,13 @@ extern "C" bool ExtraDataList_IsWorn(void* obj, char a, char b);  // 140164630
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* obj);  // 1401648f0
 
 extern "C" int sub_14022acc0(Struct_14022acc0_owner* owner /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
-    Struct_14022acc0_node* node = (Struct_14022acc0_node*)owner->unk08;  // src: GUESS (medium)
+    Struct_14022acc0_node* node = (Struct_14022acc0_node*)owner->extraLists;  // src: GUESS (medium)
     int total = 0;  // src: GUESS (medium)
     if (node == nullptr) {
         return 0;
     }
     do {
-        Opaque_14022acc0_entry* entry = (Opaque_14022acc0_entry*)node->unk00;  // src: GUESS (medium)
+        Opaque_14022acc0_entry* entry = (Opaque_14022acc0_entry*)node->extraList;  // src: GUESS (medium)
         if (entry == nullptr) {
             return total;  // src: GUESS (low)
         }

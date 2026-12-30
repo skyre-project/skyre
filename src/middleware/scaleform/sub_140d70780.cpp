@@ -11,8 +11,8 @@ namespace {
 // Struct_140d70780_140d70780: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d70780_140d70780 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    signed char unk10;                  // 10
+    char* formatter;                        // 08  src: GUESS (medium)
+    signed char isOwned;                  // 10  src: GUESS (medium)
 };
 }
 extern "C" char vtbl_141a2d280[];
@@ -25,8 +25,8 @@ extern "C" void sub_140d70780(Struct_140d70d40* self) {
     for (unsigned long long i = 0; i < n; i++, off += 0x18) {
         char* e = (i < 0x10) ? (char*)self + 0x60 : (char*)self->heapRecords - 0x180;
         e += off;
-        if (F_(int, e, 0) == 2 && *(char*)&((Struct_140d70780_140d70780*)e)->unk10) {
-            char* o = ((Struct_140d70780_140d70780*)e)->unk08;
+        if (F_(int, e, 0) == 2 && *(char*)&((Struct_140d70780_140d70780*)e)->isOwned) {
+            char* o = ((Struct_140d70780_140d70780*)e)->formatter;
             if (o) {
                 (*(void (**)(void*, int)) * (void***)o)(o, 0);
                 if (o < (char*)self + 0x1e8 || o >= (char*)self + 0x3e8)

@@ -35,7 +35,7 @@ struct TagScope {
 namespace {
 // Struct_14024a1b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024a1b0_a1 {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024a1b0_a1) == 0x8, "Struct_14024a1b0_a1 layout");
 }
@@ -79,7 +79,7 @@ struct Opaque_14024a4e0_d;
 namespace {
 // Struct_14024a600_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024a600_record {
-    unsigned long long unk00;  // 00
+    unsigned long long name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int arVal;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -183,7 +183,7 @@ unsigned int MiscStatManager::SetVal(void* a1__p, unsigned int amount /* src: GU
         if (count) {
             TableEntry* base = (*(TableEntry**)&MiscStatsA);
             do {
-                if (base[i].key == (uint64_t)statKey->unk00) {
+                if (base[i].key == (uint64_t)statKey->name) {
                     base[i].val = amount;
                     base = (*(TableEntry**)&MiscStatsA);
                     count = g_MiscStatManager_KillSDM_BSTArrayBase;
@@ -257,8 +257,8 @@ bool MiscStatManager::GetValue(u64* astrID /* name src: FO4_PDB */, unsigned int
         if (found)
             break;
         Struct_14024a600_record* record = (Struct_14024a600_record*)((*(char**)&MiscStatsA) + ((unsigned long long)index << 5));  // src: GUESS (medium) 0x20-byte stride
-        found = record->unk00 == *astrID;
-        if (record->unk00 == *astrID) {
+        found = record->name == *astrID;
+        if (record->name == *astrID) {
             *arVal = record->arVal;
             count = g_MiscStatManager_KillSDM_BSTArrayBase;
         }

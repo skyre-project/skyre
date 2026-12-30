@@ -6,7 +6,7 @@ namespace {
 // Struct_1412842c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412842c0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412842c0_a1) == 0x10, "Struct_1412842c0_a1 layout");
 }
@@ -16,5 +16,5 @@ extern "C" void* BSPlatform_BSTitleStorage_OnUserContent(void* self, void* rec);
 extern "C" void* sub_1412842c0(Struct_1412842c0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char buffer[0x450];
     void* callbackParams = bnet_CallbackParams_ctor_81040(buffer, other);
-    return BSPlatform_BSTitleStorage_OnUserContent(&self->unk08, callbackParams);
+    return BSPlatform_BSTitleStorage_OnUserContent(&self->capturedState, callbackParams);
 }

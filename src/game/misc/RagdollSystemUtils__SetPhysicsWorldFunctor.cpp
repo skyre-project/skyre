@@ -5,14 +5,14 @@
 namespace {
 // Struct_140556020_objSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140556020_objSlot {
-    void* unk00;  // 00
+    void* ragdollDriver;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140556020_objSlot) == 0x8, "Struct_140556020_objSlot layout");
 }
 namespace {
 // Struct_140556020_visitCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140556020_visitCtx {
-    long long unk00;                    // 00
+    long long physicsWorld;                    // 00  src: GUESS (medium)
     char success;                       // 08  // src: FO4_PDB (confidence: medium) (RagdollSystemUtils::SetPhysicsWorldFunctor::bSuccess)
     unsigned char _pad_9[0x7];
 };
@@ -26,10 +26,10 @@ unsigned long long RagdollSystemUtils__SetPhysicsWorldFunctor::sub_140556020(voi
     SKD_FN(140556020);
     Struct_140556020_visitCtx* visitCtx /* src: GUESS (medium) */ = (Struct_140556020_visitCtx*)this;
     Struct_140556020_objSlot* objSlot /* src: GUESS (medium) */ = (Struct_140556020_objSlot*)objSlot__p;
-    long long* obj = (long long*)objSlot->unk00;  // src: GUESS (medium)
+    long long* obj = (long long*)objSlot->ragdollDriver;  // src: GUESS (medium)
     if (obj != 0) {
         // vtable slot 4 (+0x20); no class header is available for this object
-        ((BSIRagdollDriver*)obj)->SetWorld((bhkWorld*)visitCtx->unk00);
+        ((BSIRagdollDriver*)obj)->SetWorld((bhkWorld*)visitCtx->physicsWorld);
         visitCtx->success = 1;  // mark the context as handled
     }
     return 1;

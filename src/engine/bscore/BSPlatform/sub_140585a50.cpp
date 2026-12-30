@@ -7,7 +7,7 @@
 namespace {
 // Struct_140585a50_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140585a50_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char userContent[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x2A0];
 };
 static_assert(sizeof(Struct_140585a50_data_el) == 0x2A8, "Struct_140585a50_data_el layout");
@@ -30,7 +30,7 @@ extern "C" unsigned sub_140585a50(clib::BSTArray<void>* array /* src: GUESS (med
     unsigned idx = BSTArrayBase_AddUninitialized(&array->size, &allocator, array->capacity, 0x2A8);  // src: GUESS (medium)
     allocator.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFFu) {
-        BSPlatform_BSUserContent_ctor_84ba0(((Struct_140585a50_data_el*)array->data)[(unsigned long long)idx].unk00, arg);
+        BSPlatform_BSUserContent_ctor_84ba0(((Struct_140585a50_data_el*)array->data)[(unsigned long long)idx].userContent, arg);
     }
     return idx;
 }

@@ -16,7 +16,7 @@ namespace {
 // Struct_140821330_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140821330_container {
     unsigned char _pad_0[0x8];
-    Struct_140821330_unk08_el* unk08;  // 08
+    Struct_140821330_unk08_el* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -34,7 +34,7 @@ extern "C" int* sub_140821330(Struct_140821330_container* container /* src: GUES
         return nullptr;
     int keyId = *keyPtr;  // src: GUESS (medium)
     while (1) {
-        match = (int*)(container->unk08)[index].unk00;
+        match = (int*)(container->entries)[index].unk00;
         if (*match == keyId)
             break;
         if (++index >= count)

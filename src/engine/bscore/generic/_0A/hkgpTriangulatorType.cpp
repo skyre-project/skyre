@@ -11,7 +11,7 @@ namespace {
 // Struct_141151380_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141151380_base {
     unsigned char _pad_0[0x460];
-    unsigned char unk460[0x8];  // 460  src: SHAPE (embedded object: address only)
+    unsigned char edgeDataPolicy[0x8];  // 460  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141151380_base) == 0x468, "Struct_141151380_base layout");
 }
@@ -46,7 +46,7 @@ hkgpTriangulatorType* hkgpTriangulatorType::DeletingDtor(unsigned int flags /* s
     hkgpTriangulatorType* base = self;  // raw view of the object for field offsets (src: GUESS (low))
     *(void**)base = vtbl_141a99190;
     hkgpTriangulatorType_reset(self, 1);
-    hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor(((Struct_141151380_base*)base)->unk460);  // src: GUESS (low)
+    hkgpTriangulatorBase_SparseEdgeDataPolicy_dtor(((Struct_141151380_base*)base)->edgeDataPolicy);  // src: GUESS (low)
     int allocFlags = base->unk5C;  // src: GUESS (medium) (bit 31 = unowned, low bits = count)
     base->unk58 = 0;
     if (allocFlags >= 0) {

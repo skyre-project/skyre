@@ -8,7 +8,7 @@ namespace {
 // Struct_14033db70_tlsBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14033db70_tlsBlock {
     unsigned char _pad_0[0x600];
-    signed char unk600;  // 600
+    signed char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
 };
 static_assert(sizeof(Struct_14033db70_tlsBlock) == 0x601, "Struct_14033db70_tlsBlock layout");
 }
@@ -36,7 +36,7 @@ extern "C" char sub_14033db70(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         // TLS slot holds a per-thread flag block; byte 0x600 gates the log call
         Struct_14033db70_tlsBlock* tlsBlock = (Struct_14033db70_tlsBlock*)__readgsqword(0x58);  // src: GUESS (medium)
         tlsBlock = (Struct_14033db70_tlsBlock*)((char**)tlsBlock)[g_tls_index];
-        if (tlsBlock->unk600)
+        if (tlsBlock->systemOutput)
             ConsoleLog_PrintLine(g_pConsoleLog, str_PlayerWillServeFDaysInJail, floatValue);
     }
     return 1;

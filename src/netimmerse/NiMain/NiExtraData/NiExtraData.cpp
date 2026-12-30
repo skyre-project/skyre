@@ -168,7 +168,7 @@ NiExtraData* NiExtraData::Create() {
     SKD_FN(140ef9b90);
     unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium) (TLS slot index global)
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB TLS array)
-    unsigned* tlsTag = &tlsBase[tlsIndex]->allocTag;  // src: GUESS (medium) (per-thread tag field)
+    unsigned* tlsTag = &tlsBase[tlsIndex]->memContext;  // src: GUESS (medium) (per-thread tag field)
     TagScope_140ef9b90 scope(tlsTag, 0x3E);
 
     if (MemoryManager_Instance_uiinitFence != 2)

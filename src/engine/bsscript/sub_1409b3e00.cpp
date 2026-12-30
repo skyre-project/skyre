@@ -18,8 +18,8 @@ namespace {
 // Struct_1409b3e00_bucketBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3e00_bucketBase {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x4];           // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk54;                 // 54
+    unsigned char hashTable[0x4];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 54  src: GUESS (medium)
     unsigned char _pad_58[0x8];
     void* sentinel;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
@@ -179,7 +179,7 @@ extern "C" void sub_1409b3e00(clib::SkyrimScript__FragmentSystem* map /* src: GU
 
     BucketEntry* table = (BucketEntry*)bucketBase->table;
     if (table) {
-        unsigned int mask = bucketBase->unk54 - 1;
+        unsigned int mask = bucketBase->capacity - 1;
         BucketEntry* entry = &table[hash & mask];
         BucketEntry* sentinel = (BucketEntry*)bucketBase->sentinel;
         for (bool empty = (entry->next == nullptr); !empty; empty = (entry == sentinel)) {
@@ -206,7 +206,7 @@ extern "C" void sub_1409b3e00(clib::SkyrimScript__FragmentSystem* map /* src: GU
         }
         BSTSmartPointerIntrusiveRefCount_Release((char*)item);
         Opaque_1409b3e00_dummy* dummy;
-        BSScatterTable_Insert_b6330((char*)&bucketBase->unk50, &key, &valGuard.p, &dummy);
+        BSScatterTable_Insert_b6330((char*)&bucketBase->hashTable, &key, &valGuard.p, &dummy);
     }
 
 label_14:

@@ -5,15 +5,15 @@ namespace {
 // Struct_140cf1770_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf1770_lhs {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int version;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140cf1770_lhs) == 0x10, "Struct_140cf1770_lhs layout");
 }
 
 extern "C" int sub_140cf1770(const Struct_140cf1770_lhs* lhs /* src: GUESS (medium) */, const Struct_140cf1770_lhs* rhs /* src: GUESS (medium) */) {
-    unsigned verA = (const unsigned int)lhs->unk08;  // src: GUESS (medium)
-    unsigned verB = (const unsigned int)rhs->unk08;  // src: GUESS (medium)
+    unsigned verA = (const unsigned int)lhs->version;  // src: GUESS (medium)
+    unsigned verB = (const unsigned int)rhs->version;  // src: GUESS (medium)
     int result = 0;  // src: GUESS (high)
     unsigned lowA = verA & 0xFFFF;  // src: GUESS (high)
     unsigned lowB = verB & 0xFFFF;  // src: GUESS (high)

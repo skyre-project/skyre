@@ -8,7 +8,7 @@ namespace {
 // Struct_1408a59a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a59a0_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a59a0_refObj) == 0xC, "Struct_1408a59a0_refObj layout");
 }
@@ -57,10 +57,10 @@ extern "C" CombatPathBuilderT* sub_1408a59a0(Struct_1408a59a0_refObj* refObj /* 
     if (builder) {
         holder.a1 = (long long)refObj;
         if (refObj)
-            _InterlockedIncrement((volatile long*)&refObj->unk08);
+            _InterlockedIncrement((volatile long*)&refObj->refCount);
         holder.ref = (long long)refObj;
         if (refObj)
-            _InterlockedIncrement((volatile long*)&refObj->unk08);
+            _InterlockedIncrement((volatile long*)&refObj->refCount);
         holder.flags = 3;
         CombatPathBuilderOpen_ctor(builder, &holder.ref, initArg);  // src: GUESS (low)
         *builder = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicyFlee_CombatPathingSea_vftable;

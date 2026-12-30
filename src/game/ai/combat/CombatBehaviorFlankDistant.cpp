@@ -17,7 +17,7 @@ namespace {
 // Struct_140898ac0_request: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140898ac0_request {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int flags;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140898ac0_request) == 0x108, "Struct_140898ac0_request layout");
 }
@@ -157,7 +157,7 @@ void CombatBehaviorFlankDistant::Enter() {
     refs::Assign(data->path, (NiRefObject*)path);
     Struct_140898ac0_request* const request = (Struct_140898ac0_request*)((CombatPath*)data->path)->GetRequest();
     const unsigned kUnk1 = 1 << 1;
-    request->unk104 |= kUnk1;
+    request->flags |= kUnk1;
 
     combat::AvoidedPlace place = {target.actor->data.location, 0, 0, distance, 10.0f, 0};
     CombatPath_AddPathRecord((char*)data->path, (unsigned*)&place);

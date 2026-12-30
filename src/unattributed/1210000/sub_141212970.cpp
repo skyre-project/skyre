@@ -69,7 +69,7 @@ struct TagScope {
 // Nested-object release loop with TLS tag scope and owner-thread lock release.
 extern "C" unsigned int sub_141212970(Struct_141212860* self /* src: GUESS (medium) */) {
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tlsData->allocTag, 0x4B);  // src: GUESS (medium)
+    TagScope tag((unsigned*)&tlsData->memContext, 0x4B);  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
     Struct_141212970_ownerLockObj* ownerLock = 0;  // src: GUESS (medium)
     unsigned int result = (unsigned int)(size_t)BSAutoLock_BSSpinLock_ctor((void**)&ownerLock, (volatile unsigned long*)&self->unk04);  // src: GUESS (medium)

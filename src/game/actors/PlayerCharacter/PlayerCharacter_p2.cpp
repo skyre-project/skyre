@@ -170,7 +170,7 @@ namespace {
 // Struct_1407427f0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407427f0_form {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407427f0_form) == 0x30, "Struct_1407427f0_form layout");
 }
@@ -179,7 +179,7 @@ namespace {
 // Struct_1407427f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407427f0_p {
     unsigned char _pad_0[0x5C];
-    float unk5C;  // 5C
+    float positionZ;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407427f0_p) == 0x60, "Struct_1407427f0_p layout");
 }
@@ -188,7 +188,7 @@ namespace {
 // Struct_140742df0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140742df0_cell {
     unsigned char _pad_0[0x220];
-    void* unk220;  // 220
+    void* encounterZone;  // 220  src: GUESS (low) (field of TESWorldSpace)
 };
 static_assert(sizeof(Struct_140742df0_cell) == 0x228, "Struct_140742df0_cell layout");
 }
@@ -486,7 +486,7 @@ namespace {
 // Struct_14075c0a0_avInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075c0a0_avInfo {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14075c0a0_avInfo) == 0x68, "Struct_14075c0a0_avInfo layout");
@@ -519,7 +519,7 @@ namespace {
 // Struct_14075bc40_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14075bc40_newEntry {
     void* perk;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14075bc40_newEntry) == 0x10, "Struct_14075bc40_newEntry layout");
@@ -1053,7 +1053,7 @@ struct Mat3 {
 // The record is a refcounted object at rec+0x20 (count +0x28, low 10 bits) released at the end.
 bool PlayerCharacter::ProcessInWater(char* form /* src: GUESS (medium) */, float waterHeight /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1407427f0);
-    if ((((Struct_1407427f0_form*)form)->unk2C & 0x7f) != 0x24)
+    if ((((Struct_1407427f0_form*)form)->collisionFilterInfo & 0x7f) != 0x24)
         return this->Actor::ProcessInWater(form, waterHeight, deltaTime);
 
     bhkRigidBody* obj = (bhkRigidBody*)*(char**)&((PlayerCamera*)(*(char**)PlayerCamera_pInstance))->rigidBody;  // src: GUESS (low)
@@ -1066,7 +1066,7 @@ bool PlayerCharacter::ProcessInWater(char* form /* src: GUESS (medium) */, float
 
     RecPtr rec;  // src: GUESS (medium)
     if (PlayerCamera_GetCameraTarget(*(char**)PlayerCamera_pInstance, &rec.p)) {
-        float z = ((Struct_1407427f0_p*)rec.p)->unk5C * 0.0142875f;  // src: GUESS (medium)
+        float z = ((Struct_1407427f0_p*)rec.p)->positionZ * 0.0142875f;  // src: GUESS (medium)
         surfaceZ = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(surfaceZ), _mm_set_ss(z)));
     }
 
@@ -1095,7 +1095,7 @@ bool PlayerCharacter::CenterOnCell(char* form /* src: GUESS (medium) */, char* t
         int y = 0;  // src: GUESS (low) cell coords out
         Struct_140742df0_cell* cell = (Struct_140742df0_cell*)((TESDataHandler*)g_pTESDataHandler)->GetExtCellDataFromFileByEditorID(form, &x, &y);
         if (cell) {
-            SetZoneAttachDetachTimes(cell->unk220);
+            SetZoneAttachDetachTimes(cell->encounterZone);
             target = (Struct_1401a4170*)TESWorldSpace_LoadCell((char*)cell, x, y);
         }
     } else if (!(target->cellFlags & 1)) {
@@ -1103,7 +1103,7 @@ bool PlayerCharacter::CenterOnCell(char* form /* src: GUESS (medium) */, char* t
         if (cell) {
             int x;  // src: GUESS (low) cell coords out
             int y;  // src: GUESS (low) cell coords out
-            SetZoneAttachDetachTimes(cell->unk220);
+            SetZoneAttachDetachTimes(cell->encounterZone);
             TESObjectCELL_GetDataXandY((char*)target, &x, &y);
             TESWorldSpace_LoadCell((char*)cell, x, y);
         }
@@ -2967,11 +2967,11 @@ void PlayerCharacter::ApplyTemporaryPerk(BGSPerk* perk /* src: GUESS (high) (nam
         AllocFunctor allocator;  // src: GUESS (medium) (allocator functor passed to sub_140ce0a20)
         allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocator.p = refEntries;
-        unsigned newIndex = BSTArrayBase_AddUninitialized((unsigned*)((void**)refEntries + 2), (IAllocatorFunctor*)&allocator, refEntries->unk08, 0x10);  // src: GUESS (medium) (index of appended slot)
+        unsigned newIndex = BSTArrayBase_AddUninitialized((unsigned*)((void**)refEntries + 2), (IAllocatorFunctor*)&allocator, refEntries->refCount, 0x10);  // src: GUESS (medium) (index of appended slot)
         if (newIndex != 0xFFFFFFFFu) {
             Struct_14075bc40_newEntry* newEntry = &((Struct_14075bc40_newEntry*)refEntries->perk)[(unsigned long long)newIndex];  // src: GUESS (medium) (freshly appended entry)
             newEntry->perk = perk;
-            newEntry->unk08 = 1;  // initial refcount
+            newEntry->refCount = 1;  // initial refcount
         }
         unsigned matchIndex = 0xFFFFFFFFu;  // src: GUESS (low) (index of perk in standing-stone list)
         unsigned standingCount = (*(clib::BSTArray<BGSPerk*>*)(&this->perks.capacity)).capacity;  // src: GUESS (low) (element count of +0x4D8 list)
@@ -3015,7 +3015,7 @@ float PlayerCharacter::CheckClampDamageModifier(int actorValue /* src: GUESS (me
     if (g_SetGlobal_4a4c0_flag[0]) {
         Struct_14075c0a0_avInfo* avInfo = (Struct_14075c0a0_avInfo*)((char**)g_ActorValueList_ctor_pTable)[actorValue + 1];  // src: GUESS (medium)
         // flag bit 20 at +0x60 disables negative values
-        if (((avInfo->unk60) >> 20) & 1)
+        if (((avInfo->flags) >> 20) & 1)
             clamped = (clamped > 0.0f) ? clamped : 0.0f;
     }
     return this->Actor::CheckClampDamageModifier(actorValue, clamped);  // src: GUESS (low)

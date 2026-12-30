@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_141051f10_runtime) == 0x128, "Struct_141051f10_runti
 namespace {
 // Struct_141051f10_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141051f10_target {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* next;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
@@ -88,7 +88,7 @@ extern "C" void sub_141051f10(void* self /* src: GUESS (medium) */) {
                 Struct_141051f10_target* target;  // src: GUESS (medium)
                 for (;;) {
                     // walks the sibling list until an entry matches DAT_14331ddb8
-                    Struct_141051f10_entry* entry = (Struct_141051f10_entry*)(*(void* (**)(void*))((Struct_141051f10_unk00*)cur->unk00)->unk10)(cur);  // src: GUESS (low)
+                    Struct_141051f10_entry* entry = (Struct_141051f10_entry*)(*(void* (**)(void*))((Struct_141051f10_unk00*)cur->vtbl)->unk10)(cur);  // src: GUESS (low)
                     unsigned char found;  // src: GUESS (low)
                     if (entry) {
                         while ((char*)entry != NiMultiTargetTransformController_ms_RTTI) {
@@ -110,14 +110,14 @@ extern "C" void sub_141051f10(void* self /* src: GUESS (medium) */) {
                     if (!cur)
                         return;
                 }
-                unsigned short count = (*(unsigned short (**)(void*))((Struct_141051f10_unk00_2*)target->unk00)->unk178)(target);  // src: GUESS (medium)
+                unsigned short count = (*(unsigned short (**)(void*))((Struct_141051f10_unk00_2*)target->vtbl)->unk178)(target);  // src: GUESS (medium)
                 if (flagIndex < count) {
                     do {
                         size_t idx = flagIndex++;  // src: GUESS (medium)
                         Struct_141051f10_item* item = (Struct_141051f10_item*)((char**)target->targets)[idx];  // src: GUESS (medium)
                         // clears flag 0x200 on each item
                         item->flags &= ~0x200u;
-                    } while (flagIndex < (*(unsigned short (**)(void*))((Struct_141051f10_unk00_2*)target->unk00)->unk178)(target));
+                    } while (flagIndex < (*(unsigned short (**)(void*))((Struct_141051f10_unk00_2*)target->vtbl)->unk178)(target));
                 }
             }
         }

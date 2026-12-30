@@ -5,7 +5,7 @@ namespace {
 // Struct_14019ab60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019ab60_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char map[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019ab60_self) == 0x10, "Struct_14019ab60_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" void sub_14019ab60(Struct_14019ab60_self* self, u64 unusedArg1 /* src
     (void)unusedArg1;
     (void)unusedArg2;
     try {
-        BSTHashMap_VisitAndClear(&self->unk08, (void*)EmptyFunction_9cf60, true, passthroughTag);
+        BSTHashMap_VisitAndClear(&self->map, (void*)EmptyFunction_9cf60, true, passthroughTag);
     } catch (...) {
         throw;
     }

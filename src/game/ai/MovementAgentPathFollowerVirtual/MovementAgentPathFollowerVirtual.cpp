@@ -54,7 +54,7 @@ namespace {
 // Struct_14122ac30_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 5 accesses, class not known)
 struct Struct_14122ac30_a0 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* movementAgentPathFollowerVirtualVtbl;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
@@ -85,8 +85,8 @@ namespace {
 // Struct_141229fe0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141229fe0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char followState[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141229fe0_self) == 0x30, "Struct_141229fe0_self layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_14122a1f0_outer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122a1f0_outer {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122a1f0_outer) == 0x40, "Struct_14122a1f0_outer layout");
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_14122a340_outer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14122a340_outer {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int lock;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14122a340_outer) == 0x3C, "Struct_14122a340_outer layout");
 }
@@ -330,10 +330,10 @@ void MovementAgentPathFollowerVirtual::ReleaseController() {
 void MovementAgentPathFollowerVirtual::UpdateLargeDelta(Opaque_141229fe0_ctx* ctx /* src: GUESS (low) */, Opaque_141229fe0_extra* extra /* src: GUESS (low) */) {
     SKD_FN(141229fe0);
     IMovementPlannerAgent* self /* src: GUESS (medium) */ = (IMovementPlannerAgent*)this;
-    LockGuard guard((char*)((Struct_141229fe0_self*)self)->unk20);
+    LockGuard guard((char*)((Struct_141229fe0_self*)self)->lock);
     unsigned int stepResult = 0xFFFFFFFF;  // src: GUESS (high)
     do {
-        unsigned int state = *reinterpret_cast<unsigned int*>((char*)((Struct_141229fe0_self*)self)->unk28);  // src: GUESS (medium)
+        unsigned int state = *reinterpret_cast<unsigned int*>((char*)((Struct_141229fe0_self*)self)->followState);  // src: GUESS (medium)
         if (state == 0) {
             break;
         }
@@ -401,7 +401,7 @@ void MovementAgentPathFollowerVirtual::PathManagerUpdate(long long a2, unsigned*
     MovementAgentPathFollowerVirtual* outer = reinterpret_cast<MovementAgentPathFollowerVirtual*>(reinterpret_cast<char*>(this) - 0x20);
     MovementAgentPathFollowerVirtual* a1 = this;
     (void)a2;
-    char* lockObj = (char*)((Struct_14122a1f0_outer*)outer)->unk38;  // src: GUESS (confidence: medium)
+    char* lockObj = (char*)((Struct_14122a1f0_outer*)outer)->lock;  // src: GUESS (confidence: medium)
     try {
         BSReadWriteLock_LockForRead((unsigned*)lockObj);
         *arReturnData = 0;
@@ -457,7 +457,7 @@ unsigned int MovementAgentPathFollowerVirtual::QLastGoalReached() {
     MovementAgentPathFollowerVirtual* outer = reinterpret_cast<MovementAgentPathFollowerVirtual*>(reinterpret_cast<char*>(this) - 0x28);
     MovementAgentPathFollowerVirtual* pathFollowerVirtual = this;
     try {
-        unsigned* unk38 = &((Struct_14122a340_outer*)outer)->unk38;
+        unsigned* unk38 = &((Struct_14122a340_outer*)outer)->lock;
         BSReadWriteLock_LockForRead(unk38);
         bool idleOrComplete = ((outer->state) & 0xFFFFFFFDu) == 0;
         if (unk38)
@@ -476,7 +476,7 @@ unsigned int MovementAgentPathFollowerVirtual::QLastPathInterrupted() {
     // `this` is the IMovementQueryPathFollowing sub-object at +0x28 (retail: MovementAgentPathFollowerVirtual's vtable for IMovementQueryPathFollowing, slot 0x2); the object is `outer`
     MovementAgentPathFollowerVirtual* outer = reinterpret_cast<MovementAgentPathFollowerVirtual*>(reinterpret_cast<char*>(this) - 0x28);
     MovementAgentPathFollowerVirtual* pathFollowerVirtual = this;
-    char* unk38 = (char*)((Struct_14122a1f0_outer*)outer)->unk38;
+    char* unk38 = (char*)((Struct_14122a1f0_outer*)outer)->lock;
     bool complete;
     try {
         BSReadWriteLock_LockForRead((unsigned*)unk38);
@@ -766,7 +766,7 @@ void** MovementAgentPathFollowerVirtual::DeletingDtor(unsigned int freeFlag /* s
     void** raw /* src: GUESS (high) */ = (void**)this;
     MovementAgentPathFollowerVirtual* const self = (MovementAgentPathFollowerVirtual*)raw;  // src: GUESS (low)
     raw[0] = MovementAgentPathFollowerVirtual_vftable;
-    ((Struct_14122ac30_a0*)raw)->unk18 = MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent;
+    ((Struct_14122ac30_a0*)raw)->movementAgentPathFollowerVirtualVtbl = MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent;
     ((Struct_14122ac30_a0*)raw)->unk20 = MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent;
     ((Struct_14122ac30_a0*)raw)->unk28 = MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing;
     ((Struct_14122ac30_a0*)raw)->unk30 = MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing;

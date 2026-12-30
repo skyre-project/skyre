@@ -156,7 +156,7 @@ NiPSysPositionModifier* NiPSysPositionModifier::CreateObject() {
     SKD_FN(140fb73b0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    TagScope allocTag((unsigned*)&tlsBlock->allocTag, 0x42);  // src: GUESS (medium) (alloc-tag guard, restored on scope exit)
+    TagScope allocTag((unsigned*)&tlsBlock->memContext, 0x42);  // src: GUESS (medium) (alloc-tag guard, restored on scope exit)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     void** node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) (0x30-byte allocation)

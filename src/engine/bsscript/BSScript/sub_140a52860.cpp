@@ -16,7 +16,7 @@ namespace {
 // Struct_140a52860_keyBits: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a52860_keyBits {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a52860_keyBits) == 0x10, "Struct_140a52860_keyBits layout");
 }
@@ -112,8 +112,8 @@ extern "C" unsigned long long* sub_140a52860(unsigned long long* outVariant /* s
     void* typeMgr = (*(void* (**)(void*))((char*)*vm + 0x168))(vm);  // src: GUESS (low)
     void* boundType = (*(void* (**)(void*, unsigned int, void*))(*(char**)typeMgr + 0x20))(typeMgr, 0xB, handle);  // src: GUESS (low)
 
-    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)boundType, (const char*)(keyBits->unk08), &recPtr) &&
-        (*(bool (**)(void*, unsigned long long, long long*))((char*)*vm + 0xA8))(vm, (unsigned long long)&keyBits->unk08, (long long*)&recPtr)) {
+    if (!((BSScript__IVirtualMachine*)vm)->FindBoundObject((uint64_t)boundType, (const char*)(keyBits->name), &recPtr) &&
+        (*(bool (**)(void*, unsigned long long, long long*))((char*)*vm + 0xA8))(vm, (unsigned long long)&keyBits->name, (long long*)&recPtr)) {
         if (recPtr) {
             void** policy = (void**)(*(void* (**)(void*))((char*)*vm + 0x168))(vm);  // src: GUESS (low)
             unsigned int policyHandle = 0;  // src: GUESS (low)

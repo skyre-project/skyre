@@ -8,7 +8,7 @@ namespace {
 // Struct_140b0a030_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b0a030_result {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int rangeCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0a030_result) == 0x1C, "Struct_140b0a030_result layout");
 }
@@ -27,7 +27,7 @@ extern "C" long long sub_140b0a030(hkbEventsFromRangeModifier* self) {
     long long result = (long long)self->eventRanges;
     if (result) {
         ArrData* d = (ArrData*)&self->wasActiveInPreviousFrame;
-        int unk18 = ((Struct_140b0a030_result*)result)->unk18;
+        int unk18 = ((Struct_140b0a030_result*)result)->rangeCount;
         d->size = 0;
         if ((int)(d->cap & 0x3FFFFFFF) < unk18)
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, d, unk18, 1);

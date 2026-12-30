@@ -17,7 +17,7 @@ namespace {
 // Struct_1407f5b70_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f5b70_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f5b70_newRef) == 0xC, "Struct_1407f5b70_newRef layout");
 }
@@ -60,7 +60,7 @@ extern "C" void sub_1407f5b70(ReferenceEffectLightAttachment* self /* src: GUESS
                     NiRefObject* oldRef = (NiRefObject*)self->pointLight;  // src: GUESS (medium)
                     if ((long long*)oldRef != (long long*)newRef) {
                         if (newRef)
-                            _InterlockedIncrement((volatile long*)&newRef->unk08);
+                            _InterlockedIncrement((volatile long*)&newRef->refCount);
                         self->pointLight = newRef;
                         if (oldRef) {
                             if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)

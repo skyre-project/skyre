@@ -9,7 +9,7 @@ namespace {
 // Struct_1412fea40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fea40_a1 {
     unsigned char _pad_0[0xB960];
-    unsigned int unkB960;  // B960
+    unsigned int isRunning;  // B960  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fea40_a1) == 0xB964, "Struct_1412fea40_a1 layout");
 }
@@ -126,7 +126,7 @@ struct RequestHolder {
 }  // namespace
 
 extern "C" void sub_1412fea40(Struct_1412fea40_a1* self /* src: GUESS (medium) */) {
-    self->unkB960 = 1;
+    self->isRunning = 1;
 
     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 1)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkEngineState) <= 1) {

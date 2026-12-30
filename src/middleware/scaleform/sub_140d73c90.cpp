@@ -9,7 +9,7 @@ namespace {
 // Struct_140d73c90_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d73c90_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char defaultText[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d73c90_a1) == 0x40, "Struct_140d73c90_a1 layout");
 }
@@ -63,12 +63,12 @@ extern "C" int sub_140d73c90(GVClass_141a2d290* self /* src: GUESS (medium) */, 
             parseState = 0;
         } else {
             if (!index || !i) {
-                *(Pair*)((Struct_140d73c90_a1*)self)->unk38 = pair;
+                *(Pair*)((Struct_140d73c90_a1*)self)->defaultText = pair;
                 return index;
             }
             index = (size_t)(unsigned int)isdigit_a991e(*textStart);
             if (!(int)index) {
-                *(Pair*)((Struct_140d73c90_a1*)self)->unk38 = pair;
+                *(Pair*)((Struct_140d73c90_a1*)self)->defaultText = pair;
                 return index;
             }
             index = (size_t)(unsigned int)crt_atoi_a98be(textStart);

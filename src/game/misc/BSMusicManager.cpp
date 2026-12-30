@@ -11,7 +11,7 @@ namespace {
 // Struct_1411b45f0_sub10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b45f0_sub10 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b45f0_sub10) == 0x18, "Struct_1411b45f0_sub10 layout");
 }
@@ -22,7 +22,7 @@ struct Struct_1411b48b0_nextState {
     unsigned char _pad_0[0x8];
     unsigned int nextFlags;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x3C];
-    int unk48;  // 48
+    int typeStatus;  // 48  src: GUESS (low) (field of BSIMusicType)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1411b48b0_nextState) == 0x50, "Struct_1411b48b0_nextState layout");
@@ -203,11 +203,11 @@ BSMusicManager* BSMusicManager::InitSDM() {
         Struct_1411b45f0_sub10* sub10 = (Struct_1411b45f0_sub10*)&this->musicQueue;  // src: GUESS (medium) sub-object at +0x10
         void* slot58 = sub10;  // src: GUESS (low) saved sub-object pointer
         BSTArrayHeapAllocator_ctor((char*)sub10);
-        BSTArrayBase_ctor((char*)&sub10->unk10);
+        BSTArrayBase_ctor((char*)&sub10->arraySize);
         void* args[4];  // src: GUESS (low) small arg block for sub_140ce09f0
         args[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         args[1] = sub10;
-        BSTArrayBase_InitialReserve(&sub10->unk10, (void***)args, 0, 8);
+        BSTArrayBase_InitialReserve(&sub10->arraySize, (void***)args, 0, 8);
         args[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         *(void**)&this->current = g_BSIMusicType;
         this->pauseCount = 0;
@@ -269,7 +269,7 @@ void BSMusicManager::Update() {
                 curState->DoFinish((queueFlags & 2) != 0);
                 nextState = (Struct_1411b48b0_nextState*)*currentSlot;
             }
-            if (nextState->unk48 != 4)
+            if (nextState->typeStatus != 4)
                 goto LABEL_26;
         }
         unsigned int nextFlags = nextState->nextFlags;  // src: GUESS (low)

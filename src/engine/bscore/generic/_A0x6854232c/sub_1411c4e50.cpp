@@ -8,7 +8,7 @@ namespace {
 // Struct_1411c4e50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c4e50_self {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float radius;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c4e50_self) == 0x18, "Struct_1411c4e50_self layout");
 }
@@ -39,7 +39,7 @@ extern "C" unsigned int sub_1411c4e50(_A0x6854232c__CheckSphereVisitor* self, BS
     outB_tail = 0;
     outA = 0;
     outA_tail = 0;
-    if (!target->GetEdgeVertices(tri, cmd, &outB, &outA) || BSNavmeshMath_DoCircleAndSegmentIntersect(&self->unk08, ((Struct_1411c4e50_self*)self)->unk14, &outB, &outA)) {
+    if (!target->GetEdgeVertices(tri, cmd, &outB, &outA) || BSNavmeshMath_DoCircleAndSegmentIntersect(&self->unk08, ((Struct_1411c4e50_self*)self)->radius, &outB, &outA)) {
         *(unsigned char*)&self->unk18 = 0;
         return 0;
     }

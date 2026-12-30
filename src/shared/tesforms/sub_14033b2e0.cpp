@@ -27,7 +27,7 @@ extern "C" char sub_14033b2e0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             if (TESNPC_HasFamilyRelationship((TESNPC*)rel->data.objectReference))
                 *(unsigned long long*)outValue = 0x3FF0000000000000ULL;  // 1.0 on family match
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread block indexed by TLS slot)
-            if (tlsBlock->unk600)  // debug trace flag
+            if (tlsBlock->systemOutput)  // debug trace flag
                 ConsoleLog_PrintLine(g_pConsoleLog, "HasFamilyRelationshipAny >> %0.2f", *outValue);
         }
     }

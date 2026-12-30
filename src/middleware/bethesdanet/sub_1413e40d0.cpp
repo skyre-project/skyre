@@ -7,9 +7,9 @@ namespace {
 // Struct_1413e40d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e40d0_self {
     unsigned char _pad_0[0x11];
-    unsigned char unk11;  // 11
+    unsigned char isCancelled;  // 11  src: GUESS (low)
     unsigned char _pad_12[0xCE];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e40d0_self) == 0xE8, "Struct_1413e40d0_self layout");
 }
@@ -34,8 +34,8 @@ extern "C" bool sub_1413e40d0(void* task /* src: GUESS (medium) */) {
     Struct_1413e40d0_self* self = (Struct_1413e40d0_self*)task;
     bool isFinished;
     {
-        SharedGuard g((char*)&self->unkE0);
+        SharedGuard g((char*)&self->lock);
         isFinished = bnet_Task_IsFinished(task);
     }
-    return isFinished && self->unk11;
+    return isFinished && self->isCancelled;
 }

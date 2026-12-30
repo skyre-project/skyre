@@ -5,12 +5,12 @@ namespace {
 // Struct_140cc0700_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc0700_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* stream;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc0700_a1) == 0x18, "Struct_140cc0700_a1 layout");
 }
 extern "C" long long sub_140cc0700(Struct_140cc0700_a1* wrapper /* src: GUESS (low) */, long long passValue /* src: GUESS (low) */) {
-    void* inner = wrapper->unk10;
+    void* inner = wrapper->stream;
     (*(void (**)(void*))(*(char**)inner + 0x18))(inner);
     return passValue;
 }

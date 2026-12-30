@@ -79,7 +79,7 @@ static_assert(sizeof(Struct_140cc27f0_a2) == 0x18, "Struct_140cc27f0_a2 layout")
 namespace {
 // Struct_140cc27f0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc27f0_v10 {
-    Struct_140cc27f0_unk00* unk00;  // 00
+    Struct_140cc27f0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
@@ -143,7 +143,7 @@ extern "C" unsigned long long* sub_140cc27f0(hkpCdBody* bodyA /* src: GUESS (med
     g.lo = nib & 0xF;
     g.one = 1;
     g.n0 = f.n0;
-    (*(void (**)(void*, unsigned short*, unsigned int, unsigned char*))(shapeA->unk00)->unk78)(shapeA, f.ids, f.n0, g.v0);
+    (*(void (**)(void*, unsigned short*, unsigned int, unsigned char*))(shapeA->vtbl)->unk78)(shapeA, f.ids, f.n0, g.v0);
     (*(void (**)(void*, unsigned short*, unsigned int, unsigned char*))(*(char**)shapeB + 0x78))(
         shapeB, &f.ids[g.n0], g.n1, g.v1);
     __m128 separatingNormalOut;

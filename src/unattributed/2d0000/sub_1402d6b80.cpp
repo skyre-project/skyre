@@ -8,7 +8,7 @@ namespace {
 // Struct_1402d6b80_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402d6b80_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d6b80_obj) == 0x14, "Struct_1402d6b80_obj layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1402d6b80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d6b80_self {
     unsigned char _pad_0[0x94];
-    unsigned int unk94;  // 94
+    unsigned int capacity;  // 94  src: GUESS (medium)
     unsigned char _pad_98[0x18];
     long long entries;  // B0  src: GUESS (low)
 };
@@ -49,7 +49,7 @@ extern "C" unsigned char sub_1402d6b80(Struct_1402d6b80_self* self) {
     long long* rangeEnd = 0;  // src: GUESS (medium) loop bound for entry cursor
     Struct_1402d6b80_entries* entries = (Struct_1402d6b80_entries*)self->entries;
     if (entries) {
-        entriesEnd = (unsigned long long)entries + 0x10ULL * self->unk94;
+        entriesEnd = (unsigned long long)entries + 0x10ULL * self->capacity;
         unsigned char found = 0;  // src: GUESS (low) set when a non-null entry is seen
         entry = (long long*)entries;
         do {
@@ -70,7 +70,7 @@ extern "C" unsigned char sub_1402d6b80(Struct_1402d6b80_self* self) {
         if (obj) {
             _InterlockedIncrement((volatile long*)((long long)obj + 0x28));
             result = prevResult;
-            if ((obj->unk10 & 0x20) == 0) result = 1;
+            if ((obj->flags & 0x20) == 0) result = 1;
             prevResult = result;
         }
         keepGoing = (result == 0);

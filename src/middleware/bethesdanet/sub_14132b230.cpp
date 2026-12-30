@@ -16,7 +16,7 @@ namespace {
 // Struct_14132b230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132b230_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132b230_self) == 0x10, "Struct_14132b230_self layout");
 }
@@ -51,7 +51,7 @@ extern "C" unsigned sub_14132b230(Struct_14132b230_self* self, Struct_14132b230_
         BSTArrayHeapAllocator_Deallocate((void**)holder);
         holder->count = 0;
     }
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform))
         return 5;
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v11 (f), class 25
     typedef Functor f_ff_t;

@@ -126,7 +126,7 @@ char ContainerObject::Copy(void* apCopy__p) {
     Struct_1401dff00_srcRec* apCopy /* name src: FO4_PDB */ = (Struct_1401dff00_srcRec*)apCopy__p;
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block array via gs:0x58)
     unsigned tlsIndex = *(unsigned*)g_tls_index;  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsArray[tlsIndex]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsArray[tlsIndex]->memContext;  // src: GUESS (medium)
     TagScope g(tagSlot, 0x65);
     char result = (char)(uintptr_t)(char*)tlsArray[tlsIndex];  // src: GUESS (low)
     if (apCopy) {

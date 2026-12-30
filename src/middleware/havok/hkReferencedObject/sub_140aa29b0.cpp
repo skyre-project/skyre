@@ -8,7 +8,7 @@ namespace {
 // Struct_140aa29b0_g: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aa29b0_g {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa29b0_g) == 0x30, "Struct_140aa29b0_g layout");
 }
@@ -33,7 +33,7 @@ extern "C" void sub_140aa29b0(char* objects /* src: GUESS (low) */, int count /*
         if ((unsigned int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23DF4554) {
             ++g->lockCount;
         } else {
-            EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140aa29b0_g*)g)->unk28);
+            EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140aa29b0_g*)g)->lock);
             g->lockCount = 1;
             TlsSetValue(hkReferencedObjectLock_s_lockedAll, (LPVOID)(size_t)0x23DF4554);
         }
@@ -47,7 +47,7 @@ extern "C" void sub_140aa29b0(char* objects /* src: GUESS (low) */, int count /*
         }
         if (--g->lockCount <= 0) {
             TlsSetValue(hkReferencedObjectLock_s_lockedAll, nullptr);
-            LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140aa29b0_g*)g)->unk28);
+            LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140aa29b0_g*)g)->lock);
         }
     }
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140baae60_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkpSerializedAgentNnEntry at the same offsets
 struct Struct_140baae60_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long bodyA;           // 10
@@ -51,7 +51,7 @@ extern "C" char vtbl_1419fa800[];
 extern "C" void* sub_140baae60(Struct_140baae60_p* self) {
     Struct_140baae60_p* p = self;
     p->memSizeAndFlags = 0x1FFFF;
-    p->unk00 = vtbl_1419fa800;
+    p->vtbl = vtbl_1419fa800;
     p->bodyA = 0;
     p->bodyB = 0;
     p->bodyAId = -1;

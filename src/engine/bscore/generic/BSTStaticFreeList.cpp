@@ -8,7 +8,7 @@ namespace {
 // Struct_1409f02f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409f02f0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char pool[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f02f0_self) == 0x20, "Struct_1409f02f0_self layout");
 }
@@ -37,7 +37,7 @@ BSTStaticFreeList* BSTStaticFreeList::DeletingDtor_BSTSmartPointer(unsigned int 
     *(void**)self = BSTStaticFreeList_DelayFunctor_BSTSmartPointerIntrusiveRefCount_512_vftable;
     {
         // the element pool at +0x18 is destroyed when the guard goes out of scope
-        PoolGuard_1409f02f0 pool(((Struct_1409f02f0_self*)self)->unk18);
+        PoolGuard_1409f02f0 pool(((Struct_1409f02f0_self*)self)->pool);
     }
     *(void**)self = BSTFreeList_SkyrimScript_DelayFunctor_BSTSmartPointerIntrusiveRefCount_vftable;
     if (flags & 1)

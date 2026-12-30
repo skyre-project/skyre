@@ -7,7 +7,7 @@ namespace {
 // Struct_141139530_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141139530_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* results;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141139530_a1) == 0x10, "Struct_141139530_a1 layout");
 }
@@ -29,7 +29,7 @@ struct ArrHdr {
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_141139530(Struct_141139530_a1* self /* src: GUESS (medium) */, unsigned long long low /* src: GUESS (medium) */, unsigned long long high /* src: GUESS (medium) */) {
-    ArrHdr* unk08 = (ArrHdr*)self->unk08;
+    ArrHdr* unk08 = (ArrHdr*)self->results;
     Pair16 pair;
     pair.lo = low;
     pair.hi = high;

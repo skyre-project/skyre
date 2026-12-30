@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140d7b4c0_a2) == 0x48, "Struct_140d7b4c0_a2 layout")
 namespace {
 // Struct_140d7b4c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7b4c0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140d7b4c0_a1) == 0x40, "Struct_140d7b4c0_a1 layout")
 namespace {
 // Struct_140d7b4c0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7b4c0_v15 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* pheap;                        // 10  src: GUESS (low)
@@ -102,7 +102,7 @@ static_assert(sizeof(Struct_140d7b4c0_v15) == 0xF8, "Struct_140d7b4c0_v15 layout
 namespace {
 // Struct_140d7b4c0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7b4c0_v18 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long mutex;  // 10  src: GUESS (medium)
@@ -117,7 +117,7 @@ static_assert(sizeof(Struct_140d7b4c0_v18) == 0x48, "Struct_140d7b4c0_v18 layout
 namespace {
 // Struct_140d7b4c0_v25: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7b4c0_v25 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -182,10 +182,10 @@ extern "C" char str_141b588fc[];
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* object /* src: GUESS (low) */, void* resourceBase /* src: GUESS (low) */, GFxLoaderImpl* loaderImpl, unsigned loadFlags /* src: GUESS (low) */, void* stateHandle /* src: GUESS (low) */, char* heapArg /* src: GUESS (low) */, char updateFlag /* src: GUESS (low) */, void* arenaArg /* src: GUESS (low) */) {
     char* pheap = heapArg;
-    self->unk00 = vtbl_141a2b938;
+    self->vtbl = vtbl_141a2b938;
     self->refCount = 1;
     _ReadWriteBarrier();
-    self->unk00 = vtbl_141a2de68;
+    self->vtbl = vtbl_141a2de68;
     self->unk18 = vtbl_141a2df50;
     self->unk10 = 0;
     self->stateMemory = 0;
@@ -212,9 +212,9 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
     }
     Struct_140d7b4c0_v15* resourceObj = (Struct_140d7b4c0_v15*)(*(char* (**)(void*, unsigned long long, int))(*(char**)pheap + 0x50))(pheap, 0xF8, 0);
     if (resourceObj) {
-        resourceObj->unk00 = vtbl_1418ef390;
+        resourceObj->vtbl = vtbl_1418ef390;
         _ReadWriteBarrier();
-        resourceObj->unk00 = vtbl_141a2de60;
+        resourceObj->vtbl = vtbl_141a2de60;
         resourceObj->refCount = 1;
         resourceObj->pheap = pheap;
         if (object) GFxResource_AddRef_077d0(object);
@@ -239,10 +239,10 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
         resourceObj->unkD8 = 0;
         Struct_140d7b4c0_v18* frameUpdate = (Struct_140d7b4c0_v18*)GAlloc(0x48);
         if (frameUpdate) {
-            frameUpdate->unk00 = vtbl_1418ef390;
+            frameUpdate->vtbl = vtbl_1418ef390;
             frameUpdate->refCount = 1;
             _ReadWriteBarrier();
-            frameUpdate->unk00 = vtbl_141a2dd80;
+            frameUpdate->vtbl = vtbl_141a2dd80;
             GMutex_ctor(&frameUpdate->mutex, 1, 0);
             GWaitCondition_ctor(&frameUpdate->waitCondition);
             frameUpdate->unk40 = 0;
@@ -273,10 +273,10 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
     self->resourceBase = resourceBase;
     Struct_140d7b4c0_v25* stateMemory = (Struct_140d7b4c0_v25*)GAlloc(0x60);
     if (stateMemory) {
-        stateMemory->unk00 = vtbl_1418ef390;
+        stateMemory->vtbl = vtbl_1418ef390;
         stateMemory->refCount = 1;
         _ReadWriteBarrier();
-        stateMemory->unk00 = vtbl_141a2aa70;
+        stateMemory->vtbl = vtbl_141a2aa70;
         stateMemory->unk10 = vtbl_141a2aa78;
         stateMemory->unk20 = vtbl_141a2aaa0;
         stateMemory->delegateState = 0;

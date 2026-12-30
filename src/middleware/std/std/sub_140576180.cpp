@@ -5,13 +5,13 @@ namespace {
 // Struct_140576180_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140576180_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140576180_self) == 0x10, "Struct_140576180_self layout");
 }
 extern "C" long long sub_140576180(Struct_140576180_self* self, void** firstArg /* src: GUESS (low) */, unsigned int* countArg /* src: GUESS (low) */) {
     try {
-        return (*(long long (**)(void*, unsigned int))self->unk08)(*firstArg, *countArg);
+        return (*(long long (**)(void*, unsigned int))self->callback)(*firstArg, *countArg);
     } catch (...) {
         throw;
     }

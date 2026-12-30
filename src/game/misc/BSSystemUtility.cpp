@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_141599310_unk00) == 0x38, "Struct_141599310_unk00 la
 namespace {
 // Struct_141599310_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141599310_self {
-    Struct_141599310_unk00* unk00;  // 00
+    Struct_141599310_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x58];
     unsigned char unk60[0x90];          // 60
     unsigned long long unkF0;           // F0
@@ -190,7 +190,7 @@ long long BSSystemUtility::Destroy_141599310() {
     self->unkF8 = 0;
     self->unk100 = 0;
     self->unk108 = 0;
-    return (*(long long (**)(void*))(self->unk00)->unk30)(self);
+    return (*(long long (**)(void*))(self->vtbl)->unk30)(self);
 }
 
 // sub_141599110  name: BSSystemUtility::Initialize  // src: FO4_PDB (?Initialize@BSSystemUtility@@QEAAXPEBD0I_N1PEBX2@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.5, 6.8 above the next one)

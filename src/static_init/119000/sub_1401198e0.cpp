@@ -5,9 +5,9 @@ namespace {
 // Struct_1401198e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401198e0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long entries;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401198e0_a1) == 0x20, "Struct_1401198e0_a1 layout");
 }
@@ -17,8 +17,8 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 
 extern "C" void sub_1401198e0(ScrapArray* scrapArray /* src: GUESS (medium) */) {
   try {
-    char* p = (char*)((Struct_1401198e0_a1*)scrapArray)->unk18;
-    if (((Struct_1401198e0_a1*)scrapArray)->unk08) {
+    char* p = (char*)((Struct_1401198e0_a1*)scrapArray)->count;
+    if (((Struct_1401198e0_a1*)scrapArray)->entries) {
       BSScrapArrayAllocator_Deallocate(scrapArray);
       *(unsigned*)p = 0;
     }

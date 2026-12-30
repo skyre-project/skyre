@@ -24,7 +24,7 @@ namespace {
 struct Struct_1414af3b0_obj {
     char byteVal;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
-    Struct_1414af3b0_obj_unk08* unk08;  // 08
+    Struct_1414af3b0_obj_unk08* stack;  // 08  src: GUESS (medium)
     void* funcQuery;                    // 10  // src: FO4_PDB (confidence: medium) (BSScript::Internal::FunctionMessage::pFuncQuery)
 };
 static_assert(sizeof(Struct_1414af3b0_obj) == 0x18, "Struct_1414af3b0_obj layout");
@@ -80,7 +80,7 @@ char BSScript__Internal__FunctionMessage::WriteMessage(BSMemStorage* storage /* 
         *dst = byteVal;
         ++*(char**)&buf->head;
     }
-    if (!BSStream_WriteUInt32(storage, obj->unk08->unk80)) {
+    if (!BSStream_WriteUInt32(storage, obj->stack->unk80)) {
         failed = 1;
         goto L9;
     }

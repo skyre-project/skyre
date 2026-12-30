@@ -10,7 +10,7 @@ namespace {
 // Struct_14124d4e0_page: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124d4e0_page {
     unsigned char _pad_0[0x800];
-    unsigned char unk800[0x8];  // 800  src: SHAPE (embedded object: address only)
+    unsigned char nextPage[0x8];  // 800  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14124d4e0_page) == 0x808, "Struct_14124d4e0_page layout");
 }
@@ -206,7 +206,7 @@ extern "C" void sub_14124d4e0(Builder* self) {
         BlockPool* pool = self->pool;
         Struct_14124d4e0_page* page = (Struct_14124d4e0_page*)pool->curPage;
         Struct_14124d4e0_nodeMem* nodeMem;
-        if (!page || (nodeMem = (Struct_14124d4e0_nodeMem*)pool->curPtr, (char*)nodeMem == (char*)&page->unk800)) {
+        if (!page || (nodeMem = (Struct_14124d4e0_nodeMem*)pool->curPtr, (char*)nodeMem == (char*)&page->nextPage)) {
             nodeMem = (Struct_14124d4e0_nodeMem*)pool->freePage;
             if (nodeMem) {
                 pool->freePage = nodeMem->freePage;

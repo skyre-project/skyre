@@ -11,7 +11,7 @@ namespace {
 // Struct_1414b95c0_ownedB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b95c0_ownedB {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b95c0_ownedB) == 0x10, "Struct_1414b95c0_ownedB layout");
 }
@@ -89,7 +89,7 @@ extern "C" bool sub_1414b95c0(BSScript__Internal__VirtualMachine* self /* src: G
         Struct_1414b95c0_ownedB* ownedB = (Struct_1414b95c0_ownedB*)*outSecond;  // src: GUESS (medium)
         if (ownedB) {
             *outSecond = 0;
-            if (_InterlockedExchangeAdd((volatile long*)ownedB->unk08, minusOne) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)ownedB->refCount, minusOne) == 1)
                 ((PolymorphicObject*)ownedB)->DeletingDtor(1);
         }
         result = false;

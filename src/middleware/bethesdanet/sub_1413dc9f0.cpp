@@ -6,9 +6,9 @@ namespace {
 // Struct_1413dc9f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413dc9f0_a1 {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* request;  // 168  src: GUESS (medium)
     unsigned char _pad_170[0x30];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413dc9f0_a1) == 0x1A8, "Struct_1413dc9f0_a1 layout");
 }
@@ -31,9 +31,9 @@ struct Out {
 }
 
 extern "C" long long* sub_1413dc9f0(Struct_1413dc9f0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* answer /* src: GUESS (medium) */) {
-    Guard g((char*)&self->unk1A0);
+    Guard g((char*)&self->lock);
     Out o;
-    bnet_HttpRequest_FinishWithAnswer_42db0(self->unk168, &o, answer);
+    bnet_HttpRequest_FinishWithAnswer_42db0(self->request, &o, answer);
     long long v = (long long)o.a;
     o.a = 0;
     out[0] = v;

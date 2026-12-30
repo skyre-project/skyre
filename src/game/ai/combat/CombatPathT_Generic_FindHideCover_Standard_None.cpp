@@ -32,7 +32,7 @@ namespace {
 // Struct_1408a4ae0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a4ae0_this {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a4ae0_this) == 0x50, "Struct_1408a4ae0_this layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1408a4b90_tmpRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a4b90_tmpRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a4b90_tmpRef) == 0x10, "Struct_1408a4b90_tmpRef layout");
 }
@@ -144,7 +144,7 @@ void CombatPathT_Generic_FindHideCover_Standard_None::SaveGame_1408a4ae0(BGSSave
             ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     CombatObject_Save(w, (VObj*)*(void**)&this->unk40);
-    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408a4ae0_this*)this)->unk48, w);
+    CombatPathingSearchPolicyStandard_SaveGame((Struct_14089b3c0*)((Struct_1408a4ae0_this*)this)->searchPolicy, w);
 }
 // sub_1408a4b90  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFindHideCover,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // Refreshes cached refcounted pointers at +0x38/+0x40 from a2 lookups, then sub_1408e45b0 and optional sub_1408d8fd0 when state==6.
@@ -167,7 +167,7 @@ long long CombatPathT_Generic_FindHideCover_Standard_None::LoadGame_1408a4b90(BG
         if (newRef && _InterlockedExchangeAdd((volatile long*)(newRef + 8), -1) == 1)
             ((PolymorphicObject*)newRef)->DeletingDtor(1);
         Struct_1408a4b90_tmpRef* tmpRef = (Struct_1408a4b90_tmpRef*)out;  // src: GUESS (low)
-        if (tmpRef && _InterlockedExchangeAdd((volatile long*)tmpRef->unk08, -1) == 1)
+        if (tmpRef && _InterlockedExchangeAdd((volatile long*)tmpRef->refCount, -1) == 1)
             ((PolymorphicObject*)tmpRef)->DeletingDtor(1);
     }
     CombatProjectileAimController* resolved = ReadTaggedObject_55090(src);  // src: GUESS (medium) lookup result
@@ -178,7 +178,7 @@ long long CombatPathT_Generic_FindHideCover_Standard_None::LoadGame_1408a4b90(BG
         if (prev40 && _InterlockedExchangeAdd((volatile long*)&prev40->_refCount, -1) == 1)
             prev40->DeleteThis();
     }
-    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)((Struct_1408a4ae0_this*)this)->unk48, src);  // src: GUESS (low)
+    long long result = ((long long (*)(char* self, BGSLoadGameBuffer* r))CombatPathingSearchPolicyStandard_LoadGame)((char*)((Struct_1408a4ae0_this*)this)->searchPolicy, src);  // src: GUESS (low)
     if ((int)this->state == 6)  // state field; state==6 gates the extra call
         return ((long long (*)(void*))CombatPath_Queue)(this);
     return result;
@@ -233,7 +233,7 @@ unsigned int CombatPathT_Generic_FindHideCover_Standard_None::IsValidDestination
     HandleGuard g;
     g.p = (void**)this->request;
     if (g.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408a4b90_tmpRef*)g.p)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1408a4b90_tmpRef*)g.p)->refCount);
     unsigned char valid = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&g.p);  // src: GUESS (medium)
     return (unsigned int)(unsigned char)(valid);
 }
@@ -253,7 +253,7 @@ void* CombatPathT_Generic_FindHideCover_Standard_None::CreateFindHideCoverReques
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->_refCount);
         generic->ref = ref;
-        _mm_storeu_si128((__m128i*)&generic->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408a4ae0_this*)this)->unk48));
+        _mm_storeu_si128((__m128i*)&generic->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_1408a4ae0_this*)this)->searchPolicy));
     } else {
         generic = 0;
     }

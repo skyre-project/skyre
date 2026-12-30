@@ -58,7 +58,7 @@ namespace {
 // Struct_14040b950_fog: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040b950_fog {
     unsigned char _pad_0[0x74];
-    int unk74;  // 74
+    int fogHeight;  // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040b950_fog) == 0x78, "Struct_14040b950_fog layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_14040b950_sky: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040b950_sky {
     unsigned char _pad_0[0x17C];
-    int unk17C;  // 17C
+    int waterFogColorBlue;  // 17C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040b950_sky) == 0x180, "Struct_14040b950_sky layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_14040b740_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040b740_res {
     unsigned char _pad_0[0x28];
-    Struct_14040b740_node* unk28;  // 28
+    Struct_14040b740_node* rootNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040b740_res) == 0x30, "Struct_14040b740_res layout");
 }
@@ -275,7 +275,7 @@ void Atmosphere::Initialize(BSMultiBoundNode* skyParam /* src: GUESS (low) */, N
     params.c = 0x1010001;
     if (BSModelDB_Demand_c8fe0("Meshes\\Sky\\Atmosphere.nif", (long long)&h.ptr, (long long)&params) == 0) {
         Struct_14040b740_res* res = h.ptr;  // src: GUESS (medium) — loaded model root
-        NiObject* node = (NiObject*)res->unk28;  // src: GUESS (medium) — first scene child
+        NiObject* node = (NiObject*)res->rootNode;  // src: GUESS (medium) — first scene child
         if (node) {
             Opaque_14040b740_asNode* asNode = (Opaque_14040b740_asNode*)((NiNode*)node)->AsNode();  // src: GUESS (confidence: medium) (read off the code: vcall NiNode)
             if (asNode) {
@@ -414,7 +414,7 @@ void Atmosphere::Update(Sky* sky, float arg2) {
         *(uint64_t*)&fogProperty->farColor.red = *(uint64_t*)&sky->skyColor[12].red;
         fogProperty->farColor.blue = sky->skyColor[12].blue;
 
-        ((Struct_14040b950_fog*)this->fog)->unk74 = sky->fogHeight;
+        ((Struct_14040b950_fog*)this->fog)->fogHeight = sky->fogHeight;
 
         BSFogProperty* waterFog = this->fog;
         int32_t waterFogDistance = sky->waterFogFar;
@@ -423,7 +423,7 @@ void Atmosphere::Update(Sky* sky, float arg2) {
 
         BSFogProperty* waterColorFog = this->fog;
         waterColorFog->waterColorR = *(uint64_t*)&sky->waterFogColorR;
-        *(int32_t*)&waterColorFog->waterColorB = ((Struct_14040b950_sky*)sky)->unk17C;
+        *(int32_t*)&waterColorFog->waterColorB = ((Struct_14040b950_sky*)sky)->waterFogColorBlue;
     }
 
     if (*(uint8_t*)&this->updateFogDistance) {

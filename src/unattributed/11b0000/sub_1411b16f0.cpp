@@ -5,7 +5,7 @@ namespace {
 // Struct_1411b16f0_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b16f0_found {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b16f0_found) == 0x10, "Struct_1411b16f0_found layout");
 }
@@ -21,7 +21,7 @@ extern "C" char* sub_1411b16f0(long long* self /* src: GUESS (medium) */, size_t
         Struct_1411b16f0_found* found = (Struct_1411b16f0_found*)GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq(self + 3, size);  // src: GUESS (medium)
         block = (char*)found;
         if (found) {
-            block = found->unk08;
+            block = found->next;
             GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove(self + 3, block);  // src: GUESS (low)
             if (block) {
                 GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove(self + 4, block);  // src: GUESS (low)
@@ -48,7 +48,7 @@ extern "C" char* sub_1411b16f0(long long* self /* src: GUESS (medium) */, size_t
             } while (gap);
         }
         if (aligned + reqBytes <= block + (*((unsigned long long*)block + 9) << granularityShift)) break;
-        block = ((Struct_1411b16f0_found*)block)->unk08;
+        block = ((Struct_1411b16f0_found*)block)->next;
         // Wrapped back to the start of the ring: re-search with the enlarged size.
         if (block == firstBlock) {
             block = (char*)GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq(self + 3, *((unsigned long long*)block + 9) + 1);  // src: GUESS (low)

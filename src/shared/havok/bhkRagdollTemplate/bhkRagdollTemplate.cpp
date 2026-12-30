@@ -26,7 +26,7 @@ namespace {
 // Struct_14109d9f0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109d9f0_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109d9f0_newObj) == 0x10, "Struct_14109d9f0_newObj layout");
 }
@@ -150,7 +150,7 @@ void bhkRagdollTemplate::RefreshSlots(NiStream* stream /* src: GUESS (high) */) 
         NiRefObject* oldRef = (NiRefObject*)*(volatile long**)(slots + 8 * i);  // src: GUESS (medium) (currently held slot object)
         if ((volatile long*)oldRef != (volatile long*)newObj) {
             if (newObj)
-                _InterlockedIncrement((volatile long*)((Struct_14109d9f0_newObj*)newObj)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_14109d9f0_newObj*)newObj)->refCount);
             *(void**)(slots + 8 * i) = newObj;
             // Release the replaced object; the last reference frees it via its vtable slot 1.
             if (oldRef) {

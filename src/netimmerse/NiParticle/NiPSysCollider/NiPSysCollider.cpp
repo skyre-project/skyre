@@ -21,7 +21,7 @@ namespace {
 // Struct_140fc1c50_newObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fc1c50_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of NiPSysPlanarCollider)
 };
 }
 
@@ -137,7 +137,7 @@ __int64 NiPSysCollider::LinkObject_140fc1c50(NiStream* stream /* src: GUESS (med
     NiPSysPlanarCollider* oldCollider = this->next;  // src: GUESS (high) (old unk38 released below)
     if ((__int64)oldCollider != newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&((Struct_140fc1c50_newObj*)newObj)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_140fc1c50_newObj*)newObj)->_refCount[0]);
         *(__int64*)&this->next = newObj;
         if (oldCollider) {
             newObj = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldCollider->_refCount, 0xFFFFFFFF);

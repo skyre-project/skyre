@@ -7,7 +7,7 @@ namespace {
 // Struct_140879e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140879e60_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int refHandle;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140879e60_self) == 0x1C, "Struct_140879e60_self layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140879e60_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140879e60_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140879e60_ref) == 0x14, "Struct_140879e60_ref layout");
 }
@@ -43,7 +43,7 @@ struct RefGuard {
 extern "C" unsigned int sub_140879e60(Struct_140879e60_self* self /* src: GUESS (medium) (object holding handle at +0x18) */) {
     RefGuard g;
     g.ref = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&self->unk18, &g.ref);
-    bool valid = g.ref && (((Struct_140879e60_ref*)g.ref)->unk10 & 0x820) == 0;  // src: GUESS (medium) (flags at +0x10; 0x820 excluded)
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&self->refHandle, &g.ref);
+    bool valid = g.ref && (((Struct_140879e60_ref*)g.ref)->formFlags & 0x820) == 0;  // src: GUESS (medium) (flags at +0x10; 0x820 excluded)
     return (unsigned int)(bool)(valid);
 }

@@ -12,7 +12,7 @@ struct IAIWorldLocation;
 namespace {
 // Struct_14044e370_nameRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044e370_nameRef {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044e370_nameRef) == 0x8, "Struct_14044e370_nameRef layout");
 }
@@ -83,7 +83,7 @@ __int64 BGSPackageDataLocationWrapper::GetDescription(Opaque_14044e370_out* out 
     SKD_FN(14044e370);
     void* wrappedObj = *(void**)((char*)this + 8);  // src: GUESS (medium) object held at self+8
     Struct_14044e370_nameRef* nameRef = (Struct_14044e370_nameRef*)(*(void* (**)(void*))(*(char**)wrappedObj + 0x98))(wrappedObj);  // src: GUESS (medium) returns a pointer to a name string slot
-    return ((__int64 (*)(void*, void*, void*))FormatString_27190)(out, "Wrapped location: %s", nameRef->unk00);
+    return ((__int64 (*)(void*, void*, void*))FormatString_27190)(out, "Wrapped location: %s", nameRef->name);
 }
 
 // sub_1404507e0  name: BGSPackageDataLocationWrapper::~BGSPackageDataLocationWrapper  // src: GUESS (confidence: high) (resets vtable pointers in teardown order, then frees the 0x18-byte object when flags bit 0 is set)

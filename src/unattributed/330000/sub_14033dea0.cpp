@@ -51,7 +51,7 @@ extern "C" char sub_14033dea0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
     }
     // Per-thread flag decides whether the result is logged.
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned)(*(unsigned*)g_tls_index) * 8);  // src: GUESS (low)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         double logValue = *(double*)outValue;  // src: GUESS (low)
         ConsoleLog_PrintLine(g_pConsoleLog, str_HasTwoHandedWeaponEquippedF, logValue);
     }

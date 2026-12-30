@@ -19,7 +19,7 @@ namespace {
 // Struct_1409ffb50_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ffb50_a4 {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long leveledList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ffb50_a4) == 0x38, "Struct_1409ffb50_a4 layout");
 }
@@ -159,7 +159,7 @@ extern "C" void sub_1409ffb50(VObj* vm /* src: GUESS (low) */, unsigned int stac
             }
 
             unsigned short lvl = targetActor->GetCalcLevel(false);
-            TESLeveledList_CalculateCurrentFormList((TESLeveledList*)&((Struct_1409ffb50_a4*)sourceBase)->unk30, lvl, 1, &arr.alloc, 0, 1);
+            TESLeveledList_CalculateCurrentFormList((TESLeveledList*)&((Struct_1409ffb50_a4*)sourceBase)->leveledList, lvl, 1, &arr.alloc, 0, 1);
 
             unsigned int idx = 0;
             unsigned int count = arr.size;

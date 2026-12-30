@@ -5,9 +5,9 @@
 namespace {
 // Struct_141375030_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141375030_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    char* unk18;  // 18
+    char* streamRequestVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
     char* unk120;  // 120
     unsigned char _pad_128[0x20];
@@ -25,8 +25,8 @@ extern "C" void bnet_Buffer_Close_434a0(void*);  // 1413434a0
 extern "C" void BaseFileDownloader_dtor(void*);  // 14137a730
 
 extern "C" void sub_141375030(Struct_141375030_self* self) {
-    self->unk00 = bnet_StreamRequest_vftable;
-    self->unk18 = bnet_StreamRequest_vftable_for_IJobCollection;
+    self->vtbl = bnet_StreamRequest_vftable;
+    self->streamRequestVtbl = bnet_StreamRequest_vftable_for_IJobCollection;
     self->unk120 = bnet_StreamRequest_vftable_for_Observable;
     self->unk148 = bnet_StreamRequest_vftable_for_ChunkWriter;
     bnet_Buffer_Close_434a0(&self->buffer);

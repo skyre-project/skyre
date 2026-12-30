@@ -10,7 +10,7 @@ namespace {
 // Struct_140331dd0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140331dd0_actor {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140331dd0_actor) == 0x100, "Struct_140331dd0_actor layout");
 }
@@ -45,7 +45,7 @@ extern "C" bool sub_140331dd0(TESObjectREFR* reference, char* furniture /* src: 
     *result = 0.0;
 
     Struct_140331dd0_actor* actor = (Struct_140331dd0_actor*)((reference && (unsigned char)((char*)reference)[0x1A] == 0x3E) ? ((char*)reference) : nullptr);
-    if (actor ? (RefGuard(AIProcess_GetOccupiedFurniture((AIProcess*)actor->unkF8, &h)).p == furniture) : false) {
+    if (actor ? (RefGuard(AIProcess_GetOccupiedFurniture((AIProcess*)actor->currentProcess, &h)).p == furniture) : false) {
         *result = 1.0;
     }
 

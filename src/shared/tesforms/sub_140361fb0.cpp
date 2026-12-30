@@ -16,7 +16,7 @@ namespace {
 // Struct_140361fb0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140361fb0_tls {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 static_assert(sizeof(Struct_140361fb0_tls) == 0x608, "Struct_140361fb0_tls layout");
@@ -46,7 +46,7 @@ extern "C" char sub_140361fb0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 *afReturnValue = stateValue;
                 Struct_140361fb0_tls* tls = (Struct_140361fb0_tls*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
                 // log only when the TLS debug flag is set
-                if (tls->unk600)
+                if (tls->systemOutput)
                     ConsoleLog_PrintLine(g_pConsoleLog, str_GetObjectiveCompletedF, stateValue);
             }
         }

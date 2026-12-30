@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_14022a980_link) == 0x8, "Struct_14022a980_link layou
 namespace {
 // Struct_14022a980_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14022a980_pair {
-    void* unk00;                        // 00
+    void* object;                        // 00  src: GUESS (low) (field of InventoryEntryData)
     void* link;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14022a980_pair) == 0x10, "Struct_14022a980_pair layout");
@@ -62,7 +62,7 @@ extern "C" unsigned int sub_14022a980(Struct_14022a980_pair* pair /* src: GUESS 
     else
         ref3 = 0;
     // bit 2: enchantment lookup hit
-    if (TESEnchantableForm_GetFormEnchanting((TESForm*)pair->unk00, ref3))
+    if (TESEnchantableForm_GetFormEnchanting((TESForm*)pair->object, ref3))
         mask |= 2u;
     Struct_14022a980_link* link4 = (Struct_14022a980_link*)pair->link;  // src: GUESS (medium)
     if (link4) {

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d0baa0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0baa0_o {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d0baa0_o) == 0x18, "Struct_140d0baa0_o layout");
@@ -22,7 +22,7 @@ extern "C" unsigned char* sub_140d0baa0(GASValue* self, GASFunctionRef* src) {
     Struct_140d0baa0_o* o = (Struct_140d0baa0_o*)src->Function;
     *(void**)&slot->objectInterface = o;
     if (o) {
-        o->unk10 = (o->unk10 + 1u) & 0x8fffffffu;
+        o->refCount = (o->refCount + 1u) & 0x8fffffffu;
     }
     slot->value = 0;
     if (src->LocalFrame != nullptr) {

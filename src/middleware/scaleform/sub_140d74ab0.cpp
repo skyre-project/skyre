@@ -9,7 +9,7 @@ namespace {
 // Struct_140d74ab0_v1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d74ab0_v1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d74ab0_v1) == 0x28, "Struct_140d74ab0_v1 layout");
 }
@@ -24,7 +24,7 @@ extern "C" void sub_140d74ab0(GWaitable* a) {
     Struct_140d74900* handlerBlock = (Struct_140d74900*)(*(void**)&a->pHandlers);
     *(void**)a = GWaitable_vftable;
     if (handlerBlock && _InterlockedExchangeAdd((volatile long*)handlerBlock, -1) == 1) {
-        GLock_dtor(((Struct_140d74ab0_v1*)handlerBlock)->unk20);  // retail: lea rcx,[rbx+0x20] (ours passed `a` itself)
+        GLock_dtor(((Struct_140d74ab0_v1*)handlerBlock)->lock);  // retail: lea rcx,[rbx+0x20] (ours passed `a` itself)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, handlerBlock->unk08);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, handlerBlock);
     }

@@ -16,7 +16,7 @@ namespace {
 // Struct_141253fc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141253fc0_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* accountManager;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141253fc0_a1) == 0x40, "Struct_141253fc0_a1 layout");
 }
@@ -40,7 +40,7 @@ extern "C" long long sub_141253fc0(Struct_141253fc0_a1* self /* src: GUESS (medi
     TailRelease guard = {(char*)callbackHolder};
     long long result = -1;
     if (((char*)self)[9]) {
-        void* unk38 = self->unk38;
+        void* unk38 = self->accountManager;
         if (unk38) {
             alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25
             typedef char v11_ff_t[56];
@@ -51,7 +51,7 @@ extern "C" long long sub_141253fc0(Struct_141253fc0_a1* self /* src: GUESS (medi
             void* function = callbackHolder->function;
             if (function) {
                 copy = (void*)(*(long long (**)(void*, void*))(*(char**)function))(function, buffer);
-                unk38 = self->unk38;
+                unk38 = self->accountManager;
             }
             result = BSPlatform_BSBNetAccountManager_DropCallback_NotSupported_a5fa0(unk38, dropContext, buffer);
         }

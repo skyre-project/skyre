@@ -8,7 +8,7 @@ namespace {
 // Struct_1411c15f0_scrap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c15f0_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -55,7 +55,7 @@ extern "C" unsigned char sub_1411c15f0(Struct_1411c15f0_scrap* scrap /* src: GUE
     }
     unsigned int count = scrap->count;  // src: GUESS (medium)
     if (count != 0) {
-        char* curElem = (char*)scrap->unk08;  // src: GUESS (medium)
+        char* curElem = (char*)scrap->entries;  // src: GUESS (medium)
         char* endElem = curElem + (uintptr_t)count * 0x48;  // src: GUESS (medium)
         for (; curElem != endElem; curElem += 0x48) {
             unsigned int idx;  // src: GUESS (medium) (slot index returned by allocator)

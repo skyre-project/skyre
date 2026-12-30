@@ -4,7 +4,7 @@
 namespace {
 // Struct_140286180_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140286180_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -19,6 +19,6 @@ extern "C" void sub_140286180(Struct_140286180_self* self, int dstIdx /* src: GU
     unsigned int tailCount = (unsigned int)count - (unsigned int)dstIdx - removeCount;  // src: GUESS (medium)
     if (tailCount < removeCount)
         clampedCount = tailCount;
-    BSTArrayBase_MoveItems(&self->count, self->unk00, dstIdx, count - (int)clampedCount, clampedCount, 8);
+    BSTArrayBase_MoveItems(&self->count, self->entries, dstIdx, count - (int)clampedCount, clampedCount, 8);
     self->count -= (int)removeCount;
 }

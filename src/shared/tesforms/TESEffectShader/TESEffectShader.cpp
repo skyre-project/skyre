@@ -51,7 +51,7 @@ namespace {
 // Struct_14026c600_root: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026c600_root {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (low) (field of BSGeometry)
 };
 static_assert(sizeof(Struct_14026c600_root) == 0x130, "Struct_14026c600_root layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_14026c830_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026c830_dst {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C[0x4];  // 2C  src: SHAPE (embedded object: address only)
+    unsigned char fillColor[0x4];  // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026c830_dst) == 0x30, "Struct_14026c830_dst layout");
 }
@@ -369,7 +369,7 @@ namespace {
 // Struct_14026c750_filter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026c750_filter {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* filterCallback;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026c750_filter) == 0x10, "Struct_14026c750_filter layout");
 }
@@ -760,7 +760,7 @@ unsigned int TESEffectShader::StartEffectShader(void* root /* src: GUESS (medium
     unsigned int count = 0;  // src: GUESS (medium)
     if (root) {
         if (((NiObject*)root)->AsGeometry()) {
-            BSShaderProperty* shaderProp = (BSShaderProperty*)((Struct_14026c600_root*)root)->unk128;  // src: GUESS (medium)
+            BSShaderProperty* shaderProp = (BSShaderProperty*)((Struct_14026c600_root*)root)->shaderProperty;  // src: GUESS (medium)
             if (shaderProp) {
                 if (shaderProp->AcceptsEffectData()) {
                     unsigned long long flagBits;  // src: GUESS (low)
@@ -844,7 +844,7 @@ void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (m
         outColor.b += (curColor.b - keyColors[prevIdx].b) * frac;
         outColor.a += (curColor.a - keyColors[prevIdx].a) * frac;
     }
-    *(Color4*)((Struct_14026c830_dst*)dst)->unk2C = outColor;
+    *(Color4*)((Struct_14026c830_dst*)dst)->fillColor = outColor;
 
     float clampedTime2 = keyTimes[2];  // src: GUESS (medium)
     if (time <= clampedTime2) {
@@ -1128,8 +1128,8 @@ void TESEffectShader::StopEffectShader(void* node__p, void* filter__p) {
         NiNode* container = ((NiObject*)node)->AsNode();  // src: GUESS (medium)
         if (container != 0) {
             // filter callback at +8 decides whether this subtree is skipped
-            if (filter != 0 && filter->unk08 != nullptr &&
-                (((char (*)(void*))filter->unk08))(&(*(unsigned char(*)[264])(&container->name.data))))
+            if (filter != 0 && filter->filterCallback != nullptr &&
+                (((char (*)(void*))filter->filterCallback))(&(*(unsigned char(*)[264])(&container->name.data))))
                 return;
             unsigned index = 0;  // src: GUESS (medium)
             if (container->children.freeIdx != 0) {

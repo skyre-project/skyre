@@ -9,7 +9,7 @@ namespace {
 // Struct_140beb3b0_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140beb3b0_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" void sub_140beb3b0(long long* arr /* src: GUESS (medium) */, s64* src /* src: GUESS (medium) */) {
     // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
     BSTArrayAllocatorFunctorImage f = {vtbl_1417e16e8, arr};  // src: GUESS (medium) (allocator functor pair)
-    unsigned k = BSTArrayBase_AddUninitialized(arr + 2, &f, ((Struct_140beb3b0_a0*)arr)->unk08, 8);  // src: GUESS (medium) (reserved slot index, ~0 on failure)
+    unsigned k = BSTArrayBase_AddUninitialized(arr + 2, &f, ((Struct_140beb3b0_a0*)arr)->capacity, 8);  // src: GUESS (medium) (reserved slot index, ~0 on failure)
     if (k != 0xffffffff) {
         ((long long*)arr[0])[(unsigned long long)k] = *src;
         long* c = (long*)(*src);  // src: GUESS (medium) (refcounted object at the stored pointer)

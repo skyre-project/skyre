@@ -75,7 +75,7 @@ __int64 NiQuaternionInterpolator::SetPoseValue(void* value__p) {
 NiQuaternionInterpolator* NiQuaternionInterpolator::Create() {
     SKD_FN(140f85db0);
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&base->allocTag, 0x3f);  // src: GUESS (medium)
+    TagScope tag((unsigned*)&base->memContext, 0x3f);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiQuaternionInterpolator* obj = (NiQuaternionInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38ULL, 0u, false);  // src: GUESS (high)

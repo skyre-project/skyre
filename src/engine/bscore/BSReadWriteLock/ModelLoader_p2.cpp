@@ -11,7 +11,7 @@ namespace {
 // Struct_140196ad0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140196ad0_owner {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int pendingCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
     void* queue;  // 70  src: GUESS (low)
 };
@@ -43,7 +43,7 @@ int ModelLoader::DisplayDebugLoadingText() {
             BSReadWriteLock_UnlockForRead(lock);  // BSReadWriteLock::UnlockForRead
         Struct_140196ad0_owner* owner = (Struct_140196ad0_owner*)self->backgroundProcessThread;  // src: GUESS (low)
         void* queue = owner->queue;  // src: GUESS (low)
-        int pendingBg = (*(int (**)(void*))(*(char**)queue + 0x18))(queue) + owner->unk68;  // src: GUESS (low)
+        int pendingBg = (*(int (**)(void*))(*(char**)queue + 0x18))(queue) + owner->pendingCount;  // src: GUESS (low)
         IOManager* taskMgr = pIOManager;  // src: GUESS (low)
         int taskCount = ((int (*)(void*))(*(IOManager_vtbl**)(taskMgr))->vf10)(taskMgr);  // src: GUESS (low)
         SynchronizedPriorityQueue* postQueue = pIOManager->postProcessQueue;  // src: GUESS (low)

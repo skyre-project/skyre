@@ -8,7 +8,7 @@
 namespace {
 // Struct_140c839c0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c839c0_v7 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
     unsigned short refCount;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
@@ -30,7 +30,7 @@ extern "C" void* sub_140c839c0(void* bodyA, void** bodyB, void* input, void* mgr
     result->memSizeAndFlags = 0xFFFF;
     result->refCount = 1;
     result->contactPointId = 0xFFFF;
-    result->unk00 = hkpSphereTriangleAgent_vftable;
+    result->vtbl = hkpSphereTriangleAgent_vftable;
     result->mgr = mgr;
     hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*bodyB + 0x30, &result->triangleCache);
     return result;

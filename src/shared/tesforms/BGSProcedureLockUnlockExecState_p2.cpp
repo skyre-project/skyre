@@ -31,7 +31,7 @@ struct Opaque_140476fd0_loc;
 namespace {
 // Struct_140476fd0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140476fd0_arr {
-    void* unk00;  // 00
+    void* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -176,7 +176,7 @@ void BGSProcedureLockUnlockExecState::Process(void*** pkgData /* src: GUESS (low
                             Struct_140476fd0_arr* arr = (Struct_140476fd0_arr*)AIProcess_QKnowledgeArray((char*)procList);
                             uint32_t count = arr->count;
                             if (count != 0) {
-                                char* cur = (char*)arr->unk00;
+                                char* cur = (char*)arr->elements;
                                 char* end = (char*)&((Struct_140476fd0_cur_el*)cur)[(uint64_t)count];
                                 if (cur != end) {
                                     do {

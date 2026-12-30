@@ -7,7 +7,7 @@ namespace {
 // Struct_140c01190_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c01190_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c01190_self) == 0x28, "Struct_140c01190_self layout");
 }
@@ -37,7 +37,7 @@ extern "C" void sub_140c01190(void* namedMap /* src: GUESS (medium) */, unsigned
                 hkStringPtr_ctor_a7740(slot, &nameRef);
             ++self->nameCount;
             hkStringPtr_dtor(&nameRef);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)((Struct_140c01190_self*)self)->unk20,
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)((Struct_140c01190_self*)self)->nameMap,
                                          (const char*)(((unsigned long long*)self->names)[unk08] & 0xFFFFFFFFFFFFFFFEULL),
                                          (void*)(long long)unk08);
             ++i;

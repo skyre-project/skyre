@@ -358,7 +358,7 @@ void BSSegmentedTriShape::CopyMembers_140f1d900(void* dst__p, void* unused /* sr
 BSSegmentedTriShape* BSSegmentedTriShape::CreateObject_140f1de00() {
     SKD_FN(140f1de00);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    int* slot = (int*)&base->allocTag;  // src: GUESS (medium) (per-thread tag slot)
+    int* slot = (int*)&base->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope_140f1de00 tag(slot, 0x3D);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -382,7 +382,7 @@ BSSegmentedTriShape* BSSegmentedTriShape::Create() {
     SKD_FN(140f1e3c0);
     TlsTagGuard g;  // src: GUESS (high)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    g.slot = &tls[g_tls_index]->allocTag;
+    g.slot = &tls[g_tls_index]->memContext;
     g.old = *g.slot;
     *g.slot = 0x3d;
 

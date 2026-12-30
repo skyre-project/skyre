@@ -8,7 +8,7 @@ namespace {
 // Struct_140384bb0_aliasRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140384bb0_aliasRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140384bb0_aliasRef) == 0x10, "Struct_140384bb0_aliasRef layout");
@@ -19,7 +19,7 @@ extern "C" char DAT_141840150[];
 
 extern "C" _A0xf5a7a308__PrintPapyrusObjectsOnAliasToConsole* sub_140384bb0(_A0xf5a7a308__PrintPapyrusObjectsOnAliasToConsole* self, char flag /* src: GUESS (high) */) {
     Struct_140384bb0_aliasRef* aliasRef = (Struct_140384bb0_aliasRef*)*(char**)&self->unk08;  // src: GUESS (medium) (refcounted alias at +8)
-    if (aliasRef && _InterlockedExchangeAdd((volatile long*)&aliasRef->unk08, -1) == 1)
+    if (aliasRef && _InterlockedExchangeAdd((volatile long*)&aliasRef->refCount, -1) == 1)
         ((PolymorphicObject*)aliasRef)->DeletingDtor(1);
     *(void**)self = TESObjectREFRDef_IAliasFunctor_vftable;
     if ((flag & 1) != 0)

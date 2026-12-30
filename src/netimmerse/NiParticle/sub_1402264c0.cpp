@@ -7,7 +7,7 @@ namespace {
 // Struct_1402264c0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402264c0_self {
     unsigned char _pad_0[0x190];
-    signed char unk190;  // 190
+    signed char resetSystem;  // 190  src: GUESS (low) (field of NiParticleSystem)
 };
 static_assert(sizeof(Struct_1402264c0_self) == 0x191, "Struct_1402264c0_self layout");
 }
@@ -34,7 +34,7 @@ extern "C" void* sub_1402264c0(NiObject* self) {
                 rtti = rtti->next;
                 if (!rtti) return rtti;
             }
-            ((Struct_1402264c0_self*)self)->unk190 = 1;  // flag set when the RTTI chain reaches the particle type
+            ((Struct_1402264c0_self*)self)->resetSystem = 1;  // flag set when the RTTI chain reaches the particle type
         }
     }
     return nullptr;

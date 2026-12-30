@@ -7,7 +7,7 @@ namespace {
 // Struct_14026ebd0_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026ebd0_container {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int markersSize;  // 28  src: GUESS (low) (field of BSFurnitureMarkerNode)
 };
 static_assert(sizeof(Struct_14026ebd0_container) == 0x2C, "Struct_14026ebd0_container layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14026ebd0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14026ebd0_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int markerFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14026ebd0_entry) == 0x18, "Struct_14026ebd0_entry layout");
@@ -31,10 +31,10 @@ extern "C" bool sub_14026ebd0(unsigned int index /* src: GUESS (medium) */, NiOb
     Struct_14026ebd0_container* container = (Struct_14026ebd0_container*)objectPtr->GetExtraData((long long*)g_strFRN);  // src: GUESS (low)
     if (!container)
         return false;
-    if (index >= container->unk28)  // count stored at +0x28
+    if (index >= container->markersSize)  // count stored at +0x28
         return false;
     Struct_14026ebd0_entry* entry = (Struct_14026ebd0_entry*)BSFurnitureMarkerNode_GetMarker(container, (char*)(size_t)index);  // src: GUESS (low)
     if (!entry)
         return false;
-    return ((entry->unk10) >> 1) & 1;  // flag bit 1 at +0x10
+    return ((entry->markerFlags) >> 1) & 1;  // flag bit 1 at +0x10
 }

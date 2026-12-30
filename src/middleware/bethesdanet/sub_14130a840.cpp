@@ -9,7 +9,7 @@
 namespace {
 // Struct_14130a840_ow: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130a840_ow {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -76,7 +76,7 @@ extern "C" void sub_14130a840(Struct_14130a840_self* self) {
         }
         Struct_14130a840_ow* ow = (Struct_14130a840_ow*)self->owner;
         if (_InterlockedExchangeAdd((long*)&ow->refCount, -1) - 1 <= 0 && ow) {
-            (*(void (**)(void*, int))(ow->unk00))(ow, 0);
+            (*(void (**)(void*, int))(ow->vtbl))(ow, 0);
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 g_bnet_ModDetails_dtor_ptr(ow);
         }

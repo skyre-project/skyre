@@ -4,7 +4,7 @@
 namespace {
 // Struct_1412299b0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412299b0_src {
-    void* unk00;  // 00
+    void* points;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x14];
@@ -22,7 +22,7 @@ extern "C" long long sub_1412299b0(PathingStreamSaveGame* self /* src: GUESS (lo
         size_t offset = 0;  // src: GUESS (medium)
         do {
             // each element is three consecutive floats (x, y, z), 12 bytes
-            char* data = (char*)src->unk00;  // src: GUESS (medium)
+            char* data = (char*)src->points;  // src: GUESS (medium)
             ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(self))->DoWrite_1)(self, *(float*)(data + offset));
             ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(self))->DoWrite_1)(self, *(float*)(data + offset + 4));
             ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(self))->DoWrite_1)(self, *(float*)(data + offset + 8));

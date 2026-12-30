@@ -10,7 +10,7 @@ namespace {
 // Struct_140d14640_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14640_a2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* context;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d14640_a2) == 0x28, "Struct_140d14640_a2 layout");
 }
@@ -65,6 +65,6 @@ extern "C" void sub_140d14640(GASObjectInterface* self, Struct_140d14640_a2* pmo
             curIsdobj = 0;
             copy = (char*)self;
         }
-        sub_140cf8160((char*)puserData, (char*)pmovieView->unk20, copy, (char*)(size_t)curIsdobj);
+        sub_140cf8160((char*)puserData, (char*)pmovieView->context, copy, (char*)(size_t)curIsdobj);
     }
 }

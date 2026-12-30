@@ -8,7 +8,7 @@ struct Struct_14098c440_self {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14098c440_self) == 0x20, "Struct_14098c440_self layout");
 }
@@ -20,7 +20,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" __int64 sub_14098c440(Struct_14098c440_self* self /* src: GUESS (high) */) {
     try {
         volatile long** entries = (volatile long**)self->entries;  // src: GUESS (high)
-        unsigned* countPtr = (unsigned*)&self->unk18;  // src: GUESS (high)
+        unsigned* countPtr = (unsigned*)&self->entryCount;  // src: GUESS (high)
         if (entries) {
             if (*countPtr) {
                 unsigned remaining = *countPtr;  // src: GUESS (medium)

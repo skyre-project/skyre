@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_140fb3670_bucketNode) == 0x18, "Struct_140fb3670_buc
 namespace {
 // Struct_140fb3780_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb3780_arr {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* items;                        // 08  src: GUESS (medium)
     int capacity;                          // 10  src: GUESS (medium)
     int unk14;                          // 14
@@ -407,11 +407,11 @@ NiPSysMeshEmitter* NiPSysMeshEmitter::Construct() {
         (*(void**)(self)) = NiPSysMeshEmitter_vftable;
         // Inline array sub-objects at 0x70 and 0x88.
         Struct_140fb3780_arr* arr = (Struct_140fb3780_arr*)&self->geomEmitterArray;  // src: GUESS (low)
-        arr->unk00 = NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_vftable;
+        arr->vtbl = NiTArray_NiPointer_BSTriShape_NiTNewInterface_NiPointer_BSTriShape_vftable;
         arr->capacity = 1;
         arr->unk14 = 0x20000;
         arr->items = sub_140fb4ef0(1);
-        arr->unk00 = NiTObjectArray_NiPointer_BSTriShape_vftable;
+        arr->vtbl = NiTObjectArray_NiPointer_BSTriShape_vftable;
         NiTObjectArray* arr2 = (NiTObjectArray*)&self->skinnedEmitterData;  // src: GUESS (low)
         *(int*)&arr2->_capacity = 0;
         *(int*)&arr2->_size = 0x10000;

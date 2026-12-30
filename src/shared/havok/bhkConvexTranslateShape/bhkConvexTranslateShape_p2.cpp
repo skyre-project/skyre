@@ -69,7 +69,7 @@ bhkConvexTranslateShape* bhkConvexTranslateShape::Create_1410ad850() {
     unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium)
     // Tag the thread-local block while allocating; restored by the guard's destructor.
-    TagScope tagGuard((int*)&tlsBlock->allocTag, 0x35);  // src: GUESS (high)
+    TagScope tagGuard((int*)&tlsBlock->memContext, 0x35);  // src: GUESS (high)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager allocation of 0x28 bytes.

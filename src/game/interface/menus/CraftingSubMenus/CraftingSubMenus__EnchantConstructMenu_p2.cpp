@@ -31,7 +31,7 @@ namespace {
 // Struct_140926720_DAT_1432309f8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140926720_DAT_1432309f8 {
     unsigned char _pad_0[0x161];
-    unsigned char unk161[0x7];  // 161  src: SHAPE (embedded object: address only)
+    unsigned char fitModelToBound[0x7];  // 161  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Inventory3DManager)
 };
 static_assert(sizeof(Struct_140926720_DAT_1432309f8) == 0x168, "Struct_140926720_DAT_1432309f8 layout");
 }
@@ -174,7 +174,7 @@ __int64 CraftingSubMenus__EnchantConstructMenu::SetSelectedCategory() {
             prevState = menu->currentCategory;
             menu->currentCategory = newState;
             menu->UpdateInterface();
-            *((unsigned char*)((Struct_140926720_DAT_1432309f8*)g_pInventory3DManager)->unk161) = menu->currentCategory != 3;
+            *((unsigned char*)((Struct_140926720_DAT_1432309f8*)g_pInventory3DManager)->fitModelToBound) = menu->currentCategory != 3;
             ret = (Struct_140926720_ret*)g_pInventory3DManager;
             *((unsigned char*)&g_pInventory3DManager->enableUserInput) = menu->currentCategory != 3;
             if (menu->currentCategory) {

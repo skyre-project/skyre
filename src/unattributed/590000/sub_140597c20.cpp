@@ -7,7 +7,7 @@ namespace {
 // Struct_140597c20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140597c20_obj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* path;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140597c20_obj) == 0x10, "Struct_140597c20_obj layout");
 }
@@ -50,7 +50,7 @@ struct Pair {
 extern "C" void sub_140597c20(Struct_140597c20_args* args /* src: GUESS (low) */) {
     const char* def = str_Empty_19;
     Struct_140597c20_obj* obj = (Struct_140597c20_obj*)args->unk00;
-    char* s = (char*)obj->unk08;
+    char* s = (char*)obj->path;
     const char* name = s ? s : def;  // src: GUESS (medium)
 
     Tmp tmp;  // src: GUESS (medium)

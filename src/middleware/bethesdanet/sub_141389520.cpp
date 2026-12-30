@@ -8,7 +8,7 @@ namespace {
 // Struct_141389520_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141389520_v8 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141389520_v8) == 0x1A78, "Struct_141389520_v8 layout");
 }
@@ -43,7 +43,7 @@ extern "C" void* sub_141389520(void* out /* src: GUESS (medium) */, void** user 
     a.p = bnet_SessionResumeRequest_ctor(requestMemory, token, copy);
     a.rel = bnet_DeleteObject_ede90;
     Struct_141389520_v8* globalContext = (Struct_141389520_v8*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->unk1A70, out, &a);
+    bnet_Network_StartRequest(globalContext->network, out, &a);
     if (a.rel)
         a.rel(a.p);
     a.p = 0;

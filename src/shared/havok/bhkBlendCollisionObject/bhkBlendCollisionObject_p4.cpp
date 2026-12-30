@@ -10,7 +10,7 @@ namespace {
 struct Struct_14104dac0_dst {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    int unk10;                          // 10
+    int activeCount;                          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104dac0_dst) == 0x14, "Struct_14104dac0_dst layout");
 }
@@ -37,7 +37,7 @@ void bhkBlendCollisionObject::IncrementActiveRigidBodyCount(void* dst /* src: GU
             hkpEntity* target = (hkpEntity*)info->referencedObject;  // src: GUESS (medium)
             if (target) {
                 if (*(char*)hkpEntity_isActive(target, &outByte))
-                    ++((Struct_14104dac0_dst*)dst)->unk10;
+                    ++((Struct_14104dac0_dst*)dst)->activeCount;
             }
             *((char*)((Struct_14104dac0_dst*)dst)->unk08) = 0;
         }

@@ -6,9 +6,9 @@ namespace {
 // Struct_1413e5ee0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e5ee0_a1 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long length;  // 18  src: GUESS (low)
     unsigned char _pad_20[0xFA1];
-    unsigned char unkFC1[0x7];  // FC1  src: SHAPE (embedded object: address only)
+    unsigned char separator[0x7];  // FC1  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e5ee0_a1) == 0xFC8, "Struct_1413e5ee0_a1 layout");
 }
@@ -22,9 +22,9 @@ extern "C" char sub_1413e5ee0(Struct_1413e5ee0_a1* self /* src: GUESS (medium) *
         return 0;
     const char* unkFC1;
     if (((char*)self)[0xfc0]) {
-        unkFC1 = (char*)&self->unkFC1;
+        unkFC1 = (char*)&self->separator;
     } else {
-        bool z = self->unk18 == 0;
+        bool z = self->length == 0;
         ((char*)self)[0xfc0] = 1;
         if (z)
             goto L8;

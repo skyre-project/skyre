@@ -10,9 +10,9 @@ namespace {
 // Struct_140ea6320_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea6320_cur {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int deviceId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* hidHandle;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1D0];
 };
 static_assert(sizeof(Struct_140ea6320_cur) == 0x1E8, "Struct_140ea6320_cur layout");
@@ -52,13 +52,13 @@ struct HidCaps {
 
 extern "C" int sub_140ea6320(int deviceId /* src: GUESS (medium) */, const uint8_t* inputBytes /* src: GUESS (medium) */, uint16_t size /* src: GUESS (low) */) {
     Struct_140ea6320_cur* cur = (Struct_140ea6320_cur*)g_PadDevices;
-    while (*(uint64_t*)cur == 0 || cur->unk08 != deviceId) {
+    while (*(uint64_t*)cur == 0 || cur->deviceId != deviceId) {
         ++cur;
         if ((char*)cur >= g_PadDeviceThreads)
             return 0x8001002D;
     }
 
-    void* handle = cur->unk10;
+    void* handle = cur->hidHandle;
     if (!handle)
         return 0x8001002D;
 

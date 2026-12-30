@@ -98,7 +98,7 @@ static_assert(sizeof(Struct_1415c6540_p180) == 0xB0, "Struct_1415c6540_p180 layo
 namespace {
 // Struct_1415c6540_bar: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c6540_bar {
-    Struct_1415c6540_unk00* unk00;  // 00
+    Struct_1415c6540_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float left;                        // 0C  src: GUESS (medium)
     float top;                        // 10  src: GUESS (medium)
@@ -237,13 +237,13 @@ extern "C" void sub_1415c6540(Struct_1415c6540* self) {
         rect.y2 = bottom;
     }
 
-    if (bar->unk00 == (void*)vtbl_141b582f0) {
+    if (bar->vtbl == (void*)vtbl_141b582f0) {
         bar->left = left;
         bar->top = top;
         bar->right = right;
         bar->bottom = bottom;
     } else {
-        (*(void (**)(char*, Rect4f*))(bar->unk00)->unk40)((char*)bar, &rect);
+        (*(void (**)(char*, Rect4f*))(bar->vtbl)->unk40)((char*)bar, &rect);
         bar = (Struct_1415c6540_bar*)self->unk188;
     }
 

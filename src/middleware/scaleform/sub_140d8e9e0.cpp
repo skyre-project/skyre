@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d8e9e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8e9e0_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     int resourceKind;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -27,7 +27,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void* sub_140d8e9e0(void* charDef /* src: GUESS (medium) */, char flags) {
     Struct_140d8e9e0_self* self = (Struct_140d8e9e0_self*)charDef;
     char* unk68 = self->defaultText;
-    self->unk00 = GFxEditTextCharacterDef_vftable;
+    self->vtbl = GFxEditTextCharacterDef_vftable;
     if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)unk68 & ~(uintptr_t)3) + 8), -1) == 1) {
         void* g = GMemory_pGlobalHeap;
         ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)((uintptr_t)unk68 & ~(uintptr_t)3));
@@ -41,7 +41,7 @@ extern "C" void* sub_140d8e9e0(void* charDef /* src: GUESS (medium) */, char fla
         if (unk28)
             GFxResource_Release_07fb0((void**)unk28);
     }
-    self->unk00 = GFxResource_vftable;
+    self->vtbl = GFxResource_vftable;
     if (flags & 1) {
         if ((flags & 4) == 0) {
             void* g = GMemory_pGlobalHeap;

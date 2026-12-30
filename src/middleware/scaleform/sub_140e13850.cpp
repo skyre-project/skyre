@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140e13850_unk00) == 0x30, "Struct_140e13850_unk00 la
 namespace {
 // Struct_140e13850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13850_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
+    void* gThreadVtbl;                        // 18  src: GUESS (medium)
     long long threadFunction;                    // 20  src: GUESS (medium)
     long long userHandle;                    // 28  src: GUESS (low)
     int threadFlags;                          // 30  src: GUESS (medium)
@@ -40,8 +40,8 @@ extern "C" void* sub_140e13850(GThread* thread, long long threadFunction, long l
     Struct_140e13850_self* self = (Struct_140e13850_self*)thread;
     long long unk20 = threadFunction;
     GWaitable_ctor((void**)thread, 1);
-    self->unk00 = GThread_vftable;
-    self->unk18 = GThread_vftable_GAcquireInterface;
+    self->vtbl = GThread_vftable;
+    self->gThreadVtbl = GThread_vftable_GAcquireInterface;
     self->threadFlags = 0;
     self->threadHandle = 0;
     self->exitCode = 0;
@@ -52,6 +52,6 @@ extern "C" void* sub_140e13850(GThread* thread, long long threadFunction, long l
     self->threadFunction = unk20;
     self->userHandle = userHandle;
     if (initialState)
-        (*(void (**)(void*))((Struct_140e13850_unk00*)self->unk00)->unk28)(self);
+        (*(void (**)(void*))((Struct_140e13850_unk00*)self->vtbl)->unk28)(self);
     return self;
 }

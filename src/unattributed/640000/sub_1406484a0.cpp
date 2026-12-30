@@ -15,7 +15,7 @@ struct TESFile;
 namespace {
 // Struct_1406484a0_archiveList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406484a0_archiveList {
-    void* unk00;  // 00
+    void* fileName;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406484a0_archiveList) == 0x8, "Struct_1406484a0_archiveList layout");
 }
@@ -121,7 +121,7 @@ struct ArchiveObj {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1406484a0(Struct_1406484a0_archiveList* archiveList /* src: GUESS (medium) */, bool loadMissing /* src: GUESS (medium) */) {
     unsigned int count = 0;
-    ScopedStorage stream(archiveList->unk00);
+    ScopedStorage stream(archiveList->fileName);
     if (BSSystemFileStorage_IsGood((BSSystemFileStorage*)&stream.s)) {
         ScopedScrapArray list;
         LoadSaveGameMasterNames((BSSystemFileStorage*)&stream.s, &list.arr);

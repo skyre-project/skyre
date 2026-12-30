@@ -10,7 +10,7 @@ namespace {
 // Struct_140de5630_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de5630_self {
     unsigned char _pad_0[0x94];
-    unsigned char unk94[0x4];  // 94  src: SHAPE (embedded object: address only)
+    unsigned char colorMatrix[0x4];  // 94  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de5630_self) == 0x98, "Struct_140de5630_self layout");
 }
@@ -89,7 +89,7 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
         GASArrayObject_Resize((char*)arr, 20);
         for (int i = 0; i < 20; ++i) {
             GASValue elem;
-            double v = ((float*)(((Struct_140de5630_self*)self)->unk94))[indices[i]];
+            double v = ((float*)(((Struct_140de5630_self*)self)->colorMatrix))[indices[i]];
             elem.type = 3;
             elem.num = v;
             GASArrayObject_SetElement((char*)arr, i, (unsigned char*)&elem);

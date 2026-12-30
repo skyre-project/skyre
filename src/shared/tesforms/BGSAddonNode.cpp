@@ -24,7 +24,7 @@ namespace {
 // Struct_14025bac0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14025bac0_this {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* modelTextureSwap;  // 30  src: GUESS (medium)
 };
 }
 
@@ -211,7 +211,7 @@ unsigned int BGSAddonNode::InitItemImpl_14025bac0() {
     if (((unsigned char)(flags >> 3) & 1) != 0)
         return flags >> 3;
     // TESModelTextureSwap sub-object at +0x30
-    TESModelTextureSwap_InitItem((char*)&(((Struct_14025bac0_this*)this)->unk30), (char*)this);
+    TESModelTextureSwap_InitItem((char*)&(((Struct_14025bac0_this*)this)->modelTextureSwap), (char*)this);
     unsigned uitemp /* name src: FO4_PDB */ = *(unsigned*)&this->sound;  // name was: soundHandle (GUESS low) (handle read from +0x70)
     if (uitemp) {
         TESFile* ctx = TESForm_GetFile(this, -1);  // src: GUESS (medium) (returned context file)

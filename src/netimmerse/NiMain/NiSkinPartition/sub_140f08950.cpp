@@ -12,7 +12,7 @@ namespace {
 struct Struct_140f08950_entries {
     void* tableData;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int count;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f08950_entries) == 0x10, "Struct_140f08950_entries layout");
 }
@@ -21,13 +21,13 @@ extern "C" void* bsearch(const void* key, const void* base, size_t num, size_t s
 extern "C" int CompareIndices_08a00(const void* a, const void* b);  // 140f08a00
 
 extern "C" char sub_140f08950(Struct_140f08950_entries* table /* src: GUESS (medium) */, Struct_140f08950_entries* entries /* src: GUESS (medium) */) {
-    unsigned entryCount = entries->unk0C;  // src: GUESS (medium)
+    unsigned entryCount = entries->count;  // src: GUESS (medium)
     unsigned found = 0;  // src: GUESS (medium)
     Opaque_140f08950_match* match;  // src: GUESS (medium)
     if (entryCount) {
         size_t entryOffset = 0;  // src: GUESS (medium)
         for (;;) {
-            size_t tableCount = table->unk0C;  // src: GUESS (medium)
+            size_t tableCount = table->count;  // src: GUESS (medium)
             const Opaque_140f08950_tableData* tableData = (Opaque_140f08950_tableData*)table->tableData;  // src: GUESS (medium)
             unsigned short key = *(unsigned short*)((char*)entries->tableData + entryOffset);  // src: GUESS (medium)
             match = (Opaque_140f08950_match*)bsearch(&key, tableData, tableCount, 2, CompareIndices_08a00);

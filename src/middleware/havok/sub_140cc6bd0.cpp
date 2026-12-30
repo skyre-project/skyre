@@ -11,7 +11,7 @@ namespace {
 // Struct_140cc6bd0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc6bd0_v8 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* attributeValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc6bd0_v8) == 0x18, "Struct_140cc6bd0_v8 layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long sub_140cc6bd0(char* self, char* name, bool warnIfNotFound, 
     char assertBuf[512] /* name src: FO4_PDB */;
     Struct_140cc6bd0_v8* attribute = (Struct_140cc6bd0_v8*)sub_140cc6fb0(self, name);
     if (attribute) {
-        *vectorOut = _mm_load_ps((float*)attribute->unk10);
+        *vectorOut = _mm_load_ps((float*)attribute->attributeValue);
         return 0;
     }
     if (warnIfNotFound) {

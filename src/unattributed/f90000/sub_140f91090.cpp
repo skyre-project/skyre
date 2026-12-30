@@ -4,7 +4,7 @@
 namespace {
 // Struct_140f91090_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f91090_array {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */, void (*dtor)(void*) /* src: GUESS (medium) */);  // 1415a7e5c
@@ -15,7 +15,7 @@ extern "C" void EmptyFunction_913b0(void*);  // 140f913b0
 extern "C" void sub_140f91090(void* array /* src: GUESS (medium) */) {
     if (array) {
         unsigned long long* cookie = (unsigned long long*)((char*)array - 8);  // src: GUESS (medium)
-        CRT_EHVectorDestructorIterator(array, 0x10, ((Struct_140f91090_array*)array)[-1].unk00, EmptyFunction_913b0);
+        CRT_EHVectorDestructorIterator(array, 0x10, ((Struct_140f91090_array*)array)[-1].count, EmptyFunction_913b0);
         operator_delete_array_sized(cookie, 0x10ULL * *cookie + 8);
     }
 }

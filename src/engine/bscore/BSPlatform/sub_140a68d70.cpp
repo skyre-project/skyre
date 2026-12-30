@@ -8,8 +8,8 @@ namespace {
 // Struct_140a68d70_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a68d70_ctx {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char fallbackEntries[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a68d70_ctx) == 0x30, "Struct_140a68d70_ctx layout");
 }
@@ -42,11 +42,11 @@ extern "C" int* sub_140a68d70(Struct_140a68d70_ctx* ctx /* src: GUESS (low) */, 
     Tmp t;  // src: GUESS (low) temp record copied from found+0x78
     ((Fn2)BSPlatform_ContentVersion_ctor)((Rec*)out, -1);
     Rec* lookupA = (Rec*)BSPlatform_ContentId_ContentId_Copy(nameBuf, rec);  // src: GUESS (low)
-    Struct_140a68fd0* found = (Struct_140a68fd0*)FindEntryByNameAndId(lookupA, &ctx->unk10);  // src: GUESS (low)
+    Struct_140a68fd0* found = (Struct_140a68fd0*)FindEntryByNameAndId(lookupA, &ctx->entries);  // src: GUESS (low)
     if (!found) {
         // fall back to the second lookup key when the first misses
         Rec* lookupB = (Rec*)BSPlatform_ContentId_ContentId_Copy(altBuf, rec);  // src: GUESS (low)
-        found = (Struct_140a68fd0*)FindEntryByNameAndId(lookupB, &ctx->unk28);
+        found = (Struct_140a68fd0*)FindEntryByNameAndId(lookupB, &ctx->fallbackEntries);
     }
     if (found) {
         Rec_ctor_e7ac0(&t, &found->unk78);

@@ -5,9 +5,9 @@ namespace {
 // Struct_14153b640_backend: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14153b640_backend {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _absoluteCurrentPos;  // 08  src: GUESS (low) (field of NiBinaryStream)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* _writeFn;  // 18  src: GUESS (low) (field of NiBinaryStream)
 };
 static_assert(sizeof(Struct_14153b640_backend) == 0x20, "Struct_14153b640_backend layout");
 }
@@ -25,7 +25,7 @@ extern "C" int sub_14153b640(Struct_14153b640_self* self /* src: GUESS (high) */
     // Backend object held at self+0x2a0; its submit count accumulates at +8.
     Struct_14153b640_backend* backend = (Struct_14153b640_backend*)self->backend;  // src: GUESS (medium)
     submitKind = 4;
-    int submitResult = (((int (*)(char*, long long, int, int*, int))backend->unk18))((char*)backend, arg, 4, &submitKind, 1);  // src: GUESS (medium)
-    backend->unk08 += submitResult;
+    int submitResult = (((int (*)(char*, long long, int, int*, int))backend->_writeFn))((char*)backend, arg, 4, &submitKind, 1);  // src: GUESS (medium)
+    backend->_absoluteCurrentPos += submitResult;
     return submitResult;  // src: GUESS (low)
 }

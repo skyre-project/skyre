@@ -12,7 +12,7 @@ namespace {
 // Struct_140d69550_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d69550_v4 {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78
+    unsigned long long elementCount;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d69550_v4) == 0x80, "Struct_140d69550_v4 layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_140d69550(GASFnCall* fnCall) {
         }
     }
     GASValue* result = fnCall->Result;
-    unsigned int unk78 = thisArray->unk78;
+    unsigned int unk78 = thisArray->elementCount;
     if (result->T >= 5) GASValue_DropRefs((unsigned char*)result);
     *(unsigned int*)&result->payload = unk78;
     result->T = 4;

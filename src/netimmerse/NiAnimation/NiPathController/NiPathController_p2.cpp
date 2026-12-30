@@ -30,7 +30,7 @@ namespace {
 // Struct_140f82170_newObj58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f82170_newObj58 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f82170_newObj58) == 0xC, "Struct_140f82170_newObj58 layout");
 }
@@ -93,7 +93,7 @@ unsigned int NiPathController::CopyMembers(NiPathController* pkDest /* name src:
         NiRefObject* oldObj58 = (NiRefObject*)pkDest->pathData;  // this: GUESS (low)
         if ((volatile long*)oldObj58 != (volatile long*)newObj58) {
             if (newObj58)
-                _InterlockedIncrement((volatile long*)&newObj58->unk08);
+                _InterlockedIncrement((volatile long*)&newObj58->refCount);
             pkDest->pathData = newObj58;
             if (oldObj58 && _InterlockedExchangeAdd((volatile long*)&oldObj58->_refCount, -1) == 1)
                 oldObj58->DeleteThis();

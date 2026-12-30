@@ -6,8 +6,8 @@ namespace {
 // Struct_1411d66a0_vec: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411d66a0_vec {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float angleY;                        // 04  src: GUESS (medium)
+    float angleZ;                        // 08  src: GUESS (medium)
 };
 }
 struct M3;
@@ -26,6 +26,6 @@ void MovementStateTweener::DoGetRotationMatrix(void* target__p) {
     vec.q = 0;
     vec.d = 0;
     this->RegisterWithController(&vec);
-    MovementUtils_ComputeRotationFromEulerAngles(((Struct_1411d66a0_vec*)(&vec))->unk08, *(float*)((char*)&vec + 0x0),
-                                                 ((Struct_1411d66a0_vec*)(&vec))->unk04, target);
+    MovementUtils_ComputeRotationFromEulerAngles(((Struct_1411d66a0_vec*)(&vec))->angleZ, *(float*)((char*)&vec + 0x0),
+                                                 ((Struct_1411d66a0_vec*)(&vec))->angleY, target);
 }

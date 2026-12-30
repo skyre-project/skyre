@@ -53,7 +53,7 @@ namespace {
 // Struct_14049d1f0_packTargetRec: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14049d1f0_packTargetRec {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
 };
 }
 
@@ -152,9 +152,9 @@ namespace {
 // Struct_14049cc70_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049cc70_resolved {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x6];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x1];
 };
 static_assert(sizeof(Struct_14049cc70_resolved) == 0x1C, "Struct_14049cc70_resolved layout");
@@ -375,7 +375,7 @@ namespace {
 // Struct_140498510_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140498510_slot {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* ptopic;  // 10  src: GUESS (low) (field of TESDialoguePackageData)
 };
 static_assert(sizeof(Struct_140498510_slot) == 0x18, "Struct_140498510_slot layout");
 }
@@ -384,7 +384,7 @@ namespace {
 // Struct_140498630_dataObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140498630_dataObj {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float fov;  // 08  src: GUESS (low) (field of TESDialoguePackageData)
 };
 static_assert(sizeof(Struct_140498630_dataObj) == 0xC, "Struct_140498630_dataObj layout");
 }
@@ -392,7 +392,7 @@ namespace {
 // Struct_1404986c0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404986c0_subObj {
     unsigned char _pad_0[0x21];
-    unsigned char unk21[0x7];  // 21  src: SHAPE (embedded object: address only)
+    unsigned char doNotControlTarget[0x7];  // 21  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESDialoguePackageData)
 };
 static_assert(sizeof(Struct_1404986c0_subObj) == 0x28, "Struct_1404986c0_subObj layout");
 }
@@ -400,7 +400,7 @@ namespace {
 // Struct_140498750_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140498750_block {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char sayTo[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESDialoguePackageData)
 };
 static_assert(sizeof(Struct_140498750_block) == 0x30, "Struct_140498750_block layout");
 }
@@ -408,7 +408,7 @@ extern "C" int PackageTarget_GetTargValue(void*);  // 1404a5ba0
 namespace {
 // Struct_14049cfb0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049cfb0_pair {
-    void* unk00;                        // 00
+    void* targetForm;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (low)
     char checkNext;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
@@ -1186,14 +1186,14 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* actor /* src: GUESS 
             }
         }
         resolved = (Struct_14049cc70_resolved*)retRef;
-        if (handleRef && (resolved->unk10 & 0x20) != 0) {
+        if (handleRef && (resolved->formFlags & 0x20) != 0) {
             void* r = ExtraDataList_GetContainerReferenceHandle((void*)(handleRef + 0x70), scratch);  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)r, &retRef);
             resolved = (Struct_14049cc70_resolved*)retRef;
         }
     }
 L31:
-    if (resolved->unk1A == 0x3E) linkTarget = (TESObjectREFR*)resolved;
+    if (resolved->formType == 0x3E) linkTarget = (TESObjectREFR*)resolved;
     if (linkTarget && (self_->packData.packFlags & 0x800) == 0) {
         if (actor->IsFollowing()) {
             if ((long long)resolved == g_pPlayer && *AIProcess_GetCommandingActor((long long)actor->currentProcess, scratch) != hPlayer &&  // src: GUESS (low)
@@ -1278,7 +1278,7 @@ bool TESPackage::IsTargetAnActor(Actor* target /* src: GUESS (medium) */) {
         break;
     }
     case 1:
-        result = ((Struct_14049d1f0_packTargetRec*)(PackageTarget_GetTargObject(packTargetRec)))->unk1A == 0x2b;
+        result = ((Struct_14049d1f0_packTargetRec*)(PackageTarget_GetTargObject(packTargetRec)))->formType == 0x2b;
         break;
     case 2:
         PackageTarget_GetTargObjectType(packTargetRec);
@@ -1372,7 +1372,7 @@ TESDialoguePackageData* TESPackage::SetDialogueTopic(char* value /* src: GUESS (
                 *(char**)&this->data = (char*)slot;
             }
             // Store the value into the lazily created object's +0x10 slot.
-            slot->unk10 = value;
+            slot->ptopic = value;
         }
         return (TESDialoguePackageData*)slot;  // src: GUESS (low)
     } catch (...) {
@@ -1418,7 +1418,7 @@ TESDialoguePackageData* TESPackage::SetDialogueFOV(float value /* src: GUESS (me
                 dataObj = (Struct_140498630_dataObj*)TESDialoguePackageData_ctor_9fff0((char*)dataObj);  // src: GUESS (low)
             this->data = (TESPackageData*)dataObj;
         }
-        dataObj->unk08 = value;
+        dataObj->fov = value;
     }
     return (TESDialoguePackageData*)dataObj;  // src: GUESS (low)
 }
@@ -1440,7 +1440,7 @@ TESDialoguePackageData* TESPackage::SetOrAllocSubDataFlag(char value /* src: GUE
                 subObj = (Struct_1404986c0_subObj*)TESDialoguePackageData_ctor_9fff0((char*)subObj);  // src: GUESS (low)
             this->data = (TESPackageData*)subObj;
         }
-        *(char*)&subObj->unk21 = value;
+        *(char*)&subObj->doNotControlTarget = value;
     }
     return (TESDialoguePackageData*)subObj;  // src: GUESS (low)
 }
@@ -1462,7 +1462,7 @@ TESDialoguePackageData* TESPackage::GetOrCreatePackDataBlock(char flag /* src: G
                     block = (__int64)TESDialoguePackageData_ctor_9fff0((char*)block);  // src: GUESS (low)
                 *(__int64*)&this->data = block;
             }
-            *((char*)((Struct_140498750_block*)block)->unk28) = flag;
+            *((char*)((Struct_140498750_block*)block)->sayTo) = flag;
         }
         return (TESDialoguePackageData*)block;  // src: GUESS (low)
     } catch (...) {
@@ -1495,7 +1495,7 @@ char TESPackage::EvaluateEscortReference(void* aiEnumData__p) {
     Struct_14049cfb0_pair* aiEnumData /* name src: FO4_PDB */ = (Struct_14049cfb0_pair*)aiEnumData__p;
     if (!aiEnumData)
         return 0;
-    TESForm* target = (TESForm*)aiEnumData->unk00;  // src: GUESS (medium)
+    TESForm* target = (TESForm*)aiEnumData->targetForm;  // src: GUESS (medium)
     char* next = (char*)aiEnumData->next;  // src: GUESS (medium)
     char checkNext = aiEnumData->checkNext;  // src: GUESS (medium)
     if (!((bool (*)(void*))(*(TESForm_vtbl**)target)->IsBoundObject)(target))

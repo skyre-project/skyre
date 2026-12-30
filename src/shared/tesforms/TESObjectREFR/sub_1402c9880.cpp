@@ -11,7 +11,7 @@ namespace {
 struct Struct_1402c9880_loadedData {
     unsigned char _pad_0[0x174];
     unsigned char unk174[0x4];          // 174
-    int unk178;                         // 178
+    int lodHideTime;                         // 178  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402c9880_loadedData) == 0x17C, "Struct_1402c9880_loadedData layout");
 }
@@ -34,5 +34,5 @@ extern "C" void sub_1402c9880(TESObjectCELL* self /* src: GUESS (high) */, TESOb
     }
     // bump the counter in the terminal object's sub-block
     _InterlockedIncrement((volatile long*)((Struct_1402c9880_loadedData*)self->loadedData)->unk174);
-    ((Struct_1402c9880_loadedData*)self->loadedData)->unk178 = -1;
+    ((Struct_1402c9880_loadedData*)self->loadedData)->lodHideTime = -1;
 }

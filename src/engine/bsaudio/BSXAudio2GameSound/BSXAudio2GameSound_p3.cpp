@@ -12,7 +12,7 @@ namespace {
 // Struct_140cd2ee0_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd2ee0_desc {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char requests[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd2ee0_desc) == 0x38, "Struct_140cd2ee0_desc layout");
 }
@@ -100,7 +100,7 @@ void BSXAudio2GameSound::SetDescriptor(clib::BSTScatterTable* desc /* src: GUESS
             BSGameSound_SetVolume(this, this->volume);
         }
         this->SetOutputModel((BSISoundOutputModel*)*(void**)&desc->allocPad);
-        BSTArray_u32_SmallHeap_CopyAssign(((Struct_140cd2ee0_desc*)desc)->unk30, &this->requests);
+        BSTArray_u32_SmallHeap_CopyAssign(((Struct_140cd2ee0_desc*)desc)->requests, &this->requests);
     }
 }
 

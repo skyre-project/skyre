@@ -6,9 +6,9 @@ namespace {
 struct Struct_141609360_self {
     unsigned char _pad_0[0x40];
     long long insertPos;                    // 40  src: GUESS (low)
-    long long unk48;                    // 48
+    long long capacityEnd;                    // 48  src: GUESS (medium)
     unsigned char _pad_50[0x18];
-    long long unk68;  // 68
+    long long child;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141609360_self) == 0x70, "Struct_141609360_self layout");
 }
@@ -16,10 +16,10 @@ extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec /* src: GUESS
 
 extern "C" long long sub_141609360(Struct_141609360_self* self /* src: GUESS (medium) */, long long* obj /* src: GUESS (medium) */) {
     long long objValue = (long long)obj;  // src: GUESS (medium) — copy whose address is passed to the grow helper
-    self->unk68 = (long long)obj;  // stores obj at offset 0x68
+    self->child = (long long)obj;  // stores obj at offset 0x68
     long long vcallResult = (*(long long (**)(void*, void*))(*(char**)obj + 0x48))(obj, self);  // src: GUESS (low) — vslot 0x48 callback on obj
     char* insertPos = (char*)self->insertPos;  // src: GUESS (medium) — next free slot in the vector at this+0x40
-    if ((char*)self->unk48 == insertPos)  // src: GUESS (medium) — capacity end at this+0x48; full, so grow
+    if ((char*)self->capacityEnd == insertPos)  // src: GUESS (medium) — capacity end at this+0x48; full, so grow
         return (long long)std_vector_void_Reallocate_insert_2cb60((long long*)self + 7, insertPos, &objValue);
     *(long long*)insertPos = (long long)obj;
     self->insertPos += 8;

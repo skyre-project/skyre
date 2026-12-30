@@ -19,7 +19,7 @@ namespace {
 // Struct_140f0ebc0_boneData: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140f0ebc0_boneData {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* boneVertData;  // 48  src: GUESS (medium)
 };
 }
 
@@ -194,7 +194,7 @@ namespace {
 // Struct_140f0e240_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f0e240_self {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int bones;  // 58  src: GUESS (low) (field of NiSkinData)
 };
 static_assert(sizeof(Struct_140f0e240_self) == 0x5C, "Struct_140f0e240_self layout");
 }
@@ -473,11 +473,11 @@ NiSkinData* NiSkinData::DeletingDtor(unsigned int flags /* src: GUESS (medium) *
         // Free each per-bone ref held in the entry array at +0x50.
         for (unsigned int index = 0; index < this->bones; ++index) {  // src: GUESS (high)
             size_t entryOffset = (size_t)index * 0x58;  // src: GUESS (medium)
-            Opaque_140f0ebc0_boneRef* boneRef = (Opaque_140f0ebc0_boneRef*)((Struct_140f0ebc0_boneData*)((char*)this->boneData + entryOffset))->unk48;  // src: GUESS (low)
+            Opaque_140f0ebc0_boneRef* boneRef = (Opaque_140f0ebc0_boneRef*)((Struct_140f0ebc0_boneData*)((char*)this->boneData + entryOffset))->boneVertData;  // src: GUESS (low)
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             MemoryManager_Instance_cbuffer.Deallocate(boneRef, false);
-            ((Struct_140f0ebc0_boneData*)((char*)this->boneData + entryOffset))->unk48 = 0;
+            ((Struct_140f0ebc0_boneData*)((char*)this->boneData + entryOffset))->boneVertData = 0;
         }
     }
     Opaque_140f09cb0_boneData* boneArray = (Opaque_140f09cb0_boneData*)this->boneData;  // src: GUESS (medium)
@@ -502,7 +502,7 @@ void** NiSkinData::Destruct_140f0e240() {
     *(void**)self = NiSkinData_vftable;
     if (*(void**)((char*)self + offsetof(MemoryManager, heapsByContext[7]))) {
         // per-bone entries are 0x58 bytes; each holds a buffer pointer at +0x48
-        for (unsigned index = 0; index < ((Struct_140f0e240_self*)self)->unk58; ++index) {  // src: GUESS (high)
+        for (unsigned index = 0; index < ((Struct_140f0e240_self*)self)->bones; ++index) {  // src: GUESS (high)
             s64 entryOffset = 0x58LL * index;  // src: GUESS (medium)
             Opaque_140f0e240_boneBuffer* boneBuffer = (Opaque_140f0e240_boneBuffer*)*(void**)(((char*)self->heapsByContext[7]) + entryOffset + 0x48);  // src: GUESS (medium)
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)

@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1415e5b00_childEntry) == 0x10, "Struct_1415e5b00_chi
 namespace {
 // Struct_1415e5b00_sizerObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e5b00_sizerObj {
-    Struct_1415e5b00_unk00* unk00;  // 00
+    Struct_1415e5b00_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     void* childList;                        // 58  src: GUESS (low)
     void* childListEnd;                        // 60  src: GUESS (medium)
@@ -41,7 +41,7 @@ extern "C" bool sub_1415e5b00(Struct_1415e56b0* self, int target /* src: GUESS (
     if (!I_bottomBar_FindNthVisibleChild(self, target, &childIdx, &sizerIdx))
         return 0;
     Struct_1415e5b00_sizerObj* sizerObj = (Struct_1415e5b00_sizerObj*)((char**)self->sizers)[(unsigned long long)sizerIdx];  // src: GUESS (medium)
-    if (sizerObj->unk00 == (void*)Sizing_mpBoxSizer_vftable) {
+    if (sizerObj->vtbl == (void*)Sizing_mpBoxSizer_vftable) {
         // Sizer-type object: child list is at +0x58..+0x60; out-of-range index clears the null slot
         char* childList = (char*)sizerObj->childList;  // src: GUESS (medium)
         long long childCount = ((char*)sizerObj->childListEnd - childList) >> 3;  // src: GUESS (medium)
@@ -55,7 +55,7 @@ extern "C" bool sub_1415e5b00(Struct_1415e56b0* self, int target /* src: GUESS (
         }
     } else {
         // Other types resolve the child through their virtual slot 0xE0
-        Struct_1415e5b00_childEntry* resolvedChild = (Struct_1415e5b00_childEntry*)(*(char* (**)(void*, unsigned int))(sizerObj->unk00)->unkE0)(sizerObj, childIdx);  // src: GUESS (medium)
+        Struct_1415e5b00_childEntry* resolvedChild = (Struct_1415e5b00_childEntry*)(*(char* (**)(void*, unsigned int))(sizerObj->vtbl)->unkE0)(sizerObj, childIdx);  // src: GUESS (medium)
         resolvedChild->layoutFlags &= 0xfffff7ffu;
         return 1;
     }

@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_14161bd20_self) == 0xE0, "Struct_14161bd20_self layo
 namespace {
 // Struct_14161bd20_sizer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161bd20_sizer {
-    Struct_14161bd20_unk00* unk00;  // 00
+    Struct_14161bd20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float positionX;                        // 0C  src: GUESS (low)
     float positionY;                        // 10  src: GUESS (low)
@@ -101,14 +101,14 @@ extern "C" unsigned long long sub_14161bd20(Struct_14161bd20_self* self /* src: 
                 rect[3] = bottom;
                 rect[1] = right;
                 // Sizer with a known vtable entry gets the rect fields written directly, then notified.
-                if ((char*)sizer->unk00 == Sizing_mpBoxSizer_vftable) {
+                if ((char*)sizer->vtbl == Sizing_mpBoxSizer_vftable) {
                     sizer->positionX = left;
                     sizer->positionY = right;
                     sizer->avail = avail;
                     sizer->height = bottom;
-                    (*(void (**)(void*, void*))(sizer->unk00)->unkB0)(sizer, Sizing_mpBoxSizer_vftable);
+                    (*(void (**)(void*, void*))(sizer->vtbl)->unkB0)(sizer, Sizing_mpBoxSizer_vftable);
                 } else {
-                    (*(void (**)(void*, void*))(sizer->unk00)->unk40)(sizer, rect);
+                    (*(void (**)(void*, void*))(sizer->vtbl)->unk40)(sizer, rect);
                 }
                 (*(void (**)(void*, float))(*(char**)(self->sizer) + 0x18))(self->sizer, 0.01f);
                 return (*(unsigned long long (**)(void*))(*(char**)(self->sizer) + 0x10))(self->sizer);

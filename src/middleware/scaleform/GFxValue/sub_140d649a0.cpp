@@ -7,7 +7,7 @@ namespace {
 // Struct_140d649a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d649a0_v6 {
     unsigned char _pad_0[0x96];
-    unsigned short unk96;  // 96
+    unsigned short flags;  // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d649a0_v6) == 0x98, "Struct_140d649a0_v6 layout");
 }
@@ -19,11 +19,11 @@ extern "C" long long sub_140d649a0(GFxSprite* self) {
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140d649a0_v6* child = (Struct_140d649a0_v6*)((char**)self->DisplayList_DisplayObjectArray)[i];
             bool hasGrid = (*(unsigned char*)&self->Flags & 1) || parentHasGrid;
-            unsigned short w = child->unk96;
+            unsigned short w = child->flags;
             unsigned short unk96 = w | 1;
             unsigned short clearedFlags = w & 0xFFFE;
             if (!hasGrid) unk96 = clearedFlags;
-            child->unk96 = unk96;
+            child->flags = unk96;
             result = (*(long long (**)(void*))(*(char**)child + 0xA0))(child);
         }
     }

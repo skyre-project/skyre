@@ -13,7 +13,7 @@ namespace {
 // Struct_1408cd640_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408cd640_owner {
     unsigned char _pad_0[0x104];
-    unsigned char unk104;  // 104
+    unsigned char flags;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cd640_owner) == 0x105, "Struct_1408cd640_owner layout");
 }
@@ -56,7 +56,7 @@ extern "C" CombatPathBuilderT* sub_1408cd640(PathingRequest* owner /* src: GUESS
     Struct_1408cd640_heldRef* lastRef;  // src: GUESS (medium) ref being released
 
     // Flag bit 0x104&1 selects the Standard builder (0x1A0) over the Open builder (0xD8).
-    if (((((Struct_1408cd640_owner*)owner)->unk104) & 1) != 0) {
+    if (((((Struct_1408cd640_owner*)owner)->flags) & 1) != 0) {
         // Lazy one-time init of the memory manager heap; value 2 means already initialised.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

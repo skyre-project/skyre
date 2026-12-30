@@ -9,7 +9,7 @@ namespace {
 // Struct_1411c7850_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c7850_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411c7850_obj) == 0x10, "Struct_1411c7850_obj layout");
@@ -52,7 +52,7 @@ extern "C" bool sub_1411c7850(ScrapArr* arr /* src: GUESS (high) */, unsigned in
                 do {
                     obj = (Struct_1411c7850_obj*)*cursor;
                     // refcount lives at +8 of the entry; release the object when it hits zero
-                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) - 1 == 0)
+                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1 == 0)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     ++cursor;
                     --remaining;

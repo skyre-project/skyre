@@ -6,7 +6,7 @@
 namespace {
 // Struct_14128c1b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14128c1b0_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long callableDeleter;                    // 10  src: GUESS (medium)
     unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -45,7 +45,7 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_14128c1b0(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_14128c1b0_v4* newCallback = (Struct_14128c1b0_v4*)g_bnet_ModDetails_dtor_pItem(0x6d8);
-    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     Pair* pair;
     unsigned char cleanupFlags;
     long long unk08;
@@ -90,7 +90,7 @@ extern "C" long long* sub_14128c1b0(long long* source /* src: GUESS (medium) */,
     newCallback->unk6D0 = 0;
     newCallback->unk78 = source[0xF];
     newCallback->unk6C8 = source[0xD9];
-    newCallback->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     *out = (long long)newCallback;
     out[1] = (long long)bnet_DeleteObject_8ae50;
     return out;

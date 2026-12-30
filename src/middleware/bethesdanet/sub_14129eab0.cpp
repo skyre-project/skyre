@@ -7,7 +7,7 @@
 namespace {
 // Struct_14129eab0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129eab0_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -46,7 +46,7 @@ extern "C" long long* sub_14129eab0(long long* source /* src: GUESS (medium) */,
     Tmp t1;
     Tmp t2;
     Struct_14129eab0_v4* newCallback = (Struct_14129eab0_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_SearchCuratedListsResponse_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_SearchCuratedListsResponse_bnet_HttpResponseInfo_vftable;
     long long* movedPair;
     long long unk08;
     int cleanupFlags;
@@ -86,7 +86,7 @@ extern "C" long long* sub_14129eab0(long long* source /* src: GUESS (medium) */,
     newCallback->unk4C8 = 0;
     newCallback->unk78 = source[0xF];
     newCallback->unk4C0 = source[0x98];
-    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_SearchCuratedListsResponse_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Mods_SearchCuratedListsResponse_bnet_HttpResponseInfo_vftable;
     *out = (long long)newCallback;
     out[1] = (long long)&bnet_DeleteObject_9d5d0;
     return out;

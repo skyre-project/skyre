@@ -5,7 +5,7 @@ namespace {
 // Struct_14123dc00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123dc00_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -24,7 +24,7 @@ struct TailCall {
 
 extern "C" void sub_14123dc00(Struct_14123dc00_self* self /* src: GUESS (medium) */) {
     TailCall g;
-    if (self->unk08) {
+    if (self->entries) {
         BSScrapArrayAllocator_Deallocate(self);
         self->unk18 = 0;
     }

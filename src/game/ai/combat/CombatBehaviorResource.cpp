@@ -140,9 +140,9 @@ namespace {
 // Struct_140871950_active: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140871950_active {
     unsigned char _pad_0[0x148];
-    int unk148;  // 148
+    int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
     unsigned char _pad_14C[0x14];
-    void* unk160;  // 160
+    void* parent;  // 160  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_140871950_active) == 0x168, "Struct_140871950_active layout");
 }
@@ -381,10 +381,10 @@ void CombatBehaviorResource::ReleaseResource(char* target /* src: GUESS (high) *
     }
     Struct_140871950_active* active = (Struct_140871950_active*)self->f20;  // src: GUESS (medium)
     if (active && self->size != 0) {
-        if ((char*)active->unk160 == target) {
+        if ((char*)active->parent == target) {
             // CombatBehaviorTreeNodeObjectBase::PopActiveNode
             CombatBehaviorResource_ClearOwner((CombatBehaviorResource*)self, active);
-        } else if (active->unk148 != 2) {
+        } else if (active->status != 2) {
             if ((char*)active == target || ((bool (*)(void* a1, void* a2))CombatBehaviorThread_CheckParent)(target, active)) {
                 char* lastTarget = self->data[self->size - 1].b;  // src: GUESS (medium)
                 if (!((bool (*)(void* a1, void* a2))CombatBehaviorThread_CheckRelated)(lastTarget, self->f20)) {

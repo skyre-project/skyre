@@ -26,7 +26,7 @@ namespace {
 // Struct_140833510_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140833510_out {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long targetActor;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140833510_out) == 0x10, "Struct_140833510_out layout");
 }
@@ -139,7 +139,7 @@ namespace {
 // Struct_140833bb0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140833bb0_target {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140833bb0_target) == 0xA8, "Struct_140833bb0_target layout");
 }
@@ -147,7 +147,7 @@ namespace {
 // Struct_140833bb0_resolvedTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140833bb0_resolvedTarget {
     unsigned char _pad_0[0x20];
-    Struct_140833bb0_unk20* unk20;  // 20
+    Struct_140833bb0_unk20* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140833bb0_resolvedTarget) == 0x28, "Struct_140833bb0_resolvedTarget layout");
 }
@@ -276,7 +276,7 @@ void* CombatMagicCaster::GetMagicTarget(char* out, char* combatController__p /* 
         }
     }
     *(int*)out = delivery;
-    ((Struct_140833510_out*)out)->unk08 = payload;
+    ((Struct_140833510_out*)out)->targetActor = payload;
     return out;
 }
 
@@ -489,10 +489,10 @@ unsigned char CombatMagicCaster::CheckAlreadyCast_140833bb0(CombatController* co
     MagicItem* magicItem = self->magicItem;
     MagicCastOnTarget visitor(magicItem);  // src: GUESS (medium) visitor carrying the magic item
     if (target && (unsigned)magicItem->GetCastingType() != 2)
-        MagicTarget_VisitEffects(&target->unkA0, &visitor);
+        MagicTarget_VisitEffects(&target->magicTarget, &visitor);
     // release the handle's refcount; free when the low 10 bits reach zero
     if (resolvedTarget && ((_InterlockedExchangeAdd((volatile long*)((long long)resolvedTarget + 0x28), -1) - 1) & 0x3ff) == 0)
-        ((NiRefObject*)&resolvedTarget->unk20)->DeleteThis();
+        ((NiRefObject*)&resolvedTarget->handleRefObject)->DeleteThis();
     return visitor.flag;
 }
 

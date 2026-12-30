@@ -8,7 +8,7 @@
 namespace {
 // Struct_14173bb50_aligned: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14173bb50_aligned {
-    void* unk00;  // 00
+    void* rawBlock;  // 00  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ extern "C" void sub_14173bb50(void) {
         if (size >= 0x1000) {
             // large blocks keep the original allocation pointer 8 bytes before the aligned address
             Opaque_14173bb50_aligned* aligned = (Opaque_14173bb50_aligned*)block;  // src: GUESS (low) user-visible pointer
-            block = ((Struct_14173bb50_aligned*)aligned)[-1].unk00;
+            block = ((Struct_14173bb50_aligned*)aligned)[-1].rawBlock;
             size += 0x27;
             if ((uintptr_t)((char*)aligned - (char*)block - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();

@@ -16,7 +16,7 @@ namespace {
 // Struct_1404f7ca0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f7ca0_dst {
     unsigned char _pad_0[0x130];
-    unsigned int unk130;  // 130
+    unsigned int minHideDistance;  // 130  src: GUESS (low) (field of PathingRequestHide)
 };
 static_assert(sizeof(Struct_1404f7ca0_dst) == 0x134, "Struct_1404f7ca0_dst layout");
 }
@@ -77,7 +77,7 @@ void PathingRequestHide::CopyTo(BSPathingRequest* dst__p /* src: GUESS (medium) 
     this->BSPathingRequest::CopyTo((BSPathingRequest*)dst);
     BSPathingLocation_assign((Rec*)((long long)dst + 0x100), (const Rec*)((long long)this + 0x100));
     unsigned int unk130Bits = *(unsigned int*)((long long)this + 0x130);  // this: GUESS (low)
-    dst->unk130 = unk130Bits;
+    dst->minHideDistance = unk130Bits;
     return;  // this: GUESS (low)
 }
 

@@ -7,7 +7,7 @@
 namespace {
 // Struct_140391170_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140391170_outPtr {
-    void* unk00;  // 00
+    void* slot;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140391170_outPtr) == 0x8, "Struct_140391170_outPtr layout");
 }
@@ -30,8 +30,8 @@ extern "C" void** sub_140391170(clib::BSTArray<void>* self /* src: GUESS (medium
         count = --*(int*)&self->size;
     }
     if (count)
-        outPtr->unk00 = &((unsigned long long*)self->data)[(unsigned int)index];
+        outPtr->slot = &((unsigned long long*)self->data)[(unsigned int)index];
     else
-        outPtr->unk00 = 0;
+        outPtr->slot = 0;
     return (void**)outPtr;  // src: GUESS (low)
 }

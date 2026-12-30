@@ -30,7 +30,7 @@ struct TagScope {
 extern "C" long long* sub_1402fb710() {
     // per-thread block selected by the TLS index; holds the tag slot at +0x768
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(((char*)__readgsqword(0x58)) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((int*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TagScope tag((int*)&tlsBlock->memContext);  // src: GUESS (medium)
     if (GetStaticFormTable_guard > tlsBlock->initThreadEpoch) {
         crt_Init_thread_header(&GetStaticFormTable_guard);
         // init guard reached -1: build the table once

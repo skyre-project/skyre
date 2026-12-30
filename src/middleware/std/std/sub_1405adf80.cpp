@@ -6,7 +6,7 @@
 namespace {
 // Struct_1405adf80_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405adf80_rsi {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char capture[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405adf80_rsi) == 0x10, "Struct_1405adf80_rsi layout");
@@ -40,7 +40,7 @@ extern "C" void* sub_1405adf80(Struct_1405adf80_a1* source /* src: GUESS (low) *
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405adf80_rsi* rsi = (Struct_1405adf80_rsi*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, 0);
-    rsi->unk00 = std_BSPlatform_BSUserContent_Ref_vftable;
+    rsi->vtbl = std_BSPlatform_BSUserContent_Ref_vftable;
     Struct_1405adf80_rbx* rbx = (Struct_1405adf80_rbx*)&rsi->capture;
     rbx->callback = 0;
     char* obj = (char*)source->callback;

@@ -21,7 +21,7 @@ namespace {
 // Struct_141600d50_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141600d50_refCounted {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141600d50_refCounted) == 0x10, "Struct_141600d50_refCounted layout");
@@ -119,7 +119,7 @@ static_assert(sizeof(Struct_1415fff20_childAt68) == 0xE0, "Struct_1415fff20_chil
 namespace {
 // Struct_1415fff20_elem80: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fff20_elem80 {
-    Struct_1415fff20_unk00_3* unk00;  // 00
+    Struct_1415fff20_unk00_3* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int left;                 // 0C  src: GUESS (medium)
     unsigned int top;                 // 10  src: GUESS (medium)
@@ -518,7 +518,7 @@ void LoadOrderEntry::Update(float dt /* src: GUESS (medium) */) {
     Struct_1415fff20_elem60c* valueBox = (Struct_1415fff20_elem60c*)this->sizeText;
     (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)valueBox->unk00)->unk18)(valueBox, dt);
     Struct_1415fff20_elem80* iconImage = (Struct_1415fff20_elem80*)this->enabledIcon;
-    (*(void (**)(void*, float))(iconImage->unk00)->unk18)(iconImage, dt);
+    (*(void (**)(void*, float))(iconImage->vtbl)->unk18)(iconImage, dt);
     Struct_1415fff20_elem88* frameImage = (Struct_1415fff20_elem88*)this->statusIcon;
     (*(void (**)(void*, float))((Struct_1415fff20_unk00_3*)frameImage->unk00)->unk18)(frameImage, dt);
 }
@@ -536,7 +536,7 @@ void LoadOrderEntry::Destruct_141600d50() {
         }
     }
     Struct_141600d50_refCounted* refCounted = (Struct_141600d50_refCounted*)this->highlightTexture;  // src: GUESS (low) refcounted object at +0xB0
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     this->Destruct();
 }

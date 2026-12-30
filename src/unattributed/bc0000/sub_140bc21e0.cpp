@@ -10,8 +10,8 @@ namespace {
 // Struct_140bc21e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc21e0_entry {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long key;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc21e0_entry) == 0x18, "Struct_140bc21e0_entry layout");
 }
@@ -29,11 +29,11 @@ extern "C" unsigned int sub_140bc21e0(clib::BSTArray<void>* array /* src: GUESS 
         if (result != 0xFFFFFFFFu)
             break;
         Struct_140bc21e0_entry* entry = (Struct_140bc21e0_entry*)*(char**)((char*)array->data + byteOffset);  // src: GUESS (medium) held array element
-        volatile long* refCount = (volatile long*)&entry->unk08;  // src: GUESS (high) refcount at +8
+        volatile long* refCount = (volatile long*)&entry->refCount;  // src: GUESS (high) refcount at +8
         bool matched = false;  // src: GUESS (high) entry key compare result
         if (entry) {
             _InterlockedIncrement(refCount);  // hold the entry across the compare
-            if (entry->unk10 == *key)
+            if (entry->key == *key)
                 matched = true;
         }
         if (entry && _InterlockedExchangeAdd(refCount, -1) == 1)  // last reference dropped

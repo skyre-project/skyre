@@ -292,7 +292,7 @@ namespace {
 // Struct_MovementHandlerAgentAngleController_vftable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_MovementHandlerAgentAngleController_vftable {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* movementHandlerAgentAngleControllerVtbl;  // 18  src: GUESS (medium)
 };
 }
 
@@ -300,7 +300,7 @@ namespace {
 // Struct_MovementHandlerAgentSpeedPassThrough_vftable: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_MovementHandlerAgentSpeedPassThrough_vftable {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* movementHandlerAgentSpeedPassThroughVtbl;  // 18  src: GUESS (medium)
 };
 }
 
@@ -308,7 +308,7 @@ namespace {
 // Struct_MovementHandlerAgentAnglePassThrough_vftable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_MovementHandlerAgentAnglePassThrough_vftable {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* movementHandlerAgentAnglePassThroughVtbl;  // 18  src: GUESS (medium)
 };
 }
 
@@ -316,7 +316,7 @@ namespace {
 // Struct_14122c3a0_instance: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122c3a0_instance {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* movementHandlerAgentDirectionPassThroughVtbl;  // 18  src: GUESS (medium)
 };
 }
 
@@ -350,7 +350,7 @@ namespace {
 // Struct_1404f7e60_subobject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f7e60_subobject {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f7e60_subobject) == 0x18, "Struct_1404f7e60_subobject layout");
 }
@@ -359,7 +359,7 @@ namespace {
 // Struct_14073c7e0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073c7e0_inner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073c7e0_inner) == 0x18, "Struct_14073c7e0_inner layout");
 }
@@ -368,7 +368,7 @@ namespace {
 // Struct_141217e40_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141217e40_payload {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141217e40_payload) == 0x18, "Struct_141217e40_payload layout");
 }
@@ -377,7 +377,7 @@ namespace {
 // Struct_1412306f0_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412306f0_subobj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412306f0_subobj) == 0x18, "Struct_1412306f0_subobj layout");
 }
@@ -429,7 +429,7 @@ namespace {
 // Struct_1404f4d20_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f4d20_obj {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;  // 100
+    unsigned int minFleeDistance;  // 100  src: GUESS (low) (field of PathingRequestFlee)
 };
 static_assert(sizeof(Struct_1404f4d20_obj) == 0x104, "Struct_1404f4d20_obj layout");
 }
@@ -482,9 +482,9 @@ namespace {
 // Struct_1407a75d0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a75d0_obj {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* movementPlannerAgentDirectControlVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int lock;  // 28  src: GUESS (low) (field of MovementPlannerAgentDirectControl)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1407a75d0_obj) == 0x30, "Struct_1407a75d0_obj layout");
@@ -496,7 +496,7 @@ namespace {
 // Struct_1407aa9a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407aa9a0_obj {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* movementTweenerAgentAnimationDrivenVtbl;                        // 18  src: GUESS (medium)
     void* isTweening;                        // 20  src: GUESS (low) (field of MovementTweenerAgentAnimationDriven)
     void* movementControllerNPC;                        // 28  src: GUESS (low) (field of MovementTweenerAgentAnimationDriven)
     unsigned int refHandle;                 // 30  src: GUESS (low) (field of MovementTweenerAgentAnimationDriven)
@@ -527,7 +527,7 @@ namespace {
 // Struct_1407db450_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407db450_obj {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int lastFade;  // 18  src: GUESS (low) (field of BGShkMatFadeController)
 };
 static_assert(sizeof(Struct_1407db450_obj) == 0x1C, "Struct_1407db450_obj layout");
 }
@@ -611,7 +611,7 @@ static_assert(sizeof(Struct_14098d720_obj) == 0x20, "Struct_14098d720_obj layout
 namespace {
 // Struct_141168f20_msgData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141168f20_msgData {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long str;           // 10  src: GUESS (low) (field of BSUIMessageData)
     unsigned long long fixedStr;           // 18  src: GUESS (low) (field of BSUIMessageData)
@@ -637,7 +637,7 @@ static_assert(sizeof(Struct_1412371b0_msg) == 0x18, "Struct_1412371b0_msg layout
 namespace {
 // Struct_1407a5510_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a5510_object {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
     int myHandle;                          // 20  src: GUESS (low) (field of MovementHandlerAgentPlayerControlsActionTrigger)
@@ -649,7 +649,7 @@ static_assert(sizeof(Struct_1407a5510_object) == 0x28, "Struct_1407a5510_object 
 namespace {
 // Struct_1408633b0_threat: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408633b0_threat {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -673,7 +673,7 @@ static_assert(sizeof(Struct_1408633b0_threat) == 0x68, "Struct_1408633b0_threat 
 namespace {
 // Struct_14089b780_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089b780_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -689,7 +689,7 @@ static_assert(sizeof(Struct_14089b780_obj) == 0x40, "Struct_14089b780_obj layout
 namespace {
 // Struct_140cd86e0_audio: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd86e0_audio {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long outputFormat;           // 18  src: GUESS (low) (field of BSXAudio2Audio)
     unsigned long long unk20;           // 20
@@ -705,7 +705,7 @@ namespace {
 // Struct_141220ff0_creator: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141220ff0_creator {
     unsigned char _pad_0[0x18];
-    void* unk18;  // +18
+    void* movementHandlerAgentTranslationControllerVtbl;  // +18  src: GUESS (medium)
     void* unk20;  // +20
     unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
     unsigned int unk38;                 // 38
@@ -716,9 +716,9 @@ static_assert(sizeof(Struct_141220ff0_creator) == 0x40, "Struct_141220ff0_creato
 namespace {
 // Struct_1412273f0_monitor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412273f0_monitor {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
+    void* movementPathManagerAgentLoadedAreaMonitorVtbl;                        // 18  src: GUESS (medium)
     int myID;                          // 20  src: GUESS (low) (field of MovementPathManagerAgentLoadedAreaMonitor)
     unsigned char _pad_24[0x4];
     void* pathingSolution;  // 28  src: GUESS (low) (field of MovementPathManagerAgentLoadedAreaMonitor)
@@ -729,9 +729,9 @@ static_assert(sizeof(Struct_1412273f0_monitor) == 0x30, "Struct_1412273f0_monito
 namespace {
 // Struct_141229a60_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141229a60_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
+    void* movementAgentPathFollowerVirtualVtbl;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
@@ -749,7 +749,7 @@ namespace {
 // Struct_14122cd20_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122cd20_handler {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* movementHandlerAgentLargeDeltaIdleVtbl;                        // 18  src: GUESS (medium)
     void* movementControllerNPC;                        // 20  src: GUESS (low) (field of MovementHandlerAgentLargeDeltaIdle)
     int hasTriggeredIdle;                          // 28  src: GUESS (low) (field of MovementHandlerAgentLargeDeltaIdle)
     unsigned char _pad_2C[0x4];
@@ -796,7 +796,7 @@ struct Opaque_140485510_raw;
 namespace {
 // Struct_14044fa70_selector: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044fa70_selector {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* refCount;                        // 08  src: GUESS (low)
     void* target;                        // 10  src: GUESS (low) (field of BGSPackageDataTargetSelector)
 };
@@ -806,7 +806,7 @@ static_assert(sizeof(Struct_14044fa70_selector) == 0x18, "Struct_14044fa70_selec
 namespace {
 // Struct_140830bd0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140830bd0_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -817,7 +817,7 @@ static_assert(sizeof(Struct_140830bd0_obj) == 0x18, "Struct_140830bd0_obj layout
 namespace {
 // Struct_1408414b0_cloak: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408414b0_cloak {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int _refCount;                          // 08  src: GUESS (low) (field of CombatMagicCasterCloak)
     unsigned char _pad_C[0x4];
     long long inventoryItem;  // 10  src: GUESS (low) (field of CombatMagicCasterCloak)
@@ -828,7 +828,7 @@ static_assert(sizeof(Struct_1408414b0_cloak) == 0x18, "Struct_1408414b0_cloak la
 namespace {
 // Struct_14044f8c0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044f8c0_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned long long refCount;           // 10  src: GUESS (low)
     unsigned long long packageLocation;           // 18  src: GUESS (low) (field of BGSPackageDataLocation)
@@ -839,7 +839,7 @@ static_assert(sizeof(Struct_14044f8c0_obj) == 0x20, "Struct_14044f8c0_obj layout
 namespace {
 // Struct_140831510_caster: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140831510_caster {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int _refCount;                 // 08  src: GUESS (low) (field of CombatMagicCasterOffensive)
     unsigned char _pad_C[0x4];
     void* inventoryItem;  // 10  src: GUESS (low) (field of CombatMagicCasterOffensive)
@@ -853,7 +853,7 @@ static_assert(sizeof(Struct_140831510_caster) == 0x30, "Struct_140831510_caster 
 namespace {
 // Struct_1408326c0_ward: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408326c0_ward {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int _refCount;                          // 08  src: GUESS (low) (field of CombatMagicCasterWard)
     unsigned char _pad_C[0x4];
     void* inventoryItem;  // 10  src: GUESS (low) (field of CombatMagicCasterWard)
@@ -2248,7 +2248,7 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataLocation() {
         obj->refCount = 1;
         obj->refCount = 0;
         // first vtable pair is written before the +0x18 sub-object is built
-        obj->unk00 = BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle_PackageLocation_RefkPackageDataL_vftable;
+        obj->vtbl = BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle_PackageLocation_RefkPackageDataL_vftable;
         obj->unk08 = BGSPackageDataPointerTemplate_IPackageDataAIWorldLocationHandle_PackageLocation_RefkPackageDataL_vftable_IPack;
         obj->packageLocation = 0;
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -2297,7 +2297,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataTargetSelector() {
             return 0;
         selector->refCount = (void*)1;
         selector->refCount = 0;
-        selector->unk00 = BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName_vftable;
+        selector->vtbl = BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName_vftable;
         selector->target = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -4739,7 +4739,7 @@ BSPathingRequest* BSTDerivedCreator::Create_PathingRequestFlee() {
             return nullptr;
         ((PathingRequest*)obj)->Construct_1404e3260();  // src: GUESS (low)
         (*(void**)obj) = PathingRequestFlee_vftable;
-        ((Struct_1404f4d20_obj*)obj)->unk100 = 0x43000000u;  // 128.0f
+        ((Struct_1404f4d20_obj*)obj)->minFleeDistance = 0x43000000u;  // 128.0f
         return obj;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -5000,7 +5000,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_PathingRequestLOS() {
         // embedded subobject at +0x108, initialised by two helpers
         Struct_1404f7e60_subobject* subobject = (Struct_1404f7e60_subobject*)&request->ignoreLocations;  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor((char*)subobject);
-        BSTArrayBase_ctor((char*)&subobject->unk10);
+        BSTArrayBase_ctor((char*)&subobject->count);
         *(long long*)&request->ignoreLocationRadius = 0x43fa0000;  // src: GUESS (confidence: medium) (read off the code: member PathingRequestLOS)
         *(long long*)&request->searchCenter.y = 0;
         *(int*)&request->searchCenterRadius = 0;
@@ -5164,11 +5164,11 @@ RefrInteraction* BSTDerivedCreator::CreateImpl_MountInteraction() {
         *(void**)mountInteraction = MountInteraction_vftable;
         Struct_14073c7e0_inner* inner = (Struct_14073c7e0_inner*)&mountInteraction->copyOnMountChannelA;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor((char*)inner);
-        BSTArrayBase_ctor((char*)&inner->unk10);
+        BSTArrayBase_ctor((char*)&inner->count);
         Struct_14073c7e0_fn initArgs;  // src: GUESS (low)
         initArgs.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         initArgs.owner = inner;
-        BSTArrayBase_InitialReserve(&inner->unk10, (void***)&initArgs, 2, 8);
+        BSTArrayBase_InitialReserve(&inner->count, (void***)&initArgs, 2, 8);
         return mountInteraction;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -5339,7 +5339,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentPlayerControlsA
         if (!object)
             return 0;
         ((MovementHandlerAgent*)object)->Construct();  // base ctor; src: GUESS (low)
-        object->unk00 = MovementHandlerAgentPlayerControlsActionTrigger_vftable;
+        object->vtbl = MovementHandlerAgentPlayerControlsActionTrigger_vftable;
         object->unk18 = MovementHandlerAgentPlayerControlsActionTrigger_vftable_IMovementHandlerAgent;
         object->myHandle = 0;
         return (MovementAgent*)(object);  // src: GUESS (low)
@@ -5476,9 +5476,9 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPlannerAgentDirectControl()
             return 0;
         obj->Construct();  // src: GUESS (low)
         *(void**)obj = MovementPlannerAgentDirectControl_vftable;
-        ((Struct_1407a75d0_obj*)obj)->unk18 = MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent;
+        ((Struct_1407a75d0_obj*)obj)->movementPlannerAgentDirectControlVtbl = MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent;
         *(void**)&obj->registerInterface = 0;
-        BSReadWriteLock_ctor(&((Struct_1407a75d0_obj*)obj)->unk28);  // src: GUESS (low)
+        BSReadWriteLock_ctor(&((Struct_1407a75d0_obj*)obj)->lock);  // src: GUESS (low)
         *(unsigned long long*)&obj->targetVectorEulerAnglesX = 0;
         obj->targetDirectionZ = 0;
         obj->targetVectorEulerAnglesX = NiPoint3_ZERO;
@@ -5611,7 +5611,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentAnimationDriven
         if (obj) {
             MovementTweenerAgent_ctor(obj);  // src: GUESS (low)
             (*(void**)obj) = MovementTweenerAgentAnimationDriven_vftable;
-            ((Struct_1407aa9a0_obj*)obj)->unk18 = MovementTweenerAgentAnimationDriven_vftable_IMovementTweenerAgent;
+            ((Struct_1407aa9a0_obj*)obj)->movementTweenerAgentAnimationDrivenVtbl = MovementTweenerAgentAnimationDriven_vftable_IMovementTweenerAgent;
             ((Struct_1407aa9a0_obj*)obj)->isTweening = 0;
             ((Struct_1407aa9a0_obj*)obj)->movementControllerNPC = 0;
             ((Struct_1407aa9a0_obj*)obj)->refHandle = 0;
@@ -8522,7 +8522,7 @@ BShkNonTransformController* BSTDerivedCreator::Create_BGShkMatFadeController() {
         obj->source = 0;
         obj->target = 0;
         (*(void**)obj) = BGShkMatFadeController_vftable;
-        ((Struct_1407db450_obj*)obj)->unk18 = 0x7F7FFFEEu;  // float bit pattern, large value
+        ((Struct_1407db450_obj*)obj)->lastFade = 0x7F7FFFEEu;  // float bit pattern, large value
     }
     return obj;  // src: GUESS (low)
 }
@@ -9089,11 +9089,11 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterOffensive() {
     if (!caster)
         return 0;
     // First vtable is written, then overwritten below; the second value is the final one.
-    caster->unk00 = NiRefObject_vftable;
+    caster->vtbl = NiRefObject_vftable;
     caster->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     caster->inventoryItem = 0;
-    caster->unk00 = CombatMagicCasterOffensive_vftable;
+    caster->vtbl = CombatMagicCasterOffensive_vftable;
     caster->startCastTimer = 0;
     caster->stopCastTimer = 0;
     return (CombatObject*)(caster);  // src: GUESS (low)
@@ -9146,11 +9146,11 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterWard() {
     Struct_1408326c0_ward* ward = (Struct_1408326c0_ward*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
     if (!ward)
         return 0;
-    ward->unk00 = NiRefObject_vftable;
+    ward->vtbl = NiRefObject_vftable;
     ward->_refCount = 0;
     _InterlockedIncrement(&(*(volatile long*)&NiRefObject_ms_uiObjects));
     ward->inventoryItem = 0;
-    ward->unk00 = CombatMagicCasterWard_vftable;
+    ward->vtbl = CombatMagicCasterWard_vftable;
     ward->cooldownTimer = 0;
     return (CombatObject*)(ward);  // src: GUESS (low)
 }
@@ -9205,10 +9205,10 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterSummon() {
     Struct_140830bd0_obj* summon = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
     if (summon) {
         summon->unk08 = 0;
-        summon->unk00 = NiRefObject_vftable;  // first vtable
+        summon->vtbl = NiRefObject_vftable;  // first vtable
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         summon->unk10 = 0;
-        summon->unk00 = CombatMagicCasterSummon_vftable;  // final vtable
+        summon->vtbl = CombatMagicCasterSummon_vftable;  // final vtable
     }
     return (CombatObject*)(summon);  // src: GUESS (low)
 }
@@ -9289,10 +9289,10 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterCloak() {
     if (cloak) {
         cloak->_refCount = 0;
         // first vtable store, then refcount++ on the NiRefObject base
-        cloak->unk00 = NiRefObject_vftable;
+        cloak->vtbl = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         cloak->inventoryItem = 0;
-        cloak->unk00 = CombatMagicCasterCloak_vftable;
+        cloak->vtbl = CombatMagicCasterCloak_vftable;
     }
     return (CombatObject*)(cloak);  // src: GUESS (low)
 }
@@ -9316,10 +9316,10 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterLight() {
     Struct_140830bd0_obj* obj = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) new object from MM allocation
     if (obj) {
         obj->unk08 = 0;
-        obj->unk00 = NiRefObject_vftable;
+        obj->vtbl = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         obj->unk10 = 0;
-        obj->unk00 = CombatMagicCasterLight_vftable;
+        obj->vtbl = CombatMagicCasterLight_vftable;
     }
     return (CombatObject*)(obj);  // src: GUESS (low)
 }
@@ -9342,10 +9342,10 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterInvisibility() {
     Struct_140830bd0_obj* instance = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
     if (instance) {
         instance->unk08 = 0;
-        instance->unk00 = NiRefObject_vftable;
+        instance->vtbl = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         instance->unk10 = 0;
-        instance->unk00 = CombatMagicCasterInvisibility_vftable;
+        instance->vtbl = CombatMagicCasterInvisibility_vftable;
     }
     return (CombatObject*)(instance);  // src: GUESS (low)
 }
@@ -9373,10 +9373,10 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterBoundItem() {
     if (obj) {
         obj->unk08 = 0;
         // First vtable is the base-class one; it is replaced below by the final one.
-        obj->unk00 = NiRefObject_vftable;
+        obj->vtbl = NiRefObject_vftable;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         obj->unk10 = 0;
-        obj->unk00 = CombatMagicCasterBoundItem_vftable;
+        obj->vtbl = CombatMagicCasterBoundItem_vftable;
     }
     return (CombatObject*)(obj);  // src: GUESS (low)
 }
@@ -9401,10 +9401,10 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterArmor() {
     Struct_140830bd0_obj* armor = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
     if (armor) {
         armor->unk08 = 0;
-        armor->unk00 = NiRefObject_vftable;  // vtable store
+        armor->vtbl = NiRefObject_vftable;  // vtable store
         _InterlockedIncrement((volatile long*)&(*(int*)&NiRefObject_ms_uiObjects));  // global refcount bump
         armor->unk10 = 0;
-        armor->unk00 = CombatMagicCasterArmor_vftable;  // second vtable store, same slot
+        armor->vtbl = CombatMagicCasterArmor_vftable;  // second vtable store, same slot
     }
     return (CombatObject*)(armor);  // src: GUESS (low)
 }
@@ -9427,10 +9427,10 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatMagicCasterTargetEffect() {
     obj = (Struct_140830bd0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
     if (obj) {
         obj->unk08 = 0;
-        obj->unk00 = NiRefObject_vftable;
+        obj->vtbl = NiRefObject_vftable;
         _InterlockedIncrement((volatile long*)&(*(int*)&NiRefObject_ms_uiObjects));
         obj->unk10 = 0;
-        obj->unk00 = CombatMagicCasterTargetEffect_vftable;
+        obj->vtbl = CombatMagicCasterTargetEffect_vftable;
     }
     return (CombatObject*)(obj);  // src: GUESS (low)
 }
@@ -9597,11 +9597,11 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatThreat() {
     threat = (Struct_1408633b0_threat*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68ULL, 0u, false);  // src: GUESS (low)
     if (!threat)
         return 0;
-    threat->unk00 = NiRefObject_vftable;
+    threat->vtbl = NiRefObject_vftable;
     threat->refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     threat->unk10 = 0;
-    threat->unk00 = CombatThreat_vftable;
+    threat->vtbl = CombatThreat_vftable;
     threat->unk18 = 0;
     threat->unk20 = 0;
     threat->unk28 = 0;
@@ -9637,10 +9637,10 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatFlankingSearchData() {
         return 0;
     Struct_14089b780_obj* obj = (Struct_14089b780_obj*)mem;  // src: GUESS (medium)
     // +0 is written twice; the second store (DAT_14195ca70) is the one that remains.
-    obj->unk00 = NiRefObject_vftable;
+    obj->vtbl = NiRefObject_vftable;
     obj->refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    obj->unk00 = CombatFlankingSearchData_vftable;
+    obj->vtbl = CombatFlankingSearchData_vftable;
     obj->unk10 = 0;
     obj->unk18 = 0;
     obj->unk20 = 0;
@@ -10212,7 +10212,7 @@ BSAudio* BSTDerivedCreator::CreateImpl_BSXAudio2Audio() {
             return 0;
         ((char* (*)(char* obj /* src: GUESS (low) */))BSAudio_ctor)((char*)audio);  // src: GUESS (low)
         // first qword is the vtable pointer
-        audio->unk00 = BSXAudio2Audio_vftable;
+        audio->vtbl = BSXAudio2Audio_vftable;
         audio->unk40 = 0;
         ((BSXAudio2Audio*)audio)->XAudio = nullptr;
         ((BSXAudio2Audio*)audio)->masteringVoice = nullptr;
@@ -10266,7 +10266,7 @@ unsigned short* BSTDerivedCreator::CreateImpl_BSUIMessageData() {
         return 0;
     // zero the 16-bit field at +0x8 before setting the vtable and the rest
     msgData[4] = 0;
-    ((Struct_141168f20_msgData*)msgData)->unk00 = BSUIMessageData_vftable;
+    ((Struct_141168f20_msgData*)msgData)->vtbl = BSUIMessageData_vftable;
     ((Struct_141168f20_msgData*)msgData)->str = 0;
     ((Struct_141168f20_msgData*)msgData)->fixedStr = 0;
     ((Struct_141168f20_msgData*)msgData)->data = 0;
@@ -10508,7 +10508,7 @@ MovementMessage* BSTDerivedCreator::CreateImpl_MovementMessageWarpToMultiple() {
         *(void**)msg = MovementMessageWarpToMultiple_vftable;  // vtable pointer stored at object offset 0
         Struct_141217e40_payload* payload = (Struct_141217e40_payload*)&msg->locationsA;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor((char*)payload);
-        BSTArrayBase_ctor((char*)&payload->unk10);
+        BSTArrayBase_ctor((char*)&payload->count);
         return msg;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -10758,7 +10758,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentTranslationController()
         ((MovementHandlerAgent*)rawMem)->Construct();
         // Vtable-style stores into the freshly constructed object
         ((void**)creator)[0] = MovementHandlerAgentTranslationController_vftable;
-        creator->unk18 = MovementHandlerAgentTranslationController_vftable_IMovementHandlerAgent;
+        creator->movementHandlerAgentTranslationControllerVtbl = MovementHandlerAgentTranslationController_vftable_IMovementHandlerAgent;
         creator->unk20 = MovementHandlerAgentTranslationController_vftable_IMovementSetTranslationControllerType;
         *(char*)&creator->unk28 = 0;  // src: GUESS (low) (flag byte at 0x28)
         *(void**)&creator->unk28[8] = 0;
@@ -10929,8 +10929,8 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPathManagerAgentLoadedAreaM
     if (!monitor)
         return 0;
     ((MovementPathManagerAgent*)monitor)->Construct();  // src: GUESS (low)
-    monitor->unk00 = MovementPathManagerAgentLoadedAreaMonitor_vftable;  // vtable slot at offset 0
-    monitor->unk18 = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;  // second vtable slot at offset 0x18
+    monitor->vtbl = MovementPathManagerAgentLoadedAreaMonitor_vftable;  // vtable slot at offset 0
+    monitor->movementPathManagerAgentLoadedAreaMonitorVtbl = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;  // second vtable slot at offset 0x18
     monitor->myID = 0;
     monitor->pathingSolution = 0;
     return (MovementAgent*)(monitor);  // src: GUESS (low)
@@ -10996,8 +10996,8 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerVirtual() 
     Struct_141229a60_obj* obj = (Struct_141229a60_obj*)instance;  // src: GUESS (medium)
     if (instance) {
         instance->MovementAgent::Construct();  // src: GUESS (low)
-        obj->unk00 = MovementAgentPathFollowerVirtual_vftable;
-        obj->unk18 = MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent;
+        obj->vtbl = MovementAgentPathFollowerVirtual_vftable;
+        obj->movementAgentPathFollowerVirtualVtbl = MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent;
         obj->unk20 = MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent;
         obj->unk28 = MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing;
         obj->unk30 = MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing;
@@ -11036,7 +11036,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentAngleController() {
     ((MovementHandlerAgent*)controller)->Construct();  // src: GUESS (low)
     // install vtable at offset 0 and the second vtable-like pointer at slot 3
     *controller = MovementHandlerAgentAngleController_vftable;
-    ((Struct_MovementHandlerAgentAngleController_vftable*)controller)->unk18 = MovementHandlerAgentAngleController_vftable_IMovementHandlerAgent;
+    ((Struct_MovementHandlerAgentAngleController_vftable*)controller)->movementHandlerAgentAngleControllerVtbl = MovementHandlerAgentAngleController_vftable_IMovementHandlerAgent;
     return controller;  // src: GUESS (low)
 }
 
@@ -11097,7 +11097,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentSpeedPassThrough() {
         ((MovementHandlerAgent*)obj)->Construct();
         // Install the derived vtable at slot 0 and the second vtable pointer at slot 3.
         *handler = MovementHandlerAgentSpeedPassThrough_vftable;
-        ((Struct_MovementHandlerAgentSpeedPassThrough_vftable*)handler)->unk18 = MovementHandlerAgentSpeedPassThrough_vftable_IMovementHandlerAgent;
+        ((Struct_MovementHandlerAgentSpeedPassThrough_vftable*)handler)->movementHandlerAgentSpeedPassThroughVtbl = MovementHandlerAgentSpeedPassThrough_vftable_IMovementHandlerAgent;
         return handler;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -11128,7 +11128,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentAnglePassThrough() {
         mem->Construct();  // base ctor: MovementHandlerAgent::MovementHandlerAgent
         // primary vtable at offset 0, secondary vtable at offset 0x18
         *obj = MovementHandlerAgentAnglePassThrough_vftable;
-        ((Struct_MovementHandlerAgentAnglePassThrough_vftable*)obj)->unk18 = MovementHandlerAgentAnglePassThrough_vftable_IMovementHandlerAgent;
+        ((Struct_MovementHandlerAgentAnglePassThrough_vftable*)obj)->movementHandlerAgentAnglePassThroughVtbl = MovementHandlerAgentAnglePassThrough_vftable_IMovementHandlerAgent;
         return obj;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -11160,7 +11160,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentDirectionPassThrough() 
         ((MovementHandlerAgent*)instance)->Construct();  // src: GUESS (low)
         // Install the vtables of the derived class over the base ones.
         instance[0] = MovementHandlerAgentDirectionPassThrough_vftable;
-        ((Struct_14122c3a0_instance*)instance)->unk18 = MovementHandlerAgentDirectionPassThrough_vftable_IMovementHandlerAgent;
+        ((Struct_14122c3a0_instance*)instance)->movementHandlerAgentDirectionPassThroughVtbl = MovementHandlerAgentDirectionPassThrough_vftable_IMovementHandlerAgent;
         return instance;  // src: GUESS (low)
     } catch (...) {
         throw;
@@ -11229,7 +11229,7 @@ void** BSTDerivedCreator::CreateImpl_MovementHandlerAgentLargeDeltaIdle() {
             return nullptr;
         ((MovementHandlerAgent*)rawMem)->Construct();
         *(void**)handler = MovementHandlerAgentLargeDeltaIdle_vftable;
-        handler->unk18 = MovementHandlerAgentLargeDeltaIdle_vftable_IMovementHandlerAgent;
+        handler->movementHandlerAgentLargeDeltaIdleVtbl = MovementHandlerAgentLargeDeltaIdle_vftable_IMovementHandlerAgent;
         handler->movementControllerNPC = nullptr;
         handler->hasTriggeredIdle = 0;
         return (void**)handler;  // src: GUESS (low)
@@ -11322,7 +11322,7 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementTweenerArbiter() {
         arbiter->myID = 0;
         Struct_1412306f0_subobj* subobj = (Struct_1412306f0_subobj*)&arbiter->agentsA;  // src: GUESS (low) embedded sub-object at +0x160
         BSTArrayHeapAllocator_ctor((char*)subobj);
-        BSTArrayBase_ctor((char*)&subobj->unk10);
+        BSTArrayBase_ctor((char*)&subobj->count);
         arbiter->registerInterface = 0;
         unsigned tlsIndex = (g_tls_index);  // src: GUESS (medium) TLS slot index
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (size_t)tlsIndex * 8);  // per-thread block for gs:[0x58][idx] (src: GUESS (low))

@@ -9,7 +9,7 @@ namespace {
 // Struct_140cbfcd0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cbfcd0_v6 {
     long long symbolName;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long entryObject;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbfcd0_v6) == 0x10, "Struct_140cbfcd0_v6 layout");
 }
@@ -33,6 +33,6 @@ extern "C" unsigned int sub_140cbfcd0(hkPackfileData* self, __int64 symbolName, 
     unsigned int result = unk78->count + 1;
     unk78->count = result;
     entry->symbolName = symbolName;
-    entry->unk08 = object;
+    entry->entryObject = object;
     return result;
 }

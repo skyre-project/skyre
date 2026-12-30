@@ -14,7 +14,7 @@ namespace {
 // Struct_14033f2a0_spellList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033f2a0_spellList {
     unsigned char _pad_0[0xD8];
-    char* unkD8;  // D8
+    char* fullName;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033f2a0_spellList) == 0xE0, "Struct_14033f2a0_spellList layout");
 }
@@ -42,11 +42,11 @@ extern "C" char sub_14033f2a0(TESObjectREFR* self /* src: GUESS (medium) */, Spe
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (low)
     *out = hasSpell;
     // debug flag in the thread-local block gates the log call
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         Struct_14033f2a0_spellList* spellList = (Struct_14033f2a0_spellList*)actor->data.objectReference;  // src: GUESS (low)
         ConsoleLog* logHandle = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
         char* name1 = (char*)target->GetFormEditorID();  // src: GUESS (low)
-        char* name2 = (char*)((NiObject*)&spellList->unkD8)->AsFadeNode();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+        char* name2 = (char*)((NiObject*)&spellList->fullName)->AsFadeNode();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
         ConsoleLog_PrintLine(logHandle, str_SHasSpellSF, name2, name1, hasSpell);
     }
     return 1;

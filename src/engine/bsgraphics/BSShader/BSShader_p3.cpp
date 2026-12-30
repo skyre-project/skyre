@@ -19,7 +19,7 @@ namespace {
 // Struct_141578930_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141578930_params {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float alpha;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141578930_params) == 0x34, "Struct_141578930_params layout");
 }
@@ -48,7 +48,7 @@ struct RefDrop {
 void BSShader::sub_141578930(const NiAlphaProperty* byteScale /* src: GUESS (medium) */, const char* params /* src: GUESS (medium) */) {
     SKD_FN(141578930);
     (void)((void*)this);
-    unsigned int scaled = (float)(const uint8_t)byteScale->alphaThreshold * *(const float*)&((Struct_141578930_params*)params)->unk30;  // src: GUESS (medium)
+    unsigned int scaled = (float)(const uint8_t)byteScale->alphaThreshold * *(const float*)&((Struct_141578930_params*)params)->alpha;  // src: GUESS (medium)
     float normalized = (float)scaled * 0.0039215689f;  // src: GUESS (medium)
     // Only mark the dirty flag when the stored value actually changes.
     if (g_BSShaderAccumulator_RenderBatches_1ef40_float != normalized) {

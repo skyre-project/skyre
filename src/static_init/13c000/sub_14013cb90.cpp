@@ -6,7 +6,7 @@
 namespace {
 // Struct_14013cb90_d: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of UI_Text, field names from there)
 struct Struct_14013cb90_d {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     char unk58;                         // 58
     unsigned char _pad_59[0xF];
@@ -50,7 +50,7 @@ extern "C" char* sub_14013cb90(void* al, char* first, char* last, char* dest) {
   for (; first != last; first += 0xe8) {
     Struct_14013cb90_d* d = (Struct_14013cb90_d*)g.last;
     UI_element_ctor_2ddc0(d, first);
-    d->unk00 = vtbl_141b59f80;
+    d->vtbl = vtbl_141b59f80;
     d->unk68 = 0;
     d->unk70 = 0xf;
     d->unk58 = 0;

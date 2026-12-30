@@ -20,7 +20,7 @@ namespace {
 // Struct_140271300_DAT_1431a5480: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140271300_DAT_1431a5480 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* itemExtra;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140271300_DAT_1431a5480) == 0x18, "Struct_140271300_DAT_1431a5480 layout");
 }
@@ -233,7 +233,7 @@ bool TESLevCharacter::Load(TESFile* mod) {
                     TagScope tag(0x65);
                     ExtraDataItem* item = new ExtraDataItem();  // src: GUESS (medium) extra data item
                     ContainerItemExtra_Load((char*)item, mod);
-                    ((Struct_140271300_DAT_1431a5480*)TESLevCharacter_Load_plastload)->unk10 = item;
+                    ((Struct_140271300_DAT_1431a5480*)TESLevCharacter_Load_plastload)->itemExtra = item;
                     TESLevCharacter_Load_plastload = nullptr;
                 }
             }

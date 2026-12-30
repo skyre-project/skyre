@@ -7,7 +7,7 @@ namespace {
 // Struct_140e8ea00_self: a record only this function uses, as far as it is known; src: SHAPE (used as GTessellator by the code it comes from or goes to, field names from there)
 struct Struct_140e8ea00_self {
     unsigned char _pad_0[0x1E0];
-    unsigned char unk1E0[0xF8];         // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char EventVertices[0xF8];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GTessellator)
     unsigned char Triangles[0x8];          // 2D8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e8ea00_self) == 0x2E0, "Struct_140e8ea00_self layout");
@@ -58,7 +58,7 @@ bool GTessellator::TryAddTriangle(uint32_t vertexA /* src: GUESS (medium) */, ui
     tri.b = vertexB & 0xBFFFFFFFu;
     tri.c = vertexC & 0xBFFFFFFFu;
 
-    const PagedPoints* pts = reinterpret_cast<const PagedPoints*>((char*)&self->unk1E0);
+    const PagedPoints* pts = reinterpret_cast<const PagedPoints*>((char*)&self->EventVertices);
     const Point2D& pointA = GetPoint(pts, vertexA & 0xBFFFFFFFu);
     const Point2D& pointB = GetPoint(pts, vertexB & 0xBFFFFFFFu);
     const Point2D& pointC = GetPoint(pts, vertexC & 0xBFFFFFFFu);

@@ -8,7 +8,7 @@ namespace {
 // Struct_1415c5660_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c5660_self {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* item;  // 68  src: GUESS (medium)
     unsigned char _pad_70[0x19A];
     char unk20A;  // 20A
     unsigned char _pad_20B[0x5];
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1415c5660_self) == 0x210, "Struct_1415c5660_self lay
 extern "C" void* SendMarketplaceItemEvent(unsigned int, void*);  // 1415c1930
 
 extern "C" void* sub_1415c5660(Struct_1415c5660_self* self /* src: GUESS (medium) */) {
-    Opaque_1415c5660_callResult* callResult = (Opaque_1415c5660_callResult*)SendMarketplaceItemEvent(0xFu, self->unk68);  // src: GUESS (medium)
+    Opaque_1415c5660_callResult* callResult = (Opaque_1415c5660_callResult*)SendMarketplaceItemEvent(0xFu, self->item);  // src: GUESS (medium)
     self->unk20A = 1;  // flag byte set after the call
     return callResult;  // src: GUESS (low)
 }

@@ -32,7 +32,7 @@ namespace {
 // Struct_1408eb440_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408eb440_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
@@ -104,7 +104,7 @@ unsigned int CombatPathT_WeightedMultiGoal_Refs::IsPathValid() {
     RefGuard_1408eb440 guard;  // src: GUESS (medium) holds aref to the pointer at this+0x38
     guard.p = (char*)this->request;
     if (guard.p)
-        _InterlockedIncrement((volatile long*)&((Struct_1408eb440_p*)guard.p)->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_1408eb440_p*)guard.p)->refCount[0]);
     unsigned char lookupOk = CombatPathManager_QueueRequest((long long)CombatPathManager_pInstance, (long long)this, (Struct_1408dc9d0*)&guard.p);  // src: GUESS (medium) bool result of the lookup
     return (unsigned int)(unsigned char)(lookupOk);
 }

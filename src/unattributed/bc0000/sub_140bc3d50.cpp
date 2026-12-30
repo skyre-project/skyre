@@ -8,7 +8,7 @@ namespace {
 // Struct_140bc3d50_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc3d50_refObj {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc3d50_refObj) == 0x10, "Struct_140bc3d50_refObj layout");
 }
@@ -23,7 +23,7 @@ extern "C" void sub_140bc3d50(int* self, size_t idx, unsigned int n) {
             Struct_140bc3d50_refObj* refObj = (Struct_140bc3d50_refObj*)*(void**)entry;  // src: GUESS (medium) (refcounted object pointer)
             if (refObj != nullptr) {
                 // Refcount lives at +8; the last reference triggers the vtable slot 0 release.
-                if (_InterlockedExchangeAdd((long volatile*)&refObj->unk08, -1) == 1) {
+                if (_InterlockedExchangeAdd((long volatile*)&refObj->refCount, -1) == 1) {
                     void** vtbl = (void**)refObj->unk00;  // src: GUESS (medium) (object vtable)
                     ((PolymorphicObject*)refObj)->DeletingDtor(1);
                 }

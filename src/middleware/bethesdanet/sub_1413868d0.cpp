@@ -7,8 +7,8 @@
 namespace {
 // Struct_1413868d0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413868d0_v4 {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* vtbl;                        // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1413868d0_v4) == 0x10, "Struct_1413868d0_v4 layout");
@@ -39,11 +39,11 @@ extern "C" void sub_1413868d0(void** ownedSlot /* src: GUESS (medium) */) {
             *ownedSlot = 0;
         }
         Struct_1413868d0_v4* controlBlock = (Struct_1413868d0_v4*)ownedSlot[1];
-        volatile long* rc = (volatile long*)&controlBlock->unk08;
+        volatile long* rc = (volatile long*)&controlBlock->refCount;
         long old = _InterlockedExchangeAdd(rc, -1);
         if (old - 1 <= 0) {
             if (controlBlock) {
-                (*(void (**)(void*, int))(controlBlock->unk00))(controlBlock, 0);
+                (*(void (**)(void*, int))(controlBlock->vtbl))(controlBlock, 0);
                 if (g_bnet_ModDetails_dtor_pItem) {
                     if (g_bnet_ModDetails_dtor_ptr)
                         g_bnet_ModDetails_dtor_ptr(controlBlock);

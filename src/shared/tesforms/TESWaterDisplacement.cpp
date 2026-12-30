@@ -101,7 +101,7 @@ namespace {
 // Struct_140528b30_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140528b30_resolved {
     unsigned char _pad_0[0x128];
-    Struct_140528b30_resolved_unk128* unk128;  // 128
+    Struct_140528b30_resolved_unk128* shaderProperty;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140528b30_resolved) == 0x130, "Struct_140528b30_resolved layout");
 }
@@ -181,7 +181,7 @@ unsigned int TESWaterDisplacement::SetStencilBit() {
         Struct_140528b30_resolved* resolved = (Struct_140528b30_resolved*)owner->AsGeometry();  // src: GUESS (low)
         // one flag bit per assigned id, stored in the resolved sub-object's table
         if (resolved)
-            resolved->unk128->unk8C = 1u << self->stencilBit;
+            resolved->shaderProperty->unk8C = 1u << self->stencilBit;
         return self->stencilBit;
     }
     return newId;  // src: GUESS (low)

@@ -16,7 +16,7 @@ namespace {
 // Struct_1414c1160_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::Internal::VirtualMachine at the same offsets
 struct Struct_1414c1160_self {
-    Struct_1414c1160_unk00* unk00;  // 00
+    Struct_1414c1160_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned char unk18[0x78];          // 18
     void* handlePolicy;                        // 90
@@ -49,6 +49,6 @@ extern "C" long long sub_1414c1160(Struct_1414c1160_self* self_arg /* src: GUESS
     BSScript_Internal_WriteStacksFunctor_call(&self->stackTable, &blk);
     // report failure through the object's vtable slot 0x18
     if (!blk.ok)
-        (*(void (**)(void*, const char*, int))(self->unk00)->unk18)(self, str_UnableToWriteStacksToSaveGame, 2);
+        (*(void (**)(void*, const char*, int))(self->vtbl)->unk18)(self, str_UnableToWriteStacksToSaveGame, 2);
     return blk.ok;
 }

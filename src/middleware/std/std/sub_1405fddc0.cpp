@@ -5,14 +5,14 @@ namespace {
 // Struct_1405fddc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fddc0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fddc0_a1) == 0x10, "Struct_1405fddc0_a1 layout");
 }
 extern "C" long long sub_1405fddc0(Struct_1405fddc0_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, unsigned long long* payloadArg /* src: GUESS (low) */, void* extraArg /* src: GUESS (low) */) {
     typedef long long (*Fn)(unsigned int, unsigned long long, void*);
     try {
-        return ((*(Fn*)&self->unk08))(*keyArg, *payloadArg, extraArg);
+        return ((*(Fn*)&self->callback))(*keyArg, *payloadArg, extraArg);
     } catch (...) {
         throw;
     }

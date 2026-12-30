@@ -21,7 +21,7 @@ namespace {
 // Struct_1407e53d0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e53d0_newObj {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int refCount;  // 14  src: GUESS (low) (field of ActorCause)
 };
 static_assert(sizeof(Struct_1407e53d0_newObj) == 0x18, "Struct_1407e53d0_newObj layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1407e53d0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e53d0_sub {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char magicCaster[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e53d0_sub) == 0x18, "Struct_1407e53d0_sub layout");
 }
@@ -114,7 +114,7 @@ void Explosion::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     ActorCause* oldObj = this->actorCause;  // src: GUESS (low)
     if (((char*)oldObj) != (char*)newObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk14);
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
         *(char**)&((NonActorMagicCaster*)this->actorCause) = (char*)newObj;
         if (oldObj)
             oldObj->DecRefCount();
@@ -128,7 +128,7 @@ void Explosion::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
             sub = (Struct_1407e53d0_sub*)new SubObj68((char*)this);
             *(char**)&((TESObjectWEAP*)this->magicCaster) = (char*)sub;
         }
-        char* iface = (char*)&sub->unk10;  // src: GUESS (low)
+        char* iface = (char*)&sub->magicCaster;  // src: GUESS (low)
         (*(void (**)(char*, char*))(*(char**)iface + 0xC8))(iface, (char*)buf);
     }
 

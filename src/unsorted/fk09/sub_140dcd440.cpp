@@ -12,7 +12,7 @@ struct Opaque_140dcd440_a2;
 namespace {
 // Struct_140dcd440_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcd440_a1 {
-    Struct_140dcd440_p* unk00;  // 00
+    Struct_140dcd440_p* table;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcd440_a1) == 0x8, "Struct_140dcd440_a1 layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140dcd440_p) == 0x10, "Struct_140dcd440_p layout");
 extern "C" uint64_t GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(void* self, void* heapOwner, uint64_t newMask);  // 140dcea60
 
 extern "C" uint64_t sub_140dcd440(Struct_140dcd440_a1* table /* src: GUESS (medium) */, Opaque_140dcd440_a2* heapOwner /* src: GUESS (medium) */) {
-    Struct_140dcd440_p* p = table->unk00;
+    Struct_140dcd440_p* p = table->table;
     if (!p)
         return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(table, heapOwner, 8);
     uint64_t mask = p->mask;

@@ -7,7 +7,7 @@ struct Struct_14090cd20_base {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090cd20_base) == 0x20, "Struct_14090cd20_base layout");
 }
@@ -19,7 +19,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_14090cd20(ScrapArray* arr /* src: GUESS (medium) */) {
     Struct_14090cd20_base* base = (Struct_14090cd20_base*)arr;
     void** entries = (void**)base->entries;  // src: GUESS (medium)
-    unsigned int* count = (unsigned int*)&base->unk18;  // src: GUESS (medium)
+    unsigned int* count = (unsigned int*)&base->entryCount;  // src: GUESS (medium)
     try {
         if (entries) {
             if (*count) {

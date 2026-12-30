@@ -23,7 +23,7 @@ struct Opaque_140fc9cb0_arg4;
 namespace {
 // Struct_140fc9cb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc9cb0_node {
-    void* unk00;                        // 00
+    void* modelPath;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc9cb0_node) == 0x10, "Struct_140fc9cb0_node layout");
@@ -77,8 +77,8 @@ void BSModelDB__QueuedHandles::AddRequestList(void* arModelList__p, const char* 
     if (arModelList) {
         Struct_140fc9cb0_node* node = arModelList;  // src: GUESS (medium) walks list via next pointer at +8
         do {
-            char* str = (char*)node->unk00;  // src: GUESS (medium) string pointer at offset 0 of node
-            if (node->unk00) {
+            char* str = (char*)node->modelPath;  // src: GUESS (medium) string pointer at offset 0 of node
+            if (node->modelPath) {
                 if (apBasePath) {
                     // Build "prefix + str" in a fixed 260-char scratch buffer before forwarding.
                     char combined[272];  // src: GUESS (medium) 0x104 byte buffer

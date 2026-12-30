@@ -12,7 +12,7 @@ namespace {
 // Struct_14093f480_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14093f480_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14093f480_a1) == 0x10, "Struct_14093f480_a1 layout");
 }
@@ -99,8 +99,8 @@ extern "C" unsigned int sub_14093f480(
     }
     if (idx != 0xFFFFFFFFu) {
         char* base = (*reinterpret_cast<int*>(list) < 0)
-                         ? (char*)&((Struct_14093f480_a1*)list)->unk08
-                         : ((Struct_14093f480_a1*)list)->unk08;
+                         ? (char*)&((Struct_14093f480_a1*)list)->entries
+                         : ((Struct_14093f480_a1*)list)->entries;
         Entry* slot = &reinterpret_cast<Entry*>(base)[static_cast<uint64_t>(idx)];
         __assume(slot != nullptr);
         new (slot) Entry((char*)weapon, instanceId, owner, count, weight);  // src: GUESS (confidence: low) (read off the code: weapon -> TESObjectWEAP)

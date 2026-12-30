@@ -9,8 +9,8 @@ namespace {
 // Struct_1415e56b0_row: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e56b0_row {
     unsigned char _pad_0[0x58];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
+    long long itemsBegin;                    // 58  src: GUESS (medium)
+    long long itemsEnd;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e56b0_row) == 0x68, "Struct_1415e56b0_row layout");
 }
@@ -25,7 +25,7 @@ extern "C" bool sub_1415e56b0(Struct_1415e56b0* self /* src: GUESS (high) */, in
             long long rowOff = rowIdx * 8;  // src: GUESS (low) -- byte offset of row rowIdx
             unsigned long long childIdx = 0;  // src: GUESS (medium) -- child index within row
             Struct_1415e56b0_row* row = (Struct_1415e56b0_row*)*(long long**)(rowOff + rowsArr);  // src: GUESS (medium) -- current row
-            if ((int)((row->unk60 - row->unk58) >> 3) != 0) {
+            if ((int)((row->itemsEnd - row->itemsBegin) >> 3) != 0) {
                 do {
                     long long* rowObj = *(long long**)(rowOff + rowsArr);  // src: GUESS (medium) -- row object
                     long long* child;  // src: GUESS (medium) -- child at index childIdx

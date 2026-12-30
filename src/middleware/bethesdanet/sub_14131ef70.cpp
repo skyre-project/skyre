@@ -7,7 +7,7 @@ namespace {
 // Struct_14131ef70_s0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14131ef70_s0 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14131ef70_s0) == 0x128, "Struct_14131ef70_s0 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14131ef70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14131ef70_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char taskQueue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14131ef70_self) == 0x18, "Struct_14131ef70_self layout");
 }
@@ -37,9 +37,9 @@ struct Tmp {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_14131ef70(Struct_14131ef70_self* self, void** out, void** src) {
     Tmp t;
-    char* obj = (char*)&self->unk10;
+    char* obj = (char*)&self->taskQueue;
     Struct_14131ef70_s0* s0 = (Struct_14131ef70_s0*)src[0];
-    void** payloadRef = s0 ? (void**)&s0->unk120 : (void**)0;
+    void** payloadRef = s0 ? (void**)&s0->operation : (void**)0;
     t.tag = 0;
     bnet_AsyncOperationProxy_ctor_ed4b0(out, (Op*)payloadRef);
     t.tag = 2;

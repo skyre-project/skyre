@@ -12,7 +12,7 @@ namespace {
 // Struct_1401f6840_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f6840_unk08 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* rootNode;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f6840_unk08) == 0x38, "Struct_1401f6840_unk08 layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_1401f6af0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f6af0_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f6af0_self) == 0x18, "Struct_1401f6af0_self layout");
 }
@@ -126,7 +126,7 @@ char BGSParticleArrayAttach::Attach(Struct_1401f6840* ctx /* src: GUESS (low) */
     BSVisit_TraverseScenegraphAVObjects_f7720((void**)ctx->attaching, &policyPtr);
     Opaque_1401f6840_policyAlt* policyAlt = (Opaque_1401f6840_policyAlt*)&policy;  // src: GUESS (medium) -- second registration of the same policy
     // sub_1401f7600 = TESForm::AddFormTreeToList
-    BSVisit_TraverseScenegraphAVObjects((void**)((Struct_1401f6840_unk08*)ctx->unk08)->unk30, (void**)&policyAlt);
+    BSVisit_TraverseScenegraphAVObjects((void**)((Struct_1401f6840_unk08*)ctx->unk08)->rootNode, (void**)&policyAlt);
     (*(void (**)(void*))(*(char**)policyPtr + 0x10))(policyPtr);
     return 1;
 }
@@ -134,7 +134,7 @@ char BGSParticleArrayAttach::Attach(Struct_1401f6840* ctx /* src: GUESS (low) */
 namespace {
 // Struct_1401f6930_functor: a record only this function uses (a stack functor that is only its vtable pointer, vtbl 0x1417fc9c0); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1401f6930_functor {
-    void** unk00;  // 00  vtable
+    void** vtbl;  // 00  vtable  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f6930_functor) == 0x8, "Struct_1401f6930_functor layout");
 }
@@ -145,10 +145,10 @@ char BGSParticleArrayAttach::Detach(Struct_1401f6930* ctx /* src: GUESS (low) co
     SKD_FN(1401f6930);
     try {
         Struct_1401f6930_functor localObj;  // src: GUESS (medium) local object whose first word is the vtable
-        localObj.unk00 = (void**)BGSParticleArrayAttach_ClearEmitterPolicy_vftable;
+        localObj.vtbl = (void**)BGSParticleArrayAttach_ClearEmitterPolicy_vftable;
         Struct_1401f6930_functor* localObjRef = &localObj;  // src: GUESS (low) pointer to the local functor
         BSVisit_TraverseScenegraphAVObjects_f7720((void**)ctx->attaching, (void**)&localObjRef);
-        ((void (*)(Struct_1401f6930_functor*))localObjRef->unk00[2])(localObjRef);
+        ((void (*)(Struct_1401f6930_functor*))localObjRef->vtbl[2])(localObjRef);
     } catch (...) {
         throw;
     }
@@ -233,7 +233,7 @@ bool BGSParticleArrayAttach::IsExcluded() {
             unsigned int curIndex = index;  // src: GUESS (high) copy of index before increment
             matchIndex = index;
             index++;
-            if (((unsigned long long*)BSTArray_BSFixedString_BSTArrayHeapAllocator_BGSParticleArrayAttach_ExcludeListA)[curIndex] != self->unk10)
+            if (((unsigned long long*)BSTArray_BSFixedString_BSTArrayHeapAllocator_BGSParticleArrayAttach_ExcludeListA)[curIndex] != self->name)
                 matchIndex = 0xFFFFFFFF;
         } while (index < entryCount);
     return matchIndex < entryCount;

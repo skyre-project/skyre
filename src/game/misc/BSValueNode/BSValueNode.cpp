@@ -18,7 +18,7 @@ namespace {
 // Struct_140fd36e0_world: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140fd36e0_world {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
+    unsigned char rotationMiddleRow[0x10];          // 10  src: GUESS (low)
     unsigned int unk20;                 // 20
 };
 }
@@ -230,7 +230,7 @@ void BSValueNode::UpdateWorldData(NiUpdateData* data /* src: GUESS (medium) */) 
     // flags_128 bit 0 selects the constant world transform block (36 bytes starting at world)
     if ((this->flags_128 & 1) != 0) {
         _mm_storeu_si128((__m128i*)&this->world, _mm_loadu_si128((const __m128i*)NiMatrix3_IDENTITY));
-        _mm_storeu_si128((__m128i*)&((Struct_140fd36e0_world*)(&this->world))->unk10[0], _mm_loadu_si128((const __m128i*)g_Sun_Update_float));
+        _mm_storeu_si128((__m128i*)&((Struct_140fd36e0_world*)(&this->world))->rotationMiddleRow[0], _mm_loadu_si128((const __m128i*)g_Sun_Update_float));
         ((Struct_140fd36e0_world*)(&this->world))->unk20 = g_Sun_Update_float_2;
     }
 }

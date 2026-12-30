@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140835c90_target) == 0xD0, "Struct_140835c90_target 
 namespace {
 // Struct_140835ac0_handleSrc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140835ac0_handleSrc {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* threatRef;  // 08  src: GUESS (low)
 };
@@ -133,7 +133,7 @@ long long CombatMagicCasterStagger::CheckStartCast_140835ac0(CombatController* a
         // vtable slot 0x50 on this yields the handle source for the threat lookup
         Struct_140835ac0_handleSrc* handleSrc /* src: GUESS (medium) */ = (Struct_140835ac0_handleSrc*)((char* (*)(char*, char*, char*))(*(const CombatMagicCasterStagger_vtbl**)(this))->GetMagicTarget)((char*)this, handleBuf, (char*)apCombatController);
         Actor* threatRef /* src: GUESS (medium) */;  // src: GUESS (confidence: low) (read off the code: threatRef -> Actor)
-        if (handleSrc->unk00) {
+        if (handleSrc->targetHandle) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)handleSrc, &threatResolved);
             threatRef = (Actor*)threatResolved;
         } else {

@@ -32,9 +32,9 @@ struct QueuedFile;
 namespace {
 // Struct_140fd6790_memberArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd6790_memberArray {
-    unsigned int unk00;  // 00
+    unsigned int capacityAndFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x24];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd6790_memberArray) == 0x30, "Struct_140fd6790_memberArray layout");
 }
@@ -163,8 +163,8 @@ BSTextureDB__QueuedHandles* BSTextureDB__QueuedHandles::QueuedHandles(void* flag
     this->__vftable_BSResource__IEntryDB__PostFlushNotify_ = vtbl_141a6b128;
     Struct_140fd6790_memberArray* memberArray = (Struct_140fd6790_memberArray*)&this->entryCapacity;  // src: GUESS (medium) member array base at +0x58
     try {
-        memberArray->unk00 = 0x80000000;
-        BSTArrayBase_ctor(&memberArray->unk28);
+        memberArray->capacityAndFlags = 0x80000000;
+        BSTArrayBase_ctor(&memberArray->count);
     } catch (...) {
         BSQueuedResourceCollectionBase_dtor(this);
         throw;

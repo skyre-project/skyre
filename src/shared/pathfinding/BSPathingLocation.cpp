@@ -56,7 +56,7 @@ namespace {
 struct Struct_1411b6cf0_handle {
     void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 }
@@ -199,7 +199,7 @@ namespace {
 // Struct_1411b6ae0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6ae0_oldRef {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411b6ae0_oldRef) == 0x10, "Struct_1411b6ae0_oldRef layout");
@@ -217,7 +217,7 @@ namespace {
 // Struct_1411b6b80_newTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6b80_newTarget {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b6b80_newTarget) == 0xC, "Struct_1411b6b80_newTarget layout");
 }
@@ -225,7 +225,7 @@ namespace {
 // Struct_1411b6b80_oldTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6b80_oldTarget {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411b6b80_oldTarget) == 0x10, "Struct_1411b6b80_oldTarget layout");
@@ -508,7 +508,7 @@ void* BSPathingLocation::SetLocationAndCell(int* arLocation /* name src: FO4_PDB
     }
     Struct_1411b6cf0_handle* handle = (Struct_1411b6cf0_handle*)BSPathing_pInstance->GetPotentialNavMeshInfoForLocation((PathingCell*)(*aspCell));  // src: GUESS (low)
     self->navMeshInfo = handle;
-    if (handle && handle->unk10 == 1) {
+    if (handle && handle->count == 1) {
         handle = (Struct_1411b6cf0_handle*)handle->next;
         Struct_1411b6cf0* target = (Struct_1411b6cf0*)handle->next;  // src: GUESS (low)
         self->unk2A |= 1;
@@ -738,7 +738,7 @@ void* BSPathingLocation::sub_1411b6ae0(void* arLoc__p) {
         self->ref = newRef;
         if (oldRef) {
             // last reference dropped: destroy through vtbl slot 0
-            if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
     }
@@ -757,9 +757,9 @@ unsigned int BSPathingLocation::SetNavMeshInfo(Struct_1411b6b80* owner /* src: G
     if ((char*)newTarget != (char*)oldTarget) {
         // Take a reference on the new target before dropping the old one.
         if (newTarget)
-            _InterlockedIncrement((volatile long*)&newTarget->unk08);
+            _InterlockedIncrement((volatile long*)&newTarget->refCount);
         handle->subObject = newTarget;
-        if (oldTarget && _InterlockedExchangeAdd((volatile long*)&oldTarget->unk08, -1) == 1)
+        if (oldTarget && _InterlockedExchangeAdd((volatile long*)&oldTarget->refCount, -1) == 1)
             ((PolymorphicObject*)oldTarget)->DeletingDtor(1);
     }
     // Mark the handle as valid and invalidate its id (0xFFFF).

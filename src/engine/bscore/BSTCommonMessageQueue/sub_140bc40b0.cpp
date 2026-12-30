@@ -6,7 +6,7 @@ namespace {
 // Struct_140bc40b0_slot: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bc40b0_slot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ extern "C" void sub_140bc40b0(Struct_140bc40b0_self* self, int startIdx /* src: 
                     *items &= ~1ull;
                     long long item = *items;  // src: GUESS (medium)
                     if (!pointerWasNull) {
-                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140bc40b0_slot*)item)->unk08[0], -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&((Struct_140bc40b0_slot*)item)->refCount[0], -1) == 1)
                             ((PolymorphicObject*)item)->DeletingDtor(1);
                     }
                     ++items;
@@ -55,7 +55,7 @@ extern "C" void sub_140bc40b0(Struct_140bc40b0_self* self, int startIdx /* src: 
                 bool pointerWasNull = (*slot & 0xFFFFFFFFFFFFFFFEull) == 0;  // src: GUESS (medium)
                 *slot &= ~1ull;
                 long long item = *slot;  // src: GUESS (medium)
-                if (!pointerWasNull && _InterlockedExchangeAdd((volatile long*)&((Struct_140bc40b0_slot*)item)->unk08[0], -1) == 1)
+                if (!pointerWasNull && _InterlockedExchangeAdd((volatile long*)&((Struct_140bc40b0_slot*)item)->refCount[0], -1) == 1)
                     ((PolymorphicObject*)item)->DeletingDtor(1);
                 ++slot;
                 --remaining;

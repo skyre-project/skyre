@@ -35,7 +35,7 @@ namespace {
 // Struct_14064e550_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14064e550_item {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char refCount[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -228,7 +228,7 @@ namespace {
 // Struct_14064f140_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064f140_handle {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064f140_handle) == 0x2C, "Struct_14064f140_handle layout");
 }
@@ -255,7 +255,7 @@ void GarbageCollector::Add(long long* obj /* src: GUESS (medium) */) {
     TagScope t(0x59);  // src: GUESS (low) (RAII tag guard)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium) (TLS block pointer)
     if (obj != 0) {
-        if (tls->unk678 == 0 || (pSaveLoadGame != 0 && ((pSaveLoadGame->globalFlags >> 1) & 1) != 0)) {
+        if (tls->collectGarbage == 0 || (pSaveLoadGame != 0 && ((pSaveLoadGame->globalFlags >> 1) & 1) != 0)) {
             g_pTESDataHandler->ReleaseForm((TESForm*)obj);
             ((PolymorphicObject*)obj)->DeletingDtor(1);
         } else {
@@ -289,7 +289,7 @@ void GarbageCollector::Add(BSFadeNode* object /* src: GUESS (medium) */) {
     TagScope t(0x59);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
-    if (tlsBlock->unk678 != 0) {
+    if (tlsBlock->collectGarbage != 0) {
         GarbageCollection* owner = this->garbageCollection;  // src: GUESS (medium)
         Functor f((char*)&owner->queuedNodes);
         unsigned idx;  // src: GUESS (medium)
@@ -367,12 +367,12 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
 unsigned GarbageCollector::DeferredRelease(volatile long** lockRef /* src: GUESS (medium) */) {
     SKD_FN(14064e400);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    unsigned* tag = &tls->allocTag;  // src: GUESS (medium)
+    unsigned* tag = &tls->memContext;  // src: GUESS (medium)
     unsigned saved = *tag;  // src: GUESS (medium)
     *tag = 0x59;
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
     // Queue the held ref only when the per-thread flag is set and the global is not flagged.
-    if (tls->unk678 &&
+    if (tls->collectGarbage &&
         (pSaveLoadGame == 0 || ((pSaveLoadGame)->globalFlags & 2) == 0)) {
         Struct_14064e400_table* table = (Struct_14064e400_table*)((Struct_14064e400_garbageCollection*)this->garbageCollection)->queuedBipedAnims;  // src: GUESS (low)
         void* allocFunctor[2];  // src: GUESS (low)
@@ -418,11 +418,11 @@ void GarbageCollector::RegisterHandle(long long* item /* src: GUESS (medium) */)
     SKD_FN(14064e550);
     ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&_tls_index)];  // src: GUESS (medium)
     TagG tagGuard;  // src: GUESS (medium)
-    tagGuard.tagSlot = &threadLocal->allocTag;
+    tagGuard.tagSlot = &threadLocal->memContext;
     tagGuard.savedTag = *tagGuard.tagSlot;
     *tagGuard.tagSlot = 0x59;  // alloc tag, restored by the guard's destructor
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
-    if (threadLocal->unk678 != 0) {
+    if (threadLocal->collectGarbage != 0) {
         long long entry = *item;  // src: GUESS (medium)
         Struct_14064e400_table* handleArray = (Struct_14064e400_table*)((Struct_14064e550_garbageCollection*)this->garbageCollection)->queuedNavMeshes;  // src: GUESS (medium)
         void* allocCtx[2];  // src: GUESS (low)
@@ -431,7 +431,7 @@ void GarbageCollector::RegisterHandle(long long* item /* src: GUESS (medium) */)
         unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&handleArray->entryCount, allocCtx, handleArray->capacity, 8);  // src: GUESS (medium)
         if (slot != 0xffffffffu) {
             ((long long*)handleArray->entries)[(unsigned long long)slot] = entry;
-            if (entry != 0) _InterlockedIncrement((long*)&((Struct_14064e550_item*)entry)->unk30[0]);  // take a reference
+            if (entry != 0) _InterlockedIncrement((long*)&((Struct_14064e550_item*)entry)->refCount[0]);  // take a reference
         }
     }
     unsigned* spinLock = (unsigned*)this->garbageCollection;  // src: GUESS (medium)
@@ -712,7 +712,7 @@ char GarbageCollector::HasInvalidHandles() {
             Struct_14064f140_handle* handle = 0;  // src: GUESS (medium)
             ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer)(handles + 4 * (size_t)i, &handle);
             char* ref = (char*)handle;  // src: GUESS (medium)
-            if (!handle || (handle->unk28 & 0x3ff) <= 2 || ((bool (*)(TESObjectREFR* a))TESObjectREFR_GetRefPersists)((TESObjectREFR*)handle))
+            if (!handle || (handle->refCount & 0x3ff) <= 2 || ((bool (*)(TESObjectREFR* a))TESObjectREFR_GetRefPersists)((TESObjectREFR*)handle))
                 bad = 1;
             RefGuard guard = {ref};  // src: GUESS (medium)
         }

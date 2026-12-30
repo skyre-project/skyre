@@ -176,7 +176,7 @@ __forceinline void TellScripts(unsigned formID) {
 // Something may still use the reference: the collector deletes it when that is over. Not when a saved game is about to be loaded: all goes then.
 __forceinline void DeleteLater(GarbageCollector* collector, TESObjectREFR* reference) {
     const unsigned kLoading = 1 << 1;  // BGSSaveLoadGame::globalFlags; src: GUESS (medium)
-    const bool isGameThread = ((const ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned)_tls_index])->unk678 != 0;  // src: GUESS (low)
+    const bool isGameThread = ((const ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned)_tls_index])->collectGarbage != 0;  // src: GUESS (low)
     if (!isGameThread || pSaveLoadGame && pSaveLoadGame->globalFlags & kLoading) return;
     unsigned handle;
     const unsigned* const made = reference->GetHandle(&handle);

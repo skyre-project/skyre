@@ -5,7 +5,7 @@ namespace {
 // Struct_141433430_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141433430_self {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char weakState[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141433430_self) == 0x160, "Struct_141433430_self layout");
 }
@@ -24,7 +24,7 @@ extern "C" bool sub_141433430(Struct_141433430_self* self) {
         Ctl* b;
     };
     Pair pr;
-    long long* sharedPtr = (long long*)bnet_unknown_GetShared(&self->unk158, &pr);
+    long long* sharedPtr = (long long*)bnet_unknown_GetShared(&self->weakState, &pr);
     Ctl* control = pr.b;
     bool alive = *sharedPtr != 0;
     if (!control)

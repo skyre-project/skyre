@@ -980,10 +980,10 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
     Struct_1408b7d60* params /* src: GUESS (low) */ = (Struct_1408b7d60*)this;
     Struct_1408b8390_query* query /* src: GUESS (low) */ = (Struct_1408b8390_query*)query__p;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    char* ctx = **(char***)&((Struct_1408b8390_unk158*)(((Struct_1408b8390_unk6A0*)tlsBlock->unk6A0)->behaviorContext))->combatController;  // src: GUESS (medium)
+    char* ctx = **(char***)&((Struct_1408b8390_unk158*)(((Struct_1408b8390_unk6A0*)tlsBlock->currentThread)->behaviorContext))->combatController;  // src: GUESS (medium)
     (void)ctx;
 
-    Struct_1408b8390_combatMgr1* combatMgr1 = (Struct_1408b8390_combatMgr1*)((Struct_1408b8390_unk158*)(((Struct_1408b8390_unk6A0*)tlsBlock->unk6A0)->behaviorContext))->combatController;  // src: GUESS (medium)
+    Struct_1408b8390_combatMgr1* combatMgr1 = (Struct_1408b8390_combatMgr1*)((Struct_1408b8390_unk158*)(((Struct_1408b8390_unk6A0*)tlsBlock->currentThread)->behaviorContext))->combatController;  // src: GUESS (medium)
     Actor* srcActor;  // src: GUESS (medium)
     unsigned srcHandle;  // src: GUESS (medium)
     if (combatMgr1->isActorCached) {
@@ -1008,7 +1008,7 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
         srcRef.ptr = (char*)srcActor;
     }
 
-    Struct_1408b8390_combatMgr1* combatMgr2 = (Struct_1408b8390_combatMgr1*)((Struct_1408b8390_unk158*)(((Struct_1408b8390_unk6A0*)tlsBlock->unk6A0)->behaviorContext))->combatController;  // src: GUESS (medium)
+    Struct_1408b8390_combatMgr1* combatMgr2 = (Struct_1408b8390_combatMgr1*)((Struct_1408b8390_unk158*)(((Struct_1408b8390_unk6A0*)tlsBlock->currentThread)->behaviorContext))->combatController;  // src: GUESS (medium)
     Actor* tgtActor;  // src: GUESS (medium) [retyped tgtActor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned tgtHandle;  // src: GUESS (medium)
     if (combatMgr2->isActorCached) {
@@ -1037,7 +1037,7 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
         distOrTime = Actor_GetCurrentMovementSpeed_Process((char*)srcActor) * timeScale;
     }
 
-    float extraReach = ((Struct_1408b8390_x10*)(((Struct_1408b8390_x20*)(((Struct_1408b8390_unk158_b*)(((Struct_1408b8390_unk6A0*)tlsBlock->unk6A0)->behaviorContext))->combatController))->unk10))->extraReach;  // src: GUESS (low)
+    float extraReach = ((Struct_1408b8390_x10*)(((Struct_1408b8390_x20*)(((Struct_1408b8390_unk158_b*)(((Struct_1408b8390_unk6A0*)tlsBlock->currentThread)->behaviorContext))->combatController))->unk10))->extraReach;  // src: GUESS (low)
     float tgtSpeedDist = Actor_GetCurrentMovementSpeed_Process((char*)tgtActor) * timeScale;  // src: GUESS (low)
     float maxDist = distOrTime + params->unk00 + extraReach + tgtSpeedDist;  // src: GUESS (low)
 
@@ -1063,7 +1063,7 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
     loc.z = pz;
     loc.cell = (char*)cell;
 
-    Actor* combatMgr3 = (Actor*)*(void**)&((Struct_1408b8390_unk158*)(((Struct_1408b8390_unk6A0*)tlsBlock->unk6A0)->behaviorContext))->combatController;  // src: GUESS (medium)
+    Actor* combatMgr3 = (Actor*)*(void**)&((Struct_1408b8390_unk158*)(((Struct_1408b8390_unk6A0*)tlsBlock->currentThread)->behaviorContext))->combatController;  // src: GUESS (medium)
     if (!CallCheck563180(combatMgr3, &loc, 0.0f)) {
         return false;
     }
@@ -1277,7 +1277,7 @@ void CombatBehaviorContextMelee::GatherAttackData() {
     SKD_FN(1408b8e30);
     CellRefRecordEntry* attackState = (CellRefRecordEntry*)this;  // src: GUESS (confidence: medium) (read off the code: attackState -> CellRefRecordEntry)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (thread-local base)
-    Struct_1408b8e30_table* table = (Struct_1408b8e30_table*)((Struct_1408b8e30_unk158*)(((Struct_1408b8e30_unk6A0*)tls->unk6A0)->behaviorContext))->combatController;  // src: GUESS (medium) (object table holder)
+    Struct_1408b8e30_table* table = (Struct_1408b8e30_table*)((Struct_1408b8e30_unk158*)(((Struct_1408b8e30_unk6A0*)tls->currentThread)->behaviorContext))->combatController;  // src: GUESS (medium) (object table holder)
     Struct_1408b8e30_curList* curList;  // src: GUESS (low) (list head or inline source)
     int filterMode;  // src: GUESS (medium) (mode from table+0x28)
     if (table->isActorCached) {
@@ -1535,7 +1535,7 @@ char CombatBehaviorContextMelee::SelectAndExecuteAction() {
 
     char found = 0;  // src: GUESS (medium) result flag returned to caller
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned int*)&_tls_index)];  // src: GUESS (medium) thread-local base
-    Struct_1408b7d60_ctxA* ctxA = (Struct_1408b7d60_ctxA*)((Struct_1408b7d60_unk158*)(((Struct_1408b7d60_unk6A0*)tls->unk6A0)->behaviorContext))->combatController;  // src: GUESS (medium) AI context
+    Struct_1408b7d60_ctxA* ctxA = (Struct_1408b7d60_ctxA*)((Struct_1408b7d60_unk158*)(((Struct_1408b7d60_unk6A0*)tls->currentThread)->behaviorContext))->combatController;  // src: GUESS (medium) AI context
 
     Struct_1408b7d60_actorA* actorA;  // src: GUESS (medium) first actor
     unsigned int handleA;  // src: GUESS (medium) first actor handle
@@ -1562,7 +1562,7 @@ char CombatBehaviorContextMelee::SelectAndExecuteAction() {
         return found;  // src: GUESS (low)
     }
 
-    Struct_1408b7d60_ctxA* ctxB = (Struct_1408b7d60_ctxA*)((Struct_1408b7d60_unk158*)(((Struct_1408b7d60_unk6A0*)tls->unk6A0)->behaviorContext))->combatController;  // src: GUESS (medium) AI context
+    Struct_1408b7d60_ctxA* ctxB = (Struct_1408b7d60_ctxA*)((Struct_1408b7d60_unk158*)(((Struct_1408b7d60_unk6A0*)tls->currentThread)->behaviorContext))->combatController;  // src: GUESS (medium) AI context
     Struct_1408b7d60_actorB* actorB;  // src: GUESS (medium) second actor
     unsigned int handleB;  // src: GUESS (medium) second actor handle
     if (ctxB->isActorCached != 0) {
@@ -1586,7 +1586,7 @@ char CombatBehaviorContextMelee::SelectAndExecuteAction() {
 
     ((void (*)(void* self))CombatBehaviorContextMelee_CalculateAnimationData)(self);
 
-    Struct_1408b7d60_ctxC* ctxC = (Struct_1408b7d60_ctxC*)((Struct_1408b7d60_x20*)(((Struct_1408b7d60_unk158_b*)(((Struct_1408b7d60_unk6A0*)tls->unk6A0)->behaviorContext))->combatController))->unk10;  // src: GUESS (medium) AI context
+    Struct_1408b7d60_ctxC* ctxC = (Struct_1408b7d60_ctxC*)((Struct_1408b7d60_x20*)(((Struct_1408b7d60_unk158_b*)(((Struct_1408b7d60_unk6A0*)tls->currentThread)->behaviorContext))->combatController))->unk10;  // src: GUESS (medium) AI context
     float dist = self->unk30 + *(float*)self + ctxC->extraReach + fCombatAttackCheckTargetRangeDistance;
     if (((float (*)(void* a, void* b))CombatUtilities_CalculateDistanceSquared_6a730)(actorA, actorB) < dist * dist) {
         float totalWeight = 0.0f;

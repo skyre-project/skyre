@@ -11,7 +11,7 @@ namespace {
 // Struct_140222980_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140222980_elem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140222980_elem) == 0xC, "Struct_140222980_elem layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140650300_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140650300_element {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140650300_element) == 0x10, "Struct_140650300_element layout");
@@ -53,7 +53,7 @@ void BSTSmartPointerArray::Destruct_140222980() {
                 Struct_140222980_elem* elem = (Struct_140222980_elem*)*elems;  // src: GUESS (medium) refcounted element
                 if (elem != 0) {
                     // refcount at +8; the last release destroys the element via vfunc slot 1
-                    if (_InterlockedExchangeAdd((long*)&elem->unk08, -1) == 1) { T_(((void (*)(void*))(*(const NiRefObject_vtbl**)elem)->DeleteThis)(elem)); }  // class: GUESS (confidence: high) (read, not recorded)
+                    if (_InterlockedExchangeAdd((long*)&elem->refCount, -1) == 1) { T_(((void (*)(void*))(*(const NiRefObject_vtbl**)elem)->DeleteThis)(elem)); }  // class: GUESS (confidence: high) (read, not recorded)
                 }
                 elems = elems + 1;
                 remaining = remaining - 1;
@@ -162,7 +162,7 @@ void BSTSmartPointerArray::Destruct_140650300() {
                 do {
                     Struct_140650300_element* element = (Struct_140650300_element*)*elements;  // src: GUESS (medium)
                     // drop one reference on each non-null element; the last release destroys it
-                    if (element && _InterlockedExchangeAdd((volatile long*)&element->unk08, -1) == 1)
+                    if (element && _InterlockedExchangeAdd((volatile long*)&element->refCount, -1) == 1)
                         ((PolymorphicObject*)element)->DeletingDtor(1);
                     ++elements;
                     --remaining;

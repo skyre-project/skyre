@@ -82,9 +82,9 @@ extern "C" bool BSTHashMap_Insert_e73b0(void* map, void* key, void* val, void* o
 namespace {
 // Struct_140559b30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140559b30_node {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* soundForm;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140559b30_node) == 0x18, "Struct_140559b30_node layout");
@@ -274,7 +274,7 @@ TESForm* BGSAudio::FindSoundForm(Struct_1401bb0c0* editorId /* src: GUESS (mediu
             if (node->next != 0) {
                 // walk the chain until the sentinel node
                 do {
-                    if (node->unk00 == key) return (TESForm*)(node->unk08);
+                    if (node->key == key) return (TESForm*)(node->soundForm);
                     node = (Struct_140559b30_node*)node->next;
                 } while ((char*)node != g_BGSAudio_FindSoundForm_ptr);
             }

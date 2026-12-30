@@ -128,7 +128,7 @@ static_assert(sizeof(Struct_140e2cfb0_outElem) == 0x28, "Struct_140e2cfb0_outEle
 namespace {
 // Struct_140e2cfb0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2cfb0_v6 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int RefCount;                 // 08  src: GUESS (low) (field of GFxTextureGlyphData)
     unsigned char _pad_C[0x4];
     unsigned int nominalGlyphSize;                 // 10  src: GUESS (medium)
@@ -186,9 +186,9 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
         uint64_t newSize = count;
         Struct_140e0ee10* arr = (Struct_140e0ee10*)&glyphData->TextureGlyphs;
 
-        glyphData->unk00 = vtbl_1418ef390;
+        glyphData->vtbl = vtbl_1418ef390;
         glyphData->RefCount = 1;
-        glyphData->unk00 = vtbl_141a3ccb8;
+        glyphData->vtbl = vtbl_141a3ccb8;
         glyphData->nominalGlyphSize = 0x30;
         glyphData->glyphPadding = 3;
         glyphData->textureWidth = 0x400;

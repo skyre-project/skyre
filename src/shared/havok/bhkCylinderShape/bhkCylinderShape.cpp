@@ -24,7 +24,7 @@ namespace {
 // Struct_1410af940_instance: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410af940_instance {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410af940_instance) == 0x6C, "Struct_1410af940_instance layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1410afcc0_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410afcc0_block {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float radius;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410afcc0_block) == 0x34, "Struct_1410afcc0_block layout");
 }
@@ -213,7 +213,7 @@ __int64 bhkCylinderShape::GetScaledShapeData(bhkShape* extra /* src: GUESS (low)
     char queryFlag;  // src: GUESS (low)  out-param of the Unk_2F query
     // Unk_2F returns a block of __m128 vectors; the cast matches the header's void* slot.
     __m128* block = (__m128*)this->CreateCinfo((bool*)&queryFlag);  // src: GUESS (medium)
-    float scale = ((Struct_1410af940_instance*)instance)->unk68;  // src: GUESS (medium)
+    float scale = ((Struct_1410af940_instance*)instance)->scale;  // src: GUESS (medium)
     __m128 scaleVec = _mm_shuffle_ps(_mm_set_ss(scale), _mm_set_ss(scale), 0);  // src: GUESS (medium)
     // Skip the rescale when the factor is exactly 1.0.
     if (scale != kFloat_1_copy10) {
@@ -318,7 +318,7 @@ void* bhkCylinderShape::LoadBinary(BSStream* buffer /* src: GUESS (medium) */) {
         block = (__m128*)((void* (*)(void*, char*))(*(const bhkCylinderShape_vtbl**)(this))->CreateCinfo)(this, &scratch2);
         block[1] = _mm_mul_ps(*(__m128*)kVec4_0p1, block[1]);
         block[2] = _mm_mul_ps(block[2], *(__m128*)kVec4_0p1);
-        ((Struct_1410afcc0_block*)block)->unk30 = ((Struct_1410afcc0_block*)block)->unk30 * *(float*)kFloat_0p1;
+        ((Struct_1410afcc0_block*)block)->radius = ((Struct_1410afcc0_block*)block)->radius * *(float*)kFloat_0p1;
     }
     return block;  // src: GUESS (low)
 }
@@ -387,7 +387,7 @@ bhkCylinderShape* bhkCylinderShape::DeletingDtor_1410b05a0(unsigned int flags) n
 bhkCylinderShape* bhkCylinderShape::Create_1410af7d0() {
     SKD_FN(1410af7d0);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope_1410af7d0 tag((unsigned*)&tlsBlock->allocTag, 0x35);
+    TagScope_1410af7d0 tag((unsigned*)&tlsBlock->memContext, 0x35);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // Allocation is 0x28 bytes, matching the bhkCylinderShape known prefix size.

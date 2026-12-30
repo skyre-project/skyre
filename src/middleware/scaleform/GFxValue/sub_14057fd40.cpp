@@ -5,7 +5,7 @@ namespace {
 // Struct_14057fd40_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14057fd40_a1_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char movieView[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057fd40_a1_2) == 0x18, "Struct_14057fd40_a1_2 layout");
 }
@@ -14,8 +14,8 @@ namespace {
 // Struct_14057fd40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057fd40_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char movieView[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char functionHandler[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14057fd40_a1) == 0x38, "Struct_14057fd40_a1 layout");
 }
@@ -50,8 +50,8 @@ struct TargetArg {
 
 extern "C" void sub_14057fd40(Struct_14057fd40_a1* owner /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, int funcIndex /* src: GUESS (medium) */, TargetArg* target /* src: GUESS (medium) */) {
     GFxValue val;
-    void* obj = *reinterpret_cast<void**>((char*)((Struct_14057fd40_a1_2*)owner)->unk10);
-    char* ptr = owner ? (char*)&owner->unk30 : nullptr;
+    void* obj = *reinterpret_cast<void**>((char*)((Struct_14057fd40_a1_2*)owner)->movieView);
+    char* ptr = owner ? (char*)&owner->functionHandler : nullptr;
     (*reinterpret_cast<void (**)(void*, GFxValue*, char*, int64_t)>(*reinterpret_cast<char**>(obj) + 0x78))(
         obj, &val, ptr, funcIndex);
     char resolve = ((target->flags & 0x8F) == 8) ? 1 : 0;

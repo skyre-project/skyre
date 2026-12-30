@@ -20,7 +20,7 @@ namespace {
 // Struct_140af3280_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af3280_unk10 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* nodeInternalState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140af3280_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af3280_a3 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* activeTransitions;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af3280_a3) == 0x18, "Struct_140af3280_a3 layout");
 }
@@ -77,7 +77,7 @@ extern "C" void sub_140af3280(hkbStateMachine* self, hkbBehaviorGraph* rootBehav
                     *(unsigned char*)&nodeInternalStateInfo->syncInfo.isMirrored = 0;
                     *(unsigned char*)&nodeInternalStateInfo->hasActivateBeenCalled = nodeTemplate[0x88];
                     hkStringPtr_assign_a7820(&nodeInternalStateInfo->name, (unsigned long long*)(oldState + 0x38));
-                    ((Struct_140af3280_unk10*)((char*)internalState->unk10 + offset))->unk08 = (char*)nodeInternalStateInfo;
+                    ((Struct_140af3280_unk10*)((char*)internalState->activeTransitions + offset))->nodeInternalState = (char*)nodeInternalStateInfo;
                 }
             }
             offset += 0x28;

@@ -42,7 +42,7 @@ namespace {
 // Struct_14092cb20_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14092cb20_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -90,10 +90,10 @@ static_assert(sizeof(Struct_14092ce30_a_event) == 0x30, "Struct_14092ce30_a_even
 namespace {
 // Struct_14092c660_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092c660_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char uiMovie[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
-    void* unk30;                        // 30
+    void* favoritesMenuVtbl;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x4];
     unsigned short unk3C;  // 3C
     unsigned char _pad_3E[0x2];
@@ -118,7 +118,7 @@ static_assert(sizeof(Struct_14092cda0_self) == 0x41, "Struct_14092cda0_self layo
 namespace {
 // Struct_14092e930_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092e930_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     void* unk30;  // 30
     unsigned char _pad_38[0x8];
@@ -342,9 +342,9 @@ namespace {
 // Struct_14092cc30_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092cc30_owner {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* entries;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int entryCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_14092cc30_owner) == 0x70, "Struct_14092cc30_owner layout");
@@ -388,8 +388,8 @@ FavoritesMenu* FavoritesMenu::Construct() {
     IMenu_ctor((char*)self);  // src: GUESS (low)
     this->MenuEventHandler::_refCount = 0;
     self->unk3C = 0;
-    self->unk00 = FavoritesMenu_vftable;
-    self->unk30 = FavoritesMenu_vftable_MenuEventHandler;
+    self->vtbl = FavoritesMenu_vftable;
+    self->favoritesMenuVtbl = FavoritesMenu_vftable_MenuEventHandler;
     this->root.objectInterface = 0;
     this->root.type = 0;
     BSTArrayHeapAllocator_ctor((char*)&self->favorites);  // src: GUESS (low)
@@ -414,7 +414,7 @@ FavoritesMenu* FavoritesMenu::Construct() {
     }
     TESRace* playerRace = g_pPlayer->race;  // src: GUESS (medium) (compared against race form 0x15a)
     *(unsigned char*)&this->isVampire = (playerRace == BGSDefaultObjectManager_GetDefaultObject(0x15a));  // src: GUESS (low)
-    MenuControls_RegisterHandler(g_pMenuControls, (char*)&self->unk30);  // src: GUESS (low)
+    MenuControls_RegisterHandler(g_pMenuControls, (char*)&self->favoritesMenuVtbl);  // src: GUESS (low)
     return (FavoritesMenu*)self;  // src: GUESS (low)
 }
 
@@ -546,7 +546,7 @@ FavoritesMenu* FavoritesMenu::DeletingDtor(unsigned int flags /* src: GUESS (med
     SKD_FN(14092e930);
     Struct_14092e930_self* self /* src: GUESS (high) */ = (Struct_14092e930_self*)this;
     try {
-        self->unk00 = FavoritesMenu_vftable;
+        self->vtbl = FavoritesMenu_vftable;
         self->unk30 = FavoritesMenu_vftable_MenuEventHandler;
         g_pMenuControls->UnregisterHandler((MenuEventHandler*)&self->unk30);
         FavoritesMenu_CleanupFavorites(self);
@@ -595,7 +595,7 @@ long long FavoritesMenu::Accept_14092cb20(FxDelegateHandler__CallbackProcessor* 
     GString_ctor_fc860(&last, str_ItemSelect);
     // Final callback is FavoritesMenu::OnSelectionChanged (sub_14092ccd0).
     ret = ((long long (*)(void*, unsigned long long*, void (*)()))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)processor)->Process)(processor, &last, FavoritesMenu_ItemSelect);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14092cb20_xFFFFFFFFFFFFFFFCull*)(last & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14092cb20_xFFFFFFFFFFFFFFFCull*)(last & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
         return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(last & 0xFFFFFFFFFFFFFFFCull));
     return ret;  // src: GUESS (low)
 }
@@ -734,8 +734,8 @@ void FavoritesMenu::FadeDone() {
                 if (!(value >= 0.0))
                     index = 0;  // clamp negative index to 0
                 g_FavoritesMenu_int = index;
-                if (owner->unk68 > index)
-                    result = ((long long*)(owner->unk58))[2 * index];
+                if (owner->entryCount > index)
+                    result = ((long long*)(owner->entries))[2 * index];
                 g_FavoritesMenu_ptr = (void*)result;
             }
         }

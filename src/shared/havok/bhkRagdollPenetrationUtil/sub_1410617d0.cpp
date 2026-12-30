@@ -7,7 +7,7 @@ namespace {
 // Struct_1410617d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410617d0_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410617d0_self) == 0x10, "Struct_1410617d0_self layout");
@@ -17,7 +17,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" __int64 sub_1410617d0(Struct_1410617d0_self* self /* src: GUESS (medium) */, unsigned int id /* src: GUESS (low) */) {
     try {
-        unsigned int key = self->unk08;  // src: GUESS (medium)
+        unsigned int key = self->memSizeAndFlags;  // src: GUESS (medium)
         char* dispatcher = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
         // 0xFFFF in the key word means "no override": keep the caller's id.
         if ((unsigned short)key != 0xffff)

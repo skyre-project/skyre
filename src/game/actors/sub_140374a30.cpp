@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140374a30_bucket) == 0x18, "Struct_140374a30_bucket 
 namespace {
 // Struct_140374a30_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140374a30_list {
-    Struct_140374a30_unk00* unk00;  // 00
+    Struct_140374a30_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned short flags;  // 10  src: GUESS (low) (field of NiControllerManager)
     unsigned char _pad_12[0x2E];
@@ -141,7 +141,7 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
         list = node->list;
         if (!list) goto done;
         for (;;) {
-            entry = (Struct_140374a30_entry*)(*(void* (**)(void*))(list->unk00)->unk10)(list);
+            entry = (Struct_140374a30_entry*)(*(void* (**)(void*))(list->vtbl)->unk10)(list);
             while (entry) {
                 if ((char*)entry == NiControllerManager_ms_RTTI) goto found;
                 entry = entry->next;

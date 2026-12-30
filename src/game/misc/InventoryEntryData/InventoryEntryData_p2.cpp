@@ -21,7 +21,7 @@ namespace {
 // Struct_140228200_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140228200_item {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
 };
 static_assert(sizeof(Struct_140228200_item) == 0x20, "Struct_140228200_item layout");
 }
@@ -93,7 +93,7 @@ void InventoryEntryData::ClearExtraLists() {
     while (node != 0 && (item = (Struct_14022af40*)node->extraList) != 0) {
         node = node->next;
         {
-            Guard g((char*)((Struct_140228200_item*)item)->unk18);  // entry lock is held while the list is reset
+            Guard g((char*)((Struct_140228200_item*)item)->_lock);  // entry lock is held while the list is reset
             BaseExtraList_RemoveAll(item, true);
         }
         if (item != 0) {

@@ -8,7 +8,7 @@
 namespace {
 // Struct_1412bc6d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bc6d0_obj {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -46,7 +46,7 @@ extern "C" void* bnet_DeleteObject_baca0(void* p);  // 1412baca0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_1412bc6d0(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_1412bc6d0_obj* obj = (Struct_1412bc6d0_obj*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
+    obj->vtbl = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     long long* movedPair;
     unsigned char cleanupFlags;
     long long unk08;
@@ -86,7 +86,7 @@ extern "C" long long* sub_1412bc6d0(long long* source /* src: GUESS (medium) */,
     _ReadWriteBarrier();
     obj->unk78 = source[0xF];
     obj->unk4B8 = source[0x97];
-    obj->unk00 = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
+    obj->vtbl = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     *(char**)out = (char*)obj;
     ((void**)out)[1] = (void*)&bnet_DeleteObject_baca0;
     return out;

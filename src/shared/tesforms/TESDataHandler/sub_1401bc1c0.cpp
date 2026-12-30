@@ -22,7 +22,7 @@ namespace {
 // Struct_1401bc1c0_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401bc1c0_form {
     unsigned char _pad_0[0xEC];
-    unsigned int unkEC;  // EC
+    unsigned int lightFlags;  // EC  src: GUESS (medium)
 };
 }
 
@@ -476,7 +476,7 @@ extern "C" unsigned* sub_1401bc1c0(TESDataHandler* /*self*/, unsigned* result, T
             reference = MakeReference(form, primitive, linkedRoom);
             const bool staysPersistent = isPersistent || TESObjectREFR_MustRefPersist(reference);
             if (form->formType == kLight)
-                TESForm_SetFireOff(reference, (((Struct_1401bc1c0_form*)form)->unkEC & kOffByDefault) != 0);
+                TESForm_SetFireOff(reference, (((Struct_1401bc1c0_form*)form)->lightFlags & kOffByDefault) != 0);
             PutReference(reference, form, place, staysPersistent, true);
             if (clearsFlag)
                 reference->formFlags &= ~kUnkFlag;

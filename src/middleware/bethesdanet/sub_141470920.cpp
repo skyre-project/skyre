@@ -5,7 +5,7 @@ namespace {
 // Struct_141470920_self: the part of the object this function reads; src: SHAPE (unk<offset>)
 struct Struct_141470920_self {
     unsigned char _pad_0[0x198];
-    unsigned char unk198;  // 198  // src: GUESS (confidence: low) (a flag that blocks the check when set)
+    unsigned char isCancelled;  // 198  // src: GUESS (confidence: low) (a flag that blocks the check when set); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141470920_self) == 0x199, "Struct_141470920_self layout");
 }
@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_141470920_self) == 0x199, "Struct_141470920_self lay
 extern "C" bool bnet_Task_IsFinished(void* self);  // 141382d00
 
 extern "C" bool sub_141470920(Struct_141470920_self* self /* src: GUESS (high) */) {
-    if (self->unk198 != 0)
+    if (self->isCancelled != 0)
         return false;
     return bnet_Task_IsFinished(self);
 }

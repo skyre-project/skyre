@@ -18,7 +18,7 @@ struct TESForm;
 namespace {
 // Struct_140a01640_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a01640_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int flags;                 // 0C  src: GUESS (low)
     unsigned int actorHandle;                 // 10  src: GUESS (medium)
@@ -82,7 +82,7 @@ extern "C" char sub_140a01640(BSScript__Internal__VirtualMachine* owner /* src: 
         unsigned* formIdPtr = ((Actor*)ref)->GetActorHandle(&refId);  // src: GUESS (low)
         functor->refCount = 0;
         functor->flags = flags;
-        functor->unk00 = SkyrimScript_MoveToPackLocFunctor_vftable;
+        functor->vtbl = SkyrimScript_MoveToPackLocFunctor_vftable;
         functor->actorHandle = *formIdPtr;
         functor->virtualMachine = owner;
         if (owner)

@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140d34010_v3) == 0x90, "Struct_140d34010_v3 layout")
 namespace {
 // Struct_140d34010_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d34010_v2 {
-    Struct_140d34010_unk00* unk00;  // 00
+    Struct_140d34010_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     Struct_140d34010_v3* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x50];
@@ -49,9 +49,9 @@ extern "C" float sub_140d34010(GFxCharacter* self, bool checkAncestors) {
         while (checkAncestors) {
             Struct_140d34010_v3* unk30 = curSelf->parent;
             if (!unk30) {
-                if (!(*(void* (**)(void*))(curSelf->unk00)->unkA8)(curSelf))
+                if (!(*(void* (**)(void*))(curSelf->vtbl)->unkA8)(curSelf))
                     return curSelf->perspectiveFov;
-                return ((Struct_140d34010_curSelf*)((*(void* (**)(void*))(curSelf->unk00)->unkA8)(curSelf)))->perspectiveFov;
+                return ((Struct_140d34010_curSelf*)((*(void* (**)(void*))(curSelf->vtbl)->unkA8)(curSelf)))->perspectiveFov;
             }
             curSelf = (Struct_140d34010_v2*)unk30;
             if (unk30->perspectiveFov != 0.0f)

@@ -28,7 +28,7 @@ namespace {
 // Struct_141244e70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141244e70_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int avoidanceMode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141244e70_self) == 0x1C, "Struct_141244e70_self layout");
 }
@@ -96,7 +96,7 @@ char MovementActorAvoidanceParameters::ShouldAvoidActor(long long id /* src: GUE
     char gate = ((char (*)(void*, long long, unsigned int))(*(MovementAvoidanceManager_vtbl**)(obj))->CanActorDetectActorForAvoidance)(obj, id, index);  // src: GUESS (medium)
     if (!gate)
         return gate;  // src: GUESS (low)
-    unsigned int mode = ((Struct_141244e70_self*)self)->unk18 & 3;  // src: GUESS (medium) low two bits select the case
+    unsigned int mode = ((Struct_141244e70_self*)self)->avoidanceMode & 3;  // src: GUESS (medium) low two bits select the case
     if (mode) {
         switch (mode) {
         case 1:

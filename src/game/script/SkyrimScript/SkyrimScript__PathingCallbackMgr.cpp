@@ -31,7 +31,7 @@ namespace {
 // Struct_1409c1d40_argObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c1d40_argObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c1d40_argObj) == 0x10, "Struct_1409c1d40_argObj layout");
 }
@@ -285,7 +285,7 @@ unsigned char SkyrimScript__PathingCallbackMgr::AddLatent(int recordId /* src: G
     unsigned char result = 0;  // src: GUESS (medium)
     if (owner) {
         ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block
-        int* tlsScope = (int*)&tlsBlock[g_tls_index]->allocTag;  // src: GUESS (medium) per-thread tag slot
+        int* tlsScope = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag slot
         int savedTag = *tlsScope;  // src: GUESS (medium)
         *tlsScope = 0x14;
         // splitlocal_fix: retail stack record rsp+0x30..0x40 {v12 +0x0, v13 +0x8} as ONE object (were separate locals)
@@ -301,7 +301,7 @@ unsigned char SkyrimScript__PathingCallbackMgr::AddLatent(int recordId /* src: G
         _InterlockedIncrement((volatile long*)&owner->_refCount);
         char resultFlag;  // src: GUESS (low)
         result = BSTScatterTable_SetAt_c2810(&this->callbacks[0], &recordIdCopy, &argValue, &resultFlag);
-        if (argObj && _InterlockedExchangeAdd((volatile long*)((Struct_1409c1d40_argObj*)argObj)->unk08, -1) == 1)
+        if (argObj && _InterlockedExchangeAdd((volatile long*)((Struct_1409c1d40_argObj*)argObj)->refCount, -1) == 1)
             ((PolymorphicObject*)argObj)->DeletingDtor(1);
         *tlsScope = savedTag;
     }

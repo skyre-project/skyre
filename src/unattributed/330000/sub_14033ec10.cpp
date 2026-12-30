@@ -13,7 +13,7 @@ namespace {
 // Struct_14033ec10_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033ec10_base {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* perk;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033ec10_base) == 0xE8, "Struct_14033ec10_base layout");
 }
@@ -27,7 +27,7 @@ extern "C" bool sub_14033ec10(TESObjectREFR* self /* src: GUESS (medium) */, BGS
     Struct_14033ec10_base* base = (Struct_14033ec10_base*)*(char**)&self->data.objectReference;  // src: GUESS (medium) ref+0x40 is the base object
     if (((char*)base)[0x1a] != 0x16)
         return true;
-    if (base->unkE0 == param)
+    if (base->perk == param)
         *result = kDouble_1;
     else
         *result = 0.0;

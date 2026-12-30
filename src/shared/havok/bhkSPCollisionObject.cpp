@@ -145,7 +145,7 @@ bhkNiCollisionObject* bhkSPCollisionObject::Create() {
     SKD_FN(14109ed70);
     // per-thread block; the tag slot lives at +0x768
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((volatile int*)&tlsBlock->allocTag, 0x45);
+    TagScope tag((volatile int*)&tlsBlock->memContext, 0x45);
     // lazy one-time init of the memory manager
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -169,7 +169,7 @@ bhkNiCollisionObject* bhkSPCollisionObject::Create_14109efc0() {
     SKD_FN(14109efc0);
     unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned long long)tlsIndex];  // src: GUESS (medium)
-    TagScope_14109efc0 tagScope((unsigned*)&tlsBase->allocTag);  // src: GUESS (medium)
+    TagScope_14109efc0 tagScope((unsigned*)&tlsBase->memContext);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkSPCollisionObject* obj = (bhkSPCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)

@@ -15,7 +15,7 @@ namespace {
 // Struct_1407b3c60_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b3c60_a3 {
     unsigned char _pad_0[0x25];
-    bool unk25;  // 25
+    bool isRunning;  // 25  src: GUESS (medium)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_1407b3c60_a3) == 0x28, "Struct_1407b3c60_a3 layout");
@@ -47,6 +47,6 @@ void ToggleRunHandler::ProcessButton_1407b3c60(ButtonEvent* buttonEvent, void* o
     Struct_1407b3c60_a3* object /* src: GUESS (low) */ = (Struct_1407b3c60_a3*)object__p;  // src: GUESS (confidence: low) (read off the code: a1 -> ToggleRunHandler)
     (void)this;
     if (0.0f != buttonEvent->value && 0.0f == buttonEvent->heldDownSecs) {
-        object->unk25 = (object->unk25 == false);
+        object->isRunning = (object->isRunning == false);
     }
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_1415c34c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c34c0_self {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* likesText;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c34c0_self) == 0x68, "Struct_1415c34c0_self layout");
 }
@@ -52,7 +52,7 @@ extern "C" long long sub_1415c34c0(Struct_1415c34c0_self* self /* src: GUESS (me
     while (text[len]);
     std_string_append_14530(f.Src, text, len);
     s64 result;  // src: GUESS (low) return value, never set here
-    UI_Text_SetText((UI_Text*)self->unk60, f.Src);
+    UI_Text_SetText((UI_Text*)self->likesText, f.Src);
     if (f.si128.m128i_i64[1] >= 0x10) {
         void* buf = f.Src[0];  // src: GUESS (medium) heap buffer to free
         u64 allocSize = (u64)f.si128.m128i_i64[1] + 1;  // src: GUESS (medium) capacity plus terminator

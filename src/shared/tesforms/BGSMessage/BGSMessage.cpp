@@ -31,7 +31,7 @@ struct Struct_140324570_a0 {
 namespace {
 // Struct_1403235f0_fullName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403235f0_fullName {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403235f0_fullName) == 0x10, "Struct_1403235f0_fullName layout");
@@ -41,7 +41,7 @@ namespace {
 // Struct_140323d00_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140323d00_v3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* conditions;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140323d00_v3) == 0x10, "Struct_140323d00_v3 layout");
 }
@@ -286,11 +286,11 @@ BGSMessage* BGSMessage::Construct() {
         this->TESForm::Construct();
         // +0x20 is the TESFullName sub-object
         Struct_1403235f0_fullName* fullName = (Struct_1403235f0_fullName*)&static_cast<TESFullName&>(*this);  // src: GUESS (medium)
-        fullName->unk00 = vtbl_1417e1430;
+        fullName->vtbl = vtbl_1417e1430;
         BGSLocalizedString_ctor(&fullName->fullName);
         TESDescription_ctor((char*)&static_cast<TESDescription&>(*this));
         *(void**)this = vtbl_141833328;
-        fullName->unk00 = vtbl_141833508;
+        fullName->vtbl = vtbl_141833508;
         *(void**)&static_cast<TESDescription&>(*this) = vtbl_141833540;
         this->menuButtons.item = nullptr;
         this->menuButtons.next = nullptr;
@@ -502,7 +502,7 @@ void BGSMessage::ClearData() {
             this->menuButtons.item = 0;
         }
         if (item) {
-            TESCondition_dtor(&((Struct_140323d00_v3*)item)->unk08);
+            TESCondition_dtor(&((Struct_140323d00_v3*)item)->conditions);
             BSFixedString_Release((clib::BSFixedString*)item);
             operator_delete_sized(item, 0x10);
         }

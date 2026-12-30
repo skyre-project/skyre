@@ -14,7 +14,7 @@ namespace {
 // Struct_140ee2030_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee2030_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
 };
 static_assert(sizeof(Struct_140ee2030_p) == 0x10, "Struct_140ee2030_p layout");
 }
@@ -135,7 +135,7 @@ void NiNode::DetachAllChildren() {
       Struct_140ee2030_p* p = (Struct_140ee2030_p*)(*slot);
       if (p != 0) {
         *slot = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&p->_refCount, -1) == 1)
           EH(((NiRefObject*)p)->DeleteThis());
       }
       j++;

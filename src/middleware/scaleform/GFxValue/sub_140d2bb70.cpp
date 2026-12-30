@@ -21,9 +21,9 @@ struct Struct_140d2bb70_sinkHolder {
     unsigned char _pad_0[0x8];
     void* sink;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x2];
-    char unk12;  // 12
+    char isVerbose;  // 12  src: GUESS (low)
     unsigned char _pad_13[0x5];
-    unsigned long long unk18;  // 18
+    unsigned long long filePath;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2bb70_sinkHolder) == 0x20, "Struct_140d2bb70_sinkHolder layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* logger /* src: GUESS (high) *
     if (sinkHolder) {
         void* sink = sinkHolder->sink;
         if (sink) {
-            if (sinkHolder->unk12 != 0) {
+            if (sinkHolder->isVerbose != 0) {
                 uint64_t len = ~0ULL;
                 do {
                     ++len;
@@ -70,7 +70,7 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* logger /* src: GUESS (high) *
                 sv.len = adjLen;
                 fb.cap = 0x100;
 
-                G_Format(&fb, str_01, (long long)&sv, &sinkHolder->unk18);
+                G_Format(&fb, str_01, (long long)&sv, &sinkHolder->filePath);
                 void* s = sinkHolder->sink;
                 (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)s + 8))(s, 0x22, outBuf, va);
             } else {

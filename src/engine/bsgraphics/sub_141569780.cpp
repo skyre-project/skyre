@@ -6,7 +6,7 @@ namespace {
 // Struct_141569780_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141569780_cur {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long light;  // 48  src: GUESS (low) (field of BSLight)
 };
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -24,7 +24,7 @@ extern "C" __int64 sub_141569780(BSShaderLightData* array /* src: GUESS (medium)
         if (cur == end)
             break;
         flag = (unsigned int)flagOr & 0xFFFFFFFEu;
-        if (*(__int64*)cur && ((Struct_141569780_cur*)(*(__int64*)cur))->unk48) {
+        if (*(__int64*)cur && ((Struct_141569780_cur*)(*(__int64*)cur))->light) {
             count = array->flags;
             cur += 8;
         } else {

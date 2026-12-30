@@ -149,7 +149,7 @@ namespace {
 // Struct_1414ac200_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ac200_block {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char hashMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ac200_block) == 0x10, "Struct_1414ac200_block layout");
 }
@@ -321,7 +321,7 @@ void BSScript__Internal__ReadableTypeTable::Clear() {
     try {
         Struct_1414ac200_block* block = (Struct_1414ac200_block*)slot->saveTypeInfo;  // src: GUESS (medium)
         if (block) {
-            BSScrapHashMap_Clear_ae460(&block->unk08);
+            BSScrapHashMap_Clear_ae460(&block->hashMap);
             ScrapHeap_Deallocate((ScrapHeap*)*(char**)((char*)block - 8), (char*)block - 8);
             slot->saveTypeInfo = 0;
         }

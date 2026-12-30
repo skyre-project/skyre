@@ -26,7 +26,7 @@ extern "C" char sub_14033fdc0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
     }
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     // Debug trace is gated by a per-thread flag byte.
-    if (threadBlock->unk600)
+    if (threadBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "Is Intimidated >> %0.2f", *(double*)outValue);
     return 1;
 }

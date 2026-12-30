@@ -10,7 +10,7 @@ namespace {
 // Struct_141082060_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141082060_base {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char broadPhaseSize[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141082060_base) == 0x48, "Struct_141082060_base layout");
 }
@@ -42,7 +42,7 @@ bhkWorldM* bhkWorldM::Construct(char* base /* src: GUESS (medium) */, void* sett
     *(V16*)&this->worldTotalSize = *settingsA;
     *(V16*)&this->borderSize = *settingsB;
     // third block is copied from the base object's +0x40 field
-    *(V16*)&this->broadPhaseSize = *(V16*)((Struct_141082060_base*)base)->unk40;
+    *(V16*)&this->broadPhaseSize = *(V16*)((Struct_141082060_base*)base)->broadPhaseSize;
     return this;
 }
 

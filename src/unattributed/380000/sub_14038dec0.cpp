@@ -21,7 +21,7 @@ namespace {
 // Struct_14038dec0_nameRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038dec0_nameRef {
     Struct_14038dec0_unk00* unk00;      // 00
-    void* unk08;                        // 08
+    void* variableName;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038dec0_nameRef) == 0x10, "Struct_14038dec0_nameRef layout");
 }
@@ -73,7 +73,7 @@ extern "C" void sub_14038dec0(PlayerCharacter* ctx /* src: GUESS (low) */, int a
     BShkbAnimationGraph* target = (BShkbAnimationGraph*)(*names);  // src: GUESS (medium)
     if (!target)
         return;
-    char* str = (char*)nameRef->unk08;  // src: GUESS (medium)
+    char* str = (char*)nameRef->variableName;  // src: GUESS (medium)
     const char* chosen = str ? (const char*)str : (const char*)str_Empty_19;  // src: GUESS (medium)
     u64 strLen = ~0ULL;  // src: GUESS (medium)
     do {

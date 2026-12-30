@@ -7,9 +7,9 @@ namespace {
 // Struct_1410553d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410553d0_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410553d0_self) == 0x20, "Struct_1410553d0_self layout");
 }
@@ -31,7 +31,7 @@ extern "C" unsigned __int64 sub_1410553d0(Struct_1410553d0_self* self) {
         ScrapFunctor f;
         f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         f.owner = self;
-        return BSTArrayBase_AddUninitialized((unsigned*)&self->unk18, (IAllocatorFunctor*)&f, self->unk10, 8u);
+        return BSTArrayBase_AddUninitialized((unsigned*)&self->size, (IAllocatorFunctor*)&f, self->capacity, 8u);
     } catch (...) {
         throw;
     }

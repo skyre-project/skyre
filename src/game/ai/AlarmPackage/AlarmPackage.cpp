@@ -16,7 +16,7 @@ namespace {
 // Struct_1407b7ee0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b7ee0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b7ee0_node) == 0x10, "Struct_1407b7ee0_node layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1407b8300_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b8300_node {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char crimeType;  // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_1407b8300_node) == 0x8, "Struct_1407b8300_node layout");
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_1407b7fa0_node) == 0x10, "Struct_1407b7fa0_node layo
 namespace {
 // Struct_1407b8300_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b8300_link {
-    void* unk00;                        // 00
+    void* crime;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b8300_link) == 0x10, "Struct_1407b8300_link layout");
@@ -169,7 +169,7 @@ void** AlarmPackage::Destruct() {
         AlarmEntryNode* head;  // src: GUESS (medium) current list head reloaded each pass
         void** nextPtr;  // src: GUESS (medium) link field inside the node
         for (node = (Struct_1407b7ee0_node*)(*(void**)&this->crimesNext); node; *(void**)& this->crimesNext = node) {
-            nextPtr = (void**)&node->unk08;
+            nextPtr = (void**)&node->next;
             node = (Struct_1407b7ee0_node*)*nextPtr;
             *nextPtr = 0;
             head = this->crimesNext;
@@ -250,9 +250,9 @@ void AlarmPackage::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) */) {
     countOffset = buf->StartVariableSizedValue();
     if (link) {
         do {
-            Struct_1407b8300_node* node = (Struct_1407b8300_node*)link->unk00;  // src: GUESS (medium) list entry payload
+            Struct_1407b8300_node* node = (Struct_1407b8300_node*)link->crime;  // src: GUESS (medium) list entry payload
             if (node) {
-                char tag = node->unk04;  // src: GUESS (medium) record tag at +4
+                char tag = node->crimeType;  // src: GUESS (medium) record tag at +4
                 short word = ProcessLists_GetCrimeIndex(ProcessLists_pInstance, tag, node);  // src: GUESS (low) per-node value
                 buf->SaveDataEndian(&tag, 1u);
                 buf->SaveDataEndian(&word, 2u);

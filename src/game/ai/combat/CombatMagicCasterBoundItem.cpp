@@ -61,8 +61,8 @@ namespace {
 // Struct_140836c00_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140836c00_heldRef {
     unsigned char _pad_0[0x20];
-    Struct_140836c00_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_140836c00_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140836c00_heldRef) == 0x30, "Struct_140836c00_heldRef layout");
 }
@@ -224,8 +224,8 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* apCombatCont
                 }
             }
         }
-        if (heldRef && ((_InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&heldRef->unk20)->DeleteThis();
+        if (heldRef && ((_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
     }
     return result;
 }

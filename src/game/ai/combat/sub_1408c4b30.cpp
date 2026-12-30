@@ -6,8 +6,8 @@ struct BGSSaveGameBuffer;
 namespace {
 // Struct_1408c4b30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c4b30_self {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* combatObject;                        // 00  src: GUESS (medium)
+    float timer;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408c4b30_self) == 0x10, "Struct_1408c4b30_self layout");
@@ -18,6 +18,6 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140
 
 // Save order: sub-object at this+8 first (SaveGameVector2WithOffset), then the object reference at *this (SaveObjectReference).
 extern "C" void sub_1408c4b30(Struct_1408c4b30_self* self, BGSSaveGameBuffer* stream) {
-    AITimer_SaveGame(&self->unk08, stream);
-    CombatObject_Save(stream, self->unk00);
+    AITimer_SaveGame(&self->timer, stream);
+    CombatObject_Save(stream, self->combatObject);
 }

@@ -12,7 +12,7 @@ namespace {
 // Struct_140251f50_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140251f50_src {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* mapName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140251f50_src) == 0x18, "Struct_140251f50_src layout");
 }
@@ -153,7 +153,7 @@ void TESRegionDataMap::BlendInto(TESRegionData* src, int aiTotalBlending /* name
             srcWeight = ((unsigned char*)&src->dataHeader)[2];
             selfWeight = ((unsigned char*)&this->dataHeader)[2];
             if (srcWeight > selfWeight) {
-                BSFixedString_assign_b11e0((char**)&this->mapName, &((Struct_140251f50_src*)src)->unk10);
+                BSFixedString_assign_b11e0((char**)&this->mapName, &((Struct_140251f50_src*)src)->mapName);
                 selfWeight = ((unsigned char*)&this->dataHeader)[2];
                 srcWeight = ((unsigned char*)&src->dataHeader)[2];
             }
@@ -173,7 +173,7 @@ L10:
     ((unsigned char*)&this->dataHeader)[0] = srcFlag;
 L11:
     TESRegionData_SetPriority((unsigned char*)this, ((unsigned char*)&src->dataHeader)[2]);
-    BSFixedString_assign_b11e0((char**)&this->mapName, &((Struct_140251f50_src*)src)->unk10);
+    BSFixedString_assign_b11e0((char**)&this->mapName, &((Struct_140251f50_src*)src)->mapName);
 }
 
 // sub_1402520c0  name: TESRegionDataMap::~TESRegionDataMap  // src: COMMONLIB (vtable slot 0x0: ~TESRegionDataMap() override)

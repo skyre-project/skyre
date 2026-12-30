@@ -7,7 +7,7 @@ namespace {
 // Struct_14132afc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132afc0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132afc0_a1) == 0x10, "Struct_14132afc0_a1 layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14132afc0_a1) == 0x10, "Struct_14132afc0_a1 layout")
 namespace {
 // Struct_14132afc0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132afc0_a2 {
-    char* unk00;  // 00
+    char* entryArray;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -53,7 +53,7 @@ struct TempFunc {
 
 extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* self /* src: GUESS (medium) */, Struct_14132afc0_a2* entries /* src: GUESS (medium) */) {
     unsigned int res = 2;
-    char* cur = entries->unk00;
+    char* cur = entries->entryArray;
     if (cur) {
         unsigned int count = entries->count;
         if (count) {
@@ -69,7 +69,7 @@ extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* self /* src: GUESS (m
         entries->count = 0;
     }
 
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform)) {
         return 5;
     }
 

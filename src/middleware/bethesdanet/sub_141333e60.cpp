@@ -9,7 +9,7 @@
 namespace {
 // Struct_141333e60_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141333e60_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -52,7 +52,7 @@ extern "C" __int64 sub_141333e60(__int64* source /* src: GUESS (medium) */) {
     __int64 value;
 
     Struct_141333e60_v2* result = (Struct_141333e60_v2*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    result->unk00 = vtbl_141aef920;
+    result->vtbl = vtbl_141aef920;
     __int64 callable = source[1];
     if (callable) {
         CallHolderFn f = *(CallHolderFn*)(*(char**)callable + 0x10);
@@ -89,6 +89,6 @@ extern "C" __int64 sub_141333e60(__int64* source /* src: GUESS (medium) */) {
     result->unk4C8 = 0;
     result->unk78 = source[0xF];
     result->unk4C0 = source[0x98];
-    result->unk00 = vtbl_141aef940;
+    result->vtbl = vtbl_141aef940;
     return (__int64)result;
 }

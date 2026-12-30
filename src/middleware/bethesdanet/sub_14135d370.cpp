@@ -10,7 +10,7 @@ namespace {
 // Struct_14135d370_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135d370_v8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135d370_v8) == 0x28, "Struct_14135d370_v8 layout");
 }
@@ -55,7 +55,7 @@ extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* sessi
     }
     void* unk20 = (void*)((unsigned long long*)urlText)[0];
     if (((unsigned long long*)urlText)[2] == ((unsigned long long*)urlText)[0])
-        unk20 = &urlText->unk20;
+        unk20 = &urlText->inlineBuffer;
     bnet_Request_ctor_d39a0(self, 0xA, unk20, 0, 0, 0);
     self->unk00 = bnet_Mods_ListCollectionRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);

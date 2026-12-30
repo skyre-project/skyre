@@ -34,7 +34,7 @@ struct PlayerCharacter;
 namespace {
 // Struct_140a19850_cb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a19850_cb {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int stackId;  // 10  src: GUESS (low)
@@ -308,7 +308,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
         Struct_140a19850_cb* cb = (Struct_140a19850_cb*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
         if (cb) {
             cb->refCount = 0;
-            cb->unk00 = vtbl_14199b750;
+            cb->vtbl = vtbl_14199b750;
             cb->stackId = stackId;
             cb->scriptObject = scriptObject;
             if (scriptObject) {

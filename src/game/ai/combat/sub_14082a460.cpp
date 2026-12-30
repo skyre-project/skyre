@@ -17,7 +17,7 @@ namespace {
 // Struct_14082a460_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082a460_self {
     unsigned char _pad_0[0x8];
-    Struct_14082a460_unk08_el* unk08;  // 08
+    Struct_14082a460_unk08_el* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -37,7 +37,7 @@ extern "C" unsigned int sub_14082a460(Struct_14082a460_self* self /* src: GUESS 
     // Standard binary search; result holds the matching index once an exact match is found.
     while (result == 0xFFFFFFFF) {
         unsigned int mid = lo + ((int)(hi - (int)lo) >> 1);  // src: GUESS (medium)
-        int cmpResult = (*cmp)(key, (self->unk08)[(unsigned long long)mid].unk00);  // src: GUESS (medium)
+        int cmpResult = (*cmp)(key, (self->entries)[(unsigned long long)mid].unk00);  // src: GUESS (medium)
         if (cmpResult <= 0) {
             if (cmpResult >= 0) {
                 result = lo + ((int)(hi - (int)lo) >> 1);

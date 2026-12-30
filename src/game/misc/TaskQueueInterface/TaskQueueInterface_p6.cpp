@@ -7,7 +7,7 @@ namespace {
 // Struct_140667e60_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140667e60_refObj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140667e60_refObj) == 0x2C, "Struct_140667e60_refObj layout");
 }
@@ -31,7 +31,7 @@ void TaskQueueInterface::PostMessage8(void* refObj__p, void* arg /* src: GUESS (
     u.m.type = 8;
     u.m.o = (char*)refObj;
     // take a reference on the payload object before the message owns it
-    if (refObj) _InterlockedIncrement((long*)&refObj->unk28);
+    if (refObj) _InterlockedIncrement((long*)&refObj->refCount);
     u.m.n = new Obj90(arg);
     // queues the message via TaskQueueInterface::TryQueueTask (sub_14066bfc0)
     TaskQueueInterface_TryQueueTask(queue, &u);

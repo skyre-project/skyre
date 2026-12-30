@@ -38,7 +38,7 @@ namespace {
 // Struct_1405e4b40_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e4b40_subObj {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e4b40_subObj) == 0x38, "Struct_1405e4b40_subObj layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1405e4c60_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e4c60_params {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* loadBuffer;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e4c60_params) == 0x10, "Struct_1405e4c60_params layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1405e4db0_sink: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e4db0_sink {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* artObjectNode;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e4db0_sink) == 0x28, "Struct_1405e4db0_sink layout");
 }
@@ -319,7 +319,7 @@ void SummonPlacementEffect::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high)
     if (controllerObj) {
         Struct_1405e4b40_subObj* subObj = (Struct_1405e4b40_subObj*)controllerObj->GetHitEffectArt();  // src: GUESS (low)
         if (subObj) {
-            char* subObjField = (char*)&subObj->unk30;  // src: GUESS (low)
+            char* subObjField = (char*)&subObj->model;  // src: GUESS (low)
             if ((*(void* (**)(void*))(*(char**)subObjField + 0x20))(subObjField)) {
                 formKey = 0;
                 Hold h = {&formKey};  // src: GUESS (low)
@@ -352,7 +352,7 @@ void SummonPlacementEffect::FinishLoadGame(BGSLoadGameBuffer* buf) {
         *(void**)head = BGSLoadFormBuffer_vftable;
         BGSLoadGameSubBuffer_CreateLoadFormData(subBufSlot, (long long)&lb, nullptr);
         *(void**)params = AnimationStreamLoadGame_vftable;
-        ((Struct_1405e4c60_params*)params)->unk08 = head;
+        ((Struct_1405e4c60_params*)params)->loadBuffer = head;
         if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((char**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this), (char**)params)) {
             char* child = 0;  // src: GUESS (low) optional child object of the 3D node
             NiAVObject* obj3D = this->artObject3D;  // src: GUESS (medium) artObject3D node
@@ -412,7 +412,7 @@ BSEventNotifyControl SummonPlacementEffect::ProcessEvent(const BSAnimationGraphE
             // sub_140ccb290 = BSAudioManager::GetSoundHandleByName
             BSAudioManager_GetSoundHandleByName((char*)BSAudioManager_GetSingleton_ca610(), (unsigned*)&buf, eventData, 0x10);
             // sub_140cc9bb0 = BSSoundHandle::SetObjectToFollow; owner+0x80: artObject3D
-            BSSoundHandle_SetObjectToFollow((int*)&buf, sink->unk20);
+            BSSoundHandle_SetObjectToFollow((int*)&buf, sink->artObjectNode);
         }
     }
     return BSEventNotifyControl::kContinue;

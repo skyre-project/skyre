@@ -28,7 +28,7 @@ namespace {
 // Struct_141338ee0_block: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141338ee0_block {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
 };
 static_assert(sizeof(Struct_141338ee0_block) == 0x48, "Struct_141338ee0_block layout");
@@ -47,7 +47,7 @@ namespace {
 // Struct_1412828b0_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412828b0_embedded {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412828b0_embedded) == 0x40, "Struct_1412828b0_embedded layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_141282920_slotBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141282920_slotBase {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141282920_slotBase) == 0x40, "Struct_141282920_slotBase layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_141283590_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141283590_slot {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141283590_slot) == 0x40, "Struct_141283590_slot layout");
 }
@@ -93,7 +93,7 @@ namespace {
 // Struct_1412835d0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412835d0_holder {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412835d0_holder) == 0x40, "Struct_1412835d0_holder layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_141283610_fields: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141283610_fields {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141283610_fields) == 0x40, "Struct_141283610_fields layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_141283650_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141283650_holder {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141283650_holder) == 0x40, "Struct_141283650_holder layout");
 }
@@ -120,7 +120,7 @@ namespace {
 // Struct_141294350_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141294350_subobj {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141294350_subobj) == 0x40, "Struct_141294350_subobj layout");
 }
@@ -129,7 +129,7 @@ namespace {
 // Struct_1412947c0_slot48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412947c0_slot48 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412947c0_slot48) == 0x40, "Struct_1412947c0_slot48 layout");
 }
@@ -138,7 +138,7 @@ namespace {
 // Struct_14129a820_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129a820_slot {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129a820_slot) == 0x40, "Struct_14129a820_slot layout");
 }
@@ -147,7 +147,7 @@ namespace {
 // Struct_1412acea0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412acea0_subObj {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412acea0_subObj) == 0x40, "Struct_1412acea0_subObj layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_1412acf10_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412acf10_subobj {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412acf10_subobj) == 0x40, "Struct_1412acf10_subobj layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_1412acff0_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412acff0_embedded {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412acff0_embedded) == 0x40, "Struct_1412acff0_embedded layout");
 }
@@ -192,7 +192,7 @@ namespace {
 // Struct_1412ae4a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae4a0_slot {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ae4a0_slot) == 0x40, "Struct_1412ae4a0_slot layout");
 }
@@ -201,7 +201,7 @@ namespace {
 // Struct_1412ae4e0_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae4e0_embedded {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ae4e0_embedded) == 0x40, "Struct_1412ae4e0_embedded layout");
 }
@@ -210,7 +210,7 @@ namespace {
 // Struct_1412c90c0_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c90c0_embedded {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c90c0_embedded) == 0x40, "Struct_1412c90c0_embedded layout");
 }
@@ -219,7 +219,7 @@ namespace {
 // Struct_1412c9ac0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c9ac0_holder {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c9ac0_holder) == 0x40, "Struct_1412c9ac0_holder layout");
 }
@@ -237,7 +237,7 @@ namespace {
 // Struct_1412ec050_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ec050_slot {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ec050_slot) == 0x40, "Struct_1412ec050_slot layout");
 }
@@ -246,7 +246,7 @@ namespace {
 // Struct_141337c00_sub48: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141337c00_sub48 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141337c00_sub48) == 0x40, "Struct_141337c00_sub48 layout");
 }
@@ -255,7 +255,7 @@ namespace {
 // Struct_141337c70_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141337c70_subobj {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141337c70_subobj) == 0x40, "Struct_141337c70_subobj layout");
 }
@@ -282,7 +282,7 @@ namespace {
 // Struct_141338f20_subBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141338f20_subBase {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141338f20_subBase) == 0x40, "Struct_141338f20_subBase layout");
 }
@@ -314,11 +314,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_ContentIdResoluti
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContent_BSTArrayHeapAllocator(unsigned int freeFlag /* src: GUESS (medium) */) {
     SKD_FN(1412828b0);
     Struct_1412828b0_embedded* embedded = (Struct_1412828b0_embedded*)((Struct_141282840_this*)this)->callback;  // src: GUESS (low) embedded subobject at +0x48
-    void* held = embedded->unk38;  // src: GUESS (medium) object at +0x80
+    void* held = embedded->callbackImpl;  // src: GUESS (medium) object at +0x80
     if (held) {
         bool notEmbedded = held != (void*)embedded;  // src: GUESS (medium) true when not the inline member
         (*(void (**)(void*, bool))(*(char**)held + 0x20))(held, notEmbedded);
-        embedded->unk38 = 0;
+        embedded->callbackImpl = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
     if (freeFlag & 1)
@@ -331,11 +331,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContent_BST
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_char(int flags /* src: GUESS (medium) */) {
     SKD_FN(141282920);
     Struct_141282920_slotBase* slotBase = (Struct_141282920_slotBase*)((Struct_141282840_this*)this)->callback;  // src: GUESS (medium)
-    char* obj = slotBase->unk38;  // src: GUESS (medium)
+    char* obj = slotBase->callbackImpl;  // src: GUESS (medium)
     if (obj) {
         // vtable slot 4; the bool says whether the slot base is the owner
         ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)obj)->DeleteThis)(obj, obj != (char*)slotBase);
-        slotBase->unk38 = 0;
+        slotBase->callbackImpl = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();  // src: GUESS (low)
     // flag bit 0: release this with size 0x88
@@ -365,10 +365,10 @@ long long BSAsyncRequest::Destruct_141283590() {
     SKD_FN(141283590);
     long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium) (return of base teardown)
     Struct_141283590_slot* slot = (Struct_141283590_slot*)((Struct_141282840_this*)this)->callback;  // src: GUESS (low) (embedded sub-block at +0x48)
-    char* obj = slot->unk38;  // src: GUESS (low) (object stored at +0x38 of the block)
+    char* obj = slot->callbackImpl;  // src: GUESS (low) (object stored at +0x38 of the block)
     if (obj) {
         ret = (*(long long (**)(void*, bool))(*(char**)obj + 0x20))(obj, obj != (char*)slot);  // virtual delete, flag = not the embedded block
-        slot->unk38 = 0;
+        slot->callbackImpl = 0;
     }
     return ret;  // src: GUESS (low)
 }
@@ -379,11 +379,11 @@ long long BSAsyncRequest::sub_1412835d0() {
     SKD_FN(1412835d0);
     long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_1412835d0_holder* holder = (Struct_1412835d0_holder*)((Struct_141282840_this*)this)->callback;  // src: GUESS (low)
-    void* obj = holder->unk38;  // src: GUESS (medium)
+    void* obj = holder->callbackImpl;  // src: GUESS (medium)
     if (obj) {
         // second argument: true when obj is not the embedded holder slot
         ret = (*(long long (**)(void*, bool))(*(char**)obj + 0x20))(obj, obj != (void*)holder);
-        holder->unk38 = 0;
+        holder->callbackImpl = 0;
     }
     return ret;  // src: GUESS (low)
 }
@@ -395,11 +395,11 @@ long long BSAsyncRequest::ReleaseOwnedHandler() {
     long long status = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (low)
     // the owned block is addressed after the base teardown returns
     Struct_141283610_fields& fields = *(Struct_141283610_fields*)&((Struct_141282840_this*)this)->callback;  // src: GUESS (low)
-    void* handler = fields.unk38;  // src: GUESS (medium)
+    void* handler = fields.callbackImpl;  // src: GUESS (medium)
     if (handler) {
         // virtual slot 0x20 of handler; the flag is whether handler is not the embedded field block
         status = (*(long long (**)(void*, bool))(*(char**)handler + 0x20))(handler, handler != (void*)&fields);
-        fields.unk38 = 0;
+        fields.callbackImpl = 0;
     }
     return status;  // src: GUESS (low)
 }
@@ -410,11 +410,11 @@ void BSAsyncRequest::sub_141283650() {
     SKD_FN(141283650);
     bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);
     Struct_141283650_holder* holder = (Struct_141283650_holder*)((Struct_141282840_this*)this)->callback;  // src: GUESS (medium) (sub-object at +0x48, owns +0x38 slot)
-    void* owned = holder->unk38;  // src: GUESS (medium) (object held in holder's +0x38 slot)
+    void* owned = holder->callbackImpl;  // src: GUESS (medium) (object held in holder's +0x38 slot)
     if (owned) {
         bool notSelf = owned != (void*)holder;  // src: GUESS (low) (flag passed to the release vcall)
         (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, notSelf);
-        holder->unk38 = 0;
+        holder->callbackImpl = 0;
     }
 }
 
@@ -424,11 +424,11 @@ void BSAsyncRequest::sub_141283650() {
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BNetStreamStatus(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141294350);
     Struct_141294350_subobj* subobj = (Struct_141294350_subobj*)((Struct_141282840_this*)this)->callback;  // src: GUESS (low)
-    void* member = subobj->unk38;  // src: GUESS (medium)
+    void* member = subobj->callbackImpl;  // src: GUESS (medium)
     if (member) {
         bool isNotSubobj = member != (void*)subobj;  // src: GUESS (medium)
         (*(void (**)(void*, bool))(*(char**)member + 0x20))(member, isNotSubobj);
-        subobj->unk38 = 0;
+        subobj->callbackImpl = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();  // src: GUESS (low)
     if (flags & 1)
@@ -442,11 +442,11 @@ long long BSAsyncRequest::sub_1412947c0() {
     SKD_FN(1412947c0);
     long long result = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (low)
     Struct_1412947c0_slot48* slot48 = (Struct_1412947c0_slot48*)((Struct_141282840_this*)this)->callback;  // src: GUESS (medium)
-    void* obj = slot48->unk38;  // src: GUESS (medium)
+    void* obj = slot48->callbackImpl;  // src: GUESS (medium)
     if (obj) {
         bool notSelf = (obj != (void*)slot48);  // src: GUESS (medium)
         result = (*(long long (**)(void*, bool))(*(char**)obj + 0x20))(obj, notSelf);
-        slot48->unk38 = nullptr;
+        slot48->callbackImpl = nullptr;
     }
     return result;
 }
@@ -458,12 +458,12 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_unsigned__int64(unsigned
     SKD_FN(14129a140);
     // Address of the object's inline slot at +0x48; the owned pointer is read through it and compared against it.
     Struct_141294350_subobj* inlineSlot = (Struct_141294350_subobj*)((Struct_141282840_this*)this)->callback;  // src: GUESS (medium)
-    void* owned = inlineSlot->unk38;  // src: GUESS (medium)
+    void* owned = inlineSlot->callbackImpl;  // src: GUESS (medium)
     if (owned) {
         // Tells the owned object whether it lives in the inline slot (not heap-owned).
         bool isNotInline = owned != (void*)inlineSlot;  // src: GUESS (low)
         (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, isNotInline);
-        inlineSlot->unk38 = 0;
+        inlineSlot->callbackImpl = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
     // Bit 0 requests a sized free of the object (size 0x88).
@@ -478,12 +478,12 @@ __int64 BSAsyncRequest::sub_14129a820() {
     SKD_FN(14129a820);
     __int64 result = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_14129a820_slot* slot = (Struct_14129a820_slot*)((Struct_141282840_this*)this)->callback;  // src: GUESS (medium)
-    char* obj = slot->unk38;  // src: GUESS (medium)
+    char* obj = slot->callbackImpl;  // src: GUESS (medium)
     if (obj) {
         bool notSelf = (obj != (char*)slot);  // src: GUESS (low)
         result = (*(__int64 (**)(void*, bool))(*(char**)obj + 0x20))(obj, notSelf);
         // clear the slot after the call so it is not reused
-        slot->unk38 = 0;
+        slot->callbackImpl = 0;
     }
     return result;
 }
@@ -494,11 +494,11 @@ __int64 BSAsyncRequest::sub_14129a820() {
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSEntitlement(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1412acea0);
     Struct_1412acea0_subObj* subObj = (Struct_1412acea0_subObj*)((Struct_141282840_this*)this)->callback;  // src: GUESS (medium)
-    char* owned = (char*)subObj->unk38;
+    char* owned = (char*)subObj->callbackImpl;
     if (owned) {
         // Release the owned member; the flag tells it whether it is embedded at subObj.
         (*(void (**)(void*, char))(*(char**)owned + 0x20))(owned, owned != (char*)subObj);
-        subObj->unk38 = 0;
+        subObj->callbackImpl = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
     // Bit 0 requests freeing the 0x88-byte object after base teardown.
@@ -512,11 +512,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSEntitlement(uns
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSLegalDocument(unsigned int flag /* src: GUESS (medium) (tested with &1 to decide the optional free) */) {
     SKD_FN(1412acf10);
     Struct_1412acf10_subobj* subobj = (Struct_1412acf10_subobj*)((Struct_141282840_this*)this)->callback;  // src: GUESS (medium) (this+0x48 base used for comparison and store)
-    char* held = (char*)subobj->unk38;  // src: GUESS (medium) (object at +0x80 with vtable)
+    char* held = (char*)subobj->callbackImpl;  // src: GUESS (medium) (object at +0x80 with vtable)
     if (held) {
         char differs = (held != (char*)subobj);  // src: GUESS (low) (flag passed to release slot)
         (*(void (**)(void*, char))(*(char**)held + 0x20))(held, differs);
-        subobj->unk38 = 0;
+        subobj->callbackImpl = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
     if (flag & 1)
@@ -529,11 +529,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSLegalDocument(u
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_int(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412acf80);
     Struct_1412acf10_subobj* subobj = (Struct_1412acf10_subobj*)((Struct_141282840_this*)this)->callback;  // src: GUESS (medium) (this+0x48 base kept for comparison and store)
-    char* child = (char*)subobj->unk38;  // src: GUESS (medium) owned sub-object at +0x80
+    char* child = (char*)subobj->callbackImpl;  // src: GUESS (medium) owned sub-object at +0x80
     if (child) {
         bool isNotEmbedded = child != (char*)subobj;  // src: GUESS (low) compares against inline member at +0x48
         (*(void (**)(void*, bool))(*(char**)child + 0x20))(child, isNotEmbedded);
-        subobj->unk38 = 0;
+        subobj->callbackImpl = 0;
     }
     // Base-class destructor (BSPlatform::BSAsyncRequestBase) runs before the optional delete.
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
@@ -548,11 +548,11 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_int(unsigned int 
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_Char(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1412acff0);
     Struct_1412acff0_embedded* embedded = (Struct_1412acff0_embedded*)(((char*)this) + 0x48);  // src: GUESS (medium) inline subobject at +0x48, compared against the +0x80 pointer
-    char* owned = embedded->unk38;  // src: GUESS (medium) pointer slot at +0x80, read through the subobject
+    char* owned = embedded->callbackImpl;  // src: GUESS (medium) pointer slot at +0x80, read through the subobject
     if (owned) {
         bool notEmbedded = owned != (char*)embedded;  // src: GUESS (medium) tells the release call whether ptr is the embedded object
         (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, notEmbedded);
-        embedded->unk38 = 0;  // clear the slot after release
+        embedded->callbackImpl = 0;  // clear the slot after release
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();  // base class destructor
     if (flags & 1)  // scalar deleting destructor: free the 0x88-byte object
@@ -596,11 +596,11 @@ long long BSAsyncRequest::ReleaseCallback() {
     SKD_FN(1412ae4a0);
     long long ret = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_1412ae4a0_slot* slot = (Struct_1412ae4a0_slot*)((Struct_141282840_this*)this)->callback;  // src: GUESS (low)
-    void* obj = slot->unk38;  // src: GUESS (medium)
+    void* obj = slot->callbackImpl;  // src: GUESS (medium)
     if (obj) {
         bool notSlot = (char*)obj != (char*)slot;  // src: GUESS (medium)
         ret = (*(long long (**)(void*, bool))(*(char**)obj + 0x20))(obj, notSlot);
-        slot->unk38 = 0;
+        slot->callbackImpl = 0;
     }
     return ret;  // src: GUESS (low)
 }
@@ -611,10 +611,10 @@ long long BSAsyncRequest::sub_1412ae4e0() {
     SKD_FN(1412ae4e0);
     long long cleanupResult = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (low)
     Struct_1412ae4e0_embedded* embedded = (Struct_1412ae4e0_embedded*)((Struct_141282840_this*)this)->callback;  // sub-object at this+0x48, its slot at +0x38 holds the object (src: GUESS (low))
-    void* obj = embedded->unk38;  // src: GUESS (medium)
+    void* obj = embedded->callbackImpl;  // src: GUESS (medium)
     if (obj) {
         cleanupResult = (*(long long (**)(void*, bool))(*(char**)obj + 0x20))(obj, obj != (void*)embedded);
-        embedded->unk38 = 0;
+        embedded->callbackImpl = 0;
     }
     return cleanupResult;  // src: GUESS (low)
 }
@@ -624,12 +624,12 @@ long long BSAsyncRequest::sub_1412ae4e0() {
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContentCollection(int flags /* src: GUESS (medium) */) {
     SKD_FN(1412c90c0);
     Struct_1412c90c0_embedded* embedded = (Struct_1412c90c0_embedded*)((Struct_141282840_this*)this)->callback;  // src: GUESS (low)
-    void* child = embedded->unk38;  // src: GUESS (medium)
+    void* child = embedded->callbackImpl;  // src: GUESS (medium)
     if (child) {
         // flag tells the child whether it points back at the embedded slot
         unsigned char nz = (child != (void*)embedded);  // src: GUESS (medium)
         (*(void (**)(void*, unsigned char))(*(char**)child + 0x20))(child, nz);
-        embedded->unk38 = 0;
+        embedded->callbackImpl = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();
     if ((flags & 1) != 0)
@@ -644,11 +644,11 @@ long long BSAsyncRequest::Shutdown() {
     long long result /* src: GUESS (low) */ = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);
     Struct_1412c9ac0_holder* holder /* src: GUESS (low) */ = (Struct_1412c9ac0_holder*)((Struct_141282840_this*)this)->callback;
     // slot at this+0x80 holds an object whose release/detach vfunc is called below
-    void* slot /* src: GUESS (medium) */ = holder->unk38;
+    void* slot /* src: GUESS (medium) */ = holder->callbackImpl;
     if (slot) {
         bool notHolder /* src: GUESS (low) */ = slot != (void*)holder;
         result = (*(long long (**)(void*, bool))(*(char**)slot + 0x20))(slot, notHolder);
-        holder->unk38 = 0;
+        holder->callbackImpl = 0;
     }
     return result;
 }
@@ -677,11 +677,11 @@ long long BSAsyncRequest::Shutdown_1412ec050() {
     SKD_FN(1412ec050);
     long long forwardResult = bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);  // src: GUESS (medium)
     Struct_1412ec050_slot* slot = (Struct_1412ec050_slot*)((Struct_141282840_this*)this)->callback;  // src: GUESS (medium)
-    void* held = slot->unk38;  // src: GUESS (medium)
+    void* held = slot->callbackImpl;  // src: GUESS (medium)
     if (held) {
         bool isNotSlot = held != (void*)slot;  // src: GUESS (low)
         forwardResult = (*(long long (**)(void*, bool))(*(char**)held + 0x20))(held, isNotSlot);
-        slot->unk38 = 0;
+        slot->callbackImpl = 0;
     }
     return forwardResult;  // src: GUESS (low)
 }
@@ -691,11 +691,11 @@ long long BSAsyncRequest::Shutdown_1412ec050() {
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContentCollection_BSTArrayHeapAllocator(int flags /* src: GUESS (medium) */) {
     SKD_FN(141337c00);
     Struct_141337c00_sub48* sub48 = (Struct_141337c00_sub48*)((Struct_141282840_this*)this)->callback;  // src: GUESS (low) (name from the +0x48 offset)
-    void* heldObj = sub48->unk38;  // src: GUESS (medium) (object released via vtable slot 4)
+    void* heldObj = sub48->callbackImpl;  // src: GUESS (medium) (object released via vtable slot 4)
     if (heldObj) {
         bool notSelf = heldObj != (void*)sub48;  // src: GUESS (low) (passed as the release argument)
         (*(void (**)(void*, bool))(*(char**)heldObj + 0x20))(heldObj, notSelf);
-        sub48->unk38 = 0;
+        sub48->callbackImpl = 0;
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();  // src: GUESS (low)
     if (flags & 1)
@@ -709,10 +709,10 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContentColl
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_UInt64(int flags /* src: GUESS (medium) */) {
     SKD_FN(141337c70);
     Struct_141337c70_subobj* subobj = (Struct_141337c70_subobj*)((Struct_141282840_this*)this)->callback;  // src: GUESS (low) address of embedded member block
-    void* owned = subobj->unk38;  // src: GUESS (medium) member at +0x80 released below
+    void* owned = subobj->callbackImpl;  // src: GUESS (medium) member at +0x80 released below
     if (owned) {
         (*(void (**)(void*, bool))(*(char**)owned + 0x20))(owned, (char*)owned != (char*)subobj);
-        subobj->unk38 = 0;  // clear slot after release
+        subobj->callbackImpl = 0;  // clear slot after release
     }
     ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();  // src: GUESS (low) base dtor (BSAsyncRequestBase)
     if (flags & 1)
@@ -779,11 +779,11 @@ void BSAsyncRequest::Shutdown_141338ee0() {
     Struct_141338ee0_block* block = (Struct_141338ee0_block*)this;  // src: GUESS (low)
     bnet_AsyncOperationProxy_Cancel(((Struct_141338ee0_block_2*)block)->operationProxy);
     ++block;
-    void* obj = block->unk38;  // src: GUESS (medium)
+    void* obj = block->callbackImpl;  // src: GUESS (medium)
     if (obj) {
         // vfunc+0x20 gets a flag that is true when obj is not the block itself
         (*(void (**)(void*, bool))(*(char**)obj + 0x20))(obj, obj != (void*)block);
-        block->unk38 = 0;
+        block->callbackImpl = 0;
     }
 }
 
@@ -793,10 +793,10 @@ void BSAsyncRequest::Destruct_141338f20() {
     SKD_FN(141338f20);
     bnet_AsyncOperationProxy_Cancel(&this->operationProxy[0]);
     Struct_141338f20_subBase* subBase = (Struct_141338f20_subBase*)((Struct_141282840_this*)this)->callback;  // src: GUESS (low) base of an embedded sub-object at +0x48
-    char* child = subBase->unk38;  // src: GUESS (medium) pointer stored at +0x80 of this
+    char* child = subBase->callbackImpl;  // src: GUESS (medium) pointer stored at +0x80 of this
     if (child) {
         // vfunc slot 0x20/8 = 4; flag is true when child is not the embedded sub-object itself
         (*(void (**)(void*, bool))(*(char**)child + 0x20))(child, child != (char*)subBase);
-        subBase->unk38 = 0;
+        subBase->callbackImpl = 0;
     }
 }

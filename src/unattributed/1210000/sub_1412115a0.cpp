@@ -7,7 +7,7 @@ namespace {
 // Struct_1412115a0_elements_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412115a0_elements_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_10[0x40];
 };
 static_assert(sizeof(Struct_1412115a0_elements_el) == 0x50, "Struct_1412115a0_elements_el layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412115a0_elements: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412115a0_elements {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412115a0_elements) == 0x10, "Struct_1412115a0_elements layout");
 }
@@ -31,7 +31,7 @@ extern "C" void sub_1412115a0(clib::BSTArray<void>* self /* src: GUESS (medium) 
     if (count == arrayCount) {
         if (elements) {
             if (arrayCount) {
-                char* elem = (char*)&elements->unk08;  // src: GUESS (medium)
+                char* elem = (char*)&elements->location;  // src: GUESS (medium)
                 unsigned int remaining = arrayCount;  // src: GUESS (low)
                 do {
                     BSPathingLocation_dtor_b6ab0(elem);
@@ -43,7 +43,7 @@ extern "C" void sub_1412115a0(clib::BSTArray<void>* self /* src: GUESS (medium) 
         }
     } else {
         if (count) {
-            char* elem = (char*)((Struct_1412115a0_elements_el*)elements)[index64].unk08;  // src: GUESS (medium)
+            char* elem = (char*)((Struct_1412115a0_elements_el*)elements)[index64].location;  // src: GUESS (medium)
             unsigned int remaining = count;  // src: GUESS (low)
             do {
                 BSPathingLocation_dtor_b6ab0(elem);

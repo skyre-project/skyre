@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_14030efb0_m2) == 0x20, "Struct_14030efb0_m2 layout")
 namespace {
 // Struct_14030efb0_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030efb0_map {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* buckets;                        // 10  src: GUESS (low)
@@ -361,7 +361,7 @@ namespace {
 // Struct_14030e0c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14030e0c0_a1 {
     unsigned char _pad_0[0x188];
-    unsigned char unk188[0x8];  // 188  src: SHAPE (embedded object: address only)
+    unsigned char worldMapData[0x8];  // 188  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESWorldSpace)
 };
 static_assert(sizeof(Struct_14030e0c0_a1) == 0x190, "Struct_14030e0c0_a1 layout");
 }
@@ -729,13 +729,13 @@ void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */)
                 if (!map) {
                     map = (Struct_14030efb0_map*)MMAlloc(0x20);
                     if (map) {
-                        map->unk00 = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
+                        map->vtbl = NiTMapBase_NiTPointerAllocator_int64_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
                         map->capacity = 0x25;
                         map->count = 0;
                         Opaque_14030efb0_buckets* buckets /* src: GUESS (medium) */ = (Opaque_14030efb0_buckets*)crt_NiMalloc(0x128);
                         map->buckets = buckets;
                         memset(buckets, 0, 8ull * map->capacity);
-                        map->unk00 = NiTPointerMap_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
+                        map->vtbl = NiTPointerMap_int_BSSimpleList_TESObjectREFR_Ptr_Ptr_vftable;
                     }
                     *(char**)&this->overlappedMultiboundMap = (char*)map;
                 }
@@ -988,7 +988,7 @@ void* TESWorldSpace::GetWorldMapData() {
     while (chainTop->GetParent()) {
         chainTop = chainTop->GetParent();
     }
-    return ((Struct_14030e0c0_a1*)chainTop)->unk188;
+    return ((Struct_14030e0c0_a1*)chainTop)->worldMapData;
 }
 
 // sub_14030e320  name: TESWorldSpace::TESObject  // src: GUESS (confidence: low) (constructor-style init zeroing fields, embedded TESModel at +0x30, default float values)

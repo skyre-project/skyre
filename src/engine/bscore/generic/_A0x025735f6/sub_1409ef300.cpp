@@ -10,7 +10,7 @@ namespace {
 // Struct_1409ef300_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409ef300_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int formID;  // 08  src: GUESS (medium)
 };
 }
 struct BSScript__Internal__VirtualMachine;
@@ -59,7 +59,7 @@ extern "C" bool sub_1409ef300(_A0x025735f6__SpellCastArguments* self /* src: GUE
     unsigned* tls = &core1_tlsAllocTag;  // src: GUESS (medium) TLS alloc tag slot
     TagScope scope(0x14);  // src: GUESS (medium) saves and restores the TLS tag
     TESForm* form = nullptr;  // src: GUESS (medium) looked up by key, validated by type
-    unsigned key = ((Struct_1409ef300_unk08*)self->unk08)->unk08;  // src: GUESS (medium) lookup key read from ctx
+    unsigned key = ((Struct_1409ef300_unk08*)self->unk08)->formID;  // src: GUESS (medium) lookup key read from ctx
     if (key) {
         form = TESForm_GetFormByNumericID(key);  // TESForm::LookupByID
         unsigned char type = form->formType;  // src: GUESS (medium) form type byte

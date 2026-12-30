@@ -9,7 +9,7 @@ namespace {
 // Struct_140eff5f0_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eff5f0_children {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -28,6 +28,6 @@ extern "C" void sub_140eff5f0(BSFaceGenNiNode* self /* src: GUESS (medium) */, s
     if (children != 0) {
         unsigned short childCount = children->childCount;  // src: GUESS (medium)
         for (unsigned int idx = 0; idx < childCount; ++idx)  // src: GUESS (medium)
-            sub_140eff5f0((BSFaceGenNiNode*)(*(long long**)(children->unk118 + (long long)idx * 8)), target);
+            sub_140eff5f0((BSFaceGenNiNode*)(*(long long**)(children->children + (long long)idx * 8)), target);
     }
 }

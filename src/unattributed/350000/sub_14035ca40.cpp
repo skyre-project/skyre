@@ -17,7 +17,7 @@ namespace {
 struct Struct_14035ca40_actor {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035ca40_actor) == 0x48, "Struct_14035ca40_actor layout");
 }
@@ -39,7 +39,7 @@ extern "C" char sub_14035ca40(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (actor) {
                 if (payload) {
                     // +0x40 holds a sub-object that is RTTI-cast before use
-                    Opaque_14035ca40_target* target = (Opaque_14035ca40_target*)RTDynamicCast_a97da(actor->unk40, 0, TESBoundObject_TypeDescriptor, TESNPC_TypeDescriptor, 0);  // src: GUESS (low)
+                    Opaque_14035ca40_target* target = (Opaque_14035ca40_target*)RTDynamicCast_a97da(actor->baseForm, 0, TESBoundObject_TypeDescriptor, TESNPC_TypeDescriptor, 0);  // src: GUESS (low)
                     if (target) {
                         sub_1403bf560(target, (char*)payload);
                         // vtable slot 0x8c0 / 8 = 281; no header, so left as a raw call

@@ -21,7 +21,7 @@ namespace {
 // Struct_14151d790_fadeAlphas: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14151d790_fadeAlphas {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14151d790_fadeAlphas) == 0x18, "Struct_14151d790_fadeAlphas layout");
 }
@@ -67,7 +67,7 @@ namespace {
 struct TlsRestore {
     char* p;
     unsigned int v;
-    ~TlsRestore() { ((ModuleTls*)p)->allocTag = v; }
+    ~TlsRestore() { ((ModuleTls*)p)->memContext = v; }
 };
 }
 extern "C" void BSShaderProperty_RenderPassArray_Clear(s64* listHead);  // 1414e77f0
@@ -146,7 +146,7 @@ BSGrassShaderProperty* BSGrassShaderProperty::Construct() {
     *(void**)this = BSGrassShaderProperty_vftable;
     Struct_14151d790_fadeAlphas* fadeAlphas = (Struct_14151d790_fadeAlphas*)&this->fadeAlphas;  // src: GUESS (medium) (field at 0x160)
     BSTArrayHeapAllocator_ctor((char*)fadeAlphas);
-    BSTArrayBase_ctor((char*)&fadeAlphas->unk10);
+    BSTArrayBase_ctor((char*)&fadeAlphas->arraySize);
     void** args[2];  // src: GUESS (low) (array argument pair for sub_140ce09f0)
     args[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     args[1] = (void**)fadeAlphas;
@@ -161,8 +161,8 @@ BSGrassShaderProperty* BSGrassShaderProperty::Construct() {
     this->grassShadowPasses.unk00 = 0;
     this->grassShadowPasses.unk08 = 0;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) (thread-local data block)
-    TlsRestore g{(char*)tls, tls->allocTag};
-    tls->allocTag = 0x1e;
+    TlsRestore g{(char*)tls, tls->memContext};
+    tls->memContext = 0x1e;
     this->SetMaterial(this->material, true);
     *(char**)&this->lightData = (char*)grassLightData;
     this->grassDepthPass = nullptr;

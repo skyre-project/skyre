@@ -31,7 +31,7 @@ struct TagScope {
 NiAVObject* BGSTextureSet::Clone3D(TESObjectREFR* ref /* src: GUESS (high) */, bool a3) {
     SKD_FN(14032d4f0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tag((int*)&tls->allocTag, 0x5F);
+    TagScope tag((int*)&tls->memContext, 0x5F);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSFadeNode* created = (BSFadeNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, false);  // src: GUESS (high) 0x158 == sizeof(BSFadeNode)

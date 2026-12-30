@@ -112,7 +112,7 @@ unsigned char BGSCameraPath::InitParents() {
     BGSCameraPath* childRef = 0;  // src: GUESS (medium) (cast result for +0x50)
 
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS block pointer)
-    unsigned* tlsSlot = &tls[g_tls_index]->allocTag;  // src: GUESS (medium) (per-thread flag)
+    unsigned* tlsSlot = &tls[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread flag)
     TlsGuard g;
     g.p = tlsSlot;
     g.old = *tlsSlot;

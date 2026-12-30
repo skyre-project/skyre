@@ -12,7 +12,7 @@ namespace {
 // Struct_140a9ec70_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a9ec70_a1 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char upAxis[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a9ec70_a1) == 0x48, "Struct_140a9ec70_a1 layout");
 }
@@ -35,7 +35,7 @@ extern "C" bool sub_140a9ec70(Struct_140a9ec70* self, Struct_140a9ddf0* input, _
     float castLength = self->unk80 + unk7C;
     __m128 heelOffset = _mm_set1_ps(unk7C);
     __m128 negatedRaiseHeight = _mm_set1_ps(-self->unk80);
-    __m128 axis = *(__m128*)((Struct_140a9ec70_a1*)self)->unk40;
+    __m128 axis = *(__m128*)((Struct_140a9ec70_a1*)self)->upAxis;
 
     __m128 X1;  // rsp+0x40
     __m128 castEnd;  // rbp-0x79

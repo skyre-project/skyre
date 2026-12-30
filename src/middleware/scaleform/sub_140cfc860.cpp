@@ -10,8 +10,8 @@ namespace {
 // Struct_140cfc860_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfc860_ent {
     unsigned long long length;           // 00  src: GUESS (low)
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfc860_ent) == 0x10, "Struct_140cfc860_ent layout");
 }
@@ -31,7 +31,7 @@ extern "C" void** sub_140cfc860(void** out, const char* str) {
             typedef char* (*AllocFn)(void*, u64, int);
             ent = (Struct_140cfc860_ent*)((AllocFn)(*(void***)GMemory_pGlobalHeap)[0x50 / 8])((void*)GMemory_pGlobalHeap, len + 0x10, 0);
             ((char*)ent)[len + 0xc] = 0;
-            ent->unk08 = 1;
+            ent->refCount = 1;
             ent->length = len;
             goto copy;
         }
@@ -41,7 +41,7 @@ extern "C" void** sub_140cfc860(void** out, const char* str) {
     _InterlockedExchangeAdd(&g_GString_data, 1);
     ent = (Struct_140cfc860_ent*)Scaleform_String_NullData;
 copy:
-    crt_memcpy(&ent->unk0C, str, len);
+    crt_memcpy(&ent->chars, str, len);
     *out = ent;
     return out;
 }

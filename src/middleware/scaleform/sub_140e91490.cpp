@@ -9,7 +9,7 @@ namespace {
 // Struct_140e91490_ent_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e91490_ent_el {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float y;  // 04  src: GUESS (low)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140e91490_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e91490_v4 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* pendingBase;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e91490_v4) == 0x20, "Struct_140e91490_v4 layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_140e91490(GTessellator* self, GTessellator__ScanChainType* c
     Struct_140e91490_v4* unk08 = (Struct_140e91490_v4*)(void*)chain->monotone;
     if (!unk08)
         return;
-    Struct_140e91490_v5* unk18 = (Struct_140e91490_v5*)unk08->unk18;
+    Struct_140e91490_v5* unk18 = (Struct_140e91490_v5*)unk08->pendingBase;
     if (!unk18) {
         GTessellator_growMonotone(self, unk08, vertex);
         return;
@@ -49,7 +49,7 @@ extern "C" void sub_140e91490(GTessellator* self, GTessellator__ScanChainType* c
     uint64_t idx = vertex & 0xBFFFFFFFu;
     char* tbl = (char*)self->EventVertices_Pages;
     char* ent = ((char**)tbl)[(idx >> 10)];
-    float ref = ((Struct_140e91490_ent_el*)ent)[(idx & 0x3FF)].unk04;
+    float ref = ((Struct_140e91490_ent_el*)ent)[(idx & 0x3FF)].y;
     if (*(float*)unk18 == ref) {
         unk18->index = idx;
     } else if (vertex & 0x40000000u) {

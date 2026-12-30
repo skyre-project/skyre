@@ -8,7 +8,7 @@ namespace {
 // Struct_141458e60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141458e60_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141458e60_a1) == 0x18, "Struct_141458e60_a1 layout");
 }
@@ -74,7 +74,7 @@ extern "C" long long sub_141458e60(Struct_141458e60_a1* self /* src: GUESS (medi
     long long* cloned = (*(long long* (**)(void*, UniquePtr*))(*(unsigned long long*)value + 0x10))(value, &tmp);
     {
         TempEntry entry(key, cloned);
-        bnet_FixedVector_bnet_CustomData_Entry_128_push_back(&self->unk10, &entry);
+        bnet_FixedVector_bnet_CustomData_Entry_128_push_back(&self->entries, &entry);
     }
     return (long long)self;
 }

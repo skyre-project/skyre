@@ -18,8 +18,8 @@ extern "C" char sub_1411eb040(BSPathingStreamRead* self, void* outPtr);
 namespace {
 // Struct_1411ebc10_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ebc10_ref {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned int navMeshId;                 // 00  src: GUESS (low)
+    unsigned short triangle;               // 04  src: GUESS (low)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_1411ebc10_ref) == 0x8, "Struct_1411ebc10_ref layout");
@@ -60,9 +60,9 @@ bool BSNavmeshTriangleDoorPortal::IsValid() {
     const Struct_1411ebc10_ref* ref /* src: GUESS (medium) */ = (const Struct_1411ebc10_ref*)this;
     // @+0 holds a nonzero id, @+4 a u16 index where 0xFFFF means unset
     bool valid = true;
-    if (ref->unk00 == 0) {
+    if (ref->navMeshId == 0) {
         valid = false;
-    } else if ((unsigned short)ref->unk04 == 0xffff) {
+    } else if ((unsigned short)ref->triangle == 0xffff) {
         valid = false;
     }
     return valid;

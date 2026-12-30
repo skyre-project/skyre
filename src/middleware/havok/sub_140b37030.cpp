@@ -6,13 +6,13 @@ namespace {
 // Struct_140b37030_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b37030_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char halfExtents[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b37030_a1) == 0x38, "Struct_140b37030_a1 layout");
 }
 
 extern "C" void sub_140b37030(Struct_140b37030_a1* self, const __m128* halfExtents /* src: GUESS (medium) */) {
-    *(__m128*)self->unk30 = *halfExtents;
-    __m128 m = _mm_min_ss(_mm_min_ss(_mm_load_ss((float*)self + 13), _mm_load_ss((float*)&self->unk30)), _mm_load_ss((float*)self + 14));
+    *(__m128*)self->halfExtents = *halfExtents;
+    __m128 m = _mm_min_ss(_mm_min_ss(_mm_load_ss((float*)self + 13), _mm_load_ss((float*)&self->halfExtents)), _mm_load_ss((float*)self + 14));
     _mm_store_ss((float*)self + 15, m);
 }

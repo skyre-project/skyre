@@ -49,7 +49,7 @@ namespace {
 // Struct_1407b1690_this_1407b1690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b1690_this_1407b1690 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char eventName[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 }
 
@@ -165,7 +165,7 @@ void* InputEvent::Destruct_1407b1690() {
     SKD_FN(1407b1690);
     ButtonEvent* self_1407b1690 = (ButtonEvent*)this;
     InputEvent* self = (InputEvent*)self_1407b1690;
-    BSFixedString_Release(((Struct_1407b1690_this_1407b1690*)self)->unk18);
+    BSFixedString_Release(((Struct_1407b1690_this_1407b1690*)self)->eventName);
     *(void**)self = InputEvent_vftable;
     return InputEvent_vftable;
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140dcf830_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcf830_obj {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char snapshotData[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf830_obj) == 0x70, "Struct_140dcf830_obj layout");
 }
@@ -54,6 +54,6 @@ extern "C" void sub_140dcf830(GASFnCall* fnCall /* src: GUESS (medium) */) {
         if (end <= start) {
             end = start + 1;
         }
-        sub_140e0a630((char*)&obj->unk68, start, end, sel);
+        sub_140e0a630((char*)&obj->snapshotData, start, end, sel);
     }
 }

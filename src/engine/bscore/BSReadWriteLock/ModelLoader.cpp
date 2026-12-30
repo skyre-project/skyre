@@ -117,8 +117,8 @@ namespace {
 // Struct_140196880_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140196880_node {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long queuedFile;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -195,8 +195,8 @@ namespace {
 // Struct_140195680_unkB0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140195680_unkB0 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    char unk60;                         // 60
+    unsigned char semaphore[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char shouldExit;                         // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195680_unkB0) == 0x61, "Struct_140195680_unkB0 layout");
 }
@@ -223,7 +223,7 @@ namespace {
 // Struct_140195830_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140195830_obj {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int key;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140195830_obj) == 0x3C, "Struct_140195830_obj layout");
 }
@@ -338,7 +338,7 @@ namespace {
 // Struct_140196cc0_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140196cc0_tls {
     unsigned char _pad_0[0x5D0];
-    signed char unk5D0;  // 5D0
+    signed char isLockNeeded;  // 5D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140196cc0_tls) == 0x5D1, "Struct_140196cc0_tls layout");
 }
@@ -516,7 +516,7 @@ namespace {
 // Struct_140197a30_flagsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140197a30_flagsObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140197a30_flagsObj) == 0x18, "Struct_140197a30_flagsObj layout");
@@ -602,7 +602,7 @@ static_assert(sizeof(Struct_140195980_entry) == 0x18, "Struct_140195980_entry la
 namespace {
 // Struct_140195980_newColl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140195980_newColl {
-    long long unk00;  // 00
+    long long vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     long long unk38;  // 38
     unsigned char _pad_40[0x18];
@@ -628,7 +628,7 @@ namespace {
 // Struct_140196be0_unkB0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140196be0_unkB0 {
     unsigned char _pad_0[0x60];
-    char unk60;  // 60
+    char exit;  // 60  src: GUESS (low) (field of BackgroundProcessThread)
 };
 static_assert(sizeof(Struct_140196be0_unkB0) == 0x61, "Struct_140196be0_unkB0 layout");
 }
@@ -776,8 +776,8 @@ void ModelLoader::Destruct_140195680() {
         void** subObjA = (void**)self->taskQueue;  // src: GUESS (medium)
         if (subObjA)
             ((PolymorphicObject*)subObjA)->DeletingDtor(1);
-        ((Struct_140195680_unkB0*)self->backgroundThread)->unk60 = 1;
-        ReleaseSemaphore(*(HANDLE*)((Struct_140195680_unkB0*)self->backgroundThread)->unk58, 1, nullptr);
+        ((Struct_140195680_unkB0*)self->backgroundThread)->shouldExit = 1;
+        ReleaseSemaphore(*(HANDLE*)((Struct_140195680_unkB0*)self->backgroundThread)->semaphore, 1, nullptr);
         BSThread_Close(self->backgroundThread);
         void** subObjB = (void**)self->backgroundThread;  // src: GUESS (medium)
         if (subObjB)
@@ -804,7 +804,7 @@ void ModelLoader::QueueHead(unsigned* key_src /* src: GUESS (medium) */, s64* he
         unsigned key = *key_src;  // src: GUESS (medium)
         QueuedFile_ctor(obj, init_flags, init_arg);
         obj[0] = (long long)vtbl_1417ef560;
-        ((Struct_140195830_obj*)obj)->unk38 = key;
+        ((Struct_140195830_obj*)obj)->key = key;
         obj[8] = 0;
         obj[9] = 0;
     }
@@ -1260,7 +1260,7 @@ bool ModelLoader::UpdateReferencesToQueue() {
             begin = node;
             if (end <= node) break;
             begin = node + 3;
-            if (((Struct_140196880_node*)node)->unk10 != 0) {
+            if (((Struct_140196880_node*)node)->next != 0) {
                 found = true;
                 begin = node;
             }
@@ -1298,7 +1298,7 @@ bool ModelLoader::UpdateReferencesToQueue() {
 
         long long* nv = heldObj;  // src: GUESS (medium) -- value to service this step
         if (begin != 0) {
-            long long* val = (long long*)((Struct_140196880_node*)begin)->unk08;  // src: GUESS (medium) -- entry's value pointer
+            long long* val = (long long*)((Struct_140196880_node*)begin)->queuedFile;  // src: GUESS (medium) -- entry's value pointer
             if (heldObj != val) {
                 if (val != 0)
                     _InterlockedExchangeAdd((long*)(val + 1), 1);
@@ -1338,7 +1338,7 @@ __int64 ModelLoader::RemoveReferenceFromMap(int* key /* src: GUESS (medium) */) 
         Struct_140196cc0_tls* tls = (Struct_140196cc0_tls*)((char**)__readgsqword(0x58))[(*(unsigned int*)&g_tls_index)];  // src: GUESS (medium) per-thread state block
         lockedResult = (__int64)tls;
         // per-thread flag at +0x5d0 gates the locked call
-        if (tls->unk5D0) {
+        if (tls->isLockNeeded) {
             char* lock = (char*)&self->lockReferences;  // src: GUESS (medium) lock embedded in self
             ((void (*)(void* lock /* src: GUESS (high) */))BSReadWriteLock_LockForWrite)(lock);
             lockedResult = BSTHashMap_Remove_9dfa0(&self->queuedReferences, key);  // src: GUESS (low)
@@ -1479,7 +1479,7 @@ void ModelLoader::LoadAddonNodes(void* flagsObj__p, NiObjectNET* refObj /* src: 
         NiIntegerExtraData* record = (NiIntegerExtraData*)refObj->GetExtraData((long long*)BSXFlags_TagS);  // src: GUESS (medium) integer extra data (the BSX flags record: value at +0x18)
         if (record) {
             if (flagsObj && (((unsigned char)((unsigned)record->value >> 4)) & 1) != 0 &&
-                (((unsigned char)(flagsObj->unk10 >> 7)) & 1) == 0)
+                (((unsigned char)(flagsObj->formFlags >> 7)) & 1) == 0)
                 ModelLoader_LoadAddons(ctx, refObj);
         }
     }
@@ -1653,12 +1653,12 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
             Struct_140195980_newColl* newColl = (Struct_140195980_newColl*)MMAlloc(0x5b8);  // src: GUESS (medium)
             if (newColl != 0) {
                 BSQueuedResourceCollectionBase_ctor_c8380(newColl, ctorFlags, (QueuedFile*)ctorArg);
-                newColl->unk00 = (long long)vtbl_1417ef048;
+                newColl->vtbl = (long long)vtbl_1417ef048;
                 newColl->unk38 = (long long)vtbl_1417ef0e8;
                 slotVal = &newColl->arrayCapacity;
                 *slotVal = 0x80000000;
                 BSTArrayBase_ctor((long long*)newColl + 0x60);
-                newColl->unk00 = (long long)vtbl_1417ef108;
+                newColl->vtbl = (long long)vtbl_1417ef108;
                 newColl->unk38 = (long long)vtbl_1417ef1a8;
                 newColl->source = *srcRef;
                 int* srcCtl = (int*)(*srcRef);  // src: GUESS (low)
@@ -1726,7 +1726,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
 IOManager* ModelLoader::ResetThreadState() {
     SKD_FN(140196be0);
     Struct_1401952c0* self /* src: GUESS (high) */ = (Struct_1401952c0*)this;
-    ((Struct_140196be0_unkB0*)self->backgroundThread)->unk60 = 1;
+    ((Struct_140196be0_unkB0*)self->backgroundThread)->exit = 1;
     BackgroundProcessThread* lockState = (BackgroundProcessThread*)self->backgroundThread;  // src: GUESS (medium)
     DWORD ownerThreadId = lockState->threadID;  // src: GUESS (medium)
     // Only release the semaphore when called from a different thread than the owner.

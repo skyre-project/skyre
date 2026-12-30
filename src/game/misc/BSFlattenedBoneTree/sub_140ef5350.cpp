@@ -15,7 +15,7 @@ struct Opaque_140ef5350_head;
 namespace {
 // Struct_140ef5350_p2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef5350_p2 {
-    void* unk00;                        // 00
+    void* boneName;                        // 00  src: GUESS (medium)
     void* rootNode;                        // 08  src: GUESS (low)
     int index;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -30,7 +30,7 @@ extern "C" unsigned long long sub_140ef5350(NiNode* rootNode /* src: GUESS (low)
     u64 found = 0;  // src: GUESS (medium) -- 1 when this node matched or resolved
     if (rootNode == 0) return 0;
     NiNode* nodeBase = rootNode;  // src: GUESS (medium) -- same object as rootNode, viewed as bytes
-    if ((void*)self->name.data == *(void**)searchRecord->unk00) {
+    if ((void*)self->name.data == *(void**)searchRecord->boneName) {
         searchRecord->rootNode = rootNode;
         searchRecord->index = -1;
         found = 1;
@@ -39,7 +39,7 @@ extern "C" unsigned long long sub_140ef5350(NiNode* rootNode /* src: GUESS (low)
         found = 0;
         int index = 0;  // src: GUESS (medium) -- table index from sub_140ef4a40
         if (head == (void*)BSFlattenedBoneTree_ms_RTTI) {
-            index = self->GetBoneIndex((Struct_14069e080*)searchRecord->unk00);
+            index = self->GetBoneIndex((Struct_14069e080*)searchRecord->boneName);
             found = 0;
             if (index >= 0) {
                 char* table = (char*)self->boneEntries;  // src: GUESS (medium) -- 0x80-stride entry table

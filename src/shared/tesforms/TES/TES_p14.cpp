@@ -36,7 +36,7 @@ namespace {
 // Struct_1401ab970_worldSpaceNow: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401ab970_worldSpaceNow {
     unsigned char _pad_0[0x36];
-    signed char unk36;  // 36
+    signed char hasLOD;  // 36  src: GUESS (low) (field of BGSTerrainManager)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_1401ab800_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ab800_item {
     unsigned char _pad_0[0x250];
-    unsigned char unk250[0x8];  // 250  src: SHAPE (embedded object: address only)
+    unsigned char largeRefData[0x8];  // 250  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESWorldSpace)
 };
 static_assert(sizeof(Struct_1401ab800_item) == 0x258, "Struct_1401ab800_item layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_1401aadc0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401aadc0_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401aadc0_ref) == 0x18, "Struct_1401aadc0_ref layout");
@@ -310,7 +310,7 @@ struct Opaque_1401aa650_form;
 namespace {
 // Struct_1401aa650_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401aa650_outPtr {
-    void* unk00;  // 00
+    void* foundRef;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401aa650_outPtr) == 0x8, "Struct_1401aa650_outPtr layout");
 }
@@ -781,7 +781,7 @@ void TES::ReloadGridCells(Struct_1401a0450* unused, char full) {
             int exteriorCount = g_TES_index;  // src: GUESS (medium) (loop bound for exteriorBuffer)
             for (u32 idx = 0; idx < (u32)exteriorCount; ++idx) {  // src: GUESS (medium)
                 Struct_1401aadc0_ref* ref = (Struct_1401aadc0_ref*)((long long*)this->exteriorBuffer)[idx];  // src: GUESS (medium)
-                if (ref && !((u32)ref->unk10 & 0x200000)) {
+                if (ref && !((u32)ref->formFlags & 0x200000)) {
                     if (!TESObjectCELL_IsReferenceListLocked((long long)ref)) {
                         ((void (*)(void* mgr, long long o))TESDataHandler_UnloadCell_bbc80)(g_pTESDataHandler, ((long long*)this->exteriorBuffer)[idx]);
                         ((long long*)this->exteriorBuffer)[idx] = 0;
@@ -954,7 +954,7 @@ unsigned long long TES::FreeExteriorBuffer(unsigned char flag /* src: GUESS (med
     SKD_FN(1401ab800);
     u64 released = 0;  // src: GUESS (high) -- counts released entries, returned
     if (flag == 0 && this->worldSpace != nullptr) {
-        BGSLargeRefData_DemoteAllLargeRefs(((Struct_1401ab800_item*)this->worldSpace)->unk250);
+        BGSLargeRefData_DemoteAllLargeRefs(((Struct_1401ab800_item*)this->worldSpace)->largeRefData);
     }
     unsigned long long lim = (*(unsigned int*)&g_TES_index);  // src: GUESS (medium) -- slot count
     u64 i = 0;  // src: GUESS (high) -- loop index
@@ -1008,7 +1008,7 @@ void TES::HideUnneededLandPasses() {
     SKD_FN(1401ab970);
     TESWorldSpace* worldSpaceNow = this->worldSpace;  // src: GUESS (low)
     if (!worldSpaceNow) return;
-    if (!((Struct_1401ab970_worldSpaceNow*)(TESWorldSpace_GetTerrainManager(worldSpaceNow)))->unk36) return;
+    if (!((Struct_1401ab970_worldSpaceNow*)(TESWorldSpace_GetTerrainManager(worldSpaceNow)))->hasLOD) return;
     if (uGridsToLoad_General != 5) return;
     GridCellArray* cur = this->gridCells;  // src: GUESS (medium)
     unsigned int row = 0;  // src: GUESS (medium)
@@ -1192,7 +1192,7 @@ long long TES::CleanupTemporaryParticleCache() {
     SKD_FN(1401a9160);
     TES* self = this;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1401a9160 guard(tagSlot, 0x5F);  // src: GUESS (medium)
     long long result = 0;  // src: GUESS (medium)
     Struct_1401a9160_node* node = (Struct_1401a9160_node*)self->systemEventAdapter.__vftable;  // src: GUESS (medium)
@@ -1281,7 +1281,7 @@ bool TES::FindFormInSphere(void* form__p, float* pos /* src: GUESS (medium) */, 
     resultSlot = outPtr;
     queryPair[1] = sphere;
     sub_1401ac3d0(this, queryPair, pos, radius, true, false);
-    return outPtr->unk00 != 0;
+    return outPtr->foundRef != 0;
 }
 
 // sub_1401ab430  name: TES::IsPointerInQueueArray  // src: GUESS (confidence: low) (linear scan of pointer array at a1+0xC8 for candidate, returns bool; caller QueueCellLoad suggests a duplic)

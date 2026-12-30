@@ -8,7 +8,7 @@ namespace {
 // Struct_140af3610_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af3610_e {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* transitions;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af3610_e) == 0x58, "Struct_140af3610_e layout");
 }
@@ -22,7 +22,7 @@ extern "C" long long sub_140af3610(hkbStateMachine* machine /* src: GUESS (high)
     char* arr = (char*)machine->states.data;
     unsigned long long idx = machine->sCurrentStateIndexAndEntered >> 1;
     Struct_140af3610_e* e = (Struct_140af3610_e*)((char**)arr)[idx];
-    hkbStateMachine_insertActiveEvents((hkbStateMachine__TransitionInfoArray*)(e->unk50), activeEvents);
+    hkbStateMachine_insertActiveEvents((hkbStateMachine__TransitionInfoArray*)(e->transitions), activeEvents);
     hkbStateMachine_insertActiveEvents(machine->wildcardTransitions, activeEvents);
     if (machine->returnToPreviousStateEventID >= 0)
         hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)machine->returnToPreviousStateEventID, 1);

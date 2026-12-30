@@ -11,9 +11,9 @@ namespace {
 // Struct_1410ac020_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ac020_a1 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x126];
-    void* unk130;  // 130
+    void* refObject;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ac020_a1) == 0x138, "Struct_1410ac020_a1 layout");
 }
@@ -27,7 +27,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" __int64 sub_1410ac020(Struct_1410ac020_a1* self /* src: GUESS (medium) */, __int64 freeFlags /* src: GUESS (medium) */, __int64 ctxA /* src: GUESS (medium) */, __int64 ctxB /* src: GUESS (medium) */) {
     char flags = freeFlags;
     try {
-        volatile long* p = (volatile long*)self->unk130;
+        volatile long* p = (volatile long*)self->refObject;
         if (p && _InterlockedExchangeAdd(p + 2, -1) == 1)
             ((NiRefObject*)p)->DeleteThis();
         hkpCompressedMeshShapeData_dtor(self, freeFlags, ctxA, ctxB);
@@ -37,7 +37,7 @@ extern "C" __int64 sub_1410ac020(Struct_1410ac020_a1* self /* src: GUESS (medium
             ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x140);
             return (__int64)self;
         }
-        unsigned short w = self->unk08;
+        unsigned short w = self->allocSize;
         unsigned int allocSize = (w == 0xFFFF) ? 0x140u : (unsigned int)w;
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = Value->heap;

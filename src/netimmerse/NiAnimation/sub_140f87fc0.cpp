@@ -9,7 +9,7 @@ namespace {
 // Struct_140f87fc0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f87fc0_newPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f87fc0_newPtr) == 0xC, "Struct_140f87fc0_newPtr layout");
 }
@@ -68,7 +68,7 @@ extern "C" long long sub_140f87fc0(clib::NiTArray<void>* self /* src: GUESS (med
                     Struct_140f87fc0_newPtr* newPtr = (Struct_140f87fc0_newPtr*)*(char**)(byteOff + oldArr);  // src: GUESS (medium)
                     if (((char*)oldPtr) != (char*)newPtr) {
                         if (newPtr)
-                            _InterlockedIncrement((volatile long*)&newPtr->unk08);
+                            _InterlockedIncrement((volatile long*)&newPtr->refCount);
                         *(char**)(arr + 8LL * i) = (char*)newPtr;
                         if (oldPtr && _InterlockedDecrement((volatile long*)&oldPtr->_refCount) == 0)
                             oldPtr->DeleteThis();

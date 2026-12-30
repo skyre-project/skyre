@@ -6,7 +6,7 @@ namespace {
 // Struct_141374cf0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141374cf0_p {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* status;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141374cf0_p) == 0x98, "Struct_141374cf0_p layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_141374cf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141374cf0_a1 {
     unsigned char _pad_0[0x21FC0];
-    void* unk21FC0;  // 21FC0
+    void* callback;  // 21FC0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141374cf0_a1) == 0x21FC8, "Struct_141374cf0_a1 layout");
 }
@@ -29,9 +29,9 @@ extern "C" void** sub_141374cf0(Struct_141374cf0_a1* self /* src: GUESS (medium)
     };
     Out out;
     try {
-        void* mgr = self->unk21FC0;
+        void* mgr = self->callback;
         (*(void (**)(void*, Out*))(*(char**)mgr + 0x18))(mgr, &out);
-        out.p->unk90 = status;
+        out.p->status = status;
         void* v = out.p;
         out.p = 0;
         *resultSlot = v;

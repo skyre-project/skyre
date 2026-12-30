@@ -7,7 +7,7 @@ namespace {
 // Struct_1412cc340_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cc340_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* head;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412cc340_a1) == 0x30, "Struct_1412cc340_a1 layout");
 }
@@ -26,7 +26,7 @@ struct ListNode {
 }
 
 extern "C" bool sub_1412cc340(Struct_1412cc340_a1* table /* src: GUESS (medium) */, const char* key /* src: GUESS (medium) */) {
-    ListNode* node = (ListNode*)table->unk28;
+    ListNode* node = (ListNode*)table->head;
     if (!node)
         return false;
     do {

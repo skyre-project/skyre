@@ -34,7 +34,7 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::Create_140f8c690() {
     SKD_FN(140f8c690);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
     unsigned idx = g_tls_index;
-    int* allocTag = (int*)&tls[idx]->allocTag;
+    int* allocTag = (int*)&tls[idx]->memContext;
     TagScope tag(allocTag);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

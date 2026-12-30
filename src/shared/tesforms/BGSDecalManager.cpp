@@ -44,9 +44,9 @@ namespace {
 // Struct_1401ff9d0_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401ff9d0_p {
     unsigned char _pad_0[0x30];
-    void** unk30;  // 30
+    void** parent;  // 30  src: GUESS (low) (field of BGSDecalNode)
     unsigned char _pad_38[0x100];
-    int unk138;  // 138
+    int decalCount;  // 138  src: GUESS (medium)
 };
 }
 
@@ -68,7 +68,7 @@ namespace {
 struct Struct_1401ff700_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x138];
-    char unk140;  // 140
+    char isSkinned;  // 140  src: GUESS (low) (field of BGSDecalNode)
     unsigned char _pad_141[0x7];
 };
 static_assert(sizeof(Struct_1401ff700_node) == 0x148, "Struct_1401ff700_node layout");
@@ -351,7 +351,7 @@ namespace {
 // Struct_140200340_data_objectReference: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140200340_data_objectReference {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140200340_data_objectReference) == 0x1B, "Struct_140200340_data_objectReference layout");
 }
@@ -367,8 +367,8 @@ namespace {
 // Struct_1401ff3d0_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ff3d0_handle {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x11C];         // 08  src: SHAPE (embedded object: address only)
-    unsigned short unk124;              // 124
+    unsigned char refCount[0x11C];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short decalCount;              // 124  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ff3d0_handle) == 0x126, "Struct_1401ff3d0_handle layout");
 }
@@ -421,7 +421,7 @@ namespace {
 // Struct_1401ff5e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ff5e0_entry {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ff5e0_entry) == 0x38, "Struct_1401ff5e0_entry layout");
 }
@@ -547,7 +547,7 @@ bool BGSDecalManager::IsValidDecalImpact(TESObjectREFR* self) {
     SKD_FN(140200340);
     bool isWater = self->IsWater();  // src: GUESS (high) (vslot 0x2a is IsWater)
     if (isWater == 0) {
-        char ownerFormType = ((Struct_140200340_data_objectReference*)self->data.objectReference)->unk1A;  // src: GUESS (medium) (byte 0x1a of owner form is formType)
+        char ownerFormType = ((Struct_140200340_data_objectReference*)self->data.objectReference)->formType;  // src: GUESS (medium) (byte 0x1a of owner form is formType)
         if (ownerFormType == 0x2b || ownerFormType == 0x32) return false;
     }
     return isWater == 0;  // src: GUESS (low)
@@ -601,8 +601,8 @@ BGSDecalNode* BGSDecalManager::FindBGSDecalNode(NiNode* parentNode /* src: GUESS
                     found = (void**)node;
                     // Filter on the flag byte at +0x140 against requireFlag.
                     if (requireFlag == 0) {
-                        if (node->unk140 != 0) found = 0;
-                    } else if (node->unk140 == 0) {
+                        if (node->isSkinned != 0) found = 0;
+                    } else if (node->isSkinned == 0) {
                         found = 0;
                     }
                 }
@@ -657,9 +657,9 @@ void BGSDecalManager::RemoveAllDecals(bool keepLive /* src: GUESS (medium) */) {
             if (!n) goto next;
             if (n->parent) {
                 BGSDecalNode_RemoveTempDecals((BGSDecalNode*)n, 0);
-                if (((Struct_1401ff9d0_p*)(*it.p))->unk138 != 0) goto next;
+                if (((Struct_1401ff9d0_p*)(*it.p))->decalCount != 0) goto next;
                 g_pMainShadowSceneNode->RemoveObject((NiNode*)*it.p, true, true);
-                void** r /* src: GUESS (medium) */ = ((Struct_1401ff9d0_p*)(*it.p))->unk30;
+                void** r /* src: GUESS (medium) */ = ((Struct_1401ff9d0_p*)(*it.p))->parent;
                 ((NiNode*)r)->DetachChild2((NiAVObject*)(*it.p));  // retail rdx = the child (DetachChild)
             }
             unsigned idx /* src: GUESS (medium) */ = it.p - pend.data;
@@ -1089,10 +1089,10 @@ char BGSDecalManager::FindOrCreateHandleRecord(Struct_1401ff3d0* decalEntry /* s
         }
         Opaque_1401ff3d0_slotArr* slotArr = (Opaque_1401ff3d0_slotArr*)self->decals;  // src: GUESS (medium)
         ((char**)slotArr)[idx] = (char*)handle;
-        if (handle) _InterlockedIncrement((volatile long*)&handle->unk08);
+        if (handle) _InterlockedIncrement((volatile long*)&handle->refCount);
         ((char**)slotArr)[idx] = (char*)handle;
     }
-    if (handle->unk124 >= uMaxSkinDecalPerActor_Decals)
+    if (handle->decalCount >= uMaxSkinDecalPerActor_Decals)
         return 0;
     {
         TagScope_1401ff3d0 tag(0x23);  // src: GUESS (low)
@@ -1128,7 +1128,7 @@ void* BGSDecalManager::ProcessDeferredReleases() {
             cursor = clampedCursor;
             ret = self->decals;
             entry = (NiRefObject*)((void**)ret)[cursor];
-            if (((Struct_1401ff5e0_entry*)entry)->unk30) {
+            if (((Struct_1401ff5e0_entry*)entry)->parent) {
                 cursor++;
             } else {
                 moveCount = 1;

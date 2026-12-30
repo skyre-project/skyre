@@ -8,7 +8,7 @@ namespace {
 // Struct_14119f460_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14119f460_b {
     unsigned char _pad_0[0x272];
-    unsigned char unk272[0x6];  // 272  src: SHAPE (embedded object: address only)
+    unsigned char savedBackground[0x6];  // 272  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14119f460_b) == 0x278, "Struct_14119f460_b layout");
 }
@@ -130,7 +130,7 @@ extern "C" void sub_14119f460(Struct_14119b590* b) {
         }
     }
 
-    *(PngColor16*)((Struct_14119f460_b*)b)->unk272 = *(PngColor16*)&b->unk268;
+    *(PngColor16*)((Struct_14119f460_b*)b)->savedBackground = *(PngColor16*)&b->unk268;
 
     if (color_type == 3 && b->transparencyCount != 0 &&
         fabs((double)(b->screenGamma * b->fileGamma) - 1.0) < 0.05) {

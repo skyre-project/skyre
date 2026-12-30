@@ -6,9 +6,9 @@
 namespace {
 // Struct_141363320_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141363320_a1 {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[0x8];  // 21FB8  src: SHAPE (embedded object: address only)
+    unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141363320_a1) == 0x21FC0, "Struct_141363320_a1 layout");
 }
@@ -22,8 +22,8 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void* sub_141363320(Struct_141363320_a1* self, int requestId /* src: GUESS (medium) */, void* a3, int a4, const wchar_t* callbackRef /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     unsigned long long* p = (unsigned long long*)self;
     bnet_Request_ctor_d39a0(self, requestId, a3, a4, a6, a7);
-    self->unk00 = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    self->vtbl = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
     const wchar_t* copy = callbackRef;
     p[0x4605] = *(unsigned long long*)copy;
     p[0x4606] = *((unsigned long long*)copy + 1);

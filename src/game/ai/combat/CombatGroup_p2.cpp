@@ -92,14 +92,14 @@ struct Struct_140818870_unk08_el {
 namespace {
 // Struct_140818d00_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140818d00_unk08_el {
-    unsigned char unk00[0xA8];  // 00
+    unsigned char targetEntry[0xA8];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_14081a870_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14081a870_unk08_el {
-    unsigned char unk00[0xA8];  // 00
+    unsigned char targetEntry[0xA8];  // 00  src: GUESS (low)
 };
 }
 
@@ -167,7 +167,7 @@ struct Struct_14081e070_cur_b {
 namespace {
 // Struct_140821190_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140821190_unk08_el {
-    unsigned int unk00;                 // 00
+    unsigned int targetHandle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA4];         // 04
 };
 }
@@ -191,7 +191,7 @@ static_assert(sizeof(Struct_140821a60_refr_el) == 0xA8, "Struct_140821a60_refr_e
 namespace {
 // Struct_140821ce0_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140821ce0_unk08_el {
-    unsigned int unk00;                 // 00
+    unsigned int targetHandle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA4];         // 04
 };
 static_assert(sizeof(Struct_140821ce0_unk08_el) == 0xA8, "Struct_140821ce0_unk08_el layout");
@@ -200,7 +200,7 @@ static_assert(sizeof(Struct_140821ce0_unk08_el) == 0xA8, "Struct_140821ce0_unk08
 namespace {
 // Struct_140821ce0_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140821ce0_unk20_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char memberHandle[0xC];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140821ce0_unk20_el) == 0xC, "Struct_140821ce0_unk20_el layout");
 }
@@ -378,7 +378,7 @@ namespace {
 struct Struct_140818310_refC {
     char* unk00;  // 00
     unsigned char _pad_8[0x78];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_140818310_refC) == 0x88, "Struct_140818310_refC layout");
@@ -402,7 +402,7 @@ struct ObjRef {
 namespace {
 // Struct_140818570_refr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140818570_refr_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char targetHandle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0xA0];
 };
 static_assert(sizeof(Struct_140818570_refr_el) == 0xA8, "Struct_140818570_refr_el layout");
@@ -411,7 +411,7 @@ namespace {
 // Struct_140818570_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140818570_self {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatGroup)
 };
 static_assert(sizeof(Struct_140818570_self) == 0x168, "Struct_140818570_self layout");
 }
@@ -465,7 +465,7 @@ struct Character;
 namespace {
 // Struct_140818870_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140818870_unk20_el {
-    unsigned int unk00;  // 00
+    unsigned int actorHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
 };
 static_assert(sizeof(Struct_140818870_unk20_el) == 0xC, "Struct_140818870_unk20_el layout");
@@ -554,14 +554,14 @@ namespace {
 // Struct_140818c50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140818c50_self {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatGroup)
 };
 static_assert(sizeof(Struct_140818c50_self) == 0x168, "Struct_140818c50_self layout");
 }
 namespace {
 // Struct_140818c50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140818c50_entry {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140818c50_entry) == 0x8, "Struct_140818c50_entry layout");
@@ -580,14 +580,14 @@ namespace {
 // Struct_140818d00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140818d00_self {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatGroup)
 };
 static_assert(sizeof(Struct_140818d00_self) == 0x168, "Struct_140818d00_self layout");
 }
 namespace {
 // Struct_140818d00_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140818d00_record {
-    int unk00;  // 00
+    int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140818d00_record) == 0x8, "Struct_140818d00_record layout");
@@ -774,9 +774,9 @@ struct RefPtr {
 namespace {
 // Struct_140819800_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140819800_entry {
-    int unk00;  // 00
+    int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA0];
-    unsigned short unkA4;  // A4
+    unsigned short attackerCount;  // A4  src: GUESS (medium)
     unsigned char _pad_A6[0x2];
 };
 static_assert(sizeof(Struct_140819800_entry) == 0xA8, "Struct_140819800_entry layout");
@@ -1115,9 +1115,9 @@ static_assert(sizeof(Struct_14081a690_outFlags) == 0x8, "Struct_14081a690_outFla
 namespace {
 // Struct_14081a790_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a790_entry {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA2];
-    unsigned char unkA6;  // A6
+    unsigned char flags;  // A6  src: GUESS (medium)
     unsigned char _pad_A7[0x1];
 };
 static_assert(sizeof(Struct_14081a790_entry) == 0xA8, "Struct_14081a790_entry layout");
@@ -1125,9 +1125,9 @@ static_assert(sizeof(Struct_14081a790_entry) == 0xA8, "Struct_14081a790_entry la
 namespace {
 // Struct_14081a800_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a800_entry {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA2];
-    char unkA6;  // A6
+    char flags;  // A6  src: GUESS (medium)
     unsigned char _pad_A7[0x1];
 };
 static_assert(sizeof(Struct_14081a800_entry) == 0xA8, "Struct_14081a800_entry layout");
@@ -1135,9 +1135,9 @@ static_assert(sizeof(Struct_14081a800_entry) == 0xA8, "Struct_14081a800_entry la
 namespace {
 // Struct_14081a870_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a870_record {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    float unk08;  // 08
+    float stealthPoints;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14081a870_record) == 0x10, "Struct_14081a870_record layout");
@@ -1212,7 +1212,7 @@ namespace {
 // Struct_14081b960_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081b960_entry {
     unsigned char _pad_0[0xA4];
-    short unkA4;  // A4
+    short attackerCount;  // A4  src: GUESS (medium)
     unsigned char _pad_A6[0x2];
 };
 static_assert(sizeof(Struct_14081b960_entry) == 0xA8, "Struct_14081b960_entry layout");
@@ -1770,7 +1770,7 @@ namespace {
 // Struct_14081f830_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081f830_cell {
     unsigned char _pad_0[0x8];
-    Struct_14081f830_cell_unk08* unk08;  // 08
+    Struct_14081f830_cell_unk08* state;  // 08  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_14081f830_cell) == 0x10, "Struct_14081f830_cell layout");
 }
@@ -2035,9 +2035,9 @@ namespace {
 // Struct_1408217e0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408217e0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
     unsigned char _pad_14[0xB4];
-    unsigned int unkC8;  // C8
+    unsigned int actorStateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408217e0_obj) == 0xCC, "Struct_1408217e0_obj layout");
 }
@@ -2120,7 +2120,7 @@ namespace {
 // Struct_140821a60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140821a60_entry {
     unsigned char _pad_0[0x8C];
-    float unk8C;  // 8C
+    float lostTime;  // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140821a60_entry) == 0x90, "Struct_140821a60_entry layout");
 }
@@ -2167,7 +2167,7 @@ namespace {
 // Struct_140821ce0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140821ce0_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140821ce0_ref) == 0x28, "Struct_140821ce0_ref layout");
 }
@@ -2256,7 +2256,7 @@ void CombatGroup::Destruct_140818310() {
     }
     BSTArrayHeapAllocator_dtor(&self->searchLocations);
     Struct_140818310_refC* refC = (Struct_140818310_refC*)self->pathingLOSGridMap;  // src: GUESS (low) (refcounted owner at +0xE0)
-    if (refC && _InterlockedExchangeAdd((volatile long*)&refC->unk80, -1) == 1)
+    if (refC && _InterlockedExchangeAdd((volatile long*)&refC->refCount, -1) == 1)
         ((PolymorphicObject*)refC)->DeletingDtor(1);
     NiRefObject* refD = self->detectionListener;  // src: GUESS (low) (refcounted owner at +0x38)
     if (refD && _InterlockedExchangeAdd((volatile long*)&refD->_refCount, -1) == 1)
@@ -2283,7 +2283,7 @@ void CombatGroup::Destruct_140818310() {
 void CombatGroup::Update() {
     SKD_FN(140818570);
     CombatGroup* self /* src: GUESS (high) */ = this;
-    LockGuard guard((char*)((Struct_140818570_self*)self)->unk160);  // src: GUESS (medium) lock held for the whole update
+    LockGuard guard((char*)((Struct_140818570_self*)self)->lock);  // src: GUESS (medium) lock held for the whole update
 
     CombatGroup_UpdateCounts((char*)self);
 
@@ -2307,7 +2307,7 @@ void CombatGroup::Update() {
             uint32_t negFltMaxBits = 0xFF7FFFFF;  // src: GUESS (high) bit pattern of -FLT_MAX
             float negFltMax = *(float*)&negFltMaxBits;  // src: GUESS (high) sentinel for "unset"
             for (uint32_t i = 0; i < entryTotal; ++i) {
-                Entry* entry = (Entry*)((Struct_140818570_refr_el*)self->targetArray.data)[(size_t)i].unk00;  // src: GUESS (medium) entry array element
+                Entry* entry = (Entry*)((Struct_140818570_refr_el*)self->targetArray.data)[(size_t)i].targetHandle;  // src: GUESS (medium) entry array element
                 int32_t entryCount = entry->count;  // src: GUESS (medium) signed count of the entry
                 float entryVal;  // src: GUESS (medium) current value of the entry
                 if (entryCount >= 0 && (entryVal = entry->val08, entryVal > 0.0f)) {
@@ -2428,7 +2428,7 @@ bool CombatGroup::AddTarget(TESObjectREFR* target) {
     slot->last = 0;
     sub_140852960((*(char**)&pCombatManager), ((Struct_140818d90*)this), target);
     for (unsigned i = 0; i < ((Struct_140818d90*)this)->memberCount; ++i) {  // src: GUESS (medium) walk existing members
-        unsigned mh = ((Struct_140818870_unk20_el*)((Struct_140818d90*)this)->members)[(unsigned long long)i].unk00;  // src: GUESS (medium) member handle
+        unsigned mh = ((Struct_140818870_unk20_el*)((Struct_140818d90*)this)->members)[(unsigned long long)i].actorHandle;  // src: GUESS (medium) member handle
         ActorPtr m(&mh);  // src: GUESS (medium) resolved member actor, released on scope exit
         if (m.p && Actor_GetProcessLevel_af250(m.p) == 0) {
             Actor_AddDetectionListener((Actor*)m.p, (Actor*)target, (void*)((Struct_140818d90*)this)->detectionListener, 3);
@@ -2443,7 +2443,7 @@ bool CombatGroup::AddTarget(TESObjectREFR* target) {
 bool CombatGroup::IsTarget(Character* key /* src: GUESS (medium) */) {
     SKD_FN(140818c50);
     Struct_140818870* self = (Struct_140818870*)this;
-    LockGuard_140818c50 lockGuard((char*)((Struct_140818c50_self*)self)->unk160);  // src: GUESS (medium) -- RAII unlock of the lock at +0x160
+    LockGuard_140818c50 lockGuard((char*)((Struct_140818c50_self*)self)->lock);  // src: GUESS (medium) -- RAII unlock of the lock at +0x160
     char keyBuf[8];  // src: GUESS (medium) -- scratch buffer passed to the key-lookup helper
     unsigned* entryKey = ((Actor*)key)->GetActorHandle((unsigned*)keyBuf);  // src: GUESS (medium) -- key value to match against
     Struct_140818c50_entry* match = 0;  // src: GUESS (high) -- first matching entry, or null
@@ -2453,7 +2453,7 @@ bool CombatGroup::IsTarget(Character* key /* src: GUESS (medium) */) {
         unsigned keyValue = *entryKey;  // src: GUESS (medium) -- dword compared against each entry
         do {
             Struct_140818c50_entry* entry = (Struct_140818c50_entry*)&((Struct_140818870_unk08_el*)entries)[(unsigned long long)index];  // src: GUESS (high) -- current entry
-            if (entry->unk00 == keyValue) {
+            if (entry->targetHandle == keyValue) {
                 match = entry;
                 break;
             }
@@ -2470,13 +2470,13 @@ bool CombatGroup::IsTarget(Character* key /* src: GUESS (medium) */) {
 bool CombatGroup::IsTarget_140818d00(int* key) {
     SKD_FN(140818d00);
     Struct_140818d00* self = (Struct_140818d00*)this;
-    AutoLock lock((char*)((Struct_140818d00_self*)self)->unk160);
+    AutoLock lock((char*)((Struct_140818d00_self*)self)->lock);
     Struct_140818d00_record* record = 0;  // src: GUESS (medium) matching record, null if none
     if (self->targetCount != 0) {
         unsigned int index = 0;  // src: GUESS (high) loop index over record array
         do {
             record = (Struct_140818d00_record*)&((Struct_140818d00_unk08_el*)self->targets)[(unsigned long long)index];
-            if (record->unk00 == *key) break;
+            if (record->targetHandle == *key) break;
             index++;
             record = 0;
         } while (index < self->targetCount);
@@ -2586,13 +2586,13 @@ unsigned long long CombatGroup::IncrementAttackerCount(Actor* obj /* src: GUESS 
             result = index;
             // entries are 0xA8 bytes each; match on the leading 32-bit key
             entry = &((Struct_140819800_entry*)self->unk08)[index];
-            if (entry->unk00 == key)
+            if (entry->targetHandle == key)
                 break;
             if (++index >= count)
                 return result;
         }
         if (entry)
-            ++entry->unkA4;
+            ++entry->attackerCount;
     }
     return result;
 }
@@ -2848,14 +2848,14 @@ bool CombatGroup::GetTargetLost(TESObjectREFR* obj) {
         return true;
     while (1) {
         entry = &((Struct_14081a790_entry*)self->unk08)[index];
-        if (entry->unk00 == *key)
+        if (entry->targetHandle == *key)
             break;
         if (++index >= count)
             return true;
     }
     if (!entry)
         return true;
-    return ((entry->unkA6 >> 1) & 1) != 0;
+    return ((entry->flags >> 1) & 1) != 0;
 }
 
 // sub_14081a800  name: CombatGroup::GetTargetSuspected  // src: FO4_PDB (?GetTargetSuspected@CombatGroup@@QEBA_NPEAVActor@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 10.2, 2.6 above the next one)
@@ -2872,13 +2872,13 @@ char CombatGroup::GetTargetSuspected(TESObjectREFR* other /* src: GUESS (low) */
     // Scan entries; each entry's first dword is the key compared against *keyPtr.
     for (;;) {
         entry = (Struct_14081a800_entry*)((char*)self->targetArray.data + 0xA8 * index);
-        if (entry->unk00 == *keyPtr)
+        if (entry->targetHandle == *keyPtr)
             break;
         if (++index >= count)
             return 0;
     }
     if (entry)
-        return entry->unkA6 & 1;
+        return entry->flags & 1;
     return 0;
 }
 
@@ -2895,9 +2895,9 @@ float CombatGroup::GetTargetStealthPoints(TESObjectREFR* apTarget /* name src: F
         do {
             // record stride 0xa8; compare key dword at record start
             Struct_14081a870_record* record = (Struct_14081a870_record*)&((Struct_14081a870_unk08_el*)self->targetArray.data)[(unsigned long long)index];  // src: GUESS (medium)
-            if (record->unk00 == *key) {
+            if (record->targetHandle == *key) {
                 if (record == 0) return fCombatStealthPointMax;
-                return record->unk08;
+                return record->stealthPoints;
             }
             index++;
         } while (index < self->targetArray.size);
@@ -3004,7 +3004,7 @@ TESObjectREFR* CombatGroup::FindClosestTargetToLocation(void* scoreTarget__p, vo
             if (!handleRef || handleRef == (char*)excludeRef) {
                 if (handleRef)
                     release_ref_14081b960(handleRef);
-            } else if (!requireFlag || entry->unkA4) {
+            } else if (!requireFlag || entry->attackerCount) {
                 unsigned char scoreArgs[24];  // src: GUESS (low)
                 ref->GetWorldLocation(scoreArgs);
                 float score = ((float (*)(const void* scoreTarget /* src: GUESS (low) */, const void* scoreArgs /* src: GUESS (low) */))BGSWorldLocation_GetDistanceSquared)(scoreTarget, scoreArgs);  // src: GUESS (medium)
@@ -4131,7 +4131,7 @@ float CombatGroup::GetMemberCombatStrength(Actor* target /* src: GUESS (medium) 
                 float weight;  // src: GUESS (medium)
                 if (((char*)target) == (char*)ref) {
                     if (cell) {
-                        weight = cell->unk08->unk74;
+                        weight = cell->state->unk74;
                         goto have;
                     }
                 } else if (cell && ((unsigned int (*)(void* a))CombatController_IsFleeing)(cell)) {
@@ -4753,7 +4753,7 @@ void CombatGroup::AddDetectionListenerForMember(Actor* obj /* src: GUESS (medium
     if ((int)obj->Actor::GetProcessLevel() == 0 && self->targetCount != 0) {
         unsigned int index = 0;  // src: GUESS (high) (loop counter over records)
         do {
-            unsigned int handle = ((Struct_140821190_unk08_el*)self->targets)[(unsigned long long)index].unk00;  // src: GUESS (medium) (handle field of 0xa8 record)
+            unsigned int handle = ((Struct_140821190_unk08_el*)self->targets)[(unsigned long long)index].targetHandle;  // src: GUESS (medium) (handle field of 0xa8 record)
             RefPtr_140821190 ref;  // src: GUESS (medium) (resolved reference out-param)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &ref.p);
             if (ref.p) obj->AddDetectionListener((Actor*)ref.p, (NiRefObject*)*(long long*)&self->detectionListener, 3);
@@ -4792,9 +4792,9 @@ bool CombatGroup::IsTargetValid(void* obj__p) {
     Struct_1408217e0_obj* obj /* src: GUESS (medium) */ = (Struct_1408217e0_obj*)obj__p;
     if (!obj) return false;
     // flags at +0xC8: reject when the masked field equals the excluded pattern
-    if ((obj->unkC8 & 0x1e00000) == 0x600000) return false;
+    if ((obj->actorStateFlags & 0x1e00000) == 0x600000) return false;
     // flags at +0x10: reject when any blocked bit is set
-    if (obj->unk10 & 0x820) return false;
+    if (obj->formFlags & 0x820) return false;
     // virtual slot 0x4C8 (no header available) returns a flag; the result is inverted
     return !((TESObjectREFR*)obj)->IsDead(0);
 }
@@ -4911,7 +4911,7 @@ void CombatGroup::UpdateTargets() {
                         target = CombatGroup_FindClosestMemberToLocation(self_, tmp18, nullptr, maxDist);
                     }
                     if (target) {
-                        int mode = (entry->unk8C == negMax) ? 0x3C : 0x3F;  // src: GUESS (low) action mode from entry flag
+                        int mode = (entry->lostTime == negMax) ? 0x3C : 0x3F;  // src: GUESS (low) action mode from entry flag
                         ((unsigned long long (*)(unsigned long long param_1, Actor* param_2, Actor* param_3, int param_4, int param_5, char param_6, CombatController* param_7))CombatDialogueManager_StartDialogue_17110)((*(unsigned long long*)&pCombatDialogueManager), target, ref, 5, mode, 1, nullptr);
                         unsigned handle20;  // src: GUESS (low) handle for ref
                         RefGuard17 guard2(ref->GetHandle(&handle20));  // src: GUESS (low) keeps ref handle alive
@@ -4944,7 +4944,7 @@ int CombatGroup::UpdateMembers() {
         if (smartPtr) {
             if (((int (*)(void* p))Actor_GetProcessLevel_af250)(smartPtr)) {
                 for (unsigned refIndex = 0; refIndex < self->targetCount; ++refIndex) {  // src: GUESS (medium)
-                    unsigned handle = ((Struct_140821ce0_unk08_el*)self->targets)[refIndex].unk00;  // src: GUESS (medium)
+                    unsigned handle = ((Struct_140821ce0_unk08_el*)self->targets)[refIndex].targetHandle;  // src: GUESS (medium)
                     Actor* targetOut = 0;  // src: GUESS (medium)
                     result = BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &targetOut);
                     Actor* target = targetOut;  // src: GUESS (medium)
@@ -4963,7 +4963,7 @@ int CombatGroup::UpdateMembers() {
             }
         }
         if (ref)
-            result = relref((char*)&ref->unk20);
+            result = relref((char*)&ref->handleRefObject);
     }
     return result;
 }

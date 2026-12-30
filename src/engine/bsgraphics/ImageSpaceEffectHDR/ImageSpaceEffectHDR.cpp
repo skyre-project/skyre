@@ -21,7 +21,7 @@ namespace {
 // Struct_14153d860_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14153d860_data {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* adaptationParam;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14153d860_data) == 0x48, "Struct_14153d860_data layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14153d860_sky: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14153d860_sky {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
     unsigned char _pad_164[0x4];
 };
 static_assert(sizeof(Struct_14153d860_sky) == 0x168, "Struct_14153d860_sky layout");
@@ -463,11 +463,11 @@ bool ImageSpaceEffectHDR::UpdateParams() {
 
     float adaptTime = g_BSFadeNode_UpdateFadeAmount_float_2;  // src: GUESS (medium) adaptation time
     Struct_14153d860_sky* sky = (Struct_14153d860_sky*)UI_pInstance;  // src: GUESS (medium) sky object for weather check
-    if (sky && sky->unk160 > 0) {
+    if (sky && sky->numPausesGame > 0) {
         adaptTime = fConstHDRAdaptTimerForMenu_Display;
     }
 
-    ImageSpaceShaderParam* pass2 = (ImageSpaceShaderParam*)((Struct_14153d860_data*)this->effectParams.data)->unk40;  // src: GUESS (medium) second shader pass
+    ImageSpaceShaderParam* pass2 = (ImageSpaceShaderParam*)((Struct_14153d860_data*)this->effectParams.data)->adaptationParam;  // src: GUESS (medium) second shader pass
     ((bool (*)(char* a))ImageSpaceShaderParam_SetBlurClearMode)((char*)pass2);
 
     ImageSpaceManager* state2 = ImageSpaceManager_pInstance;  // src: GUESS (medium) shared HDR state block

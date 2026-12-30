@@ -9,7 +9,7 @@ namespace {
 // Struct_140a45f90_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a45f90_found {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char magicCaster[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a45f90_found) == 0x18, "Struct_140a45f90_found layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long* sub_140a45f90(BSScript__Internal__VirtualMachine* arg1 /* 
         return ((long long* (*)(char*, unsigned char))Actor_InterruptCast)((char*)target, 0);
     Struct_140a45f90_found* found = (Struct_140a45f90_found*)BaseExtraList_GetExtraByType(&self->extraList, 0x31);  // src: GUESS (medium)
     if (found) {
-        char* inner = (char*)&found->unk10;  // src: GUESS (medium)
+        char* inner = (char*)&found->magicCaster;  // src: GUESS (medium)
         if (inner)
             return ((long long* (*)(char*, unsigned char))MagicCaster_InterruptCast)(inner, 0);
     }

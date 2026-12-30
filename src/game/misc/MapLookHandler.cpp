@@ -14,7 +14,7 @@ namespace {
 // Struct_140998db0_menu: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140998db0_menu {
     unsigned char _pad_0[0x304A0];
-    unsigned char unk304A0[0x8];  // 304A0  src: SHAPE (embedded object: address only)
+    unsigned char camera[0x8];  // 304A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140998db0_menu) == 0x304A8, "Struct_140998db0_menu layout");
 }
@@ -159,7 +159,7 @@ char MapLookHandler::ProcessMouseMove(Struct_140998db0* pos /* src: GUESS (low) 
     if (menu) {
         float moved[2] = {(float)pos->unk28, (float)pos->unk2C};  // x, y
         PlayerControls_ProcessLookInput(PlayerControls_pInstance, moved);  // the player's settings for looking (inverted, for example)
-        TESCamera_AddRotationInput((char*)&menu->unk304A0, moved[1] * fMapLookMouseSpeed_MapMenu, moved[0] * fMapLookMouseSpeed_MapMenu);
+        TESCamera_AddRotationInput((char*)&menu->camera, moved[1] * fMapLookMouseSpeed_MapMenu, moved[0] * fMapLookMouseSpeed_MapMenu);
     }
     return 1;
 }

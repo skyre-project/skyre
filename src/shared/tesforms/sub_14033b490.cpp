@@ -23,7 +23,7 @@ namespace {
 // Struct_14033b490_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033b490_resolved {
     unsigned char _pad_0[0x20];
-    Struct_14033b490_unk20* unk20;  // 20
+    Struct_14033b490_unk20* fullName;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033b490_resolved) == 0x28, "Struct_14033b490_resolved layout");
 }
@@ -57,7 +57,7 @@ extern "C" char sub_14033b490(TESObjectREFR* self /* src: GUESS (low) */, TESSho
             logFormat = str_No;
         const char* resolvedName;  // src: GUESS (medium) (name read from resolved form)
         if (resolved)
-            resolvedName = (char*)((TESFullName*)&resolved->unk20)->GetFullName();  // class: GUESS (confidence: medium) (read, not recorded)
+            resolvedName = (char*)((TESFullName*)&resolved->fullName)->GetFullName();  // class: GUESS (confidence: medium) (read, not recorded)
         else
             resolvedName = str_NONE;
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsEquippedShoutSS, (void*)resolvedName, (void*)logFormat);

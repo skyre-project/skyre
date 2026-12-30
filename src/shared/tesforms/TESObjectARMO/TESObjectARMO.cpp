@@ -23,7 +23,7 @@
 namespace {
 // Struct_14027e780_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14027e780_data_el {
-    void* unk00;  // 00
+    void* armorAddon;  // 00  src: GUESS (medium)
 };
 }
 
@@ -557,7 +557,7 @@ void TESObjectARMO::InitItemImpl() {
             int prevAddonIndex = 0;
             do {
                 prevAddonIndex = addonIndex;
-                local[0] = *(unsigned int*)&((Struct_14027e780_data_el*)this->armorAddons.data)[addonIndex].unk00;
+                local[0] = *(unsigned int*)&((Struct_14027e780_data_el*)this->armorAddons.data)[addonIndex].armorAddon;
                 void* loadFile = TESForm_GetFile(this, 0xffffffffu);
                 TESForm_AddCompileIndex(local, loadFile);
                 loadFile = TESForm_GetFormByNumericID(local[0]);
@@ -569,7 +569,7 @@ void TESObjectARMO::InitItemImpl() {
                     this->armorAddons.size = (int)this->armorAddons.size - 1;
                     prevAddonIndex = prevAddonIndex - 1;
                 } else {
-                    ((Struct_14027e780_data_el*)this->armorAddons.data)[addonIndex].unk00 = addonRecord;
+                    ((Struct_14027e780_data_el*)this->armorAddons.data)[addonIndex].armorAddon = addonRecord;
                 }
                 addonIndex = prevAddonIndex + 1U;
             } while (prevAddonIndex + 1U < this->armorAddons.size);

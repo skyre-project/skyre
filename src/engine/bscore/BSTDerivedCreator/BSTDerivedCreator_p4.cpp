@@ -101,7 +101,7 @@ static_assert(sizeof(Struct_1408ec590_request) == 0x138, "Struct_1408ec590_reque
 namespace {
 // Struct_14085e140_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085e140_request {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x120];
     unsigned long long unk128;          // 128
     unsigned int unk130;                // 130
@@ -142,7 +142,7 @@ static_assert(sizeof(Struct_14088f400_request) == 0x170, "Struct_14088f400_reque
 namespace {
 // Struct_1408939c0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408939c0_request {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     unsigned long long unk118;          // 118
     unsigned long long unk120;          // 120
@@ -160,7 +160,7 @@ static_assert(sizeof(Struct_1408939c0_request) == 0x148, "Struct_1408939c0_reque
 namespace {
 // Struct_1408a21e0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a21e0_request {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     unsigned long long unk118;          // 118
     unsigned long long unk120;          // 120
@@ -175,7 +175,7 @@ static_assert(sizeof(Struct_1408a21e0_request) == 0x130, "Struct_1408a21e0_reque
 namespace {
 // Struct_1408a3dd0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a3dd0_request {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     float unk118;                       // 118
     float unk11C;                       // 11C
@@ -194,7 +194,7 @@ static_assert(sizeof(Struct_1408a3dd0_request) == 0x140, "Struct_1408a3dd0_reque
 namespace {
 // Struct_1408bdb40_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bdb40_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     unsigned long long unk118;          // 118
     float unk120;                       // 120
@@ -213,7 +213,7 @@ static_assert(sizeof(Struct_1408bdb40_obj) == 0x140, "Struct_1408bdb40_obj layou
 namespace {
 // Struct_1408cbaa0_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cbaa0_req {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     unsigned char unk118[0x40];         // 118  src: SHAPE (embedded object: address only)
     unsigned long long unk158;          // 158
@@ -228,7 +228,7 @@ static_assert(sizeof(Struct_1408cbaa0_req) == 0x168, "Struct_1408cbaa0_req layou
 namespace {
 // Struct_1408cc0d0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cc0d0_request {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     int unk118;  // 118
     unsigned char _pad_11C[0x4];
@@ -290,7 +290,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_14085e140() {
         if (allocation) {
             allocation->Construct();  // src: GUESS (low)
             // first qword is the vtable pointer for the generic request
-            request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocat_vftable;
+            request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindTargetLocat_vftable;
             // zero the tail fields (offsets beyond the header's known prefix)
             request->unk128 = 0;
             request->unk130 = 0;
@@ -413,7 +413,7 @@ BSPathingRequest* BSTDerivedCreator::Create_CombatPathingGoalPolicyFlankDistant(
             // constructor helper runs on the fresh block before the fields below are set
             rawMemory->Construct();  // src: GUESS (low)
             // vtable-style pointer at offset 0, then zero the tail fields
-            request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
+            request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlankDistant_Co_vftable;
             request->unk118 = 0;
             request->unk120 = 0;
             request->unk128 = 0;
@@ -451,7 +451,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_1408a21e0() {
             return 0;
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
         // vtable pointer at offset 0 of the generic request
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindHideCover_C_vftable;
+        request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindHideCover_C_vftable;
         // tail fields lie past the header's known prefix (0x118+), so they stay raw offsets
         request->unk118 = 0;
         request->unk120 = 0;
@@ -486,7 +486,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicyFlee_Comb
         // runs the CombatPathingRequest base constructor on the fresh block
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
         // store vtable pointer of the generic request type
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath_vftable;
+        request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFlee_CombatPath_vftable;
         request->unk118 = NiPoint3_ZERO;
         request->unk11C = g_HighProcessData_ctor_float;
         request->unk120 = g_HighProcessData_ctor_float_2;
@@ -562,7 +562,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_1408bdb40() {
     if (!mem)
         return 0;
     mem->Construct();  // src: GUESS (low)
-    obj->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyExitWater_Comba_vftable;
+    obj->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyExitWater_Comba_vftable;
     obj->unk118 = 0;
     obj->unk120 = NiPoint3_ZERO;
     obj->unk124 = g_HighProcessData_ctor_float;
@@ -596,7 +596,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_CombatPathingGoalPolicySearch() 
         if (!obj)
             return 0;
         obj->Construct();  // src: GUESS (low)
-        req->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch_CombatPa_vftable;
+        req->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearch_CombatPa_vftable;
         CombatPathingRequestGeneric_ctor(&req->unk118);
         req->unk158 = 0;
         req->unk160 = 0;
@@ -628,7 +628,7 @@ BSPathingRequest* BSTDerivedCreator::CreateImpl_1408cc0d0() {
         if (alloc) {
             alloc->Construct();  // src: GUESS (low)
             // vtable pointer at offset 0
-            request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
+            request->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicySearchWander_Co_vftable;
             // zero the trailing fields beyond the known header prefix (0x118+ is not in the header yet)
             request->unk118 = 0;
             request->unk120 = 0;

@@ -20,7 +20,7 @@ namespace {
 // Struct_14036ac90_formData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036ac90_formData {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long modifier;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14036ac90_formData) == 0x30, "Struct_14036ac90_formData layout");
 }
@@ -57,7 +57,7 @@ extern "C" char sub_14036ac90(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 if (imageSpace) {
                     Struct_14036ac90_formData* formData = (Struct_14036ac90_formData*)(*(long long (**)(void*))(*(char**)imageSpace + 0x138))((void*)imageSpace);  // src: GUESS (low)
                     if (formData) {
-                        if (formData->unk28 == scriptArgs[0]) {
+                        if (formData->modifier == scriptArgs[0]) {
                             *afReturnValue = 1.0;
                             if (_InterlockedExchangeAdd((volatile long*)((volatile char*)imageSpace + 8), -1) == 1)  // drop ref, free on last
                                 ((NiRefObject*)imageSpace)->DeleteThis();

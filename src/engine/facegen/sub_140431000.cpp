@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140431000_dstVtbl) == 0x90, "Struct_140431000_dstVtb
 namespace {
 // Struct_140431000_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140431000_d {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int keyframeType;                          // 08  src: GUESS (low)
     float weight;                        // 0C  src: GUESS (low)
 };
@@ -38,11 +38,11 @@ extern "C" void* sub_140431000(Struct_140431000_d* dst /* src: GUESS (medium) */
         // only write when the value actually changed
         if (srcValue != d->weight)
             d->weight = srcValue;
-        Struct_140431000_dstVtbl* dstVtbl = (Struct_140431000_dstVtbl*)d->unk00;  // src: GUESS (medium)
-        float srcFloat = (*(float (**)(void*))((Struct_140431000_unk00*)s->unk00)->unk80)(s);  // src: GUESS (low)
+        Struct_140431000_dstVtbl* dstVtbl = (Struct_140431000_dstVtbl*)d->vtbl;  // src: GUESS (medium)
+        float srcFloat = (*(float (**)(void*))((Struct_140431000_unk00*)s->vtbl)->unk80)(s);  // src: GUESS (low)
         (((void (*)(void*, float))dstVtbl->unk88))(d, srcFloat);
-        Struct_140431000_dstVtbl* dstVtbl2 = (Struct_140431000_dstVtbl*)d->unk00;  // src: GUESS (medium)
-        unsigned char srcByte = (*(unsigned char (**)(void*))((Struct_140431000_unk00*)s->unk00)->unk70)(s);  // src: GUESS (low)
+        Struct_140431000_dstVtbl* dstVtbl2 = (Struct_140431000_dstVtbl*)d->vtbl;  // src: GUESS (medium)
+        unsigned char srcByte = (*(unsigned char (**)(void*))((Struct_140431000_unk00*)s->vtbl)->unk70)(s);  // src: GUESS (low)
         (((void (*)(void*, unsigned char))dstVtbl2->unk78))(d, srcByte);
     }
     return dst;  // src: GUESS (low)

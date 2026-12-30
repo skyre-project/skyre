@@ -274,7 +274,7 @@ BGSMusicTrackManager* BGSMusicTrackFormWrapper::GetSingleton() {
 namespace {
 struct Struct_140327650_a {
     unsigned char _pad_0[0x10];
-    void*** unk10;  // 10
+    void*** track;  // 10  src: GUESS (medium)
 };
 }
 
@@ -282,7 +282,7 @@ struct Struct_140327650_a {
 void BGSMusicTrackFormWrapper::DoClearDucking_140327650() {
     SKD_FN(140327650);
     char* a = (char*)this;
-    void*** o = ((Struct_140327650_a*)a)->unk10;
+    void*** o = ((Struct_140327650_a*)a)->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoClearDucking)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -290,7 +290,7 @@ void BGSMusicTrackFormWrapper::DoClearDucking_140327650() {
 namespace {
 struct Struct_140327660_a {
     unsigned char _pad_0[0x10];
-    void*** unk10;  // 10
+    void*** track;  // 10  src: GUESS (medium)
 };
 }
 
@@ -298,7 +298,7 @@ struct Struct_140327660_a {
 void BGSMusicTrackFormWrapper::DoFinish_140327660() {
     SKD_FN(140327660);
     char* a = (char*)this;
-    void*** o = ((Struct_140327660_a*)a)->unk10;
+    void*** o = ((Struct_140327660_a*)a)->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoFinish)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -306,7 +306,7 @@ void BGSMusicTrackFormWrapper::DoFinish_140327660() {
 namespace {
 struct Struct_140327680_a {
     unsigned char _pad_0[0x10];
-    void*** unk10;  // 10
+    void*** track;  // 10  src: GUESS (medium)
 };
 }
 
@@ -314,7 +314,7 @@ struct Struct_140327680_a {
 void BGSMusicTrackFormWrapper::DoPlay_140327680() {
     SKD_FN(140327680);
     char* a = (char*)this;
-    void*** o = ((Struct_140327680_a*)a)->unk10;
+    void*** o = ((Struct_140327680_a*)a)->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoPlay)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -322,7 +322,7 @@ void BGSMusicTrackFormWrapper::DoPlay_140327680() {
 namespace {
 struct Struct_140327690_a {
     unsigned char _pad_0[0x10];
-    void*** unk10;  // 10
+    void*** track;  // 10  src: GUESS (medium)
 };
 }
 
@@ -330,7 +330,7 @@ struct Struct_140327690_a {
 void BGSMusicTrackFormWrapper::DoSetDuckingAttenuation_140327690() {
     SKD_FN(140327690);
     char* a = (char*)this;
-    void*** o = ((Struct_140327690_a*)a)->unk10;
+    void*** o = ((Struct_140327690_a*)a)->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoSetDuckingAttenuation)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -338,7 +338,7 @@ void BGSMusicTrackFormWrapper::DoSetDuckingAttenuation_140327690() {
 namespace {
 struct Struct_1403276a0_a {
     unsigned char _pad_0[0x10];
-    void*** unk10;  // 10
+    void*** track;  // 10  src: GUESS (medium)
 };
 }
 
@@ -346,7 +346,7 @@ struct Struct_1403276a0_a {
 void BGSMusicTrackFormWrapper::DoUpdate_1403276a0() {
     SKD_FN(1403276a0);
     char* a = (char*)this;
-    void*** o = ((Struct_1403276a0_a*)a)->unk10;
+    void*** o = ((Struct_1403276a0_a*)a)->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->DoUpdate)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -354,7 +354,7 @@ void BGSMusicTrackFormWrapper::DoUpdate_1403276a0() {
 namespace {
 struct Struct_1403276c0_a {
     unsigned char _pad_0[0x10];
-    void*** unk10;  // 10
+    void*** track;  // 10  src: GUESS (medium)
 };
 }
 
@@ -362,7 +362,7 @@ struct Struct_1403276c0_a {
 void BGSMusicTrackFormWrapper::GetMusicStatus_1403276c0() {
     SKD_FN(1403276c0);
     char* a = (char*)this;
-    void*** o = ((Struct_1403276c0_a*)a)->unk10;
+    void*** o = ((Struct_1403276c0_a*)a)->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->GetMusicStatus)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -370,7 +370,7 @@ void BGSMusicTrackFormWrapper::GetMusicStatus_1403276c0() {
 namespace {
 struct Struct_140327790_a {
     unsigned char _pad_0[0x10];
-    void*** unk10;  // 10
+    void*** track;  // 10  src: GUESS (medium)
 };
 }
 
@@ -378,6 +378,6 @@ struct Struct_140327790_a {
 void BGSMusicTrackFormWrapper::TestCanPlay_140327790() {
     SKD_FN(140327790);
     char* a = (char*)this;
-    void*** o = ((Struct_140327790_a*)a)->unk10;
+    void*** o = ((Struct_140327790_a*)a)->track;
     ((void (*)(void*))((const BSIMusicTrack_vtbl*)(*o))->TestCanPlay)(o);  // class: GUESS (confidence: medium) (read, not recorded)
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140304ae0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140304ae0_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ extern "C" void sub_140304ae0(unsigned* handle /* src: GUESS (high) */, s64* sma
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleValue, &resolved.p);
         long long oldPtr = *smartPtr;  // src: GUESS (high) previous pointer, released after the swap
         if (oldPtr != (long long)resolved.p) {
-            if (resolved.p != 0) _InterlockedIncrement((volatile long*)&((Struct_140304ae0_p*)resolved.p)->unk28[0]);
+            if (resolved.p != 0) _InterlockedIncrement((volatile long*)&((Struct_140304ae0_p*)resolved.p)->refCount[0]);
             *smartPtr = (long long)resolved.p;
             if (oldPtr != 0) Rel28((void*)oldPtr);
         }

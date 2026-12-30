@@ -17,7 +17,7 @@ namespace {
 // Struct_140dadbe0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dadbe0_v3 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dadbe0_v3) == 0x28, "Struct_140dadbe0_v3 layout");
 }
@@ -69,7 +69,7 @@ extern "C" void sub_140dadbe0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     vals[1].data[0] = 0;
 
     GASEnvironment* env = fnCall->Env;
-    char* obj = (char*)&pointBase->unk20;
+    char* obj = (char*)&pointBase->objectInterface;
     typedef void(__fastcall * GetPropFn)(void*, void*, long long, void*);
     (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&env->StringContext_pContext, (unsigned long long)&((Struct_140d67a50*)((Struct_140d67a50*)env->StringContext_pContext))->unk418, &vals[0]);
     (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&env->StringContext_pContext, (long long)(Struct_140d67a50*)env->StringContext_pContext + 0x420LL, &vals[1]);

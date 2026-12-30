@@ -7,7 +7,7 @@ namespace {
 // Struct_140972740_elems: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140972740_elems {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140972740_elems) == 0x10, "Struct_140972740_elems layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140972740(clib::BSTArray<void>* arr /* src: GUESS (medium) *
         if (elems) {
             unsigned int n = *countPtr;  // src: GUESS (medium) element count
             if (n) {
-                Struct_140972740_elem* elem = (Struct_140972740_elem*)&elems->unk08;  // src: GUESS (medium) first element's inner array
+                Struct_140972740_elem* elem = (Struct_140972740_elem*)&elems->entries;  // src: GUESS (medium) first element's inner array
                 size_t remaining = n;  // src: GUESS (high) loop counter
                 do {
                     if (*(void**)elem) {

@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_141364e50_owner) == 0x23030, "Struct_141364e50_owner
 // Struct_141364e50_holder: the sub-object at the pointer of +0x23028; src: SHAPE (unk<offset>, size is the known prefix)
 struct Struct_141364e50_holder {
     unsigned char _pad_0[0xBF0];
-    char unkBF0;  // BF0  // src: GUESS (medium) (first character of the string)
+    char errorMessage;  // BF0  // src: GUESS (medium) (first character of the string); name src: GUESS (medium)
 };
 }
 
@@ -22,6 +22,6 @@ extern "C" const char* sub_141364e50(void* self /* src: GUESS (high) */) {
     Struct_141364e50_owner* owner = (Struct_141364e50_owner*)self;
     Struct_141364e50_holder* holder = (Struct_141364e50_holder*)owner->callback;
     if (holder)
-        return &holder->unkBF0;
+        return &holder->errorMessage;
     return bnet_Request_GetDefaultErrorMessage(self);
 }

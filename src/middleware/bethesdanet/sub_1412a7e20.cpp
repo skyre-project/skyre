@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1412a7e20_a2c) == 0x19F0, "Struct_1412a7e20_a2c layo
 namespace {
 // Struct_1412a7e20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7e20_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -49,7 +49,7 @@ struct Pair {
 
 extern "C" void* sub_1412a7e20(void* out /* src: GUESS (medium) */, Struct_1412a7e20_a2c* sourceCallback) {
     Struct_1412a7e20_obj* obj = (Struct_1412a7e20_obj*)g_bnet_ModDetails_dtor_pItem(0x19F8);
-    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
+    obj->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
     void* cn = sourceCallback->callable;
     Pair P0;
     Pair P1;
@@ -90,7 +90,7 @@ extern "C" void* sub_1412a7e20(void* out /* src: GUESS (medium) */, Struct_1412a
     ((char*)obj)[0x19F0] = 0;
     obj->unk78 = sourceCallback->unk78;
     obj->unk19E8 = sourceCallback->unk19E8;
-    obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
+    obj->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
     *(void**)out = obj;
     ((void**)out)[1] = (void*)bnet_DeleteObject_a8f60;
     return out;

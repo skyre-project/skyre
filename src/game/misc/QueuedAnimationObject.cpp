@@ -47,7 +47,7 @@ void QueuedAnimationObject::UpdateTimestamp() {
     SKD_FN(140194ac0);
     unsigned int tlsSlotIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium) per-thread block
-    unsigned int threadValue = threadBlock->unk5D4;  // src: GUESS (low) thread-local value
+    unsigned int threadValue = threadBlock->textureReadLevel;  // src: GUESS (low) thread-local value
     TESModel_QueueChildData((TESModel*)this->model, this, threadValue);
     TESModel* queuedTarget = (TESModel*)(this->model);  // src: GUESS (low) object passed to the attach helper
     unsigned int prevTimestamp = this->entryCount;  // src: GUESS (medium) snapshot of unk80 before the call

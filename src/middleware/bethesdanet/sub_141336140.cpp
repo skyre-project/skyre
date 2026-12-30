@@ -6,7 +6,7 @@
 namespace {
 // Struct_141336140_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141336140_p {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -25,9 +25,9 @@ extern "C" void sub_141336140(Struct_141336140_a1* self /* src: GUESS (high) */)
     Struct_141336140_p* p = (Struct_141336140_p*)self->sharedControl;
     if (p) {
         if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1) {
-            (*(void (**)(char*))(p->unk00))((char*)p);
+            (*(void (**)(char*))(p->vtbl))((char*)p);
             if (_InterlockedExchangeAdd((volatile long*)&p->weakCount, -1) == 1)
-                (*(void (**)(char*))(p->unk00 + 8))((char*)p);
+                (*(void (**)(char*))(p->vtbl + 8))((char*)p);
         }
     }
 }

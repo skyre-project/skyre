@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1405526a0_unk00) == 0x60, "Struct_1405526a0_unk00 la
 namespace {
 // Struct_1405526a0_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405526a0_refHandle {
-    Struct_1405526a0_unk00* unk00;  // 00
+    Struct_1405526a0_unk00* character;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405526a0_refHandle) == 0x8, "Struct_1405526a0_refHandle layout");
 }
@@ -171,7 +171,7 @@ bool BSLimbIKModifierUtilityCastInfo::SetCastInfo(void* refHandle__p) {
     SKD_FN(1405526a0);
     Struct_1405526a0_result* result /* src: GUESS (low) */ = (Struct_1405526a0_result*)this;
     Struct_1405526a0_refHandle* refHandle /* src: GUESS (low) */ = (Struct_1405526a0_refHandle*)refHandle__p;
-    Struct_1405526a0_chainA* chainA = (refHandle->unk00)->unk58;  // src: GUESS (low)
+    Struct_1405526a0_chainA* chainA = (refHandle->character)->unk58;  // src: GUESS (low)
     if (!chainA)
         return false;
     Struct_1405526a0_chainB* chainB = chainA->chainB;  // src: GUESS (low)

@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_140739c10_subPackage) == 0x10, "Struct_140739c10_sub
 namespace {
 // Struct_140739180_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140739180_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;                        // 20
     unsigned char _pad_28[0x8];
@@ -285,7 +285,7 @@ Character* Character::Construct() {
     char* self /* src: GUESS (high) */ = (char*)this;
   EH(Actor_ctor(self, 1));  // src: GUESS (low)
   // install the Character vtables for each base-class subobject, in order
-  ((Struct_140739180_self*)self)->unk00 = vtbl_141923258;
+  ((Struct_140739180_self*)self)->vtbl = vtbl_141923258;
   ((Struct_140739180_self*)self)->unk20 = vtbl_141923bb0;
   ((Struct_140739180_self*)self)->unk30 = vtbl_141923bc8;
   ((Struct_140739180_self*)self)->unk38 = vtbl_141923be0;

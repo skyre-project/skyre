@@ -23,7 +23,7 @@ namespace {
 // Struct_1411380b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411380b0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char freeIndices[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411380b0_a1) == 0x18, "Struct_1411380b0_a1 layout");
 }
@@ -55,7 +55,7 @@ extern "C" long long sub_1411380b0(ArrData* nodeArr /* src: GUESS (medium) */, i
         } while (n);
     }
     nodeArr->count = size;
-    ArrData* b = (ArrData*)((Struct_1411380b0_a1*)nodeArr)->unk10;
+    ArrData* b = (ArrData*)((Struct_1411380b0_a1*)nodeArr)->freeIndices;
     int cap2 = b->cap & 0x3fffffff;
     if (cap2 < size) {
         int t = 2 * cap2;

@@ -17,7 +17,7 @@ namespace {
 // Struct_140ebf620_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ebf620_record {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebf620_record) == 0xA, "Struct_140ebf620_record layout");
 }
@@ -301,7 +301,7 @@ unsigned BSFile::GetLine(char* buf /* src: GUESS (medium) */, unsigned size /* s
 unsigned int BSFile::Write_F(char* record /* src: GUESS (high) */, unsigned char extra /* src: GUESS (high) */) {
     SKD_FN(140ebf620);
     const unsigned short* chars = *(const unsigned short**)record;  // src: GUESS (high)
-    unsigned long long wcharCount = ((Struct_140ebf620_record*)record)->unk08;  // src: GUESS (medium)
+    unsigned long long wcharCount = ((Struct_140ebf620_record*)record)->length;  // src: GUESS (medium)
     if ((unsigned short)wcharCount == 0xFFFF) {
         // len 0xFFFF marks a NUL-terminated string; measure it
         wcharCount = -1;

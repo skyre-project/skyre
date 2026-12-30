@@ -8,7 +8,7 @@
 namespace {
 // Struct_140966cc0_objPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140966cc0_objPtr {
-    void* unk00;  // 00
+    void* movieView;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140966cc0_objPtr) == 0x8, "Struct_140966cc0_objPtr layout");
 }
@@ -29,7 +29,7 @@ MenuItemEntry* PlayerInfoUpdater::Construct_140966cc0(void* objPtr__p) {
     out->count = 0;
     {
         CallGuard g;  // src: GUESS (low) (scope guard, no behaviour)
-        void* obj = objPtr->unk00;  // src: GUESS (medium) (object loaded from the second argument)
+        void* obj = objPtr->movieView;  // src: GUESS (medium) (object loaded from the second argument)
         ((GFxMovieView*)obj)->vtbl->CreateObject((GFxMovieView*)obj, out, nullptr, nullptr, 0);
     }
     return out;  // src: GUESS (low)

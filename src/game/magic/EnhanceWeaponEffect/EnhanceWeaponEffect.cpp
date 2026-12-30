@@ -24,7 +24,7 @@ namespace {
 // Struct_14064d0e0_rawSelf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064d0e0_rawSelf {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char inventoryEventSink[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14064d0e0_rawSelf) == 0xA8, "Struct_14064d0e0_rawSelf layout");
 }
@@ -130,7 +130,7 @@ void EnhanceWeaponEffect::Finish() {
         Actor* targetActor = MagicTarget_GetTargetAsActor(targetRaw);  // src: GUESS (medium)
         if (targetActor) aiProcess = targetActor->currentProcess;
     }
-    if (aiProcess) ((void (*)(char* a, void* b))sub_140728540)((char*)aiProcess, &rawSelf->unkA0);
+    if (aiProcess) ((void (*)(char* a, void* b))sub_140728540)((char*)aiProcess, &rawSelf->inventoryEventSink);
 
     char* enchantEffect = 0;  // src: GUESS (medium)
     if (*(void**)(ActiveEffect_QEffectSetting((char*)rawSelf) + 0x70)) {

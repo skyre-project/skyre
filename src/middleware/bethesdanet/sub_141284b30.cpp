@@ -5,7 +5,7 @@ namespace {
 // Struct_141284b30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141284b30_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141284b30_a1) == 0x10, "Struct_141284b30_a1 layout");
 }
@@ -23,7 +23,7 @@ struct Rel {
 
 extern "C" unsigned long long* sub_141284b30(Struct_141284b30_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Rel g;
-    unsigned long long* p = bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(&g.v, (char*)&self->unk08, source, room);
+    unsigned long long* p = bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(&g.v, (char*)&self->callable, source, room);
     *out = p[0];
     out[1] = p[1];
     p[0] = 0;

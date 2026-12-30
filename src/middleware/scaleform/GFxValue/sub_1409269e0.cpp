@@ -10,7 +10,7 @@ namespace {
 // Struct_1409269e0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409269e0_data_el {
     unsigned char _pad_0[0xC];
-    char unk0C;  // 0C
+    char isSelected;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_1409269e0_data_el) == 0x10, "Struct_1409269e0_data_el layout");
@@ -55,7 +55,7 @@ extern "C" __int64 sub_1409269e0(CraftingSubMenus__AlchemyMenu* self /* src: GUE
         unsigned int currentIngredientIdx = self->currentIngredientIdx;
         void* buttonLabel;
         if (currentIngredientIdx >= self->ingredientEntries.size ||
-            ((Struct_1409269e0_data_el*)self->ingredientEntries.data)[(unsigned __int64)currentIngredientIdx].unk0C == 0)
+            ((Struct_1409269e0_data_el*)self->ingredientEntries.data)[(unsigned __int64)currentIngredientIdx].isSelected == 0)
             buttonLabel = sAdd;
         else
             buttonLabel = sRemove;

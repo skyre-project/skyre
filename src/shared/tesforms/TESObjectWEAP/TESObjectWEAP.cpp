@@ -38,7 +38,7 @@ namespace {
 // Struct_14028c330_refForm: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14028c330_refForm {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_14028b110_scopeArt: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14028b110_scopeArt {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* effectShader;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028b110_scopeArt) == 0x30, "Struct_14028b110_scopeArt layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_140288f40_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140288f40_tls {
     unsigned char _pad_0[0x768];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140288f40_tls) == 0x770, "Struct_140288f40_tls layout");
@@ -106,7 +106,7 @@ namespace {
 // Struct_14028b6c0_srcArt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028b6c0_srcArt {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* effectShader;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028b6c0_srcArt) == 0x30, "Struct_14028b6c0_srcArt layout");
 }
@@ -607,14 +607,14 @@ TESObjectWEAP* TESObjectWEAP::Construct() {
 
     ModuleTlsBlock** arr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_140288f40_tls* tls = (Struct_140288f40_tls*)arr[g_tls_index];  // src: GUESS (medium)
-    unsigned int saved = tls->allocTag;  // src: GUESS (medium)
-    tls->allocTag = 0x65;
+    unsigned int saved = tls->memContext;  // src: GUESS (medium)
+    tls->memContext = 0x65;
     ((void (*)(void*, unsigned int))(void*)&operator_delete_sized)(this->weaponData.rangedData, 0x1C);
-    tls->allocTag = saved;
+    tls->memContext = saved;
 
     initStats((char*)this);
-    saved = tls->allocTag;
-    tls->allocTag = 0x65;
+    saved = tls->memContext;
+    tls->memContext = 0x65;
     TESModel* scopeArt = (TESModel*)(this->scopeArt);  // src: GUESS (medium)
     if (scopeArt) {
         scopeArt->Destruct();
@@ -633,7 +633,7 @@ TESObjectWEAP* TESObjectWEAP::Construct() {
     this->templateWeapon = nullptr;
     this->soundLevel = 1;
     this->equipSlot = (BGSEquipSlot*)BGSDefaultObjectManager_GetDefaultObject(0x14);
-    tls->allocTag = saved;
+    tls->memContext = saved;
     return this;
 }
 
@@ -1115,7 +1115,7 @@ void TESObjectWEAP::InitItemImpl() {
         ::BGSBlockBashData_InitComponent((char*)static_cast<BGSBlockBashData*>(this), (char*)this);
         BGSKeywordForm_InitComponent((char*)static_cast<BGSKeywordForm*>(this), (char*)this);
 
-        void* scopeEffect = this->scopeArt ? ((Struct_14028b110_scopeArt*)this->scopeArt)->unk28 : nullptr;  // a TESEffectShader
+        void* scopeEffect = this->scopeArt ? ((Struct_14028b110_scopeArt*)this->scopeArt)->effectShader : nullptr;  // a TESEffectShader
         if ((unsigned)(size_t)scopeEffect) {
             FindForm(this, scopeEffect, desc_1420dbd58);
             this->GetOrCreateScopeArt((Opaque_14028c040_payload*)scopeEffect);
@@ -1154,7 +1154,7 @@ void TESObjectWEAP::CopyHelper(TESObjectWEAP* srcForm /* src: GUESS (medium) */)
         }
         ((void (*)(void*, void*))(*(TESModel_vtbl**)scopeArt)->CopyComponent)(scopeArt, srcForm->scopeArt);
         Struct_14028b6c0_srcArt* srcArt = (Struct_14028b6c0_srcArt*)*(char**)&srcForm->scopeArt;  // src: GUESS (medium) source ScopeArt pointer
-        Opaque_14028b6c0_arg* arg = (Opaque_14028b6c0_arg*)(srcArt ? srcArt->unk28 : nullptr);  // src: GUESS (low) sub-object handed to sub_14028c040
+        Opaque_14028b6c0_arg* arg = (Opaque_14028b6c0_arg*)(srcArt ? srcArt->effectShader : nullptr);  // src: GUESS (low) sub-object handed to sub_14028c040
         this->GetOrCreateScopeArt((Opaque_14028c040_payload*)arg);
     }
     this->impactDataSet = srcForm->impactDataSet;
@@ -1358,7 +1358,7 @@ void* TESObjectWEAP::SetWeaponDataValue(float value /* src: GUESS (medium) */) {
         Struct_14028be50* allocated;  // src: GUESS (medium)
         {
             ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-            TagScope_14028be50 slotGuard((unsigned*)&tls->allocTag, 0x65);  // src: GUESS (low)
+            TagScope_14028be50 slotGuard((unsigned*)&tls->memContext, 0x65);  // src: GUESS (low)
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             allocated = (Struct_14028be50*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, 0);
@@ -1429,7 +1429,7 @@ void TESObjectWEAP::GetLinkedRefPosition(void* outTriple__p, TESObjectREFR* refO
     if (refObj != 0) {
         // form type 0x3E marks a reference; only then is the linked record read
         if ((char)refObj->formType == 0x3e) refForm = (long long*)refObj;
-        if (refForm != 0) linkedRec = (Opaque_14028c330_linkedRec*)((Struct_14028c330_refForm*)refForm)->unkF8;
+        if (refForm != 0) linkedRec = (Opaque_14028c330_linkedRec*)((Struct_14028c330_refForm*)refForm)->currentProcess;
     }
     NiNode* lookupRec;  // src: GUESS (medium)
     TESObjectREFR* key;  // src: GUESS (low)

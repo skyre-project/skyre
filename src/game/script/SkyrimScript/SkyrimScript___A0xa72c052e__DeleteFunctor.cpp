@@ -14,7 +14,7 @@ namespace {
 // Struct_140a42ed0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a42ed0_newPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a42ed0_newPtr) == 0xC, "Struct_140a42ed0_newPtr layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a42ed0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a42ed0_oldPtr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a42ed0_oldPtr) == 0x10, "Struct_140a42ed0_oldPtr layout");
@@ -104,9 +104,9 @@ unsigned int SkyrimScript___A0xa72c052e__DeleteFunctor::TryBindAndSwapRef(void* 
     Struct_140a42ed0_newPtr* newPtr = (Struct_140a42ed0_newPtr*)(*(char**)&GameVM_pInstance->impl);  // src: GUESS (medium) replacement from global
     if ((char*)newPtr != (char*)oldPtr) {
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->unk08);  // take a reference on the new object
+            _InterlockedIncrement((volatile long*)&newPtr->refCount);  // take a reference on the new object
         this->vm = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1)  // drop old reference, release at zero
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1)  // drop old reference, release at zero
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return (unsigned int)(bool)(ok);

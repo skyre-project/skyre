@@ -14,7 +14,7 @@ namespace {
 struct Struct_140858090_item {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140858090_item) == 0xC, "Struct_140858090_item layout");
 }
@@ -34,7 +34,7 @@ extern "C" unsigned char sub_140858090(clib::BSTArray<void>* arr /* src: GUESS (
                 u64 remaining = count;  // src: GUESS (medium) loop counter
                 do {
                     volatile Struct_140858090_item* item = (Struct_140858090_item*)*items;  // src: GUESS (medium) current element
-                    if (item && _InterlockedExchangeAdd((volatile long*)&item->unk08, -1) == 1)
+                    if (item && _InterlockedExchangeAdd((volatile long*)&item->refCount, -1) == 1)
                         ((NiRefObject*)&item->unk00)->DeleteThis();
                     ++items;
                     --remaining;

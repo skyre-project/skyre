@@ -12,7 +12,7 @@ namespace {
 // Struct_1402d3d80_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402d3d80_src {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -36,7 +36,7 @@ extern "C" void sub_1402d3d80(clib::BSScrapArray<void>* self /* src: GUESS (high
         *slot = *src;
         long long v = *src;  // src: GUESS (medium)
         if (v)
-            _InterlockedIncrement((long*)&((Struct_1402d3d80_src*)v)->unk28[0]);
+            _InterlockedIncrement((long*)&((Struct_1402d3d80_src*)v)->refCount[0]);
         *slot = v;
     }
 }

@@ -19,7 +19,7 @@ namespace {
 // Struct_1405dc9e0_effectData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405dc9e0_effectData {
     unsigned char _pad_0[0x30];
-    signed char unk30;  // 30
+    signed char flags;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405dc9e0_effectData) == 0x31, "Struct_1405dc9e0_effectData layout");
 }
@@ -165,7 +165,7 @@ bool ActiveEffectReferenceEffectController::EffectShouldFaceTarget() {
     if (!*(char**)&((EffectSetting*)(ActiveEffect_QEffectSetting((char*)this->effect)))->data.hitVisuals) return false;
     Struct_1405dc9e0_effectData* effectData = (Struct_1405dc9e0_effectData*)*(char**)&((EffectSetting*)(ActiveEffect_QEffectSetting((char*)this->effect)))->data.hitVisuals;  // src: GUESS (low)
     // flag bit 0x30 of the sub-object decides whether the effect faces its target
-    if (effectData->unk30 & 1) return true;
+    if (effectData->flags & 1) return true;
     return false;
 }
 

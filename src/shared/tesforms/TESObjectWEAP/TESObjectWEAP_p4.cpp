@@ -19,7 +19,7 @@ namespace {
 // Struct_14028c1c0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028c1c0_block {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float staggerArmorRating;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14028c1c0_block) == 0x18, "Struct_14028c1c0_block layout");
 }
@@ -111,7 +111,7 @@ void* TESObjectWEAP::GetStaggerArmorRating(float value /* src: GUESS (medium) */
     }
     block = (Struct_14028c1c0_block*)self->weaponData;
     if (block)
-        block->unk14 = value;
+        block->staggerArmorRating = value;
     return block;  // src: GUESS (low)
 }
 

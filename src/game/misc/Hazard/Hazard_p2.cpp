@@ -61,7 +61,7 @@ namespace {
 // Struct_1407eec90_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407eec90_owner {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407eec90_owner) == 0x10, "Struct_1407eec90_owner layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1407eec90_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407eec90_r {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int flags;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407eec90_r) == 0x18, "Struct_1407eec90_r layout");
 }
@@ -350,7 +350,7 @@ char Hazard::CheckInit3D() {
         void* (*fn380)(char*) = ((void* (*)(char*))(*(const Hazard_vtbl**)this)->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
         if (!fn380((char*)this)) {
             Struct_1407eec90_owner* owner = (Struct_1407eec90_owner*)*(char**)&this->hazardDBHandle.entry;  // src: GUESS (low)
-            if (!owner || (((owner->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0)
+            if (!owner || (((owner->flags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0)
                 return 0;
             void (*fn350)(char*, uint64_t) = ((void (*)(char*, uint64_t))(*(const Hazard_vtbl**)this)->Load3D);  // class: GUESS (confidence: medium) (read, not recorded)
             fn350((char*)this, 0);
@@ -369,7 +369,7 @@ char Hazard::CheckInit3D() {
         res = 1;
         this->flags |= 4u;
         Struct_1407eec90_r* r = (Struct_1407eec90_r*)BGSHazard_GetData((char*)hazardForm);
-        if ((r->unk14 >> 4) & 1) {
+        if ((r->flags >> 4) & 1) {
             float pos[3];
             pos[0] = this->data.location.x;
             float py = this->data.location.y;

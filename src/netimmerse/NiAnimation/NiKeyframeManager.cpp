@@ -19,7 +19,7 @@ namespace {
 // Struct_140f7d690_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7d690_entryObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* nameKey;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f7d690_entryObj) == 0x18, "Struct_140f7d690_entryObj layout");
@@ -60,7 +60,7 @@ struct Opaque_140f7d930_table;
 namespace {
 // Struct_140f7d930_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7d930_map {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* table;                        // 10  src: GUESS (low)
@@ -93,7 +93,7 @@ struct Opaque_140f7dc40_slots;
 namespace {
 // Struct_140f7dc40_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7dc40_table {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* slots;                        // 10  src: GUESS (low)
@@ -168,7 +168,7 @@ long long NiKeyframeManager::LoadNameTable(NiStream* stream /* src: GUESS (high)
                 }
                 long long nameKey = (long long)entryObj->nameKey;
                 entryRef[0] = (long long)entryObj;
-                _InterlockedIncrement((volatile long*)&entryObj->unk08);
+                _InterlockedIncrement((volatile long*)&entryObj->refCount);
                 NiTStringTemplateMap_NiTPointerMap_NiPointer_SetAt((void*)((long long)this + 0x48), (void*)nameKey, (void**)entryRef);
                 long long entry2 = entry;
                 if (entry2 && _InterlockedExchangeAdd((volatile long*)(entry2 + 8), -1) == 1)
@@ -258,14 +258,14 @@ NiKeyframeManager* NiKeyframeManager::Construct_140f7d930() {
             obj->Construct();  // src: GUESS (low)
             *(void**)obj = NiKeyframeManager_vftable;
             Struct_140f7d930_map* map = (Struct_140f7d930_map*)&obj->map[0];  // src: GUESS (low)
-            map->unk00 = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
+            map->vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
             map->capacity = 0x25;
             map->unk18 = 0;
             Opaque_140f7d930_table* table = (Opaque_140f7d930_table*)crt_NiMalloc(0x128);  // src: GUESS (medium)
             map->table = table;
             crt_memset(table, 0, (unsigned long long)map->capacity << 3);
             map->unk20 = 0;
-            map->unk00 = NiTStringPointerMap_NiPointer_NiSequence_vftable;
+            map->vtbl = NiTStringPointerMap_NiPointer_NiSequence_vftable;
         }
         return obj;  // src: GUESS (low)
     } catch (...) {
@@ -288,14 +288,14 @@ NiKeyframeManager* NiKeyframeManager::Construct_140f7dc40() {
             obj->Construct();  // src: GUESS (low)
             *(void**)obj = NiKeyframeManager_vftable;
             Struct_140f7dc40_table* table = (Struct_140f7dc40_table*)&obj->map[0];  // src: GUESS (medium) embedded sub-object at +0x48
-            table->unk00 = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
+            table->vtbl = NiTMapBase_NiTPointerAllocator_int64_char_Ptr_NiPointer_NiSequence_vftable;
             table->capacity = 0x25;  // slot count
             table->unk18 = 0;
             Opaque_140f7dc40_slots* slots = (Opaque_140f7dc40_slots*)crt_NiMalloc(0x128);  // src: GUESS (medium) slot array allocation
             table->slots = slots;
             crt_memset(slots, 0, (unsigned long long)table->capacity << 3);  // zero 8-byte slots
             table->unk20 = 0;
-            table->unk00 = NiTStringPointerMap_NiPointer_NiSequence_vftable;
+            table->vtbl = NiTStringPointerMap_NiPointer_NiSequence_vftable;
         }
         return obj;  // src: GUESS (low)
     } catch (...) {

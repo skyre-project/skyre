@@ -201,7 +201,7 @@ extern "C" void NiQuaternion_FromRotation(void* quaternion, const void* rotation
 void* WeaponObject::WeaponObject::CreateClone(NiCloningProcess* initParam /* src: GUESS (low) */) {
     SKD_FN(14107fa10);
     ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((int*)&threadLocals->allocTag, 0x45);  // src: GUESS (low) (TLS slot tag, restored on scope exit)
+    TagScope tag((int*)&threadLocals->memContext, 0x45);  // src: GUESS (low) (TLS slot tag, restored on scope exit)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void* weapon = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)

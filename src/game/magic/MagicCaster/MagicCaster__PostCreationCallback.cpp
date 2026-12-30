@@ -24,7 +24,7 @@ namespace {
 // Struct_1405cfcc0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cfcc0_v13 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_1405cfcc0_v13) == 0xC, "Struct_1405cfcc0_v13 layout");
 }
@@ -33,8 +33,8 @@ namespace {
 // Struct_1405cfc30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405cfc30_self {
     unsigned char _pad_0[0x41];
-    char unk41;                         // 41
-    char unk42;                         // 42
+    char adjustHostileOnly;                         // 41  src: GUESS (medium)
+    char targetsCasterLocation;                         // 42  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405cfc30_self) == 0x43, "Struct_1405cfc30_self layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1405cfcc0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cfcc0_v3 {
     unsigned char _pad_0[0x1D4];
-    unsigned int unk1D4;  // 1D4
+    unsigned int flags;  // 1D4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cfcc0_v3) == 0x1D8, "Struct_1405cfcc0_v3 layout");
 }
@@ -70,8 +70,8 @@ MagicCaster* MagicCaster__PostCreationCallback::Construct(void* owner /* src: GU
         *(float*)&self->state = power;
         *(void**)&self->currentSpellCost = ref38;
         *(char*)&self->nextTargetUpdate = flags40;
-        ((Struct_1405cfc30_self*)self)->unk41 = flags41;
-        ((Struct_1405cfc30_self*)self)->unk42 = flags42;
+        ((Struct_1405cfc30_self*)self)->adjustHostileOnly = flags41;
+        ((Struct_1405cfc30_self*)self)->targetsCasterLocation = flags42;
         Opaque_1405cfc30_desired* desired = (Opaque_1405cfc30_desired*)((MagicCaster*)owner)->GetCasterAsActor();  // src: GUESS (low)
         *(void**)&self->desiredTarget = desired;
         return self;  // src: GUESS (low)
@@ -90,7 +90,7 @@ void MagicCaster__PostCreationCallback::Invoke(ActiveEffect* activeEffect, char*
         if (projectile) {
             unsigned int flags = activeEffect->flags;
             unsigned int flagsWithEffect;
-            if (projectile->unk1D4 & 0x10000000)
+            if (projectile->flags & 0x10000000)
                 flagsWithEffect = flags | 0x1000;
             else
                 flagsWithEffect = flags & 0xFFFFEFFF;
@@ -112,7 +112,7 @@ void MagicCaster__PostCreationCallback::Invoke(ActiveEffect* activeEffect, char*
                 if (node)
                     _InterlockedIncrement((volatile long*)&*(int*)&node->_refCount);
                 activeEffect->sourceNode = node;
-                if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->unk08, -1) == 1)
+                if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->_refCount, -1) == 1)
                     ((NiRefObject*)oldNode)->DeleteThis();
             }
         }

@@ -12,7 +12,7 @@ namespace {
 // Struct_1402cdee0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402cdee0_refObj {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cdee0_refObj) == 0x48, "Struct_1402cdee0_refObj layout");
 }
@@ -77,7 +77,7 @@ extern "C" unsigned int sub_1402cdee0(clib::BSTScatterTableBody* self) {
             RefGuard g(refObj);  // src: GUESS (medium) keeps refObj alive for this iteration
             if (refObj && !TESObjectREFR_HasTemp3D((TESObjectREFR*)refObj)) {
                 refObj = g.p;
-                char* baseForm = ((Struct_1402cdee0_refObj*)refObj)->unk40;  // src: GUESS (medium) base form pointer
+                char* baseForm = ((Struct_1402cdee0_refObj*)refObj)->baseForm;  // src: GUESS (medium) base form pointer
                 if (((TESObjectTREE*)baseForm)->formType == 0x26) {
                     if (((TESObjectREFR*)refObj)->Get3D2()) {
                         refObj = g.p;

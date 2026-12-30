@@ -19,7 +19,7 @@ struct Struct_1407360d0_playerRef {
     unsigned char _pad_0[0x378];
     void* actor;  // 378  src: GUESS (low)
     unsigned char _pad_380[0x8AB];
-    char unkC2B;  // C2B
+    char isKeywordSet;  // C2B  src: GUESS (low)
     unsigned char _pad_C2C[0x4];
 };
 static_assert(sizeof(Struct_1407360d0_playerRef) == 0xC30, "Struct_1407360d0_playerRef layout");
@@ -46,7 +46,7 @@ extern "C" void sub_1407360d0(Actor* obj /* src: GUESS (medium) (event target ob
     } ad;
     Struct_1407360d0_playerRef* playerRef = (Struct_1407360d0_playerRef*)BGSDefaultObjectManager_func();  // src: GUESS (medium) (global player/manager object)
     BGSKeyword* actor;  // src: GUESS (medium) (actor ref taken when flag +0xc2b is set)
-    if (playerRef->unkC2B == 0)
+    if (playerRef->isKeywordSet == 0)
         actor = 0;
     else
         actor = (BGSKeyword*)playerRef->actor;

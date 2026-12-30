@@ -6,9 +6,9 @@ namespace {
 // Struct_1412519c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412519c0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412519c0_a1) == 0x14, "Struct_1412519c0_a1 layout");
 }
@@ -26,8 +26,8 @@ extern "C" unsigned sub_1412519c0(Struct_1412519c0_a1* bstArray /* src: GUESS (m
         AllocFunctorHome f;
         f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.arr = bstArray;  // functor+8 = the array (retail: the first argument)
-        return BSTArrayBase_AddUninitialized(&bstArray->unk10, (IAllocatorFunctor*)&f,
-                                             bstArray->unk08, 0x34u);
+        return BSTArrayBase_AddUninitialized(&bstArray->size, (IAllocatorFunctor*)&f,
+                                             bstArray->capacity, 0x34u);
     } catch (...) {
         throw;
     }

@@ -5,7 +5,7 @@ namespace {
 // Struct_141308fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308fa0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* unk30;                        // 30
 };
 static_assert(sizeof(Struct_141308fa0_self) == 0x38, "Struct_141308fa0_self layout");
@@ -22,7 +22,7 @@ struct ShGuard {
 }
 // SRW-locked read of a flag byte at this->+0x30->+0x413
 extern "C" unsigned char sub_141308fa0(Struct_141308fa0_self* self) {
-    char* lock = (char*)&self->unk18;
+    char* lock = (char*)&self->lock;
     ShGuard g = {lock};
     if (lock) ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
     char* ptr = self->unk30;

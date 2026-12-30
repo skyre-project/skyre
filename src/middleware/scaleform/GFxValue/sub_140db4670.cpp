@@ -11,7 +11,7 @@ namespace {
 // Struct_140db4670_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db4670_v10 {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db4670_v10) == 0x500, "Struct_140db4670_v10 layout");
 }
@@ -64,7 +64,7 @@ extern "C" void** sub_140db4670(GVClass_141a33ae0* self, void** stringContext /*
             do {
                 ++position;
             } while (name[position] != 0);
-            Obj* constStringNode = (Obj*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, name, position, 0);
+            Obj* constStringNode = (Obj*)GASStringManager_CreateConstStringNode((char*)globalContext->stringManager, name, position, 0);
             ++constStringNode->refCount;
             (*(void (**)(void**, void**, Obj**, char*, char*))(*(uintptr_t*)self->objectInterface + 0x50))(
                 &self->objectInterface,

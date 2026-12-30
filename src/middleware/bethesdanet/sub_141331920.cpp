@@ -8,7 +8,7 @@
 namespace {
 // Struct_141331920_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141331920_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -48,7 +48,7 @@ extern "C" __int64* sub_141331920(__int64* out /* src: GUESS (medium) */, __int6
     Slot s1;
     Slot s2;
     Struct_141331920_self* self = (Struct_141331920_self*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    self->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCollectionResponse_bnet_HttpResponseInfo_vftable;
+    self->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCollectionResponse_bnet_HttpResponseInfo_vftable;
     __int64 callable = source[1];
     __int64* movedPair;
     unsigned char cleanupFlags;
@@ -87,7 +87,7 @@ extern "C" __int64* sub_141331920(__int64* out /* src: GUESS (medium) */, __int6
     self->unk4C8 = 0;
     self->unk78 = source[0xF];
     self->unk4C0 = source[0x98];
-    self->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCollectionResponse_bnet_HttpResponseInfo_vftable;
+    self->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCollectionResponse_bnet_HttpResponseInfo_vftable;
     *out = (__int64)self;
     out[1] = (__int64)bnet_DeleteObject_31df0;
     return out;

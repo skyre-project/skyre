@@ -8,8 +8,8 @@
 namespace {
 // Struct_140cfd9e0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd9e0_block {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long lengthAndFlags;           // 00  src: GUESS (medium)
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140cfd9e0_block) == 0x10, "Struct_140cfd9e0_block layout");
@@ -24,8 +24,8 @@ extern "C" char* sub_140cfd9e0(GString* ctx /* src: GUESS (low) */, GMemoryHeap*
         // allocator vtable slot 0x50 (index 10): allocate size + 0x10 bytes
         block = (Struct_140cfd9e0_block*)allocator->vtbl->Alloc_A(allocator, size + 0x10, 0);
         ((char*)block)[size + 0xC] = 0;
-        block->unk00 = flags | size;
-        block->unk08 = 1;
+        block->lengthAndFlags = flags | size;
+        block->refCount = 1;
     } else {
         // zero size: bump the shared sentinel refcount and return the static block
         _InterlockedExchangeAdd(&g_GString_data, 1);

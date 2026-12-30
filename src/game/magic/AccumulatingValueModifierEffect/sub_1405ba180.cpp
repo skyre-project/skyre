@@ -22,7 +22,7 @@ namespace {
 // Struct_1405ba180_caster: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ba180_caster {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ba180_caster) == 0xC0, "Struct_1405ba180_caster layout");
 }
@@ -65,7 +65,7 @@ extern "C" AccumulatingValueModifierEffect* sub_1405ba180(Struct_1405ba180_caste
         if (caster && (unsigned)(*(int*)(((char*)ActiveEffect_QEffectSetting(effect /* src: GUESS (low) */)) + 0x78) - 6) <= 0x11) {
             EffectSetting* info = ActiveEffect_QEffectSetting(effect);  // src: GUESS (low)
             unsigned id = (info->data).associatedSkill;  // src: GUESS (medium)
-            ActorValueOwner* listener = (ActorValueOwner*)&caster->unkB8;  // src: GUESS (low)
+            ActorValueOwner* listener = (ActorValueOwner*)&caster->actorValueOwner;  // src: GUESS (low)
             baseMagnitude = listener->GetActorValue(id);  // from here on the caster's skill
         } else {
             baseMagnitude = 0.0f;

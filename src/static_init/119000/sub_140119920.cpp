@@ -9,7 +9,7 @@ namespace {
 // Struct_140119920_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140119920_rbx {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140119920_rbx) == 0x10, "Struct_140119920_rbx layout");
 }
@@ -28,7 +28,7 @@ extern "C" void* sub_140119920(DownloadProgressBar* progressBar /* src: GUESS (m
     if (rbx) {
         unsigned n = progressBar->callbacks.size;
         if (n) {
-            char* p = (char*)&rbx->unk08;
+            char* p = (char*)&rbx->controlBlock;
             unsigned i = n;
             do {
                 if (*(void**)p)

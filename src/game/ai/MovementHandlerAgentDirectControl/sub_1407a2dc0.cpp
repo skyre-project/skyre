@@ -7,7 +7,7 @@ namespace {
 struct Struct_1407a2dc0_a1 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk50;                 // 50
+    unsigned int lock;                 // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a2dc0_a1) == 0x54, "Struct_1407a2dc0_a1 layout");
 }
@@ -26,7 +26,7 @@ struct LockGuard {
 }
 
 extern "C" void* sub_1407a2dc0(Struct_1407a2dc0_a1* state /* src: GUESS (low) */) {
-    unsigned* lock = &state->unk50;
+    unsigned* lock = &state->lock;
     BSReadWriteLock_LockForRead(lock);
     LockGuard g;
     g.p = lock;

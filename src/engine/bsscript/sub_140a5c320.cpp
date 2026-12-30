@@ -19,7 +19,7 @@ namespace {
 // Struct_140a5c320_nativeFunc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a5c320_nativeFunc {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;  // 50
+    unsigned long long handler;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5c320_nativeFunc) == 0x58, "Struct_140a5c320_nativeFunc layout");
 }
@@ -79,7 +79,7 @@ extern "C" char sub_140a5c320(NativeLatentFunction5* nativeFunc /* src: GUESS (m
         Struct_140a5c320_arg* arg = (Struct_140a5c320_arg*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 4, frameId);  // src: GUESS (low)
         if (norm(*(unsigned*)arg) == 5) flag = *(unsigned long long*)&arg->firstFloat != 0;
     }
-    Handler handler = (Handler)(((Struct_140a5c320_nativeFunc*)nativeFunc)->unk50);  // src: GUESS (medium) (handler slot past the known header fields)
+    Handler handler = (Handler)(((Struct_140a5c320_nativeFunc*)nativeFunc)->handler);  // src: GUESS (medium) (handler slot past the known header fields)
     long long target = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(object, context);  // Variable::GetObjectOfType  // src: GUESS (low)
     if (!target) return 0;
     bool ret = handler(context, callFlags, target, objArg, firstFloat, f1, f2, flag);  // src: GUESS (low)

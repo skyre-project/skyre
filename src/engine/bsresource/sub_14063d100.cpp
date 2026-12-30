@@ -12,7 +12,7 @@ namespace {
 // Struct_14063d100_oldEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063d100_oldEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063d100_oldEntry) == 0x10, "Struct_14063d100_oldEntry layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14063d100_cacheEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063d100_cacheEntry {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063d100_cacheEntry) == 0xC, "Struct_14063d100_cacheEntry layout");
 }
@@ -67,9 +67,9 @@ extern "C" __int64 sub_14063d100(AppResourceCaching___A0xae50f340__Manager* self
         void* oldEntry = self->task;  // src: GUESS (low)
         if (cacheEntry != oldEntry) {
             if (cacheEntry)
-                _InterlockedIncrement((volatile long*)&cacheEntry->unk08);
+                _InterlockedIncrement((volatile long*)&cacheEntry->refCount);
             self->task = cacheEntry;
-            if (oldEntry && _InterlockedExchangeAdd((volatile long*)((Struct_14063d100_oldEntry*)oldEntry)->unk08, -1) == 1)
+            if (oldEntry && _InterlockedExchangeAdd((volatile long*)((Struct_14063d100_oldEntry*)oldEntry)->refCount, -1) == 1)
                 ((PolymorphicObject*)oldEntry)->DeletingDtor(1);
         }
     }

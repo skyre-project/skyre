@@ -7,7 +7,7 @@ namespace {
 // Struct_140240980_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140240980_array {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140240980_array) == 0x10, "Struct_140240980_array layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_140240980(clib::BSTArray<void>* array /* src: GUESS (medium)
     unsigned index;  // src: GUESS (medium)
     try {
         // sub_140ce0a20 = BSTArrayBase::ReserveSlot
-        index = BSTArrayBase_AddUninitialized(&array->size, &allocFn, ((Struct_140240980_array*)array)->unk08, 8);
+        index = BSTArrayBase_AddUninitialized(&array->size, &allocFn, ((Struct_140240980_array*)array)->capacity, 8);
     } catch (...) {
         dtor_14010fd00(&allocFn);
         throw;

@@ -9,9 +9,9 @@ namespace {
 struct Struct_140b4f8c0_a1 {
     unsigned char _pad_0[0x30];
     unsigned char atoms_transforms_transformA[0x30];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char translationA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char atoms_transforms_transformB[0x30];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char translationB[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4f8c0_a1) == 0xA8, "Struct_140b4f8c0_a1 layout");
 }
@@ -122,6 +122,6 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* frames /* src: GUESS (medium)
         }
     }
 
-    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->unk60), bodyA, pivot);
-    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->unkA0), bodyB, pivot);
+    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->translationA), bodyA, pivot);
+    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->translationB), bodyB, pivot);
 }

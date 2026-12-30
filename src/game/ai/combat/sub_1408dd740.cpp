@@ -8,7 +8,7 @@ namespace {
 // Struct_1408dd740_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dd740_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dd740_obj) == 0x10, "Struct_1408dd740_obj layout");
 }
@@ -27,7 +27,7 @@ extern "C" long long sub_1408dd740(Struct_1408dd740_ppObj* ppObj /* src: GUESS (
         long long prevRefs = 0;  // src: GUESS (medium)
         if (obj) {
             // Atomically drop the refcount at +8; the thread that sees 1 frees the object.
-            prevRefs = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
+            prevRefs = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
             if ((unsigned int)prevRefs == 1)
                 // Last reference: destroy through vtable slot 1 (+8).
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);

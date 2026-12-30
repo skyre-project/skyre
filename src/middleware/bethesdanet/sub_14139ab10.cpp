@@ -10,16 +10,16 @@ namespace {
 // Struct_14139ab10_connection: the fields this function uses of its connection object, size is the known prefix; src: SHAPE (a view, class not known)
 struct Struct_14139ab10_connection {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30  // src: GUESS (confidence: low) (transport object the direct send goes through)
+    void* transport;  // 30  // src: GUESS (confidence: low) (transport object the direct send goes through); name src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned char lock[0x8];            // 40  // src: GUESS (confidence: high) (SRW lock passed to the shared acquire and release)
-    unsigned char unk48;                // 48  // src: GUESS (confidence: medium) (nonzero: direct send path)
+    unsigned char isConnected;                // 48  // src: GUESS (confidence: medium) (nonzero: direct send path); name src: GUESS (medium)
     unsigned char _pad_49[0x7];
 };
 static_assert(sizeof(Struct_14139ab10_connection) == 0x50, "Struct_14139ab10_connection layout");
-static_assert(offsetof(Struct_14139ab10_connection, unk30) == 0x30, "unk30 offset");
+static_assert(offsetof(Struct_14139ab10_connection, transport) == 0x30, "unk30 offset");
 static_assert(offsetof(Struct_14139ab10_connection, lock) == 0x40, "lock offset");
-static_assert(offsetof(Struct_14139ab10_connection, unk48) == 0x48, "unk48 offset");
+static_assert(offsetof(Struct_14139ab10_connection, isConnected) == 0x48, "unk48 offset");
 }
 
 extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200: AcquireSRWLockShared thunk; src: GUESS (confidence: high) (import thunk)
@@ -37,11 +37,11 @@ extern "C" void* sub_14139ab10(void* self /* src: GUESS (high) */, void* result 
     if (lock)
         bnet_SharedMutex_lock_shared(lock);
 
-    if (connection->unk48) {
+    if (connection->isConnected) {
         bnet_Connection_Touch(self);
         alignas(16) float copy[4];
         _mm_store_ps(copy, _mm_loadu_ps(static_cast<const float*>(body)));
-        SendFramedMessage(connection->unk30, result, kind, command, copy, unk1, callback);
+        SendFramedMessage(connection->transport, result, kind, command, copy, unk1, callback);
         if (lock)
             bnet_SharedMutex_unlock_shared(lock);
     } else {

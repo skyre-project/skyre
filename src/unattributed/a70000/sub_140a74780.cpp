@@ -8,14 +8,14 @@ namespace {
 // Struct_140a74780_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a74780_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* owner;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a74780_self) == 0x10, "Struct_140a74780_self layout");
 }
 
 extern "C" void sub_140a74780(Struct_140a74780_self* self /* src: GUESS (medium) */) {
     try {
-        char* owner = (char*)self->unk08;  // src: GUESS (medium)
+        char* owner = (char*)self->owner;  // src: GUESS (medium)
         if (owner) {
             // slot 2 (0x10) returns the owned resource; it is released below
             char* resource = (char*)(*(void* (**)(void*))(*(char**)owner + 0x10))(owner);  // src: GUESS (low)

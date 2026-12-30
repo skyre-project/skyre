@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_141609850_childVec) == 0x18, "Struct_141609850_child
 namespace {
 // Struct_141609850_widget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141609850_widget {
-    Struct_141609850_unk00* unk00;  // 00
+    Struct_141609850_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x90];
     int textColor;                          // 98  src: GUESS (medium)
     int horizontalAlign;                          // 9C  src: GUESS (low)
@@ -158,7 +158,7 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
     r.y = 0.0f;
     r.w = w;
     r.h = h;
-    (*(void (**)(void*, Rect*))(widget->unk00)->unk40)(widget, &r);
+    (*(void (**)(void*, Rect*))(widget->vtbl)->unk40)(widget, &r);
     UI_Text2_SetText_08c20(widget, label);
 
     // Each block resets the cached widget pointer at +0xD8 when a field changes.
@@ -193,7 +193,7 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
 
     owner->labelText = (UI_Text2*)widget;
     long long widgetSlot /* src: GUESS (medium) */ = (long long)widget;
-    (*(void (**)(void*, void*))(widget->unk00)->unk48)(widget, owner);
+    (*(void (**)(void*, void*))(widget->vtbl)->unk48)(widget, owner);
 
     Struct_141609850_childVec* childVec /* src: GUESS (medium) */ = (Struct_141609850_childVec*)&owner->unk38;
     long long* childPos /* src: GUESS (medium) */ = (long long*)childVec->childPos;

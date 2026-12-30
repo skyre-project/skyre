@@ -9,7 +9,7 @@ namespace {
 // Struct_140685ec0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140685ec0_a1 {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char movementState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140685ec0_a1) == 0xC8, "Struct_140685ec0_a1 layout");
 }
@@ -21,7 +21,7 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420a0400;
 
 extern "C" float sub_140685ec0(Struct_140685ec0_a1* actorHost /* src: GUESS (low) */) {
-    IMovementInterface* moveIface = (IMovementInterface*)&actorHost->unkC0;  // src: GUESS (confidence: medium)
+    IMovementInterface* moveIface = (IMovementInterface*)&actorHost->movementState;  // src: GUESS (confidence: medium)
     if (ActorState_DoGetMoveModeBits((ActorState*)moveIface, (char*)0x80))
         return IMovementState_DenormalizeSpeed((IMovementState*)moveIface, kFloat_2_copy2);
     if (ActorState_DoGetMoveModeBits((ActorState*)moveIface, (char*)0x1000))

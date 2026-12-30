@@ -5,7 +5,7 @@ namespace {
 // Struct_1401f8e50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f8e50_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char formMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8e50_self) == 0x10, "Struct_1401f8e50_self layout");
 }
@@ -22,5 +22,5 @@ extern "C" __int64 sub_1401f8e50(Struct_1401f8e50_self* self /* src: GUESS (high
         throw;
     }
     // Known as ClearEntryArray on the self+8 subobject; tail-called for its return value.
-    return BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(&self->unk08);
+    return BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(&self->formMap);
 }

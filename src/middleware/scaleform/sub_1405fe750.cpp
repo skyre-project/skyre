@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1405fe750_a2) == 0x40, "Struct_1405fe750_a2 layout")
 namespace {
 // Struct_1405fe750_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fe750_v6 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     long long buffer;                    // 10  src: GUESS (medium)
@@ -64,7 +64,7 @@ extern "C" __int64 sub_1405fe750(__int64 requestId /* src: GUESS (low) */, Struc
     if (newBlock) {
         newBlock->refCount = 1;
         newBlock->weakCount = 1;
-        newBlock->unk00 = std_Ref_count_resource_unsigned_char_ptr64_lambda_d87e5165e8580a06382cfba18d28ca5f_vftable;
+        newBlock->vtbl = std_Ref_count_resource_unsigned_char_ptr64_lambda_d87e5165e8580a06382cfba18d28ca5f_vftable;
         newBlock->buffer = unk10;
     } else {
         sizeCounter = nullptr;

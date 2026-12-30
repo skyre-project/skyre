@@ -6,7 +6,7 @@ namespace {
 // Struct_1409ce2c0_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ce2c0_object {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ce2c0_object) == 0x10, "Struct_1409ce2c0_object layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned long long sub_1409ce2c0(s64* slot /* src: GUESS (medium) */)
     if (object) {
         prevRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)object, -1);
         if ((unsigned int)prevRefCount == 1) {
-            ReleaseAllEntries(&object->unk08);
+            ReleaseAllEntries(&object->entries);
             operator_delete_sized(object, 0x20);
         }
     }

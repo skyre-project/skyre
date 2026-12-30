@@ -34,7 +34,7 @@ namespace {
 // Struct_1407db580_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407db580_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char singletonBase[0x8];  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407db580_this) == 0x10, "Struct_1407db580_this layout");
 }
@@ -101,7 +101,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 BSDirectAtModifierInterface* BSDirectAtModifierInterface::Construct() {
     SKD_FN(1407db580);
     BSIDirectAtModifierSingleton_ctor((void**)this);  // src: GUESS (low)
-    void* base = ((Struct_1407db580_this*)this)->unk08;  // src: GUESS (low) offset pair +8/-8 is a null-guarded round trip
+    void* base = ((Struct_1407db580_this*)this)->singletonBase;  // src: GUESS (low) offset pair +8/-8 is a null-guarded round trip
     if (base != 0)
         base = (char*)base - 8;
     BSDirectAtModifierInterface_pInstance = base;

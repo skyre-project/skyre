@@ -52,7 +52,7 @@ namespace {
 // Struct_1411b81a0_fromPos: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b81a0_fromPos {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char pathingCell[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b81a0_fromPos) == 0x28, "Struct_1411b81a0_fromPos layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_1411b84b0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411b84b0_a0 {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short portalCount;  // 22  src: GUESS (medium)
 };
 }
 namespace {
@@ -73,7 +73,7 @@ struct Struct_1411b84b0_Resolve_e {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x2];
-    unsigned short unk22;  // 22
+    unsigned short portalCount;  // 22  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b84b0_Resolve_e) == 0x28, "Struct_1411b84b0_Resolve_e layout");
 }
@@ -162,7 +162,7 @@ __forceinline void Push(ScrapVec& v /* src: GUESS (medium) scrap set */, uint64_
 
 __forceinline uint64_t Resolve(Struct_1411b84b0_Resolve_e* e /* src: GUESS (medium) id-referencing entry */, uint16_t i /* src: GUESS (medium) id index */) {
     const uint32_t* ids = (const uint32_t* const)e->unk18;  // src: GUESS (medium) entry id list
-    uint32_t id = (ids && i < e->unk22) ? ids[i] : 0;  // src: GUESS (medium) id to look up
+    uint32_t id = (ids && i < e->portalCount) ? ids[i] : 0;  // src: GUESS (medium) id to look up
     void* mgr = *(void**)BSNavmeshInfoMap_pInstance;  // src: GUESS (medium) global manager
     return ((unsigned long long (*)(void*, unsigned int, void*))(*(const NavMeshFinder_vtbl**)mgr)->FindById)(mgr, id, mgr);  // class: GUESS (confidence: low) (placeholder: class not known)
 }
@@ -213,7 +213,7 @@ long long BSPathingLocation::IsCloseTo(Struct_141207fd0* aOtherLoc /* name src: 
     SKD_FN(1411b81a0);
     Opaque_1411b81a0_fromPos* fromPos /* src: GUESS (medium) */ = (Opaque_1411b81a0_fromPos*)this;
     BSPathingCellManager* obj = (BSPathingCellManager*)BSPathingCellManager_pInstance;  // src: GUESS (high) global agent object
-    return ((sub_1411b81a0_fn)(*(const BSPathingCellManager_vtbl**)obj)->IsCloseTo)(obj, fromPos, ((Struct_1411b81a0_fromPos*)fromPos)->unk20, aOtherLoc, ((Struct_1411b81a0_fromPos*)aOtherLoc)->unk20, afTolerance);  // class: RECORDED (receiver seen in the original game)
+    return ((sub_1411b81a0_fn)(*(const BSPathingCellManager_vtbl**)obj)->IsCloseTo)(obj, fromPos, ((Struct_1411b81a0_fromPos*)fromPos)->pathingCell, aOtherLoc, ((Struct_1411b81a0_fromPos*)aOtherLoc)->pathingCell, afTolerance);  // class: RECORDED (receiver seen in the original game)
 }
 
 // sub_1411b84b0  name: BSPathingLocation::AreAllMeshesReachable  // src: FO4_PDB (order: between 1411b83e0 and 1411b8c70; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 993, here 898)
@@ -229,7 +229,7 @@ bool BSPathingLocation::AreAllMeshesReachable() {
     if (!owner) return hasEntries;
     uint32_t count = owner->count;
     if (!count) return hasEntries;
-    uint16_t nIds = ((Struct_1411b84b0_a0*)(*(char**)owner->data))->unk22;  // src: GUESS (medium) id count of first entry
+    uint16_t nIds = ((Struct_1411b84b0_a0*)(*(char**)owner->data))->portalCount;  // src: GUESS (medium) id count of first entry
 
     bool covered;  // src: GUESS (medium) true when closure size equals owner count
     {

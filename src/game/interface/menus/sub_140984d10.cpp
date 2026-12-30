@@ -6,7 +6,7 @@ namespace {
 // Struct_140984d10_elems: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140984d10_elems {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140984d10_elems) == 0x10, "Struct_140984d10_elems layout");
 }
@@ -24,7 +24,7 @@ extern "C" long long sub_140984d10(clib::BSTArray<void>* arr /* src: GUESS (medi
         // Erasing the whole array: destroy every element, then reset the count.
         if (elems) {
             if ((unsigned int)retval) {
-                char* elem = (char*)&elems->unk08;  // src: GUESS (medium)
+                char* elem = (char*)&elems->text;  // src: GUESS (medium)
                 unsigned int remaining = retval;  // src: GUESS (medium)
                 do {
                     FreeBlockAndNull(elem);

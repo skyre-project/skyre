@@ -7,7 +7,7 @@ namespace {
 // Struct_1411e94a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e94a0_entry {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411e94a0_entry) == 0x10, "Struct_1411e94a0_entry layout");
@@ -37,7 +37,7 @@ extern "C" void sub_1411e94a0(Struct_1411e94a0_self* self /* src: GUESS (high) *
             do {
                 Struct_1411e94a0_entry* entry = (Struct_1411e94a0_entry*)*entries;  // src: GUESS (medium)
                 // Drop one reference; the last release destroys the entry.
-                if (entry && _InterlockedExchangeAdd((long*)&entry->unk08, -1) == 1)
+                if (entry && _InterlockedExchangeAdd((long*)&entry->refCount, -1) == 1)
                     ((PolymorphicObject*)entry)->DeletingDtor(1);
                 entries += 2;
                 --remaining;

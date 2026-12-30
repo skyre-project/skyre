@@ -12,7 +12,7 @@ namespace {
 // Struct_140a48e60_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a48e60_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* animGraphHolder;  // 38  src: GUESS (medium)
 };
 }
 struct BSScript__IVirtualMachine;
@@ -40,7 +40,7 @@ extern "C" void sub_140a48e60(BSScript__Internal__VirtualMachine* vmObj /* src: 
         Tmp nameCopy;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(nameCopy.d, name);
         // holder sits at +0x38 of the object
-        found = ((IAnimationGraphManagerHolder*)&(((Struct_140a48e60_a2*)self)->unk38))->SetGraphVariable(nameCopy.d, value);
+        found = ((IAnimationGraphManagerHolder*)&(((Struct_140a48e60_a2*)self)->animGraphHolder))->SetGraphVariable(nameCopy.d, value);
     }
     if (!found) {
         char Buffer[1024];

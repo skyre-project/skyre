@@ -5,7 +5,7 @@
 namespace {
 // Struct_14029b4c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14029b4c0_node {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
     void* next;                        // 08  src: GUESS (medium)
 };
@@ -24,7 +24,7 @@ extern "C" unsigned int sub_14029b4c0(unsigned int* keyPtr /* src: GUESS (medium
     if (g_BGSLocation_SetPluginLocData_ptr_2) {
         node = (Struct_14029b4c0_node*)((char*)g_BGSLocation_SetPluginLocData_ptr_2 + ((unsigned long long)(hash & (g_BGSLocation_SetPluginLocData_int - 1)) << 4));
         if (node->next) {
-            while (node->unk00 != *keyPtr) {
+            while (node->key != *keyPtr) {
                 node = (Struct_14029b4c0_node*)node->next;
                 if ((void*)node == g_BGSLocation_SetPluginLocData_ptr)
                     return 0;

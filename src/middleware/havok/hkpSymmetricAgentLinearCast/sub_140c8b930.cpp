@@ -9,7 +9,7 @@ namespace {
 // Struct_140c8b930_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8b930_v5 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8b930_v5) == 0x18, "Struct_140c8b930_v5 layout");
 }
@@ -24,7 +24,7 @@ extern "C" char sub_140c8b930(__int64 a1, __int64* bodyB /* src: GUESS (medium) 
     float v6 = rbx->toi;
     unsigned int status = (unsigned char)hkpListAgent_processCollision(a1, bodyA, bodyB, input, output);
     if ((uintptr_t)oldEnd < (uintptr_t)rbx->contactPointsEnd) {
-        __m128* cursor = (__m128*)&oldEnd->unk10;
+        __m128* cursor = (__m128*)&oldEnd->normal;
         do {
             cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
             *cursor = _mm_xor_ps(*cursor, *(__m128*)kMask_SSS0);

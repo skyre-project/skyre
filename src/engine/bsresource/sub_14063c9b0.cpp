@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14063c9b0_refObj) == 0x10, "Struct_14063c9b0_refObj 
 namespace {
 // Struct_14063c9b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063c9b0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* unk10;                        // 10
     unsigned char _pad_18[0x10];
@@ -50,7 +50,7 @@ extern "C" void BSResource_EntryDB_Clear_3c7e0(void* a);  // 14063c7e0
 extern "C" void BSResource_ClearEntryArray_3c720(void* a);  // 14063c720
 
 extern "C" void** sub_14063c9b0(Struct_14063c9b0_self* self /* src: GUESS (high) */) {
-    self->unk00 = AppResourceCaching_Manager_vftable;
+    self->vtbl = AppResourceCaching_Manager_vftable;
     self->unk08 = AppResourceCaching_Manager_vftable_BSTEventSink;
     self->unk10 = AppResourceCaching_Manager_vftable_BSTEventSink_2;
     if (self->isRegistered != 0) {
@@ -69,6 +69,6 @@ extern "C" void** sub_14063c9b0(Struct_14063c9b0_self* self /* src: GUESS (high)
     g_pBSTEventSink = 0;
     self->unk10 = BSTEventSink_TESDataHandlerPostBuildFileListEvent_vftable;
     self->unk08 = BSTEventSink_BSResource_ArchiveRegisteredEvent_vftable;
-    self->unk00 = BSTEventSink_BSResource_NameFoundEvent_vftable;
+    self->vtbl = BSTEventSink_BSResource_NameFoundEvent_vftable;
     return (void**)BSTEventSink_BSResource_NameFoundEvent_vftable;
 }

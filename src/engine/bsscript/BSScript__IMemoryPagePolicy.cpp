@@ -14,7 +14,7 @@ namespace {
 // Struct_1414a3fb0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a3fb0_block {
     unsigned int size;                 // 00  src: GUESS (low)
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a3fb0_block) == 0x8, "Struct_1414a3fb0_block layout");
 }
@@ -59,7 +59,7 @@ bool BSScript__IMemoryPagePolicy::CreatePage(unsigned int size, void* slot__p) {
     Struct_1414a3fb0_block* newPtr;  // src: GUESS (high)
     if (block) {
         block->size = size;
-        crt_memset(&block->unk04, 0, allocSize);
+        crt_memset(&block->payload, 0, allocSize);
         newPtr = block;
     } else {
         newPtr = nullptr;

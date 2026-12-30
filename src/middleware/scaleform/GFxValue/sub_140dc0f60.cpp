@@ -8,7 +8,7 @@ namespace {
 // Struct_140dc0f60_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0f60_rc {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc0f60_rc) == 0x28, "Struct_140dc0f60_rc layout");
 }
@@ -36,7 +36,7 @@ extern "C" char sub_140dc0f60(char* rootBase /* src: GUESS (medium) */, GASEnvir
     args.vt = GASMouseCtorFunction_LocalInvokeCallback_vftable;
     long long r8 = (long long)(*(int64_t*)&environment->StringContext_pContext) + 0x358;
     args.tag = 0x69;
-    char* p = (char*)&rc->unk20;
+    char* p = (char*)&rc->objectInterface;
     if (!rc)
         p = 0;
     return GASAsBroadcaster_BroadcastMessageWithCallback(environment, (long long*)p, r8, (long long)&args);

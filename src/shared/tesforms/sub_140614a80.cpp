@@ -9,7 +9,7 @@ namespace {
 // Struct_140614a80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140614a80_self {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* customName;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x44];
     unsigned char unk64[0x4];  // 64  src: SHAPE (embedded object: address only)
 };
@@ -22,6 +22,6 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" void sub_140614a80(clib::BSFixedString* self /* src: GUESS (medium) */, BSSaveDataSystemUtilityFile* other /* src: GUESS (low) */) {
     BGSSaveLoadHeader_LoadHeaderData(other, (BGSSaveLoadFileEntry*)self);
     if (BGSSaveLoadManager_IsSaveFileNameCustom(self->data))
-        BSFixedString_assign_b11e0(&((Struct_140614a80_self*)self)->unk18, self);
+        BSFixedString_assign_b11e0(&((Struct_140614a80_self*)self)->customName, self);
     *((char*)((Struct_140614a80_self*)self)->unk64) = 2;
 }

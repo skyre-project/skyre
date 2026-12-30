@@ -6,7 +6,7 @@ namespace {
 // Struct_1403e2b40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e2b40_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e2b40_self) == 0x10, "Struct_1403e2b40_self layout");
 }
@@ -33,11 +33,11 @@ struct ListGuard {
 // Copies a condition list into the object at +8; a null list is built locally and released on exit.
 extern "C" void sub_1403e2b40(Struct_1403e2b40_self* self /* src: GUESS (medium) */, Struct_1403e2b40_condList* condList /* src: GUESS (medium) */) {
     if (condList) {
-        TESCondition_Copy(&self->unk08, condList, 0);
+        TESCondition_Copy(&self->conditions, condList, 0);
         return;
     }
     void* list;  // src: GUESS (medium)
     TESCondition_ctor(&list);
     ListGuard g{&list};
-    TESCondition_Copy(&self->unk08, &list, 0);
+    TESCondition_Copy(&self->conditions, &list, 0);
 }

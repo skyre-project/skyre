@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_1404050e0_secondLevel) == 0x18, "Struct_1404050e0_se
 namespace {
 // Struct_1404050e0_leafObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404050e0_leafObj {
-    Struct_1404050e0_unk00* unk00;  // 00
+    Struct_1404050e0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     int leafType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -106,7 +106,7 @@ extern "C" void sub_1404050e0(Struct_1404050e0_self* self /* src: GUESS (high) *
                             if (leafType == 0x18)
                                 goto L15;
                             if (leafType == 6) {
-                                *outA += (*(int (**)(void*))(leafObj->unk00)->unk58)(leafObj);
+                                *outA += (*(int (**)(void*))(leafObj->vtbl)->unk58)(leafObj);
                             } else if (leafType == 0xA) {
                                 leafObj = (Struct_1404050e0_leafObj*)leafObj->child;
                                 if (leafObj) {

@@ -12,7 +12,7 @@ namespace {
 // Struct_14067ded0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067ded0_DAT_143230778 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14067ded0_DAT_143230778) == 0x2C, "Struct_14067ded0_DAT_143230778 layout");
 }
@@ -61,7 +61,7 @@ void Actor::StartGreetingPlayer(TESTopicInfo* form /* src: GUESS (low) */) {
             AIProcess_SetHigh_LastGreeting(process, form);
             sub_1406fe710(this->currentProcess ? (void*)this->currentProcess : 0, g_pPlayer);
             int dialogueTarget;  // src: GUESS (medium)
-            if (!g_pPlayer || (((Struct_14067ded0_DAT_143230778*)g_pPlayer)->unk28 & 0x3ff) != 0)
+            if (!g_pPlayer || (((Struct_14067ded0_DAT_143230778*)g_pPlayer)->refCount & 0x3ff) != 0)
                 BSPointerHandleManager_GetHandle(&dialogueTarget, g_pPlayer);
             else
                 dialogueTarget = BSUntypedPointerHandle_16_10_hNull;

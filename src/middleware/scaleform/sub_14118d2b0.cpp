@@ -8,8 +8,8 @@ namespace {
 // Struct_14118d2b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14118d2b0_a1 {
     unsigned char _pad_0[0x64];
-    unsigned char unk64[0xC];           // 64  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char vertexBufferOffset[0xC];           // 64  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexBufferStride[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118d2b0_a1) == 0x78, "Struct_14118d2b0_a1 layout");
 }
@@ -26,7 +26,7 @@ extern "C" char sub_14118d2b0(Struct_14118b320* self /* src: GUESS (medium) */, 
         (*(void (**)(void*, void*, unsigned))(*(char**)obj + 0x78))(obj, self->vertexBuffer, 0);
         obj = (char*)self->deviceContext;
         (*(void (**)(void*, unsigned, int, void*, void*, void*))(*(char**)obj + 0x90))(
-            obj, 0, 1, &self->vertexBuffer, ((Struct_14118d2b0_a1*)self)->unk70, ((Struct_14118d2b0_a1*)self)->unk64);
+            obj, 0, 1, &self->vertexBuffer, ((Struct_14118d2b0_a1*)self)->vertexBufferStride, ((Struct_14118d2b0_a1*)self)->vertexBufferOffset);
         *(char*)&destination = 1;
     }
     return *(char*)&destination;

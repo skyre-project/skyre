@@ -8,7 +8,7 @@ namespace {
 // Struct_140ae09b0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ae09b0_data_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // 10
+    unsigned char eventPayload[0x10];  // 10  src: GUESS (low)
 };
 }
 struct RefObj;
@@ -20,7 +20,7 @@ extern "C" void** sub_140ae09b0(hkbClipTriggerArray* self) {
     char* data = (char*)self->triggers.data;
     long long i = self->triggers.size - 1;
     if (i >= 0) {
-        void** p = (void**)&((Struct_140ae09b0_data_el*)data)[i].unk10[0];
+        void** p = (void**)&((Struct_140ae09b0_data_el*)data)[i].eventPayload[0];
         do {
             if (*p)
                 hkReferencedObject_RemoveReference((RefObj*)*p);

@@ -12,7 +12,7 @@ namespace {
 // Struct_140436230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140436230_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char map[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char lock[0x8];            // 30  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSFaceGenModelMap::Lock)
 };
 static_assert(sizeof(Struct_140436230_self) == 0x38, "Struct_140436230_self layout");
@@ -79,7 +79,7 @@ struct LockGuard {
 }
 
 extern "C" void sub_140436230(Struct_140436230_self* self /* src: GUESS (high) */) {
-    Map* map = (Map*)&self->unk08;  // src: GUESS (high) (hash map at +0x08)
+    Map* map = (Map*)&self->map;  // src: GUESS (high) (hash map at +0x08)
     HeldPtr held;  // src: GUESS (high) (NiPointer local for the current value)
     LockGuard guard((char*)&self->lock);  // src: GUESS (high) (spin lock at +0x30)
     Iter iter;  // src: GUESS (medium) (walk position: cur/end)

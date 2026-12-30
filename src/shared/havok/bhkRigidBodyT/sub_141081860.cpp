@@ -8,7 +8,7 @@ namespace {
 // Struct_141081860_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141081860_d {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141081860_d) == 0x68, "Struct_141081860_d layout");
 }
@@ -18,7 +18,7 @@ extern "C" void sub_141081860(bhkRigidBodyT* self /* src: GUESS (medium) */, bhk
     Struct_141081860_d* d = (Struct_141081860_d*)dst;  // src: GUESS (low)
     // dst+0x60 lies past the end of the typed struct, so it is addressed by offset.
     __m128i rotVal = *(__m128i*)self->rotation;  // src: GUESS (medium)
-    *(__m128i*)d->unk60 = rotVal;
+    *(__m128i*)d->rotation = rotVal;
     __m128i transVal = *(__m128i*)self->translation;  // src: GUESS (medium)
     *(__m128i*)dst->translation = transVal;
 }

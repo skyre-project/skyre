@@ -7,7 +7,7 @@ namespace {
 // Struct_14011fc70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011fc70_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011fc70_a1) == 0x18, "Struct_14011fc70_a1 layout");
 }
@@ -27,7 +27,7 @@ extern "C" char sub_14011fc70(Struct_14011fc70_a1* arrayRoot /* src: GUESS (medi
         Functor f;
         f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.self = (char*)arrayRoot;
-        return BSTArrayBase_InitialReserve((char*)&arrayRoot->unk10, (void***)&f, reserveCount, 0x28);
+        return BSTArrayBase_InitialReserve((char*)&arrayRoot->count, (void***)&f, reserveCount, 0x28);
     } catch (...) {
         throw;
     }

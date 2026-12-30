@@ -5,7 +5,7 @@ namespace {
 // Struct_1406d07c0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d07c0_child {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d07c0_child) == 0x10, "Struct_1406d07c0_child layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1406d07c0_childHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d07c0_childHead {
     void* unk00;                        // 00
-    Struct_1406d07c0_childHead* unk08;  // 08
+    Struct_1406d07c0_childHead* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d07c0_childHead) == 0x10, "Struct_1406d07c0_childHead layout");
 }
@@ -51,7 +51,7 @@ extern "C" void* sub_1406d07c0(void* list /* src: GUESS (medium) */, char freeSe
     Struct_1406d07c0_child* child = (Struct_1406d07c0_child*)head->childHead;  // src: GUESS (medium)
     if (child) {
         do {
-            void** link = (void**)&child->unk08;  // src: GUESS (medium)
+            void** link = (void**)&child->next;  // src: GUESS (medium)
             child = (Struct_1406d07c0_child*)*link;
             *link = 0;
             Struct_1406d07c0_childHead* childHead = (Struct_1406d07c0_childHead*)head->childHead;  // src: GUESS (medium)

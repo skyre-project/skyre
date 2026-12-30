@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140608d30_target_2) == 0x14, "Struct_140608d30_targe
 namespace {
 // Struct_140607f40_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140607f40_elem {
-    char* unk00;  // 00
+    char* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int contentId;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140607f40_elem) == 0x18, "Struct_140607f40_elem layout");
@@ -38,8 +38,8 @@ namespace {
 // Struct_140608580_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140608580_record {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char valueString[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140608580_record) == 0x18, "Struct_140608580_record layout");
 }
@@ -232,8 +232,8 @@ namespace {
 // Struct_14060a120_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060a120_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char valueString[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char contentId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060a120_entry) == 0x18, "Struct_14060a120_entry layout");
 }
@@ -252,9 +252,9 @@ void InstalledContent::UpdateItemEntries() {
         do {
             // each list entry is a pointer to a record whose key string is read below
             Struct_140607f40_elem* elem = (Struct_140607f40_elem*)((char**)(*(void**)&this->registeredPluginEntries))[i];  // src: GUESS (medium) list entry record
-            RawItemData rawKey((const char*)elem->unk00);  // src: GUESS (medium)
+            RawItemData rawKey((const char*)elem->name);  // src: GUESS (medium)
             ItemData item(*(const ItemData*)&rawKey);  // src: GUESS (medium)
-            BSPlatform_ContentId_assign(&elem->unk10, &item.f0);
+            BSPlatform_ContentId_assign(&elem->contentId, &item.f0);
             ++i;
         } while (i < (unsigned int)(*(int32_t*)&this->registeredPluginEntries.size));
     }
@@ -287,8 +287,8 @@ void* InstalledContent::BSPlatform_AddNameValueEntry(const char* name /* src: GU
     record = (Struct_140608580_record*)alloc;
     if (alloc) {
         BSFixedString_ctor_b0f90((char**)alloc, name);
-        BSFixedString_ctor_b0f90((char**)&record->unk08, value);
-        BSPlatform_ContentId_ctor_5ac80(&record->unk10);
+        BSFixedString_ctor_b0f90((char**)&record->valueString, value);
+        BSPlatform_ContentId_ctor_5ac80(&record->contentId);
     } else {
         record = 0;
     }
@@ -550,8 +550,8 @@ check_second:
 
 destroy_entry:
     if (entry) {
-        ((void (*)(void* self))BSPlatform_ContentId_dtor)(&entry->unk10);
-        ((void (*)(void* str))BSFixedString_Release)(&entry->unk08);
+        ((void (*)(void* self))BSPlatform_ContentId_dtor)(&entry->contentId);
+        ((void (*)(void* str))BSFixedString_Release)(&entry->valueString);
         ((void (*)(void* str))BSFixedString_Release)(entry);
         ((void (*)(void* p, unsigned long long size))operator_delete_sized)(entry, 0x38);
     }

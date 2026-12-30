@@ -5,7 +5,7 @@ namespace {
 // Struct_1403de040_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403de040_arr {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -18,7 +18,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_1403de040(ScrapArray* arr /* src: GUESS (medium) */) {
     try {
-        if (((Struct_1403de040_arr*)arr)->unk08) {
+        if (((Struct_1403de040_arr*)arr)->entries) {
             BSScrapArrayAllocator_Deallocate(arr);
             ((Struct_1403de040_arr*)arr)->unk18 = 0;
         }

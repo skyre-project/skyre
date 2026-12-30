@@ -12,7 +12,7 @@ namespace {
 // Struct_140bbc660_s1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bbc660_s1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* binding;  // 10  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140bbc660_x: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbc660_x {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* mirroredSkeleton;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
     char* table;  // 38  src: GUESS (low)
 };
@@ -68,12 +68,12 @@ extern "C" unsigned sub_140bbc660(hkbCharacter* self, BSSynchronizedClipGenerato
     char** arr = (char**)tbl->bindings.data;
     Struct_140bbc660_e2* e2 = (Struct_140bbc660_e2*)arr[s2];
     if (!e2) return 0;
-    hkaAnimationBinding* animationBinding = (hkaAnimationBinding*)((Struct_140bbc660_s1*)arr[s1])->unk10;
+    hkaAnimationBinding* animationBinding = (hkaAnimationBinding*)((Struct_140bbc660_s1*)arr[s1])->binding;
     if (!animationBinding) return 0;
     Struct_140bbc660_v1* cachedBinding = (Struct_140bbc660_v1*)e2->binding;
     if (!cachedBinding) {
         Struct_140bbc660_x* x = (Struct_140bbc660_x*)self->setup;
-        if (x) *(void**)&e2->binding = hkaMirroredAnimation_createMirroredBinding(x->unk20, animationBinding, other->syncAnimPrefix);
+        if (x) *(void**)&e2->binding = hkaMirroredAnimation_createMirroredBinding(x->mirroredSkeleton, animationBinding, other->syncAnimPrefix);
         hkaAnimationBinding_ctor(*ARRAY_ELEMENT(void*, tbl->bindings.data, s2), other->syncAnimPrefix, arg);
     } else {
         if (animationBinding->animation) hkReferencedObject_AddReference((hkReferencedObject*)animationBinding->animation, self, &arr[s1]);

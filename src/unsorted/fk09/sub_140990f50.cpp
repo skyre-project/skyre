@@ -6,9 +6,9 @@ namespace {
 // Struct_140990f50_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140990f50_arr {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* objectInterface;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    void* unk40;  // 40
+    void* arrayHandle;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140990f50_arr) == 0x48, "Struct_140990f50_arr layout");
 }
@@ -120,7 +120,7 @@ extern "C" char sub_140990f50(Table* table, Context* ctx) {
             ctx->flagsVal->SetNumber((double)(int64_t)hi);
             ctx->entryObj->SetMember("flags", ctx->flagsVal);
             Struct_140990f50_arr* arr = (Struct_140990f50_arr*)ctx->arrObj;
-            GFxValue_ObjectInterface_PushBack(arr->unk30, arr->unk40, ctx->entryObj);
+            GFxValue_ObjectInterface_PushBack(arr->objectInterface, arr->arrayHandle, ctx->entryObj);
         }
         do {
             ++cur;

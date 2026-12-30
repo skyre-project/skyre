@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1412bdf10_a1) == 0x20, "Struct_1412bdf10_a1 layout")
 namespace {
 // Struct_1412bdf10_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bdf10_v7 {
-    Struct_1412bdf10_unk00* unk00;      // 00
+    Struct_1412bdf10_unk00* vtbl;      // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakRefCount;                          // 0C  src: GUESS (medium)
     unsigned char contentQuery[0x58];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -149,9 +149,9 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
         unk58 = unk10->queryHandle;
         if (refCountObj) {
             if (_InterlockedExchangeAdd((volatile long*)&refCountObj->refCount, -1) == 1) {
-                ((void (*)(void*))((void**)refCountObj->unk00)[0])(refCountObj);
+                ((void (*)(void*))((void**)refCountObj->vtbl)[0])(refCountObj);
                 if (_InterlockedExchangeAdd((volatile long*)&refCountObj->weakRefCount, -1) == 1)
-                    (*(void (**)(void*))(refCountObj->unk00)->unk08)(refCountObj);
+                    (*(void (**)(void*))(refCountObj->vtbl)->unk08)(refCountObj);
             }
         }
     }

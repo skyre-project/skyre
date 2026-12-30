@@ -15,7 +15,7 @@ namespace {
 struct Struct_140ed5730_parent {
     char* unk00;  // 00
     unsigned char _pad_8[0x38];
-    int unk40;  // 40
+    int refCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140ed5730_parent) == 0x48, "Struct_140ed5730_parent layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_140ed5340_unk60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed5340_unk60 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char cache[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed5340_unk60) == 0x28, "Struct_140ed5340_unk60 layout");
 }
@@ -159,7 +159,7 @@ int BSResource___A0x5f811faa__LooseFileAsyncChild::Read(void* buffer /* src: GUE
 // flags dword at +0x18 (the two extra values are passed on the stack).
 long long BSResource___A0x5f811faa__LooseFileAsyncChild::Read_140ed5340(char* block /* src: GUESS (medium) */, size_t len /* src: GUESS (medium) */, size_t pos /* src: GUESS (medium) */) {
     SKD_FN(140ed5340);
-    return LooseFileStream_ReadCacheBlock(&this->functor, block, len, pos, ((Struct_140ed5340_unk60*)this->parentStream)->unk20, this->alignment);
+    return LooseFileStream_ReadCacheBlock(&this->functor, block, len, pos, ((Struct_140ed5340_unk60*)this->parentStream)->cache, this->alignment);
 }
 
 // sub_140ed5370  name: BSResource::`anonymous namespace'::LooseFileAsyncChild::DoStartWrite  // src: FO4_PDB (order: between 140ed5030 and 140ed62b0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 98, here 93)
@@ -213,7 +213,7 @@ BSResource___A0x5f811faa__LooseFileAsyncChild* BSResource___A0x5f811faa__LooseFi
     Struct_140ed5730_parent* parent = (Struct_140ed5730_parent*)this->parentStream;  // src: GUESS (medium)
     if (parent) {
         // Drop one reference on the shared parent state; the last release runs its vtable slot 0.
-        volatile long* refCount = (volatile long*)&parent->unk40;  // src: GUESS (high)
+        volatile long* refCount = (volatile long*)&parent->refCount;  // src: GUESS (high)
         unsigned observed = *refCount;  // src: GUESS (medium)
         unsigned expected, newValue;  // src: GUESS (medium)
         do {

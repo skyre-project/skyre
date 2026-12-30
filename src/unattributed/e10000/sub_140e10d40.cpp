@@ -4,7 +4,7 @@
 namespace {
 // Struct_140e10d40_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e10d40_slots {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e10d40_slots) == 0x8, "Struct_140e10d40_slots layout");
 }
@@ -29,7 +29,7 @@ extern "C" long long sub_140e10d40(Struct_140e10d40_slots* slots /* src: GUESS (
     if (count64 > 0) {
         s64 idx = 0;  // src: GUESS (medium)
         do {
-            ((int*)slots->unk00)[idx++] = value - 0x80;
+            ((int*)slots->entries)[idx++] = value - 0x80;
             ret = (unsigned int)(baseStep + value);
             value = (int)ret + 1;
             int sum = acc + errTerm;  // src: GUESS (medium)

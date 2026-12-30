@@ -4,8 +4,8 @@
 namespace {
 // Struct_140c4eba0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c4eba0_a2 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long buffer;                    // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c4eba0_a2) == 0x10, "Struct_140c4eba0_a2 layout");
@@ -14,8 +14,8 @@ extern "C" void hkaSplineCompressedAnimation_writeZeros(int, __int64*);  // 140c
 
 extern "C" __int64 sub_140c4eba0(short shortValue /* src: GUESS (medium) */, Struct_140c4eba0_a2* object /* src: GUESS (low) */) {
     hkaSplineCompressedAnimation_writeZeros(2, (__int64*)object);
-    int off = object->unk08 - 2;
-    __int64 base = object->unk00;
+    int off = object->count - 2;
+    __int64 base = object->buffer;
     *(short*)((char*)base + off) = shortValue;
     return base;
 }

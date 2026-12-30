@@ -34,7 +34,7 @@ namespace {
 // Struct_1408eb590_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408eb590_this {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char destination[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408eb590_this) == 0x50, "Struct_1408eb590_this layout");
 }
@@ -54,7 +54,7 @@ void* CombatPathT_StraightPath_Location::SaveGame_1408eb590(BGSSaveGameBuffer* w
     SKD_FN(1408eb590);
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
     CombatPathRequest_CombatPathingRequestStandard_SaveGame(&this->request, writer);
-    return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408eb590_this*)this)->unk48, writer);
+    return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408eb590_this*)this)->destination, writer);
 }
 // sub_1408eb5d0  name: CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408eb5d0: dispatches init on sub-objects at +0x38/+0x48, then calls sub_1408d8fd0 when field +0x14 == 6.
@@ -64,7 +64,7 @@ void CombatPathT_StraightPath_Location::LoadGame_1408eb5d0(BGSLoadGameBuffer* lo
     // Base class load first, then the two embedded sub-objects.
     ((CombatPath*)this)->CombatPath::LoadGame(loadBuf);
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&this->request, loadBuf);
-    CombatPathDestinationLocation_LoadGame((CombatPathT*)((Struct_1408eb590_this*)this)->unk48, loadBuf);
+    CombatPathDestinationLocation_LoadGame((CombatPathT*)((Struct_1408eb590_this*)this)->destination, loadBuf);
     // State 6 triggers the post-load update.
     if ((int)this->state == 6) {
         CombatPath_Queue(this);

@@ -5,8 +5,8 @@ namespace {
 // Struct_1413092b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413092b0_p {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x90];          // 18  src: SHAPE (embedded object: address only)
-    unsigned long long unkA8;           // A8
+    unsigned char lock[0x90];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long updateTicks;           // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413092b0_p) == 0xB0, "Struct_1413092b0_p layout");
 }
@@ -25,9 +25,9 @@ struct LockGuard {
 }
 
 extern "C" void sub_1413092b0(Struct_1413092b0_p* p) {
-    char* rbx = (char*)&p->unk18;
+    char* rbx = (char*)&p->lock;
     if (rbx)
         ((void (*)(void*))bnet_SharedMutex_lock)(rbx);
     LockGuard g = {rbx};
-    p->unkA8 = crt_Xtime_get_ticks();
+    p->updateTicks = crt_Xtime_get_ticks();
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1401b29d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b29d0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
 };
 static_assert(sizeof(Struct_1401b29d0_obj) == 0x10, "Struct_1401b29d0_obj layout");
 }
@@ -16,16 +16,16 @@ static_assert(sizeof(Struct_1401b29d0_obj) == 0x10, "Struct_1401b29d0_obj layout
 namespace {
 // Struct_1401b29d0_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b29d0_refSlot {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b29d0_refSlot) == 0x8, "Struct_1401b29d0_refSlot layout");
 }
 extern "C" long long sub_1401b29d0(Struct_1401b29d0_refSlot* refSlot /* src: GUESS (high) */) {
     try {
-        Struct_1401b29d0_obj* obj = (Struct_1401b29d0_obj*)refSlot->unk00;  // src: GUESS (medium)
+        Struct_1401b29d0_obj* obj = (Struct_1401b29d0_obj*)refSlot->refObject;  // src: GUESS (medium)
         s64 ret = 0;  // src: GUESS (medium)
         if (obj) {
-            long oldCount = _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);  // src: GUESS (medium)
+            long oldCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
             ret = (unsigned int)oldCount;
             // last reference dropped: destroy via vtbl slot 1
             if (oldCount == 1)

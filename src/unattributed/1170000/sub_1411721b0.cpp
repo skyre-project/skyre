@@ -4,7 +4,7 @@
 namespace {
 // Struct_1411721b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411721b0_holder {
-    void* unk00;  // 00
+    void* resource;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411721b0_holder) == 0x8, "Struct_1411721b0_holder layout");
 }
@@ -18,7 +18,7 @@ extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" long long sub_1411721b0(Struct_1411721b0_holder* holder /* src: GUESS (low) */) {
     s64 result;
     try {
-        Opaque_1411721b0_obj* obj = (Opaque_1411721b0_obj*)holder->unk00;  // src: GUESS (medium) pointer loaded from holder
+        Opaque_1411721b0_obj* obj = (Opaque_1411721b0_obj*)holder->resource;  // src: GUESS (medium) pointer loaded from holder
         if (obj)
             GFxResource_Release_07fb0(obj);
     } catch (...) {

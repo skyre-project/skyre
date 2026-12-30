@@ -15,7 +15,7 @@ namespace {
 // Struct_140638fe0_mob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140638fe0_mob {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140638fe0_mob) == 0x100, "Struct_140638fe0_mob layout");
 }
@@ -107,7 +107,7 @@ extern "C" void sub_140638fe0(int* queueType /* src: GUESS (medium) */, TESForm*
             Struct_140638fe0_mob* mob = (Struct_140638fe0_mob*)((r->formType == 0x3E) ? r : nullptr);  // src: GUESS (medium)
             if (mob) {
                 if (Actor_GetCharController((char*)mob)) {
-                    AIProcess_LoadCharController(mob->unkF8, (BGSLoadGameBuffer*)&buf);
+                    AIProcess_LoadCharController(mob->currentProcess, (BGSLoadGameBuffer*)&buf);
                 } else {
                     unsigned int id = form->formID;  // src: GUESS (medium)
                     const char* name = form->GetFormEditorID();  // src: GUESS (medium)

@@ -165,9 +165,9 @@ namespace {
 // Struct_140172e00_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140172e00_target {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140172e00_target) == 0x78, "Struct_140172e00_target layout");
 }
@@ -175,7 +175,7 @@ namespace {
 // Struct_140172e00_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140172e00_smartPtr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140172e00_smartPtr) == 0x18, "Struct_140172e00_smartPtr layout");
@@ -198,9 +198,9 @@ namespace {
 // Struct_140178f70_curObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140178f70_curObj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140178f70_curObj) == 0x78, "Struct_140178f70_curObj layout");
 }
@@ -439,7 +439,7 @@ long long ExtraDataList::RemoveGuard(void* arg__p) {
     Opaque_1401718e0_arg* arg /* src: GUESS (low) */ = (Opaque_1401718e0_arg*)arg__p;
     unsigned tlsIndex = (g_tls_index);  // src: GUESS (high) (TLS slot index global)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) (per-thread block from TLS)
-    TagScope_1401718e0 tag((unsigned*)&tlsBlock->allocTag, 0x61);  // src: GUESS (medium) (scope tag restored on exit)
+    TagScope_1401718e0 tag((unsigned*)&tlsBlock->memContext, 0x61);  // src: GUESS (medium) (scope tag restored on exit)
     char* lock = (char*)&self->_lock;  // src: GUESS (high) (lock member at +0x18)
     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)lock);
     s64 result = 0;  // src: GUESS (low) (return value, stays 0 on the early path)
@@ -553,8 +553,8 @@ bool ExtraDataList::HasAlias() {
     Struct_140172e00_target* target = (Struct_140172e00_target*)smartPtr;  // src: GUESS (medium) resolved object
     guard.p = (char*)target;
     BaseExtraList* lookupBase;  // src: GUESS (medium) object to search for the 0x88 record [retyped lookupBase -> BaseExtraList: GUESS (confidence: medium), read off the code]
-    if (target && (target->unk10 & 0x20))
-        lookupBase = (BaseExtraList*)&target->unk70;
+    if (target && (target->formFlags & 0x20))
+        lookupBase = (BaseExtraList*)&target->extraList;
     else
         lookupBase = (BaseExtraList*)this;
     ExtraAliasInstanceArray* record0x88 = (ExtraAliasInstanceArray*)lookupBase->GetExtraByType(0x88);  // src: GUESS (medium) record keyed 0x88
@@ -608,12 +608,12 @@ void ExtraDataList::InitLoadGame(Struct_140178f70* refr /* src: GUESS (medium) *
                 RefrPtr curRef;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer(&listNode->dropper, &curRef.rcPtr);  // src: GUESS (low)
                 Struct_140178f70_curObj* curObj = (Struct_140178f70_curObj*)curRef.rcPtr;  // src: GUESS (medium)
-                if (!curObj || ((curObj->unk10 >> 5) & 1) != 0) {
+                if (!curObj || ((curObj->formFlags >> 5) & 1) != 0) {
                     self->RemoveExtraByType(0x38);
                     if (!TESObjectREFR_HasAlias(changedRef))
                         TESObjectREFR_MarkAsDeleted(changedRef);
                 } else {
-                    ExtraDataList_AddDroppedItem((char*)&curObj->unk70, changedRef);
+                    ExtraDataList_AddDroppedItem((char*)&curObj->extraList, changedRef);
                 }
             }
         }

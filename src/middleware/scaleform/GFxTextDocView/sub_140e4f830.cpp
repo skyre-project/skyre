@@ -7,7 +7,7 @@ namespace {
 // Struct_140e4f830_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e4f830_data {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long imageDesc;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     unsigned char unk38[0x8];  // 38
 };
@@ -23,7 +23,7 @@ extern "C" void sub_140e4f830(Struct_140d90780* records /* src: GUESS (medium) *
         unsigned long long offset = 0;  // src: GUESS (medium)
         do {
             long long data = records->imageDescs;  // src: GUESS (medium)
-            long long recordKey = ((Struct_140e4f830_data*)((char*)data + offset))->unk28;  // src: GUESS (medium)
+            long long recordKey = ((Struct_140e4f830_data*)((char*)data + offset))->imageDesc;  // src: GUESS (medium)
             if (recordKey == (long long)key) {
                 long long size = records->imageDescCount;  // src: GUESS (medium)
                 if (size == 1) {

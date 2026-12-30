@@ -10,7 +10,7 @@
 namespace {
 // Struct_14135e3f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135e3f0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -80,7 +80,7 @@ extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned
     if (((unsigned long long*)urlText)[2] == *(unsigned long long*)urlText)
         unk20 = (unsigned long long)&urlText->inlineText;
     bnet_Request_ctor_d39a0(self, 0xA, (void*)unk20, 0, 0, 0);
-    self->unk00 = bnet_Mods_ListContentRequest_Base_vftable;
+    self->vtbl = bnet_Mods_ListContentRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     ((unsigned long long*)self)[0x4605] = callback[0];
     ((unsigned long long*)self)[0x4606] = callback[1];
@@ -93,7 +93,7 @@ extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned
     {
         Cleanup20 g = {urlBuffer};
     }
-    self->unk00 = DAT_141af6068;
+    self->vtbl = DAT_141af6068;
     bnet_Request_AddStandardHeaders(self);
     tokenSession[0] = 0;
     tokenSession[1] = 0;

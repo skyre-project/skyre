@@ -5,7 +5,7 @@
 namespace {
 // Struct_141363840_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141363840_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* callback;                     // 23028  src: GUESS (medium)
@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141363840(Struct_141363840_self* self, char flags) {
-    self->unk00 = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
+    self->vtbl = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
     void (*releaseFn)(void*) = (void (*)(void*))self->callbackDeleter;
     if (releaseFn)
         releaseFn(self->callback);

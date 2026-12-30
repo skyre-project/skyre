@@ -82,7 +82,7 @@ namespace {
 // Struct_14061dda0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061dda0_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x20];
     float entryValue;  // 34  src: GUESS (low)
 };
@@ -188,9 +188,9 @@ namespace {
 // Struct_140639a20_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140639a20_handler {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int absoluteCurrentPos;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140639a20_handler) == 0x20, "Struct_140639a20_handler layout");
 }
@@ -257,8 +257,8 @@ struct RefRel {
 namespace {
 // Struct_1408a6320_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a6320_pair {
-    unsigned long long unk00;           // 00
-    float unk08;                        // 08
+    unsigned long long form;           // 00  src: GUESS (low)
+    float timeStamp;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408a6320_pair) == 0x10, "Struct_1408a6320_pair layout");
@@ -365,7 +365,7 @@ void BGSSaveGameBuffer::WriteEntryTable() {
             break;
         Struct_14061dda0_entry* entry = (Struct_14061dda0_entry*)*it;  // src: GUESS (medium) current entry object
         // Skip entries whose flag 0x40 is set
-        if (((unsigned char)(entry->unk10 >> 6) & 1) == 0) {
+        if (((unsigned char)(entry->formFlags >> 6) & 1) == 0) {
             this->WriteTag3((unsigned long long)entry);
             float entryValue = entry->entryValue;  // src: GUESS (low) per-entry float payload
             this->SaveDataEndian(&entryValue, 4);
@@ -520,8 +520,8 @@ long long BGSSaveGameBuffer::Save(void* handler__p, int count /* src: GUESS (med
         return returnValue;  // src: GUESS (low)
 call:
     flag = 1;
-    returnValue = (((long long (*)(void*, long long, int, int*, int))handler->unk18))(handler, data, count, &flag, 1);
-    handler->unk08 += (int)returnValue;
+    returnValue = (((long long (*)(void*, long long, int, int*, int))handler->writeFn))(handler, data, count, &flag, 1);
+    handler->absoluteCurrentPos += (int)returnValue;
     return returnValue;  // src: GUESS (low)
 }
 
@@ -541,6 +541,6 @@ void* BGSSaveGameBuffer::WriteTaggedPair(void* pair__p) {
     SKD_FN(1408a6320);
     Struct_1408a6320_pair* pair /* src: GUESS (low) */ = (Struct_1408a6320_pair*)pair__p;
     // pair holds a 64-bit value at +0 and a float* at +8
-    this->WriteTag3(pair->unk00);
-    return AITimeStamp_SaveGame(&pair->unk08, this);
+    this->WriteTag3(pair->form);
+    return AITimeStamp_SaveGame(&pair->timeStamp, this);
 }

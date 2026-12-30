@@ -7,7 +7,7 @@ namespace {
 // Struct_140d61170_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d61170_v1 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61170_v1) == 0xA0, "Struct_140d61170_v1 layout");
 }
@@ -19,6 +19,6 @@ extern "C" GFxSprite* GASObjectInterface_ToSprite_14810(void** self);  // 140d14
 extern "C" GFxSprite* sub_140d61170(GFxSprite* sprite /* src: GUESS (medium) */) {
     Struct_140d61170_v1* hitAreaCharacter;
     if (sprite->pHitAreaHandle && (hitAreaCharacter = (Struct_140d61170_v1*)GFxCharacterHandle_ResolveCharacter(sprite->pHitAreaHandle, sprite->pRoot)) != 0)
-        return GASObjectInterface_ToSprite_14810((void**)&hitAreaCharacter->unk98);
+        return GASObjectInterface_ToSprite_14810((void**)&hitAreaCharacter->objectInterface);
     return nullptr;
 }

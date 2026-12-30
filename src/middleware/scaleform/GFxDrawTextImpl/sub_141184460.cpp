@@ -18,7 +18,7 @@ namespace {
 // Struct_141184460_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141184460_result {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float translateY;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141184460_result) == 0x38, "Struct_141184460_result layout");
 }
@@ -44,6 +44,6 @@ extern "C" long long sub_141184460(GFxDrawTextImpl* self, __m128i* src /* src: G
     dst[3] = src[3];
     ((Struct_GFxDrawTextImpl_unk38*)self->colorMatrix)->unk30 = ((Struct_GFxDrawTextImpl_unk38*)self->colorMatrix)->unk30 * 20.0f;
     long long result = (long long)self->colorMatrix;
-    ((Struct_141184460_result*)result)->unk34 = ((Struct_141184460_result*)result)->unk34 * 20.0f;
+    ((Struct_141184460_result*)result)->translateY = ((Struct_141184460_result*)result)->translateY * 20.0f;
     return result;
 }

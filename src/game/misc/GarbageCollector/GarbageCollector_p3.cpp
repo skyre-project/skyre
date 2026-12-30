@@ -9,7 +9,7 @@ namespace {
 // Struct_14064e660_refSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14064e660_refSlot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_14064e780_pp: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14064e780_pp {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];  // 0C
+    unsigned char refCount[0x8];  // 0C  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_14064e660_garbageCollection: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14064e660_garbageCollection {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98
+    unsigned char queuedRefs[0x8];  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064e660_garbageCollection) == 0xA0, "Struct_14064e660_garbageCollection layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_14064e780_garbageCollection: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14064e780_garbageCollection {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];  // B0
+    unsigned char releaseQueue[0x8];  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14064e780_garbageCollection) == 0xB8, "Struct_14064e780_garbageCollection layout");
 }
@@ -50,7 +50,7 @@ void GarbageCollector::QueueRefForDeferredRelease(char** refSlot /* src: GUESS (
     TagScope tag(0x59);  // src: GUESS (low) allocation tag scope
     BSRecursiveLock_Lock(this->garbageCollection, 0);
     if (bsa39_tlsFlag678 != 0) {
-        char* bstArray = (char*)((Struct_14064e660_garbageCollection*)this->garbageCollection)->unk98;  // src: GUESS (medium) BSTArray at +0x98
+        char* bstArray = (char*)((Struct_14064e660_garbageCollection*)this->garbageCollection)->queuedRefs;  // src: GUESS (medium) BSTArray at +0x98
         AllocFunctor functor(bstArray);  // src: GUESS (medium)
         *(void**)&functor = vtbl_1417e16e8;
         unsigned idx = BSTArrayBase_AddUninitialized((char*)&((clib::BSTArray<void>*)bstArray)->size, &functor, (unsigned)((clib::BSTArray<void>*)bstArray)->capacity, 8);  // src: GUESS (low)
@@ -58,7 +58,7 @@ void GarbageCollector::QueueRefForDeferredRelease(char** refSlot /* src: GUESS (
             char** slot = (char**)(*(char**)bstArray) + idx;  // src: GUESS (medium)
             *slot = *refSlot;
             char* refObj = *refSlot;  // src: GUESS (medium) ref-counted object
-            if (refObj) _InterlockedIncrement((long*)&((Struct_14064e660_refSlot*)refObj)->unk08[0]);
+            if (refObj) _InterlockedIncrement((long*)&((Struct_14064e660_refSlot*)refObj)->refCount[0]);
             *slot = refObj;
         }
     }
@@ -71,7 +71,7 @@ void GarbageCollector::QueueDeferredRelease_14064e780(char** pp /* src: GUESS (m
     TagScope tag(0x59);  // src: GUESS (low) RAII scope for alloc tag 0x59
     BSRecursiveLock_Lock(this->garbageCollection, 0);
     if (bsa39_tlsFlag678 != 0) {
-        char* arr = (char*)((Struct_14064e780_garbageCollection*)this->garbageCollection)->unkB0;  // src: GUESS (medium) owner's BSTArray block
+        char* arr = (char*)((Struct_14064e780_garbageCollection*)this->garbageCollection)->releaseQueue;  // src: GUESS (medium) owner's BSTArray block
         AllocFunctor functor(arr);  // src: GUESS (low) allocator wrapper
         *(void**)&functor = vtbl_1417e16e8;
         unsigned idx = BSTArrayBase_AddUninitialized((char*)&((clib::BSTArray<void>*)arr)->size, &functor, (unsigned)((clib::BSTArray<void>*)arr)->capacity, 8);  // src: GUESS (medium) returned slot index, 0xffffffff = failure
@@ -79,7 +79,7 @@ void GarbageCollector::QueueDeferredRelease_14064e780(char** pp /* src: GUESS (m
             char** slot = (char**)(*(char**)arr) + idx;  // src: GUESS (medium) array element
             *slot = *pp;
             char* ref = *pp;  // src: GUESS (medium) ref being added
-            if (ref) _InterlockedIncrement((long*)&((Struct_14064e780_pp*)ref)->unk0C[0]);  // take a reference
+            if (ref) _InterlockedIncrement((long*)&((Struct_14064e780_pp*)ref)->refCount[0]);  // take a reference
             *slot = ref;
         }
     }

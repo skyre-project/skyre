@@ -48,7 +48,7 @@ namespace {
 // Struct_1402b7f10_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b7f10_refBlock {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b7f10_refBlock) == 0x28, "Struct_1402b7f10_refBlock layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_1402dafa0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dafa0_owner {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1402dafa0_owner) == 0x78, "Struct_1402dafa0_owner layout");
 }
@@ -871,7 +871,7 @@ void* TESObjectCELL::ReleaseMembers() {
 
     Struct_1402b7f10_refBlock* refBlock = (Struct_1402b7f10_refBlock*)(*(clib::BSTArray<TESObjectREFR*>*)&this->firstReference).data;  // src: GUESS (medium)
     if (refBlock) {
-        NiRefObject* refObj = (NiRefObject*)&refBlock->unk20;  // src: GUESS (medium)
+        NiRefObject* refObj = (NiRefObject*)&refBlock->handleRef;  // src: GUESS (medium)
         long newCount = _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1;  // src: GUESS (medium)
         if ((newCount & 0x3ff) == 0)
             refObj->DeleteThis();
@@ -1134,7 +1134,7 @@ void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium)
         Struct_1402dafa0_owner* owner = (Struct_1402dafa0_owner*)outPtr;  // src: GUESS (medium) -- owner returned by lookup
         outGuard.p = (char*)owner;
 
-        ExtraDataList_SetPersistentCell((char*)&owner->unk70, (long long)container);
+        ExtraDataList_SetPersistentCell((char*)&owner->extraList, (long long)container);
         if (!core1_tls5d8) {
             this->SetAltered(true);
         }

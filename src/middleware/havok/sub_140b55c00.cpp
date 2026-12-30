@@ -11,7 +11,7 @@ namespace {
 // Struct_140b55c00_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b55c00_p {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* simulationIsland;  // 130  src: GUESS (low) (field of hkpRigidBody)
 };
 }
 
@@ -89,7 +89,7 @@ extern "C" long long* sub_140b55c00(hkpWorld* self, long long* o) {
         } while (i < arr.size);
         if (first != 0) goto done;
     }
-    hkpSimulationIsland_addAction(((Struct_140b55c00_p*)arr.p[0])->unk130, o);
+    hkpSimulationIsland_addAction(((Struct_140b55c00_p*)arr.p[0])->simulationIsland, o);
 done: {
     int* c = &self->criticalOperationsLockCount;
     *c = *c - 1;

@@ -9,9 +9,9 @@ namespace {
 // Struct_1411471f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411471f0_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* mesh;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char tree[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411471f0_a1) == 0x58, "Struct_1411471f0_a1 layout");
 }
@@ -37,11 +37,11 @@ extern "C" unsigned char sub_1411471f0(Struct_1411471f0_a1* self /* src: GUESS (
     pk.q = shape;
     pk.f = margin;
     pk.vt = hkgpMesh_CollideShapeTriangle_vftable;
-    pk.p = self->unk40;
+    pk.p = self->mesh;
     pk.flag = collideFlag;
     pk.res = 0;
     pk.r = userData;
     void* container = (*(void* (**)(void*, void*))(*(char**)shape + 0x18))(shape, containerBuffer);
-    hkAabbTreeQueryUtils_queryAabb(&self->unk50, container, &pk);
+    hkAabbTreeQueryUtils_queryAabb(&self->tree, container, &pk);
     return pk.res;
 }

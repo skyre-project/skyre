@@ -31,9 +31,9 @@ namespace {
 // Struct_1409ccc50_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1409ccc50_a0 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long function;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned char unk28[0x8];  // 28
+    unsigned char selfVariable[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -258,7 +258,7 @@ __forceinline bool IsMissing(BSScript__IVirtualMachine* vm, ObjPtr& shelf, const
 void SkyrimScript__SavePatcher::PlayerBookShelfContainerScript_RemoveBooks_FixBookAmount(uint64_t* frame /* src: GUESS (medium) */, void* vm /* src: GUESS (low) */) {
     SKD_FN(1409ccc50);
     using namespace bookshelf_fix;
-    const FuncPtr held((char*)((Struct_1409ccc50_a0*)frame)->unk10);
+    const FuncPtr held((char*)((Struct_1409ccc50_a0*)frame)->function);
     BSScript__IFunction* const function = (BSScript__IFunction*)held.p;
     NameOnce(&PlayerBookShelfContainerScript_RemoveBooks_FixBookAmount_guard, &g_strPlayerBookShelfContainerScript, "PlayerBookShelfContainerScript", BSFixedString_Release_On_ad910);
     NameOnce(&PlayerBookShelfContainerScript_RemoveBooks_FixBookAmount_guard_2, &g_strRemoveBooks, "RemoveBooks", BSFixedString_Release_On_ad920);
@@ -278,7 +278,7 @@ void SkyrimScript__SavePatcher::PlayerBookShelfContainerScript_RemoveBooks_FixBo
     }
     if (!bookAmount || !bookBase) return;
 
-    ObjPtr shelf(ObjectIn((Variable*)&((Struct_1409ccc50_a0*)frame)->unk28[0]));
+    ObjPtr shelf(ObjectIn((Variable*)&((Struct_1409ccc50_a0*)frame)->selfVariable[0]));
     ObjPtr book(ObjectIn(bookBase));
     if (!shelf.p || !book.p) return;
     if (IsMissing((BSScript__IVirtualMachine*)vm, shelf, book) && bookAmount->Type() == kInt) bookAmount->value = 0;

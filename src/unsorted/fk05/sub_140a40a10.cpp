@@ -14,7 +14,7 @@ namespace {
 struct Struct_140a40a10_arg {
     unsigned int type;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a40a10_arg) == 0x10, "Struct_140a40a10_arg layout");
 }
@@ -69,7 +69,7 @@ extern "C" unsigned int sub_140a40a10(NativeFunction1* nativeFunction /* src: GU
             type = isObj ? 0xBu : 1u;
         }
         if (type == 5u) {
-            flag = arg->unk08 != 0;
+            flag = arg->boolValue != 0;
         } else {
             flag = false;
         }

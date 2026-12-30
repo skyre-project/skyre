@@ -70,7 +70,7 @@ bhkBlendController* bhkBlendController::CreateClone(void* cloning /* src: GUESS 
     SKD_FN(1410c1400);
     unsigned idx = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tls->allocTag);  // src: GUESS (medium)
+    TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkBlendController* clone = (bhkBlendController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48ull, 0u, false);  // src: GUESS (medium)

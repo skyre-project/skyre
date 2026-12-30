@@ -8,7 +8,7 @@ namespace {
 // Struct_140df97a0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df97a0_self_2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df97a0_self_2) == 0x50, "Struct_140df97a0_self_2 layout");
 }
@@ -26,10 +26,10 @@ int64_t Scaleform__GFx__LoadProcess::ReadRgbaTag(Struct_140d79230* data /* src: 
     Struct_140d271d0* obj = (Struct_140d271d0*)self->altStream;  // src: GUESS (medium)
     if (kind > 0x16) {
         if (!obj)
-            obj = (Struct_140d271d0*)((Struct_140df97a0_self_2*)self)->unk48;
+            obj = (Struct_140d271d0*)((Struct_140df97a0_self_2*)self)->stream;
         return GFxStream_ReadRgba(obj, data);
     }
     if (!obj)
-        obj = (Struct_140d271d0*)((Struct_140df97a0_self_2*)self)->unk48;
+        obj = (Struct_140d271d0*)((Struct_140df97a0_self_2*)self)->stream;
     return GFxStream_ReadRgb((char*)obj, (unsigned char*)data);
 }

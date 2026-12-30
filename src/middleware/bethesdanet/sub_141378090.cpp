@@ -6,9 +6,9 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_141378090_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141378090_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of DownloadRequest, field names from there)
 struct Struct_141378090_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -51,7 +51,7 @@ extern "C" void** sub_141378090(Struct_141378090_a1* self, void* download /* src
 
     copy = (*(void* (**)(void*, long long*))(*(char**)callback + 0x18))(callback, &s.v10);
     bnet_DownloadRequest_ctor_76c50(self, download, copy);
-    self->unk00 = off_141AFBAB8;
+    self->vtbl = off_141AFBAB8;
     if (!object->unk08 && object->itemCount) {
         jsonWriter = JsonWriter_ctor_07e40(writerStorage, object);
         JsonWriter_assign(&self->jsonWriter, jsonWriter);
@@ -59,7 +59,7 @@ extern "C" void** sub_141378090(Struct_141378090_a1* self, void* download /* src
     }
     if (s.v11)
         s.v11(s.v10);
-    self->unk00 = off_141AFBB40;
+    self->vtbl = off_141AFBB40;
     crt_security_check_cookie(ck ^ (unsigned long long)&s);
     return (void**)self;
 }

@@ -8,8 +8,8 @@
 namespace {
 // Struct_140c85e90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c85e90_a1 {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned short allocSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140c85e90_a1) == 0x10, "Struct_140c85e90_a1 layout");
@@ -20,14 +20,14 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140c85e90(Struct_140c85e90_a1* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     if ((deleteFlags & 1) == 0)
         return self;
     if ((deleteFlags & 4) != 0) {
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x38);
         return self;
     }
-    unsigned short w = self->unk08;
+    unsigned short w = self->allocSize;
     unsigned int sz = (w == 0xFFFF) ? 0x38u : (unsigned int)w;
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = v->heap;

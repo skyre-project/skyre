@@ -509,7 +509,7 @@ namespace {
 // Struct_14041cbb0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041cbb0_sub {
     unsigned char _pad_0[0x6C];
-    unsigned char unk6C[0x4];  // 6C  src: SHAPE (embedded object: address only)
+    unsigned char position[0x4];  // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041cbb0_sub) == 0x70, "Struct_14041cbb0_sub layout");
 }
@@ -1201,7 +1201,7 @@ void Sun::GetSunPositionData_1cbb0(void* object__p) {
     Vec3* object /* src: GUESS (low) */ = (Vec3*)object__p;
     Struct_14041cbb0_sub* sub = (Struct_14041cbb0_sub*)this->root;
     if (sub) {
-        *object = *(Vec3*)sub->unk6C;
+        *object = *(Vec3*)sub->position;
     } else {
         object->x = NiPoint3_ZERO;
         object->y = g_HighProcessData_ctor_float;

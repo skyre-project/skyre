@@ -36,7 +36,7 @@ namespace {
 // Struct_1401806a0_graph: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401806a0_graph {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401806a0_graph) == 0x1B, "Struct_1401806a0_graph layout");
 }
@@ -114,7 +114,7 @@ void ExtraDismemberedLimbs::Dismember(void* graph__p, unsigned long long sinkId 
         if ((char)flagByte == 0) {
             if (graph != 0) {
                 // Only wire up when graph is of the expected kind (tag byte '>') and not the global one.
-                long long* node = (graph->unk1A == '>') ? (long long*)graph : 0;  // src: GUESS (low)
+                long long* node = (graph->formType == '>') ? (long long*)graph : 0;  // src: GUESS (low)
                 if (node != 0 && (long long*)graph != g_pPlayer) {
                     TESNPC* host = (TESNPC*)(node[8]);  // src: GUESS (low)
                     long long key = (*(long long (**)(long long*))(*node + 0x3f8))(node);

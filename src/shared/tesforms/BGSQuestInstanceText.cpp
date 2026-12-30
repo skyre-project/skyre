@@ -167,7 +167,7 @@ namespace {
 // Struct_140398f10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140398f10_entry {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int formID;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140398f10_entry) == 0x8, "Struct_140398f10_entry layout");
 }
@@ -267,9 +267,9 @@ namespace {
 // Struct_140399740_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140399740_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140399740_arr) == 0x18, "Struct_140399740_arr layout");
 }
@@ -450,7 +450,7 @@ void BGSQuestInstanceText::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (me
         do {
             Struct_140398f10_entry* entry = (Struct_140398f10_entry*)((char*)this->stringDatas.data + entryOff);  // src: GUESS (medium)
             put((char*)saveBuf, entry, 4);
-            ((A80Fn)BGSSaveGameBuffer_SaveFormID_39a80)((char*)saveBuf, entry->unk04, 0);
+            ((A80Fn)BGSSaveGameBuffer_SaveFormID_39a80)((char*)saveBuf, entry->formID, 0);
             entryOff += 8;
         } while (--remaining);
     }
@@ -641,7 +641,7 @@ void BGSQuestInstanceText::AddGlobal(TESGlobal* form /* src: GUESS (medium) (rec
         Functor_140399740 f;  // src: GUESS (medium) (allocator functor passed to the grow call)
         f.vtbl = vtbl_1417e16e8;
         f.array = arr;
-        unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 0x10);  // src: GUESS (medium) (index of the new slot, 0xFFFFFFFF = failed)
+        unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 0x10);  // src: GUESS (medium) (index of the new slot, 0xFFFFFFFF = failed)
         if (idx != 0xFFFFFFFFu) {
             Entry* dst = (Entry*)(*(char**)arr + (unsigned long long)idx * 0x10);  // src: GUESS (medium) (destination record)
             *(__int64*)dst = *(__int64*)&e;
@@ -725,7 +725,7 @@ void BGSQuestInstanceText::GetJournalText(TESQuest* obj /* src: GUESS (medium) *
     obj->GetJournalTextForStageItem((Opaque_1403d8d30_out__p*)aux, rec->journalStage, *((unsigned char*)rec->unk3A));
     int key = *(int*)rec;  // src: GUESS (medium)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls[g_tls_index]->memContext;  // src: GUESS (medium)
     // RAII scope: tag value is set for the lookup and restored on exit.
     TagScope_140399b70 tag(tagSlot);
     Loc loc;  // src: GUESS (medium)

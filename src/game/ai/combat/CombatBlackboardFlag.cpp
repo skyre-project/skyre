@@ -8,7 +8,7 @@ namespace {
 // Struct_140810250_tlsObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140810250_tlsObj {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char flagMap[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140810250_tlsObj) == 0x40, "Struct_140810250_tlsObj layout");
 }
@@ -45,6 +45,6 @@ void* CombatBlackboardFlag::Construct_140810250(const char* str /* src: GUESS (m
     Opaque_140810250_tlsObj* tlsObj = (Opaque_140810250_tlsObj*)sub_140810fc0(0x768);  // src: GUESS (medium)
     int bits = self->flag;  // src: GUESS (medium)
     char flag;  // src: GUESS (low)
-    BSTScatterTable_Insert_109f0(((Struct_140810250_tlsObj*)tlsObj)->unk38, &bits, &selfRef, &flag);
+    BSTScatterTable_Insert_109f0(((Struct_140810250_tlsObj*)tlsObj)->flagMap, &bits, &selfRef, &flag);
     return self;  // src: GUESS (low)
 }

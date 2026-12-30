@@ -87,8 +87,8 @@ namespace {
 // Struct_140ece7f0_globalState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ece7f0_globalState {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x14];          // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x14];          // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extensionMap[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ece7f0_globalState) == 0x20, "Struct_140ece7f0_globalState layout");
 }
@@ -304,7 +304,7 @@ namespace {
 // Struct_140508860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140508860_self {
     unsigned char _pad_0[0x438];
-    unsigned char unk438[0x8];  // 438  src: SHAPE (embedded object: address only)
+    unsigned char nodePool[0x8];  // 438  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSResourceLoaderContext)
 };
 static_assert(sizeof(Struct_140508860_self) == 0x440, "Struct_140508860_self layout");
 }
@@ -502,11 +502,11 @@ __int64 BSResource::RegisterDBForExtension(int key /* src: GUESS (low) */, Struc
     Struct_140546d20* payloadCopy = payload;  // src: GUESS (low)
     char outFlag;  // src: GUESS (low)
     Struct_140ece7f0_globalState* globalState = (Struct_140ece7f0_globalState*)(*(char**)&BSTSingletonSDMBase_QInstancePtr_pinstanceS_3);  // src: GUESS (medium)
-    char* lockPtr = (char*)&globalState->unk04;  // src: GUESS (medium)
+    char* lockPtr = (char*)&globalState->lock;  // src: GUESS (medium)
     try {
         // Lock is held across the call; released below on normal return.
         BSReadWriteLock_LockForWrite(lockPtr);
-        __int64 result = BSTScatterTable_Insert_cfb80((char*)&globalState->unk18, &keyCopy, (__int64*)&payloadCopy, &outFlag);  // src: GUESS (low)
+        __int64 result = BSTScatterTable_Insert_cfb80((char*)&globalState->extensionMap, &keyCopy, (__int64*)&payloadCopy, &outFlag);  // src: GUESS (low)
         if (lockPtr) {
             BSReadWriteLock_UnlockForWrite(lockPtr);
         }
@@ -923,7 +923,7 @@ unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUES
         BSFixedString_Release(&outObj);
     }
     if (resultObj) subL((LObj*)resultObj);
-    unsigned long long ringBase = (unsigned long long)&self->unk438;  // src: GUESS (medium)
+    unsigned long long ringBase = (unsigned long long)&self->nodePool;  // src: GUESS (medium)
     if ((unsigned long long)workBlock >= ringBase && (unsigned long long)workBlock < ringBase + 0x4000) {
         BSFixedString_Release(&workBlock->workTag);
         unsigned long long slot = ringBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)(ringBase + 0x6000), 1);  // src: GUESS (medium)

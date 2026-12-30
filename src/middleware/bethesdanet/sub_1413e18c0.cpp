@@ -9,8 +9,8 @@ namespace {
 // Struct_1413e18c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e18c0_a1 {
     unsigned char _pad_0[0x228];
-    unsigned char unk228[0x20];         // 228  src: SHAPE (embedded object: address only)
-    unsigned char unk248[0x8];          // 248  src: SHAPE (embedded object: address only)
+    unsigned char headers[0x20];         // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineHeaders[0x8];          // 248  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e18c0_a1) == 0x250, "Struct_1413e18c0_a1 layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* self /* src: GUESS (high) */,
         return;
 
     long long nl = bnet_CountChar(text, '\n');
-    SmallVec* vec = (SmallVec*)&self->unk228;
+    SmallVec* vec = (SmallVec*)&self->headers;
     char* first = vec->first;
     unsigned long long need = nl + 1;
     unsigned long long cap = (first == vec->last) ? 0x20ULL : (unsigned long long)((vec->end - first) >> 5);
@@ -70,7 +70,7 @@ extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* self /* src: GUESS (high) */,
             unsigned long long off = vec->count << 5;
             char* end_ptr = (v_first == v_last) ? (vec->inline_buf + off) : (v_first + off);
             if (v_first == v_last)
-                v_first = (char*)&self->unk248;
+                v_first = (char*)&self->inlineHeaders;
             std_Partition_by_median_guess_unchecked_bnet_HttpHeader(v_first, end_ptr, (end_ptr - v_first) >> 5, cmp_arg);
             return;
         }

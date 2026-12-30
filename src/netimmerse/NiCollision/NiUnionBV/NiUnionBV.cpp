@@ -15,7 +15,7 @@ namespace {
 // Struct_140f3d830_kModelABV: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f3d830_kModelABV {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* boundingVolumes;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f3d830_kModelABV) == 0x18, "Struct_140f3d830_kModelABV layout");
 }
@@ -29,7 +29,7 @@ struct Opaque_140f3dc00_otherChild;
 namespace {
 // Struct_140f3d580_bvArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f3d580_bvArray {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned int growBy;                 // 14  src: GUESS (low)
@@ -289,11 +289,11 @@ NiUnionBV* NiUnionBV::Construct() {
     (*(void**)this) = vtbl_141a512e0;
     // embedded array lives at this+8; its vtable is written before and after the fields
     Struct_140f3d580_bvArray* bvArray = (Struct_140f3d580_bvArray*)&this->boundingVolume;  // src: GUESS (medium)
-    bvArray->unk00 = vtbl_141a512c0;
+    bvArray->vtbl = vtbl_141a512c0;
     bvArray->capacity = 2;
     bvArray->growBy = 0x10000;
     this->boundingVolume.data = (void*)crt_NiMalloc(0x10);
-    bvArray->unk00 = vtbl_141a512d0;
+    bvArray->vtbl = vtbl_141a512d0;
     this->whichObjectIntersect = 0;
     return this;
 }
@@ -309,7 +309,7 @@ __int64 NiUnionBV::UpdateWorldData(char* kModelABV /* name src: FO4_PDB */, void
             void* child = ((void**)(this->boundingVolume.data))[i];  // src: GUESS (medium) (item of this's array)
             (*(void (**)(void*, void*, void*))(*(char**)child + 0x28))(
                 child,
-                ((void**)((Struct_140f3d830_kModelABV*)kModelABV)->unk10)[i],
+                ((void**)((Struct_140f3d830_kModelABV*)kModelABV)->boundingVolumes)[i],
                 kWorld);
             count = this->boundingVolume.freeIdx;
             i = i + 1;

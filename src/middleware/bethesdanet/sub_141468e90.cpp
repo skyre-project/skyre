@@ -22,7 +22,7 @@ namespace {
 // Struct_141468e90_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468e90_v11 {
     unsigned char _pad_0[0x1A70];
-    unsigned long long unk1A70;  // 1A70
+    unsigned long long randomState;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141468e90_v11) == 0x1A78, "Struct_141468e90_v11 layout");
 }
@@ -75,7 +75,7 @@ extern "C" void sub_141468e90(long long* payloadRef /* src: GUESS (medium) */, u
         ((char*)p)[1] = ((unsigned char)n) | 0x80;
     }
     Struct_141468e90_v11* globalContext = (Struct_141468e90_v11*)bnet_GetGlobalContext();
-    int maskKey = ((int (*)(unsigned long long))BSRandomMT_NextWord_AtOffset_0xb964)(globalContext->unk1A70);
+    int maskKey = ((int (*)(unsigned long long))BSRandomMT_NextWord_AtOffset_0xb964)(globalContext->randomState);
     int* maskSlot = (int*)((char*)p + off);
     if (maskSlot == 0) {
         *_errno() = 0x16;

@@ -9,7 +9,7 @@ namespace {
 // Struct_14071fb50_elements: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071fb50_elements {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refObject[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071fb50_elements) == 0x10, "Struct_14071fb50_elements layout");
 }
@@ -46,7 +46,7 @@ extern "C" bool sub_14071fb50(Opaque_14071fb50_self* self /* src: GUESS (high) *
         if (elements) {
             unsigned int oldCount = arr->size;  // src: GUESS (medium)
             if (oldCount) {
-                RefObj** slot = (RefObj**)&elements->unk08;  // src: GUESS (medium)
+                RefObj** slot = (RefObj**)&elements->refObject;  // src: GUESS (medium)
                 size_t remaining = oldCount;  // src: GUESS (medium)
                 do {
                     RefObj* elem = *slot;  // src: GUESS (medium)

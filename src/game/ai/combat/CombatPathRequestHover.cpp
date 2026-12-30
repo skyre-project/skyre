@@ -11,7 +11,7 @@ namespace {
 // Struct_1408db2c0_member: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408db2c0_member {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char goalCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408db2c0_member) == 0x18, "Struct_1408db2c0_member layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_1408db520_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408db520_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* goals;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -103,7 +103,7 @@ char* CombatPathRequestHover::Construct_1408db2c0() {
         self->unk00 = 0;
         Struct_1408db2c0_member* member = (Struct_1408db2c0_member*)&self->goals;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(member);
-        BSTArrayBase_ctor(&member->unk10);  // the array's count at +0x18 (retail: lea rcx,[rbx+0x10])
+        BSTArrayBase_ctor(&member->goalCount);  // the array's count at +0x18 (retail: lea rcx,[rbx+0x10])
     } catch (...) {
         throw;
     }
@@ -141,7 +141,7 @@ void CombatPathRequestHover::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medi
     if ((unsigned)count) {
         do {
             // per-entry serialization (BSPathingRequest::WriteFloatFields)
-            BSPathingGoal_Write((char*)list->unk08 + offset, (BSPathingStreamWrite*)scratch.v);
+            BSPathingGoal_Write((char*)list->goals + offset, (BSPathingStreamWrite*)scratch.v);
             offset += 0x50;
             --count;
         } while (count);

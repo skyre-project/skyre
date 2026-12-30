@@ -26,7 +26,7 @@ struct Struct_140bcf480_result {
     unsigned char _pad_0[0x20];
     long long unk20;  // 20
     unsigned char _pad_28[0x104];
-    char unk12C;  // 12C
+    char isActive;  // 12C  src: GUESS (low)
     unsigned char _pad_12D[0x3];
 };
 static_assert(sizeof(Struct_140bcf480_result) == 0x130, "Struct_140bcf480_result layout");
@@ -63,7 +63,7 @@ extern "C" long long sub_140bcf480(BShkbAnimationGraph* self, char* updateData /
         if (result->unk20) {
             result = (Struct_140bcf480_result*)*(long long*)&self_->behaviorGraph;
             if (result) {
-                if (result->unk12C) {
+                if (result->isActive) {
                     if (self_->unk246) {
                         result = (Struct_140bcf480_result*)BShkbAnimationGraph_GenerateHavokBones(self, *updateData);
                     } else {

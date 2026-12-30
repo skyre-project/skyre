@@ -155,7 +155,7 @@ namespace {
 // Struct_1401660c0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401660c0_resolved {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -390,7 +390,7 @@ long long ExtraDataList::GetItemDropper() {
         }
         if (!resolved)
             return 0;
-        NiRefObject* refBase = (NiRefObject*)resolved->unk20;  // src: GUESS (medium) (BSHandleRefObject base, refcount at +8)
+        NiRefObject* refBase = (NiRefObject*)resolved->handleRef;  // src: GUESS (medium) (BSHandleRefObject base, refcount at +8)
         // Drop one reference; free through the vtable when the count reaches a multiple of 0x400.
         if ((((_InterlockedExchangeAdd((volatile long*)&refBase->_refCount, -1) - 1) & 0x3ff)) == 0)
             refBase->DeleteThis();

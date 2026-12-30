@@ -10,7 +10,7 @@ namespace {
 // Struct_14108f760_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108f760_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* constraintData;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108f760_a1) == 0x10, "Struct_14108f760_a1 layout");
 }
@@ -60,7 +60,7 @@ struct HkObj {
 
 extern "C" __int64 sub_14108f760(hkLimitedHingeConstraintCinfo* hingeInfo /* src: GUESS (medium) */) {
     TagScope scope(0x32);
-    void** slot = &((Struct_14108f760_a1*)hingeInfo)->unk08;
+    void** slot = &((Struct_14108f760_a1*)hingeInfo)->constraintData;
     if (!*slot) {
         *slot = new HkObj();
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140c79190_errorOut: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c79190_errorOut {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char message[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79190_errorOut) == 0x10, "Struct_140c79190_errorOut layout");
 }
@@ -21,7 +21,7 @@ struct Opaque_140c79190_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" int sub_140c79190(hkSerializeDeprecated* a1, hkStreamReader* sr /* name src: FO4_PDB */ /* src: LE_MAP */, Opaque_140c79190_a3* details /* name src: FO4_PDB */, Struct_140c79190_errorOut* errorOut /* name src: FO4_PDB */) {
     if (errorOut) {
         *(int*)errorOut = 7;
-        hkStringPtr_ctor_a77f0(errorOut->unk08, str_PackfileVersioningSupportIsNotLinked, details);
+        hkStringPtr_ctor_a77f0(errorOut->message, str_PackfileVersioningSupportIsNotLinked, details);
     }
     return 0;
 }

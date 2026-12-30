@@ -5,8 +5,8 @@
 namespace {
 // Struct_1405642e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405642e0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int valueOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -24,10 +24,10 @@ extern "C" float sub_1405642e0(Struct_140563540* map /* src: GUESS (medium) */, 
     Struct_1405642e0_node* node = &((Struct_1405642e0_node*)buckets)[bucketIndex];  // src: GUESS (medium) 0x18-byte entries
     if (node->next == nullptr)
         return 0.0f;
-    while (node->unk00 != key) {
+    while (node->key != key) {
         node = (Struct_1405642e0_node*)node->next;  // src: GUESS (medium) next-in-chain link
         if ((char*)node == (char*)map->sentinel)  // src: GUESS (low) chain end sentinel
             return 0.0f;
     }
-    return *(float*)(node->unk08 + (unsigned long long)map->valueStorage);  // src: GUESS (low) value offset in a side buffer
+    return *(float*)(node->valueOffset + (unsigned long long)map->valueStorage);  // src: GUESS (low) value offset in a side buffer
 }

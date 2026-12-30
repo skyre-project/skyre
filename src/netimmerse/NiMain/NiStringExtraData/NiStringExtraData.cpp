@@ -25,7 +25,7 @@ namespace {
 // Struct_140ef70a0_pDest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef70a0_pDest {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* value;  // 18  src: GUESS (low) (field of NiStringExtraData)
 };
 static_assert(sizeof(Struct_140ef70a0_pDest) == 0x20, "Struct_140ef70a0_pDest layout");
 }
@@ -121,7 +121,7 @@ char** NiStringExtraData::CopyMembers_140ef70a0(NiExtraData* pDest /* name src: 
     SKD_FN(140ef70a0);  // this: GUESS (confidence: medium) (read off the code: this -> NiStringExtraData)
     NiExtraData_CopyMembers(this, pDest, kCloning);
     // +0x18 sub-objects are swapped: dst's goes first, as in the original call order
-    return (char**)BSFixedString_assign_b11e0(&((Struct_140ef70a0_pDest*)pDest)->unk18, &this->value);
+    return (char**)BSFixedString_assign_b11e0(&((Struct_140ef70a0_pDest*)pDest)->value, &this->value);
 }
 
 // sub_1400e51e0  name: NiStringExtraData::InitRTTI  // src: GUESS (confidence: medium) (static initializer builds the NiRTTI for "NiStringExtraData" via NiRTTI::NiRTTI with parent RTTI)
@@ -138,7 +138,7 @@ void* NiStringExtraData::InitRTTI() {
 NiStringExtraData* NiStringExtraData::Create() {
     SKD_FN(140ef7310);
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low) (TEB TLS array)
-    int* tagSlot = (int*)&tlsSlots[g_tls_index]->allocTag;  // src: GUESS (medium) (per-thread int tagged around the allocation)
+    int* tagSlot = (int*)&tlsSlots[g_tls_index]->memContext;  // src: GUESS (medium) (per-thread int tagged around the allocation)
     TagScope guard(tagSlot);
     NiStringExtraData* result;  // src: GUESS (medium) (returned object or null)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)

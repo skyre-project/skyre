@@ -26,7 +26,7 @@ extern "C" char sub_14033fd30(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             *((unsigned long long*)out) = 0x3ff0000000000000ULL;
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) - TLS block pointer (retail: mov rax,gs:[0x58]; mov rax,[rax+idx*8]; cmp [rax+0x600])
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "IsBribed >> %0.2f", *(double*)out);
     return 1;
 }

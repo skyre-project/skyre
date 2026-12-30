@@ -69,7 +69,7 @@ struct Struct_1410e3450_unk00_b {
 namespace {
 // Struct_1410e3850_block: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e3850_block {
-    int unk00;                          // 00
+    int blockSize;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x1C];         // 04
 };
 }
@@ -431,7 +431,7 @@ namespace {
 struct Struct_1410e3660_block {
     unsigned long long blockHeader;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    Struct_1410e3660_block* unk18;  // 18
+    Struct_1410e3660_block* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e3660_block) == 0x20, "Struct_1410e3660_block layout");
 }
@@ -982,7 +982,7 @@ unsigned long long* bhkThreadMemorySource::BaseBlockAllocate(size_t numBytes /* 
             do {
                 block = (Struct_1410e3660_block*)this->lists[sizeClass++];
                 while (block && (block->blockHeader & 0x2000000000000000ULL) != 0)
-                    block = block->unk18;
+                    block = block->next;
                 if (block)
                     break;
             } while (sizeClass < 0x29);
@@ -1037,7 +1037,7 @@ void* bhkThreadMemorySource::BaseAllocate(size_t numBytes /* src: GUESS (medium)
 // Releases a heap block: flags header, updates counters, optionally VirtualFree's aligned interior, then tail-calls sub_1410e4100.
 void bhkThreadMemorySource::BaseNonRowBlockFree(char* block /* src: GUESS (medium) */) {
     SKD_FN(1410e3850);
-    int blockSize = ((Struct_1410e3850_block*)block)[-1].unk00;  // src: GUESS (medium)
+    int blockSize = ((Struct_1410e3850_block*)block)[-1].blockSize;  // src: GUESS (medium)
     unsigned long long* header = (unsigned long long*)(block - 0x20);  // src: GUESS (medium)
     // Bit 62 of the header marks the block as free.
     *header |= 0x4000000000000000ULL;

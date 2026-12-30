@@ -12,7 +12,7 @@ namespace {
 // Struct_140d5d420_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5d420_v10 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5d420_v10) == 0x20, "Struct_140d5d420_v10 layout");
 }
@@ -58,7 +58,7 @@ err: {
     Struct_140d5d420_v10* characterHandle = (Struct_140d5d420_v10*)self->pNameHandle;
     if (!characterHandle) characterHandle = (Struct_140d5d420_v10*)GFxASCharacter_CreateCharacterHandle((long long*)self);
     return GFxLogBase_GFxCharacter_LogError((char*)&(*(unsigned char(*)[184])(&self->unk18)), str_ErrorCallFrameUnknownFrame,
-                                            *(const char**)characterHandle->unk18, frameNumber);
+                                            *(const char**)characterHandle->namePath, frameNumber);
 }
 ok: {
     int currentSession;

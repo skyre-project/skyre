@@ -9,7 +9,7 @@ namespace {
 // Struct_141498c10_first: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141498c10_first {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141498c10_first) == 0x11, "Struct_141498c10_first layout");
 }
@@ -160,7 +160,7 @@ int BSScript__MergedBoundScript::GetDiffType() {
         return ((second->flags & 7) == 3) + 2;
     if (first) {
         // reads the raw mode byte at +0x10 rather than the bitfield
-        if ((((Struct_141498c10_first*)first)->unk10 & 7) != 3)
+        if ((((Struct_141498c10_first*)first)->flags & 7) != 3)
             result = 0;
     }
     return result;

@@ -5,7 +5,7 @@ namespace {
 // Struct_141220970_receiver: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141220970_receiver {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char arbiterTypes[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141220970_receiver) == 0x10, "Struct_141220970_receiver layout");
 }
@@ -16,5 +16,5 @@ extern "C" __int64 BSTScatterTable_Insert_20a50(void*, char*, __int64, char*);  
 extern "C" __int64 sub_141220970(char flag /* src: GUESS (low) */, __int64 arg /* src: GUESS (low) */) {
     char scratch;  // src: GUESS (medium)
     Struct_141220970_receiver* receiver = (Struct_141220970_receiver*)QRegisteredArbiterTypesMap();  // src: GUESS (low)
-    return BSTScatterTable_Insert_20a50(&receiver->unk08, &flag, arg, &scratch);
+    return BSTScatterTable_Insert_20a50(&receiver->arbiterTypes, &flag, arg, &scratch);
 }

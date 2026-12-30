@@ -69,7 +69,7 @@ struct Opaque_1409d8d40_context;
 namespace {
 // Struct_1409d8d40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409d8d40_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long logName;           // 00  src: GUESS (medium)
     unsigned long long handler;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -230,7 +230,7 @@ __forceinline void RemoveItem(clib::BSTArray<LOSDataEvent*>* array, unsigned int
 namespace {
 // Struct_1409da4d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409da4d0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long handle;           // 00  src: GUESS (medium)
     unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409da4d0_entry) == 0x10, "Struct_1409da4d0_entry layout");
@@ -1342,7 +1342,7 @@ bool SkyrimVM::LogToUserLog(u64* key /* src: GUESS (medium) */, void* context__p
         Struct_1409d8d40_entry* entry = &((Struct_1409d8d40_entry*)table)[bucketIndex];  // src: GUESS (medium) bucket node, 24-byte stride
         if (entry->next) {
             // Walk the chain until the key matches or the chain wraps back to the sentinel.
-            while (entry->unk00 != *key) {
+            while (entry->logName != *key) {
                 entry = (Struct_1409d8d40_entry*)entry->next;
                 if ((char*)entry == (char*)this->userLogMap.sentinel)
                     goto L8;
@@ -1424,7 +1424,7 @@ long long SkyrimVM::WaitMenuModeTime(float timeoutSec /* src: GUESS (medium) */,
 unsigned SkyrimVM::UnregisterForUpdateGameTime(__int64 handle /* src: GUESS (low) */) {
     SKD_FN(1409d9990);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (g_tls_index));  // src: GUESS (medium) per-thread storage base
-    TagScope_1409d9990 g((unsigned*)&tls->allocTag);  // src: GUESS (low) RAII tag restore
+    TagScope_1409d9990 g((unsigned*)&tls->memContext);  // src: GUESS (low) RAII tag restore
 
     unsigned* lock = (unsigned*)&this->queuedOnUpdateEventLock;  // src: GUESS (medium) owner lock
     BSRecursiveLock_Lock(lock, 0);
@@ -1532,7 +1532,7 @@ int SkyrimVM::UnregisterForTrackedStatsEvent(unsigned long long key /* src: GUES
         Struct_1409da4d0_entry* entry = (Struct_1409da4d0_entry*)(table + idx * 0x10);  // src: GUESS (medium) first bucket node
         if (entry->next != 0) {
             do {
-                if (entry->unk00 == key) {
+                if (entry->handle == key) {
                     unsigned tlsSlot = (g_tls_index);  // src: GUESS (low) TLS index
                     char* tlsBase = ((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) thread-local block
                     int* tlsStatus = (int*)(tlsBase + 0x768);  // src: GUESS (medium) per-thread status word

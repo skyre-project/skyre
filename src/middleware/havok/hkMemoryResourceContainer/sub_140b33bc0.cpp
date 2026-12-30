@@ -7,7 +7,7 @@ namespace {
 // Struct_140b33bc0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b33bc0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b33bc0_v9) == 0x18, "Struct_140b33bc0_v9 layout");
 }
@@ -33,7 +33,7 @@ extern "C" hkResourceContainer* /* src: LE_MAP */ sub_140b33bc0(hkMemoryResource
     Struct_140b33bc0_v9* found;
     for (;; i += 8) {
         found = (Struct_140b33bc0_v9*)*(__int64*)((char*)container->children.data + i);
-        if (!containerName || !hkString_strCmp(containerName, found->unk10 & 0xFFFFFFFFFFFFFFFEULL))
+        if (!containerName || !hkString_strCmp(containerName, found->name & 0xFFFFFFFFFFFFFFFEULL))
             break;
         if (++idx >= container->children.size)
             return nullptr;

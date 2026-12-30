@@ -6,14 +6,14 @@
 namespace {
 // Struct_141216100_tagged_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141216100_tagged_ptr {
-    void* unk00;  // 00
+    void* arbiter;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141216100_tagged_ptr) == 0x8, "Struct_141216100_tagged_ptr layout");
 }
 
 extern "C" int sub_141216100(Struct_141216100_tagged_ptr* tagged_ptr /* src: GUESS (medium) */) {
     // Low bit of the stored pointer is a tag flag; mask it off before use.
-    MovementArbiter* obj = (MovementArbiter*)((uintptr_t)tagged_ptr->unk00 & ~(uintptr_t)1);  // src: GUESS (medium)
+    MovementArbiter* obj = (MovementArbiter*)((uintptr_t)tagged_ptr->arbiter & ~(uintptr_t)1);  // src: GUESS (medium)
     obj->Activate();
     return 1;
 }

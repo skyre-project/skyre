@@ -10,7 +10,7 @@ namespace {
 // Struct_140b48770_input: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b48770_input {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int sphereCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b48770_input) == 0xC, "Struct_140b48770_input layout");
 }
@@ -24,7 +24,7 @@ __forceinline float HeightAt(char* self, int x, int z) {
 }  // namespace
 
 extern "C" void sub_140b48770(hkpCompressedSampledHeightFieldShape* self, Struct_140b48770_input* input, __m128* out) {
-    int i = input->unk08 - 1;
+    int i = input->sphereCount - 1;
     const __m128* sphere = (const __m128*)((void**)input)[0];
     const __m128 preset = _mm_castsi128_ps(_mm_setr_epi32(0, 0x3f800000, 0, 0x7f7fffee));  // 0x1419eb3b0
     if (i < 0)

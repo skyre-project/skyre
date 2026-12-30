@@ -13,7 +13,7 @@ namespace {
 // Struct_1403a9a00_cur_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403a9a00_cur_v {
     unsigned char _pad_0[0xB0];
-    signed char unkB0;  // B0
+    signed char isPlaying;  // B0  src: GUESS (low) (field of BGSScene)
 };
 static_assert(sizeof(Struct_1403a9a00_cur_v) == 0xB1, "Struct_1403a9a00_cur_v layout");
 }
@@ -136,7 +136,7 @@ int BGSScene__CanActorsRunSceneFunctor::sub_1403a9a00(unsigned int aliasId /* sr
                         }
                     }
                     Struct_1403a9a00_cur_v* cur = (Struct_1403a9a00_cur_v*)*(char**)state;  // src: GUESS (medium)
-                    if (cur->unkB0) {
+                    if (cur->isPlaying) {
                         if (prevRefr && (char*)prevRefr != (char*)cur) {
                             if (((prevRefr->flags >> 4) & 1) != 0) {
                                 refr->EndDialogue();

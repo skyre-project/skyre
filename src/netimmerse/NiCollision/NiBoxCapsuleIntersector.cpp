@@ -11,8 +11,8 @@ namespace {
 // Struct_140f45520_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f45520_this {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int parameterY;                 // 58  src: GUESS (low)
+    unsigned int parameterZ;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f45520_this) == 0x60, "Struct_140f45520_this layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140f455b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f455b0_this {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x4];           // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk5C[0x4];           // 5C  src: SHAPE (embedded object: address only)
+    unsigned char parameterY[0x4];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char parameterZ[0x4];           // 5C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f455b0_this) == 0x60, "Struct_140f455b0_this layout");
 }
@@ -76,8 +76,8 @@ NiBoxCapsuleIntersector* NiBoxCapsuleIntersector::Construct(NiBoxBV* box /* src:
     // invRadiusSqr = 1 / (capsule->+0x3C)^2
     this->invRadiusSqr = kFloat_1_copy10 / (capsule->capsuleRadius * capsule->capsuleRadius);
     *(unsigned int*)&this->parameter = 0x7F7FFFFF;
-    ((Struct_140f45520_this*)this)->unk58 = 0x7F7FFFFF;
-    ((Struct_140f45520_this*)this)->unk5C = 0x7F7FFFFF;
+    ((Struct_140f45520_this*)this)->parameterY = 0x7F7FFFFF;
+    ((Struct_140f45520_this*)this)->parameterZ = 0x7F7FFFFF;
     return this;
 }
 
@@ -111,8 +111,8 @@ float NiBoxCapsuleIntersector::Pseudodistance(const float* boxVel /* src: GUESS 
         &box,
         &outParam,
         &this->parameter,
-        ((Struct_140f455b0_this*)this)->unk58,
-        ((Struct_140f455b0_this*)this)->unk5C);
+        ((Struct_140f455b0_this*)this)->parameterY,
+        ((Struct_140f455b0_this*)this)->parameterZ);
 
     return dist * this->invRadiusSqr - 1.0f;
 }

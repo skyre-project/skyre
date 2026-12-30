@@ -70,7 +70,7 @@ namespace {
 // Struct_1407f2080_baseObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f2080_baseObj {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f2080_baseObj) == 0x84, "Struct_1407f2080_baseObj layout");
 }
@@ -128,7 +128,7 @@ static_assert(sizeof(Struct_1407f5090_obj) == 0x88, "Struct_1407f5090_obj layout
 namespace {
 // Struct_1407f2020_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f2020_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
@@ -173,8 +173,8 @@ namespace {
 // Struct_1407f2ab0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f2ab0_manager {
     unsigned char _pad_0[0x48];
-    char* unk48;                        // 48
-    char* unk50;                        // 50
+    char* firstProjectile;                        // 48  src: GUESS (low) (field of VATS)
+    char* lastProjectile;                        // 50  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_1407f2ab0_manager) == 0x58, "Struct_1407f2ab0_manager layout");
 }
@@ -394,7 +394,7 @@ MissileProjectile* MissileProjectile::Construct_1407f2020(Struct_1407dfe20* init
     // base constructor runs first, then the derived vtables are installed
     Projectile_ctor_f8a50(self, initData);  // src: GUESS (low)
     this->formType = 0x3f;
-    self->unk00 = vtbl_141940e58;
+    self->vtbl = vtbl_141940e58;
     self->unk20 = vtbl_141941480;
     self->unk30 = vtbl_141941498;
     self->unk38 = vtbl_1419414b0;
@@ -415,7 +415,7 @@ long long MissileProjectile::Destruct() {
 
     // object flag bit 8 gates the 3D attach chain
     TESBoundObject* baseObj = self->data.objectReference;  // src: GUESS (medium)
-    if ((((((Struct_1407f2080_baseObj*)baseObj)->unk80) >> 8) & 1) != 0) {
+    if ((((((Struct_1407f2080_baseObj*)baseObj)->flags) >> 8) & 1) != 0) {
         if (TESObjectREFR_Get3D2(self)) {
             NiAVObject* node = TESObjectREFR_Get3D2(self);  // src: GUESS (medium)
             FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (medium)
@@ -714,11 +714,11 @@ unsigned int MissileProjectile::ProcessImpacts() {
             return (unsigned int)(unsigned char)(impactResult);
     }
     manager = (Struct_1407f2ab0_manager*)VATS_pInstance;
-    if (manager->unk48 == (char*)this) {
+    if (manager->firstProjectile == (char*)this) {
         VATS_SetFirstProjectile(VATS_pInstance, 0);
         manager = (Struct_1407f2ab0_manager*)VATS_pInstance;
     }
-    if (manager->unk50 == (char*)this)
+    if (manager->lastProjectile == (char*)this)
         VATS_SetLastProjectile((char*)manager, 0);
     switch (this->impactResult) {
     case 1:
@@ -865,7 +865,7 @@ void* MissileProjectile::DeletingDtor(unsigned int flag /* src: GUESS (medium) *
     (((MissileProjectile*)base)->__vftable_BSTEventSink_) = MissileProjectile_vftable_BSTEventSink;
     (((MissileProjectile*)base)->__vftable_IAnimationGraphManagerHolder_) = MissileProjectile_vftable_IAnimationGraphManagerHolder;
     Struct_1407f2080_baseObj* owner = (Struct_1407f2080_baseObj*)base->data.objectReference;  // src: GUESS (low) (pointer at +0x40, flags read at +0x80)
-    if (((owner->unk80) >> 8) & 1) {
+    if (((owner->flags) >> 8) & 1) {
         if (TESObjectREFR_Get3D2((TESObjectREFR*)base /* src: GUESS (low) */)) {
             NiNode* holder = TESObjectREFR_Get3D2((TESObjectREFR*)base);  // src: GUESS (medium) (second lookup of the same ref)
             FixedStrings* singleton = FixedStrings_GetSingleton();  // src: GUESS (high) (FixedStrings::GetSingleton per known names)

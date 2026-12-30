@@ -11,7 +11,7 @@ namespace {
 // Struct_1408f1690_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f1690_inner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f1690_inner) == 0xC, "Struct_1408f1690_inner layout");
 }
@@ -67,7 +67,7 @@ extern "C" char* sub_1408f1690(Struct_1408f1690_slot* slot /* src: GUESS (medium
         adapter->request = src->request;
         Struct_1408f1690_inner* inner = (Struct_1408f1690_inner*)src->request;  // src: GUESS (medium)
         if (inner)
-            _InterlockedIncrement((volatile long*)&inner->unk08);
+            _InterlockedIncrement((volatile long*)&inner->refCount);
     } else {
         adapter = 0;
     }

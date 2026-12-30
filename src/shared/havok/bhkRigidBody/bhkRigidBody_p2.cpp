@@ -92,7 +92,7 @@ namespace {
 // Struct_1410588c0_referenced: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410588c0_referenced {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float position;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410588c0_referenced) == 0x1A4, "Struct_1410588c0_referenced layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_1410588f0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410588f0_refObj {
     unsigned char _pad_0[0x1E0];
-    float unk1E0;  // 1E0
+    float rotation;  // 1E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410588f0_refObj) == 0x1E4, "Struct_1410588f0_refObj layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_141058ae0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058ae0_p {
     unsigned char _pad_0[0x1F0];
-    float unk1F0;  // 1F0
+    float centerOfMassLocal;  // 1F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058ae0_p) == 0x1F4, "Struct_141058ae0_p layout");
 }
@@ -119,7 +119,7 @@ namespace {
 // Struct_141058b10_rigidData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058b10_rigidData {
     unsigned char _pad_0[0x1C0];
-    float unk1C0;  // 1C0
+    float centerOfMassWorld;  // 1C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058b10_rigidData) == 0x1C4, "Struct_141058b10_rigidData layout");
 }
@@ -635,7 +635,7 @@ void* bhkRigidBody::GetPosition(void* outPosition__p) {
     // referencedObject (+0x10) holds the havok object; the value at +0x1a0 is the position
     Struct_1410588c0_referenced* referenced = (Struct_1410588c0_referenced*)this->referencedObject;  // src: GUESS (low)
     if (referenced) {
-        _mm_storeu_ps((float*)outPosition, _mm_loadu_ps(&referenced->unk1A0));
+        _mm_storeu_ps((float*)outPosition, _mm_loadu_ps(&referenced->position));
         return outPosition;  // src: GUESS (low)
     }
     // no havok object: fall back to the default position
@@ -650,7 +650,7 @@ void* bhkRigidBody::GetRotation(void* outRotation__p) {
     __m128* outRotation /* src: GUESS (high) */ = (__m128*)outRotation__p;
     Struct_1410588f0_refObj* refObj = (Struct_1410588f0_refObj*)this->referencedObject;  // src: GUESS (medium)
     if (refObj) {
-        _mm_storeu_ps((float*)outRotation, _mm_loadu_ps(&refObj->unk1E0));
+        _mm_storeu_ps((float*)outRotation, _mm_loadu_ps(&refObj->rotation));
         return outRotation;  // src: GUESS (low)
     }
     // no referenced object: fall back to the default rotation
@@ -665,7 +665,7 @@ void* bhkRigidBody::GetCenterOfMassLocal(void* outCenterOfMassLocal__p) {
     __m128* outCenterOfMassLocal /* src: GUESS (high) */ = (__m128*)outCenterOfMassLocal__p;
     Struct_141058ae0_p* p = (Struct_141058ae0_p*)this->referencedObject;  // 0x10: hkRefPtr<hkReferencedObject>
     if (p) {
-        _mm_storeu_ps((float*)outCenterOfMassLocal, _mm_loadu_ps(&p->unk1F0));
+        _mm_storeu_ps((float*)outCenterOfMassLocal, _mm_loadu_ps(&p->centerOfMassLocal));
         return outCenterOfMassLocal;  // src: GUESS (low)
     }
     // Fall back to the global default when no referenced havok object is attached.
@@ -681,7 +681,7 @@ void* bhkRigidBody::GetCenterOfMassWorld(void* outCenterOfMassWorld__p) {
     // +0x10 is the referenced hkpRigidBody; when absent, fall back to the default value
     Struct_141058b10_rigidData* rigidData = (Struct_141058b10_rigidData*)this->referencedObject;  // src: GUESS (medium)
     if (rigidData) {
-        _mm_storeu_ps((float*)outCenterOfMassWorld, _mm_loadu_ps(&rigidData->unk1C0));
+        _mm_storeu_ps((float*)outCenterOfMassWorld, _mm_loadu_ps(&rigidData->centerOfMassWorld));
         return outCenterOfMassWorld;  // src: GUESS (low)
     }
     _mm_storeu_ps((float*)outCenterOfMassWorld, _mm_loadu_ps((float*)kVec4_Zero_copy2));

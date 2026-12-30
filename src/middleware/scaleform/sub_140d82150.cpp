@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_140d82150_v23) == 0x20, "Struct_140d82150_v23 layout
 namespace {
 // Struct_140d82150_v25: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d82150_v25 {
-    Struct_140d82150_unk00* unk00;  // 00
+    Struct_140d82150_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x14];
     unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
@@ -238,18 +238,18 @@ AFTER_LOCK:
     char* i = ((Struct_140d82150_x40*)(((Struct_140d82150_unk18*)(((Struct_140d82150_unk38*)(*(void**)&pdefImpl->pBindData))->dataDef))->loadData))->fontList;
     for (; fontNode; fontNode = (Struct_140d82150_v23*)fontNode->next) {
         Struct_140d82150_v25* unk08 = (Struct_140d82150_v25*)fontNode->font;
-        int hasData = (*(int (**)(void*))(unk08->unk00)->unk70)(unk08);
+        int hasData = (*(int (**)(void*))(unk08->vtbl)->unk70)(unk08);
         if (!hasData || wasInList) {
             Struct_140d82150_v23* unk18 = (Struct_140d82150_v23*)i;
             if (i) {
                 while (true) {
                     Struct_140d82150_v25* importedFont = (Struct_140d82150_v25*)unk18->font;
-                    if ((*(int (**)(void*))(importedFont->unk00)->unk70)(importedFont)) {
+                    if ((*(int (**)(void*))(importedFont->vtbl)->unk70)(importedFont)) {
                         unsigned int unk1C = importedFont->fontFlags;
-                        const char* fontName = (*(const char* (**)(void*))(importedFont->unk00)->unk78)(importedFont);
+                        const char* fontName = (*(const char* (**)(void*))(importedFont->vtbl)->unk78)(importedFont);
                         unsigned int styleMask = (unk1C & 0x300) ? 0x303u : 3u;
                         if ((unk08->fontFlags & styleMask) == (unk1C & 0x303u)) {
-                            const char* candidateName = (*(const char* (**)(void*))(unk08->unk00)->unk78)(unk08);
+                            const char* candidateName = (*(const char* (**)(void*))(unk08->vtbl)->unk78)(unk08);
                             if (((int (*)(const char*, const char*))GString_CompareNoCase)(candidateName, fontName) == 0)
                                 break;
                         }

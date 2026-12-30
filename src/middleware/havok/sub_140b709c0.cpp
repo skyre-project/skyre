@@ -8,7 +8,7 @@ namespace {
 struct Struct_140b709c0_a1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;                        // 10
+    char* hkpPairCollisionFilterVtbl;                        // 10  src: GUESS (medium)
     char* unk18;                        // 18
     char* unk20;                        // 20
     char* unk28;                        // 28
@@ -26,7 +26,7 @@ extern "C" char DAT_1419f2780[];
 extern "C" hkpPairCollisionFilter* sub_140b709c0(hkpPairCollisionFilter* self /* src: GUESS (high) */, char* a2) {
     hkpCollisionFilter_ctor((char*)self);
     (*(char**)self) = hkpPairCollisionFilter_vftable;
-    ((Struct_140b709c0_a1*)self)->unk10 = hkpPairCollisionFilter_vftable_10;
+    ((Struct_140b709c0_a1*)self)->hkpPairCollisionFilterVtbl = hkpPairCollisionFilter_vftable_10;
     ((Struct_140b709c0_a1*)self)->unk18 = hkpPairCollisionFilter_vftable_18;
     ((Struct_140b709c0_a1*)self)->unk20 = hkpPairCollisionFilter_vftable_20;
     ((Struct_140b709c0_a1*)self)->unk28 = hkpPairCollisionFilter_vftable_28;

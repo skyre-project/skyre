@@ -193,7 +193,7 @@ struct TESDataHandler;
 namespace {
 // Struct_1401a6980_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a6980_slot {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a6980_slot) == 0x8, "Struct_1401a6980_slot layout");
 }
@@ -707,7 +707,7 @@ void TES::SetGridCellFlag0(unsigned char flag /* src: GUESS (medium) */) {
         for (unsigned int gridY = 0; gridY < gridCount; ++gridY) {  // src: GUESS (low)
             for (unsigned int gridX = 0; gridX < uGridsToLoad_General; ++gridX) {  // src: GUESS (low)
                 Struct_1401a6980_slot* slot = (Struct_1401a6980_slot*)GridCellArray_Get(this->gridCells, gridY, gridX);  // src: GUESS (low)
-                TESObjectCELL* e = (TESObjectCELL*)(slot->unk00);  // src: GUESS (medium)
+                TESObjectCELL* e = (TESObjectCELL*)(slot->cell);  // src: GUESS (medium)
                 if (e != nullptr && e->cellState == 7) {
                     NiNode* r = TESObjectCELL_Get3D(e);  // src: GUESS (medium)
                     if (r != nullptr && r->children.size > 1) {

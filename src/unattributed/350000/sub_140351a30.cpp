@@ -10,7 +10,7 @@ namespace {
 // Struct_140351a30_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140351a30_actor {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140351a30_actor) == 0xA8, "Struct_140351a30_actor layout");
 }
@@ -28,7 +28,7 @@ extern "C" char sub_140351a30(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
         // sub_1405d1400 is known as MagicTarget::Dispel (comment use only)
         Opaque_140351a30_actor* actor = (Opaque_140351a30_actor*)RTDynamicCast_a97da(object, 0, (void*)TESObjectREFR_TypeDescriptor, (void*)Actor_TypeDescriptor, 0);  // src: GUESS (medium)
         if (actor)
-            MagicTarget_DispelAllSpells((MagicTarget*)((Struct_140351a30_actor*)actor)->unkA0, 0);
+            MagicTarget_DispelAllSpells((MagicTarget*)((Struct_140351a30_actor*)actor)->magicTarget, 0);
     }
     return 1;
 }

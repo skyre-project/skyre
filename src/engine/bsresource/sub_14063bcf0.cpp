@@ -7,7 +7,7 @@ namespace {
 struct Struct_14063bcf0_DAT_143230100 {
     void* instance;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* appResourceCachingManagerVtbl;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
     unsigned char _pad_28[0x10];
@@ -64,8 +64,8 @@ extern "C" void sub_14063bcf0() {
     try {
         ResortPendingEntries_On();
         if (((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->instance == 0) {
-            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->instance = (char*)&((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10;  // &DAT_143230110
-            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10 = AppResourceCaching_Manager_vftable;
+            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->instance = (char*)&((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->appResourceCachingManagerVtbl;  // &DAT_143230110
+            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->appResourceCachingManagerVtbl = AppResourceCaching_Manager_vftable;
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk18 = AppResourceCaching_Manager_vftable_BSTEventSink;
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk20 = AppResourceCaching_Manager_vftable_BSTEventSink_2;
             *(long long*)((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk38 = 0;
@@ -96,7 +96,7 @@ extern "C" void sub_14063bcf0() {
             *(long long*)((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk134 = 0;
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk13C = 0;
             ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk13E = 0;
-            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->instance = (char*)&((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->unk10;  // &DAT_143230110
+            ((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->instance = (char*)&((Struct_14063bcf0_DAT_143230100*)g_pBSTEventSink)->appResourceCachingManagerVtbl;  // &DAT_143230110
         }
     } catch (...) {
         throw;

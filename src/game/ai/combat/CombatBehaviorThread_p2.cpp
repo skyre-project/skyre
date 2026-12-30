@@ -195,7 +195,7 @@ namespace {
 // Struct_1408730d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408730d0_p {
     unsigned char _pad_0[0x160];
-    unsigned long long unk160;  // 160
+    unsigned long long parent;  // 160  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408730d0_p) == 0x168, "Struct_1408730d0_p layout");
 }
@@ -485,14 +485,14 @@ bool CombatBehaviorThread::CheckRelated(const void* other /* src: GUESS (high) *
 
     const Struct_1408730d0_p* p = (Struct_1408730d0_p*)*(const void* const*)((const char*)self + 0x160);
     while (p && p != other)
-        p = (Struct_1408730d0_p*)p->unk160;
+        p = (Struct_1408730d0_p*)p->parent;
 
     if (p == other)
         return true;
 
     const Struct_1408730d0_p* q = (Struct_1408730d0_p*)*(const void* const*)((const char*)other + 0x160);
     while (q && q != self)
-        q = (Struct_1408730d0_p*)q->unk160;
+        q = (Struct_1408730d0_p*)q->parent;
 
     if (q == self)
         return true;
@@ -570,7 +570,7 @@ unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GU
     buf->SaveDataEndian(&self->flags, 4);
     // Publish 'self' in the thread-local slot at +0x6a0 for the duration of the emit, restored below.
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(unsigned long long)g_tls_index];
-    void** tlsSlot = &tls->unk6A0;  // src: GUESS (medium)
+    void** tlsSlot = &tls->currentThread;  // src: GUESS (medium)
     Struct_1408735a0_savedSlot* savedSlot = (Struct_1408735a0_savedSlot*)*tlsSlot;  // src: GUESS (medium)
     *tlsSlot = self;
     unsigned savedFlags = self->stackPos;  // src: GUESS (low)

@@ -6,8 +6,8 @@ namespace {
 // Struct_140fe8180_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe8180_self {
     unsigned char _pad_0[0x60];
-    int unk60;                          // 60
-    int unk64;                          // 64
+    int activePlanes;                          // 60  src: GUESS (medium)
+    int basePlaneStates;                          // 64  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe8180_self) == 0x68, "Struct_140fe8180_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" void* sub_140fe8180(Struct_140fe8180_self* self /* src: GUESS (high) 
         cursor += 0x10;
         --remaining;
     } while (remaining);
-    self->unk60 = 0x3f;
-    self->unk64 = 0x3f;
+    self->activePlanes = 0x3f;
+    self->basePlaneStates = 0x3f;
     return self;  // src: GUESS (low)
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1408e3b20_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3b20_item {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408e3b20_item) == 0x10, "Struct_1408e3b20_item layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_1408e3b20_removed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3b20_removed {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408e3b20_removed) == 0x10, "Struct_1408e3b20_removed layout");
@@ -53,7 +53,7 @@ extern "C" void sub_1408e3b20(Struct_1408e3b20_self* self, int startIdx /* src: 
                     // release each entry; the last reference frees it via vtable slot 0
                     Struct_1408e3b20_item* item = (Struct_1408e3b20_item*)*items;  // src: GUESS (medium)
                     if (item) {
-                        if (_InterlockedExchangeAdd((volatile long*)&item->unk08, -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&item->refCount, -1) == 1)
                             ((PolymorphicObject*)item)->DeletingDtor(1);
                     }
                     ++items;
@@ -70,7 +70,7 @@ extern "C" void sub_1408e3b20(Struct_1408e3b20_self* self, int startIdx /* src: 
                 // release each removed entry; the last reference frees it via vtable slot 0
                 Struct_1408e3b20_removed* removed = (Struct_1408e3b20_removed*)*removePtr;  // src: GUESS (medium)
                 if (removed) {
-                    if (_InterlockedExchangeAdd((volatile long*)&removed->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&removed->refCount, -1) == 1)
                         ((PolymorphicObject*)removed)->DeletingDtor(1);
                 }
                 ++removePtr;

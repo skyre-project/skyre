@@ -13,7 +13,7 @@ namespace {
 // Struct_140c00970_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c00970_a2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c00970_a2) == 0xC, "Struct_140c00970_a2 layout");
 }
@@ -23,6 +23,6 @@ extern "C" void hkaQuantizedAnimationBuilder_appendData_00700(void* a, char* b);
 struct Opaque_140c00970_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140c00970(Opaque_140c00970_a1* object /* src: GUESS (low) */, Struct_140c00970_a2* indices /* src: GUESS (medium) */) {
     hkaQuantizedAnimationBuilder_align_005d0(object, 2);
-    for (int i = 0; i < indices->unk08; ++i)
+    for (int i = 0; i < indices->count; ++i)
         hkaQuantizedAnimationBuilder_appendData_00700(object, (char*)&((Struct_140c00970_indices_el*)(*(char**)indices))[i].unk02[0]);
 }

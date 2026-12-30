@@ -7,7 +7,7 @@ namespace {
 // Struct_140d86e90_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d86e90_result {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d86e90_result) == 0x20, "Struct_140d86e90_result layout");
 }
@@ -23,6 +23,6 @@ extern "C" long long sub_140d86e90(GASLoadVarsProto* fnCall /* src: GUESS (mediu
         return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)fnCall, str_LoadVars);
     Struct_140d86e90_result* result = (Struct_140d86e90_result*)((long long (*)(char*))sub_140d0cfd0)((char*)fnCall);
     if (result)
-        return GFxLogBase_GFxLog_LogScriptError((char*)&result->unk18, str_LoadVarsSendAndLoadIsNotImplemented);
+        return GFxLogBase_GFxLog_LogScriptError((char*)&result->logBase, str_LoadVarsSendAndLoadIsNotImplemented);
     return (long long)result;
 }

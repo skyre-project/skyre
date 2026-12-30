@@ -9,8 +9,8 @@ namespace {
 // Struct_141212de0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141212de0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x2B8];         // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk2C0[0x8];          // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char boundsArray[0x2B8];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char location[0x8];          // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141212de0_obj) == 0x2C8, "Struct_141212de0_obj layout");
 }
@@ -28,8 +28,8 @@ extern "C" void sub_141212de0(Struct_141212de0* tableOwner /* src: GUESS (low) *
             if (obj) {
                 // Refcount drops to zero: release sub-objects and free.
                 if (_InterlockedExchangeAdd((volatile long*)obj, -1) == 1) {
-                    BSPathingLocation_dtor_b6ab0(&obj->unk2C0);
-                    BSTArray_dtor_12bf0(&obj->unk08);
+                    BSPathingLocation_dtor_b6ab0(&obj->location);
+                    BSTArray_dtor_12bf0(&obj->boundsArray);
                     operator_delete_sized(obj, 0x2f8);
                 }
             }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d42df0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d42df0_a2 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char params[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42df0_a2) == 0x58, "Struct_140d42df0_a2 layout");
 }
@@ -63,7 +63,7 @@ extern "C" __int64 sub_140d42df0(GFxMovieRoot__ActionQueueType* self, Struct_140
         }
     }
     object->localFrame = 0;
-    GArray_GASValue_Resize(((Struct_140d42df0_a2*)object)->unk50, 0);
+    GArray_GASValue_Resize(((Struct_140d42df0_a2*)object)->params, 0);
     if (self->FreeEntriesCount >= 0x32u)
         return GFxMovieRoot_ActionEntry_delete(object, 1);
     __int64 result = (long long)self->pFreeEntry;

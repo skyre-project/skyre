@@ -31,7 +31,7 @@ extern "C" char sub_1403328a0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     *windSpeedOut = windSpeed;
     // debug flag in per-thread block gates logging
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetWindSpeedF, windSpeed);
     return 1;
 }

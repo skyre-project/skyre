@@ -5,7 +5,7 @@
 namespace {
 // Struct_14058fef0_ptr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14058fef0_ptr {
-    char* unk00;  // 00
+    char* rawBlock;  // 00  src: GUESS (medium)
 };
 }
 
@@ -92,7 +92,7 @@ extern "C" TreeNode** sub_14058fef0(TreeVal* tree, TreeNode** out, TreeNode* fir
             if (cap >= 0x10) {
                 char* ptr = node->str.ptr;
                 if (cap + 1 >= 0x1000) {
-                    char* raw = ((Struct_14058fef0_ptr*)ptr)[-1].unk00;
+                    char* raw = ((Struct_14058fef0_ptr*)ptr)[-1].rawBlock;
                     if (static_cast<uint64_t>(ptr - raw - 8) > 0x1F)
                         _invalid_parameter_noinfo_noreturn();
                     ptr = raw;

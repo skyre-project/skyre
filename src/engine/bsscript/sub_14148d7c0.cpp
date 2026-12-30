@@ -10,7 +10,7 @@ namespace {
 // Struct_14148d7c0_nodes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148d7c0_nodes {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148d7c0_nodes) == 0x20, "Struct_14148d7c0_nodes layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_14148d7c0(clib::BSTScatterTableBody* tbl /* src: GUESS (medi
     tbl->free = newCap;
     tbl->good = newCap;
     if (nodes && newCap) {
-        unsigned long long* p = &nodes->unk18;  // src: GUESS (low)
+        unsigned long long* p = &nodes->next;  // src: GUESS (low)
         do {
             *p = 0;
             p += 4;

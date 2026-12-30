@@ -10,7 +10,7 @@ namespace {
 // Struct_140217be0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217be0_b {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* animGraphHolder;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140217be0_b) == 0x68, "Struct_140217be0_b layout");
 }
@@ -22,7 +22,7 @@ bool UpdateAnimationBIPObjectVisitor::sub_140217be0(void* b__p) {
     SKD_FN(140217be0);
     UpdateAnimationBIPObjectVisitor* a /* src: GUESS (low) */ = this;
     Struct_140217be0_b* b /* src: GUESS (low) */ = (Struct_140217be0_b*)b__p;
-    Opaque_140217be0_child* child = (Opaque_140217be0_child*)b->unk60;  // src: GUESS (low)
+    Opaque_140217be0_child* child = (Opaque_140217be0_child*)b->animGraphHolder;  // src: GUESS (low)
     if (child != nullptr) {
         IAnimationGraphManagerHolder_UpdateAnimationGraphManager_Thunk(child, a->updateData);
     }

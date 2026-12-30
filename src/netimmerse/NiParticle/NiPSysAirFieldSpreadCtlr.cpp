@@ -76,7 +76,7 @@ namespace {
 // Struct_140fa60e0_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa60e0_threadBlock {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memoryTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa60e0_threadBlock) == 0x76C, "Struct_140fa60e0_threadBlock layout");
 }
@@ -188,7 +188,7 @@ NiPSysAirFieldSpreadCtlr* NiPSysAirFieldSpreadCtlr::CreateObject() {
     Opaque_140fa60e0_tlsArray* tlsArray = (Opaque_140fa60e0_tlsArray*)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     Struct_140fa60e0_threadBlock* threadBlock = (Struct_140fa60e0_threadBlock*)((char**)tlsArray)[tlsIndex];  // src: GUESS (medium)
-    TagScope_140fa60e0 tag((unsigned*)&threadBlock->unk768, 0x42);  // src: GUESS (medium)
+    TagScope_140fa60e0 tag((unsigned*)&threadBlock->memoryTag, 0x42);  // src: GUESS (medium)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     void** ctlr = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)

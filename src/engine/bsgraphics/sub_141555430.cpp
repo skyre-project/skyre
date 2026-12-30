@@ -5,7 +5,7 @@ namespace {
 // Struct_141555430_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141555430_cur {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* geometry;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
     char* next;  // 30  src: GUESS (low)
 };
@@ -30,7 +30,7 @@ extern "C" char sub_141555430(char* node /* src: GUESS (medium) */, float* axis 
     for (;;) {
         Struct_141555430_next* next = (Struct_141555430_next*)cur->next;  // src: GUESS (medium)
         if (next) {
-            float* curData = (float*)cur->unk10;  // src: GUESS (medium)
+            float* curData = (float*)cur->geometry;  // src: GUESS (medium)
             float* nextData = (float*)next->nextData;  // src: GUESS (medium)
             float curScore = ((axisY * curData[0x3A]) + (axisX * curData[0x39])) + (axisZ * curData[0x3B]);  // src: GUESS (medium)
             float nextScore = ((axisY * nextData[0x3A]) + (axisX * nextData[0x39])) + (axisZ * nextData[0x3B]);  // src: GUESS (medium)

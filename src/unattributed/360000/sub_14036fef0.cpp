@@ -25,7 +25,7 @@ extern "C" char sub_14036fef0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     Script_PutNumericIDInFloat(&refFormId, outFormIdPtr);
     // TLS slot holds the per-thread block; the debug flag lives at +0x600
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (low) (TLS block for debug flag)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         if (selectedRef)
             refName = selectedRef->GetFormEditorID();
         else

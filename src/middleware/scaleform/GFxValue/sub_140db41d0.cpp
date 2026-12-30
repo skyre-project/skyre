@@ -11,8 +11,8 @@ namespace {
 // Struct_140db41d0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db41d0_v4 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char numberValue[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char stringValue[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db41d0_v4) == 0x58, "Struct_140db41d0_v4 layout");
 }
@@ -42,10 +42,10 @@ extern "C" long long sub_140db41d0(GASFnCall* fnCall) {
         char* argumentValue = GASFnCall_Arg((char*)fnCall, 0);
         radixPrecision = GASValue_ToNumber((Val*)argumentValue, (char*)fnCall->Env);
     }
-    char* unk48 = (char*)&thisObject->unk48;
+    char* unk48 = (char*)&thisObject->numberValue;
     if (!thisObject)
         unk48 = (char*)0x68;
-    char* unk50 = (char*)&thisObject->unk50;
+    char* unk50 = (char*)&thisObject->stringValue;
     char* str = GASNumberUtil_ToString(*(double*)unk48, destStr, 0x40u, radixPrecision);
     if (!thisObject)
         unk50 = (char*)0x70;

@@ -7,7 +7,7 @@ namespace {
 // Struct_140e1daf0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e1daf0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char** unk18;  // 18
+    unsigned char** pages;  // 18  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ extern "C" unsigned char DAT_141a3df20[];
 
 extern "C" unsigned int sub_140e1daf0(void* reader /* src: GUESS (medium) */, unsigned int position /* src: GUESS (medium) */, int* edge /* src: GUESS (medium) */) {
     unsigned char buf[10];
-    unsigned char** pages = ((Struct_140e1daf0_a1*)(*(char**)reader))->unk18;
+    unsigned char** pages = ((Struct_140e1daf0_a1*)(*(char**)reader))->pages;
 
     unsigned int idx = position + 1;
     unsigned char b0 = pages[position >> 12][position & 0xFFF];

@@ -38,8 +38,8 @@ namespace {
 // Struct_1408f6810_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f6810_refPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f6810_refPtr) == 0x2C, "Struct_1408f6810_refPtr layout");
 }
@@ -217,8 +217,8 @@ long long FurnitureCameraState::End_1408f6810() {
     }
     long long result = (long long)refPtr;
     if (refPtr) {
-        BSHandleRefObject* refObj = (BSHandleRefObject*)&refPtr->unk20;  // src: GUESS (medium) embedded subobject of the ref-counted object
-        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refPtr->unk28, -1) - 1;  // src: GUESS (medium) refcount after release
+        BSHandleRefObject* refObj = (BSHandleRefObject*)&refPtr->handleRefObject;  // src: GUESS (medium) embedded subobject of the ref-counted object
+        unsigned int newRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refPtr->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
         result = newRefCount;
         if ((newRefCount & 0x3ff) == 0)
             return ((long long (*)(char*))(*(const BSHandleRefObject_vtbl**)refObj)->DeleteThis)((char*)refObj);

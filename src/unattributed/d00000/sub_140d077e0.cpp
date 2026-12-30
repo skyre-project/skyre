@@ -6,7 +6,7 @@ namespace {
 // Struct_140d077e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d077e0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d077e0_self) == 0x10, "Struct_140d077e0_self layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140d077e0_self) == 0x10, "Struct_140d077e0_self layo
 struct Opaque_140d077e0_self;
 
 extern "C" char sub_140d077e0(Opaque_140d077e0_self* self) {
-    volatile long* refCount = (volatile long*)((Struct_140d077e0_self*)self)->unk08;  // src: GUESS (medium)
+    volatile long* refCount = (volatile long*)((Struct_140d077e0_self*)self)->refCount;  // src: GUESS (medium)
     long cur = *refCount;  // src: GUESS (medium)
     if (!cur)
         return 0;

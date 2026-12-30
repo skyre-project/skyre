@@ -6,7 +6,7 @@ namespace {
 // Struct_141613900_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141613900_self {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* pageManager;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141613900_self) == 0x68, "Struct_141613900_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, vo
 extern "C" char DAT_141b58f90[];
 
 extern "C" void sub_141613900(Struct_141613900_self* self /* src: GUESS (medium) */) {
-    Opaque_141613900_handle* handle = (Opaque_141613900_handle*)(self->unk60);  // src: GUESS (low)
+    Opaque_141613900_handle* handle = (Opaque_141613900_handle*)(self->pageManager);  // src: GUESS (low)
     UIPageManager_NavigateToPage_ee420(handle, 6, 0, 0);
     return SendMarketplaceEvent_c1cc0(3u, str_UIMenuOK, 0, 0);
 }

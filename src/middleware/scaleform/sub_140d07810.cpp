@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140d07810_key) == 0x10, "Struct_140d07810_key layout
 namespace {
 // Struct_140d07810_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d07810_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* weakLib;                        // 10  src: GUESS (medium)
@@ -118,8 +118,8 @@ extern "C" unsigned sub_140d07810(Struct_140d07810_self* self, Struct_140d07810_
         if (p == 0) {
             ret = 4;
         } else {
-            p->unk00 = vtbl_1418ef390;
-            p->unk00 = vtbl_141a27a08;
+            p->vtbl = vtbl_1418ef390;
+            p->vtbl = vtbl_141a27a08;
             p->refCount = 1;
             p->weakLib = 0;
             p->keyInterface = 0;

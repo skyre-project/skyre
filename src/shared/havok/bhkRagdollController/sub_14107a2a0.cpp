@@ -10,7 +10,7 @@ namespace {
 // Struct_14107a2a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107a2a0_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -37,7 +37,7 @@ extern "C" int sub_14107a2a0(bhkRagdollController* obj /* src: GUESS (medium) */
         for (;;) {
             if (status == 1)
                 break;
-            int childStatus = sub_14107a2a0(*(bhkRagdollController**)((char*)node->unk118 + tableOff), ctx);  // src: GUESS (medium)
+            int childStatus = sub_14107a2a0(*(bhkRagdollController**)((char*)node->children + tableOff), ctx);  // src: GUESS (medium)
             ++idx;
             tableOff += 8;
             status = childStatus;

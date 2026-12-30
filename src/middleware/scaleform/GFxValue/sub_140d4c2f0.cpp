@@ -5,7 +5,7 @@ namespace {
 // Struct_140d4c2f0_unk40_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4c2f0_unk40_el {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* sprite;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4c2f0_unk40_el) == 0x10, "Struct_140d4c2f0_unk40_el layout");
 }
@@ -27,7 +27,7 @@ extern "C" void sub_140d4c2f0(GFxMovieRoot* self) {
     if (p->MovieLevels_Size) {
         unsigned long long k = 0;
         do {
-            GFxCharacter_CreateMatrix3D(((Struct_140d4c2f0_unk40_el*)p->MovieLevels)[k].unk08, nullptr);
+            GFxCharacter_CreateMatrix3D(((Struct_140d4c2f0_unk40_el*)p->MovieLevels)[k].sprite, nullptr);
             k = ++i;
         } while (k < p->MovieLevels_Size);
     }

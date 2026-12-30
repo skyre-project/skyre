@@ -8,7 +8,7 @@ namespace {
 // Struct_140ed3290_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ed3290_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed3290_arr) == 0x14, "Struct_140ed3290_arr layout");
 }
@@ -36,7 +36,7 @@ extern "C" void sub_140ed3290(BSTEventSource* self, Opaque_140ed3290_item* item 
     LockGuard g(((char*)&self->lock));  // src: GUESS (medium)
     if (self->notifying) {
         Struct_140ed3290_arr* arr = (Struct_140ed3290_arr*)&self->pendingRegisters;  // src: GUESS (medium)
-        if (FindIdx(*(void***)arr, arr->unk10, item) == 0xFFFFFFFFu) BSTArray_void_Push_d0ea0(arr, &item);
+        if (FindIdx(*(void***)arr, arr->count, item) == 0xFFFFFFFFu) BSTArray_void_Push_d0ea0(arr, &item);
     } else {
         if (FindIdx(self->sinks.items, self->sinks.size, item) == 0xFFFFFFFFu) BSTArray_void_Push_d0ea0(self, &item);
     }

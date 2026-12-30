@@ -8,7 +8,7 @@ namespace {
 // Struct_14123e520_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123e520_self {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123e520_self) == 0x6C, "Struct_14123e520_self layout");
 }
@@ -24,7 +24,7 @@ extern "C" unsigned sub_14123e520(Struct_14123e520_self* self /* src: GUESS (med
     allocFunctor[1] = self;
     try {
         // cap is the low 31 bits of the first dword; the array storage sits at +0x68
-        return BSTArrayBase_AddUninitialized(&self->unk68, allocFunctor, *(unsigned*)self & 0x7FFFFFFF, 8u);
+        return BSTArrayBase_AddUninitialized(&self->count, allocFunctor, *(unsigned*)self & 0x7FFFFFFF, 8u);
     } catch (...) {
         throw;
     }

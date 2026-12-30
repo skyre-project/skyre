@@ -68,7 +68,7 @@ namespace {
 // Struct_14088e140_tls_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088e140_tls_base {
     unsigned char _pad_0[0x6A0];
-    Struct_14088e140_c2* behaviorThread;  // 6A0  src: GUESS (medium)
+    Struct_14088e140_c2* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14088e140_tls_base) == 0x6A8, "Struct_14088e140_tls_base layout");
 }
@@ -218,7 +218,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     SKD_FN(14088e140);
     CombatPath** pathSlot = (CombatPath**)this;  // src: GUESS (confidence: low) (read off the code: pathSlot -> CombatPath)
     Struct_14088e140_tls_base* tls_base = (Struct_14088e140_tls_base*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_14088e140_c2* ctx = tls_base->behaviorThread;
+    Struct_14088e140_c2* ctx = tls_base->currentThread;
     Struct_14088e140_r8* combatCtx = (ctx->behaviorContext)->unk20;
 
     char* obj1_ptr;
@@ -239,7 +239,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     if (firstId) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.h, &firstGuard.p);
         obj1_ptr = firstGuard.p;
-        ctx = tls_base->behaviorThread;
+        ctx = tls_base->currentThread;
     }
     Opaque_14088e140_v28* firstRef = (Opaque_14088e140_v28*)obj1_ptr;
 
@@ -263,7 +263,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     if (secondId) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.p);
         secondActor = (Actor*)secondGuard.p;
-        ctx = tls_base->behaviorThread;
+        ctx = tls_base->currentThread;
     } else {
         secondActor = (Actor*)obj2_ptr;
     }
@@ -324,7 +324,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     }
 
     if (!(*pathSlot)) {
-        Struct_14088e140_c2* threadState = tls_base->behaviorThread;
+        Struct_14088e140_c2* threadState = tls_base->currentThread;
         CombatBehaviorThread_SetStatus((char*)threadState, (char*)1);
         CombatBehaviorThread_Ascend((char*)threadState);
     }

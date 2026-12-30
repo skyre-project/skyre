@@ -18,7 +18,7 @@ namespace {
 // Struct_140f81530_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f81530_target {
     void* targetData;                        // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f81530_target) == 0x10, "Struct_140f81530_target layout");
 }
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140f81530_target) == 0x10, "Struct_140f81530_target 
 namespace {
 // Struct_140f81210_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f81210_raw {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char elements[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f81210_raw) == 0x10, "Struct_140f81210_raw layout");
 }
@@ -194,8 +194,8 @@ void NiMorphData::LoadBinary(NiStream* stream /* src: GUESS (low) */) {
     Struct_140f81210_raw* raw = (Struct_140f81210_raw*)Elem::operator new[](count64 * 0x20 < count64 ? ~(size_t)0 : (count64 * 0x20 + 8 < count64 * 0x20 ? ~(size_t)0 : count64 * 0x20 + 8));  // src: GUESS (medium)
     Elem* arr;  // src: GUESS (medium)
     if (raw) {
-        raw->unk00 = count64;
-        arr = (Elem*)&raw->unk08;
+        raw->count = count64;
+        arr = (Elem*)&raw->elements;
         EHVectorConstructorIterator(arr, 0x20, count64, (void(__cdecl*)(void*))sub_140f81910, (void(__cdecl*)(void*))NiMorphData_MorphTarget_dtor);
     } else {
         arr = nullptr;
@@ -271,7 +271,7 @@ long long NiMorphData::SaveBinary_140f81530(NiStream* stream /* src: GUESS (high
         do {
             int vertsPerTarget = this->numVertsPerTarget;  // src: GUESS (medium) (cached count)
             Struct_140f81530_target* target = (Struct_140f81530_target*)((char*)this->morphTargets + 0x20 * targetIdx);  // src: GUESS (medium) (32-byte entry)
-            written = stream->SaveFixedString((long long*)&target->unk08);  // src: GUESS (low) (NiStream::SaveFixedString per entry)
+            written = stream->SaveFixedString((long long*)&target->name);  // src: GUESS (low) (NiStream::SaveFixedString per entry)
             if (vertsPerTarget) {
                 NiBinaryStream* out = stream->oStr;  // src: GUESS (low) (output stream object)
                 Opaque_140f81530_targetData* targetData = (Opaque_140f81530_targetData*)target->targetData;  // src: GUESS (low) (per-target data pointer)

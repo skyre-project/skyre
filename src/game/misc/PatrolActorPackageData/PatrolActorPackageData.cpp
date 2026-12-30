@@ -94,8 +94,8 @@ namespace {
 // Struct_1407bc590_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bc590_refObj {
     unsigned char _pad_0[0x20];
-    Struct_1407bc590_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1407bc590_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407bc590_refObj) == 0x30, "Struct_1407bc590_refObj layout");
 }
@@ -443,8 +443,8 @@ void PatrolActorPackageData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* nam
             BGSSaveGameBuffer_SaveFormID_39b00(apSaveGameBuffer, (unsigned long long)refObject, 0);
             if (refObj) {
                 // release the ref-counted object when its refcount drops to zero
-                if ((_InterlockedDecrement((volatile long*)&refObj->unk28) & 0x3ff) == 0)
-                    ((NiRefObject*)&refObj->unk20)->DeleteThis();
+                if ((_InterlockedDecrement((volatile long*)&refObj->refCount) & 0x3ff) == 0)
+                    ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
             }
             byteOffset += 4;
             --remainingCount;

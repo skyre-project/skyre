@@ -7,8 +7,8 @@ namespace {
 // Struct_140d74a10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d74a10_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x28];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char mutex[0x28];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char waitCondition[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d74a10_p) == 0x58, "Struct_140d74a10_p layout");
 }
@@ -23,8 +23,8 @@ extern "C" void sub_140d74a10(GVClass_141a2d400* self) {
     GVClass_141a2d400* p = self;
     *(void**)p = GSemaphore_vftable;
     p->acquireInterface = GSemaphore_vftable_GAcquireInterface;
-    GWaitConditionImpl_dtor(((Struct_140d74a10_p*)p)->unk50);
-    GMutex_dtor(((Struct_140d74a10_p*)p)->unk28);
+    GWaitConditionImpl_dtor(((Struct_140d74a10_p*)p)->waitCondition);
+    GMutex_dtor(((Struct_140d74a10_p*)p)->mutex);
     p->acquireInterface = GAcquireInterface_vftable;
     GWaitable_dtor(self);
 }

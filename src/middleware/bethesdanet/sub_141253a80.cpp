@@ -14,7 +14,7 @@ namespace {
 // Struct_141253a80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141253a80_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* account;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141253a80_self) == 0x40, "Struct_141253a80_self layout");
 }
@@ -24,7 +24,7 @@ extern "C" long long BSPlatform_Account_RetrieveExternalAccount_a4eb0(void* a, v
 extern "C" long long sub_141253a80(Struct_141253a80_self* self, Struct_141253a80_other* other) {
     long long r = -1;
     if (((char*)self)[9]) {
-        if (self->unk38) {
+        if (self->account) {
             // splitlocal_fix: retail stack record rsp+0x28..0x68 {tmp (retail v9) +0x0, callbackResult +0x38} as ONE object (were separate locals)
             alignas(16) unsigned char slf_tmp[0x8 + 0x40];
             using slf_tmp_t0 = char[56];
@@ -38,7 +38,7 @@ extern "C" long long sub_141253a80(Struct_141253a80_self* self, Struct_141253a80
             if (o) {
                 callbackResult = (***(long long (****)(void*, void*))&o)(o, tmp);
             }
-            r = BSPlatform_Account_RetrieveExternalAccount_a4eb0(self->unk38, tmp);
+            r = BSPlatform_Account_RetrieveExternalAccount_a4eb0(self->account, tmp);
         }
     }
     char* otherCallback = (char*)other->otherCallback;

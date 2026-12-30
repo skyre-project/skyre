@@ -10,7 +10,7 @@ namespace {
 // Struct_140611c50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140611c50_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140611c50_owner) == 0x10, "Struct_140611c50_owner layout");
 }
@@ -92,7 +92,7 @@ extern "C" int64_t sub_140611c50(Struct_140611c50_owner* owner /* src: GUESS (me
     }
 
     // callback slot lives at owner+8
-    FuncStorage* dst = (FuncStorage*)&owner->unk08;  // src: GUESS (medium)
+    FuncStorage* dst = (FuncStorage*)&owner->callback;  // src: GUESS (medium)
 
     {
         FuncStorage tmp1;  // src: GUESS (low)

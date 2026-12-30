@@ -18,9 +18,9 @@ namespace {
 // Struct_140461a70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140461a70_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     void* entries;  // 1A0  src: GUESS (low)
 };
@@ -43,7 +43,7 @@ extern "C" unsigned long long sub_140461a70(Struct_140461a70_self* self, u64* ke
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
     const Entry140461a70* entries = (const Entry140461a70*)self->entries;
     if (entries) {
-        const Entry140461a70* entry = &entries[hash & (self->unk0C - 1)];
+        const Entry140461a70* entry = &entries[hash & (self->capacity - 1)];
         if (entry->next) {
             bool found = false;
             do {
@@ -53,7 +53,7 @@ extern "C" unsigned long long sub_140461a70(Struct_140461a70_self* self, u64* ke
                 } else {
                     entry = entry->next;
                 }
-            } while (!found && entry != (const Entry140461a70*)self->unk18);
+            } while (!found && entry != (const Entry140461a70*)self->sentinel);
         }
     }
     return result;

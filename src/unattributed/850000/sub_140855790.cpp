@@ -8,7 +8,7 @@ namespace {
 // Struct_140855790_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140855790_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char map[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140855790_self) == 0x10, "Struct_140855790_self layout");
 }
@@ -35,6 +35,6 @@ extern "C" int sub_140855790(Struct_140855790_self* self /* src: GUESS (high) */
     unsigned keyCopy = key;  // src: GUESS (low)
     volatile long* ctlCopy = ctl;  // src: GUESS (medium)
     CtlRef guard(ctl);  // src: GUESS (high)
-    char insertStatus = BSTScatterTable_Insert_55240((char*)&self->unk08, &keyCopy, &ctlCopy);  // src: GUESS (medium)
+    char insertStatus = BSTScatterTable_Insert_55240((char*)&self->map, &keyCopy, &ctlCopy);  // src: GUESS (medium)
     return insertStatus;  // src: GUESS (low)
 }

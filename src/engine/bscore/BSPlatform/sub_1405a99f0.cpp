@@ -6,7 +6,7 @@
 namespace {
 // Struct_1405a99f0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405a99f0_refCounted {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -21,9 +21,9 @@ extern "C" char sub_1405a99f0(Struct_140575800* handle /* src: GUESS (medium) */
         Struct_1405a99f0_refCounted* refCounted = (Struct_1405a99f0_refCounted*)handle->controlBlock;  // src: GUESS (medium)
         if (refCounted && !_InterlockedDecrement((volatile long*)&refCounted->useCount)) {
             // last strong ref: destroy object, then drop weak ref
-            (*(void (**)(void*))(refCounted->unk00))(refCounted);
+            (*(void (**)(void*))(refCounted->vtbl))(refCounted);
             if (_InterlockedExchangeAdd((volatile long*)&refCounted->weakCount, -1) == 1)
-                (*(void (**)(void*))(((char*)refCounted->unk00) + 8))(refCounted);
+                (*(void (**)(void*))(((char*)refCounted->vtbl) + 8))(refCounted);
         }
         return 1;
     }

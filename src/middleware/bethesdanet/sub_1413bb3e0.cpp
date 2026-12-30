@@ -5,7 +5,7 @@
 namespace {
 // Struct_1413bb3e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413bb3e0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -35,7 +35,7 @@ extern "C" void* sub_1413bb3e0(void* object /* src: GUESS (low) */, void* accoun
     Struct_1413bb3e0_self* self = (Struct_1413bb3e0_self*)object;
     const wchar_t* contentType;
     bnet_Request_ctor_d39a0(object, 1, str_accountsRecoverPassword, 1, 0, v7);
-    self->unk00 = bnet_HttpRequest_void_t_vftable;
+    self->vtbl = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     ((void**)self)[0x4605] = ownedSlot[0];
     ((void**)self)[0x4606] = ownedSlot[1];
@@ -45,7 +45,7 @@ extern "C" void* sub_1413bb3e0(void* object /* src: GUESS (low) */, void* accoun
     bnet_Request_AddAgentHeader_4a520(object);
     contentType = (const wchar_t*)wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&contentType);
-    self->unk00 = DAT_141b069d8;
+    self->vtbl = DAT_141b069d8;
     bnet_Request_AddStandardHeaders(object);
     bnet_Request_AddHeader_d4050(object, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->jsonWriter);

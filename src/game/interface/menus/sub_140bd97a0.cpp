@@ -10,7 +10,7 @@ namespace {
 // Struct_140bd97a0_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd97a0_refData {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140bd97a0_refData) == 0x10, "Struct_140bd97a0_refData layout");
@@ -31,7 +31,7 @@ extern "C" __int64 sub_140bd97a0(Struct_140bd97a0_refData* refData /* src: GUESS
     unsigned short storedId;  // src: GUESS (medium)
     unsigned int formId;  // src: GUESS (medium)
     try {
-        storedId = refData->unk08;
+        storedId = refData->memSize;
         hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
         hkMemoryAllocator* target = tlsData->heap;  // src: GUESS (medium)
         // 0xFFFF marks "no stored id", so fall back to the caller's id

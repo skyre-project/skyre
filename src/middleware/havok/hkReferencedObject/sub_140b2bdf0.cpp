@@ -8,7 +8,7 @@ namespace {
 // Struct_140b2bdf0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b2bdf0_data {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* node;  // 50  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140b2bdf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2bdf0_self {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* rootNode;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2bdf0_self) == 0x88, "Struct_140b2bdf0_self layout");
 }
@@ -43,12 +43,12 @@ extern "C" long long sub_140b2bdf0(Struct_140b2bdf0_self* self) {
     arr.data = 0;
     arr.count = 0;
     arr.cap = 0x80000000u;
-    hkbUtils_collectNodesLeafFirst(self->unk80, self, 2, &arr, 0);
+    hkbUtils_collectNodesLeafFirst(self->rootNode, self, 2, &arr, 0);
     long long cnt = arr.count;
     if (arr.count > 0) {
         long long off = 0;
         do {
-            char* childNode = ((Struct_140b2bdf0_data*)((char*)arr.data + off))->unk50;
+            char* childNode = ((Struct_140b2bdf0_data*)((char*)arr.data + off))->node;
             void* typeInfo = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
             void* nodeClass = (*(void* (**)(void*, void*))(*(char**)typeInfo + 0x20))(typeInfo, childNode);
             if (*hkClass_isSuperClass(hkbClipGeneratorClass, &superOut, nodeClass) != 0)

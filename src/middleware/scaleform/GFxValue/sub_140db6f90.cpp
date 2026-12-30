@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140db6f90_self) == 0x38, "Struct_140db6f90_self layo
 namespace {
 // Struct_140db6f90_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db6f90_v4 {
-    Struct_140db6f90_unk00* unk00;  // 00
+    Struct_140db6f90_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -91,7 +91,7 @@ extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium
         RefCountImpl_Release(testStream);
         if (testStream->unk18) {
             GString_ctor_fc9d0(stringBuffer);
-            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk08)(testStream, str_random, stringBuffer);
+            (*(void (**)(void*, const char*, void*))(testStream->vtbl)->unk08)(testStream, str_random, stringBuffer);
             randomText = strtoul_a98f4((const char*)((stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull) + 0xC), 0, 10);
             if (_InterlockedExchangeAdd((volatile long*)&((Struct_140db6f90_xFFFFFFFFFFFFFFFCull*)(stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull));
@@ -99,7 +99,7 @@ extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium
             randomText = RandomCMWCNext();
             BSMemStream_ctor(streamBuffer, randomText);
             GLongFormatter_Convert(streamBuffer);
-            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk10)(testStream, str_random, (void*)streamBuffer[5]);
+            (*(void (**)(void*, const char*, void*))(testStream->vtbl)->unk10)(testStream, str_random, (void*)streamBuffer[5]);
             streamBuffer[3] = (unsigned long long)vftable_GString_InitStruct;
             sub_140d70770((void**)streamBuffer);
         }

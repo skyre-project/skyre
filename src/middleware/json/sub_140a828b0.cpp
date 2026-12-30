@@ -7,8 +7,8 @@ namespace {
 // Struct_140a828b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a828b0_a2 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* start;                        // 08  src: GUESS (medium)
+    char* end;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a828b0_a2) == 0x18, "Struct_140a828b0_a2 layout");
 }
@@ -27,9 +27,9 @@ struct JsonValue {  // 0x28 bytes
 }  // namespace
 
 extern "C" unsigned char sub_140a828b0(char* parser /* src: GUESS (medium) */, Struct_140a828b0_a2* token /* src: GUESS (medium) */, void* outValue /* src: GUESS (medium) */) {
-    char* cur = token->unk08;
+    char* cur = token->start;
     char first = *cur;
-    char* end = token->unk10;
+    char* end = token->end;
     unsigned long long threshold = 0xCCCCCCCCCCCCCCCull;
     if (first == '-') {
         ++cur;

@@ -65,7 +65,7 @@ struct Struct_140bba0c0_x50 {
 namespace {
 // Struct_140bb9c10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb9c10_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x88];
     float targetLocation;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
@@ -235,7 +235,7 @@ struct Opaque_140bba2e0_ro;
 namespace {
 // Struct_140bba2e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bba2e0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     long long userData;  // 30  src: GUESS (low) (field of BSLookAtModifier)
     unsigned char _pad_38[0x10];
@@ -350,13 +350,13 @@ BSLookAtModifier* BSLookAtModifier::Construct_140bb9c10() {
     this->cachedBindables.size = 0;
     *(uint32_t*)&this->cachedBindables.capacityAndFlags = 0x80000000;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     this->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&this->name);  // src: GUESS (low)
     this->id = 0xFFFF;
     this->cloneState = 0;
     this->enable = 1;
-    self->unk00 = BSLookAtModifier_vftable;
+    self->vtbl = BSLookAtModifier_vftable;
     this->lookAtTarget = 1;
     this->bonesData = nullptr;
     this->bonesSize = 0;
@@ -647,9 +647,9 @@ void* BSLookAtModifier::Construct_140bba2e0(BSLookAtModifier* mod /* name src: F
     SKD_FN(140bba2e0);
     Struct_140bba2e0_self* self /* src: GUESS (high) */ = (Struct_140bba2e0_self*)this;
     hkbNode_ctor((void**)self, (char*)mod);
-    self->unk00 = hkbModifier_vftable;
+    self->vtbl = hkbModifier_vftable;
     self->enable = mod->enable;
-    self->unk00 = BSLookAtModifier_vftable;
+    self->vtbl = BSLookAtModifier_vftable;
     self->lookAtTarget = mod->lookAtTarget;
     self->bonesData = 0;
     self->bonesCount = 0;

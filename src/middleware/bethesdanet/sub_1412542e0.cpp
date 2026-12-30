@@ -6,7 +6,7 @@ namespace {
 // Struct_1412542e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412542e0_a1 {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* modsService;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412542e0_a1) == 0xE8, "Struct_1412542e0_a1 layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long sub_1412542e0(Struct_1412542e0_a1* self /* src: GUESS (medi
     long long result = -1;
     if (((char*)self)[9]) {
         if (((char*)self)[0xA]) {
-            void* unkE0 = self->unkE0;
+            void* unkE0 = self->modsService;
             if (unkE0) {
                 // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v11) +0x0, v12 +0x38} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_buf[0x8 + 0x40];
@@ -39,7 +39,7 @@ extern "C" long long sub_1412542e0(Struct_1412542e0_a1* self /* src: GUESS (medi
                 void** unk38 = (void**)object->function;
                 if (unk38) {
                     copy = (*(long long (**)(void*, void*))(*(char**)unk38 + 0))(unk38, buf);
-                    unkE0 = self->unkE0;
+                    unkE0 = self->modsService;
                 }
                 result = BSPlatform_Mods_UpdateContent(unkE0, updateContext, buf);
             }

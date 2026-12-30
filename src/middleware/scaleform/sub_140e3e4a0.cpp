@@ -6,7 +6,7 @@ namespace {
 struct Struct_140e3e4a0_obj {
     unsigned char _pad_0[0x18];
     void* ref;                        // 18  src: GUESS (low)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3e4a0_obj) == 0x28, "Struct_140e3e4a0_obj layout");
 }
@@ -19,7 +19,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140e3e4a0(long long* handle /* src: GUESS (medium) */) {
     Struct_140e3e4a0_obj* obj = (Struct_140e3e4a0_obj*)*handle;  // src: GUESS (medium)
     if (obj) {
-        DestroyEntryArray((long long*)&obj->unk20);
+        DestroyEntryArray((long long*)&obj->entries);
         int* ref = (int*)obj->ref;  // src: GUESS (medium)
         if (ref) {
             // Last reference: destroy the held object, then free it via the manager.

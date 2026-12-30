@@ -36,7 +36,7 @@ NiObject* BSShaderTextureSet::CreateObject() {
     SKD_FN(14153b2e0);
     unsigned int tlsSlotIndex = g_tls_index;  // src: GUESS (medium) (index into TLS array)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlotIndex * 8);  // src: GUESS (medium) (per-thread block)
-    TagScope tag((unsigned*)&tlsData->allocTag, 0x3d);
+    TagScope tag((unsigned*)&tlsData->memContext, 0x3d);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSShaderTextureSet* textureSet = (BSShaderTextureSet*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (high) (0x58-byte allocation)

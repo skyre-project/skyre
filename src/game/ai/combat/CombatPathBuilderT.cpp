@@ -28,8 +28,8 @@ namespace {
 // Struct_140894a40_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140894a40_this {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x40];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char startLocation[0x40];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rayCastPaths[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140894a40_this) == 0x98, "Struct_140894a40_this layout");
 }
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140894a40_this) == 0x98, "Struct_140894a40_this layo
 namespace {
 // Struct_140894920_flank: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140894920_flank {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x160];
     char* request;  // 168  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_170[0x70];
@@ -107,7 +107,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGo
         flank->unk254 = 0;
         flank->sentinel = g_BSTDerivedCreator_CreateImpl_93470_data;
         flank->unk268 = 0;
-        flank->unk00 = CombatNavmeshSearchT_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank_vftable;
+        flank->vtbl = CombatNavmeshSearchT_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank_vftable;
         char* owner = flank->request;  // src: GUESS (low)
         // virtual slot 0x38 decides whether the flank is rejected (state 2)
         if (!((CombatPathingRequest*)owner)->SetupSearch((CombatNavmeshSearch*)flank))
@@ -123,8 +123,8 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGo
 // Scalar deleting destructor for the object at a1 (array-dtor +0x90, member +0x50, base, optional free).
 CombatPathBuilderT* CombatPathBuilderT::DeletingDtor_CombatPathBuilderStandard_CombatPathingGoalPolicyFlank(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140894a40);
-    CRT_EHVectorDestructorIterator(((Struct_140894a40_this*)this)->unk90, 0x88, 2, (void (*)(void*))CombatRayCastPath_dtor);  // src: GUESS (low)
-    BSPathingLocation_dtor_b6ab0(((Struct_140894a40_this*)this)->unk50);  // src: GUESS (low)
+    CRT_EHVectorDestructorIterator(((Struct_140894a40_this*)this)->rayCastPaths, 0x88, 2, (void (*)(void*))CombatRayCastPath_dtor);  // src: GUESS (low)
+    BSPathingLocation_dtor_b6ab0(((Struct_140894a40_this*)this)->startLocation);  // src: GUESS (low)
     ((CombatPathBuilder*)this)->Destruct();  // src: GUESS (low)
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x1a0);

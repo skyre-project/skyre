@@ -10,7 +10,7 @@ struct Struct_1415ed600_page {
     unsigned char _pad_0[0x31C];
     unsigned int count;                // 31C  how many banners it waits for  src: GUESS (low)
     unsigned int unk320;                // 320  how many have come
-    bool unk324;                        // 324  it is done
+    bool isDone;                        // 324  it is done  src: GUESS (medium)
     unsigned char _pad_325[0x1B];
 };
 static_assert(sizeof(Struct_1415ed600_page) == 0x340, "Struct_1415ed600_page layout");
@@ -27,7 +27,7 @@ extern "C" void sub_1415ed600(Struct_1415ed600_page* page /* src: GUESS (high) *
     const unsigned int count = (unsigned int)(banners->items.last - banners->items.first);  // src: GUESS (high)
     page->count = count;
     if (count == 0)
-        page->unk324 = true;
+        page->isDone = true;
     else
         page->count = count > kMostBanners ? kMostBanners : count;
 }

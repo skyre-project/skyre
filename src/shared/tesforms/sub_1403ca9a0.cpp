@@ -7,7 +7,7 @@
 namespace {
 // Struct_1403ca9a0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ca9a0_out {
-    void* unk00;  // 00
+    void* textureSet;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ca9a0_out) == 0x8, "Struct_1403ca9a0_out layout");
 }
@@ -20,6 +20,6 @@ extern "C" bool sub_1403ca9a0(BGSLoadGameBuffer* query /* src: GUESS (low) */, S
     int key = 0;  // src: GUESS (medium) filled by sub_140637ab0
     bool found = query->ReadTag3(&key);  // src: GUESS (medium) status result
     TESForm* form = TESForm_GetFormByNumericID((unsigned)key);  // src: GUESS (medium) resolved form
-    out->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSTextureSet_TypeDescriptor, 0);
+    out->textureSet = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSTextureSet_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140d8f260_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8f260_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d8f260_v5) == 0x18, "Struct_140d8f260_v5 layout");
@@ -31,7 +31,7 @@ extern "C" long long sub_140d8f260(GASFnCall* self /* src: GUESS (medium) */) {
         self->NArgs - 1,
         0x20 * environment->Stack_Pages_Size - 0x21 + (int)(((long long)(int64_t)environment->Stack - (long long)(int64_t)environment->Stack_pPageStart) >> 5));
     Struct_140d8f260_v5* eventNameNode = (Struct_140d8f260_v5*)eventName;
-    if ((eventNameNode->unk10)-- == 1)
+    if ((eventNameNode->refCount)-- == 1)
         return reinterpret_cast<long long (*)(Obj*)>(GASStringNode_ReleaseNode)((Obj*)eventNameNode);
     return result;
 }

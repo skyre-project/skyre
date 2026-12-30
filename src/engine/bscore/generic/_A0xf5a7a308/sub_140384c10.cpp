@@ -9,7 +9,7 @@ namespace {
 // Struct_140384c10_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140384c10_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140384c10_refObj) == 0x10, "Struct_140384c10_refObj layout");
@@ -21,7 +21,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" _A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole* sub_140384c10(_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectToConsole* self /* src: GUESS (medium) */, char freeFlags /* src: GUESS (medium) */) {
     // Drop the held object's refcount (at +8); destroy it when this was the last reference.
     Struct_140384c10_refObj* refObj = (Struct_140384c10_refObj*)self->vm;  // src: GUESS (medium)
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     // Reset the vtable pointer to this class's.
     *((void**)self) = MagicTarget_ForEachActiveEffectVisitor_vftable;

@@ -8,8 +8,8 @@ namespace {
 // Struct_140b4a4d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b4a4d0_p {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int columnCount;                 // 20  src: GUESS (medium)
+    unsigned int rowCount;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4a4d0_p) == 0x28, "Struct_140b4a4d0_p layout");
 }
@@ -34,10 +34,10 @@ uint32_t hkpTriSampledHeightFieldCollection::getNextKey_140b4a4d0(uint32_t key /
     uint32_t y = key >> 16;
     uint32_t x = ((key >> 1) & 0x7FFF) + 1;
 
-    if (x == p->unk20 - 1) {
+    if (x == p->columnCount - 1) {
         x = 0;
         ++y;
-        if (y == p->unk24 - 1)
+        if (y == p->rowCount - 1)
             return 0xFFFFFFFFu;
     }
 

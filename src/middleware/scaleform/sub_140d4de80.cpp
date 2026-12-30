@@ -40,7 +40,7 @@ namespace {
 // Struct_140d4de80_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4de80_a2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char targetValue[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4de80_a2) == 0xA8, "Struct_140d4de80_a2 layout");
 }
@@ -91,7 +91,7 @@ extern "C" long long sub_140d4de80(GFxMovieRoot* self, Struct_140d3f930* pentry,
             void* movieCtx = ((void* (*)(void*))obj1->vtbl->vf1C)(obj1);
             void* unkC0 = pentry->cssLoader;
             Struct_140d4de80_vt* vt = (Struct_140d4de80_vt*)*(void**)unkC0;
-            long long styleSheet = GASValue_ToObject((char*)((Struct_140d4de80_a2*)pentry)->unkA0, (long long*)movieCtx);
+            long long styleSheet = GASValue_ToObject((char*)((Struct_140d4de80_a2*)pentry)->targetValue, (long long*)movieCtx);
             (*(void (**)(void*, void*, long long))vt->unk10)(unkC0, movieCtx, styleSheet);
         }
         release_void(builtUrl);

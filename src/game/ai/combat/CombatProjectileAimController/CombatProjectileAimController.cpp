@@ -50,7 +50,7 @@ namespace {
 // Struct_14080b650_pA8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080b650_pA8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_14080b650_pA8) == 0x18, "Struct_14080b650_pA8 layout");
 }
@@ -59,9 +59,9 @@ namespace {
 // Struct_14080c820_lookupId: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080c820_lookupId {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (low) (field of CombatController)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
     long long resolvedObj;  // D0  src: GUESS (low)
 };
@@ -490,7 +490,7 @@ CombatProjectileAimController* CombatProjectileAimController::Construct(void* ct
     this->ownerID = flags;
 
     Struct_14080b650_pA8* pA8 = (Struct_14080b650_pA8*)this->fireNode;  // src: GUESS (medium)
-    char** other = pA8 ? (char**)&pA8->unk10 : (char**)InputEvent_QUserEvent_7eed0();
+    char** other = pA8 ? (char**)&pA8->name : (char**)InputEvent_QUserEvent_7eed0();
     BSFixedString_assign_b11e0((char**)&this->fireNodeName, other);
 
     return this;
@@ -742,8 +742,8 @@ char CombatProjectileAimController::RefreshCachedTarget() {
     long long resolvedObj;  // src: GUESS (low)
     if (!lookupId) {
         resolvedObj = 0;
-    } else if (!lookupId->unkC8) {
-        lookupId = (Struct_14080c820_lookupId*)lookupId->unk28;
+    } else if (!lookupId->cacheCount) {
+        lookupId = (Struct_14080c820_lookupId*)lookupId->attackerHandle;
         resolvedObj = 0;
     } else {
         resolvedObj = lookupId->resolvedObj;

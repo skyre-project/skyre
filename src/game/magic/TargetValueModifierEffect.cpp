@@ -13,7 +13,7 @@ namespace {
 // Struct_1405e5660_avInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e5660_avInfo {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (low) (field of ActorValueInfo)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_1405e5660_avInfo) == 0x68, "Struct_1405e5660_avInfo layout");
@@ -41,8 +41,8 @@ int TargetValueModifierEffect::Start_1405e5660() {
         return ((int (*)(void*))(*(const TargetValueModifierEffect_vtbl**)this)->ModifyOnStart)(this);
     }
     Struct_1405e5660_avInfo* avInfo = (Struct_1405e5660_avInfo*)*(char**)(g_ActorValueList_ctor_pTable + 8 * (long long)(int)this->actorValue + 8);  // src: GUESS (low) (global table entry indexed by actorValue)
-    int shiftedFlags = avInfo->unk60 >> 8;  // src: GUESS (low) (high bits of table flags)
-    if ((avInfo->unk60 & 0x100) == 0)
+    int shiftedFlags = avInfo->flags >> 8;  // src: GUESS (low) (high bits of table flags)
+    if ((avInfo->flags & 0x100) == 0)
         this->magnitude = scaledValue / this->duration;
     return shiftedFlags;  // src: GUESS (low)
 }

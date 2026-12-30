@@ -10,7 +10,7 @@ namespace {
 // Struct_140cf5c00_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf5c00_v17 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf5c00_v17) == 0x14, "Struct_140cf5c00_v17 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140cf5c00_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf5c00_v12 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf5c00_v12) == 0x14, "Struct_140cf5c00_v12 layout");
 }
@@ -58,11 +58,11 @@ extern "C" char sub_140cf5c00(void** self, void* pdata /* src: GUESS (medium) */
     } stringValue;
     stringValue.ref = (char*)textNode;
     stringValue.tag[0] = 5;
-    ++textNode->unk10;
+    ++textNode->refCount;
     GFxMovieRoot_ASValue2GFxValue(*self, environment, stringValue.tag, pval);
     GASValue_dtor(stringValue.tag);
     Struct_140cf5c00_v12* stringRef = (Struct_140cf5c00_v12*)textNode;
-    if (--stringRef->unk10 == 0)
+    if (--stringRef->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)stringRef);
     return 1;
 }

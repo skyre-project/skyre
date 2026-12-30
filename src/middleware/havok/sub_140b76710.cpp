@@ -7,8 +7,8 @@ namespace {
 // Struct_140b76710_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b76710_out {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* atoms;                        // 10  src: GUESS (medium)
+    int atomsSize;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140b76710_out) == 0x20, "Struct_140b76710_out layout");
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140b76710_out) == 0x20, "Struct_140b76710_out layout
 extern "C" void* sub_140b76710(hkpBreakableConstraintData* self, Struct_140b76710_out* out) {
     hkpConstraintData* obj = self->constraintData;
     obj->getConstraintInfo(out);
-    out->unk18 = 0x18;
-    out->unk10 = &self->atoms;
+    out->atomsSize = 0x18;
+    out->atoms = &self->atoms;
     return &self->atoms;
 }

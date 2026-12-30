@@ -7,7 +7,7 @@
 namespace {
 // Struct_1407d8f20_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d8f20_outObj {
-    void* unk00;  // 00
+    void* animObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d8f20_outObj) == 0x8, "Struct_1407d8f20_outObj layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_1407d8f20(BGSLoadGameBuffer* name /* src: GUESS (low) */, St
     bool found = name->ReadTag3(&formKey);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formKey);  // src: GUESS (medium)
     // Cast to the ANIO type via RTTI; result goes to the caller's out pointer.
-    outObj->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObjectANIO_TypeDescriptor, 0);
+    outObj->animObject = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObjectANIO_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

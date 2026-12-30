@@ -8,7 +8,7 @@
 namespace {
 // Struct_1412aec00_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aec00_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* callable;                        // 08  src: GUESS (medium)
     void* destroyFn;                        // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -48,7 +48,7 @@ extern "C" void** sub_1412aec00(void** source /* src: GUESS (medium) */, void** 
     Slot s1;
     Slot s2;
     Struct_1412aec00_v4* newCallback = (Struct_1412aec00_v4*)(*g_bnet_ModDetails_dtor_pItem)(0x4d0);
-    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
     void* callable = source[1];
     Slot* slot;
     unsigned char cleanupFlags;
@@ -87,7 +87,7 @@ extern "C" void** sub_1412aec00(void** source /* src: GUESS (medium) */, void** 
     newCallback->unk4C8 = 0;
     newCallback->unk78 = source[0xf];
     newCallback->unk4C0 = source[0x98];
-    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
+    newCallback->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
     *out = newCallback;
     out[1] = (void*)bnet_DeleteObject_a8fe0;
     return out;

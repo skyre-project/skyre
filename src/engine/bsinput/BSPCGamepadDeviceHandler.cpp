@@ -11,7 +11,7 @@
 namespace {
 // Struct_140e12020_device: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e12020_device {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC8];
     void* handler;  // D0  src: GUESS (medium)
 };
@@ -90,7 +90,7 @@ void** BSPCGamepadDeviceHandler::InitializeDelegate() {
                     if (mem) {
                         memset(mem, 0, 0x1F8);
                         BSGamepadDevice_ctor(device);
-                        device->unk00 = BSPCOrbisGamepadDevice_vftable;
+                        device->vtbl = BSPCOrbisGamepadDevice_vftable;
                     } else {
                         device = 0;
                     }
@@ -112,7 +112,7 @@ void** BSPCGamepadDeviceHandler::InitializeDelegate() {
         if (mem) {
             memset(mem, 0, 0x128);
             BSGamepadDevice_ctor(device);
-            device->unk00 = BSWin32GamepadDevice_vftable;
+            device->vtbl = BSWin32GamepadDevice_vftable;
         } else {
             device = 0;
         }

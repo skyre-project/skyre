@@ -8,7 +8,7 @@ struct TESForm;
 namespace {
 // Struct_14017a9e0_outForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017a9e0_outForm {
-    void* unk00;  // 00
+    void* package;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017a9e0_outForm) == 0x8, "Struct_14017a9e0_outForm layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_14017a9e0(BGSLoadGameBuffer* self /* src: GUESS (medium) */,
     unsigned int formId = 0;  // out-param of sub_140637ab0 (src: GUESS (low))
     bool ok = self->ReadTag3((int*)&formId);  // src: GUESS (low)
     TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
-    outForm->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESPackage_TypeDescriptor, 0);
+    outForm->package = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESPackage_TypeDescriptor, 0);
     return ok;  // src: GUESS (low)
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_1409a8790_args: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a8790_args {
     unsigned char _pad_0[0x28];
-    double unk28;  // 28
+    double number;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a8790_args) == 0x30, "Struct_1409a8790_args layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_140ceee40(char* manager, void* data, int kind, int size);
 extern "C" void sub_1407aea30(char* player);
 
 extern "C" void sub_1409a8790(FxDelegateArgs* args) {
-    const double choice = ((Struct_1409a8790_args*)args->_args)->unk28;  // the number in the second argument
+    const double choice = ((Struct_1409a8790_args*)args->_args)->number;  // the number in the second argument
     sub_140ceed00(ControlMap_pInstance, choice != 0.0 ? 4 : 2);
     ControlMap_ResolveLinkedMappings(ControlMap_pInstance);
     if (bInvertMovementThumbstick_Controls)

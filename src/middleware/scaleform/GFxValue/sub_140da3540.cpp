@@ -7,7 +7,7 @@ namespace {
 // Struct_140da3540_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140da3540_a1 {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double numberValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da3540_a1) == 0x10, "Struct_140da3540_a1 layout");
 }
@@ -20,6 +20,6 @@ extern "C" void sub_140da3540(Val* self, GASEnvironment* environment, Val* objec
     double unk08 = rightNumber * GASValue_ToNumber(self, (char*)environment);
     if (*(unsigned char*)self >= 5)
         GASValue_DropRefs((unsigned char*)self);
-    ((Struct_140da3540_a1*)self)->unk08 = unk08;
+    ((Struct_140da3540_a1*)self)->numberValue = unk08;
     *(unsigned char*)self = 3;
 }

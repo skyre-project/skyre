@@ -45,7 +45,7 @@ namespace {
 // Struct_140acb5a0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acb5a0_data {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* nodeTemplate;  // 50  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_140acb5a0_data_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140acb5a0_data_b {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* node;  // 50  src: GUESS (medium)
 };
 }
 
@@ -475,7 +475,7 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
             ptrdiff_t offset = 0;
             do {
                 HkArray90* cur = (HkArray90*)this->activeNodes;
-                BGSGamebryoSequenceGenerator* node = *(BGSGamebryoSequenceGenerator**)&((Struct_140acb5a0_data*)((char*)cur->data + offset))->unk50;  // src: GUESS (confidence: low) (read off the code: node -> BGSGamebryoSequenceGenerator)
+                BGSGamebryoSequenceGenerator* node = *(BGSGamebryoSequenceGenerator**)&((Struct_140acb5a0_data*)((char*)cur->data + offset))->nodeTemplate;  // src: GUESS (confidence: low) (read off the code: node -> BGSGamebryoSequenceGenerator)
                 BGSGamebryoSequenceGenerator* clone = (BGSGamebryoSequenceGenerator*)hkbBehaviorGraph_getNodeClone_ce3b0((char*)this, node);
                 if ((uint8_t)(clone->cloneState - 2) <= 1u) {
                     ((void (*)(RefObj_140acb5a0* obj))hkReferencedObject_RemoveReference)((RefObj_140acb5a0*)clone);
@@ -505,7 +505,7 @@ void hkbBehaviorGraph::Destruct_140acb5a0() {
             if (count > 0) {
                 int64_t offset = 0;
                 do {
-                    void* obj = ((Struct_140acb5a0_data_b*)((char*)tempArr.data + offset))->unk50;
+                    void* obj = ((Struct_140acb5a0_data_b*)((char*)tempArr.data + offset))->node;
                     ((void (*)(void*, int))((const PolymorphicObject_vtbl*)(*(uintptr_t*)obj))->DeletingDtor)(obj, 0);
                     offset += 0x90;
                     --count;

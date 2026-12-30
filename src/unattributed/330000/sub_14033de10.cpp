@@ -25,7 +25,7 @@ extern "C" char sub_14033de10(TESObjectREFR* self /* src: GUESS (medium) */, s64
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     *result = flag;
     // Debug trace when the per-thread flag at +0x600 is set.
-    if (tlsBase[tlsIndex]->unk600)
+    if (tlsBase[tlsIndex]->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_FavorStateF, flag);
     return 1;
 }

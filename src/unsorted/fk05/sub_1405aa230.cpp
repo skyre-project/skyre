@@ -7,7 +7,7 @@ namespace {
 // Struct_1405aa230_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405aa230_ptr {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int resultCode;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405aa230_ptr) == 0x1C, "Struct_1405aa230_ptr layout");
 }
@@ -73,10 +73,10 @@ struct TempVec {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1405aa230(SharedObj owner /* src: GUESS (medium) */) {
-    if (BSPlatform_IsErrorResult(((Struct_1405aa230_ptr*)owner.ptr)->unk18)) {
+    if (BSPlatform_IsErrorResult(((Struct_1405aa230_ptr*)owner.ptr)->resultCode)) {
         return false;
     }
-    unsigned int status = ((Struct_1405aa230_ptr*)owner.ptr)->unk18;
+    unsigned int status = ((Struct_1405aa230_ptr*)owner.ptr)->resultCode;
     if (status == 0) {
         MarketplaceContentCollection_AddOrUpdateContent(owner.ptr + 0x38);
     } else {

@@ -12,7 +12,7 @@ struct Opaque_1409bc750_lockState;
 namespace {
 // Struct_1409bc750_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409bc750_entry {
-    void* unk00;                        // 00
+    void* handle;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bc750_entry) == 0x10, "Struct_1409bc750_entry layout");
@@ -37,7 +37,7 @@ int SkyrimScript__ObjectBindPolicy::HandleObjectDeletion(unsigned long long key 
 
     Struct_1409bc3f0* entries = (Struct_1409bc3f0*)this->boundHandles.entries;
     if (entries && (entry = &((Struct_1409bc750_entry*)entries)[((size_t)(this->boundHandles.capacity - 1) & hash)], entry->next)) {
-        while (entry->unk00 != (void*)key) {
+        while (entry->handle != (void*)key) {
             entry = (Struct_1409bc750_entry*)entry->next;
             if ((void**)entry == (void**)this->boundHandles.sentinel)
                 goto LABEL_5;

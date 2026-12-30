@@ -25,7 +25,7 @@ namespace {
 // Struct_14048efa0_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14048efa0_arContext {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long execState;  // 08  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_14048ef20_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14048ef20_inner {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* location;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048ef20_inner) == 0x28, "Struct_14048ef20_inner layout");
 }
@@ -134,7 +134,7 @@ long long BGSProcedureUseMagic::InitExecState(long long** arContext /* name src:
 
 // the child is there and its vtable slot 0x90 says yes
 static __forceinline bool HasReadyChild(Struct_14048ef20_inner* inner) {
-    return inner->unk20 && (*(unsigned char (**)(void*))(*(char**)inner->unk20 + 0x90))(inner->unk20);
+    return inner->location && (*(unsigned char (**)(void*))(*(char**)inner->location + 0x90))(inner->location);
 }
 
 // sub_14048ef20  name: BGSProcedureUseMagic::InitActorLocation  // src: LE_MAP (?InitActorLocation@BGSProcedureUseMagic@@UBEXAAVBGSProcessContext@@AAVBGSVisitProceduresInitActorLocation@@@Z, matched by vtable slot 0xa of BGSProcedureUseMagic)
@@ -148,7 +148,7 @@ void BGSProcedureUseMagic::InitActorLocation(Struct_14048ef20* arContext /* name
         if (!HasReadyChild(inner))
             return;
     }
-    BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, inner->unk20);
+    BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, inner->location);
 }
 
 // sub_14048efa0  name: BGSProcedureUseMagic::Process  // src: LE_MAP (?Process@BGSProcedureUseMagic@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureUseMagic)
@@ -171,7 +171,7 @@ void BGSProcedureUseMagic::Process(long long* arContext /* name src: FO4_PDB */)
     if (actorRef->currentProcess == nullptr)
         return;
 
-    ProcedureMagicCastSlot* slot = (ProcedureMagicCastSlot*)((Struct_14048efa0_arContext*)arContext)->unk08;  // src: GUESS (low)
+    ProcedureMagicCastSlot* slot = (ProcedureMagicCastSlot*)((Struct_14048efa0_arContext*)arContext)->execState;  // src: GUESS (low)
     BGSAIWorldLocationRefRadius* handler = (BGSAIWorldLocationRefRadius*)slot->castLocation;  // src: GUESS (low)
     if (!handler || !handler->IsValid()) {
         ((void (*)(void*, long long*))(*(const BGSProcedureUseMagic_vtbl**)this)->InitExecState)(this, arContext);

@@ -29,7 +29,7 @@ namespace {
 // Struct_14082e360_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082e360_target {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082e360_target) == 0xC0, "Struct_14082e360_target layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14082e4e0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082e4e0_src {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int maxRange;  // 30  src: GUESS (low) (field of CombatInventoryItemTorch)
 };
 static_assert(sizeof(Struct_14082e4e0_src) == 0x34, "Struct_14082e4e0_src layout");
 }
@@ -190,7 +190,7 @@ float CombatInventoryItemTorch::GetFuelPercent(CombatController* self__p) {
     } else {
         resolvedCopy = (char*)target;
     }
-    ActorValueOwner* subObj = (ActorValueOwner*)&target->unkB8;  // src: GUESS (medium) (sub-object whose vtbl slot 1 is called)
+    ActorValueOwner* subObj = (ActorValueOwner*)&target->actorValueOwner;  // src: GUESS (medium) (sub-object whose vtbl slot 1 is called)
     float raw = subObj->GetActorValue(9);  // src: GUESS (low) (raw value from vtbl call)
     float scaled = raw * kFloat_0p01_copy3;  // src: GUESS (medium) (value scaled by 0.01f per header comment)
     return scaled;  // src: GUESS (low)
@@ -209,7 +209,7 @@ CombatInventoryItemTorch* CombatInventoryItemTorch::CreateFromCII() {
         return nullptr;
     torch->Construct_14082cc90((void*)src);  // src: GUESS (low)
     (*(void**)(torch)) = CombatInventoryItemTorch_vftable;
-    *(uint32_t*)&torch->maxRange = ((Struct_14082e4e0_src*)src)->unk30;
+    *(uint32_t*)&torch->maxRange = ((Struct_14082e4e0_src*)src)->maxRange;
     return torch;  // src: GUESS (low)
 }
 

@@ -28,7 +28,7 @@ extern "C" char sub_1403699c0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
 
     char res = Script_ShouldAttackKillConditionFunction(apRefObject, (char*)target, nullptr, (unsigned long long*)arReturnValue);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_ShouldAttackKillF, *(double*)arReturnValue);
     }
     return res;

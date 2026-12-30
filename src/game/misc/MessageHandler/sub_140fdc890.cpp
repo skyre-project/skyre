@@ -19,7 +19,7 @@ namespace {
 // Struct_140fdc890_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fdc890_result {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fdc890_result) == 0x76C, "Struct_140fdc890_result layout");
 }
@@ -43,7 +43,7 @@ extern "C" void* sub_140fdc890() {
     ModuleTlsBlock** tls_block = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (gs:[58] TLS array)
     unsigned tls_index = g_tls_index;  // src: GUESS (medium) (index into TLS array)
     Struct_140fdc890_result* result = (Struct_140fdc890_result*)tls_block[tls_index];  // src: GUESS (low) (per-thread block entry, reused as return value)
-    TagScope tag_guard((unsigned*)&result->unk768);  // src: GUESS (medium) (tag word at +0x768)
+    TagScope tag_guard((unsigned*)&result->allocTag);  // src: GUESS (medium) (tag word at +0x768)
     MessageHandler* instance;  // src: GUESS (medium) (MessageHandler singleton, byte-offset access)
     if (g_pCondDelObj) {
         if (MemoryManager_Instance_uiinitFence != 2)

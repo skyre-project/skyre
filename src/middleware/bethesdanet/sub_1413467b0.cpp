@@ -7,7 +7,7 @@
 namespace {
 // Struct_1413467b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413467b0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char jobShards[0x88];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char criticalSection[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -24,7 +24,7 @@ extern "C" void* sub_1413467b0(Struct_1413467b0_a1* self /* src: GUESS (medium) 
     try {
         ((void (*)(char*))bnet_CriticalSection_dtor)((char*)&self->criticalSection);
         CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        self->unk00 = bnet_IProducerConsumerQueue_Job_vftable;
+        self->vtbl = bnet_IProducerConsumerQueue_Job_vftable;
         return bnet_IProducerConsumerQueue_Job_vftable;
     } catch (...) {
         throw;

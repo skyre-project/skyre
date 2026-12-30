@@ -17,7 +17,7 @@ namespace {
 // Struct_14023ad40_exList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023ad40_exList {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023ad40_exList) == 0x20, "Struct_14023ad40_exList layout");
 }
@@ -234,7 +234,7 @@ extern "C" void sub_14023ad40(InvChanges* inventory /* src: GUESS (low) */, TESO
                     if (BaseExtraList_GetExtraByType_0x2e((char*)exList)) {
                         BSExtraData* exData = BaseExtraList_GetExtraByType_0x2e((char*)exList);
                         {
-                            WriteLockGuard guard((char*)((Struct_14023ad40_exList*)exList)->unk18);
+                            WriteLockGuard guard((char*)((Struct_14023ad40_exList*)exList)->lock);
                             exList->Remove(exData, false);
                         }
                         if (exList->data == nullptr) {

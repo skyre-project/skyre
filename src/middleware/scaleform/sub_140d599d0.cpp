@@ -9,7 +9,7 @@ namespace {
 // Struct_140d599d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d599d0_p {
     unsigned char _pad_0[0x24E0];
-    void* unk24E0;  // 24E0
+    void* levelZeroMovie;  // 24E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d599d0_p) == 0x24E8, "Struct_140d599d0_p layout");
 }
@@ -45,7 +45,7 @@ extern "C" __declspec(safebuffers) char sub_140d599d0(GFxSprite* self /* src: GU
     forceRemove = 0;
     if (self->PlayStatePriv != 0) {
         Struct_140d599d0_p* p = (Struct_140d599d0_p*)self->pRoot;
-        if ((char*)p->unk24E0 != (char*)self)
+        if ((char*)p->levelZeroMovie != (char*)self)
             goto L8;
     }
     listenerBit ^= 1;

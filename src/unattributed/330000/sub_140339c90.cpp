@@ -29,7 +29,7 @@ extern "C" char sub_140339c90(TESObjectREFR* self /* src: GUESS (medium) */, TES
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
     // debug flag in thread-local block gates the log print
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_VATSFrontAreaFreeF, distance);
     return 1;
 }

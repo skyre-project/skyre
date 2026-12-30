@@ -6,7 +6,7 @@ namespace {
 // Struct_14117d840_self: a record only this function uses, as far as it is known; src: SHAPE (the class is GMemoryHeapPT, field names from there)
 struct Struct_14117d840_self {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x30];          // 98  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x30];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long pEngine;                    // C8
 };
 static_assert(sizeof(Struct_14117d840_self) == 0xD0, "Struct_14117d840_self layout");
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14117d840_self) == 0xD0, "Struct_14117d840_self layo
 extern "C" __int64 Scaleform_HeapPT_AllocEngine_GetUsedSpace(__int64 self);  // 141194080
 
 extern "C" __int64 sub_14117d840(Struct_14117d840_self* self) {
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&self->unk98;
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&self->lock;
     EnterCriticalSection(cs);
     __int64 r = Scaleform_HeapPT_AllocEngine_GetUsedSpace(self->pEngine);
     LeaveCriticalSection(cs);

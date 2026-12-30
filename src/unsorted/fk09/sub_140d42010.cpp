@@ -15,7 +15,7 @@ namespace {
 // Struct_140d42010_unk24A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d42010_unk24A0 {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42010_unk24A0) == 0x500, "Struct_140d42010_unk24A0 layout");
 }
@@ -61,7 +61,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
     Obj* levelName;
 
     *(int*)&levelName = 0;
-    long long mgr = ((Struct_140d42010_unk24A0*)movieRoot->unk24A0)->unk4F8;
+    long long mgr = ((Struct_140d42010_unk24A0*)movieRoot->unk24A0)->stringManager;
     unsigned flags;
     GFxASCharacter* target;
 

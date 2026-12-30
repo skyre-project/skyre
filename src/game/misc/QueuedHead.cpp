@@ -38,7 +38,7 @@ namespace {
 // Struct_140197ef0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140197ef0_p {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* actorBase;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140197ef0_p) == 0x48, "Struct_140197ef0_p layout");
 }
@@ -174,7 +174,7 @@ unsigned QueuedHead::Run_140197ef0() {
     BSPointerHandleManagerInterface_GetSmartPointer(&this->refHandle, &g.p);
     TESNPC* child = 0;  // src: GUESS (medium)
     if (g.p)
-        child = (TESNPC*)((Struct_140197ef0_p*)g.p)->unk40;
+        child = (TESNPC*)((Struct_140197ef0_p*)g.p)->actorBase;
     if (child)
         TESNPC_InitHead((char*)child, (void**)&this->faceGenNiNode, &this->faceGenGeomEntry);
     return tag.old;

@@ -8,7 +8,7 @@ namespace {
 // Struct_140db8ba0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db8ba0_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db8ba0_self) == 0x70, "Struct_140db8ba0_self layout");
 }
@@ -32,7 +32,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GVClass_141a347b0* sub_140db8ba0(GVClass_141a347b0* self, char flags) {
     *(void**)self = off_141a347b0;
     self->unk20 = off_141a347f8;
-    Struct_140db8ba0_v4* unk68 = (Struct_140db8ba0_v4*)((Struct_140db8ba0_self*)self)->unk68;
+    Struct_140db8ba0_v4* unk68 = (Struct_140db8ba0_v4*)((Struct_140db8ba0_self*)self)->prototypeBase;
     unk68->unk00 = off_141a348a0;
     GASPrototypeBase_dtor((Rec*)unk68);
     GASObject_dtor((char*)self);

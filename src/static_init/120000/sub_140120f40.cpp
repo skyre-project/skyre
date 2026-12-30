@@ -9,7 +9,7 @@ namespace {
 struct Struct_140120f40_p {
     char* unk00;                        // 00
     unsigned char _pad_8[0x18];
-    int unk20;                          // 20
+    int length;                          // 20  src: GUESS (medium)
     int operand;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140120f40_p) == 0x28, "Struct_140120f40_p layout");
@@ -33,7 +33,7 @@ extern "C" long long sub_140120f40(GMemoryFile* self, int operand /* src: GUESS 
         return (long long)p->operand;
     }
     if (opMode == 2) {
-        int r = p->unk20 - operand;
+        int r = p->length - operand;
         p->operand = r;
         return (long long)r;
     }

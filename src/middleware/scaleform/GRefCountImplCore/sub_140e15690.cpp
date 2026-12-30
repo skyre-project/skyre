@@ -8,7 +8,7 @@ namespace {
 // Struct_140e15690_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e15690_p_2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e15690_p_2) == 0xC, "Struct_140e15690_p_2 layout");
 }
@@ -37,7 +37,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_140e15690(GBufferedFile* self) {
     GBufferedFile* p = self;
     (*(void**)p) = GRefCountImplCore_vftable;
-    (((Struct_140e15690_p_2*)p)->unk08) = 1;
+    (((Struct_140e15690_p_2*)p)->refCount) = 1;
     p->pFile = 0;
     (*(void**)p) = GBufferedFile_vftable;
     GMemoryHeap* mm = GMemory_pGlobalHeap;

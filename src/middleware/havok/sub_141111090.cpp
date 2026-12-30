@@ -8,7 +8,7 @@ namespace {
 // Struct_141111090_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141111090_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char edges[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141111090_a1) == 0x10, "Struct_141111090_a1 layout");
 }
@@ -19,7 +19,7 @@ struct Struct_141111090_v4 {
     unsigned char _pad_0[0x18];
     void* triangleData;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x11];
-    unsigned char unk31[0x7];  // 31  src: SHAPE (embedded object: address only)
+    unsigned char isInconsistent[0x7];  // 31  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141111090_v4) == 0x38, "Struct_141111090_v4 layout");
 }
@@ -39,8 +39,8 @@ typedef void* (*StrFn)(char*, char*);
 
 extern "C" void** sub_141111090(Struct_141111090_a1* self, int vertexIndex /* src: GUESS (medium) */) {
     void** result = (void**)(long long)vertexIndex;
-    Struct_141111090_v4* vertex = &((Struct_141111090_v4*)(*((char**)self->unk08)))[vertexIndex];
-    if (*((char*)vertex->unk31)) {
+    Struct_141111090_v4* vertex = &((Struct_141111090_v4*)(*((char**)self->edges)))[vertexIndex];
+    if (*((char*)vertex->isInconsistent)) {
         if ((int)((unsigned int*)vertex)[4] > 1) {
             void* errorStream[4];
             char buf[0x200];

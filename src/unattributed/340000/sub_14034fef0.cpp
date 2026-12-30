@@ -14,7 +14,7 @@ namespace {
 // Struct_14034fef0_scriptRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034fef0_scriptRef {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034fef0_scriptRef) == 0x38, "Struct_14034fef0_scriptRef layout");
 }
@@ -38,8 +38,8 @@ extern "C" char sub_14034fef0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
             // essential flag is derived from the parsed value; a positive value also sets bit 0x800
             char essential = parseFlag > 0;  // src: GUESS (medium) (flag gates the SetEssential call)
             if (parseFlag > 0)
-                TESActorBaseData_SetFlagBit((TESActorBaseData*)&scriptRef->unk30, 0x800, 0, 1);  // TESActorBaseData::SetFlagBit
-            TESActorBaseData_SetFlagBit((TESActorBaseData*)&scriptRef->unk30, 2, essential, 1);  // TESActorBaseData::SetFlagBit
+                TESActorBaseData_SetFlagBit((TESActorBaseData*)&scriptRef->actorData, 0x800, 0, 1);  // TESActorBaseData::SetFlagBit
+            TESActorBaseData_SetFlagBit((TESActorBaseData*)&scriptRef->actorData, 2, essential, 1);  // TESActorBaseData::SetFlagBit
             // debug output only when the TLS-held flag at +0x600 is set
             if (*(char*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x600)) {
                 ConsoleLog* logHandle = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) (debug log target)

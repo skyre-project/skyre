@@ -19,9 +19,9 @@ namespace {
 // Struct_1403ed990_g_pszCustom_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403ed990_g_pszCustom_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char topicType;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
-    unsigned int unk0C;                 // 0C
+    unsigned int subtypeCode;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 }
@@ -29,7 +29,7 @@ struct Struct_1403ed990_g_pszCustom_el {
 namespace {
 // Struct_1403ee420_DAT_14209ce68_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403ee420_DAT_14209ce68_el {
-    char* unk00;                        // 00
+    char* subtypeInfo;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];         // 08
 };
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_1403ee3d0_rec) == 0x10, "Struct_1403ee3d0_rec layout
 namespace {
 // Struct_1403f0100_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f0100_slot {
-    void* unk00;  // 00
+    void* topicInfo;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f0100_slot) == 0x8, "Struct_1403f0100_slot layout");
 }
@@ -312,12 +312,12 @@ bool TESTopic::Load(TESFile* mod /* src: GUESS (high) */) {
             do {
                 if (idx >= 0x67)
                     break;
-                if (ARRAY_ELEMENT(Struct_1403ed990_g_pszCustom_el, g_pszCustom, idx)->unk0C == val)
+                if (ARRAY_ELEMENT(Struct_1403ed990_g_pszCustom_el, g_pszCustom, idx)->subtypeCode == val)
                     found = idx;
                 ++idx;
             } while (found == 0x67);
             this->data.subtype = found;
-            this->data.type = ARRAY_ELEMENT(Struct_1403ed990_g_pszCustom_el, g_pszCustom, (unsigned short)found)->unk08;
+            this->data.type = ARRAY_ELEMENT(Struct_1403ed990_g_pszCustom_el, g_pszCustom, (unsigned short)found)->topicType;
             break;
         }
         case 0x43464954: {  // 'TIFC'
@@ -481,7 +481,7 @@ char* TESTopic::GetFullName_1403ee420() {
     if (SkipIDTagPrefix((char**)(clib::TESFileContainer*)&self->fullName) && *SkipIDTagPrefix((char**)(clib::TESFileContainer*)&self->fullName))
         return SkipIDTagPrefix((char**)(clib::TESFileContainer*)&self->fullName);
     unsigned short idx = outer->data.subtype;  // src: GUESS (low)
-    Struct_1403ee3d0_rec* entry = (Struct_1403ee3d0_rec*)((Struct_1403ee420_DAT_14209ce68_el*)g_TESTopic_data)[(size_t)idx].unk00;  // src: GUESS (low)
+    Struct_1403ee3d0_rec* entry = (Struct_1403ee3d0_rec*)((Struct_1403ee420_DAT_14209ce68_el*)g_TESTopic_data)[(size_t)idx].subtypeInfo;  // src: GUESS (low)
     return (char*)entry->name;
 }
 
@@ -518,14 +518,14 @@ void TESTopic::Compact() {
     if (curCount) {
         do {
             Struct_1403f0100_slot* slot = &((Struct_1403f0100_slot*)this->topicInfos)[(unsigned long long)i];  // src: GUESS (medium)
-            if (slot->unk00) {
+            if (slot->topicInfo) {
                 Fn secondFunctor;  // src: GUESS (medium) (functor for append)
                 secondFunctor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 secondFunctor.ctx = &L;
                 unsigned idx = BSTArrayBase_AddUninitialized(&L.size, (IAllocatorFunctor*)&secondFunctor, L.cap, 8);  // src: GUESS (medium)
                 secondFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (idx != 0xFFFFFFFFu)
-                    ((void**)L.data)[idx] = slot->unk00;
+                    ((void**)L.data)[idx] = slot->topicInfo;
             }
             i = i + 1;
             curCount = this->numTopicInfos;

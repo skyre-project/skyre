@@ -10,7 +10,7 @@ namespace {
 // Struct_140a0f570_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a0f570_frame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int size;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0f570_frame) == 0x3C, "Struct_140a0f570_frame layout");
 }
@@ -161,7 +161,7 @@ bool NativeFunction1::MarshallAndDispatch_Actor_UInt_ToTESObjectARMO(unsigned* b
     SKD_FN(140a0f570);
     unsigned firstIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (low) (index passed to GetStackFrameVariable)
     unsigned arg0;  // src: GUESS (medium) (argument 0, unpacked as UInt32)
-    if (((Struct_140a0f570_frame*)frame)->unk38 > 0)
+    if (((Struct_140a0f570_frame*)frame)->size > 0)
         arg0 = VarUInt((Variant*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, nullptr, firstIdx));
     else
         arg0 = 0;
@@ -216,7 +216,7 @@ char NativeFunction1::MarshallAndDispatch_Global_UInt_ToTESForm(void* unusedArg 
     Var ret;  // src: GUESS (medium) (boxed Variant result)
     unsigned stackId = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium) (stack frame variable id)
     unsigned clampedIdx = 0;  // src: GUESS (medium) (arg0 clamped to >= 0)
-    if (((Struct_140a0f570_frame*)frame)->unk38) {
+    if (((Struct_140a0f570_frame*)frame)->size) {
         int* var = (int*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, 0, stackId);  // src: GUESS (medium)
         if (vtype(*var) == 3) {
             int value = var[2];  // src: GUESS (medium) (integral payload)
@@ -238,7 +238,7 @@ char NativeFunction1::MarshallAndDispatch_BGSListForm_UInt_ToTESForm(void* handl
     SKD_FN(140a30420);
     unsigned argSlot = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*stack, (unsigned long long)stack);  // src: GUESS (low)
     unsigned argValue = 0;  // src: GUESS (medium)
-    if (((Struct_140a0f570_frame*)stack)->unk38) {
+    if (((Struct_140a0f570_frame*)stack)->size) {
         int* argVar = (int*)((BSScript__Stack*)*stack)->GetStackFrameVariable(stack, 0, argSlot);  // src: GUESS (medium)
         if (vtype_140a30420(*argVar) == 3) {  // type 3 = Papyrus Int variant
             if (argVar[2] >= 0)
@@ -263,7 +263,7 @@ bool NativeFunction1::MarshallAndDispatch_TESQuest_UInt_ToBGSBaseAlias(unsigned*
     SKD_FN(140a61b10);
     unsigned first = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium)
     unsigned arg0;  // src: GUESS (medium) (argument 0 as UInt32)
-    if (((Struct_140a0f570_frame*)frame)->unk38 > 0)
+    if (((Struct_140a0f570_frame*)frame)->size > 0)
         arg0 = VarUInt_140a61b10((Variant*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, nullptr, first));
     else
         arg0 = 0;

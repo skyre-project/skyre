@@ -226,7 +226,7 @@ static_assert(sizeof(Struct_140301960_anim) == 0xF8, "Struct_140301960_anim layo
 namespace {
 // Struct_140301960_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140301960_target {
-    Struct_140301960_unk00* unk00;  // 00
+    Struct_140301960_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* shape;  // 18  src: GUESS (medium)
 };
@@ -276,7 +276,7 @@ static_assert(sizeof(Struct_1403020c0_entry) == 0x40, "Struct_1403020c0_entry la
 namespace {
 // Struct_1403020c0_linkLineKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403020c0_linkLineKey {
-    void* unk00;  // 00
+    void* nameString;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403020c0_linkLineKey) == 0x8, "Struct_1403020c0_linkLineKey layout");
 }
@@ -363,8 +363,8 @@ namespace {
 // Struct_140303590_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140303590_ret {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRef[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140303590_ret) == 0x2C, "Struct_140303590_ret layout");
 }
@@ -377,9 +377,9 @@ extern "C" const char* DAT_14207bcf8;
 namespace {
 // Struct_1403037b0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403037b0_v2 {
-    unsigned int unk00;  // 00
+    unsigned int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403037b0_v2) == 0x10, "Struct_1403037b0_v2 layout");
 }
@@ -391,7 +391,7 @@ struct Opaque_1403037b0_v4;
 namespace {
 // Struct_1403037b0_v3_1403037b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403037b0_v3_1403037b0 {
-    unsigned int unk00;  // 00
+    unsigned int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_1403037b0_v3_1403037b0* next;  // 08  src: GUESS (medium)
 };
@@ -416,7 +416,7 @@ namespace {
 // Struct_14038d7f0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038d7f0_actor {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038d7f0_actor) == 0xC0, "Struct_14038d7f0_actor layout");
 }
@@ -810,7 +810,7 @@ namespace {
 // Struct_1402e63f0_childOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e63f0_childOwner {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -822,7 +822,7 @@ namespace {
 // Struct_1408668e0_controller: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408668e0_controller {
     unsigned char _pad_0[0x320];
-    signed char unk320;  // 320
+    signed char usesAltExtents;  // 320  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408668e0_controller) == 0x321, "Struct_1408668e0_controller layout");
 }
@@ -1150,7 +1150,7 @@ char TESObjectREFR::QWithinMultibound(void* target__p, char notify /* src: GUESS
     pos[2] = this->data.location.z;
     pos[1] = y;
     // target's vtable slot 0x128 tests whether it accepts the position
-    if ((*(char (**)(void*, float*))(target->unk00)->unk128)(target, pos)) {
+    if ((*(char (**)(void*, float*))(target->vtbl)->unk128)(target, pos)) {
         if (!notify)
             return 1;
         Struct_140301960_anim* anim = (Struct_140301960_anim*)this->Get3D2();  // src: GUESS (low)
@@ -1279,7 +1279,7 @@ long long TESObjectREFR::RemoveLinkLines() {
                 if (((char**)*(char**)&node->children.data)[i]) {
                     pendingFixedStr |= 1;
                     Struct_1403020c0_linkLineKey* linkLineKey = (Struct_1403020c0_linkLineKey*)BSFixedString_ctor_b0f90((char**)&linkLineName, "LinkLine");  // src: GUESS (medium)
-                    if (*(char**)(((char**)*(char**)&node->children.data)[i] + 0x10) == (char*)linkLineKey->unk00)
+                    if (*(char**)(((char**)*(char**)&node->children.data)[i] + 0x10) == (char*)linkLineKey->nameString)
                         isLinkLine = true;
                 }
                 if (pendingFixedStr & 1) {
@@ -1513,9 +1513,9 @@ long long TESObjectREFR::AttachToParentRef3D() {
         ret = (Struct_140303590_ret*)refHandle;
     }
     if (ret) {
-        NiRefObject* handleBase = (NiRefObject*)&ret->unk20;  // src: GUESS (medium)
+        NiRefObject* handleBase = (NiRefObject*)&ret->handleRef;  // src: GUESS (medium)
         // drop the handle reference taken above; destroy the handle when the count hits zero
-        ret = (Struct_140303590_ret*)((unsigned int)_InterlockedExchangeAdd((volatile long*)&ret->unk28, -1) - 1);
+        ret = (Struct_140303590_ret*)((unsigned int)_InterlockedExchangeAdd((volatile long*)&ret->refCount, -1) - 1);
         if (((long long)ret & 0x3FF) == 0)
             return ((long long (*)(void*))(*(const NiRefObject_vtbl**)handleBase)->DeleteThis)(handleBase);
     }
@@ -1529,7 +1529,7 @@ int TESObjectREFR::AttachAllChildRef3D() {
     SKD_FN(1403037b0);
     Struct_1403037b0_v2* childList = (Struct_1403037b0_v2*)ExtraDataList_GetAttachRefChildren(&this->extraList);
     Struct_1403037b0_v3_1403037b0* childCursor = (Struct_1403037b0_v3_1403037b0*)childList;
-    if (childList && (childList->unk08 || childList->unk00)) {
+    if (childList && (childList->next || childList->handle)) {
         char* slot[1];
         Opaque_1403037b0_v4* attachName = (Opaque_1403037b0_v4*)BSFixedString_ctor_b0f90(slot, (const char*)(*(void**)&sRefAttachNodeName));
         NiAVObject* obj = this->Get3D2();
@@ -1580,7 +1580,7 @@ void TESObjectREFR::ApplyPerkEntryOnePlusMultiplicative(int mode /* src: GUESS (
     float scale = entry->value2;  // src: GUESS (medium)
     if (actor) {
         // Output is multiplied by (1 + actorValue * scale), applied only to actors.
-        ActorValueOwner* avo = (ActorValueOwner*)&actor->unkB8;  // src: GUESS (medium) [retyped avo -> ActorValueOwner: GUESS (confidence: medium), read off the code]
+        ActorValueOwner* avo = (ActorValueOwner*)&actor->actorValueOwner;  // src: GUESS (medium) [retyped avo -> ActorValueOwner: GUESS (confidence: medium), read off the code]
         int64_t av = entry->value1;  // src: GUESS (low)
         float val = ((float (*)(char*, int64_t))(*(ActorValueOwner_vtbl**)avo)->GetActorValue)((char*)avo, av);  // src: GUESS (low)
         *outValue = ((val * scale) + 1.0f) * *outValue;
@@ -2203,7 +2203,7 @@ void TESObjectREFR::RandomizeAddons(NiObjectNET* self_1402e63f0, float value /* 
     if (childOwner != 0) {
         unsigned short childCount = childOwner->childCount;  // src: GUESS (medium)
         for (unsigned int idx = 0; idx < childCount; ++idx)  // src: GUESS (medium)
-            TESObjectREFR::RandomizeAddons(((NiAVObject*)((long long**)childOwner->unk118)[(long long)idx]), value);
+            TESObjectREFR::RandomizeAddons(((NiAVObject*)((long long**)childOwner->children)[(long long)idx]), value);
     }
 }
 
@@ -2230,7 +2230,7 @@ float TESObjectREFR::GetHeight() {
         using Fn675310 = char* (*)(char*);
         Struct_1408668e0_controller* controller = (Struct_1408668e0_controller*)((Fn675310)(void*)&Actor_GetCharController)((char*)ref);  // src: GUESS (medium)
         if (controller) {
-            bool useAltOffsets = controller->unk320 != 0;  // src: GUESS (medium)
+            bool useAltOffsets = controller->usesAltExtents != 0;  // src: GUESS (medium)
             uintptr_t off1 = useAltOffsets ? 0x178 : 0x148;  // src: GUESS (medium)
             uintptr_t off2 = useAltOffsets ? 0x16C : 0x13C;  // src: GUESS (medium)
             return *(float*)((char*)controller + off1) + *(float*)((char*)controller + off2);

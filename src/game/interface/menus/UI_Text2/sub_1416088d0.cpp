@@ -15,7 +15,7 @@ namespace {
 // Struct_1416088d0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416088d0_blk {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416088d0_blk) == 0xC, "Struct_1416088d0_blk layout");
 }
@@ -54,7 +54,7 @@ extern "C" void sub_1416088d0(UI_Text2* self) noexcept {
     self->debugText = 0;
     unsigned long long tag = self->unkB0;  // src: GUESS (medium)
     Struct_1416088d0_blk* blk = (Struct_1416088d0_blk*)(tag & 0xfffffffffffffffcULL);  // src: GUESS (medium)
-    if (_InterlockedExchangeAdd((volatile long*)&blk->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&blk->refCount, -1) == 1)
         ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[12])(GMemory_pGlobalHeap, blk);
     StrFree((char*)&self->upperCaseText);
     StrFree((char*)&self->text);

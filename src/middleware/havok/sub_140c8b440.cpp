@@ -8,8 +8,8 @@
 namespace {
 // Struct_140c8b440_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8b440_v9 {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    unsigned short allocSize;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140c8b440_v9) == 0x10, "Struct_140c8b440_v9 layout");
@@ -27,8 +27,8 @@ extern "C" void* sub_140c8b440(Opaque_140c8b440_a1* bodyA, Opaque_140c8b440_a2* 
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     Struct_140c8b440_v9* result = (Struct_140c8b440_v9*)obj->blockAlloc(0x30);
-    result->unk08 = 0x30;
+    result->allocSize = 0x30;
     hkpListAgent_ctor(result, bodyB, bodyA, input, contactMgr);
-    result->unk00 = hkpSymmetricAgent_hkpListAgent_vftable;
+    result->vtbl = hkpSymmetricAgent_hkpListAgent_vftable;
     return result;
 }

@@ -16,7 +16,7 @@ namespace {
 // Struct_140fb9820_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb9820_owner {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* particleData;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb9820_owner) == 0x160, "Struct_140fb9820_owner layout");
 }
@@ -263,7 +263,7 @@ NiPSysSpawnModifier* NiPSysSpawnModifier::Construct_140fb9740(const char* name /
 int NiPSysSpawnModifier::SpawnParticles(void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, unsigned short tableIndex /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */) {
     SKD_FN(140fb9820);
     int roll = this->numSpawnGenerations;  // src: GUESS (medium)
-    char* table = *(char**)(((Struct_140fb9820_owner*)owner)->unk158 + 0x90);  // src: GUESS (medium)
+    char* table = *(char**)(((Struct_140fb9820_owner*)owner)->particleData + 0x90);  // src: GUESS (medium)
     // table entry at tableIndex (32-byte stride); if it exceeds the current roll, reroll
     if (*(unsigned short*)(table + ((uint64_t)tableIndex << 5) + 0x18) < (unsigned short)roll) {
         roll = rand();

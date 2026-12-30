@@ -26,7 +26,7 @@ namespace {
 // Struct_14080ed10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080ed10_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int updateInterval;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080ed10_self) == 0x28, "Struct_14080ed10_self layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_14080f0b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080f0b0_obj {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080f0b0_obj) == 0x2C, "Struct_14080f0b0_obj layout");
 }
@@ -56,8 +56,8 @@ namespace {
 // Struct_14080ef80_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14080ef80_outPtr {
     unsigned char _pad_0[0x20];
-    Struct_14080ef80_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_14080ef80_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080ef80_outPtr) == 0x30, "Struct_14080ef80_outPtr layout");
 }
@@ -157,7 +157,7 @@ CombatAreaReference* CombatAreaReference::Construct_14080ed10(Opaque_14080ed10_o
     // sub_1402f60c0 is TESObjectREFR::GetHandle; the handle is stored at +0x50.
     this->refHandle = *src->GetHandle(&outVal);
     *(float*)&self->updateTimer = AITimer_fTimer;
-    ((Struct_14080ed10_self*)self)->unk24 = 0x3E800000;
+    ((Struct_14080ed10_self*)self)->updateInterval = 0x3E800000;
     return self;
 }
 
@@ -209,9 +209,9 @@ void CombatAreaReference::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
     stream->WriteTag3((unsigned long long)outPtr);
     if (subObj) {
         // drop the reference taken by sub_14017ebe0; release when count hits zero
-        long prevCount = _InterlockedExchangeAdd((volatile long*)&subObj->unk28, -1);  // src: GUESS (medium)
+        long prevCount = _InterlockedExchangeAdd((volatile long*)&subObj->refCount, -1);  // src: GUESS (medium)
         if (((unsigned)(prevCount - 1) & 0x3ffu) == 0)
-            ((NiRefObject*)&subObj->unk20)->DeleteThis();
+            ((NiRefObject*)&subObj->handleRefObject)->DeleteThis();
     }
     AITimer_SaveGame(&this->updateRefTimer.startTime, stream);
 }
@@ -241,7 +241,7 @@ void CombatAreaReference::Load(BGSLoadGameBuffer* stream /* src: GUESS (medium) 
     // Fall back to the default form when the lookup misses or the flags say it is unusable.
     obj = (TESForm*)RTDynamicCast_a97da(obj, 0, (void*)TESForm_TypeDescriptor, (void*)TESObjectREFR_TypeDescriptor, 0);
     // 0x3FF: low-bit flag mask at +0x28 marks the form as unusable.
-    if (!obj || (((Struct_14080f0b0_obj*)obj)->unk28 & 0x3FF) != 0) {
+    if (!obj || (((Struct_14080f0b0_obj*)obj)->refCount & 0x3FF) != 0) {
         CreateRefHandle((unsigned*)&refHandle, (long long)obj);
         value = refHandle;
     } else {

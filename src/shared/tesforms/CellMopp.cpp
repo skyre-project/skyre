@@ -6,7 +6,7 @@
 namespace {
 // Struct_1403faed0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403faed0_entry {
-    void* unk00;  // 00
+    void* rigidBody;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403faed0_entry) == 0x8, "Struct_1403faed0_entry layout");
 }

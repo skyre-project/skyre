@@ -9,7 +9,7 @@ namespace {
 // Struct_1412e5910_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e5910_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e5910_ctx) == 0x1A78, "Struct_1412e5910_ctx layout");
 }
@@ -79,7 +79,7 @@ extern "C" long long sub_1412e5910(long long self /* src: GUESS (medium) */, uns
         g1.p = t;
         g1.del = bnet_DeleteObject_d7780;
         Struct_1412e5910_ctx* ctx = (Struct_1412e5910_ctx*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(ctx->unk1A70, (void*)self, &g1);
+        bnet_Network_StartRequest(ctx->network, (void*)self, &g1);
         if (g1.del) {
             g1.del(g1.p);
         }

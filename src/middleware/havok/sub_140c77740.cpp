@@ -9,7 +9,7 @@ namespace {
 // Struct_140c77740_allocs_elem_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c77740_allocs_elem_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];  // 08
+    unsigned char entry[0x10];  // 08  src: GUESS (low)
 };
 }
 
@@ -27,7 +27,7 @@ extern "C" long long sub_140c77740(hkTempDetectAllocator* self, void* pold, unsi
     long long result;
     if (pold) {
         long long iterator = hkMapBase_findKey_77ff0(&self->allocs, pold);
-        __m128i allocEntry = _mm_loadu_si128((__m128i*)&ARRAY_ELEMENT(Struct_140c77740_allocs_elem_el, self->allocs.elem, (int)iterator)->unk08[0]);
+        __m128i allocEntry = _mm_loadu_si128((__m128i*)&ARRAY_ELEMENT(Struct_140c77740_allocs_elem_el, self->allocs.elem, (int)iterator)->entry[0]);
         result = (long long)self->child->bufRealloc(pold, oldNum, reqNumInOut);
         if ((long long)pold != result) {
             hkMapBase_remove_78af0(&self->allocs, iterator);

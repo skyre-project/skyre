@@ -6,7 +6,7 @@ namespace {
 // Struct_140bfec90_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bfec90_result {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short recordCount;  // 06  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bfec90_result) == 0x8, "Struct_140bfec90_result layout");
 }
@@ -63,14 +63,14 @@ extern "C" int64_t sub_140bfec90(Struct_140bfec90_a1* swizzleState /* src: GUESS
 
         result = (Struct_140bfec90_result*)swizzleState->data;
         int i = 0;
-        if (result->unk06 != 0) {
+        if (result->recordCount != 0) {
             do {
                 uint16_t* trackHeader = (uint16_t*)swizzleState->data;
                 int64_t step = (int64_t)(int32_t)(i * (int32_t)trackHeader[14]);
                 hkaQuantizedAnimation_swizzleEndian16((char*)trackHeader + step + trackHeader[0], 3u * trackHeader[11] + trackHeader[13] + trackHeader[12] + trackHeader[10]);
                 result = (Struct_140bfec90_result*)swizzleState->data;
                 ++i;
-            } while (i < result->unk06);
+            } while (i < result->recordCount);
         }
         swizzleState->endian = 0;
     }

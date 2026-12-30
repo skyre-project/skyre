@@ -15,7 +15,7 @@ namespace {
 // Struct_140cf95f0_DAT_14325a7d8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf95f0_DAT_14325a7d8 {
     unsigned char _pad_0[0x558];
-    void* unk558;  // 558
+    void* queueHead;  // 558  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf95f0_DAT_14325a7d8) == 0x560, "Struct_140cf95f0_DAT_14325a7d8 layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_140cf99a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf99a0_self {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* devices;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf99a0_self) == 0x68, "Struct_140cf99a0_self layout");
 }
@@ -155,9 +155,9 @@ __int64 BSInputDeviceManager::PollInputDevices(float deltaTime /* src: GUESS (me
         ++notifier;
         --remaining;
     } while (remaining);
-    ControlMap_MapEvents(ControlMap_pInstance, (InputEvent*)((Struct_140cf95f0_DAT_14325a7d8*)BSInputEventQueue_pInstance)->unk558);
+    ControlMap_MapEvents(ControlMap_pInstance, (InputEvent*)((Struct_140cf95f0_DAT_14325a7d8*)BSInputEventQueue_pInstance)->queueHead);
     Rumble_Update(deltaTime);
-    unsigned long long savedState = (unsigned long long)((Struct_140cf95f0_DAT_14325a7d8*)BSInputEventQueue_pInstance)->unk558;  // src: GUESS (low)
+    unsigned long long savedState = (unsigned long long)((Struct_140cf95f0_DAT_14325a7d8*)BSInputEventQueue_pInstance)->queueHead;  // src: GUESS (low)
     BSTEventSource_DispatchEvent(this, &savedState);
     sub_140cfba10(BSInputEventQueue_pInstance);
     // Read and clear the pending flag before the conditional follow-up.
@@ -294,7 +294,7 @@ unsigned int BSInputDeviceManager::GetKeyFromName(int idx /* src: GUESS (medium)
 long long BSInputDeviceManager::DestroyInputDevices() {
     SKD_FN(140cf99a0);
     Opaque_140cf99a0_self* self /* src: GUESS (medium) */ = (Opaque_140cf99a0_self*)this;
-    void** slot = &((Struct_140cf99a0_self*)self)->unk60;  // src: GUESS (medium)
+    void** slot = &((Struct_140cf99a0_self*)self)->devices;  // src: GUESS (medium)
     s64 remaining = 6;  // src: GUESS (high)
     long long lastResult;  // src: GUESS (low)
     do {

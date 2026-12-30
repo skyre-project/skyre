@@ -7,7 +7,7 @@ namespace {
 struct Struct_140bec1a0_self {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char pendingRegisters[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
 };
 static_assert(sizeof(Struct_140bec1a0_self) == 0x30, "Struct_140bec1a0_self layout");
 }
@@ -15,5 +15,5 @@ extern "C" bool BShkbAnimationGraph_GetCachedGraphVariableFloat(GraphVariableKey
 
 extern "C" bool sub_140bec1a0(Struct_140bec1a0_self* self /* src: GUESS (low) */, GraphVariableKey* outValue /* src: GUESS (low) */, long long outId /* src: GUESS (low) */) {
     // Both out-pointers are passed through unchanged; the +0x20/+0x28 fields of self are the lookup tables.
-    return BShkbAnimationGraph_GetCachedGraphVariableFloat(outValue, (unsigned int*)outId, self, (char*)&self->unk28, (char*)&self->unk20);
+    return BShkbAnimationGraph_GetCachedGraphVariableFloat(outValue, (unsigned int*)outId, self, (char*)&self->pendingRegisters, (char*)&self->unk20);
 }

@@ -9,8 +9,8 @@ namespace {
 // Struct_140b91060_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b91060_a0 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30
-    unsigned char unk40[0x8];           // 40
+    unsigned char rayStart[0x10];          // 30  src: GUESS (medium)
+    unsigned char rayEnd[0x8];           // 40  src: GUESS (medium)
 };
 }
 
@@ -52,7 +52,7 @@ extern "C" uint8_t* sub_140b91060(
     __m128 origin = rayIn[1];
     __m128 rayStart = rayEnds[0];
     __m128 rayEnd = rayEnds[1];
-    *(__m128*)&((Struct_140b91060_a0*)rayCtx)->unk30[0] = rayStart;
+    *(__m128*)&((Struct_140b91060_a0*)rayCtx)->rayStart[0] = rayStart;
 
     __m128 d0 = _mm_sub_ps(rayStart, origin);
     __m128 d1 = _mm_sub_ps(rayEnd, origin);
@@ -63,7 +63,7 @@ extern "C" uint8_t* sub_140b91060(
     bounds[0] = _mm_mul_ps(d0, v_scale);
     bounds[1] = _mm_mul_ps(d1, v_scale);
 
-    *(__m128*)&((Struct_140b91060_a0*)rayCtx)->unk40[0] = rayEnds[1];
+    *(__m128*)&((Struct_140b91060_a0*)rayCtx)->rayEnd[0] = rayEnds[1];
     rayCtx->unk50 = rayEnds[2].m128_u32[0];
     *(uint64_t*)&rayCtx->rayFilter = rayEnds[2].m128_u64[1];
     ((uint8_t*)rayCtx)[0x60] = 0;

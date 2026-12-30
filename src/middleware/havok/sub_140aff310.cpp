@@ -15,7 +15,7 @@ struct Struct_hkbVariableBindingSet_bindings_data_el {
 namespace {
 // Struct_140aff310_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aff310_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char memberPath[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140aff310_data_el) == 0x28, "Struct_140aff310_data_el layout");
@@ -59,7 +59,7 @@ extern "C" void* sub_140aff310(hkbVariableBindingSet* self) {
     }
     int remainingBindings = self->bindings.size - 1;
     if (remainingBindings >= 0) {
-        char* p = (char*)((Struct_140aff310_data_el*)self->bindings.data)[remainingBindings].unk00;
+        char* p = (char*)((Struct_140aff310_data_el*)self->bindings.data)[remainingBindings].memberPath;
         do {
             hkStringPtr_dtor(p);
             p -= 0x28;

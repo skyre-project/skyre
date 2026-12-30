@@ -12,7 +12,7 @@ namespace {
 // Struct_141061060_srcSpan: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141061060_srcSpan {
     unsigned char _pad_0[0x8];
-    Struct_141061060_srcBegin* unk08;  // 08
+    Struct_141061060_srcBegin* elements;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -55,7 +55,7 @@ extern "C" char sub_141061060(Struct_141061060_srcSpan* srcSpan /* src: GUESS (l
         uint64_t* srcBegin = nullptr;  // src: GUESS (medium)
         uint64_t* srcEnd = nullptr;  // src: GUESS (medium)
         if (srcCount) {
-            srcBegin = (uint64_t*)srcSpan->unk08;
+            srcBegin = (uint64_t*)srcSpan->elements;
             srcEnd = srcBegin + srcCount;
         }
         u64 copied = 0;  // src: GUESS (medium)
@@ -96,7 +96,7 @@ extern "C" char sub_141061060(Struct_141061060_srcSpan* srcSpan /* src: GUESS (l
     uint32_t pos = 0;  // src: GUESS (medium)
     uint32_t total = srcSpan->count;  // src: GUESS (medium)
     if (total) {
-        uint64_t* srcPtr = (uint64_t*)srcSpan->unk08;  // src: GUESS (medium)
+        uint64_t* srcPtr = (uint64_t*)srcSpan->elements;  // src: GUESS (medium)
         uint64_t* srcLast = srcPtr + total;  // src: GUESS (medium)
         for (; srcPtr != srcLast; ++srcPtr) {
             if (pos < oldSize) {

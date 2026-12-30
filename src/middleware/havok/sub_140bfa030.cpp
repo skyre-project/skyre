@@ -7,7 +7,7 @@
 namespace {
 // Struct_140bfa030_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bfa030_self {
-    long long unk00;                    // 00
+    long long buffer;                    // 00  src: GUESS (medium)
     unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -20,7 +20,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void sub_140bfa030(Struct_140bfa030_self* self) {
     unsigned int count = self->count;
     if (count) {
-        long long rbx = self->unk00;
+        long long rbx = self->buffer;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
         obj->blockFree((void*)rbx, count << 8);

@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1405fa200_registry) == 0x50, "Struct_1405fa200_regis
 namespace {
 // Struct_1405fa200_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fa200_obj {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int weakCount;  // 0C  src: GUESS (medium)
 };
@@ -121,9 +121,9 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
             // drop the extra reference taken above; destroy when last one goes
             if (_InterlockedExchangeAdd((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->pendingRequests, -1) == 1) {
                 Struct_1405fa200_obj* obj = (Struct_1405fa200_obj*)pair[1];
-                (*(void (**)(void*))(obj->unk00))(obj);
+                (*(void (**)(void*))(obj->vtbl))(obj);
                 if (_InterlockedExchangeAdd((volatile long*)&obj->weakCount, -1) == 1)
-                    (*(void (**)(void*))(obj->unk00 + 8))(obj);
+                    (*(void (**)(void*))(obj->vtbl + 8))(obj);
             }
         }
     }

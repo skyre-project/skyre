@@ -7,7 +7,7 @@ namespace {
 // Struct_141225c40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141225c40_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* entries;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -60,7 +60,7 @@ extern "C" void sub_141225c40(void* owner /* src: GUESS (low) */, void* context 
         ptrdiff_t index = 0;  // src: GUESS (medium)
         __int64 byteOffset = 0;  // src: GUESS (medium)
         while (count) {
-            void* element = *(void**)((char*)self->unk30 + byteOffset);  // src: GUESS (medium) array element
+            void* element = *(void**)((char*)self->entries + byteOffset);  // src: GUESS (medium) array element
             (*(void (**)(void*, void*, __int64))(*(char**)element + 0x18))(element, context, index + hdr.hi);
             ++index;
             byteOffset += 8;

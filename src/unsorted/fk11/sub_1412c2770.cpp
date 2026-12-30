@@ -7,7 +7,7 @@ namespace {
 // Struct_1412c2770_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412c2770_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c2770_p) == 0x10, "Struct_1412c2770_p layout");
 }
@@ -23,7 +23,7 @@ extern "C" void** sub_1412c2770(void* const* src, void** dst) {
     dst[2] = nullptr;
     Opaque_1412c2770_p* p = (Opaque_1412c2770_p*)src[2];
     if (p)
-        _InterlockedIncrement((volatile long*)((Struct_1412c2770_p*)p)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1412c2770_p*)p)->refCount);
     dst[1] = src[1];
     dst[2] = src[2];
     return dst;

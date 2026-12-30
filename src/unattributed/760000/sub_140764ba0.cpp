@@ -9,7 +9,7 @@ namespace {
 // Struct_140764ba0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140764ba0_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -45,7 +45,7 @@ extern "C" char* sub_140764ba0(clib::BSTArray<void>* self /* src: GUESS (medium)
     }
     unsigned int count = src->count;  // src: GUESS (medium)
     if (count) {
-        void** cur = (void**)src->unk08;  // src: GUESS (medium)
+        void** cur = (void**)src->entries;  // src: GUESS (medium)
         void** end = cur + count;  // src: GUESS (medium)
         while (cur != end) {
             {

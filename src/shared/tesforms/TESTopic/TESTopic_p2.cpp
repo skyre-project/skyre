@@ -47,7 +47,7 @@ struct Struct_1403efe80_nodeMem {
 namespace {
 // Struct_1403ee220_DAT_14209ce5c_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403ee220_DAT_14209ce5c_el {
-    int unk00;                          // 00
+    int subtypeCode;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x24];         // 04
 };
 }
@@ -167,7 +167,7 @@ namespace {
 // Struct_1403efda0_lhs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403efda0_lhs {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* ownerQuest;  // 40  src: GUESS (low) (field of TESTopic)
 };
 static_assert(sizeof(Struct_1403efda0_lhs) == 0x48, "Struct_1403efda0_lhs layout");
 }
@@ -239,7 +239,7 @@ static_assert(sizeof(Struct_1403ee9b0_unk00) == 0x198, "Struct_1403ee9b0_unk00 l
 namespace {
 // Struct_1403ee9b0_objB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ee9b0_objB {
-    Struct_1403ee9b0_unk00* unk00;  // 00
+    Struct_1403ee9b0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2F];
     char priorityB;  // 37  src: GUESS (low)
 };
@@ -729,13 +729,13 @@ bool TESTopic::GetHasSameOwnerQuest(TESTopic* rhs /* src: FO4_PDB */ /* src: GUE
     int rhsVal;  // src: GUESS (medium)
     int result = 0;  // src: GUESS (medium)
     if ((lhs->formFlags & 8) != 0) {
-        Struct_1403efda0_lhsRef* lhsRef = (Struct_1403efda0_lhsRef*)((Struct_1403efda0_lhs*)lhs)->unk40;  // src: GUESS (medium)
+        Struct_1403efda0_lhsRef* lhsRef = (Struct_1403efda0_lhsRef*)((Struct_1403efda0_lhs*)lhs)->ownerQuest;  // src: GUESS (medium)
         if (lhsRef)
             lhsVal = lhsRef->lhsVal;
         else
             lhsVal = 0;
     } else {
-        lhsVal = *(int*)&((Struct_1403efda0_lhs*)lhs)->unk40;
+        lhsVal = *(int*)&((Struct_1403efda0_lhs*)lhs)->ownerQuest;
         TESFile* lhsCtx = TESForm_GetFile((char*)lhs, -1);  // src: GUESS (medium)
         TESForm_AddCompileIndex((unsigned*)&lhsVal, lhsCtx);  // src: GUESS (low)
     }
@@ -823,7 +823,7 @@ unsigned TESTopic::GetDialogueSubtypeFrom4CC(int key) {
     do {
         if (row >= 0x67) break;
         cur = row;
-        if (((Struct_1403ee220_DAT_14209ce5c_el*)g_TESTopic_GetDialogueSubtypeFrom4CC_data)[row].unk00 != key) cur = index;
+        if (((Struct_1403ee220_DAT_14209ce5c_el*)g_TESTopic_GetDialogueSubtypeFrom4CC_data)[row].subtypeCode != key) cur = index;
         row++;
         index = cur;
     } while (cur == 0x67);
@@ -897,13 +897,13 @@ bool TESTopic::CompareTopics(char* objA /* src: GUESS (low) */, void* objB__p, b
         if (priorityB != priorityA)
             return false;
         // vfunc +0x190 is TESTopic_vtbl slot 032 (GetFormEditorID)
-        const char* nameB = (const char*)(*(void* (**)(void*))(objB->unk00)->unk190)(objB);  // src: GUESS (medium)
+        const char* nameB = (const char*)(*(void* (**)(void*))(objB->vtbl)->unk190)(objB);  // src: GUESS (medium)
         const char* nameA = (const char*)(*(void* (**)(void*))(*(char**)objA + 0x190))(objA);  // src: GUESS (medium)
         if (_stricmp(nameA, nameB) <= 0)
             return false;
         return true;
     } else {
-        const char* nameB = (const char*)(*(void* (**)(void*))(objB->unk00)->unk190)(objB);  // src: GUESS (medium)
+        const char* nameB = (const char*)(*(void* (**)(void*))(objB->vtbl)->unk190)(objB);  // src: GUESS (medium)
         const char* nameA = (const char*)(*(void* (**)(void*))(*(char**)objA + 0x190))(objA);  // src: GUESS (medium)
         return _stricmp(nameA, nameB) > 0;
     }

@@ -20,7 +20,7 @@ extern "C" char sub_14033bc30(TESObjectREFR* self /* src: GUESS (low) unused */,
         if (object->loadedCount > 0)
             *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // 1.0 as double bits
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread data block
-        if (tlsBase->unk600)  // debug flag in TLS block
+        if (tlsBase->systemOutput)  // debug flag in TLS block
             ConsoleLog_PrintLine(g_pConsoleLog, "Location Loaded >> %.0f", *(double*)outValue);
     }
     return 1;

@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140d6dd80_unk00) == 0x10, "Struct_140d6dd80_unk00 la
 namespace {
 // Struct_140d6dd80_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6dd80_v4 {
-    Struct_140d6dd80_unk00* unk00;  // 00
+    Struct_140d6dd80_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -53,7 +53,7 @@ extern "C" void sub_140d6dd80(GRenderer* self) {
         while (unk18 != textureListEnd) {
             Struct_140d6dd80_v4* textureNode = (Struct_140d6dd80_v4*)unk18;
             unk18 = (void**)textureNode->next;
-            (*(void (**)(void*, void*, int))(textureNode->unk00)->unk08)(textureNode, self, 1);
+            (*(void (**)(void*, void*, int))(textureNode->vtbl)->unk08)(textureNode, self, 1);
         }
         void** handlerList = (void**)self->eventHandlers;
         if (handlerList) {

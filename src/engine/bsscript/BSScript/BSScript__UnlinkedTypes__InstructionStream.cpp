@@ -412,7 +412,7 @@ unsigned char BSScript__UnlinkedTypes__InstructionStream::Clear() {
     SKD_FN(1414d7570);
     Struct_1414d7570* rec /* src: GUESS (medium) record swapped with the local block */ = (Struct_1414d7570*)this;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS slot array
-    TagScope_1414d7570 tg((unsigned*)&tls[g_tls_index]->allocTag);  // src: GUESS (medium) tag scope guard
+    TagScope_1414d7570 tg((unsigned*)&tls[g_tls_index]->memContext);  // src: GUESS (medium) tag scope guard
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     unsigned long long tmp[9];  // src: GUESS (low) local swap buffer

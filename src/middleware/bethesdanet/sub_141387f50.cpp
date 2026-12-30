@@ -7,7 +7,7 @@ namespace {
 // Struct_141387f50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387f50_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141387f50_self) == 0x10, "Struct_141387f50_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" void* sub_141387f50(Struct_141387f50_self* self, unsigned long long* 
             void* obj;
             void (*fn)(void*);
         } t;
-        unsigned long long* resultPair = (unsigned long long*)bnet_std_Functional_ctor_86340(&t, &self->unk08, buffer, room);
+        unsigned long long* resultPair = (unsigned long long*)bnet_std_Functional_ctor_86340(&t, &self->capturedState, buffer, room);
         out[0] = resultPair[0];
         out[1] = resultPair[1];
         resultPair[0] = 0;

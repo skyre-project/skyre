@@ -6,7 +6,7 @@ namespace {
 // Struct_1408ce5c0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce5c0_sub {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ce5c0_sub) == 0x18, "Struct_1408ce5c0_sub layout");
 }
@@ -19,7 +19,7 @@ extern "C" Struct_1408c98c0* sub_1408ce5c0(Struct_1408c98c0* self /* src: GUESS 
         self->LOSGridMap = nullptr;
         Struct_1408ce5c0_sub* sub = (Struct_1408ce5c0_sub*)&self->unk10[0];  // src: GUESS (medium) first embedded sub-object
         BSTArrayHeapAllocator_ctor(sub);
-        BSTArrayBase_ctor(&sub->unk10);
+        BSTArrayBase_ctor(&sub->count);
         self->unk28 = 0;
         self->unk30 = 0;
         self->LOSMap = nullptr;

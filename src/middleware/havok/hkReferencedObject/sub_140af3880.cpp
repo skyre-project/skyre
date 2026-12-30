@@ -8,7 +8,7 @@
 namespace {
 // Struct_140af3880_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af3880_a3 {
-    void* unk00;                        // 00
+    void* listeners;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -77,7 +77,7 @@ extern "C" hkbStateMachine__StateInfo* sub_140af3880(hkbStateMachine__StateInfo*
     long long cnt = clonedListeners->count;
     self->listeners.size = cnt;
     if ((int)cnt > 0) {
-        char* base = (char*)clonedListeners->unk00;
+        char* base = (char*)clonedListeners->listeners;
         do {
             long long off = base - (char*)p;
             *p = *(unsigned long long*)((char*)p + off);

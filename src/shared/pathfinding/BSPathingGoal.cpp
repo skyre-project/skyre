@@ -50,7 +50,7 @@ namespace {
 // Struct_1411cb160_lhs: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411cb160_lhs {
     unsigned char _pad_0[0x3B];
-    unsigned char unk3B;  // 3B
+    unsigned char flags;  // 3B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cb160_lhs) == 0x3C, "Struct_1411cb160_lhs layout");
 }
@@ -201,7 +201,7 @@ long long BSPathingGoal::Read(PathingStreamLoadGame* arStream /* name src: FO4_P
 float BSPathingGoal::GetZAngle(float* rhs /* src: GUESS (medium) */) {
     SKD_FN(1411cb160);
     float* lhs /* src: GUESS (medium) */ = (float*)this;
-    unsigned kind = ((Struct_1411cb160_lhs*)lhs)->unk3B & 0xc;  // src: GUESS (medium)
+    unsigned kind = ((Struct_1411cb160_lhs*)lhs)->flags & 0xc;  // src: GUESS (medium)
     if (kind == 4) return lhs[0];
     if (((kind - 8) & 0xfffffffb) != 0) {
         unsigned fltMaxBits = 0x7F7FFFFF;  // src: GUESS (high)

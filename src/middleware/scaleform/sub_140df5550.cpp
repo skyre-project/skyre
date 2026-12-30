@@ -75,7 +75,7 @@ static_assert(sizeof(Struct_140df5550_v14_unk40) == 0x54, "Struct_140df5550_v14_
 namespace {
 // Struct_140df5550_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df5550_v14 {
-    Struct_140df5550_unk00* unk00;  // 00
+    Struct_140df5550_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     Struct_140df5550_v14_unk40* loadData;  // 40  src: GUESS (medium)
 };
@@ -154,7 +154,7 @@ extern "C" long long sub_140df5550(GFxMovieImageLoadTask* self) {
         Struct_140df5550_v14* object = (Struct_140df5550_v14*)self->movieDataDef;
         int unk50 = object->loadData->unk50;
         char* unk38 = ((Struct_140df5550_unk28*)self->movieDefImpl)->bindData;
-        int imageHeight = (*(int (**)(char*))(object->unk00)->unk70)((char*)object);
+        int imageHeight = (*(int (**)(char*))(object->vtbl)->unk70)((char*)object);
         sub_140d82b90(unk38, (char*)(size_t)(unsigned)imageHeight, (char*)(size_t)(unsigned)unk50);
         newState = 0x302;
     } else {

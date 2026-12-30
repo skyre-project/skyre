@@ -10,8 +10,8 @@ namespace {
 // Struct_140cfd010_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd010_data {
     long long length;                    // 00  src: GUESS (low)
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfd010_data) == 0x10, "Struct_140cfd010_data layout");
 }
@@ -36,13 +36,13 @@ extern "C" long long* sub_140cfd010(GStringLH* dst /* src: GUESS (medium) */, co
     if (len) {
         data = (Struct_140cfd010_data*)(*(void* (**)(void*, size_t, int))(*(char**)allocator + 0x50))(allocator, len + 0x10, 0);
         ((char*)data)[len + 0xc] = 0;
-        data->unk08 = 1;
+        data->refCount = 1;
         data->length = len;
     } else {
         _InterlockedExchangeAdd(&g_GString_data, 1);  // shared empty string refcount
         data = (Struct_140cfd010_data*)Scaleform_String_NullData;
     }
-    crt_memcpy(&data->unk0C, str, len);
+    crt_memcpy(&data->chars, str, len);
     *(long long*)dst = (long long)data | 1;
     return (long long*)dst;  // src: GUESS (low)
 }

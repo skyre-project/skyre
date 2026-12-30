@@ -44,8 +44,8 @@ namespace {
 // Struct_140190a40_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140190a40_rhs {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x2];           // 10  src: SHAPE (embedded object: address only)
-    unsigned short unk12;               // 12
+    unsigned char flags[0x2];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MapMarkerData)
+    unsigned short type;               // 12  src: GUESS (low) (field of MapMarkerData)
 };
 static_assert(sizeof(Struct_140190a40_rhs) == 0x14, "Struct_140190a40_rhs layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140190b50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140190b50_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* markerFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140190b50_self) == 0x18, "Struct_140190b50_self layout");
 }
@@ -103,7 +103,7 @@ bool MapMarkerData::Compare(BaseFormComponent* rhs /* src: GUESS (low) */) {
     MapMarkerData* lhs /* src: GUESS (low) */ = this;
     if (TESFullName_CompareComponent(lhs, rhs))
         return true;
-    return lhs->flags != *((unsigned char*)((Struct_140190a40_rhs*)rhs)->unk10) || lhs->type != ((Struct_140190a40_rhs*)rhs)->unk12;
+    return lhs->flags != *((unsigned char*)((Struct_140190a40_rhs*)rhs)->flags) || lhs->type != ((Struct_140190a40_rhs*)rhs)->type;
 }
 
 // sub_140190b50  name: MapMarkerData::SetTravelLoc  // src: LE_MAP (matched by hand, confidence: medium: body, callers; MapMarkerData::SetTravelLoc: sets bit 1 (can travel to) of the marker's flags; AddToMap and EnableFastTravel call it)
@@ -112,6 +112,6 @@ bool MapMarkerData::Compare(BaseFormComponent* rhs /* src: GUESS (low) */) {
 void MapMarkerData::SetTravelLoc(char flag /* src: GUESS (medium) */) {
     SKD_FN(140190b50);
     TESFullName* self /* src: GUESS (medium) */ = (TESFullName*)this;
-    unsigned char flagByte = *(unsigned char*)&(((Struct_140190b50_self*)self)->unk10);  // src: GUESS (medium)
-    *(unsigned char*)&(((Struct_140190b50_self*)self)->unk10) = flag ? (flagByte | 2) : (flagByte & 0xFD);
+    unsigned char flagByte = *(unsigned char*)&(((Struct_140190b50_self*)self)->markerFlags);  // src: GUESS (medium)
+    *(unsigned char*)&(((Struct_140190b50_self*)self)->markerFlags) = flag ? (flagByte | 2) : (flagByte & 0xFD);
 }

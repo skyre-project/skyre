@@ -16,7 +16,7 @@ namespace {
 // Struct_140b32cf0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b32cf0_v7 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char externalId[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b32cf0_v7) == 0x10, "Struct_140b32cf0_v7 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140b32cf0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b32cf0_v8 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char externalId[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b32cf0_v8) == 0x10, "Struct_140b32cf0_v8 layout");
 }
@@ -54,11 +54,11 @@ extern "C" void* sub_140b32cf0(hkMemoryResourceHandle* self, Opaque_140b32cf0_a2
     Struct_140b32cf0_v7* entry = (Struct_140b32cf0_v7*)&((Struct_140b32cf0_references_el*)(*(char**)references))[(long long)references->index];
     if (entry) {
         hkStringPtr_ctor_a76c0((char*)entry);
-        hkStringPtr_ctor_a76c0((char*)&entry->unk08);
+        hkStringPtr_ctor_a76c0((char*)&entry->externalId);
     }
     int idx = references->index;
     Struct_140b32cf0_v8* reference = (Struct_140b32cf0_v8*)&((Struct_140b32cf0_references_el*)(*(char**)references))[(long long)idx];
     references->index = idx + 1;
     hkStringPtr_ctor_a77f0(reference, memberName);
-    return hkStringPtr_ctor_a77f0(&reference->unk08, externalId);
+    return hkStringPtr_ctor_a77f0(&reference->externalId, externalId);
 }

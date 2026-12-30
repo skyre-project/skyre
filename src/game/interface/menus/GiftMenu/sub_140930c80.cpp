@@ -13,7 +13,7 @@ namespace {
 // Struct_140930c80_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140930c80_res {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char movieObject[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140930c80_res) == 0x20, "Struct_140930c80_res layout");
 }
@@ -185,7 +185,7 @@ extern "C" void sub_140930c80(char* owner /* src: GUESS (low) */, InventoryChang
 
     keep_entry: {
         Struct_140930c80_res* res = (Struct_140930c80_res*)Menu_AddListEntry(owner, *it, &filterKey);  // src: GUESS (medium)
-        ItemList_WriteSoulLevel((long long*)*it, (char*)&res->unk18);
+        ItemList_WriteSoulLevel((long long*)*it, (char*)&res->movieObject);
         ++it;
         count = arr.sz.size;
         base = (ItemEntry**)arr.data;

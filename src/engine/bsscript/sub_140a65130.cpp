@@ -8,7 +8,7 @@ namespace {
 // Struct_140a65130_sky: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a65130_sky {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long currentWeather;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a65130_sky) == 0x50, "Struct_140a65130_sky layout");
 }
@@ -22,5 +22,5 @@ typedef char* (*sub_1401c7d00_fn)(void*, void*);
 extern "C" TESWeather* sub_140a65130(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a65130_arg* arg /* src: GUESS (low) */) {
     // Sky::GetSingleton(ctx, arg) returns a singleton; the u64 at +0x48 is read from it.
     Struct_140a65130_sky* sky /* src: GUESS (medium) */ = (Struct_140a65130_sky*)((sub_1401c7d00_fn)Sky_GetInstance)(self, arg);
-    return (TESWeather*)(sky->unk48);
+    return (TESWeather*)(sky->currentWeather);
 }

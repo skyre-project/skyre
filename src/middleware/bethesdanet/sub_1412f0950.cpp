@@ -9,7 +9,7 @@ namespace {
 // Struct_1412f0950_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f0950_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f0950_ctx) == 0x1A78, "Struct_1412f0950_ctx layout");
 }
@@ -109,7 +109,7 @@ extern "C" void** sub_1412f0950(int64_t* self /* src: GUESS (medium) */, void** 
         transportHolder.deleter = bnet_DeleteObject_d7080;
 
         Struct_1412f0950_ctx* ctx = (Struct_1412f0950_ctx*)bnet_GetGlobalContext();
-        bnet_Client_QueueTask_ee740(ctx->unk1A70, out, (void**)&transportHolder);
+        bnet_Client_QueueTask_ee740(ctx->network, out, (void**)&transportHolder);
 
         if (transportHolder.deleter) {
             transportHolder.deleter(transportHolder.ptr);

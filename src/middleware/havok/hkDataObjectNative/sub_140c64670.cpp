@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140c64670_a2) == 0x10, "Struct_140c64670_a2 layout")
 namespace {
 // Struct_140c64670_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c64670_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* memSizeAndFlags;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* world;  // 20  src: GUESS (low)
@@ -35,7 +35,7 @@ extern "C" char DAT_141a18c18[];
 
 extern "C" void* sub_140c64670(Struct_140c64670_self* self, Struct_140c64670_a2* h /* name src: FO4_PDB */, Struct_140c64670_world* world /* name src: FO4_PDB */) {
     self->memSizeAndFlags = (void*)0xFFFF;
-    self->unk00 = hkDataObjectNative_vftable;
+    self->vtbl = hkDataObjectNative_vftable;
     char* v = (char*)h->klass;
     if (!v) {
         void* o = world->classRegistry;

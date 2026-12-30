@@ -42,7 +42,7 @@ extern "C" bool sub_14033d070(TESObjectREFR* self /* src: GUESS (medium) */, uns
                 *outValue = val;
                 // per-thread debug flag gates the verbose log line
                 ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-                if (tls->unk600) {
+                if (tls->systemOutput) {
                     ConsoleLog_PrintLine(g_pConsoleLog, "GetPathingOffset: %c >> %0.2f", axis, val);
                 }
                 return true;

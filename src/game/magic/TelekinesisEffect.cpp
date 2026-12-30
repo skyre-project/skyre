@@ -22,7 +22,7 @@ namespace {
 // Struct_1405e5c30_DAT_1431e0b70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e5c30_DAT_1431e0b70 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int targetHandle;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e5c30_DAT_1431e0b70) == 0x10, "Struct_1405e5c30_DAT_1431e0b70 layout");
 }
@@ -55,7 +55,7 @@ extern "C" void ActiveEffect_dtor_bccd0(void*) throw(...);  // 1405bccd0
 TESForm* TelekinesisEffect::Start_1405e5c30() {
     SKD_FN(1405e5c30);
     unsigned rec[4];  // src: GUESS (low) output record buffer for the sound call
-    this->grabbedObject = ((Struct_1405e5c30_DAT_1431e0b70*)ViewCaster_pInstance)->unk0C;
+    this->grabbedObject = ((Struct_1405e5c30_DAT_1431e0b70*)ViewCaster_pInstance)->targetHandle;
     if (!this->TryGrabTarget()) {
         this->Dispel(0);
         return nullptr;

@@ -202,7 +202,7 @@ namespace {
 // Struct_140258110_ch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140258110_ch {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char item[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESRegionObjectList)
 };
 static_assert(sizeof(Struct_140258110_ch) == 0x10, "Struct_140258110_ch layout");
 }
@@ -886,7 +886,7 @@ void* TESRegionObject::Copy(bool copyChildren /* src: GUESS (medium) */, void* d
     }
 
     Struct_140258110_ch* ch = (Struct_140258110_ch*)dst->children;
-    ListNode* cur = ch ? (ListNode*)&ch->unk08 : nullptr;
+    ListNode* cur = ch ? (ListNode*)&ch->item : nullptr;
     for (; cur; cur = cur->next) {
         Node50* child = (Node50*)cur->item;
         if (!child)

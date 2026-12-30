@@ -8,9 +8,9 @@ namespace {
 // Struct_140c8a350_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8a350_v5 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long childShape;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char childTransform[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a350_v5) == 0x58, "Struct_140c8a350_v5 layout");
 }
@@ -29,12 +29,12 @@ struct Frame140c8a350 {
 extern "C" __int64 sub_140c8a350(hkpTransformAgent* self, __m128** bodyA, __int64 bodyB, __int64 input, __int64 collector) {
     Struct_140c8a350_v5* transformShape = (Struct_140c8a350_v5*)*bodyA;
     __m128 childToWorld[4];
-    hkTransform_setMul(childToWorld, bodyA[2], &transformShape->unk50);
+    hkTransform_setMul(childToWorld, bodyA[2], &transformShape->childTransform);
     hkpCollisionAgent* obj = self->childAgent;
     Frame140c8a350 f;
     f.v14 = childToWorld;
     f.v15 = bodyA;
-    f.v12 = transformShape->unk28;
+    f.v12 = transformShape->childShape;
     f.v13 = 0;
     return ((__int64 (*)(void*, void*, __int64, __int64, __int64))(*(hkpCollisionAgent_vtbl**)obj)->getPenetrations)(
         obj, &f, bodyB, input, collector);

@@ -25,7 +25,7 @@ namespace {
 // Struct_1410ecd50_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ecd50_owner {
     unsigned char _pad_0[0x70];
-    char* unk70;                        // 70
+    char* entities;                        // 70  src: GUESS (medium)
     int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
@@ -68,7 +68,7 @@ namespace {
 // Struct_1410ecd50_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ecd50_child {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* userData;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ecd50_child) == 0x20, "Struct_1410ecd50_child layout");
 }
@@ -310,9 +310,9 @@ __int64 bhkConstraintChain::Update(NiStream* stream /* src: GUESS (low) */) {
     if (owner->count > 0) {
         ptrdiff_t offset = 0;  // src: GUESS (medium)
         do {
-            Struct_1410ecd50_child* child = (Struct_1410ecd50_child*)*(char**)(owner->unk70 + offset);  // src: GUESS (medium)
+            Struct_1410ecd50_child* child = (Struct_1410ecd50_child*)*(char**)(owner->entities + offset);  // src: GUESS (medium)
             if (child)
-                child = (Struct_1410ecd50_child*)child->unk18;
+                child = (Struct_1410ecd50_child*)child->userData;
             (*(void (**)(void*, __int64))(*(char**)child + 0xD0))(child, (__int64)stream);
             ++i;
             offset += 8;
@@ -338,7 +338,7 @@ char bhkConstraintChain::IsEqual(bhkConstraintChain* other /* src: GUESS (medium
                 if (!equal)
                     break;
                 char match = 0;  // src: GUESS (medium)
-                if (*(__int64*)(selfRef->unk70 + 8 * index) == *(__int64*)(otherRef->unk70 + 8 * index))
+                if (*(__int64*)(selfRef->entities + 8 * index) == *(__int64*)(otherRef->entities + 8 * index))
                     match = equal;
                 ++index;
                 equal = match;

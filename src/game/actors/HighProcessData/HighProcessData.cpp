@@ -60,7 +60,7 @@ namespace {
 // Struct_14071fc90_fetched_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14071fc90_fetched_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14071fc90_fetched_p) == 0x14, "Struct_14071fc90_fetched_p layout");
 }
@@ -639,7 +639,7 @@ void HighProcessData::ValidateTrackTargetHandles() {
         fetched.p = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(handleSlot, (Struct_14017be10*)&fetched.p);
         // Stale when the handle is gone, or its target has bit 5 of +0x10 set.
-        if (*flagByte != 0 && (fetched.p == 0 || ((((Struct_14071fc90_fetched_p*)fetched.p)->unk10 >> 5) & 1) != 0)) {
+        if (*flagByte != 0 && (fetched.p == 0 || ((((Struct_14071fc90_fetched_p*)fetched.p)->formFlags >> 5) & 1) != 0)) {
             *flagByte = 0;
             *handleSlot = 0;
             changed = true;

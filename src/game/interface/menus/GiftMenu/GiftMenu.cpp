@@ -59,7 +59,7 @@ namespace {
 // Struct_140930040_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140930040_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140930040_refObj) == 0x10, "Struct_140930040_refObj layout");
 }
@@ -287,7 +287,7 @@ namespace {
 // Struct_14092f9b0_itemData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092f9b0_itemData {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* itemList;  // 48  src: GUESS (low) (field of GiftMenu)
 };
 static_assert(sizeof(Struct_14092f9b0_itemData) == 0x50, "Struct_14092f9b0_itemData layout");
 }
@@ -713,7 +713,7 @@ void GiftMenu::OpenMenu_Impl(TESObjectREFR* srcObj /* src: GUESS (low) */, void*
     }
     if (refObj) {
         // keep a reference to the object for the cached global
-        _InterlockedIncrement((volatile long*)&refObj->unk08);
+        _InterlockedIncrement((volatile long*)&refObj->refCount);
         g_GiftMenu_ptr = refObj;
     }
     unsigned lookupA;  // src: GUESS (medium)
@@ -862,7 +862,7 @@ void GiftMenu::UpdateItem3D() {
     if (itemData) {
         Struct_1409112b0* flagOwner = (Struct_1409112b0*)base->_args;  // src: GUESS (low)
         if (flagOwner->unk10) {
-            InventoryEntryData* inventoryItem = ItemList_GetSelectedEntry((ItemList*)itemData->unk48);  // src: GUESS (low)
+            InventoryEntryData* inventoryItem = ItemList_GetSelectedEntry((ItemList*)itemData->itemList);  // src: GUESS (low)
             if (inventoryItem)
                 Inventory3DManager_LoadInventoryItem_3ddd0(g_pInventory3DManager, inventoryItem);
         } else {

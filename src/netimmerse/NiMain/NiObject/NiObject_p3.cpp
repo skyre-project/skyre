@@ -12,7 +12,7 @@ namespace {
 // Struct_140edca40_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140edca40_b {
     unsigned char _pad_0[0x260];
-    void* unk260;  // 260
+    void* topObjects;  // 260  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140edca40_b) == 0x268, "Struct_140edca40_b layout");
 }
@@ -22,8 +22,8 @@ struct Opaque_140edca40_savedData;
 namespace {
 // Struct_140edc970_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140edc970_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long cloneObject;           // 08  src: GUESS (medium)
     Struct_140edc970_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140edc970_entry) == 0x18, "Struct_140edc970_entry layout");
@@ -59,8 +59,8 @@ NiObject* NiObject::CreateSharedClone(clib::BSTScatterTable* cache /* src: GUESS
         Struct_140edc970_entry* entry = &((Struct_140edc970_entry*)buckets)[index];  // src: GUESS (medium)
         if (entry->next) {
             do {
-                if (entry->unk00 == (unsigned long long)this)
-                    return (NiObject*)entry->unk08;  // src: GUESS (low)
+                if (entry->key == (unsigned long long)this)
+                    return (NiObject*)entry->cloneObject;  // src: GUESS (low)
                 entry = entry->next;
             } while ((unsigned long long*)entry != (unsigned long long*)cache->sentinel);
         }
@@ -80,7 +80,7 @@ void NiObject::CreateDeepCopy(NiObject** out /* src: GUESS (high) */) {
     int savedSize = 0;  // src: GUESS (medium)
     NiStream_Save_e4280((NiStream*)stream.b, &savedData, &savedSize);
     NiStream_Load_e4230(stream.b, savedData, savedSize);
-    NiObject* copy = (NiObject*)*(void**)((Struct_140edca40_b*)stream.b)->unk260;  // src: GUESS (medium)
+    NiObject* copy = (NiObject*)*(void**)((Struct_140edca40_b*)stream.b)->topObjects;  // src: GUESS (medium)
     if (copy != 0) _InterlockedIncrement((volatile long*)&copy->_refCount);
     crt_NiFree((const char*)savedData);
     NiObject* oldObj = *out;  // src: GUESS (medium)

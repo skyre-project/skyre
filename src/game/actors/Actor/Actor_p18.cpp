@@ -112,7 +112,7 @@ namespace {
 // Struct_1406801d0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406801d0_objectReference {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char aiForm[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406801d0_objectReference) == 0xB8, "Struct_1406801d0_objectReference layout");
 }
@@ -200,7 +200,7 @@ namespace {
 // Struct_140681110_heldCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140681110_heldCopy {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140681110_heldCopy) == 0x10, "Struct_140681110_heldCopy layout");
@@ -229,7 +229,7 @@ struct Struct_1406812a0_defaultObjs {
     unsigned char _pad_0[0x128];
     void* unk128;  // 128
     unsigned char _pad_130[0xAB1];
-    unsigned char unkBE1;  // BE1
+    unsigned char isInitialized;  // BE1  src: GUESS (low)
     unsigned char _pad_BE2[0x6];
 };
 static_assert(sizeof(Struct_1406812a0_defaultObjs) == 0xBE8, "Struct_1406812a0_defaultObjs layout");
@@ -345,7 +345,7 @@ namespace {
 // Struct_14069d340_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069d340_self_2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14069d340_self_2) == 0x78, "Struct_14069d340_self_2 layout");
 }
@@ -353,7 +353,7 @@ namespace {
 // Struct_14069d340_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069d340_unk00 {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* faction;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069d340_unk00) == 0x68, "Struct_14069d340_unk00 layout");
 }
@@ -591,7 +591,7 @@ void Actor::InitiateAggroRadiusGuardPackage(unsigned* handle /* src: GUESS (medi
         }
 
         char* packTargetData = (char*)node->packTarg;  // src: GUESS (low)
-        unsigned int res1 = TESAIForm_GetAggroRadius((char*)((Struct_1406801d0_objectReference*)this->data.objectReference)->unkB0, (char*)1);
+        unsigned int res1 = TESAIForm_GetAggroRadius((char*)((Struct_1406801d0_objectReference*)this->data.objectReference)->aiForm, (char*)1);
         PackageTarget_SetTargValue(packTargetData, res1);
 
         AIProcess_ComputeLastTimeProcessed((char*)this->currentProcess);
@@ -599,7 +599,7 @@ void Actor::InitiateAggroRadiusGuardPackage(unsigned* handle /* src: GUESS (medi
 
         float* pathPos = (float*)this->currentProcess->GetRunOncePackageData();  // src: GUESS (low)
         if (pathPos) {
-            char* targetData = (char*)((Struct_1406801d0_objectReference*)this->data.objectReference)->unkB0;  // src: GUESS (low)
+            char* targetData = (char*)((Struct_1406801d0_objectReference*)this->data.objectReference)->aiForm;  // src: GUESS (low)
             float z = (float)(unsigned int)TESAIForm_GetAggroRadius(targetData, (char*)2);
             float y = (float)(unsigned int)TESAIForm_GetAggroRadius(targetData, (char*)1);
             float x = (float)(unsigned int)TESAIForm_GetAggroRadius(targetData, nullptr);
@@ -703,7 +703,7 @@ unsigned int Actor::InitiateLandingPackageAtLocation(PackageLocation* pkgData /*
                 Actor_ClearPath(this);
             heldCopy = (Struct_140681110_heldCopy*)held;
         }
-        if (heldCopy && _InterlockedExchangeAdd((volatile long*)&heldCopy->unk08, -1) == 1)
+        if (heldCopy && _InterlockedExchangeAdd((volatile long*)&heldCopy->refCount, -1) == 1)
             ((PolymorphicObject*)heldCopy)->DeletingDtor(1);
     }
     return tag.old;
@@ -720,7 +720,7 @@ void Actor::InitiateWaitForDialoguePackage() {
         return;
 
     Struct_1406812a0_defaultObjs* defaultObjs = (Struct_1406812a0_defaultObjs*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
-    Opaque_1406812a0_followRef* followRef = (Opaque_1406812a0_followRef*)(defaultObjs->unkBE1 ? defaultObjs->unk128 : nullptr);  // src: GUESS (low)
+    Opaque_1406812a0_followRef* followRef = (Opaque_1406812a0_followRef*)(defaultObjs->isInitialized ? defaultObjs->unk128 : nullptr);  // src: GUESS (low)
     TESPackage* newPackage = (TESPackage*)(((void* (*)(unsigned))TESPackage_CreatePackage)(0x12));  // src: GUESS (medium)
 
     unsigned combatTarget;  // src: GUESS (medium)
@@ -900,7 +900,7 @@ float Actor::GetCachedDPS() {
 void** Actor::InitiatePickPocketWarning(TESObjectREFR* targetRef /* src: GUESS (low) */) {
     SKD_FN(140690940);
     ModuleTlsBlock** tlsbase = (ModuleTlsBlock**)__readgsqword(0x58);  // TLS block pointer  // src: GUESS (low)
-    int* tagSlot = (int*)&tlsbase[g_tls_index]->allocTag;  // TLS tag slot (src: GUESS (low))
+    int* tagSlot = (int*)&tlsbase[g_tls_index]->memContext;  // TLS tag slot (src: GUESS (low))
     TagScope_140690940 tg(tagSlot);  // src: GUESS (low)
     void** result = (void**)((void* (*)(char*))(*(const Actor_vtbl**)(this))->IsInCombat)((char*)this);  // src: GUESS (low)
     if (!(unsigned char)(unsigned long long)result) {
@@ -991,10 +991,10 @@ long long Actor::RemoveEnemyFlagFromAllFactions() {
     SKD_FN(14069d340);
     Actor* self /* src: GUESS (medium) */ = this;
     // Walk the pending list at +0x70 and notify each entry's object.
-    Struct_140339670* node = ExtraDataList_GetPlayerCrimeList(((Struct_14069d340_self_2*)self)->unk70);  // src: GUESS (medium) list head at +0x70
+    Struct_140339670* node = ExtraDataList_GetPlayerCrimeList(((Struct_14069d340_self_2*)self)->extraList);  // src: GUESS (medium) list head at +0x70
     while (node) {
         if (!node->item) break;
-        TESFaction* obj = (TESFaction*)((Struct_14069d340_unk00*)node->item)->unk60;  // src: GUESS (medium) node payload object
+        TESFaction* obj = (TESFaction*)((Struct_14069d340_unk00*)node->item)->faction;  // src: GUESS (medium) node payload object
         if (obj) TESFaction_SetPCAnEnemy(obj, 0);
         node = node->next;
     }

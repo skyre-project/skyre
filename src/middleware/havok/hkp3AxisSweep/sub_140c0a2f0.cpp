@@ -79,7 +79,7 @@ namespace {
 // Struct_140c0a2f0_aabbs: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140c0a2f0_aabbs {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char max[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140c0a2f0_aabbs) == 0x20, "Struct_140c0a2f0_aabbs layout");
@@ -279,7 +279,7 @@ extern "C" void sub_140c0a2f0(hkp3AxisSweep* self, Struct_140c0a2f0_handles* han
         n = 0;
     for (unsigned long long i = 0; i < n; ++i, ++aabbs) {
         __m128i qmin = _mm_castps_si128(Quantize((char*)self, *(__m128*)aabbs, 0x50));
-        __m128i qmax = _mm_castps_si128(Quantize((char*)self, *(__m128*)aabbs->unk10, 0x60));
+        __m128i qmax = _mm_castps_si128(Quantize((char*)self, *(__m128*)aabbs->max, 0x60));
         unsigned minX = ((unsigned)_mm_cvtsi128_si32(qmin) >> 7) & 0xFFFE;
         unsigned minY = (uint16_t)((unsigned)_mm_cvtsi128_si32(_mm_srli_si128(qmin, 4)) >> 7) & 0xFFFE;
         unsigned minZ = ((unsigned)_mm_cvtsi128_si32(_mm_srli_si128(qmin, 8)) >> 7) & 0xFFFE;

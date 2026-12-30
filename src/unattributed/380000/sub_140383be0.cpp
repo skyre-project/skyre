@@ -7,7 +7,7 @@ namespace {
 struct Struct_140383be0_target {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383be0_target) == 0xC, "Struct_140383be0_target layout");
 }
@@ -18,7 +18,7 @@ extern "C" long long sub_140383be0(volatile long** smartPtr /* src: GUESS (mediu
     try {
         if (target) {
             // Drop one reference; when it was the last one, call vtable slot 1 on the object.
-            prevRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&target->unk08, -1);
+            prevRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&target->refCount, -1);
             if ((int)prevRefCount == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)target)->DeleteThis)((void*)target);
         }

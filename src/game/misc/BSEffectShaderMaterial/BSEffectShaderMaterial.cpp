@@ -21,8 +21,8 @@ namespace {
 // Struct_141556270_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141556270_other {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char falloffStartAngle[0x10];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSEffectShaderMaterial)
+    unsigned char baseColor[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSEffectShaderMaterial)
 };
 static_assert(sizeof(Struct_141556270_other) == 0x50, "Struct_141556270_other layout");
 }
@@ -182,9 +182,9 @@ long long BSEffectShaderMaterial::CopyMembers_141556270(BSShaderMaterial* other 
             oldGreyscale->DeleteThis();
     }
     // Block copy of the 16-byte spans at +0x38 and +0x48 (falloff values and base color)
-    _mm_storeu_si128((__m128i*)&this->falloffStartAngle, _mm_loadu_si128((const __m128i*)((Struct_141556270_other*)other)->unk38));
+    _mm_storeu_si128((__m128i*)&this->falloffStartAngle, _mm_loadu_si128((const __m128i*)((Struct_141556270_other*)other)->falloffStartAngle));
     this->softFalloffDepth = static_cast<BSEffectShaderMaterial*>(other)->softFalloffDepth;
-    _mm_storeu_si128((__m128i*)&this->baseColor, _mm_loadu_si128((const __m128i*)((Struct_141556270_other*)other)->unk48));
+    _mm_storeu_si128((__m128i*)&this->baseColor, _mm_loadu_si128((const __m128i*)((Struct_141556270_other*)other)->baseColor));
     this->baseColorScale = static_cast<BSEffectShaderMaterial*>(other)->baseColorScale;
     BSFixedString_assign_b11e0((char**)&this->sourceTexturePath, (char**)(&static_cast<BSEffectShaderMaterial*>(other)->sourceTexturePath));
     BSFixedString_assign_b11e0((char**)&this->greyscaleTexturePath, (char**)(&static_cast<BSEffectShaderMaterial*>(other)->greyscaleTexturePath));

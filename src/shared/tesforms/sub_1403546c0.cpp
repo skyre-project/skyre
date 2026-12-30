@@ -14,7 +14,7 @@ namespace {
 // Struct_1403546c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403546c0_entry {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char stageFlags;  // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1403546c0_entry) == 0x8, "Struct_1403546c0_entry layout");
@@ -38,7 +38,7 @@ extern "C" char sub_1403546c0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             unsigned char isDeferred = 0;  // src: GUESS (low)
             if (pquest->EnsureQuestStarted(&isDeferred, true)) {
                 Struct_1403546c0_entry* entry = (Struct_1403546c0_entry*)TESQuest_FindStage(pquest, stageIndex);  // src: GUESS (medium)
-                if (entry && (!isDeferred || (entry->unk02 & 2) == 0) && pquest->SetStage(stageIndex))
+                if (entry && (!isDeferred || (entry->stageFlags & 2) == 0) && pquest->SetStage(stageIndex))
                     *((unsigned long long*)successOut) = 0x3FF0000000000000ULL;
                 if (*((unsigned char*)(*((char**)__readgsqword(0x58) + _tls_index)) + 0x600)) {
                     // debug build flag set: log when no entry was found

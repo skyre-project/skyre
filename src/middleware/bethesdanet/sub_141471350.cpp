@@ -9,8 +9,8 @@ namespace {
 // Struct_141471350_queue: the fields this function uses (unk<offset>); src: SHAPE (class not known)
 struct Struct_141471350_queue {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08  non-zero means a handler is installed
-    unsigned long long unk10;           // 10  handler for pointers outside the ring area
+    unsigned long long hasHandler;           // 08  non-zero means a handler is installed  src: GUESS (medium)
+    unsigned long long handler;           // 10  handler for pointers outside the ring area  src: GUESS (medium)
     unsigned char _pad_18[0x78000];
     unsigned long long ring[3];  // 78018  ring of three pointer slots
     unsigned char _pad_78030[0x4];
@@ -29,8 +29,8 @@ extern "C" long long sub_141471350(Struct_141471350_queue* self /* src: GUESS (h
 
     if (pointer < ringBegin || (result = ringEnd, pointer >= ringEnd)) {
         // Outside the ring area: hand the pointer to the installed handler, if there is one.
-        if (self->unk08) {
-            result = self->unk10;
+        if (self->hasHandler) {
+            result = self->handler;
             if (result)
                 return ((long long (*)(unsigned long long))result)(pointer);
         }

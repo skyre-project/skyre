@@ -42,7 +42,7 @@ namespace {
 // Struct_1405c39e0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c39e0_candidate {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c39e0_candidate) == 0x1B, "Struct_1405c39e0_candidate layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1405c39e0_candidate2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c39e0_candidate2 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c39e0_candidate2) == 0x1B, "Struct_1405c39e0_candidate2 layout");
 }
@@ -206,7 +206,7 @@ namespace {
 // Struct_1405c3d60_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c3d60_candidate {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c3d60_candidate) == 0x20, "Struct_1405c3d60_candidate layout");
 }
@@ -403,7 +403,7 @@ void BoundItemEffect::Update() {
     if (!*(unsigned char*)&this->hasBoundItem) {
         EffectSetting* owner = (EffectSetting*)ActiveEffect_QEffectSetting((char*)this);  // src: GUESS (low) (helper returns owning record)
         Struct_1405c39e0_candidate* candidate = (Struct_1405c39e0_candidate*)*(char**)&(owner->data).associatedForm;  // src: GUESS (medium) (object stored at +0x70)
-        TESForm* formItem = (TESForm*)((candidate->unk1A == 0x29) ? (char*)candidate : nullptr);  // src: GUESS (medium) (form type 0x29 check)
+        TESForm* formItem = (TESForm*)((candidate->formType == 0x29) ? (char*)candidate : nullptr);  // src: GUESS (medium) (form type 0x29 check)
         AIProcess* aiProcess = targetActor->currentProcess;  // src: GUESS (medium) (currentProcess slot)
         if (formItem && aiProcess) {
             targetActor->AddObjectToContainer((TESBoundObject*)formItem, nullptr, 1, nullptr);
@@ -440,7 +440,7 @@ void BoundItemEffect::Update() {
         }
         EffectSetting* owner2 = (EffectSetting*)ActiveEffect_QEffectSetting((char*)this);  // src: GUESS (low)
         Struct_1405c39e0_candidate2* candidate2 = (Struct_1405c39e0_candidate2*)*(char**)&(owner2->data).associatedForm;  // src: GUESS (medium)
-        TESForm* formItem2 = (TESForm*)((candidate2->unk1A == 0x29) ? (char*)candidate2 : nullptr);  // src: GUESS (medium)
+        TESForm* formItem2 = (TESForm*)((candidate2->formType == 0x29) ? (char*)candidate2 : nullptr);  // src: GUESS (medium)
         AIProcess* aiProcess2 = targetActor->currentProcess;  // src: GUESS (medium)
         if (aiProcess2 && formItem2) {
             sub_140726fa0((char*)aiProcess2, (char*)formItem2);
@@ -525,7 +525,7 @@ long long BoundItemEffect::DoSummon(void** handler /* src: GUESS (low) */) {
     EffectSetting* subObj = ((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)(this);  // src: GUESS (medium)
     TESBoundObject* target = 0;  // src: GUESS (medium) [retyped target -> TESBoundObject: GUESS (confidence: medium), read off the code]
     Struct_1405c3d60_candidate* candidate = (Struct_1405c3d60_candidate*)*(char**)&(subObj->data).associatedForm;  // src: GUESS (medium)
-    if (*(char*)&candidate->unk1A == 0x29) target = (TESBoundObject*)candidate;
+    if (*(char*)&candidate->formType == 0x29) target = (TESBoundObject*)candidate;
     if (target) {
         AIProcess* owner = (AIProcess*)handler[0x1f];  // src: GUESS (low)
         if (owner) {

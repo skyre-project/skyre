@@ -13,7 +13,7 @@ namespace {
 // Struct_1410e7000_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e7000_result {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char boundsMax[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e7000_result) == 0xE8, "Struct_1410e7000_result layout");
 }
@@ -33,7 +33,7 @@ extern "C" hkpCompressedMeshShape* sub_1410e7000(hkpCompressedMeshShapeBuilder* 
     result->error = quantizationError;
     result->materialType = materialType;
     *(__m128*)&result->bounds = *(__m128*)kVec4_3p40282e38;
-    *(__m128*)((Struct_1410e7000_result*)result)->unkE0 = *(__m128*)kVec4_Neg3p40282e38;
+    *(__m128*)((Struct_1410e7000_result*)result)->boundsMax = *(__m128*)kVec4_Neg3p40282e38;
     self->quantizationError = quantizationError;
     self->triangleKeyCount = 0;
     self->meshShape = result;

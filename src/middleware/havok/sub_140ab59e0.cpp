@@ -6,7 +6,7 @@
 namespace {
 // Struct_140ab59e0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ab59e0_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140ab59e0_unk00_el) == 0x18, "Struct_140ab59e0_unk00_el layout");
@@ -16,7 +16,7 @@ extern "C" long long sub_140ab59e0(Struct_140ab59a0* self, int iterator /* src: 
     int n = self->hashMask;
     if (r <= n) {
         long long position = r;
-        long long* p = (long long*)((Struct_140ab59e0_unk00_el*)self->entries)[r].unk00;
+        long long* p = (long long*)((Struct_140ab59e0_unk00_el*)self->entries)[r].key;
         do {
             if (*p != -1LL)
                 break;

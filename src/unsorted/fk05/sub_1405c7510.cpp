@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_1405c7510_data) == 0x288, "Struct_1405c7510_data lay
 namespace {
 // Struct_1405c7510_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c7510_a1 {
-    Struct_1405c7510_unk00* unk00;  // 00
+    Struct_1405c7510_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* prop;  // 40  src: GUESS (low)
 };
@@ -129,7 +129,7 @@ extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* object /* src: GUESS 
         }
     }
 
-    Struct_1405c7510_node* node = (Struct_1405c7510_node*)(*(void* (**)(void*))(object->unk00)->unk18)(object);
+    Struct_1405c7510_node* node = (Struct_1405c7510_node*)(*(void* (**)(void*))(object->vtbl)->unk18)(object);
     if (!node) {
         return 0;
     }

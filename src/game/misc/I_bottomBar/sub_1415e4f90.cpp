@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1415e4f90_self) == 0x90, "Struct_1415e4f90_self layo
 namespace {
 // Struct_1415e4f90_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e4f90_item {
-    Struct_1415e4f90_unk00* unk00;  // 00
+    Struct_1415e4f90_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     void* items;                        // 58  src: GUESS (low)
     long long itemsEnd;                    // 60  src: GUESS (medium)
@@ -47,7 +47,7 @@ extern "C" void sub_1415e4f90(UI_bottomBar* self /* src: GUESS (medium) */) {
              childIdx++) {
             Struct_1415e4f90_item* item = (Struct_1415e4f90_item*)((char**)self->sizers.data)[(size_t)sizerIdx];  // src: GUESS (medium)
             char* child;  // src: GUESS (medium)
-            if (item->unk00 == (void*)Sizing_mpBoxSizer_vftable) {
+            if (item->vtbl == (void*)Sizing_mpBoxSizer_vftable) {
                 // Native container: index into the item array directly, null when out of range.
                 char* items = (char*)item->items;  // src: GUESS (medium)
                 if (childIdx < (unsigned long long)((item->itemsEnd - (long long)items) >> 3))
@@ -56,7 +56,7 @@ extern "C" void sub_1415e4f90(UI_bottomBar* self /* src: GUESS (medium) */) {
                     child = 0;
             } else {
                 // Foreign item: fetch child through virtual slot 0xE0.
-                child = (*(char* (**)(char*, unsigned))(item->unk00)->unkE0)((char*)item, childIdx);
+                child = (*(char* (**)(char*, unsigned))(item->vtbl)->unkE0)((char*)item, childIdx);
             }
             if (child) {
                 UI_Button3* obj = (UI_Button3*)(*(char**)child);  // src: GUESS (medium)

@@ -23,7 +23,7 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned int sub_14035ede0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* target /* src: GUESS (low) */, TESObjectREFR* actor /* src: GUESS (medium) */, TESObjectREFR* unk4 /* src: GUESS (low) */, Script* unk5 /* src: GUESS (low) */, ScriptLocals* unk6 /* src: GUESS (low) */, double* ridingValue /* src: GUESS (medium) */) {
     unsigned char isRiding = Script_IsActorRidingMountConditionFunction(actor, 0, 0, ridingValue);  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (uint64_t)_tls_index * 8);  // src: GUESS (medium) (per-thread block that holds the debug flag)
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine(*(void**)g_pConsoleLog, str_IsActorRidingMountF, *ridingValue);
     return (unsigned int)(unsigned char)(isRiding);
 }

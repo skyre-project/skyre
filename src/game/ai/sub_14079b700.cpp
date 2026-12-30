@@ -8,7 +8,7 @@ namespace {
 // Struct_14079b700_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079b700_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14079b700_refObj) == 0x10, "Struct_14079b700_refObj layout");
@@ -35,7 +35,7 @@ extern "C" bool sub_14079b700(ArrHdr* arr /* src: GUESS (medium) */, unsigned wa
             if (left) {
                 do {
                     Struct_14079b700_refObj* refObj = (Struct_14079b700_refObj*)*elem;  // src: GUESS (medium)
-                    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+                    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                         ((PolymorphicObject*)refObj)->DeletingDtor(1);
                     ++elem;
                     --left;

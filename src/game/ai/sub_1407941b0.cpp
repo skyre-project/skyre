@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1407941b0_unk00_el) == 0x2C, "Struct_1407941b0_unk00
 namespace {
 // Struct_1407941b0_arrayBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407941b0_arrayBase {
-    Struct_1407941b0_unk00_el* unk00;  // 00
+    Struct_1407941b0_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407941b0_arrayBase) == 0x8, "Struct_1407941b0_arrayBase layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_1407941b0(Struct_1407941b0_arrayBase* arrayBase /* src: GUES
                               unsigned int index /* src: GUESS (high) */,
                               unsigned int count /* src: GUESS (high) */,
                               const int* src /* src: GUESS (high) */) {
-    int* dst = (int*)(arrayBase->unk00)[index].unk00;  // src: GUESS (medium) dst = current record
+    int* dst = (int*)(arrayBase->entries)[index].unk00;  // src: GUESS (medium) dst = current record
     for (unsigned int rec = 0; rec < count; ++rec, dst += 11) {  // src: GUESS (medium) record loop
         for (int k = 0; k < 11; ++k)  // src: GUESS (high) dword index within record
             dst[k] = src[k];

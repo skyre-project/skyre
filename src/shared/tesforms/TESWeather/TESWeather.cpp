@@ -43,8 +43,8 @@ namespace {
 // Struct_140307dc0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140307dc0_this {
     unsigned char _pad_0[0x260];
-    unsigned char unk260[0x200];        // 260  src: SHAPE (embedded object: address only)
-    unsigned int unk460;                // 460
+    unsigned char cloudColors[0x200];        // 260  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int cloudAlphas;                // 460  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140307dc0_this) == 0x464, "Struct_140307dc0_this layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1403081f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403081f0_this {
     unsigned char _pad_0[0x260];
-    unsigned char unk260[0x8];  // 260  src: SHAPE (embedded object: address only)
+    unsigned char cloudColors[0x8];  // 260  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403081f0_this) == 0x268, "Struct_1403081f0_this layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140308250_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140308250_this {
     unsigned char _pad_0[0x460];
-    unsigned char unk460[0x8];  // 460  src: SHAPE (embedded object: address only)
+    unsigned char cloudAlphas[0x8];  // 460  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140308250_this) == 0x468, "Struct_140308250_this layout");
 }
@@ -348,8 +348,8 @@ TESWeather* TESWeather::Construct() {
     this->fogData.nightMax = 1.0f;      // 1.0f
     for (int i = 0; i < 8; ++i)
         *ARRAY_ELEMENT(unsigned long long, (&this->cloudLayerSpeedY[0]), i) = 0x7f7f7f7f7f7f7f7fULL;  // cloud layer speeds
-    memset(((Struct_140307dc0_this*)this)->unk260, 0, 0x200);
-    unsigned* colorPtr = &((Struct_140307dc0_this*)this)->unk460;  // src: GUESS (low)
+    memset(((Struct_140307dc0_this*)this)->cloudColors, 0, 0x200);
+    unsigned* colorPtr = &((Struct_140307dc0_this*)this)->cloudAlphas;  // src: GUESS (low)
     for (int i = 0; i < 0x20; ++i, colorPtr += 4) {
         colorPtr[0] = 0x3f800000;       // 1.0f
         colorPtr[1] = 0x3f800000;       // 1.0f
@@ -401,7 +401,7 @@ unsigned TESWeather::GetCloudColor(int idx /* src: GUESS (medium) */, int slot /
         int clampedIdx = 0;  // src: GUESS (medium)
         // out-of-range idx falls back to layer 0
         if (idx < count) clampedIdx = idx;
-        return ((unsigned*)(((Struct_1403081f0_this*)this)->unk260))[((long long)slot + 4LL * clampedIdx)];
+        return ((unsigned*)(((Struct_1403081f0_this*)this)->cloudColors))[((long long)slot + 4LL * clampedIdx)];
     }
     return defaultColor;  // src: GUESS (low)
 }
@@ -415,7 +415,7 @@ float TESWeather::GetCloudAlpha(int layerIndex /* src: GUESS (medium) */, int sl
     int i = 0;  // src: GUESS (medium) clamped layer index
     if (layerIndex < count) i = layerIndex;
     // float table at +0x460 is not a header member; offset kept as-is
-    return ((float*)(((Struct_140308250_this*)this)->unk460))[((long long)slot + 4LL * i)];
+    return ((float*)(((Struct_140308250_this*)this)->cloudAlphas))[((long long)slot + 4LL * i)];
 }
 
 // sub_140308290  name: TESWeather::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)

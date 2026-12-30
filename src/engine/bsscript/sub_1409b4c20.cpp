@@ -74,7 +74,7 @@ struct LockRelease {
 
 extern "C" unsigned sub_1409b4c20(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */, unsigned key /* src: GUESS (low) */, void* const* nameA /* src: GUESS (low) */, void* const* nameB /* src: GUESS (low) */) {
     ModuleTlsBlock* threadLocal = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // per-thread storage block (src: GUESS (low))
-    unsigned* tlsCounter = &threadLocal->allocTag;  // 0x18 is written here while the lock is held (src: GUESS (low))
+    unsigned* tlsCounter = &threadLocal->memContext;  // 0x18 is written here while the lock is held (src: GUESS (low))
     unsigned savedCounter = *tlsCounter;  // restored on exit (src: GUESS (low))
     *tlsCounter = 0x18;
     char* lock = (char*)&self->unk0D8;  // spin lock embedded in the object (src: GUESS (medium))

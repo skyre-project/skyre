@@ -118,7 +118,7 @@ namespace {
 // Struct_1403adc90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403adc90_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char completionConditions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSScenePhase)
 };
 static_assert(sizeof(Struct_1403adc90_self) == 0x10, "Struct_1403adc90_self layout");
 }
@@ -342,7 +342,7 @@ void BGSScenePhase::ClearData() {
     SKD_FN(1403adc90);
     Struct_1403adc90_self* self /* src: GUESS (low) */ = (Struct_1403adc90_self*)this;
     TESCondition_ClearAllConditionItems(self);
-    TESCondition_ClearAllConditionItems(&self->unk08);
+    TESCondition_ClearAllConditionItems(&self->completionConditions);
 }
 
 // sub_1403ae090  name: BGSScenePhase::SaveGame  // src: LE_MAP (?SaveGame@BGSScenePhase@@QAEXPAVBGSSaveFormBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 4.3 above the next one)

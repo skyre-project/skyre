@@ -9,8 +9,8 @@ namespace {
 // Struct_140a00b30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a00b30_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a00b30_obj) == 0x2C, "Struct_140a00b30_obj layout");
 }
@@ -29,9 +29,9 @@ extern "C" long long sub_140a00b30(BSScript__Internal__VirtualMachine* self /* s
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &smartPtr);
         Struct_140a00b30_obj* obj = (Struct_140a00b30_obj*)smartPtr;  // src: GUESS (medium)
         if (obj) {
-            char* releaser = (char*)&obj->unk20;  // src: GUESS (medium)
+            char* releaser = (char*)&obj->handleRefObject;  // src: GUESS (medium)
             // refcount lives at obj + 0x28; the low 10 bits gate the release call
-            unsigned oldCount = _InterlockedExchangeAdd((volatile long*)&obj->unk28, -1);  // src: GUESS (medium)
+            unsigned oldCount = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);  // src: GUESS (medium)
             if (((oldCount - 1) & 0x3FF) == 0)
                 ((NiRefObject*)releaser)->DeleteThis();
         }

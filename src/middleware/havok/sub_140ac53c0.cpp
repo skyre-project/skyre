@@ -5,13 +5,13 @@ namespace {
 // Struct_140ac53c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac53c0_self {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac53c0_self) == 0x10, "Struct_140ac53c0_self layout");
 }
 extern "C" int hkMapBase_void_const_findKey(void*, unsigned long long);  // 140ac4c00
 
 extern "C" bool* sub_140ac53c0(Struct_140ac53c0_self* self, bool* out, unsigned long long key /* src: GUESS (medium) */) {
-    *out = (hkMapBase_void_const_findKey(self, key) <= self->unk0C);
+    *out = (hkMapBase_void_const_findKey(self, key) <= self->hashMask);
     return out;
 }

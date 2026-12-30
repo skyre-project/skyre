@@ -7,7 +7,7 @@ namespace {
 // Struct_141069300_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141069300_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_141069300_self) == 0x10, "Struct_141069300_self layout");
@@ -17,7 +17,7 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" long long sub_141069300(Struct_141069300_self* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (low) */) {
     try {
-        unsigned int field = self->unk08;  // src: GUESS (medium)
+        unsigned int field = self->memSizeAndFlags;  // src: GUESS (medium)
         char* handler = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium)
         // a 0xFFFF field means "no override", so keep the caller's index
         if ((unsigned short)field != 0xFFFF)

@@ -21,7 +21,7 @@ struct Struct_14147b200_library {
     unsigned char _pad_000[0x18];
     bnet_task::Queue queue;  // 018  // src: GUESS (low)
     unsigned char _pad_020[0x180];
-    unsigned char unk1A0[8];            // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char connections[8];            // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     bnet::OwnedPointer callback;        // 1A8  // src: GUESS (medium)
 };
 static_assert(offsetof(Struct_14147b200_library, callback) == 0x1A8, "Struct_14147b200_library layout");
@@ -59,7 +59,7 @@ extern "C" bnet_task::Operation* sub_14147b200(Struct_14147b200_self* self /* sr
     }
     Struct_14147b200_owner owner = {library, *unk5};  // src: GUESS (high)
     alignas(16) void* none = nullptr;  // retail keeps it in the home slot of `self`, 16-aligned  // src: GUESS (medium)
-    Struct_14147b200_task* task = CreateBNetConnection(library->unk1A0, &unk3, &unk4, &none, &owner);  // src: GUESS (high)
+    Struct_14147b200_task* task = CreateBNetConnection(library->connections, &unk3, &unk4, &none, &owner);  // src: GUESS (high)
     bnet_task::Hand(result, task, bnet_DeleteObject_78f60, &library->queue);
     return result;
 }

@@ -6,9 +6,9 @@
 namespace {
 // Struct_140d6b220_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6b220_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* gasPrototypeGASArrayObjectGASEnvironmentVtbl;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x70];
     void* prototypeBase;  // 98  src: GUESS (medium)
 };
@@ -25,8 +25,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140d6b220(void* self, unsigned char flags) {
     Struct_140d6b220_p* p = (Struct_140d6b220_p*)self;
-    p->unk00 = GASPrototype_GASArrayObject_GASEnvironment_vftable;
-    p->unk20 = GASPrototype_GASArrayObject_GASEnvironment_vftable_20;
+    p->vtbl = GASPrototype_GASArrayObject_GASEnvironment_vftable;
+    p->gasPrototypeGASArrayObjectGASEnvironmentVtbl = GASPrototype_GASArrayObject_GASEnvironment_vftable_20;
     p->prototypeBase = GASPrototype_GASArrayObject_GASEnvironment_vftable_98;
     GASPrototypeBase_dtor((Rec*)&p->prototypeBase);
     GASArrayObject_dtor(self);

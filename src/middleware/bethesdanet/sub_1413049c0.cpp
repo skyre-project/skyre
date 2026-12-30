@@ -7,7 +7,7 @@ namespace {
 // Struct_1413049c0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413049c0_p1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char inlineBuffer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413049c0_p1) == 0x21, "Struct_1413049c0_p1 layout");
 }
@@ -60,8 +60,8 @@ extern "C" void sub_1413049c0(Struct_1413049c0_p1* str /* src: GUESS (medium) */
                     if (bnet_Logger_GoesToReport(3, g) != 0)
                         bnet_ReportLog_bdk_memory(3, kFmt, "FixedString size exceeded original capacity, memory will be allocated");
                 }
-                crt_memcpy_s_07420((void*)*(long long*)str, ((long long*)str)[2] - *(long long*)str, &str->unk20, lVar1);
-                str->unk20 = 0;
+                crt_memcpy_s_07420((void*)*(long long*)str, ((long long*)str)[2] - *(long long*)str, &str->inlineBuffer, lVar1);
+                str->inlineBuffer = 0;
             }
             crt_memcpy_s_07420((char*)*(long long*)str + lVar1, (((long long*)str)[2] - *(long long*)str) - lVar1, (const void*)from, size);
             *(unsigned char*)(uVar6 + *(long long*)str) = 0;

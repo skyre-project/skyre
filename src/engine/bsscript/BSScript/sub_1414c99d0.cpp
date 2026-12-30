@@ -14,7 +14,7 @@ namespace {
 // Struct_1414c99d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c99d0_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c99d0_arr) == 0x10, "Struct_1414c99d0_arr layout");
 }
@@ -27,7 +27,7 @@ extern "C" void sub_1414c99d0(Struct_1414c99d0_arr* arr /* src: GUESS (medium) *
     if (count) {
         u64 remaining = count;  // src: GUESS (high)
         // Walk forward from element `first`, constructing one slot per iteration.
-        char* elem = (char*)&((Struct_1414c99d0_unk08_el*)arr->unk08)[(unsigned long long)first];  // src: GUESS (medium)
+        char* elem = (char*)&((Struct_1414c99d0_unk08_el*)arr->entries)[(unsigned long long)first];  // src: GUESS (medium)
         do {
             BSFixedString_ctor_b1040(elem, InputEvent_QUserEvent_7eed0());
             elem += 8;

@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1414e36c0_this) == 0x50, "Struct_1414e36c0_this layo
 namespace {
 // Struct_141496bb0_lhsRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141496bb0_lhsRes {
-    void* unk00;  // 00
+    void* returnType;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141496bb0_lhsRes) == 0x8, "Struct_141496bb0_lhsRes layout");
 }
@@ -70,7 +70,7 @@ bool BSScript__IFunction::SignaturesMatch(void** rhs /* src: GUESS (medium) */) 
         return false;
     Struct_141496bb0_lhsRes* rhsRes = (Struct_141496bb0_lhsRes*)((void** (*)(void*, void*))(*(const BSScript__IFunction_vtbl**)rhs)->GetReturnType)(rhs, &lhsValue);  // src: GUESS (low)
     Struct_141496bb0_lhsRes* lhsRes = (Struct_141496bb0_lhsRes*)((void** (*)(void*, void*))(*(const BSScript__IFunction_vtbl**)self)->GetReturnType)(self, &lhsByName);  // src: GUESS (low)
-    return rhsRes->unk00 == lhsRes->unk00;  // src: GUESS (low)
+    return rhsRes->returnType == lhsRes->returnType;  // src: GUESS (low)
 }
 
 // sub_1414aa3a0  name: BSScript::IFunction::`scalar deleting destructor'  // src: FO4_PDB (BSScript::IFunction::`scalar deleting destructor', vtable sim 0.73)

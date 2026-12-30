@@ -9,7 +9,7 @@ namespace {
 // Struct_1415e10f0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e10f0_buf {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* name;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e10f0_buf) == 0x88, "Struct_1415e10f0_buf layout");
 }
@@ -108,7 +108,7 @@ extern "C" void sub_1415e10f0(void* ctx /* src: GUESS (low) */, SrcVec*** srcLis
                         nameStr.data = nullptr;
                         nameStr.len = 0;
                         const char* name = &str_Empty_19;  // src: GUESS (medium)
-                        const char* entryName = ((Struct_1415e10f0_buf*)tempEntry.buf)->unk80;  // src: GUESS (medium)
+                        const char* entryName = ((Struct_1415e10f0_buf*)tempEntry.buf)->name;  // src: GUESS (medium)
                         if (entryName)
                             name = entryName;
                         BSString_Set_0d710(&nameStr, name, 0);

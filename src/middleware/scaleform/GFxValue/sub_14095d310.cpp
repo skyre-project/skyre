@@ -11,9 +11,9 @@ namespace {
 // Struct_14095d310_DAT_143258210: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095d310_DAT_143258210 {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int warningType;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xC];
-    int unk48;  // 48
+    int menuDepth;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095d310_DAT_143258210) == 0x4C, "Struct_14095d310_DAT_143258210 layout");
 }
@@ -114,7 +114,7 @@ extern "C" unsigned int sub_14095d310() {
     }
 
     BSTArray_AppendStringSlot((long long*)(g_MainMenu_dtor_57fd0_ptr + 0x20), str_OK_2);
-    ((Struct_14095d310_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->unk38 = 0x19;
+    ((Struct_14095d310_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->warningType = 0x19;
 
     CallbackObj* cb = new CallbackObj();
     Struct_14095d040* m = (Struct_14095d040*)g_MainMenu_dtor_57fd0_ptr;
@@ -128,6 +128,6 @@ extern "C" unsigned int sub_14095d310() {
         }
     }
 
-    ((Struct_14095d310_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->unk48 = 0xa;
+    ((Struct_14095d310_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->menuDepth = 0xa;
     return (unsigned char)(MessageBoxMenu_QueueMessage((long long)g_MainMenu_dtor_57fd0_ptr));
 }

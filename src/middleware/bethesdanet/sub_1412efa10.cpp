@@ -8,7 +8,7 @@ namespace {
 // Struct_1412efa10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412efa10_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412efa10_ctx) == 0x1A78, "Struct_1412efa10_ctx layout");
 }
@@ -37,6 +37,6 @@ extern "C" void* sub_1412efa10(void* self /* src: GUESS (medium) */, void* downl
     h.ptr = bnet_DownloadToFileRequest_ctor_78090(mem, download, a3, callback);
     h.deleter = bnet_DeleteObject_ede90;
     Struct_1412efa10_ctx* ctx = (Struct_1412efa10_ctx*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(ctx->unk1A70, self, &h);
+    bnet_Network_StartRequest(ctx->network, self, &h);
     return self;
 }

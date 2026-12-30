@@ -7,7 +7,7 @@ namespace {
 // Struct_1404ebca0_chunk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ebca0_chunk {
     unsigned char _pad_0[0xA000];
-    unsigned char unkA000[0x8];  // A000  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // A000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ebca0_chunk) == 0xA008, "Struct_1404ebca0_chunk layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1404ebca0_head: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ebca0_head {
     unsigned char _pad_0[0xA000];
-    char* unkA000;  // A000
+    char* next;  // A000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ebca0_head) == 0xA008, "Struct_1404ebca0_head layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_1404ebca0(Struct_14021eab0* pool /* src: GUESS (medium) */) 
         do {
             *(char**)&pool->readCursor += 0x50;
             chunk = (Struct_1404ebca0_chunk*)pool->headBlock;
-            linkSlot = (char*)&chunk->unkA000;  // per-chunk link field, read before the chunk is freed
+            linkSlot = (char*)&chunk->next;  // per-chunk link field, read before the chunk is freed
             if ((char*)pool->readCursor < linkSlot) {
                 head = (char*)chunk;
             } else {
@@ -64,7 +64,7 @@ extern "C" void sub_1404ebca0(Struct_14021eab0* pool /* src: GUESS (medium) */) 
     }
     if (head) {
         do {
-            nextLink = ((Struct_1404ebca0_head*)head)->unkA000;
+            nextLink = ((Struct_1404ebca0_head*)head)->next;
             if (head == (char*)pool->tailBlock) {
                 pool->unk20 = 0;
                 pool->readCursor = 0;

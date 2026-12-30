@@ -9,7 +9,7 @@ namespace {
 // Struct_140dba540_rax: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dba540_rax {
     unsigned char _pad_0[0x6C];
-    unsigned char unk6C[0x4];  // 6C  src: SHAPE (embedded object: address only)
+    unsigned char year[0x4];  // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dba540_rax) == 0x70, "Struct_140dba540_rax layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140dba540_rax) == 0x70, "Struct_140dba540_rax layout
 namespace {
 // Struct_140dba540_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dba540_v5 {
-    int unk00;  // 00
+    int year;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140dba540_v5) == 0x8, "Struct_140dba540_v5 layout");
@@ -31,10 +31,10 @@ extern "C" void sub_140dba540(GASFnCall* self /* src: GUESS (medium) */) {
     if (GASFnCall_CheckThisPtr(self, 0x23)) {
         Struct_140dba540_rax* rax = (Struct_140dba540_rax*)self->ThisPtr;
         GASValue* rbx = self->Result;
-        Struct_140dba540_v5* unk6C = (Struct_140dba540_v5*)&rax->unk6C;
+        Struct_140dba540_v5* unk6C = (Struct_140dba540_v5*)&rax->year;
         if (!rax)
             unk6C = (Struct_140dba540_v5*)0x8c;
-        double year = unk6C->unk00 - 0x76c;
+        double year = unk6C->year - 0x76c;
         if ((unsigned char)(char)rbx->T >= 5)
             GASValue_DropRefs((unsigned char*)rbx);
         *(double*)&rbx->payload = year;

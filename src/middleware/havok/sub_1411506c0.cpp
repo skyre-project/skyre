@@ -11,7 +11,7 @@ namespace {
 // Struct_1411506c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411506c0_node {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineItems[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411506c0_node) == 0x18, "Struct_1411506c0_node layout");
 }
@@ -119,7 +119,7 @@ extern "C" void sub_1411506c0(void** poolBlocks /* src: GUESS (low) */, const Ed
         pool->freeList = node->unk00;
         node->unk20 = pool;
         ++*(int32_t*)&pool->unk618;
-        *(void**)&node->unk00 = ((Struct_1411506c0_node*)node)->unk10;
+        *(void**)&node->unk00 = ((Struct_1411506c0_node*)node)->inlineItems;
         node->unk08 = 0;
         node->unk0C = 0x80000002;
         found->list = (ArrData*)node;

@@ -15,8 +15,8 @@ namespace {
 // Struct_14060f790_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060f790_rec {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    long long unk40;                    // 40
+    void* callbackImpl;                        // 38  src: GUESS (medium)
+    long long waiterContext;                    // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14060f790_rec) == 0x48, "Struct_14060f790_rec layout");
 }
@@ -52,8 +52,8 @@ extern "C" void sub_14060f790() {
             unsigned long long idx = (unsigned long long)i * 9;
             Struct_14060f790_rec* rec = (Struct_14060f790_rec*)&((Struct_DAT_143220b48_el*)g_BNetLogin_Waiters)[idx];
             int requestType = 0x30;
-            long long unk40 = rec->unk40;
-            char* unk38 = (char*)rec->unk38;
+            long long unk40 = rec->waiterContext;
+            char* unk38 = (char*)rec->callbackImpl;
             if (!unk38) {
                 std_Xbad_function_call();
                 return;

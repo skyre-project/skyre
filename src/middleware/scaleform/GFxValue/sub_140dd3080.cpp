@@ -9,7 +9,7 @@ namespace {
 // Struct_140dd3080_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd3080_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* result;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
     void* context;  // 30  src: GUESS (low)
 };
@@ -41,7 +41,7 @@ extern "C" void sub_140dd3080(Struct_140dd3080_a1* request /* src: GUESS (medium
     } else {
         obj = 0;
     }
-    GASValue_SetAsObject((char*)request->unk08, (char*)obj);
+    GASValue_SetAsObject((char*)request->result, (char*)obj);
     if (obj) {
         unsigned v = obj->RefCount;
         if (v & 0x3ffffff) {

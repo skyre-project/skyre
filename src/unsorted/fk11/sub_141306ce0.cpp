@@ -9,7 +9,7 @@ namespace {
 // Struct_141306ce0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141306ce0_v6 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141306ce0_v6) == 0xC, "Struct_141306ce0_v6 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_141306ce0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141306ce0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char lock[0x8];           // 08  src: GUESS (medium)
     void* session;                        // 10  src: GUESS (low)
     void* sharedOwner;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x12C];
@@ -139,7 +139,7 @@ struct ResultWrap {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141306ce0(Struct_141306ce0_a1* owner /* src: GUESS (low) */, int languageId /* src: GUESS (low) */) {
-    SRWLockGuard lock_guard((char*)&owner->unk08);
+    SRWLockGuard lock_guard((char*)&owner->lock);
     if (owner->languageId != languageId) {
         owner->languageId = languageId;
         Opaque_141306ce0_v5* session = (Opaque_141306ce0_v5*)owner->session;
@@ -159,7 +159,7 @@ extern "C" void sub_141306ce0(Struct_141306ce0_a1* owner /* src: GUESS (low) */,
                 pair[1] = 0;
                 Struct_141306ce0_v6* sharedOwner = (Struct_141306ce0_v6*)owner->sharedOwner;
                 if (sharedOwner) {
-                    _InterlockedIncrement((volatile long*)&sharedOwner->unk08);
+                    _InterlockedIncrement((volatile long*)&sharedOwner->refCount);
                     sharedOwner = (Struct_141306ce0_v6*)owner->sharedOwner;
                 }
                 pair[0] = (long long)owner->session;

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1403df8c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403df8c0_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long pout;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
@@ -26,7 +26,7 @@ extern "C" bool sub_1403df8c0(clib::BSTScatterTable* table /* src: GUESS (high) 
         if (node->next != 0) {
             const long long wanted = *pkey;
             do {
-                if (node->unk00 == wanted) {
+                if (node->key == wanted) {
                     *pout = node->pout;
                     found = true;
                 } else {

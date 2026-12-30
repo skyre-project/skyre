@@ -8,13 +8,13 @@ namespace {
 // Struct_140e1e960_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e1e960_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* pages;  // 18  src: GUESS (medium)
 };
 }
 typedef unsigned char u8;
 
 extern "C" long long sub_140e1e960(const char* self, unsigned position /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
-    u8** t = *(u8***)&((Struct_140e1e960_self*)(*(char**)self))->unk18;
+    u8** t = *(u8***)&((Struct_140e1e960_self*)(*(char**)self))->pages;
     unsigned firstByte = t[(unsigned long long)position >> 12][position & 0xFFF];
     unsigned lowBits = firstByte >> 2;
     switch (firstByte & 3) {

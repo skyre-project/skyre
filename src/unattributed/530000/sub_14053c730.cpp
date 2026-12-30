@@ -28,7 +28,7 @@ namespace {
 // Struct_14053c730_questA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053c730_questA {
     unsigned char _pad_0[0xDE];
-    unsigned char unkDE;  // DE
+    unsigned char sortKey;  // DE  src: GUESS (medium)
     unsigned char _pad_DF[0x1];
 };
 static_assert(sizeof(Struct_14053c730_questA) == 0xE0, "Struct_14053c730_questA layout");
@@ -41,8 +41,8 @@ extern "C" int sub_14053c730(Struct_14053c730_a* a /* src: GUESS (medium) */, St
     if (questA) {
         if (questB) {
             // byte at +0xde is the sort key; field name unknown
-            unsigned char keyA = questA->unkDE;  // src: GUESS (low)
-            unsigned char keyB = questB->unkDE;  // src: GUESS (low)
+            unsigned char keyA = questA->sortKey;  // src: GUESS (low)
+            unsigned char keyB = questB->sortKey;  // src: GUESS (low)
             if (keyA <= keyB) {
                 result = keyA < keyB;
                 return result;

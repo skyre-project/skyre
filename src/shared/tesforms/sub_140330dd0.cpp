@@ -12,7 +12,7 @@ namespace {
 // Struct_140330dd0_altObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140330dd0_altObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char stateFlags;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140330dd0_altObj) == 0x10, "Struct_140330dd0_altObj layout");
@@ -35,7 +35,7 @@ extern "C" char sub_140330dd0(TESObjectREFR* self /* src: GUESS (medium) */,
             *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // 1.0
         }
     } else if (altObj) {
-        *(double*)outValue = altObj->unk08 & 1;
+        *(double*)outValue = altObj->stateFlags & 1;
     }
     // TLS-indexed debug flag at +0x600 enables the log call
     if (*((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x600)) {

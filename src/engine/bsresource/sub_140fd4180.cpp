@@ -20,7 +20,7 @@ namespace {
 // Struct_140fd4180_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd4180_head {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd4180_head) == 0x20, "Struct_140fd4180_head layout");
 }
@@ -81,7 +81,7 @@ extern "C" void sub_140fd4180(void* ctx /* src: GUESS (low) */, s64* listHead /*
                     }
                 }
                 if (tail != 0)
-                    tail->unk18 = (long long)e;
+                    tail->next = (long long)e;
                 else
                     head = e;
                 tail = (Struct_140fd4180_head*)e;
@@ -89,7 +89,7 @@ extern "C" void sub_140fd4180(void* ctx /* src: GUESS (low) */, s64* listHead /*
             p = q;
         }
         if (tail != 0)
-            tail->unk18 = 0;
+            tail->next = 0;
         list = head;
         if (nmerges <= 1)
             break;

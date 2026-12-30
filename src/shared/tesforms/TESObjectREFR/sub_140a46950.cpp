@@ -14,7 +14,7 @@ struct Opaque_140a46950_errCtx;
 namespace {
 // Struct_140a46950_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a46950_request {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int flags;                 // 0C  src: GUESS (low)
     unsigned int refHandle;                 // 10  src: GUESS (medium)
@@ -78,7 +78,7 @@ extern "C" char sub_140a46950(BSScript__Internal__VirtualMachine* self /* src: G
             unsigned* srcInfo = ref->GetHandle(&tmpOut);  // src: GUESS (low)
             request->refCount = 0;
             request->flags = flags;
-            request->unk00 = SkyrimScript_MoveToOwnEditorLocFunctor_vftable;
+            request->vtbl = SkyrimScript_MoveToOwnEditorLocFunctor_vftable;
             request->refHandle = *srcInfo;
             request->virtualMachine = self;
             if (self)

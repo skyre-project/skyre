@@ -12,14 +12,14 @@ namespace {
 // Struct_140bf9330_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bf9330_a1_h {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];  // 168
+    unsigned char jobFuncs[0x8];  // 168  src: GUESS (low) (field of hkJobQueue)
 };
 }
 
 namespace {
 // Struct_140bf9330_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bf9330_a1_el {
-    void* unk00;                        // 00
+    void* jobTable;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -101,7 +101,7 @@ extern "C" unsigned sub_140bf9330(char* queue /* src: GUESS (medium) */) {
             break;
         }
         typedef unsigned (*Handler)(void*, unsigned char*, unsigned);
-        Handler* table = *(Handler**)&((Struct_140bf9330_a1_el*)((Struct_140bf9330_a1_h*)queue)->unk168)[job[1]].unk00;
+        Handler* table = *(Handler**)&((Struct_140bf9330_a1_el*)((Struct_140bf9330_a1_h*)queue)->jobFuncs)[job[1]].jobTable;
         unitResult = table[job[0]](queue, job, job[0]);
         TIMER_BEGIN(str_Et);
     } while (!unitResult);

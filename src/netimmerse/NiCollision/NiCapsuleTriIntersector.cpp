@@ -50,8 +50,8 @@ namespace {
 // Struct_140f46890_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f46890_self {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x4];           // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk74[0x4];           // 74  src: SHAPE (embedded object: address only)
+    unsigned char coordU[0x4];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char coordV[0x4];           // 74  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f46890_self) == 0x78, "Struct_140f46890_self layout");
 }
@@ -153,6 +153,6 @@ float NiCapsuleTriIntersector::Pseudodistance_140f46890(void* a2__p, void* a3__p
     movedTriangle.origin.z += moveScale * triangleOffset->z;
 
     float segmentParameter;
-    float d = NiSqrDistance_Compute_47490(&movedSegment, &movedTriangle, &segmentParameter, ((Struct_140f46890_self*)this)->unk70, ((Struct_140f46890_self*)this)->unk74);
+    float d = NiSqrDistance_Compute_47490(&movedSegment, &movedTriangle, &segmentParameter, ((Struct_140f46890_self*)this)->coordU, ((Struct_140f46890_self*)this)->coordV);
     return d * this->invRadiusSqr - 1.0f;
 }

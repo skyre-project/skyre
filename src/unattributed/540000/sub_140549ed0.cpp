@@ -7,9 +7,9 @@ namespace {
 // Struct_140549ed0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140549ed0_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140549ed0_arr) == 0x20, "Struct_140549ed0_arr layout");
@@ -31,8 +31,8 @@ struct ArrGuard {
 }
 
 extern "C" void* sub_140549ed0(ScrapArray* arr /* src: GUESS (medium) */) {
-    char* elems = ((Struct_140549ed0_arr*)arr)->unk08;  // src: GUESS (medium)
-    unsigned* count = &((Struct_140549ed0_arr*)arr)->unk18;  // src: GUESS (medium)
+    char* elems = ((Struct_140549ed0_arr*)arr)->entries;  // src: GUESS (medium)
+    unsigned* count = &((Struct_140549ed0_arr*)arr)->count;  // src: GUESS (medium)
     if (elems) {
         ArrGuard g{arr, count};
         if (*count) {

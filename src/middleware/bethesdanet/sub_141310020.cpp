@@ -6,7 +6,7 @@ namespace {
 // Struct_141310020_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141310020_q {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141310020_q) == 0xC, "Struct_141310020_q layout");
 }
@@ -28,7 +28,7 @@ extern "C" void* sub_141310020(void** source /* src: GUESS (medium) */, void* pr
     v.q = 0;
     Struct_141310020_q* q = (Struct_141310020_q*)source[1];
     if (q) {
-        _InterlockedIncrement((volatile long*)&q->unk08);
+        _InterlockedIncrement((volatile long*)&q->refCount);
         q = (Struct_141310020_q*)source[1];
     }
     void* p = source[0];

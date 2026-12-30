@@ -11,7 +11,7 @@ namespace {
 // Struct_1409bfc70_buckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bfc70_buckets {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bfc70_buckets) == 0x20, "Struct_1409bfc70_buckets layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1409bfc70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409bfc70_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char hashMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bfc70_self) == 0x10, "Struct_1409bfc70_self layout");
 }
@@ -45,7 +45,7 @@ extern "C" char DAT_1420bca24[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 
 extern "C" char* sub_1409bfc70(clib::BSTScatterTable* self /* src: GUESS (medium) */, unsigned int entryCount /* src: GUESS (medium) */) {
-    Struct_1409bfc70_map* map = (Struct_1409bfc70_map*)((Struct_1409bfc70_self*)self)->unk08;  // embedded hash map at +8 of the owner (src: GUESS (low))
+    Struct_1409bfc70_map* map = (Struct_1409bfc70_map*)((Struct_1409bfc70_self*)self)->hashMap;  // embedded hash map at +8 of the owner (src: GUESS (low))
     unsigned int capacity;  // src: GUESS (medium)
     if (entryCount) {
         capacity = 1;
@@ -75,7 +75,7 @@ extern "C" char* sub_1409bfc70(clib::BSTScatterTable* self /* src: GUESS (medium
         if (buckets) {
             int count = map->count;  // src: GUESS (medium)
             if (count) {
-                char* node = (char*)&buckets->unk18;  // src: GUESS (medium)
+                char* node = (char*)&buckets->next;  // src: GUESS (medium)
                 do {
                     *(u64*)node = 0;
                     node += 0x20;

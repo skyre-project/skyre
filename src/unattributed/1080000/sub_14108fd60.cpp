@@ -8,15 +8,15 @@ namespace {
 // Struct_14108fd60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108fd60_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int totalBytes;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108fd60_self) == 0x20, "Struct_14108fd60_self layout");
 }
 extern "C" int sub_14108fd60(Struct_14108fd60_self* self, Opaque_14108fd60_buffer* buffer /* src: GUESS (low) */, int count /* src: GUESS (medium) */) {
     int entrySize = 0x40;  // src: GUESS (medium)
-    int result = ((int (*)(void*, void*, unsigned int, int*, int))self->unk18)(self, buffer, count << 6, &entrySize, 1);  // src: GUESS (medium)
-    self->unk08 += result;  // accumulate the callee's result into the running total
+    int result = ((int (*)(void*, void*, unsigned int, int*, int))self->writeFunc)(self, buffer, count << 6, &entrySize, 1);  // src: GUESS (medium)
+    self->totalBytes += result;  // accumulate the callee's result into the running total
     return result;
 }

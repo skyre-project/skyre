@@ -47,8 +47,8 @@ struct Opaque_14031e3c0_v13;
 namespace {
 // Struct_14031e710_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14031e710_v6 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long materialType;           // 00  src: GUESS (medium)
+    unsigned long long impactData;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031e710_v6) == 0x18, "Struct_14031e710_v6 layout");
@@ -323,12 +323,12 @@ long long BGSImpactDataSet::GetImpactData(unsigned materialId /* src: GUESS (med
     if (table) {
         Struct_14031e710_v6* entry = (Struct_14031e710_v6*)(table + 0x18ULL * (hash & (unsigned)(this->impactMap.capacity - 1)));
         if (entry->next) {
-            while (entry->unk00 != materialType) {
+            while (entry->materialType != materialType) {
                 entry = (Struct_14031e710_v6*)entry->next;
                 if ((unsigned long long*)entry == (unsigned long long*)this->impactMap.sentinel)
                     return result;
             }
-            return entry->unk08;
+            return entry->impactData;
         }
     }
     return result;
@@ -455,7 +455,7 @@ void BGSImpactDataSet::QueueModelsImpl(Struct_14031e890* queuedModels /* src: GU
     const TagScope_14031e890 tag((char*)ThreadBlock());
     ModelsDone modelsDone(impacts.capacity - impacts.free);
     TexturesDone texturesDone(impacts.capacity - impacts.free);
-    const unsigned int priority = ThreadBlock()->unk5D4;
+    const unsigned int priority = ThreadBlock()->textureReadLevel;
 
     const Impact* const end = (const Impact*)impacts.entries + impacts.capacity;
     for (const Impact* entry = (const Impact*)impacts.entries; entry && entry != end; ++entry) {

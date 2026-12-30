@@ -6,7 +6,7 @@ namespace {
 // Struct_14138d9f0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14138d9f0_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char secondText[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14138d9f0_a1) == 0x40, "Struct_14138d9f0_a1 layout");
 }
@@ -17,6 +17,6 @@ extern "C" uint16_t* sub_14138d9f0(Struct_14138d9f0_a1* self, Struct_14138d9f0_a
     ((uint16_t*)self)[0] = ((uint16_t*)source)[0];
     ((uint16_t*)self)[1] = ((uint16_t*)source)[1];
     FixedStringW_FixedStringW_Move_90360((uint16_t*)self + 4, (uint16_t*)source + 4);
-    FixedStringW_FixedStringW_Move_90360(self->unk38, source->unk38);
+    FixedStringW_FixedStringW_Move_90360(self->secondText, source->secondText);
     return (uint16_t*)self;
 }

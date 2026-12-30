@@ -8,7 +8,7 @@ namespace {
 // Struct_14117db90_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117db90_v0 {
     unsigned char _pad_0[0x888];
-    unsigned char unk888[0x8];  // 888  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 888  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117db90_v0) == 0x890, "Struct_14117db90_v0 layout");
 }
@@ -20,12 +20,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_14117db90() {
     Struct_14117db90_v0* globalRoot = (Struct_14117db90_v0*)Scaleform_HeapPT_GlobalRoot;
     if (globalRoot) {
-        EnterCriticalSection((LPCRITICAL_SECTION)&globalRoot->unk888);
+        EnterCriticalSection((LPCRITICAL_SECTION)&globalRoot->lock);
         if (GMemory_pGlobalHeap) {
             GMemory_pGlobalHeap->vtbl->DumpMemoryLeaks_Internal(GMemory_pGlobalHeap);
             GMemory_pGlobalHeap->vtbl->DestroyItself(GMemory_pGlobalHeap);
             GMemory_pGlobalHeap = 0;
         }
-        LeaveCriticalSection((LPCRITICAL_SECTION)&globalRoot->unk888);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&globalRoot->lock);
     }
 }

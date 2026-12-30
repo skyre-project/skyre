@@ -6,9 +6,9 @@ namespace {
 // Struct_14153af90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14153af90_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14153af90_self) == 0x20, "Struct_14153af90_self layout");
 }
@@ -19,8 +19,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 
 extern "C" void sub_14153af90(Struct_14153af90_self* self /* src: GUESS (medium) */) {
     try {
-        char* elem = self->unk08;  // src: GUESS (medium) first element of the array
-        unsigned* count = (unsigned*)&self->unk18;  // src: GUESS (medium) element count
+        char* elem = self->entries;  // src: GUESS (medium) first element of the array
+        unsigned* count = (unsigned*)&self->count;  // src: GUESS (medium) element count
         if (elem) {
             if (*count) {
                 unsigned remaining = *count;  // src: GUESS (high) loop counter

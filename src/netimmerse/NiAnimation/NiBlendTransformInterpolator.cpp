@@ -95,7 +95,7 @@ void** NiBlendTransformInterpolator::CreateClone(NiCloningProcess* arg /* src: F
     SKD_FN(140f67af0);
     u64 tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBase->allocTag, 0x3F);  // src: GUESS (medium)
+    TagScope tagScope((unsigned*)&tlsBase->memContext, 0x3F);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** cloneObj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
@@ -192,7 +192,7 @@ NiBlendTransformInterpolator* NiBlendTransformInterpolator::CreateObject() {
     SKD_FN(140f67c30);
     // per-thread block; the tag slot at +0x768 is saved and restored around the allocation
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    volatile int* tagSlot = (volatile int*)&tlsBase->allocTag;  // src: GUESS (medium)
+    volatile int* tagSlot = (volatile int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagRestore g = {tagSlot, *tagSlot};  // src: GUESS (medium)
     *tagSlot = 0x3F;
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)

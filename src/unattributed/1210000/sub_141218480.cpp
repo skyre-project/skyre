@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141218480_unk00_el) == 0x50, "Struct_141218480_unk00
 namespace {
 // Struct_141218480_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141218480_array {
-    Struct_141218480_unk00_el* unk00;  // 00
+    Struct_141218480_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141218480_array) == 0x8, "Struct_141218480_array layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long sub_141218480(Struct_141218480_array* array /* src: GUESS (
     long long ret;  // src: GUESS (medium) (holds last callee return value)
     if (count) {
         u64 remaining = count;  // src: GUESS (medium) (loop counter)
-        char* entry = (char*)(array->unk00)[(unsigned long long)index].unk00;  // src: GUESS (medium) (0x50-byte stride element)
+        char* entry = (char*)(array->entries)[(unsigned long long)index].unk00;  // src: GUESS (medium) (0x50-byte stride element)
         do {
             ret = (*(long long(__fastcall**)(void*, unsigned int))(*(char**)entry))(entry, 0);
             entry += 0x50;

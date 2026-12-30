@@ -334,7 +334,7 @@ namespace {
 // Struct_1409d1a40_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d1a40_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];           // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];           // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d1a40_target) == 0x20, "Struct_1409d1a40_target layout");
 }
@@ -634,7 +634,7 @@ struct MemoryManager;
 namespace {
 // Struct_140a135b0_nativeFunc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a135b0_nativeFunc {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long returnType;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
@@ -701,7 +701,7 @@ struct Slot { unsigned long long q; };
 namespace {
 // Struct_140a1b080_addFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a1b080_addFn {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long unk28;           // 28
     unsigned char _pad_30[0x20];
@@ -728,7 +728,7 @@ struct BSScript__ObjectTypeInfo;
 namespace {
 // Struct_140a1d240_forceStartFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a1d240_forceStartFn {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* handleRef;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x20];
@@ -747,7 +747,7 @@ static_assert(sizeof(Struct_140a1d240_isActionCompleteFn_unk30) == 0x10, "Struct
 namespace {
 // Struct_140a1d240_isActionCompleteFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a1d240_isActionCompleteFn {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* returnType;                        // 28  src: GUESS (medium)
     Struct_140a1d240_isActionCompleteFn_unk30* params; // 30  src: GUESS (medium)
@@ -785,7 +785,7 @@ struct TagGuard {
 namespace {
 // Struct_140a22a80_skillFunc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a22a80_skillFunc {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long flags;           // 28  src: GUESS (low)
     unsigned char _pad_30[0x12];
@@ -811,7 +811,7 @@ struct TagScope_140a22a80 {
 namespace {
 // Struct_140a22dc0_factoryObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a22dc0_factoryObj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     long long returnType;                    // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
@@ -834,7 +834,7 @@ struct TagScope_140a22dc0 {
 namespace {
 // Struct_140a2ebd0_isHostileNative: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a2ebd0_isHostileNative {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     long long returnType;                    // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
@@ -853,7 +853,7 @@ static_assert(sizeof(Struct_140a2ebd0_learnEffectNative_unk30) == 0x10, "Struct_
 namespace {
 // Struct_140a2ebd0_learnEffectNative: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a2ebd0_learnEffectNative {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     long long returnType;                    // 28  src: GUESS (medium)
     Struct_140a2ebd0_learnEffectNative_unk30* params; // 30  src: GUESS (medium)
@@ -999,7 +999,7 @@ extern "C" long long SkyrimScript_BindEnchantmentItemToScript(void** vm);  // 14
 namespace {
 // Struct_140a39f10_getValueFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a39f10_getValueFn {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long returnType;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
@@ -1018,7 +1018,7 @@ static_assert(sizeof(Struct_140a39f10_setValueFn_unk30) == 0x10, "Struct_140a39f
 namespace {
 // Struct_140a39f10_setValueFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a39f10_setValueFn {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned long long returnType;           // 28  src: GUESS (low)
     Struct_140a39f10_setValueFn_unk30* paramInfo; // 30  src: GUESS (medium)
@@ -1102,7 +1102,7 @@ extern "C" void sub_140a3be00(char* a, char* b, char* c);
 namespace {
 // Struct_140a3c310_revert: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a3c310_revert {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* returnType;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
@@ -1123,7 +1123,7 @@ static_assert(sizeof(Struct_140a3c310_addForm_unk30) == 0x20, "Struct_140a3c310_
 namespace {
 // Struct_140a3c310_addForm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a3c310_addForm {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* returnType;                        // 28  src: GUESS (medium)
     Struct_140a3c310_addForm_unk30* params; // 30  src: GUESS (medium)
@@ -1149,7 +1149,7 @@ struct Slot_140a3c310 { unsigned long long q; };
 namespace {
 // Struct_140a3ea50_nativeFunc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a3ea50_nativeFunc {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* returnType;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
@@ -1173,7 +1173,7 @@ namespace {
 // Struct_140a4f440_resource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a4f440_resource {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a4f440_resource) == 0x28, "Struct_140a4f440_resource layout");
 }
@@ -1246,7 +1246,7 @@ extern "C" void* DAT_1432590b0;
 namespace {
 // Struct_140a633f0_nativeFn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a633f0_nativeFn {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* returnType;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
@@ -2002,7 +2002,7 @@ char SkyrimScript::CheckRegisterLOSValid(TESForm* sourceActor /* src: GUESS (hig
       return 0;
     }
     if (sourceActor == TESObjectREFR_pPlayerRefr) return 1;
-    TESObjectREFR* targetActor = (TESObjectREFR*)((*(char*)&target->unk1A == 0x3e) ? (void*)target : 0);  // src: GUESS (medium)
+    TESObjectREFR* targetActor = (TESObjectREFR*)((*(char*)&target->formType == 0x3e) ? (void*)target : 0);  // src: GUESS (medium)
     if (targetActor) return 1;
     errorSink->PostErrorToLogger_2("Cannot register for LOS between a non-player actor and a non-actor", stackId, 2);
     return 0;
@@ -2080,7 +2080,7 @@ long long SkyrimScript::BindAlchemyItemToScript(void** selfRef /* src: GUESS (lo
     Struct_140a135b0_nativeFunc* nativeFunc = (Struct_140a135b0_nativeFunc*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium) NativeFunction0 allocation
     if (nativeFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFunc, str_IsHostile, str_Potion, 0, 0);
-        nativeFunc->unk00 = BSScript_NativeFunction0_AlchemyItem_bool_vftable;
+        nativeFunc->vtbl = BSScript_NativeFunction0_AlchemyItem_bool_vftable;
         nativeFunc->callback = reinterpret_cast<void*>(sub_140a13870);
         int savedTag = *tagSlot;  // src: GUESS (low) tag kept across the init writes
         nativeFunc->returnType = 5;
@@ -2175,7 +2175,7 @@ long long SkyrimScript::BindBGSMessageToScript(void** owner /* src: GUESS (mediu
 long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (low) */) {
     SKD_FN(140a1b080);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));  // src: GUESS (medium)
-    TagScope_140a1b080 tag((unsigned*)&tlsBase->allocTag);  // src: GUESS (medium)
+    TagScope_140a1b080 tag((unsigned*)&tlsBase->memContext);  // src: GUESS (medium)
     unsigned* tagSlot = tag.p;  // src: GUESS (medium)
 
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -2184,7 +2184,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
     if (addFn) {
         // NativeFunctionBase init for the Add function object
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(addFn, str_Add, str_MusicType, 0, 0);
-        addFn->unk00 = BSScript_NativeFunction0_BGSMusicType_void_vftable;
+        addFn->vtbl = BSScript_NativeFunction0_BGSMusicType_void_vftable;
         addFn->callback = (void*)sub_140a1b020;
         unsigned savedTag = *tagSlot;  // src: GUESS (low)
         addFn->unk28 = 0;
@@ -2203,7 +2203,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
     if (removeFn) {
         // NativeFunctionBase init for the Remove function object
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(removeFn, str_Remove, str_MusicType, 0, 0);
-        removeFn->unk00 = BSScript_NativeFunction0_BGSMusicType_void_vftable;
+        removeFn->vtbl = BSScript_NativeFunction0_BGSMusicType_void_vftable;
         removeFn->callback = (void*)sub_140a1b040;
         unsigned savedTag2 = *tagSlot;  // src: GUESS (low)
         removeFn->unk28 = 0;
@@ -2232,7 +2232,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     Struct_140a1d240_forceStartFn* forceStartFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
     if (forceStartFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(forceStartFn, str_ForceStart, str_Scene, 0, 0);
-        forceStartFn->unk00 = vtbl_14199c9c0;
+        forceStartFn->vtbl = vtbl_14199c9c0;
         forceStartFn->callback = (void*)Papyrus_Scene_ForceStart;
         unsigned savedTag1 = *tlsTag;  // src: GUESS (medium)
         forceStartFn->handleRef = 0;
@@ -2247,7 +2247,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     Struct_140a1d240_forceStartFn* getOwningQuestFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
     if (getOwningQuestFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(getOwningQuestFn, str_GetOwningQuest, str_Scene, 0, 0);
-        getOwningQuestFn->unk00 = vtbl_14199ca80;
+        getOwningQuestFn->vtbl = vtbl_14199ca80;
         getOwningQuestFn->callback = (void*)sub_140a1df50;
         unsigned savedTag2 = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x14;
@@ -2279,7 +2279,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     Struct_140a1d240_isActionCompleteFn* isActionCompleteFn = (Struct_140a1d240_isActionCompleteFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
     if (isActionCompleteFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isActionCompleteFn, str_IsActionComplete, str_Scene, 0, 1);
-        isActionCompleteFn->unk00 = vtbl_14199cb40;
+        isActionCompleteFn->vtbl = vtbl_14199cb40;
         isActionCompleteFn->callback = (void*)sub_140a1df60;
         unsigned savedTag3 = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x14;
@@ -2296,7 +2296,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     Struct_140a1d240_forceStartFn* isPlayingFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
     if (isPlayingFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isPlayingFn, str_IsPlaying, str_Scene, 0, 0);
-        isPlayingFn->unk00 = vtbl_14199cc00;
+        isPlayingFn->vtbl = vtbl_14199cc00;
         isPlayingFn->callback = (void*)sub_140a1df70;
         unsigned savedTag4 = *tlsTag;  // src: GUESS (medium)
         isPlayingFn->handleRef = (void*)5;
@@ -2311,7 +2311,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     Struct_140a1d240_forceStartFn* startFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
     if (startFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(startFn, str_Start, str_Scene, 0, 0);
-        startFn->unk00 = vtbl_14199c9c0;
+        startFn->vtbl = vtbl_14199c9c0;
         startFn->callback = (void*)Papyrus_Scene_Start;
         unsigned savedTag5 = *tlsTag;  // src: GUESS (medium)
         startFn->handleRef = 0;
@@ -2326,7 +2326,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
     Struct_140a1d240_forceStartFn* stopFn = (Struct_140a1d240_forceStartFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (low)
     if (stopFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(stopFn, str_Stop, str_Scene, 0, 0);
-        stopFn->unk00 = vtbl_14199c9c0;
+        stopFn->vtbl = vtbl_14199c9c0;
         stopFn->callback = (void*)sub_140a1d210;
         unsigned savedTag6 = *tlsTag;  // src: GUESS (medium)
         stopFn->handleRef = 0;
@@ -2352,13 +2352,13 @@ long long SkyrimScript::BindEffectSettingToScript(void** vmArgs /* src: GUESS (m
     Struct_140a22a80_skillFunc* skillFunc = (Struct_140a22a80_skillFunc*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0); // src: GUESS (medium)
     if (skillFunc) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(skillFunc, str_GetAssociatedSkill, str_MagicEffect, 0, 0);
-        skillFunc->unk00 = vtbl_14199e4d8;
+        skillFunc->vtbl = vtbl_14199e4d8;
         skillFunc->callback = (void*)Papyrus_MagicEffect_GetAssociatedSkill;
         int savedSlot = *tlsSlot; // src: GUESS (low)
         u64 flags = 0; // src: GUESS (low)
         *(unsigned*)&flags = 5;
         *tlsSlot = savedSlot;
-        skillFunc->unk00 = vtbl_14199e598;
+        skillFunc->vtbl = vtbl_14199e598;
         flags = 0;
         *(unsigned*)&flags = 2;
         skillFunc->flags = flags;
@@ -2382,7 +2382,7 @@ long long SkyrimScript::BindEnchantmentItemToScript(BSScript__IVirtualMachine** 
     Struct_140a22dc0_factoryObj* factoryObj = (Struct_140a22dc0_factoryObj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0); // src: GUESS (medium) (allocated 0x58-byte native function)
     if (factoryObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(factoryObj, str_141999858, str_Enchantment, 0, 0);
-        factoryObj->unk00 = vtbl_14199e738;
+        factoryObj->vtbl = vtbl_14199e738;
         factoryObj->callback = (void*)sub_140a22f00;
         int savedTag = *tagSlot; // src: GUESS (medium) (value to restore after init)
         factoryObj->returnType = 5;
@@ -2407,7 +2407,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   Struct_140a2ebd0_isHostileNative* isHostileNative = (Struct_140a2ebd0_isHostileNative*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
   if (isHostileNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(isHostileNative, "IsHostile", "Ingredient", false, 0);
-    isHostileNative->unk00 = vtbl_1419a1b60;
+    isHostileNative->vtbl = vtbl_1419a1b60;
     isHostileNative->callback = (void*)sub_140a2f0f0;
     unsigned savedTagHostile = core1_tlsAllocTag;  // src: GUESS (high) (restored after slot init)
     isHostileNative->returnType = 5;
@@ -2422,7 +2422,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   Struct_140a2ebd0_learnEffectNative* learnEffectNative = (Struct_140a2ebd0_learnEffectNative*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
   if (learnEffectNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnEffectNative, "LearnEffect", "Ingredient", false, 1);
-    learnEffectNative->unk00 = vtbl_1419a1c20;
+    learnEffectNative->vtbl = vtbl_1419a1c20;
     learnEffectNative->callback = (void*)sub_140a2f110;
     unsigned savedTagLearn = core1_tlsAllocTag;  // src: GUESS (high) (restored after slot init)
     core1_tlsAllocTag = 0x14;
@@ -2439,7 +2439,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   Struct_140a2ebd0_isHostileNative* learnNextNative = (Struct_140a2ebd0_isHostileNative*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
   if (learnNextNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnNextNative, "LearnNextEffect", "Ingredient", false, 0);
-    learnNextNative->unk00 = vtbl_1419a1ce0;
+    learnNextNative->vtbl = vtbl_1419a1ce0;
     learnNextNative->callback = (void*)sub_140a2f120;
     unsigned savedTagNext = core1_tlsAllocTag;  // src: GUESS (high) (restored after slot init)
     learnNextNative->returnType = 3;
@@ -2454,7 +2454,7 @@ long long SkyrimScript::BindIngredientItemToScript(void** owner /* src: GUESS (m
   Struct_140a2ebd0_isHostileNative* learnAllNative = (Struct_140a2ebd0_isHostileNative*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
   if (learnAllNative) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(learnAllNative, "LearnAllEffects", "Ingredient", false, 0);
-    learnAllNative->unk00 = vtbl_1419a1da0;
+    learnAllNative->vtbl = vtbl_1419a1da0;
     learnAllNative->callback = (void*)sub_140a2f100;
     unsigned savedTagAll = core1_tlsAllocTag;  // src: GUESS (high) (restored after slot init)
     learnAllNative->returnType = 0;
@@ -2604,7 +2604,7 @@ long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) 
     Struct_140a39f10_getValueFn* getValueFn = (Struct_140a39f10_getValueFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (getValueFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(getValueFn, str_GetValue, str_GlobalVariable, 0, 0);
-        getValueFn->unk00 = BSScript_NativeFunction0_TESGlobal_float_vftable;
+        getValueFn->vtbl = BSScript_NativeFunction0_TESGlobal_float_vftable;
         getValueFn->callback = (void*)sub_140a3a270;
         int savedTag = *tlsFlags;  // src: GUESS (medium)
         getValueFn->returnType = 4;
@@ -2623,7 +2623,7 @@ long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) 
     Struct_140a39f10_setValueFn* setValueFn = (Struct_140a39f10_setValueFn*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
     if (setValueFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(setValueFn, str_SetValue, str_GlobalVariable, 0, 1);
-        setValueFn->unk00 = BSScript_NativeFunction1_TESGlobal_void_float_vftable;
+        setValueFn->vtbl = BSScript_NativeFunction1_TESGlobal_void_float_vftable;
         setValueFn->callback = (void*)Papyrus_GlobalVariable_SetValue;
         int savedTag2 = *tlsFlags;  // src: GUESS (low)
         *tlsFlags = 0x14;
@@ -2770,7 +2770,7 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
   Struct_140a3c310_addForm* addForm = (Struct_140a3c310_addForm*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0); // src: GUESS (medium) native object for AddForm
   if (addForm) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(addForm, "AddForm", "LeveledSpell", false, 2);
-    addForm->unk00 = vtbl_1419a6500;
+    addForm->vtbl = vtbl_1419a6500;
     addForm->callback = (void*)Papyrus_LeveledSpell_AddForm;
     unsigned savedTag = core1_tlsAllocTag; // src: GUESS (medium) tag to restore after slot init
     core1_tlsAllocTag = 0x14;
@@ -2808,7 +2808,7 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
   Struct_140a3c310_revert* revert = (Struct_140a3c310_revert*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, 0); // src: GUESS (medium) native object for Revert
   if (revert) {
     ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(revert, "Revert", "LeveledSpell", false, 0);
-    revert->unk00 = vtbl_1419a65c0;
+    revert->vtbl = vtbl_1419a65c0;
     revert->callback = (void*)sub_140a3c6f0;
     unsigned savedTag = core1_tlsAllocTag; // src: GUESS (medium) tag to restore after registration
     revert->returnType = 0;
@@ -2826,7 +2826,7 @@ unsigned SkyrimScript::BindTESLevSpellToScript(void** owner /* src: GUESS (mediu
 long long SkyrimScript::BindTESObjectACTIToScript(void** objPtr /* src: GUESS (medium) */) {
     SKD_FN(140a3ea50);
     ModuleTlsBlock** tlsThreadBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS array from gs:[0x58]
-    volatile int* tagSlot = (volatile int*)&tlsThreadBlock[g_tls_index]->allocTag;  // src: GUESS (medium) per-thread tag slot
+    volatile int* tagSlot = (volatile int*)&tlsThreadBlock[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag slot
     TagScope_140a3ea50 scope(tagSlot);
     Struct_140a3ea50_nativeFunc* nativeFunc;  // src: GUESS (medium) NativeFunction0 being built
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -2835,7 +2835,7 @@ long long SkyrimScript::BindTESObjectACTIToScript(void** objPtr /* src: GUESS (m
     nativeFunc = (Struct_140a3ea50_nativeFunc*)rawMem;
     if (rawMem) {
         rawMem->NativeFunctionBase_1414aa0f0("GetWarmthRating", "Armor", 0, 0);
-        nativeFunc->unk00 = BSScript_NativeFunction0_TESObjectARMO_float_vftable;
+        nativeFunc->vtbl = BSScript_NativeFunction0_TESObjectARMO_float_vftable;
         nativeFunc->callback = (void*)sub_140a3ea20;
         int savedTag = *tagSlot;  // src: GUESS (low) tag value saved around the field writes
         nativeFunc->returnType = (void*)4;
@@ -2858,7 +2858,7 @@ void SkyrimScript::CleanupTESObjectREFRBindings() {
     *tlsTag = 0x19;
     if (resource) {
         // hashed entry array lives at +0x20; teardown releases it
-        Hashed_entry_array_teardown((char*)&resource->unk20);
+        Hashed_entry_array_teardown((char*)&resource->entries);
         GameScript_AnimCallbackMgr_pInstance = nullptr;
     }
     *tlsTag = savedTag;
@@ -2939,7 +2939,7 @@ long long SkyrimScript::BindTESObjectWEAPToScript(void** owner /* src: GUESS (lo
     SKD_FN(140a5e260);
     // TLS slot for the current thread's block; the tag at +0x768 is set for the scope
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope_140a5e260 tag((volatile int*)&tlsBlock->allocTag, 0x19);
+    TagScope_140a5e260 tag((volatile int*)&tlsBlock->memContext, 0x19);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_140a5e330* obj = (Struct_140a5e330*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x58, 0, false);  // src: GUESS (medium)
@@ -2981,7 +2981,7 @@ unsigned long long SkyrimScript::BindTESTopicToScript(void** args /* src: GUESS 
     Struct_140a633f0_nativeFn* result = 0;  // src: GUESS (medium)
     if (nativeFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(nativeFn, str_Add, str_Topic, 0, 0);
-        nativeFn->unk00 = BSScript_NativeFunction0_TESTopic_void_vftable;  // vtable pointer
+        nativeFn->vtbl = BSScript_NativeFunction0_TESTopic_void_vftable;  // vtable pointer
         nativeFn->callback = (void*)sub_140a633c0;  // native callback slot
         unsigned prevTag = *threadTag;  // src: GUESS (low)
         nativeFn->returnType = 0;

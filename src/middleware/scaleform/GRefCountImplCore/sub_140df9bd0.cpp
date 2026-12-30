@@ -99,7 +99,7 @@ static_assert(sizeof(Struct_140df9bd0_v10) == 0x18, "Struct_140df9bd0_v10 layout
 namespace {
 // Struct_140df9bd0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df9bd0_v13 {
-    Struct_140df9bd0_unk00* unk00;  // 00
+    Struct_140df9bd0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x14];
     unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
@@ -132,7 +132,7 @@ extern "C" void* sub_140df9bd0(void* self, Struct_140df9bd0_a2* key /* src: GUES
                 Struct_140df9bd0_v14* nameNode = (Struct_140df9bd0_v14*)(rec->fontName & 0xFFFFFFFFFFFFFFFCull);
                 const char* candidateName = (*(unsigned long long*)nameNode & 0x7FFFFFFFFFFFFFFFull) != 0
                                       ? (const char*)&nameNode->nameChars
-                                      : (const char*)(*(void* (**)(void*))(unk18->unk00)->unk78)(unk18);
+                                      : (const char*)(*(void* (**)(void*))(unk18->vtbl)->unk78)(unk18);
                 if (((int (*)(const char*, const char*))GString_CompareNoCase)(candidateName, name) == 0)
                     break;
             }

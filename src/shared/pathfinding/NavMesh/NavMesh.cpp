@@ -57,8 +57,8 @@ namespace {
 // Struct_1404c18a0_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404c18a0_data_el {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x2];           // 04
-    unsigned char unk06[0xA];           // 06
+    unsigned char firstTriangle[0x2];           // 04  src: GUESS (medium)
+    unsigned char secondTriangle[0xA];           // 06  src: GUESS (medium)
 };
 }
 
@@ -87,7 +87,7 @@ struct Struct_1404be350_obj {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404be350_obj) == 0x78, "Struct_1404be350_obj layout");
 }
@@ -114,10 +114,10 @@ static_assert(sizeof(Struct_1404bc2b0_it) == 0x18, "Struct_1404bc2b0_it layout")
 namespace {
 // Struct_1404b8fd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b8fd0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* navMeshVtbl;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b8fd0_self) == 0x30, "Struct_1404b8fd0_self layout");
 }
@@ -135,8 +135,8 @@ namespace {
 // Struct_1404b9990_flagsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b9990_flagsObj {
     unsigned char _pad_0[0x20];
-    short unk20;                        // 20
-    short unk22;                        // 22
+    short edgeCount;                        // 20  src: GUESS (low)
+    short portalCount;                        // 22  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404b9990_flagsObj) == 0x24, "Struct_1404b9990_flagsObj layout");
 }
@@ -600,7 +600,7 @@ static_assert(sizeof(Struct_1404bb8f0_holder_unk00) == 0x30, "Struct_1404bb8f0_h
 namespace {
 // Struct_1404bb8f0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404bb8f0_holder {
-    Struct_1404bb8f0_holder_unk00* unk00; // 00
+    Struct_1404bb8f0_holder_unk00* navMesh; // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404bb8f0_holder) == 0x8, "Struct_1404bb8f0_holder layout");
 }
@@ -609,7 +609,7 @@ namespace {
 // Struct_1404bc0f0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404bc0f0_newObj {
     unsigned char _pad_0[0x30];
-    int unk30;                          // 30
+    int _refCount;                          // 30  src: GUESS (low) (field of NavMesh)
 };
 static_assert(sizeof(Struct_1404bc0f0_newObj) == 0x34, "Struct_1404bc0f0_newObj layout");
 }
@@ -853,7 +853,7 @@ namespace {
 struct Struct_1404bc4b0_self {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
+    void* vertices;                        // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     unsigned int count;                 // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
@@ -894,13 +894,13 @@ NavMesh* NavMesh::Construct_1404b8f60() {
 void NavMesh::Destruct_1404b8fd0() {
     SKD_FN(1404b8fd0);
     Struct_1404b8fd0_self* self = (Struct_1404b8fd0_self*)this;
-    self->unk00 = NavMesh_vftable;
+    self->vtbl = NavMesh_vftable;
     self->unk20 = NavMesh_vftable_TESChildCell;
-    self->unk28 = NavMesh_vftable_BSNavmesh;
+    self->navMeshVtbl = NavMesh_vftable_BSNavmesh;
     Struct_1404c3b90* child = (Struct_1404c3b90*)this->navmeshInfo;  // src: GUESS (medium) owned object at +0x138
     if (child)
         BSNavmeshInfo_SetNavMesh((char*)child, 0);
-    BSNavmesh_dtor_debe0(&self->unk28);
+    BSNavmesh_dtor_debe0(&self->navMeshVtbl);
     self->unk20 = TESChildCell_vftable;
     TESForm_dtor_e3350(self);
 }
@@ -996,7 +996,7 @@ bool NavMesh::InitNavMeshInfo() {
         this->navmeshInfo = flagsObj;
     }
     // flag words at +0x20/+0x22 of the attached object; object type not in headers
-    return flagsObj->unk20 != 0 || flagsObj->unk22 != 0;
+    return flagsObj->edgeCount != 0 || flagsObj->portalCount != 0;
 }
 
 // sub_1404bc2b0  name: NavMesh::CopyFrom  // src: GUESS (confidence: medium) (copies parentCell into src+0x130 with refcount swap, copies six sub-objects, then rebuilds the obsta)
@@ -1186,7 +1186,7 @@ bool NavMesh::CollapseEdge(unsigned short vA /* src: GUESS (low) */, unsigned sh
                     Struct_1404be350_obj* obj = (Struct_1404be350_obj*)g.p;  // src: GUESS (medium)
                     if (obj) {
                         typedef char* (*Fn16fc10)(char*);
-                        Struct_1404be350_subObj* subObj = (Struct_1404be350_subObj*)((Fn16fc10)BaseExtraList_GetExtraByType_0x57)((char*)&obj->unk70);  // src: GUESS (low)
+                        Struct_1404be350_subObj* subObj = (Struct_1404be350_subObj*)((Fn16fc10)BaseExtraList_GetExtraByType_0x57)((char*)&obj->extraList);  // src: GUESS (low)
                         if (subObj) {
                             subObj->minIndex = minIdxCopy;
                         }
@@ -1342,11 +1342,11 @@ void NavMesh::InitItemImpl() {
                 unsigned int i = 0;
                 if (arr1.tail.size > 0) {
                     do {
-                        unsigned short* edgeWordA = (unsigned short*)&((Struct_1404c18a0_data_el*)arr1.data)[(unsigned long long)i].unk04[0];
+                        unsigned short* edgeWordA = (unsigned short*)&((Struct_1404c18a0_data_el*)arr1.data)[(unsigned long long)i].firstTriangle[0];
                         if (*edgeWordA != 0xFFFF) {
                             NavMesh_FindOrAddWordIndex((char*)&arr2, edgeWordA);
                         }
-                        unsigned short* edgeWordB = (unsigned short*)&((Struct_1404c18a0_data_el*)arr1.data)[(unsigned long long)i].unk06[0];
+                        unsigned short* edgeWordB = (unsigned short*)&((Struct_1404c18a0_data_el*)arr1.data)[(unsigned long long)i].secondTriangle[0];
                         if (*edgeWordB != 0xFFFF) {
                             NavMesh_FindOrAddWordIndex((char*)&arr2, edgeWordB);
                         }
@@ -1814,7 +1814,7 @@ unsigned long long NavMesh::FixPortalsFromTriangleRemoval(void* owner__p, unsign
 unsigned long long NavMesh::FixPortalsFromNavMeshDeletion(void* holder__p) {
     SKD_FN(1404bb8f0);
     Struct_1404bb8f0_holder* holder /* src: GUESS (medium) */ = (Struct_1404bb8f0_holder*)holder__p;
-    return ((unsigned long long (*)(unsigned long long value /* src: GUESS (low) */))NavMesh_FixPortalsFromNavMeshDeletion_bb920)((unsigned long long)(((void* (*)(BSNavmesh* subobj /* src: GUESS (low) */))BSNavmesh_QNavmeshInfo)((BSNavmesh*)&holder->unk00->unk28)));
+    return ((unsigned long long (*)(unsigned long long value /* src: GUESS (low) */))NavMesh_FixPortalsFromNavMeshDeletion_bb920)((unsigned long long)(((void* (*)(BSNavmesh* subobj /* src: GUESS (low) */))BSNavmesh_QNavmeshInfo)((BSNavmesh*)&holder->navMesh->unk28)));
 }
 
 // sub_1404bc0f0  name: NavMesh::GetMatchingEdge  // src: FO4_PDB (?GetMatchingEdge@NavMesh@@QEAA_NGHAEAV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@AEAGAEAH@Z, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 10.0)
@@ -1831,7 +1831,7 @@ __int64 NavMesh::GetMatchingEdge(int argA /* src: GUESS (low) */, int argB /* sr
     if ((long long)newObj != oldObj) {
         // take a reference on the new object before publishing it
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk30);
+            _InterlockedIncrement((volatile long*)&newObj->_refCount);
         *slot = (long long)newObj;
         // drop the reference held on the old object; free it at zero
         if (oldObj && _InterlockedDecrement((volatile long*)(oldObj + 0x30)) == 0)
@@ -2186,7 +2186,7 @@ long long NavMesh::ScaleVerticesAndBuildGrid(float* ctx /* src: GUESS (low) */) 
     Struct_1404bc4b0_self* self /* src: GUESS (medium) */ = (Struct_1404bc4b0_self*)this;  // src: GUESS (confidence: low) (read off the code: ctx -> float*)
     unsigned int count = self->count;  // src: GUESS (medium)
     if (count) {
-        float* entry = (float*)self->unk38;  // src: GUESS (medium)
+        float* entry = (float*)self->vertices;  // src: GUESS (medium)
         float* end = &entry[3 * count];  // src: GUESS (medium)
         for (; entry != end; entry += 3) {
             float scale = ctx[12];  // src: GUESS (medium)

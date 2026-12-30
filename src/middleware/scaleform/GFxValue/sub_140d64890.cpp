@@ -9,7 +9,7 @@ namespace {
 // Struct_140d64890_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d64890_c {
     unsigned char _pad_0[0x96];
-    unsigned char unk96;  // 96
+    unsigned char flags;  // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d64890_c) == 0x97, "Struct_140d64890_c layout");
 }
@@ -24,7 +24,7 @@ extern "C" void sub_140d64890(GFxSprite* self) {
         do {
             GFxSprite* sprite = 0;
             Struct_140d64890_c* c = (Struct_140d64890_c*)((char**)self->DisplayList_DisplayObjectArray)[index];
-            if (c->unk96 & 0x80)
+            if (c->flags & 0x80)
                 sprite = (GFxSprite*)c;
             if (sprite) {
                 bool childNoAdvance = (self->stateFlags & 4) != 0 || noAdvance;

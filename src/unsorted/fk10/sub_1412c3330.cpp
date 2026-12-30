@@ -9,7 +9,7 @@ namespace {
 // Struct_1412c3330_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c3330_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* query;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c3330_a1) == 0x10, "Struct_1412c3330_a1 layout");
 }
@@ -17,5 +17,5 @@ static_assert(sizeof(Struct_1412c3330_a1) == 0x10, "Struct_1412c3330_a1 layout")
 extern "C" long long BSPlatform_BNet_ContentQuery_OnRequestDone(char* self, int result, unsigned long long operation, char* found);  // 1412c1200
 
 extern "C" long long sub_1412c3330(Struct_1412c3330_a1* object /* src: GUESS (low) */, int* index /* src: GUESS (low) */, u64* page /* src: GUESS (medium) */, Opaque_1412c3330_a4* output /* src: GUESS (low) */) {
-    return BSPlatform_BNet_ContentQuery_OnRequestDone((char*)object->unk08, *index, *page, (char*)output);
+    return BSPlatform_BNet_ContentQuery_OnRequestDone((char*)object->query, *index, *page, (char*)output);
 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140f81930_morphEntry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f81930_morphEntry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f81930_morphEntry_2) == 0x10, "Struct_140f81930_morphEntry_2 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140f81a50_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f81a50_base {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char z[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f81a50_base) == 0x10, "Struct_140f81a50_base layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140f81b40_buf: a record only this function uses, as far as it is known; src: SHAPE (used as NiMorphData::MorphTarget by the code it comes from or goes to, field names from there)
 struct Struct_140f81b40_buf {
     long long targetVerts;                    // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f81b40_buf) == 0x10, "Struct_140f81b40_buf layout");
 }
@@ -62,7 +62,7 @@ long long NiMorphData__MorphTarget::Destruct_140f81930() {
     NiRefObject* refObj = (NiRefObject*)*(volatile long**)&morphEntry->legacyInterpolator;  // src: GUESS (medium)
     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
         refObj->DeleteThis();
-    return ((long long (*)(void*))BSFixedString_Release)(((Struct_140f81930_morphEntry_2*)morphEntry)->unk08);
+    return ((long long (*)(void*))BSFixedString_Release)(((Struct_140f81930_morphEntry_2*)morphEntry)->name);
 }
 
 // sub_140f819c0  name: NiMorphData::MorphTarget::ReplaceTargetVerts  // src: FO4_PDB (order: between 140f81850 and 140f81fb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 89, here 100)
@@ -97,7 +97,7 @@ int NiMorphData__MorphTarget::LoadBinary(NiStream* owner /* src: GUESS (low) */,
     char* records = (char*)base;  // src: GUESS (medium)
     if (base) {
         if (recordCount) {
-            char* cursor = (char*)&base->unk08;  // src: GUESS (medium)
+            char* cursor = (char*)&base->z;  // src: GUESS (medium)
             unsigned int remaining = recordCount;  // src: GUESS (medium)
             do {
                 *(unsigned long long*)(cursor - 8) = 0;
@@ -123,7 +123,7 @@ int NiMorphData__MorphTarget::LoadBinary(NiStream* owner /* src: GUESS (low) */,
 long long NiMorphData__MorphTarget::SaveBinary(NiStream* stream /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
     SKD_FN(140f81b40);
     Struct_140f81b40_buf* buf /* src: GUESS (low) */ = (Struct_140f81b40_buf*)this;
-    long long retVal = stream->SaveFixedString((long long*)&buf->unk08);  // src: GUESS (medium) (retail: lea rdx,[rcx+0x8] -- the member after the data pointer)
+    long long retVal = stream->SaveFixedString((long long*)&buf->name);  // src: GUESS (medium) (retail: lea rdx,[rcx+0x8] -- the member after the data pointer)
     if (count) {
         NiBinaryStream* oStr = stream->oStr;
         long long handle = buf->targetVerts;  // src: GUESS (low)

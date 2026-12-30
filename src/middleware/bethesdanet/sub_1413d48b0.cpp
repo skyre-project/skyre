@@ -13,7 +13,7 @@ namespace {
 // Struct_1413d48b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413d48b0_self {
     unsigned char _pad_0[0x21FA0];
-    void* unk21FA0;  // 21FA0
+    void* userKey;  // 21FA0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413d48b0_self) == 0x21FA8, "Struct_1413d48b0_self layout");
 }
@@ -56,7 +56,7 @@ extern "C" void sub_1413d48b0(Client* self, SP sp, bool flag) {
     SP local;
     bnet_User_GetSession_Locked_05930(sp.ptr, &local);
     if (local.ptr) {
-        ((Struct_1413d48b0_self*)self)->unk21FA0 = bnet_UserRegistry_FindKey(sp.ptr);
+        ((Struct_1413d48b0_self*)self)->userKey = bnet_UserRegistry_FindKey(sp.ptr);
         AddSessionTokenHeader(self, local, 0);
     } else if (!flag) {
         ((void (*)(Client*, long long))self->vt[0x80 / 8])(self, 0x3000000000001LL);

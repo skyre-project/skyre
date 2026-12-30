@@ -8,7 +8,7 @@ namespace {
 // Struct_140091c00_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140091c00_head {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;               // 18
+    unsigned short colorFlags;               // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140091c00_head) == 0x1A, "Struct_140091c00_head layout");
 }
@@ -24,7 +24,7 @@ extern "C" void sub_140091c00()
     ((long long*)head)[0] = (long long)head;
     ((long long*)head)[1] = (long long)head;
     ((long long*)head)[2] = (long long)head;
-    head->unk18 = 0x101;
+    head->colorFlags = 0x101;
     g_pNode = (long long*)head;
     atexit(dtor_141791580);
 }

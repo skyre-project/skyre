@@ -10,7 +10,7 @@ struct Opaque_1403ae630_a2;
 namespace {
 // Struct_1403ae630_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ae630_a1 {
-    int unk00;  // 00
+    int isCustom;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     int unk08;  // 08
 };
@@ -21,7 +21,7 @@ extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" const char* DAT_14209ce50[];
 
 extern "C" int sub_1403ae630(Struct_1403ae630_a1* source /* src: GUESS (low) */, Opaque_1403ae630_a2* output /* src: GUESS (low) */) {
-    if (source->unk00 == 0) {
+    if (source->isCustom == 0) {
         void* obj = *(void**)((int*)source + 2);
         if (obj) {
             const char* name = (*(const char* (**)(void*))(*(char**)obj + 0x190))(obj);

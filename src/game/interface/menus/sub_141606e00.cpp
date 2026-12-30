@@ -16,7 +16,7 @@ namespace {
 // Struct_141606e00_container: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141606e00_container {
     unsigned char _pad_0[0x5C];
-    unsigned int unk5C;  // 5C
+    unsigned int textPadding;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141606e00_container) == 0x60, "Struct_141606e00_container layout");
 }
@@ -63,7 +63,7 @@ extern "C" UI_Button3* sub_141606e00(long long parent /* src: GUESS (low) */,
             container->SetState(container->state);  // src: GUESS (low)
         }
     }
-    ((Struct_141606e00_container*)container)->unk5C = 0x42960000u;
+    ((Struct_141606e00_container*)container)->textPadding = 0x42960000u;
     tmp = *srcRect;
     container->vf8(&tmp);
     UIContainer_SetContent(container, content);  // src: GUESS (low)

@@ -341,7 +341,7 @@ namespace {
 // Struct_14075db50_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075db50_p {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14075db50_p) == 0x100, "Struct_14075db50_p layout");
 }
@@ -690,7 +690,7 @@ void Actor::StopFlight_14075db50(int flag /* src: GUESS (low) */) {
     ref.p = 0;
     // Only act when the actor is mounted and a mount ref resolves.
     if (Actor_IsOnFlyingMount(this) && this->GetMount(&ref.p)) {
-        AIProcess* holder = (AIProcess*)((Struct_14075db50_p*)ref.p)->unkF8;  // src: GUESS (medium)
+        AIProcess* holder = (AIProcess*)((Struct_14075db50_p*)ref.p)->currentProcess;  // src: GUESS (medium)
         if (holder) {
             holder->ClearQueueofGreetings();
             (*(void (**)(void*))(*(char**)ref.p + 0x278))(ref.p);

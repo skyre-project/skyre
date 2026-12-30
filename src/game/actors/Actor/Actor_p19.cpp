@@ -71,7 +71,7 @@ namespace {
 // Struct_1406aec10_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406aec10_a0 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* graphManagerHolder;  // 38  src: GUESS (medium)
 };
 }
 
@@ -87,7 +87,7 @@ namespace {
 // Struct_1406d7770_avEffectRefetch: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406d7770_avEffectRefetch {
     unsigned char _pad_0[0xE8];
-    void* unkE8;  // E8
+    void* castingArt;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d7770_avEffectRefetch) == 0xF0, "Struct_1406d7770_avEffectRefetch layout");
 }
@@ -226,7 +226,7 @@ struct Struct_1406ab990_mgr {
     unsigned char _pad_0[0x4F8];
     void* mgrForm;  // 4F8  src: GUESS (low)
     unsigned char _pad_500[0x75B];
-    char unkC5B;  // C5B
+    char isInitialized;  // C5B  src: GUESS (low)
     unsigned char _pad_C5C[0x4];
 };
 static_assert(sizeof(Struct_1406ab990_mgr) == 0xC60, "Struct_1406ab990_mgr layout");
@@ -388,7 +388,7 @@ namespace {
 // Struct_1406cc740_DAT_1431a5478: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406cc740_DAT_1431a5478 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stateStack[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406cc740_DAT_1431a5478) == 0x50, "Struct_1406cc740_DAT_1431a5478 layout");
 }
@@ -456,7 +456,7 @@ namespace {
 // Struct_1406ea020_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ea020_self {
     unsigned char _pad_0[0x136];
-    unsigned char unk136[0x2];  // 136  src: SHAPE (embedded object: address only)
+    unsigned char processFlags[0x2];  // 136  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ea020_self) == 0x138, "Struct_1406ea020_self layout");
 }
@@ -464,7 +464,7 @@ namespace {
 // Struct_1406ea920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ea920_self {
     unsigned char _pad_0[0x136];
-    unsigned char unk136[0x2];  // 136  src: SHAPE (embedded object: address only)
+    unsigned char processFlags[0x2];  // 136  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ea920_self) == 0x138, "Struct_1406ea920_self layout");
 }
@@ -776,7 +776,7 @@ unsigned char Actor::IsValidCombatTarget_1406ab990(void* excludeRef /* src: GUES
     unsigned char result = 0;  // src: GUESS (medium)
     Struct_1406ab990_mgr* mgr = (Struct_1406ab990_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
     BGSKeyword* mgrForm;  // src: GUESS (low)
-    if (mgr->unkC5B)
+    if (mgr->isInitialized)
         mgrForm = (BGSKeyword*)mgr->mgrForm;
     else
         mgrForm = 0;  // src: GUESS (low)
@@ -952,7 +952,7 @@ void Actor::SetGraphVariableBool_1406aec10(bool set /* src: GUESS (medium) */) {
     // sub_1401544f0 = FixedStrings::GetSingleton; 0x358 is the variable-name entry passed on
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) (FixedStrings singleton, offset 0x358 is a fixed string entry)
     // sub_140553560 = IAnimationGraphManagerHolder::SetGraphVariableBool, called on the holder subobject
-    IAnimationGraphManagerHolder_SetGraphVariableBool(&(((Struct_1406aec10_a0*)this)->unk38), &fixedStrings->iSyncSprintState, set);
+    IAnimationGraphManagerHolder_SetGraphVariableBool(&(((Struct_1406aec10_a0*)this)->graphManagerHolder), &fixedStrings->iSyncSprintState, set);
 }
 
 // sub_1406af1d0  name: Actor::GetMiddleHighProcessAngle  // src: GUESS (confidence: low) (walks currentProcess->middleHigh, returns float at +0xB0 as radians, 0 on null)
@@ -1100,7 +1100,7 @@ void Actor::StartKillMove(TESObjectREFR* obj /* src: GUESS (medium) */) {
                 do {
                     if (foundIdx != -1) return;
                     unsigned curIdx = idx;  // src: GUESS (medium)
-                    char* slots = (char*)((Struct_1406cc740_DAT_1431a5478*)PlayerCamera_pInstance)->unk48;  // src: GUESS (low)
+                    char* slots = (char*)((Struct_1406cc740_DAT_1431a5478*)PlayerCamera_pInstance)->stateStack;  // src: GUESS (low)
                     if (*(int*)((char*)PlayerCamera_pInstance + 0x40) >= 0) slots = *(char**)((char*)PlayerCamera_pInstance + 0x48);
                     idx++;
                     foundIdx = curIdx;
@@ -1232,7 +1232,7 @@ void Actor::HandleCastingAudioVisuals(int idx /* src: GUESS (medium) */, unsigne
                         TESForm* avEffect = spell->GetAVEffect();  // src: GUESS (low)
                         if (avEffect) {
                             TESForm* avEffectRefetch = spell->GetAVEffect();  // src: GUESS (low)
-                            ActorMagicCaster_AttachCastingArt_c08b0(caster, ((Struct_1406d7770_avEffectRefetch*)avEffectRefetch)->unkE8);
+                            ActorMagicCaster_AttachCastingArt_c08b0(caster, ((Struct_1406d7770_avEffectRefetch*)avEffectRefetch)->castingArt);
                         }
                         MagicCaster_PlaySound(caster, 0);
                     } else {
@@ -1280,15 +1280,15 @@ bool Actor::RefreshChargeExtra(TESObjectWEAP* owner /* src: GUESS (low) */, Base
 // sub_1406ea020  name: AIProcess::SetAlert  // src: FO4_PDB (AIProcess::SetAlert, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.67; callees same 0, other 0)
 void Actor::SetPackageInterruptFlag(char on) {
     SKD_FN(1406ea020);
-    unsigned char flags = *((unsigned char*)((Struct_1406ea020_self*)this)->unk136);  // src: GUESS (medium)
-    *((unsigned char*)((Struct_1406ea020_self*)this)->unk136) = on ? (unsigned char)(flags | 8) : (unsigned char)(flags & ~8);
+    unsigned char flags = *((unsigned char*)((Struct_1406ea020_self*)this)->processFlags);  // src: GUESS (medium)
+    *((unsigned char*)((Struct_1406ea020_self*)this)->processFlags) = on ? (unsigned char)(flags | 8) : (unsigned char)(flags & ~8);
 }
 
 // sub_1406ea920  name: AIProcess::SetTargetActivated  // src: GUESS (confidence: medium) (sets bit 0 of lowProcessFlags, the flag kTargetActivated; called with currentProcess when an NPC activates something)
 void Actor::SetAIStateFlag(char on) {
     SKD_FN(1406ea920);
-    unsigned char flags = *((unsigned char*)((Struct_1406ea920_self*)this)->unk136);  // src: GUESS (medium) flag byte at +0x136
-    *((unsigned char*)((Struct_1406ea920_self*)this)->unk136) = on ? (unsigned char)(flags | 1) : (unsigned char)(flags & ~1);
+    unsigned char flags = *((unsigned char*)((Struct_1406ea920_self*)this)->processFlags);  // src: GUESS (medium) flag byte at +0x136
+    *((unsigned char*)((Struct_1406ea920_self*)this)->processFlags) = on ? (unsigned char)(flags | 1) : (unsigned char)(flags & ~1);
 }
 
 // sub_1406f6f30  name: AIProcess::SetDetectionModifier  // src: FO4_PDB (order: between 1406f6c10 and 1406f9370; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 39, here 38)

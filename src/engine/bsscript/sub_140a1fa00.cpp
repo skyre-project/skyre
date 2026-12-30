@@ -9,7 +9,7 @@ struct BSScript__ErrorLogger;
 namespace {
 // Struct_140a1fa00_messageArgs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a1fa00_messageArgs {
-    void* unk00;  // 00
+    void* message;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1fa00_messageArgs) == 0x8, "Struct_140a1fa00_messageArgs layout");
 }
@@ -37,6 +37,6 @@ extern "C" void sub_140a1fa00(
             self->PostErrorToLogger_2(buf, flags, 2);
             return;
         }
-        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)&GameVM_pInstance->logger, messageArgs->unk00, severity);
+        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)&GameVM_pInstance->logger, messageArgs->message, severity);
     }
 }

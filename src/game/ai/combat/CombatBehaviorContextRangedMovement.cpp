@@ -19,7 +19,7 @@ namespace {
 // Struct_1408c3d90_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c3d90_owner {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
 };
 static_assert(sizeof(Struct_1408c3d90_owner) == 0x28, "Struct_1408c3d90_owner layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1408c3d90_thread: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c3d90_thread {
     unsigned char _pad_0[0x158];
-    Struct_1408c3d90_owner* unk158;  // 158
+    Struct_1408c3d90_owner* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408c3d90_thread) == 0x160, "Struct_1408c3d90_thread layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1408c3d90_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c3d90_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408c3d90_thread* thread;  // 6A0  src: GUESS (low)
+    Struct_1408c3d90_thread* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408c3d90_tlsBlock) == 0x6A8, "Struct_1408c3d90_tlsBlock layout");
 }
@@ -57,11 +57,11 @@ void* CombatBehaviorContextRangedMovement::Enter() {
     if (obj) {
         Opaque_1408c3d90_tlsBase* tlsBase = (Opaque_1408c3d90_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408c3d90_tlsBlock* tlsBlock = (Struct_1408c3d90_tlsBlock*)((char**)tlsBase)[g_tls_index];  // src: GUESS (medium)
-        Struct_1408c3d90_thread* thread = tlsBlock->thread;  // src: GUESS (low)
-        Struct_1408c3d90_owner* owner = thread->unk158;  // src: GUESS (low)
+        Struct_1408c3d90_thread* thread = tlsBlock->currentThread;  // src: GUESS (low)
+        Struct_1408c3d90_owner* owner = thread->controller;  // src: GUESS (low)
         unsigned floatMaxBits = 0x7F7FFFFF;  // src: GUESS (medium)
         float floatMax = *(float*)&floatMaxBits;  // src: GUESS (medium)
-        obj = obj->Construct((CombatController*)owner->unk20, 2, floatMax, true);
+        obj = obj->Construct((CombatController*)owner->combatController, 2, floatMax, true);
     }
     old = (NiRefObject*)slot->aimController;
     if (slot->aimController != obj) {

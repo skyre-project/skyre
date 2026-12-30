@@ -38,8 +38,8 @@ namespace {
 // Struct_1407ddd60_src: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407ddd60_src {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    void* unk88;                        // 88
+    void* enchantItem;                        // 80  src: GUESS (medium)
+    void* poison;                        // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ddd60_src) == 0x90, "Struct_1407ddd60_src layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1407ddec0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ddec0_DAT_143254a78 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* threatMap;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ddec0_DAT_143254a78) == 0x30, "Struct_1407ddec0_DAT_143254a78 layout");
 }
@@ -95,7 +95,7 @@ namespace {
 // Struct_1407de270_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407de270_found {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407de270_found) == 0xF8, "Struct_1407de270_found layout");
 }
@@ -340,8 +340,8 @@ ArrowProjectile* ArrowProjectile::Construct_1407ddd60(char* src /* src: GUESS (m
     self->__vftable_BSTEventSink_ = vtbl_14193c888;
     self->__vftable_IAnimationGraphManagerHolder_ = vtbl_14193c8a0;
     self->formType = 0x40;
-    *(void**)&self->enchantItem = ((Struct_1407ddd60_src*)src)->unk80;
-    Opaque_1407ddd60_shooter* shooter = (Opaque_1407ddd60_shooter*)(((Struct_1407ddd60_src*)src)->unk88);  // src: GUESS (medium) shooter handle copied from create-info
+    *(void**)&self->enchantItem = ((Struct_1407ddd60_src*)src)->enchantItem;
+    Opaque_1407ddd60_shooter* shooter = (Opaque_1407ddd60_shooter*)(((Struct_1407ddd60_src*)src)->poison);  // src: GUESS (medium) shooter handle copied from create-info
     *(void**)&self->poison = shooter;
     if (shooter != 0) {
         if (TESForm_IsCreated((char*)shooter) != 0) {
@@ -383,7 +383,7 @@ void ArrowProjectile::ProcessImpacts_1407ddec0() {
         // State 4 with flag 0x2000000 clear triggers the extra impact entry.
         if ((int)this->impactResult == 4 && !(this->flags & 0x2000000))
             Projectile_AddImpactEntry(Projectile_Manager_pInstance, (char*)this);
-        CombatThreatMap_RemoveThreat(((Struct_1407ddec0_DAT_143254a78*)pCombatManager)->unk28, (char*)this);
+        CombatThreatMap_RemoveThreat(((Struct_1407ddec0_DAT_143254a78*)pCombatManager)->threatMap, (char*)this);
     }
     this->MissileProjectile::ProcessImpacts();
 }
@@ -506,7 +506,7 @@ unsigned long long ArrowProjectile::Handle3DLoaded_1407de270() {
             // lookup on the loaded node; flag 1 set on a non-null result
             found = (Struct_1407de270_found*)BSUtilities_GetObjectByName((Obj*)loaded, g_strArrowQuiver, true);  // src: GUESS (low)
             if (found)
-                found->unkF4 |= 1u;
+                found->flags |= 1u;
         }
         // mark self as processed by this handler
         self->flags |= 0x4000000u;

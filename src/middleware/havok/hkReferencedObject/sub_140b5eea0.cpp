@@ -6,7 +6,7 @@ namespace {
 // Struct_140b5eea0_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5eea0_a {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* simulationIsland;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5eea0_a) == 0x138, "Struct_140b5eea0_a layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140b5eea0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5eea0_b {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* simulationIsland;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5eea0_b) == 0x138, "Struct_140b5eea0_b layout");
 }
@@ -28,8 +28,8 @@ extern "C" void sub_140b5eea0(hkpWorld* self, Struct_140b5eea0_a* a, Struct_140b
         char* a;
         char* b;
     } m;
-    void* x = a->unk130;
-    void* y = b->unk130;
+    void* x = a->simulationIsland;
+    void* y = b->simulationIsland;
     if (self->criticalOperationsLockCount != 0) {
         m.kind = 0xD;
         m.a = (char*)a;

@@ -623,7 +623,7 @@ typedef clib::BSSimpleList<TESFile*> FileList;  // a node of the list, and the l
 // Set as long as the thread loads files
 struct LoadingScope {
     unsigned char* isLoading;
-    __forceinline LoadingScope() : isLoading(&((ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index])->unk5D8) { *isLoading = 1; }
+    __forceinline LoadingScope() : isLoading(&((ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index])->saveLoad) { *isLoading = 1; }
     __forceinline ~LoadingScope() { *isLoading = 0; }
 };
 

@@ -7,7 +7,7 @@ namespace {
 // Struct_1408afc00_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408afc00_tls_6a0 {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408afc00_tls_6a0) == 0x154, "Struct_1408afc00_tls_6a0 layout");
 }
@@ -35,6 +35,6 @@ extern "C" void sub_1408afc00(Struct_1408afc00_self* self /* src: GUESS (medium)
         CombatBehaviorThread_Ascend(tls_6a0);
     } else {
         CombatBehaviorThread_Abort(controller);
-        ((Struct_1408afc00_tls_6a0*)tls_6a0)->unk150 |= 1u;
+        ((Struct_1408afc00_tls_6a0*)tls_6a0)->flags |= 1u;
     }
 }

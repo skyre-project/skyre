@@ -95,7 +95,7 @@ namespace {
 // Struct_140881ca0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140881ca0_self {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_140881ca0_self) == 0x130, "Struct_140881ca0_self layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_140879f60_subobj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140879f60_subobj {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char secondaryItem[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140879f60_subobj) == 0x20, "Struct_140879f60_subobj layout");
 }
@@ -285,7 +285,7 @@ namespace {
 // Struct_1408a75f0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a75f0_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_1408a75f0_ctx* context;  // 6A0  src: GUESS (low)
+    Struct_1408a75f0_ctx* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408a75f0_tls) == 0x6A8, "Struct_1408a75f0_tls layout");
 }
@@ -320,7 +320,7 @@ namespace {
 // Struct_1408d2120_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d2120_target {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* shout;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d2120_target) == 0x28, "Struct_1408d2120_target layout");
 }
@@ -353,7 +353,7 @@ struct Struct_1408d8880_stackBytes {
     unsigned char _pad_8[0x4];
     unsigned int topOffset;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x118];
-    unsigned char unk128[0x1];  // 128 only its address is used: extent unknown
+    unsigned char currentContext[0x1];  // 128 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d8880_stackBytes) == 0x130, "Struct_1408d8880_stackBytes layout");
 }
@@ -902,7 +902,7 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_140879f60* owner /
     CombatTargetSaveRecord* subobj = (CombatTargetSaveRecord*)((char*)owner->unk00 + owner->unk120);  // src: GUESS (medium) [retyped subobj -> CombatTargetSaveRecord: GUESS (confidence: medium), read off the code]
     // Serialize the CombatTarget::SaveData part, then the second block at +0x18.
     CombatBehaviorContextAcquireWeapon_SaveGame(subobj, stream);
-    CombatBehaviorContextAcquireWeapon_SaveGame(((Struct_140879f60_subobj*)subobj)->unk18, stream);
+    CombatBehaviorContextAcquireWeapon_SaveGame(((Struct_140879f60_subobj*)subobj)->secondaryItem, stream);
     // Final reference is written via SaveObjectReference.
     CombatObject_Save(stream, (VObj*)subobj->target);
 }
@@ -1056,13 +1056,13 @@ __int64 CombatBehaviorTreeCreateContextNodeBase::LoadGame(__int64 thread /* src:
     if (ref.s.p)
         base = (CellRefRecordEntry*)(*(char**)ref.s.p + off);
     CombatBehaviorContextMelee_LoadGame((char*)base, stream);
-    saved = _mm_loadu_si128((__m128i*)&self->unk128);
+    saved = _mm_loadu_si128((__m128i*)&self->currentContextPtr);
     Struct_14055f110* result = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)thread, (void**)buf, 0x10);  // src: GUESS (medium)
     char* dst = 0;  // src: GUESS (medium)
     if (result->buffer)
         dst = *(char**)result->buffer + result->offset;
     _mm_storeu_si128((__m128i*)dst, saved);
-    _mm_storeu_si128((__m128i*)&self->unk128, ref.x);
+    _mm_storeu_si128((__m128i*)&self->currentContextPtr, ref.x);
     return (__int64)result;
 }
 
@@ -1308,7 +1308,7 @@ void CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextFlee(Com
         buffer->stack.size = offset;
 
         Struct_1408a75f0_tls* tls = (Struct_1408a75f0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        Struct_1408a75f0_ctx* ctx = tls->context;  // src: GUESS (low)
+        Struct_1408a75f0_ctx* ctx = tls->currentThread;  // src: GUESS (low)
         Struct_1408a75f0_p1* contextRecord = ctx->contextRecord;  // src: GUESS (low)
         Struct_1408a75f0_p2* recordOwner = contextRecord->recordOwner;  // src: GUESS (low)
         Struct_1408a75f0_p3* ownerSlot = recordOwner->ownerSlot;  // src: GUESS (low)
@@ -1877,7 +1877,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextSh
     text->ReadTag3((int*)&formKey);  // src: GUESS (low)
     TESForm* formObj = TESForm_GetFormByNumericID(formKey);  // src: GUESS (medium)
     // RTTI cast of the looked-up form to AlchemyItem
-    target->unk20 = RTDynamicCast_a97da(formObj, 0, TESForm_TypeDescriptor, TESShout_TypeDescriptor, 0);
+    target->shout = RTDynamicCast_a97da(formObj, 0, TESForm_TypeDescriptor, TESShout_TypeDescriptor, 0);
     saved = _mm_loadu_si128((__m128i*)(node + 0x128));
     Struct_14055f110* found = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)node, (void**)buf, 0x10);  // src: GUESS (medium)
     if (found->buffer)
@@ -1991,7 +1991,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_1408d8880* stackO
     stackBytes->topOffset = topOffset;
     long long releaseResult = ((long long (*)(unsigned long long))CombatBehaviorTreeCreateContextNodeBase_ReleaseReferences)(bufferBase + (unsigned)(topOffset - 0x28));  // src: GUESS (medium)
     stackBytes->topOffset -= 0x28;
-    _mm_storeu_si128((__m128i*)&stackBytes->unk128, record);
+    _mm_storeu_si128((__m128i*)&stackBytes->currentContext, record);
     return releaseResult;  // src: GUESS (low)
 }
 
@@ -2018,7 +2018,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextUs
     key->ReadTag3((int*)&formKey);
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (low)
     // RTTI cast of the looked-up form, stored at entry+0x20
-    entry->unk20 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, AlchemyItem_TypeDescriptor, 0);  // src: GUESS (low)
+    entry->shout = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, AlchemyItem_TypeDescriptor, 0);  // src: GUESS (low)
     saved = _mm_loadu_si128((__m128i*)(self + 0x128));
     Struct_14055f110* slotRef = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)scratch, 0x10);  // src: GUESS (medium)
     if (slotRef->buffer)

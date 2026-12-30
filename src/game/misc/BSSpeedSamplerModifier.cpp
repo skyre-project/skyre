@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140bbb8f0_prof_push_cur) == 0x18, "Struct_140bbb8f0_
 namespace {
 // Struct_140bbb970_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbb970_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSSpeedSamplerModifier)
 };
@@ -116,12 +116,12 @@ BSSpeedSamplerModifier* BSSpeedSamplerModifier::Construct_140bbb970() {
     this->cachedBindables.size = 0;
     this->areBindablesCached = 0;
     // Primary vtable, then the embedded sub-object at +0x38.
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
     this->userData |= 2;
     this->id = 0xFFFF;
     // Final vtable for the completed object.
-    self->unk00 = BSSpeedSamplerModifier_vftable;
+    self->vtbl = BSSpeedSamplerModifier_vftable;
     return (BSSpeedSamplerModifier*)self;  // src: GUESS (low)
 }
 

@@ -11,7 +11,7 @@ namespace {
 // Struct_140360a60_resultForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140360a60_resultForm {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140360a60_resultForm) == 0x1B, "Struct_140360a60_resultForm layout");
 }
@@ -35,7 +35,7 @@ extern "C" char sub_140360a60(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     if (result) {
         if (resultForm) {
             // only type 0x3E objects are forwarded
-            if (resultForm->unk1A == 0x3e)
+            if (resultForm->formType == 0x3e)
                 target = (Struct_140360a60_target*)resultForm;
             if (target) {
                 AIProcess* explosionCtx = (AIProcess*)target->explosionContext;  // src: GUESS (medium) (+0xF8 slot passed to KnockExplosion)

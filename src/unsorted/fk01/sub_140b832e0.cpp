@@ -9,7 +9,7 @@ namespace {
 // Struct_140b832e0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b832e0_next {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b832e0_next) == 0x20, "Struct_140b832e0_next layout");
 }
@@ -39,7 +39,7 @@ extern "C" void sub_140b832e0(hkpConstraintInstance* self, hkpSimpleContactConst
         }
         return;
     }
-    for (Struct_140b832e0_next* next = (Struct_140b832e0_next*)cur->next; (char*)next != (char*)oldNode; next = (Struct_140b832e0_next*)next->unk18)
+    for (Struct_140b832e0_next* next = (Struct_140b832e0_next*)cur->next; (char*)next != (char*)oldNode; next = (Struct_140b832e0_next*)next->next)
         cur = (Struct_140b832e0_cur*)next;
     cur->next = newNode;
     cur->index = idx;

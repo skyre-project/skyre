@@ -22,9 +22,9 @@ namespace {
 // Struct_140920e30_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140920e30_owner {
     unsigned char _pad_0[0x100];
-    char* unk100;  // 100
+    char* recipes;  // 100  src: GUESS (medium)
     unsigned char _pad_108[0x8];
-    int unk110;  // 110
+    int recipeCount;  // 110  src: GUESS (medium)
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_140920e30_owner) == 0x118, "Struct_140920e30_owner layout");
@@ -51,7 +51,7 @@ namespace {
 // Struct_140926900_menu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140926900_menu {
     unsigned char _pad_0[0x110];
-    unsigned int unk110;  // 110
+    unsigned int recipeCount;  // 110  src: GUESS (medium)
     unsigned char _pad_114[0x34];
     unsigned int clamped;  // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
@@ -71,8 +71,8 @@ void CraftingSubMenus__ConstructibleObjectMenu::ChooseItem() {
     if (self->_numArgs != 0) {
         unsigned entryIndex = (unsigned)(long long)*(double*)((char*)self->_args + 0x10);  // src: GUESS (medium)
         Struct_140920e30_owner* owner = (Struct_140920e30_owner*)*(long long*)&self->_handler;  // src: GUESS (medium)
-        if ((int)entryIndex < owner->unk110) {
-            BGSConstructibleObject* entry = (BGSConstructibleObject*)(*(long long*)(owner->unk100 + 0x10ULL * entryIndex));  // src: GUESS (medium)
+        if ((int)entryIndex < owner->recipeCount) {
+            BGSConstructibleObject* entry = (BGSConstructibleObject*)(*(long long*)(owner->recipes + 0x10ULL * entryIndex));  // src: GUESS (medium)
             if (BGSConstructibleObject_PlayerHasRequiredItems(entry)) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -123,7 +123,7 @@ void CraftingSubMenus__ConstructibleObjectMenu::SetSelectedItem() {
         unsigned int index = (unsigned int)(long long)focus->numberValue;  // src: GUESS (medium)
         unsigned int clamped = 0;  // src: GUESS (medium)
         // Out-of-range indices are clamped to 0.
-        if (index < menu->unk110)
+        if (index < menu->recipeCount)
             clamped = index;
         menu->clamped = clamped;
         CraftingSubMenus_CraftingSubMenu_UpdateItemInfo(menu);

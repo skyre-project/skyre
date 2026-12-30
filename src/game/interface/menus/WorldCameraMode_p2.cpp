@@ -111,7 +111,7 @@ namespace {
 // Struct_1409a08d0_cached: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409a08d0_cached {
     unsigned char _pad_0[0x36];
-    signed char unk36;  // 36
+    signed char hasLOD;  // 36  src: GUESS (low) (field of BGSTerrainManager)
 };
 }
 struct TES;
@@ -239,7 +239,7 @@ TESWorldSpace* WorldCameraMode::DetermineMapWorld() {
     if (!cached || (cached->flags & 0x40))
         cached = (TESWorldSpace*)TESForm_GetFormByEditorID((const char*)sMapWorldDefaultWorldSpace_MapMenu);
     // +0x36 byte of the bound object is zero: the object is unusable, use the default world
-    if (cached && !((Struct_1409a08d0_cached*)(TESWorldSpace_GetTerrainManager(cached)))->unk36)
+    if (cached && !((Struct_1409a08d0_cached*)(TESWorldSpace_GetTerrainManager(cached)))->hasLOD)
         return (TESWorldSpace*)TESForm_GetFormByEditorID((const char*)sMapWorldDefaultWorldSpace_MapMenu);
     return cached;
 }

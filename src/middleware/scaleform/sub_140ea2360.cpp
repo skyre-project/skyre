@@ -8,7 +8,7 @@ namespace {
 // Struct_140ea2360_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea2360_v10 {
     unsigned char _pad_0[0x40];
-    unsigned short unk40;  // 40
+    unsigned short textureIndex;  // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_140ea2360_v10) == 0x48, "Struct_140ea2360_v10 layout");
@@ -35,7 +35,7 @@ extern "C" void sub_140ea2360(GFxGlyphSlotQueue* self, GFxGlyphNode* glyph) {
                 eraseRect[3] = (float)(int)bottomEdge;
                 Struct_140ea2360_v10* unk10 = (Struct_140ea2360_v10*)(void*)glyph->pSlot;
                 (*(void (**)(void*, void*, float*, unsigned int))(*(char**)unkF8 + 8))(
-                    unkF8, glyph, eraseRect, unk10->unk40 & 0xffff3fff);
+                    unkF8, glyph, eraseRect, unk10->textureIndex & 0xffff3fff);
             }
             GFxGlyphRasterCache_GlyphTable_Remove(&self->GlyphHTable, glyph);
         }

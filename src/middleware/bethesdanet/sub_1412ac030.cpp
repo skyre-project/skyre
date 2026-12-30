@@ -6,7 +6,7 @@ namespace {
 // Struct_1412ac030_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412ac030_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char deleter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ac030_self) == 0x18, "Struct_1412ac030_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" void* sub_1412ac030(Struct_141299bd0* self) {
         if (f)
             f(self->releaseArgument);
         self->releaseArgument = 0;
-        void* (*g)(void*) = *(void* (**)(void*))((Struct_1412ac030_self*)self)->unk10;
+        void* (*g)(void*) = *(void* (**)(void*))((Struct_1412ac030_self*)self)->deleter;
         void* r = 0;
         if (g)
             r = g(self->unk08);

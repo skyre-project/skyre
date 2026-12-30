@@ -37,7 +37,7 @@ namespace {
 // Struct_14021c5f0_biped_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021c5f0_biped_el {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x40];          // 38
+    unsigned char modelHandle[0x40];          // 38  src: GUESS (low)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_14021b950_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021b950_owner {
     unsigned char _pad_0[0x1A];
-    char unk1A;                         // 1A
+    char formType;                         // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021b950_owner) == 0x1B, "Struct_14021b950_owner layout");
 }
@@ -222,7 +222,7 @@ namespace {
 // Struct_14021bd50_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021bd50_obj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;                // 1A
+    unsigned char formType;                // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021bd50_obj) == 0x1B, "Struct_14021bd50_obj layout");
 }
@@ -307,7 +307,7 @@ long long* BipedAnim::GetShieldObject() {
     if (slotIndex != -1) {
       slot = (long long*)&((Struct_14021b950_objects_el*)(&this->objects[0]))[(long long)slotIndex];
       Struct_14021b950_owner* owner = (Struct_14021b950_owner*)*slot;  // src: GUESS (medium) owner of the slot
-      if (owner == 0 || owner->unk1A != 0x1a) goto skip;
+      if (owner == 0 || owner->formType != 0x1a) goto skip;
     }
   }
   shield = slot;
@@ -356,7 +356,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* self, int slot /* src: GUESS
       _InterlockedIncrement(&((Ref*)o)->rc);
       obj.p = (Ref*)o;
     }
-    if (slot != -1) sub_14021f110((char*)&((Struct_14021c5f0_biped_el*)(*biped))[(long long)slot].unk38[0], &h);
+    if (slot != -1) sub_14021f110((char*)&((Struct_14021c5f0_biped_el*)(*biped))[(long long)slot].modelHandle[0], &h);
     if (!BSUtilities_HasMorpherController(obj.p)) clone = (NiAVObject*)NiObject_Clone_dc920(obj.p, &cp);
     TESModelTextureSwap* adj = (TESModelTextureSwap*)(CallSlot<void*>(&TESModel_vtbl::GetAsModelTextureSwap, self));  // src: GUESS (medium)
     if (adj) TESModelTextureSwap_SwapTextures(adj, clone);
@@ -413,7 +413,7 @@ void BipedAnim::QueueHelmetLoad(unsigned priority /* src: GUESS (low) */, Queued
   if (!obj)
     return;
   // object type byte at +0x1a must be 0x1a and the handle must be valid
-  if (obj->unk1A != 0x1a || handle == -1)
+  if (obj->formType != 0x1a || handle == -1)
     return;
   BipedAnim* ref = (BipedAnim*)self;  // src: GUESS (medium)
   if (self)

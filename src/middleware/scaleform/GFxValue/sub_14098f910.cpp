@@ -12,7 +12,7 @@ namespace {
 // Struct_14098f910_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098f910_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14098f910_arr) == 0x18, "Struct_14098f910_arr layout");
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14098f910_arr) == 0x18, "Struct_14098f910_arr layout
 namespace {
 // Struct_14098f910_arr2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14098f910_arr2 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -146,9 +146,9 @@ extern "C" void sub_14098f910(UISaveLoadManager* self /* src: GUESS (medium) */,
         } charKey = {0, 0};
 
         Struct_14098f910_arr* arr = (Struct_14098f910_arr*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-        if (arr->unk10 != 0) {
+        if (arr->count != 0) {
             Struct_14098f910_arr2* arr2 = (Struct_14098f910_arr2*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-            void** data = (void**)arr2->unk00;
+            void** data = (void**)arr2->entries;
             unsigned int count = arr2->count;
             void** elem = (void**)data[count - 1];
             if (elem) {

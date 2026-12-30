@@ -25,7 +25,7 @@ struct TagScope {
 extern "C" int sub_14009b890() {
     unsigned int idx = g_tls_index;
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[idx];
-    unsigned* slot = (unsigned*)&base->allocTag;
+    unsigned* slot = (unsigned*)&base->memContext;
     {
         TagScope t(slot);
         void* obj = ((void* (*)(unsigned int))SettingT_INISettingCollection_InitCollection)(idx);

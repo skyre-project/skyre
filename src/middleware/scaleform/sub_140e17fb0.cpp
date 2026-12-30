@@ -9,7 +9,7 @@ namespace {
 // Struct_140e17fb0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e17fb0_v6 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e17fb0_v6) == 0x10, "Struct_140e17fb0_v6 layout");
@@ -43,7 +43,7 @@ extern "C" char* sub_140e17fb0(GFxFontResource* self, GFxFontData* pfont, void* 
     else
         fontData = 0;
     if (fontData)
-        ++fontData->unk08;
+        ++fontData->refCount;
     void* unk20 = self->pTGData;
     if (unk20)
         GRefCountNTSImpl_Release(unk20);

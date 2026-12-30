@@ -515,7 +515,7 @@ namespace {
 // Struct_14021cb30_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021cb30_self_el {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* part;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x50];        // 28
 };
 }
@@ -523,7 +523,7 @@ namespace {
 // Struct_14021cb30_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021cb30_p {
     unsigned char _pad_0[0x23];
-    signed char unk23;  // 23
+    signed char flags;  // 23  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021cb30_p) == 0x24, "Struct_14021cb30_p layout");
 }
@@ -550,7 +550,7 @@ struct Struct_14021cc90_matchNode;
 namespace {
 // Struct_14021cc90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021cc90_node {
-    Struct_14021cc90_unk00* unk00;  // 00
+    Struct_14021cc90_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x120];
     Struct_14021cc90_matchNode* matchNode;  // 128  src: GUESS (low)
 };
@@ -570,7 +570,7 @@ static_assert(sizeof(Struct_14021cc90_childHolder) == 0x128, "Struct_14021cc90_c
 namespace {
 // Struct_14021cc90_matchNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021cc90_matchNode {
-    Struct_14021cc90_unk00_2* unk00;  // 00
+    Struct_14021cc90_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned long long flags;  // 38  src: GUESS (low) (field of BSLightingShaderProperty)
 };
@@ -1108,8 +1108,8 @@ void BipedAnim::LoadPartFaceGenModel(int idx, NiRefObject* ctx /* src: GUESS (lo
 bool BipedAnim::IsFaceBonesObject(int idx) {
     SKD_FN(14021cb30);
     char* self = (char*)this;
-    Struct_14021cb30_p* p = (Struct_14021cb30_p*)((Struct_14021cb30_self_el*)self)[idx].unk20;
-    if (p && (p->unk23 & 1) != 0)
+    Struct_14021cb30_p* p = (Struct_14021cb30_p*)((Struct_14021cb30_self_el*)self)[idx].part;
+    if (p && (p->flags & 1) != 0)
         return true;
     return false;
 }
@@ -1131,14 +1131,14 @@ unsigned int BipedAnim::ScanChildrenForMatchFlag() {
         return 0;
     unsigned int childIndex = 0;  // src: GUESS (medium)
     Struct_14021cc90_matchNode* matchNode;  // src: GUESS (medium)
-    if (!(*(long long (**)(char*))(node->unk00)->unk38)((char*)node)) {
+    if (!(*(long long (**)(char*))(node->vtbl)->unk38)((char*)node)) {
         matchNode = 0;
     } else {
         matchNode = node->matchNode;
         bool isMatchType;  // src: GUESS (low)
         // Accept the candidate only if its type matches DAT_1433d49d8.
         if (matchNode)
-            isMatchType = (char*)(*(long long (**)(char*))(matchNode->unk00)->unk10)((char*)matchNode) == BSLightingShaderProperty_ms_RTTI;
+            isMatchType = (char*)(*(long long (**)(char*))(matchNode->vtbl)->unk10)((char*)matchNode) == BSLightingShaderProperty_ms_RTTI;
         else
             isMatchType = false;
         if (!isMatchType)
@@ -1146,7 +1146,7 @@ unsigned int BipedAnim::ScanChildrenForMatchFlag() {
         if (!matchNode || (((matchNode->flags) & 0x400) == 0 && ((matchNode->flags) & 0x200000) == 0))
             matchNode = 0;
     }
-    Struct_14021cc90_childHolder* childHolder = (Struct_14021cc90_childHolder*)(*(long long (**)(char*))(node->unk00)->unk18)((char*)node);  // src: GUESS (low)
+    Struct_14021cc90_childHolder* childHolder = (Struct_14021cc90_childHolder*)(*(long long (**)(char*))(node->vtbl)->unk18)((char*)node);  // src: GUESS (low)
     unsigned int flags = matchNode != 0 ? 2u : 0u;  // src: GUESS (medium)
     if (childHolder && childHolder->childCount) {
         do {

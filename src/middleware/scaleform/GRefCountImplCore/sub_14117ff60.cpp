@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_14117ff60_pImpl) == 0x30, "Struct_14117ff60_pImpl la
 namespace {
 // Struct_14117ff60_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117ff60_v16 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_14117ff60_v16) == 0x40, "Struct_14117ff60_v16 layout
 namespace {
 // Struct_14117ff60_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117ff60_v27 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_14117ff60_a2) == 0x30, "Struct_14117ff60_a2 layout")
 namespace {
 // Struct_14117ff60_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117ff60_v20 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int stateType;  // 10  src: GUESS (medium)
@@ -188,9 +188,9 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
     } else {
         Struct_14117ff60_v16* newStateBag = (Struct_14117ff60_v16*)GAlloc(0x60);
         if (newStateBag) {
-            newStateBag->unk00 = vtbl_1418ef390;
+            newStateBag->vtbl = vtbl_1418ef390;
             newStateBag->refCount = 1;
-            newStateBag->unk00 = vtbl_141a2aa70;
+            newStateBag->vtbl = vtbl_141a2aa70;
             newStateBag->unk10 = vtbl_141a2aa78;
             newStateBag->unk20 = vtbl_141a2aaa0;
             newStateBag->delegateState = 0;
@@ -205,10 +205,10 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
         *impl = newStateBag;
         Struct_14117ff60_v20* parseControl = (Struct_14117ff60_v20*)GAlloc(0x20);
         if (parseControl) {
-            parseControl->unk00 = vtbl_1418ef390;
+            parseControl->vtbl = vtbl_1418ef390;
             parseControl->refCount = 1;
             parseControl->stateType = 4;
-            parseControl->unk00 = vtbl_141a9aa50;
+            parseControl->vtbl = vtbl_141a9aa50;
             parseControl->unk18 = vtbl_141a9aa68;
         }
         SetState(*(char**)self->pImpl, 4, parseControl);
@@ -228,9 +228,9 @@ extern "C" GFxDrawTextManager* sub_14117ff60(GFxDrawTextManager* self, Struct_14
         Struct_14117ff60_v27* newFontManager = (Struct_14117ff60_v27*)GAlloc(0x40);
         if (newFontManager) {
             Struct_14117ff60_v28* stateBagOwner = (Struct_14117ff60_v28*)*(char**)self->pImpl;
-            newFontManager->unk00 = vtbl_1418ef390;
+            newFontManager->vtbl = vtbl_1418ef390;
             newFontManager->refCount = 1;
-            newFontManager->unk00 = vtbl_141a2ac20;
+            newFontManager->vtbl = vtbl_141a2ac20;
             newFontManager->unk10 = vtbl_141a2ac28;
             char* ownerSlotPtr = (char*)&stateBagOwner->stateInterface;
             newFontManager->unk18 = 0;

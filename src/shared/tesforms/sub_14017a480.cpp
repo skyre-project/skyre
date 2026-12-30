@@ -6,7 +6,7 @@
 namespace {
 // Struct_14017a480_outBranch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017a480_outBranch {
-    void* unk00;  // 00
+    void* dialogueBranch;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017a480_outBranch) == 0x8, "Struct_14017a480_outBranch layout");
 }
@@ -20,6 +20,6 @@ extern "C" bool sub_14017a480(BGSLoadGameBuffer* text /* src: GUESS (medium) */,
     int formKey = 0;  // src: GUESS (medium)
     bool found = text->ReadTag3(&formKey);  // parses the tag into formKey (BGSLoadGameBuffer::LoadFormID); src: GUESS (low)
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // TESForm::LookupByID; src: GUESS (low)
-    outBranch->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSDialogueBranch_TypeDescriptor, 0);  // RTDynamicCast to BGSDialogueBranch (src: GUESS (low))
+    outBranch->dialogueBranch = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSDialogueBranch_TypeDescriptor, 0);  // RTDynamicCast to BGSDialogueBranch (src: GUESS (low))
     return found;  // src: GUESS (low)
 }

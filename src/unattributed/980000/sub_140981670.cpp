@@ -73,7 +73,7 @@ static_assert(sizeof(Struct_140981670_self_2) == 0x30, "Struct_140981670_self_2 
 namespace {
 // Struct_140981670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140981670_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     char* menu;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* star;                        // 18  src: GUESS (medium)
@@ -116,7 +116,7 @@ typedef void (*VDtor)(char*, unsigned);
 extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self* self, StatsMenu* menu /* src: GUESS (medium) */, u64 dir2D /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */, float* axis /* src: GUESS (medium) */, Opaque_140981670_mat* mat /* src: GUESS (medium) */,
                                                           Struct_140981670_star* star /* src: GUESS (medium) */, unsigned int a8 /* src: GUESS (low) */, char a9 /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: menu -> StatsMenu)
     self->menu = (char*)menu;
-    self->unk00 = vtbl_141980338;
+    self->vtbl = vtbl_141980338;
     self->unk10 = nullptr;
     self->star = star->node;
     if (star->node)

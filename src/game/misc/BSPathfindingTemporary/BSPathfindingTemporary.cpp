@@ -10,7 +10,7 @@ namespace {
 // Struct_1404def70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404def70_this {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404def70_this) == 0x108, "Struct_1404def70_this layout");
 }
@@ -75,7 +75,7 @@ BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequestClose
     // reset vtable to the base class before tearing down members
     (*(void**)this) = BSPathfindingTemporary_PathingRequestClosePoint_vftable;
     _InterlockedDecrement((volatile long*)&this->refCount);
-    BSPathingLocation_dtor_b6ab0(((Struct_1404def70_this*)this)->unk100);  // src: GUESS (low)
+    BSPathingLocation_dtor_b6ab0(((Struct_1404def70_this*)this)->location);  // src: GUESS (low)
     PathingRequest_dtor((PathingRequest*)this);  // src: GUESS (low)
     // bit 0 set: free the storage (0x140 bytes)
     if ((freeFlags & 1) != 0)
@@ -88,7 +88,7 @@ BSPathfindingTemporary* BSPathfindingTemporary::DeletingDtor_PathingRequestSafeS
     SKD_FN(1404defd0);
     (*(void**)this) = BSPathfindingTemporary_PathingRequestSafeStraightLine_vftable;
     _InterlockedDecrement((volatile long*)&this->refCount);
-    BSPathingLocation_dtor_b6ab0(((Struct_1404def70_this*)this)->unk100);  // src: GUESS (low)
+    BSPathingLocation_dtor_b6ab0(((Struct_1404def70_this*)this)->location);  // src: GUESS (low)
     PathingRequest_dtor((PathingRequest*)this);  // src: GUESS (low)
     // bit 0 of flags requests the sized operator delete (free) of the object
     if ((flags & 1) != 0)

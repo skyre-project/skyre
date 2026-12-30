@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1414093c0_a1) == 0x18, "Struct_1414093c0_a1 layout")
 namespace {
 // Struct_1414093c0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414093c0_r {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* number;  // 10  src: GUESS (medium)
@@ -32,9 +32,9 @@ extern "C" char DAT_141b10678[];
 
 extern "C" void* sub_1414093c0(Struct_1414093c0_a1* source /* src: GUESS (high) */) {
     Struct_1414093c0_r* r = (Struct_1414093c0_r*)g_bnet_ModDetails_dtor_pItem(0x18);
-    r->unk00 = bnet_CustomData_Value_vftable;
+    r->vtbl = bnet_CustomData_Value_vftable;
     _ReadWriteBarrier();
-    r->unk00 = bnet_CustomData_UInt64Value_vftable;
+    r->vtbl = bnet_CustomData_UInt64Value_vftable;
     r->unk08 = source->unk08;
     r->number = source->number;
     return r;

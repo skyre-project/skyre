@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14049fcf0_dataList) == 0x18, "Struct_14049fcf0_dataL
 namespace {
 // Struct_14049ee70_nameMapRefCount: a record only this function uses, as far as it is known; src: SHAPE (used as BGSPackageDataNameMap by the code it comes from or goes to, field names from there)
 struct Struct_14049ee70_nameMapRefCount {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char nameMap[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
@@ -85,7 +85,7 @@ void* TESCustomPackageData::Destruct() {
     }
     // Drop our reference on the name map; the last release frees it.
     volatile Struct_14049ee70_nameMapRefCount* nameMapRefCount = (Struct_14049ee70_nameMapRefCount*)this->nameMap;  // src: GUESS (medium)
-    if (nameMapRefCount && _InterlockedExchangeAdd(&nameMapRefCount->unk00, -1) == 1) {
+    if (nameMapRefCount && _InterlockedExchangeAdd(&nameMapRefCount->refCount, -1) == 1) {
         BSTArray_dtor_9fd40((void*)&nameMapRefCount->nameMap);
         operator_delete_sized((void*)nameMapRefCount, 0x20);
     }

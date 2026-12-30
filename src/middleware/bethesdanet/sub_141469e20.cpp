@@ -7,9 +7,9 @@ namespace {
 // Struct_141469e20_v12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141469e20_v12 {
     unsigned char _pad_0[0x11F8];
-    unsigned long long unk11F8;  // 11F8
+    unsigned long long receivedLength;  // 11F8  src: GUESS (low)
     unsigned char _pad_1200[0x1022];
-    unsigned char unk2222;  // 2222
+    unsigned char isCancelled;  // 2222  src: GUESS (low)
     unsigned char _pad_2223[0x5D];
     void* innerSock;  // 2280  src: GUESS (low)
 };
@@ -140,7 +140,7 @@ extern "C" void sub_141469e20(unsigned long long* self /* src: GUESS (medium) */
     } else {
         if (key[2] <= 0) {
             Struct_141469e20_v12* jobState = (Struct_141469e20_v12*)self[8];
-            if (!jobState->unk2222) {
+            if (!jobState->isCancelled) {
                 void* innerSock = jobState->innerSock;
                 if (innerSock) {
                     (*(void (**)(void*))(*(char**)innerSock + 0x20))(innerSock);
@@ -149,7 +149,7 @@ extern "C" void sub_141469e20(unsigned long long* self /* src: GUESS (medium) */
         }
         *(unsigned long long*)(self[8] + 0x11F8) += key[2];
         Struct_141469e20_v12* jobState = (Struct_141469e20_v12*)self[8];
-        FixedVector_resize_6e500((long long*)((unsigned long long)jobState + 0x1D8), jobState->unk11F8, 0, 0);
+        FixedVector_resize_6e500((long long*)((unsigned long long)jobState + 0x1D8), jobState->receivedLength, 0, 0);
         bnet_WebSocketJob_CheckReceiveFrame(self);
     }
 }

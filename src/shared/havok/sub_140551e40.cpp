@@ -14,7 +14,7 @@ namespace {
 // Struct_140551e40_referenced: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140551e40_referenced {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140551e40_referenced) == 0x28, "Struct_140551e40_referenced layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140551e40(Actor* self) {
                 if (refObj != 0) {
                     Struct_140551e40_referenced* referenced = (Struct_140551e40_referenced*)refObj->referencedObject;  // src: GUESS (medium)
                     unsigned flagWord = 0;  // src: GUESS (medium)
-                    Struct_140551e40_subRecord* subRecord = (Struct_140551e40_subRecord*)(referenced ? (char*)&referenced->unk20 : 0);  // src: GUESS (low)
+                    Struct_140551e40_subRecord* subRecord = (Struct_140551e40_subRecord*)(referenced ? (char*)&referenced->collidable : 0);  // src: GUESS (low)
                     if (referenced != 0 && subRecord != 0) flagWord = subRecord->flagWord;
                     unsigned flagWord2 = flagWord | 0x8000;  // src: GUESS (medium)
                     if ((flagWord & 0x7f) != 0x1e) flagWord2 = flagWord;

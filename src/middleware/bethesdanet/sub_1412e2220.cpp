@@ -18,7 +18,7 @@ namespace {
 // Struct_1412e2220_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e2220_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e2220_ctx) == 0x1A78, "Struct_1412e2220_ctx layout");
 }
@@ -161,7 +161,7 @@ extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned lon
             }
             ScopedTask scopedTask(task, bnet_DeleteObject_d7240);
             Struct_1412e2220_ctx* ctx = (Struct_1412e2220_ctx*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(ctx->unk1A70, object, &scopedTask);
+            bnet_Network_StartRequest(ctx->network, object, &scopedTask);
         } else {
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 4) {

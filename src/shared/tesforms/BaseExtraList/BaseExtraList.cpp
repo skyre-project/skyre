@@ -122,7 +122,7 @@ struct Struct_140167ae0_extra {
     unsigned char _pad_0[0x10];
     int capacity;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x10];          // 18
+    unsigned char entries[0x10];          // 18  src: GUESS (medium)
     unsigned int count;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -401,7 +401,7 @@ void BaseExtraList::PropagateLinkedRefChild(TESObjectREFR* src /* src: GUESS (lo
         unsigned int count = extra->count;  // src: GUESS (medium) (entry count)
         if (count) {
             int cap = extra->capacity;  // src: GUESS (medium) (capacity; negative means inline storage)
-            Entry* base = (Entry*)&extra->unk18;  // src: GUESS (medium) (entry array start)
+            Entry* base = (Entry*)&extra->entries;  // src: GUESS (medium) (entry array start)
             Entry* cur = base;  // src: GUESS (high) (iterator)
             if (cap >= 0) {
                 cur = *(Entry**)base;  // heap storage: entries live behind a pointer

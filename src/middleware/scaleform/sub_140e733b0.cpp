@@ -14,7 +14,7 @@ namespace {
 // Struct_140e733b0_v24: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e733b0_v24 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e733b0_v24) == 0x18, "Struct_140e733b0_v24 layout");
 }
@@ -52,7 +52,7 @@ extern "C" long long* sub_140e733b0(Struct_140e6ed20* table /* src: GUESS (mediu
     newTable->unk00 = 0;
     newTable->sizeMask = cap - 1;
     {
-        Ent* ents = (Ent*)((Struct_140e733b0_v24*)newTable)->unk10;
+        Ent* ents = (Ent*)((Struct_140e733b0_v24*)newTable)->entries;
         for (unsigned long long i = 0; i < cap; ++i) ents[i].next = -2;
     }
     if (table->batchTable) {
@@ -67,7 +67,7 @@ extern "C" long long* sub_140e733b0(Struct_140e6ed20* table /* src: GUESS (mediu
                 BSTHashMap_GrowIfNeeded_6e3c0((long long**)&newTable, heapOwner);
                 unsigned long long idx = h & (unsigned long long)newTable->sizeMask;
                 ++*(unsigned long long*)&newTable->unk00;
-                Ent* ents = (Ent*)((Struct_140e733b0_v24*)newTable)->unk10;
+                Ent* ents = (Ent*)((Struct_140e733b0_v24*)newTable)->entries;
                 Ent* e = &ents[idx];
                 long long occNext = e->next;
                 if (occNext == -2) {

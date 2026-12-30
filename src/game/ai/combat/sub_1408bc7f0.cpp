@@ -22,7 +22,7 @@ namespace {
 // Struct_1408bc7f0_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bc7f0_threadBlock {
     unsigned char _pad_0[0x6A0];
-    unsigned long long tlsSlot;  // 6A0  src: GUESS (low)
+    unsigned long long currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408bc7f0_threadBlock) == 0x6A8, "Struct_1408bc7f0_threadBlock layout");
 }
@@ -206,7 +206,7 @@ static_assert(offsetof(AllocatedObj, f58) == 0x58, "AllocatedObj layout");
 extern "C" void sub_1408bc7f0(RefObj** outRef /* src: GUESS (medium) */) {
     // thread-local block -> per-thread state chain (offsets from the TLS index DAT_14369a278)
     Struct_1408bc7f0_threadBlock* threadBlock = (Struct_1408bc7f0_threadBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    Struct_1408bc7f0_tlsSlot* tlsSlot = (Struct_1408bc7f0_tlsSlot*)threadBlock->tlsSlot;  // src: GUESS (medium)
+    Struct_1408bc7f0_tlsSlot* tlsSlot = (Struct_1408bc7f0_tlsSlot*)threadBlock->currentThread;  // src: GUESS (medium)
     Struct_1408bc7f0_tlsSub* tlsSub = (Struct_1408bc7f0_tlsSub*)tlsSlot->tlsSub;  // src: GUESS (medium)
     Struct_1408bc7f0_handleSrc* handleSrc = (Struct_1408bc7f0_handleSrc*)tlsSub->handleSrc;  // src: GUESS (medium)
 

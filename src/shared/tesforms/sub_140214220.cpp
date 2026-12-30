@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140214220_fields) == 0x48, "Struct_140214220_fields 
 // Struct_140214220_node: a record only this function uses (one 0x10-byte node of the global list at DAT_1421a3f00: payload, next); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140214220_node {
     unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    Struct_140214220_node* unk08;       // 08  next
+    Struct_140214220_node* next;       // 08  next  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140214220_node) == 0x10, "Struct_140214220_node layout");
 // Opaque_140214220_item: an object the code only passes on, never accesses (each item handed to sub_1402143a0); src: SHAPE (opaque placeholder, class not known)
@@ -46,7 +46,7 @@ extern "C" Struct_140214180* sub_140214220(Struct_140214180* self /* src: GUESS 
     // First pass: drain the global node list.
     Struct_140214220_node* node;  // src: GUESS (medium)
     for (node = (Struct_140214220_node*)g_pListNode; node; g_pListNode = node) {
-        Struct_140214220_node** next = &node->unk08;  // src: GUESS (medium)
+        Struct_140214220_node** next = &node->next;  // src: GUESS (medium)
         node = *next;
         *next = 0;
         Struct_140214220_node* head = (Struct_140214220_node*)g_pListNode;  // src: GUESS (medium)
@@ -79,7 +79,7 @@ extern "C" Struct_140214180* sub_140214220(Struct_140214180* self /* src: GUESS 
     // Second pass: drain the global node list again.
     Struct_140214220_node* node2;  // src: GUESS (medium)
     for (node2 = (Struct_140214220_node*)g_pListNode; node2; g_pListNode = node2) {
-        Struct_140214220_node** next = &node2->unk08;  // src: GUESS (medium)
+        Struct_140214220_node** next = &node2->next;  // src: GUESS (medium)
         node2 = *next;
         *next = 0;
         Struct_140214220_node* head = (Struct_140214220_node*)g_pListNode;  // src: GUESS (medium)

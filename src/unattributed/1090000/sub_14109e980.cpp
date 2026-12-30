@@ -6,7 +6,7 @@
 namespace {
 // Struct_14109e980_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109e980_array {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109e980_array) == 0x8, "Struct_14109e980_array layout");
 }
@@ -19,7 +19,7 @@ struct RcObj {
 extern "C" long long sub_14109e980(Struct_14109e980_array* array /* src: GUESS (medium) */, unsigned int first /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     long long result = first;
     if (count) {
-        RcObj** slot = (RcObj**)array->unk00 + first;  // src: GUESS (medium)
+        RcObj** slot = (RcObj**)array->entries + first;  // src: GUESS (medium)
         u64 remaining = count;  // src: GUESS (high)
         do {
             RcObj* obj = *slot;  // src: GUESS (medium)

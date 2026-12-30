@@ -18,7 +18,7 @@ namespace {
 // Struct_140f8c2c0_keyArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8c2c0_keyArray {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8c2c0_keyArray) == 0x8, "Struct_140f8c2c0_keyArray layout");
 }
@@ -84,7 +84,7 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::Construct_140f8c2c0(
     if (keyData) {
         Struct_140f8c2c0_keyArray* keyArray = (Struct_140f8c2c0_keyArray*)*(char**)&keyData->rotKeys;  // src: GUESS (low)
         if (keyData->numRotKeys != 0) {
-            memcpy(&this->prevKeyRot[0], &keyArray->unk04, 16);
+            memcpy(&this->prevKeyRot[0], &keyArray->rotation, 16);
         }
     }
     return this;
@@ -256,7 +256,7 @@ BSRotAccumTransfInterpolator* BSRotAccumTransfInterpolator::CreateObject_140f8c0
     SKD_FN(140f8c0b0);
     try {
         ModuleTlsBlock* tb = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-        int* allocTag = (int*)&tb->allocTag;
+        int* allocTag = (int*)&tb->memContext;
         int savedTag = *allocTag;
         *allocTag = 0x3F;
         if (MemoryManager_Instance_uiinitFence != 2)

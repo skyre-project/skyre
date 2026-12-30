@@ -8,8 +8,8 @@ namespace {
 // Struct_140cfd0d0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd0d0_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned int refCount;                 // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfd0d0_rec) == 0x10, "Struct_140cfd0d0_rec layout");
 }
@@ -26,14 +26,14 @@ extern "C" __int64* sub_140cfd0d0(GStringLH* result /* src: GUESS (medium) */, c
         // record layout: [0] length, [8] refcount, [0xc..] character data with NUL terminator
         rec = (Struct_140cfd0d0_rec*)(*(void* (**)(void*, size_t, int))(*(char**)allocator + 0x50))(allocator, length + 0x10, 0);
         ((char*)rec)[length + 0xc] = 0;
-        rec->unk08 = 1;  // refcount = 1
+        rec->refCount = 1;  // refcount = 1
         *(size_t*)rec = length;  // length prefix
     } else {
         // empty string shares a static record; bump its refcount
         _InterlockedExchangeAdd(&g_GString_data, 1);
         rec = (Struct_140cfd0d0_rec*)Scaleform_String_NullData;
     }
-    crt_memcpy(&rec->unk0C, text, length);
+    crt_memcpy(&rec->chars, text, length);
     *(__int64*)result = (__int64)rec | 1;  // low bit tags the record
     return (__int64*)result;
 }

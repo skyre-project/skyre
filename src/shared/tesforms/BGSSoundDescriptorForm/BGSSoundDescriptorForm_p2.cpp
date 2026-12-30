@@ -9,7 +9,7 @@
 namespace {
 // Struct_14032a1c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14032a1c0_node {
-    unsigned int unk00;  // 00
+    unsigned int typeKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* notifyTarget;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -39,7 +39,7 @@ void BGSSoundDescriptorForm::Destruct() {
         if (buckets) {
             Struct_14032a1c0_node* node = (Struct_14032a1c0_node*)(buckets + 0x18ULL * ((unsigned long long)(hashMap->bucketCount - 1) & (unsigned long long)bucketHash));  // src: GUESS (low)
             for (bool done = node->next == 0; !done; done = ((char*)node == (char*)hashMap->endMarker)) {  // src: GUESS (low)
-                if (node->unk00 == key) {
+                if (node->typeKey == key) {
                     void* notifyTarget = node->notifyTarget;  // src: GUESS (low)
                     if (notifyTarget)
                         (*(void (**)(void*, void*))(*(char**)notifyTarget + 0x10))(notifyTarget, descrArg);

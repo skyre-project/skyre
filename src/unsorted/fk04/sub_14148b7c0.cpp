@@ -5,7 +5,7 @@
 namespace {
 // Struct_14148b7c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148b7c0_a2 {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_14148b7c0_a2) == 0x8, "Struct_14148b7c0_a2 layout");
@@ -24,7 +24,7 @@ struct StrHolder {
 
 extern "C" unsigned int sub_14148b7c0(void* serializer /* src: GUESS (medium) */, Struct_14148b7c0_a2* variable /* src: GUESS (medium) */) {
     (void)serializer;
-    switch (variable->unk00 & 0xFFFF) {
+    switch (variable->type & 0xFFFF) {
     case 1:
         return 8;
     case 2: {

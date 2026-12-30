@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140203640_obj) == 0x8, "Struct_140203640_obj layout"
 namespace {
 // Struct_1402039d0_decal: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402039d0_decal {
-    Struct_1402039d0_unk00* unk00;  // 00
+    Struct_1402039d0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned int decalKey;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x144];
@@ -244,7 +244,7 @@ BGSDecalNode* BGSDecalNode::DeletingDtor(unsigned int freeSelf /* src: GUESS (me
             NiRefObject* handle = 0;  // src: GUESS (medium)
             Struct_1402039d0_decal* decal = (Struct_1402039d0_decal*)*cur;  // src: GUESS (medium)
             if (decal) {
-                bool isExpectedType = (*(void* (**)(void*))(decal->unk00)->unk10)(decal) == (void*)BSTempEffectSimpleDecal_ms_RTTI;  // src: GUESS (low)
+                bool isExpectedType = (*(void* (**)(void*))(decal->vtbl)->unk10)(decal) == (void*)BSTempEffectSimpleDecal_ms_RTTI;  // src: GUESS (low)
                 decal = (Struct_1402039d0_decal*)*cur;
                 if (isExpectedType) {
                     decal->parentNode = 0;

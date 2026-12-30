@@ -25,8 +25,8 @@ namespace {
 struct Struct_140ba3030_body {
     unsigned char _pad_0[0x150];
     unsigned char motion[0x90];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk1E0[0x60];         // 1E0  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x60];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocity[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba3030_body) == 0x248, "Struct_140ba3030_body layout");
 }
@@ -73,7 +73,7 @@ extern "C" void sub_140ba3030(Struct_140ba3030_self* self, hkStepInfo* stepInfo)
 
     Struct_140ba3030_body* body = (Struct_140ba3030_body*)self->body;
     __m128 up = *(__m128*)self->upAxis;
-    __m128 q = *(__m128*)&body->unk1E0;
+    __m128 q = *(__m128*)&body->rotation;
     __m128 upWs = Rotate(q, up);
     __m128 axis = Rotate(q, *(__m128*)self->rotationAxis);
     axisStore = axis;
@@ -111,7 +111,7 @@ extern "C" void sub_140ba3030(Struct_140ba3030_self* self, hkStepInfo* stepInfo)
     float dt = stepInfo->invDeltaTime;
     float a = (_mm_cvtss_f32(angle) * self->strength) * dt;
     float dmp = dt * self->damping;
-    out = _mm_sub_ps(_mm_mul_ps(_mm_set1_ps(a), axis), _mm_mul_ps(_mm_set1_ps(dmp), *(__m128*)&body->unk240));
+    out = _mm_sub_ps(_mm_mul_ps(_mm_set1_ps(a), axis), _mm_mul_ps(_mm_set1_ps(dmp), *(__m128*)&body->angularVelocity));
     hkpEntity_Activate(body);
     char* motion = (char*)&body->motion;
     (*(void (**)(char*, __m128*))(*(char**)motion + 0xa8))(motion, &out);

@@ -10,7 +10,7 @@ namespace {
 // Struct_14064a270_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14064a270_slot {
     unsigned char _pad_0[0x60];
-    long long unk60;                    // 60
+    long long requestHandle;                    // 60  src: GUESS (medium)
     void* callbackName;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14064a270_slot) == 0x70, "Struct_14064a270_slot layout");
@@ -39,7 +39,7 @@ extern "C" unsigned int sub_14064a270(Struct_140648d70* self, unsigned long long
                 functor[7] = functor;
                 if (slot->callbackName) callbackName = (const char*)slot->callbackName;
                 long long handle = FileStreamRequests_Start((void*)callbackName, functor);  // src: GUESS (medium)
-                slot->unk60 = handle;
+                slot->requestHandle = handle;
                 if (handle == -1LL && self->completionCallback) {
                     BSPlatform_ClearUserContentEntries(&self->entries, true);
                     void* sink = self->completionCallback;  // src: GUESS (medium)

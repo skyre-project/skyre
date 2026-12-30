@@ -378,7 +378,7 @@ extern "C" void* DAT_143242650;
 namespace {
 // Struct_1405d0ff0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d0ff0_node {
-    void* unk00;                        // 00
+    void* activeEffect;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d0ff0_node) == 0x10, "Struct_1405d0ff0_node layout");
@@ -449,7 +449,7 @@ struct Obj_1405d26e0 {
 namespace {
 // Struct_1405d2d40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2d40_node {
-    void* unk00;                        // 00
+    void* activeEffect;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d2d40_node) == 0x10, "Struct_1405d2d40_node layout");
@@ -460,14 +460,14 @@ namespace {
 // Struct_1405d2da0_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d2da0_rbx {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int flags;  // 7C  src: GUESS (low) (field of ActiveEffect)
 };
 static_assert(sizeof(Struct_1405d2da0_rbx) == 0x80, "Struct_1405d2da0_rbx layout");
 }
 namespace {
 // Struct_1405d2da0_rdi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2da0_rdi {
-    void* unk00;                        // 00
+    void* activeEffect;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d2da0_rdi) == 0x10, "Struct_1405d2da0_rdi layout");
@@ -538,7 +538,7 @@ extern "C" unsigned char EffectItem_IsHostile(Effect* effectRecord /* src: GUESS
 namespace {
 // Struct_1405d2710_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2710_node {
-    void* unk00;                        // 00
+    void* activeEffect;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d2710_node) == 0x10, "Struct_1405d2710_node layout");
@@ -1286,9 +1286,9 @@ long long MagicTarget::Dispel_1405d0ff0(char* matchAt48 /* src: GUESS (low) */, 
     if (result) {
         do {
             result = (long long)node->next;
-            if (!result && !node->unk00)
+            if (!result && !node->activeEffect)
                 break;
-            entry = (ActiveEffect*)node->unk00;
+            entry = (ActiveEffect*)node->activeEffect;
             node = (Struct_1405d0ff0_node*)node->next;
             if (entry) {
                 result = entry->flags >> 0x12;
@@ -1389,11 +1389,11 @@ long long MagicTarget::FindEffect(long long key0 /* src: GUESS (low) */, s64 key
     do {
         if (!node)
             break;
-        Struct_1407dfa20* entry = (Struct_1407dfa20*)node->unk00;  // src: GUESS (medium) payload of list node
+        Struct_1407dfa20* entry = (Struct_1407dfa20*)node->activeEffect;  // src: GUESS (medium) payload of list node
         if (!entry)
             break;
         if ((long long)entry->unk40 == key0 && (long long)entry->unk48 == key1)
-            result = (long long)node->unk00;
+            result = (long long)node->activeEffect;
         node = (Struct_1405d2d40_node*)node->next;
     } while (!result);
     return result;
@@ -1411,8 +1411,8 @@ char* MagicTarget::FindEffect_1405d2da0(int archetype /* src: GUESS (medium) */,
     do {
         if (rsi)
             break;
-        Struct_1405d2da0_rbx* rbx = (Struct_1405d2da0_rbx*)rdi->unk00;
-        if (rbx && *(int*)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)rbx)) + 0xC0) == archetype && (includeInactive || (rbx->unk7C & 0x8000) == 0))
+        Struct_1405d2da0_rbx* rbx = (Struct_1405d2da0_rbx*)rdi->activeEffect;
+        if (rbx && *(int*)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)rbx)) + 0xC0) == archetype && (includeInactive || (rbx->flags & 0x8000) == 0))
             rsi = (char*)rbx;
         rdi = (Struct_1405d2da0_rdi*)rdi->next;
     } while (rdi);
@@ -1468,7 +1468,7 @@ long long MagicTarget::EvaluateSpellConditions() {
     long long retval = (long long)(*(void* (**)(void*))(*(char**)self + 0x38))(self);  // src: GUESS (low)
     Struct_1405d2710_node* node = (Struct_1405d2710_node*)retval;  // src: GUESS (low)
     while (node) {
-        void** item = (void**)node->unk00;  // src: GUESS (medium)
+        void** item = (void**)node->activeEffect;  // src: GUESS (medium)
         node = (Struct_1405d2710_node*)node->next;
         if (item) {
             retval = (*(long long (**)(void*, float, bool))(*(char**)item + 0x28))(item, 0.0f, true);  // retail: xmm1 = 0.0, r8b = 1 (rdx was only the vtable base); was (v4, vtbl, true, xmm3=0) (2026-11-12)

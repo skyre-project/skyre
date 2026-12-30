@@ -15,7 +15,7 @@ namespace {
 // Struct_14018c280_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018c280_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018c280_p) == 0x10, "Struct_14018c280_p layout");
 }
@@ -90,7 +90,7 @@ ExtraInteraction* ExtraInteraction::Construct_14018c280(void* ref__p) {
     _ReadWriteBarrier();
     Opaque_14018c280_p* p = (Opaque_14018c280_p*)ref->interaction;
     if (p) {
-        _InterlockedIncrement((volatile long*)((Struct_14018c280_p*)p)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_14018c280_p*)p)->refCount);
     }
     return this;
 }

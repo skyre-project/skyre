@@ -19,7 +19,7 @@ namespace {
 // Struct_1401f37b0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401f37b0_self {
     unsigned char _pad_0[0x1FC];
-    float unk1FC;  // 1FC
+    float weight;  // 1FC  src: GUESS (low) (field of TESNPC)
 };
 static_assert(sizeof(Struct_1401f37b0_self) == 0x200, "Struct_1401f37b0_self layout");
 }
@@ -91,7 +91,7 @@ float TESWeightForm::GetFormWeight(TESForm* self) {
             subOffset = 0xb0;
             break;
         case 0x29: subOffset = 0xb0; break;
-        case 0x2b: return ((Struct_1401f37b0_self*)self)->unk1FC;
+        case 0x2b: return ((Struct_1401f37b0_self*)self)->weight;
         case 0x2e: subOffset = 0xf0; break;
         default: return weight;
         }

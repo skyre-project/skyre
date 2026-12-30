@@ -7,7 +7,7 @@ namespace {
 // Struct_1408e74f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e74f0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e74f0_obj) == 0x10, "Struct_1408e74f0_obj layout");
 }
@@ -26,7 +26,7 @@ extern "C" long long sub_1408e74f0(Struct_1408e74f0_refHolder* refHolder /* src:
         long long oldRefCount = 0;  // src: GUESS (high)
         if (obj) {
             // InterlockedExchangeAdd returns the count before the decrement.
-            oldRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
+            oldRefCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
             if ((int)oldRefCount == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj);
         }

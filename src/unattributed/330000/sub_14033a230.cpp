@@ -24,7 +24,7 @@ extern "C" char sub_14033a230(TESObjectREFR* self /* src: GUESS (medium) */, BGS
         *result = 1.0;
     ModuleTlsBlock* threadData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     // debug log gated by TLS flag at +0x600
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_HasRefTypeF, *result);
     return 1;
 }

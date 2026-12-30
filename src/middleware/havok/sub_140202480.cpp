@@ -8,7 +8,7 @@
 namespace {
 // Struct_140202480_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140202480_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* entries;                        // 10  src: GUESS (medium)
     unsigned int entryCount;                 // 18  src: GUESS (medium)
@@ -20,7 +20,7 @@ extern "C" char* DAT_1420bce00;
 extern "C" char vtbl_1417fde48[];
 extern "C" char vtbl_1417fde30[];
 extern "C" void sub_140202480(Struct_140202480_self* self) {
-    self->unk00 = vtbl_1417fde48;
+    self->vtbl = vtbl_1417fde48;
     self->entryCount = 0;
     int cap = self->capacity;
     if (cap >= 0) {
@@ -31,5 +31,5 @@ extern "C" void sub_140202480(Struct_140202480_self* self) {
     }
     self->entries = 0;
     self->capacity = 0x80000000;
-    self->unk00 = vtbl_1417fde30;
+    self->vtbl = vtbl_1417fde30;
 }

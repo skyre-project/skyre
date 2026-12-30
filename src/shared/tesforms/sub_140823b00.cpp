@@ -8,7 +8,7 @@ namespace {
 // Struct_140823b00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140823b00_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char formMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140823b00_self) == 0x10, "Struct_140823b00_self layout");
 }
@@ -27,7 +27,7 @@ extern "C" long long sub_140823b00(Struct_140823b00_self* self /* src: GUESS (me
             TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
             char buf[4];  // src: GUESS (low)
             stream->LoadDataEndian(buf, 4u);
-            result = BSTScatterTable_Insert_2a650((char*)&self->unk08, &form, buf, &formId);
+            result = BSTScatterTable_Insert_2a650((char*)&self->formMap, &form, buf, &formId);
             --remaining;
         } while (remaining);
     }

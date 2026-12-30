@@ -7,7 +7,7 @@ struct NiTPrimitiveArray;
 namespace {
 // Struct_1408518a0_state: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CombatManager, field names from there)
 struct Struct_1408518a0_state {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     char* combatGroupsBase;                        // 08
 };
 static_assert(sizeof(Struct_1408518a0_state) == 0x10, "Struct_1408518a0_state layout");
@@ -30,7 +30,7 @@ extern "C" void sub_1408518a0(Opaque_1408518a0_owner* owner /* src: GUESS (low) 
         Struct_1408518a0_state* state = (Struct_1408518a0_state*)pCombatManager;  // src: GUESS (medium) global object, freed below
         if (state) {
             CombatManager_ClearData((NiTPrimitiveArray*)state);
-            state->unk00 = NiTArray_CombatGroup_Ptr_NiTMallocInterface_CombatGroup_Ptr_vftable;
+            state->vtbl = NiTArray_CombatGroup_Ptr_NiTMallocInterface_CombatGroup_Ptr_vftable;
             crt_NiFree(state->combatGroupsBase);
             operator_delete_sized(state, 0x68);
         }

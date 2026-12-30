@@ -15,7 +15,7 @@ namespace {
 // Struct_140b2cae0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2cae0_unk18 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2cae0_unk18) == 0x18, "Struct_140b2cae0_unk18 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140b2cae0_lVar8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2cae0_lVar8 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long skeleton;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2cae0_lVar8) == 0x20, "Struct_140b2cae0_lVar8 layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_140b2cae0(hkbCharacterSetup* characterSetup, long long* load
             for (Struct_140b2cae0_lVar8* prevObject = (Struct_140b2cae0_lVar8*)hkRootLevelContainer_findObjectByType(uVar6, typeName, 0); prevObject != 0;
                  prevObject = (Struct_140b2cae0_lVar8*)hkRootLevelContainer_findObjectByType(uVar6, typeName, (long long)prevObject)) {
                 int nameOrder = hkString_strCmp((unsigned long long)animationSkeleton->name._data & ~1ull,
-                                                ((Struct_140b2cae0_unk18*)prevObject->unk18)->unk10 & ~1ull);
+                                                ((Struct_140b2cae0_unk18*)prevObject->skeleton)->name & ~1ull);
                 if (nameOrder == 0) {
                     hkReferencedObject_AddReference(prevObject);
                     if ((unsigned int)self_->retargetingSkeletonMappers.size == ((unsigned int)self_->retargetingSkeletonMappers.capacityAndFlags & 0x3FFFFFFFu)) {

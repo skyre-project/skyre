@@ -12,7 +12,7 @@ namespace {
 // Struct_1408f0f30_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f0f30_ownerRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408f0f30_ownerRef) == 0x10, "Struct_1408f0f30_ownerRef layout");
@@ -51,7 +51,7 @@ extern "C" unsigned char sub_1408f0f30(Struct_1408f0f30_owner* owner /* src: GUE
         ownerRef = (Struct_1408f0f30_ownerRef*)owner->ownerRef;
         // take a reference on the owner before the call
         if (ownerRef)
-            _InterlockedIncrement((volatile long*)&ownerRef->unk08);
+            _InterlockedIncrement((volatile long*)&ownerRef->refCount);
         ref = handle;
         ownerHeld = true;
         handleFlag = 1;
@@ -60,7 +60,7 @@ extern "C" unsigned char sub_1408f0f30(Struct_1408f0f30_owner* owner /* src: GUE
     if (ownerHeld) {
         if (ownerRef) {
             // drop the owner reference; destroy when the count hits zero
-            if (_InterlockedExchangeAdd((volatile long*)&ownerRef->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&ownerRef->refCount, -1) == 1) {
                 ((PolymorphicObject*)ownerRef)->DeletingDtor(1);
             }
             ref = handle;

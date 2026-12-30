@@ -16,7 +16,7 @@ namespace {
 // Struct_140538d70_v7: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140538d70_v7 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int lastVisitorID;  // 20  src: GUESS (low) (field of TESQuest)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140538e50_quest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140538e50_quest {
     unsigned char _pad_0[0xDD];
-    unsigned char unkDD;  // DD
+    unsigned char questFlags;  // DD  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140538e50_quest) == 0xDE, "Struct_140538e50_quest layout");
 }
@@ -85,7 +85,7 @@ unsigned int BGSStoryManagerQuestNode::ResetRunStateForAllChildren(int resetStam
                 float r = questNode->GetPerQuestHoursUntilReset((TESQuest*)*(void**)((char*)questNode->quests.data + questOffset));
                 if (r == 0.0f) {
                     ++cnt;
-                    ((Struct_140538d70_v7*)(*(char**)((char*)questNode->quests.data + questOffset)))->unk20 = resetStamp - 1;
+                    ((Struct_140538d70_v7*)(*(char**)((char*)questNode->quests.data + questOffset)))->lastVisitorID = resetStamp - 1;
                     *(unsigned int*)((char*)questNode->childrenLastRun.data + timeOffset) = 0;
                     questNode->AddChange(0x80000000u);
                 }
@@ -112,7 +112,7 @@ bool BGSStoryManagerQuestNode::ShouldRunQuest(int matchId /* src: GUESS (medium)
     } else {
         float scaledHours = this->GetPerQuestHoursUntilReset(quest) * kFloat_0p04166667;  // src: GUESS (medium)
         if (scaledHours <= 0.0f) {
-            if ((((Struct_140538e50_quest*)quest)->unkDD & 1) &&
+            if ((((Struct_140538e50_quest*)quest)->questFlags & 1) &&
                 ((float*)this->childrenLastRun.data)[(size_t)slot] > 0.0f) {
                 keep = 0;
                 ((BGSStoryManager*)BGSStoryEventManager_pInstance)->AddLogEntry(7, nullptr, quest, (long long)this, 0, 0.0f, 0.0f);  // BGSStoryManager::AddLogEntry

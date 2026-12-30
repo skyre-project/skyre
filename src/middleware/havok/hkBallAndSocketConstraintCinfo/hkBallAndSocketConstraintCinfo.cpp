@@ -12,7 +12,7 @@ namespace {
 // Struct_1410b5d30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b5d30_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* constraintData;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b5d30_a1) == 0x10, "Struct_1410b5d30_a1 layout");
 }
@@ -64,8 +64,8 @@ struct HkObj70 {
 __int64 hkBallAndSocketConstraintCinfo::CreateData_1410b5d30() {
     SKD_FN(1410b5d30);
     TagScope scope(0x32);
-    if (!(((Struct_1410b5d30_a1*)this)->unk08)) {
-        (((Struct_1410b5d30_a1*)this)->unk08) = new HkObj70();
+    if (!(((Struct_1410b5d30_a1*)this)->constraintData)) {
+        (((Struct_1410b5d30_a1*)this)->constraintData) = new HkObj70();
     }
     return 0x70;
 }

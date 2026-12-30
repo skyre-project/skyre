@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140396cc0_e_2) == 0x13, "Struct_140396cc0_e_2 layout
 namespace {
 // Struct_140396cc0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140396cc0_e {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short rankPriority;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     void* unk10;                        // 10
@@ -41,7 +41,7 @@ namespace {
 // Struct_140397640_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140397640_entry {
     void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    unsigned char rank;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140397640_entry) == 0x10, "Struct_140397640_entry layout");
@@ -134,9 +134,9 @@ namespace {
 struct Struct_1403974c0_node {
     void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned short unk18;  // 18
+    unsigned short functionID;  // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    void* unk20;  // 20
+    void* parameter;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403974c0_node) == 0x28, "Struct_1403974c0_node layout");
 }
@@ -299,7 +299,7 @@ bool BGSPerk::Load(TESFile* mod) {
             if (hdr[0] == 0) {
                 e = (Struct_140396cc0_e*)mmAlloc(0x20);
                 if (e) {
-                    e->unk00 = vtbl_1418571b0;
+                    e->vtbl = vtbl_1418571b0;
                     e->unk18 = 0;
                     e->unk10 = 0;
                     e->rankPriority = 0;
@@ -307,7 +307,7 @@ bool BGSPerk::Load(TESFile* mod) {
             } else if (hdr[0] == 1) {
                 e = (Struct_140396cc0_e*)mmAlloc(0x18);
                 if (e) {
-                    e->unk00 = vtbl_141857218;
+                    e->vtbl = vtbl_141857218;
                     e->unk10 = 0;
                     e->rankPriority = 0;
                 }
@@ -316,7 +316,7 @@ bool BGSPerk::Load(TESFile* mod) {
                     return 0;
                 e = (Struct_140396cc0_e*)mmAlloc(0x30);
                 if (e) {
-                    e->unk00 = vtbl_141857280;
+                    e->vtbl = vtbl_141857280;
                     *(void**)&e->unk18 = 0;
                     e->unk20 = 0;
                     e->unk28 = 0;
@@ -400,7 +400,7 @@ void BGSPerk::ApplyPerk(Actor* arg /* src: GUESS (medium) */, unsigned char remo
         for (; it != end; ++it) {
             Struct_140397640_entry* entry = (Struct_140397640_entry*)*it;  // src: GUESS (medium)
             if (entry != nullptr) {
-                unsigned int kind = (unsigned int)(entry->unk08) + 1u;  // BGSPerkEntry rank (+8); retail +0x48 movzx edx, byte ptr [rcx+8]
+                unsigned int kind = (unsigned int)(entry->rank) + 1u;  // BGSPerkEntry rank (+8); retail +0x48 movzx edx, byte ptr [rcx+8]
                 if (kind == (unsigned int)removeKind) {
                     ((void (*)(void*, void*))(*(const BGSPerkEntry_vtbl**)entry)->RemovePerkEntry)(entry, arg);  // class: RECORDED (memory, call not seen)
                 } else if (kind == (unsigned int)applyKind) {
@@ -500,8 +500,8 @@ bool BGSPerk::IsPerkAttainable(TESObjectREFR* ctx /* src: GUESS (low) */) {
     Struct_1403974c0_node* node = (Struct_1403974c0_node*)this->perkConditions.head;  // src: GUESS (medium)
     bool conditionMet = true;  // src: GUESS (medium)
     while (node) {
-        if (node->unk18 == 0x46) {
-            Opaque_1403974c0_target* target = (Opaque_1403974c0_target*)node->unk20;  // src: GUESS (medium)
+        if (node->functionID == 0x46) {
+            Opaque_1403974c0_target* target = (Opaque_1403974c0_target*)node->parameter;  // src: GUESS (medium)
             double out = 0.0;  // src: GUESS (medium)
             Script_GetIsSexConditionFunction(ctx, target, 0, &out);
             conditionMet = (out == 1.0);

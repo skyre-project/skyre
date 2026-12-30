@@ -5,7 +5,7 @@
 namespace {
 // Struct_140ed0750_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed0750_obj {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char eventSource[0x58];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char nameFoundSource[0x58];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -21,7 +21,7 @@ extern "C" void BSTEventSource_dtor_d05b0(void* p);  // 140ed05b0
 
 extern "C" void sub_140ed0750(Struct_140ed0750_obj* obj /* src: GUESS (medium) byte view of self for field offsets */) {
     // Install the vtable first, then destroy the embedded subobjects.
-    obj->unk00 = BSResource_EventSources_vftable;
+    obj->vtbl = BSResource_EventSources_vftable;
     sub_140ed04f0(&obj->holders);  // BSResource_ReleaseHolders
     BSTEventSource_BSResource_NameFoundEvent_dtor(&obj->nameFoundSource);  // BSResource::ReleaseThreeSlots
     BSTEventSource_dtor_d05b0(&obj->eventSource);  // BSResource::ResetThreeHandleSlots

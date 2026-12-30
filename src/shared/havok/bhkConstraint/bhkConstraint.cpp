@@ -31,7 +31,7 @@ namespace {
 // Struct_141091ab0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141091ab0_refObj {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long entityA;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091ab0_refObj) == 0x30, "Struct_141091ab0_refObj layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_141091ad0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141091ad0_refObj {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long entityB;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091ad0_refObj) == 0x38, "Struct_141091ad0_refObj layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_141091700_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141091700_owner {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* userData;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141091700_owner) == 0x20, "Struct_141091700_owner layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_141091870_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141091870_target {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091870_target) == 0x18, "Struct_141091870_target layout");
 }
@@ -200,7 +200,7 @@ namespace {
 // Struct_141091a10_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141091a10_inner {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* entityB;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091a10_inner) == 0x38, "Struct_141091a10_inner layout");
 }
@@ -246,7 +246,7 @@ namespace {
 // Struct_141091ca0_entry1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141091ca0_entry1 {
     unsigned long long unk00;           // 00
-    long long unk08;                    // 08
+    long long cloneObject;                    // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091ca0_entry1) == 0x18, "Struct_141091ca0_entry1 layout");
@@ -311,7 +311,7 @@ long long bhkConstraint::NotifyOwnerChildThenUpdate(NiStream* arg /* src: GUESS 
     // vf35 returns an object whose +0x18 field holds a second object to notify
     Struct_141091700_owner* owner = (Struct_141091700_owner*)((char* (*)(void*))(*(const bhkConstraint_vtbl**)this)->GethkEntityB)(this);  // src: GUESS (medium)
     if (owner) {
-        char* child = (char*)owner->unk18;  // src: GUESS (medium)
+        char* child = (char*)owner->userData;  // src: GUESS (medium)
         if (child)
             (*(void (**)(void*, long long))(*(char**)child + 0xD0))(child, (long long)arg);
     }
@@ -370,7 +370,7 @@ void* bhkConstraint::GetHavokRigidBody() {
     if (ref && ((hkpConstraintInstance*)ref)->owner) {
         // vtbl slot 0x1a0 / 8 = 0x34 (vf34); no typed signature in the header, so cast locally
         Struct_141091870_target* target = (Struct_141091870_target*)((void* (*)(bhkConstraint*))(*(const bhkConstraint_vtbl**)this)->GethkEntityA)(this);  // src: GUESS (low) (slot 0x34 is vf34 in the vtable, no typed signature)
-        if (target) return target->unk10;
+        if (target) return target->world;
     }
     return 0;
 }
@@ -382,7 +382,7 @@ long long bhkConstraint::GetReferencedObjectData() {
     bhkConstraint* self = this;
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium)
     if (refObj)
-        return ((Struct_141091ab0_refObj*)refObj)->unk28;
+        return ((Struct_141091ab0_refObj*)refObj)->entityA;
     return (long long)refObj;
 }
 
@@ -393,7 +393,7 @@ long long bhkConstraint::GethkEntityB_141091ad0() {
     bhkConstraint* self = this;
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium)
     if (refObj)
-        return ((Struct_141091ad0_refObj*)refObj)->unk30;  // layout of hkReferencedObject not known; read raw qword at +0x30
+        return ((Struct_141091ad0_refObj*)refObj)->entityB;  // layout of hkReferencedObject not known; read raw qword at +0x30
     return (long long)refObj;
 }
 
@@ -535,11 +535,11 @@ void bhkConstraint::SetEntityB_141091a10(hkReferencedObject* obj) {
         if (obj) {
             obj->AddReference();
         }
-        RefObj_141091a10* oldObj = (RefObj_141091a10*)inner->unk30;
+        RefObj_141091a10* oldObj = (RefObj_141091a10*)inner->entityB;
         if (oldObj) {
             ((void (*)(hkReferencedObject* obj))hkReferencedObject_RemoveReference)((hkReferencedObject*)oldObj);
         }
-        inner->unk30 = obj;
+        inner->entityB = obj;
     }
 }
 
@@ -587,7 +587,7 @@ void bhkConstraint::CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low)
         BSCRC32_CRC_8Bytes(&hash1, key1);
         Struct_141091ca0_entry1* entry1 = CloneMapFind_141091ca0(cache, key1, hash1);
         if (entry1) {
-            bhkRefObject* found1 = (bhkRefObject*)entry1->unk08;
+            bhkRefObject* found1 = (bhkRefObject*)entry1->cloneObject;
             linkedNode->firstLink = found1 ? (long long)found1->referencedObject : 0;
         }
 
@@ -595,7 +595,7 @@ void bhkConstraint::CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low)
         if (key2) {
             BSCRC32_CRC_8Bytes(&hash2, (unsigned long long)key2);
             Struct_141091ca0_entry1* entry2 = CloneMapFind_141091ca0(cache, (unsigned long long)key2, hash2);
-            long long found2 = entry2 ? entry2->unk08 : (long long)key2->CreateClone(cache);
+            long long found2 = entry2 ? entry2->cloneObject : (long long)key2->CreateClone(cache);
             linkedNode->secondLink = found2 ? (unsigned long long)((bhkRefObject*)found2)->referencedObject : 0;
         }
     }

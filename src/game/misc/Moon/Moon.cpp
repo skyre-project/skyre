@@ -47,7 +47,7 @@ namespace {
 // Struct_14040e0f0_newTexture: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040e0f0_newTexture {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040e0f0_newTexture) == 0xC, "Struct_14040e0f0_newTexture layout");
 }
@@ -529,7 +529,7 @@ unsigned int Moon::Update_14040e0f0(Sky* sky /* src: GUESS (high) */) {
         if (newTexture) {
             char* oldTexture = shaderProp->texture;  // src: GUESS (medium)
             if (oldTexture != (char*)newTexture) {
-                _InterlockedIncrement((volatile long*)&newTexture->unk08);
+                _InterlockedIncrement((volatile long*)&newTexture->refCount);
                 shaderProp->texture = (char*)newTexture;
                 if (oldTexture)
                     relObj_14040e0f0(oldTexture);

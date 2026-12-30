@@ -110,7 +110,7 @@ namespace {
 // Struct_1401f0130_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f0130_a1_3 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* nextReaction;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f0130_a1_3) == 0x18, "Struct_1401f0130_a1_3 layout");
 }
@@ -333,7 +333,7 @@ void TESReactionForm::ModReaction(void* modTarget /* src: GUESS (medium) */, int
     if (found->count != 0)
         return;
 
-    ListNode_1401f0130* nextHead = (ListNode_1401f0130*)(((Struct_1401f0130_a1_3*)modHolder)->unk10);
+    ListNode_1401f0130* nextHead = (ListNode_1401f0130*)(((Struct_1401f0130_a1_3*)modHolder)->nextReaction);
     if (!nextHead && !head->item) {
         operator_delete_sized((__int64)found);
         return;
@@ -356,7 +356,7 @@ void TESReactionForm::ModReaction(void* modTarget /* src: GUESS (medium) */, int
     }
     if (n == head) {
         if (nextHead) {
-            (((Struct_1401f0130_a1_3*)modHolder)->unk10) = nextHead->next;
+            (((Struct_1401f0130_a1_3*)modHolder)->nextReaction) = nextHead->next;
             head->item = nextHead->item;
             nextHead->next = nullptr;
             delete nextHead;

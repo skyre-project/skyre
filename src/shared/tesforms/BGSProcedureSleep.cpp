@@ -28,7 +28,7 @@ namespace {
 // Struct_140486670_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140486670_arContext {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long packageData;  // 10  src: GUESS (low)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140486200_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140486200_p {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140486200_p) == 0x2C, "Struct_140486200_p layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1404865c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404865c0_unk00 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* packageData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404865c0_unk00) == 0x18, "Struct_1404865c0_unk00 layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140486610_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140486610_inner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* packageData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140486610_inner) == 0x18, "Struct_140486610_inner layout");
 }
@@ -93,7 +93,7 @@ struct Struct_140486200_ctxPair {
     unsigned char _pad_0[0x8];
     void* resolver;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    unsigned char unk20;  // 20
+    unsigned char isSleeping;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140486200_ctxPair) == 0x28, "Struct_140486200_ctxPair layout");
@@ -243,7 +243,7 @@ void BGSProcedureSleep::InitActorAnimPose(char*** arContext /* name src: FO4_PDB
             ref.reset((char*)raw);
             if ((entry->bits & 0x4000000) == 0 ||
                 (entry->bits & 0x3F00000) != seq ||
-                (((Struct_140486200_p*)ref.p)->unk28 >> 11) != idx) {
+                (((Struct_140486200_p*)ref.p)->refCount >> 11) != idx) {
                 handle = 0;
                 ref.clear();
             }
@@ -262,7 +262,7 @@ void BGSProcedureSleep::InitActorAnimPose(char*** arContext /* name src: FO4_PDB
                 unsigned int tmp2 = handle;
                 process->SetTarget(actor, &tmp2);
                 unsigned int tmp3 = BSUntypedPointerHandle_16_10_hNull;
-                unsigned int flags = (ctxPair->unk20 != 0) ? 7u : 3u;
+                unsigned int flags = (ctxPair->isSleeping != 0) ? 7u : 3u;
                 SitSleepIdleHandlerHelper_SetActorSitSleepState((char*)actor->currentProcess, (char*)actor, flags, &tmp3, 0xFFFFFFFF);
                 return;
             }
@@ -307,13 +307,13 @@ void BGSProcedureSleep::InitExecState(Struct_1404865c0* arContext /* name src: F
     SKD_FN(1404865c0);
     Struct_140486200_ctxPair* state = (Struct_140486200_ctxPair*)arContext->execState;  // src: GUESS (medium) (inner object pointer taken from ctx[1])
     if (state->resolver == 0) {
-        Opaque_1404865c0_fetched* fetched = (Opaque_1404865c0_fetched*)BGSProcedureBase_ParameterArray_GetParam((char*)(&this->parameters), 0, (Struct_14044bcd0*)((Struct_1404865c0_unk00*)arContext->unk00)->unk10);  // src: GUESS (medium) (result of fetch call)
+        Opaque_1404865c0_fetched* fetched = (Opaque_1404865c0_fetched*)BGSProcedureBase_ParameterArray_GetParam((char*)(&this->parameters), 0, (Struct_14044bcd0*)((Struct_1404865c0_unk00*)arContext->unk00)->packageData);  // src: GUESS (medium) (result of fetch call)
         if (fetched) {
-            state->unk20 = 1;
+            state->isSleeping = 1;
             state->resolver = (char*)fetched - 0x8;
         } else {
             state->resolver = 0;
-            state->unk20 = 1;
+            state->isSleeping = 1;
         }
     }
 }
@@ -323,7 +323,7 @@ void BGSProcedureSleep::InitExecState(Struct_1404865c0* arContext /* name src: F
 char* BGSProcedureSleep::InitActorLocation(void** arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(140486610);
     Struct_140486610_inner* inner = (Struct_140486610_inner*)*arContext;  // src: GUESS (low)
-    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)inner->unk10);  // src: GUESS (medium)
+    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)inner->packageData);  // src: GUESS (medium)
     if (found) {
         char* base = found - 8;  // src: GUESS (low)
         if (base) {
@@ -340,7 +340,7 @@ long long BGSProcedureSleep::Process(long long* arContext /* name src: FO4_PDB *
     SKD_FN(140486670);
     BGSProcedureSitSleepExecState* slot = (BGSProcedureSitSleepExecState*)((BGSProcessContext*)arContext)->execState;  // src: GUESS (low)
     if (!slot->furniture) {
-        long long initResult = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters.data, 0, (Struct_14044bcd0*)((Struct_140486670_arContext*)(*arContext))->unk10);  // src: GUESS (low)
+        long long initResult = BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters.data, 0, (Struct_14044bcd0*)((Struct_140486670_arContext*)(*arContext))->packageData);  // src: GUESS (low)
         if (initResult)
             initResult -= 8;
         *(long long*)&slot->furniture = initResult;

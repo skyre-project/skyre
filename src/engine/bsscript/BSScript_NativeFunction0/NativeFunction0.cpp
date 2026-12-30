@@ -42,7 +42,7 @@ namespace {
 // Struct_140a0b230_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0b230_threadData {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0b230_threadData) == 0x76C, "Struct_140a0b230_threadData layout");
 }
@@ -629,7 +629,7 @@ NativeFunction0* NativeFunction0::Construct_140a0b230(const char* name, const ch
     ModuleTlsBlock** tlsBlocks = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TEB->ThreadLocalStoragePointer)
     *(long long*)&this->stub = storedValue;
     Struct_140a0b230_threadData* threadData = (Struct_140a0b230_threadData*)tlsBlocks[tlsIndex];  // src: GUESS (medium) (per-thread data block)
-    unsigned* flagWord = &threadData->unk768;  // src: GUESS (medium) (flag word temporarily set to 3)
+    unsigned* flagWord = &threadData->allocTag;  // src: GUESS (medium) (flag word temporarily set to 3)
     unsigned savedFlag = *flagWord;  // src: GUESS (medium) (value restored after the write)
     volatile unsigned long long flagValue = 0;  // src: GUESS (low) (scratch holding the 3 written through volatile)
     *(volatile unsigned*)&flagValue = 3;
@@ -649,7 +649,7 @@ NativeFunction0* NativeFunction0::Construct_140a0b2b0(const char* name /* src: G
     this->stub = initArg;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
     unsigned int tlsIndex = (g_tls_index);  // src: GUESS (medium) TLS slot index
-    unsigned int* tlsSlot = &tls[tlsIndex]->allocTag;  // src: GUESS (medium) per-thread flag
+    unsigned int* tlsSlot = &tls[tlsIndex]->memContext;  // src: GUESS (medium) per-thread flag
     unsigned int savedTls = *tlsSlot;  // src: GUESS (medium) value to restore
     *(unsigned long long*)this->_retType = tag;  // tag lives in the _retType slot at +0x28
     *tlsSlot = savedTls;
@@ -1747,7 +1747,7 @@ NativeFunction0* NativeFunction0::Construct_StaticFunctionTag(const char* name /
     *(unsigned long long*)&this->stub = value;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned int idx = (g_tls_index);  // src: GUESS (low)
-    unsigned int* p = &tls[idx]->allocTag;  // src: GUESS (low)
+    unsigned int* p = &tls[idx]->memContext;  // src: GUESS (low)
     unsigned int old = *p;  // src: GUESS (low)
     unsigned long long statusBits = 0;  // src: GUESS (low)
     // Stores 5 into the low dword of the +0x28 field; the TLS word is saved and restored around it.

@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140c8cbd0_a3) == 0x28, "Struct_140c8cbd0_a3 layout")
 namespace {
 // Struct_140c8cbd0_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8cbd0_v16 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
@@ -55,7 +55,7 @@ extern "C" void* sub_140c8cbd0(void* bodyA, void* bodyB, Struct_140c8cbd0_a3* in
             Struct_140c8cbd0_v16* result = (Struct_140c8cbd0_v16*)((hkMemoryAllocator*)mm)->blockAlloc(0xA0);
             result->memSizeAndFlags = 0xA0;
             hkpConvexListAgent_ctor(result, (long long*)bodyB, (long long*)bodyA, (long long*)input, mgr);
-            result->unk00 = hkpSymmetricAgent_hkpConvexListAgent_vftable;
+            result->vtbl = hkpSymmetricAgent_hkpConvexListAgent_vftable;
             return result;
         }
         int typeMinusOne = streamType - 1;

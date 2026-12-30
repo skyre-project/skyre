@@ -18,7 +18,7 @@ namespace {
 // Struct_1405a0f20_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405a0f20_hdr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int componentCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x24];
     int unk30;  // 30
     unsigned char _pad_34[0x84];
@@ -34,7 +34,7 @@ extern "C" int DAT_14369ac98;  // one-time init state; 2 = initialised
 extern "C" void* sub_1405a0f20(JPEGDecoder* owner /* src: GUESS (low) */) {
     Struct_1405a0f20_hdr* hdr = (Struct_1405a0f20_hdr*)owner->context;  // src: GUESS (low)
     int i = 0;  // src: GUESS (high)
-    if (hdr->unk08 > 0) {
+    if (hdr->componentCount > 0) {
         void** slot = (void**)&owner->component0RawData;  // src: GUESS (medium)
         do {
             Opaque_1405a0f20_entry0* entry0 = (Opaque_1405a0f20_entry0*)*slot;  // src: GUESS (medium)
@@ -64,7 +64,7 @@ extern "C" void* sub_1405a0f20(JPEGDecoder* owner /* src: GUESS (low) */) {
             hdr = (Struct_1405a0f20_hdr*)owner->context;
             ++i;
             slot += 0xC;
-        } while (i < hdr->unk08);
+        } while (i < hdr->componentCount);
     }
     return hdr;  // src: GUESS (low)
 }

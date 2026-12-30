@@ -22,7 +22,7 @@ namespace {
 // Struct_1405d0be0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d0be0_unk10 {
     unsigned char _pad_0[0xC0];
-    int unkC0;  // C0
+    int archetype;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d0be0_unk10) == 0xC4, "Struct_1405d0be0_unk10 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1405d0c20_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d0c20_info {
     unsigned char _pad_0[0xC0];
-    int unkC0;  // C0
+    int archetype;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d0c20_info) == 0xC4, "Struct_1405d0c20_info layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_1405ba950_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ba950_obj {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ba950_obj) == 0xC0, "Struct_1405ba950_obj layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_1405ba950_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ba950_unk18 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int flags;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ba950_unk18) == 0x6C, "Struct_1405ba950_unk18 layout");
 }
@@ -121,7 +121,7 @@ namespace {
 // Struct_1405d3e30_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d3e30_ctx {
     unsigned char _pad_0[0x2C];
-    int unk2C;  // 2C
+    int failureReason;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d3e30_ctx) == 0x30, "Struct_1405d3e30_ctx layout");
 }
@@ -134,7 +134,7 @@ bool ActiveEffectFactory::CheckCast(ActorMagicCaster* self, SpellItem* spell /* 
     SKD_FN(1405d0be0);
     typedef unsigned char (*fn_t)(ActorMagicCaster*, SpellItem*, void*, int*);  // retail leaves all four arguments in place
     if (obj) {
-        int slotIndex = ((Struct_1405d0be0_unk10*)obj->unk10)->unkC0;  // src: GUESS (medium) table index read from obj->+0x10
+        int slotIndex = ((Struct_1405d0be0_unk10*)obj->unk10)->archetype;  // src: GUESS (medium) table index read from obj->+0x10
         fn_t handler = ((fn_t*)CheckCastFunctionsA)[slotIndex];  // src: GUESS (medium) per-slot predicate
         if (!handler || handler(self, spell, obj, reason))
             return true;
@@ -159,7 +159,7 @@ ActiveEffect* ActiveEffectFactory::Activate(TESObjectREFR* ctx /* src: GUESS (lo
     if (info) {
         // Table entry selected by info+0xC0; falls back to allocation when empty.
         void* (*handler)(void*, void*, void*) =  // src: GUESS (medium)
-            (void* (*)(void*, void*, void*))((void**)InstantiateFunctionsA)[info->unkC0];
+            (void* (*)(void*, void*, void*))((void**)InstantiateFunctionsA)[info->archetype];
         if (handler) {
             result = (ActiveEffect*)handler(ctx, aux, source);
         } else {
@@ -235,9 +235,9 @@ bool ActiveEffectFactory::CheckTargetLevelMagnitude(int value /* src: GUESS (low
         if (obj) {
             if (ctx->baseEffect) {
                 float baseValue = MagicItem_CalculateTotalGoldValue((MagicItem*)ctx->magicItem, (Actor*)obj);  // src: GUESS (low)
-                float scaledValue = MagicFormulas_CalcDualCastingEffectivenessMult(obj ? (char*)&obj->unkB8 : 0, baseValue);  // src: GUESS (low)
+                float scaledValue = MagicFormulas_CalcDualCastingEffectivenessMult(obj ? (char*)&obj->actorValueOwner : 0, baseValue);  // src: GUESS (low)
                 // flag bit 21 on the object's flags selects whether the threshold is scaled
-                if (((((Struct_1405ba950_unk18*)ctx->baseEffect)->unk68) >> 21) & 1)
+                if (((((Struct_1405ba950_unk18*)ctx->baseEffect)->flags) >> 21) & 1)
                     *threshold = scaledValue * *threshold;
             }
         }
@@ -260,7 +260,7 @@ char ActiveEffectFactory::CheckTargetOverride(Effect* obj /* src: GUESS (low) */
             return 1;
     }
     char result = 0;  // src: GUESS (low)
-    if (!ctx->unk2C)
-        ctx->unk2C = 1;
+    if (!ctx->failureReason)
+        ctx->failureReason = 1;
     return result;
 }

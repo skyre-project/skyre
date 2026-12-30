@@ -11,9 +11,9 @@ namespace {
 // Struct_140ac9510_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac9510_p {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* mapper;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* mappingData;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac9510_p) == 0x58, "Struct_140ac9510_p layout");
 }
@@ -76,8 +76,8 @@ struct Opaque_140ac9510_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140ac9510(Struct_140ac6ce0* self, Opaque_140ac9510_a2* highResPoseLocal, Opaque_140ac9510_a3* worldFromModel, Opaque_140ac9510_a4* lowResPoseWorld) {
     Struct_140ac9510_p* p = (Struct_140ac9510_p*)self->unk80;
-    p = (Struct_140ac9510_p*)p->unk50;
-    hkaSkeletonMapper* unk30 = (hkaSkeletonMapper*)p->unk30;
+    p = (Struct_140ac9510_p*)p->mappingData;
+    hkaSkeletonMapper* unk30 = (hkaSkeletonMapper*)p->mapper;
     hkaSkeleton* skeletonB = unk30->mapping.skeletonB;
     hkaSkeleton* skeletonA = unk30->mapping.skeletonA;
     unsigned int size = skeletonA->bones.size;

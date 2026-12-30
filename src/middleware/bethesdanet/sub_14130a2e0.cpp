@@ -7,9 +7,9 @@ namespace {
 // Struct_14130a2e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130a2e0_a1 {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* iProducerConsumerQueueJobVtbl;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char jobShards[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130a2e0_a1) == 0xF8, "Struct_14130a2e0_a1 layout");
 }
@@ -21,10 +21,10 @@ extern "C" char DAT_141ae63e8[];
 
 extern "C" void sub_14130a2e0(Struct_14130a2e0_a1* self /* src: GUESS (medium) */) {
     try {
-        CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
+        CRT_EHVectorDestructorIterator(&self->jobShards, 0x18, 2, std_vector_dtor_0a340);
     } catch (...) {
         throw;
     }
-    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
+    self->iProducerConsumerQueueJobVtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140eda920_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eda920_refCounted {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140eda920_refCounted) == 0x10, "Struct_140eda920_refCounted layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_140edab20_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140edab20_refHolder {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140edab20_refHolder) == 0x10, "Struct_140edab20_refHolder layout");
@@ -248,7 +248,7 @@ void BSResource__CacheDrive__Impl::Destruct_140eda920() {
     CloseHandle(this->pauseEvent);
     Struct_140eda920_refCounted* refCounted = (Struct_140eda920_refCounted*)this->task;  // src: GUESS (medium)
     // Drop the reference; the last owner destroys the object through its vtable slot 0.
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     CloseHandle(this->exitSema);
     BSThread_dtor_e3fe0((char*)this);
@@ -265,7 +265,7 @@ BSResource__CacheDrive__Impl* BSResource__CacheDrive__Impl::Destruct_140edab20(c
     CloseHandle(this->pauseEvent);
     // Refcounted object at +0x68; release it and destroy it when the count drops to zero.
     Struct_140edab20_refHolder* refHolder = (Struct_140edab20_refHolder*)this->task;  // src: GUESS (low)
-    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
+    if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) == 1)
         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
     CloseHandle(this->exitSema);
     BSThread_dtor_e3fe0((char*)this);

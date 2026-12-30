@@ -15,7 +15,7 @@ namespace {
 // Struct_140dae400_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dae400_v12 {
     unsigned char _pad_0[0x420];
-    unsigned char unk420[0x8];  // 420  src: SHAPE (embedded object: address only)
+    unsigned char yName[0x8];  // 420  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dae400_v12) == 0x428, "Struct_140dae400_v12 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140dae400_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dae400_unkF0 {
     unsigned char _pad_0[0x418];
-    unsigned char unk418[0x8];  // 418  src: SHAPE (embedded object: address only)
+    unsigned char xName[0x8];  // 418  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dae400_unkF0) == 0x420, "Struct_140dae400_unkF0 layout");
 }
@@ -60,7 +60,7 @@ extern "C" void sub_140dae400(GASFnCall* fnCall) {
         (((void (*)(char*, char*, char*, char*, char*))unk20->unk50))(
             (char*)&pointObject->objectInterface,
             (char*)&environment->stringContext,
-            (char*)((Struct_140dae400_unkF0*)environment->stringContext)->unk418,
+            (char*)((Struct_140dae400_unkF0*)environment->stringContext)->xName,
             g_StaticInit_CachedDoublePair_byte,
             &propertyFlags);
         Struct_140dae400_v12* unkF0 = (Struct_140dae400_v12*)environment->stringContext;
@@ -69,7 +69,7 @@ extern "C" void sub_140dae400(GASFnCall* fnCall) {
         (((void (*)(char*, char*, char*, char*, char*))pointVtable->unk50))(
             (char*)&pointObject->objectInterface,
             (char*)&environment->stringContext,
-            (char*)&unkF0->unk420,
+            (char*)&unkF0->yName,
             g_StaticInit_CachedDoublePair_byte_2,
             &propertyFlags);
     } else {

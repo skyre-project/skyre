@@ -5,7 +5,7 @@ namespace {
 // Struct_1406c2470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c2470_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -17,7 +17,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 extern "C" long long sub_1406c2470(Struct_1406c2470_self* self /* src: GUESS (medium) */, int index /* src: GUESS (low) */, int removeCount /* src: GUESS (medium) */) {
     unsigned int count = self->count;  // src: GUESS (medium)
     int* countPtr = (int*)&self->count;  // src: GUESS (medium)
-    long long base = self->unk08;  // src: GUESS (medium)
+    long long base = self->entries;  // src: GUESS (medium)
     if (removeCount == (int)count) {
         // Whole range removed: clear the count only if a base buffer exists.
         if (base)

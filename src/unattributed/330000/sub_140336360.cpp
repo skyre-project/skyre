@@ -23,7 +23,7 @@ extern "C" char sub_140336360(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)  // TLS block pointer
     *outFlag = flagValue;
     // per-thread flag at +0x600 gates the notification
-    if (tlsBase[tlsSlot]->unk600)
+    if (tlsBase[tlsSlot]->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsPlayerSleepingF, flagValue);
     return 1;
 }

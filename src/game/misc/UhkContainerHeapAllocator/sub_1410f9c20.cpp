@@ -5,7 +5,7 @@
 namespace {
 // Struct_1410f9c20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f9c20_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
@@ -24,11 +24,11 @@ extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_1410f9c20(Struct_1410f9c20_obj* obj /* src: GUESS (medium) */) {
     // vptr is set to the mesh-specific table first, then reset to the base table after member teardown
-    obj->unk00 = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
+    obj->vtbl = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
     hkgpAbstractMeshDefinitions_List_reset_00aa0(&obj->unk28);
     hkGeometryProcessing_PoolAllocator_dtor_f9b40(&obj->unk28);
     hkgpAbstractMeshDefinitions_List_reset_00b30(&obj->unk10);
     hkGeometryProcessing_PoolAllocator_dtor_f9bb0(&obj->unk10);
-    obj->unk00 = hkBaseObject_vftable;
+    obj->vtbl = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

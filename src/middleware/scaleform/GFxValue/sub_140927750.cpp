@@ -8,9 +8,9 @@ namespace {
 // Struct_140927750_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140927750_v7 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int filterFlags;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* inventoryData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140927750_v7) == 0x20, "Struct_140927750_v7 layout");
 }
@@ -37,12 +37,12 @@ extern "C" void sub_140927750(CraftingSubMenus__EnchantConstructMenu* self /* sr
     if (i < self->listEntries.size) {
         do {
             Struct_140927750_v7* entry = (Struct_140927750_v7*)(((char**)self->listEntries.data))[i];
-            int unk0C = entry->unk0C;
+            int unk0C = entry->filterFlags;
             if ((unk0C & 0xA) == 0) {
                 int matchingFlags = filterFlags & unk0C;
                 unsigned char isEnabled;
                 if (unk0C == 0x40 && 0u < self->selected.effects.size) {
-                    if (!matchingFlags || (float)InventoryEntryData_GetSoulLevel(entry->unk18) < self->enchantmentCost)
+                    if (!matchingFlags || (float)InventoryEntryData_GetSoulLevel(entry->inventoryData) < self->enchantmentCost)
                         isEnabled = 0;
                     else
                         isEnabled = 1;

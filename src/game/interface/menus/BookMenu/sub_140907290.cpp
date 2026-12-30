@@ -18,7 +18,7 @@ namespace {
 // Struct_140907290_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140907290_curRef {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140907290_curRef) == 0x2C, "Struct_140907290_curRef layout");
 }
@@ -126,7 +126,7 @@ extern "C" void sub_140907290(const char** name /* src: GUESS (low) */, BaseExtr
         Struct_140907290_curRef* curRef = (Struct_140907290_curRef*)guard.p;  // src: GUESS (low)
         if (oldRef != (char*)curRef) {
             if (curRef) {
-                _InterlockedIncrement((volatile long*)&curRef->unk28);
+                _InterlockedIncrement((volatile long*)&curRef->refCount);
                 curRef = (Struct_140907290_curRef*)guard.p;
             }
             BookMenu_spBookREFR = (char*)curRef;

@@ -12,7 +12,7 @@ struct Struct_14100f190_obj {
     void* unk08;                        // 08
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100f190_obj) == 0x28, "Struct_14100f190_obj layout");
 }
@@ -51,7 +51,7 @@ struct DeviceObjects {
 
 // body: MUDCRAB (unmapped/support/TextureSet_100f190.cpp)
 extern "C" void sub_14100f190(s64 ctx /* src: GUESS (low) */, Struct_14100f190_obj* obj /* src: GUESS (medium) */) {
-    if (_InterlockedDecrement((volatile long*)&obj->unk20) == 0) {
+    if (_InterlockedDecrement((volatile long*)&obj->refCount) == 0) {
         DeviceObjects* set = (DeviceObjects*)obj;
         Release(set->objects[2]);
         Release(set->objects[0]);

@@ -17,7 +17,7 @@ namespace {
 // Struct_140437990_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140437990_extra {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int vertexCount;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140437990_extra) == 0x24, "Struct_140437990_extra layout");
 }
@@ -62,7 +62,7 @@ extern "C" void sub_140437990(FaceGenMorphEntry* morphData /* src: GUESS (low) *
     Struct_140437990_extra* extra = (Struct_140437990_extra*)NiObjectNET_GetExtraData((NiObjectNET*)target, &BSFaceGenBaseMorphExtraData_sTag);  // src: GUESS (low)
     if (scale < kFloat_Neg1 || scale > kFloat_1_copy10)
         return;
-    if (extra->unk20 == 0)
+    if (extra->vertexCount == 0)
         return;
 
     // vtbl slot 0x0C (AsDynamicTriShape) returns the mesh node

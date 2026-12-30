@@ -14,7 +14,7 @@ namespace {
 // Struct_140ebb760_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebb760_slot {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int threadId;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140ebb760_slot) == 0x48, "Struct_140ebb760_slot layout");
@@ -29,7 +29,7 @@ extern "C" unsigned sub_140ebb760(int id /* src: GUESS (high) */) {
     do {
         if (index < slotCount) {
             Struct_140ebb760_slot* slot = (Struct_140ebb760_slot*)&((Struct_140195980_unkB0_el*)g_BSJobs_JobThread)[index];  // src: GUESS (medium) (0xA78-byte slot)
-            if (slot && slot->unk40 == id) return index;
+            if (slot && slot->threadId == id) return index;
         }
         index++;
     } while (index < slotCount);

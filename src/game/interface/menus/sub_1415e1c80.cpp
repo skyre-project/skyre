@@ -7,7 +7,7 @@ struct Opaque_1415e1c80_current;
 namespace {
 // Struct_1415e1c80_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e1c80_slot {
-    void* unk00;  // 00
+    void* renderer;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e1c80_slot) == 0x8, "Struct_1415e1c80_slot layout");
 }
@@ -16,13 +16,13 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void* DAT_14369ae18;
 
 extern "C" void* sub_1415e1c80(Struct_1415e1c80_slot* slot /* src: GUESS (medium) */) {
-    GRefCountImplCore* held = (GRefCountImplCore*)(slot->unk00);  // src: GUESS (medium)
+    GRefCountImplCore* held = (GRefCountImplCore*)(slot->renderer);  // src: GUESS (medium)
     if (held)
         RefCountImpl_AddRef(held);
     // Release the previously published object before replacing it.
     if (g_pGRenderer)
         RefCountImpl_Release(g_pGRenderer);
-    Opaque_1415e1c80_current* current = (Opaque_1415e1c80_current*)(slot->unk00);  // src: GUESS (medium)
+    Opaque_1415e1c80_current* current = (Opaque_1415e1c80_current*)(slot->renderer);  // src: GUESS (medium)
     g_pGRenderer = current;
     return current;  // src: GUESS (low)
 }

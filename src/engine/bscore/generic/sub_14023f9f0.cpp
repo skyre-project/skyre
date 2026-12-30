@@ -12,7 +12,7 @@ namespace {
 // Struct_14023f9f0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023f9f0_obj {
     unsigned char _pad_0[0x1B0];
-    unsigned char unk1B0[0x8];  // 1B0  src: SHAPE (embedded object: address only)
+    unsigned char bipedForm[0x8];  // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023f9f0_obj) == 0x1B8, "Struct_14023f9f0_obj layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long DAT_1431a42f8;
 // Calls ActorEquipManager::UnequipObject when the object's type byte matches and the check passes.
 extern "C" long long sub_14023f9f0(_A0x3f954fdf__nequipArmorFunctor* self /* src: GUESS (medium) */, InventoryEntryData* objHandle /* src: GUESS (low) */) {
     TESBoundObject* obj = objHandle->object;  // src: GUESS (medium)
-    if ((char)obj->formType == 0x1a && BGSBipedObjectForm_FillsBipedSlot((BGSBipedObjectForm*)((Struct_14023f9f0_obj*)obj)->unk1B0, self->bipedSlot)) {
+    if ((char)obj->formType == 0x1a && BGSBipedObjectForm_FillsBipedSlot((BGSBipedObjectForm*)((Struct_14023f9f0_obj*)obj)->bipedForm, self->bipedSlot)) {
         Struct_1406de5c0* equipMgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (low) [retyped equipMgr -> Struct_1406de5c0: GUESS (confidence: low), read off the code]
         typedef long long (*F0)();
         long long ctx = ((F0)&BGSEquipSlot_GetRightHandSlot)();  // src: GUESS (low)

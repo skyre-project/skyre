@@ -27,7 +27,7 @@ extern "C" char sub_140339fa0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     double counterValue = (double)(float)counterOwner->numberHighActors;  // src: GUESS (medium)
     *out = counterValue;
     // debug log only when the thread's flag at +0x600 is set
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetActorsInHighF, counterValue);
     }
     return 1;

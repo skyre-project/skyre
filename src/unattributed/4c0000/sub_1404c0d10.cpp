@@ -9,7 +9,7 @@ namespace {
 // Struct_1404c0d10_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c0d10_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404c0d10_obj) == 0x10, "Struct_1404c0d10_obj layout");
@@ -30,7 +30,7 @@ extern "C" bool sub_1404c0d10(clib::BSTArray<void>* self /* src: GUESS (medium) 
             if (remaining) {
                 do {
                     Struct_1404c0d10_obj* obj = (Struct_1404c0d10_obj*)*entry;  // src: GUESS (medium)
-                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     entry += 2;
                     remaining--;

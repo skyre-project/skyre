@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1403f8690_unk00) == 0x130, "Struct_1403f8690_unk00 l
 namespace {
 // Struct_1403f8690_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f8690_self {
-    Struct_1403f8690_unk00* unk00;  // 00
+    Struct_1403f8690_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* carriageNode;  // 28  src: GUESS (medium)
 };
@@ -40,7 +40,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char sub_1403f8690(Struct_1403f8690_self* self /* src: GUESS (medium) */, NiAVObject* target /* src: GUESS (medium) */, char* arg /* src: GUESS (low) */) {
     try {
         // virtual slot 0x128 takes the second argument before the lookup
-        (*(void (**)(void*, void*))(self->unk00)->unk128)(self, arg);
+        (*(void (**)(void*, void*))(self->vtbl)->unk128)(self, arg);
         unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) (TLS slot index)
         unsigned int tlsOffset = 0x2a08;  // src: GUESS (medium) (offset into the TLS block)
         char* tlsBlock = ((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) (per-thread block)

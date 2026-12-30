@@ -6,7 +6,7 @@ namespace {
 // Struct_140bf3ed0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf3ed0_head {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (low) (field of hkpRigidBody)
 };
 static_assert(sizeof(Struct_140bf3ed0_head) == 0x18, "Struct_140bf3ed0_head layout");
 }
@@ -17,8 +17,8 @@ extern "C" void sub_140bf3c40(void*, void*);
 struct Opaque_140bf3ed0_arg;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140bf3ed0(hkaRagdollInstance* self, Opaque_140bf3ed0_arg* arg) {
     Struct_140bf3ed0_head* head = (Struct_140bf3ed0_head*)*(char**)self->rigidBodies.data;
-    if (head && head->unk10) {
-        float f = hkpWorld_getCurrentPsiTime(head->unk10);
+    if (head && head->world) {
+        float f = hkpWorld_getCurrentPsiTime(head->world);
         hkaRagdollInstance_getApproxPoseWorldSpaceAt(self, f, arg);
         return;
     }

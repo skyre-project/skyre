@@ -11,7 +11,7 @@
 namespace {
 // Struct_1410eb9a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410eb9a0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char vertexPool[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char trianglePool[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -98,11 +98,11 @@ extern "C" void** sub_1410eb9a0(Struct_1410eb9a0_self* self /* src: GUESS (mediu
     // member teardown; vptr is reset to the base class before returning
     hkMapBase_clearAndDeallocate_a66b0(&self->indexMap, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor(&self->indexMap);
-    self->unk00 = hkgpAbstractMesh_hkgpIndexedMeshDefinitions_Triangle_hkContainerHeapAllocator_vftable;
+    self->vtbl = hkgpAbstractMesh_hkgpIndexedMeshDefinitions_Triangle_hkContainerHeapAllocator_vftable;
     hkgpAbstractMeshDefinitions_List_reset(&self->trianglePool);
     hkGeometryProcessing_PoolAllocator_dtor(&self->trianglePool);
     hkgpAbstractMeshDefinitions_List_reset_ec050(&self->vertexPool);
     hkGeometryProcessing_PoolAllocator_dtor_eb860(&self->vertexPool);
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

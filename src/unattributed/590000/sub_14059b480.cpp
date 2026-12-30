@@ -9,7 +9,7 @@ namespace {
 // Struct_14059b480_vec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14059b480_vec {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long capacityEnd;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059b480_vec) == 0x18, "Struct_14059b480_vec layout");
 }
@@ -50,7 +50,7 @@ extern "C" __int64 sub_14059b480(unsigned long long key /* src: GUESS (medium) *
         long long freeTarget = allocBegin;  // src: GUESS (medium) pointer to release
         if (freeTarget) {
             // Large allocations store the real base pointer in the header slot before the data.
-            if ((unsigned long long)(8 * ((((Struct_14059b480_vec*)vec)->unk10 - allocBegin) >> 3)) >= 0x1000) {
+            if ((unsigned long long)(8 * ((((Struct_14059b480_vec*)vec)->capacityEnd - allocBegin) >> 3)) >= 0x1000) {
                 freeTarget = *(long long*)(allocBegin - 8);
                 if ((unsigned long long)(allocBegin - freeTarget - 8) > 0x1F)
                     _invalid_parameter_noinfo_noreturn();

@@ -44,7 +44,7 @@ namespace {
 // Struct_1405e1910_emitterSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e1910_emitterSub {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e1910_emitterSub) == 0x18, "Struct_1405e1910_emitterSub layout");
 }
@@ -358,7 +358,7 @@ BSParticleShaderGeometryEmitter* BSParticleShaderGeometryEmitter::Construct() {
     // embedded sub-object at +0xEE0; its second part is constructed at +0x10
     Struct_1405e1910_emitterSub* emitterSub = (Struct_1405e1910_emitterSub*)&self->objects;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)emitterSub);
-    BSTArrayBase_ctor((char*)&emitterSub->unk10);
+    BSTArrayBase_ctor((char*)&emitterSub->arraySize);
     return self;  // src: GUESS (low)
 }
 

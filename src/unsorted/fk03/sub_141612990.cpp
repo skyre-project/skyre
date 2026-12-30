@@ -6,8 +6,8 @@ namespace {
 // Struct_141612990_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141612990_self {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* begin;                        // 58  src: GUESS (medium)
+    void* end;                        // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
     int index;  // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_141612990_self) == 0x78, "Struct_141612990_self layo
 }
 
 extern "C" void* sub_141612990(Struct_141612990_self* self) {
-    void** begin = (void**)self->unk58;
-    void** end = (void**)self->unk60;
+    void** begin = (void**)self->begin;
+    void** end = (void**)self->end;
     intptr_t idx = self->index;
     if ((uintptr_t)idx >= (uintptr_t)(end - begin) || (int)idx < 0)
         return 0;

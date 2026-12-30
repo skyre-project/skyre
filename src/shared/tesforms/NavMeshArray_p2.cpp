@@ -29,7 +29,7 @@ struct Struct_1404c2530_entry {
     unsigned char _pad_0[0x38];
     void* verts;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x10];
-    Struct_1404c2530_unk50_el* unk50;  // 50
+    Struct_1404c2530_unk50_el* triangles;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c2530_entry) == 0x58, "Struct_1404c2530_entry layout");
 }
@@ -51,7 +51,7 @@ namespace {
 struct Struct_1404c20b0_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    int unk30;  // 30
+    int _refCount;  // 30  src: GUESS (low) (field of NavMesh)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404c20b0_entry) == 0x38, "Struct_1404c20b0_entry layout");
@@ -106,7 +106,7 @@ unsigned int NavMeshArray::FindClosestNavmeshAndTriangleForPoint(float* point /*
                     bestDistSq = (distSq < bestDistSq) ? distSq : bestDistSq;
                 } else {
                     Struct_1404c2530_entry* entry = (Struct_1404c2530_entry*)((long long*)candidates->navMeshes.data)[(size_t)i];  // src: GUESS (medium)
-                    unsigned short* tri = (unsigned short*)(entry->unk50)[(size_t)subIdx].unk00;  // src: GUESS (medium)
+                    unsigned short* tri = (unsigned short*)(entry->triangles)[(size_t)subIdx].unk00;  // src: GUESS (medium)
                     char* verts = (char*)entry->verts;  // src: GUESS (medium)
                     unsigned long long idx0 = tri[0], idx1 = tri[1], idx2 = tri[2];  // src: GUESS (medium)
                     float dz = (float)((float)((float)(*(float*)(verts + 0xC * idx1 + 8) + *(float*)(verts + 0xC * idx0 + 8))  // src: GUESS (low)
@@ -176,7 +176,7 @@ void NavMeshArray::Clear() {
             do {
                 Struct_1404c20b0_entry* entry = (Struct_1404c20b0_entry*)*refs;  // src: GUESS (medium) current Ref object
                 // Drop one reference; the last owner frees the object via vtable slot 0.
-                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->unk30, -1) == 1)
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
                     ((PolymorphicObject*)entry)->DeletingDtor(1);
                 ++refs;
                 --remaining;

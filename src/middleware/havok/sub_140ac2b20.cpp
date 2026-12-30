@@ -7,8 +7,8 @@
 namespace {
 // Struct_140ac2b20_elem_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac2b20_elem_el {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    long long unk08;                    // 08
+    unsigned char key[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long layout;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac2b20_elem_el) == 0x10, "Struct_140ac2b20_elem_el layout");
 }
@@ -61,11 +61,11 @@ extern "C" long long sub_140ac2b20(hkTrackerLayoutCalculator* self) {
         int position;
         if (index <= self->layoutMap.hashMod) {
             do {
-                hkReferencedObject_RemoveReference((RefObj*)((Struct_140ac2b20_elem_el*)self->layoutMap.elem)[curIndex].unk08);
+                hkReferencedObject_RemoveReference((RefObj*)((Struct_140ac2b20_elem_el*)self->layoutMap.elem)[curIndex].layout);
                 position = curIndex + 1;
                 if (curIndex + 1 <= self->layoutMap.hashMod) {
                     long long blockIndex = position;
-                    long long* unk00 = (long long*)((Struct_140ac2b20_elem_el*)self->layoutMap.elem)[position].unk00;
+                    long long* unk00 = (long long*)((Struct_140ac2b20_elem_el*)self->layoutMap.elem)[position].key;
                     do {
                         if (*unk00 != -1LL) break;
                         ++position;

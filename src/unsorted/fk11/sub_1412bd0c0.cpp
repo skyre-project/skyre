@@ -8,8 +8,8 @@
 namespace {
 // Struct_1412bd0c0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412bd0c0_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* instance;                        // 00  src: GUESS (low)
+    void* deleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bd0c0_a2) == 0x10, "Struct_1412bd0c0_a2 layout");
 }
@@ -119,7 +119,7 @@ struct CallbackDerived : CallbackBase {
 
 extern "C" void** sub_1412bd0c0(CallbackDerived* self, Struct_1412bd0c0_a2* out /* src: GUESS (medium) */) {
     CallbackDerived* p = new CallbackDerived((CallbackDerived&&)*self);
-    out->unk00 = p;
-    out->unk08 = (void*)bnet_DeleteObject_baca0;
+    out->instance = p;
+    out->deleter = (void*)bnet_DeleteObject_baca0;
     return (void**)out;
 }

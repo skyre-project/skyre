@@ -33,7 +33,7 @@ namespace {
 // Struct_1401cf2e0_body: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401cf2e0_body {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short chunkSize;  // 04  src: GUESS (medium)
 };
 }
 
@@ -60,7 +60,7 @@ namespace {
 // Struct_1401cdb50_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401cdb50_dst {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long versionControl;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cdb50_dst) == 0x18, "Struct_1401cdb50_dst layout");
 }
@@ -104,7 +104,7 @@ struct Struct_1401ce980_table {
     unsigned char _pad_0[0x8];
     unsigned int tableBucketCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ce980_table) == 0x18, "Struct_1401ce980_table layout");
 }
@@ -1138,7 +1138,7 @@ unsigned TESFile::CopyCurrentFormToBuffer(char* dst /* src: GUESS (medium) */, u
     // copy the 16-byte FORM header, then the 8 bytes that follow it
     _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((const __m128i*)&this->currentform));
     // 0x294 is currentform + 0x10, the last 8 bytes of the 0x18-byte header
-    ((Struct_1401cdb50_dst*)dst)->unk10 = *(unsigned long long*)&this->currentform.versionControl;
+    ((Struct_1401cdb50_dst*)dst)->versionControl = *(unsigned long long*)&this->currentform.versionControl;
     TESFile_SeekRaw(this, this->fileOffset + 0x18, kInt32_0);
     if (this->ReadRaw(dst + 0x18, this->currentform.length) != this->currentform.length)
         return 0;
@@ -1289,7 +1289,7 @@ void TESFile::DestroyThreadSafeFileMap() {
                         node = nullptr;
                     } else {
                         while (1) {
-                            node = *(void***)(table->unk10 + 8 * nextIdx);
+                            node = *(void***)(table->buckets + 8 * nextIdx);
                             if (node) break;
                             nextIdx++;
                             if (nextIdx >= tableBucketCount) {
@@ -1381,7 +1381,7 @@ bool TESFile::ReadChunkHeader() {
         }
         if (off >= this->decompressedFormBufferSize) goto fail;
         h.sig = *(unsigned*)(body + off);
-        h.size = ((Struct_1401cf2e0_body*)((char*)body + off))->unk04;
+        h.size = ((Struct_1401cf2e0_body*)((char*)body + off))->chunkSize;
         sig = h.sig;
     }
 

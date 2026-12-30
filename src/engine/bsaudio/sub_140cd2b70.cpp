@@ -9,7 +9,7 @@ namespace {
 // Struct_140cd2b70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd2b70_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd2b70_self) == 0x1C, "Struct_140cd2b70_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" unsigned sub_140cd2b70(BSAudio* self /* src: GUESS (high) */, unsigne
     try {
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         allocFunctor[1] = self;
-        index = BSTArrayBase_AddUninitialized(&((Struct_140cd2b70_self*)self)->unk18, allocFunctor, *(unsigned*)&self->audioListener, 4);  // src: GUESS (low)
+        index = BSTArrayBase_AddUninitialized(&((Struct_140cd2b70_self*)self)->count, allocFunctor, *(unsigned*)&self->audioListener, 4);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

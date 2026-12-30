@@ -169,9 +169,9 @@ namespace {
 // Struct_14080e450_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatAnimation by the code it comes from or goes to, field names from there)
 struct Struct_14080e450_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long actor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char clipEvent[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char clipData[0x20];       // 60  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatAnimation::ClipData)
     int state;                          // 80
     unsigned char _pad_84[0x4];
@@ -326,9 +326,9 @@ namespace {
 // Struct_14080e3d0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatAnimation by the code it comes from or goes to, field names from there)
 struct Struct_14080e3d0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long actor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char clipEvent[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char clipData[0x20];          // 60  src: SHAPE (embedded object: address only)
     int state;                          // 80
     unsigned char _pad_84[0x4];
@@ -398,7 +398,7 @@ double CombatAnimation::GetLength() {
     Struct_14080e450_self* self /* src: GUESS (medium) */ = (Struct_14080e450_self*)this;
     int state = self->state;  // src: GUESS (medium) cached state flag, 0 = not yet computed
     if (!state) {
-        state = 2 - (((unsigned char (*)(long long param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)(self->unk08, &self->unk28, &self->clipData) != 0);
+        state = 2 - (((unsigned char (*)(long long param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)(self->actor, &self->clipEvent, &self->clipData) != 0);
         self->state = state;
     }
     if (state != 2)
@@ -413,7 +413,7 @@ void CombatAnimation::ExecuteFromScript() {
     SKD_FN(1408b9880);
     bool succeeded = false;  // src: GUESS (high) set only when the flag update runs
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread TLS block
-    void** ctxSlot = &tlsBlock->unk6A0;  // src: GUESS (medium) slot holding the script context
+    void** ctxSlot = &tlsBlock->currentThread;  // src: GUESS (medium) slot holding the script context
     Struct_1408b9880_scriptCtx_2* scriptCtx = (Struct_1408b9880_scriptCtx_2*)*ctxSlot;  // src: GUESS (medium) script context pointer
 
     ParamIter paramIter = *(ParamIter*)scriptCtx->currentContext;  // src: GUESS (medium) argument iterator
@@ -519,7 +519,7 @@ float CombatAnimation::GetEventTime(void* ctx /* src: GUESS (low) */) {
     float outValue = 0.0f;  // src: GUESS (medium) output of sub_1405481b0
     int lazyState = self->state;  // src: GUESS (high) lazy-init state: 0 = uninit, 2 = ready
     if (lazyState == 0) {
-        unsigned char initOk = ((unsigned char (*)(Actor_14080e3d0* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e3d0*)self->unk08, &self->unk28, &self->clipData);  // src: GUESS (medium) init success flag
+        unsigned char initOk = ((unsigned char (*)(Actor_14080e3d0* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e3d0*)self->actor, &self->clipEvent, &self->clipData);  // src: GUESS (medium) init success flag
         cachedValue = outValue;
         lazyState = 2 - (initOk != 0);
         self->state = lazyState;

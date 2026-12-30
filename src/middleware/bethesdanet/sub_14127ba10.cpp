@@ -6,9 +6,9 @@ namespace {
 // Struct_14127ba10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127ba10_a1 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int requestID;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127ba10_a1) == 0x38, "Struct_14127ba10_a1 layout");
 }
@@ -42,7 +42,7 @@ struct FuncStorage {
 }
 
 extern "C" int sub_14127ba10(Struct_14127ba10_a1* self /* src: GUESS (medium) */, FuncStorage* source /* src: GUESS (medium) */) {
-    int val = self->unk28;
+    int val = self->requestID;
     if (val != -1) {
         FuncObj* f = source->ptr;
         if (f) {
@@ -51,7 +51,7 @@ extern "C" int sub_14127ba10(Struct_14127ba10_a1* self /* src: GUESS (medium) */
         }
     }
 
-    FuncStorage* dst = (FuncStorage*)&self->unk30;
+    FuncStorage* dst = (FuncStorage*)&self->callback;
     {
         FuncStorage tmp1;
         FuncObj* srcPtr = source->ptr;

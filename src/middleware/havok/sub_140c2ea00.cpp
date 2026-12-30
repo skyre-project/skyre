@@ -6,7 +6,7 @@ namespace {
 // Struct_140c2ea00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2ea00_a1 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char numContactPoints;  // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2ea00_a1) == 0x3, "Struct_140c2ea00_a1 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140c2ea00_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2ea00_a2 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x1F];          // 02  src: SHAPE (embedded object: address only)
+    unsigned char shapeKeys[0x1F];          // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char count;                // 21  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2ea00_a2) == 0x22, "Struct_140c2ea00_a2 layout");
@@ -28,12 +28,12 @@ extern "C" void sub_140c2ea00(Struct_140c2ea00_a1* self /* src: GUESS (medium) *
     long long keyPos = 0;
     long long cnt = object->count;
     if (cnt > 0) {
-        for (unsigned short* i = (unsigned short*)&object->unk02; *i != shapeKey; i += 2) {
+        for (unsigned short* i = (unsigned short*)&object->shapeKeys; *i != shapeKey; i += 2) {
             innerIndex = innerIndex + 1;
             if (++keyPos >= cnt)
                 return;
         }
         SmallU32Array_RemoveSwapLast(object, innerIndex, shapeKey, keyPos);
-        --self->unk02;
+        --self->numContactPoints;
     }
 }

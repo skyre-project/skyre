@@ -17,7 +17,7 @@ namespace {
 // Struct_140792650_mountRef_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140792650_mountRef_p {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of Actor)
 };
 }
 struct Pathing;
@@ -195,7 +195,7 @@ void ActorMover::BuildRequest(Actor* self, char** req /* src: GUESS (medium) */,
     if ((unsigned char)(self->boolFlags >> 1) & 1) {
         LocalRef mountRef;  // src: GUESS (medium)
         if (self->GetMountedBy(&mountRef.p))
-            BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(*req, ((Struct_140792650_mountRef_p*)mountRef.p)->unk14);
+            BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(*req, ((Struct_140792650_mountRef_p*)mountRef.p)->formID);
         else
             BSPathingRequest_SetActorAvoidanceParametersAllActors(*req);
     } else {

@@ -8,8 +8,8 @@ namespace {
 // Struct_1410d0530_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d0530_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x4];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
+    unsigned char tau[0x4];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char damping[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d0530_a1) == 0x28, "Struct_1410d0530_a1 layout");
 }
@@ -20,12 +20,12 @@ extern "C" int sub_1410d0530(Struct_1410d0530_a1* self /* src: GUESS (medium) */
     NiBinaryStream* text = stream->iStr;
     int componentSize = 4;
     int bytesRead = ((int (*)(void*, void*, int, int*, int))(text->_readFn))(
-        text, &self->unk20, 4, &componentSize, 1);
+        text, &self->tau, 4, &componentSize, 1);
     componentSize = 4;
     *(int*)&text->_absoluteCurrentPos += bytesRead;
     NiBinaryStream* reloadedText = stream->iStr;
     int result = ((int (*)(void*, void*, int, int*, int))(reloadedText->_readFn))(
-        reloadedText, &self->unk24, 4, &componentSize, 1);
+        reloadedText, &self->damping, 4, &componentSize, 1);
     *(int*)&reloadedText->_absoluteCurrentPos += result;
     return result;
 }

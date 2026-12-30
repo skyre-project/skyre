@@ -8,7 +8,7 @@ namespace {
 // Struct_140188780_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140188780_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long alias;  // 08  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140188780_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140188780_target {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int flags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140188780_target) == 0x20, "Struct_140188780_target layout");
 }
@@ -44,9 +44,9 @@ unsigned char ExtraAliasInstanceArray::HasQuestObject() {
         long long* entriesEnd = entry + this->aliases.size;  // src: GUESS (medium) -- one past last slot
         while (entry != entriesEnd) {
             if (*entry != 0) {
-                Struct_140188780_target* target = (Struct_140188780_target*)((Struct_140188780_entry*)(*entry))->unk08;  // src: GUESS (medium) -- object referenced by entry
+                Struct_140188780_target* target = (Struct_140188780_target*)((Struct_140188780_entry*)(*entry))->alias;  // src: GUESS (medium) -- object referenced by entry
                 if (target != 0) {
-                    found = (target->unk1C >> 2) & 1;
+                    found = (target->flags >> 2) & 1;
                     if (found != 0) break;
                 }
             }

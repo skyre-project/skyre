@@ -11,7 +11,7 @@ namespace {
 // Struct_14158ec50_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158ec50_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158ec50_refObj) == 0xC, "Struct_14158ec50_refObj layout");
 }
@@ -49,7 +49,7 @@ extern "C" void sub_14158ec50(Struct_141572340* slots /* src: GUESS (medium) */)
     Struct_14158ec50_refObj* refObj = (Struct_14158ec50_refObj*)slots->unk20;  // src: GUESS (medium)
     if (refObj) {
         // Refcount lives at +0x8; the last release calls the vtable destructor slot.
-        volatile long* refCount = (volatile long*)&refObj->unk08;  // src: GUESS (high)
+        volatile long* refCount = (volatile long*)&refObj->refCount;  // src: GUESS (high)
         if (_InterlockedExchangeAdd(refCount, -1) == 1)
             ((NiRefObject*)refObj)->DeleteThis();
     }

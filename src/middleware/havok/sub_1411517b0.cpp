@@ -6,7 +6,7 @@
 namespace {
 // Struct_1411517b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411517b0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* hits;                        // 08  src: GUESS (medium)
     unsigned int hitCount;                 // 10  src: GUESS (medium)
     int capacityAndFlags;                          // 14  src: GUESS (medium)
@@ -26,7 +26,7 @@ extern "C" void* sub_1411517b0(void* aabbCollector /* src: GUESS (medium) */, ch
     }
     self->hits = 0;
     self->capacityAndFlags = 0x80000000;
-    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
+    self->vtbl = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(aabbCollector, 0x18);
     return aabbCollector;

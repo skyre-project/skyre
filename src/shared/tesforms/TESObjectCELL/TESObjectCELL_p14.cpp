@@ -13,9 +13,9 @@ namespace {
 // Struct_1402bbf30_land: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402bbf30_land {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int directionalColor;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x50];
-    unsigned char unk58;  // 58
+    unsigned char inheritFlags;  // 58  src: GUESS (medium)
     unsigned char _pad_59[0x3];
 };
 static_assert(sizeof(Struct_1402bbf30_land) == 0x5C, "Struct_1402bbf30_land layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_1402bbfe0_land: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402bbfe0_land {
     unsigned char _pad_0[0x58];
-    unsigned char unk58;  // 58
+    unsigned char inheritFlags;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402bbfe0_land) == 0x59, "Struct_1402bbfe0_land layout");
 }
@@ -48,10 +48,10 @@ unsigned int TESObjectCELL::GetDataDirectionalColor(float* acolColor /* name src
     if ((*(unsigned char*)&this->cellFlags & 1) && (land = *(TESObjectLAND**)&this->cellData) != 0) {
         BGSLightingTemplate* colorSource;  // src: GUESS (low)
         // land flag bit 2 selects an override color source when one is set
-        if ((((Struct_1402bbf30_land*)land)->unk58 & 2) && (colorSource = this->lightingTemplate) != 0)
+        if ((((Struct_1402bbf30_land*)land)->inheritFlags & 2) && (colorSource = this->lightingTemplate) != 0)
             color = BGSLightingTemplate_GetDataDirectional((char*)colorSource);
         else
-            color = ((Struct_1402bbf30_land*)land)->unk04;
+            color = ((Struct_1402bbf30_land*)land)->directionalColor;
     } else {
         color = 0;
     }
@@ -70,7 +70,7 @@ uint32_t TESObjectCELL::GetWeatherFormID() {
     TESObjectLAND* land = *(TESObjectLAND**)&this->cellData;  // src: GUESS (medium) land of the cell
     if (!land)
         return 0;
-    if (((Struct_1402bbfe0_land*)land)->unk58 & 0x20) {
+    if (((Struct_1402bbfe0_land*)land)->inheritFlags & 0x20) {
         BGSLightingTemplate* overrideObj = this->lightingTemplate;  // src: GUESS (medium) override object at +0x138
         if (overrideObj)
             return BGSLightingTemplate_GetDirectionalXY((char*)overrideObj);
@@ -87,7 +87,7 @@ void TESObjectCELL::GetAmbientColor_1402bc1b0(float* rgb /* src: GUESS (medium) 
     unsigned int packedColor;  // src: GUESS (medium)
     // cellFlags is read as a raw byte here; keep the byte-wide access.
     if ((*(unsigned char*)&this->cellFlags & 1) != 0 && (land = *(TESObjectLAND**)&this->cellData) != 0) {
-        if ((((Struct_1402bbfe0_land*)land)->unk58 & 4) != 0 && (source = this->lightingTemplate) != 0)
+        if ((((Struct_1402bbfe0_land*)land)->inheritFlags & 4) != 0 && (source = this->lightingTemplate) != 0)
             packedColor = BGSLightingTemplate_GetDataFogNear((char*)source);
         else
             packedColor = *(unsigned int*)&land->sourceFiles.array;

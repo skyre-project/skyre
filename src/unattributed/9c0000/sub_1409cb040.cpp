@@ -6,7 +6,7 @@ namespace {
 // Struct_1409cb040_refBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb040_refBlock {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cb040_refBlock) == 0x10, "Struct_1409cb040_refBlock layout");
 }
@@ -29,7 +29,7 @@ extern "C" void sub_1409cb040(Struct_1409cb040_slot* slot /* src: GUESS (medium)
         long prevCount = _InterlockedExchangeAdd((volatile long*)refBlock, -1);  // src: GUESS (high)
         if (prevCount == 1) {
             // Last reference: destroy the +8 member, then free the block.
-            BSTArray_dtor_cac50(&refBlock->unk08);
+            BSTArray_dtor_cac50(&refBlock->entries);
             return operator_delete_sized(refBlock, 0x20);
         }
     }

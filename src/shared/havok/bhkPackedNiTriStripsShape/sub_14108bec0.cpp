@@ -33,7 +33,7 @@ struct TagScope {
 extern "C" bhkPackedNiTriStripsShape* sub_14108bec0() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) (index into TLS slot array)
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from gs:[0x58])
-    unsigned* tagSlot = &tlsBlock[tlsIndex]->allocTag;  // src: GUESS (medium) (per-thread memory tag)
+    unsigned* tagSlot = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (medium) (per-thread memory tag)
     TagScope guard(tagSlot);
 
     if (MemoryManager_Instance_uiinitFence != 2)

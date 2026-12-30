@@ -13,7 +13,7 @@ namespace {
 // Struct_140aa2770_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aa2770_mgr {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa2770_mgr) == 0x30, "Struct_140aa2770_mgr layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_140aa2770(RefObj* obj) {
         if ((int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23DF4554) {
             ++mgr->lockCount;
         } else {
-            EnterCriticalSection((PCS)((Struct_140aa2770_mgr*)mgr)->unk28);
+            EnterCriticalSection((PCS)((Struct_140aa2770_mgr*)mgr)->lock);
             mgr->lockCount = 1;
             TlsSetValue(hkReferencedObjectLock_s_lockedAll, (void*)0x23DF4554);
         }
@@ -57,7 +57,7 @@ extern "C" void sub_140aa2770(RefObj* obj) {
         --mgr->lockCount;
         if (mgr->lockCount <= 0) {
             TlsSetValue(hkReferencedObjectLock_s_lockedAll, 0);
-            LeaveCriticalSection((PCS)((Struct_140aa2770_mgr*)mgr)->unk28);
+            LeaveCriticalSection((PCS)((Struct_140aa2770_mgr*)mgr)->lock);
         }
     } else {
         old = obj->refCount;

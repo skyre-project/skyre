@@ -28,7 +28,7 @@ namespace {
 // Struct_1401bdd00_skyrimPlugin: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401bdd00_skyrimPlugin {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESFile)
 };
 static_assert(sizeof(Struct_1401bdd00_skyrimPlugin) == 0x60, "Struct_1401bdd00_skyrimPlugin layout");
 }
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1401bdd00_skyrimPlugin) == 0x60, "Struct_1401bdd00_s
 namespace {
 // Struct_1401bdb30_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401bdb30_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char file[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401bdb30_data_el) == 0x8, "Struct_1401bdb30_data_el layout");
 }
@@ -65,7 +65,7 @@ struct Struct_1401c0c70_entry;
 namespace {
 // Struct_1401c0c70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c0c70_entry {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_1401c0c70_entry* next;  // 08  src: GUESS (medium)
 };
@@ -80,7 +80,7 @@ struct Opaque_1401bdd00_updatePlugin;
 namespace {
 // Struct_1401c0c10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c0c10_node {
-    void* unk00;                        // 00
+    void* file;                        // 00  src: GUESS (medium)
     Struct_1401c0c10_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c0c10_node) == 0x10, "Struct_1401c0c10_node layout");
@@ -475,14 +475,14 @@ void TESDataHandler::RegisterObject(TESFile* obj /* src: GUESS (high) */) {
         f.arr = normalList;
         uint idx = BSTArrayBase_AddUninitialized(&normalList->size, &f, this->compiledFileCollection.files.capacity, 8);  // src: GUESS (medium)
         if (idx != 0xffffffff)
-            *(longlong*)((Struct_1401bdb30_data_el*)normalList->data)[(ulonglong)idx].unk00 = (longlong)obj;
+            *(longlong*)((Struct_1401bdb30_data_el*)normalList->data)[(ulonglong)idx].file = (longlong)obj;
         TESFile_SetCompileIndex(obj, idx);
         obj->smallFileCompileIndex = 0;  // marker 0: index not stored on the object
     } else {
         f.arr = specialList;
         uint idx = BSTArrayBase_AddUninitialized(&specialList->size, &f, this->compiledFileCollection.smallFiles.capacity, 8);  // src: GUESS (medium)
         if (idx != 0xffffffff)
-            *(longlong*)((Struct_1401bdb30_data_el*)specialList->data)[(ulonglong)idx].unk00 = (longlong)obj;
+            *(longlong*)((Struct_1401bdb30_data_el*)specialList->data)[(ulonglong)idx].file = (longlong)obj;
         TESFile_SetCompileIndex(obj, 0xfe);  // marker 0xfe: special list
         obj->smallFileCompileIndex = (short)idx;
     }
@@ -635,7 +635,7 @@ found_update:
             skyrimPlugin = (Struct_1401bdd00_skyrimPlugin*)cur->item;
             if (skyrimPlugin == nullptr)
                 break;
-            if (_stricmp("SKYRIM.ESM", (char*)&skyrimPlugin->unk58) == 0)
+            if (_stricmp("SKYRIM.ESM", (char*)&skyrimPlugin->fileName) == 0)
                 goto found_skyrim;
             cur = cur->next;
         } while (cur != nullptr);
@@ -682,7 +682,7 @@ void TESDataHandler::CloseAllTES(char flag /* src: GUESS (low) nonzero also free
     SKD_FN(1401c0c10);
     Struct_1401c0c10_node* node = (Struct_1401c0c10_node*)&this->files;  // src: GUESS (medium) list cursor over linked nodes
     while (node != 0) {
-        TESFile* entry = (TESFile*)(node->unk00);  // src: GUESS (medium) payload of current node
+        TESFile* entry = (TESFile*)(node->file);  // src: GUESS (medium) payload of current node
         if (entry == 0) break;
         entry->CloseTES(flag);  // known name: TESFile::CloseTES
         if (flag != 0) entry->DestroyThreadSafeFileMap();  // known name: TESFile::DestroyThreadSafeFileMap
@@ -748,7 +748,7 @@ bool TESDataHandler::TESDataHandler_ConstructObjectList(TESFile* pFile /* name s
             if (!entry->next)
                 goto LABEL_12;
             char* sentinel = g_LoadHandler_TESDataHandler_ConstructObjectList_pScatterEntry;
-            while (entry->unk00 != key) {
+            while (entry->formID != key) {
                 entry = entry->next;
                 if ((char*)entry == sentinel)
                     goto LABEL_12;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1413e50f0_end: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e50f0_end {
     unsigned char _pad_0[0x448];
-    unsigned char unk448[0x8];  // 448  src: SHAPE (embedded object: address only)
+    unsigned char connection[0x8];  // 448  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e50f0_end) == 0x450, "Struct_1413e50f0_end layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1413e50f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e50f0_a2 {
     unsigned char _pad_0[0x448];
-    unsigned char unk448[0x8];  // 448  src: SHAPE (embedded object: address only)
+    unsigned char connection[0x8];  // 448  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e50f0_a2) == 0x450, "Struct_1413e50f0_a2 layout");
 }
@@ -49,7 +49,7 @@ extern "C" void sub_1413e50f0(__int64* elements /* src: GUESS (medium) */, Struc
     if (newSize <= 0x14) {
         uint64_t off = newSize * 0x680;
         bnet_ServerAddress_assign_83fd0((char*)elements - 0x660 + off, server);
-        bnet_HttpConnection_ctor((char*)elements - 0x218 + off, &server->unk448);
+        bnet_HttpConnection_ctor((char*)elements - 0x218 + off, &server->connection);
         ++elements[3];
         return;
     }
@@ -86,7 +86,7 @@ extern "C" void sub_1413e50f0(__int64* elements /* src: GUESS (medium) */, Struc
                 std_vector_Emplace_reallocate_e38c0(elements, end, src);
             } else {
                 bnet_ServerAddress_assign_83fd0(end, src);
-                bnet_HttpConnection_ctor(&end->unk448, src + 0x448);
+                bnet_HttpConnection_ctor(&end->connection, src + 0x448);
                 elements[1] += 0x680;
             }
             count = elements[3];

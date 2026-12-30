@@ -8,7 +8,7 @@ namespace {
 // Struct_140ae5090_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae5090_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x2E];
     unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
 };
@@ -32,7 +32,7 @@ extern "C" Obj* sub_140ae5090(Obj* self, unsigned int flags) {
         ((void (*)(Obj*, unsigned int))crt_global_delete)(self, 0x80);
         return self;
     }
-    unsigned short w = ((Struct_140ae5090_self*)self)->unk08;
+    unsigned short w = ((Struct_140ae5090_self*)self)->allocSize;
     unsigned int v;
     if (w == 0xFFFF)
         v = 0x80;

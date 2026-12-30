@@ -6,7 +6,7 @@ namespace {
 struct Struct_140ca4300_a1 {
     unsigned char _pad_0[0x10];
     char* sections;                        // 10
-    int unk18;                          // 18
+    int sectionCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ca4300_a1) == 0x20, "Struct_140ca4300_a1 layout");
@@ -16,13 +16,13 @@ extern "C" long long hkxMeshSection_collectVertexPositions(long long, long long)
 extern "C" long long sub_140ca4300(Struct_140ca4300_a1* sectionList /* src: GUESS (medium) */, long long verticesInOut /* name src: FO4_PDB */) {
     int i = 0;
     long long result;
-    if (sectionList->unk18 > 0) {
+    if (sectionList->sectionCount > 0) {
         long long off = 0;
         do {
             result = hkxMeshSection_collectVertexPositions(*(long long*)(sectionList->sections + off), verticesInOut);
             ++i;
             off += 8;
-        } while (i < sectionList->unk18);
+        } while (i < sectionList->sectionCount);
     }
     return result;
 }

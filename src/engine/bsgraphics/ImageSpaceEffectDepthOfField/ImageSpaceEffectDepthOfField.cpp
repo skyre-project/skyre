@@ -289,7 +289,7 @@ namespace {
 // Struct_141551270_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141551270_sub {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float strength;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_141551270_sub) == 0x48, "Struct_141551270_sub layout");
@@ -298,7 +298,7 @@ namespace {
 // Struct_141551b90_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141551b90_data {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* shaderParam;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141551b90_data) == 0x28, "Struct_141551b90_data layout");
 }
@@ -801,7 +801,7 @@ unsigned int ImageSpaceEffectDepthOfField::IsActive_141551270() {
     unsigned int mode = (*(unsigned int*)&g_TESWaterSystem_UpdateWaterSystem_int);  // src: GUESS (medium) (global read first, compared to 1..2)
     ImageSpaceManager* mgr = ImageSpaceManager_pInstance;  // src: GUESS (medium) (singleton pointer)
     Struct_141551270_sub* sub;  // src: GUESS (low) (sub-object at mgr+0xB8)
-    bool active = (mode - 1 <= 1) && (sub = (Struct_141551270_sub*)mgr->underwaterBaseData) != nullptr && sub->unk40 > 0.0f;  // src: GUESS (medium) (combined mode/sub-object test)
+    bool active = (mode - 1 <= 1) && (sub = (Struct_141551270_sub*)mgr->underwaterBaseData) != nullptr && sub->strength > 0.0f;  // src: GUESS (medium) (combined mode/sub-object test)
 
     if ((const char)this->active != 0 && (mgr->data.modData.data[13] > 0.0f || active) && (const char)this->enabled != 0)
         return (unsigned int)(bool)(true);
@@ -855,7 +855,7 @@ __int64 ImageSpaceEffectDepthOfField::SetShaderParams() {
     }
     *(long long*)&effectsBase->unk10 = effectValue;
 
-    ImageSpaceShaderParam* shaderParams = (ImageSpaceShaderParam*)((Struct_141551b90_data*)self->effectParams.data)->unk20;  // src: GUESS (low)
+    ImageSpaceShaderParam* shaderParams = (ImageSpaceShaderParam*)((Struct_141551b90_data*)self->effectParams.data)->shaderParam;  // src: GUESS (low)
     shaderParams->SetPixelConstant(4, g_ImageSpaceEffectDepthOfField_float, g_ImageSpaceEffectDepthOfField_float_2, g_ImageSpaceEffectDepthOfField_float_3, g_ImageSpaceEffectDepthOfField_float_4);
     shaderParams->SetPixelConstant(5, g_ImageSpaceEffectDepthOfField_float_5, g_ImageSpaceEffectDepthOfField_float_6, g_ImageSpaceEffectDepthOfField_float_7, 0.0f);
     shaderParams->SetPixelConstant(6, param18, param17, nearDist, farDist);

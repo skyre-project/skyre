@@ -12,7 +12,7 @@ namespace {
 // Struct_140c874d0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c874d0_v5 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c874d0_v5) == 0x18, "Struct_140c874d0_v5 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140c874d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c874d0_p {
     unsigned char _pad_0[0x3020];
-    unsigned char unk3020[0x20];        // 3020  src: SHAPE (embedded object: address only)
+    unsigned char toiNormal[0x20];        // 3020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk3040[0x8];         // 3040  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c874d0_p) == 0x3048, "Struct_140c874d0_p layout");
@@ -39,7 +39,7 @@ extern "C" char sub_140c874d0(Opaque_140c874d0_a1* agent /* src: GUESS (medium) 
     float oldToiTime = p->toi.time;
     char status = hkpSphereBoxAgent_processCollision(agent, bodyA, bodyB, input, output);
     if ((uintptr_t)oldEnd < (uintptr_t)p->firstFreeContactPoint) {
-        __m128* cursor = (__m128*)&oldEnd->unk10;
+        __m128* cursor = (__m128*)&oldEnd->normal;
         do {
             cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
             *cursor = _mm_xor_ps(*cursor, *(const __m128*)kMask_SSS0);
@@ -47,7 +47,7 @@ extern "C" char sub_140c874d0(Opaque_140c874d0_a1* agent /* src: GUESS (medium) 
         } while ((uintptr_t)(cursor - 1) < (uintptr_t)p->firstFreeContactPoint);
     }
     if (oldToiTime != p->toi.time) {
-        __m128* f = (__m128*)((Struct_140c874d0_p*)p)->unk3020;
+        __m128* f = (__m128*)((Struct_140c874d0_p*)p)->toiNormal;
         *f = _mm_xor_ps(*f, *(const __m128*)kMask_SSS0);
         unsigned char dimSwap = p->toi.gskCache.dimA;
         unsigned char c = p->toi.gskCache.maxDimensions;

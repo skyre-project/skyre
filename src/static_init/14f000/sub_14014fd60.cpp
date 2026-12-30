@@ -7,7 +7,7 @@ namespace {
 // Struct_14014fd60_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014fd60_p {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int flags;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014fd60_p) == 0x8, "Struct_14014fd60_p layout");
 }
@@ -19,5 +19,5 @@ template <unsigned Off> inline int vcall_i(void* o) { return ((int (*)(void*))((
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_14014fd60(IngredientItem* self) {
     Struct_14014fd60_p* p = (Struct_14014fd60_p*)CallSlot<void *>(&IngredientItem_vtbl::GetData1, (void*)self);  // class: GUESS (confidence: medium) (read, not recorded)
-    return (unsigned int)(unsigned char)((p->unk04 >> 1) & 1);
+    return (unsigned int)(unsigned char)((p->flags >> 1) & 1);
 }

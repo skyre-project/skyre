@@ -6,7 +6,7 @@
 namespace {
 // Struct_140a66920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a66920_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -54,7 +54,7 @@ extern "C" void* sub_140a66920(Obj* self) {
     // Register the singleton via the SingletonTag base subobject
     SingletonTag* tag = self;  // src: GUESS (low) (base-subobject pointer)
     g_MainInitializeAfterDataLoad_ptr = static_cast<Obj*>(tag);
-    ((Struct_140a66920_self*)self)->unk00 = vtbl_1419b2e98;
+    ((Struct_140a66920_self*)self)->vtbl = vtbl_1419b2e98;
     ((Struct_140a66920_self*)self)->unk08 = vtbl_1419b2eb0;
     ((Struct_140a66920_self*)self)->unk10 = vtbl_1419b2ec8;
     ((Struct_140a66920_self*)self)->unk18 = vtbl_1419b2ee0;

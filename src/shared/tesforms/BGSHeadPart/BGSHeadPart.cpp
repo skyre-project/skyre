@@ -28,7 +28,7 @@ namespace {
 // Struct_140390760_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140390760_resolved {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSHeadPart)
 };
 static_assert(sizeof(Struct_140390760_resolved) == 0x70, "Struct_140390760_resolved layout");
 }
@@ -537,7 +537,7 @@ long long BGSHeadPart::InitItemImpl_140390760() {
         Struct_140390760_resolved* resolved = (Struct_140390760_resolved*)ResolveAs((char*)this, &formID, desc_1420e9480);  // src: GUESS (medium)
         bool keep = false;  // src: GUESS (medium)
         if (resolved) {
-            char resolvedFlags = *((char*)resolved->unk68);  // src: GUESS (medium)
+            char resolvedFlags = *((char*)resolved->flags);  // src: GUESS (medium)
             if (resolvedFlags & 8) {
                 char selfFlags = this->flags;  // src: GUESS (medium)
                 if (selfFlags & 4)

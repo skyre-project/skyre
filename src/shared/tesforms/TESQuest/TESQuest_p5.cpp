@@ -521,7 +521,7 @@ struct Opaque_1403d0780_entry;
 namespace {
 // Struct_1403d0780_alias: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d0780_alias {
-    Struct_1403d0780_unk00* unk00;  // 00
+    Struct_1403d0780_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     unsigned short fillType;  // 20  src: GUESS (medium)
     unsigned char _pad_22[0x1E];
@@ -623,7 +623,7 @@ struct Elem40 {
 namespace {
 // Struct_1403d5460_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d5460_bucket {
-    unsigned int unk00;                 // 00
+    unsigned int formKey;                 // 00  src: GUESS (medium)
     int reuseCount;                          // 04  src: GUESS (low)
     long long next;                    // 08  src: GUESS (medium)
 };
@@ -643,7 +643,7 @@ namespace {
 struct Struct_1403d5df0_cur {
     unsigned char _pad_0[0x8];
     char* recKey;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d5df0_cur) == 0x18, "Struct_1403d5df0_cur layout");
 }
@@ -732,7 +732,7 @@ __forceinline unsigned FindInArray(ScrapArray_1403da250* arr /* src: GUESS (medi
 namespace {
 // Struct_1403daa10_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403daa10_self_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char dialogueMap[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1403daa10_self_el) == 0x30, "Struct_1403daa10_self_el layout");
@@ -994,7 +994,7 @@ namespace {
 // Struct_1403d0f00_quest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d0f00_quest {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC;  // DC
+    unsigned char questFlags;  // DC  src: GUESS (medium)
     unsigned char _pad_DD[0x3];
 };
 static_assert(sizeof(Struct_1403d0f00_quest) == 0xE0, "Struct_1403d0f00_quest layout");
@@ -1003,7 +1003,7 @@ namespace {
 // Struct_1403d0f00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d0f00_entry {
     unsigned char _pad_0[0x16];
-    char unk16;  // 16
+    char hasLogEntry;  // 16  src: GUESS (low)
     unsigned char _pad_17[0x1];
     void* quest;  // 18  src: GUESS (low)
 };
@@ -2025,7 +2025,7 @@ void TESQuest::CheckForRepeatConditions() {
         while (!bailOut) {
             char* aliasArray = (char*)this->aliases.data;  // src: GUESS (medium) alias pointer array
             Struct_1403d0780_alias* alias = (Struct_1403d0780_alias*)*(char**)(aliasArray + aliasOffset);  // src: GUESS (medium) current alias
-            if (alias && *(void**)((*(void* (**)(void*))(alias->unk00)->unk18)(alias)) == g_strRef && alias->fillType == 0 && alias->conditions) {
+            if (alias && *(void**)((*(void* (**)(void*))(alias->vtbl)->unk18)(alias)) == g_strRef && alias->fillType == 0 && alias->conditions) {
                 unsigned matchIdx = 0;  // src: GUESS (low) index into collected entries
                 if (collectedCount) {
                     u64 scanOffset = 0;  // src: GUESS (low) byte offset into scrap head
@@ -2243,7 +2243,7 @@ void TESQuest::ForceLocIntoAlias(unsigned formID /* src: GUESS (high) */, TESFor
             if ((*(long long*)&g_TESQuest_pNode16_2)) {
                 Struct_1403d5460_bucket* bucket = &((Struct_1403d5460_bucket*)(*(long long*)&g_TESQuest_pNode16_2))[(unsigned long long)(hashOut & ((*(unsigned*)&g_TESQuest_int) - 1))];  // src: GUESS (medium)
                 if (bucket->next) {
-                    while (bucket->unk00 != formID2) {
+                    while (bucket->formKey != formID2) {
                         bucket = (Struct_1403d5460_bucket*)bucket->next;
                         if ((long long)bucket == g_TESQuest_pNode16) goto LABEL_18;
                     }
@@ -2308,7 +2308,7 @@ bool TESQuest::HasAliasForRef(char* key /* src: GUESS (medium) */) {
             cur = (Struct_1403d5df0_cur*)this->aliasedLocMap.entries;
             do {
                 if ((char*)cur >= end) break;
-                if (cur->unk10)
+                if (cur->next)
                     stop = 1;
                 else
                     ++cur;
@@ -2324,7 +2324,7 @@ bool TESQuest::HasAliasForRef(char* key /* src: GUESS (medium) */) {
             if (cur) recKey = cur->recKey;
             do {
                 ++cur;
-            } while ((char*)cur < end && !cur->unk10);
+            } while ((char*)cur < end && !cur->next);
             if (recKey) {
                 if (recKey == key) found = 1;
             }
@@ -2340,7 +2340,7 @@ TESQuest* TESQuest::GetAliasTestCharacter() {
     SKD_FN(1403d86b0);
     // per-thread block indexed by a global slot; holds the tag word at +0x768
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tagGuard((volatile int*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TagScope tagGuard((volatile int*)&tlsBlock->memContext);  // src: GUESS (medium)
     TESQuest* global = (TESQuest*)TESQuest_pAliasTestCharacter;  // src: GUESS (medium)
     if (!global) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -2517,7 +2517,7 @@ long long TESQuest::AddTopic(TESTopic* topic /* src: GUESS (medium) */) {
             container = 0;
         slot = container;
         allocArgs[0] = topic->ownerBranch;
-        BSTScatterTable_u64_u64_InsertOrAssign_dd510(((Struct_1403daa10_self_el*)this)[kind + 6].unk00, allocArgs, &slot, &allocated);  // src: GUESS (low)
+        BSTScatterTable_u64_u64_InsertOrAssign_dd510(((Struct_1403daa10_self_el*)this)[kind + 6].dialogueMap, allocArgs, &slot, &allocated);  // src: GUESS (low)
         goto L9;
     }
     goto L13;
@@ -2647,7 +2647,7 @@ void TESQuest::GetQuestLog(void* outList__p, void* filterQuest, bool matchFlag, 
                 if (quest != filterQuest)
                     continue;
             } else {
-                bool qFlag = ((quest->unkDC >> 1) & 1) != 0;
+                bool qFlag = ((quest->questFlags >> 1) & 1) != 0;
                 if (matchFlag != qFlag && !ignoreFlag)
                     continue;
 
@@ -2671,7 +2671,7 @@ void TESQuest::GetQuestLog(void* outList__p, void* filterQuest, bool matchFlag, 
                 seen.item = quest;
             }
 
-            if (entry->unk16 != 0) {
+            if (entry->hasLogEntry != 0) {
                 if (appendTail) {
                     Node_1403d0f00* tail = outList;
                     for (Node_1403d0f00* i = outList->next; i; i = i->next)

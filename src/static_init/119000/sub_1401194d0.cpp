@@ -8,7 +8,7 @@ namespace {
 // Struct_1401194d0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401194d0_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401194d0_b) == 0x10, "Struct_1401194d0_b layout");
 }
@@ -29,7 +29,7 @@ extern "C" char* sub_1401194d0(UI_detailsPage* self, char flags) {
     if (b) {
         unsigned n = self->eventHandlers.size;
         if (n) {
-            char** e = (char**)&b->unk08;
+            char** e = (char**)&b->controlBlock;
             size_t k = n;
             do {
                 if (*e) SharedPtrControlBlock_Decref(*e);

@@ -14,8 +14,8 @@ struct MemoryManager;
 namespace {
 // Struct_1403aeea0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403aeea0_node {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long soundID;           // 00  src: GUESS (medium)
+    unsigned char soundChance[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403aeea0_node) == 0x10, "Struct_1403aeea0_node layout");
 }
@@ -92,10 +92,10 @@ char CreatureSounds::LoadCreatureSound(TESFile* stream /* src: GUESS (medium) */
     // Stream flag at +0x2e9 selects big-endian payload.
     if (stream->isBigEndian)
         value = _byteswap_ulong(value);
-    node->unk00 = value;
+    node->soundID = value;
     stream->NextChunk();
     if (stream->GetCurrentSubRecordType() == 0x43445343) {
-        stream->ReadData(&node->unk08, 1);
+        stream->ReadData(&node->soundChance, 1);
         sub_1403af3d0(dispatchCtx, node, extra);
         return 1;
     }

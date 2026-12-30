@@ -7,7 +7,7 @@ namespace {
 // Struct_140c8f680_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8f680_unk18 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* agent;  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ extern "C" long long sub_140c8f680(hkpMultiSphereAgent* agent /* src: GUESS (med
     if (self->agents.size > 0) {
         long long off = 0;
         do {
-            void* obj = ((Struct_140c8f680_unk18*)((char*)self->agents.data + off))->unk08;
+            void* obj = ((Struct_140c8f680_unk18*)((char*)self->agents.data + off))->agent;
             (*(void (**)(void*, void*))(*(char**)obj + 0x38))(obj, owner);
             ++i;
             off += 0x10;

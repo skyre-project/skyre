@@ -6,7 +6,7 @@
 namespace {
 // Struct_14100e5f0_dstPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100e5f0_dstPtr {
-    void* unk00;  // 00
+    void* resource;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100e5f0_dstPtr) == 0x8, "Struct_14100e5f0_dstPtr layout");
 }
@@ -22,5 +22,5 @@ extern "C" long long sub_14100e5f0(long long ctx /* src: GUESS (low) */, Struct_
     rect[2] = 0;
     rect[5] = 1;
     void* obj = *(void**)BSGraphics_pContext;  // src: GUESS (medium) renderer instance loaded from the global
-    return ((long long (*)(void*, void*, int, unsigned int, int, int, void*, int, int*))(*(ID3D11DeviceContext_vtbl**)obj)->CopySubresourceRegion)(obj, dstPtr->unk00, 0, flags, extra, 0, srcPtr->unk00, 0, rect);
+    return ((long long (*)(void*, void*, int, unsigned int, int, int, void*, int, int*))(*(ID3D11DeviceContext_vtbl**)obj)->CopySubresourceRegion)(obj, dstPtr->resource, 0, flags, extra, 0, srcPtr->resource, 0, rect);
 }

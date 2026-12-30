@@ -108,7 +108,7 @@ namespace {
 // Struct_140fb1850_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb1850_tlsData {
     unsigned char _pad_0[0x768];
-    unsigned int state;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140fb1850_tlsData) == 0x770, "Struct_140fb1850_tlsData layout");
@@ -313,8 +313,8 @@ NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::CreateObject() {
     SKD_FN(140fb1850);
     unsigned long tlsSlot = g_tls_index;  // src: GUESS (medium) (TLS slot index)
     Struct_140fb1850_tlsData* tlsData = (Struct_140fb1850_tlsData*)*((void**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) (per-thread data block)
-    unsigned savedState = tlsData->state;  // src: GUESS (low) (saved flag word, restored on exit)
-    tlsData->state = 0x42;
+    unsigned savedState = tlsData->memContext;  // src: GUESS (low) (saved flag word, restored on exit)
+    tlsData->memContext = 0x42;
     NiPSysGrowFadeModifier* result;  // src: GUESS (medium) (returned object or null)
     try {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -333,9 +333,9 @@ NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::CreateObject() {
             result = 0;
         }
     } catch (...) {
-        tlsData->state = savedState;
+        tlsData->memContext = savedState;
         throw;
     }
-    tlsData->state = savedState;
+    tlsData->memContext = savedState;
     return result;
 }

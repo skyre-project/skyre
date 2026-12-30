@@ -39,7 +39,7 @@ namespace {
 // Struct_1407bd8d0_ob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bd8d0_ob {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407bd8d0_ob) == 0x78, "Struct_1407bd8d0_ob layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1407bdce0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bdce0_obj {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407bdce0_obj) == 0x78, "Struct_1407bdce0_obj layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_1407bda30_v17: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407bda30_v17 {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407bda30_v17) == 0xCC, "Struct_1407bda30_v17 layout");
 }
@@ -706,9 +706,9 @@ void SandBoxActorPackageData::InitLocation(Actor* actor /* src: GUESS (medium) *
         Ref obj(dst);  // src: GUESS (medium)
         Struct_1407bd8d0_ob* ob = (Struct_1407bd8d0_ob*)obj.p;  // src: GUESS (medium)
         if (ob) {
-            if (((ExtraDataList*)((BaseExtraList*)&ob->unk70))->GetLinkedRef(0)) {
+            if (((ExtraDataList*)((BaseExtraList*)&ob->extraList))->GetLinkedRef(0)) {
                 this->nextLocationTime = 0;
-                float* f = (float*)ExtraDataList_GetPatrolRefData((BaseExtraList*)&ob->unk70);  // src: GUESS (medium)
+                float* f = (float*)ExtraDataList_GetPatrolRefData((BaseExtraList*)&ob->extraList);  // src: GUESS (medium)
                 if (f) this->nextLocationTime = (unsigned)(*f * 1000.0f) + appTimer;
             }
         }
@@ -760,7 +760,7 @@ bool SandBoxActorPackageData::UpdateIsActorAtLocation(TESObjectREFR* reference, 
         } else {
             Struct_1407bda30_v17* targetActor = (Struct_1407bda30_v17*)((object->formType == 0x3E) ? ((char*)object) : nullptr);
             if (targetActor) {
-                if ((targetActor->unkC8 & 0x3C000) == 0x1C000) {
+                if ((targetActor->stateFlags & 0x3C000) == 0x1C000) {
                     value = kFloat_90;
                     flag = false;
                 } else {
@@ -826,7 +826,7 @@ bool SandBoxActorPackageData::MoveToNextLocation() {
     BSPointerHandleManagerInterface_GetSmartPointer(&this->locationHandle, (Struct_14017be10*)&fetchedRef.p);
     Struct_1407bdce0_obj* obj = (Struct_1407bdce0_obj*)fetchedRef.p;  // src: GUESS (medium)
     if (obj != 0 && this->nextLocationTime != 0xffffffffu && this->nextLocationTime < appTimer) {
-        TESObjectREFR* replacement = ((ExtraDataList*)((BaseExtraList*)&obj->unk70))->GetLinkedRef(0);  // src: GUESS (medium)
+        TESObjectREFR* replacement = ((ExtraDataList*)((BaseExtraList*)&obj->extraList))->GetLinkedRef(0);  // src: GUESS (medium)
         if (replacement != 0 && ((char*)replacement) != (char*)obj) {
             if ((replacement->_refCount & 0x3ff) == 0) {
                 this->locationHandle = BSUntypedPointerHandle_16_10_hNull;

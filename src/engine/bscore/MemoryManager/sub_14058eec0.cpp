@@ -10,7 +10,7 @@ struct Opaque_14058eec0_srcPtr;
 namespace {
 // Struct_14058eec0_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058eec0_dest {
-    void* unk00;                        // 00
+    void* pointee;                        // 00  src: GUESS (medium)
     void* ctrl;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058eec0_dest) == 0x10, "Struct_14058eec0_dest layout");
@@ -21,7 +21,7 @@ extern "C" void* sub_14058eec0(Struct_14058eec0_dest* dest /* src: GUESS (high) 
     Opaque_14058eec0_srcPtr* srcPtr = (Opaque_14058eec0_srcPtr*)src[0];  // src: GUESS (medium)
     src[0] = 0;
     src[1] = 0;
-    dest->unk00 = srcPtr;
+    dest->pointee = srcPtr;
     volatile long* oldCtrl = (volatile long*)dest->ctrl;  // src: GUESS (medium)
     dest->ctrl = srcCtrl;
     if (!oldCtrl)

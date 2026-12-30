@@ -42,7 +42,7 @@ namespace {
 // Struct_14088ccf0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088ccf0_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_14088ccf0_manager* manager;  // 6A0  src: GUESS (low)
+    Struct_14088ccf0_manager* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14088ccf0_tlsBlock) == 0x6A8, "Struct_14088ccf0_tlsBlock layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_14088ccf0_tree: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088ccf0_tree {
     unsigned char _pad_0[0x20];
-    Struct_14088ccf0_node* unk20;  // 20
+    Struct_14088ccf0_node* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
 };
 static_assert(sizeof(Struct_14088ccf0_tree) == 0x28, "Struct_14088ccf0_tree layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_14088cde0_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14088cde0_unk_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14088cde0_unk_tls6a0) == 0x160, "Struct_14088cde0_unk_tls6a0 layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_14088ce20_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088ce20_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_14088ce20_subsys* subsys;  // 6A0  src: GUESS (low)
+    Struct_14088ce20_subsys* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14088ce20_tlsBlock) == 0x6A8, "Struct_14088ce20_tlsBlock layout");
 }
@@ -152,9 +152,9 @@ char CombatBehaviorEquipContext::CheckEquipmentChanged() {
     CombatBehaviorEquipContext* entry /* src: GUESS (medium) */ = this;
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low) TLS array base
     Struct_14088ccf0_tlsBlock* tlsBlock = (Struct_14088ccf0_tlsBlock*)tlsSlots[g_tls_index];  // src: GUESS (low) per-thread block
-    Struct_14088ccf0_manager* manager = tlsBlock->manager;  // src: GUESS (low)
+    Struct_14088ccf0_manager* manager = tlsBlock->currentThread;  // src: GUESS (low)
     Struct_14088ccf0_tree* tree = manager->tree;  // src: GUESS (low)
-    Struct_14088ccf0_node* node = tree->unk20;  // src: GUESS (low)
+    Struct_14088ccf0_node* node = tree->combatController;  // src: GUESS (low)
     CombatInventory* ctx = (CombatInventory*)node->context;  // src: GUESS (low) passed to the helpers as p
     CombatInventoryItem* found = CombatEquipment_GetItem(&ctx->currentEquipment, 1u << entry->slot);  // src: GUESS (medium) lookup result
     CombatInventoryItem* newRef = found;  // src: GUESS (medium) candidate to store
@@ -189,7 +189,7 @@ char CombatBehaviorEquipContext::CheckEquipmentChanged() {
 bool CombatBehaviorEquipContext::CanEquipItem() {
     SKD_FN(14088cde0);
     CombatBehaviorEquipContext* node /* src: GUESS (high) */ = this;
-    CombatInventory* obj = (CombatInventory*)*(void***)(*(char**)(((Struct_14088cde0_unk_tls6a0*)unk_tls6a0)->unk158 + 0x20) + 0x10);  // src: GUESS (medium) combat-context target object
+    CombatInventory* obj = (CombatInventory*)*(void***)(*(char**)(((Struct_14088cde0_unk_tls6a0*)unk_tls6a0)->controller + 0x20) + 0x10);  // src: GUESS (medium) combat-context target object
     return ((bool (*)(CombatInventory* actor /* src: GUESS (medium) Actor::HasNoBlockingEntriesInRange target */, int range /* src: GUESS (low) */, CombatInventoryItem* param /* src: GUESS (low) */))CombatInventory_CanEquip)(obj, node->slot, (CombatInventoryItem*)node->item);
 }
 
@@ -200,7 +200,7 @@ char CombatBehaviorEquipContext::EquipItem() {
     Struct_14088ce20* request /* src: GUESS (low) */ = (Struct_14088ce20*)this;
     // per-thread slot table indexed by the TLS index global
     Struct_14088ce20_tlsBlock* tlsBlock /* src: GUESS (medium) */ = (Struct_14088ce20_tlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    Struct_14088ce20_subsys* subsys /* src: GUESS (low) */ = tlsBlock->subsys;
+    Struct_14088ce20_subsys* subsys /* src: GUESS (low) */ = tlsBlock->currentThread;
     Struct_14088ce20_owner* owner /* src: GUESS (low) */ = subsys->controller;
     Opaque_14088ce20_ctx* ctx /* src: GUESS (low) */ = (Opaque_14088ce20_ctx*)owner->combatController->unk10;
     CombatInventory_Equip(ctx, request->slot, (CombatInventoryItem*)request->item);

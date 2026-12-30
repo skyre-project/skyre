@@ -8,7 +8,7 @@ namespace {
 // Struct_140875b80_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140875b80_smartPtr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140875b80_smartPtr) == 0x14, "Struct_140875b80_smartPtr layout");
 }
@@ -34,6 +34,6 @@ extern "C" bool sub_140875b80(unsigned* handle /* src: GUESS (medium) */) {
     RelGuard g;  // src: GUESS (medium)
     g.p = (char*)smartPtr;
     // flags 0x820 set means the result is rejected
-    bool noBlockingFlags = smartPtr && (smartPtr->unk10 & 0x820u) == 0;  // src: GUESS (low)
+    bool noBlockingFlags = smartPtr && (smartPtr->formFlags & 0x820u) == 0;  // src: GUESS (low)
     return noBlockingFlags;  // src: GUESS (low)
 }

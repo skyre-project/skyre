@@ -29,7 +29,7 @@ namespace {
 // Struct_1412002f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412002f0_v8 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412002f0_v8) == 0x10, "Struct_1412002f0_v8 layout");
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1412002f0_v8) == 0x10, "Struct_1412002f0_v8 layout")
 namespace {
 // Struct_1412010e0_newEntry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSPathingLOSGrid, field names from there)
 struct Struct_1412010e0_newEntry {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char LOSGridCells[0x18];          // 08  src: SHAPE (embedded object: address only)
     unsigned long long navMeshInfo;           // 20
 };
@@ -203,7 +203,7 @@ void BSPathingLOSGridMap::Initialize(Opaque_1412002f0_a2* sourceLocation /* src:
             int remainingNavmeshes = navmeshCount[0];
             do {
                 Struct_1412002f0_v8* navmeshRef = (Struct_1412002f0_v8*)*navmeshCursor;
-                if (navmeshRef && _InterlockedExchangeAdd((volatile long*)&navmeshRef->unk08, -1) == 1)
+                if (navmeshRef && _InterlockedExchangeAdd((volatile long*)&navmeshRef->refCount, -1) == 1)
                     ((PolymorphicObject*)navmeshRef)->DeletingDtor(1);
                 ++navmeshCursor;
                 --remainingNavmeshes;
@@ -350,7 +350,7 @@ char BSPathingLOSGridMap::Setup(Struct_1412010e0* refs /* src: GUESS (medium) */
                 Struct_1412010e0_newEntry* newEntry = (Struct_1412010e0_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
                 char* entryOut = (char*)newEntry;  // src: GUESS (medium)
                 if (newEntry) {
-                    newEntry->unk00 = BSPathingLOSGrid_vftable;
+                    newEntry->vtbl = BSPathingLOSGrid_vftable;
                     Struct_1412010e0_entryData* entryData = (Struct_1412010e0_entryData*)&newEntry->LOSGridCells;  // src: GUESS (medium)
                     BSTArrayHeapAllocator_ctor((char*)entryData);
                     BSTArrayBase_ctor((char*)&entryData->count);

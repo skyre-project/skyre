@@ -90,8 +90,8 @@ namespace {
 // Struct_14152a210_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152a210_material {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* sourceTexture;                        // 58  src: GUESS (low) (field of BSEffectShaderMaterial)
+    void* greyscaleTexture;                        // 60  src: GUESS (low) (field of BSEffectShaderMaterial)
 };
 static_assert(sizeof(Struct_14152a210_material) == 0x68, "Struct_14152a210_material layout");
 }
@@ -119,7 +119,7 @@ namespace {
 struct Struct_1415295f0_newRef2 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiSourceTexture)
 };
 static_assert(sizeof(Struct_1415295f0_newRef2) == 0xC, "Struct_1415295f0_newRef2 layout");
 }
@@ -227,7 +227,7 @@ namespace {
 // Struct_14152a2b0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152a2b0_object {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* particleData;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152a2b0_object) == 0x160, "Struct_14152a2b0_object layout");
 }
@@ -237,7 +237,7 @@ namespace {
 // Struct_14152adf0_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152adf0_material {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float alpha;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152adf0_material) == 0x58, "Struct_14152adf0_material layout");
 }
@@ -436,7 +436,7 @@ void BSEffectShaderProperty::LinkObject(NiStream* kStream /* name src: FO4_PDB *
             if (newRef2) {
                 NiSourceTexture* oldRef2 = curMaterial->greyscaleTexture;  // src: GUESS (medium) (previous refcounted value at +0x60)
                 if ((volatile long*)oldRef2 != &newRef2->unk00) {
-                    _InterlockedIncrement((volatile long*)&newRef2->unk08);
+                    _InterlockedIncrement((volatile long*)&newRef2->_refCount);
                     *(volatile long**)&curMaterial->greyscaleTexture = (volatile long*)ref2;
                     if (oldRef2 && _InterlockedExchangeAdd((volatile long*)&oldRef2->_refCount, 0xFFFFFFFF) == 1)
                         ((NiRefObject*)oldRef2)->DeleteThis();
@@ -719,9 +719,9 @@ __int64* BSEffectShaderProperty::GetRenderPasses_ShadowMapOrMask(BSGeometry* geo
 // sub_14152a210: r = a2->vslot1(a1->+0x78->+0x58); if (r==1) a2->vslot1(a1->+0x78->+0x60); return r.
 int BSEffectShaderProperty::ForEachTexture(void* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(14152a210);
-    int visitResult = ((BSShaderProperty__ForEachVisitor*)arVisitor)->Accept((NiSourceTexture*)((Struct_14152a210_material*)this->material)->unk58);  // src: GUESS (medium)
+    int visitResult = ((BSShaderProperty__ForEachVisitor*)arVisitor)->Accept((NiSourceTexture*)((Struct_14152a210_material*)this->material)->sourceTexture);  // src: GUESS (medium)
     if (visitResult == 1) {
-        ((BSShaderProperty__ForEachVisitor*)arVisitor)->Accept((NiSourceTexture*)((Struct_14152a210_material*)this->material)->unk60);
+        ((BSShaderProperty__ForEachVisitor*)arVisitor)->Accept((NiSourceTexture*)((Struct_14152a210_material*)this->material)->greyscaleTexture);
     }
     return visitResult;  // src: GUESS (low)
 }
@@ -843,7 +843,7 @@ uint32_t BSEffectShaderProperty::DetermineTechniqueID(BSGeometry* object /* src:
                     && (object->vertexDesc.desc & 0x200800000000000ULL) != 0 && (!alphaProp || (uint8_t)((alphaProp->alphaFlags >> 9) & 1) != 0) && (flags3 & 0x80000000ULL) > 0 && (flags3 & 0x100000000ULL) > 0;  // src: GUESS (low)
     bool flagNeedsRes = !objNotDefault ? flagBit6 : false;  // src: GUESS (low)
     bool hasNodeCheck = object != nullptr  // src: GUESS (low)
-                        && ((NiObject*)object)->AsParticlesGeom() != nullptr && ((Struct_14152a2b0_unk158*)(((Struct_14152a2b0_object*)object)->unk158))->unk68 > 0;  // src: GUESS (low)
+                        && ((NiObject*)object)->AsParticlesGeom() != nullptr && ((Struct_14152a2b0_unk158*)(((Struct_14152a2b0_object*)object)->particleData))->unk68 > 0;  // src: GUESS (low)
     bool isAlphaTypeA = false;  // src: GUESS (low)
     bool isAlphaTypeB = false;  // src: GUESS (low)
     if (alphaProp) {
@@ -899,7 +899,7 @@ uint32_t BSEffectShaderProperty::DetermineTechniqueID(BSGeometry* object /* src:
 void BSEffectShaderProperty::SetMaterialAlpha(float value /* src: GUESS (medium) */) {
     SKD_FN(14152adf0);
     BSShaderProperty* self = (BSShaderProperty*)this;
-    ((Struct_14152adf0_material*)self->material)->unk54 = value > 0.0f ? value : 0.0f;
+    ((Struct_14152adf0_material*)self->material)->alpha = value > 0.0f ? value : 0.0f;
 }
 
 // sub_141529390  name: BSEffectShaderProperty::CopyMembers  // src: GUESS (confidence: medium) (copies self into dest via base call, then allocates a new light-data object for dest)

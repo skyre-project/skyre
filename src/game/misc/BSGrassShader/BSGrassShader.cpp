@@ -58,7 +58,7 @@ namespace {
 // Struct_141522520_texHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141522520_texHolder {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* resourceView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141522520_texHolder) == 0x18, "Struct_141522520_texHolder layout");
 }
@@ -158,7 +158,7 @@ namespace {
 // Struct_141522810_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141522810_p {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* resourceView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141522810_p) == 0x18, "Struct_141522810_p layout");
 }
@@ -269,7 +269,7 @@ unsigned int BSGrassShader::SetupTechnique_141522520(unsigned int techniqueId /*
         }
     } else {
         Struct_141522520_texHolder* texHolder = (Struct_141522520_texHolder*)(*(char**)&g_pNiSourceTexture_6->rendererTexture);  // src: GUESS (low) (holder of the fallback texture)
-        void* texture = texHolder ? texHolder->unk10 : nullptr;  // src: GUESS (medium) (texture bound to the sampler slot)
+        void* texture = texHolder ? texHolder->resourceView : nullptr;  // src: GUESS (medium) (texture bound to the sampler slot)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != texture) {
             g_BSGraphics_Renderer_Init_07b70_ptr_2 = texture;
             g_BSGraphics_Renderer_Init_07b70_index |= 2u;
@@ -537,7 +537,7 @@ void BSGrassShader::SetupMaterial_141522810(BSLightingShaderMaterialBase* materi
     SKD_FN(141522810);
     (void)((void*)this);
     Struct_141522810_p* p = (Struct_141522810_p*)((NiSourceTexture*)(*(void**)&material->diffuseTexture))->rendererTexture;
-    void* val = p ? p->unk10 : nullptr;
+    void* val = p ? p->resourceView : nullptr;
     if (g_BSGraphics_Renderer_Init_07b70_ptr != val) {
         (*(uint32_t*)&g_BSGraphics_Renderer_Init_07b70_index) |= 1u;
         g_BSGraphics_Renderer_Init_07b70_ptr = val;

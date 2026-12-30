@@ -19,7 +19,7 @@ namespace {
 struct Struct_140f75330_oldRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f75330_oldRef) == 0xC, "Struct_140f75330_oldRef layout");
 }
@@ -125,7 +125,7 @@ __int64 NiBoolData::GetSequenceData(float startTime /* src: GUESS (low) */, floa
         }
         *outRef = (volatile long*)sharedRef;
         if (oldRef) {
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1);
             if ((int)ret == 1)
                 ret = ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)((void*)oldRef);
             sharedRef = copyRefAlias;

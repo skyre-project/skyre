@@ -8,7 +8,7 @@ namespace {
 // Struct_140dd91f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd91f0_p {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140dd91f0_p) == 0x25E8, "Struct_140dd91f0_p layout");
@@ -27,7 +27,7 @@ extern "C" long long sub_140dd91f0(GFxButtonCharacter* buttonCharacter /* src: G
     Struct_140dd91f0_p* p = (Struct_140dd91f0_p*)((void* (*)(void*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)(buttonCharacter);
     result = (long long)p;
     if (p) {
-        unsigned int r = (p->unk25E0 >> 0x1C) & 3u;
+        unsigned int r = (p->flags >> 0x1C) & 3u;
         if (r == 3u)
             r = 0xFFFFFFFFu;
         result = r;

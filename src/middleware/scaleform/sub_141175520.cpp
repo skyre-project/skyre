@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_141175520_p_2) == 0x138, "Struct_141175520_p_2 layou
 namespace {
 // Struct_141175520_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141175520_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC8];
     unsigned char requestQueues[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int queueIndex;                // 1F0  src: GUESS (medium)
@@ -66,7 +66,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void** sub_141175520(void** self, char flags) {
     Struct_141175520_p* p = (Struct_141175520_p*)self;
-    p->unk00 = BSResource_EntryDB_ScaleformFile_DBTraits_vftable;
+    p->vtbl = BSResource_EntryDB_ScaleformFile_DBTraits_vftable;
     long long remaining = 8;
     _m_prefetchw(&p->queueIndex);
     do {

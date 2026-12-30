@@ -6,7 +6,7 @@ namespace {
 // Struct_1412302c0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412302c0_unk30 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long door;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412302c0_unk30) == 0x18, "Struct_1412302c0_unk30 layout");
 }
@@ -20,7 +20,7 @@ extern "C" long long sub_1412302c0(_A0x9d0d3146__IsTeleportDoorOnPath* self /* s
     if (BSPathingNode_IsTeleportDoorNode(other)) {
         void* linked = self->unk08;
         Struct_1412302c0_unk30* view = (Struct_1412302c0_unk30*)other->actionAtNode;
-        self->isDoorOnPath = (char)(view->unk10 == *(long long*)linked);
+        self->isDoorOnPath = (char)(view->door == *(long long*)linked);
     } else {
         result = 1;
     }

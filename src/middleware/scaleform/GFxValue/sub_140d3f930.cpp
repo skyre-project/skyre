@@ -123,7 +123,7 @@ static_assert(sizeof(Struct_140d3f930_cur) == 0x30, "Struct_140d3f930_cur layout
 namespace {
 // Struct_140d3f930_k: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3f930_k {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     char* pLoadQueueMTHead;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3f930_k) == 0x10, "Struct_140d3f930_k layout");
@@ -403,7 +403,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
 
     for (Struct_140d3f930_k* k = (Struct_140d3f930_k*)self->pLoadQueueMTHead; k; k = (Struct_140d3f930_k*)self->pLoadQueueMTHead) {
         self->pLoadQueueMTHead = k->pLoadQueueMTHead;
-        (*(void (**)(char*, int))(k->unk00))((char*)k, 1);
+        (*(void (**)(char*, int))(k->vtbl))((char*)k, 1);
     }
 
     void** pRoot = (void**)&self->pGlobalContext;

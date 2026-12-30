@@ -17,9 +17,9 @@ namespace {
 // Struct_141059220_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141059220_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // +08
+    unsigned int capacity;  // +08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141059220_arr) == 0x18, "Struct_141059220_arr layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_141059050_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141059050_refObj {
     unsigned char _pad_0[0x150];
-    char* unk150;  // 150
+    char* motion;  // 150  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141059050_refObj) == 0x158, "Struct_141059050_refObj layout");
 }
@@ -84,7 +84,7 @@ void bhkRigidBody::Activate(long long callArgFirst /* src: GUESS (low) */, long 
         if (userData) bhkWorld_LockForWrite((char*)userData);
     }
     hkpEntity_Activate((char*)refObj);
-    (*(void (**)(void*, long long, long long))(refObj->unk150 + 0xa0))(&refObj->unk150, callArgFirst, callArgSecond);
+    (*(void (**)(void*, long long, long long))(refObj->motion + 0xa0))(&refObj->motion, callArgFirst, callArgSecond);
 }
 
 // sub_141059220  name: bhkRigidBody::AddLinkedObject  // src: GUESS (confidence: medium) (RTTI-checks obj against two classes, appends to self+0x28 array, add-refs; called from LinkObject)
@@ -117,7 +117,7 @@ void bhkRigidBody::AddLinkedObject(bhkConstraint* obj) {
             } fn;  // src: GUESS (medium) (allocator functor: vtable plus array ptr)
             fn.vt = vtbl_1417e16e8;
             fn.a = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &fn, arr->unk08, 8);  // src: GUESS (medium) (grown index, 0xffffffff = failure)
+            unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &fn, arr->capacity, 8);  // src: GUESS (medium) (grown index, 0xffffffff = failure)
             if (idx != 0xffffffff) {
                 F_(void*, *(char**)arr, (unsigned long long)idx * 8) = obj;
                 _InterlockedIncrement((volatile long*)&obj->_refCount);

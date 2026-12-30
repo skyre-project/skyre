@@ -129,7 +129,7 @@ namespace {
 // Struct_1414b3800_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414b3800_outRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b3800_outRef) == 0xC, "Struct_1414b3800_outRef layout");
 }
@@ -869,7 +869,7 @@ void BSScript__Internal__VirtualMachine::SendEventToRegisteredObjects(unsigned l
             this->DispatchMethodCall1(collected.data + idx++, (void*)eventPayload, (void*)eventContext, &outRef);
         } while (idx < collected.size);
     }
-    if (outRef && _InterlockedExchangeAdd((volatile long*)&outRef->unk08, -1) == 1)
+    if (outRef && _InterlockedExchangeAdd((volatile long*)&outRef->refCount, -1) == 1)
         ((PolymorphicObject*)outRef)->DeletingDtor(1);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
 
     unsigned long long* buf = collected.data;  // src: GUESS (medium)

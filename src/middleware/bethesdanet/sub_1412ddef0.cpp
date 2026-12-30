@@ -7,7 +7,7 @@ namespace {
 // Struct_1412ddef0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ddef0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;  // 20
+    unsigned short inlineBuffer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ddef0_a1) == 0x22, "Struct_1412ddef0_a1 layout");
 }
@@ -45,8 +45,8 @@ extern "C" void sub_1412ddef0(Struct_1412ddef0_a1* target /* src: GUESS (high) *
                                                       "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                                       "FixedString size exceeded original capacity, memory will be allocated");
                     }
-                    crt_memcpy_s_ea6b0((void*)((unsigned long long*)target)[0], 2 * ((long long)(((unsigned long long*)target)[2] - ((unsigned long long*)target)[0]) >> 1), &target->unk20, 2 * len);
-                    target->unk20 = 0;
+                    crt_memcpy_s_ea6b0((void*)((unsigned long long*)target)[0], 2 * ((long long)(((unsigned long long*)target)[2] - ((unsigned long long*)target)[0]) >> 1), &target->inlineBuffer, 2 * len);
+                    target->inlineBuffer = 0;
                 }
                 crt_memcpy_s_ea6b0((char*)((unsigned long long*)target)[0] + 2 * len, 2 * (((long long)(((unsigned long long*)target)[2] - ((unsigned long long*)target)[0]) >> 1) - len), sourceText, 2 * length);
                 *(unsigned short*)((char*)((unsigned long long*)target)[0] + 2 * newLen) = 0;

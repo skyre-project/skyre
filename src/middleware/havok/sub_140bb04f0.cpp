@@ -5,7 +5,7 @@
 namespace {
 // Struct_140bb04f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb04f0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndFlags;                 // 08  src: GUESS (low) (field of BSSynchronizedClipGenerator)
     unsigned char _pad_C[0x4];
     unsigned long long variableBindingSet;           // 10  src: GUESS (low) (field of BSSynchronizedClipGenerator)
@@ -65,12 +65,12 @@ extern "C" char* sub_140bb04f0(Struct_140bb04f0_a1* self /* src: GUESS (high) */
     self->unk20 = 0;
     self->unk24 = 0x80000000;
     self->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     self->userData = 0;
     hkStringPtr_ctor_a76c0((char*)&self->name);
     self->id = 0xFFFF;
     self->cloneState = 0;
-    self->unk00 = BSSynchronizedClipGenerator_vftable;
+    self->vtbl = BSSynchronizedClipGenerator_vftable;
     self->clipGenerator = 0;
     self->syncAnimPrefix = 0;
     self->syncClipIgnoreMarkPlacement = 0;

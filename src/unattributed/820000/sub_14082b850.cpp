@@ -5,9 +5,9 @@ namespace {
 // Struct_14082b850_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082b850_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b850_self) == 0x20, "Struct_14082b850_self layout");
 }
@@ -17,9 +17,9 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_14082b850(Struct_14082b850_self* self) {
     try {
-        char* subobj = (char*)&self->unk18;  // src: GUESS (low) (embedded member at +0x18, passed to sub_140ce0ca0)
+        char* subobj = (char*)&self->count;  // src: GUESS (low) (embedded member at +0x18, passed to sub_140ce0ca0)
         // Only clear the array and reset its count when the pointer at +8 is set.
-        if (self->unk08) {
+        if (self->entries) {
             BSScrapArrayAllocator_Deallocate(self);
             *(unsigned*)subobj = 0;
         }

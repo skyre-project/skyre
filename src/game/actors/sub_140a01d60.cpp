@@ -10,7 +10,7 @@ struct BSScript__IVirtualMachine;
 namespace {
 // Struct_140a01d60_nameArg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a01d60_nameArg {
-    void* unk00;  // 00
+    void* actorValueName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a01d60_nameArg) == 0x8, "Struct_140a01d60_nameArg layout");
 }
@@ -32,7 +32,7 @@ extern "C" char DAT_1419952c0[];
 extern "C" char DAT_1419952d0[];
 
 extern "C" void sub_140a01d60(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, int errCtxArg /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, Struct_140a01d60_nameArg* nameArg /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
-    int avIndex = ActorValueList_LookupActorValueByName(nameArg->unk00);  // src: GUESS (medium)
+    int avIndex = ActorValueList_LookupActorValueByName(nameArg->actorValueName);  // src: GUESS (medium)
     const char* msg;  // src: GUESS (medium)
     if (avIndex == 0xA4) {
         msg = str_DoesNotExist;
@@ -50,5 +50,5 @@ extern "C" void sub_140a01d60(BSScript__Internal__VirtualMachine* self /* src: G
         }
         msg = str_CannotBeModifiedInScripts;
     }
-    SkyrimScript_LogAVError(nameArg->unk00, msg, self, errCtxArg);
+    SkyrimScript_LogAVError(nameArg->actorValueName, msg, self, errCtxArg);
 }

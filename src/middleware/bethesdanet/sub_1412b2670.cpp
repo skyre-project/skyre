@@ -5,7 +5,7 @@
 namespace {
 // Struct_1412b2670_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b2670_d {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char operationProxy[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk30;                        // 30
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
@@ -60,15 +60,15 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412b2670(void* self, Struct_1412b2670_s* s) {
     Struct_1412b2670_d* d = (Struct_1412b2670_d*)self;
-    d->unk00 = BSPlatform_BSAsyncRequestBase_vftable;
+    d->vtbl = BSPlatform_BSAsyncRequestBase_vftable;
     bnet_AsyncOperationProxy_ctor_b3440(&d->operationProxy, &s->operationProxy);
     d->unk30 = s->unk30;
     BSFixedString_ctor_b1090((long long*)&d->unk38, (long long*)&s->unk38);
     d->unk40 = s->unk40;
-    d->unk00 = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_vftabl;
+    d->vtbl = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_vftabl;
     d->callbackImpl = 0;
     std_function_Reset_move_b4070(&d->callback, &s->callback);
-    d->unk00 = BSPlatform_BSDownloadRequest_vftable;
+    d->vtbl = BSPlatform_BSDownloadRequest_vftable;
     void* t4 = s->unk88;
     s->unk88 = 0;
     d->unk88 = t4;

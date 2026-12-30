@@ -8,7 +8,7 @@ namespace {
 // Struct_141792b20_DAT_143211b98: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141792b20_DAT_143211b98 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char target[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141792b20_DAT_143211b98) == 0x40, "Struct_141792b20_DAT_143211b98 layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_141792b20(void) {
         if (g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator) {
             if (g_DeferredCallbackRegistry_Flush_BSTArrayBase) {
                 unsigned int n = g_DeferredCallbackRegistry_Flush_BSTArrayBase;
-                char* s = (char*)((Struct_141792b20_DAT_143211b98*)g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator)->unk38;
+                char* s = (char*)((Struct_141792b20_DAT_143211b98*)g_DeferredCallbackRegistry_Flush_BSTArrayHeapAllocator)->target;
                 do {
                     void* o = *(void**)s;
                     if (o) {

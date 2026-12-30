@@ -30,7 +30,7 @@ struct TagScope {
 extern "C" CureEffect* sub_1405c52b0(TESObjectREFR* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, long long initC /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array base from gs:[0x58])
     unsigned idx = g_tls_index;  // src: GUESS (medium) (index into TLS array)
-    unsigned* slot = &tls[idx]->allocTag;  // src: GUESS (medium) (per-thread tag slot)
+    unsigned* slot = &tls[idx]->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope scope(slot, 0x5F);  // src: GUESS (medium) (RAII restore of the tag slot)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

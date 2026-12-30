@@ -33,7 +33,7 @@ NiPSysFieldMagnitudeCtlr* NiPSysFieldMagnitudeCtlr::CreateInstance() {
     // per-thread block indexed by DAT_14369a278
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // tag the thread-local slot for the duration of the allocation
-    TagScope tagGuard((unsigned*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TagScope tagGuard((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium)

@@ -8,7 +8,7 @@ namespace {
 struct Struct_140b06660_a2 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk20;                 // 20
+    unsigned int timestep;                 // 20  src: GUESS (medium)
     unsigned char isInitialVelocityAdded;                // 24  src: GUESS (medium)
     unsigned char isTouchingGround;                // 25  src: GUESS (medium)
     unsigned char _pad_26[0x2];
@@ -33,7 +33,7 @@ void hkbCharacterControllerModifier::getInternalState_140b06660(void* object__p)
     SKD_FN(140b06660);
     Struct_140b06660_a2* object /* src: GUESS (low) */ = (Struct_140b06660_a2*)object__p;
     (*(__m128*)&object->unk10) = *(const __m128*)((const char*)this + 0x90);
-    object->unk20 = *(const uint32_t*)&this->timestep;
+    object->timestep = *(const uint32_t*)&this->timestep;
     object->isInitialVelocityAdded = this->isInitialVelocityAdded;
     object->isTouchingGround = this->isTouchingGround;
 }

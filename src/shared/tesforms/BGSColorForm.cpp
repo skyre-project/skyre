@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_14031b550_unk00) == 0x76C, "Struct_14031b550_unk00 l
 namespace {
 // Struct_14031b550_tlsArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14031b550_tlsArray {
-    Struct_14031b550_unk00* unk00;  // 00
+    Struct_14031b550_unk00* threadBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031b550_tlsArray) == 0x8, "Struct_14031b550_tlsArray layout");
 }
@@ -83,7 +83,7 @@ bool BGSColorForm::Load(TESFile* mod /* src: GUESS (high) */) {
                     this->LoadVMData(mod);
                     break;
                 case 0x44494445: {
-                    int* tlsWord = &tlsArray->unk00->unk768;  // src: GUESS (medium)
+                    int* tlsWord = &tlsArray->threadBlock->unk768;  // src: GUESS (medium)
                     TlsWord guard = {tlsWord, *tlsWord};  // src: GUESS (medium)
                     *tlsWord = 0x65;
                     char* buf;  // src: GUESS (medium)

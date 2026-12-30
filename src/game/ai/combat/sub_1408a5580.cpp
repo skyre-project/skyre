@@ -11,7 +11,7 @@ namespace {
 // Struct_1408a5580_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a5580_owner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a5580_owner) == 0xC, "Struct_1408a5580_owner layout");
 }
@@ -60,9 +60,9 @@ extern "C" CombatPathBuilderOpen* sub_1408a5580(Struct_1408a5580_owner* owner /*
     CombatPathBuilderOpen* result;  // src: GUESS (medium)
     if (builder) {
         guard.ownedRef = (char*)owner;
-        if (owner) _InterlockedIncrement((volatile long*)&owner->unk08);  // take a ref for the builder
+        if (owner) _InterlockedIncrement((volatile long*)&owner->refCount);  // take a ref for the builder
         guard.passRef = (char*)owner;
-        if (owner) _InterlockedIncrement((volatile long*)&owner->unk08);  // second ref for pass-through
+        if (owner) _InterlockedIncrement((volatile long*)&owner->refCount);  // second ref for pass-through
         guard.flags = 3;
         builder->Construct((void**)(&guard.passRef), (volatile long**)passThrough);
         *(void**)builder = CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicyFindHideCover_CombatP_vftable;

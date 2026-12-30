@@ -6,7 +6,7 @@
 namespace {
 // Struct_1405d2f30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2f30_node {
-    long long unk00;                    // 00
+    long long activeEffect;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d2f30_node) == 0x10, "Struct_1405d2f30_node layout");
@@ -32,11 +32,11 @@ extern "C" long long sub_1405d2f30(char* self /* src: GUESS (high) */, short id 
     functor.res = 0;
     Struct_1405d2f30_node* node = (Struct_1405d2f30_node*)(*(long long* (**)(char*))(*(char**)self + 0x38))(self);  // src: GUESS (medium) list head from vfunc +0x38
     if (node) {
-        int cont = node->unk00 != 0;  // src: GUESS (medium) loop continue flag from callback result
+        int cont = node->activeEffect != 0;  // src: GUESS (medium) loop continue flag from callback result
         do {
             if (cont != 1)
                 break;
-            long long val = node->unk00;  // src: GUESS (low) list node payload passed to the callback
+            long long val = node->activeEffect;  // src: GUESS (low) list node payload passed to the callback
             cont = ((unsigned int (*)(void*, long long))((void**)functor.vt)[1])(&functor, val);
             node = (Struct_1405d2f30_node*)node->next;
         } while (node);

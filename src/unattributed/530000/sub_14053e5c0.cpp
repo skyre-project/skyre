@@ -10,7 +10,7 @@ namespace {
 // Struct_14053e5c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053e5c0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* buffer;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053e5c0_self) == 0x20, "Struct_14053e5c0_self layout");
 }
@@ -19,11 +19,11 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14053e5c0(Struct_14053e5c0_self* self, Opaque_14053e5c0_newPtr* newPtr /* src: GUESS (medium) */) {
     try {
-        Opaque_14053e5c0_newPtr* oldPtr = (Opaque_14053e5c0_newPtr*)self->unk18;  // src: GUESS (medium) old value is passed to MemoryManager::Deallocate
+        Opaque_14053e5c0_newPtr* oldPtr = (Opaque_14053e5c0_newPtr*)self->buffer;  // src: GUESS (medium) old value is passed to MemoryManager::Deallocate
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldPtr, false);
-        self->unk18 = newPtr;
+        self->buffer = newPtr;
     } catch (...) {
         throw;
     }

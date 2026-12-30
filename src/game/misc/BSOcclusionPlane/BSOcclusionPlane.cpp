@@ -88,9 +88,9 @@ namespace {
 // Struct_140fe8770_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe8770_this {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float heightAxisY;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x8];
-    float unk3C;  // 3C
+    float heightAxisZ;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe8770_this) == 0x40, "Struct_140fe8770_this layout");
 }
@@ -107,7 +107,7 @@ static_assert(sizeof(Struct_140fe93c0_frustum) == 0x64, "Struct_140fe93c0_frustu
 namespace {
 // Struct_140fe8330_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe8330_obj {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     float translationX;                        // 10  src: GUESS (medium)
     float translationY;                        // 14  src: GUESS (medium)
@@ -291,7 +291,7 @@ NiObject* BSOcclusionPlane::CreateClone(void* cloning__p /* src: GUESS (medium) 
     obj = (Struct_140fe8330_obj*)mem;
     if (mem) {
         BSOcclusionShape_ctor(mem);
-        obj->unk00 = BSOcclusionPlane_vftable;  // vtable of the new plane
+        obj->vtbl = BSOcclusionPlane_vftable;  // vtable of the new plane
         char* planeEntry = (char*)&obj->cachedPlanes;  // src: GUESS (low)
         u64 remaining = 6;  // src: GUESS (high)
         do {
@@ -381,8 +381,8 @@ void BSOcclusionPlane::UpdateVertices() {
         // Rotation terms are read as raw floats at +0x1c..+0x3c; the header types that range as bytes.
         float sizeY = this->size.y;  // src: GUESS (medium)
         float yAxisA = sizeY * this->rotation.entry[0][2];  // src: GUESS (low)
-        float yAxisB = sizeY * ((Struct_140fe8770_this*)this)->unk30;  // src: GUESS (low)
-        sizeY = sizeY * ((Struct_140fe8770_this*)this)->unk3C;
+        float yAxisB = sizeY * ((Struct_140fe8770_this*)this)->heightAxisY;  // src: GUESS (low)
+        sizeY = sizeY * ((Struct_140fe8770_this*)this)->heightAxisZ;
         float sizeX = this->size.x;  // src: GUESS (medium)
         float xAxisA = sizeX * *(float*)((char*)this + offsetof(BSOcclusionPlane, rotation.entry[0][0]));  // src: GUESS (low)
         float xAxisB = sizeX * *(float*)&this->rotation.entry[1];  // src: GUESS (low)

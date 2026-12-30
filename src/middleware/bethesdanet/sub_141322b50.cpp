@@ -7,7 +7,7 @@ namespace {
 // Struct_141322b50_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141322b50_m {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141322b50_m) == 0x1A78, "Struct_141322b50_m layout");
 }
@@ -49,7 +49,7 @@ extern "C" char* sub_141322b50(char* out /* src: GUESS (medium) */, long long re
     s.val = bnet_Account_DeviceAuthStartRequest_ctor(alloc, requestRef, rb);
     s.fn = bnet_DeleteObject_ede90;
     Struct_141322b50_m* m = (Struct_141322b50_m*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(m->unk1A70, out, &s);
+    bnet_Network_StartRequest(m->network, out, &s);
     if (s.fn) s.fn(s.val);
     s.val = 0;
     return out;

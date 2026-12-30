@@ -19,7 +19,7 @@ namespace {
 // Struct_1406444f0_BSAudioManager_GetSingleton_ca610: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406444f0_BSAudioManager_GetSingleton_ca610 {
     unsigned char _pad_0[0x16C];
-    unsigned int unk16C;  // 16C
+    unsigned int flags;  // 16C  src: GUESS (low) (field of BSAudioManager)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_1406447f0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406447f0_result {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406447f0_result) == 0x38, "Struct_1406447f0_result layout");
 }
@@ -203,7 +203,7 @@ void BGSMoviePlayer::MuteAudio() {
     TESForm* result = BGSDefaultObjectManager_GetDefaultObject(0x91);
     if (result) {
         unsigned long long soundHandle;  // sub_140cd48e0 stores a qword
-        InitPointerHolder((char*)&soundHandle, (char*)((Struct_1406447f0_result*)result)->unk30);
+        InitPointerHolder((char*)&soundHandle, (char*)((Struct_1406447f0_result*)result)->soundCategory);
         return (void)(BSSoundCategoryHandle_Pause((char*)&soundHandle, 0));
     }
     return (void)(((char*)result));
@@ -216,7 +216,7 @@ void BGSMoviePlayer::UnmuteAudio() {
     TESForm* form = BGSDefaultObjectManager_GetDefaultObject(0x91);  // src: GUESS (medium)
     if (form) {
         unsigned long long initState;  // src: GUESS (low) // sub_140cd48e0 stores a qword
-        InitPointerHolder((char*)&initState, (char*)((Struct_1406447f0_result*)form)->unk30);  // src: GUESS (low)
+        InitPointerHolder((char*)&initState, (char*)((Struct_1406447f0_result*)form)->soundCategory);  // src: GUESS (low)
         return (void)(BSSoundCategoryHandle_UnPause(&initState, 0));
     }
     return;  // src: GUESS (low)
@@ -340,8 +340,8 @@ long long BGSMoviePlayer::CreateInstance() {
         ((BGSMoviePlayer*)moviePlayer)->__vftable_BSTEventSink_ = BGSMoviePlayer_vftable_BSTEventSink;
         moviePlayer->isActivatePressed = 0;
         bool useAltPath = false;  // src: GUESS (low) flag from bits 0 and 5 of the audio manager field 0x16C
-        if (*(unsigned char*)&((Struct_1406444f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->unk16C & 1) {
-            if (((((Struct_1406444f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->unk16C) >> 5) & 1) {
+        if (*(unsigned char*)&((Struct_1406444f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->flags & 1) {
+            if (((((Struct_1406444f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->flags) >> 5) & 1) {
             } else {
                 useAltPath = true;
             }

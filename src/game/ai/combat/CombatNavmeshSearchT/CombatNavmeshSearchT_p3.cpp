@@ -267,7 +267,7 @@ namespace {
 // Struct_140860940_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140860940_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140860940_obj) == 0x10, "Struct_140860940_obj layout");
@@ -939,7 +939,7 @@ long long CombatNavmeshSearchT::Destruct_140860940() {
 
     // refcounted object at +0x168; the object's first word is its vtable, slot 0 is release
     Struct_140860940_obj* obj = (Struct_140860940_obj*)self->request;  // src: GUESS (medium)
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1) {
+    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1) {
         ((PolymorphicObject*)obj)->DeletingDtor(1);
     }
     return self->Destruct_1404e91f0();

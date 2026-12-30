@@ -15,15 +15,15 @@ static_assert(sizeof(QueueNode) == 0x18, "QueueNode layout");
 struct Struct_1405f3d60_queue {
     unsigned char _pad_0[0x48];
     QueueNode* next;                   // 48  the first entry  src: GUESS (medium)
-    CRITICAL_SECTION unk50;             // 50  guards the queue
+    CRITICAL_SECTION queueLock;             // 50  guards the queue  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_1405f3d60_queue, unk50) == 0x50, "Struct_1405f3d60_queue layout");
+static_assert(offsetof(Struct_1405f3d60_queue, queueLock) == 0x50, "Struct_1405f3d60_queue layout");
 }  // namespace
 
 extern "C" void operator_delete_sized(void* block, size_t size);  // 1415a743c: operator delete
 
 extern "C" msvc::SharedPointer* sub_1405f3d60(Struct_1405f3d60_queue* queue /* src: GUESS (high) */, msvc::SharedPointer* out /* src: GUESS (high) */) {
-    EnterCriticalSection(&queue->unk50);
+    EnterCriticalSection(&queue->queueLock);
     out->object = nullptr;
     out->count = nullptr;
     QueueNode* const node = queue->next;
@@ -42,6 +42,6 @@ extern "C" msvc::SharedPointer* sub_1405f3d60(Struct_1405f3d60_queue* queue /* s
             node->value.count->Release();
         operator_delete_sized(node, sizeof(QueueNode));
     }
-    LeaveCriticalSection(&queue->unk50);
+    LeaveCriticalSection(&queue->queueLock);
     return out;
 }

@@ -85,7 +85,7 @@ static_assert(sizeof(Struct_140eedda0_vt) == 0x178, "Struct_140eedda0_vt layout"
 namespace {
 // Struct_140eedda0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eedda0_node {
-    Struct_140eedf20_unk00* unk00;  // 00
+    Struct_140eedf20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xDC];
     unsigned int unkE4;                 // E4
     unsigned int unkE8;                 // E8
@@ -238,7 +238,7 @@ NiObject* NiSwitchNode::CreateClone(void* ctx /* src: GUESS (medium) */) {
     SKD_FN(140eed250);
     NiSwitchNode* selfBytes = this;  // src: GUESS (medium) -- raw view for the 0x14A read past the typed fields
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) -- per-thread slot table
-    int* tag = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium) -- TLS allocation tag slot
+    int* tag = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium) -- TLS allocation tag slot
     TagScope ts(tag, 0x3D);  // src: GUESS (low) -- restores the previous tag on scope exit
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -635,7 +635,7 @@ long long NiSwitchNode::UpdateRigidDownwardPass(unsigned* upd /* src: GUESS (med
         Struct_140eedda0_node* child = (Struct_140eedda0_node*)*(char**)(ret + 8 * (long long)idx);  // src: GUESS (medium) (child NiAVObject*)
         if (child) {
             if (((child->unkF4 >> 1) & 1) != 0) {
-                (*(long long (**)(void*, void*, unsigned))(child->unk00)->unk170)(child, upd, flags);
+                (*(long long (**)(void*, void*, unsigned))(child->vtbl)->unk170)(child, upd, flags);
                 idx = this->index;
             }
             NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(&this->childRevID, idx, (int*)&this->revID);
@@ -755,7 +755,7 @@ void* NiSwitchNode::InitRTTI() {
 NiSwitchNode* NiSwitchNode::Create() {
     SKD_FN(140eee1b0);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[(unsigned)(*(int*)&g_tls_index)];  // src: GUESS (medium) (TLS block for current thread)
-    int* tagSlot = (int*)&tlsBlock->allocTag;  // src: GUESS (medium) (per-thread tag word at +0x768)
+    int* tagSlot = (int*)&tlsBlock->memContext;  // src: GUESS (medium) (per-thread tag word at +0x768)
     TagScope_140eee1b0 tagGuard(tagSlot, 0x3d);  // src: GUESS (medium) (RAII restore of previous tag)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

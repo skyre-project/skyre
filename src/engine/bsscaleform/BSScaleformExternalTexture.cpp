@@ -13,7 +13,7 @@ namespace {
 // Struct_14116f480_DAT_14369b060: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14116f480_DAT_14369b060 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* imageLoader;  // 20  src: GUESS (low) (field of BSScaleformManager)
 };
 static_assert(sizeof(Struct_14116f480_DAT_14369b060) == 0x28, "Struct_14116f480_DAT_14369b060 layout");
 }
@@ -66,7 +66,7 @@ unsigned long long* BSScaleformExternalTexture::ReleaseTexture() {
     SKD_FN(14116f480);
     // Remove the texture from the loader if it was bound or the secondary slot is set.
     if (((unsigned long long*)this)[0] != 0 || BSFixedString_length((unsigned long long*)this + 2))
-        BSScaleformImageLoader_RemoveTexture(((Struct_14116f480_DAT_14369b060*)BSScaleformManager_pInstance)->unk20, this);
+        BSScaleformImageLoader_RemoveTexture(((Struct_14116f480_DAT_14369b060*)BSScaleformManager_pInstance)->imageLoader, this);
     NiTexture* texture = (NiTexture*)((unsigned long long*)this)[0];  // src: GUESS (medium)
     if (texture) {
         ((unsigned long long*)this)[0] = 0;
@@ -100,7 +100,7 @@ long long BSScaleformExternalTexture::SetTexture(volatile long* newObj /* src: G
         }
         // notify the owner that the slot now holds a texture
         if (*slot)
-            return BSScaleformImageLoader_AddTexture(((Struct_14116f480_DAT_14369b060*)BSScaleformManager_pInstance)->unk20, slot);
+            return BSScaleformImageLoader_AddTexture(((Struct_14116f480_DAT_14369b060*)BSScaleformManager_pInstance)->imageLoader, slot);
     }
     return result;  // src: GUESS (low)
 }

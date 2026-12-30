@@ -19,7 +19,7 @@ namespace {
 // Struct_140f95cd0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f95cd0_block {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f95cd0_block) == 0x10, "Struct_140f95cd0_block layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140f95cd0_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f95cd0_records {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char continuity[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f95cd0_records) == 0x20, "Struct_140f95cd0_records layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140f95f10_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f95f10_record {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char continuity[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f95f10_record) == 0x20, "Struct_140f95f10_record layout");
 }
@@ -150,13 +150,13 @@ void* NiTCBRotKey::CreateFromStream(NiStream* self /* src: GUESS (medium) */, un
     Struct_140f95cd0_records* records;  // src: GUESS (medium) (first record past the count header)
     if (block) {
         block->count = count;
-        records = (Struct_140f95cd0_records*)&block->unk08;
+        records = (Struct_140f95cd0_records*)&block->keys;
         EHVectorConstructorIterator(records, 0x40, count, NiTCBRotKey_ctor, EmptyFunction_96ce0);  // src: GUESS (low)
     } else {
         records = 0;
     }
     if (count) {
-        char* rec = (char*)&records->unk18;  // src: GUESS (medium) (cursor into record block)
+        char* rec = (char*)&records->continuity;  // src: GUESS (medium) (cursor into record block)
         do {
             // per-record init (NiAnimation::LoadBinary per known name); record starts at rec - 0x18
             NiRotKey_LoadBinary(rec - 0x18, self);
@@ -205,7 +205,7 @@ void NiTCBRotKey::SaveToStream(Struct_140f60230* self /* src: GUESS (high) */, v
     SKD_FN(140f95f10);
     Opaque_140f95f10_record* record /* src: GUESS (medium) */ = (Opaque_140f95f10_record*)record__p;
     if (count) {
-        char* cursor = (char*)((Struct_140f95f10_record*)record)->unk18;  // src: GUESS (medium) advances by 0x40 per record
+        char* cursor = (char*)((Struct_140f95f10_record*)record)->continuity;  // src: GUESS (medium) advances by 0x40 per record
         unsigned int remaining = count;  // src: GUESS (high) loop counter
         do {
             NiRotKey_SaveBinary(self, cursor - 0x18);

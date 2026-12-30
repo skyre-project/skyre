@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140890990_request) == 0x168, "Struct_140890990_reque
 namespace {
 // Struct_140890ac0_copy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140890ac0_copy {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0xF8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk100;                         // 100
     int unk104;                         // 104
@@ -332,7 +332,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
         if (copy) {
             Struct_140890ac0_src* src = (Struct_140890ac0_src*)this->request;  // src: GUESS (medium)
             PathingRequest_ctor_e32b0(copy, src);  // src: GUESS (low)
-            copy->unk00 = CombatPathingRequest_vftable;
+            copy->vtbl = CombatPathingRequest_vftable;
             copy->unk100 = src->unk100;
             copy->unk104 = src->unk104;
             copy->unk108 = src->unk108;
@@ -340,7 +340,7 @@ void* CombatPathT_Generic_FindAttackLocation_Standard_None::CloneRequest() {
             Struct_140890ac0_lockPtr* lockPtr = (Struct_140890ac0_lockPtr*)src->lockPtr;  // src: GUESS (low)
             if (lockPtr)
                 _InterlockedIncrement((volatile long*)lockPtr);
-            copy->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
+            copy->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindAttackLocat_vftable;
             Struct_140890ac0_subPtr* subPtr = (Struct_140890ac0_subPtr*)&copy->unk118;  // src: GUESS (low)
             *(void**)subPtr = src->unk118;
             Opaque_140890ac0_subReq* subReq = (Opaque_140890ac0_subReq*)src->unk118;  // src: GUESS (low)

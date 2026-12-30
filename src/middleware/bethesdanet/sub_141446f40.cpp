@@ -7,7 +7,7 @@ namespace {
 // Struct_141446f40_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141446f40_p {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0xC];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char requestHandle[0xC];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int err;                 // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141446f40_p) == 0x78, "Struct_141446f40_p layout");
@@ -17,7 +17,7 @@ extern "C" void bnet_WinHttpDownloadRequest_CloseRequestHandle(void* self);  // 
 
 extern "C" void sub_141446f40(void* self /* src: GUESS (high) */) {
     Struct_141446f40_p* p = (Struct_141446f40_p*)self;
-    if (!WinHttpQueryDataAvailable(*(HINTERNET*)&p->unk68, nullptr)) {
+    if (!WinHttpQueryDataAvailable(*(HINTERNET*)&p->requestHandle, nullptr)) {
         DWORD err = GetLastError();
         if (!p->err) {
             if (err) {

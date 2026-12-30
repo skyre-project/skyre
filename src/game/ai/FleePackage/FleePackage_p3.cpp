@@ -38,8 +38,8 @@ namespace {
 // Struct_1407badc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407badc0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* key;                        // 08  src: GUESS (medium)
+    unsigned char lockFlags;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 }
@@ -91,9 +91,9 @@ char FleePackage::EvaluateReferenceforTeleportDoor(TESObjectREFR* self_1407badc0
         return 0;
     entry = (Struct_1407badc0_entry*)self_1407badc0->GetLock();
     if (entry) {
-        if (entry->unk10 & 1) {
+        if (entry->lockFlags & 1) {
             if (!self_1407badc0->IsAnOwner((long long*)keyAddr, 1, 0)) {
-                owner = (TESKey*)entry->unk08;
+                owner = (TESKey*)entry->key;
                 if (!owner || !((unsigned char (*)(Actor* self, void* a, unsigned b, unsigned c, unsigned d, void* e))Actor_HasObjects)(keyAddr, owner, 0, 1, 0, &targetCount))
                     return 0;
             }

@@ -16,9 +16,9 @@ namespace {
 // Struct_141095260_subsystem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141095260_subsystem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int totalBytes;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* callback;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141095260_subsystem) == 0x20, "Struct_141095260_subsystem layout");
 }
@@ -26,7 +26,7 @@ extern "C" int sub_141095260(Struct_141095260_self* self /* src: GUESS (high) */
     Struct_141095260_subsystem* subsystem = (Struct_141095260_subsystem*)self->subsystem;  // src: GUESS (low)
     int count = 1;  // src: GUESS (low)
     // Invoke the callback stored at subsystem+0x18, then accumulate its result at subsystem+8.
-    int delta = (((int (*)(void*, void*, int, int*, int))subsystem->unk18))(subsystem, payload, 1, &count, 1);  // src: GUESS (medium)
-    subsystem->unk08 += delta;
+    int delta = (((int (*)(void*, void*, int, int*, int))subsystem->callback))(subsystem, payload, 1, &count, 1);  // src: GUESS (medium)
+    subsystem->totalBytes += delta;
     return delta;  // src: GUESS (low)
 }

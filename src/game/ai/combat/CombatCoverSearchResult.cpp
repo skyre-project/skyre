@@ -15,7 +15,7 @@ namespace {
 // Struct_140814640_owner_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140814640_owner_2 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140814640_owner_2) == 0x88, "Struct_140814640_owner_2 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 struct Struct_140814850_oldRef18 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140814850_oldRef18) == 0xC, "Struct_140814850_oldRef18 layout");
 }
@@ -83,7 +83,7 @@ long long CombatCoverSearchResult::Destruct() {
     (*(void**)this) = CombatCoverSearchResult_vftable;
     Struct_140814640_owner* owner = (Struct_140814640_owner*)this->coverSearch;  // src: GUESS (low)
     Struct_140816150_guardState* guard = 0;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)((Struct_140814640_owner_2*)owner)->unk80);
+    BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)((Struct_140814640_owner_2*)owner)->lock);
     owner->unk68 = 0;
     Struct_140816150_guardState* lockState = guard;  // src: GUESS (medium)
     if (lockState) {
@@ -137,7 +137,7 @@ __int64 CombatCoverSearchResult::Load(BGSLoadGameBuffer* stream /* src: FO4_PDB 
         this->coverLocation = newRef18;
         if (oldRef18) {
             // Release the old ref; return the destructor result when this was the last one.
-            if (_InterlockedExchangeAdd((volatile long*)&oldRef18->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldRef18->refCount, -1) == 1)
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)oldRef18)->DeleteThis)((void*)oldRef18);
         }
     }
@@ -151,7 +151,7 @@ CombatCoverSearchResult* CombatCoverSearchResult::DeletingDtor(unsigned int flag
     Struct_140816150_guardState* guardState;  // src: GUESS (medium)
     *((void**)this) = CombatCoverSearchResult_vftable;
     Struct_140816150_owner* owner = (Struct_140816150_owner*)this->coverSearch;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&guardState, (volatile unsigned long*)((Struct_140814640_owner_2*)owner)->unk80);
+    BSAutoLock_BSSpinLock_ctor((void**)&guardState, (volatile unsigned long*)((Struct_140814640_owner_2*)owner)->lock);
     owner->coverSearchResult = 0;
     Struct_140816150_guardState* guardRecord = guardState;  // src: GUESS (medium)
     if (guardRecord) {

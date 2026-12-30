@@ -7,12 +7,12 @@ namespace {
 // Struct_140e70040_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e70040_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* fontCacheManager;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e70040_self) == 0x10, "Struct_140e70040_self layout");
 }
 extern "C" void GFxFontCacheManagerImpl_CleanUpFont(char* self, uint64_t font);  // 140e6e460
 
 extern "C" void sub_140e70040(Struct_140e70040_self* self, uint64_t extra /* src: GUESS (low) */) {
-    GFxFontCacheManagerImpl_CleanUpFont((char*)self->unk08, extra);
+    GFxFontCacheManagerImpl_CleanUpFont((char*)self->fontCacheManager, extra);
 }

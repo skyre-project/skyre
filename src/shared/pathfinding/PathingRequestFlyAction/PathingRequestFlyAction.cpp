@@ -23,7 +23,7 @@ namespace {
 // Struct_1404f5b40_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f5b40_v4 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f5b40_v4) == 0x18, "Struct_1404f5b40_v4 layout");
 }
@@ -214,7 +214,7 @@ void PathingRequestFlyAction::Write_1404f5b40(void* object__p) {
 
     object->vtbl->writeBool(object, savedOut != nullptr);
     if (savedOut) {
-        object->vtbl->writeFormID(object, savedOut->unk14);
+        object->vtbl->writeFormID(object, savedOut->formID);
     }
 
     object->vtbl->writeFloat(object, this->targetLocation.x);

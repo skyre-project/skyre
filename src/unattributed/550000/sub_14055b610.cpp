@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14055b610_unk00) == 0x1F0, "Struct_14055b610_unk00 l
 namespace {
 // Struct_14055b610_ref60: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055b610_ref60 {
-    Struct_14055b610_unk00* unk00;  // 00
+    Struct_14055b610_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x168];
     unsigned int unk170;  // 170
     unsigned char _pad_174[0x4];
@@ -89,7 +89,7 @@ extern "C" void sub_14055b610(Struct_14055b610_base* base /* src: GUESS (medium)
     base->hiddenNode->unkF4 |= 1u;
     Struct_14055b610_ref60* ref60 = (Struct_14055b610_ref60*)base->shownNode;  // src: GUESS (medium)
     if (ref60->unk170)
-        (*(void (**)(void*, unsigned))(ref60->unk00)->unk1E8)(ref60, base->effectHandle);
+        (*(void (**)(void*, unsigned))(ref60->vtbl)->unk1E8)(ref60, base->effectHandle);
     int mode = base->mode;  // src: GUESS (low)
     if (mode) {
         float scale = base->unk78 * base->unk74;  // src: GUESS (low)

@@ -18,7 +18,7 @@ namespace {
 // Struct_1404271e0_name: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404271e0_name {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long length;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404271e0_name) == 0x18, "Struct_1404271e0_name layout");
 }
@@ -104,7 +104,7 @@ unsigned char BSResourceFaceGenBinaryFile::openForRead(unsigned long long* srcNa
         data = buf.begin;
     }
     u64 srcLen = -1;  // src: GUESS (medium) strlen of read magic
-    if (!(u64)((Struct_1404271e0_name*)name)->unk10) {
+    if (!(u64)((Struct_1404271e0_name*)name)->length) {
         char* fixedName = nullptr;  // src: GUESS (medium) name returned by owner vtable
         if (((BSResource__Stream*)owner->stream)->DoGetName(&fixedName)) {
             u64 n = -1;  // src: GUESS (low) string length

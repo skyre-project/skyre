@@ -8,7 +8,7 @@ namespace {
 // Struct_14020cc50_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020cc50_ctx {
     unsigned char _pad_0[0x160];
-    long long unk160;  // 160
+    long long canWait;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020cc50_ctx) == 0x168, "Struct_14020cc50_ctx layout");
 }
@@ -43,7 +43,7 @@ extern "C" unsigned sub_14020cc50(Struct_14020cc50_ctx* ctx /* src: GUESS (low) 
                 }
             } else {
                 // Context flag gates whether the waiter path may be taken
-                if (!ctx->unk160)
+                if (!ctx->canWait)
                     return 1;
                 state = _InterlockedCompareExchange((volatile long*)&lock->refCountAndState, 0x10000001, 1);
                 if (state == 1) {

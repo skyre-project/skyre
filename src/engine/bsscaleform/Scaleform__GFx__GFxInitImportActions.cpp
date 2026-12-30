@@ -11,7 +11,7 @@ namespace {
 // Struct_140d7f0d0_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7f0d0_x40 {
     unsigned char _pad_0[0x1D0];
-    int unk1D0;  // 1D0
+    int importCount;  // 1D0  src: GUESS (low)
 };
 }
 namespace {
@@ -57,7 +57,7 @@ void Scaleform__GFx__GFxInitImportActions::Execute(GFxSprite* m /* name src: FO4
         LeaveCriticalSection((LPCRITICAL_SECTION)lock);
         if (entry) {
             // entry flag gates the follow-up call
-            if (((Struct_140d7f0d0_x40*)(*(char**)&entry->pBindData->pDataDef->pData))->unk1D0 > 0)
+            if (((Struct_140d7f0d0_x40*)(*(char**)&entry->pBindData->pDataDef->pData))->importCount > 0)
                 GFxSprite_ExecuteImportedInitActions(m, entry);
         }
     } else {

@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_140671ed0_nodeData) == 0x128, "Struct_140671ed0_node
 namespace {
 // Struct_140671ed0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140671ed0_obj {
-    Struct_140671ed0_unk00* unk00;  // 00
+    Struct_140671ed0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x120];
     void* nextObj;  // 128  src: GUESS (low)
 };
@@ -290,7 +290,7 @@ namespace {
 // Struct_14069d190_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069d190_a1 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069d190_a1) == 0xC0, "Struct_14069d190_a1 layout");
 }
@@ -677,7 +677,7 @@ namespace {
 // Struct_1406c8690_root3D: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406c8690_root3D {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* rootNode;  // 08  src: GUESS (low)
 };
 }
 struct MemoryManager;
@@ -788,7 +788,7 @@ namespace {
 // Struct_1406d84d0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d84d0_inner {
     unsigned char _pad_0[0xF0];
-    int unkF0;  // F0
+    int wardState;  // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_1406d84d0_inner) == 0xF8, "Struct_1406d84d0_inner layout");
@@ -900,7 +900,7 @@ unsigned long long Actor::FadeSkins(void* node /* src: GUESS (medium) */, float 
     Opaque_140671ed0_ctx* ctx /* src: GUESS (low) */ = (Opaque_140671ed0_ctx*)this;
     Struct_140671ed0_obj* obj = (Struct_140671ed0_obj*)((NiAVObject*)node)->AsGeometry();  // src: GUESS (low)
     if (obj) {
-        if (!(*(long long (**)(void*))(obj->unk00)->unk88)(obj)) {
+        if (!(*(long long (**)(void*))(obj->vtbl)->unk88)(obj)) {
             BSShaderProperty* nextObj = (BSShaderProperty*)obj->nextObj;  // src: GUESS (low)
             if (nextObj)
                 nextObj->SetMaterialAlpha(delta);
@@ -1081,7 +1081,7 @@ unsigned int Actor::GetTotalInventoryValue() {
 int Actor::GetActorAssistance() {
     SKD_FN(14069d190);
     Struct_14069d190_a1* actorRecord = (Struct_14069d190_a1*)this;
-    char* obj = (char*)&actorRecord->unkB8;
+    char* obj = (char*)&actorRecord->actorValueOwner;
     return (*(float (**)(void*, int))(*(char**)obj + 0x8))(obj, 5);
 }
 
@@ -1391,7 +1391,7 @@ void Actor::AdjustArrowsInQuiver(char** root3D /* src: GUESS (medium) */, NiNode
     if (!ammo) return;
     int count = Actor_GetAmmoCount(this, ammo->object);  // src: GUESS (medium) number of arrows to show
     if (!quiver) {
-        quiver = (NiNode*)((char* (*)(void*, void*, bool))BSUtilities_GetObjectByName)(((Struct_1406c8690_root3D*)(*root3D))->unk08, &FixedStrings_GetSingleton()->arrowQuiver, true);
+        quiver = (NiNode*)((char* (*)(void*, void*, bool))BSUtilities_GetObjectByName)(((Struct_1406c8690_root3D*)(*root3D))->rootNode, &FixedStrings_GetSingleton()->arrowQuiver, true);
         if (!quiver) return;
     }
     NiAVObject* n = quiver->GetObjectByName(&FixedStrings_GetSingleton()->arrow0);  // src: GUESS (low) "Arrow" root node
@@ -1496,7 +1496,7 @@ int Actor::GetWardState() {
     if (!link) return 0;
     Struct_1406d84d0_inner* inner = link->unk08;  // src: GUESS (low)
     if (!inner) return 0;
-    return inner->unkF0;
+    return inner->wardState;
 }
 
 // sub_1406d9310  name: Actor::GetIndexedFloatGlobal  // src: GUESS (confidence: low) (switch on int index returns one of two float globals or 0.0f; first arg unused)

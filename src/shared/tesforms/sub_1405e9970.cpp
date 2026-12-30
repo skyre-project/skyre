@@ -6,7 +6,7 @@ namespace {
 // Struct_1405e9970_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e9970_target {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e9970_target) == 0x28, "Struct_1405e9970_target layout");
 }
@@ -19,6 +19,6 @@ extern "C" void sub_1405e9970(Struct_1405e9970_target* target /* src: GUESS (low
     if (target) {
         unsigned value = (unsigned short)BSAudioUtil_ClampFadeTimeSeconds(fReverbTransitionTime_Audio);  // src: GUESS (low)
         unsigned long long audioManager = BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (BSAudioManager::GetSingleton per known names)
-        ((void (*)(unsigned long long, char*, unsigned))sub_140cccf50)(audioManager, (char*)&target->unk20, value);
+        ((void (*)(unsigned long long, char*, unsigned))sub_140cccf50)(audioManager, (char*)&target->soundDescriptor, value);
     }
 }

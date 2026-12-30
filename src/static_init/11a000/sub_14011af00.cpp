@@ -7,9 +7,9 @@ namespace {
 // Struct_14011af00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011af00_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011af00_a1) == 0x14, "Struct_14011af00_a1 layout");
 }
@@ -31,9 +31,9 @@ struct AllocFunctor {
 extern "C" unsigned sub_14011af00(Struct_14011af00_a1* entryList /* src: GUESS (medium) */) {
     try {
         AllocFunctor f(((void*)entryList));
-        return BSTArrayBase_AddUninitialized((unsigned*)&entryList->unk10,
+        return BSTArrayBase_AddUninitialized((unsigned*)&entryList->count,
                              reinterpret_cast<IAllocatorFunctor*>(&f),
-                             entryList->unk08, 8);
+                             entryList->capacity, 8);
     } catch (...) {
         throw;
     }

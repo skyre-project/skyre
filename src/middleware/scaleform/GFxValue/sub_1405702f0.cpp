@@ -8,10 +8,10 @@ namespace {
 // Struct_1405702f0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405702f0_p {
     unsigned char _pad_0[0x98];
-    void* unk98;                        // 98
+    void* objectInterface;                        // 98  src: GUESS (medium)
     unsigned int flags;                 // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
-    void* unkA8;  // A8
+    void* displayObject;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405702f0_p) == 0xB0, "Struct_1405702f0_p layout");
 }
@@ -21,5 +21,5 @@ extern "C" bool sub_1405702f0(Struct_1405702f0_p* movieObject /* src: GUESS (med
     Struct_1405702f0_p* p = movieObject;
     unsigned flags = p->flags;
     char resolve = ((unsigned char)flags & 0x8f) == 8;
-    return GFxValue_ObjectInterface_SetMember((void**)p->unk98, (char*)p->unkA8, key, replacement, resolve);
+    return GFxValue_ObjectInterface_SetMember((void**)p->objectInterface, (char*)p->displayObject, key, replacement, resolve);
 }

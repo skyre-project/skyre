@@ -8,9 +8,9 @@ namespace {
 // Struct_140ecc800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecc800_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int lock;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecc800_self) == 0x30, "Struct_140ecc800_self layout");
 }
@@ -32,6 +32,6 @@ struct SpinGuard {
 }
 extern "C" long long sub_140ecc800(Struct_140ecc800_self* self, long long readBuffer /* src: GUESS (low) */, long long count /* src: GUESS (low) */, s64 offset /* src: GUESS (low) */, long long outRead /* src: GUESS (low) */) throw(...) {
     // Lock dword at +4 guards the forwarded call on the sub-object at +0x28.
-    SpinGuard g((volatile long*)&self->unk04);
-    return BSBufferedStream_Read(&self->unk28, readBuffer, count, offset, outRead);
+    SpinGuard g((volatile long*)&self->lock);
+    return BSBufferedStream_Read(&self->stream, readBuffer, count, offset, outRead);
 }

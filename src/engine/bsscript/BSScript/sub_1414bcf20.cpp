@@ -8,7 +8,7 @@ struct Struct_1414bcf20_node {
     unsigned char _pad_0[0x8];
     char* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char selfVariable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414bcf20_node) == 0x30, "Struct_1414bcf20_node layout");
 }
@@ -25,7 +25,7 @@ extern "C" char BSScript_Stack_PopFrame(void* a);  // 14149e420
 extern "C" void sub_1414bcf20(Opaque_1414bcf20_ctx* ctx /* src: GUESS (low) */, Struct_14149c7d0* apStack /* name src: FO4_PDB */) {
     Struct_1414bcf20_node* node = (Struct_1414bcf20_node*)*(char**)&apStack->topFrame;  // src: GUESS (medium)
     while (node) {
-        Opaque_1414bcf20_resolved* resolved = (Opaque_1414bcf20_resolved*)*(void**)BSScript_Variable_AsObjectReference(&node->unk28);  // src: GUESS (medium)
+        Opaque_1414bcf20_resolved* resolved = (Opaque_1414bcf20_resolved*)*(void**)BSScript_Variable_AsObjectReference(&node->selfVariable);  // src: GUESS (medium)
         if (resolved)
             BSScript_Object_UnlockForRunning(resolved, apStack);
         node = (Struct_1414bcf20_node*)node->next;

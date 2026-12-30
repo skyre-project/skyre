@@ -6,7 +6,7 @@ namespace {
 // Struct_1413d83f0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d83f0_o {
     unsigned char _pad_0[0x78];
-    long long unk78;  // 78
+    long long operation;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x10];
     long long error;  // 90  src: GUESS (low)
 };
@@ -33,7 +33,7 @@ extern "C" void* sub_1413d83f0(void* object /* src: GUESS (low) */, long long er
     g.st = 1;
     Struct_1413d83f0_o* o = (Struct_1413d83f0_o*)*callback;
     o->error = error;
-    o->unk78 = ((long long*)object)[1];
+    o->operation = ((long long*)object)[1];
     long long v8 = *callback;
     void (*callbackFn)(long long) = (void (*)(long long))callback[1];
     callback[0] = 0;

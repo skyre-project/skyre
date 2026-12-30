@@ -26,7 +26,7 @@ namespace {
 // Struct_140667a50_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140667a50_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140667a50_obj) == 0xC, "Struct_140667a50_obj layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140668540_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140668540_refCounted {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668540_refCounted) == 0xC, "Struct_140668540_refCounted layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_140668640_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140668640_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668640_obj) == 0xC, "Struct_140668640_obj layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_140668730_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140668730_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668730_refObj) == 0x10, "Struct_140668730_refObj layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_1406688f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406688f0_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406688f0_obj) == 0xC, "Struct_1406688f0_obj layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_140668a90_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140668a90_refObj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668a90_refObj) == 0x2C, "Struct_140668a90_refObj layout");
 }
@@ -191,7 +191,7 @@ namespace {
 // Struct_140668e20_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140668e20_refObj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668e20_refObj) == 0x2C, "Struct_140668e20_refObj layout");
 }
@@ -241,7 +241,7 @@ namespace {
 // Struct_140669280_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140669280_refA {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140669280_refA) == 0x2C, "Struct_140669280_refA layout");
 }
@@ -249,7 +249,7 @@ namespace {
 // Struct_140669280_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140669280_refB {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140669280_refB) == 0xC, "Struct_140669280_refB layout");
 }
@@ -283,7 +283,7 @@ namespace {
 // Struct_1406693a0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406693a0_refCounted {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406693a0_refCounted) == 0xC, "Struct_1406693a0_refCounted layout");
 }
@@ -313,7 +313,7 @@ void TaskQueueInterface::QueueReferenceUpdate(void* obj__p) {
     Rec record;  // src: GUESS (medium)
     record.tag = 3;
     record.obj = (char*)obj;
-    _InterlockedIncrement((volatile long*)&obj->unk08);
+    _InterlockedIncrement((volatile long*)&obj->refCount);
     TaskQueueInterface_TryQueueTask(self, &record);
 }
 
@@ -448,7 +448,7 @@ void TaskQueueInterface::QueueRefCountedTask(void* refCounted__p, int value /* s
     Struct_140668540_refCounted* refCounted /* src: GUESS (medium) */ = (Struct_140668540_refCounted*)refCounted__p;
     if (refCounted) {
         // take a reference on the object before the record is handed off
-        _InterlockedIncrement((volatile long*)&refCounted->unk08);
+        _InterlockedIncrement((volatile long*)&refCounted->refCount);
         Msg m;  // src: GUESS (medium)
         m.obj = refCounted;
         m.tag = 0x24;
@@ -486,7 +486,7 @@ void TaskQueueInterface::QueueObjectFloatTask(void* obj__p, float value /* src: 
     };
     if (obj) {
         // Take a reference on obj (refcount at +8) before queuing the message.
-        _InterlockedIncrement((volatile long*)&obj->unk08);
+        _InterlockedIncrement((volatile long*)&obj->refCount);
         Msg msg;  // src: GUESS (high)
         msg.p = (char*)obj;
         msg.f = value;
@@ -519,7 +519,7 @@ void TaskQueueInterface::QueueReferenceTask(void* refObj__p, char flagB /* src: 
     r.b = flagB;
     r.c = flagC;
     // Take a reference on refObj (refcount at +8) before handing the record to the callee.
-    _InterlockedIncrement((volatile long*)((Struct_140668730_refObj*)refObj)->unk08);
+    _InterlockedIncrement((volatile long*)((Struct_140668730_refObj*)refObj)->refCount);
     TaskQueueInterface_TryQueueTask(self, &r);
 }
 
@@ -571,7 +571,7 @@ void TaskQueueInterface::QueueTask_1406688f0(void* obj__p) {
     rec.p = (char*)obj;
     // +8 of obj is a refcount; bump it before the callee takes the record
     if (obj)
-        _InterlockedIncrement((volatile long*)&obj->unk08);
+        _InterlockedIncrement((volatile long*)&obj->refCount);
     ((void (*)(void* self /* src: GUESS (high) */, void* arg /* src: GUESS (medium) */))TaskQueueInterface_TryQueueTask)(self, &rec);
 }
 
@@ -600,7 +600,7 @@ void TaskQueueInterface::QueueRefTask(void* refObj__p) {
     rec.obj = (char*)refObj;
     if (refObj)
         // refcount bump at +0x28 so the callee can own a reference
-        _InterlockedIncrement((volatile long*)&refObj->unk28);
+        _InterlockedIncrement((volatile long*)&refObj->refCount);
     TaskQueueInterface_TryQueueTask(self, &rec);
 }
 
@@ -669,7 +669,7 @@ void TaskQueueInterface::QueueTaskWithRef(void* refObj__p) {
     Struct_140668e20_refObj* refObj /* src: GUESS (medium) */ = (Struct_140668e20_refObj*)refObj__p;
     if (refObj) {
         // refcount at +0x28 is bumped before the object is handed off
-        _InterlockedIncrement((volatile long*)&refObj->unk28);
+        _InterlockedIncrement((volatile long*)&refObj->refCount);
         Tmp88 msg;  // src: GUESS (low)
         msg.p = (char*)refObj;
         msg.tag = 0x34;
@@ -776,9 +776,9 @@ void TaskQueueInterface::QueueRefCountedRequest(void* refA__p, void* refB__p) {
     blk.b = refB;
     // addref both referenced objects before handing the block off
     if (refA)
-        _InterlockedIncrement((volatile long*)&refA->unk28);
+        _InterlockedIncrement((volatile long*)&refA->refCount);
     if (refB)
-        _InterlockedIncrement((volatile long*)&refB->unk08);
+        _InterlockedIncrement((volatile long*)&refB->refCount);
     TaskQueueInterface_TryQueueTask(self, &blk);
 }
 
@@ -829,7 +829,7 @@ void TaskQueueInterface::PostRefCountedMessage(void* refCounted__p) {
     } request;  // src: GUESS (low)
     request.kind = 0x56;
     request.target = (char*)refCounted;
-    _InterlockedIncrement((volatile long*)&refCounted->unk08);
+    _InterlockedIncrement((volatile long*)&refCounted->refCount);
     TaskQueueInterface_TryQueueTask(self, &request);
 }
 

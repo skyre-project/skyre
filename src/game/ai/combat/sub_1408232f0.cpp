@@ -6,7 +6,7 @@ namespace {
 // Struct_1408232f0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408232f0_target {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float score;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408232f0_target) == 0x1C, "Struct_1408232f0_target layout");
 }
@@ -25,5 +25,5 @@ extern "C" bool sub_1408232f0(float* rangeData /* src: GUESS (low) */, Struct_14
     // Vfunc at +0x58 gates the test; nonzero means the target is not visible.
     if ((*(int (**)(void*))(*(char**)target + 0x58))(target) != 0)
         return false;
-    return (fCombatInventoryEquipmentMinScoreMult * rangeData[7]) <= target->unk18;
+    return (fCombatInventoryEquipmentMinScoreMult * rangeData[7]) <= target->score;
 }

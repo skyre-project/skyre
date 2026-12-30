@@ -32,7 +32,7 @@ namespace {
 // Struct_140fba980_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fba980_src {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldTransform;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fba980_src) == 0x80, "Struct_140fba980_src layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140fba140_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fba140_clone {
     unsigned char _pad_0[0x48];
-    unsigned int unk48;  // 48
+    unsigned int radius;  // 48  src: GUESS (low) (field of NiPSysSphericalCollider)
 };
 static_assert(sizeof(Struct_140fba140_clone) == 0x4C, "Struct_140fba140_clone layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140fba980_colliderObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fba980_colliderObj {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldTransform;  // 7C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fba980_colliderObj) == 0x80, "Struct_140fba980_colliderObj layout");
 }
@@ -185,7 +185,7 @@ char* NiPSysSphericalCollider::CreateClone(char* ctx /* src: GUESS (low) */) {
     Struct_140fba140_clone* clone = (Struct_140fba140_clone*)new ClonedObj();  // src: GUESS (medium)
     this->NiPSysCollider::CopyMembers((char*)clone, ctx);  // src: GUESS (low)
     // Copies the 0x48 slot as a raw dword (header types it as float; kept as-is for identical codegen)
-    clone->unk48 = *(uint32_t*)&this->radius;
+    clone->radius = *(uint32_t*)&this->radius;
     return (char*)clone;  // src: GUESS (low)
 }
 
@@ -388,7 +388,7 @@ long long NiPSysSphericalCollider::Update(float extraFloat /* src: GUESS (low) *
 // NiTransform = 13 floats: rotate[9], translate[3], scale.
 char NiPSysSphericalCollider::UpdateCachedTransforms() {
     SKD_FN(140fba980);
-    char r = NiTransform_IsDifferent((float*)&this->lastColliderTransform[0], &((Struct_140fba980_colliderObj*)this->colliderObj)->unk7C);
+    char r = NiTransform_IsDifferent((float*)&this->lastColliderTransform[0], &((Struct_140fba980_colliderObj*)this->colliderObj)->worldTransform);
     if (!r) {
         r = NiTransform_IsDifferent((float*)&this->lastPSysTransform[0], (const float*)&this->manager->target->world);
         if (!r) goto tail;
@@ -400,7 +400,7 @@ char NiPSysSphericalCollider::UpdateCachedTransforms() {
         tmp.m[11] = 0.0f;
         Struct_140fba980_src* src = (Struct_140fba980_src*)this->colliderObj;
         if (src) {
-            const float* s = &src->unk7C;
+            const float* s = &src->worldTransform;
             for (int i = 0; i < 13; ++i) tmp.m[i] = s[i];
         } else {
             NiTransform_MakeIdentity((char*)&tmp);

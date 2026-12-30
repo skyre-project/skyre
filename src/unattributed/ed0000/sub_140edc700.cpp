@@ -14,16 +14,16 @@ namespace {
 // Struct_140edc700_subObject: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140edc700_subObject {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140edc700_subObject) == 0x20, "Struct_140edc700_subObject layout");
 }
 extern "C" int sub_140edc700(Struct_140edc700_owner* owner /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */) {
     Struct_140edc700_subObject* subObject = (Struct_140edc700_subObject*)owner->subObject;  // sub-object stored at +0x2a0  // src: GUESS (medium)
     int count = 4;  // passed by pointer; callee may update it (src: GUESS (low))
-    int result = (((int (*)(void*, long long, int, int*, int))subObject->unk18))(subObject, arg2, 4, &count, 1);  // src: GUESS (low)
-    subObject->unk08 += result;  // accumulate returned value into sub-object +0x8
+    int result = (((int (*)(void*, long long, int, int*, int))subObject->writeFunc))(subObject, arg2, 4, &count, 1);  // src: GUESS (low)
+    subObject->position += result;  // accumulate returned value into sub-object +0x8
     return result;
 }

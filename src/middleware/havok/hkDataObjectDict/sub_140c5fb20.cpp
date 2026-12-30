@@ -6,7 +6,7 @@ namespace {
 // Struct_140c5fb20_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5fb20_tbl_el {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long memberValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -20,5 +20,5 @@ extern "C" long long sub_140c5fb20(hkDataObjectDict* self /* src: LE_MAP */, Opa
     } o;
     hkDataObjectDict_readAccess(self, &o, handle, 10);
     char* tbl = (char*)self->memberEntries;
-    return ((Struct_140c5fb20_tbl_el*)tbl)[(long long)o.b].unk08;
+    return ((Struct_140c5fb20_tbl_el*)tbl)[(long long)o.b].memberValue;
 }

@@ -16,7 +16,7 @@ namespace {
 // Struct_140992200_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140992200_objectReference {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0;  // E0
+    unsigned char furnitureType;  // E0  src: GUESS (low)
 };
 }
 struct UIMessageQueue;
@@ -33,7 +33,7 @@ namespace {
 // Struct_1409920a0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409920a0_form {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409920a0_form) == 0x28, "Struct_1409920a0_form layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1409920a0_f: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409920a0_f {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundOutputModel[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409920a0_f) == 0x28, "Struct_1409920a0_f layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140992170_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140992170_node {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundOutputModel[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140992170_node) == 0x28, "Struct_140992170_node layout");
 }
@@ -100,7 +100,7 @@ void UIUtils::ShowCraftingMenu(TESObjectREFR* self) {
         if (!TESObjectREFR_IsFurniture_ffa40(self))  // src: GUESS (low)
             return;
         // state byte at +0xE0 of the sub-object behind data.objectReference
-        const unsigned char objectState = ((Struct_140992200_objectReference*)self->data.objectReference)->unkE0;  // src: GUESS (medium)
+        const unsigned char objectState = ((Struct_140992200_objectReference*)self->data.objectReference)->furnitureType;  // src: GUESS (medium)
         if ((unsigned char)(objectState - 1) > 4 && objectState != 7)
             return;
         priority = 1;
@@ -130,7 +130,7 @@ void UIUtils::PlayMenuSound(Struct_1401bb0c0* arg /* src: GUESS (low) */) {
         rec.flag = 0;
         BSAudioManager_GetSoundHandle((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), &rec, &static_cast<BSISoundDescriptor&>(*o), 0x10);
         TESForm* f = BGSDefaultObjectManager_GetDefaultObject(0x97);  // src: GUESS (medium) -- form 0x97 lookup result
-        if (f) t = (BSISoundOutputModel*)((Struct_1409920a0_f*)f)->unk20;
+        if (f) t = (BSISoundOutputModel*)((Struct_1409920a0_f*)f)->soundOutputModel;
         BSSoundHandle_SetOutputModel(&rec, t);
         BSSoundHandle_Play(&rec);
         return;
@@ -138,7 +138,7 @@ void UIUtils::PlayMenuSound(Struct_1401bb0c0* arg /* src: GUESS (low) */) {
     Struct_1409920a0_form* form = (Struct_1409920a0_form*)TESForm_GetFormByEditorID((const char*)arg);  // src: GUESS (medium) -- resolved form, byte-offset use kept
     if (form && ((TESForm*)form)->formType == 0x6d) {
         Rec2_1409920a0 musicEventRef;  // src: GUESS (medium) -- {form+0x20, 0} event payload
-        musicEventRef.form = (char*)&form->unk20;
+        musicEventRef.form = (char*)&form->musicType;
         musicEventRef.state = 0;
         g_pBSMusicManager->v1(&musicEventRef, 0);
     }
@@ -159,7 +159,7 @@ void UIUtils::PlayMenuSound_140992170(BGSSoundDescriptorForm* self /* src: GUESS
         // Fill the record from the sound data at self+0x20.
         audioMgr->GetSoundHandle((int*)&rec, &static_cast<BSISoundDescriptor&>(*self), 0x10);
         TESForm* node = BGSDefaultObjectManager_GetDefaultObject(0x97);  // src: GUESS (low)
-        if (node != 0) outModel = (BSISoundOutputModel*)((Struct_140992170_node*)node)->unk20;
+        if (node != 0) outModel = (BSISoundOutputModel*)((Struct_140992170_node*)node)->soundOutputModel;
         BSSoundHandle_SetOutputModel(&rec, outModel);
         BSSoundHandle_Play(&rec);
     }

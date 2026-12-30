@@ -6,7 +6,7 @@ namespace {
 // Struct_1406ba450_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ba450_entries {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pathingSolution[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ba450_entries) == 0x10, "Struct_1406ba450_entries layout");
 }
@@ -17,7 +17,7 @@ struct Struct_1406ba450_self {
     unsigned char _pad_0[0x8];
     char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ba450_self) == 0x20, "Struct_1406ba450_self layout");
 }
@@ -30,10 +30,10 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 extern "C" __int64 sub_1406ba450(Struct_1406ba450_self* self /* src: GUESS (medium) */) {
     Struct_1406ba450_entries* entries = (Struct_1406ba450_entries*)self->entries;  // src: GUESS (medium)
-    unsigned* countPtr = (unsigned*)&self->unk18;  // src: GUESS (medium)
+    unsigned* countPtr = (unsigned*)&self->entryCount;  // src: GUESS (medium)
     if (entries) {
         if (*countPtr) {
-            char** entry = (char**)&entries->unk08;  // src: GUESS (medium)
+            char** entry = (char**)&entries->pathingSolution;  // src: GUESS (medium)
             unsigned long long remaining = *countPtr;  // src: GUESS (medium)
             do {
                 MovementControllerAI* refObj = (MovementControllerAI*)(*entry);  // src: GUESS (medium) // refcounted object; drop one ref

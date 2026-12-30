@@ -21,7 +21,7 @@ namespace {
 // Struct_1411ff670_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ff670_self {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char openNodeBuckets[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSNavmeshSearch)
 };
 static_assert(sizeof(Struct_1411ff670_self) == 0x80, "Struct_1411ff670_self layout");
 }
@@ -69,7 +69,7 @@ BSNavmeshSearch* BSNavmeshSearch::Construct() {
         *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
         *(void**)&this->nodeMapEntries = 0;
         this->searchQueueMaxFitness = 0xBF800000u;
-        crt_memset(((Struct_1411ff670_self*)self)->unk78, 0, 0xA0);  // zeroes the 0xA0-byte search block
+        crt_memset(((Struct_1411ff670_self*)self)->openNodeBuckets, 0, 0xA0);  // zeroes the 0xA0-byte search block
         *(void**)&this->bestNodeSoFar = 0;
         *(void**)&this->lastSearchedNode = 0;
         *(void**)&this->startAStarNode = 0;

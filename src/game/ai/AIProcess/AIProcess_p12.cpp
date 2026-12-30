@@ -198,7 +198,7 @@ namespace {
 // Struct_1406ea1f0_item2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ea1f0_item2 {
     unsigned char _pad_0[0x14];
-    int unk14;                          // 14
+    int formId;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ea1f0_item2) == 0x18, "Struct_1406ea1f0_item2 layout");
 }
@@ -256,7 +256,7 @@ extern "C" unsigned int Actor_WarpTo(Actor*, void*, float, float, TESObjectCELL*
 namespace {
 // Struct_1406eb1a0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406eb1a0_dst {
-    void* unk00;                        // 00
+    void* form;                        // 00  src: GUESS (medium)
     void* equipSlot;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406eb1a0_dst) == 0x10, "Struct_1406eb1a0_dst layout");
@@ -547,7 +547,7 @@ namespace {
 // Struct_1406f6cd0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f6cd0_node {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f6cd0_node) == 0x28, "Struct_1406f6cd0_node layout");
 }
@@ -1331,7 +1331,7 @@ void AIProcess::ClearObjectFromAcquireList(int formId /* src: GUESS (medium) */)
             if (!item2) {
                 return;
             }
-            if (item2->unk14 == formId) {
+            if (item2->formId == formId) {
                 if (prev2) {
                     LN* nextHead2 = prev2->next;
                     if (nextHead2 || prev2->item) {
@@ -1568,7 +1568,7 @@ void AIProcess::SetEquippedItem(TESForm* entry /* src: GUESS (medium) */, BGSEqu
     newIndex = BSTArrayBase_AddUninitialized(&self->unkB0, &functor, self->unkA8, 0x10);
   } catch (...) { throw; }
   Struct_1406eb1a0_dst* dst = &((Struct_1406eb1a0_dst*)self->unkA0)[(unsigned long long)newIndex];  // src: GUESS (medium)
-  dst->unk00 = entry;
+  dst->form = entry;
   dst->equipSlot = equipSlot;
   if (equipSlot->CheckForSlotConflict((BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot()) != 0) *(void**)&self->unkF0 = entry;
   if (equipSlot->CheckForSlotConflict((BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot()) != 0) *(void**)&self->unkF8 = entry;
@@ -2229,7 +2229,7 @@ void AIProcess::StartTorchSound(void** followTarget /* src: GUESS (medium) */) {
         if (node) {
           HighProcessData* ownerAgain = this->high;  // src: GUESS (low)
           BSAudioManager* manager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // BSAudioManager::GetSingleton (src: GUESS (low))
-          manager->GetSoundHandle((int*)&ownerAgain->soundHandles[1], &node->unk20, 0);  // BSAudioManager::GetSoundHandle (src: GUESS (low))
+          manager->GetSoundHandle((int*)&ownerAgain->soundHandles[1], &node->soundDescriptor, 0);  // BSAudioManager::GetSoundHandle (src: GUESS (low))
           NiNode* followNode = (NiNode*)((*(void* (**)(void*))((char*)*followTarget + 0x380))(followTarget));  // src: GUESS (low)
           BSSoundHandle_SetObjectToFollow(&this->high->soundHandles[1], followNode);  // BSSoundHandle::SetObjectToFollow
           BSSoundHandle_Play(&this->high->soundHandles[1]);  // BSSoundHandle::Play

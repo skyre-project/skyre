@@ -20,7 +20,7 @@ namespace {
 // Struct_140f85500_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f85500_oldRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f85500_oldRef) == 0x10, "Struct_140f85500_oldRef layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140f85770_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f85770_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f85770_ref) == 0x10, "Struct_140f85770_ref layout");
 }
@@ -126,7 +126,7 @@ namespace {
 // Struct_140f859c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f859c0_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char keyCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f859c0_p) == 0x18, "Struct_140f859c0_p layout");
 }
@@ -192,7 +192,7 @@ long long NiQuaternionInterpolator::SetSourceRef(NiStream* source /* src: GUESS 
         this->quaternionData = (NiRotData*)newRef;
         if (oldRef) {
             // refcount at +8; the last reference releases through the object's vtable slot 1
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1);
             if ((int)ret == 1)
                 return ((long long (*)(char*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)((char*)oldRef);
         }
@@ -260,7 +260,7 @@ NiQuaternionInterpolator* NiQuaternionInterpolator::Construct_140f85770(void* re
                      _mm_loadu_si128((const __m128i*)g_NiQuaternion_2));
     this->quaternionData = (NiRotData*)(ref);
     if (ref)
-        _InterlockedIncrement((volatile long*)((Struct_140f85770_ref*)ref)->unk08);  // AddRef on stored ref
+        _InterlockedIncrement((volatile long*)((Struct_140f85770_ref*)ref)->refCount);  // AddRef on stored ref
     this->lastIdx = 0;  // dword zero-init
     return this;
 }
@@ -470,7 +470,7 @@ uint32_t NiQuaternionInterpolator::GetKeyCount_140f859c0() {
     const void* self = (const void*)this;
     const Struct_140f859c0_p* p = (Struct_140f859c0_p*)*reinterpret_cast<const char* const*>(static_cast<const char*>(self) + 0x28);
     if (p)
-        return *(const uint32_t*)&p->unk10;
+        return *(const uint32_t*)&p->keyCount;
     return 0;
 }
 

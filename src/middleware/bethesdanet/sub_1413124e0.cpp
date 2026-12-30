@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_1413124e0_callback) == 0x8, "Struct_1413124e0_callba
 // the callback payload; this function only stores the client into it; src: SHAPE (unk<offset>)
 struct Struct_1413124e0_payload {
     unsigned char _pad_0[0x4C0];
-    unsigned long long unk4C0;  // 4C0  // src: GUESS (confidence: low) (receives the client/account value)
+    unsigned long long userID;  // 4C0  // src: GUESS (confidence: low) (receives the client/account value); name src: GUESS (low)
 };
-static_assert(offsetof(Struct_1413124e0_payload, unk4C0) == 0x4C0, "Struct_1413124e0_payload layout");
+static_assert(offsetof(Struct_1413124e0_payload, userID) == 0x4C0, "Struct_1413124e0_payload layout");
 
 // msvc std::_Ref_count_base; src: SHAPE (vtable, uses at 08, weaks at 0C)
 struct Struct_1413124e0_refCount {
@@ -98,7 +98,7 @@ extern "C" void* sub_1413124e0(Opaque_1413124e0_operation* out /* src: GUESS (hi
 
     Struct_1413124e0_owned owned;
     TakeCallback(callback, &owned);
-    ((Struct_1413124e0_payload*)owned.ptr)->unk4C0 = client;
+    ((Struct_1413124e0_payload*)owned.ptr)->userID = client;
 
     Struct_1413124e0_shared session;
     bnet_UserRegistry_Find(&session, client);

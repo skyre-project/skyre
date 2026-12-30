@@ -11,7 +11,7 @@ namespace {
 // Struct_140127de0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140127de0_self {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
+    long long loadID;                    // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140127de0_self) == 0x28, "Struct_140127de0_self layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140127de0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140127de0_v6 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140127de0_v6) == 0x10, "Struct_140127de0_v6 layout");
@@ -38,12 +38,12 @@ extern "C" void sub_140127de0(MemoryManager* self, void** payload /* src: GUESS 
         if (r) {
             *(int*)&self->heapsByContext = 2;
             long long v = g_InitStaticBuffer200_ptr;
-            ((Struct_140127de0_self*)self)->unk20 = v;
+            ((Struct_140127de0_self*)self)->loadID = v;
             g_InitStaticBuffer200_ptr = v + 1;
         }
     }
     Struct_140127de0_v6* object = (Struct_140127de0_v6*)*payload;
-    if (object && _InterlockedExchangeAdd((long*)&object->unk08, -1) == 1) {
+    if (object && _InterlockedExchangeAdd((long*)&object->refCount, -1) == 1) {
         if (object)
             ((PolymorphicObject*)object)->DeletingDtor(1);
     }

@@ -225,7 +225,7 @@ namespace {
 // Struct_140fd1a80_loaderRegistry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd1a80_loaderRegistry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd1a80_loaderRegistry) == 0x18, "Struct_140fd1a80_loaderRegistry layout");
 }
@@ -237,7 +237,7 @@ namespace {
 // Struct_140fd1a80_bucketNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd1a80_bucketNode {
     void* next;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
+    void* key;                        // 08  src: GUESS (medium)
     void* createFn;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd1a80_bucketNode) == 0x18, "Struct_140fd1a80_bucketNode layout");
@@ -256,7 +256,7 @@ namespace {
 // Struct_140fd1cc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd1cc0_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd1cc0_self) == 0x18, "Struct_140fd1cc0_self layout");
 }
@@ -651,10 +651,10 @@ int BSStream::RegisterLoadersINI(const char* apINIFilePath /* name src: FO4_PDB 
             if (GetPrivateProfileStringA(str_Loaders, sectionEntry, str_Empty_19, loaderName, 0x80, iniPath)) {
                 loaderRegistry = (Struct_140fd1a80_loaderRegistry*)NiStream_ms_pkLoaders;
                 unsigned idx = (*(unsigned (**)(void*, const char*))(*(char**)loaderRegistry + 8))(loaderRegistry, loaderName);  // src: GUESS (medium) hash bucket index of loaderName
-                bucketNode = (Struct_140fd1a80_bucketNode*)*(char**)(loaderRegistry->unk10 + 8 * (unsigned long long)idx);
+                bucketNode = (Struct_140fd1a80_bucketNode*)*(char**)(loaderRegistry->buckets + 8 * (unsigned long long)idx);
                 if (bucketNode) {
                     // Walk the bucket chain until a node matches the loader name.
-                    while (!(*(unsigned char (**)(void*, const char*, void*))(*(char**)loaderRegistry + 0x10))(loaderRegistry, loaderName, bucketNode->unk08)) {
+                    while (!(*(unsigned char (**)(void*, const char*, void*))(*(char**)loaderRegistry + 0x10))(loaderRegistry, loaderName, bucketNode->key)) {
                         bucketNode = (Struct_140fd1a80_bucketNode*)bucketNode->next;
                         if (!bucketNode)
                             goto LABEL_21;
@@ -688,7 +688,7 @@ long long BSStream::GetCreatorFunction(long long apObjectName /* name src: FO4_P
     Struct_140fd1cc0_self* self = (Struct_140fd1cc0_self*)NiStream_ms_pkLoaders;  // src: GUESS (medium)
     // Bucket index comes from the singleton's hash slot (vtbl +8).
     unsigned bucketIndex = (*(unsigned (**)(void*, long long))(*(char**)self + 8))(self, apObjectName);  // src: GUESS (medium)
-    Node* node = ((Node**)(self->unk10))[bucketIndex];  // src: GUESS (medium)
+    Node* node = ((Node**)(self->buckets))[bucketIndex];  // src: GUESS (medium)
     if (!node)
         return 0;
     do {

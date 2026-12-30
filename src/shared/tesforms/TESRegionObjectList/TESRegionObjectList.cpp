@@ -25,8 +25,8 @@ struct TESRegionObject;
 namespace {
 // Struct_140258d90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140258d90_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* regionObject;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258d90_node) == 0x10, "Struct_140258d90_node layout");
 }
@@ -269,8 +269,8 @@ TESRegionObjectList* TESRegionObjectList::Copy(TESRegionObjectList* apCopyInto /
             result = 0;
         }
     }
-    for (; node; node = (Struct_140258d90_node*)node->unk08) {
-        Opaque_140258d90_item* item = (Opaque_140258d90_item*)node->unk00;  // list entry payload (src: GUESS (medium))
+    for (; node; node = (Struct_140258d90_node*)node->next) {
+        Opaque_140258d90_item* item = (Opaque_140258d90_item*)node->regionObject;  // list entry payload (src: GUESS (medium))
         if (!item)
             break;
         if (result->ownsTESRegionObjectMemory) {

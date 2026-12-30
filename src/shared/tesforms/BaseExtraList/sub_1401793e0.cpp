@@ -21,7 +21,7 @@ namespace {
 // Struct_1401793e0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401793e0_arr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char droppedItems[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401793e0_arr) == 0x18, "Struct_1401793e0_arr layout");
 }
@@ -112,7 +112,7 @@ extern "C" void sub_1401793e0(ExtraList* list, BGSLoadGameBuffer* state) {
                 DropRef((char*)back);
             Struct_1401793e0_arr* arr;
             if (back != 0 && (arr = (Struct_1401793e0_arr*)BaseExtraList_GetExtraByType(ow + 0x70, 0x39)) != 0) {
-                BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(&arr->unk10, handle, 0, 0);
+                BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(&arr->droppedItems, handle, 0, 0);
                 if (FLD<long long>(arr, 0x18) == 0 && FLD<int>(arr, 0x10) == 0)
                     ExtraDataList_RemoveExtra(ow + 0x70, arr, 1);
             }

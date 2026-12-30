@@ -10,7 +10,7 @@ namespace {
 // Struct_141284a10_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141284a10_v4 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141284a10_v4) == 0x20, "Struct_141284a10_v4 layout");
 }
@@ -44,7 +44,7 @@ extern "C" void** sub_141284a10(Struct_14127e770* self /* src: GUESS (medium) */
         if (sourceCallable && sourceCallable == (void*)&self->inlineStorage) {
             {
                 Holder h;
-                void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &h.p, ((Struct_141284a10_v4*)newCallback)->unk18, 0x60);
+                void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &h.p, ((Struct_141284a10_v4*)newCallback)->inlineStorage, 0x60);
                 bnet_std_Functional_assign_82700(&newCallback->callable, copiedCallable);
             }
             void (*unk10)(void*) = (void (*)(void*))self->destroyFunction;

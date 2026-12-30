@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140deffa0_a4) == 0xC, "Struct_140deffa0_a4 layout");
 namespace {
 // Struct_140deffa0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140deffa0_v {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -32,7 +32,7 @@ extern "C" long long sub_140deffa0(GFxDisplayContext* object /* src: GUESS (low)
         _InterlockedExchangeAdd((volatile long*)&filterHandle->refCount, 1);
     Struct_140deffa0_v* v = (Struct_140deffa0_v*)object->pFilterRTT;
     if (v && _InterlockedExchangeAdd((volatile long*)&v->refCount, -1) == 1)
-        (*(void (**)(void*, int))(v->unk00))(v, 1);
+        (*(void (**)(void*, int))(v->vtbl))(v, 1);
     object->pFilterRTT = filterHandle;
     float x3 = transform[3];
     float x2 = transform[2];

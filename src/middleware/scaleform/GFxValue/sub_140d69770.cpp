@@ -10,8 +10,8 @@ namespace {
 // Struct_140d69770_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d69770_p {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x18];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
+    unsigned char constructorFunction[0x18];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char sortFunction[0x8];           // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d69770_p) == 0xC0, "Struct_140d69770_p layout");
 }
@@ -32,8 +32,8 @@ extern "C" long long sub_140d69770(Struct_140d69770* p, long long prcc) {
         if (childElement)
             GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(childElement, prcc);
     }
-    GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140d69770_p*)p)->unkA0, prcc);
-    long long result = GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140d69770_p*)p)->unkB8, prcc);
+    GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140d69770_p*)p)->constructorFunction, prcc);
+    long long result = GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140d69770_p*)p)->sortFunction, prcc);
     Struct_140d69aa0* unkD0 = (Struct_140d69aa0*)p->unkD0;
     if (unkD0) {
         unsigned long long unk08 = unkD0->entryCount;

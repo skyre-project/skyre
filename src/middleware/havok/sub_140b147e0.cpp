@@ -9,7 +9,7 @@ namespace {
 // Struct_140b147e0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b147e0_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkbMoveCharacterModifier)
 };
 static_assert(sizeof(Struct_140b147e0_v3) == 0xA, "Struct_140b147e0_v3 layout");
 }
@@ -23,6 +23,6 @@ extern "C" void* sub_140b147e0(hkbMoveCharacterModifier* source /* src: GUESS (h
     hkMemoryRouter* ctx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = ctx->heap;
     Struct_140b147e0_v3* clone = (Struct_140b147e0_v3*)obj->blockAlloc(0x70);
-    clone->unk08 = 0x70;
+    clone->memSizeAndFlags = 0x70;
     return hkbMoveCharacterModifier_ctor_14750(clone, source);
 }

@@ -4,7 +4,7 @@
 namespace {
 // Struct_140df9d30_self: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxFontManager, field names from there)
 struct Struct_140df9d30_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int RefCount;                          // 08
     unsigned char _pad_C[0x4];
     void* CreatedFonts;                        // 10
@@ -26,9 +26,9 @@ extern "C" void GString_ctor_fc9d0(void*);  // 140cfc9d0
 extern "C" void GFxFontManager_commonInit(void*);  // 140dfc5a0
 
 extern "C" void* sub_140df9d30(Struct_140df9d30_self* self, void* def /* src: GUESS (low) */, void* state /* src: GUESS (medium) */) {
-    self->unk00 = vtbl_1418ef390;
+    self->vtbl = vtbl_1418ef390;
     self->RefCount = 1;
-    self->unk00 = vtbl_141a3c438;
+    self->vtbl = vtbl_141a3c438;
     self->CreatedFonts = 0;
     self->pEmptyFont = 0;
     GString_ctor_fc9d0(&self->FontMapEntry);

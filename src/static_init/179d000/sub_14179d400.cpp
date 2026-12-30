@@ -8,8 +8,8 @@ namespace {
 // Struct_14179d400_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14179d400_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14179d400_obj) == 0x2C, "Struct_14179d400_obj layout");
 }
@@ -32,8 +32,8 @@ extern "C" void sub_14179d400() {
         do {
           Struct_14179d400_obj* obj = (Struct_14179d400_obj*)*(char**)e;
           if (obj) {
-            char* o = (char*)&obj->unk20;
-            long r = _InterlockedDecrement((volatile long*)&obj->unk28);
+            char* o = (char*)&obj->handleRefObject;
+            long r = _InterlockedDecrement((volatile long*)&obj->refCount);
             if ((r & 0x3FF) == 0)
               ((NiRefObject*)o)->DeleteThis();
           }

@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140d95b70_unk138) == 0x1C, "Struct_140d95b70_unk138 
 namespace {
 // Struct_140d95b70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d95b70_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95b70_self) == 0x8, "Struct_140d95b70_self layout");
 }
@@ -105,13 +105,13 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
     // every text field lost the initial HTML text / format of its definition.)
     if (GString_GetLength(&((Struct_140d95b70_unk110*)self->textDefinition)->initialText)) {
         textSet = 0;
-        if (((Struct_140d95b70_unk138*)self->variableName)->nameLength != 0 && (textOwner = (*(void* (**)(void*))((((Struct_140d95b70_self*)self)->unk00) + 0xe0))(self)) != 0) {
+        if (((Struct_140d95b70_unk138*)self->variableName)->nameLength != 0 && (textOwner = (*(void* (**)(void*))((((Struct_140d95b70_self*)self)->vtbl) + 0xe0))(self)) != 0) {
             state[0] = 0;
             textSet = GASEnvironment_GetVariable(textOwner, &self->variableName, state, 0, 0, 0, 0);
             GASValue_dtor(state);
         }
         if (!textSet) {
-            (*(void (**)(void*, void*, bool, bool))((((Struct_140d95b70_self*)self)->unk00) + 0x3a8))(
+            (*(void (**)(void*, void*, bool, bool))((((Struct_140d95b70_self*)self)->vtbl) + 0x3a8))(
                 self,
                 (void*)&((GString__DataDesc*)(((Struct_140d95b70_unk110*)self->textDefinition)->initialText & ~3ULL))->Data[0],
                 ((*(unsigned char*)&self->textFieldFlags) >> 1) & 1,
@@ -119,7 +119,7 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
             GFxEditTextCharacter_UpdateVariable(self);
         }
     } else {
-        (*(void (**)(void*, void*, bool, bool))((((Struct_140d95b70_self*)self)->unk00) + 0x3a8))(
+        (*(void (**)(void*, void*, bool, bool))((((Struct_140d95b70_self*)self)->vtbl) + 0x3a8))(
             self,
             str_Empty_19,
             ((*(unsigned char*)&self->textFieldFlags) >> 1) & 1,
@@ -131,7 +131,7 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
     *(unsigned long long*)state = 1;
     ((Struct_140d95b70_state*)state)->color = 0xFF000000u;
     ((Struct_140d95b70_state*)state)->unk0C = 0;
-    long long result = (*(long long (**)(void*, void*))((((Struct_140d95b70_self*)self)->unk00) + 0x100))(self, state);
+    long long result = (*(long long (**)(void*, void*))((((Struct_140d95b70_self*)self)->vtbl) + 0x100))(self, state);
     if (self->geometryData == nullptr) {
         GFxMatrix2D_SetIdentity(matrix);
         ((Struct_140d95b70_v14*)matrix)->alphaPercent = 0x4059000000000000ULL;

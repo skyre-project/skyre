@@ -27,7 +27,7 @@ struct Struct_140be4800_v8 {
     unsigned char _pad_0[0x50];
     char* nodeInfo;  // 50  src: GUESS (low)
     unsigned char _pad_58[0xD0];
-    unsigned short unk128;  // 128
+    unsigned short bindingIndex;  // 128  src: GUESS (medium)
     unsigned char _pad_12A[0x6];
 };
 static_assert(sizeof(Struct_140be4800_v8) == 0x130, "Struct_140be4800_v8 layout");
@@ -243,8 +243,8 @@ extern "C" bool sub_140be4800(hkbBehaviorGraph* behaviorGraph /* src: GUESS (med
                             }
                             arr->data[arr->size] = obj;
                             ++arr->size;
-                            if (node->unk128 == 0xFFFF) {
-                                node->unk128 = arr->size - 1;
+                            if (node->bindingIndex == 0xFFFF) {
+                                node->bindingIndex = arr->size - 1;
                             }
                         }
                     }

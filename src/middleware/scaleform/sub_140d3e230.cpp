@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140d3e230_r) == 0x30, "Struct_140d3e230_r layout");
 namespace {
 // Struct_140d3e230_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3e230_v13 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int taskId;                 // 10  src: GUESS (medium)
@@ -122,11 +122,11 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
         }
         void* unk18 = (void*)((unsigned long long*)self)[6];
         unk30 = (unsigned long long)unk98;
-        loadTask->unk00 = GRefCountImplCore_vftable;
-        loadTask->unk00 = GFxTask_vftable;
+        loadTask->vtbl = GRefCountImplCore_vftable;
+        loadTask->vtbl = GFxTask_vftable;
         loadTask->refCount = 1;
         loadTask->taskId = 0x20001;
-        loadTask->unk00 = DAT_141a2ad88;
+        loadTask->vtbl = DAT_141a2ad88;
         loadTask->taskState = 0;
         if (unk18)
             RefCountImpl_AddRef(unk18);

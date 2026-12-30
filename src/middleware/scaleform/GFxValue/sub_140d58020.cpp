@@ -7,7 +7,7 @@ namespace {
 // Struct_140d58020_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d58020_v {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char DisplayList_DisplayObjectArray[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GFxSprite)
 };
 static_assert(sizeof(Struct_140d58020_v) == 0x130, "Struct_140d58020_v layout");
 }
@@ -20,7 +20,7 @@ extern "C" int sub_140d58020(GASFnCall* self) {
     Struct_140d58020_v* v = (Struct_140d58020_v*)GFx_SpriteGetTarget(self);
     char r = 0;
     if (v) {
-        int e = GFxDisplayList_GetLargestDepthInUse(&v->unk128);
+        int e = GFxDisplayList_GetLargestDepthInUse(&v->DisplayList_DisplayObjectArray);
         GASValue* b = self->Result;
         int d = e - 0x3fff;
         if (d < 0)

@@ -148,8 +148,8 @@ namespace {
 // Struct_1403a8aa0_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a8aa0_outPtr {
     unsigned char _pad_0[0x20];
-    Struct_1403a8aa0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1403a8aa0_unk20* handleRef;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a8aa0_outPtr) == 0x30, "Struct_1403a8aa0_outPtr layout");
 }
@@ -159,7 +159,7 @@ namespace {
 struct Struct_1403a8bb0_action {
     Struct_1403a8bb0_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
-    char unk14;  // 14
+    char runStateFlags;  // 14  src: GUESS (low) (field of BGSSceneAction)
     unsigned char _pad_15[0x3];
 };
 static_assert(sizeof(Struct_1403a8bb0_action) == 0x18, "Struct_1403a8bb0_action layout");
@@ -504,8 +504,8 @@ namespace {
 // Struct_1403a8830_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a8830_refCounted {
     unsigned char _pad_0[0x20];
-    Struct_1403a8830_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1403a8830_unk20* handleRef;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a8830_refCounted) == 0x30, "Struct_1403a8830_refCounted layout");
 }
@@ -614,7 +614,7 @@ static_assert(sizeof(Struct_1403a7c30_unk00) == 0x38, "Struct_1403a7c30_unk00 la
 namespace {
 // Struct_1403a7c30_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a7c30_entry {
-    Struct_1403a7c30_unk00* unk00;      // 00
+    Struct_1403a7c30_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned int actorID;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
     char actionFlags;  // 14  src: GUESS (low)
@@ -653,8 +653,8 @@ namespace {
 // Struct_1403a8a70_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a8a70_form {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x3];           // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkB3[0x5];           // B3  src: SHAPE (embedded object: address only)
+    unsigned char isPlaying[0x3];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isScriptCallbackReceived[0x5];           // B3  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a8a70_form) == 0xB8, "Struct_1403a8a70_form layout");
 }
@@ -713,7 +713,7 @@ static_assert(sizeof(Struct_1403a7d20_unk00) == 0x40, "Struct_1403a7d20_unk00 la
 namespace {
 // Struct_1403a7d20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a7d20_entry {
-    Struct_1403a7d20_unk00* unk00;      // 00
+    Struct_1403a7d20_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned int aliasId;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
     unsigned char flags;  // 14  src: GUESS (medium)
@@ -1667,8 +1667,8 @@ unsigned BGSScene::ExecuteActionsForRef(Actor* target /* src: GUESS (medium) */,
                 flag = ((BGSSceneAction*)action)->GetEmotionValue();
             }
             // drop the smart-pointer reference taken by GetSmartPointer
-            if (ptr && (_InterlockedDecrement((volatile long*)&ptr->unk28) & 0x3FF) == 0)
-                ((NiRefObject*)&ptr->unk20)->DeleteThis();
+            if (ptr && (_InterlockedDecrement((volatile long*)&ptr->refCount) & 0x3FF) == 0)
+                ((NiRefObject*)&ptr->handleRef)->DeleteThis();
         }
         ++cur;
     } while (cur != end);
@@ -1690,7 +1690,7 @@ unsigned char BGSScene::IsScenePackageActionActive(TESPackage* visitorData /* sr
         Struct_1403a8bb0_action* action = (Struct_1403a8bb0_action*)*entry;  // src: GUESS (medium)
         if (action) {
             // flag byte at +0x14; bit 0 selects actions to query
-            if ((action->unk14 & 1) != 0) {
+            if ((action->runStateFlags & 1) != 0) {
                 result = ((unsigned char (*)(void*, void*, void*, void*))(*(const BGSSceneAction_vtbl**)action)->IsPackageActive)(action, this, visitorData, visitorExtra);
                 if (result)
                     break;
@@ -1908,10 +1908,10 @@ int BGSScene::RestartActiveActionForAlias(unsigned key) {
         this->arePhaseActionsComplete = 0;
     }
     if (refObj) {
-        volatile long* rc = (long*)&refObj->unk28;
+        volatile long* rc = (long*)&refObj->refCount;
         long newCount = _InterlockedExchangeAdd(rc, -1) - 1;  // src: GUESS (medium)
         if ((newCount & 0x3FF) == 0)
-            ((NiRefObject*)&refObj->unk20)->DeleteThis();
+            ((NiRefObject*)&refObj->handleRef)->DeleteThis();
     }
     return ok;  // src: GUESS (low)
 }
@@ -2126,7 +2126,7 @@ unsigned char BGSScene::AllowFaceTarget(char* match /* src: GUESS (low) */) {
                 HandleRel g;
                 g.p = smartPtr;
                 if (smartPtr == match)
-                    result = (*(unsigned char (**)(char*))(entry->unk00)->unk30)((char*)entry);
+                    result = (*(unsigned char (**)(char*))(entry->vtbl)->unk30)((char*)entry);
             }
         }
     }
@@ -2140,8 +2140,8 @@ TESForm* BGSScene::ScriptCallback(unsigned key /* src: GUESS (high) */) {
     SKD_FN(1403a8a70);
     TESForm* form = ((TESForm * (*)(unsigned int key)) TESForm_GetFormByNumericID)(key);  // src: GUESS (medium) (object returned by lookup)
     if (form) {
-        if (*((char*)((Struct_1403a8a70_form*)form)->unkB0))
-            *((char*)((Struct_1403a8a70_form*)form)->unkB3) = 1;
+        if (*((char*)((Struct_1403a8a70_form*)form)->isPlaying))
+            *((char*)((Struct_1403a8a70_form*)form)->isScriptCallbackReceived) = 1;
     }
     return form;  // src: GUESS (low)
 }
@@ -2207,7 +2207,7 @@ long long BGSScene::FindMatchingAliasEntry(Actor* ctx /* src: GUESS (medium) */)
                         ((unsigned int* (*)(TESQuest* self, void* out, unsigned int key))TESQuest_GetAliasedRef)((TESQuest*)self->parentQuest, &aliasHandle, entry->aliasId);
                         ret = (long long)ctx->GetHandle(&ctxHandle);  // src: GUESS (low)
                         if (aliasHandle == *(unsigned*)ret) {
-                            ret = (*(int (**)(char*))(entry->unk00)->unk38)((char*)entry);
+                            ret = (*(int (**)(char*))(entry->vtbl)->unk38)((char*)entry);
                             if ((int)ret == 1)
                                 break;
                         }

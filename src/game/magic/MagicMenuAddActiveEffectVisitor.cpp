@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1409555c0_self_2) == 0x60, "Struct_1409555c0_self_2 
 namespace {
 // Struct_1409555c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409555c0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -46,7 +46,7 @@ MagicMenuAddActiveEffectVisitor* MagicMenuAddActiveEffectVisitor::Construct(void
     SKD_FN(1409555c0);
     Struct_1409555c0_self* self /* src: GUESS (high) */ = (Struct_1409555c0_self*)this;
     try {
-        self->unk00 = vtbl_14197a908;
+        self->vtbl = vtbl_14197a908;
         *(void**)&this->effectDescription = 0;
         self->unk10 = 0;
         *(void**)&this->itemCard = owner;

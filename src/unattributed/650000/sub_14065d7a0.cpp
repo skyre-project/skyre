@@ -14,7 +14,7 @@ namespace {
 // Struct_14065d7a0_DAT_14219e5e0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065d7a0_DAT_14219e5e0 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* camera;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065d7a0_DAT_14219e5e0) == 0x18, "Struct_14065d7a0_DAT_14219e5e0 layout");
 }
@@ -127,7 +127,7 @@ extern "C" long long sub_14065d7a0() {
     }
 
     CollisionLayerTable_Rebuild();
-    ((Struct_14065d7a0_DAT_14219e5e0*)BSFaceGenManager_pInstance)->unk10 = Main_spWorldRoot->camera;
+    ((Struct_14065d7a0_DAT_14219e5e0*)BSFaceGenManager_pInstance)->camera = Main_spWorldRoot->camera;
     sub_1407c5060();
     sub_14024a0e0();
     sub_14066ecb0();

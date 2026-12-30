@@ -19,9 +19,9 @@ namespace {
 // Struct_1401a43c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a43c0_owner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401a43c0_owner) == 0x128, "Struct_1401a43c0_owner layout");
@@ -33,8 +33,8 @@ extern "C" unsigned int sub_1401a43c0(Opaque_1401a43c0_ctx* ctx /* src: GUESS (l
     unsigned int count = 0;  // src: GUESS (high)
     if (!owner)
         return 0;
-    for (unsigned int i = 0; i < owner->unk122; ++i) {  // src: GUESS (high)
-        NiRefObject* child = (NiRefObject*)*(char**)((char*)owner->unk118 + 8 * i);  // src: GUESS (medium)
+    for (unsigned int i = 0; i < owner->childCount; ++i) {  // src: GUESS (high)
+        NiRefObject* child = (NiRefObject*)*(char**)((char*)owner->children + 8 * i);  // src: GUESS (medium)
         if (child) {
             // hold a reference while the child is inspected
             _InterlockedIncrement((volatile long*)&child->_refCount);

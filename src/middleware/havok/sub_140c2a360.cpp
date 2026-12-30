@@ -8,7 +8,7 @@ namespace {
 // Struct_140c2a360_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2a360_p {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* hkpStorageExtendedMeshShapeVtbl;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2a360_p) == 0x28, "Struct_140c2a360_p layout");
 }
@@ -94,7 +94,7 @@ extern "C" void* sub_140c2a360(void* self, unsigned int flag) {
     hkpStorageExtendedMeshShape* p = (hkpStorageExtendedMeshShape*)self;
     hkpExtendedMeshShape_ctor_58660(self, flag);
     *(void**)p = hkpStorageExtendedMeshShape_vftable;
-    ((Struct_140c2a360_p*)p)->unk20 = hkpStorageExtendedMeshShape_vftable_20;
+    ((Struct_140c2a360_p*)p)->hkpStorageExtendedMeshShapeVtbl = hkpStorageExtendedMeshShape_vftable_20;
     if (!*pa)
         return self;
     int index = 0;

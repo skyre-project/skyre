@@ -13,7 +13,7 @@ namespace {
 struct Struct_140ba38d0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* hkpTriggerVolumeVtbl;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
 };
@@ -33,7 +33,7 @@ extern "C" void BShkbAnimationGraph_SetGraphVariableFloat_a4310(char* obj, char*
 extern "C" hkpTriggerVolume* sub_140ba38d0(hkpTriggerVolume* val /* src: GUESS (medium) */, hkpRigidBody* body /* src: GUESS (high) */) {
     *(unsigned int*)&val->memSizeAndFlags = 0x1ffff;
     (*(void**)val) = hkpTriggerVolume_vftable;
-    ((Struct_140ba38d0_a1*)val)->unk10 = hkpTriggerVolume_vftable_10;
+    ((Struct_140ba38d0_a1*)val)->hkpTriggerVolumeVtbl = hkpTriggerVolume_vftable_10;
     ((Struct_140ba38d0_a1*)val)->unk18 = hkpTriggerVolume_vftable_18;
     ((Struct_140ba38d0_a1*)val)->unk20 = hkpTriggerVolume_vftable_20;
     val->overlappingBodies.data = 0;
@@ -44,7 +44,7 @@ extern "C" hkpTriggerVolume* sub_140ba38d0(hkpTriggerVolume* val /* src: GUESS (
     val->eventQueue.capacityAndFlags = 0x80000000;
     val->triggerBody = body;
     val->sequenceNumber = 0;
-    body->AddContactListener(&((Struct_140ba38d0_a1*)val)->unk10);
+    body->AddContactListener(&((Struct_140ba38d0_a1*)val)->hkpTriggerVolumeVtbl);
     hkpEntity_addEntityListener(body, &((Struct_140ba38d0_a1*)val)->unk20);
     hkpWorldObject_SetProperty(body, 0x1310, val);
     hkpWorldObject_SetProperty(body, 0x1130, (void*)(intptr_t)DAT_1432664f4);

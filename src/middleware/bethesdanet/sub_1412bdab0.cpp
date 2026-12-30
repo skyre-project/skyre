@@ -8,7 +8,7 @@ namespace {
 // Struct_1412bdab0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bdab0_a2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bdab0_a2) == 0x14, "Struct_1412bdab0_a2 layout");
 }
@@ -44,7 +44,7 @@ struct FuncImpl {
 extern "C" unsigned sub_1412bdab0(void** owner /* src: GUESS (medium) */, Struct_1412bdab0_a2* requests /* src: GUESS (medium) */) {
     unsigned status = 2;
     if (*(void**)requests) {
-        unsigned n = requests->unk10;
+        unsigned n = requests->size;
         if (n) {
             char* p = (char*)*(void**)requests;
             do {
@@ -54,7 +54,7 @@ extern "C" unsigned sub_1412bdab0(void** owner /* src: GUESS (medium) */, Struct
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate((void**)requests);
-        requests->unk10 = 0;
+        requests->size = 0;
     }
     if (*(char**)owner && (*(char**)owner)[0xa]) {
         SpHold h;

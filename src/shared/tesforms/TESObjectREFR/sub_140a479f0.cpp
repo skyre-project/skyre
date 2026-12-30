@@ -15,7 +15,7 @@ namespace {
 // Struct_140a479f0_obj2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a479f0_obj2 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char animGraphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a479f0_obj2) == 0x40, "Struct_140a479f0_obj2 layout");
 }
@@ -131,7 +131,7 @@ extern "C" char sub_140a479f0(BSScript__Internal__VirtualMachine* self, unsigned
             } else {
                 char* sub1 = (char*)&static_cast<IAnimationGraphManagerHolder&>(*leftHolder);
                 bool leftSucceeded = (*(bool (**)(char*, FixedStr*))(*(char**)sub1 + 8))(sub1, &leftFixed);
-                char* sub2 = (char*)((Struct_140a479f0_obj2*)obj2)->unk38;
+                char* sub2 = (char*)((Struct_140a479f0_obj2*)obj2)->animGraphHolder;
                 bool rightSucceeded = (*(bool (**)(char*, FixedStr*))(*(char**)sub2 + 8))(sub2, &rightFixed);
                 if (!leftSucceeded && !rightSucceeded) {
                     res = 0;

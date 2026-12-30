@@ -17,7 +17,7 @@ namespace {
 // Struct_1401d1ac0_newPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d1ac0_newPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -131,7 +131,7 @@ __int64 BGSAttackDataForm::CopyComponent_1401d1ac0(BaseFormComponent* rhs) {
         if (newPtr) {
             if ((volatile long*)oldMap == (volatile long*)newPtr)
                 return newPtr;  // src: GUESS (low)
-            _InterlockedIncrement((volatile long*)&((Struct_1401d1ac0_newPtr*)newPtr)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1401d1ac0_newPtr*)newPtr)->refCount[0]);
             *(__int64*)&this->attackDataMap = newPtr;
         } else {
             if (!oldMap)

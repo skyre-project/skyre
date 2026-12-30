@@ -25,7 +25,7 @@ struct Struct_140e19c80_xFFFFFFFFFFFFFFFCull_b {
 namespace {
 // Struct_140e19c80_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e19c80_v8 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* provider;                        // 10  src: GUESS (low)
@@ -55,10 +55,10 @@ extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: 
     unsigned long long lowerString;
     Struct_140e19c80_v8* keyData = (Struct_140e19c80_v8*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x28, 0);
     if (keyData) {
-        keyData->unk00 = GRefCountImplCore_vftable;
+        keyData->vtbl = GRefCountImplCore_vftable;
         keyData->refCount = 1;
         _ReadWriteBarrier();
-        keyData->unk00 = DAT_141a3e5c0;
+        keyData->vtbl = DAT_141a3e5c0;
         keyData->provider = 0;
         GString_ctor_fc9d0(&keyData->name);
         void** r = GString_ctor_fc860((void**)&nameString, str);

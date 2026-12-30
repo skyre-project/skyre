@@ -36,7 +36,7 @@ extern "C" char sub_140339570(TESObjectREFR* self, Opaque_140339570_a2* a2 /* sr
             }
             ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (thread-local block)
             // log only when the TLS debug flag at +0x600 is set
-            if (tlsData->unk600) {
+            if (tlsData->systemOutput) {
                 ConsoleLog_PrintLine(g_pConsoleLog, str_PlayerTeammateD, (int)logArg);
             }
         }

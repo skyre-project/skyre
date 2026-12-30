@@ -16,7 +16,7 @@ namespace {
 // Struct_140c5f7e0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5f7e0_unk10 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* childArray;  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140c5f8d0_unk10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5f8d0_unk10_el {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* childArray;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5f8d0_unk10_el) == 0x10, "Struct_140c5f8d0_unk10_el layout");
 }
@@ -185,7 +185,7 @@ long long StructArrayImplementation__Object::GetValueForKey(void* key /* src: GU
 long long StructArrayImplementation__Object::GetFieldValue(void* handle /* name src: FO4_PDB */) {
     SKD_FN(140c5f7e0);
     // impl->memberDataData holds the child table; each entry is 0x10 bytes with the child pointer at +8
-    hkDataArrayImpl* child = *(hkDataArrayImpl**)&((Struct_140c5f7e0_unk10*)&((unsigned long long(*)[2])this->impl->memberDataData)[(long long)(int)this->impl->StructArrayImplementation::_findOrAdd(handle)])->unk08;  // src: GUESS (medium)
+    hkDataArrayImpl* child = *(hkDataArrayImpl**)&((Struct_140c5f7e0_unk10*)&((unsigned long long(*)[2])this->impl->memberDataData)[(long long)(int)this->impl->StructArrayImplementation::_findOrAdd(handle)])->childArray;  // src: GUESS (medium)
     return (long long)(int)child->asInt((unsigned int)this->index);
 }
 
@@ -195,7 +195,7 @@ long long StructArrayImplementation__Object::LookupEntryAndDispatch(void* handle
     SKD_FN(140c5f8d0);
     int idx = this->impl->_findOrAdd(handle);  // src: GUESS (medium)
     // memberDataData is the entry table base; each entry is 16 bytes with the object pointer at +8
-    Struct_140c5f8d0_obj* obj = (Struct_140c5f8d0_obj*)((Struct_140c5f8d0_unk10_el*)this->impl->memberDataData)[(long long)idx].unk08;  // src: GUESS (medium)
+    Struct_140c5f8d0_obj* obj = (Struct_140c5f8d0_obj*)((Struct_140c5f8d0_unk10_el*)this->impl->memberDataData)[(long long)idx].childArray;  // src: GUESS (medium)
     typedef long long (*VFn)(void*, unsigned int);
     return (long long)((hkDataArrayImpl*)obj)->asObject(this->index);
 }
@@ -276,7 +276,7 @@ long long StructArrayImplementation__Object::DispatchToChildByKey(void* key /* s
     int extraWide = extra;  // src: GUESS (low)
     int childIndex = this->impl->_findOrAdd(key);  // src: GUESS (medium)
     // impl->memberDataData is the child table base; each entry is 0x10 bytes with the object pointer at +8
-    char* child = ((Struct_140c5f8d0_unk10_el*)this->impl->memberDataData)[(long long)childIndex].unk08;  // src: GUESS (medium)
+    char* child = ((Struct_140c5f8d0_unk10_el*)this->impl->memberDataData)[(long long)childIndex].childArray;  // src: GUESS (medium)
     // child class has no header; dispatch to its slot 0x12 (+0x90)
     return ((long long (*)(void*, unsigned int, int))(*(hkDataArrayImpl_vtbl**)child)->setInt)(child, this->index, extraWide);
 }

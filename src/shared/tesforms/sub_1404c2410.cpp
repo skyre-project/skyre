@@ -10,7 +10,7 @@ namespace {
 // Struct_1404c2410_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c2410_item {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int refCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c2410_item) == 0x34, "Struct_1404c2410_item layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_1404c2410_old {
     char* unk00;  // 00
     unsigned char _pad_8[0x28];
-    int unk30;  // 30
+    int refCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404c2410_old) == 0x38, "Struct_1404c2410_old layout");
@@ -64,9 +64,9 @@ extern "C" __int64 sub_1404c2410(clib::BSTArray<void>* container /* src: GUESS (
             Struct_1404c2410_old* old = (Struct_1404c2410_old*)outRef->ptr;  // src: GUESS (medium) previously held reference
             if ((char*)item != (char*)old) {
                 if (item)
-                    _InterlockedIncrement((volatile long*)&item->unk30);
+                    _InterlockedIncrement((volatile long*)&item->refCount);
                 outRef->ptr = item;
-                if (old && _InterlockedExchangeAdd((volatile long*)&old->unk30, -1) == 1)
+                if (old && _InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                     ((PolymorphicObject*)old)->DeletingDtor(1);  // release: refcount hit zero
             }
             found = 1;

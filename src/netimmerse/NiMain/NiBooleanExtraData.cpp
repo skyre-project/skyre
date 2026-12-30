@@ -164,7 +164,7 @@ void* NiBooleanExtraData::Create() {
 NiBooleanExtraData* NiBooleanExtraData::CreateInstance() {
     SKD_FN(140f10040);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread TLS block base)
-    TagScope_140f10040 tag((unsigned*)&tlsBase->allocTag, 0x3E);  // temporarily tag the thread slot while allocating
+    TagScope_140f10040 tag((unsigned*)&tlsBase->memContext, 0x3E);  // temporarily tag the thread slot while allocating
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     char* extraData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (allocated NiBooleanExtraData)

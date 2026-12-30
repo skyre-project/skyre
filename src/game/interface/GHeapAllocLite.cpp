@@ -28,7 +28,7 @@ namespace {
 struct Struct_1411b1550_addr {
     unsigned char _pad_0[0x40];
     unsigned long long ownerId;           // 40  src: GUESS (low)
-    unsigned long long unk48;           // 48
+    unsigned long long blockSize;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b1550_addr) == 0x50, "Struct_1411b1550_addr layout");
 }
@@ -291,7 +291,7 @@ char GHeapAllocLite::TrimAt(Struct_1411b0af0* ownerId /* src: GUESS (medium) */,
     LABEL_13:
         this->FreeBlocks += (unsigned long long)newSize;
         addr->ownerId = (unsigned long long)ownerId;
-        addr->unk48 = remaining >> this->MinShift;
+        addr->blockSize = remaining >> this->MinShift;
     }
     ownerId = ownerId;  // self-assignment kept from original; generates no code
     ownerId->size -= remaining;

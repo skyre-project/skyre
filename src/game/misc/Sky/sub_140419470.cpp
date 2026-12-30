@@ -7,7 +7,7 @@
 namespace {
 // Struct_140419470_outRegion: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140419470_outRegion {
-    void* unk00;  // 00
+    void* region;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140419470_outRegion) == 0x8, "Struct_140419470_outRegion layout");
 }
@@ -20,6 +20,6 @@ extern "C" bool sub_140419470(BGSLoadGameBuffer* key /* src: GUESS (medium) */, 
     int formID = 0;  // src: GUESS (medium)
     bool found = key->ReadTag3(&formID);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formID);  // src: GUESS (low)
-    outRegion->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESRegion_TypeDescriptor, 0);  // src: GUESS (low)
+    outRegion->region = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESRegion_TypeDescriptor, 0);  // src: GUESS (low)
     return found;  // src: GUESS (low)
 }

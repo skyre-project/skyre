@@ -9,7 +9,7 @@ namespace {
 // Struct_140eb0f90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb0f90_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char string[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb0f90_entry) == 0x20, "Struct_140eb0f90_entry layout");
 }
@@ -33,7 +33,7 @@ extern "C" char** sub_140eb0f90(char** out /* src: GUESS (high) */, const char* 
         }
         Struct_140eb0f90_entry* entry = 0;  // src: GUESS (high) pool entry returned by the intern helper
         BucketTable_FindOrInsertString(&entry, str, hash, len);
-        *out = (char*)&entry->unk18;
+        *out = (char*)&entry->string;
     }
     return out;
 }

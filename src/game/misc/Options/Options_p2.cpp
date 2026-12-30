@@ -31,7 +31,7 @@ namespace {
 struct Struct_1416049c0_list {
     unsigned char _pad_0[0x8];
     void* listEnd;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416049c0_list) == 0x18, "Struct_1416049c0_list layout");
 }
@@ -138,7 +138,7 @@ long long Options::CreateYesNoDialog(long long labelText /* src: GUESS (medium) 
     {
         Struct_1416049c0_list* list = (Struct_1416049c0_list*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
         char* listEnd = (char*)list->listEnd;  // src: GUESS (medium)
-        if ((char*)list->unk10 == listEnd) {
+        if ((char*)list->capacityEnd == listEnd) {
             std_vector_EmplaceReallocate_2f9c0(list, listEnd, &dialogSlot);
             ret = 0;
         } else {

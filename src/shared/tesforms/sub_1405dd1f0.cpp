@@ -7,7 +7,7 @@
 namespace {
 // Struct_1405dd1f0_outShader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405dd1f0_outShader {
-    void* unk00;  // 00
+    void* effectShader;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405dd1f0_outShader) == 0x8, "Struct_1405dd1f0_outShader layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_1405dd1f0(BGSLoadGameBuffer* text /* src: GUESS (medium) */,
     bool parsed = text->ReadTag3(&formId);  // src: GUESS (low)
     TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) -- form for the parsed id
     // RTDynamicCast to TESEffectShader (RTTI type descriptors DAT_1420db9f8 / DAT_1420dbd58)
-    outShader->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESEffectShader_TypeDescriptor, 0);
+    outShader->effectShader = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESEffectShader_TypeDescriptor, 0);
     return parsed;  // src: GUESS (low)
 }

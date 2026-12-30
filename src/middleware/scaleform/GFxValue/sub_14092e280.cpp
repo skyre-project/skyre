@@ -6,9 +6,9 @@ namespace {
 // Struct_14092e280_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092e280_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092e280_a1) == 0x14, "Struct_14092e280_a1 layout");
 }
@@ -29,8 +29,8 @@ extern "C" unsigned sub_14092e280(Struct_14092e280_a1* entries /* src: GUESS (me
         void* v[4];
         v[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         v[1] = entries;
-        unsigned result = BSTArrayBase_AddUninitialized(&entries->unk10, v,
-                                                        entries->unk08, 0x10);
+        unsigned result = BSTArrayBase_AddUninitialized(&entries->count, v,
+                                                        entries->capacity, 0x10);
         if (result != 0xFFFFFFFFu) {
             Struct_14092e280_p* p = &((Struct_14092e280_p*)(*(char**)entries))[(size_t)result];
             p->form = form;

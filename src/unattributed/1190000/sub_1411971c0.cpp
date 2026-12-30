@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1411971c0_png) == 0x3FC, "Struct_1411971c0_png layou
 namespace {
 // Struct_1411971c0_name: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411971c0_name {
-    unsigned int unk00;  // 00
+    unsigned int chunkName;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1411971c0_name) == 0x8, "Struct_1411971c0_name layout");
@@ -27,7 +27,7 @@ extern "C" int sub_1411971c0(const Struct_1411971c0_png* png /* src: GUESS (high
         return 0;
     const unsigned char* p = *(const unsigned char* const*)((const char*)png + 0x400) + 5 * count - 5;  // src: GUESS (high)
     do {
-        if ((const unsigned int)name->unk00 == *(const unsigned*)p)
+        if ((const unsigned int)name->chunkName == *(const unsigned*)p)
             return p[4];
         p -= 5;
     } while (--count);

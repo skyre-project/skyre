@@ -9,7 +9,7 @@ namespace {
 // Struct_14061b120_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061b120_self {
     unsigned char _pad_0[0x1000];
-    unsigned long long unk1000;  // 1000
+    unsigned long long buffer;  // 1000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061b120_self) == 0x1008, "Struct_14061b120_self layout");
 }
@@ -21,11 +21,11 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 
 extern "C" void sub_14061b120(Struct_14061b120_self* self) {
     try {
-        unsigned long long savedPtr = self->unk1000;  // src: GUESS (low) (value stored at self+0x1000, compared to self)
+        unsigned long long savedPtr = self->buffer;  // src: GUESS (low) (value stored at self+0x1000, compared to self)
         if (savedPtr != (unsigned long long)self) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                savedPtr = self->unk1000;
+                savedPtr = self->buffer;
             }
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) (MemoryManager accessor result, passed to ScrapHeap::Deallocate)
             heap->Deallocate(savedPtr);

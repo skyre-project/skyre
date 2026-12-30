@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_140df1590_node) == 0x27B8, "Struct_140df1590_node la
 namespace {
 // Struct_140df1590_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df1590_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* renderer;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* gMemoryHeapLimitHandlerVtbl;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
     void* unk38;  // 38
     unsigned char _pad_40[0x40];
@@ -44,7 +44,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140df1590(Struct_140df1590_self* cache /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     Struct_140df1590_self* self = cache;
-    self->unk00 = GFxMeshCache_vftable;
+    self->vtbl = GFxMeshCache_vftable;
     {
         void* obj = self->renderer;
         (*(void (**)(void*, int))(*(char**)obj + 0x30))(obj, 0);
@@ -77,7 +77,7 @@ extern "C" void* sub_140df1590(Struct_140df1590_self* cache /* src: GUESS (high)
             } while (next);
         }
     }
-    self->unk20 = GMemoryHeap_LimitHandler_vftable;
+    self->gMemoryHeapLimitHandlerVtbl = GMemoryHeap_LimitHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)cache);
     if (flags & 1) {
         if (!(flags & 4)) {

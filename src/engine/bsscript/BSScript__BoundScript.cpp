@@ -37,9 +37,9 @@ namespace {
 // Struct_141497ef0_packed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141497ef0_packed {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int byteSize;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141497ef0_packed) == 0x20, "Struct_141497ef0_packed layout");
 }
@@ -102,7 +102,7 @@ namespace {
 struct Struct_1414982c0_input {
     unsigned char _pad_0[0x8];
     unsigned char type[0x8];            // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSScript::BoundScript::sType)
-    int unk10;                          // 10
+    int diffType;                          // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414982c0_input) == 0x14, "Struct_1414982c0_input layout");
 }
@@ -307,13 +307,13 @@ void BSScript__BoundScript::Create(volatile long** slot /* src: GUESS (medium) *
     SKD_FN(141497ef0);
     Struct_141497ef0_packed* packed /* src: GUESS (medium) */ = (Struct_141497ef0_packed*)packed__p;
     TagScope tag(0x18);  // src: GUESS (medium)  tag scope for allocations made here
-    unsigned int count = packed->unk10 >> 3;  // src: GUESS (high)  entry count from packed header
+    unsigned int count = packed->byteSize >> 3;  // src: GUESS (high)  entry count from packed header
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_141498a40* mem = (Struct_141498a40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL * count + 0x18, 0, false);  // src: GUESS (high)  header + 32-byte entries
     volatile long* obj = nullptr;  // src: GUESS (high)  refcounted result
     if (mem) {
-        void* items = count ? (void*)&packed->unk18 : nullptr;  // src: GUESS (medium)  entries follow header
+        void* items = count ? (void*)&packed->items : nullptr;  // src: GUESS (medium)  entries follow header
         obj = (volatile long*)BSScript_BoundScript_ctor(mem, name, type, count, items);
     }
     volatile long* prev = *slot;  // src: GUESS (high)  previous value held by slot
@@ -331,7 +331,7 @@ void BSScript__BoundScript::Create(volatile long** slot /* src: GUESS (medium) *
 int* BSScript__BoundScript::Create_141498000(volatile int** entries /* src: GUESS (medium) */, long long key /* src: GUESS (low) */, int flags /* src: GUESS (low) */, clib::BSTScatterTable* srcArray /* src: GUESS (medium) */) {
     SKD_FN(141498000);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread base indexed by TLS slot)
-    volatile int* tlsTag = (volatile int*)&tlsBase->allocTag;  // src: GUESS (medium)
+    volatile int* tlsTag = (volatile int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope_141498000 scope(tlsTag);  // src: GUESS (medium) (RAII guard restoring the tag on exit)
 
     unsigned entryCount = srcArray->capacity - srcArray->free;  // src: GUESS (medium)
@@ -439,7 +439,7 @@ long long BSScript__BoundScript::MergeWithParent(void* dst__p, void* input__p, v
     obj.z = 0;
     char(&padView)[8] = vo.pad;  // src: GUESS (low)
     BSScript_MergeScripts(input, aux, &vo);
-    BSScript_BoundScript_Create_98000(dst, &input->type, ((input->unk10) << 29) >> 29, &vo);
+    BSScript_BoundScript_Create_98000(dst, &input->type, ((input->diffType) << 29) >> 29, &vo);
     long long result = BSTScatterTableBase_dtor_bff00(&obj);
     return result;
 }

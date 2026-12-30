@@ -7,7 +7,7 @@ namespace {
 // Struct_140ed5610_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed5610_this {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char file[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed5610_this) == 0x28, "Struct_140ed5610_this layout");
 }
@@ -34,9 +34,9 @@ void BSResource___A0x5f811faa__LooseFileStreamBase::Destruct_140ed5610() {
     {
         Tmp emptyRec;  // src: GUESS (low) (temporary destroyed at scope end)
         Struct_140ec01e0* newHandle = (Struct_140ec01e0*)BSSystemFile_ctor_c0190(&emptyRec);  // src: GUESS (low) (returned record moved into +0x20)
-        BSSystemFile_assign(((Struct_140ed5610_this*)this)->unk20, newHandle);
+        BSSystemFile_assign(((Struct_140ed5610_this*)this)->file, newHandle);
     }
-    BSSystemFile_dtor(((Struct_140ed5610_this*)this)->unk20);
+    BSSystemFile_dtor(((Struct_140ed5610_this*)this)->file);
     BSFixedString_Release(&this->fileName);
     BSFixedString_Release(&this->pathDirectory);
     BSFixedString_Release(&this->pathPrefix);

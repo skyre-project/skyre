@@ -8,8 +8,8 @@ namespace {
 // Struct_140429020_DAT_1431e1178: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140429020_DAT_1431e1178 {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x128];         // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk1F8[0x8];          // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x128];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char releaseQueue[0x8];          // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140429020_DAT_1431e1178) == 0x200, "Struct_140429020_DAT_1431e1178 layout");
 }
@@ -47,8 +47,8 @@ void BSFaceGenDB::KillSDM() {
     }
     BSResource_RemoveEntryByKey(g_BSResource_RegisterEntryDBs_int_2, &lockState);
     int passesLeft = 2;  // src: GUESS (high) (loop runs exactly two passes)
-    tablePtr = (Opaque_140429020_tablePtr*)((Struct_140429020_DAT_1431e1178*)BSResource_EntryDB_BSFaceGenDB_pInstance)->unkD0;
-    Opaque_140429020_queue* queue = (Opaque_140429020_queue*)((Struct_140429020_DAT_1431e1178*)BSResource_EntryDB_BSFaceGenDB_pInstance)->unk1F8;  // src: GUESS (medium) (second subobject of the same object)
+    tablePtr = (Opaque_140429020_tablePtr*)((Struct_140429020_DAT_1431e1178*)BSResource_EntryDB_BSFaceGenDB_pInstance)->entryTable;
+    Opaque_140429020_queue* queue = (Opaque_140429020_queue*)((Struct_140429020_DAT_1431e1178*)BSResource_EntryDB_BSFaceGenDB_pInstance)->releaseQueue;  // src: GUESS (medium) (second subobject of the same object)
     do {
         BSResource_RetireQueue_Drain(queue, &tablePtr);
         --passesLeft;

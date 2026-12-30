@@ -12,7 +12,7 @@ namespace {
 // Struct_140369110_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140369110_DAT_143230778 {
     unsigned char _pad_0[0x8EC];
-    float unk8EC;  // 8EC
+    float takenGiftsValue;  // 8EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140369110_DAT_143230778) == 0x8F0, "Struct_140369110_DAT_143230778 layout");
 }
@@ -24,7 +24,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 
 extern "C" char sub_140369110(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unk2 /* src: GUESS (low) */, TESObjectREFR* unk3 /* src: GUESS (low) */, TESObjectREFR* unk4 /* src: GUESS (low) */, Script* unk5 /* src: GUESS (low) */, ScriptLocals* unk6 /* src: GUESS (low) */, double* outValue /* src: GUESS (high) */) {
-    float giftsFloat = ((Struct_140369110_DAT_143230778*)g_pPlayer)->unk8EC;  // src: GUESS (medium)
+    float giftsFloat = ((Struct_140369110_DAT_143230778*)g_pPlayer)->takenGiftsValue;  // src: GUESS (medium)
     double giftsValue = giftsFloat;  // src: GUESS (medium)
     *outValue = giftsValue;
     // TLS flag +0x600 gates the debug log of the value

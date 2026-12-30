@@ -18,7 +18,7 @@ namespace {
 // Struct_1415e1a60_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e1a60_owner {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long image;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e1a60_owner) == 0x10, "Struct_1415e1a60_owner layout");
 }
@@ -44,7 +44,7 @@ struct SmartPtr {
 }
 
 extern "C" RefObj* sub_1415e1a60(Struct_1415e1a60_owner* owner /* src: GUESS (low) */) {
-    uint64_t inner = owner->unk08;  // src: GUESS (low)
+    uint64_t inner = owner->image;  // src: GUESS (low)
     uint64_t subobj = inner ? (inner + 0x10) : 0;  // src: GUESS (low)
 
     void* factory = g_pGRenderer;  // src: GUESS (medium)

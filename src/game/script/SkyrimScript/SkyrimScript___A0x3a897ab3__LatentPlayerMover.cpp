@@ -14,7 +14,7 @@ namespace {
 // Struct_140a21830_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a21830_ref {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a21830_ref) == 0x10, "Struct_140a21830_ref layout");
@@ -24,7 +24,7 @@ namespace {
 // Struct_140a227b0_heldRefToRelease: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a227b0_heldRefToRelease {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a227b0_heldRefToRelease) == 0x10, "Struct_140a227b0_heldRefToRelease layout");
@@ -47,7 +47,7 @@ SkyrimScript___A0x3a897ab3__LatentPlayerMover* SkyrimScript___A0x3a897ab3__Laten
     *(char**)this = SkyrimScript_LatentPlayerMover_vftable;
     Struct_140a21830_ref* ref = (Struct_140a21830_ref*)this->vm;  // src: GUESS (medium) held object at +0x18
     // Drop our reference; the last release runs the object's virtual destructor.
-    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+    if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
         ((PolymorphicObject*)ref)->DeletingDtor(1);
     *(char**)this = BSTEventSink_BGSActorCellEvent_vftable;
     // Bit 0 of flags requests freeing the object itself.
@@ -84,7 +84,7 @@ BSEventNotifyControl SkyrimScript___A0x3a897ab3__LatentPlayerMover::Stop(BGSActo
             if (heldRefToRelease) {
                 // drop our reference; free the held object when the count hits zero
                 self_->vm = 0;
-                if (_InterlockedExchangeAdd((volatile long*)&heldRefToRelease->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&heldRefToRelease->refCount, -1) == 1)
                     ((PolymorphicObject*)heldRefToRelease)->DeletingDtor(1);
             }
             self_->stackID = 0;

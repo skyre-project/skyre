@@ -10,7 +10,7 @@ namespace {
 // Struct_140c8b4d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8b4d0_p {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8b4d0_p) == 0xA, "Struct_140c8b4d0_p layout");
 }
@@ -23,6 +23,6 @@ extern "C" long long sub_140c8b4d0(long long bodyA /* src: GUESS (medium) */, lo
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140c8b4d0_p* p = (Struct_140c8b4d0_p*)obj->blockAlloc(0x30u);
-    p->unk08 = 0x30;
+    p->allocSize = 0x30;
     return hkpListAgent_ctor(p, bodyA, bodyB, input, mgr);
 }

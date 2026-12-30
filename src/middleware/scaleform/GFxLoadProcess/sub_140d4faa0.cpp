@@ -9,9 +9,9 @@ namespace {
 struct Struct_140d4faa0_stream {
     unsigned char _pad_0[0x4C];
     unsigned int readPos;                 // 4C  src: GUESS (low)
-    unsigned int unk50;                 // 50
+    unsigned int dataSize;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    void* unk60;  // 60
+    void* buffer;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4faa0_stream) == 0x68, "Struct_140d4faa0_stream layout");
 }
@@ -22,11 +22,11 @@ extern "C" unsigned short sub_140d4faa0(GFxLoadProcess* self) {
     if (!stream) stream = (Struct_140d4faa0_stream*)&self->ProcessInfo_Stream___vftable;
     unsigned readPos = stream->readPos;  // src: GUESS (medium) read cursor at +0x4c
     ((char*)stream)[0x29] = 0;
-    if ((int)(stream->unk50 - readPos) < 2) {  // +0x50 is the end-of-data mark
+    if ((int)(stream->dataSize - readPos) < 2) {  // +0x50 is the end-of-data mark
         GFxStream_PopulateBuffer(stream, 2);  // refill buffer with at least 2 bytes
         readPos = stream->readPos;
     }
-    unsigned char* data = (unsigned char*)stream->unk60;  // src: GUESS (low) backing byte buffer
+    unsigned char* data = (unsigned char*)stream->buffer;  // src: GUESS (low) backing byte buffer
     unsigned char hi = data[(unsigned long long)(readPos + 1)];  // src: GUESS (high) high byte of the LE value
     unsigned char lo = data[(unsigned long long)readPos];  // src: GUESS (high) low byte of the LE value
     stream->readPos = readPos + 2;

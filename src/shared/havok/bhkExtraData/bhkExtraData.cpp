@@ -28,7 +28,7 @@ namespace {
 // Struct_1410c1c10_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c1c10_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c1c10_obj) == 0x10, "Struct_1410c1c10_obj layout");
 }
@@ -315,7 +315,7 @@ __int64 bhkExtraData::LoadObjectsFromStream(NiStream* stream /* src: GUESS (high
             allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (index != 0xFFFFFFFFu) {
                 ((void**)(*(void**)&this->objects))[index] = obj;
-                _InterlockedIncrement((volatile long*)((Struct_1410c1c10_obj*)obj)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_1410c1c10_obj*)obj)->refCount);
             }
         }
         --count;

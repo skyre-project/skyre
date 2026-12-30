@@ -6,7 +6,7 @@ namespace {
 // Struct_140d31e50_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d31e50_o {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* heap;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d31e50_o) == 0x40, "Struct_140d31e50_o layout");
 }
@@ -19,7 +19,7 @@ extern "C" void sub_140d31e50(GFxCharacter* self, void** pmat) {
         matrix3D_1 = (void**)&self->pMatrix3D_1;
     if (!*matrix3D_1) {
         Struct_140d31e50_o* o = (Struct_140d31e50_o*)((void* (*)(GFxCharacter*))self->vtbl->Unk_15)(self);
-        void* p = o->unk38;
+        void* p = o->heap;
         void* r = (*(void* (**)(void*, unsigned long long, void*))(*(char**)p + 0x50))(p, 0x40, 0);  // Alloc(size, info=0): retail xor r8d
         if (r) {
             NiMatrix4_SetIdentity(r);

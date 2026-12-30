@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d5a700_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5a700_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -30,12 +30,12 @@ extern "C" char vtbl_141a2bab8[];
 
 extern "C" void* sub_140d5a700(void* self, void* pmd /* src: GUESS (medium) */) {
     Struct_140d5a700_p* p = (Struct_140d5a700_p*)self;
-    p->unk00 = vtbl_141a2b938;
+    p->vtbl = vtbl_141a2b938;
     _ReadWriteBarrier();
     p->refCount = 1;
     p->unk10 = 0;
     p->unk18 = 0x40000;
-    p->unk00 = vtbl_141a2bab8;
+    p->vtbl = vtbl_141a2bab8;
     p->pmd = pmd;
     p->unk28 = 0;
     p->unk30 = 0;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140f38db0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f38db0_self {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float centerY;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f38db0_self) == 0x10, "Struct_140f38db0_self layout");
 }
@@ -32,7 +32,7 @@ bool NiCapsuleBV::CapsuleTriTestIntersect(float sweepT /* src: GUESS (medium) */
     SKD_FN(140f38db0);
     float tri[9];  // src: GUESS (medium) triangle: base point then edge vectors
     float triOriginX = triBase[0], y0 = triBase[1], z0 = triBase[2];  // src: GUESS (medium) triangle base point
-    float cx = ((Struct_140f38db0_self*)self)->unk0C, cy = *(float*)&self->centerZ;  // src: GUESS (low) capsule axis point
+    float cx = ((Struct_140f38db0_self*)self)->centerY, cy = *(float*)&self->centerZ;  // src: GUESS (low) capsule axis point
     float centerValue = *(float*)&self->center;  // src: GUESS (low) capsule axis point component
     tri[0] = triOriginX;
     tri[1] = y0;

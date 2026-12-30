@@ -5,7 +5,7 @@ namespace {
 // Struct_140ab29c0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ab29c0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int parent;  // 08  src: GUESS (medium)
 };
 }
 extern "C" unsigned int sub_140ab29c0(char** self, int id, long long* addrs, int maxAddrs) {
@@ -17,7 +17,7 @@ extern "C" unsigned int sub_140ab29c0(char** self, int id, long long* addrs, int
         result = result + 1;
         long long off = (long long)id * 24;
         addrs[i++] = *(long long*)(*self + off);
-        id = ((Struct_140ab29c0_self*)((char*)(*self) + off))->unk08;
+        id = ((Struct_140ab29c0_self*)((char*)(*self) + off))->parent;
     }
     return result;
 }

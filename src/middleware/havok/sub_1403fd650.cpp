@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1403fd650_p) == 0xA, "Struct_1403fd650_p layout");
 namespace {
 // Struct_1403fd650_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fd650_q {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndRefCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -77,7 +77,7 @@ extern "C" void sub_1403fd650() {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_1403fd650_q* q = (Struct_1403fd650_q*)router->heap->blockAlloc(0x10);
     q->memSizeAndRefCount = 0x1ffff;
-    q->unk00 = HavokStreambufFactory_vftable;
+    q->vtbl = HavokStreambufFactory_vftable;
     if (hkSingleton_hkFileSystem_s_instance)
         RefCountedObject_Release(hkSingleton_hkFileSystem_s_instance);
     hkSingleton_hkFileSystem_s_instance = q;

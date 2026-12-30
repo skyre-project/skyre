@@ -257,7 +257,7 @@ struct HGuard {
 namespace {
 // Struct_140821480_refr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140821480_refr_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char targetHandle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0xA0];
 };
 }
@@ -281,9 +281,9 @@ extern "C" bool Actor_CanAttackActor(void*, Actor*);  // 14068c060
 namespace {
 // Struct_140819870_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140819870_e {
-    int unk00;  // 00
+    int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA0];
-    unsigned short unkA4;  // A4
+    unsigned short attackerCount;  // A4  src: GUESS (medium)
     unsigned char _pad_A6[0x2];
 };
 static_assert(sizeof(Struct_140819870_e) == 0xA8, "Struct_140819870_e layout");
@@ -316,7 +316,7 @@ namespace {
 // Struct_1408192f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408192f0_self {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatGroup)
 };
 static_assert(sizeof(Struct_1408192f0_self) == 0x168, "Struct_1408192f0_self layout");
 }
@@ -980,7 +980,7 @@ void CombatGroup::RemoveTarget(unsigned index /* src: GUESS (medium) */) {
     payloadGuard.p = 0;
     TESObjectREFR* handleOut = 0;  // src: GUESS (medium) out-param filled by GetSmartPointer
     // array data pointer is at self+8, entry count is the int at self+0x18
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)((Struct_140821480_refr_el*)self->targetArray.data)[(unsigned long long)index].unk00, (char**)&handleOut);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)((Struct_140821480_refr_el*)self->targetArray.data)[(unsigned long long)index].targetHandle, (char**)&handleOut);
     TESObjectREFR* obj = handleOut;  // src: GUESS (medium) object at the removed slot
     payloadGuard.p = (char*)obj;
     if (obj)
@@ -1024,8 +1024,8 @@ void CombatGroup::DecrementAttackerCount(Actor* obj /* src: GUESS (high) */) {
         unsigned i = 0;  // src: GUESS (high) loop index
         do {
             Struct_140819870_e* e = &((Struct_140819870_e*)data)[(unsigned long long)i];  // src: GUESS (high) current 0xa8-byte entry
-            if (e->unk00 == id) {
-                if (e != 0) e->unkA4 += 0xffff;  // decrement use count
+            if (e->targetHandle == id) {
+                if (e != 0) e->attackerCount += 0xffff;  // decrement use count
                 return;
             }
             ++i;
@@ -1114,7 +1114,7 @@ bool CombatGroup::FindRecordByKey(Actor* key /* src: GUESS (medium) */) {
     SKD_FN(1408192f0);
     Struct_140818d90* self = (Struct_140818d90*)this;
     char keyBuf[8];  // scratch buffer passed to the key lookup (src: GUESS (low))
-    Lock guard((char*)((Struct_1408192f0_self*)self)->unk160);  // src: GUESS (low)
+    Lock guard((char*)((Struct_1408192f0_self*)self)->lock);  // src: GUESS (low)
     int* keyId = (int*)((Actor*)key)->GetActorHandle((unsigned*)keyBuf);  // src: GUESS (medium)
     int* found = 0;  // src: GUESS (medium)
     for (unsigned idx = 0; idx < self->memberCount; idx++) {  // src: GUESS (high)

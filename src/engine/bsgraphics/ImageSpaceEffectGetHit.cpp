@@ -59,7 +59,7 @@ namespace {
 // Struct_1415831c0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415831c0_data {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* shaderParam;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415831c0_data) == 0x20, "Struct_1415831c0_data layout");
 }
@@ -347,7 +347,7 @@ void ImageSpaceEffectGetHit::BorrowTextures(ImageSpaceEffectParam* param) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 bool ImageSpaceEffectGetHit::UpdateParams(void* param) {
     SKD_FN(1415831c0);
-    ImageSpaceShaderParam* effectParamObj = (ImageSpaceShaderParam*)((Struct_1415831c0_data*)this->effectParams.data)->unk18;  // src: GUESS (low)
+    ImageSpaceShaderParam* effectParamObj = (ImageSpaceShaderParam*)((Struct_1415831c0_data*)this->effectParams.data)->shaderParam;  // src: GUESS (low)
     float scale = ImageSpaceManager_pInstance->data.modData.data[5];  // src: GUESS (medium) (global +0x12C float used as scale)
     float one = kFloat_1_copy10;  // src: GUESS (low)
     effectParamObj->SetPixelConstant(0, one, 0.0f, g_ImageSpaceEffectGetHit_UpdateParams_float * g_ImageSpaceEffectGetHit_UpdateParams_float_2, g_ImageSpaceEffectGetHit_UpdateParams_float_2);

@@ -17,7 +17,7 @@ namespace {
 // Struct_140b666b0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b666b0_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* collidable;  // 08  src: GUESS (medium)
 };
 }
 extern "C" long long sub_140b666b0(hkpCachingShapePhantom* self, hkpCdBodyPairCollector* cdBodyPairCollector, char* inputOverride /* src: GUESS (medium) */) {
@@ -32,7 +32,7 @@ extern "C" long long sub_140b666b0(hkpCachingShapePhantom* self, hkpCdBodyPairCo
         do {
             char* obj = *(char**)((char*)self->collisionDetails.data + position);
             Fn fn = *(Fn*)&((Struct_140b666b0_obj*)(*(char**)obj))->unk18[0];
-            result = fn(obj, (char*)&self->collidable, ((Struct_140b666b0_data*)((char*)self->collisionDetails.data + position))->unk08, collisionInput, cdBodyPairCollector);
+            result = fn(obj, (char*)&self->collidable, ((Struct_140b666b0_data*)((char*)self->collisionDetails.data + position))->collidable, collisionInput, cdBodyPairCollector);
             if ((unsigned char)cdBodyPairCollector->earlyOut)
                 break;
             position -= 0x10;

@@ -7,7 +7,7 @@ namespace {
 // Struct_140d611f0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d611f0_v6 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int characterId;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140d611f0_v6) == 0x28, "Struct_140d611f0_v6 layout");
@@ -20,7 +20,7 @@ extern "C" unsigned int* sub_140d611f0(GFxSprite* self, unsigned int* out /* src
     if (displayIndex != 0xFFFFFFFFFFFFFFFFULL) {
         Struct_140d611f0_v6* character = (Struct_140d611f0_v6*)((void**)(*(char**)displayList_DisplayObjectArray))[displayIndex];
         if (character) {
-            *out = character->unk20;
+            *out = character->characterId;
             return out;
         }
     }

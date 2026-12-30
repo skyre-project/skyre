@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140c23750_linkInfo) == 0x30, "Struct_140c23750_linkI
 // the solver query input; src: SHAPE (unk<offset>)
 struct Struct_140c23750_queryIn {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20  // src: GUESS (confidence: low) (multiplies the error, tau)
+    float errorScale;                        // 20  // src: GUESS (confidence: low) (multiplies the error, tau); name src: GUESS (low)
     float damping;                        // 24  // src: GUESS (confidence: low) (divided by the diagonal, damping); name src: GUESS (low)
     unsigned char _pad_28[0x8];
     Struct_140c23750_body* bodyA;       // 30  // src: GUESS (confidence: medium)
@@ -89,5 +89,5 @@ extern "C" void sub_140c23750(Struct_140c23750_linkInfo* info /* src: GUESS (med
     const float diagonal = sum + kFloat_1p192093em7;
     schema->angularB.m128_f32[3] = diagonal;
     schema->angularA.m128_f32[3] = damping / diagonal;
-    schema->linear.m128_f32[3] = error * in->unk20;
+    schema->linear.m128_f32[3] = error * in->errorScale;
 }

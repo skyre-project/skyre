@@ -17,7 +17,7 @@ namespace {
 // Struct_1412be2b0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be2b0_v9 {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long requestID;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412be2b0_v9) == 0x60, "Struct_1412be2b0_v9 layout");
 }
@@ -64,7 +64,7 @@ extern "C" unsigned long long sub_1412be2b0(void* object /* src: GUESS (low) */,
             CtlBlk* block;
         } queryResult;  // a std::shared_ptr: the callee writes both
         BSPlatform_BNet_UserContentManager_QuerySubscribed(object, (void**)&queryResult, buffer);
-        unk58 = queryResult.object->unk58;
+        unk58 = queryResult.object->requestID;
         SharedRel g = {queryResult.block};
     }
     char* function = self2->function;

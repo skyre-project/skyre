@@ -7,7 +7,7 @@
 namespace {
 // Struct_1409187f0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409187f0_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char item[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1409187f0_unk00_el) == 0x30, "Struct_1409187f0_unk00_el layout");
@@ -51,7 +51,7 @@ extern "C" void sub_1409187f0(CraftingSubMenus__SmithingMenu* self /* src: GUESS
                 {
                     GFxVal elem;
                     GFxValue_ObjectInterface_GetElement((void**)self->entryList.objectInterface, (void*)self->entryList.value, i, &elem);
-                    CraftingSmithingItem_WriteToMovie(&elem, ((Struct_1409187f0_unk00_el*)object->entries)[i].unk00, self);
+                    CraftingSmithingItem_WriteToMovie(&elem, ((Struct_1409187f0_unk00_el*)object->entries)[i].item, self);
                 }
                 ++i;
             } while (i < GFxValue_ObjectInterface_GetArraySize((char*)self->entryList.objectInterface, (char*)self->entryList.value));

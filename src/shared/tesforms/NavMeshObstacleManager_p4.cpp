@@ -67,7 +67,7 @@ namespace {
 struct Struct_1404cf2c0_refObj {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
@@ -192,7 +192,7 @@ char NavMeshObstacleManager::AddObstaclesFor3DRecursive(NiAVObject* self, Struct
             bhkRefObject* owner = (bhkRefObject*)bhkCollisionObject_func(bhkObj);  // src: GUESS (medium)
             if (owner) {
                 Struct_1404cf2c0_refObj* refObj = (Struct_1404cf2c0_refObj*)*(char**)&owner->referencedObject;  // src: GUESS (low)
-                hkpCollidable* refObjBase = (hkpCollidable*)&refObj->unk20;  // src: GUESS (low)
+                hkpCollidable* refObjBase = (hkpCollidable*)&refObj->collidable;  // src: GUESS (low)
                 if (!refObj)
                     refObjBase = 0;
                 unsigned layerIndex = 0;  // src: GUESS (low)

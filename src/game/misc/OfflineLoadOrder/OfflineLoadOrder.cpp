@@ -23,7 +23,7 @@ namespace {
 // Struct_1415e0550_entryArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e0550_entryArray {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e0550_entryArray) == 0x10, "Struct_1415e0550_entryArray layout");
 }
@@ -561,7 +561,7 @@ void OfflineLoadOrder::Destruct() {
     if (entryArray) {
         unsigned int entryCount = this->unk98.size;  // src: GUESS (medium)
         if (entryCount) {
-            char** entry = (char**)&entryArray->unk08;  // src: GUESS (medium)
+            char** entry = (char**)&entryArray->controlBlock;  // src: GUESS (medium)
             u64 remaining = entryCount;  // src: GUESS (medium)
             do {
                 if (*entry)

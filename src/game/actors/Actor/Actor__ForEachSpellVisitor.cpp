@@ -8,7 +8,7 @@ namespace {
 // Struct_14082b890_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082b890_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char spells[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b890_this) == 0x10, "Struct_14082b890_this layout");
 }
@@ -35,7 +35,7 @@ void** Actor__ForEachSpellVisitor::Destruct_14082b890() {
     try {
         // Release the scrap array only if it was populated.
         if (this->unk10) {
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)((Struct_14082b890_this*)this)->unk08);
+            BSScrapArrayAllocator_Deallocate((ScrapArray*)((Struct_14082b890_this*)this)->spells);
             this->unk20 = 0;
         }
         BSTArrayBase_dtor_e0ca0(&this->unk20);

@@ -81,8 +81,8 @@ namespace {
 // Struct_140738a90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140738a90_obj {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x18];          // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
+    unsigned char cachedForwardLength[0x18];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CachedValues)
+    unsigned char cachedFastWalkSpeed[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CachedValues)
 };
 static_assert(sizeof(Struct_140738a90_obj) == 0x28, "Struct_140738a90_obj layout");
 }
@@ -213,13 +213,13 @@ long long CachedValues::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium
     stream->LoadDataEndian(obj, 4u);
     stream->LoadDataEndian(&obj->unk04, 4u);
     stream->LoadDataEndian(&obj->unk08, 4u);
-    stream->LoadDataEndian(((Struct_140738a90_obj*)obj)->unk0C, 4u);
+    stream->LoadDataEndian(((Struct_140738a90_obj*)obj)->cachedForwardLength, 4u);
     stream->LoadDataEndian(&obj->unk10, 4u);
     stream->LoadDataEndian(&obj->unk14[0], 4u);
     stream->LoadDataEndian(&obj->unk18, 4u);
     stream->LoadDataEndian(&obj->unk1C[0], 4u);
     stream->LoadDataEndian(&obj->unk20, 4u);
-    stream->LoadDataEndian(((Struct_140738a90_obj*)obj)->unk24, 4u);
+    stream->LoadDataEndian(((Struct_140738a90_obj*)obj)->cachedFastWalkSpeed, 4u);
     LoadCachedActorValues(stream, (char*)&obj->unk30, (unsigned int (*)(char*))sub_1404431d0);
     return LoadCachedActorValues(stream, (char*)&obj->unk48[0], (unsigned int (*)(char*))sub_140443260);
 }

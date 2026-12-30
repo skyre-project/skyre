@@ -25,14 +25,14 @@ static_assert(sizeof(Struct_1410f1bd0_vertex) == 0x20, "Struct_1410f1bd0_vertex 
 struct Struct_1410f1bd0_hullData {
     Struct_1410f1bd0_config config;  // 00  // src: GUESS (confidence: medium) (passed to build as its config)
     unsigned char _pad_10[0x18];
-    Struct_1410f1bd0_vertex* unk28;  // 28
+    Struct_1410f1bd0_vertex* vertices;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x194];
     bool hasMassProperties;  // 1C4  // src: GUESS (confidence: medium) (buildMassProperties is redone when set)
     unsigned char _pad_1C5[0x1];
     bool hasIndices;  // 1C6  // src: GUESS (confidence: medium) (buildIndices is redone when set)
     unsigned char _pad_1C7[0x1];
 };
-static_assert(offsetof(Struct_1410f1bd0_hullData, unk28) == 0x28, "unk28");
+static_assert(offsetof(Struct_1410f1bd0_hullData, vertices) == 0x28, "unk28");
 static_assert(offsetof(Struct_1410f1bd0_hullData, hasMassProperties) == 0x1C4, "hasMassProperties");
 static_assert(offsetof(Struct_1410f1bd0_hullData, hasIndices) == 0x1C6, "hasIndices");
 static_assert(sizeof(Struct_1410f1bd0_hullData) == 0x1C8, "Struct_1410f1bd0_hullData layout");
@@ -187,7 +187,7 @@ extern "C" bool* sub_1410f1bd0(Struct_1410f1bd0_hull* self /* src: GUESS (high) 
     case 0: {
         // A point: six points around it, one on each side of every axis.
         Struct_1410f1bd0_points points = {nullptr, 0, kDontDeallocateFlag};
-        const __m128 position = data->unk28->position;
+        const __m128 position = data->vertices->position;
         Reserve(&points, 6);
         const int missing = 6 - points.size;
         __m128* fill = points.data + points.size;

@@ -11,7 +11,7 @@ namespace {
 // Struct_14098e7b0_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e7b0_obj_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char stateName[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14098e7b0_obj_2) == 0x20, "Struct_14098e7b0_obj_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14098e7b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14098e7b0_obj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int messageType;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14098e7b0_obj) == 0x14, "Struct_14098e7b0_obj layout");
 }
@@ -44,7 +44,7 @@ struct TagScope {  // src: GUESS (medium)
 extern "C" void sub_14098e7b0(Struct_140a670e0* source /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */) {
     TagScope tag(&core1_tlsAllocTag, 0x46);  // src: GUESS (medium)
     Struct_14098e7b0_obj* obj = (Struct_14098e7b0_obj*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->kinectStateData);  // src: GUESS (medium)
-    obj->unk10 = (flag ^ 1) + 9;
-    BSFixedString_assign_b11e0(((Struct_14098e7b0_obj_2*)obj)->unk18, source);
+    obj->messageType = (flag ^ 1) + 9;
+    BSFixedString_assign_b11e0(((Struct_14098e7b0_obj_2*)obj)->stateName, source);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->kinectMenu, 0, (IUIMessageData*)obj);
 }

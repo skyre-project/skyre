@@ -14,7 +14,7 @@ namespace {
 // Struct_140665740_child: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140665740_child {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long rootNode;  // 10  src: GUESS (low) (field of BGSTerrainManager)
 };
 }
 struct BGSTerrainManager;
@@ -84,7 +84,7 @@ float SceneGraph::GetFarDistance() {
     bool isEmpty = false;  // src: GUESS (low) child list is empty
     if (sceneRoot && TES_GetWorldSpace(sceneRoot)) {
         TESWorldSpace* child = TES_GetWorldSpace(g_tes);  // src: GUESS (low)
-        if (!((Struct_140665740_child*)(TESWorldSpace_GetTerrainManager(child)))->unk10)
+        if (!((Struct_140665740_child*)(TESWorldSpace_GetTerrainManager(child)))->rootNode)
             isEmpty = true;
     }
     if (isEmpty) {

@@ -8,7 +8,7 @@ namespace {
 // Struct_140b57620_collisionFilter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b57620_collisionFilter {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char collidableFilter[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b57620_collisionFilter) == 0x18, "Struct_140b57620_collisionFilter layout");
 }
@@ -55,7 +55,7 @@ extern "C" char* sub_140b57620(hkpWorld* world /* src: GUESS (high) */, hkpEntit
     hkpBroadPhase* obj = world->broadPhase;
     char* result = (char*)((long long (*)(void*, char*, char*))(*(hkpBroadPhase_vtbl**)obj)->areAabbsOverlapping)(obj, handleA, handleB);
     if ((char)result) {
-        char* p = (char*)((Struct_140b57620_collisionFilter*)world->collisionFilter)->unk10;
+        char* p = (char*)((Struct_140b57620_collisionFilter*)world->collisionFilter)->collidableFilter;
         char out[8];
         result = (char*)(*(long long (**)(char*, char*, char*, char*))(*(char**)p + 8))(p, out, (char*)&entityA->collidable.shape, (char*)&entityB->collidable.shape);
         if (*result) {

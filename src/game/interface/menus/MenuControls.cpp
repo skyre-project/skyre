@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_14095ed10_DAT_14219e5c0) == 0x68, "Struct_14095ed10_
 namespace {
 // Struct_14095ed10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14095ed10_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* menuEventSink;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];  // +10
     unsigned char handlers[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MenuControls)
@@ -102,10 +102,10 @@ MenuControls* MenuControls::Construct() {
     SKD_FN(14095ed10);
     Struct_14095ed10_self* self /* src: GUESS (medium) */ = (Struct_14095ed10_self*)this;
     try {
-        self->unk00 = BSTEventSink_InputEvent_Ptr_vftable;
+        self->vtbl = BSTEventSink_InputEvent_Ptr_vftable;
         unsigned long long selfBits = (unsigned long long)&self->unk10[0];  // src: GUESS (low) address held as an integer for the null check
         g_pMenuControls = selfBits ? (void*)(selfBits - 0x10) : 0;
-        self->unk00 = MenuControls_vftable;
+        self->vtbl = MenuControls_vftable;
         self->menuEventSink = MenuControls_vftable_BSTEventSink;
         Struct_14095ed10_subobj* subobj = (Struct_14095ed10_subobj*)&self->handlers;  // src: GUESS (low) first embedded sub-object at +0x18
         BSTArrayHeapAllocator_ctor((char*)subobj);

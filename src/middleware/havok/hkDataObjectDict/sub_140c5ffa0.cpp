@@ -6,7 +6,7 @@ namespace {
 // Struct_140c5ffa0_result_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5ffa0_result_el {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* memberValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -27,6 +27,6 @@ extern "C" void* sub_140c5ffa0(hkDataObjectDict* self /* src: LE_MAP */, Opaque_
     else
         v = 0;
     char* result = (char*)self->memberEntries;
-    ((Struct_140c5ffa0_result_el*)result)[(long long)tmp.idx].unk08 = v;
+    ((Struct_140c5ffa0_result_el*)result)[(long long)tmp.idx].memberValue = v;
     return result;
 }

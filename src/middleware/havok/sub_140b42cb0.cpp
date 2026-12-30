@@ -10,7 +10,7 @@
 namespace {
 // Struct_140b42cb0_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b42cb0_self_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char capVertex[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140b42cb0_self_el) == 0x10, "Struct_140b42cb0_self_el layout");
@@ -49,7 +49,7 @@ extern "C" void sub_140b42cb0(hkpCylinderShape* self, const unsigned short* ids,
         t1 = _mm_add_ps(t1, t0);
         __m128 r = _mm_load_ss((const float*)&self->cylRadius);
         t1 = _mm_mul_ps(t1, _mm_shuffle_ps(r, r, 0));
-        t1 = _mm_add_ps(t1, *(const __m128*)((Struct_140b42cb0_self_el*)self)[((long long)(int)(1 - bit7) + 3)].unk00);
+        t1 = _mm_add_ps(t1, *(const __m128*)((Struct_140b42cb0_self_el*)self)[((long long)(int)(1 - bit7) + 3)].capVertex);
         *out = t1;
         *((unsigned*)out + 3) = id | 0x3f000000;
         ++out;

@@ -71,7 +71,7 @@ long long BSScript__ParentTypeCheck::sub_1414e3750(char* func /* src: GUESS (med
     }
     if (!BSScript_LinkerProcessor_InheritedFunctionMatch((BSScript__LinkerProcessor*)ctx->linker, func, refHeld, 0)) {
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        int* errState = (int*)&tlsBlock->allocTag;  // src: GUESS (medium)
+        int* errState = (int*)&tlsBlock->memContext;  // src: GUESS (medium)
         int prevState = *errState;  // src: GUESS (medium)
         *errState = 0x14;
         const char* parentName = (const char*)refHeld->unk08;  // src: GUESS (medium)

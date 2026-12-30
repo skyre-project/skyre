@@ -7,7 +7,7 @@ namespace {
 // Struct_1411a72b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a72b0_a1 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int rowBytes;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x1];
     unsigned char bpp;  // 09  src: GUESS (low)
     unsigned char _pad_A[0x6];
@@ -22,7 +22,7 @@ extern "C" uint8_t DAT_141ab97b0[];
 extern "C" void sub_1411a72b0(const Struct_1411a72b0_a1* rowInfo /* src: GUESS (medium) */, uint8_t* row /* src: GUESS (medium) */) {
     uint8_t bpp = (const uint8_t)rowInfo->bpp;
     if (bpp < 8) {
-        uint8_t* end = row + (const uint32_t)rowInfo->unk04;
+        uint8_t* end = row + (const uint32_t)rowInfo->rowBytes;
         const uint8_t* table;
         if (bpp == 1) {
             table = Table_ApplyPalettizedBitOrderTable;

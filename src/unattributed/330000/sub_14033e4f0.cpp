@@ -30,7 +30,7 @@ extern "C" char sub_14033e4f0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
             *arrestedOut = 1.0;
         // Per-thread debug data block, indexed by the TLS slot in DAT_14369a278.
         ModuleTlsBlock* tlsData = *(ModuleTlsBlock**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        if (tlsData->unk600) {
+        if (tlsData->systemOutput) {
             double absValue = fabs(*arrestedOut);  // src: GUESS (medium)
             const char* stateText = "False";  // src: GUESS (medium)
             ConsoleLog* logHandle = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)

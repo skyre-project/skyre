@@ -9,7 +9,7 @@ namespace {
 // Struct_1405d4670_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d4670_candidate {
     unsigned char _pad_0[0x7E];
-    unsigned char unk7E;  // 7E
+    unsigned char flags;  // 7E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d4670_candidate) == 0x7F, "Struct_1405d4670_candidate layout");
 }
@@ -29,7 +29,7 @@ int32_t StartSpellHelpers__SpellEffectGatherFunctor::Accept(ActiveEffect* candid
     ActiveEffect* candidateCopy = candidate;  // src: GUESS (low) -- passed by address to the callee
     // +0x8 is the collection the matching candidate is pushed into
     if (candidate && (long long)candidate->spell == this->spell &&
-        (((Struct_1405d4670_candidate*)candidate)->unk7E & 1) == 0)
+        (((Struct_1405d4670_candidate*)candidate)->flags & 1) == 0)
         BSTArray_Add_d4ad0(&this->results, &candidateCopy);
     return 1;
 }

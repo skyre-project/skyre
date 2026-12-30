@@ -8,8 +8,8 @@ namespace {
 // Struct_140d415b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d415b0_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char videoProviders[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d415b0_a1) == 0x40, "Struct_140d415b0_a1 layout");
 }
@@ -30,8 +30,8 @@ extern "C" GVClass_141a2aa70* sub_140d415b0(GVClass_141a2aa70* self, char flags)
     *(void**)self = GFxStateBagImpl_vftable;
     self->unk10 = GFxStateBagImpl_vftable_GFxStateBag;
     self->unk20 = GFxStateBagImpl_vftable_GFxLogBase;
-    ((void (*)(void*))GLock_dtor)(((Struct_140d415b0_a1*)self)->unk38);
-    GHashSetBase_GPtr_GFxVideoProvider_Clear(((Struct_140d415b0_a1*)self)->unk30);
+    ((void (*)(void*))GLock_dtor)(((Struct_140d415b0_a1*)self)->lock);
+    GHashSetBase_GPtr_GFxVideoProvider_Clear(((Struct_140d415b0_a1*)self)->videoProviders);
     void* unk28 = self->unk28;
     if (unk28)
         RefCountImpl_Release(unk28);

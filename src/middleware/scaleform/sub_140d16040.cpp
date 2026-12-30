@@ -6,7 +6,7 @@ namespace {
 // Struct_140d16040_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d16040_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* gascFunctionObjectVtbl;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
     void* unk68;  // 68
 };
@@ -21,6 +21,6 @@ extern "C" Obj* sub_140d16040(Obj* self, void** src) {
     GASObject_ctor_10ff0(self, src);
     ((Struct_140d16040_self*)self)->unk68 = 0;
     *(void**)self = GASCFunctionObject_vftable;
-    ((Struct_140d16040_self*)self)->unk20 = GASCFunctionObject_vftable_GASObjectInterface;
+    ((Struct_140d16040_self*)self)->gascFunctionObjectVtbl = GASCFunctionObject_vftable_GASObjectInterface;
     return self;
 }

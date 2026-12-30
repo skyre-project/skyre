@@ -8,7 +8,7 @@ namespace {
 // Struct_1401446c0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401446c0_arr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401446c0_arr) == 0x14, "Struct_1401446c0_arr layout");
 }
@@ -16,7 +16,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 extern "C" void sub_1401446c0(Struct_1401446c0_arr* arr) {
   char* d = *(char**)arr;
   if (d) {
-    unsigned n = arr->unk10;
+    unsigned n = arr->count;
     if (n != 0) {
       unsigned long long c = n;
       do {
@@ -30,6 +30,6 @@ extern "C" void sub_1401446c0(Struct_1401446c0_arr* arr) {
       } while (c != 0);
     }
     BSTArrayHeapAllocator_Deallocate(arr);
-    arr->unk10 = 0;
+    arr->count = 0;
   }
 }

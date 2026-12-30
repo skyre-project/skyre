@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1415eeeb0_owner) == 0xF8, "Struct_1415eeeb0_owner la
 namespace {
 // Struct_1415eeeb0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415eeeb0_rec {
-    Struct_1415eeeb0_unk00* unk00;  // 00
+    Struct_1415eeeb0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     long long replacement;  // 58  src: GUESS (low)
 };
@@ -82,9 +82,9 @@ extern "C" void sub_1415eeeb0(Struct_1415eeeb0* self, Struct_1415f8750* replacem
                         nameStr = name;
                     BSString_Set_0d710(&keyObj, nameStr, 0);
                     if (MarketplaceItem_HasID((void*)rec->replacement, &keyData)) {
-                        long long recVtbl = (long long)rec->unk00;  // src: GUESS (low) vtable pointer of rec, loaded before the store
+                        long long recVtbl = (long long)rec->vtbl;  // src: GUESS (low) vtable pointer of rec, loaded before the store
                         rec->replacement = (long long)replacement;
-                        (*(void (**)(void*))(rec->unk00)->unk70)(rec);
+                        (*(void (**)(void*))(rec->vtbl)->unk70)(rec);
                     }
                 }
                 list = (Opaque_1415eeeb0_list*)entry->list;

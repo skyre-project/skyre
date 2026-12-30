@@ -171,7 +171,7 @@ struct AllocObj {
 
 extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (medium) out-handle written on success */) {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread block
-    Struct_1408abcf0_actor* threadCtx = (Struct_1408abcf0_actor*)tlsBlock->unk6A0;  // src: GUESS (medium) thread context
+    Struct_1408abcf0_actor* threadCtx = (Struct_1408abcf0_actor*)tlsBlock->currentThread;  // src: GUESS (medium) thread context
     Struct_1408abcf0_ctx2* scrapCtx = (threadCtx->treeState)->unk20;  // src: GUESS (low) search context
 
     char* ref1Ptr;  // src: GUESS (medium) first reference pointer
@@ -190,7 +190,7 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
     if (ref1Handle) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair1.h, &guard1.p);
         ref1Ptr = guard1.p;
-        threadCtx = (Struct_1408abcf0_actor*)tlsBlock->unk6A0;
+        threadCtx = (Struct_1408abcf0_actor*)tlsBlock->currentThread;
     }
     guard1.copy = ref1Ptr;
 
@@ -217,7 +217,7 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
     Struct_1408abcf0_scrapMgr* scrapMgr = (Struct_1408abcf0_scrapMgr*)pLoadedReferenceCollection;  // src: GUESS (medium) scrap manager global
     char* scrapList = (char*)&scrapMgr->references;  // src: GUESS (medium) list inside manager
     if (scrapMgr->unk1CC != scrapMgr->unk1D0) {
-        Struct_1408abcf0_searchCtx* searchCtx = (Struct_1408abcf0_searchCtx*)*(char**)(*(char**)(((Struct_1408abcf0_unk6A0*)tlsBlock->unk6A0)->treeState + 0x20) + 0x10);  // src: GUESS (low) holds max distance at +0x19c
+        Struct_1408abcf0_searchCtx* searchCtx = (Struct_1408abcf0_searchCtx*)*(char**)(*(char**)(((Struct_1408abcf0_unk6A0*)tlsBlock->currentThread)->treeState + 0x20) + 0x10);  // src: GUESS (low) holds max distance at +0x19c
         ScrapArray scrapArr;  // src: GUESS (medium) candidate array
         Opaque_1408abcf0_arrRef* arrRef = (Opaque_1408abcf0_arrRef*)&scrapArr;  // src: GUESS (low) out-param for fill
         sub_1408aedf0(scrapList, (void**)&arrRef);
@@ -277,7 +277,7 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
     }
 
     if (!result->path) {
-        Struct_1408abcf0_actor* actor = (Struct_1408abcf0_actor*)tlsBlock->unk6A0;  // src: GUESS (low) fallback owner
+        Struct_1408abcf0_actor* actor = (Struct_1408abcf0_actor*)tlsBlock->currentThread;  // src: GUESS (low) fallback owner
         CombatBehaviorThread_SetStatus((char*)actor, true);
         CombatBehaviorThread_Ascend((char*)actor);
     }

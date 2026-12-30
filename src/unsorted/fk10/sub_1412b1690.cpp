@@ -10,8 +10,8 @@ namespace {
 // Struct_1412b1690_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412b1690_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* statusOut;                        // 08  src: GUESS (medium)
+    void* arrayOut;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b1690_a1) == 0x18, "Struct_1412b1690_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" char BSTArray_ContentReference_Assign(void* srcArr, void* dstArr);  /
 
 extern "C" void sub_1412b1690(Struct_1412b1690_a1* object /* src: GUESS (low) */, int* status /* src: GUESS (low) */, Opaque_1412b1690_a3* unusedArg /* src: GUESS (low) */, Struct_1412b1690* target /* src: GUESS (low) */) {
     int v = *status;
-    *(int*)object->unk08 = v;
+    *(int*)object->statusOut = v;
     if (!v)
-        BSTArray_ContentReference_Assign(target, object->unk10);
+        BSTArray_ContentReference_Assign(target, object->arrayOut);
 }

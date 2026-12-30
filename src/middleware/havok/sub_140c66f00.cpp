@@ -6,7 +6,7 @@ namespace {
 // Struct_140c66f00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c66f00_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char copiedObjects[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c66f00_a1) == 0x18, "Struct_140c66f00_a1 layout");
 }
@@ -15,5 +15,5 @@ extern "C" long long hkMapBase_getWithDefault_670b0(void* p, void* v, unsigned i
 
 extern "C" long long sub_140c66f00(Struct_140c66f00_a1* copier /* src: GUESS (medium) */, void* key /* src: GUESS (low) */) {
     __m128i v = _mm_loadu_si128((const __m128i*)key);
-    return hkMapBase_getWithDefault_670b0(&copier->unk10, &v, 0xFFFFFFFFu);
+    return hkMapBase_getWithDefault_670b0(&copier->copiedObjects, &v, 0xFFFFFFFFu);
 }

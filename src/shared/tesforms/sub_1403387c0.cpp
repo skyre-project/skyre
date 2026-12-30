@@ -7,7 +7,7 @@ namespace {
 // Struct_1403387c0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403387c0_ref {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1403387c0_ref) == 0x100, "Struct_1403387c0_ref layout");
 }
@@ -28,9 +28,9 @@ extern "C" char sub_1403387c0(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
         return 1;
     if (((char*)self)[0x1a] == 0x3e)
         ref = (Struct_1403387c0_ref*)self;
-    if (!ref || !ref->unkF8)
+    if (!ref || !ref->currentProcess)
         return 1;
-    float value = AIProcess_GetDeathTime(ref->unkF8);  // src: GUESS (medium) (queried float at ref+0xf8)
+    float value = AIProcess_GetDeathTime(ref->currentProcess);  // src: GUESS (medium) (queried float at ref+0xf8)
     if (value > 0.0f)
         *outValue = (double)(float)((float)Calendar_GetHoursPassed(Calendar_pInstance) - value);
     return 1;

@@ -11,7 +11,7 @@ namespace {
 // Struct_1416094d0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416094d0_elem {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callableImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416094d0_elem) == 0x40, "Struct_1416094d0_elem layout");
 }
@@ -31,11 +31,11 @@ long long UI_button2::DeletingDtor(long long unused /* src: GUESS (low) (not rea
         char* end = (char*)this->unk80;  // src: GUESS (medium) (one past last element)
         if ((char*)elem != end) {
             do {
-                void* sub = elem->unk38;  // src: GUESS (medium) (owned sub-object)
+                void* sub = elem->callableImpl;  // src: GUESS (medium) (owned sub-object)
                 if (sub) {
                     bool notSelf = (void*)sub != (void*)elem;  // src: GUESS (low) (flag passed to release)
                     (*(void (**)(void*, bool))(*(char**)sub + 0x20))(sub, notSelf);
-                    elem->unk38 = 0;
+                    elem->callableImpl = 0;
                 }
                 ++elem;
             } while ((char*)elem != end);

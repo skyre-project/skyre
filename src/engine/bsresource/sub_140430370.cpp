@@ -21,7 +21,7 @@ namespace {
 // Struct_140430370_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140430370_ctx {
     unsigned char _pad_0[0x160];
-    long long unk160;  // 160
+    long long loader;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140430370_ctx) == 0x168, "Struct_140430370_ctx layout");
 }
@@ -59,7 +59,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
                 }
                 continue;
             } else {
-                if (ctx->unk160 == 0)
+                if (ctx->loader == 0)
                     return 1;
                 lockWord = _InterlockedCompareExchange((volatile long*)&lockObj->stateAndRefCount, 0x10000001, 1);
                 if (lockWord == 1) {

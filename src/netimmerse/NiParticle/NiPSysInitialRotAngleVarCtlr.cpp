@@ -14,7 +14,7 @@ namespace {
 // Struct_140fb2220_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb2220_owner {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* modifiers;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb2220_owner) == 0x170, "Struct_140fb2220_owner layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140fb2220_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb2220_unk00 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char getRtti[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb2220_unk00) == 0x18, "Struct_140fb2220_unk00 layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140fb2110_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb2110_base {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_140fb2110_base) == 0x76C, "Struct_140fb2110_base layout");
 }
@@ -133,7 +133,7 @@ bool NiPSysInitialRotAngleVarCtlr::InterpTargetIsCorrectType(NiObjectNET* owner 
     SKD_FN(140fb2220);
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
         return 0;
-    Struct_140fb2220_entry* entry = (Struct_140fb2220_entry*)*(void***)&((Struct_140fb2220_owner*)owner)->unk168;  // src: GUESS (medium) list head at +0x168
+    Struct_140fb2220_entry* entry = (Struct_140fb2220_entry*)*(void***)&((Struct_140fb2220_owner*)owner)->modifiers;  // src: GUESS (medium) list head at +0x168
     if (!entry)
         return 0;
     Struct_140fb2220_entry* match;  // src: GUESS (medium) list entry whose key equals this->unk50
@@ -147,7 +147,7 @@ bool NiPSysInitialRotAngleVarCtlr::InterpTargetIsCorrectType(NiObjectNET* owner 
         if (!entry)
             return 0;
     }
-    Struct_140fb2220_chain* chain = (Struct_140fb2220_chain*)(*(void* (**)(void*))((Struct_140fb2220_unk00*)match->next)->unk10)(match);  // src: GUESS (low) vfunc+0x10 result
+    Struct_140fb2220_chain* chain = (Struct_140fb2220_chain*)(*(void* (**)(void*))((Struct_140fb2220_unk00*)match->next)->getRtti)(match);  // src: GUESS (low) vfunc+0x10 result
     if (chain) {
         while ((char*)chain != NiPSysRotationModifier_ms_RTTI) {
             chain = chain->next;
@@ -176,7 +176,7 @@ void** NiPSysInitialRotAngleVarCtlr::CreateObject() {
     SKD_FN(140fb2110);
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from gs:[0x58])
     Struct_140fb2110_base* base = (Struct_140fb2110_base*)tlsArr[g_tls_index];  // src: GUESS (medium) (module's TLS block)
-    TagScope_140fb2110 tag((unsigned*)&base->unk768, 0x42);  // restores old tag on scope exit
+    TagScope_140fb2110 tag((unsigned*)&base->memContext, 0x42);  // restores old tag on scope exit
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** obj = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (high) (0x60-byte allocation)

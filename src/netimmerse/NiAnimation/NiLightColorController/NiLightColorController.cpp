@@ -19,7 +19,7 @@ namespace {
 // Struct_140f7eaf0_kValue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f7eaf0_kValue {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7eaf0_kValue) == 0xC, "Struct_140f7eaf0_kValue layout");
 }
@@ -324,7 +324,7 @@ long long NiLightColorController::GetTargetPoint3Value(float* kValue /* name src
             ret = (NiLight*)(*(unsigned int*)&ret->diffuse.blue);
         }
         kValue[0] = pair.f[0];
-        ((Struct_140f7eaf0_kValue*)kValue)->unk08 = (unsigned int)(long long)ret;
+        ((Struct_140f7eaf0_kValue*)kValue)->z = (unsigned int)(long long)ret;
         kValue[1] = pair.f[1];
     }
     return (long long)ret;  // src: GUESS (low)

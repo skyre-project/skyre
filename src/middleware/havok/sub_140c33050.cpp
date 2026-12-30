@@ -19,7 +19,7 @@ namespace {
 // Struct_140c33050_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c33050_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char track[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c33050_a2) == 0x10, "Struct_140c33050_a2 layout");
 }
@@ -72,7 +72,7 @@ extern "C" unsigned int* sub_140c33050(hkpCollectionCollectionAgent3* agent /* s
     unsigned long long keyBuf = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(keyStream, numShapeKeys);
     TraceTag(hkMonitorStream_m_instance, str_StNarrow);
     void** nestedList = (void**)((void**)agent)[2];
-    void* ctx = keyCountIn->unk08;
+    void* ctx = keyCountIn->track;
     if (nestedList) {
         // splitlocal_fix: retail stack record rsp+0x30..0xa4 {pairBlock +0x0, xfmA +0x30, xfmB +0x40, xfmC +0x50, xfmD +0x60, flagWord +0x70} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v35[0x0 + 0x90];

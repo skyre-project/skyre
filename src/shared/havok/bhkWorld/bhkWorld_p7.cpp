@@ -22,7 +22,7 @@ namespace {
 // Struct_14104d300_flagsRec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104d300_flagsRec {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char flags;  // 18  src: GUESS (medium)
 };
 }
 // Opaque_14104d300_handler: an object the code only passes on; src: SHAPE (class not known)
@@ -40,7 +40,7 @@ bool bhkWorld::SetDisabled(NiAVObject* self_14104d300, unsigned char value, unsi
     if (force == 0) {
         Struct_14104d300_flagsRec* flagsRec = (Struct_14104d300_flagsRec*)NiObjectNET_GetTypedExtraData(self);  // src: GUESS (medium)
         if (flagsRec == 0) return false;
-        if ((flagsRec->unk18 & 2) == 0) return false;
+        if ((flagsRec->flags & 2) == 0) return false;
     }
     Opaque_14104d300_handler* handler = (Opaque_14104d300_handler*)PTR_FUN_1420d1738;  // src: GUESS (medium)
     struct {

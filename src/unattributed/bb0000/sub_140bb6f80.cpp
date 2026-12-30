@@ -4,7 +4,7 @@
 namespace {
 // Struct_140bb6f80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb6f80_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -47,13 +47,13 @@ extern "C" char* sub_140bb6f80(Struct_140bb6f80_self* self /* src: GUESS (medium
     self->unk20 = 0;
     self->unk24 = 0x80000000;
     self->unk28 = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     self->unk30 = 0;
     hkStringPtr_ctor_a76c0(&self->name);  // src: GUESS (low)
     self->unk40 = 0xFFFF;
     self->unk42 = 0;
     self->unk48 = 1;
-    self->unk00 = BSEventEveryNEventsModifier_vftable;
+    self->vtbl = BSEventEveryNEventsModifier_vftable;
     self->unk50 = 0xFFFFFFFF;
     self->unk58 = 0;
     self->unk60 = 0xFFFFFFFF;

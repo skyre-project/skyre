@@ -7,7 +7,7 @@ namespace {
 // Struct_1412e5ae0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e5ae0_mgr {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e5ae0_mgr) == 0x1A78, "Struct_1412e5ae0_mgr layout");
 }
@@ -61,7 +61,7 @@ extern "C" long long sub_1412e5ae0(long long self /* src: GUESS (medium) */, voi
         h1.pad0 = 0;
         h1.pad1 = 0;
         Struct_1412e5ae0_mgr* mgr = (Struct_1412e5ae0_mgr*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(mgr->unk1A70, (void*)self, &h1);
+        bnet_Network_StartRequest(mgr->network, (void*)self, &h1);
         if (h1.dtor)
             h1.dtor(h1.ptr);
         h1.ptr = nullptr;

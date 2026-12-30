@@ -7,7 +7,7 @@ namespace {
 // Struct_140d18990_retVal: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d18990_retVal {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double number;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d18990_retVal) == 0x10, "Struct_140d18990_retVal layout");
 }
@@ -63,7 +63,7 @@ extern "C" void sub_140d18990(GASFnCall* fnCall /* src: GUESS (high) */) {
             Struct_140d18990_retVal* retVal = (Struct_140d18990_retVal*)fnCall->Result;
             if (*(unsigned char*)retVal >= 5u)
                 GASValue_DropRefs((unsigned char*)retVal);
-            retVal->unk08 = nanVal;
+            retVal->number = nanVal;
             *(unsigned char*)retVal = 3;
             goto cleanup;
         }
@@ -92,7 +92,7 @@ extern "C" void sub_140d18990(GASFnCall* fnCall /* src: GUESS (high) */) {
             if (*(unsigned char*)retVal >= 5u)
                 GASValue_DropRefs((unsigned char*)retVal);
             *(unsigned char*)retVal = 4;
-            *(int32_t*)&retVal->unk08 = parsed;
+            *(int32_t*)&retVal->number = parsed;
         }
     }
 

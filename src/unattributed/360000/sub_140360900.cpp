@@ -42,7 +42,7 @@ extern "C" char sub_140360900(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             actor->SetAIEnabled(parsedValue != 0);
             unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
             ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-            if (tlsBase->unk600) {
+            if (tlsBase->systemOutput) {
                 ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
                 const char* stateText = (actor->boolBits & 2) ? str_On : str_Off;  // src: GUESS (medium)
                 const char* actorName = sub_1402f0b30_str((char*)actor);  // src: GUESS (medium)

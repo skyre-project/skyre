@@ -51,7 +51,7 @@ namespace {
 // Struct_1401db500_cursor: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1401db500_cursor {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char rank;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1401db500_cursor) == 0x10, "Struct_1401db500_cursor layout");
@@ -308,7 +308,7 @@ void* BGSPerkRankArray::AllocatePerkRankArray(unsigned int auiCount /* name src:
         if (auiCount) {
             do {
                 *(unsigned long long*)cursor = 0;
-                cursor->unk08 = 1;
+                cursor->rank = 1;
                 ++cursor;
                 --remaining;
             } while (remaining);

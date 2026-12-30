@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1405f9d00_desc) == 0x28, "Struct_1405f9d00_desc layo
 namespace {
 // Struct_1405f9d00_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9d00_req {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     int requestId;                          // 10  src: GUESS (low)
@@ -97,7 +97,7 @@ extern "C" void sub_1405f9d00(Struct_1405f9d00_owner* owner /* src: GUESS (low) 
     if (req) {
         req->useCount = 1;
         req->weakCount = 1;
-        req->unk00 = std_Ref_count_obj_BNETRequester_BundlePreviewRequestResponse_vftable;
+        req->vtbl = std_Ref_count_obj_BNETRequester_BundlePreviewRequestResponse_vftable;
         req->requestId = desc->requestId;
         req->name = 0;
         req->unk20 = 0;

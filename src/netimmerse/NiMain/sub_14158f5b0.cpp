@@ -10,7 +10,7 @@ namespace {
 // Struct_14158f5b0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14158f5b0_table {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* vertices;                        // 08  src: GUESS (medium)
     char* entries;                        // 10  src: GUESS (low)
     char* flagBytes;                        // 18  src: GUESS (low)
 };
@@ -39,11 +39,11 @@ extern "C" __int64 sub_14158f5b0(Struct_14158f5b0_table* table /* src: GUESS (me
             }
         }
     }
-    int* rec0 = (int*)table->unk08 + 3 * *(unsigned int*)table;  // src: GUESS (medium)
+    int* rec0 = (int*)table->vertices + 3 * *(unsigned int*)table;  // src: GUESS (medium)
     rec0[0] = rec12a[0];
     rec0[1] = rec12a[1];
     rec0[2] = rec12a[2];
-    int* rec1 = (int*)table->unk08 + 3 * (*(unsigned int*)table + 1);  // src: GUESS (medium)
+    int* rec1 = (int*)table->vertices + 3 * (*(unsigned int*)table + 1);  // src: GUESS (medium)
     rec1[0] = rec12b[0];
     rec1[1] = rec12b[1];
     rec1[2] = rec12b[2];

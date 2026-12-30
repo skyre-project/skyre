@@ -7,7 +7,7 @@ namespace {
 // Struct_140e07500_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e07500_p {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char flags;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_140e07500_p) == 0x40, "Struct_140e07500_p layout");
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140e07500_p) == 0x40, "Struct_140e07500_p layout");
 extern "C" void sub_140e07500(GFxDrawingContext* self, bool enable) {
     Struct_140e07500_p* p = (Struct_140e07500_p*)self->Shapes;
     if (enable)
-        p->unk38 |= 0x08;
+        p->flags |= 0x08;
     else
-        p->unk38 &= ~0x08;
+        p->flags &= ~0x08;
 }

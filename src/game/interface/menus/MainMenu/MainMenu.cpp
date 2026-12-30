@@ -66,7 +66,7 @@ static_assert(sizeof(Struct_140959f90_DAT_143230530) == 0x18, "Struct_140959f90_
 namespace {
 // Struct_140957e10_self: a record only this function uses, as far as it is known; src: SHAPE (used as MainMenu by the code it comes from or goes to, field names from there)
 struct Struct_140957e10_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char uiMovie[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MainMenu)
     void* systemEventSink;                        // 30  src: GUESS (medium)
@@ -540,9 +540,9 @@ namespace {
 // Struct_140959770_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140959770_DAT_143258220 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
     unsigned char _pad_18[0x50];
-    int unk68;  // 68
+    int dlcLoadState;  // 68  src: GUESS (low) (field of MainMenu)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140959770_DAT_143258220) == 0x70, "Struct_140959770_DAT_143258220 layout");
@@ -601,7 +601,7 @@ namespace {
 // Struct_140958de0_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140958de0_DAT_143258220 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
 };
 static_assert(sizeof(Struct_140958de0_DAT_143258220) == 0x18, "Struct_140958de0_DAT_143258220 layout");
 }
@@ -676,7 +676,7 @@ namespace {
 // Struct_1409598c0_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409598c0_DAT_143258220 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* uiMovie;  // 10  src: GUESS (low) (field of MainMenu)
 };
 static_assert(sizeof(Struct_1409598c0_DAT_143258220) == 0x18, "Struct_1409598c0_DAT_143258220 layout");
 }
@@ -893,7 +893,7 @@ MainMenu* MainMenu::StartMenu() {
     self->saveDataEventSink = BSTEventSink_BSSaveDataEvent_vftable;
     self->__vftable_GFxFunctionHandler_ = GRefCountImplCore_vftable;
     self->refCount = 1;
-    self->unk00 = MainMenu_vftable;
+    self->vtbl = MainMenu_vftable;
     self->systemEventSink = MainMenu_vftable_BSTEventSink;
     self->saveDataEventSink = MainMenu_vftable_BSTEventSink_2;
     self->__vftable_GFxFunctionHandler_ = MainMenu_vftable_GFxFunctionHandler;
@@ -1421,8 +1421,8 @@ void MainMenu::DoLoadDLCPlugins() {
     // Args object for the "DoneLoadingDLC" response; passed by address to the UI send.
     FxArgs0_140959770 responseArgs;  // src: GUESS (medium)
     Opaque_140959770_unusedPtr* unusedPtr;  // src: GUESS (low)
-    ((void (*)(void* ctx /* src: GUESS (low) */, void* val /* src: GUESS (low) */, Provider_140959770* prov /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */))FxValue_AssignAndInvokeCall)(((Struct_140959770_DAT_143258220*)(*(char**)&pMainMenu_G))->unk10, str_DoneLoadingDLC, (Provider_140959770*)&responseArgs, unusedPtr);
-    ((Struct_140959770_DAT_143258220*)(*(char**)&pMainMenu_G))->unk68 = 2;
+    ((void (*)(void* ctx /* src: GUESS (low) */, void* val /* src: GUESS (low) */, Provider_140959770* prov /* src: GUESS (medium) */, void* unused /* src: GUESS (low) */))FxValue_AssignAndInvokeCall)(((Struct_140959770_DAT_143258220*)(*(char**)&pMainMenu_G))->uiMovie, str_DoneLoadingDLC, (Provider_140959770*)&responseArgs, unusedPtr);
+    ((Struct_140959770_DAT_143258220*)(*(char**)&pMainMenu_G))->dlcLoadState = 2;
 }
 
 // sub_1409585b0  name: MainMenu::ProcessEvent  // src: COMMONLIB (BSTEventSink<BSSaveDataEvent>::ProcessEvent, slot 1 of vtable 14197b5d8 by the exe's RTTI)
@@ -1473,7 +1473,7 @@ void MainMenu::CONTINUE() {
                 args.count = 2;
                 ((GFxVal*)args.vals[1])->Assign(tmp);
             }
-            ((long long (*)(void* ctx, int* val, Provider_140958de0* prov))FxValue_AssignAndInvokeCall)(((Struct_140958de0_DAT_143258220*)(*(char**)&pMainMenu_G))->unk10, (int*)"ConfirmContinue", (Provider_140958de0*)&args);
+            ((long long (*)(void* ctx, int* val, Provider_140958de0* prov))FxValue_AssignAndInvokeCall)(((Struct_140958de0_DAT_143258220*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"ConfirmContinue", (Provider_140958de0*)&args);
         }
     }
 }
@@ -1488,7 +1488,7 @@ void MainMenu::DoDeleteSaveUISanityCheck() {
     FxResponseArgs2 args;
     args.Add(GFxTempBool(BGSSaveLoadManager_HasMostRecentSaveGame(pSaveLoadManager)));
     args.Add(GFxTempBool(pSaveLoadManager->saveCount != 0));
-    ((long long (*)(void* ctx, int* val, Provider_1409598c0* prov))FxValue_AssignAndInvokeCall)(((Struct_1409598c0_DAT_143258220*)(*(char**)&pMainMenu_G))->unk10, (int*)"OnDeleteSaveUISanityCheck", (Provider_1409598c0*)&args);
+    ((long long (*)(void* ctx, int* val, Provider_1409598c0* prov))FxValue_AssignAndInvokeCall)(((Struct_1409598c0_DAT_143258220*)(*(char**)&pMainMenu_G))->uiMovie, (int*)"OnDeleteSaveUISanityCheck", (Provider_1409598c0*)&args);
 }
 
 // sub_140959af0  name: MainMenu::ChangeUser  // src: EXE (FxDelegate callback "ChangeUser" registered by sub_140958690, vtable slot of that class)

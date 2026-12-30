@@ -8,7 +8,7 @@
 namespace {
 // Struct_140fb51c0_oldArray: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140fb51c0_oldArray {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 
@@ -97,9 +97,9 @@ extern "C" long long sub_140fb51c0(NiTObjectArray* self /* src: GUESS (low) */, 
         }
         if (oldArray) {
             // free old array (count stored in the 8-byte header before the data)
-            CRT_EHVectorDestructorIterator((void*)oldArray, 8, ((Struct_140fb51c0_oldArray*)oldArray)[-1].unk00, (void (*)(void*))NiPointerRelease_b5fc0);
+            CRT_EHVectorDestructorIterator((void*)oldArray, 8, ((Struct_140fb51c0_oldArray*)oldArray)[-1].count, (void (*)(void*))NiPointerRelease_b5fc0);
             return ((long long (*)(void*, unsigned long long))operator_delete_array_sized)(
-                (void*)(oldArray - 8), 8ULL * ((Struct_140fb51c0_oldArray*)oldArray)[-1].unk00 + 8ULL);
+                (void*)(oldArray - 8), 8ULL * ((Struct_140fb51c0_oldArray*)oldArray)[-1].count + 8ULL);
         }
     }
     return scratch;  // src: GUESS (low)

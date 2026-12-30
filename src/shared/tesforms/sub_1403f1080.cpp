@@ -54,7 +54,7 @@ extern "C" void* sub_1403f1080(Struct_1403f3300** head /* src: GUESS (medium) */
     Struct_1403ec8a0* prevNode = 0;  // src: GUESS (medium) node linked in the previous iteration
     if (srcChain) {
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread block
-        int* tlsFlag = (int*)&tlsBlock->allocTag;  // src: GUESS (medium) guard flag set around allocation
+        int* tlsFlag = (int*)&tlsBlock->memContext;  // src: GUESS (medium) guard flag set around allocation
         int savedFlag = *tlsFlag;  // src: GUESS (medium) restored after each iteration
         do {
             *tlsFlag = 0x5A;

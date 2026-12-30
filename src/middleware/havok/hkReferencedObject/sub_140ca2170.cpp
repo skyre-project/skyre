@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ca2170_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ca2170_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char attributeGroup[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140ca2170_data_el) == 0x18, "Struct_140ca2170_data_el layout");
@@ -28,7 +28,7 @@ extern "C" long long* sub_140ca2170(hkxAttributeHolder* self, long long* out /* 
     long long variant[2];
     if (name && (index = 0, self->attributeGroups.size > 0)) {
         while (1) {
-            hkxAttributeGroup_findAttributeVariantByName((char*)((Struct_140ca2170_data_el*)self->attributeGroups.data)[index].unk00, &var, name);
+            hkxAttributeGroup_findAttributeVariantByName((char*)((Struct_140ca2170_data_el*)self->attributeGroups.data)[index].attributeGroup, &var, name);
             if (var)
                 break;
             ++index;

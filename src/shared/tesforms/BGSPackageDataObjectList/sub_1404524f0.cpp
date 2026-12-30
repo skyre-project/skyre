@@ -7,7 +7,7 @@
 namespace {
 // Struct_1404524f0_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404524f0_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char entry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1404524f0_buckets_el) == 0x18, "Struct_1404524f0_buckets_el layout");
@@ -43,7 +43,7 @@ extern "C" long long sub_1404524f0(s64 handle /* src: GUESS (low) */) {
     Struct_1404524f0_buckets_el* buckets = (Struct_1404524f0_buckets_el*)handlerTable->buckets;  // src: GUESS (medium)
     if (buckets) {
         unsigned long long bucket = hash & (unsigned)((int)handlerTable->bucketCount - 1);  // src: GUESS (medium)
-        TblNode* node = (TblNode*)buckets[bucket].unk00;  // src: GUESS (medium)
+        TblNode* node = (TblNode*)buckets[bucket].entry;  // src: GUESS (medium)
         if (node->next) {
             while (node->key != g_strObjectList) {
                 node = node->next;

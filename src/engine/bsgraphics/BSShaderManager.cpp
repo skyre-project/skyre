@@ -225,7 +225,7 @@ extern "C" void sub_1414ecf30(void* self, unsigned long long* valuePtr /* src: G
 namespace {
 // Struct_1414ec0a0_outHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ec0a0_outHandle {
-    void* unk00;  // 00
+    void* texture;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ec0a0_outHandle) == 0x8, "Struct_1414ec0a0_outHandle layout");
 }
@@ -348,7 +348,7 @@ static_assert(sizeof(Struct_1414ecbb0_child) == 0x130, "Struct_1414ecbb0_child l
 namespace {
 // Struct_1414ecbb0_linked: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ecbb0_linked {
-    Struct_1414ecbb0_unk00_2* unk00;  // 00
+    Struct_1414ecbb0_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xF4];
     float afForcedDarkness;  // FC  src: GUESS (low)
 };
@@ -379,7 +379,7 @@ extern "C" void* DAT_1433d4b20[];
 namespace {
 // Struct_1414eb370_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414eb370_slot {
-    void* unk00;  // 00
+    void* texture;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414eb370_slot) == 0x8, "Struct_1414eb370_slot layout");
 }
@@ -765,11 +765,11 @@ unsigned long long BSShaderManager::GetTexture(char* sourceName /* src: GUESS (h
             rel(prevHandle);
         }
     }
-    Opaque_1414ec0a0_oldOut* oldOut = (Opaque_1414ec0a0_oldOut*)outHandle->unk00;  // src: GUESS (medium)
+    Opaque_1414ec0a0_oldOut* oldOut = (Opaque_1414ec0a0_oldOut*)outHandle->texture;  // src: GUESS (medium)
     void* newOut = handle;  // src: GUESS (medium)
     if (oldOut != newOut) {
         acq(newOut);
-        outHandle->unk00 = newOut;
+        outHandle->texture = newOut;
         rel(oldOut);
     }
     rel(handle);
@@ -889,7 +889,7 @@ long long BSShaderManager::RecursiveSetForcedDarkness(NiAVObject* apObj /* src: 
         Struct_1414ecbb0_linked* linked = child->linked;  // src: GUESS (medium)
         if (linked) {
             // Only write the value when the linked object is one of the two known types.
-            if ((void*)(*(void* (**)(void*))((char*)(linked->unk00)->unk10))(linked) == (void*)BSLightingShaderProperty_ms_RTTI || (void*)(*(void* (**)(void*))((char*)(linked->unk00)->unk10))(linked) == (void*)BSGrassShaderProperty_ms_RTTI) {
+            if ((void*)(*(void* (**)(void*))((char*)(linked->vtbl)->unk10))(linked) == (void*)BSLightingShaderProperty_ms_RTTI || (void*)(*(void* (**)(void*))((char*)(linked->vtbl)->unk10))(linked) == (void*)BSGrassShaderProperty_ms_RTTI) {
                 linked->afForcedDarkness = afForcedDarkness;
             }
         }
@@ -936,11 +936,11 @@ void BSShaderManager::LoadTexture(void* slot__p) {
     TmpRef g;  // src: GUESS (medium) temp holding the fetched ref
     g.p = nullptr;
     BSShaderManager_GetTexture(manager, 1, &g.p, 0);
-    RefObj_1414eb370* cur = (RefObj_1414eb370*)slot->unk00;  // src: GUESS (medium) current ref held in the slot
+    RefObj_1414eb370* cur = (RefObj_1414eb370*)slot->texture;  // src: GUESS (medium) current ref held in the slot
     if (cur != g.p) {
         if (g.p)
             _InterlockedIncrement(&g.p->rc);
-        slot->unk00 = g.p;
+        slot->texture = g.p;
         if (cur) {
             // Release the previous ref; free via vtable slot 1 when count hits zero.
             if (_InterlockedExchangeAdd(&cur->rc, -1) == 1)

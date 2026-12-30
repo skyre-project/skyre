@@ -12,7 +12,7 @@ namespace {
 // Struct_1411036d0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411036d0_v6 {
     unsigned char _pad_0[0x768];
-    unsigned int allocationTag;  // 768  src: GUESS (low)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_1411036d0_v6) == 0x76C, "Struct_1411036d0_v6 layout");
 }
@@ -90,7 +90,7 @@ struct TagScope {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411036d0(hkPointToPathConstraintCinfo* self /* src: GUESS (medium) */, char* oldData /* src: GUESS (medium) */, Struct_1411036d0_a3* cloneOpts /* src: GUESS (medium) */) {
     Struct_1411036d0_v6* tlsBlock = (Struct_1411036d0_v6*)((void**)__readgsqword(0x58))[g_tls_index];
-    TagScope tag((unsigned*)&tlsBlock->allocationTag, 0x32);
+    TagScope tag((unsigned*)&tlsBlock->memContext, 0x32);
     Struct_1411036d0_v8* unk08 = (Struct_1411036d0_v8*)self->unk08;
     Struct_1411036d0_v4* pathConstraintData = (Struct_1411036d0_v4*)oldData;
     if (!oldData) {

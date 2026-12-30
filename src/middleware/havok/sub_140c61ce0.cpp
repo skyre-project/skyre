@@ -5,8 +5,8 @@
 namespace {
 // Struct_140c61ce0_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c61ce0_base_el {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long key;                    // 00  src: GUESS (medium)
+    int next;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -18,8 +18,8 @@ extern "C" int sub_140c61ce0(char* self, hkDataClassDict* dataClassDict, long lo
     if (r == -1)
         return r;
     char* base = *(char**)self;
-    while (((Struct_140c61ce0_base_el*)base)[(long long)r].unk00 != *keyPtr) {
-        r = ((Struct_140c61ce0_base_el*)base)[(long long)r].unk08;
+    while (((Struct_140c61ce0_base_el*)base)[(long long)r].key != *keyPtr) {
+        r = ((Struct_140c61ce0_base_el*)base)[(long long)r].next;
         if (r == -1)
             return r;
     }

@@ -5,9 +5,9 @@
 namespace {
 // Struct_140cf8ed0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf8ed0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x90];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf8ed0_self) == 0xA0, "Struct_140cf8ed0_self layout");
 }
@@ -21,8 +21,8 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);
 void* GUnopenedFile::sub_140cf8ed0(char deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(140cf8ed0);
     Struct_140cf8ed0_self* self /* src: GUESS (medium) */ = (Struct_140cf8ed0_self*)this;
-    self->unk00 = GMemoryHeap_vftable;
-    GLock_dtor(&self->unk98);
+    self->vtbl = GMemoryHeap_vftable;
+    GLock_dtor(&self->lock);
     if ((deleteFlags & 1) != 0)
         operator_delete_sized(self, 0xc8);
     return self;  // src: GUESS (low)

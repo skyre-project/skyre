@@ -7,7 +7,7 @@
 namespace {
 // Struct_140804570_explosionOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140804570_explosionOut {
-    void* unk00;  // 00
+    void* explosion;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140804570_explosionOut) == 0x8, "Struct_140804570_explosionOut layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_140804570(BGSLoadGameBuffer* str /* src: GUESS (low) */, Str
     bool ok = str->ReadTag3(&key);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium)
     // RTTI cast of the looked-up form to BGSExplosion
-    explosionOut->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSExplosion_TypeDescriptor, 0);
+    explosionOut->explosion = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSExplosion_TypeDescriptor, 0);
     return ok;  // src: GUESS (low)
 }

@@ -4,7 +4,7 @@
 namespace {
 // Struct_1402fbb80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402fbb80_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int elemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -16,7 +16,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 extern "C" long long sub_1402fbb80(Struct_1402fbb80_self* self /* src: GUESS (medium) */, int dstIdx /* src: GUESS (low) */, int removeCount /* src: GUESS (medium) */) {
     long long elemCount = self->elemCount;  // src: GUESS (medium) count field at +0x10
     int* countPtr = (int*)&self->elemCount;  // src: GUESS (medium) same count field, used for writes
-    char* base = (char*)self->unk00;  // src: GUESS (medium) data pointer
+    char* base = (char*)self->entries;  // src: GUESS (medium) data pointer
     if (removeCount == (int)elemCount) {
         if (base)
             *countPtr = 0;

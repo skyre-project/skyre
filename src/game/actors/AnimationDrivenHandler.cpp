@@ -31,7 +31,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 char AnimationDrivenHandler::executeHandler(Actor* target /* src: GUESS (low) */) {
     SKD_FN(1407ce7e0);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBlock->allocTag, 0x50);  // restores tag at scope exit  // src: GUESS (medium)
+    TagScope tagScope((unsigned*)&tlsBlock->memContext, 0x50);  // restores tag at scope exit  // src: GUESS (medium)
     IMovementInterface* helperResult = GetControlFromActor(target);  // src: GUESS (medium)
     if (helperResult)
         ((IMovementMotionDrivenControl*)helperResult)->SetAnimationDriven();

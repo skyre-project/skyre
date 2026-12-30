@@ -24,22 +24,22 @@ extern "C" char sub_14033cee0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     unsigned int slotIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[slotIndex];  // src: GUESS (medium) per-thread data block
     *((unsigned long long*)out) = 0;
-    if (tlsData->unk648) {
-        Struct_14044bcd0* pkgList = (Struct_14044bcd0*)tlsData->unk640;  // src: GUESS (medium)
+    if (tlsData->scopeActor) {
+        Struct_14044bcd0* pkgList = (Struct_14044bcd0*)tlsData->scopePackageDataList;  // src: GUESS (medium)
         if (pkgList) {
             char* found = (char*)BGSPackageDataList_GetByUID(pkgList, (char)key);  // src: GUESS (medium) lookup result
             if (found) {
                 void* args[3];  // src: GUESS (medium) call argument block
-                args[0] = tlsData->unk648;
-                args[1] = tlsData->unk640;
-                args[2] = tlsData->unk620;
+                args[0] = tlsData->scopeActor;
+                args[1] = tlsData->scopePackageDataList;
+                args[2] = tlsData->scopeQuest;
                 IAIWorldLocationHandle* pkg = (IAIWorldLocationHandle*)(found - 8);  // src: GUESS (medium) object base before header
                 if (pkg->IsRefAtLocation(args, self))
                     *((unsigned long long*)out) = 0x3FF0000000000000ULL;  // 1.0
             }
         }
     }
-    if (tlsData->unk600)  // debug flag
+    if (tlsData->systemOutput)  // debug flag
         ConsoleLog_PrintLine(g_pConsoleLog, "GetNumericPackageData >> %0.2f", *(double*)out);
     return 1;
 }

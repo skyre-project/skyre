@@ -7,7 +7,7 @@ namespace {
 // Struct_14127cbd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127cbd0_obj {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127cbd0_obj) == 0x40, "Struct_14127cbd0_obj layout");
 }
@@ -45,7 +45,7 @@ extern "C" long long sub_14127cbd0(void* unusedArg /* src: GUESS (low) */, void*
         functionRef[0] = buffer;
         copy = 0;
         Struct_14127cbd0_obj* obj = (Struct_14127cbd0_obj*)object;
-        void** unk38 = (void**)obj->unk38;
+        void** unk38 = (void**)obj->callable;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
         long long proxyStorage[2];

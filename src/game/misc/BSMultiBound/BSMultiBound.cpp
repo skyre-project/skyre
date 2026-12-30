@@ -18,7 +18,7 @@ namespace {
 // Struct_140fcd6e0_newShape: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fcd6e0_newShape {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char _refCount[0x8];           // 08  src: GUESS (low) (field of BSMultiBoundShape)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_140fcd630_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcd630_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcd630_newRef) == 0x10, "Struct_140fcd630_newRef layout");
 }
@@ -115,7 +115,7 @@ __int64 BSMultiBound::LinkObject_140fcd6e0(NiStream* stream) {
     BSMultiBoundShape* oldData = this->data;  // src: GUESS (medium)
     if ((__int64)oldData != newShape) {
         if (newShape)
-            _InterlockedIncrement((volatile long*)&((Struct_140fcd6e0_newShape*)newShape)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_140fcd6e0_newShape*)newShape)->_refCount[0]);
         *(__int64*)&this->data = newShape;
         if (oldData) {
             // Drop the reference held on the old shape; free it on last release.
@@ -208,7 +208,7 @@ long long BSMultiBound::CopyMembers(NiObjectNET* pDest /* name src: FO4_PDB */, 
     volatile long* oldRef = *(volatile long**)&pDest->controllers;  // src: GUESS (medium)
     if ((long long)oldRef != newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)((Struct_140fcd630_newRef*)newRef)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_140fcd630_newRef*)newRef)->refCount);
         *(long long*)&pDest->controllers = newRef;
         if (oldRef) {
             newRef = (unsigned)_InterlockedExchangeAdd(oldRef + 2, -1);

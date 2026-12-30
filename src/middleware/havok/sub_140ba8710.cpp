@@ -7,7 +7,7 @@ namespace {
 // Struct_140ba8710_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba8710_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* hkpGunProjectileVtbl;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba8710_a1) == 0x18, "Struct_140ba8710_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" hkpGunProjectile* sub_140ba8710(hkpGunProjectile* self, char* gun, char* body) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkpGunProjectile_vftable;
-    ((Struct_140ba8710_a1*)self)->unk10 = hkpGunProjectile_vftable_10;
+    ((Struct_140ba8710_a1*)self)->hkpGunProjectileVtbl = hkpGunProjectile_vftable_10;
     self->flags = 0;
     *(char**)&self->body = body;
     *(unsigned int*)&self->existanceTime = 0;

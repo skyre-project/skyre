@@ -6,7 +6,7 @@ namespace {
 // Struct_1403eb6b0_newPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403eb6b0_newPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403eb6b0_newPtr) == 0x10, "Struct_1403eb6b0_newPtr layout");
 }
@@ -16,7 +16,7 @@ extern "C" volatile signed __int32** sub_1403eb6b0(volatile signed __int32** slo
     if ((volatile signed __int32*)oldPtr != newPtr) {
         // Refcount lives at +8 of the pointed-to object.
         if (newPtr)
-            _InterlockedIncrement((volatile long*)((Struct_1403eb6b0_newPtr*)newPtr)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1403eb6b0_newPtr*)newPtr)->refCount);
         *slot = newPtr;
         // Release the old object; vtbl[1] is its destructor-like release slot.
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, 0xFFFFFFFF) == 1)

@@ -7,9 +7,9 @@
 namespace {
 // Struct_140b59200_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b59200_b {
-    void* unk00;                        // 00
+    void* listeners;                        // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b59200_b) == 0x10, "Struct_140b59200_b layout");
 }
@@ -19,10 +19,10 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140b59200(hkpWorld* p, void* v) {
     Struct_140b59200_b* b = (Struct_140b59200_b*)&p->worldPostIntegrateListeners.data;
-    if (b->index == (b->unk0C & 0x3fffffff))
+    if (b->index == (b->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)b, 8);
     int idx = b->index;
-    void** data = (void**)b->unk00;
+    void** data = (void**)b->listeners;
     data[idx] = v;
     ++b->index;
     return data;

@@ -20,7 +20,7 @@ namespace {
 // Struct_140315f30_shot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140315f30_shot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140315f30_shot) == 0x10, "Struct_140315f30_shot layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140316130_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140316130_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140316130_node) == 0x10, "Struct_140316130_node layout");
 }
@@ -270,7 +270,7 @@ void* BGSCameraPath::Destruct() {
     SKD_FN(140315f30);
     *(char**)this = BGSCameraPath_vftable;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) thread-local base
-    if (tls->unk5D8) {
+    if (tls->saveLoad) {
         if ((unsigned char)(this->formFlags >> 3) & 1) {
             BGSCameraPath* parentPath = this->parentPath;  // src: GUESS (medium) parent path being detached
             if (parentPath)
@@ -279,7 +279,7 @@ void* BGSCameraPath::Destruct() {
     }
     TESCondition_ClearAllConditionItems((void**)&this->conditions);
     for (Struct_140315f30_shot* shot = (Struct_140315f30_shot*)this->shots.next; shot; *(char**)& this->shots.next = (char*)shot) {  // src: GUESS (medium) shot list walk
-        char** nextShot = (char**)&shot->unk08;  // src: GUESS (medium) next link of shot node
+        char** nextShot = (char**)&shot->next;  // src: GUESS (medium) next link of shot node
         shot = (Struct_140315f30_shot*)*nextShot;
         *nextShot = 0;
         Opaque_140315f30_shotToFree* shotToFree = (Opaque_140315f30_shotToFree*)this->shots.next;  // src: GUESS (medium) shot node being freed
@@ -338,7 +338,7 @@ void BGSCameraPath::ClearData() {
     SKD_FN(140316130);
     EhGuard g{((char*)this)};  // src: GUESS (low) exception-guard object
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS slot array
-    if (tlsArr[g_tls_index]->unk5D8) {
+    if (tlsArr[g_tls_index]->saveLoad) {
         if ((this->formFlags >> 3) & 1) {
             BGSCameraPath* parent = this->parentPath;  // src: GUESS (medium) parent path, passed to hook
             if (parent)
@@ -350,8 +350,8 @@ void BGSCameraPath::ClearData() {
     // Drain the shots list: unlink each node, release its head, then clear the list head.
     if (node) {
         do {
-            result = &node->unk08;
-            char** slot = (char**)&node->unk08;  // src: GUESS (medium) link field of node
+            result = &node->next;
+            char** slot = (char**)&node->next;  // src: GUESS (medium) link field of node
             node = (Struct_140316130_node*)*slot;
             *slot = 0;
             Opaque_140315f30_shotToFree* head = (Opaque_140315f30_shotToFree*)this->shots.next;  // src: GUESS (medium) list head being released

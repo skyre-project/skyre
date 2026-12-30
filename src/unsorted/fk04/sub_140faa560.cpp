@@ -28,7 +28,7 @@ struct Struct_140faa560_a3 {
     unsigned char _pad_0[0x7C];
     unsigned short count;  // 7C  src: GUESS (low)
     unsigned char _pad_7E[0x12];
-    void* unk90;  // 90
+    void* particleInfo;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faa560_a3) == 0x98, "Struct_140faa560_a3 layout");
 }
@@ -53,7 +53,7 @@ extern "C" bool sub_140faa560(
     (void)a5;
 
     Vec4* dst = outBuf;
-    float* src = (float*)input->unk90;
+    float* src = (float*)input->particleInfo;
     if (!dst) {
         return true;
     }

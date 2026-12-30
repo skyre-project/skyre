@@ -180,9 +180,9 @@ namespace {
 namespace {
 // Struct_1408dcf80_loCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dcf80_loCur {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int messageQueue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dcf80_loCur) == 0xC, "Struct_1408dcf80_loCur layout");
 }
@@ -215,8 +215,8 @@ namespace {
 // Struct_1408dcc50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dcc50_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x14];          // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x14];          // 04  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPathManager)
+    unsigned char pathMap[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dcc50_self) == 0x20, "Struct_1408dcc50_self layout");
 }
@@ -468,8 +468,8 @@ __int64 CombatPathManager::UpdatePath(CombatPath* key /* src: GUESS (low) */) {
                 MovementAvoidBoxResult_Init(&popped);
                 if (BSActorPathingMessageQueue_TryPop((char*)loCur, &popped)) {
                     guard.loObj = 0;
-                    if (loCur && _InterlockedExchangeAdd(&loCur->unk00, -1) == 1) {
-                        ReleaseRefCountedArrayElements((int*)&loCur->unk08);
+                    if (loCur && _InterlockedExchangeAdd(&loCur->refCount, -1) == 1) {
+                        ReleaseRefCountedArrayElements((int*)&loCur->messageQueue);
                         operator_delete_sized((void*)loCur, 0x30);
                     }
                     if (popStatus) {
@@ -526,7 +526,7 @@ char CombatPathManager::SetPath(u64 hashKey /* src: GUESS (medium) */, char** fi
     Opaque_1408dcc50_second* second /* src: GUESS (low) */ = (Opaque_1408dcc50_second*)second__p;
     EntryTuple entry(first, (char**)second);
     u64 key = hashKey;
-    SpinLockGuard lockGuard((char*)&self->unk04);
-    ((char (*)(void* table /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* entry /* src: GUESS (medium) */))BSTScatterTable_Insert_dd390)(&self->unk18, &key, &entry);
+    SpinLockGuard lockGuard((char*)&self->lock);
+    ((char (*)(void* table /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* entry /* src: GUESS (medium) */))BSTScatterTable_Insert_dd390)(&self->pathMap, &key, &entry);
     return 1;
 }

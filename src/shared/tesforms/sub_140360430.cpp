@@ -25,7 +25,7 @@ extern "C" char sub_140360430(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
         if (releaseObj) {
             // Per-thread flag byte selects the release mode.
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-            ((void (*)(char*, char*, unsigned))PlayerCharacter_AddItemAddedNotification)(g_pPlayer, (char*)releaseObj, tlsBlock->unk600);
+            ((void (*)(char*, char*, unsigned))PlayerCharacter_AddItemAddedNotification)(g_pPlayer, (char*)releaseObj, tlsBlock->systemOutput);
         }
         return 1;
     }

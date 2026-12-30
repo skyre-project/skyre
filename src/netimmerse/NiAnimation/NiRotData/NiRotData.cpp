@@ -208,7 +208,7 @@ long long NiRotData::GuaranteeKeysAtStartAndEnd(float timeBegin /* src: GUESS (l
 NiObject* NiRotData::Create() {
     SKD_FN(140f86c30);
     ModuleTlsBlock* base = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned)g_tls_index * 8);  // per-thread memory tag block
-    TagScope_140f86c30 tag((unsigned*)&base->allocTag);
+    TagScope_140f86c30 tag((unsigned*)&base->memContext);
     NiRotData* result;  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

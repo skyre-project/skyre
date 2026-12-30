@@ -9,9 +9,9 @@ namespace {
 // Struct_1402f8910_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f8910_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraDataList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f8910_obj) == 0x78, "Struct_1402f8910_obj layout");
 }
@@ -20,8 +20,8 @@ extern "C" void SmallArray16_Append(ExtraMissingLinkedRefIDs* self, BGSKeyword* 
 
 extern "C" int sub_1402f8910(_A0x7816fe07__AddExtraMissingRefIDFunctor* self /* src: GUESS (low) */, BGSKeyword* value /* src: GUESS (low) */, Struct_1402f8910_obj* obj /* src: GUESS (medium) */) {
     // Only act when the object's flag word at +0x10 has bit 0x400 set.
-    if (obj && ((obj->unk10 >> 10) & 1)) {
-        ExtraMissingLinkedRefIDs* subobj = ExtraDataList_GetOrCreateExtraMissingLinkedRefIDs(&obj->unk70);  // src: GUESS (low)
+    if (obj && ((obj->formFlags >> 10) & 1)) {
+        ExtraMissingLinkedRefIDs* subobj = ExtraDataList_GetOrCreateExtraMissingLinkedRefIDs(&obj->extraDataList);  // src: GUESS (low)
         SmallArray16_Append(subobj, value, self->formID);
     }
     return 1;

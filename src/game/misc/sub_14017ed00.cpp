@@ -13,7 +13,7 @@ namespace {
 // Struct_14017ed00_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ed00_held {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleBits;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14017ed00_held) == 0x30, "Struct_14017ed00_held layout");
@@ -43,7 +43,7 @@ extern "C" bool sub_14017ed00(unsigned* handle /* src: GUESS (high) (handle argu
         }
         if (((entry->flags >> 26) & 1) && (entry->flags & 0x3f00000) == generation) {
             held = out->resolved;
-            if ((held->unk28 >> 11) == index) goto done;
+            if ((held->handleBits >> 11) == index) goto done;
         } else {
             held = out->resolved;
         }

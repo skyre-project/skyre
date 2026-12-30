@@ -32,7 +32,7 @@ namespace {
 // Struct_1405c8580_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405c8580_ctx {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char location[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c8580_ctx) == 0x58, "Struct_1405c8580_ctx layout");
 }
@@ -309,7 +309,7 @@ namespace {
 // Struct_1405c8d30_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c8d30_subobj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c8d30_subobj) == 0x18, "Struct_1405c8d30_subobj layout");
 }
@@ -471,7 +471,7 @@ bool GuideEffect::CreateGuide(void** ctx /* src: GUESS (low) */) {
             TESObjectCELL* cell = (TESObjectCELL*)ctx[0xC];
             PlayerCharacter* playerObj = g_pPlayer;  // src: GUESS (medium)
             TESWorldSpace* ctxRef = TESObjectREFR_GetWorldSpace(ctx);  // src: GUESS (low)
-            playerObj->BuildRequest(&p1_arg.p, ((Struct_1405c8580_ctx*)ctx)->unk54, cell, ctxRef, kFloat_Neg1, nullptr);
+            playerObj->BuildRequest(&p1_arg.p, ((Struct_1405c8580_ctx*)ctx)->location, cell, ctxRef, kFloat_Neg1, nullptr);
         }
 
         RefObj2* raw2 = new RefObj2();
@@ -631,7 +631,7 @@ GuideEffect* GuideEffect::Instantiate(TESObjectREFR* sourceId /* src: GUESS (low
         effect->questTarget = 0;
         Struct_1405c8d30_subobj* subobj = (Struct_1405c8d30_subobj*)&effect->hazards;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(subobj);
-        BSTArrayBase_ctor(&subobj->unk10);
+        BSTArrayBase_ctor(&subobj->arrayBase);
         return effect;  // src: GUESS (low)
     }
     return nullptr;

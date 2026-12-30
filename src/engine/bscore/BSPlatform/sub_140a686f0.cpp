@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140a686f0_entry) == 0x50, "Struct_140a686f0_entry la
 namespace {
 // Struct_140a686f0_impl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a686f0_impl {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* owner;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a686f0_impl) == 0x10, "Struct_140a686f0_impl layout");
@@ -123,7 +123,7 @@ extern "C" __int64 sub_140a686f0(Struct_140a67fa0* self /* src: GUESS (medium) *
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_140a686f0_impl* impl = (Struct_140a686f0_impl*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) _Func_impl allocation
-            impl->unk00 = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
+            impl->vtbl = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
             impl->owner = owner;
             BSTHashMap_CopyFrom_84950((char**)impl + 2, &contentCopy);
             task.ptr = impl;

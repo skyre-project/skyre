@@ -11,7 +11,7 @@
 namespace {
 // Struct_140d80770_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d80770_v6 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* dataDef;                        // 10  src: GUESS (medium)
@@ -36,8 +36,8 @@ extern "C" long long sub_140d80770(GFxMovieDefImpl* self, long long keyOut /* sr
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Struct_140d80770_v6* object = (Struct_140d80770_v6*)mm->vtbl->Alloc_A(mm, 0x20, 0);
     if (object) {
-        *(void* volatile*)&object->unk00 = (void*)GRefCountImplCore_vftable;
-        object->unk00 = DAT_141a2e2e0;
+        *(void* volatile*)&object->vtbl = (void*)GRefCountImplCore_vftable;
+        object->vtbl = DAT_141a2e2e0;
         object->refCount = 1;
         if (rbp)
             GFxResource_AddRef_077d0(rbp);

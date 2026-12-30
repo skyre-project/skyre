@@ -9,7 +9,7 @@ namespace {
 // Struct_1402d1a80_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d1a80_sub {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d1a80_sub) == 0xC, "Struct_1402d1a80_sub layout");
 }
@@ -19,7 +19,7 @@ extern "C" long long sub_1402d1a80(s64* owner /* src: GUESS (low) */) {
         long long base = *owner;  // src: GUESS (low)
         if (base) {
             Struct_1402d1a80_sub* sub = (Struct_1402d1a80_sub*)(base + 0x20);  // src: GUESS (medium)
-            unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&sub->unk08, -1) - 1;  // src: GUESS (medium)
+            unsigned newRefCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&sub->refCount, -1) - 1;  // src: GUESS (medium)
             // Low 10 bits are checked, not the full count: the release runs only when they reach zero.
             if ((newRefCount & 0x3FF) == 0) {
                 return ((long long (*)(void*))(*(const NiRefObject_vtbl**)sub)->DeleteThis)(sub);

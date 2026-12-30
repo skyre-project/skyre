@@ -17,9 +17,9 @@ namespace {
 // Struct_140cda740_idx: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140cda740_idx {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int dataOffset;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x10120];
-    char* unk10128;  // 10128
+    char* audioData;  // 10128  src: GUESS (medium)
 };
 }
 
@@ -27,9 +27,9 @@ namespace {
 // Struct_140cda9d0_packet: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cda9d0_packet {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int dataOffset;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x10120];
-    void* unk10128;  // 10128
+    void* audioData;  // 10128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cda9d0_packet) == 0x10130, "Struct_140cda9d0_packet layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140cdb0d0_voiceState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdb0d0_voiceState {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int samplesPlayed;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdb0d0_voiceState) == 0x10, "Struct_140cdb0d0_voiceState layout");
 }
@@ -194,8 +194,8 @@ char BSXAudio2GameSound::InitialSubmit() {
             buf->halfBytes = halfBytes;
             Opaque_140cda740_srcBytes* srcBytes = (Opaque_140cda740_srcBytes*)(base + halfBytes * idx);  // src: GUESS (low)
             memcpy_s(bufs[idx] + 0x108, 0x10000, srcBytes, halfBytes);
-            ((Struct_140cda740_idx*)bufs[idx])->unk10128 = bufs[idx] + 0x108;
-            ((Struct_140cda740_idx*)bufs[idx])->unk04 = this->dataOffset;
+            ((Struct_140cda740_idx*)bufs[idx])->audioData = bufs[idx] + 0x108;
+            ((Struct_140cda740_idx*)bufs[idx])->dataOffset = this->dataOffset;
             this->dataOffset += halfBytes;
             lastResult = BSXAudio2GameSound_SubmitStreamPacket(this, bufs[idx]);  // src: GUESS (low)
             ++idx;
@@ -274,7 +274,7 @@ void BSXAudio2GameSound::SubmitStreamPacket(char* packet /* src: GUESS (medium) 
         return;
     }
 
-    const uint8_t* audioData = (const uint8_t*)((Struct_140cda9d0_packet*)packet)->unk10128;  // src: GUESS (medium) (packet audio payload)
+    const uint8_t* audioData = (const uint8_t*)((Struct_140cda9d0_packet*)packet)->audioData;  // src: GUESS (medium) (packet audio payload)
     XAudio2Buffer buf;  // src: GUESS (medium) (buffer submitted to the source voice)
     buf.pAudioData = audioData;
     buf.PlayBegin = 0;
@@ -297,7 +297,7 @@ void BSXAudio2GameSound::SubmitStreamPacket(char* packet /* src: GUESS (medium) 
 
     uint32_t blockAlign = srcRef->format.unk0C;  // src: GUESS (medium) (source block size)
     uint32_t packetCount = audioBytes / blockAlign;  // src: GUESS (medium) (number of decoded packets)
-    uint32_t offsetBytes = ((Struct_140cda9d0_packet*)packet)->unk04;  // src: GUESS (medium) (stream offset from packet header)
+    uint32_t offsetBytes = ((Struct_140cda9d0_packet*)packet)->dataOffset;  // src: GUESS (medium) (stream offset from packet header)
     wma.PacketCount = packetCount;
 
     const uint32_t* seekTable = (const uint32_t*)srcRef->decodedPacketCumulativeBytes;  // src: GUESS (medium) (cumulative packet byte table)
@@ -341,7 +341,7 @@ int BSXAudio2GameSound::StartXAudio2Voice() {
     alignas(8) char voiceState[0x18];  // src: GUESS (medium) packed XAUDIO2_VOICE_STATE (ctx 8, BuffersQueued 4, SamplesPlayed 8 at +0xC); GetState writes 0x14 bytes
     ((void (*)(void*, void*))(*(IXAudio2SourceVoice_vtbl**)voice)->GetState)(voice, voiceState);
     BSXAudio2GameSound* voiceAgain = this->sourceVoice;  // src: GUESS (low)
-    this->samplesPlayed = ((Struct_140cdb0d0_voiceState*)voiceState)->unk0C;
+    this->samplesPlayed = ((Struct_140cdb0d0_voiceState*)voiceState)->samplesPlayed;
     return ((int (*)(void*, int, int))(*(BSXAudio2GameSound_vtbl**)voiceAgain)->DoApplyFrequency)(voiceAgain, 0, 0);
 }
 

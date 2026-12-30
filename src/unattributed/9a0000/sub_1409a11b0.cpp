@@ -9,7 +9,7 @@ namespace {
 // Struct_1409a11b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a11b0_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a11b0_self) == 0x1C, "Struct_1409a11b0_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void sub_1409a11b0(Struct_1409a11b0_self* self) {
     char* elem = F_(char*, self, 8);  // src: GUESS (medium) data buffer at +8
-    unsigned* count = &self->unk18;  // src: GUESS (medium) element count at +0x18
+    unsigned* count = &self->count;  // src: GUESS (medium) element count at +0x18
     if (elem) {
         unsigned elemCount = *count;  // src: GUESS (medium) number of elements to destroy
         if (elemCount) {

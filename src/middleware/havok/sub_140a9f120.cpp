@@ -6,14 +6,14 @@ namespace {
 // Struct_140a9f120_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a9f120_unk00 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a9f120_unk00) == 0x34, "Struct_140a9f120_unk00 layout");
 }
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
 extern "C" long long sub_140a9f120(Struct_140a9f120* self, char** poseLocal) {
-    long long unk30 = ((Struct_140a9f120_unk00*)self->unk00)->unk30;
+    long long unk30 = ((Struct_140a9f120_unk00*)self->unk00)->boneCount;
     hkString_memCpy((char*)self->unk08, *poseLocal, (char*)(unsigned long long)(unsigned)(0x30 * (int)unk30));
     long long result = 0;
     if ((int)unk30 > 0) {

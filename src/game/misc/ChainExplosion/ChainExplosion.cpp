@@ -392,7 +392,7 @@ namespace {
 // Struct_14064c1d0_projPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14064c1d0_projPtr {
     unsigned char _pad_0[0x1E8];
-    unsigned char unk1E8[0x8];  // 1E8  src: SHAPE (embedded object: address only)
+    unsigned char impactEventSource[0x8];  // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064c1d0_projPtr) == 0x1F0, "Struct_14064c1d0_projPtr layout");
 }
@@ -612,7 +612,7 @@ long long ChainExplosion::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name s
     SKD_FN(14064b980);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (low)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (low)
-    TagScope tagScope((unsigned*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TagScope tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
 
     this->Explosion::LoadGame((BGSLoadFormBuffer*)apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&this->effectiveness, 4);
@@ -909,7 +909,7 @@ void ChainExplosion::LaunchProjectile() {
     Projectile* projPtr = (Projectile*)(proj.p);
     if (projPtr && projPtr->IsBeamProjectile()) {
         this->projectileHandle = projHandle;
-        BSTEventSource_MovePendingSink(((Struct_14064c1d0_projPtr*)projPtr)->unk1E8, (BSTEventSink*)&static_cast<BSTEventSinkT<BeamProjectileImpactEvent>&>(*this));
+        BSTEventSource_MovePendingSink(((Struct_14064c1d0_projPtr*)projPtr)->impactEventSource, (BSTEventSink*)&static_cast<BSTEventSinkT<BeamProjectileImpactEvent>&>(*this));
         projPtr->Initialize();
         projPtr->flags |= 0x20u;
         this->waiting = 1;

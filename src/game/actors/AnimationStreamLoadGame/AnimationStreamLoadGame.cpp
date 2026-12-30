@@ -17,7 +17,7 @@ struct OutPair {
 namespace {
 // Struct_140553230_reg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140553230_reg {
-    void* unk00;  // 00
+    void* graphManager;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140553230_reg) == 0x8, "Struct_140553230_reg layout");
 }
@@ -214,9 +214,9 @@ char AnimationStreamLoadGame::TryRegisterWithRegistry(void* reg__p) {
     char flag = 1;  // src: GUESS (medium)
     this->ReadImpl_7((bool*)&flag);
     if (flag) {
-        if (reg->unk00) {
+        if (reg->graphManager) {
             // Caller supplied a registry; use it directly.
-            BSAnimationGraphManager_Load(reg->unk00, this);
+            BSAnimationGraphManager_Load(reg->graphManager, this);
         } else {
             // No registry supplied; fall back to a temporary one.
             Registry tmp;  // src: GUESS (medium)

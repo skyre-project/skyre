@@ -6,7 +6,7 @@
 namespace {
 // Struct_14060b5e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060b5e0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char contentFiles[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
@@ -33,7 +33,7 @@ struct Sub {
 }
 
 extern "C" char* sub_14060b5e0(Struct_14060b5e0_self* self /* src: GUESS (high) */, InstalledContent* vtable /* src: GUESS (medium) */) {
-    self->unk00 = vtable;
+    self->vtbl = vtable;
     char* subobj0 = (char*)&self->contentFiles;  // src: GUESS (medium) first of three sub-objects, also finalizer target
     new ((char*)&self->contentFiles) Sub();
     new ((char*)&self->unk20) Sub();

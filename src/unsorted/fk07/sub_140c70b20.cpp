@@ -11,7 +11,7 @@ namespace {
 // Struct_140c70b20_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c70b20_a1 {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int classCount;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c70b20_a1) == 0x44, "Struct_140c70b20_a1 layout");
 }
@@ -90,7 +90,7 @@ extern "C" void sub_140c70b20(char* writerState /* src: GUESS (low) */, hkDataCl
             sub_140c70b20(writerState, (hkDataClass*)parent);
         }
 
-        intptr_t idx = ((Struct_140c70b20_a1*)writerState)->unk40;
+        intptr_t idx = ((Struct_140c70b20_a1*)writerState)->classCount;
         const char* key = hkDataClass_getName((char*)classDesc);
         hkCachedHashMap_insert_b5b10(writerState + 0x48, key, (void*)idx);
 

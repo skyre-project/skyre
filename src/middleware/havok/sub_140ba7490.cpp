@@ -8,7 +8,7 @@ namespace {
 // Struct_140ba7490_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba7490_v6 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low) (field of hkpRigidBody)
 };
 static_assert(sizeof(Struct_140ba7490_v6) == 0x18, "Struct_140ba7490_v6 layout");
 }
@@ -32,7 +32,7 @@ extern "C" void sub_140ba7490(hkpBallGun* self, char* world) {
             char* listener = ((char**)self->listeners.data)[j];
             (*(void (**)(void*, void*))(*(char**)listener + 0x20))(listener, entry);
         }
-        if (entry->unk10 == world) {
+        if (entry->world == world) {
             unsigned char removeResult;
             hkpWorld_RemoveEntity(world, &removeResult, (char*)entry);
         }

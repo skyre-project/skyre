@@ -7,7 +7,7 @@ namespace {
 // Struct_141499650_nodeBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141499650_nodeBlock {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char children[0x38];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int count;                          // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141499650_nodeBlock) == 0x6C, "Struct_141499650_nodeBlock layout");
@@ -24,7 +24,7 @@ extern "C" void sub_141499650(Struct_141498fc0* self /* src: GUESS (medium) */) 
     if (nodeBlock) {
         int count = nodeBlock->count;  // src: GUESS (medium) entry count
         if (count) {
-            char* cursor = (char*)&nodeBlock->unk30;  // src: GUESS (medium) first entry
+            char* cursor = (char*)&nodeBlock->children;  // src: GUESS (medium) first entry
             do {
                 // per-entry teardown; sub_140eb1100 is BSFixedString::Release
                 MemoryManager_ReleaseNodeTree(self, cursor, &scratch, true);

@@ -494,7 +494,7 @@ namespace {
 // Struct_1408e45b0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e45b0_refPtr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408e45b0_refPtr) == 0x10, "Struct_1408e45b0_refPtr layout");
@@ -1463,7 +1463,7 @@ void CombatPathingSearchPolicyFlank::LoadGame_1408e45b0(BGSLoadGameBuffer* buffe
         buffer->LoadDataEndian(out + 0xA, 1u);
         buffer->LoadDataEndian(out + 0xB, 1u);
         // Release the reference taken above; destroy the object when the count drops to zero.
-        if (refPtr && _InterlockedExchangeAdd((volatile long*)&refPtr->unk08, -1) == 1)
+        if (refPtr && _InterlockedExchangeAdd((volatile long*)&refPtr->refCount, -1) == 1)
             ((PolymorphicObject*)refPtr)->DeletingDtor(1);
     }
 }

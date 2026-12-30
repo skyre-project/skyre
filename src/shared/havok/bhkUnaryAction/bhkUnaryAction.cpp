@@ -19,7 +19,7 @@ namespace {
 // Struct_141090af0_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141090af0_referencedObject {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* entity;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090af0_referencedObject) == 0x38, "Struct_141090af0_referencedObject layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_141090b50_referencedObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141090b50_referencedObject {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long entity;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141090b50_referencedObject) == 0x38, "Struct_141090b50_referencedObject layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_141090a80_slotResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141090a80_slotResult {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090a80_slotResult) == 0x10, "Struct_141090a80_slotResult layout");
 }
@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_141090df0_owner) == 0x38, "Struct_141090df0_owner la
 namespace {
 // Struct_141090df0_rigidBody: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141090df0_rigidBody {
-    Struct_141090df0_unk00* unk00;  // 00
+    Struct_141090df0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     char flags;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
@@ -179,7 +179,7 @@ void bhkUnaryAction::LinkObject(NiStream* stream) {
     Struct_141090a80_slotResult* slotResult = (Struct_141090a80_slotResult*)this->CreateCinfo((bool*)&outSlot);  // src: GUESS (low)
     NiExtraData* extraData = (NiExtraData*)NiStream_GetObjectFromLinkID(stream);  // src: GUESS (medium)
     if (extraData)
-        slotResult->unk08 = extraData->name.data;
+        slotResult->name = extraData->name.data;
     this->bhkSerializable::LinkObject(stream);
 }
 
@@ -192,7 +192,7 @@ void bhkUnaryAction::SaveBinary(NiStream* stream /* src: GUESS (high) */) {
     Struct_141090af0* inner = 0;  // src: GUESS (low)
     NiObject* linkTarget = 0;  // src: GUESS (medium)
     if (referencedObject)
-        inner = (Struct_141090af0*)((Struct_141090af0_referencedObject*)referencedObject)->unk30;
+        inner = (Struct_141090af0*)((Struct_141090af0_referencedObject*)referencedObject)->entity;
     else
         inner = 0;
     if (inner)
@@ -211,7 +211,7 @@ bool bhkUnaryAction::IsEqual(NiObject* object) {
         hkReferencedObject* referencedObject = this->referencedObject;
         unsigned long long selfValue = 0;  // src: GUESS (medium)
         if (referencedObject)
-            selfValue = ((Struct_141090b50_referencedObject*)referencedObject)->unk30;
+            selfValue = ((Struct_141090b50_referencedObject*)referencedObject)->entity;
         unsigned long long otherValue = 0;  // src: GUESS (medium)
         // object is the same bhkUnaryAction layout; +0x10 is its referencedObject.
         Struct_141090b50_otherReferencedObject* otherReferencedObject = (Struct_141090b50_otherReferencedObject*)((bhkUnaryAction*)object)->referencedObject;  // src: GUESS (medium)
@@ -236,7 +236,7 @@ long long bhkUnaryAction::DeletingDtor_141090bb0(long long unusedFlags /* src: G
 unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS (high) */) {
     SKD_FN(141090df0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((void**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    unsigned int* tlsFlagSlot = &tls->allocTag;  // src: GUESS (medium)
+    unsigned int* tlsFlagSlot = &tls->memContext;  // src: GUESS (medium)
     unsigned int savedTlsFlag = *tlsFlagSlot;  // src: GUESS (medium)
     *tlsFlagSlot = 0x31;
     hkReferencedObject* hkObj = this->referencedObject;  // src: GUESS (medium)
@@ -253,8 +253,8 @@ unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS
                 if (owner) {
                     Struct_141090df0_rigidBody* rigidBody = (Struct_141090df0_rigidBody*)owner->rigidBody;  // src: GUESS (low)
                     if (rigidBody) {
-                        if (!(*(unsigned int (**)(void*))(rigidBody->unk00)->unk138)(rigidBody) && !world->addBatchDepth) {
-                            (*(void (**)(void*, void*))(rigidBody->unk00)->unk148)(rigidBody, world);
+                        if (!(*(unsigned int (**)(void*))(rigidBody->vtbl)->unk138)(rigidBody) && !world->addBatchDepth) {
+                            (*(void (**)(void*, void*))(rigidBody->vtbl)->unk148)(rigidBody, world);
                             if ((rigidBody->flags & 0x30) == 0) {
                                 char logCtx[0x18];  // src: GUESS (low)
                                 char logMsg[552];  // src: GUESS (low)
@@ -262,7 +262,7 @@ unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS
                                 hkOstream_write_char_const(logCtx, str_AUnaryActionIsBeingAddedToTheWorldBeforeIts);
                                 ((HavokError*)hkSingleton_hkError_s_instance)->message(1, 0x234F24FCu, logMsg, "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\bshavok\\bhkunaryaction.cpp", 0xC7);
                                 hkOstream_dtor_aeed0((void**)logCtx);
-                                (*(void (**)(void*, void*))(rigidBody->unk00)->unk190)(rigidBody, world);
+                                (*(void (**)(void*, void*))(rigidBody->vtbl)->unk190)(rigidBody, world);
                             }
                         }
                     }

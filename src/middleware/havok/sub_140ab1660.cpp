@@ -11,10 +11,10 @@ struct Struct_140ab1660_self {
     int objectSize;                          // 10
     int numImplementedInterfaces;                          // 14
     void* declaredEnums;                        // 18
-    int unk20;                          // 20
+    int declaredEnumCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* declaredMembers;                        // 28
-    int unk30;                          // 30
+    int declaredMemberCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
     void* defaults;                        // 38
     void* attributes;                        // 40
@@ -28,9 +28,9 @@ extern "C" char* sub_140ab1660(Struct_140ab1660_self* self, void* a2, void* a3, 
     (void)unusedArg;
     self->numImplementedInterfaces = numInterfaces;
     self->declaredEnums = enums;
-    self->unk20 = a8;
+    self->declaredEnumCount = a8;
     self->declaredMembers = members;
-    self->unk30 = a10;
+    self->declaredMemberCount = a10;
     self->defaults = a11;
     self->attributes = a12;
     self->name = a2;

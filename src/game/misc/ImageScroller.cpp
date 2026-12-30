@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1415c4db0_unk00) == 0x28, "Struct_1415c4db0_unk00 la
 namespace {
 // Struct_1415c4db0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c4db0_child {
-    Struct_1415c4db0_unk00* unk00;  // 00
+    Struct_1415c4db0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     void* unk58;  // 58
 };
@@ -200,7 +200,7 @@ char ImageScroller::GetItemAtPoint(float* point /* src: GUESS (medium) */, Struc
         out->itemIndex = this->selectedIndex;
         return 1;
     }
-    if ((*(unsigned char (**)(void*, float*, void*))(child->unk00)->unk20)(child, point, out)) {
+    if ((*(unsigned char (**)(void*, float*, void*))(child->vtbl)->unk20)(child, point, out)) {
         out->itemIndex = this->selectedIndex;
         return 1;
     }

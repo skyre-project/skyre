@@ -12,7 +12,7 @@ namespace {
 // Struct_140206b80_nodeTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140206b80_nodeTable {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140206b80_nodeTable) == 0x18, "Struct_140206b80_nodeTable layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140206b80_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140206b80_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* modelEntry;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140206b80_node) == 0x10, "Struct_140206b80_node layout");
 }
@@ -51,13 +51,13 @@ extern "C" long long sub_140206b80(Struct_140206b80* self /* src: GUESS (high) *
     if (nodeTable) {
         int remaining = self->shapeTableCapacity;  // src: GUESS (medium) entry count
         if (remaining) {
-            long long* entry = &nodeTable->unk10;  // src: GUESS (medium) 24-byte entries
+            long long* entry = &nodeTable->next;  // src: GUESS (medium) 24-byte entries
             do {
                 --remaining;
                 if (*entry) {
                     Struct_140206b80_node* node = (Struct_140206b80_node*)RECORD_OF(HashTableSlot, next, entry)->value;  // src: GUESS (medium) owned node
                     if (node) {
-                        BSModelDB_ReleaseEntry(node->unk08);
+                        BSModelDB_ReleaseEntry(node->modelEntry);
                         operator_delete_sized(node, 0x10);
                     }
                     *entry = 0;

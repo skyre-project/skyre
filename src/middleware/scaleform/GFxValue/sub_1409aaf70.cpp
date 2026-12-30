@@ -8,7 +8,7 @@ namespace {
 // Struct_1409aaf70_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409aaf70_ret {
     unsigned char _pad_0[0x170];
-    float unk170;  // 170
+    float volume;  // 170  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_1409aaf70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409aaf70_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* movieValue;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409aaf70_a1) == 0x30, "Struct_1409aaf70_a1 layout");
 }
@@ -102,7 +102,7 @@ struct ArrayHolder {
 extern "C" ArrayHolder* DAT_14219ded8;
 
 extern "C" void sub_1409aaf70(Struct_1409aaf70_a1* entry /* src: GUESS (medium) */) {
-    GFxValue value(*(const GFxValue*)entry->unk28);
+    GFxValue value(*(const GFxValue*)entry->movieValue);
     if ((value.Type & 0x8F) == 7) {
         GFxValue pval;
         GFxValue numberValue;
@@ -110,7 +110,7 @@ extern "C" void sub_1409aaf70(Struct_1409aaf70_a1* entry /* src: GUESS (medium) 
             numberValue.SetNumber(27.0);
             pval.SetMember(str_ID_2, &numberValue);
 
-            float volume = ((Struct_1409aaf70_ret*)(BSAudioManager_GetSingleton_ca610()))->unk170;
+            float volume = ((Struct_1409aaf70_ret*)(BSAudioManager_GetSingleton_ca610()))->volume;
             numberValue.SetNumber(volume);
             pval.SetMember("value", &numberValue);
 

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1415ae000_dict: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1415ae000_dict {
-    unsigned char unk00[0x10000];  // 00
+    unsigned char window[0x10000];  // 00  src: GUESS (low)
 };
 }
 
@@ -160,7 +160,7 @@ extern "C" size_t sub_1415ae000(LzDCtx* d, char* dstStart, u64* dstSizePtr, cons
                 size_t ds = d->dictSize;
                 if (dict == buf) {
                     if (ds > 0x20000) {
-                        memcpy(buf, (char*)&((Struct_1415ae000_dict*)((char*)dict + ds))[-1].unk00[0], 0x10000);
+                        memcpy(buf, (char*)&((Struct_1415ae000_dict*)((char*)dict + ds))[-1].window[0], 0x10000);
                         d->dictSize = 0x10000;
                     }
                     d->tmpOut = d->tmpOutBuffer + d->dictSize;

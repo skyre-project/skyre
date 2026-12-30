@@ -30,7 +30,7 @@ extern "C" char sub_14035b190(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     }
     // per-thread data block for the current thread (TLS slot index in DAT_14369a278)
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    if (tlsData->unk600)
+    if (tlsData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetContainerX, (int)containerId);
     return 1;
 }

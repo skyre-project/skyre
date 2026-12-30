@@ -19,7 +19,7 @@ namespace {
 // Struct_1409c1660_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c1660_cur {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c1660_cur) == 0x38, "Struct_1409c1660_cur layout");
 }
@@ -156,7 +156,7 @@ extern "C" void sub_1409c1660(Table* self) {
                     }
                 }
             }
-            cur = (Entry*)((Struct_1409c1660_cur*)cur)->unk30;
+            cur = (Entry*)((Struct_1409c1660_cur*)cur)->nextEntry;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

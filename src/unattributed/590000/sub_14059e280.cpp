@@ -22,7 +22,7 @@ namespace {
 // Struct_14059e280_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of SynchronizedQueue at the same offsets
 struct Struct_14059e280_self {
-    Struct_14059e280_unk00* unk00;  // 00
+    Struct_14059e280_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     Struct_14059e280_slotTable* threadLocalSlots;  // 28
 };
@@ -49,7 +49,7 @@ extern "C" void* sub_14059e280(Struct_14059e280_self* self /* src: GUESS (medium
     unsigned slotIndex = _InterlockedExchangeAdd(&slotTable->nextIndex, 1);  // src: GUESS (medium)
     if (slotIndex < slotTable->slotCount) {
         // vfunc at +8 allocates the per-thread object for this index
-        slot = (Opaque_14059e280_slot*)(*(void* (**)(void*, unsigned))(self->unk00)->unk08)(self, slotIndex);
+        slot = (Opaque_14059e280_slot*)(*(void* (**)(void*, unsigned))(self->vtbl)->unk08)(self, slotIndex);
         char* slotEntries = (char*)slotTable->slotEntries;  // src: GUESS (medium)
         *(void**)(slotEntries + (size_t)slotIndex * 16 + 8) = slot;
         *(unsigned*)(slotEntries + (size_t)slotIndex * 16) = GetCurrentThreadId();

@@ -5,8 +5,8 @@ namespace {
 struct Struct_140113ed0_a1 {
     char* text;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140113ed0_a1) == 0x20, "Struct_140113ed0_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" unsigned long long sub_140113ed0(Struct_140113ed0_a1* object /* src: 
         ++n;
     } while (needle[n]);
     char* p = (char*)object;
-    if (object->unk18 >= 0x10ull)
+    if (object->capacity >= 0x10ull)
         p = object->text;
-    return StrFindSubstring((long long)p, object->unk10, pos, needle, n);
+    return StrFindSubstring((long long)p, object->length, pos, needle, n);
 }

@@ -18,7 +18,7 @@ namespace {
 // Struct_140645aa0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140645aa0_node {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int perk;  // 40  src: GUESS (low) (field of BGSSkillPerkTreeNode)
     unsigned char _pad_44[0x14];
     unsigned int skillID;  // 58  src: GUESS (low)
 };
@@ -35,7 +35,7 @@ struct Opaque_1409812b0_tmp;
 namespace {
 // Struct_140446550_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140446550_entry {
-    void* unk00;  // 00
+    void* node;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140446550_entry* next;  // 10  src: GUESS (medium)
 };
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140446550_entry) == 0x18, "Struct_140446550_entry la
 namespace {
 // Struct_1404466b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404466b0_entry {
-    void* unk00;  // 00
+    void* node;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1404466b0_entry) == 0x18, "Struct_1404466b0_entry la
 namespace {
 // Struct_1409812b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409812b0_entry {
-    unsigned long long unk00;  // 00
+    unsigned long long node;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long next;  // 10  src: GUESS (medium)
 };
@@ -126,7 +126,7 @@ unsigned BGSSkillPerkTreeNode::ForEachNode(Struct_140446550* walker /* src: GUES
         bucketIndex = hashOut & (walker->unk0C - 1);
         entry = &((Struct_140446550_entry*)bucketTable)[bucketIndex];
         if (entry->next) {
-            while (entry->unk00 != (void*)this) {
+            while (entry->node != (void*)this) {
                 entry = entry->next;
                 if ((char*)entry == (char*)walker->unk18)
                     goto LABEL_5;
@@ -181,7 +181,7 @@ unsigned int BGSSkillPerkTreeNode::TraverseTree(Struct_1404466b0* set /* src: GU
         unsigned long long idx = (unsigned long long)(set->unk0C - 1) & (unsigned long long)hash;
         Struct_1404466b0_entry* entry = &((Struct_1404466b0_entry*)buckets)[idx];  // src: GUESS (medium)
         if (entry->next) {
-            while (entry->unk00 != (char*)this) {
+            while (entry->node != (char*)this) {
                 entry = (Struct_1404466b0_entry*)entry->next;
                 if ((void**)entry == (void**)set->unk18)
                     goto LABEL_5;
@@ -299,7 +299,7 @@ void BGSSkillPerkTreeNode::LinkChildren(Struct_140645710* formArray /* src: GUES
 BGSPerk* BGSSkillPerkTreeNode::InitItem(TESForm* form /* src: GUESS (high) */) {
     SKD_FN(140645aa0);
     Struct_140645aa0_node* node /* src: GUESS (medium) */ = (Struct_140645aa0_node*)this;
-    long long result = node->unk40;  // src: GUESS (low)
+    long long result = node->perk;  // src: GUESS (low)
     unsigned lookupID;  // src: GUESS (medium)
     if ((unsigned)result) {
         lookupID = result;
@@ -354,7 +354,7 @@ int BGSSkillPerkTreeNode::ForEachNode_812b0(Struct_1409812b0* set /* src: GUESS 
         u64 bucketIdx = (unsigned long long)(set->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         Struct_1409812b0_entry* entry = &buckets[bucketIdx];  // src: GUESS (medium)
         if (entry->next) {
-            while (entry->unk00 != (unsigned long long)this) {
+            while (entry->node != (unsigned long long)this) {
                 entry = (Struct_1409812b0_entry*)entry->next;
                 if ((void*)entry == set->unk18)
                     goto L5;

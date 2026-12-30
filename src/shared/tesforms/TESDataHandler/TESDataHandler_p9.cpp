@@ -359,7 +359,7 @@ struct Opaque_1401beba0_item;
 namespace {
 // Struct_1401beba0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401beba0_node {
-    void* unk00;                        // 00
+    void* file;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401beba0_node) == 0x10, "Struct_1401beba0_node layout");
@@ -371,7 +371,7 @@ namespace {
 // Struct_1401bfa00_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401bfa00_subObj {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char smallFiles[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401bfa00_subObj) == 0x20, "Struct_1401bfa00_subObj layout");
 }
@@ -1094,7 +1094,7 @@ int TESDataHandler::CountCheckedFiles(int mode /* src: GUESS (medium) */) {
     Struct_1401beba0_node* node = (Struct_1401beba0_node*)&self->listFiles;  // src: GUESS (medium) list head stored at self+0xd60
     if (node == 0) return 0;
     do {
-        Opaque_1401beba0_item* item = (Opaque_1401beba0_item*)node->unk00;  // src: GUESS (medium) value field of the list node
+        Opaque_1401beba0_item* item = (Opaque_1401beba0_item*)node->file;  // src: GUESS (medium) value field of the list node
         if (item == 0) return matchCount;
         char passed = 0;  // src: GUESS (medium) result of the mode's predicate
         if (mode == 0) {
@@ -1132,7 +1132,7 @@ char TESDataHandler::CheckModsLoaded(char checkFlag /* src: GUESS (medium) */) {
     Struct_1401bfa00_subObj* subObj = (Struct_1401bfa00_subObj*)&this->compiledFileCollection;  // src: GUESS (medium)
     // second call operates on the sub-object at +0x18 (this+0xD88)
     if (sub_1401c55b0(subObj, &outPtr) == 1)
-        sub_1401c55b0(&subObj->unk18, &outPtr);
+        sub_1401c55b0(&subObj->smallFiles, &outPtr);
     return outByte;  // src: GUESS (low)
 }
 

@@ -15,7 +15,7 @@ namespace {
 // Struct_1412fc980_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fc980_a1 {
     unsigned char _pad_0[0x1A70];
-    void* unk1A70;  // 1A70
+    void* client;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412fc980_a1) == 0x1A78, "Struct_1412fc980_a1 layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1412fc980_a1) == 0x1A78, "Struct_1412fc980_a1 layout
 extern "C" uint64_t sub_141383040(void* p);
 
 extern "C" uint64_t sub_1412fc980(Struct_1412fc980_a1* owner /* src: GUESS (low) */) {
-    Struct_1412fc980_p* p = (Struct_1412fc980_p*)owner->unk1A70;
+    Struct_1412fc980_p* p = (Struct_1412fc980_p*)owner->client;
     if (p)
         return sub_141383040(&p->unk760);
     return 0;

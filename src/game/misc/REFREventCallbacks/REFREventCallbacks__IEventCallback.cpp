@@ -13,7 +13,7 @@
 namespace {
 // Struct_1402fe870_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fe870_result {
-    void* unk00;  // 00
+    void* typeName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fe870_result) == 0x8, "Struct_1402fe870_result layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1402fe8a0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fe8a0_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1402fe8a0_oldRef) == 0x10, "Struct_1402fe8a0_oldRef layout");
@@ -57,7 +57,7 @@ bool REFREventCallbacks__IEventCallback::IsMatchingTarget(SaveStorageWrapper* ar
     SKD_FN(1402fe870);
     // vfunc at +0x18 returns a pointer to a slot; the slot's value is passed on below
     Struct_1402fe870_result* result = (Struct_1402fe870_result*)this->GetType();  // src: GUESS (low)
-    return Stream_WriteStringWithLength(arkStorage, (const char*)result->unk00, 0) == 0;
+    return Stream_WriteStringWithLength(arkStorage, (const char*)result->typeName, 0) == 0;
 }
 
 // sub_1402feba0  name: REFREventCallbacks::IEventCallback::`scalar deleting destructor'  // src: LE_MAP (??_GIEventCallback@REFREventCallbacks@@UAEPAXI@Z, matched by vtable slot 0x0 of REFREventCallbacks::IEventCallback)
@@ -81,7 +81,7 @@ bool REFREventCallbacks__IEventCallback::LoadAndCreate(BSMemStorage* self /* src
     if (oldRef) {
         slot->ptr = 0;
         // drop the slot's reference; the last holder destroys the object
-        if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     Opaque_1402fe8a0_source* source = (Opaque_1402fe8a0_source*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) lookup source

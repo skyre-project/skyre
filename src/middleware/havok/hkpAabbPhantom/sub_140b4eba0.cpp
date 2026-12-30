@@ -8,9 +8,9 @@
 namespace {
 // Struct_140b4eba0_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b4eba0_rbx {
-    void* unk00;                        // 00
+    void* collidables;                        // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4eba0_rbx) == 0x10, "Struct_140b4eba0_rbx layout");
 }
@@ -24,10 +24,10 @@ extern "C" unsigned long long sub_140b4eba0(hkpAabbPhantom* phantom /* src: GUES
     if (r)
         return r;
     Struct_140b4eba0_rbx* rbx = (Struct_140b4eba0_rbx*)&phantom->overlappingCollidables;
-    if (rbx->index == (rbx->unk0C & 0x3fffffff))
+    if (rbx->index == (rbx->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, rbx, 8);
     int idx = rbx->index;
-    void** data = (void**)rbx->unk00;
+    void** data = (void**)rbx->collidables;
     data[idx] = collidable;
     ++rbx->index;
     *(char*)&self_->orderDirty = 1;

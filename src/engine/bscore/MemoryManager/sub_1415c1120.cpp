@@ -7,7 +7,7 @@ namespace {
 // Struct_1415c1120_newHandler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c1120_newHandler {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char handler[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c1120_newHandler) == 0x18, "Struct_1415c1120_newHandler layout");
 }
@@ -85,7 +85,7 @@ extern "C" void sub_1415c1120(void) {
         FnGuard g = {funcObjEnd, funcObj};
         (void)g;
     }
-    g_Marketplace_Initialize_ptr = (char*)&newHandler->unk10;
+    g_Marketplace_Initialize_ptr = (char*)&newHandler->handler;
     Opaque_1415c1120_newHandler* oldHandler = (Opaque_1415c1120_newHandler*)g_Marketplace_Initialize_ptr_2;  // src: GUESS (medium)
     g_Marketplace_Initialize_ptr_2 = (char*)newHandler;
     if (oldHandler)

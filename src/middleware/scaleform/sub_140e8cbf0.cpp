@@ -4,17 +4,17 @@
 namespace {
 // Struct_140e8cbf0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8cbf0_self {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* items;                        // 00  src: GUESS (medium)
+    long long itemCount;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8cbf0_self) == 0x10, "Struct_140e8cbf0_self layout");
 }
 extern "C" long long sub_140e8cbf0(Struct_140e8cbf0_self* self, void** key, unsigned char (*cmp)(void*, void*)) {
-    long long n = self->unk08;
+    long long n = self->itemCount;
     long long i = 0;
     while (n > 0) {
         long long h = (n >> 1) + i;
-        if (cmp(*key, (((void**)self->unk00))[h])) {
+        if (cmp(*key, (((void**)self->items))[h])) {
             n >>= 1;
         } else {
             i = h + 1;

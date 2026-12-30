@@ -11,7 +11,7 @@ namespace {
 // Struct_1407da910_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407da910_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char graphManagerHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407da910_self) == 0x40, "Struct_1407da910_self layout");
 }
@@ -36,7 +36,7 @@ extern "C" unsigned char sub_1407da910(Opaque_1407da910_self* self /* src: GUESS
     unsigned char result = 0;  // src: GUESS (medium)
     BSAnimationGraphManager* queryRef = 0;  // src: GUESS (medium)
     OutRef g{(void**)&queryRef};
-    char* subObj = (char*)((Struct_1407da910_self*)self)->unk38;  // src: GUESS (medium)
+    char* subObj = (char*)((Struct_1407da910_self*)self)->graphManagerHolder;  // src: GUESS (medium)
     if ((*(unsigned char (**)(void*, void**))(*(char**)subObj + 0x10))(subObj, (void**)&queryRef))
         result = BGSAnimationSystemUtils_DemandAnimationSet(target, queryRef, flags, extra);
     return result;

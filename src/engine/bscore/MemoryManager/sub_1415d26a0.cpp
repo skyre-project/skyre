@@ -9,7 +9,7 @@ namespace {
 // Struct_1415d26a0_DAT_14369acb8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d26a0_DAT_14369acb8 {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* loadOrder;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d26a0_DAT_14369acb8) == 0x78, "Struct_1415d26a0_DAT_14369acb8 layout");
 }
@@ -56,7 +56,7 @@ extern "C" void sub_1415d26a0(int mode /* src: GUESS (low) */, char**** ctx /* s
         }
         if (flags) {
             // Nonzero flags: forward them to the object's virtual handler at slot 0x90.
-            OfflineLoadOrder* obj = (OfflineLoadOrder*)((Struct_1415d26a0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->unk70;  // src: GUESS (medium)
+            OfflineLoadOrder* obj = (OfflineLoadOrder*)((Struct_1415d26a0_DAT_14369acb8*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr)->loadOrder;  // src: GUESS (medium)
             ((void (*)(void*, unsigned))(*(OfflineLoadOrder_vtbl**)obj)->vf12)(obj, flags);
         } else {
             BSStr nameBuf2 = {0, 0};  // src: GUESS (low)

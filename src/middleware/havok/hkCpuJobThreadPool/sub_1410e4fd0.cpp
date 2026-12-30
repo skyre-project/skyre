@@ -6,8 +6,8 @@
 namespace {
 // Struct_1410e4fd0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e4fd0_v8 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long timerStart;                    // 00  src: GUESS (low)
+    long long timerEnd;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410e4fd0_v8) == 0x10, "Struct_1410e4fd0_v8 layout");
 }
@@ -34,10 +34,10 @@ extern "C" long long sub_1410e4fd0(hkCpuJobThreadPool* self, ArrData* timerDataO
             int idx = timerDataOut->size;
             timerDataOut->size = idx + 1;
             Struct_1410e4fd0_v8* timerEntry = &timerDataOut->data[(long long)idx];
-            timerEntry->unk00 = monitorStreamEnd[-1];
+            timerEntry->timerStart = monitorStreamEnd[-1];
             result = monitorStreamEnd[0];
             monitorStreamEnd += 8;
-            timerEntry->unk08 = result;
+            timerEntry->timerEnd = result;
         } while (i < self->sharedThreadData.numThreads);
     }
     return result;

@@ -202,7 +202,7 @@ namespace {
 // Struct_14102b120_DAT_143330188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14102b120_DAT_143330188 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* device;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14102b120_DAT_143330188) == 0x40, "Struct_14102b120_DAT_143330188 layout");
 }
@@ -231,7 +231,7 @@ namespace {
 // Struct_14100a3f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100a3f0_self {
     unsigned char _pad_0[0x27D8];
-    float unk27D8;  // 27D8
+    float clearColor;  // 27D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a3f0_self) == 0x27DC, "Struct_14100a3f0_self layout");
 }
@@ -267,7 +267,7 @@ namespace {
 // Struct_14100d7e0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100d7e0_result {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14100d7e0_result) == 0x10, "Struct_14100d7e0_result layout");
@@ -324,7 +324,7 @@ extern "C" unsigned DAT_1420cfc14;
 namespace {
 // Struct_14100f930_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100f930_self_el {
-    unsigned long long unk00;           // 00
+    unsigned long long unorderedAccessView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -333,7 +333,7 @@ namespace {
 // Struct_1410108d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410108d0_owner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* resourceView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410108d0_owner) == 0x18, "Struct_1410108d0_owner layout");
 }
@@ -876,7 +876,7 @@ void BSGraphics__Renderer::CreateDepthStencilStates() {
                     DebugBreak();
                 break;
             }
-            void* device = ((Struct_14102b120_DAT_143330188*)BSGraphics_pData)->unk38;  // src: GUESS (medium) (ID3D11Device* from renderer +0x38)
+            void* device = ((Struct_14102b120_DAT_143330188*)BSGraphics_pData)->device;  // src: GUESS (medium) (ID3D11Device* from renderer +0x38)
             ((long (*)(void*, DepthStencilDesc*, void**))(*(ID3D11Device_vtbl**)device)->CreateDepthStencilState)(device, &desc, &g_BSGraphics_ReleaseStateObjects_data[(unsigned long long)depthMode * 0x28 + stencilMode]);
         }
     }
@@ -900,7 +900,7 @@ void BSGraphics__Renderer::RequestWindowResize(int w /* src: GUESS (high) */, in
 void BSGraphics__Renderer::SetClearColor(float r /* src: GUESS (high) */, float g /* src: GUESS (high) */, float b /* src: GUESS (high) */, float a /* src: GUESS (high) */) {
     SKD_FN(14100a3f0);
     Struct_14100a3f0_self* self = (Struct_14100a3f0_self*)this;
-    float* c = &self->unk27D8;  // src: GUESS (medium) clear colour block
+    float* c = &self->clearColor;  // src: GUESS (medium) clear colour block
     g_BSGraphics_Renderer_float_9 = c[0];
     g_BSGraphics_Renderer_float_10 = c[1];
     g_BSGraphics_Renderer_float_11 = c[2];
@@ -980,7 +980,7 @@ void* BSGraphics__Renderer::CreateIndexBuffer_0d7e0(int scale /* src: GUESS (low
     Struct_14100d7e0_result* result = (Struct_14100d7e0_result*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10u, 0, 0);  // src: GUESS (medium) allocated 0x10-byte object
     char* target = (char*)self->device;  // src: GUESS (low) object whose vtable is dispatched
     ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)target)->CreateBuffer)(target, &blob, &ctx, result);
-    result->unk08 = 1;
+    result->refCount = 1;
     return result;
 }
 
@@ -1023,7 +1023,7 @@ void BSGraphics__Renderer::SetCSUnorderedAccessTarget(unsigned idx, int slot) {
     char* self = (char*)this;
     unsigned long long entry = 0;  // src: GUESS (medium) entry address, 0 when slot == -1
     if (slot != -1)
-        entry = ((Struct_14100f930_self_el*)self)[((long long)slot + 0x38)].unk00;
+        entry = ((Struct_14100f930_self_el*)self)[((long long)slot + 0x38)].unorderedAccessView;
     if (g_BSGraphics_Renderer_CSSetStructuredBufferUAV_data[idx] != entry) {
         g_BSGraphics_Renderer_CSSetStructuredBufferUAV_data[idx] = entry;
         g_BSGraphics_Renderer_CSSetStructuredBufferUAV_index |= 1u << (idx & 31);
@@ -1036,7 +1036,7 @@ unsigned long long BSGraphics__Renderer::GetScaleformTextureType(void* owner__p)
     SKD_FN(1410108d0);
     Opaque_1410108d0_context* context /* src: GUESS (low) */ = (Opaque_1410108d0_context*)this;
     Struct_1410108d0_owner* owner /* src: GUESS (low) */ = (Struct_1410108d0_owner*)owner__p;
-    void* source = owner->unk10;  // src: GUESS (medium) (object stored at +0x10 of owner)
+    void* source = owner->resourceView;  // src: GUESS (medium) (object stored at +0x10 of owner)
     unsigned long long outValue[3];  // src: GUESS (medium) (slot 7 writes an 8-byte result through this out-param)
     ((void (*)(void*, void*))((void**)*(void**)source)[7])(source, outValue);
     return outValue[0];  // src: GUESS (low)

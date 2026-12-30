@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_14027cd90_slotBase_el) == 0x38, "Struct_14027cd90_sl
 namespace {
 // Struct_14027d090_bipedModels_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14027d090_bipedModels_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_14027d090_bipedModels_el) == 0x38, "Struct_14027d090_bipedModels_el layout");
@@ -198,6 +198,6 @@ long long TESObjectARMA::GetBipedModel(int index /* src: GUESS (medium) */) {
     int selected = index;  // src: GUESS (medium)
     if (!(int)BSFixedString_length((char* const*)((char*)&this->bipedModels[0].model + 0x38LL * index)) && selected == 1)
         selected = 0;
-    char* subObj = (char*)((Struct_14027d090_bipedModels_el*)this->bipedModels)[selected].unk00;  // src: GUESS (medium)
+    char* subObj = (char*)((Struct_14027d090_bipedModels_el*)this->bipedModels)[selected].model;  // src: GUESS (medium)
     return (*(long long (**)(void*))(*(char**)subObj + 0x20))(subObj);
 }

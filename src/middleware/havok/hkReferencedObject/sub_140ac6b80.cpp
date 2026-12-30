@@ -15,7 +15,7 @@ namespace {
 // Struct_140ac6b80_rigidBodies_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ac6b80_rigidBodies_data {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140ac6b80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac6b80_self {
     unsigned char _pad_0[0x1C];
-    char unk1C;  // 1C
+    char isAddedToWorld;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac6b80_self) == 0x1D, "Struct_140ac6b80_self layout");
 }
@@ -40,7 +40,7 @@ extern "C" void sub_140ac6b80(hkbRagdollDriver* self, hkaRagdollInstance* nw) {
     hkaRagdollInstance* old = self->ragdoll;
     bool changed = ((char*)nw) != (char*)old;
     if (old) {
-        if (*(char**)old->rigidBodies.data && ((Struct_140ac6b80_rigidBodies_data*)(*(char**)old->rigidBodies.data))->unk10 && ((Struct_140ac6b80_self*)self)->unk1C)
+        if (*(char**)old->rigidBodies.data && ((Struct_140ac6b80_rigidBodies_data*)(*(char**)old->rigidBodies.data))->world && ((Struct_140ac6b80_self*)self)->isAddedToWorld)
             hkaRagdollInstance_removeFromWorld(old);
         hkbRagdollDriver_discardRagdollPoseWS(self);
         void* r = (void*)self->ragdollPoweredController;

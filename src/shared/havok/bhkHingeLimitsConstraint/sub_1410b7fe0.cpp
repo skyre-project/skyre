@@ -9,7 +9,7 @@ namespace {
 // Struct_1410b7fe0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b7fe0_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410b7fe0_self) == 0x10, "Struct_1410b7fe0_self layout");
@@ -28,7 +28,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" __int64 sub_1410b7fe0(Struct_1410b7fe0_self* self /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */) {
     try {
-        unsigned short id = self->unk08;  // src: GUESS (medium)
+        unsigned short id = self->memSizeAndFlags;  // src: GUESS (medium)
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
         char* obj = (char*)tls->heap;
         unsigned int m = flags;  // src: GUESS (medium)

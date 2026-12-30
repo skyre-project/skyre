@@ -8,7 +8,7 @@ namespace {
 // Struct_140ad7f70_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7f70_sub {
     unsigned char _pad_0[0x148];
-    void* unk148;  // 148
+    void* raycastInterface;  // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad7f70_sub) == 0x150, "Struct_140ad7f70_sub layout");
 }
@@ -21,7 +21,7 @@ void* hkbCharacter::getRaycastInterface() {
     if (!p) {
         Struct_140ad7f70_sub* sub = (Struct_140ad7f70_sub*)this->world;
         if (sub)
-            return sub->unk148;
+            return sub->raycastInterface;
     }
     return p;
 }

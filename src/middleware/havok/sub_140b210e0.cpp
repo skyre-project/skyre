@@ -6,8 +6,8 @@
 namespace {
 // Struct_140b210e0_v6_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b210e0_v6_el {
-    float unk00;                        // 00
-    unsigned char unk04;                // 04
+    float operand;                        // 00  src: GUESS (medium)
+    unsigned char tokenType;                // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];          // 05
 };
 }
@@ -20,7 +20,7 @@ extern "C" void sub_140b210e0(hkbCompiledExpressionSet* exprSet /* src: GUESS (h
     long long n = exprSet->rpn.size;
     for (long long i = 0; i < n; ++i) {
         char* tokens = (char*)exprSet->rpn.data;
-        if (((Struct_140b210e0_v6_el*)tokens)[i].unk04 == 3)
-            hkMapBase_insert_a6a60(variables, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)(int)((Struct_140b210e0_v6_el*)tokens)[i].unk00, 1);
+        if (((Struct_140b210e0_v6_el*)tokens)[i].tokenType == 3)
+            hkMapBase_insert_a6a60(variables, hkContainerHeapAllocator_s_alloc, (unsigned long long)(long long)(int)((Struct_140b210e0_v6_el*)tokens)[i].operand, 1);
     }
 }

@@ -93,7 +93,7 @@ namespace {
 // Struct_140428a80_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140428a80_cache {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int hitCount;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
     int expected;  // 1C  src: GUESS (low)
 };
@@ -271,7 +271,7 @@ bool BSFaceGenDB__FG::GetCached(char* Source /* src: GUESS (high) */, s64* outEn
         if (entry) {
             if ((char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode && entry->dirCRC == (int)key->directoryHash && (long long)entry->unk00 == *(long long*)key && (((entry->stateAndRefCount & 0x70000000) - 0x30000000) & 0xEFFFFFFF) == 0) {
                 _InterlockedIncrement((volatile long*)&entry->stateAndRefCount);
-                ++cache->unk14;
+                ++cache->hitCount;
                 result = (long long)entry;
             }
         }

@@ -7,7 +7,7 @@ namespace {
 // Struct_1412db100_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412db100_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long operation;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412db100_a1) == 0x10, "Struct_1412db100_a1 layout");
 }
@@ -21,7 +21,7 @@ extern "C" long long sub_1412db100(long long proxy /* src: GUESS (medium) */, lo
         ~Base() {}
     } base(proxy, error);
     *(long long*)((char*)(*callback) + 0x90) = error;
-    *(long long*)((char*)(*callback) + 0x78) = ((Struct_1412db100_a1*)proxy)->unk08;
+    *(long long*)((char*)(*callback) + 0x78) = ((Struct_1412db100_a1*)proxy)->operation;
     struct Held {
         long long obj;
         void (*del)(long long);

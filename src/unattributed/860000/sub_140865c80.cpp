@@ -5,7 +5,7 @@ namespace {
 // Struct_140865c80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140865c80_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char map[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140865c80_self) == 0x10, "Struct_140865c80_self layout");
 }
@@ -15,7 +15,7 @@ extern "C" void EmptyFunction_65e40(void*, void*);  // 140865e40
 extern "C" long long sub_140865c80(Struct_140865c80_self* self /* src: GUESS (low) */) {
     try {
         // +8 selects the embedded sub-object that the callee operates on
-        return sub_1408658a0(&self->unk08, (void*)EmptyFunction_65e40, true);
+        return sub_1408658a0(&self->map, (void*)EmptyFunction_65e40, true);
     } catch (...) {
         throw;
     }

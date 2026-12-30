@@ -41,7 +41,7 @@ namespace {
 // Struct_14088cc40_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088cc40_threadBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_14088cc40_cursor* combatThread;  // 6A0  src: GUESS (medium)
+    Struct_14088cc40_cursor* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_14088cc40_threadBlock) == 0x6A8, "Struct_14088cc40_threadBlock layout");
 }
@@ -68,7 +68,7 @@ extern "C" char* sub_14088cc40(Struct_14088cc40_self* self /* src: GUESS (high) 
 
     Opaque_14088cc40_tlsBase* tlsBase = (Opaque_14088cc40_tlsBase*)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_14088cc40_threadBlock* threadBlock = (Struct_14088cc40_threadBlock*)((char**)tlsBase)[(unsigned int)g_tls_index];  // src: GUESS (medium)
-    Struct_14088cc40_cursor* cursor = threadBlock->combatThread;  // src: GUESS (low)
+    Struct_14088cc40_cursor* cursor = threadBlock->currentThread;  // src: GUESS (low)
     cursor = cursor->behaviorController;
     cursor = cursor->combatController;
     cursor = cursor->next;

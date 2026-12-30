@@ -9,8 +9,8 @@ namespace {
 // Struct_140ba1640_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba1640_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char entityListener[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char phantomListener[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba1640_a1) == 0x20, "Struct_140ba1640_a1 layout");
 }
@@ -68,7 +68,7 @@ extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* col
         if (n == (int)(bodies->flags & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, bodies, 8);
         bodies->data[bodies->count++] = owner;
-        hkpEntity_addEntityListener(owner, self ? (char*)&self->unk10 : 0);
+        hkpEntity_addEntityListener(owner, self ? (char*)&self->entityListener : 0);
     after1:;
     }
     if (phantomPtr) {
@@ -87,7 +87,7 @@ extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* col
         if (n == (int)(phantoms->flags & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, phantoms, 8);
         phantoms->data[phantoms->count++] = phantomPtr;
-        if (self) unk18 = (char*)&self->unk18;
+        if (self) unk18 = (char*)&self->phantomListener;
         return hkpPhantom_addPhantomListener(phantomPtr, unk18);
     }
     return result;

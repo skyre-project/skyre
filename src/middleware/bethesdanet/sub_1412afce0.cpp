@@ -6,7 +6,7 @@ namespace {
 // Struct_1412afce0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412afce0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* owner;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412afce0_a1) == 0x10, "Struct_1412afce0_a1 layout");
 }
@@ -17,5 +17,5 @@ extern "C" long long sub_1412afce0(Struct_1412afce0_a1* owner /* src: GUESS (med
     long long r9 = source[3];
     long long* r8p = source + 4;
     long long r8 = source[0];
-    return BSPlatform_CompleteRequest_WithResult(owner->unk08, true, r8, r9, r8p);
+    return BSPlatform_CompleteRequest_WithResult(owner->owner, true, r8, r9, r8p);
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140dd5880_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd5880_v4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd5880_v4) == 0x14, "Struct_140dd5880_v4 layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_140dd5880(GASFnCall* self /* src: GUESS (medium) */) {
         GASValue_ToStringImpl(argValue, &currentInputLang, (long long)rdi, -1, 0);
         GASIme_BroadcastOnSetCurrentInputLang((Struct_140d192f0*)self->Env, &currentInputLang);
         Struct_140dd5880_v4* stringNode = (Struct_140dd5880_v4*)currentInputLang;
-        int* rc = &stringNode->unk10;
+        int* rc = &stringNode->refCount;
         if (--*rc == 0)
             GASStringNode_ReleaseNode((Obj*)stringNode);
     }

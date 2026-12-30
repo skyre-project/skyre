@@ -7,7 +7,7 @@ namespace {
 // Struct_14042f1b0_unk1F8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14042f1b0_unk1F8 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int stamp;  // 30  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_14042f1b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042f1b0_owner {
     unsigned char _pad_0[0x1F8];
-    Struct_14042f1b0_unk1F8 unk1F8;  // 1F8  src: SHAPE (the queue that receives the entry)
+    Struct_14042f1b0_unk1F8 releaseQueue;  // 1F8  src: SHAPE (the queue that receives the entry); name src: GUESS (medium)
 };
 }
 
@@ -41,8 +41,8 @@ extern "C" void sub_14042f1b0(Struct_14042d8f0* entry /* src: GUESS (high) */) {
             // Last reference in queued state: claim the entry for the owner queue.
             current = _InterlockedCompareExchange(refcount, 0x40000000L, expected);  // src: GUESS (medium) (CAS result)
             if (current == expected) {
-                Struct_14042f1b0_unk1F8* queue = &owner->unk1F8;
-                BSResource_EntryQueue_Push_2ee60(queue, entry, queue->unk30 + 1);
+                Struct_14042f1b0_unk1F8* queue = &owner->releaseQueue;
+                BSResource_EntryQueue_Push_2ee60(queue, entry, queue->stamp + 1);
                 return;
             }
             done = false;

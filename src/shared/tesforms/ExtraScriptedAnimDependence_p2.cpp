@@ -14,7 +14,7 @@ struct TESObjectREFR;
 namespace {
 // Struct_14018cbd0_ret_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018cbd0_ret_el {
-    int unk00;                          // 00
+    int refHandle;                          // 00  src: GUESS (medium)
     int unk04;                          // 04
 };
 static_assert(sizeof(Struct_14018cbd0_ret_el) == 0x8, "Struct_14018cbd0_ret_el layout");
@@ -74,7 +74,7 @@ long long ExtraScriptedAnimDependence::LoadGame(BGSLoadGameBuffer* stream /* src
         if ((unsigned)(unsigned long long)ret != 0xFFFFFFFFu) {
             u64 idx = (unsigned)(unsigned long long)ret;  // src: GUESS (medium) slot index returned by the allocator
             ret = (Struct_14018cbd0_ret_el*)array->data;
-            ret[idx].unk00 = refId;
+            ret[idx].refHandle = refId;
             ret[idx].unk04 = value;
         }
     }

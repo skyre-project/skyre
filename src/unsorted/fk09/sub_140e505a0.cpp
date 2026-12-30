@@ -99,7 +99,7 @@ static_assert(sizeof(Struct_140e505a0_res) == 0x30, "Struct_140e505a0_res layout
 namespace {
 // Struct_140e505a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e505a0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* textFormat;                        // 10  src: GUESS (low)
@@ -179,9 +179,9 @@ extern "C" __int64 GFxTextHighlighter_CreateNewHighlighter(Struct_140e76030* sel
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
-    self->unk00 = vtbl_1418ef390;
+    self->vtbl = vtbl_1418ef390;
     self->refCount = 1;
-    self->unk00 = vtbl_141a3f438;
+    self->vtbl = vtbl_141a3f438;
     self->textFormat = 0;
     self->task = task;
 

@@ -7,7 +7,7 @@
 namespace {
 // Struct_140d8e120_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8e120_p {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140d8e120_p) == 0x8, "Struct_140d8e120_p layout");
@@ -23,7 +23,7 @@ extern "C" void sub_140d8e120(GASTextFieldObject* self) {
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->pIMECompositionStringStyles);
     Struct_140d8e120_p* p = (Struct_140d8e120_p*)self->pTextField;
     if (p) {
-        if (--p->unk00 == 0)
+        if (--p->refCount == 0)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
     }
     return GASObject_dtor((char*)self);

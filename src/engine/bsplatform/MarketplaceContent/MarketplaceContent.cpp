@@ -28,7 +28,7 @@ namespace {
 // Struct_140589260_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140589260_d {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140589260_d) == 0x20, "Struct_140589260_d layout");
 }
@@ -812,7 +812,7 @@ void MarketplaceContent::AssignStringField(clib::BSString* dest /* src: GUESS (m
     MarketplaceContent_ctor_bde20(g.d, &bstr, arg3, arg4);
     if (MarketplaceContent_RefreshFromLookup(g.d)) {
         data = g.d;
-        if (((Struct_140589260_d*)g.d)->unk18 >= 0x10u)
+        if (((Struct_140589260_d*)g.d)->capacity >= 0x10u)
             data = *(char**)g.d;
         BSString_Set_0d710(dest, data, 0);
         return;

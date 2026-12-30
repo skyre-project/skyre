@@ -99,7 +99,7 @@ static_assert(sizeof(Struct_140d1e1b0_v22) == 0x18, "Struct_140d1e1b0_v22 layout
 namespace {
 // Struct_140d1e1b0_v23: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1e1b0_v23 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long targetBits;           // 08  src: GUESS (low)
     unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
@@ -233,7 +233,7 @@ LABEL_3:
                         targetBits = 0;
                     }
                     frameObj->targetBits = targetBits;
-                    frameObj->unk00 = vtbl_141a28cd0;
+                    frameObj->vtbl = vtbl_141a28cd0;
                     frameObj->refCount = 1;
                     frameObj->unk20 = 0;
                     frameObj->entryFromEnd = 0;

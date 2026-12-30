@@ -20,8 +20,8 @@ namespace {
 // Struct_140fe5770_aPlanes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe5770_aPlanes {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x58];  // +08
-    int unk60;  // 60
+    unsigned char planes[0x58];  // +08  src: GUESS (medium)
+    int activePlanes;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe5770_aPlanes) == 0x64, "Struct_140fe5770_aPlanes layout");
 }
@@ -216,8 +216,8 @@ unsigned int BSMultiBoundSphere::WithinFrustum(char* aPlanes /* name src: FO4_PD
     float centerY = this->center.y;  // src: GUESS (medium) (sphere center y)
     float centerZ = this->center.z;  // src: GUESS (medium) (sphere center z)
     float radius = this->radius;  // src: GUESS (medium) (threshold is -radius)
-    long enabledMask = ((Struct_140fe5770_aPlanes*)aPlanes)->unk60;  // src: GUESS (medium) (per-plane enable bits)
-    float* plane = (float*)&((Struct_140fe5770_aPlanes*)aPlanes)->unk08[0];  // src: GUESS (medium) (6 planes, 4 floats each)
+    long enabledMask = ((Struct_140fe5770_aPlanes*)aPlanes)->activePlanes;  // src: GUESS (medium) (per-plane enable bits)
+    float* plane = (float*)&((Struct_140fe5770_aPlanes*)aPlanes)->planes[0];  // src: GUESS (medium) (6 planes, 4 floats each)
     for (; !_bittest(&enabledMask, planeIndex) || (float)((float)((float)((float)(centerY * plane[-1]) + (float)(centerX * plane[-2])) + (float)(centerZ * plane[0])) - plane[1]) > (float)-radius; plane += 4) {
         if (++planeIndex >= 6)
             return 1;
@@ -233,8 +233,8 @@ unsigned int BSMultiBoundSphere::CompletelyWithinFrustum(char* aPlanes /* name s
     float normalY = this->center.y;  // src: GUESS (low)
     float radius = this->radius;  // src: GUESS (low)
     float normalZ = this->center.z;  // src: GUESS (low)
-    int enabledMask = ((Struct_140fe5770_aPlanes*)aPlanes)->unk60;  // src: GUESS (medium)  // bit i enables plane record i
-    float* planeRecord = (float*)&((Struct_140fe5770_aPlanes*)aPlanes)->unk08[0];  // src: GUESS (medium)  // 4 floats per plane: nx, ny, nz, d
+    int enabledMask = ((Struct_140fe5770_aPlanes*)aPlanes)->activePlanes;  // src: GUESS (medium)  // bit i enables plane record i
+    float* planeRecord = (float*)&((Struct_140fe5770_aPlanes*)aPlanes)->planes[0];  // src: GUESS (medium)  // 4 floats per plane: nx, ny, nz, d
     for (;; planeRecord += 4) {
         if (_bittest((const long*)&enabledMask, planeIndex)) {
             float dist = (float)((float)((float)(normalY * planeRecord[-1]) + (float)(normalX * planeRecord[-2])) + (float)(normalZ * *planeRecord)) - planeRecord[1];  // src: GUESS (low)

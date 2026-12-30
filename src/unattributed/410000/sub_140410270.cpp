@@ -4,7 +4,7 @@
 namespace {
 // Struct_140410270_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140410270_slot {
-    void* unk00;  // 00
+    void* renderer;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140410270_slot) == 0x8, "Struct_140410270_slot layout");
 }
@@ -16,7 +16,7 @@ extern "C" void BSGraphics_Renderer_Unlock(void* a);  // 141009d10
 
 extern "C" void sub_140410270(Struct_140410270_slot* slot /* src: GUESS (low) */) {
     try {
-        Opaque_140410270_object* object = (Opaque_140410270_object*)slot->unk00;  // src: GUESS (medium)
+        Opaque_140410270_object* object = (Opaque_140410270_object*)slot->renderer;  // src: GUESS (medium)
         if (object)
             BSGraphics_Renderer_Unlock(object);
     } catch (...) {

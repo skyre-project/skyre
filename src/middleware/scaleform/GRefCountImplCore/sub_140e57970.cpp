@@ -7,9 +7,9 @@ namespace {
 // Struct_140e57970_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e57970_a2 {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int flags;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x44];
-    void* unk80;  // 80
+    void* heapName;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e57970_a2) == 0x88, "Struct_140e57970_a2 layout");
 }
@@ -53,8 +53,8 @@ extern "C" void* sub_140e57970(GFxAmpHeapInfo* heapInfo /* src: GUESS (low) */, 
     self->Flags = 0;
     GStringLH_ctor_fd1b0(&(self->Name));
     if (heapSource) {
-        BSFixedString_Set((unsigned long long*)&(self->Name), (const char*)heapSource->unk80);
-        unsigned v4 = heapSource->unk38;
+        BSFixedString_Set((unsigned long long*)&(self->Name), (const char*)heapSource->heapName);
+        unsigned v4 = heapSource->flags;
         __m128i x0 = _mm_load_si128((const __m128i*)DAT_141a3fb10);
         __m128i x1 = _mm_load_si128((const __m128i*)DAT_141a3f420);
         Blk blk;

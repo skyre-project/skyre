@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1404f69e0_unk00_el) == 0x50, "Struct_1404f69e0_unk00
 namespace {
 // Struct_1404f69e0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f69e0_container {
-    Struct_1404f69e0_unk00_el* unk00;  // 00
+    Struct_1404f69e0_unk00_el* elements;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f69e0_container) == 0x8, "Struct_1404f69e0_container layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_1404f69e0(Struct_1404f69e0_container* container /* src: GUES
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
         // 0x50-byte entries start at +0x10 past the indexed base
-        char* entry = (char*)(container->unk00)[(unsigned long long)startIndex].unk10;  // src: GUESS (medium)
+        char* entry = (char*)(container->elements)[(unsigned long long)startIndex].unk10;  // src: GUESS (medium)
         do {
             BSPathingLocation_dtor_b6ab0(entry);
             entry += 0x50;

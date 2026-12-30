@@ -5,14 +5,14 @@ namespace {
 // Struct_140e9ef80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9ef80_a1 {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char glyphTable[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9ef80_a1) == 0xF0, "Struct_140e9ef80_a1 layout");
 }
 extern "C" long long GFxGlyphRasterCache_GlyphTable_Get(char* self, long long glyph);  // 140e9efb0
 
 extern "C" long long sub_140e9ef80(Struct_140e9ef80_a1* self /* src: GUESS (medium) */, long long glyph /* src: GUESS (medium) */) {
-    long long result = GFxGlyphRasterCache_GlyphTable_Get((char*)&self->unkE8, glyph);
+    long long result = GFxGlyphRasterCache_GlyphTable_Get((char*)&self->glyphTable, glyph);
     if (result)
         return *(long long*)result;
     return result;

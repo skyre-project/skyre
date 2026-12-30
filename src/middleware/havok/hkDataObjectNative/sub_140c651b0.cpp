@@ -4,7 +4,7 @@ namespace {
 // Struct_140c651b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c651b0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char instance[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c651b0_a1) == 0x18, "Struct_140c651b0_a1 layout");
 }
@@ -25,7 +25,7 @@ extern "C" char* hkClassMemberAccessor_asHalf(char* a, char* b);  // 140ab0290
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" float sub_140c651b0(Struct_140c651b0_a1* self /* src: GUESS (high) */, long long handle /* name src: FO4_PDB */) {
     unsigned long long accessor[3];
-    hkClassMemberAccessor_ctor_b0160(accessor, (char*)&self->unk10, handle);
+    hkClassMemberAccessor_ctor_b0160(accessor, (char*)&self->instance, handle);
     Struct_140c651b0_p* p = (Struct_140c651b0_p*)hkClassMemberAccessor_getClassMember((char*)accessor);
     int typeCode = p->typeCode;
     if (typeCode == 0xB) {

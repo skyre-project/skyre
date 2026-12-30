@@ -71,7 +71,7 @@ struct Struct_140869020_o_140869020 {
 namespace {
 // Struct_140869020_pp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140869020_pp {
-    Struct_140869020_o_140869020* unk00;  // 00
+    Struct_140869020_o_140869020* movementController;  // 00  src: GUESS (medium)
 };
 }
 extern "C" void* Actor_QMovementControllerNPC(void*);
@@ -87,7 +87,7 @@ void CombatUtilities::CalculateAnticipatedLocation(TESObjectREFR* self, float t 
         TESObjectREFR* c = ((char)self->formType == 0x3e) ? self : 0;  // src: GUESS (medium) -- only formType 0x3E refs take the AI path
         if (c) {
             Struct_140869020_pp* pp = (Struct_140869020_pp*)Actor_QMovementControllerNPC(c);  // src: GUESS (medium)
-            Struct_140869020_o_140869020* o = pp->unk00;  // src: GUESS (medium)
+            Struct_140869020_o_140869020* o = pp->movementController;  // src: GUESS (medium)
             if (o) {
                 Struct_140869020_o_140869020* q = (Struct_140869020_o_140869020*)(((void* (*)(void*, void*))(*(const IMovementControllerRegisterInterface_vtbl**)o)->GetInterface_3)(o, IMovementQueryPathFollowing_TypeString));  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                 if (q && ((char (*)(void*, float, float*))(*(const IMovementQueryPathFollowing_vtbl**)q)->CalculateAnticipatedLocation)(q, t, out)) return;  // class: RECORDED (receiver seen in the original game)

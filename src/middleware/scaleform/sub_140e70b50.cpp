@@ -61,9 +61,9 @@ namespace {
 // Struct_140e70b50_path: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e70b50_path {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* buffer;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    int unk38;  // 38
+    int edgeCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140e70b50_path) == 0x40, "Struct_140e70b50_path layout");
@@ -124,7 +124,7 @@ inline void BuildOutlines(char* a1, char* v13, char* path, bool scaled) {
                 if (scaled) y = y * 0.0010000000474974513f;
                 sub_140e291b0(path, x, y);
             }
-            if (((Struct_140e70b50_path*)path)->unk38) GFxPathPacker_Pack(path, v13 + 0x40, v13 + 0x58);
+            if (((Struct_140e70b50_path*)path)->edgeCount) GFxPathPacker_Pack(path, v13 + 0x40, v13 + 0x58);
         }
     }
 }
@@ -206,7 +206,7 @@ extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* d
                 GFxPathPacker_SetMoveTo(path, movedX, movedY, 0);
             } else if (st.type > 0) {
                 if (st.type <= 2) {
-                    if (((Struct_140e70b50_path*)path)->unk38) GFxPathPacker_Pack(path, (char*)&dst->PathAllocator, (char*)&dst->Paths);
+                    if (((Struct_140e70b50_path*)path)->edgeCount) GFxPathPacker_Pack(path, (char*)&dst->PathAllocator, (char*)&dst->Paths);
                 } else if (st.type == 3) {
                     float anchorX = st.p[2] + savedOffx;
                     float anchorY = st.p[3] + savedOffy;
@@ -252,5 +252,5 @@ extern "C" void sub_140e70b50(GFxFontCacheManagerImpl* self, GFxShapeNoStyles* d
     GRefCountNTSImpl_Release(pathIterator);
     if (outlinePath) GFxResource_Release_2b2b0(outlinePath);
     GMemoryHeap* heap = GMemory_pGlobalHeap;
-    ((void (*)(void*, void*))(*(void***)heap)[0x60 / 8])(heap, ((Struct_140e70b50_path*)path)->unk20);
+    ((void (*)(void*, void*))(*(void***)heap)[0x60 / 8])(heap, ((Struct_140e70b50_path*)path)->buffer);
 }

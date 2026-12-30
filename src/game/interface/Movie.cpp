@@ -12,7 +12,7 @@ namespace {
 // Struct_1411b1dc0_statBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b1dc0_statBuf {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int fileSize;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b1dc0_statBuf) == 0x18, "Struct_1411b1dc0_statBuf layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1411b2050_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b2050_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int frameCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b2050_unk00) == 0xC, "Struct_1411b2050_unk00 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1411b2050_bink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b2050_bink {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int height;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b2050_bink) == 0x8, "Struct_1411b2050_bink layout");
 }
@@ -143,7 +143,7 @@ unsigned int Movie::OpenBink(const char* filename /* src: GUESS (medium) */, boo
     strcat_s(path, 0x104, filename);
     unsigned int flags = 0;  // src: GUESS (medium)
     if ((useStat || forceBuffer) && _stat64i32(path, statBuf) != -1 &&
-        (((Struct_1411b1dc0_statBuf*)statBuf)->unk14 <= iPreloadSizeLimit_General || forceBuffer)) {
+        (((Struct_1411b1dc0_statBuf*)statBuf)->fileSize <= iPreloadSizeLimit_General || forceBuffer)) {
         flags = 0x2000;
     }
     bool threadMismatch = false;  // src: GUESS (medium)
@@ -235,7 +235,7 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
                 if (tileCol < player->unk1C) tileW = player->unk34;
                 if (tileRow >= player->unk20) tileH = player->unk28;
                 ++player->currentTileIndex;
-                copyOk = BinkCopyToBufferRect(bink, mapped.pData, mapped.rowPitch, bink->unk04, 0, 0,
+                copyOk = BinkCopyToBufferRect(bink, mapped.pData, mapped.rowPitch, bink->height, 0, 0,
                                               srcX, srcY, tileW, tileH, 0x80003);
                 sub_14100e460(BSGraphics_gRenderer, ((void**)player->unk38)[player->currentTileIndex - 1]);
             }
@@ -257,7 +257,7 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
         BSGraphics_Renderer_Begin(BSGraphics_gRenderer, 0);
     sub_1411b3400((char*)((*(long long*)&movie->videoTextures)));
     if (movie->handle != 2) BSGraphics_Renderer_End();
-    return (unsigned int)((*(int*)&movie->decodedFrameCount)) < ((Struct_1411b2050_unk00*)movie->binkHandle)->unk08 || forceContinue;
+    return (unsigned int)((*(int*)&movie->decodedFrameCount)) < ((Struct_1411b2050_unk00*)movie->binkHandle)->frameCount || forceContinue;
 }
 
 // sub_1411b1be0  name: Movie::Play  // src: LE_MAP (?Play@Movie@@QAE_NPBD_N111111@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 2.0 above the next one)

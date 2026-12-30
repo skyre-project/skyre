@@ -10,7 +10,7 @@ namespace {
 // Struct_14064e070_p2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14064e070_p2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ void GarbageCollector::QueueRelease(void** refPointer /* src: GUESS (medium) */)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
     TagScope tagScope(0x59);  // src: GUESS (medium)
     BSRecursiveLock_Lock(this->garbageCollection, 0);
-    if (tlsBlock->unk678 != 0) {
+    if (tlsBlock->collectGarbage != 0) {
         GarbageCollection* gc = this->garbageCollection;  // src: GUESS (medium)
         void** arr = &gc->queuedObjects.data;  // src: GUESS (medium)
         struct {
@@ -49,7 +49,7 @@ void GarbageCollector::QueueRelease(void** refPointer /* src: GUESS (medium) */)
         unsigned idx = BSTArrayBase_AddUninitialized(&gc->queuedObjects.size, &fn, gc->queuedObjects.capacity, 8);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu) {
             ((char**)*arr)[idx] = (char*)*refPointer;
-            if ((*refPointer)) _InterlockedIncrement((long*)&((Struct_14064e070_p2*)(*refPointer))->unk08[0]);
+            if ((*refPointer)) _InterlockedIncrement((long*)&((Struct_14064e070_p2*)(*refPointer))->refCount[0]);
         }
     }
     unsigned* lock = (unsigned*)this->garbageCollection;  // src: GUESS (medium)

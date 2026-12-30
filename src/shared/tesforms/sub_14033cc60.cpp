@@ -35,7 +35,7 @@ extern "C" char sub_14033cc60(TESObjectREFR* self /* src: GUESS (high) */, TESFa
             *outValue = value;
         }
         ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread data block
-        if (tlsData->unk600) {
+        if (tlsData->systemOutput) {
             ConsoleLog_PrintLine(g_pConsoleLog, str_ActorNonViolentCrimeGoldIsF, value);
         }
     }

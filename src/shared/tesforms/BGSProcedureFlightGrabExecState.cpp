@@ -15,7 +15,7 @@ namespace {
 // Struct_14046e260_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046e260_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14046e260_obj) == 0x10, "Struct_14046e260_obj layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_14046e2c0_refcounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046e2c0_refcounted {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14046e2c0_refcounted) == 0x10, "Struct_14046e2c0_refcounted layout");
@@ -74,7 +74,7 @@ namespace {
 // Struct_14046e780_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046e780_holder {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14046e780_holder) == 0x10, "Struct_14046e780_holder layout");
@@ -136,7 +136,7 @@ void** BGSProcedureFlightGrabExecState::Destruct() {
     SKD_FN(14046e260);
     *(void**)this = BGSProcedureFlightGrabExecState_vftable;  // derived vtable is restored first
     Struct_14046e260_obj* obj = (Struct_14046e260_obj*)this->pathRequest;  // src: GUESS (medium) refcounted member at +0x10
-    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)  // last reference: release object
+    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)  // last reference: release object
         ((PolymorphicObject*)obj)->DeletingDtor(1);  // slot 0: virtual destructor, delete flag 1
     *(void**)this = IProcedureTreeExecState_vftable;  // final base vtable
     return (void**)IProcedureTreeExecState_vftable;
@@ -156,7 +156,7 @@ void BGSProcedureFlightGrabExecState::CleanUp(void** arContext /* name src: FO4_
     if (refcounted) {
         this->pathRequest = 0;
         // Drop the reference; the last owner runs the object's slot-0 destructor call.
-        if (_InterlockedExchangeAdd((volatile long*)&refcounted->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refcounted->refCount, -1) == 1)
             ((PolymorphicObject*)refcounted)->DeletingDtor(1);
     }
 }
@@ -233,7 +233,7 @@ BGSProcedureFlightGrabExecState* BGSProcedureFlightGrabExecState::DeletingDtor(u
     SKD_FN(14046e780);
     (*(void**)this) = BGSProcedureFlightGrabExecState_vftable;
     Struct_14046e780_holder* holder = (Struct_14046e780_holder*)this->pathRequest;  // src: GUESS (medium) (refcounted holder released below)
-    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->unk08, -1) == 1)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)

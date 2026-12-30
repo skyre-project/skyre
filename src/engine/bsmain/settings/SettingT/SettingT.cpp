@@ -14,7 +14,7 @@ namespace {
 // Struct_140329ca0_this_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140329ca0_this_b {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char setting[0x8];  // 18  src: GUESS (low)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140329ca0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140329ca0_this {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* vtableVtbl;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140329ca0_this) == 0x20, "Struct_140329ca0_this layout");
 }
@@ -176,10 +176,10 @@ void SettingT::Construct_140329ca0() {
     SKD_FN(140329ca0);
     try {
         Opaque_140329ca0_vtable* vtable = (Opaque_140329ca0_vtable*)SettingT_INIPrefSettingCollection_vftable;  // src: GUESS (medium) vftable of the constructed object
-        ((Struct_140329ca0_this*)this)->unk18 = vtable;  // embedded setting at +0x18, past SettingT's declared size
+        ((Struct_140329ca0_this*)this)->vtableVtbl = vtable;  // embedded setting at +0x18, past SettingT's declared size
         INISettingCollection* coll = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium) singleton collection
         coll->RemoveSetting((void**)this + 3);
-        ((Setting*)&((Struct_140329ca0_this_b*)((void**)this))->unk18[0])->Destroy();
+        ((Setting*)&((Struct_140329ca0_this_b*)((void**)this))->setting[0])->Destroy();
         (*(void**)this) = vtable;
         INISettingCollection* outerColl = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium) singleton collection
         outerColl->RemoveSetting(this);

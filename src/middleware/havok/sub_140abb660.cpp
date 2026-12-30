@@ -9,7 +9,7 @@ namespace {
 // Struct_140abb660_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140abb660_i {
     unsigned char _pad_0[0x28];
-    Struct_140abb660_i* unk28;  // 28
+    Struct_140abb660_i* next;  // 28  src: GUESS (low) (field of hkTrackerTypeTreeNode)
 };
 static_assert(sizeof(Struct_140abb660_i) == 0x30, "Struct_140abb660_i layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_140abb660(hkTrackerTypeTreeNode* self, hkOstream* out) {
     case 3:
         write_hkOstream_hkSubString_const((char*)out, (char*)&self->name.start);
         hkOstream_write_char_aefd0((char*)out, '<');
-        for (Struct_140abb660_i* i = (Struct_140abb660_i*)(void*)self->contains; i; i = i->unk28) {
+        for (Struct_140abb660_i* i = (Struct_140abb660_i*)(void*)self->contains; i; i = i->next) {
             if ((char*)i != (char*)(void*)self->contains)
                 hkOstream_write_char_aefd0((char*)out, ',');
             sub_140abb660((hkTrackerTypeTreeNode*)i, out);

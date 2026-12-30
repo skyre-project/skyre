@@ -19,7 +19,7 @@ extern "C" char sub_14035fcf0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     sub_140338780(target, 0, 0, pos);
     // TLS slot holds this thread's data block; flag byte at +0x600 enables the log
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsBase->unk600) {
+    if (tlsBase->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_PlayerIsMovingToNewAreaF, *pos);
     }
     return 1;

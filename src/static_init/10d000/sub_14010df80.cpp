@@ -5,7 +5,7 @@ namespace {
 // Struct_14010df80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010df80_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14010df80_a1) == 0x20, "Struct_14010df80_a1 layout");
 }
@@ -18,5 +18,5 @@ extern "C" void sub_14010df80(Struct_14010df80_a1* array /* src: GUESS (medium) 
     } catch (...) {
         throw;
     }
-    BSTArrayBase_dtor_e0ca0((char*)&array->unk18);
+    BSTArrayBase_dtor_e0ca0((char*)&array->count);
 }

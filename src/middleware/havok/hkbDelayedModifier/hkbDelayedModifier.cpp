@@ -12,8 +12,8 @@ namespace {
 // Struct_140b07620_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b07620_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    int childCount;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b07620_v5) == 0x10, "Struct_140b07620_v5 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140b075b0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b075b0_target {
     unsigned char _pad_0[0x12E];
-    bool unk12E;  // 12E
+    bool isDirty;  // 12E  src: GUESS (medium)
     unsigned char _pad_12F[0x1];
 };
 static_assert(sizeof(Struct_140b075b0_target) == 0x130, "Struct_140b075b0_target layout");
@@ -48,14 +48,14 @@ void hkbDelayedModifier::getChildren_07620(char flags /* src: GUESS (medium) */,
     SKD_FN(140b07620);
     if ((flags & 2) == 0 && ((flags & 1) == 0 || (this->isActive && this->enable))) {
         Struct_140b07620_v5* object = (Struct_140b07620_v5*)*childrenInfo;
-        int c = object->unk0C & 0x3fffffff;
+        int c = object->capacityAndFlags & 0x3fffffff;
         if (c < 1) {
             c += c;
             int n = 1;
             if (c > 1) n = c;
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, n, 0x10);
         }
-        object->unk08 = 1;
+        object->childCount = 1;
         **(long long**)*childrenInfo = (long long)this->modifier;
     }
 }
@@ -82,7 +82,7 @@ void hkbDelayedModifier::Update_140b075b0(char*** context, float timestep) {
     bool newState = hkbDelayedModifier_isChildActive(this);
     this->isActive = newState;
     Struct_140b075b0_target* target = (Struct_140b075b0_target*)(*context)[11];
-    target->unk12E |= (oldState != newState);
+    target->isDirty |= (oldState != newState);
 }
 
 // sub_140b07770  name: hkbDelayedModifier::isChildActive  // src: FO4_PDB (hkbDelayedModifier::isChildActive, Diaphora partial match (Same KOKA hash and MD-Index, ratio 0.821), agrees with candidate rank 1)

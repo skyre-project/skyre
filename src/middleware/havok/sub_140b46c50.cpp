@@ -8,7 +8,7 @@ namespace {
 // Struct_140b46c50_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b46c50_a1 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char inlineChildShape[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b46c50_a1) == 0x98, "Struct_140b46c50_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" long long sub_140b46c50(hkpTransformShape* self, long long input, int
     int childShapeSize = obj->calcSizeForSpu((void*)input, remainingSize);
     if (childShapeSize < 0 || (unsigned)childShapeSize > remainingSize)
         return 0xFFFFFFFFLL;
-    if ((char*)self->childShape.childShape == (char*)((Struct_140b46c50_a1*)self)->unk90) {
+    if ((char*)self->childShape.childShape == (char*)((Struct_140b46c50_a1*)self)->inlineChildShape) {
         self->childShapeSize = 0;
         return (long long)(unsigned)childShapeSize + 0x90;
     } else {

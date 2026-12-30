@@ -20,7 +20,7 @@ struct Struct_14160e5f0_a1 {
     unsigned char _pad_0[0x28];
     void* pairPtr;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x18];
-    void* unk48;  // 48
+    void* viewport;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160e5f0_a1) == 0x50, "Struct_14160e5f0_a1 layout");
 }
@@ -50,7 +50,7 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* eventBlock /* src: GUESS (
         rect[1] = centerX - 1.5f;
         rect[3] = centerX + 1.5f;
         rect[2] = fa[3] - 20.0f;
-        PushMenuViewport(eventBlock->unk48);
+        PushMenuViewport(eventBlock->viewport);
         UIMenuListNode* cursor = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (medium) linked-list walk
         UIImageTextureSlot* found = 0;  // src: GUESS (medium) entry with type tag 5
         if (cursor) {
@@ -87,7 +87,7 @@ extern "C" __int64 sub_14160e5f0(Struct_14160e5f0_a1* eventBlock /* src: GUESS (
     }
     case 5: {
         float rightEdge = fa[5];  // src: GUESS (low)
-        Opaque_14160e5f0_node* node = (Opaque_14160e5f0_node*)eventBlock->unk48;  // src: GUESS (low)
+        Opaque_14160e5f0_node* node = (Opaque_14160e5f0_node*)eventBlock->viewport;  // src: GUESS (low)
         unsigned halfExtent = ((unsigned int*)eventBlock)[0x14] >> 1;  // src: GUESS (low)
         float width = (float)(__int64)halfExtent;  // src: GUESS (low)
         float rect[4];  // src: GUESS (medium) rect as left, bottom, right, top

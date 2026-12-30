@@ -30,7 +30,7 @@ namespace {
 // Struct_140871f40_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140871f40_blk {
     unsigned char _pad_0[0x6A0];
-    Struct_140871f40_obj* unk6A0;  // 6A0
+    Struct_140871f40_obj* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_140871f40_blk) == 0x6A8, "Struct_140871f40_blk layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140871f40_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140871f40_obj {
     unsigned char _pad_0[0x158];
-    void* unk158;  // 158
+    void* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140871f40_obj) == 0x160, "Struct_140871f40_obj layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140872020_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140872020_ctx {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
     unsigned char _pad_154[0x4];
 };
 static_assert(sizeof(Struct_140872020_ctx) == 0x158, "Struct_140872020_ctx layout");
@@ -169,7 +169,7 @@ namespace {
 // Struct_140872390_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatBehaviorAcquireResource at the same offsets
 struct Struct_140872390_self {
-    Struct_140872390_unk00* unk00;      // 00
+    Struct_140872390_unk00* resource;      // 00  src: GUESS (medium)
     unsigned char priority[0x4];           // 08
     unsigned int flags;                 // 0C
     void* childThread;                  // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAcquireResource::pChildThread)
@@ -201,9 +201,9 @@ void* CombatBehaviorAcquireResource::Construct_140871f40(void* target /* src: GU
         // TLS slot index (DAT_14369a278) selects the per-thread block that holds the current object.
         char* tls = (char*)__readgsqword(0x58);  // src: GUESS (low)
         Struct_140871f40_blk* blk = (Struct_140871f40_blk*)((char**)tls)[(uint64_t)g_tls_index];  // src: GUESS (low)
-        Struct_140871f40_obj* obj = blk->unk6A0;  // src: GUESS (low)
+        Struct_140871f40_obj* obj = blk->currentThread;  // src: GUESS (low)
         // sub_14086e370 is the CombatBehaviorResource cache lookup.
-        CombatBehaviorController_GetResource(obj->unk158, target, record);  // src: GUESS (low)
+        CombatBehaviorController_GetResource(obj->controller, target, record);  // src: GUESS (low)
     } catch (...) {
         throw;
     }
@@ -237,13 +237,13 @@ void CombatBehaviorAcquireResource::Enter() {
     SKD_FN(140872020);
     clib::BSTArray<void>* request /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    char** ctxSlot = (char**)&tlsBlock->unk6A0;  // src: GUESS (medium)
+    char** ctxSlot = (char**)&tlsBlock->currentThread;  // src: GUESS (medium)
     Struct_140872020_ctx* ctx = (Struct_140872020_ctx*)*ctxSlot;  // src: GUESS (medium)
     // request: +0 target, +8 param, +0xc flags (bit0 = mode, bits0-1 = fallback)
     if (!CombatBehaviorResource_AcquireResource(request->data, (CombatBehaviorThread*)ctx, request->capacity, *(unsigned char*)&request->pad0C & 1)) {
         if ((*(unsigned char*)&request->pad0C & 3) == 0) {
             // no fallback requested: mark the context as pending
-            ctx->unk150 |= 1u;
+            ctx->flags |= 1u;
         } else {
             Struct_140872020_ctx* ctxRetry = (Struct_140872020_ctx*)*ctxSlot;  // src: GUESS (low)
             CombatBehaviorThread_SetStatus(ctxRetry, (char*)1);
@@ -356,7 +356,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: 
 __int64 CombatBehaviorAcquireResource::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(140872390);
     Struct_140872390_self* self = (Struct_140872390_self*)this;
-    SaveString3_140872390(buf, self->unk00->unk18, 0);
+    SaveString3_140872390(buf, self->resource->unk18, 0);
     SaveDataEndian5_140872390(buf, &self->priority, 4, 4, 0);
     SaveDataEndian5_140872390(buf, &self->flags, 4, 4, 0);
     unsigned int negativeFlag = self->flags >> 0x1f;  // src: GUESS (medium)

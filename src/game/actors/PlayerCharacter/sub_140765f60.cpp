@@ -7,7 +7,7 @@ struct TESForm;
 namespace {
 // Struct_140765f60_outCast: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140765f60_outCast {
-    void* unk00;  // 00
+    void* faction;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140765f60_outCast) == 0x8, "Struct_140765f60_outCast layout");
 }
@@ -20,6 +20,6 @@ extern "C" bool sub_140765f60(BGSLoadGameBuffer* text /* src: GUESS (low) */, St
     unsigned key = 0;  // src: GUESS (medium) key filled by sub_140637ab0
     bool ok = text->ReadTag3((int*)&key);  // src: GUESS (medium) success flag
     TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (medium) form looked up from key
-    outCast->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESFaction_TypeDescriptor, 0);  // RTDynamicCast result
+    outCast->faction = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESFaction_TypeDescriptor, 0);  // RTDynamicCast result
     return ok;
 }

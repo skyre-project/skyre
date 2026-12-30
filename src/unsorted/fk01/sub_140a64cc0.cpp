@@ -10,9 +10,9 @@ struct BSScript__Stack;
 namespace {
 // Struct_140a64cc0_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a64cc0_v {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a64cc0_v) == 0x10, "Struct_140a64cc0_v layout");
 }
@@ -64,13 +64,13 @@ extern "C" unsigned int sub_140a64cc0(NativeFunction1* boundFunction /* src: GUE
     bool flag;
     if (callFrame->size != 0) {
         Struct_140a64cc0_v* v = (Struct_140a64cc0_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)callFrame->parent, callFrame, 0, idx);
-        unsigned int t = v->unk00;
+        unsigned int t = v->type;
         if (t >= 0x10u) {
             bool isObj = (unsigned int)(t - 0xB) <= 4u || (t & 1u) != 0;
             t = isObj ? 0xBu : 1u;
         }
         if (t == 5u) {
-            flag = v->unk08 != 0;
+            flag = v->boolValue != 0;
         } else {
             flag = false;
         }

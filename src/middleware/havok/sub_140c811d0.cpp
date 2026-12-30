@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140c811d0_v3) == 0x20, "Struct_140c811d0_v3 layout")
 namespace {
 // Struct_140c811d0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c811d0_v11 {
-    Struct_140c811d0_unk00* unk00;  // 00
+    Struct_140c811d0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_140c811d0_v11) == 0x20, "Struct_140c811d0_v11 layout
 namespace {
 // Struct_140c811d0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c811d0_v5 {
-    Struct_140c811d0_unk00* unk00;  // 00
+    Struct_140c811d0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
@@ -112,7 +112,7 @@ extern "C" hkpCollisionAgent* sub_140c811d0(hkpPhantomAgent* bodyA, Struct_140c8
             j = (void**)p;
             p = p->parent;
         }
-        (*(void (**)(void*, void**, void**, __int64))(shapeA->unk00)->unk58)(shapeA, j, i, (__int64)input);
+        (*(void (**)(void*, void**, void**, __int64))(shapeA->vtbl)->unk58)(shapeA, j, i, (__int64)input);
     }
     Struct_140c811d0_v11* shapeB = (Struct_140c811d0_v11*)*(void**)currentBody;
     if (shapeB->shapeType == 0x1E) {
@@ -126,7 +126,7 @@ extern "C" hkpCollisionAgent* sub_140c811d0(hkpPhantomAgent* bodyA, Struct_140c8
             currentBody = (Struct_140c811d0_v6*)m;
             m = m->parent;
         }
-        (*(void (**)(void*, void**, void**, __int64))(shapeB->unk00)->unk58)(shapeB, (void**)currentBody, (void**)curBodyA, (__int64)input);
+        (*(void (**)(void*, void**, void**, __int64))(shapeB->vtbl)->unk58)(shapeB, (void**)currentBody, (void**)curBodyA, (__int64)input);
     }
     return nullptr;
 }

@@ -6,7 +6,7 @@ namespace {
 // Struct_1404f6a20_elements: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f6a20_elements {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f6a20_elements) == 0x18, "Struct_1404f6a20_elements layout");
 }
@@ -30,7 +30,7 @@ extern "C" unsigned int sub_1404f6a20(Opaque_1404f6a20_self* self, unsigned want
         if (elements) {
             unsigned n = arr->size;  // src: GUESS (high) element count
             if (n) {
-                char* elem = (char*)&elements->unk10;  // src: GUESS (medium) current element
+                char* elem = (char*)&elements->location;  // src: GUESS (medium) current element
                 unsigned remaining = n;  // src: GUESS (medium) elements left to destroy
                 do {
                     BSPathingLocation_dtor_b6ab0(elem);

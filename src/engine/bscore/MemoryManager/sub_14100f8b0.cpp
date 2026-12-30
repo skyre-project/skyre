@@ -6,14 +6,14 @@ namespace {
 // Struct_14100f8b0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100f8b0_self_h {
     unsigned char _pad_0[0x20A0];
-    unsigned char unk20A0[0x8];  // 20A0
+    unsigned char shaderResourceViews[0x8];  // 20A0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14100f8b0_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100f8b0_self_el {
-    unsigned long long unk00;           // 00
+    unsigned long long resourceView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x90];         // 08
 };
 }
@@ -24,7 +24,7 @@ extern "C" unsigned DAT_1420cfc0c;
 extern "C" unsigned DAT_1420cfc10;
 
 extern "C" void sub_14100f8b0(char* self, unsigned idx /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */) {
-    unsigned long long value = ((Struct_14100f8b0_self_el*)((Struct_14100f8b0_self_h*)self)->unk20A0)[(long long)slot].unk00;  // src: GUESS (medium)
+    unsigned long long value = ((Struct_14100f8b0_self_el*)((Struct_14100f8b0_self_h*)self)->shaderResourceViews)[(long long)slot].resourceView;  // src: GUESS (medium)
     u64* cachedValue = (unsigned long long*)(g_BSGraphics_RenderLocalMap_pStateCache + 0x240) + idx;  // src: GUESS (medium)
     if (*cachedValue != value) {
         *cachedValue = value;

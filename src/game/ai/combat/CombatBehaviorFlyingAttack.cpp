@@ -272,7 +272,7 @@ struct Struct_1408acca0_self {
     void* path;                        // 00
     void* targetSelector;                        // 08
     void* disableActionController;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char targetLocation[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorFlyingAttack)
     unsigned char _pad_20[0x4];
     unsigned char checkTargetTimerStartTime[0x4];  // 24  src: SHAPE (embedded object: address only)
 };
@@ -465,5 +465,5 @@ void CombatBehaviorFlyingAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUES
     CombatObject_Save(stream, self->targetSelector);
     CombatObject_Save(stream, self->disableActionController);
     AITimer_SaveGame(&self->checkTargetTimerStartTime, stream);
-    stream->SaveDataEndian(&self->unk18, 0xCu);
+    stream->SaveDataEndian(&self->targetLocation, 0xCu);
 }

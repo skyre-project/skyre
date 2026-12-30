@@ -6,7 +6,7 @@ namespace {
 // Struct_140e55c30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e55c30_p {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e55c30_p) == 0x528, "Struct_140e55c30_p layout");
 }
@@ -15,7 +15,7 @@ extern "C" GVClass_141a3f550* GASStyleSheetObject_ctor(void* a, GASEnvironment* 
 
 extern "C" void* sub_140e55c30(void* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
     Struct_140e55c30_p* p = (Struct_140e55c30_p*)(*(int64_t*)&environment->StringContext_pContext);
-    void* obj = p->unk520;
+    void* obj = p->heap;
     void* r = (*(void* (**)(void*, unsigned int, void*))(*(char**)obj + 0x50))(obj, 0x88u, nullptr);
     if (r)
         return GASStyleSheetObject_ctor(r, environment);

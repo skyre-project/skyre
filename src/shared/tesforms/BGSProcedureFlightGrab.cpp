@@ -159,7 +159,7 @@ namespace {
 // Struct_14046d6e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046d6e0_unk00 {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34
+    int processLevel;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046d6e0_unk00) == 0x38, "Struct_14046d6e0_unk00 layout");
 }
@@ -515,7 +515,7 @@ long long BGSProcedureFlightGrab::UpdateExecState(Struct_14045c070* args /* src:
 // sub_14046d6e0: dispatches on (*context)->field_34 to sub_14046da20 (0..1) or sub_14046de80 (2..3)
 void BGSProcedureFlightGrab::Process_14046d6e0(Struct_14045c070* context /* src: GUESS (medium) */) {
     SKD_FN(14046d6e0);
-    switch (((Struct_14046d6e0_unk00*)context->params)->unk34) {
+    switch (((Struct_14046d6e0_unk00*)context->params)->processLevel) {
     case 0:
     case 1:
         BGSProcedureFlightGrab_ProcessHigh(this, context);

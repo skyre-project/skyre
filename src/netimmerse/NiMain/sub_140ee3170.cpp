@@ -17,9 +17,9 @@ namespace {
 // Struct_140ee3170_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee3170_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee3170_stream) == 0x20, "Struct_140ee3170_stream layout");
 }
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140ee3170_stream) == 0x20, "Struct_140ee3170_stream 
 extern "C" int sub_140ee3170(Struct_140ee3170_self* self /* src: GUESS (high) */, Opaque_140ee3170_buffer* buffer /* src: GUESS (low) */) {
     Struct_140ee3170_stream* stream = (Struct_140ee3170_stream*)self->stream;  // src: GUESS (low)
     int size = 4;  // src: GUESS (low)
-    int bytesRead = ((int (*)(void*, void*, int, int*, int))stream->unk18)(stream, buffer, 4, &size, 1);  // src: GUESS (medium)
-    stream->unk08 += bytesRead;  // running byte total on the stream
+    int bytesRead = ((int (*)(void*, void*, int, int*, int))stream->writeFn)(stream, buffer, 4, &size, 1);  // src: GUESS (medium)
+    stream->position += bytesRead;  // running byte total on the stream
     return bytesRead;  // src: GUESS (low)
 }

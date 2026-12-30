@@ -10,7 +10,7 @@
 namespace {
 // Struct_1402d06c0_InitMap_map: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1402d06c0_InitMap_map {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* buckets;                        // 10  src: GUESS (low)
@@ -78,13 +78,13 @@ inline void InitMap(char* mapArg /* src: GUESS (medium) */,
                     void* baseVtbl /* src: GUESS (medium) */,
                     void* vtbl /* src: GUESS (medium) */) {
     Struct_1402d06c0_InitMap_map* map = (Struct_1402d06c0_InitMap_map*)mapArg;
-    map->unk00 = baseVtbl;
+    map->vtbl = baseVtbl;
     map->unk08 = 0x25;  // 0x25 buckets
     map->unk18 = 0;
     void* buckets = (void*)crt_NiMalloc(0x128);  // src: GUESS (medium)
     map->buckets = buckets;
     crt_memset(buckets, 0, 8ULL * map->unk08);
-    map->unk00 = vtbl;  // final vtable once initialised
+    map->vtbl = vtbl;  // final vtable once initialised
 }
 }
 struct ExtraRoomRefDataBlock;

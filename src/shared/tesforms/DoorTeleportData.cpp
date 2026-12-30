@@ -21,14 +21,14 @@ namespace {
 // Struct_140191c00_fetchedRaw: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140191c00_fetchedRaw {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleRef;  // 20  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1401918a0_g_obj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401918a0_g_obj {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1401918a0_g_obj) == 0x68, "Struct_1401918a0_g_obj layout");
 }
@@ -158,7 +158,7 @@ TESForm* DoorTeleportData::GetTeleportCell() {
     TESForm* form = 0;  // src: GUESS (medium) resolved object, returned to caller
     RefG g;  // src: GUESS (medium) RAII guard releasing the resolved reference
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &g.obj);
-    if (g.obj) form = (TESForm*)(((Struct_1401918a0_g_obj*)g.obj)->unk60);
+    if (g.obj) form = (TESForm*)(((Struct_1401918a0_g_obj*)g.obj)->parentCell);
     return form;
 }
 
@@ -193,7 +193,7 @@ void DoorTeleportData::SetConnectedCellsPublic(TESObjectREFR* ref /* src: GUESS 
         // The fetched object is a TESObjectREFR; its handle-ref refcount is released below.
         TESObjectREFR* fetched = fetchedRaw;  // src: GUESS (low)
         cell = fetched->parentCell;
-        BSHandleRefObject* handleObj = (BSHandleRefObject*)&(((Struct_140191c00_fetchedRaw*)fetched)->unk20);  // src: GUESS (low)
+        BSHandleRefObject* handleObj = (BSHandleRefObject*)&(((Struct_140191c00_fetchedRaw*)fetched)->handleRef);  // src: GUESS (low)
         if ((_InterlockedDecrement((volatile long*)&fetched->_refCount) & 0x3ff) == 0)
             handleObj->DeleteThis();
     }

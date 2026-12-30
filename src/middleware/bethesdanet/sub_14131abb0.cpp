@@ -5,7 +5,7 @@
 namespace {
 // Struct_14131abb0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14131abb0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* begin;                        // 10  src: GUESS (low)
     void* end;                        // 18  src: GUESS (low)
@@ -25,7 +25,7 @@ extern "C" char DAT_141aea358[];
 extern "C" void* sub_14131abb0(Struct_14131abb0_p* p) {
     void* result = bnet_ExternalAuthInfo_vftable;
     try {
-        p->unk00 = bnet_ExternalAuthInfo_vftable;
+        p->vtbl = bnet_ExternalAuthInfo_vftable;
         void* buffer = p->otherBegin;
         if (buffer) {
             if (g_bnet_ModDetails_dtor_pItem) {

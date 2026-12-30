@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140d9e970_table) == 0x10, "Struct_140d9e970_table la
 namespace {
 // Struct_140d9e970_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9e970_key {
-    Struct_140d9e970_unk00* unk00;  // 00
+    Struct_140d9e970_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* owner;  // 18  src: GUESS (low)
 };
@@ -79,7 +79,7 @@ extern "C" long long sub_140d9e970(Struct_140d9e970_table* table /* src: GUESS (
     void* mgr;  // src: GUESS (medium)
 
     // Key kind is read from the key object's vfunc; only the 0x200 kind takes the string path.
-    flags = (unsigned int)(*(unsigned long long (**)(void*))(key->unk00)->unk10)(key) & 0xFF00u;
+    flags = (unsigned int)(*(unsigned long long (**)(void*))(key->vtbl)->unk10)(key) & 0xFF00u;
     ret = flags;
     if (flags != 0x200u)
         return ret;  // src: GUESS (low)

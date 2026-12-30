@@ -7,7 +7,7 @@ namespace {
 // Struct_140183470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140183470_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char handleArray[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140183470_self) == 0x18, "Struct_140183470_self layout");
 }
@@ -57,7 +57,7 @@ extern "C" void sub_140183470(Struct_140183470_self* self, TESObjectREFR* key /*
     if (key) {
         unsigned int keyStorage;  // src: GUESS (medium)
         unsigned int* keyId = key->GetHandle(&keyStorage);  // src: GUESS (medium)
-        Arr32* arr = (Arr32*)&self->unk10;  // src: GUESS (medium)
+        Arr32* arr = (Arr32*)&self->handleArray;  // src: GUESS (medium)
         unsigned int idx = Find(arr, keyId);  // src: GUESS (medium)
         if (idx != 0xFFFFFFFFu) {
             BSTArrayBase_RemoveRange_7f2e0(arr, idx, 1);

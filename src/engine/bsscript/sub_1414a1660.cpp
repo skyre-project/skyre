@@ -5,7 +5,7 @@
 namespace {
 // Struct_1414a1660_r1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a1660_r1 {
-    void* unk00;  // 00
+    void* returnType;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a1660_r1) == 0x8, "Struct_1414a1660_r1 layout");
 }
@@ -77,7 +77,7 @@ extern "C" bool sub_1414a1660(TypeObj** lhs /* src: GUESS (medium) */, TypeObj**
     Opaque_1414a1660_tmp2* tmp2;
     Struct_1414a1660_r1* rhsRec = (Struct_1414a1660_r1*)((*(void***(__fastcall**)(TypeObj*, void**))((char*)((*rhs)->vtbl) + 0x20))(*rhs, (void**)&tmp1));  // src: GUESS (low)
     Struct_1414a1660_r1* lhsRec = (Struct_1414a1660_r1*)((*(void***(__fastcall**)(TypeObj*, void**))((char*)(lhsHead->vtbl) + 0x20))(lhsHead, (void**)&tmp2));
-    if (rhsRec->unk00 != lhsRec->unk00)
+    if (rhsRec->returnType != lhsRec->returnType)
         return false;
 
     TypeObj* rhsHandle = *rhs;  // src: GUESS (low)

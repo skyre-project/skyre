@@ -14,7 +14,7 @@ namespace {
 // Struct_1406f49f0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f49f0_v4 {
     unsigned char _pad_0[0x240];
-    void* unk240;  // 240
+    void* greetQueue;  // 240  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f49f0_v4) == 0x248, "Struct_1406f49f0_v4 layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_1406f49f0(AIProcess* process /* src: GUESS (medium) */, Acto
         unsigned int* countPtr = (unsigned int*)((long long)greetState + 0x250);
         unsigned int count = *countPtr;
         if (count != 0) {
-            QueuedItem** base = (QueuedItem**)greetState->unk240;
+            QueuedItem** base = (QueuedItem**)greetState->greetQueue;
             QueuedItem* item = *base;
             if (count == 1) {
                 if (base)

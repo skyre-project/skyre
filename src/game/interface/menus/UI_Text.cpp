@@ -11,7 +11,7 @@ namespace {
 // Struct_1415f4d50_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f4d50_blk {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f4d50_blk) == 0xC, "Struct_1415f4d50_blk layout");
 }
@@ -115,7 +115,7 @@ void UI_Text::Destruct_1415f4d50() noexcept {
     this->debugText = 0;
     unsigned long long tag = this->unkB0;  // src: GUESS (medium) (tagged pooled-string pointer)
     Struct_1415f4d50_blk* blk = (Struct_1415f4d50_blk*)(tag & 0xfffffffffffffffcULL);  // src: GUESS (medium) (pool block with refcount at +8)
-    if (_InterlockedExchangeAdd((volatile long*)&blk->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&blk->refCount, -1) == 1)
         ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[12])(GMemory_pGlobalHeap, blk);
     StrFree((char*)&this->upperText);
     StrFree((char*)&this->plainText);

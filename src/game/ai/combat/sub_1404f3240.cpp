@@ -21,7 +21,7 @@ namespace {
 // Struct_1404f3240_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404f3240_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* locations;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -40,7 +40,7 @@ extern "C" char sub_1404f3240(Struct_1404f3240_src* src /* src: GUESS (medium) *
     if (dst->size >= srcCount) {
         unsigned copied = 0;  // src: GUESS (low)
         if (srcCount) {
-            char* srcRec = (char*)src->unk08;  // src record block (src: GUESS (low))
+            char* srcRec = (char*)src->locations;  // src record block (src: GUESS (low))
             char* srcEnd = (char*)&((Struct_1404f3240_srcIt_el*)srcRec)[(size_t)srcCount];  // src: GUESS (low)
             if (srcRec != srcEnd) {
                 do {
@@ -69,7 +69,7 @@ extern "C" char sub_1404f3240(Struct_1404f3240_src* src /* src: GUESS (medium) *
     unsigned dstIdx = 0;  // src: GUESS (low)
     unsigned srcCount2 = src->count;  // src: GUESS (low)
     if (srcCount2) {
-        char* srcIt = (char*)src->unk08;  // src: GUESS (medium)
+        char* srcIt = (char*)src->locations;  // src: GUESS (medium)
         char* srcEnd = (char*)&((Struct_1404f3240_srcIt_el*)srcIt)[(size_t)srcCount2];  // src: GUESS (low)
         for (; srcIt != srcEnd; srcIt += 0x30) {
             if (dstIdx >= dstSize) {

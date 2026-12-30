@@ -6,7 +6,7 @@ namespace {
 // Struct_140582b90_DAT_143210e40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140582b90_DAT_143210e40 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* end;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140582b90_DAT_143210e40) == 0x10, "Struct_140582b90_DAT_143210e40 layout");
 }
@@ -19,13 +19,13 @@ extern "C" bool BSString_EqualsNoCase(const void* elem, const char* name);  // 1
 extern "C" void* sub_140582b90(void* key /* src: GUESS (low) */) {
     void** cur = *(void***)g_StaticVector_Destroy_vector;  // src: GUESS (medium) iterator over the array
     Opaque_140582850_entry* found;  // src: GUESS (medium) element that matched
-    if (cur == (void**)((Struct_140582b90_DAT_143210e40*)g_StaticVector_Destroy_vector)->unk08)
+    if (cur == (void**)((Struct_140582b90_DAT_143210e40*)g_StaticVector_Destroy_vector)->end)
         return 0;
     while (1) {
         found = (Opaque_140582850_entry*)*cur;
         if (BSString_EqualsNoCase(*cur, (const char*)key))
             break;
-        if (++cur == (void**)((Struct_140582b90_DAT_143210e40*)g_StaticVector_Destroy_vector)->unk08)
+        if (++cur == (void**)((Struct_140582b90_DAT_143210e40*)g_StaticVector_Destroy_vector)->end)
             return 0;
     }
     return found;  // src: GUESS (low)

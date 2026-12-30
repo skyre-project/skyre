@@ -506,7 +506,7 @@ struct TESObjectREFR;
 namespace {
 // Struct_1407e8ad0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e8ad0_node {
-    long long unk00;                    // 00
+    long long targetEntry;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8ad0_node) == 0x10, "Struct_1407e8ad0_node layout");
@@ -516,7 +516,7 @@ namespace {
 // Struct_1407e8b50_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e8b50_p {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char magicCaster[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8b50_p) == 0x18, "Struct_1407e8b50_p layout");
 }
@@ -524,7 +524,7 @@ namespace {
 // Struct_1407e9020_dbObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e9020_dbObj {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e9020_dbObj) == 0x10, "Struct_1407e9020_dbObj layout");
 }
@@ -1024,8 +1024,8 @@ int* Explosion::GetAffectedLimbArray(TESObjectREFR* obj /* src: GUESS (medium) *
     }
     Struct_1407e8ad0_node* node = (Struct_1407e8ad0_node*)&this->targetList;  // src: GUESS (medium) list cursor, list at +0xc8
     while (node != 0) {
-        if (node->next == 0 && node->unk00 == 0) break;  // end-of-list sentinel
-        int* entry = (int*)node->unk00;  // src: GUESS (medium) current list entry
+        if (node->next == 0 && node->targetEntry == 0) break;  // end-of-list sentinel
+        int* entry = (int*)node->targetEntry;  // src: GUESS (medium) current list entry
         if (entry != 0 && *entry == id)
             found = entry + 2;
         node = (Struct_1407e8ad0_node*)node->next;
@@ -1039,7 +1039,7 @@ int* Explosion::GetAffectedLimbArray(TESObjectREFR* obj /* src: GUESS (medium) *
 MagicCaster* Explosion::GetMagicCaster_1407e8b50() {
     SKD_FN(1407e8b50);
     Struct_1407e8b50_p* p = (Struct_1407e8b50_p*)this->magicCaster;
-    return (MagicCaster*)(p ? (char*)&p->unk10 : nullptr);
+    return (MagicCaster*)(p ? (char*)&p->magicCaster : nullptr);
 }
 
 // sub_1407e9020  name: Explosion::GetExplosionArtReady  // src: FO4_PDB (?GetExplosionArtReady@Explosion@@IEAA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 11.7, gap 7.3)
@@ -1051,7 +1051,7 @@ char Explosion::GetExplosionArtReady() {
     if (this->Get3D2())
         return 1;
     Struct_1407e9020_dbObj* dbObj = (Struct_1407e9020_dbObj*)*(void**)&this->explosionDBHandle;  // src: GUESS (low)
-    if (dbObj && ((((dbObj->unk0C) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
+    if (dbObj && ((((dbObj->flags) & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0) {
         this->Load3D(false);
         return 1;
     }

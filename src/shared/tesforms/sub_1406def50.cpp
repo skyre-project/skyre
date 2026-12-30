@@ -7,7 +7,7 @@
 namespace {
 // Struct_1406def50_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406def50_outSlot {
-    void* unk00;  // 00
+    void* equipSlot;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406def50_outSlot) == 0x8, "Struct_1406def50_outSlot layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_1406def50(BGSLoadGameBuffer* queryKey /* src: GUESS (medium)
     bool queryOk = queryKey->ReadTag3(&formKey);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formKey);  // src: GUESS (medium)
     // RTTI cast of the looked-up form to the equip slot type, stored for the caller
-    outSlot->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSEquipSlot_TypeDescriptor, 0);
+    outSlot->equipSlot = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSEquipSlot_TypeDescriptor, 0);
     return queryOk;  // src: GUESS (low)
 }

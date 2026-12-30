@@ -5,7 +5,7 @@
 namespace {
 // Struct_141345ec0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141345ec0_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long first;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
 };
@@ -26,7 +26,7 @@ extern "C" long long* sub_141345ec0(long long* dest /* src: GUESS (medium) */, S
         dest[1] = dest[0];
     dest[3] = 0;
     std_vector_assign_378f0(dest, (long long*)source);
-    if (source->unk00 == *((unsigned long long*)source + 1)) {
+    if (source->first == *((unsigned long long*)source + 1)) {
         unsigned long long j = 0;
         if (*((unsigned long long*)source + 3) > 0) {
             unsigned long long* dst = (unsigned long long*)(dest + 4);

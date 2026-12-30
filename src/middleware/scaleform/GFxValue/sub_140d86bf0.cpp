@@ -9,7 +9,7 @@ namespace {
 // Struct_140d86bf0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d86bf0_obj {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char bytesLoaded[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d86bf0_obj) == 0x50, "Struct_140d86bf0_obj layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_140d86bf0(GASFnCall* fnCall /* src: GUESS (high) */) {
 
     Struct_140d86bf0_obj* obj = (Struct_140d86bf0_obj*)fnCall->ThisPtr;
     GASValue* retVal = fnCall->Result;
-    double* valPtr = (double*)(obj ? (char*)&obj->unk48 : (char*)0x68);
+    double* valPtr = (double*)(obj ? (char*)&obj->bytesLoaded : (char*)0x68);
     double val = *valPtr;
 
     if (0.0 > val) {

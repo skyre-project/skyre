@@ -7,7 +7,7 @@ namespace {
 // Struct_1411d27d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d27d0_self {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int entryCount;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411d27d0_self) == 0x24, "Struct_1411d27d0_self layout");
 }
@@ -22,9 +22,9 @@ extern "C" void sub_1411d27d0(MovementAgentPathFollowerStandard* self) {
         (*(void**)self) = CheckEndReachedFunctorMapper_vftable;  // reset to this class's vtable
         if (self->movementState) {
             BSScrapArrayAllocator_Deallocate(&self->_refCount);
-            ((Struct_1411d27d0_self*)self)->unk20 = 0;
+            ((Struct_1411d27d0_self*)self)->entryCount = 0;
         } else {
-            BSTArrayBase_dtor_e0ca0(&((Struct_1411d27d0_self*)self)->unk20);
+            BSTArrayBase_dtor_e0ca0(&((Struct_1411d27d0_self*)self)->entryCount);
         }
         ICheckEndReachedFunctorMapper_dtor(self);
     } catch (...) {

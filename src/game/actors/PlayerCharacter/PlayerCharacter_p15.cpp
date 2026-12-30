@@ -123,9 +123,9 @@ namespace {
 // Struct_14074c500_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074c500_self {
     unsigned char _pad_0[0x968];
-    unsigned int unk968;  // 968
+    unsigned int murderCount;  // 968  src: GUESS (medium)
     unsigned char _pad_96C[0x1A4];
-    unsigned char unkB10;  // B10
+    unsigned char murder;  // B10  src: GUESS (low) (field of PlayerCharacter)
     unsigned char _pad_B11[0x7];
 };
 static_assert(sizeof(Struct_14074c500_self) == 0xB18, "Struct_14074c500_self layout");
@@ -215,7 +215,7 @@ static_assert(sizeof(Struct_140757ef0_outVec) == 0x10, "Struct_140757ef0_outVec 
 namespace {
 // Struct_140757ef0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140757ef0_self {
-    Struct_140757ef0_unk00* unk00;  // 00
+    Struct_140757ef0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xF0];
     void* currentProcess;  // F8  src: GUESS (low) (field of PlayerCharacter)
 };
@@ -283,7 +283,7 @@ namespace {
 // Struct_14075d500_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075d500_a1 {
     unsigned char _pad_0[0x9D4];
-    int unk9D4;  // 9D4
+    int targetLockDirection;  // 9D4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14075d500_a1) == 0x9D8, "Struct_14075d500_a1 layout");
 }
@@ -291,7 +291,7 @@ namespace {
 // Struct_14075e030_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075e030_self {
     unsigned char _pad_0[0x9D4];
-    unsigned int unk9D4;  // 9D4
+    unsigned int targetLockDirection;  // 9D4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14075e030_self) == 0x9D8, "Struct_14075e030_self layout");
 }
@@ -325,7 +325,7 @@ namespace {
 // Struct_1407688c0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407688c0_target {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407688c0_target) == 0x28, "Struct_1407688c0_target layout");
 }
@@ -398,8 +398,8 @@ unsigned char PlayerCharacter::SetBit7ReturnPrevious(unsigned char bit /* src: G
 void PlayerCharacter::SetIsAMurderer_4c500() {
     SKD_FN(14074c500);
     Struct_14074c500_self* self = (Struct_14074c500_self*)this;
-    self->unkB10 = 1;
-    ++self->unk968;
+    self->murder = 1;
+    ++self->murderCount;
 }
 
 // sub_1407544b0  name: PlayerCharacter::DeathMenu  // src: FO4_PDB (?DeathMenu@PlayerCharacter@@SAXD@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 2.6 above the next one)
@@ -582,7 +582,7 @@ char PlayerCharacter::ComputeProjectedDirection(void* outVec__p, TESObjectREFR* 
 
     if (useNodeBounds) {
         // Virtual slot 0x378 (index 0x6F, Get3D1) with firstPerson = false yields the actor's 3D root.
-        NiAVObject* root3D = (NiAVObject*)((*(void* (**)(void*, int))(self->unk00)->unk378)(self, 0));  // src: GUESS (medium)
+        NiAVObject* root3D = (NiAVObject*)((*(void* (**)(void*, int))(self->vtbl)->unk378)(self, 0));  // src: GUESS (medium)
         FixedStrings* key = FixedStrings_GetSingleton();  // src: GUESS (low)
         NiNode* collidable = BSUtilities_GetObjectByName(root3D, key, true);  // src: GUESS (low)
         if (!collidable)
@@ -669,7 +669,7 @@ L16:
 // sub_14075d500: sets dword at +0x9D4 to 2 * (uint8_t)flag - 1
 void PlayerCharacter::RequestDragonRideTargetLock(uint8_t positive /* src: GUESS (medium) */) {
     SKD_FN(14075d500);
-    ((Struct_14075d500_a1*)this)->unk9D4 = 2 * (uint32_t)positive - 1;
+    ((Struct_14075d500_a1*)this)->targetLockDirection = 2 * (uint32_t)positive - 1;
 }
 
 // sub_14075d520  name: PlayerCharacter::SetSignFromFlag  // src: GUESS (confidence: low) (maps a byte flag to -1/+1 and stores it at offset +0x9D0; owner class unclear)
@@ -687,7 +687,7 @@ void PlayerCharacter::Reset() {
     PlayerCamera_pInstance->ProcessStateTransition();
     ControlMap_LoadStoredControls(ControlMap_pInstance);
     SendHUDMessage_PopHUDMode("WarHorseMode");
-    ((Struct_14075e030_self*)this)->unk9D4 = 0xFFFFFFFFu;
+    ((Struct_14075e030_self*)this)->targetLockDirection = 0xFFFFFFFFu;
     PlayerCharacter_ResetFlyingMountState(0);
     HelpMessageManager_ResetMessage(g_UIMessageQueue_QueueLocationMessage_ptr, &g_pUserEvents->jump);
     HelpMessageManager_ResetMessage(g_UIMessageQueue_QueueLocationMessage_ptr, &g_pUserEvents->sneak);
@@ -802,7 +802,7 @@ void PlayerCharacter::sub_1407688c0() {
     try {
         Struct_1407688c0_target* target = (Struct_1407688c0_target*)(*smartPtr);  // src: GUESS (medium)
         if (target) {
-            NiRefObject* refCountBlock = (NiRefObject*)&target->unk20;  // src: GUESS (medium)
+            NiRefObject* refCountBlock = (NiRefObject*)&target->handleRefObject;  // src: GUESS (medium)
             long prevCount = _InterlockedExchangeAdd((volatile long*)&refCountBlock->_refCount, -1);  // src: GUESS (medium)
             unsigned newCount = prevCount - 1;  // src: GUESS (medium)
             // Release callback at vtable slot 1 runs only when the low 10 bits of the count are zero.

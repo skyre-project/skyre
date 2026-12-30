@@ -9,7 +9,7 @@ struct BSScript__Object;
 namespace {
 // Struct_1414c8ca0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c8ca0_slot {
-    void* unk00;                        // 00
+    void* scriptObject;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -37,7 +37,7 @@ extern "C" unsigned sub_1414c8ca0(clib::BSTArray<void>* array /* src: GUESS (med
         index = BSTArrayBase_AddUninitialized(&array->size, (IAllocatorFunctor*)&allocator, array->capacity, 0x10);  // src: GUESS (low)
     }
     Struct_1414c8ca0_slot* slot = &((Struct_1414c8ca0_slot*)(*(char**)array))[(unsigned long long)index];  // src: GUESS (medium)
-    slot->unk00 = entry->data;
+    slot->scriptObject = entry->data;
     if (entry->data)
         BSScript_Object_IncRef((BSScript__Object*)entry->data);
     slot->capacity = entry->capacity;

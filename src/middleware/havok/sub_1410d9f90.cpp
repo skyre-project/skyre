@@ -7,7 +7,7 @@
 namespace {
 // Struct_1410d9f90_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d9f90_r14 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* lock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d9f90_r14) == 0x10, "Struct_1410d9f90_r14 layout");
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1410d9f90_r14) == 0x10, "Struct_1410d9f90_r14 layout
 namespace {
 // Struct_1410d9f90_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d9f90_rsi {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* lock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d9f90_rsi) == 0x10, "Struct_1410d9f90_rsi layout");
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1410d9f90_rsi) == 0x10, "Struct_1410d9f90_rsi layout
 namespace {
 // Struct_1410d9f90_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d9f90_rdi {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* simulation;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d9f90_rdi) == 0x10, "Struct_1410d9f90_rdi layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_1410d9f90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkpMultiThreadedSimulation at the same offsets
 struct Struct_1410d9f90_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     Struct_1410d9f90_a1_unk18* world;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x50];
@@ -85,16 +85,16 @@ extern "C" char DAT_141a96498[];
 extern "C" void* sub_1410d9f90(Struct_1410d9f90_a1* self, hkpWorld* world /* src: GUESS (medium) */) {
     Struct_1410d9f90_a1* mtSim = self;
     hkpContinuousSimulation_ctor(self, world);
-    mtSim->unk00 = hkpMultiThreadedSimulation_vftable;
+    mtSim->vtbl = hkpMultiThreadedSimulation_vftable;
     Struct_1410d9f90_rdi* rdi = (Struct_1410d9f90_rdi*)&mtSim->entityListener;
     rdi->simulation = 0;
-    rdi->unk00 = hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_vftable;
+    rdi->vtbl = hkpMultiThreadedSimulation_MtEntityEntityBroadPhaseListener_vftable;
     Struct_1410d9f90_rsi* rsi = (Struct_1410d9f90_rsi*)&mtSim->phantomListener;
     rsi->lock = 0;
-    rsi->unk00 = hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_vftable;
+    rsi->vtbl = hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_vftable;
     Struct_1410d9f90_r14* r14 = (Struct_1410d9f90_r14*)&mtSim->borderListener;
     r14->lock = 0;
-    r14->unk00 = hkpMultiThreadedSimulation_MtBroadPhaseBorderListener_vftable;
+    r14->vtbl = hkpMultiThreadedSimulation_MtBroadPhaseBorderListener_vftable;
     mtSim->unkA8 = 0;
     mtSim->unkB0 = 0;
     mtSim->unkB4 = 0x80000000u;

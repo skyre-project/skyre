@@ -16,7 +16,7 @@ namespace {
 // Struct_1408213e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408213e0_self {
     unsigned char _pad_0[0x20];
-    Struct_1408213e0_unk20_el* unk20;  // 20
+    Struct_1408213e0_unk20_el* entries;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     unsigned int entryCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
@@ -34,7 +34,7 @@ extern "C" void* sub_1408213e0(Struct_1408213e0_self* self, TESObjectREFR* key) 
     int keyValue = *keyRef;  // src: GUESS (medium) first dword of key record
     for (;;) {
         // each entry is 12 bytes; its first dword is compared against the key value
-        int* entry = (int*)(self->unk20)[(uint64_t)idx].unk00;  // src: GUESS (medium) entry array base
+        int* entry = (int*)(self->entries)[(uint64_t)idx].unk00;  // src: GUESS (medium) entry array base
         if (*entry == keyValue)
             return entry;  // src: GUESS (low)
         idx = idx + 1;

@@ -8,7 +8,7 @@ namespace {
 // Struct_141514470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141514470_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -20,7 +20,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 extern "C" void sub_141514470(Struct_141514470_self* self /* src: GUESS (medium) */, int start /* src: GUESS (medium) */, int eraseCount /* src: GUESS (medium) */) {
     int count = self->count;  // src: GUESS (high) element count at +0x18
     int* countPtr = &self->count;  // src: GUESS (high) same field, written back below
-    Opaque_141514470_data* data = (Opaque_141514470_data*)self->unk08;  // src: GUESS (medium) data pointer at +0x8
+    Opaque_141514470_data* data = (Opaque_141514470_data*)self->entries;  // src: GUESS (medium) data pointer at +0x8
     if (eraseCount == count) {
         // Erasing everything: just clear the count if there is storage.
         if (data)

@@ -9,7 +9,7 @@ namespace {
 // Struct_140cc6850_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc6850_v10 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* attributeValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc6850_v10) == 0x18, "Struct_140cc6850_v10 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140cc6850_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc6850_v8 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* attributeValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc6850_v8) == 0x18, "Struct_140cc6850_v8 layout");
 }
@@ -43,13 +43,13 @@ extern "C" long long sub_140cc6850(hkxAttributeGroup* self, Opaque_140cc6850_a2*
         goto L2;
     boolAttribute = (Struct_140cc6850_v10*)sub_140cc6f10((char*)self, name);
     if (boolAttribute) {
-        *intOut = *(boolAttribute->unk10) != 0;
+        *intOut = *(boolAttribute->attributeValue) != 0;
         return 0;
     }
     intAttribute = (Struct_140cc6850_v8*)sub_140cc6f50((char*)self, name);
     if (intAttribute) {
     L2:
-        *intOut = *(int*)intAttribute->unk10;
+        *intOut = *(int*)intAttribute->attributeValue;
         return 0;
     }
     if (warnIfNotFound) {

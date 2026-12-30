@@ -6,7 +6,7 @@
 namespace {
 // Struct_141492310_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492310_key {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141492310_key) == 0x8, "Struct_141492310_key layout");
 }
@@ -18,7 +18,7 @@ extern "C" bool sub_141492310(Struct_141491ea0* self /* src: GUESS (medium) */, 
     unsigned int flags = self->unk20 & 3;  // src: GUESS (medium)
     if (flags != 3 && (allowFlag || flags != 2))
         return false;
-    Struct_141492310* record = (Struct_141492310*)BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)key->unk00);  // src: GUESS (medium)
+    Struct_141492310* record = (Struct_141492310*)BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)key->name);  // src: GUESS (medium)
     if (!record)
         return false;
     unsigned int mask = record->unk3C;  // src: GUESS (medium)

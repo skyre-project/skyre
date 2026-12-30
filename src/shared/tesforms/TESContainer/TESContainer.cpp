@@ -26,7 +26,7 @@ namespace {
 // Struct_1401e0f90_srcIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401e0f90_srcIdx {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long item;  // 08  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_1401e0f90_dstIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401e0f90_dstIdx {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long item;  // 08  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_1401e0360_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e0360_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* itemExtra;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e0360_entry) == 0x18, "Struct_1401e0360_entry layout");
 }
@@ -60,9 +60,9 @@ static_assert(sizeof(Struct_1401e01d0_record) == 0x18, "Struct_1401e01d0_record 
 namespace {
 // Struct_1401e0a80_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e0a80_entry {
-    int unk00;  // 00
+    int count;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* item;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e0a80_entry) == 0x10, "Struct_1401e0a80_entry layout");
 }
@@ -265,7 +265,7 @@ int TESContainer::CopyComponent_1401e0060(BaseFormComponent* rhs) {
 TESBoundObject* TESContainer::InitItem(TESBoundObject* ctx /* src: GUESS (low) */) {
     SKD_FN(1401e01d0);
     ModuleTlsBlock* tb = (ModuleTlsBlock*)*(void**)(__readgsqword(0x58) + 8ull * g_tls_index);  // src: GUESS (low) thread-local block
-    TagGuard tg((unsigned*)&tb->allocTag, 0x65);
+    TagGuard tg((unsigned*)&tb->memContext, 0x65);
     TESBoundObject* ret = 0;  // src: GUESS (low) last resolve result [retyped ret -> TESBoundObject*: GUESS (confidence: low), read off the code]
     unsigned idx;  // src: GUESS (medium) loop index
     for (idx = 0; idx < this->numContainerObjects; ++idx) {
@@ -315,7 +315,7 @@ void TESContainer::ClearContainerObjects() {
     for (unsigned i = 0; i < this->numContainerObjects; ++i) {  // src: GUESS (high)
         ContainerObject* entry = this->containerObjects[i];  // src: GUESS (medium)
         if (entry) {
-            operator_delete_sized(((Struct_1401e0360_entry*)entry)->unk10, 0x18);
+            operator_delete_sized(((Struct_1401e0360_entry*)entry)->itemExtra, 0x18);
             operator_delete_sized(entry, 0x18);
         }
     }
@@ -404,11 +404,11 @@ float TESContainer::GetContainerWeight() {
     unsigned int i = 0;  // src: GUESS (high) loop index over entry list
     do {
         Struct_1401e0a80_entry* entry = (Struct_1401e0a80_entry*)((unsigned int**)this->containerObjects)[i];  // src: GUESS (medium) list entry; first field is the signed value
-        TESForm* q = (TESForm*)entry->unk08;  // src: GUESS (medium) form referenced by the entry
+        TESForm* q = (TESForm*)entry->item;  // src: GUESS (medium) form referenced by the entry
         unsigned int bits = q->formFlags >> 5;  // src: GUESS (medium) flag bits taken from formFlags; bit0 gates the entry
         if ((bits & 1) == 0) {
             float f = TESWeightForm_GetFormWeight(q, bits);  // src: GUESS (medium) weight returned by TESForm::GetWeight
-            int v = (int)(unsigned int)entry->unk00;  // src: GUESS (medium) signed entry value
+            int v = (int)(unsigned int)entry->count;  // src: GUESS (medium) signed entry value
             int m = v >> 31;  // src: GUESS (low) sign mask of v
             int a = (v ^ m) - m;  // src: GUESS (medium) absolute value of v
             acc = acc + f * (float)a;
@@ -430,7 +430,7 @@ void TESContainer::CollectUniqueInventoryObjects(Opaque_1401e0f90_scrap__p* scra
             long long* srcElems = (long long*)this->containerObjects;  // src: GUESS (medium)
             if (srcIdx < scrap->size) {
                 for (;;) {
-                    if (((Struct_1401e0f90_srcIdx*)srcElems[srcIdx])->unk08 == ((Struct_1401e0f90_dstIdx*)(((long long*)scrap->data)[(unsigned long long)dstIdx]))->unk08)
+                    if (((Struct_1401e0f90_srcIdx*)srcElems[srcIdx])->item == ((Struct_1401e0f90_dstIdx*)(((long long*)scrap->data)[(unsigned long long)dstIdx]))->item)
                         dstIdx = scrap->size;
                     dstIdx++;
                 }
@@ -463,7 +463,7 @@ void* TESContainer::AddObject_1401e0450(char* key /* src: GUESS (medium) */, int
     SKD_FN(1401e0450);
     TESContainer* list /* src: GUESS (medium) */ = this;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(*(unsigned int*)&g_tls_index) * 8);  // src: GUESS (medium)
-    TagScope_1401e0450 tagScope((unsigned*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TagScope_1401e0450 tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium)
     Struct_1401e0450_entry* entry = 0;  // src: GUESS (high)
     if (key == 0 || delta == 0)
         return 0;

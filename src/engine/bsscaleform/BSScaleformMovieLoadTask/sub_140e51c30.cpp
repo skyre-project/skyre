@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140e51c30_created) == 0x88, "Struct_140e51c30_create
 namespace {
 // Struct_140e51c30_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e51c30_newObj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -70,9 +70,9 @@ extern "C" void* sub_140e51c30(Struct_140e505a0* owner /* src: GUESS (low) */) {
     Struct_140e51c30_newObj* newObj = (Struct_140e51c30_newObj*)(*(void* (**)(void*, unsigned, int))(*(char**)allocator + 0x50))(allocator, 0x88, 0);  // src: GUESS (medium)
     Struct_140e51c30_created* created = (Struct_140e51c30_created*)newObj;  // src: GUESS (medium)
     if (newObj) {
-        newObj->unk00 = GRefCountImplCore_vftable;
+        newObj->vtbl = GRefCountImplCore_vftable;
         newObj->refCount = 1;
-        newObj->unk00 = GFxTextAllocator_vftable;
+        newObj->vtbl = GFxTextAllocator_vftable;
         newObj->unk10 = 0;
         newObj->unk18 = 0;
         newObj->unk20 = 0x64;

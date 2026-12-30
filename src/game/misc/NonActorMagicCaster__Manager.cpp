@@ -55,7 +55,7 @@ namespace {
 // Struct_1405d9520_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d9520_found {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char magicCaster[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d9520_found) == 0x18, "Struct_1405d9520_found layout");
 }
@@ -135,7 +135,7 @@ void NonActorMagicCaster__Manager::Update(float delta /* src: GUESS (medium) */)
                     LockGuard lg((unsigned*)&obj->extraList._lock);  // src: GUESS (medium)
                     found = (Struct_1405d9520_found*)BaseExtraList_GetComponentByTypeId((BaseExtraList*)&obj->extraList, 0x31);
                 }
-                MagicCaster* entry = (MagicCaster*)(found ? (char*)&found->unk10 : nullptr);  // src: GUESS (low)
+                MagicCaster* entry = (MagicCaster*)(found ? (char*)&found->magicCaster : nullptr);  // src: GUESS (low)
                 if (entry)
                     entry->Update(delta);
                 else

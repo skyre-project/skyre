@@ -5,7 +5,7 @@
 namespace {
 // Struct_14132bbd0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132bbd0_a2 {
-    char* unk00;  // 00
+    char* entryArray;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -17,7 +17,7 @@ namespace {
 // Struct_14132bbd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132bbd0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132bbd0_self) == 0x10, "Struct_14132bbd0_self layout");
 }
@@ -35,7 +35,7 @@ extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14132bbd0(Struct_14132bbd0_self* self, Struct_14132bbd0_a2* entries /* src: GUESS (medium) */) {
-    char* cursor = entries->unk00;
+    char* cursor = entries->entryArray;
     unsigned result = 2;
     if (cursor) {
         unsigned count = entries->count;
@@ -50,7 +50,7 @@ extern "C" unsigned sub_14132bbd0(Struct_14132bbd0_self* self, Struct_14132bbd0_
         BSTArrayHeapAllocator_Deallocate((void**)entries);
         entries->count = 0;
     }
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform))
         return 5;
     alignas(8) unsigned char lam_ff[0x40];  // frame_fix: retail frame object v11 (lam), class 25
     typedef Lam lam_ff_t;

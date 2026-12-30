@@ -78,7 +78,7 @@ namespace {
 // Struct_140638b60_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140638b60_table {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char subBufferMaps[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140638b60_table) == 0x18, "Struct_140638b60_table layout");
 }
@@ -218,7 +218,7 @@ void BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers() {
 void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(unsigned long long key /* src: GUESS (medium) */) {
     SKD_FN(140638b60);
     Struct_140638b60_table* table /* src: GUESS (medium) */ = (Struct_140638b60_table*)this;
-    Struct_140638b60_bucket* bucket = (Struct_140638b60_bucket*)&table->unk10;  // src: GUESS (medium) 0x30-stride entry inside the table
+    Struct_140638b60_bucket* bucket = (Struct_140638b60_bucket*)&table->subBufferMaps;  // src: GUESS (medium) 0x30-stride entry inside the table
     s64 tablesLeft = 3;  // src: GUESS (medium) three tables per call
     do {
         unsigned hashIndex;  // src: GUESS (medium) hash of key, masks into bucket array

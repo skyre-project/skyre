@@ -7,7 +7,7 @@
 namespace {
 // Struct_14013a9b0_v7: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14013a9b0_v7 {
-    unsigned long long unk00;           // 00
+    unsigned long long rawBlock;           // 00  src: GUESS (medium)
 };
 }
 extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long n);  // 14010ec50
@@ -71,9 +71,9 @@ extern "C" int sub_14013a9b0(basic_stringbuf* self, unsigned int character /* sr
     if (unk70 & 1) {
         if (offset >= 0x1000) {
             offset += 0x27;
-            if ((unsigned long long)oldBegin - ((Struct_14013a9b0_v7*)oldBegin)[-1].unk00 - 8 > 0x1F)
+            if ((unsigned long long)oldBegin - ((Struct_14013a9b0_v7*)oldBegin)[-1].rawBlock - 8 > 0x1F)
                 sub_10000000000000188();
-            oldBegin = *(char**)&((Struct_14013a9b0_v7*)oldBegin)[-1].unk00;
+            oldBegin = *(char**)&((Struct_14013a9b0_v7*)oldBegin)[-1].rawBlock;
         }
         operator_delete_sized(oldBegin, offset);
         unk70 = self->mystate;

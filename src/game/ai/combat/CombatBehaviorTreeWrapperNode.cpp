@@ -19,7 +19,7 @@ CombatBehaviorTreeWrapperNode* CombatBehaviorTreeWrapperNode::DeletingDtor(unsig
 namespace {
 struct Struct_1408755e0_a {
     unsigned char _pad_0[0x28];
-    void*** unk28;  // 28
+    void*** childNode;  // 28  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ struct Struct_1408755e0_a {
 void CombatBehaviorTreeWrapperNode::Enter_1408755e0(void* b) {
     SKD_FN(1408755e0);
     char* a = (char*)this;
-    void*** o = ((Struct_1408755e0_a*)a)->unk28;
+    void*** o = ((Struct_1408755e0_a*)a)->childNode;
     ((void (*)(void*, void*))((const CombatBehaviorTreeNode_vtbl*)(*o))->Enter)(o, b);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -35,7 +35,7 @@ void CombatBehaviorTreeWrapperNode::Enter_1408755e0(void* b) {
 namespace {
 struct Struct_140875600_a {
     unsigned char _pad_0[0x28];
-    void*** unk28;  // 28
+    void*** childNode;  // 28  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ struct Struct_140875600_a {
 void CombatBehaviorTreeWrapperNode::Exit(void* b) {
     SKD_FN(140875600);
     char* a = (char*)this;
-    void*** o = ((Struct_140875600_a*)a)->unk28;
+    void*** o = ((Struct_140875600_a*)a)->childNode;
     ((void (*)(void*, void*))((const CombatBehaviorTreeNode_vtbl*)(*o))->Exit)(o, b);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -51,7 +51,7 @@ void CombatBehaviorTreeWrapperNode::Exit(void* b) {
 namespace {
 struct Struct_140875620_a {
     unsigned char _pad_0[0x28];
-    void*** unk28;  // 28
+    void*** childNode;  // 28  src: GUESS (medium)
 };
 }
 
@@ -59,7 +59,7 @@ struct Struct_140875620_a {
 void CombatBehaviorTreeWrapperNode::Update(void* b) {
     SKD_FN(140875620);
     char* a = (char*)this;
-    void*** o = ((Struct_140875620_a*)a)->unk28;
+    void*** o = ((Struct_140875620_a*)a)->childNode;
     ((void (*)(void*, void*))((const CombatBehaviorTreeNode_vtbl*)(*o))->Update)(o, b);  // class: GUESS (confidence: medium) (read, not recorded)
 }
 
@@ -67,7 +67,7 @@ void CombatBehaviorTreeWrapperNode::Update(void* b) {
 namespace {
 struct Struct_140875640_a {
     unsigned char _pad_0[0x28];
-    void*** unk28;  // 28
+    void*** childNode;  // 28  src: GUESS (medium)
 };
 }
 
@@ -75,6 +75,6 @@ struct Struct_140875640_a {
 void CombatBehaviorTreeWrapperNode::Abort(void* b) {
     SKD_FN(140875640);
     char* a = (char*)this;
-    void*** o = ((Struct_140875640_a*)a)->unk28;
+    void*** o = ((Struct_140875640_a*)a)->childNode;
     ((void (*)(void*, void*))((const CombatBehaviorTreeNode_vtbl*)(*o))->Abort)(o, b);  // class: GUESS (confidence: medium) (read, not recorded)
 }

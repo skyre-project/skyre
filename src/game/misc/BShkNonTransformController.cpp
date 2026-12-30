@@ -24,8 +24,8 @@ namespace {
 // Struct_140bdd230_arrData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdd230_arrData {
     unsigned char _pad_0[0x42];
-    short unk42;                        // 42
-    short unk44;                        // 44
+    short floatCount;                        // 42  src: GUESS (medium)
+    short floatOffset;                        // 44  src: GUESS (medium)
     unsigned char _pad_46[0x2];
 };
 static_assert(sizeof(Struct_140bdd230_arrData) == 0x48, "Struct_140bdd230_arrData layout");
@@ -130,6 +130,6 @@ float BShkNonTransformController::GetFloatAtIndex(void** arrRef /* src: GUESS (l
     Struct_140bdd230_arrData* arrData = (Struct_140bdd230_arrData*)*arrRef;  // src: GUESS (low)
     uint32_t idx = this->source;  // src: GUESS (medium)
     // count is a signed 16-bit field; the compare is done unsigned
-    if (idx >= (unsigned)(int)arrData->unk42) return 0.0f;
-    return ((float*)((char*)arrData + arrData->unk44))[idx];
+    if (idx >= (unsigned)(int)arrData->floatCount) return 0.0f;
+    return ((float*)((char*)arrData + arrData->floatOffset))[idx];
 }

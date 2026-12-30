@@ -7,7 +7,7 @@ namespace {
 // Struct_140af18b0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af18b0_data {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* className;  // 50  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140af18b0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af18b0_base {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* className;  // 50  src: GUESS (medium)
 };
 }
 struct ArrIn {
@@ -41,13 +41,13 @@ extern "C" void sub_140af18b0(Opaque_140af18b0_a1* object /* src: GUESS (low) */
         do {
             void* obj = hkSingleton_hkBuiltinTypeRegistry_s_instance;
             void* classRegistry = (*(void* (**)(void*))(*(char**)obj + 0x28))(obj);
-            void* superClass = (*(void* (**)(void*, void*))(*(char**)classRegistry + 0x20))(classRegistry, ((Struct_140af18b0_data*)((char*)inArr->data + off))->unk50);
+            void* superClass = (*(void* (**)(void*, void*))(*(char**)classRegistry + 0x20))(classRegistry, ((Struct_140af18b0_data*)((char*)inArr->data + off))->className);
             char isSuperClass;
             if (*hkClass_isSuperClass(object, &isSuperClass, superClass)) {
                 char* base = inArr->data;
                 if (outArr->size == (int)(outArr->cap & 0x3fffffff))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, outArr, 8);
-                outArr->data[outArr->size++] = ((Struct_140af18b0_base*)((char*)base + off))->unk50;
+                outArr->data[outArr->size++] = ((Struct_140af18b0_base*)((char*)base + off))->className;
             }
             off += 0x90;
             --n;

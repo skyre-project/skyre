@@ -55,7 +55,7 @@ namespace {
 // Struct_140cdc9a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdc9a0_self {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdc9a0_self) == 0x14, "Struct_140cdc9a0_self layout");
 }
@@ -89,6 +89,6 @@ BSResource__AsyncStream* BSResource__AsyncStream::Destruct_140eca740(unsigned fl
 long long BSResource__AsyncStream::Open() {
     SKD_FN(140cdc9a0);
     Struct_140cdc9a0_self* self = (Struct_140cdc9a0_self*)this;
-    _InterlockedOr((volatile long*)&self->unk10, 8);
+    _InterlockedOr((volatile long*)&self->flags, 8);
     return ((long long (*)(char*))(*(const BSResource__AsyncStream_vtbl**)self)->DoOpen)((char*)self);
 }

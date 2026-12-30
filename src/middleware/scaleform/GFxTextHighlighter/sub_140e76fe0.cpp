@@ -10,7 +10,7 @@ struct Opaque_140e76fe0_owner;
 namespace {
 // Struct_140e76fe0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e76fe0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* unk10;                        // 10
     long long unk18;                    // 18

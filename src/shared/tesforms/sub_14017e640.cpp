@@ -9,7 +9,7 @@
 namespace {
 // Struct_14017e640_DAT_1421a4288_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14017e640_DAT_1421a4288_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char handleRef[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_14017e640_DAT_1421a4288_el) == 0x10, "Struct_14017e640_DAT_1421a4288_el layout");
@@ -53,7 +53,7 @@ extern "C" unsigned* sub_14017e640(unsigned* outHandle /* src: GUESS (medium) */
                         unsigned gen = (BSPointerHandleManager_5_HandleEntries[entry * 4] + 0x100000) & 0x3f00000;  // src: GUESS (medium) generation bits
                         BSPointerHandleManager_5_HandleEntries[entry * 4] = gen | (BSPointerHandleManager_5_HandleEntries[entry * 4] & 0xfc0fffff) | 0x4000000;
                         *outHandle = g_BSPointerHandleManager_GetHandle_int | gen;
-                        NiPointer_BSHandleRefObject_assign(((Struct_14017e640_DAT_1421a4288_el*)g_pBSHandleRefObject)[entry].unk00, (void*)((long long)refr + 0x20));
+                        NiPointer_BSHandleRefObject_assign(((Struct_14017e640_DAT_1421a4288_el*)g_pBSHandleRefObject)[entry].handleRef, (void*)((long long)refr + 0x20));
                         unsigned idx = g_BSPointerHandleManager_GetHandle_int;  // src: GUESS (medium) handle index stored in refCount
                         refr->_refCount = refr->_refCount & 0x3ff;
                         refr->_refCount = refr->_refCount | idx << 0xb | 0x400;

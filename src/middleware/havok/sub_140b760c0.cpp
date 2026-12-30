@@ -10,7 +10,7 @@ namespace {
 // Struct_140b760c0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b760c0_v7 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* world;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b760c0_v7) == 0x28, "Struct_140b760c0_v7 layout");
 }
@@ -48,7 +48,7 @@ extern "C" unsigned __int64 sub_140b760c0(hkpBreakableConstraintData* self, hkpC
         EventParam ev;
         ev.field_8 = instance;
         ev.field_18 = 0;
-        char* world = constraintOwner->unk20;
+        char* world = constraintOwner->world;
         ev.field_10 = DAT_143263b30;
         ev.field_0 = world;
         if (broken) {

@@ -9,8 +9,8 @@ namespace {
 // Struct_140dc88e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc88e0_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x48];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char textFormat[0x48];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char paragraphFormat[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc88e0_self) == 0xB8, "Struct_140dc88e0_self layout");
 }
@@ -22,8 +22,8 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" char* sub_140dc88e0(Struct_140dc88e0_self* self, char flags /* src: GUESS (medium) */) {
-    GFxTextParagraphFormat_FreeTabStops(&self->unkB0);
-    GFxTextFormat_dtor(&self->unk68);
+    GFxTextParagraphFormat_FreeTabStops(&self->paragraphFormat);
+    GFxTextFormat_dtor(&self->textFormat);
     GASObject_dtor((GASObject*)self);
     // bit0 gates the work; bit2 chooses between the vtable dispatch and the helper.
     if ((flags & 1) != 0) {

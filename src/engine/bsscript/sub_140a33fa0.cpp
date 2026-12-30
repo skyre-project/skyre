@@ -30,10 +30,10 @@ struct TagScope {
     char* p;  // src: GUESS (medium) thread-local base holding the tag slot
     unsigned old;  // src: GUESS (medium) previous tag value, restored on exit
     TagScope(char* base /* src: GUESS (medium) */) : p(base) {
-        old = ((ModuleTls*)p)->allocTag;
-        ((ModuleTls*)p)->allocTag = 0x5f;
+        old = ((ModuleTls*)p)->memContext;
+        ((ModuleTls*)p)->memContext = 0x5f;
     }
-    ~TagScope() { ((ModuleTls*)p)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)p)->memContext = old; }
 };
 }
 

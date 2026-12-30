@@ -8,12 +8,12 @@ namespace {
 // Struct_141443f50_text: the text buffer at offset 2B0 of the holder; src: SHAPE (buffer view, no class identity; the appended-to class is FixedString per sub_141328a50)
 struct Struct_141443f50_text {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08  zero = empty  // src: SHAPE
+    unsigned long long length;           // 08  zero = empty  // src: SHAPE; name src: GUESS (medium)
     unsigned char unk10;                // 10  first character, cleared with unk08  // src: SHAPE
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141443f50_text) == 0x18, "Struct_141443f50_text layout");
-static_assert(offsetof(Struct_141443f50_text, unk08) == 0x08, "unk08 offset");
+static_assert(offsetof(Struct_141443f50_text, length) == 0x08, "unk08 offset");
 static_assert(offsetof(Struct_141443f50_text, unk10) == 0x10, "unk10 offset");
 
 // Struct_141443f50_holder: the object reached through the owner at 23028; src: SHAPE (view of the fields this function uses, no class identity)
@@ -34,7 +34,7 @@ static_assert(offsetof(Struct_141443f50_owner, callback) == 0x23028, "holder off
 
 // Clear: empties the buffer (length and first character); src: GUESS (confidence: medium) (both writes always come together before the append)
 static __forceinline void Clear(Struct_141443f50_text* buffer) {
-    buffer->unk08 = 0;
+    buffer->length = 0;
     buffer->unk10 = 0;
 }
 }
@@ -44,7 +44,7 @@ extern "C" void FixedString_Append_28a50(Struct_141443f50_text* self /* src: GUE
 
 extern "C" void sub_141443f50(Struct_141443f50_owner* owner /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
     Struct_141443f50_holder* holder = owner->callback;
-    if (holder->text.unk08 != 0)
+    if (holder->text.length != 0)
         return;
     Struct_141443f50_text* buffer = &holder->text;
     Clear(buffer);

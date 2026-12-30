@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1409cc6d0_release_ref_rc) == 0x18, "Struct_1409cc6d0
 namespace {
 // Struct_1409cc6d0_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cc6d0_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1409cc6d0_buckets_el) == 0x18, "Struct_1409cc6d0_buckets_el layout");
@@ -53,7 +53,7 @@ extern "C" bool sub_1409cc6d0(clib::BSTScatterTable* map /* src: GUESS (medium) 
     if (!buckets)
         return false;
     u64 bucketIdx = (unsigned long long)hash & (unsigned long long)(map->capacity - 1);  // src: GUESS (medium) [retyped bucketIdx -> u64: GUESS (confidence: low), read off the code]
-    HNode* node = (HNode*)((Struct_1409cc6d0_buckets_el*)buckets)[bucketIdx].unk00;  // src: GUESS (medium)
+    HNode* node = (HNode*)((Struct_1409cc6d0_buckets_el*)buckets)[bucketIdx].key;  // src: GUESS (medium)
     if (node->next) {
         HNode* prev = 0;  // src: GUESS (medium)
         HNode** slot;  // src: GUESS (medium)

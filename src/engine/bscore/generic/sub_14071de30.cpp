@@ -10,7 +10,7 @@ namespace {
 // Struct_14071de30_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071de30_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071de30_refObj) == 0x10, "Struct_14071de30_refObj layout");
 }
@@ -31,7 +31,7 @@ extern "C" unsigned int sub_14071de30(_A0xa8bc47b4__StandardDetectionListener* s
     Struct_14071de30_refObj* refObj = (Struct_14071de30_refObj*)*(int**)&knowledge->detectionState;  // src: GUESS (medium)
     RefHold refHold(((int*)refObj));  // src: GUESS (medium)
     if (refObj) {
-        _InterlockedIncrement((volatile long*)refObj->unk08);
+        _InterlockedIncrement((volatile long*)refObj->refCount);
         if (((int*)refObj)[4] >= 0 && !knowledge->ProcessInteraction())
             result = 0;
     }

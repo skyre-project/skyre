@@ -7,7 +7,7 @@
 namespace {
 // Struct_14139d050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139d050_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char unk21FB8;  // 21FB8
     unsigned char _pad_21FB9[0x106F];

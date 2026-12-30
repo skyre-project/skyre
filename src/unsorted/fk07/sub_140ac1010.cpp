@@ -8,9 +8,9 @@ struct Opaque_140ac1010_a2;
 namespace {
 // Struct_140ac1010_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac1010_a1 {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xB];
-    unsigned char unk13;  // 13
+    unsigned char kind;  // 13  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ac1010_a1) == 0x18, "Struct_140ac1010_a1 layout");
@@ -20,12 +20,12 @@ extern "C" int* hkTrackerTypeTreeCache_newNamedNode_be2d0(char* cache, int type,
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_140ac1010(Struct_140ac1010_a1* typeInfo /* src: GUESS (medium) */, Opaque_140ac1010_a2* typeCache /* src: GUESS (medium) */) {
-    uint8_t unk13 = typeInfo->unk13;
+    uint8_t unk13 = typeInfo->kind;
     int typeFlags = 0;
     if (unk13 == 0) {
         typeFlags = 0x10;
     } else if (unk13 == 1 || unk13 == 2) {
         typeFlags = 0x12;
     }
-    return hkTrackerTypeTreeCache_newNamedNode_be2d0((char*)typeCache, typeFlags, (char*)typeInfo->unk00, true);
+    return hkTrackerTypeTreeCache_newNamedNode_be2d0((char*)typeCache, typeFlags, (char*)typeInfo->name, true);
 }

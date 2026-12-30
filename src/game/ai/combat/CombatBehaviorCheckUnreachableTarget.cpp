@@ -98,7 +98,7 @@ namespace {
 // Struct_1408bbb40_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bbb40_tls {
     unsigned char _pad_0[0x6A0];
-    void* behaviorThread;  // 6A0  src: GUESS (medium)
+    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408bbb40_tls) == 0x6A8, "Struct_1408bbb40_tls layout");
 }
@@ -202,7 +202,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
     EhGuard ehGuard;
     Struct_1408bbb40_tls* tls = (Struct_1408bbb40_tls*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408bbb40_tls* tlsSave = tls;
-    Struct_1408bbb40_c* ctx = (Struct_1408bbb40_c*)tls->behaviorThread;
+    Struct_1408bbb40_c* ctx = (Struct_1408bbb40_c*)tls->currentThread;
     Struct_1408bbb40_tbl2* table = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_unk20*)ctx->behaviorContext->unk20)->blackboard;
 
     unsigned int hash = 0;
@@ -229,7 +229,7 @@ void CombatBehaviorCheckUnreachableTarget::Update() {
 
 found_val:
     if (val <= 0.0f) {
-        Struct_1408bbb40_c* c = (Struct_1408bbb40_c*)tls->behaviorThread;
+        Struct_1408bbb40_c* c = (Struct_1408bbb40_c*)tls->currentThread;
         CombatBehaviorThread_SetStatus((char*)c, (char*)1);
         CombatBehaviorThread_Ascend((char*)c);
         return;
@@ -249,7 +249,7 @@ found_val:
 
         if (state == 4) {
             if (CombatPathManager_GetPath_dcdd0(CombatPathManager_pInstance, (unsigned long long)cur2, &obj28, &obj20)) {
-                Struct_1408bbb40_sub20* sub20 = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->behaviorThread)->behaviorContext))->combatController;
+                Struct_1408bbb40_sub20* sub20 = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController;
                 char* pathActor;
                 unsigned int pathActorId;
                 if (sub20->cacheCount != 0) {
@@ -286,7 +286,7 @@ found_val:
                         float dx = obj28->x - pt[0];
                         float distSq = dx * dx + dy * dy;
 
-                        Struct_1408bbb40_sub20* sub20_b = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->behaviorThread)->behaviorContext))->combatController;
+                        Struct_1408bbb40_sub20* sub20_b = (Struct_1408bbb40_sub20*)((Struct_1408bbb40_unk158_b*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController;
                         char* otherActor;
                         unsigned int otherActorId;
                         if (sub20_b->cacheCount != 0) {
@@ -316,14 +316,14 @@ found_val:
                         float sum = otherRadius + pathRadius;
                         float threshSq = sum * sum;
 
-                        Struct_1408bbb40_tbl2* tbl2 = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_x20*)(((Struct_1408bbb40_unk158_c*)(((Struct_1408bbb40_unk6A0*)tls->behaviorThread)->behaviorContext))->combatController))->blackboard;
+                        Struct_1408bbb40_tbl2* tbl2 = (Struct_1408bbb40_tbl2*)((Struct_1408bbb40_x20*)(((Struct_1408bbb40_unk158_c*)(((Struct_1408bbb40_unk6A0*)tls->currentThread)->behaviorContext))->combatController))->blackboard;
                         if (distSq > threshSq) {
                             float d = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
                             BSTHashMap_InsertOrUpdate_64360((char*)tbl2, (unsigned long long)TargetUnreachableDistanceKey, (unsigned int*)&d);
                         } else {
                             unsigned int zero = 0;
                             BSTHashMap_InsertOrUpdate_64360((char*)tbl2, (unsigned long long)TargetUnreachableDistanceKey, &zero);
-                            CombatBehaviorThread_Ascend((char*)tls->behaviorThread);
+                            CombatBehaviorThread_Ascend((char*)tls->currentThread);
                         }
 
                         if (rbx) {
@@ -362,7 +362,7 @@ found_val:
         }
     } else {
         if ((AITimer_fTimer - this->waitTimer.startTime) > this->waitTimer.targetTime) {
-            Struct_1408bbb40_c* tlsCurrent = (Struct_1408bbb40_c*)tls->behaviorThread;
+            Struct_1408bbb40_c* tlsCurrent = (Struct_1408bbb40_c*)tls->currentThread;
             Struct_1408bbb40_sub20* sub20_c = (Struct_1408bbb40_sub20*)(tlsCurrent->behaviorContext)->unk20;
             char* waitActor;
             unsigned int waitActorId;
@@ -384,7 +384,7 @@ found_val:
                 rdi = waitActorRef.p0;
                 waitActor = rdi;
                 waitActorRef.p1 = rdi;
-                tlsCurrent = (Struct_1408bbb40_c*)tls->behaviorThread;
+                tlsCurrent = (Struct_1408bbb40_c*)tls->currentThread;
             } else {
                 waitActorRef.p1 = waitActor;
             }
@@ -410,7 +410,7 @@ found_val:
                 heldMoveTarget = moveTargetRef.p0;
                 moveTarget = heldMoveTarget;
                 moveTargetRef.p1 = heldMoveTarget;
-                tlsCurrent = (Struct_1408bbb40_c*)tlsSave->behaviorThread;
+                tlsCurrent = (Struct_1408bbb40_c*)tlsSave->currentThread;
             } else {
                 moveTargetRef.p1 = moveTarget;
             }

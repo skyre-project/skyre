@@ -6,7 +6,7 @@
 namespace {
 // Struct_1412ae930_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae930_o {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -42,7 +42,7 @@ extern "C" long long* sub_1412ae930(unsigned long long* source /* src: GUESS (me
     long long* r6;
     long long savedValue;
     Struct_1412ae930_o* o = (Struct_1412ae930_o*)g_bnet_ModDetails_dtor_pItem(0x19f8);
-    o->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
+    o->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
     if (source[1]) {
         void* obj = (void*)source[1];
         long long* (*fn)(void*, Slot*, void*, int, int, unsigned long long) =
@@ -76,7 +76,7 @@ extern "C" long long* sub_1412ae930(unsigned long long* source /* src: GUESS (me
     o->unk19F0 = 0;
     o->unk78 = source[0xF];
     o->unk19E8 = source[0x33d];
-    o->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
+    o->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
     *out = (long long)o;
     out[1] = (long long)bnet_DeleteObject_a8f60;
     return out;

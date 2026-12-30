@@ -6,8 +6,8 @@
 namespace {
 // Struct_140493fa0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140493fa0_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* creator;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140493fa0_entry) == 0x18, "Struct_140493fa0_entry layout");
@@ -26,11 +26,11 @@ extern "C" long long sub_140493fa0(void) {
     Struct_140493fa0_entry* entry = (Struct_140493fa0_entry*)(buckets + bucketIdx * 0x18);  // src: GUESS (medium) (0x18-byte bucket node)
     if (entry->next == 0) return 0;
     for (;;) {
-        if (entry->unk00 == BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName) break;
+        if (entry->key == BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName) break;
         entry = (Struct_140493fa0_entry*)entry->next;
         if ((char*)entry == (char*)owner->endMarker) return 0;  // src: GUESS (medium) (end sentinel of chain)
     }
-    void* handle = entry->unk08;  // src: GUESS (low) (value stored in matched node)
+    void* handle = entry->creator;  // src: GUESS (low) (value stored in matched node)
     if (handle) {
         void* resolved = (*(void* (**)(void*))(*(char**)handle + 8))(handle);  // src: GUESS (low) (object returned by vtable slot 1)
         if (resolved)

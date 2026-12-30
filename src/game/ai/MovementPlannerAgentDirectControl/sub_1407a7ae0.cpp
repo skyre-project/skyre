@@ -5,7 +5,7 @@ namespace {
 // Struct_1407a7ae0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a7ae0_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementPlannerAgentDirectControl)
 };
 static_assert(sizeof(Struct_1407a7ae0_self) == 0x30, "Struct_1407a7ae0_self layout");
 }
@@ -15,7 +15,7 @@ extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 
 extern "C" void* sub_1407a7ae0(MovementPlannerAgentDirectControl* self /* src: GUESS (high) */) {
-    void* lock = ((Struct_1407a7ae0_self*)self)->unk28;  // src: GUESS (medium)
+    void* lock = ((Struct_1407a7ae0_self*)self)->lock;  // src: GUESS (medium)
     try {
         BSReadWriteLock_LockForRead(lock);
         if (lock)

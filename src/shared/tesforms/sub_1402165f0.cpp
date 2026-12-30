@@ -6,7 +6,7 @@ namespace {
 // Struct_1402165f0_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402165f0_threadData {
     unsigned char _pad_0[0x768];
-    int allocTag;  // 768  src: GUESS (medium)
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x229C];
     int initThreadEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
@@ -31,9 +31,9 @@ extern "C" void sub_1417424b0(void);
 
 extern "C" long long* sub_1402165f0() {
     Struct_1402165f0_threadData* threadData = (Struct_1402165f0_threadData*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) (TLS block for current thread)
-    int* savedSlot = &threadData->allocTag;  // src: GUESS (medium) (per-thread field, restored on exit)
-    int savedValue = threadData->allocTag;  // src: GUESS (medium) (old value of the per-thread field)
-    threadData->allocTag = 0x59;
+    int* savedSlot = &threadData->memContext;  // src: GUESS (medium) (per-thread field, restored on exit)
+    int savedValue = threadData->memContext;  // src: GUESS (medium) (old value of the per-thread field)
+    threadData->memContext = 0x59;
     if (tesforms_guard > threadData->initThreadEpoch) {
         try {
             crt_Init_thread_header(&tesforms_guard);

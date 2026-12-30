@@ -8,7 +8,7 @@
 namespace {
 // Struct_1413313c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413313c0_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     long long destroyFn;                    // 10  src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -56,7 +56,7 @@ extern "C" __int64* sub_1413313c0(__int64* out /* src: GUESS (medium) */, __int6
     tB.a = 0;
     tB.b = 0;
     obj = (Struct_1413313c0_obj*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
+    obj->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
     callable = source[1];
     if (callable) {
         pairTmp = ((ProduceFn)(*(void**)(*(char**)callable + 0x10)))((void*)callable, &tB, &obj->inlineStorage, 0x60, 0);
@@ -92,7 +92,7 @@ extern "C" __int64* sub_1413313c0(__int64* out /* src: GUESS (medium) */, __int6
     obj->unk4C8 = 0;
     obj->unk78 = source[0xf];
     obj->unk4C0 = source[0x98];
-    obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
+    obj->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
     *out = (__int64)obj;
     out[1] = (__int64)(void*)bnet_DeleteObject_31d70;
     return out;

@@ -20,7 +20,7 @@ namespace {
 // Struct_1407f5750_p28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f5750_p28 {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* light;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x20];
     float unkC0;  // C0
     unsigned char _pad_C4[0x4];
@@ -110,7 +110,7 @@ extern "C" Rec* sub_1407f5750(Rec* self, Projectile* source /* src: GUESS (mediu
         if (appTimer_2 < fHitEffectThresholdMod_Combat) {
             char* target = self->p10.p;  // src: GUESS (medium) object the handle is created for
             if (target) {
-                TESObjectLIGH* handle = (TESObjectLIGH*)((Struct_1407f5750_p28*)self->p28)->unk98;  // src: GUESS (medium) handle source
+                TESObjectLIGH* handle = (TESObjectLIGH*)((Struct_1407f5750_p28*)self->p28)->light;  // src: GUESS (medium) handle source
                 if (handle) self->p20.set(handle->GenDynamic(0, (long long*)target, true, false, false));
             }
         }

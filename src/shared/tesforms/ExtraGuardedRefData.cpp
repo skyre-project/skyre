@@ -78,7 +78,7 @@ struct Entry {  // src: SHAPE
 struct AllocationTagScope {
     unsigned* tag;
     unsigned previous;
-    __forceinline explicit AllocationTagScope(unsigned value) : tag(&((ModuleTlsBlock**)__readgsqword(0x58))[g_tls_index]->allocTag), previous(*tag) { *tag = value; }
+    __forceinline explicit AllocationTagScope(unsigned value) : tag(&((ModuleTlsBlock**)__readgsqword(0x58))[g_tls_index]->memContext), previous(*tag) { *tag = value; }
     __forceinline ~AllocationTagScope() { *tag = previous; }
 };
 }

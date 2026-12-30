@@ -13,8 +13,8 @@
 namespace {
 // Struct_140ed5d20_this: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ed5d20_this {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* directoryName;                        // 00  src: GUESS (medium)
+    char* fileName;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];        // 10
 };
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140ed6010_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ed6010_a0 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* blockCache;  // 28  src: GUESS (medium)
 };
 }
 
@@ -244,7 +244,7 @@ void BSResource___A0x5f811faa__LooseFileStream::Destruct_140ed5cd0() {
 int BSResource___A0x5f811faa__LooseFileStream::OpenFileThunk(void* extra /* src: GUESS (low) */) {
     SKD_FN(140ed5d20);
     long long scratch;  // src: GUESS (medium) -- out-slot passed to callee, value unused here
-    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(this->unk18.data, ((Struct_140ed5d20_this*)this)[-1].unk00, ((Struct_140ed5d20_this*)this)[-1].unk08,
+    return BSResource_LooseFileLocation_CreateAsyncStreamFromNames(this->unk18.data, ((Struct_140ed5d20_this*)this)[-1].directoryName, ((Struct_140ed5d20_this*)this)[-1].fileName,
                                                                    extra, &scratch, (*(unsigned*)&this->unk10.data & 1) != 0);
 }
 
@@ -333,7 +333,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Read(void* buf /* src: GUESS
     unsigned status;  // src: GUESS (medium) (mapped return value)
     unsigned long long* filePos = (unsigned long long*)(((char*)this) + 0x20);  // src: GUESS (medium) (read position at this+0x20)
     unsigned* base = (unsigned*)(((char*)this) - 0x10);  // src: GUESS (medium) (status word at this-0x10)
-    Struct_140ed66d0* bufObj = (Struct_140ed66d0*)(((Struct_140ed6010_a0*)this)->unk28);  // src: GUESS (high) (buffered-path object at this+0x28)
+    Struct_140ed66d0* bufObj = (Struct_140ed66d0*)(((Struct_140ed6010_a0*)this)->blockCache);  // src: GUESS (high) (buffered-path object at this+0x28)
     if (bufObj) {
         status = BSResource_LooseFile_BlockCache_Read(bufObj, buf, *filePos, size, out);  // src: GUESS (low)
     } else if ((int)*base < 0) {

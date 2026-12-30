@@ -12,7 +12,7 @@ namespace {
 // Struct_141349860_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141349860_self {
     unsigned char _pad_0[0x1378];
-    unsigned char unk1378[0x8];  // 1378  src: SHAPE (embedded object: address only)
+    unsigned char headers[0x8];  // 1378  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141349860_self) == 0x1380, "Struct_141349860_self layout");
 }
@@ -48,5 +48,5 @@ struct BufB {
 extern "C" void sub_141349860(Struct_141349860_self* self, void* unused, void* arg) {
     BufA a;
     BufB b(arg);
-    bnet_FixedVector_push_back_ea460(&self->unk1378, &a);
+    bnet_FixedVector_push_back_ea460(&self->headers, &a);
 }

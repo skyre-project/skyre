@@ -7,14 +7,14 @@ namespace {
 // Struct_140ab74c0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ab74c0_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ab74c0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ab74c0_data_el {
-    int unk00;  // 00
+    int enumValue;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
 };
 static_assert(sizeof(Struct_140ab74c0_data_el) == 0x10, "Struct_140ab74c0_data_el layout");
@@ -27,11 +27,11 @@ extern "C" long long sub_140ab74c0(hkClassEnum* self, Opaque_140ab74c0_a2* name,
     if (self->items.size <= 0)
         return 1;
     long long i = 0;
-    while (hkString_strCasecmp(name, ((Struct_140ab74c0_data*)((char*)self->items.data + i))->unk08)) {
+    while (hkString_strCasecmp(name, ((Struct_140ab74c0_data*)((char*)self->items.data + i))->name)) {
         if (++index >= self->items.size)
             return 1;
         i += 0x10;
     }
-    *value = ((Struct_140ab74c0_data_el*)self->items.data)[index].unk00;
+    *value = ((Struct_140ab74c0_data_el*)self->items.data)[index].enumValue;
     return 0;
 }

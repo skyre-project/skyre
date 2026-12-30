@@ -6,9 +6,9 @@
 namespace {
 // Struct_14031aa90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14031aa90_node {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long layer;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031aa90_node) == 0x18, "Struct_14031aa90_node layout");
@@ -26,12 +26,12 @@ extern "C" BGSCollisionLayer* sub_14031aa90(unsigned int formID /* src: GUESS (m
     if (g_BGSCollisionLayer_LookupByFormID_ptr_2) {
         node = &((Struct_14031aa90_node*)g_BGSCollisionLayer_LookupByFormID_ptr_2)[(hash & (g_BGSCollisionLayer_LookupByFormID_int - 1))];
         if (node->next) {
-            while (node->unk00 != formID) {
+            while (node->formID != formID) {
                 node = (Struct_14031aa90_node*)node->next;
                 if ((void*)node == g_BGSCollisionLayer_LookupByFormID_ptr)
                     return nullptr;
             }
-            return (BGSCollisionLayer*)(node->unk08);
+            return (BGSCollisionLayer*)(node->layer);
         }
     }
     return result;

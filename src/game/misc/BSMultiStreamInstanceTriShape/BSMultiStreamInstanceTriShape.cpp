@@ -42,7 +42,7 @@ namespace {
 // Struct_140fe2380_groupArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe2380_groupArray {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe2380_groupArray) == 0x18, "Struct_140fe2380_groupArray layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140fe2570_instanceGroupsArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe2570_instanceGroupsArray {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe2570_instanceGroupsArray) == 0x18, "Struct_140fe2570_instanceGroupsArray layout");
 }
@@ -78,9 +78,9 @@ struct Opaque_140fe3940_planeResult;
 namespace {
 // Struct_140fe37a0_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe37a0_group {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* instanceBuffer;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe37a0_group) == 0x48, "Struct_140fe37a0_group layout");
 }
@@ -246,9 +246,9 @@ namespace {
 // Struct_140fe2710_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe2710_item {
     unsigned char _pad_0[0x48];
-    unsigned int unk48;  // 48
+    unsigned int triangleCount;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isVisible;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_140fe2710_item) == 0x58, "Struct_140fe2710_item layout");
@@ -494,7 +494,7 @@ char* BSMultiStreamInstanceTriShape::Construct_140fe2380() {
         // instanceGroups sub-object (BSTArray); sub-calls take the raw address
         Struct_140fe2380_groupArray* groupArray = (Struct_140fe2380_groupArray*)(&this->instanceGroups);  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor((char*)groupArray);
-        BSTArrayBase_ctor((char*)&groupArray->unk10);
+        BSTArrayBase_ctor((char*)&groupArray->arraySize);
         // 0x178 and 0x190 are cleared as 8-byte pointers; their header types are 4-byte, so keep raw writes
         *(void**)(reinterpret_cast<char*>(this) + 0x178) = 0;
         this->groupAlloc = 0;
@@ -550,7 +550,7 @@ BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape::Construct_140fe257
         // instanceGroups array sub-object at +0x160; sub-calls take raw char*
         Struct_140fe2570_instanceGroupsArray* instanceGroupsArray = (Struct_140fe2570_instanceGroupsArray*)&this->instanceGroups;  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor((char*)instanceGroupsArray);
-        BSTArrayBase_ctor((char*)&instanceGroupsArray->unk10);
+        BSTArrayBase_ctor((char*)&instanceGroupsArray->arraySize);
         // renderDistance (float at +0x180) is zeroed with an integer store
         *(unsigned int*)&this->renderDistance = 0;
         this->groupAlloc = nullptr;
@@ -692,8 +692,8 @@ long long BSMultiStreamInstanceTriShape::RemoveGroup_140fe37a0(unsigned int numI
         Struct_140fe37a0_group* group = (Struct_140fe37a0_group*)*(char**)((char*)this->instanceGroups.data + groupOffset);  // src: GUESS (medium)
         if (group) {
             BSShaderResourceManager* manager = (BSShaderResourceManager*)(*(void**)&IRendererResourceManager_pInstance);  // src: GUESS (medium)
-            ((void (*)(void*, void*))(*(const BSShaderResourceManager_vtbl**)(manager))->DestroySkinPartitionBuffer)(manager, group->unk40);  // class: RECORDED (receiver seen in the original game)
-            group->unk00 = NiRefObject_vftable;
+            ((void (*)(void*, void*))(*(const BSShaderResourceManager_vtbl**)(manager))->DestroySkinPartitionBuffer)(manager, group->instanceBuffer);  // class: RECORDED (receiver seen in the original game)
+            group->vtbl = NiRefObject_vftable;
             _InterlockedDecrement(&NiRefObject_ms_uiObjects);
             operator_delete_sized(group, 0x58);
         }
@@ -789,8 +789,8 @@ unsigned int BSMultiStreamInstanceTriShape::GetVisibleGroupsTriangleCount() {
         size_t n = count;
         do {
             Struct_140fe2710_item* item = (Struct_140fe2710_item*)*p;
-            if (item && item->unk50 != 0)
-                sum += item->unk48;
+            if (item && item->isVisible != 0)
+                sum += item->triangleCount;
             ++p;
             --n;
         } while (n);

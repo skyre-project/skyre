@@ -5,7 +5,7 @@ namespace {
 // Struct_14061b1f0_scrapArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061b1f0_scrapArr {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -20,7 +20,7 @@ extern "C" void sub_14061b1f0(Struct_14061b1f0_scrapArr* scrapArr /* src: GUESS 
     try {
         // Only flush and reset the array when its entry field at +0x8 is non-zero.
         // sub_140ce11f0 is BSScrapArray::Clear.
-        if (scrapArr->unk08) {
+        if (scrapArr->entries) {
             BSScrapArrayAllocator_Deallocate(scrapArr);
             scrapArr->unk18 = 0;
         }

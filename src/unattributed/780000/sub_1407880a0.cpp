@@ -14,7 +14,7 @@ struct Struct_1407880a0_self {
     unsigned char _pad_0[0x30];
     void* handles;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1407880a0_self) == 0x48, "Struct_1407880a0_self layout");
@@ -76,7 +76,7 @@ extern "C" void sub_1407880a0(Struct_1407880a0_self* self /* src: GUESS (high) *
     adapter[1] = arg;
 
     unsigned i = 0;  // src: GUESS (high) loop index over +0x30 handles
-    if (self->unk40 > 0) {
+    if (self->count > 0) {
         do {
             unsigned* handles = (unsigned int*)self->handles;  // src: GUESS (medium) handle array
             ActorHandleGuard actorGuard;
@@ -92,6 +92,6 @@ extern "C" void sub_1407880a0(Struct_1407880a0_self* self /* src: GUESS (high) *
                 }
             }
             ++i;
-        } while (i < self->unk40);
+        } while (i < self->count);
     }
 }

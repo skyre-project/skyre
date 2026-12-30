@@ -35,9 +35,9 @@ namespace {
 // Struct_140d7c3a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxMovieDefImpl at the same offsets
 struct Struct_140d7c3a0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
+    void* gFxStateBagVtbl;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* pBindStates;                        // 30
@@ -86,8 +86,8 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 extern "C" void* sub_140d7c3a0(Struct_140d7c3a0_a1* self) {
     Struct_140d7c3a0_v1* unk38 = (Struct_140d7c3a0_v1*)self->pBindData;
-    self->unk00 = DAT_141a2de68;
-    self->unk18 = DAT_141a2df50;
+    self->vtbl = DAT_141a2de68;
+    self->gFxStateBagVtbl = DAT_141a2df50;
     EnterCriticalSection((LPCRITICAL_SECTION)&unk38->resourceLock);
     unk38->unk78 = 0;
     LeaveCriticalSection((LPCRITICAL_SECTION)&unk38->resourceLock);
@@ -114,7 +114,7 @@ extern "C" void* sub_140d7c3a0(Struct_140d7c3a0_a1* self) {
     void* unk20 = self->unk20;
     if (unk20)
         RefCountImpl_Release(unk20);
-    self->unk18 = GFxStateBag_vftable;
-    self->unk00 = GFxResource_vftable;
+    self->gFxStateBagVtbl = GFxStateBag_vftable;
+    self->vtbl = GFxResource_vftable;
     return GFxResource_vftable;
 }

@@ -13,7 +13,7 @@ namespace {
 // Struct_1405703d0_payload: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405703d0_payload {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 }
 
@@ -151,7 +151,7 @@ extern "C" bool sub_1405703d0(Client* self, EventPtr event /* src: GUESS (high) 
         if (held->result != kSuccess) {
             *keepEvent = true;
         } else {
-            if (*(const unsigned*)&((Struct_1405703d0_payload*)held->payload)->unk10)
+            if (*(const unsigned*)&((Struct_1405703d0_payload*)held->payload)->count)
                 BSTArray_ContentReference_Assign(held->payload, self->documents);
             ContentMenu_ShowEULA(self, true);
         }

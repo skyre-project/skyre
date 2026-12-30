@@ -7,7 +7,7 @@ namespace {
 // Struct_140d6bef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6bef0_self {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char prototype[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6bef0_self) == 0xA0, "Struct_140d6bef0_self layout");
 }
@@ -24,5 +24,5 @@ extern "C" char sub_140d6bef0(Struct_140d6bef0_self* self, Opaque_140d6bef0_a2* 
     if ((char*)self == (char*)target)
         return 1;
     // Otherwise delegate to the sub-list embedded at offset 0x98.
-    return GASPrototypeBase_DoesImplement((char*)&self->unk98, context, target);
+    return GASPrototypeBase_DoesImplement((char*)&self->prototype, context, target);
 }

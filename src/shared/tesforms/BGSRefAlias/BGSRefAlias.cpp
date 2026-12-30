@@ -157,7 +157,7 @@ static_assert(sizeof(Struct_1403a13d0_v25) == 0x1B, "Struct_1403a13d0_v25 layout
 namespace {
 // Struct_14039ef90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14039ef90_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char aliasName[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSRefAlias)
     long long fillData;                    // 28  src: GUESS (low) (field of BGSRefAlias)
     long long unk30;                    // 30
@@ -879,7 +879,7 @@ __forceinline void CountDown(volatile long* counter) {
 namespace {
 // Struct_1406db560_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406db560_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -941,7 +941,7 @@ BGSRefAlias* BGSRefAlias::Construct_14039ef90(TESQuest* quest /* src: GUESS (low
     Struct_14039ef90_self* self = (Struct_14039ef90_self*)alias;  // src: GUESS (low)
     try {
         // Primary vtable is installed first; the final store below replaces it.
-        self->unk00 = BGSBaseAlias_vftable;
+        self->vtbl = BGSBaseAlias_vftable;
         char** volatile sp = (char**)&self->aliasName;
         char** nameStr = sp;  // src: GUESS (medium) (BSFixedString sub-object at +8)
         BSFixedString_ctor_b0f90(nameStr, nullptr);
@@ -953,7 +953,7 @@ BGSRefAlias* BGSRefAlias::Construct_14039ef90(TESQuest* quest /* src: GUESS (low
         self_->flags = 0;
         self_->fillType = 0;
         // Final vtable for the fully constructed alias.
-        self->unk00 = BGSRefAlias_vftable;
+        self->vtbl = BGSRefAlias_vftable;
         self->fillData = 0;
         self->unk30 = 0;
         self->unk38 = 0;
@@ -1358,7 +1358,7 @@ unsigned long long BGSRefAlias::Find() {
         if (node->next) {
             bool found = false;
             do {
-                if (node->unk00 == (unsigned long long)key) {
+                if (node->key == (unsigned long long)key) {
                     result = node->unk08;
                     found = true;
                 } else {
@@ -1375,7 +1375,7 @@ long long BGSRefAlias::RemoveFromRef(int* refHandle /* src: GUESS (medium) */) {
     SKD_FN(1403a0210);
     BGSBaseAlias* self = (BGSBaseAlias*)this;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    unsigned int* tlsTagSlot = &tlsBlock->allocTag;  // src: GUESS (medium)
+    unsigned int* tlsTagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
     unsigned int savedTlsTag = *tlsTagSlot;  // src: GUESS (medium)  // save TLS tag, restored on exit
     *tlsTagSlot = 0x6F;
     long long extraPtr = 0;  // src: GUESS (low)

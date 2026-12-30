@@ -326,7 +326,7 @@ static_assert(sizeof(Struct_14051c0d0_apNode) == 0x40, "Struct_14051c0d0_apNode 
 namespace {
 // Struct_14051c0d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051c0d0_entry {
-    Struct_14051c0d0_unk00* unk00;      // 00
+    Struct_14051c0d0_unk00* vtbl;      // 00  src: GUESS (medium)
     void* partnerLink;                        // 08  src: GUESS (low)
     unsigned int contentType;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
@@ -574,7 +574,7 @@ char BGSTerrainUpdateManager::CheckForRedundantUpdates(void* apNode__p, unsigned
     for (;;) {
         Struct_14051c0d0_entry* entry = (Struct_14051c0d0_entry*)*(char**)((char*)entryList->data + entryIndex * 8);  // src: GUESS (medium)
         if (entry->contentType == *eContentType) {
-            if (!(*(unsigned int (**)(void*))(entry->unk00)->unk28)(entry) || (*(unsigned int (**)(void*))(entry->unk00)->unk28)(entry) == 3) {
+            if (!(*(unsigned int (**)(void*))(entry->vtbl)->unk28)(entry) || (*(unsigned int (**)(void*))(entry->vtbl)->unk28)(entry) == 3) {
                 char* partnerLink = (char*)entry->partnerLink;  // src: GUESS (medium)
                 if (partnerLink == apNode->parent)
                     return 1;

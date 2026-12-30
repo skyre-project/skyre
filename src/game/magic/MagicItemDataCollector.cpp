@@ -13,7 +13,7 @@ namespace {
 // Struct_1405d5c80_effectData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d5c80_effectData {
     unsigned char _pad_0[0x128];
-    unsigned int unk128;  // 128
+    unsigned int bodySize;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d5c80_effectData) == 0x12C, "Struct_1405d5c80_effectData layout");
 }
@@ -84,7 +84,7 @@ unsigned int MagicItemDataCollector::operator()(char* apItem /* name src: FO4_PD
                 if (effect->formType == 0x2b) {
                     Struct_1405d5c80_effectData* effectData = (Struct_1405d5c80_effectData*)(*(char**)&((TESNPC*)effect)->race);  // src: GUESS (low)
                     if (effectData) {
-                        if (effectData->unk128 == 3)
+                        if (effectData->bodySize == 3)
                             this->summonsExtraLargeCreature = 1;
                     }
                 }

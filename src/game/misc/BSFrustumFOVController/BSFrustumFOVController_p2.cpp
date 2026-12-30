@@ -29,7 +29,7 @@ struct TagScope {
 BSFrustumFOVController* BSFrustumFOVController::Create() {
     SKD_FN(140f8d8c0);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsBlock->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot, 0x3f);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

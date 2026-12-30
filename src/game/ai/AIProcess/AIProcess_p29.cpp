@@ -368,7 +368,7 @@ namespace {
 // Struct_1406ffeb0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ffeb0_p_2 {
     unsigned char _pad_0[0x3FA];
-    short unk3FA;  // 3FA
+    short secondReplacedItemType;  // 3FA  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ffeb0_p_2) == 0x3FC, "Struct_1406ffeb0_p_2 layout");
 }
@@ -398,7 +398,7 @@ namespace {
 // Struct_140700e70_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140700e70_p {
     unsigned char _pad_0[0x214];
-    unsigned char unk214[0x4];  // 214  src: SHAPE (embedded object: address only)
+    unsigned char playerActionReaction[0x4];  // 214  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HighProcessData)
 };
 static_assert(sizeof(Struct_140700e70_p) == 0x218, "Struct_140700e70_p layout");
 }
@@ -542,7 +542,7 @@ namespace {
 // Struct_140724430_formData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140724430_formData {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float speed;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140724430_formData) == 0x8, "Struct_140724430_formData layout");
 }
@@ -552,7 +552,7 @@ struct Struct_140724430_form {
     unsigned char _pad_0[0x168];
     void* formData;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x2E];
-    unsigned char unk19E;  // 19E
+    unsigned char flags;  // 19E  src: GUESS (low)
     unsigned char _pad_19F[0x1];
 };
 static_assert(sizeof(Struct_140724430_form) == 0x1A0, "Struct_140724430_form layout");
@@ -577,7 +577,7 @@ namespace {
 // Struct_1407270f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407270f0_p {
     unsigned char _pad_0[0x2CC];
-    unsigned char unk2CC[0x4];  // 2CC  src: SHAPE (embedded object: address only)
+    unsigned char scriptRefractPower[0x4];  // 2CC  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MiddleHighProcessData)
 };
 static_assert(sizeof(Struct_1407270f0_p) == 0x2D0, "Struct_1407270f0_p layout");
 }
@@ -585,7 +585,7 @@ namespace {
 // Struct_140727eb0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140727eb0_obj {
     unsigned char _pad_0[0xEC];
-    unsigned int unkEC;  // EC
+    unsigned int bleedoutAttacker;  // EC  src: GUESS (low) (field of MiddleHighProcessData)
 };
 static_assert(sizeof(Struct_140727eb0_obj) == 0xF0, "Struct_140727eb0_obj layout");
 }
@@ -883,8 +883,8 @@ HighProcessData* AIProcess::SetHighSlotIfUnset(int slotIndex /* src: GUESS (high
             if ((int16_t)*(short*)&p->replacedItemTypes == -1)
                 *(short*)&p->replacedItemTypes = newIndex;
         } else if (slotIndex == 1) {
-            if ((int16_t)(((Struct_1406ffeb0_p_2*)p)->unk3FA) == -1)
-                (((Struct_1406ffeb0_p_2*)p)->unk3FA) = newIndex;
+            if ((int16_t)(((Struct_1406ffeb0_p_2*)p)->secondReplacedItemType) == -1)
+                (((Struct_1406ffeb0_p_2*)p)->secondReplacedItemType) = newIndex;
         }
     }
     return p;
@@ -972,7 +972,7 @@ uint32_t AIProcess::GetPlayerActionReactionType() {
     const void* procSelf = (const void*)this;
     const Struct_140700e70_p* p = (Struct_140700e70_p*)*(const char**)&((AIProcess*)procSelf)->high;
     if (p)
-        return *(const uint32_t*)&p->unk214;
+        return *(const uint32_t*)&p->playerActionReaction;
     return 0;
 }
 
@@ -1138,10 +1138,10 @@ void AIProcess::SetAttackSpeedMultiplier(bool enable /* src: GUESS (medium) */) 
     InventoryEntryData* formRef = proc->rightHand;  // src: GUESS (medium) -- handle to the form
     if (formRef && proc->bothHands) {
         Struct_140724430_form* form = (Struct_140724430_form*)formRef->object;  // src: GUESS (low)
-        if ((form->unk19E & 2) && enable) {
+        if ((form->flags & 2) && enable) {
             Struct_140724430_formData* formData = (Struct_140724430_formData*)form->formData;  // src: GUESS (low)
             if (formData)
-                proc->equippedWeight = 1.0f / formData->unk04;
+                proc->equippedWeight = 1.0f / formData->speed;
             else
                 proc->equippedWeight = 1.0f / g_TESFile_LoadDNAMData_float;
             return;
@@ -1204,7 +1204,7 @@ float AIProcess::GetScriptRefractionPower() {
     const void* self = (const void*)this;
     const Struct_1407270f0_p* p = (Struct_1407270f0_p*)*reinterpret_cast<const char* const*>(static_cast<const char*>(self) + 0x8);
     if (p)
-        return *(const float*)&p->unk2CC;
+        return *(const float*)&p->scriptRefractPower;
     return 0.0f;
 }
 
@@ -1238,7 +1238,7 @@ uint32_t* AIProcess::GetBleedoutAttacker(uint32_t* out /* src: GUESS (high) (cal
     Holder* self /* src: GUESS (medium) (holder whose data pointer may be null) */ = (Holder*)this;
     Struct_140727eb0_obj* obj = (Struct_140727eb0_obj*)self->data;  // src: GUESS (low) (object whose +0xEC holds the value)
     if (obj)
-        *out = obj->unkEC;
+        *out = obj->bleedoutAttacker;
     else
         *out = BSUntypedPointerHandle_16_10_hNull;  // global default used when there is no object
     return out;

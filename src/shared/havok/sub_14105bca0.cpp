@@ -11,15 +11,15 @@ namespace {
 // Struct_14105bca0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105bca0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105bca0_self) == 0x18, "Struct_14105bca0_self layout");
 }
 extern "C" int sub_14105bca0(Struct_14105bca0_self* self, Opaque_14105bca0_request* request /* src: GUESS (low) */, Opaque_14105bca0_context* context /* src: GUESS (low) */) {
     int flag = 1;  // src: GUESS (medium) passed by address to the callee, which may write it
-    int result = (((int (*)(void*, void*, void*, int*, int))self->unk10))(self, request, context, &flag, 1);  // src: GUESS (medium)
-    self->unk08 += result;  // accumulates the callee result into a running total
+    int result = (((int (*)(void*, void*, void*, int*, int))self->readFn))(self, request, context, &flag, 1);  // src: GUESS (medium)
+    self->position += result;  // accumulates the callee result into a running total
     return result;
 }

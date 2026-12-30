@@ -79,8 +79,8 @@ extern "C" char DAT_14331e040[];
 namespace {
 // Struct_140f6fa90_keys: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6fa90_keys {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float time;                        // 00  src: GUESS (medium)
+    float rotation;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6fa90_keys) == 0x8, "Struct_140f6fa90_keys layout");
 }
@@ -226,8 +226,8 @@ void* NiRotKey::GenInterpDefault(void* out__p, float x /* src: GUESS (medium) */
     Struct_140f6fa90_keys* keys /* src: GUESS (medium) */ = (Struct_140f6fa90_keys*)keys__p;
     if (count) {
         // Clamp to the first key: copy its 16-byte record.
-        if (x < keys->unk00) {
-            _mm_storeu_ps((float*)out, _mm_loadu_ps(&keys->unk04));
+        if (x < keys->time) {
+            _mm_storeu_ps((float*)out, _mm_loadu_ps(&keys->rotation));
             return out;
         }
         unsigned lastOffset = stride * (count - 1);  // src: GUESS (medium)

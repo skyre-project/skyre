@@ -124,7 +124,7 @@ static inline char* bucketEnd(char* a1) {
 namespace {
 // Struct_141200960_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141200960_entry {
-    unsigned int unk00;                 // 00
+    unsigned int navMeshID;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long gridVal;           // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -212,7 +212,7 @@ namespace {
 struct Struct_141200bc0_entry {
     unsigned int navMeshID;             // 00  // src: FO4_PDB (confidence: medium) (BSNavmeshInfo::NavMeshID)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* losGrid;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141200bc0_entry) == 0x18, "Struct_141200bc0_entry layout");
@@ -223,7 +223,7 @@ namespace {
 // Struct_141200530_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141200530_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141200530_obj) == 0x10, "Struct_141200530_obj layout");
@@ -447,7 +447,7 @@ char BSPathingLOSGridMap::SetSeenTrianglesFromLOSMap(Struct_141203070** losMapHo
                 if (entry->next != nullptr) {
                     char* sentinel = *(char**)&this->navMeshToLOSGridMap.sentinel;
                     do {
-                        if (entry->unk00 == key) {
+                        if (entry->navMeshID == key) {
                             gridVal = entry->gridVal;
                             goto found;
                         }
@@ -507,7 +507,7 @@ char BSPathingLOSGridMap::IsLocationSeen(Struct_141200bc0* keyRef /* src: GUESS 
         if ((char*)entry == (char*)this->navMeshToLOSGridMap.sentinel)
             return 0;
     }
-    return BSPathingLOSGrid_IsLocationSeen((char*)entry->unk08, (char*)keyRef);
+    return BSPathingLOSGrid_IsLocationSeen((char*)entry->losGrid, (char*)keyRef);
 }
 
 // sub_141200530  name: BSPathingLOSGridMap::ClearAndReleaseRefs  // src: GUESS (confidence: low) (resets +0x38, runs locked section at +0x78, collects then releases held refs via scrap array)
@@ -544,7 +544,7 @@ void BSPathingLOSGridMap::ClearAndReleaseRefs() {
       unsigned remaining = scrapCounts[0];  // src: GUESS (medium) (loop counter over held refs)
       do {
         Struct_141200530_obj* obj = (Struct_141200530_obj*)*refs;  // src: GUESS (medium) (held object, released below)
-        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+        if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
           ((PolymorphicObject*)obj)->DeletingDtor(1);
         ++refs;
         --remaining;

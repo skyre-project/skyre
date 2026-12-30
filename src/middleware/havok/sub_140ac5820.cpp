@@ -5,7 +5,7 @@ namespace {
 // Struct_140ac5820_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac5820_a1 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac5820_a1) == 0x10, "Struct_140ac5820_a1 layout");
 }
@@ -14,7 +14,7 @@ extern "C" void hkMapBase_remove_c58a0(void* self, long long v);  // 140ac58a0
 
 extern "C" int sub_140ac5820(Struct_140ac5820_a1* self /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */, long long value /* src: GUESS (low) */) {
     long long v = hkMultiMap_int_findPair(self, key, value);
-    if ((int)v > self->unk0C)
+    if ((int)v > self->hashMask)
         return 1;
     hkMapBase_remove_c58a0(self, v);
     return 0;

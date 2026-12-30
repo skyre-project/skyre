@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d8dde0_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d8dde0_records {
-    long long unk00;                    // 00
+    long long entries;                    // 00  src: GUESS (medium)
     long long count;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8dde0_records) == 0x10, "Struct_140d8dde0_records layout");
@@ -17,7 +17,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140d8dde0(Struct_140d8dde0_records* records /* src: GUESS (medium) */) {
     long long count = records->count;  // src: GUESS (medium)
     if (count) {
-        char* cur = (char*)records->unk00 + 0x38 * count - 0x10;  // src: GUESS (medium)
+        char* cur = (char*)records->entries + 0x38 * count - 0x10;  // src: GUESS (medium)
         do {
             if (*(void**)cur)
                 GRefCountNTSImpl_Release(*(void**)cur);
@@ -26,5 +26,5 @@ extern "C" long long sub_140d8dde0(Struct_140d8dde0_records* records /* src: GUE
         } while (count);
     }
     GMemoryHeap* obj = GMemory_pGlobalHeap;  // src: GUESS (medium)
-    return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)records->unk00);
+    return ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)records->entries);
 }

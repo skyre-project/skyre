@@ -8,8 +8,8 @@ namespace {
 // Struct_140f1a740_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1a740_table {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x306C];        // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk3080[0x8];         // 3080  src: SHAPE (embedded object: address only)
+    unsigned char records[0x306C];        // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];         // 3080  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1a740_table) == 0x3088, "Struct_140f1a740_table layout");
 }
@@ -19,9 +19,9 @@ extern "C" char* DAT_14331dbe8;
 
 extern "C" void sub_140f1a740() {
     Struct_140f1a740_table* table = (Struct_140f1a740_table*)g_GetOrCreateSingletonPool_ptr;  // src: GUESS (medium) global cache table
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&table->unk3080;  // src: GUESS (medium) lock guarding the table
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&table->lock;  // src: GUESS (medium) lock guarding the table
     EnterCriticalSection(cs);
-    char* record = (char*)&table->unk14;  // src: GUESS (medium) first 0x18-byte record
+    char* record = (char*)&table->records;  // src: GUESS (medium) first 0x18-byte record
     size_t remaining = 0x201;  // src: GUESS (medium) 513 records
     do {
         unsigned entryCount = *(uint16_t*)(record - 2);  // src: GUESS (medium) entries in this record

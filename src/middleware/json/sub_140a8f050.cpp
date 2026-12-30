@@ -6,7 +6,7 @@ namespace {
 // Struct_140a8f050_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a8f050_a1 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char allowComments[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a8f050_a1) == 0xC0, "Struct_140a8f050_a1 layout");
 }
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140a8f050_a1) == 0xC0, "Struct_140a8f050_a1 layout")
 extern "C" char Json_Reader_readToken(char* a1, unsigned int* token);  // 140a8c060
 
 extern "C" char sub_140a8f050(Struct_140a8f050_a1* self /* src: GUESS (medium) */, unsigned int* token /* src: GUESS (medium) */) {
-    if (!*(char*)&self->unkB8)
+    if (!*(char*)&self->allowComments)
         return Json_Reader_readToken((char*)self, token);
     char result;
     do {

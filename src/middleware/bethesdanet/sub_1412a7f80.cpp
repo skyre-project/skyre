@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1412a7f80_a2) == 0x19F8, "Struct_1412a7f80_a2 layout
 namespace {
 // Struct_1412a7f80_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7f80_v4 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callable[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char callableStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
@@ -61,7 +61,7 @@ struct DelPair {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_1412a7f80(long long* out /* src: GUESS (medium) */, Struct_1412a7f80_a2* object /* src: GUESS (low) */) {
     Struct_1412a7f80_v4* newCallback = (Struct_1412a7f80_v4*)g_bnet_ModDetails_dtor_pItem(0x19F8);
-    newCallback->unk00 = vtbl_141ad7d60;
+    newCallback->vtbl = vtbl_141ad7d60;
     long long* dst = (long long*)&newCallback->callable;
     dst[0] = 0;
     dst[1] = 0;
@@ -98,7 +98,7 @@ extern "C" long long* sub_1412a7f80(long long* out /* src: GUESS (medium) */, St
     bnet_DocumentStatus_ctor_abbe0((char*)&newCallback->documentStatus, (char*)&object->documentStatus);
     newCallback->unk19E8 = object->unk19E8;
     newCallback->unk19F0 = object->unk19F0;
-    newCallback->unk00 = vtbl_141ad7d80;
+    newCallback->vtbl = vtbl_141ad7d80;
     out[0] = (long long)newCallback;
     out[1] = (long long)&bnet_DeleteObject_a8f60;
     return out;

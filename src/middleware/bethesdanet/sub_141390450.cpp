@@ -7,7 +7,7 @@
 namespace {
 // Struct_141390450_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141390450_b {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int useCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -26,7 +26,7 @@ extern "C" void** sub_141390450(void** self) {
     self[2] = 0;
     Struct_141390450_b* b = (Struct_141390450_b*)g_bnet_ModDetails_dtor_pItem(0x38);
     b->useCount = 1;
-    b->unk00 = vtbl_141ae87c8;
+    b->vtbl = vtbl_141ae87c8;
     try {
         bnet_CriticalSection_ctor(&b->lock);
     } catch (...) { throw; }

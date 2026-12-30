@@ -15,7 +15,7 @@ namespace {
 // Struct_140ba70a0_addedBodies: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba70a0_addedBodies {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int count;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba70a0_addedBodies) == 0x18, "Struct_140ba70a0_addedBodies layout");
 }
@@ -33,7 +33,7 @@ extern "C" void hkQueue_hkpRigidBody_releaseMemory(char* obj);  // 140ba7570
 extern "C" void** sub_140ba70a0(hkpBallGun* self, __int64 flags, __int64 a3, __int64 a4) {
     unsigned char removeOut;
     *(void**)self = hkpBallGun_vftable;
-    while (((Struct_140ba70a0_addedBodies*)self->addedBodies)->unk14) {
+    while (((Struct_140ba70a0_addedBodies*)self->addedBodies)->count) {
         Struct_140ba70a0* addedBodies = (Struct_140ba70a0*)self->addedBodies;
         __int64 unk0C = addedBodies->head;
         hkpRigidBody* rigidBody = (hkpRigidBody*)((void**)addedBodies->entries)[unk0C];

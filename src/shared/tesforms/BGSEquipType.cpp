@@ -14,7 +14,7 @@ namespace {
 // Struct_1401d74a0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401d74a0_self {
     unsigned char _pad_0[0x19D];
-    signed char unk19D;  // 19D
+    signed char subType;  // 19D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d74a0_self) == 0x19E, "Struct_1401d74a0_self layout");
 }
@@ -111,7 +111,7 @@ int BGSEquipType::GetEquipTypeID(TESBoundObject* self) {
         if (typeByte == 0x1a) return 10;
         if (typeByte == 0x1f) return 0xb;
         if (typeByte == 0x29) {
-            signed char subType = ((Struct_1401d74a0_self*)self)->unk19D;  // src: GUESS (medium): sub-type byte at +0x19d
+            signed char subType = ((Struct_1401d74a0_self*)self)->subType;  // src: GUESS (medium): sub-type byte at +0x19d
             int result = ((int)subType & 0xffff) + 3;  // src: GUESS (low): category code for subtypes >= 9
             if (subType < 9) result = (result & 0xffff0000) | ((int)subType & 0xffff);
             return result;

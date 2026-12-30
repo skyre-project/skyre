@@ -16,7 +16,7 @@ namespace {
 // Struct_14073a160_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14073a160_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* baseRTTI;  // 08  src: GUESS (medium)
 };
 }
 struct BSFaceGenNiNode;
@@ -46,7 +46,7 @@ void Character::SetFaceGenData(void* form /* src: GUESS (high) */, BSFaceGenNiNo
             ext = (BSFaceGenNiNode*)extObj;
             if (extObj) {
                 bool found = false;  // src: GUESS (high)
-                for (void** node = (void**)extObj->GetRTTI(); node; node = (void**)((Struct_14073a160_node*)node)->unk08) {  // src: GUESS (medium) RTTI chain walk
+                for (void** node = (void**)extObj->GetRTTI(); node; node = (void**)((Struct_14073a160_node*)node)->baseRTTI) {  // src: GUESS (medium) RTTI chain walk
                     if (node == (void**)BSFaceGenNiNode_ms_RTTI) {
                         found = true;
                         break;

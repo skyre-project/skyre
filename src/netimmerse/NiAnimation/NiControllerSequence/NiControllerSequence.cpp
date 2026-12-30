@@ -148,8 +148,8 @@ namespace {
 // Struct_140f57ed0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f57ed0_e {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18;                // 18
+    void* blendInterpolator;                        // 10  src: GUESS (medium)
+    unsigned char blendIndex;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140f57ed0_e) == 0x20, "Struct_140f57ed0_e layout");
@@ -541,7 +541,7 @@ NiObject* NiControllerSequence::CreateClone(void* cloning__p /* src: GUESS (medi
     SKD_FN(140f53f60);
     NiCloningProcess* cloning = (NiCloningProcess*)cloning__p;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium) TLS thread-tag slot
+    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium) TLS thread-tag slot
     TagScope_140f53f60 g(tagSlot, 0x3F);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -970,9 +970,9 @@ char NiControllerSequence::Deactivate(float easeOutTime /* src: GUESS (high) */,
             this->partnerSequence = nullptr;
             for (; i < this->arraySize; ++i) {
                 Struct_140f57ed0_e* e = &((Struct_140f57ed0_e*)this->interpArray.unk00)[(unsigned long long)i];  // src: GUESS (low)
-                NiBlendInterpolator* obj = (NiBlendInterpolator*)e->unk10;
+                NiBlendInterpolator* obj = (NiBlendInterpolator*)e->blendInterpolator;
                 if (obj)
-                    obj->RemoveInterpInfo(e->unk18);
+                    obj->RemoveInterpInfo(e->blendIndex);
             }
             retVal = 1;
         }

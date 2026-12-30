@@ -84,8 +84,8 @@ struct TESActorBaseData;
 namespace {
 // Struct_14078e270_range: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14078e270_range {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float experience;                        // 00  src: GUESS (medium)
+    float levelThreshold;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078e270_range) == 0x8, "Struct_14078e270_range layout");
 }
@@ -226,7 +226,7 @@ void CharacterProgression::BeginLevelUp(s64 unused /* src: GUESS (low) */) {
     SKD_FN(14078e270);
     PlayerCharacter__PlayerSkills* rangeRef /* src: GUESS (low) */ = (PlayerCharacter__PlayerSkills*)this;
     Struct_14078e270_range* range = (Struct_14078e270_range*)rangeRef->data;  // src: GUESS (medium) float pair {min, max}
-    if (range->unk04 <= range->unk00) {
+    if (range->levelThreshold <= range->experience) {
         BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
         audioMgr->Precache("UILevelUp", 0x1A);
         unsigned short level = ((unsigned short (*)(char*))Actor_GetLevel)((char*)g_pPlayer);  // src: GUESS (medium)

@@ -13,7 +13,7 @@ namespace {
 // Struct_140369180_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140369180_DAT_143230778 {
     unsigned char _pad_0[0x8E8];
-    float unk8E8;  // 8E8
+    float givenGiftsValue;  // 8E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140369180_DAT_143230778) == 0x8EC, "Struct_140369180_DAT_143230778 layout");
 }
@@ -27,10 +27,10 @@ extern "C" char DAT_14183ef18[];
 
 extern "C" char sub_140369180(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unusedArg2 /* src: GUESS (low) */, TESObjectREFR* unusedArg3 /* src: GUESS (low) */, TESObjectREFR* unusedArg4 /* src: GUESS (low) */, Script* unusedArg5 /* src: GUESS (low) */, ScriptLocals* unusedArg6 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index
-    double giftValue = ((Struct_140369180_DAT_143230778*)g_pPlayer)->unk8E8;  // src: GUESS (medium) float widened to double
+    double giftValue = ((Struct_140369180_DAT_143230778*)g_pPlayer)->givenGiftsValue;  // src: GUESS (medium) float widened to double
     *outValue = giftValue;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) per-thread block
-    if (tlsBase->unk600)
+    if (tlsBase->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_ValueOfGivenGiftsF, giftValue);
     return 1;
 }

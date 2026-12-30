@@ -36,7 +36,7 @@ namespace {
 // Struct_1407c40d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c40d0_self {
     unsigned char _pad_0[0x44];
-    float unk44;  // 44
+    float detectionQueuedTimeStamp;  // 44  src: GUESS (medium)
 };
 }
 // Opaque_1407c40d0_callResult: an object the code only passes on; src: SHAPE (class not known)
@@ -89,7 +89,7 @@ void* ActorKnowledge::SaveGame(BGSSaveGameBuffer* ctx /* src: GUESS (low) */) {
     value = self->formID;
     ctx->WriteObjectHandle((unsigned*)&value, 0);
     ((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)ctx, &self->data, 4, 4, 0);
-    AITimeStamp_SaveGame(&((Struct_1407c40d0_self*)self)->unk44, ctx);
+    AITimeStamp_SaveGame(&((Struct_1407c40d0_self*)self)->detectionQueuedTimeStamp, ctx);
     bool hasPtr = *(long long*)&static_cast<BSHandleRefObject&>(*self) != 0;  // src: GUESS (medium)
     Opaque_1407c40d0_callResult* callResult = (Opaque_1407c40d0_callResult*)((Fn5)BGSSaveGameBuffer_SaveDataEndian)((char*)ctx, &hasPtr, 1, 1, 0);  // src: GUESS (low)
     if (hasPtr)

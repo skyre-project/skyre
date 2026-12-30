@@ -9,7 +9,7 @@ namespace {
 // Struct_14014b510_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014b510_a1 {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
+    char* linkedForm;                        // 30  src: GUESS (low)
     unsigned char _pad_38[0x48];
     int index;                          // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
@@ -24,7 +24,7 @@ extern "C" char sub_14014b510(Struct_14014b510_a1* form /* src: GUESS (medium) *
   if (!result) {
     int idx = form->index;
     if (((Struct_g_EffectItem_GetScript_data_el*)g_EffectItem_GetScript_data)[(long long)idx].unk00 == 4) {
-      TESForm* v = (TESForm*)form->unk30;
+      TESForm* v = (TESForm*)form->linkedForm;
       if (!v || v->formType != 4)
         v = 0;
       return (char)((char*)keyword == (char*)v);

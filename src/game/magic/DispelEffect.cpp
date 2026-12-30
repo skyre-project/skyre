@@ -97,7 +97,7 @@ DispelEffect* DispelEffect::DeletingDtor(unsigned int flags /* src: GUESS (high)
 DispelEffect* DispelEffect::Instantiate(TESObjectREFR* initA /* src: GUESS (low) */, MagicItem* initB /* src: GUESS (low) */, long long initC /* src: GUESS (low) */) {
     SKD_FN(1405c6520);
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&threadLocals[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope scope(tagSlot);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

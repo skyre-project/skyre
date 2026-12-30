@@ -5,7 +5,7 @@ namespace {
 // Struct_141465ef0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465ef0_p {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x8];  // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141465ef0_p) == 0x170, "Struct_141465ef0_p layout");
 }
@@ -18,7 +18,7 @@ extern "C" bool sub_141465ef0(Struct_141465ef0_p* p) {
     b = ((unsigned char*)p)[0x10];
     if (!b)
         return false;
-    if (!bnet_AsyncOperationProxy_IsPending(&p->unk168))
+    if (!bnet_AsyncOperationProxy_IsPending(&p->operation))
         return true;
     return false;
 }

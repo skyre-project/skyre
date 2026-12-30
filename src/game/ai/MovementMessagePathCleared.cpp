@@ -12,7 +12,7 @@ namespace {
 // Struct_1412370d0_refSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1412370d0_refSlot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct MovementControllerAI;
@@ -90,7 +90,7 @@ MovementMessagePathCleared* MovementMessagePathCleared::Construct_1412370d0(s64*
     *(void* volatile*)this = vtbl_141aca2f0;
     *(long long*)&this->request = *refSlot;
     if (*refSlot)
-        _InterlockedIncrement((volatile long*)&((Struct_1412370d0_refSlot*)(*refSlot))->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_1412370d0_refSlot*)(*refSlot))->refCount[0]);
     *(void* volatile*)this = vtbl_141aca398;
     *(volatile long**)&this->path = *countedSlot;
     if (*countedSlot)

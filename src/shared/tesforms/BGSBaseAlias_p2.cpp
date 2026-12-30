@@ -109,8 +109,8 @@ static_assert(sizeof(Struct_1403dffb0_bucketNode) == 0x18, "Struct_1403dffb0_buc
 namespace {
 // Struct_1403dffb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dffb0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long alias;           // 00  src: GUESS (medium)
+    unsigned int forceToAlias;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -249,8 +249,8 @@ unsigned int BGSBaseAlias::FindValue_1403dffb0() {
         if (node->next) {
             bool found = false;
             do {
-                if (node->unk00 == (unsigned long long)key) {
-                    result = node->unk08;
+                if (node->alias == (unsigned long long)key) {
+                    result = node->forceToAlias;
                     found = true;
                 } else {
                     node = (Struct_1403dffb0_node*)node->next;

@@ -8,7 +8,7 @@
 namespace {
 // Struct_140fdf410_flag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fdf410_flag {
-    unsigned char unk00;  // 00
+    unsigned char hasParticleSystem;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140fdf410_flag) == 0x8, "Struct_140fdf410_flag layout");
@@ -31,7 +31,7 @@ namespace {
 // Struct_140fdf410_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fdf410_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -52,7 +52,7 @@ extern "C" unsigned int sub_140fdf410(BSFadeNode* self /* src: GUESS (medium) */
         }
         listNode = listNode->next;
     }
-    flag->unk00 = found ? 1 : 0;
+    flag->hasParticleSystem = found ? 1 : 0;
     unsigned int result = found ? 1u : 0u;  // src: GUESS (medium)
     Struct_140fdf410_node* node = (Struct_140fdf410_node*)((void* (*)(void*))(*(const BSFadeNode_vtbl**)self)->AsNode)(self);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (node == 0) return result;
@@ -62,7 +62,7 @@ extern "C" unsigned int sub_140fdf410(BSFadeNode* self /* src: GUESS (medium) */
     u64 off = 0;  // src: GUESS (high) (byte offset into child array)
     do {
         if (result == 1) return result;
-        BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->unk118 + off);  // src: GUESS (medium)
+        BSFadeNode* child = (BSFadeNode*)*(void**)((char*)node->children + off);  // src: GUESS (medium)
         result = sub_140fdf410(child, flag);
         off += 8;
         ++i;

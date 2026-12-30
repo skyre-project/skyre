@@ -19,7 +19,7 @@ struct Struct_14086f060_current;
 namespace {
 // Struct_140304050_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140304050_next {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140304050_next) == 0x8, "Struct_140304050_next layout");
 }
@@ -177,7 +177,7 @@ void** BSScrapMap::Destruct_140304050() {
         node = ((char**)this->buckets)[(u64)i];
         while (node) {
             next = (Struct_140304050_next*)node;
-            node = (char*)next->unk00;
+            node = (char*)next->next;
             // Virtual hooks release the node's payload and then the node itself.
             (*(void (**)(char*, char*))(*(char**)this + 0x20))((char*)this, (char*)next);
             (*(void (**)(char*, char*))(*(char**)this + 0x30))((char*)this, (char*)next);
@@ -247,7 +247,7 @@ void** BSScrapMap::Destruct_BGSImpactData() {
         char** node = *ARRAY_ELEMENT(char**, this->buckets, bucketIndex);  // src: GUESS (medium)
         while (node) {
             Struct_140304050_next* entry = (Struct_140304050_next*)node;  // src: GUESS (medium)
-            node = (char**)entry->unk00;
+            node = (char**)entry->next;
             // vfuncs 0x20 / 0x30 release the entry's contents and its node
             ((void (*)(void*, void*))(*(const BSMapBase_vtbl**)this)->ClearValue)(this, entry);
             ((void (*)(void*, void*))(*(const BSMapBase_vtbl**)this)->DeleteItem)(this, entry);

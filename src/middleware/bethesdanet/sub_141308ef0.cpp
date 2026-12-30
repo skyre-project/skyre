@@ -5,7 +5,7 @@ namespace {
 // Struct_141308ef0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308ef0_a1 {
     unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
+    void* connection;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141308ef0_a1) == 0xC0, "Struct_141308ef0_a1 layout");
 }
@@ -13,5 +13,5 @@ extern "C" bool bnet_Connection_IsConnected(void* p);  // 141396630
 extern "C" bool sub_1413967a0(void* p);
 
 extern "C" bool sub_141308ef0(Struct_141308ef0_a1* self /* src: GUESS (medium) */) {
-    return bnet_Connection_IsConnected(self->unkB8) && !sub_1413967a0(self->unkB8);
+    return bnet_Connection_IsConnected(self->connection) && !sub_1413967a0(self->connection);
 }

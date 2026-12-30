@@ -6,7 +6,7 @@ namespace {
 // Struct_141484c90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141484c90_a1 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141484c90_a1) == 0x68, "Struct_141484c90_a1 layout");
 }
@@ -19,8 +19,8 @@ extern "C" float sub_141484c90(Struct_141484c90_a1* self /* src: GUESS (high) */
     char* obj = (char*)self - 0x18;
     if ((*(unsigned char (**)(void*))(*(char**)obj + 0x30))(obj))
         return kFloat_1_copy10;
-    if (bnet_AsyncOperationProxy_IsPending((char*)&self->unk60)) {
-        float r = bnet_AsyncOperationProxy_GetProgress((char*)&self->unk60);
+    if (bnet_AsyncOperationProxy_IsPending((char*)&self->operation)) {
+        float r = bnet_AsyncOperationProxy_GetProgress((char*)&self->operation);
         return r * kFloat_0p5_copy3;
     }
     return kFloat_0p5_copy3;

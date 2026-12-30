@@ -5,7 +5,7 @@ namespace {
 // Struct_141339b70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141339b70_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141339b70_self) == 0x10, "Struct_141339b70_self layout");
 }
@@ -26,7 +26,7 @@ struct Tmp {
 extern "C" long long* sub_141339b70(Struct_141339b70_self* self, long long* out, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) {
     try {
         Tmp t;
-        Pair16 in = *(Pair16*)&self->unk08;
+        Pair16 in = *(Pair16*)&self->capturedState;
         long long* r = (long long*)bnet_std_Functional_ctor_32df0(&t, &in, buffer, room);
         out[0] = r[0];
         out[1] = r[1];

@@ -19,7 +19,7 @@ namespace {
 // Struct_140eb2360_pool: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140eb2360_pool {
     unsigned char _pad_0[0x80100];
-    signed char unk80100;  // 80100
+    signed char initialized;  // 80100  src: GUESS (low) (field of BucketTable)
 };
 static_assert(sizeof(Struct_140eb2360_pool) == 0x80101, "Struct_140eb2360_pool layout");
 }
@@ -138,7 +138,7 @@ void BSStringPool__Entry::release8() {
     if (s) {
         Entry* entry = (Entry*)(s - 0x18);  // src: GUESS (high)
         Struct_140eb2360_pool* pool = (Struct_140eb2360_pool*)BucketTable::GetSingleton();  // src: GUESS (medium)
-        if (pool->unk80100) {
+        if (pool->initialized) {
             unsigned observed = entry->flags;  // src: GUESS (medium)
             bool done;  // src: GUESS (high)
             do {

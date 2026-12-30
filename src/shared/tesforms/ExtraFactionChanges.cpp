@@ -16,7 +16,7 @@ namespace {
 // Struct_14017b1f0_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017b1f0_subobj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017b1f0_subobj) == 0x18, "Struct_14017b1f0_subobj layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140185a80_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140185a80_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char rank;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140185a80_entry) == 0x10, "Struct_140185a80_entry layout");
@@ -222,7 +222,7 @@ ExtraFactionChanges* ExtraFactionChanges::Construct_14017b1f0() {
     *(void**)this = vtbl_1417ea358;
     Struct_14017b1f0_subobj* subobj = (Struct_14017b1f0_subobj*)&this->factionChanges;  // src: GUESS (medium) first embedded sub-object at +0x10
     BSTArrayHeapAllocator_ctor((char*)subobj);
-    BSTArrayBase_ctor((char*)&subobj->unk10);  // second embedded sub-object at +0x20
+    BSTArrayBase_ctor((char*)&subobj->count);  // second embedded sub-object at +0x20
     this->crimeFaction = nullptr;
     *(unsigned char*)&this->removeCrimeFaction = 0;
     return this;  // src: GUESS (low)
@@ -273,7 +273,7 @@ unsigned ExtraFactionChanges::IsMemberActive(TESFaction* key /* src: GUESS (medi
     unsigned char val = 0xff;  // src: GUESS (medium) 0xff marks "not found"
     while ((char*)entry != endEntry) {
         if (*(unsigned long long*)entry == (unsigned long long)key) {
-            val = entry->unk08;
+            val = entry->rank;
             break;
         }
         val = 0xff;
@@ -296,7 +296,7 @@ bool ExtraFactionChanges::HasFactionRankNone(TESFaction* key /* src: GUESS (high
         if (found) break;
         found = *(unsigned long long*)entry == (unsigned long long)key;
         if (found)
-            val = entry->unk08;
+            val = entry->rank;
         else
             val = 0xff;  // src: GUESS (low)
         ++entry;

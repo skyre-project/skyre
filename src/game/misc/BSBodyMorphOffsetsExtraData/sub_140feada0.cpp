@@ -10,7 +10,7 @@ namespace {
 // Struct_140feada0_kids1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140feada0_kids1 {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -39,7 +39,7 @@ extern "C" char sub_140feada0(NiNode* self /* src: GUESS (medium) */, NiAVObject
                     long long byteOff = 0;  // src: GUESS (medium)
                     u64 remaining = count;  // src: GUESS (medium)
                     do {
-                        result = sub_140feada0((NiNode*)(*(void***)(byteOff + (char*)kids1->unk118)), (NiAVObject*)*(void***)(byteOff + (char*)kids2->unk118), factor, ctx);
+                        result = sub_140feada0((NiNode*)(*(void***)(byteOff + (char*)kids1->children)), (NiAVObject*)*(void***)(byteOff + (char*)kids2->children), factor, ctx);
                         byteOff += 8;
                         remaining--;
                     } while (remaining != 0);

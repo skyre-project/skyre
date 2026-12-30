@@ -8,7 +8,7 @@ namespace {
 // Struct_14052f290_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14052f290_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ extern "C" void sub_14052f290(clib::BSTArray<void>* arr /* src: GUESS (medium) *
         s64* slot = &((s64*)(*(char**)arr))[(unsigned long long)slotIndex];  // src: GUESS (medium) -- new element slot
         *slot = *src;
         long long refPtr = *src;  // src: GUESS (medium) -- pointer being stored
-        if (refPtr) _InterlockedIncrement((long*)&((Struct_14052f290_src*)refPtr)->unk08[0]);  // addref before publishing
+        if (refPtr) _InterlockedIncrement((long*)&((Struct_14052f290_src*)refPtr)->refCount[0]);  // addref before publishing
         *slot = refPtr;
     }
 }

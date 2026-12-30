@@ -13,7 +13,7 @@ struct Opaque_14055f110_nb;
 namespace {
 // Struct_14055f110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055f110_self {
-    void* unk00;                        // 00
+    void* buffer;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned int used;                 // 0C  src: GUESS (low)
 };
@@ -28,12 +28,12 @@ extern "C" Struct_14055f110* sub_14055f110(Struct_14055f110_self* self /* src: G
     // align4(n) + used
     unsigned newUsed = ((n + 3) & ~3u) + self->used;  // src: GUESS (high)
     if (newUsed > self->capacity) {
-        Opaque_14055f110_old* old = (Opaque_14055f110_old*)(self->unk00);  // src: GUESS (high)
+        Opaque_14055f110_old* old = (Opaque_14055f110_old*)(self->buffer);  // src: GUESS (high)
         unsigned doubledSize = newUsed * 2;  // src: GUESS (medium)
         u64 cap = (0x10 < doubledSize) ? doubledSize : 0x10;  // src: GUESS (medium)
         self->capacity = cap;
         Opaque_14055f110_nb* nb = (Opaque_14055f110_nb*)(MMAlloc(cap));  // src: GUESS (medium)
-        self->unk00 = nb;
+        self->buffer = nb;
         if (old) {
             try {
                 crt_memcpy_s_0c240(nb, self->capacity, old, self->used);

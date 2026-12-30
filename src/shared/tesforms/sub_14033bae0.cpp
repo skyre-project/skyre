@@ -20,7 +20,7 @@ extern "C" char sub_14033bae0(TESObjectREFR* self /* src: GUESS (low) */, BGSLoc
             // Per-thread block; flag at +0x600 enables logging.
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
             *outValue = floatValue;
-            if (tlsBlock->unk600)
+            if (tlsBlock->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, str_LocAliveCountF, (double)floatValue);
         }
     }

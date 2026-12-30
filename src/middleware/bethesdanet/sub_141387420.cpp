@@ -5,7 +5,7 @@ namespace {
 // Struct_141387420_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141387420_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sharedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141387420_a1) == 0x10, "Struct_141387420_a1 layout");
 }
@@ -27,7 +27,7 @@ struct CSGuard {
 extern "C" unsigned int sub_141387420(Struct_141387420_a1* self /* src: GUESS (medium) */, unsigned char a2) {
     long long out[2];
     CSGuard g;
-    bnet_SharedState_Lock_879b0((char*)&self->unk08, out);
+    bnet_SharedState_Lock_879b0((char*)&self->sharedState, out);
     long long obj = out[0];
     g.p = out[1];
     unsigned char r;

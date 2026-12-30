@@ -7,7 +7,7 @@ namespace {
 // Struct_140eb2e50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb2e50_owner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb2e50_owner) == 0x18, "Struct_140eb2e50_owner layout");
 }
@@ -41,7 +41,7 @@ struct TagScope {
 // Scoped TLS tag set to 8 around the registrations; returns the owner object.
 extern "C" char* sub_140eb2e50(Struct_140eb2e50_owner* owner /* src: GUESS (low) */, Opaque_140eb2e50_reserved2* reserved2 /* src: GUESS (low) */, Opaque_140eb2e50_reserved3* reserved3 /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     BSTArrayHeapAllocator_ctor(owner);  // src: GUESS (low)
-    BSTArrayBase_ctor(&owner->unk10);  // src: GUESS (low)
+    BSTArrayBase_ctor(&owner->count);  // src: GUESS (low)
     TagScope tag((int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 8);  // src: GUESS (medium)
     char* cur = FileFinder_pFinder;  // src: GUESS (medium)
     if (!cur)

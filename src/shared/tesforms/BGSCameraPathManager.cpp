@@ -28,7 +28,7 @@ namespace {
 // Struct_140318020_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140318020_self_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char loadedPaths[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140318020_self_2) == 0x28, "Struct_140318020_self_2 layout");
 }
@@ -123,7 +123,7 @@ long long BGSCameraPathManager::AddLoadedPath(BGSCameraPath* item /* src: GUESS 
     s64 ret;  // src: GUESS (medium) (never assigned, returned as-is)
     if (item) {
         // self+0x20 is the array base, self+0x32 is its u16 count; offsets are not header members.
-        BSTSparsePtrArray_SetAt((char*)((Struct_140318020_self_2*)self)->unk20, self->loadedPathArraySize, &((void*)item));
+        BSTSparsePtrArray_SetAt((char*)((Struct_140318020_self_2*)self)->loadedPaths, self->loadedPathArraySize, &((void*)item));
     }
     return ret;  // src: GUESS (low)
 }

@@ -11,8 +11,8 @@ namespace {
 // Struct_1410f1130_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410f1130_a1 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04
-    unsigned char unk08[0x8];           // 08
+    unsigned char y[0x4];           // 04  src: GUESS (medium)
+    unsigned char z[0x8];           // 08  src: GUESS (medium)
 };
 }
 
@@ -59,8 +59,8 @@ extern "C" unsigned int sub_1410f1130(hkgpConvexHull* hull /* src: GUESS (medium
             off += 0x10;
             ++i;
             *(__m128*)((char*)t.data + off - 0x10) = _mm_unpacklo_ps(
-                _mm_unpacklo_ps(_mm_load_ss((float*)src), _mm_load_ss((float*)&((Struct_1410f1130_a1*)src)->unk08[0])),
-                _mm_unpacklo_ps(_mm_load_ss((float*)&((Struct_1410f1130_a1*)src)->unk04[0]), _mm_setzero_ps()));
+                _mm_unpacklo_ps(_mm_load_ss((float*)src), _mm_load_ss((float*)&((Struct_1410f1130_a1*)src)->z[0])),
+                _mm_unpacklo_ps(_mm_load_ss((float*)&((Struct_1410f1130_a1*)src)->y[0]), _mm_setzero_ps()));
             src += points->stride;
         } while (i < points->count);
         n = t.count;

@@ -6,7 +6,7 @@ namespace {
 // Struct_1403ff4d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkpAllCdPointCollector at the same offsets
 struct Struct_1403ff4d0_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int earlyOutDistance;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* hits;                        // 10
@@ -25,7 +25,7 @@ extern "C" char DAT_141867190[];
 extern "C" void* sub_1403ff4d0(Struct_1403ff4d0_p* self /* src: GUESS (high) */) {
     Struct_1403ff4d0_p* p = self;
     try {
-        p->unk00 = hkpAllCdPointCollector_vftable;
+        p->vtbl = hkpAllCdPointCollector_vftable;
         p->hits = &p->inlineHits;
         p->capacityAndFlags = 0x80000008;
         p->hitCount = 0;

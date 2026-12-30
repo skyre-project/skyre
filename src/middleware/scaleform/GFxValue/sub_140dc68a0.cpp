@@ -25,7 +25,7 @@ struct Struct_140dc68a0_self {
     unsigned char _pad_28[0x8];
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
+    void* gasPrototypeGASAmpMarkerGASEnvironmentVtbl;                        // 68  src: GUESS (medium)
     void* unk70;                        // 70
     void* unk78;                        // 78
     unsigned char unk80;                // 80
@@ -91,10 +91,10 @@ extern "C" char* sub_140dc68a0(Struct_140dc68a0_self* self, long long** stringCo
     self->unkA0 = 0;
     self->__vftable = GASPrototype_GASAmpMarker_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASAmpMarker_GASEnvironment_vftable_20;
-    self->unk68 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_68;
-    GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, stringContext, constructor);
+    self->gasPrototypeGASAmpMarkerGASEnvironmentVtbl = GASPrototype_GASAmpMarker_GASEnvironment_vftable_68;
+    GASObject_SetConstMemberRaw((char*)&self->gasPrototypeGASAmpMarkerGASEnvironmentVtbl, (char*)self, stringContext, constructor);
     self->__vftable = DAT_141a36f40;
     self->objectInterfaceVtable = DAT_141a36f88;
-    self->unk68 = DAT_141a37030;
+    self->gasPrototypeGASAmpMarkerGASEnvironmentVtbl = DAT_141a37030;
     return (char*)self;
 }

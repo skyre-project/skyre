@@ -492,7 +492,7 @@ namespace {
 // Struct_1409bc600_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bc600_found {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bc600_found) == 0x38, "Struct_1409bc600_found layout");
 }
@@ -531,7 +531,7 @@ namespace {
 // Struct_141489580_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141489580_cur {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141489580_cur) == 0x20, "Struct_141489580_cur layout");
 }
@@ -617,7 +617,7 @@ struct Opaque_1414897b0_keyTarget;
 namespace {
 // Struct_1414897b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414897b0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* vm;                        // 08  src: GUESS (low) (field of BSScript__ObjectBindPolicy)
     void* handler;                        // 10  src: GUESS (low)
     unsigned long lock;                // 18  src: GUESS (medium)
@@ -1677,7 +1677,7 @@ char BSScript__ObjectBindPolicy::ClearBindingsForNode(char* node /* src: GUESS (
     if (found) {
         TESActorBaseData* last = (TESActorBaseData*)found;  // src: GUESS (low)
         for (;; last = (TESActorBaseData*)found) {
-            TESActorBaseData* entry = (TESActorBaseData*)&found->unk30;  // src: GUESS (medium)
+            TESActorBaseData* entry = (TESActorBaseData*)&found->actorBaseData;  // src: GUESS (medium)
             char ok = TESActorBaseData_GetTemplateUseFlag(entry, 9);  // src: GUESS (medium)
             ret = ok;
             if (!ok)
@@ -1755,7 +1755,7 @@ void BSScript__ObjectBindPolicy::ClearAllDiskLoadedBoundInfo() {
         do {
             if ((unsigned long long)cur >= tableEnd)
                 break;
-            if (cur->unk18)
+            if (cur->next)
                 found = true;
             else
                 ++cur;
@@ -1779,7 +1779,7 @@ void BSScript__ObjectBindPolicy::ClearAllDiskLoadedBoundInfo() {
             }
             do {
                 ++cur;
-            } while ((unsigned long long)cur < tableEnd && !cur->unk18);
+            } while ((unsigned long long)cur < tableEnd && !cur->next);
         } while ((char*)cur != scanEnd);
     }
     if (arr.size) {
@@ -1800,7 +1800,7 @@ void BSScript__ObjectBindPolicy::Reset() {
     SKD_FN(1414897b0);
     Struct_1414897b0_self* self /* src: GUESS (high) */ = (Struct_1414897b0_self*)this;
     TagScope_1414897b0 tag1(0x18);  // src: GUESS (low)
-    (*(void (**)(char*))((void**)self->unk00 + 4))((char*)self);
+    (*(void (**)(char*))((void**)self->vtbl + 4))((char*)self);
 
     SpinLockGuard_1414897b0 lockGuard((volatile unsigned long*)&self->lock);  // src: GUESS (low)
 

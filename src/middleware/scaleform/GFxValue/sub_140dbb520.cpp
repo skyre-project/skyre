@@ -9,7 +9,7 @@ namespace {
 // Struct_140dbb520_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbb520_v3 {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int localTimeOfDay;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbb520_v3) == 0x54, "Struct_140dbb520_v3 layout");
 }
@@ -22,7 +22,7 @@ extern "C" int sub_140dbb520(GASFnCall* fnCall) {
     if (GASFnCall_CheckThisPtr(fnCall, 0x23)) {
         Struct_140dbb520_v3* thisObject = (Struct_140dbb520_v3*)fnCall->ThisPtr;
         GASValue* resultValue = fnCall->Result;
-        int* p = thisObject ? (int*)&thisObject->unk50 : (int*)0x70;
+        int* p = thisObject ? (int*)&thisObject->localTimeOfDay : (int*)0x70;
         int x = *p;
         int m = x % 60000;
         char al = (unsigned)(((long long)0x10624dd3 * m) >> 32) >> 31;

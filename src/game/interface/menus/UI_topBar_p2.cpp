@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_14161f520_c_ptr) == 0xA8, "Struct_14161f520_c_ptr la
 namespace {
 // Struct_14161f520_sub_img: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161f520_sub_img {
-    Struct_14161f520_unk00* unk00;  // 00
+    Struct_14161f520_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float left;                        // 0C  src: GUESS (medium)
     unsigned int top;                 // 10  src: GUESS (medium)
@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_14161f520_sub_img) == 0x20, "Struct_14161f520_sub_im
 namespace {
 // Struct_14161f520_img2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161f520_img2 {
-    Struct_14161f520_unk00* unk00;  // 00
+    Struct_14161f520_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float left;                        // 0C  src: GUESS (medium)
     unsigned int top;                 // 10  src: GUESS (medium)
@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_14161f520_img2) == 0xB8, "Struct_14161f520_img2 layo
 namespace {
 // Struct_14161f520_img_main: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161f520_img_main {
-    Struct_14161f520_unk00* unk00;  // 00
+    Struct_14161f520_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     unsigned int right;                 // 14  src: GUESS (medium)
     unsigned int bottom;                 // 18  src: GUESS (medium)
@@ -308,7 +308,7 @@ tex1_done:
     *(u64*)&r_img2.x = 0;
     r_img2.w = imageWidth;
     r_img2.h = imageHeight;
-    (*(void (**)(void*, Rect*))(img2->unk00)->unk40)(img2, &r_img2);
+    (*(void (**)(void*, Rect*))(img2->vtbl)->unk40)(img2, &r_img2);
 
     float x_pos = kFloat_95 - (*(float*)&this->numberLabelWidth);
     float w_pos = x_pos + kFloat_70;
@@ -316,13 +316,13 @@ tex1_done:
     *(unsigned int*)&r_img2.y = 0x40a00000;
     r_img2.w = w_pos;
     *(unsigned int*)&r_img2.h = 0x42960000;
-    if ((void**)img2->unk00 == vtbl_141b59880) {
+    if ((void**)img2->vtbl == vtbl_141b59880) {
         img2->left = x_pos;
         img2->top = 0x40a00000;
         img2->right = w_pos;
         img2->bottom = 0x42960000;
     } else {
-        (*(void (**)(void*, Rect*))(img2->unk00)->unk40)(img2, &r_img2);
+        (*(void (**)(void*, Rect*))(img2->vtbl)->unk40)(img2, &r_img2);
     }
 
     UI_Button3* container;
@@ -367,13 +367,13 @@ tex1_done:
     r_c1.w = w_pos;
     *(unsigned int*)&r_c1.h = 0x42960000;
     Struct_14161f520_sub_img* sub_img = c_ptr->image;
-    if ((void**)sub_img->unk00 == vtbl_141b59880) {
+    if ((void**)sub_img->vtbl == vtbl_141b59880) {
         sub_img->left = x_pos;
         sub_img->top = 0x40a00000;
         sub_img->right = w_pos;
         sub_img->bottom = 0x42960000;
     } else {
-        (*(void (**)(void*, Rect*))(sub_img->unk00)->unk40)(sub_img, &r_c1);
+        (*(void (**)(void*, Rect*))(sub_img->vtbl)->unk40)(sub_img, &r_c1);
     }
 
     set_btn_callback((char*)this->iconContainer, (void*)sub_14161f0f0, this);
@@ -447,7 +447,7 @@ tex2_done:
     *(u64*)&r_main.x = 0;
     r_main.w = bannerWidth;
     r_main.h = bannerHeight;
-    (*(void (**)(void*, Rect*))(img_main->unk00)->unk40)(img_main, &r_main);
+    (*(void (**)(void*, Rect*))(img_main->vtbl)->unk40)(img_main, &r_main);
 
     _mm_storeu_ps(&r_main.x, kVec4_0_0_3840_160);
     if (*(void***)this == vtbl_141b5b818) {
@@ -460,11 +460,11 @@ tex2_done:
 
     _mm_storeu_ps(&r_main.x, kVec4_0_0_3840_160);
     img_main = (Struct_14161f520_img_main*)this->barImage;
-    if ((void**)img_main->unk00 == vtbl_141b59880) {
+    if ((void**)img_main->vtbl == vtbl_141b59880) {
         *(u64*)((Struct_14161f520_img_main_2*)img_main)->origin = 0;
         img_main->right = 0x45700000;
         img_main->bottom = 0x43200000;
     } else {
-        (*(void (**)(void*, Rect*))(img_main->unk00)->unk40)(img_main, &r_main);
+        (*(void (**)(void*, Rect*))(img_main->vtbl)->unk40)(img_main, &r_main);
     }
 }

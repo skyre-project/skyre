@@ -13,7 +13,7 @@ namespace {
 // Struct_14047fff0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14047fff0_this {
     unsigned char _pad_0[0xA4];
-    unsigned char unkA4;  // A4
+    unsigned char procedureCounters;  // A4  src: GUESS (medium)
 };
 }
 
@@ -216,7 +216,7 @@ void BGSProcedureSandboxExecState::PickProcedure(unsigned long long** pkgRefHold
                 newFlag = 0;
             }
             this->currentTargetMarker = newFlag;
-            ((Struct_14047fff0_this*)((char*)this + (long long)this->procedure))->unkA4 = 1;
+            ((Struct_14047fff0_this*)((char*)this + (long long)this->procedure))->procedureCounters = 1;
             if (this->procedure == 2) {
                 this->procedure = -1;
                 Opaque_14047fff0_oldRef* oldRef /* src: GUESS (medium) */ = 0;

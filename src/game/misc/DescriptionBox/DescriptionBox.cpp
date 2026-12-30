@@ -139,7 +139,7 @@ static_assert(sizeof(Struct_1415e8db0_container) == 0x68, "Struct_1415e8db0_cont
 namespace {
 // Struct_1415e8ed0_c58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c58 {
-    Struct_1415e8ed0_unk00_2* unk00;  // 00
+    Struct_1415e8ed0_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float left;                        // 0C  src: GUESS (medium)
     float top;                        // 10  src: GUESS (medium)
@@ -155,7 +155,7 @@ static_assert(sizeof(Struct_1415e8ed0_c58) == 0x68, "Struct_1415e8ed0_c58 layout
 namespace {
 // Struct_1415e8ed0_c60: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c60 {
-    Struct_1415e8ed0_unk00* unk00;  // 00
+    Struct_1415e8ed0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float left;                        // 0C  src: GUESS (medium)
     float top;                        // 10  src: GUESS (medium)
@@ -169,7 +169,7 @@ static_assert(sizeof(Struct_1415e8ed0_c60) == 0x20, "Struct_1415e8ed0_c60 layout
 namespace {
 // Struct_1415e8ed0_c68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c68 {
-    Struct_1415e8ed0_unk00* unk00;  // 00
+    Struct_1415e8ed0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     float right;                        // 14  src: GUESS (medium)
     float bottom;                        // 18  src: GUESS (medium)
@@ -181,7 +181,7 @@ static_assert(sizeof(Struct_1415e8ed0_c68) == 0x20, "Struct_1415e8ed0_c68 layout
 namespace {
 // Struct_1415e8ed0_c70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c70 {
-    Struct_1415e8ed0_unk00* unk00;  // 00
+    Struct_1415e8ed0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     float left;                        // 0C  src: GUESS (medium)
     float top;                        // 10  src: GUESS (medium)
@@ -195,7 +195,7 @@ static_assert(sizeof(Struct_1415e8ed0_c70) == 0x20, "Struct_1415e8ed0_c70 layout
 namespace {
 // Struct_1415e8ed0_c78: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c78 {
-    Struct_1415e8ed0_unk00_3* unk00;    // 00
+    Struct_1415e8ed0_unk00_3* vtbl;    // 00  src: GUESS (medium)
     bool isVisible;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
     float left;                        // 0C  src: GUESS (medium)
@@ -213,7 +213,7 @@ struct Struct_1415e8ed0_c80_70;
 namespace {
 // Struct_1415e8ed0_c80: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c80 {
-    Struct_1415e8ed0_unk00_3* unk00;    // 00
+    Struct_1415e8ed0_unk00_3* vtbl;    // 00  src: GUESS (medium)
     bool isVisible;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x67];
     Struct_1415e8ed0_c80_70* content;  // 70  src: GUESS (medium)
@@ -227,7 +227,7 @@ struct Struct_1415e8ed0_c90_70;
 namespace {
 // Struct_1415e8ed0_c90: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e8ed0_c90 {
-    Struct_1415e8ed0_unk00_3* unk00;    // 00
+    Struct_1415e8ed0_unk00_3* vtbl;    // 00  src: GUESS (medium)
     bool isVisible;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x67];
     Struct_1415e8ed0_c90_70* content;  // 70  src: GUESS (medium)
@@ -296,7 +296,7 @@ static_assert(sizeof(Struct_1415eb390_tex10_a) == 0x10, "Struct_1415eb390_tex10_
 namespace {
 // Struct_1415eb390_btn80_img: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415eb390_btn80_img {
-    Struct_1415e8ed0_unk00* unk00;  // 00
+    Struct_1415e8ed0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA8];
     void* texture;  // B0  src: GUESS (medium)
 };
@@ -306,7 +306,7 @@ static_assert(sizeof(Struct_1415eb390_btn80_img) == 0xB8, "Struct_1415eb390_btn8
 namespace {
 // Struct_1415e8ed0_c90_70: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e8ed0_c90_70 {
-    Struct_1415e8ed0_unk00* unk00;  // 00
+    Struct_1415e8ed0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int left;                 // 0C  src: GUESS (medium)
     unsigned int top;                 // 10  src: GUESS (medium)
@@ -318,7 +318,7 @@ static_assert(sizeof(Struct_1415e8ed0_c90_70) == 0x18, "Struct_1415e8ed0_c90_70 
 namespace {
 // Struct_1415e8ed0_c80_70: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e8ed0_c80_70 {
-    Struct_1415e8ed0_unk00* unk00;  // 00
+    Struct_1415e8ed0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int left;                 // 0C  src: GUESS (medium)
     unsigned int top;                 // 10  src: GUESS (medium)
@@ -592,13 +592,13 @@ void DescriptionBox::Update(float dt) {
     rect.x1 = w_m10;
     rect.y1 = h_m10;
     // fast path when the child uses the stock vtable; otherwise dispatch virtually
-    if (textPanel->unk00 == (void*)vtbl_141b59880) {
+    if (textPanel->vtbl == (void*)vtbl_141b59880) {
         textPanel->right = w_m10;
         textPanel->bottom = h_m10;
         textPanel->left = 10.0f;
         textPanel->top = 10.0f;
     } else {
-        (*(void (**)(void*, Rect4*))(textPanel->unk00)->unk40)(textPanel, &rect);
+        (*(void (**)(void*, Rect4*))(textPanel->vtbl)->unk40)(textPanel, &rect);
     }
 
     Struct_1415e8ed0_c68* backPanel = (Struct_1415e8ed0_c68*)this->borderImage;
@@ -606,12 +606,12 @@ void DescriptionBox::Update(float dt) {
     rect.y1 = h;
     rect.x0 = 0.0f;
     rect.y0 = 0.0f;
-    if (backPanel->unk00 == (void*)vtbl_141b59880) {
+    if (backPanel->vtbl == (void*)vtbl_141b59880) {
         backPanel->right = w;
         backPanel->bottom = h;
         *(uint64_t*)((Struct_1415e8ed0_c68_2*)backPanel)->topLeft = 0;
     } else {
-        (*(void (**)(void*, Rect4*))(backPanel->unk00)->unk40)(backPanel, &rect);
+        (*(void (**)(void*, Rect4*))(backPanel->vtbl)->unk40)(backPanel, &rect);
     }
 
     Struct_1415e8ed0_c58* listBox = (Struct_1415e8ed0_c58*)this->markdownText;
@@ -664,18 +664,18 @@ void DescriptionBox::Update(float dt) {
     rect.y0 = top;
     rect.x1 = right;
     rect.y1 = bot;
-    if (listBox->unk00 == (void*)vtbl_141b5adc8) {
+    if (listBox->vtbl == (void*)vtbl_141b5adc8) {
         listBox->top = top;
         listBox->right = right;
         listBox->bot = bot;
         listBox->left = 45.0f;
-        (*(void (**)(void*, float))(listBox->unk00)->unk18)(listBox, kFloat_1em6_copy2);
+        (*(void (**)(void*, float))(listBox->vtbl)->unk18)(listBox, kFloat_1em6_copy2);
     } else {
-        (*(void (**)(void*, Rect4*))(listBox->unk00)->unk40)(listBox, &rect);
+        (*(void (**)(void*, Rect4*))(listBox->vtbl)->unk40)(listBox, &rect);
     }
 
     listBox = (Struct_1415e8ed0_c58*)this->markdownText;
-    (*(void (**)(void*, float))(listBox->unk00)->unk18)(listBox, dt);
+    (*(void (**)(void*, float))(listBox->vtbl)->unk18)(listBox, dt);
 
     float w_m5 = w_m10 + 5.0f;
     ((Struct_1415e8ed0_unk68*)this->borderImage)->red = Clamp01(this->brightness);
@@ -687,13 +687,13 @@ void DescriptionBox::Update(float dt) {
     rect.x1 = w_m5;
     rect.y1 = h_m10;
     Struct_1415e8ed0_c70* topFrame = (Struct_1415e8ed0_c70*)this->bottomShade;
-    if (topFrame->unk00 == (void*)vtbl_141b59880) {
+    if (topFrame->vtbl == (void*)vtbl_141b59880) {
         topFrame->top = rect.y0;
         topFrame->right = w_m5;
         topFrame->bottom = h_m10;
         topFrame->left = 5.0f;
     } else {
-        (*(void (**)(void*, Rect4*))(topFrame->unk00)->unk40)(topFrame, &rect);
+        (*(void (**)(void*, Rect4*))(topFrame->vtbl)->unk40)(topFrame, &rect);
     }
 
     Struct_1415e8ed0_c78* bottomFrame = (Struct_1415e8ed0_c78*)this->topShade;
@@ -701,25 +701,25 @@ void DescriptionBox::Update(float dt) {
     rect.y0 = 490.0f;
     rect.x1 = w_m5;
     rect.y1 = 10.0f;
-    if (bottomFrame->unk00 == (void*)vtbl_141b59880) {
+    if (bottomFrame->vtbl == (void*)vtbl_141b59880) {
         bottomFrame->right = w_m5;
         bottomFrame->left = 5.0f;
         bottomFrame->top = 490.0f;
         bottomFrame->bottom = 10.0f;
     } else {
-        (*(void (**)(void*, Rect4*))(bottomFrame->unk00)->unk40)(bottomFrame, &rect);
+        (*(void (**)(void*, Rect4*))(bottomFrame->vtbl)->unk40)(bottomFrame, &rect);
     }
 
     Struct_1415e8ed0_c80* leftButton = (Struct_1415e8ed0_c80*)this->downButton;
     _mm_storeu_ps(&rect.x0, kVec4_0_5_140_55);
     Struct_1415e8ed0_c80_70* c80_70 = leftButton->content;
-    if (c80_70->unk00 == (void*)vtbl_141b59880) {
+    if (c80_70->vtbl == (void*)vtbl_141b59880) {
         c80_70->left = 0;
         c80_70->top = 0x40A00000;
         c80_70->right = 0x430C0000;
         c80_70->bottom = 0x425C0000;
     } else {
-        (*(void (**)(void*, Rect4*))(c80_70->unk00)->unk40)(c80_70, &rect);
+        (*(void (**)(void*, Rect4*))(c80_70->vtbl)->unk40)(c80_70, &rect);
     }
 
     float cx = (this->right - this->left) * 0.5f;
@@ -729,7 +729,7 @@ void DescriptionBox::Update(float dt) {
     rect.x1 = cx + 90.0f;
     rect.y0 = cy - 45.0f;
     rect.y1 = cy + 45.0f;
-    (*(void (**)(void*, Rect4*))(leftButton->unk00)->unk40)(leftButton, &rect);
+    (*(void (**)(void*, Rect4*))(leftButton->vtbl)->unk40)(leftButton, &rect);
 
     if (this->isDownHovered != 0) {
         UI_Button3_CenterImageAt(this->downButton, 70.0f, 40.0f);
@@ -738,12 +738,12 @@ void DescriptionBox::Update(float dt) {
     Struct_1415e8ed0_c90* rightButton = (Struct_1415e8ed0_c90*)this->upButton;
     _mm_storeu_ps(&rect.x0, kVec4_0_50_140_0);
     Struct_1415e8ed0_c90_70* c90_70 = rightButton->content;
-    if (c90_70->unk00 == (void*)vtbl_141b59880) {
+    if (c90_70->vtbl == (void*)vtbl_141b59880) {
         c90_70->left = 0;
         c90_70->top = 0x42480000;
         *(uint64_t*)((Struct_1415e8ed0_c90_70_2*)c90_70)->bottomRight = 0x430C0000ULL;
     } else {
-        (*(void (**)(void*, Rect4*))(c90_70->unk00)->unk40)(c90_70, &rect);
+        (*(void (**)(void*, Rect4*))(c90_70->vtbl)->unk40)(c90_70, &rect);
     }
 
     float halfWidth = (this->right - this->left) * 0.5f;
@@ -752,7 +752,7 @@ void DescriptionBox::Update(float dt) {
     rect.x1 = halfWidth + 90.0f;
     rect.x0 = (halfWidth - 70.0f) - 20.0f;
     rect.y0 = -20.0f;
-    (*(void (**)(void*, Rect4*))(rightButton->unk00)->unk40)(rightButton, &rect);
+    (*(void (**)(void*, Rect4*))(rightButton->vtbl)->unk40)(rightButton, &rect);
 
     if (this->isUpHovered != 0) {
         UI_Button3_CenterImageAt(this->upButton, 70.0f, 15.0f);
@@ -760,26 +760,26 @@ void DescriptionBox::Update(float dt) {
 
     rightButton = (Struct_1415e8ed0_c90*)this->upButton;
     bool vis90 = this->scrollIndex != 0;
-    if (rightButton->unk00 == (void*)vtbl_141b59cc8) {
+    if (rightButton->vtbl == (void*)vtbl_141b59cc8) {
         rightButton->isVisible = vis90;
     } else {
-        (*(void (**)(void*, bool))(rightButton->unk00)->unk28)(rightButton, vis90);
+        (*(void (**)(void*, bool))(rightButton->vtbl)->unk28)(rightButton, vis90);
     }
 
     leftButton = (Struct_1415e8ed0_c80*)this->downButton;
     bool vis80 = this->canScrollDown;
-    if (leftButton->unk00 == (void*)vtbl_141b59cc8) {
+    if (leftButton->vtbl == (void*)vtbl_141b59cc8) {
         leftButton->isVisible = vis80;
     } else {
-        (*(void (**)(void*, bool))(leftButton->unk00)->unk28)(leftButton, vis80);
+        (*(void (**)(void*, bool))(leftButton->vtbl)->unk28)(leftButton, vis80);
     }
 
     bottomFrame = (Struct_1415e8ed0_c78*)this->topShade;
     bool vis78 = this->scrollIndex != 0;
-    if (bottomFrame->unk00 == (void*)vtbl_141b59880) {
+    if (bottomFrame->vtbl == (void*)vtbl_141b59880) {
         bottomFrame->isVisible = vis78;
     } else {
-        (*(void (**)(void*, bool))(bottomFrame->unk00)->unk28)(bottomFrame, vis78);
+        (*(void (**)(void*, bool))(bottomFrame->vtbl)->unk28)(bottomFrame, vis78);
     }
 }
 
@@ -1045,7 +1045,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
-        (*(void (**)(void*, V4*))(btn80_img->unk00)->unk40)(btn80_img, &r);
+        (*(void (**)(void*, V4*))(btn80_img->vtbl)->unk40)(btn80_img, &r);
     }
     UIContainer_SetContent((long long*)this->downButton, (long long)btn80_img);
     {
@@ -1093,7 +1093,7 @@ void* DescriptionBox::Construct_1415eb390(void* parent /* src: GUESS (medium) */
     }
     {
         V4 r = {0.0f, 0.0f, w, h};  // src: GUESS (low)
-        (*(void (**)(void*, V4*))(btn90_img->unk00)->unk40)(btn90_img, &r);
+        (*(void (**)(void*, V4*))(btn90_img->vtbl)->unk40)(btn90_img, &r);
     }
     UIContainer_SetContent((long long*)this->upButton, (long long)btn90_img);
     {

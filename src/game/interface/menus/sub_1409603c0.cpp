@@ -10,7 +10,7 @@ namespace {
 // Struct_1409603c0_srcData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409603c0_srcData {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int charCode;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409603c0_srcData) == 0x20, "Struct_1409603c0_srcData layout");
@@ -33,5 +33,5 @@ extern "C" long long sub_1409603c0(s64 unused /* src: GUESS (low) */, Struct_140
     // TLS slot index from DAT_14369a278; the per-thread block holds the tag at +0x768
     unsigned* tag = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
     TagScope g(tag, 0x46);  // src: GUESS (medium)
-    return AppendFixedEntry(g_BSInputDeviceManager_ctor_ptr, srcData->unk18, 0);
+    return AppendFixedEntry(g_BSInputDeviceManager_ctor_ptr, srcData->charCode, 0);
 }

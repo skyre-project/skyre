@@ -15,7 +15,7 @@ namespace {
 // Struct_140791c00_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140791c00_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -70,7 +70,7 @@ bool ActorMover::IsPathing() {
     Ref8 serviceRef;  // src: GUESS (medium)
     serviceRef.p = *((char** (*)(void*))Actor_QMovementControllerNPC)(this->actor);
     if (serviceRef.p) {
-        _InterlockedIncrement((long*)&((Struct_140791c00_p*)serviceRef.p)->unk08[0]);
+        _InterlockedIncrement((long*)&((Struct_140791c00_p*)serviceRef.p)->refCount[0]);
         char* iface = (char*)((IMovementControllerRegisterInterface*)serviceRef.p)->GetInterface_3(IMovementQueryPathingState_TypeString);  // src: GUESS (medium)
         if (iface) result = ((bool (*)(void*))(*(const IMovementQueryPathingState_vtbl**)iface)->IsPathing)(iface);
     }

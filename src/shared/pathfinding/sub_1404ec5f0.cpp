@@ -7,7 +7,7 @@ namespace {
 // Struct_1404ec5f0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ec5f0_arr {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ec5f0_arr) == 0x24, "Struct_1404ec5f0_arr layout");
 }
@@ -29,7 +29,7 @@ struct AllocFunctor {
 extern "C" unsigned sub_1404ec5f0(Struct_1404ec5f0_arr* arr /* src: GUESS (medium) */) {
     try {
         AllocFunctor allocator(((unsigned*)arr));  // src: GUESS (medium) (allocator functor passed to ReserveSlot)
-        return BSTArrayBase_AddUninitialized(&arr->unk20, &allocator, *(unsigned*)arr & 0x7FFFFFFFu, 8);
+        return BSTArrayBase_AddUninitialized(&arr->count, &allocator, *(unsigned*)arr & 0x7FFFFFFFu, 8);
     } catch (...) {
         throw;
     }

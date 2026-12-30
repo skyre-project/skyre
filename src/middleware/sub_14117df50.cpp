@@ -26,7 +26,7 @@ namespace {
 // Struct_14117df50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GMemoryHeapPT at the same offsets
 struct Struct_14117df50_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* allocSize;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x60];
@@ -55,6 +55,6 @@ extern "C" __int64 sub_14117df50(Struct_14117df50_self* self) {
     }
     Struct_14117df50_v5* heapRoot = (Struct_14117df50_v5*)Scaleform_HeapPT_GlobalRoot;
     GHeapAllocEngine_FreeAll_93e00(self->pEngine);
-    (*(void (**)(void*, unsigned int))(self->unk00))(self, 0);
+    (*(void (**)(void*, unsigned int))(self->vtbl))(self, 0);
     return GHeapBookkeeper_Free(&heapRoot->bookkeeper, self, self->allocSize);
 }

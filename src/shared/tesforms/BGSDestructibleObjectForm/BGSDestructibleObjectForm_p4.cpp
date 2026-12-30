@@ -221,7 +221,7 @@ struct Struct_1401d5820_hdr {
 namespace {
 // Struct_1401d5820_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d5820_o {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];
     void* unk38;  // 38
@@ -304,7 +304,7 @@ namespace {
 // Struct_1401d61a0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401d61a0_DAT_143254a78 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* threatMap;  // 28  src: GUESS (medium)
 };
 }
 struct TES;
@@ -547,11 +547,11 @@ void BGSDestructibleObjectForm::QueueFiles(TESBoundObject* ctx /* src: GUESS (lo
                     Struct_1401d5820_o* o = (Struct_1401d5820_o*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x98, 0, false);  // src: GUESS (medium) (new 0x98-byte collection)
                     if (o) {
                         BSQueuedResourceCollectionBase_ctor_c8380((char*)o, prio, arg);
-                        o->unk00 = vtbl_1417e2c48;
+                        o->vtbl = vtbl_1417e2c48;
                         o->unk38 = vtbl_1417e2ce8;
                         o->handleCapacity = 0x80000000u;
                         BSTArrayBase_ctor((char*)&o->handles);
-                        o->unk00 = vtbl_1417e32f8;
+                        o->vtbl = vtbl_1417e32f8;
                         o->unk38 = vtbl_1417e3398;
                         o->unk88 = 0;
                         o->unk90 = 0;
@@ -696,7 +696,7 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* self) {
     }
     Struct_1401d5130* world = (Struct_1401d5130*)Destructible_QDestructibleObjects();  // src: GUESS (low) (world/manager singleton)
     NiTMapBase_RemoveAt((long long*)world, &handle);
-    CombatThreatMap_RemoveThreat(((Struct_1401d61a0_DAT_143254a78*)pCombatManager)->unk28, self);
+    CombatThreatMap_RemoveThreat(((Struct_1401d61a0_DAT_143254a78*)pCombatManager)->threatMap, self);
 }
 
 // sub_1401d32f0  name: BGSDestructibleObjectForm::RemoveStage  // src: FO4_PDB (order: between 1401d2af0 and 1401d3420; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 322, here 291)

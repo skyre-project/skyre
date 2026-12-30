@@ -6,8 +6,8 @@ namespace {
 // Struct_1412c1180_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c1180_a1 {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    void* lastAdded;                        // 58  src: GUESS (medium)
+    unsigned char elements[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c1180_a1) == 0x68, "Struct_1412c1180_a1 layout");
 }
@@ -39,12 +39,12 @@ struct PtrArray {
 }  // namespace
 
 extern "C" void sub_1412c1180(Struct_1412c1180_a1* self /* src: GUESS (medium) */, void* item /* src: GUESS (medium) */) {
-    PtrArray* arr = (PtrArray*)&self->unk60;
+    PtrArray* arr = (PtrArray*)&self->elements;
     {
         Functor func(arr);
         unsigned int idx = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->cap, 8u);
         if (idx != 0xFFFFFFFFu)
             arr->data[idx] = item;
     }
-    self->unk58 = item;
+    self->lastAdded = item;
 }

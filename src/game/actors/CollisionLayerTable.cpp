@@ -30,9 +30,9 @@ namespace {
 // Struct_1403fd820_filter_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1403fd820_filter_a {
     unsigned char _pad_0[0x1D0];
-    void* unk1D0[1];  // 1D0
+    void* layerBitfields[1];  // 1D0  src: GUESS (low) (field of bhkCollisionFilter)
     unsigned char _pad_1D8[0x408];
-    unsigned int unk5E0[1];  // 5E0
+    unsigned int layerDebugColors[1];  // 5E0  src: GUESS (medium)
 };
 }
 
@@ -63,8 +63,8 @@ bhkCollisionFilter* CollisionLayerTable::Rebuild() {
         unsigned long long idx = layer->collisionIdx;  // src: GUESS (high)
         void* layerKey = (void*)layer->GenerateBitField();  // src: GUESS (low)
         if (idx < 0x40) {
-            ((Struct_1403fd820_filter_a*)filter)->unk1D0[idx] = layerKey;
-            ((Struct_1403fd820_filter_a*)filter)->unk5E0[idx] = debugColorRaw;
+            ((Struct_1403fd820_filter_a*)filter)->layerBitfields[idx] = layerKey;
+            ((Struct_1403fd820_filter_a*)filter)->layerDebugColors[idx] = debugColorRaw;
             BSFixedString_assign_b11e0((char*)&((Struct_1403fd820_collisionLayerNames_el*)(&filter->collisionLayerNames[0]))[idx], &layer->name);
         }
         if ((*(unsigned char*)&layer->flags & 1) != 0)

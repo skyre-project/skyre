@@ -5,7 +5,7 @@ namespace {
 // Struct_141573600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141573600_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char linesConstructor[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141573600_self) == 0x30, "Struct_141573600_self layout");
 }
@@ -18,5 +18,5 @@ extern "C" long long BSNiLinesConstructor_Flush(void* p, unsigned char b);  // 1
 extern "C" long long sub_141573600(Opaque_141573600_self* self /* src: GUESS (high) */, unsigned char value /* src: GUESS (low) */) {
     BSNiTriShapeConstructor_Flush(self, value);
     // The subobject at +0x28 receives the same flag value.
-    return BSNiLinesConstructor_Flush(((Struct_141573600_self*)self)->unk28, value);
+    return BSNiLinesConstructor_Flush(((Struct_141573600_self*)self)->linesConstructor, value);
 }

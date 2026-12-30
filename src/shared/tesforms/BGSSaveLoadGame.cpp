@@ -425,7 +425,7 @@ namespace {
 // Struct_1406167c0_tls_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406167c0_tls_2 {
     unsigned char _pad_0[0x768];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_1406167c0_tls_2) == 0x76C, "Struct_1406167c0_tls_2 layout");
 }
@@ -433,7 +433,7 @@ namespace {
 // Struct_1406167c0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406167c0_tls {
     unsigned char _pad_0[0x670];
-    unsigned int loadFlags;  // 670  src: GUESS (low)
+    unsigned int threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
     unsigned char _pad_674[0x4];
 };
 static_assert(sizeof(Struct_1406167c0_tls) == 0x678, "Struct_1406167c0_tls layout");
@@ -471,7 +471,7 @@ struct Struct_140616910_node;
 namespace {
 // Struct_140616910_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140616910_node {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_140616910_node* next;  // 08  src: GUESS (medium)
 };
@@ -487,8 +487,8 @@ struct Struct_1406180b0_entry;
 namespace {
 // Struct_1406180b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406180b0_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int changedFormID;                 // 04  src: GUESS (medium)
     Struct_1406180b0_entry* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406180b0_entry) == 0x10, "Struct_1406180b0_entry layout");
@@ -512,7 +512,7 @@ namespace {
 // Struct_140616160_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140616160_tls {
     unsigned char _pad_0[0x670];
-    unsigned char threadFlags;  // 670  src: GUESS (medium)
+    unsigned char threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
 };
 static_assert(sizeof(Struct_140616160_tls) == 0x671, "Struct_140616160_tls layout");
 }
@@ -1363,7 +1363,7 @@ void BGSSaveLoadGame::InitForms(bool flag /* src: GUESS (medium) */) {
 unsigned int BGSSaveLoadGame::LoadCell(TESObjectCELL* cell /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1406167c0);
     Struct_1406167c0_tls* tls = (Struct_1406167c0_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high) per-thread block base
-    unsigned int* tagPtr = &((Struct_1406167c0_tls_2*)tls)->allocTag;  // src: GUESS (medium) thread tag slot
+    unsigned int* tagPtr = &((Struct_1406167c0_tls_2*)tls)->memContext;  // src: GUESS (medium) thread tag slot
     unsigned int oldTag = *tagPtr;  // src: GUESS (medium) saved tag restored on exit
     *tagPtr = 0x6A;
 
@@ -1372,9 +1372,9 @@ unsigned int BGSSaveLoadGame::LoadCell(TESObjectCELL* cell /* src: GUESS (medium
         this->LoadForm(cell, (BGSLoadFormBuffer*)loadBuffer);
         TempCollector temp;  // src: GUESS (medium) scoped collector
         BGSSaveLoadReferencesMap_LoadReferencesForCell((char*)&this->references, cell, (char*)&temp);
-        tls->loadFlags |= 2u;
+        tls->threadSpecificFlags |= 2u;
         BGSReconstructFormsInAllFilesMap_ReconstructForms(&temp, 1);
-        tls->loadFlags &= ~2u;
+        tls->threadSpecificFlags &= ~2u;
 
         SubArray* arr = temp.arrays;  // src: GUESS (medium) iterator over the 3 arrays
         size_t count = 3;  // src: GUESS (high) loop count
@@ -1417,7 +1417,7 @@ bool BGSSaveLoadGame::HasReferenceChangedCells(unsigned id) {
         Struct_140616910_node* node = &((Struct_140616910_node*)bucketTable)[((unsigned long long)(hash & ((this->references).movedReferences.capacity - 1)))];  // src: GUESS (medium) first node of the bucket
         if (node->next) {
             for (;;) {
-                if (node->unk00 == id) {
+                if (node->formID == id) {
                     changed = true;
                     break;
                 }
@@ -1498,8 +1498,8 @@ unsigned int BGSSaveLoadGame::GetChangedFormID(unsigned int key /* src: GUESS (m
     if (!entry->next)
         return 0;
     do {
-        if (entry->unk00 == key)
-            return entry->unk04;
+        if (entry->key == key)
+            return entry->changedFormID;
         entry = entry->next;  // src: GUESS (medium) chain link
     } while ((char*)entry != (char*)this->changedFormIDs.sentinel);  // end-of-chain sentinel
     return 0;
@@ -1562,8 +1562,8 @@ char BGSSaveLoadGame::LoadForm(TESForm* form /* src: GUESS (medium) */, BGSLoadF
         }
 
         Struct_140616160_tls* tls = (Struct_140616160_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low)
-        char prevFlag = (~(tls->threadFlags)) & 1;  // src: GUESS (low)
-        *(unsigned int*)&tls->threadFlags |= 1u;
+        char prevFlag = (~(tls->threadSpecificFlags)) & 1;  // src: GUESS (low)
+        *(unsigned int*)&tls->threadSpecificFlags |= 1u;
 
         BGSUnloadedFormBuffer_FillLoadFormBuffer(&pair.ptr, loadCtx);
         BGSSaveLoadChangesMap_SetChanges((char*)loadMgr->changesMap, formId, &pair.unk0);
@@ -1628,8 +1628,8 @@ void BGSSaveLoadGame::CleanupExpiredData() {
     CleanupGuard guard;
     // per-thread data; +0x670 bit 0 is a reentrancy flag
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    bool wasClear = (*(unsigned char*)&tls->unk670 & 1) == 0;
-    tls->unk670 |= 1u;
+    bool wasClear = (*(unsigned char*)&tls->threadSpecificFlags & 1) == 0;
+    tls->threadSpecificFlags |= 1u;
 
     BGSSaveLoadChangesMap* hashMap = saveGame->changesMap;  // src: GUESS (medium)
     unsigned int initCap = hashMap->changes.capacity - hashMap->changes.free;
@@ -2092,9 +2092,9 @@ void BGSSaveLoadGame::CleanupExpiredData() {
 
     // Restore the reentrancy flag to its value on entry.
     if (wasClear)
-        tls->unk670 &= ~1u;
+        tls->threadSpecificFlags &= ~1u;
     else
-        tls->unk670 |= 1u;
+        tls->threadSpecificFlags |= 1u;
 
     sub_14061ae10((char*)&tree);
     if (scrap.data) {

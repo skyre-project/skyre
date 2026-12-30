@@ -28,8 +28,8 @@ namespace {
 // Struct_1407a7b90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a7b90_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x14];          // 28  src: SHAPE (embedded object: address only)
-    float unk3C;                        // 3C
+    unsigned char lock[0x14];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementPlannerAgentDirectControl)
+    float targetSpeed;                        // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a7b90_self) == 0x40, "Struct_1407a7b90_self layout");
 }
@@ -46,8 +46,8 @@ namespace {
 // Struct_1407a7a80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a7a80_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x14];          // 28  src: SHAPE (embedded object: address only)
-    float unk3C;                        // 3C
+    unsigned char lock[0x14];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MovementPlannerAgentDirectControl)
+    float targetSpeed;                        // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a7a80_a1) == 0x40, "Struct_1407a7a80_a1 layout");
 }
@@ -178,8 +178,8 @@ void MovementPlannerAgentDirectControl::SetTargetDirection(unsigned int* src /* 
 void MovementPlannerAgentDirectControl::SetTargetSpeed(float value /* src: GUESS (high) */) {
     SKD_FN(1407a7b90);
     Struct_1407a7b90_self* self = (Struct_1407a7b90_self*)this;
-    PlannerWriteGuard guard(&self->unk28);
-    self->unk3C = value;
+    PlannerWriteGuard guard(&self->lock);
+    self->targetSpeed = value;
 }
 
 // sub_1407a7bf0  name: MovementPlannerAgentDirectControl::SetTargetAngle  // src: LE_MAP (?SetTargetAngle@MovementPlannerAgentDirectControl@@QAEXABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -206,9 +206,9 @@ void MovementPlannerAgentDirectControl::SetTargetAngle(unsigned int* src) {
 float MovementPlannerAgentDirectControl::GetCurrentSpeed() {
     SKD_FN(1407a7a80);
     Struct_1407a7a80_a1* state = (Struct_1407a7a80_a1*)this;
-    void* lk = &state->unk28;
+    void* lk = &state->lock;
     LockGuard g(lk);
     BSReadWriteLock_LockForRead(lk);
-    float v = state->unk3C;
+    float v = state->targetSpeed;
     return v;
 }

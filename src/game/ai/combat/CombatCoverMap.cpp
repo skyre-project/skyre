@@ -164,7 +164,7 @@ namespace {
 // Struct_140812630_scatter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140812630_scatter {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140812630_scatter) == 0x38, "Struct_140812630_scatter layout");
 }
@@ -341,7 +341,7 @@ found:
 void CombatCoverMap::UnreserveCover(CombatCoverLocation* record /* src: GUESS (medium) */) {
     SKD_FN(140812630);
     clib::BSTScatterTable* scatter /* src: GUESS (medium) */ = (clib::BSTScatterTable*)this;  // src: GUESS (confidence: medium) (read off the code: record -> CombatCoverLocation)
-    LockGuard_140812630 guard((char*)((Struct_140812630_scatter*)scatter)->unk30);  // lock at +0x30 guards the table
+    LockGuard_140812630 guard((char*)((Struct_140812630_scatter*)scatter)->lock);  // lock at +0x30 guards the table
 
     unsigned hashValue = 0;  // src: GUESS (medium)
     unsigned key = *(unsigned*)record->coverMapKey;  // src: GUESS (medium)

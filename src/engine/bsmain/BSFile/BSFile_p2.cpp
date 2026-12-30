@@ -14,7 +14,7 @@ namespace {
 // Struct_140ebf6a0_str: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ebf6a0_str {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebf6a0_str) == 0xA, "Struct_140ebf6a0_str layout");
 }
@@ -138,7 +138,7 @@ unsigned char BSFile::Open(void*, char textMode /* src: GUESS (medium) */) {
 // stream position (+8) and the archive-relative position (+0x170) by the bytes written.
 unsigned BSFile::Write(char** str /* src: GUESS (high) */, unsigned char extra /* src: GUESS (high) */) {
     SKD_FN(140ebf6a0);
-    unsigned short cachedLen = ((Struct_140ebf6a0_str*)str)->unk08;  // src: GUESS (medium) cached length, 0xffff = unknown
+    unsigned short cachedLen = ((Struct_140ebf6a0_str*)str)->length;  // src: GUESS (medium) cached length, 0xffff = unknown
     const char* text = *str;  // src: GUESS (medium) string data pointer
     u64 length;  // src: GUESS (medium) byte count to write
     if (cachedLen == 0xffff) {

@@ -15,7 +15,7 @@ struct Opaque_1415bb460_fwd;
 namespace {
 // Struct_1415bb460_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415bb460_entry {
-    unsigned int unk00;  // 00
+    unsigned int eventCode;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x3C];
     void* sink;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
@@ -37,7 +37,7 @@ struct Sink {
 extern "C" void sub_1415bb460(unsigned code /* src: GUESS (medium) */, Opaque_1415bb460_arg2* payload /* src: GUESS (low) */, unsigned detail /* src: GUESS (low) */) {
     for (unsigned i = 0; i < g_TESFileContainer_KillAll_BSTArrayBase; ++i) {  // src: GUESS (high)
         Struct_1415bb460_entry* entry = (Struct_1415bb460_entry*)g_pEntry_3[i];  // src: GUESS (medium)
-        if (code == entry->unk00) {
+        if (code == entry->eventCode) {
             Sink* sink = (Sink*)entry->sink;  // src: GUESS (medium)
             if (sink) {
                 unsigned detailCopy = detail;  // src: GUESS (low)

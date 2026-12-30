@@ -15,7 +15,7 @@ struct Struct_140de70a0_foundSlot {
 namespace {
 // Struct_140de70a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de70a0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long FunctionTimingMap;           // 10  src: GUESS (low) (field of GFxAmpViewStats)
@@ -89,9 +89,9 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* viewStatsTable /* src: GUE
     unsigned int functionId;
     unsigned long long nextKey;
 
-    self->unk00 = GRefCountImplCore_vftable;
+    self->vtbl = GRefCountImplCore_vftable;
     self->refCount = 1;
-    self->unk00 = DAT_141a3b368;
+    self->vtbl = DAT_141a3b368;
     self->FunctionTimingMap = 0;
     self->functionStats = 0;
     self->Callstack = 0;

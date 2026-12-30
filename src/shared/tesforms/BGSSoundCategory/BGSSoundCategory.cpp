@@ -34,7 +34,7 @@ namespace {
 // Struct_140329980_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329980_parent {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140329980_parent) == 0x38, "Struct_140329980_parent layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1403299f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403299f0_p {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403299f0_p) == 0x38, "Struct_1403299f0_p layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140329820_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329820_child {
     unsigned char _pad_0[0x30];
-    Struct_140329a30_unk30* unk30;  // 30
+    Struct_140329a30_unk30* soundCategory;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140329820_child) == 0x38, "Struct_140329820_child layout");
 }
@@ -136,7 +136,7 @@ namespace {
 struct Struct_140329a30_base {
     unsigned char _pad_0[0x10];
     Struct_140329820_child* linked;      // 10  src: GUESS (low)
-    char unk18;                         // 18
+    char stateFlags;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140329a30_base) == 0x20, "Struct_140329a30_base layout");
@@ -224,7 +224,7 @@ namespace {
 // Struct_1403297b0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403297b0_form {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int volumeMult;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403297b0_form) == 0x24, "Struct_1403297b0_form layout");
 }
@@ -407,7 +407,7 @@ bool BGSSoundCategory::Matches(char* category /* src: GUESS (medium) */) {
     Struct_140329820_child* child = (Struct_140329820_child*)*(char**)&this->formFlags;  // src: GUESS (low)
     if (!child)
         return false;
-    bool matched = ((BSISoundCategory*)&child->unk30)->Matches(category);  // src: GUESS (high) [retyped vcall BSISoundCategory: GUESS (confidence: medium), read off the code]
+    bool matched = ((BSISoundCategory*)&child->soundCategory)->Matches(category);  // src: GUESS (high) [retyped vcall BSISoundCategory: GUESS (confidence: medium), read off the code]
     if (matched)
         return true;
     return false;
@@ -453,7 +453,7 @@ int BGSSoundCategory::GetCategoryAttenuation_140329980() {
     short parentAttenuation;  // src: GUESS (low)
     if (parent) {
         // slot 6 of the sub-object at parent+0x30 (GetCategoryAttenuation)
-        parentAttenuation = ((BSISoundCategory*)&parent->unk30)->GetCategoryAttenuation();
+        parentAttenuation = ((BSISoundCategory*)&parent->soundCategory)->GetCategoryAttenuation();
     } else {
         parentAttenuation = 0;
     }
@@ -474,7 +474,7 @@ bool BGSSoundCategory::CategoryPaused_1403299f0() {
         Opaque_1403299f0_p* p = (Opaque_1403299f0_p*)(*(void**)(uint32_t*)&categoryData->parentCategory);
         if (!p)
             return false;
-        BSISoundCategory* obj = (BSISoundCategory*)((Struct_1403299f0_p*)p)->unk30;  // src: GUESS (confidence: medium) (read off the code: obj -> BSISoundCategory)
+        BSISoundCategory* obj = (BSISoundCategory*)((Struct_1403299f0_p*)p)->soundCategory;  // src: GUESS (confidence: medium) (read off the code: obj -> BSISoundCategory)
         if (!obj->CategoryPaused())
             return false;
     }
@@ -487,11 +487,11 @@ bool BGSSoundCategory::CategoryMute_140329a30() {
     SKD_FN(140329a30);
     BSISoundCategory* self = (BSISoundCategory*)(void*)this;
     Struct_140329a30_base* base = (Struct_140329a30_base*)self;  // src: GUESS (medium) raw byte view of self; offsets don't match BGSSoundCategory members
-    if (!(base->unk18 & 1)) {
+    if (!(base->stateFlags & 1)) {
         Struct_140329820_child* linked = base->linked;  // src: GUESS (low) pointer stored at +0x10
         if (!linked)
             return false;
-        if (!(*(unsigned char (**)(void*))(linked->unk30)->unk50)(&linked->unk30))  // src: GUESS (low) vslot 0x50 = slot 0x0A
+        if (!(*(unsigned char (**)(void*))(linked->soundCategory)->unk50)(&linked->soundCategory))  // src: GUESS (low) vslot 0x50 = slot 0x0A
             return false;
     }
     return true;
@@ -524,7 +524,7 @@ long long BGSSoundCategory::LoadVolumeFromSettings() {
         if (ok) {
             if (form) {
                 // raw 4-byte read at +0x20; the header field there is a pointer, so keep the cast
-                unsigned int r = ((Struct_1403297b0_form*)form)->unk20;  // src: GUESS (medium) (value copied from +0x20)
+                unsigned int r = ((Struct_1403297b0_form*)form)->volumeMult;  // src: GUESS (medium) (value copied from +0x20)
                 *(unsigned int*)&this->volumeMult = r;
                 return r;
             }

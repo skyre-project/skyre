@@ -9,14 +9,14 @@ namespace {
 // Struct_1411871c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411871c0_a2 {
     unsigned char _pad_0[0x620];
-    unsigned char unk620[0x8];  // 620  src: SHAPE (embedded object: address only)
+    unsigned char nodeList[0x8];  // 620  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411871c0_a2) == 0x628, "Struct_1411871c0_a2 layout");
 }
 extern "C" void GRendererNode_LinkIntoList(void* self, void* p);  // 1411a3d60
 extern "C" char DAT_141ab7618[];
 extern "C" GVClass_141ab7618* sub_1411871c0(GVClass_141ab7618* self, Struct_1411871c0_a2* textureOwner /* src: GUESS (low) */) {
-    GRendererNode_LinkIntoList(self, &textureOwner->unk620);
+    GRendererNode_LinkIntoList(self, &textureOwner->nodeList);
     self->renderer = (GVClass_141ab7768*)textureOwner;
     *(char**)self = GTextureD3D1x_vftable;
     self->texture = 0;

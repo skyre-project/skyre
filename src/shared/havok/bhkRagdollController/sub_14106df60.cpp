@@ -9,7 +9,7 @@ namespace {
 // Struct_14106df60_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106df60_cur {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int rigidBodyCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106df60_cur) == 0x1C, "Struct_14106df60_cur layout");
 }
@@ -26,7 +26,7 @@ extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSiz
 extern "C" long long sub_14106df60(bhkRagdollController* self /* src: GUESS (high) */, ArrData* dst /* src: GUESS (medium) */) {
     long long cur = (long long)self->ragdollInstance;  // src: GUESS (low) source object at +0x50
     if (cur) {
-        int srcCount = ((Struct_14106df60_cur*)cur)->unk18;  // src: GUESS (medium) element count of source
+        int srcCount = ((Struct_14106df60_cur*)cur)->rigidBodyCount;  // src: GUESS (medium) element count of source
         int dstCount = dst->cap & 0x3fffffff;  // src: GUESS (medium) masked dst count [retyped member ArrData: GUESS (confidence: medium), read off the code]
         if (dstCount < srcCount) {
             // grow dst capacity to at least the source count, doubling when that is larger

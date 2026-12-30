@@ -19,7 +19,7 @@ namespace {
 // Struct_141081df0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141081df0_owner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* listHead;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141081df0_owner) == 0x18, "Struct_141081df0_owner layout");
 }
@@ -60,7 +60,7 @@ struct NodePtrGuard {
 extern "C" void sub_141081df0(Struct_141081df0_owner* owner /* src: GUESS (medium) */, RefObj* item /* src: GUESS (medium) */) {
     TagScope tag(0x38);  // allocator tag for the release path  // src: GUESS (medium)
     if ((unsigned int)item->refCount > 0) {
-        Node* head = (Node*)owner->unk10;  // src: GUESS (medium)
+        Node* head = (Node*)owner->listHead;  // src: GUESS (medium)
         Node* cur = head ? head->next : nullptr;  // src: GUESS (medium)
         Node* found = head;  // src: GUESS (medium)
         while (cur != head && found == head) {

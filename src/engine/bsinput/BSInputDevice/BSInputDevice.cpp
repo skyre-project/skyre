@@ -42,9 +42,9 @@ static_assert(sizeof(Struct_140d6ee20_node_unk08) == 0x10, "Struct_140d6ee20_nod
 namespace {
 // Struct_140d6ee20_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6ee20_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_140d6ee20_node_unk08* unk08;  // 08
+    Struct_140d6ee20_node_unk08* buttonName;  // 08  src: GUESS (medium)
     void* next;                         // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6ee20_node) == 0x18, "Struct_140d6ee20_node layout");
@@ -53,8 +53,8 @@ static_assert(sizeof(Struct_140d6ee20_node) == 0x18, "Struct_140d6ee20_node layo
 namespace {
 // Struct_140d6eeb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6eeb0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappingKey;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -128,10 +128,10 @@ namespace {
 struct TagScope {
     char* base;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
-    explicit TagScope(char* b /* src: GUESS (medium) */) : base(b), old(((ModuleTls*)b)->allocTag) {
-        ((ModuleTls*)b)->allocTag = 0x59;
+    explicit TagScope(char* b /* src: GUESS (medium) */) : base(b), old(((ModuleTls*)b)->memContext) {
+        ((ModuleTls*)b)->memContext = 0x59;
     }
-    ~TagScope() { ((ModuleTls*)base)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)base)->memContext = old; }
 };
 }
 
@@ -189,12 +189,12 @@ bool BSInputDevice::GetButtonNameFromID(int32_t buttonID__p /* src: GUESS (high)
     Struct_140d6ee20_node* node = &((Struct_140d6ee20_node*)entries)[bucket];  // src: GUESS (medium) first node in bucket
     if (!node->next)
         return 0;
-    while (node->unk00 != buttonID) {
+    while (node->key != buttonID) {
         node = (Struct_140d6ee20_node*)node->next;
         if ((char*)node == (char*)this->deviceButtons.sentinel)
             return 0;
     }
-    BSFixedString_assign_b11e0(buttonName, (char**)node->unk08);
+    BSFixedString_assign_b11e0(buttonName, (char**)node->buttonName);
     return 1;
 }
 
@@ -210,12 +210,12 @@ unsigned int BSInputDevice::GetMappingKey(unsigned long long* arButtonName /* na
         Struct_140d6eeb0_node* node = (Struct_140d6eeb0_node*)&((Struct_140d6eeb0_unk10_el*)buckets)[(idx * 3)];  // src: GUESS (medium)  // 24-byte bucket entries
         if (node->next) {
             unsigned long long key = *arButtonName;  // src: GUESS (medium)
-            while (node->unk00 != key) {
+            while (node->key != key) {
                 node = (Struct_140d6eeb0_node*)node->next;
                 if ((char*)node == (char*)this->buttonNameIDMap.sentinel)
                     return 0xFFFFFFFF;
             }
-            return node->unk08;
+            return node->mappingKey;
         }
     }
     return notFound;  // src: GUESS (low)
@@ -236,12 +236,12 @@ bool BSInputDevice::GetKeyCodeFromID(int32_t key__p /* src: GUESS (high) */, voi
     Struct_140d6ee20_node* e = &((Struct_140d6ee20_node*)t)[idx];  // src: GUESS (medium) (current bucket node)
     if (!e->next)
         return 0;
-    while (e->unk00 != key) {
+    while (e->key != key) {
         e = (Struct_140d6ee20_node*)e->next;
         if ((char*)e == (char*)this->deviceButtons.sentinel)
             return 0;
     }
-    *out = e->unk08->unk0C;
+    *out = e->buttonName->unk0C;
     return 1;
 }
 
@@ -303,13 +303,13 @@ void BSInputDevice::SetButtonState(unsigned long long key, float step, bool setM
         unsigned long long bucket = hash & (this->deviceButtons.capacity - 1);  // src: GUESS (medium)
         Struct_140d6ee20_node* node = &((Struct_140d6ee20_node*)tbl)[bucket];  // src: GUESS (medium)
         if (node->next) {
-            while (node->unk00 != (unsigned)key) {
+            while (node->key != (unsigned)key) {
                 node = (Struct_140d6ee20_node*)node->next;
                 if ((char*)node == (char*)this->deviceButtons.sentinel)
                     goto done;
             }
             {
-                Struct_140d6f410_slot* slot = (Struct_140d6f410_slot*)node->unk08;  // src: GUESS (low)
+                Struct_140d6f410_slot* slot = (Struct_140d6f410_slot*)node->buttonName;  // src: GUESS (low)
                 if (setMode) {
                     accum = slot->accum;
                     if (val) {

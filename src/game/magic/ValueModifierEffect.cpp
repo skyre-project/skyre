@@ -13,9 +13,9 @@ namespace {
 // Struct_1405e6dd0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e6dd0_unk10 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int flags;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x58];
-    unsigned int unkC4;  // C4
+    unsigned int actorValue;  // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e6dd0_unk10) == 0xC8, "Struct_1405e6dd0_unk10 layout");
 }
@@ -31,12 +31,12 @@ ValueModifierEffect* ValueModifierEffect::Construct(Actor* apCaster /* name src:
     // Byte-offset writes kept: value/actorValue are not plain uint32 members at these offsets.
     *(unsigned int*)&this->value = 0;
     *(char**)this = ValueModifierEffect_vftable;
-    uint32_t storedVal = ((Struct_1405e6dd0_unk10*)ctx->effectSetting)->unkC4;  // src: GUESS (low)
+    uint32_t storedVal = ((Struct_1405e6dd0_unk10*)ctx->effectSetting)->actorValue;  // src: GUESS (low)
     this->actorValue = storedVal;
     // Clamp the stored value to 0x18 when it exceeds 0xA4.
     if (storedVal > 0xA4)
         this->actorValue = 0x18;
-    if ((((Struct_1405e6dd0_unk10*)ctx->effectSetting)->unk68 >> 10) & 1)
+    if ((((Struct_1405e6dd0_unk10*)ctx->effectSetting)->flags >> 10) & 1)
         *(uint32_t*)&this->magnitude = 0x3F800000u;
     return this;
 }

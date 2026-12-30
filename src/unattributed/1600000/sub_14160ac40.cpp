@@ -7,7 +7,7 @@ namespace {
 struct Struct_14160ac40_owner {
     unsigned char _pad_0[0x40];
     long long vecEnd;                    // 40  src: GUESS (low)
-    long long unk48;                    // 48
+    long long capacityEnd;                    // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160ac40_owner) == 0x50, "Struct_14160ac40_owner layout");
 }
@@ -16,7 +16,7 @@ extern "C" long long sub_14160ac40(Struct_14160ac40_owner* owner /* src: GUESS (
     long long itemAddr = item;  // src: GUESS (medium) — address of item, passed to grow helper
     long long vfuncResult = (*(long long (**)(long long, long long*))(*(long long*)item + 0x48))(item, (long long*)owner);  // src: GUESS (medium) — virtual call result
     char* vecEnd = (char*)owner->vecEnd;  // src: GUESS (medium) — vector end pointer at +0x40
-    if ((char*)owner->unk48 == vecEnd)  // full when end equals capacity at +0x48
+    if ((char*)owner->capacityEnd == vecEnd)  // full when end equals capacity at +0x48
         return (long long)std_vector_void_Reallocate_insert_2cb60((long long*)owner + 7, vecEnd, &itemAddr);
     *(long long*)vecEnd = item;
     owner->vecEnd += 8;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140db9fd0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db9fd0_v2 {
     unsigned char _pad_0[0x6C];
-    int unk6C;  // 6C
+    int year;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db9fd0_v2) == 0x70, "Struct_140db9fd0_v2 layout");
 }
@@ -24,7 +24,7 @@ extern "C" char sub_140db9fd0(GASFnCall* self) {
     if (GASFnCall_CheckThisPtr(self, 0x23)) {
         Struct_140db9fd0_v2* thisPtr = (Struct_140db9fd0_v2*)self->ThisPtr;
         GASValue* resultValue = self->Result;
-        int* p = thisPtr ? (int*)&thisPtr->unk6C : (int*)0x8c;
+        int* p = thisPtr ? (int*)&thisPtr->year : (int*)0x8c;
         double fullYear = *p;
         if (resultValue->T >= 5)
             GASValue_DropRefs((unsigned char*)resultValue);

@@ -93,7 +93,7 @@ namespace {
 // Struct_1408f9910_defaultState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f9910_defaultState {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f9910_defaultState) == 0x28, "Struct_1408f9910_defaultState layout");
 }
@@ -233,7 +233,7 @@ long long PlayerCamera::StartTweenMenuMode() {
             PlayerCamera_AddCameraStateRef((unsigned*)tempStates, (long long*)&this->currentState);
             this->SetState(defaultState);
         }
-        _mm_storeu_si128((__m128i*)((Struct_1408f9910_defaultState*)defaultState)->unk20, outPose);
+        _mm_storeu_si128((__m128i*)((Struct_1408f9910_defaultState*)defaultState)->rotation, outPose);
     }
     return result;
 }

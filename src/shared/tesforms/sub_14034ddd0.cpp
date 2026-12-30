@@ -13,7 +13,7 @@ namespace {
 // Struct_14034ddd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034ddd0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034ddd0_obj) == 0x14, "Struct_14034ddd0_obj layout");
 }
@@ -52,7 +52,7 @@ extern "C" bool sub_14034ddd0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
                 obj = (Struct_14034ddd0_obj*)Call_2e7b50((char*)ref);
                 target = (char*)obj;
             }
-            if (obj && (obj->unk10 & 0x800) == 0) {
+            if (obj && (obj->formFlags & 0x800) == 0) {
                 if (parsedFlag == 0) {
                     unsigned char prevState = Call_2e7a20((char*)ref, 1);  // src: GUESS (low) (saved prior state)
                     if (!prevState)

@@ -15,7 +15,7 @@ namespace {
 struct Struct_140ef3df0_stream {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ef3df0_stream) == 0x18, "Struct_140ef3df0_stream layout");
@@ -131,7 +131,7 @@ NiSourceTexture* NiSourceTexture::DeletingDtor(unsigned int freeMemory /* src: G
     }
     Struct_140ef3df0_stream* stream = (Struct_140ef3df0_stream*)this->resourceStream;  // src: GUESS (medium) resource stream object
     if (stream) {
-        volatile long* rc = (volatile long*)&stream->unk10;  // src: GUESS (medium) refcount slot
+        volatile long* rc = (volatile long*)&stream->refCount;  // src: GUESS (medium) refcount slot
         long observed = *rc;  // src: GUESS (medium) last value seen by the CAS loop
         long expected;  // src: GUESS (medium) value the CAS compares against
         long newCount;  // src: GUESS (medium) decremented refcount

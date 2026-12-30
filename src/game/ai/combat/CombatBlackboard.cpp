@@ -64,14 +64,14 @@ namespace {
 // Struct_140810470_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140810470_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBlackboard)
 };
 static_assert(sizeof(Struct_140810470_self) == 0x48, "Struct_140810470_self layout");
 }
 namespace {
 // Struct_140810470_nameStrRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140810470_nameStrRef {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140810470_nameStrRef) == 0x8, "Struct_140810470_nameStrRef layout");
 }
@@ -80,7 +80,7 @@ struct Opaque_140563320_newData;
 namespace {
 // Struct_140810590_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140810590_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long handler;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -198,7 +198,7 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
         }
         // virtual slot 0x20 yields a pointer to a name string pointer
         Struct_140810470_nameStrRef* nameStrRef = (Struct_140810470_nameStrRef*)(*(char** (**)(char*))(*(char**)entryObject + 0x20))(entryObject);  // src: GUESS (medium)
-        saveBuf->SaveString((char*)nameStrRef->unk00);
+        saveBuf->SaveString((char*)nameStrRef->name);
         // virtual slot 0x28 emits the entry body at the shared data base plus its offset
         (*(void (**)(char*, char*, unsigned long long))(*(char**)entryObject + 0x28))(entryObject, (char*)saveBuf, (unsigned long long)self->valueStorage + entryDataOffset);
         do
@@ -206,7 +206,7 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
         while ((unsigned long long)slotEntry < slotTableEnd && !((long long*)slotEntry)[2]);
     }
     // 4-byte tail from the object at +0x40
-    saveBuf->SaveDataEndian(((Struct_140810470_self*)self)->unk40, 4);
+    saveBuf->SaveDataEndian(((Struct_140810470_self*)self)->flags, 4);
 }
 
 // sub_140810590  name: CombatBlackboard::LoadGame  // src: LE_MAP (?LoadGame@CombatBlackboard@@QAEXPAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -243,7 +243,7 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium
             if (CombatBlackboardKey_ctor_f3270_static_ptr_2) {
                 Struct_140810590_entry* entry = (Struct_140810590_entry*)(CombatBlackboardKey_ctor_f3270_static_ptr_2 + 3ULL * (hash & (static_cast<unsigned int>(CombatBlackboardKey_ctor_f3270_static_qword) - 1)));  // src: GUESS (medium) (hash bucket walk)
                 if (entry->next) {
-                    while (entry->unk00 != key.val) {
+                    while (entry->key != key.val) {
                         entry = (Struct_140810590_entry*)entry->next;
                         if ((unsigned long long*)entry == reinterpret_cast<unsigned long long*>(CombatBlackboardKey_ctor_f3270_static_ptr))
                             goto found_done;

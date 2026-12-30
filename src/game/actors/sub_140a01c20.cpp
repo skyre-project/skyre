@@ -16,7 +16,7 @@ struct Opaque_140a01c20_ctx;
 namespace {
 // Struct_140a01c20_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a01c20_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned int flags;                 // 0C  src: GUESS (low)
     unsigned int actorHandle;                 // 10  src: GUESS (medium)
@@ -69,7 +69,7 @@ extern "C" char sub_140a01c20(BSScript__Internal__VirtualMachine* self /* src: G
         unsigned* formId = ((Actor*)ref)->GetActorHandle((unsigned*)&outValue);  // src: GUESS (low) (id read from ref)
         functor->refCount = 0;
         functor->flags = flags;
-        functor->unk00 = SkyrimScript_ResurrectFunctor_vftable;
+        functor->vtbl = SkyrimScript_ResurrectFunctor_vftable;
         functor->actorHandle = *formId;
         functor->virtualMachine = self;
         if (self)

@@ -20,6 +20,6 @@ struct TagScope {
 __int64 BSNavmesh::sub_1411df430(__int64 context /* src: GUESS (low) */) {
     SKD_FN(1411df430);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
-    TagScope tagScope((int*)&tlsBase->allocTag, 0x4C);  // src: GUESS (medium) scoped tag slot
+    TagScope tagScope((int*)&tlsBase->memContext, 0x4C);  // src: GUESS (medium) scoped tag slot
     return BSTArray_BSNavmeshEdgeExtraInfo_Add((long long)&this->extraEdgeInfo, context);
 }

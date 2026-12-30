@@ -34,7 +34,7 @@ namespace {
 // Struct_140228760_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140228760_ret {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int outfitFormID;  // 10  src: GUESS (medium)
 };
 }
 
@@ -176,7 +176,7 @@ namespace {
 // Struct_1402297b0_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402297b0_actorRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402297b0_actorRef) == 0x20, "Struct_1402297b0_actorRef layout");
 }
@@ -184,7 +184,7 @@ namespace {
 // Struct_1402297b0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402297b0_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402297b0_target) == 0x20, "Struct_1402297b0_target layout");
 }
@@ -510,7 +510,7 @@ int InventoryEntryData::GetExtraDataIntValue() {
     for (Struct_140228200* node = (Struct_140228200*)this->extraLists; node; node = node->next) {  // src: GUESS (medium) (list node walk)
         ExtraDataList* item = (ExtraDataList*)node->extraList;  // src: GUESS (medium) (list item, extraLists holds ExtraDataList*)
         if (!item) break;
-        if (BaseExtraList_GetExtraByType_0x8e(item)) return ((Struct_140228760_ret*)(BaseExtraList_GetExtraByType_0x8e(item)))->unk10;
+        if (BaseExtraList_GetExtraByType_0x8e(item)) return ((Struct_140228760_ret*)(BaseExtraList_GetExtraByType_0x8e(item)))->outfitFormID;
     }
     return 0;
 }
@@ -680,10 +680,10 @@ bool InventoryEntryData::IsOwnedBy(PlayerCharacter* owner /* src: GUESS (medium)
     Struct_1402297b0_actorRef* actorRef = (Struct_1402297b0_actorRef*)owner->GetTemplateActorBase();  // src: GUESS (medium)
     if (!actorRef)
         actorRef = (Struct_1402297b0_actorRef*)owner->data.objectReference;
-    TESBoundObject* candidate = (TESBoundObject*)((*(char*)&actorRef->unk1A == 0x2B) ? (char*)actorRef : 0);  // src: GUESS (low)
+    TESBoundObject* candidate = (TESBoundObject*)((*(char*)&actorRef->formType == 0x2B) ? (char*)actorRef : 0);  // src: GUESS (low)
     if ((char*)target == (char*)actorRef)
         return true;
-    if (*(char*)&target->unk1A[0] != 0xB || !candidate) {
+    if (*(char*)&target->formType[0] != 0xB || !candidate) {
         if ((void*)owner != ((void*)TESObjectREFR_pPlayerRefr))
             return defaultResult;  // src: GUESS (low)
         // sub_140228940 = InventoryEntryData::GetRoundedValue

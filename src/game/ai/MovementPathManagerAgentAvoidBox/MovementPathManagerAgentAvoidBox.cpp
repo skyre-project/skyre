@@ -46,7 +46,7 @@ namespace {
 // Struct_14122f5f0_lockRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122f5f0_lockRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14122f5f0_lockRef) == 0x10, "Struct_14122f5f0_lockRef layout");
@@ -122,7 +122,7 @@ namespace {
 // Struct_14122f430_unk80Ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122f430_unk80Ref {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14122f430_unk80Ref) == 0x10, "Struct_14122f430_unk80Ref layout");
@@ -379,7 +379,7 @@ void MovementPathManagerAgentAvoidBox::Destruct() {
         ((PolymorphicObject*)unk98Tail)->DeletingDtor(1);
     Struct_14122f430_unk80Ref* unk80Ref = (Struct_14122f430_unk80Ref*)this->avoidBoxResultDoor;  // src: GUESS (low) (refcounted copy of avoidBoxResultDoor)
     if (unk80Ref) {
-        int prevCount = _InterlockedExchangeAdd((volatile long*)&unk80Ref->unk08, -1);  // src: GUESS (high) (value returned by InterlockedExchangeAdd)
+        int prevCount = _InterlockedExchangeAdd((volatile long*)&unk80Ref->refCount, -1);  // src: GUESS (high) (value returned by InterlockedExchangeAdd)
         if (prevCount == 1)
             ((PolymorphicObject*)unk80Ref)->DeletingDtor(prevCount);
     }
@@ -397,7 +397,7 @@ __int64 MovementPathManagerAgentAvoidBox::ReleaseLock() {
     Struct_14122f5f0_lockRef* lockRef = (Struct_14122f5f0_lockRef*)this->lastDoor;  // src: GUESS (medium) refcounted object at +0x98
     if (lockRef) {
         this->lastDoor = 0;
-        value = (unsigned int)_InterlockedExchangeAdd((volatile long*)&lockRef->unk08, -1);
+        value = (unsigned int)_InterlockedExchangeAdd((volatile long*)&lockRef->refCount, -1);
         if ((unsigned int)value == 1)
             return (long long)((PolymorphicObject*)lockRef)->DeletingDtor(1);
     }

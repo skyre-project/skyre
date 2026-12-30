@@ -16,7 +16,7 @@ struct Struct_1411f3000_instance {
     unsigned char entryArray[0x40];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk50;                        // 50
     unsigned char _pad_58[0x818];
-    void* unk870;  // 870
+    void* bstMessageQueueNiPointerNiAVObjectVtbl;  // 870  src: GUESS (medium)
     unsigned char _pad_878[0x828];
     unsigned char refEntries[0x28];        // 10A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char refCountedEntries[0x8];         // 10C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -59,7 +59,7 @@ __int64 BSPathManager::Release() {
     if (instance) {
         ReleaseRefCountedArrayEntries_f7590(&instance->refCountedEntries);
         ClearRefEntryArray(&instance->refEntries);
-        instance->unk870 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
+        instance->bstMessageQueueNiPointerNiAVObjectVtbl = BSTMessageQueue_NiPointer_NiAVObject_vftable;
         instance->unk50 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
         BSTArray_dtor_f7630(&instance->entryArray);
         operator_delete_sized(instance, 0x10E0);

@@ -9,7 +9,7 @@ namespace {
 // Struct_1412fddf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fddf0_self {
     unsigned char _pad_0[0xDA28];
-    unsigned char unkDA28[0x8];  // DA28  src: SHAPE (embedded object: address only)
+    unsigned char certificateStore[0x8];  // DA28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fddf0_self) == 0xDA30, "Struct_1412fddf0_self layout");
 }
@@ -100,7 +100,7 @@ extern "C" bool sub_1412fddf0(Struct_1412fddf0_self* self) {
         CRYPT_DATA_BLOB pfx = {static_cast<DWORD>(bytesRead), buf};
         if (PFXIsPFXBlob(&pfx)) {
             HCERTSTORE store = PFXImportCertStore(&pfx, nullptr, 0);
-            *(HCERTSTORE*)&self->unkDA28 = store;
+            *(HCERTSTORE*)&self->certificateStore = store;
             if (!store) {
                 if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 4)) {
                     if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_WebSocketJob_CheckReceiveFrame_index)))) <= 4) {

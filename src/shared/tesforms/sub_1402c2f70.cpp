@@ -8,8 +8,8 @@ namespace {
 // Struct_1402c2f70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c2f70_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x90];          // 90  src: SHAPE (embedded object: address only)
-    unsigned int unk120;                // 120
+    unsigned char refTable[0x90];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int lock;                // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c2f70_self) == 0x124, "Struct_1402c2f70_self layout");
 }
@@ -42,12 +42,12 @@ extern "C" void sub_1402c2f70(Struct_1402c2f70_self* self, uint64_t item /* src:
     if (!item)
         return;
 
-    unsigned* lock = &self->unk120;  // src: GUESS (medium) spinlock at +0x120
+    unsigned* lock = &self->lock;  // src: GUESS (medium) spinlock at +0x120
     BSRecursiveLock_Lock(lock, 0);  // BSRecursiveLock::Lock (known name, comment only)
 
     Opaque_1402c2f70_pItem* pItem = (Opaque_1402c2f70_pItem*)&item;  // src: GUESS (low) address taken for table insert
     Opaque_1402c2f70_ppItem* ppItem = (Opaque_1402c2f70_ppItem*)&pItem;  // src: GUESS (low) address taken for table insert
-    sub_1402cf380(&self->unk90, &ppItem);
+    sub_1402cf380(&self->refTable, &ppItem);
 
     _mm_lfence();
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high) current thread owner check

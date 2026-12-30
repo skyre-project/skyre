@@ -23,7 +23,7 @@ extern "C" char sub_14033f630(TESObjectREFR* self /* src: GUESS (low) */, TESObj
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread block from TLS index)
     // byte at TLS+0x600 is the debug-log enable flag
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsCloserToAThanBFunctionF, outValue);  // src: GUESS (low)
     return 1;
 }

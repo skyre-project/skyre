@@ -12,7 +12,7 @@ namespace {
 // Struct_140558600_DAT_143204868: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140558600_DAT_143204868 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shakeNode;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140558600_DAT_143204868) == 0x18, "Struct_140558600_DAT_143204868 layout");
 }
@@ -71,7 +71,7 @@ struct Mat3 {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_140558600(float deltaTime /* src: GUESS (medium) */, Mat3* outMat /* src: GUESS (medium) */) {
-    RefObj* root = (RefObj*)((Struct_140558600_DAT_143204868*)g_ShakeData_ctor_ptr)->unk10;
+    RefObj* root = (RefObj*)((Struct_140558600_DAT_143204868*)g_ShakeData_ctor_ptr)->shakeNode;
     NiPtrGuard guard(root);
 
     float strength = g_ShakeCamera_float;

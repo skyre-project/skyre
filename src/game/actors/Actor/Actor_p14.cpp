@@ -194,7 +194,7 @@ namespace {
 // Struct_1406b3d80_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b3d80_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleRefCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b3d80_unk08) == 0xC, "Struct_1406b3d80_unk08 layout");
 }
@@ -202,7 +202,7 @@ namespace {
 // Struct_1406b3d80_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b3d80_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* handledRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b3d80_entry) == 0x10, "Struct_1406b3d80_entry layout");
 }
@@ -246,7 +246,7 @@ namespace {
 // Struct_1406b5240_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b5240_oldObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406b5240_oldObj) == 0x10, "Struct_1406b5240_oldObj layout");
@@ -279,9 +279,9 @@ namespace {
 // Struct_1406b5f30_pl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b5f30_pl {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* horseKeyword;  // 4F8  src: GUESS (medium)
     unsigned char _pad_500[0x75B];
-    char unkC5B;  // C5B
+    char isInitialized;  // C5B  src: GUESS (low)
     unsigned char _pad_C5C[0x4];
 };
 static_assert(sizeof(Struct_1406b5f30_pl) == 0xC60, "Struct_1406b5f30_pl layout");
@@ -342,7 +342,7 @@ namespace {
 // Struct_1406b6a90_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b6a90_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b6a90_ref) == 0xC, "Struct_1406b6a90_ref layout");
 }
@@ -350,7 +350,7 @@ struct Pathing;
 namespace {
 // Struct_1406b6a90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b6a90_entry {
-    unsigned int unk00;  // 00
+    unsigned int formId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* entryData;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -523,7 +523,7 @@ namespace {
 // Struct_1406b72c0_extData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b72c0_extData {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* skinArmor;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b72c0_extData) == 0x60, "Struct_1406b72c0_extData layout");
 }
@@ -633,7 +633,7 @@ namespace {
 // Struct_1406c47f0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c47f0_e {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_1406c47f0_e) == 0x68, "Struct_1406c47f0_e layout");
@@ -644,7 +644,7 @@ namespace {
 // Struct_1406c5860_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c5860_entry {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_1406c5860_entry) == 0x68, "Struct_1406c5860_entry layout");
@@ -740,7 +740,7 @@ namespace {
 // Struct_1406c6fe0_slotTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406c6fe0_slotTable {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float newValue;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406c6fe0_slotTable) == 0x10, "Struct_1406c6fe0_slotTable layout");
 }
@@ -828,7 +828,7 @@ namespace {
 struct Struct_140672750_child {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140672750_child) == 0x18, "Struct_140672750_child layout");
 }
@@ -839,9 +839,9 @@ namespace {
 // Struct_1406ab8e0_defaultObjMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ab8e0_defaultObjMgr {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* horseKeyword;  // 4F8  src: GUESS (medium)
     unsigned char _pad_500[0x75B];
-    char unkC5B;  // C5B
+    char isInitialized;  // C5B  src: GUESS (low)
     unsigned char _pad_C5C[0x4];
 };
 static_assert(sizeof(Struct_1406ab8e0_defaultObjMgr) == 0xC60, "Struct_1406ab8e0_defaultObjMgr layout");
@@ -1081,7 +1081,7 @@ double Actor::ComputeTargetDesirability(Actor* ref /* src: GUESS (medium) */) {
         unsigned flagMask = this->cartHandle & 0x3F00000;  // src: GUESS (low)
         unsigned index = this->cartHandle & 0xFFFFF;  // src: GUESS (low)
         Struct_1406b3d80_entry* entry = ARRAY_ELEMENT(Struct_1406b3d80_entry, BSPointerHandleManager_5_HandleEntries, index);  // src: GUESS (low)
-        if ((((unsigned*)entry)[0] & 0x4000000) != 0 && (((unsigned*)entry)[0] & 0x3F00000) == flagMask && (((Struct_1406b3d80_unk08*)entry->unk08)->unk08 >> 0xB) == index) {
+        if ((((unsigned*)entry)[0] & 0x4000000) != 0 && (((unsigned*)entry)[0] & 0x3F00000) == flagMask && (((Struct_1406b3d80_unk08*)entry->handledRef)->handleRefCount >> 0xB) == index) {
             TESObjectREFR_Get3D2(ref);
             TESObjectREFR_Get3D2(this);
         }
@@ -1292,7 +1292,7 @@ void Actor::UpdateMovementType() {
                     _InterlockedIncrement((volatile long*)&refObj->_refCount);
                 handler->PostMessage(&holderA);
                 Struct_1406b5240_oldObj* oldObj = (Struct_1406b5240_oldObj*)holderA;  // src: GUESS (medium)
-                if (holderA && _InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1) == 1)
+                if (holderA && _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
                     ((PolymorphicObject*)oldObj)->DeletingDtor(1);
                 if (refObj) {
                     if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
@@ -1396,7 +1396,7 @@ Actor* Actor::FindFirstActorInRangeOfPos(bool skipAux /* src: GUESS (medium) */)
         Actor* o = (Actor*)(g.p);  // src: GUESS (medium) resolved actor
         if (o) {
             Struct_1406b5f30_pl* pl = (Struct_1406b5f30_pl*)BGSDefaultObjectManager_func();  // src: GUESS (medium) player object or null
-            BGSKeyword* keyword /* src: GUESS (medium) */ = pl->unkC5B ? (BGSKeyword*)pl->unk4F8 : 0;
+            BGSKeyword* keyword /* src: GUESS (medium) */ = pl->isInitialized ? (BGSKeyword*)pl->horseKeyword : 0;
             if (o->HasKeywordHelper(keyword)) {
                 if (!Actor_IsBeingRidden(o)) {
                     float rr = fAIHorseSearchDistance;  // src: GUESS (medium) global search radius
@@ -1555,7 +1555,7 @@ long long Actor::Repath() {
             unsigned long long idx = dec & hashKey;  // src: GUESS (high)
             Struct_1406b6a90_entry* entry = (Struct_1406b6a90_entry*)(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 + idx * 0x18);  // src: GUESS (medium)
             if (entry->next) {
-                while (entry->unk00 != formId) {
+                while (entry->formId != formId) {
                     entry = (Struct_1406b6a90_entry*)entry->next;
                     if ((char*)entry == AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry)
                         goto LABEL_10;
@@ -1584,7 +1584,7 @@ long long Actor::Repath() {
         ref = (Struct_1406b6a90_ref*)outRef;
     }
     if (ref) {
-        if (_InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
             ((PolymorphicObject*)ref)->DeletingDtor(1);
     }
     return result;
@@ -1703,7 +1703,7 @@ void Actor::QueueWornItemModels() {
     Struct_1406b72c0_extData* extData = (Struct_1406b72c0_extData*)baseForm->extData;  // src: GUESS (low)
     if (!extData)
         return;
-    if (!extData->unk58)
+    if (!extData->skinArmor)
         return;
 
     sub_1406b7260((char*)actor);
@@ -1880,7 +1880,7 @@ void Actor::ApplyActorValueDelta(int idx, float t) {
     SKD_FN(1406c47f0);
     if (t <= 0.0f || !(this->GetActorValueModifier(2, idx) < 0.0f)) {
         Struct_1406c47f0_e* e = (Struct_1406c47f0_e*)(F_(char*, g_ActorValueList_ctor_pTable, 8 + (long long)idx * 8));
-        if (!Bit_(e->unk60, 9)) return;
+        if (!Bit_(e->flags, 9)) return;
         if (!(t < 0.0f)) return;
     }
     static_cast<ActorValueOwner&>(*this).ModActorValue(2, idx, t);  // src: COMMONLIB (ActorValueOwner slot 6)
@@ -1898,7 +1898,7 @@ void Actor::RefreshActorValueFlags() {
     unsigned long long tableOff = 0;  // src: GUESS (medium) byte offset into the slot table
     do {
         Struct_1406c5860_entry* entry = (Struct_1406c5860_entry*)*(char**)(tableOff + 8 + ((unsigned long long)g_ActorValueList_ctor_pTable));  // src: GUESS (medium) table entry pointer
-        if (((entry->unk60) >> 0xb) & 1) {
+        if (((entry->flags) >> 0xb) & 1) {
             if (this->currentProcess != nullptr) {
                 CachedValues* procData = this->currentProcess->cachedValues;  // src: GUESS (medium) owner sub-record
                 if (procData != 0) {
@@ -2029,7 +2029,7 @@ void Actor::SetValueAndNotify(int kind /* src: GUESS (low) */, clib::BSTArray<vo
     int* values /* src: GUESS (medium) */ = (int*)slotTable->data;
     float oldValue /* src: GUESS (medium) */ = *(float*)(values + slot);
     values[slot] = slotTable->pad0C;
-    float delta /* src: GUESS (medium) */ = ((Struct_1406c6fe0_slotTable*)slotTable)->unk0C - oldValue;
+    float delta /* src: GUESS (medium) */ = ((Struct_1406c6fe0_slotTable*)slotTable)->newValue - oldValue;
     this->UpdateActorValueDependents(kind);
     // Only notify when the stored value actually changed.
     if (delta != 0.0f)
@@ -2226,7 +2226,7 @@ void Actor::InitLightingPropertyPtr(BSFadeNode* node /* src: GUESS (medium) */) 
             do {
                 if (match) break;
                 Struct_140672750_child* child = (Struct_140672750_child*)(((char**)rootNode->children.data)[idx]);  // src: GUESS (medium) (child entry)
-                if (child && child->unk10 && _strnicmp((char*)child->unk10, str_BIP, 3) != 0) {
+                if (child && child->name && _strnicmp((char*)child->name, str_BIP, 3) != 0) {
                     NiNode* childNode = (NiNode*)((char*)((NiObject*)child)->AsNode());  // src: GUESS (medium) (child node); class: RECORDED (receiver seen in the original game)
                     if (childNode && childNode->children.freeIdx != 0 && childNode->worldBound.radius != 0.0f) {
                         resolved = (BSLightingShaderProperty*)BSLightingShaderProperty_FindPerPixelLighting(childNode);
@@ -2276,8 +2276,8 @@ char Actor::IsHorse() {
     SKD_FN(1406ab8e0);
     Struct_1406ab8e0_defaultObjMgr* defaultObjMgr = (Struct_1406ab8e0_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) (callee is BGSDefaultObjectManager::func)
     // Slot 0x240 is vtbl index 0x48; not typed in Actor_vtbl because its argument types differ.
-    if (defaultObjMgr->unkC5B != 0) {
-        return this->HasKeywordHelper((BGSKeyword*)defaultObjMgr->unk4F8);
+    if (defaultObjMgr->isInitialized != 0) {
+        return this->HasKeywordHelper((BGSKeyword*)defaultObjMgr->horseKeyword);
     }
     return ((char (*)(void*, void*))(*(const Actor_vtbl**)this)->HasKeywordHelper)(this, 0);
 }

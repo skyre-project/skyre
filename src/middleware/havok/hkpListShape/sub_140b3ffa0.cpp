@@ -7,7 +7,7 @@
 namespace {
 // Struct_140b3ffa0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3ffa0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* containerVtable;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
@@ -37,7 +37,7 @@ extern "C" void hkpListShape_setShapes(char* self, void* shapes, int numShapes, 
 struct Opaque_140b3ffa0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" char* sub_140b3ffa0(Struct_140b3ffa0_a1* self, Opaque_140b3ffa0_a2* shapeArray, int numShapes, int reference) {
     hkpShapeCollection_ctor((char*)self, (char*)9, nullptr);
-    self->unk00 = hkpListShape_vftable;
+    self->vtbl = hkpListShape_vftable;
     self->containerVtable = hkpListShape_vftable_20;
     self->childInfo = 0;
     self->childCount = 0;

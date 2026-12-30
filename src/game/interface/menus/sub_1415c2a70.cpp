@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_1415c2a70_self) == 0x80, "Struct_1415c2a70_self layo
 namespace {
 // Struct_1415c2a70_image: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c2a70_image {
-    Struct_1415c2a70_unk00* unk00;  // 00
+    Struct_1415c2a70_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC];
     float width;                        // 14  src: GUESS (low)
     unsigned int height;                 // 18  src: GUESS (medium)
@@ -107,13 +107,13 @@ extern "C" void** sub_1415c2a70(Struct_1415c2a70_self* self /* src: GUESS (high)
     loc.p = 0;
     loc.f = width;
     loc.g = 20.0f;
-    if (image->unk00 == (void*)UI_image3_vftable) {
+    if (image->vtbl == (void*)UI_image3_vftable) {
         image->width = width;
         *(void**)((Struct_1415c2a70_image_2*)image)->origin = 0;
         image->height = 0x41a00000u;
     } else {
         // non-default image type: dispatch through its own vtable
-        (*(void (**)(void*, void*))(image->unk00)->unk40)(image, &loc);
+        (*(void (**)(void*, void*))(image->vtbl)->unk40)(image, &loc);
     }
     Struct_1415c2a70_img* img = (Struct_1415c2a70_img*)self->image;  // src: GUESS (medium)
     float cx = width * half + x;  // src: GUESS (medium)

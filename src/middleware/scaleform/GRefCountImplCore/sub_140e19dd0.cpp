@@ -8,7 +8,7 @@
 namespace {
 // Struct_140e19dd0_unk50_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e19dd0_unk50_el {
-    float unk00;  // 00
+    float advance;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
 };
 static_assert(sizeof(Struct_140e19dd0_unk50_el) == 0xC, "Struct_140e19dd0_unk50_el layout");
@@ -20,7 +20,7 @@ extern "C" float sub_140e19dd0(GFxFontData* self, int idx) {
         unsigned long long n = (unsigned long long)self->AdvanceTable_Size;
         if (n) {
             unsigned long long i = (unsigned)idx;
-            if (i < n) return ((Struct_140e19dd0_unk50_el*)self->AdvanceTable)[i].unk00;
+            if (i < n) return ((Struct_140e19dd0_unk50_el*)self->AdvanceTable)[i].advance;
             return 0.0f;
         }
         unsigned char f = *(unsigned char*)DAT_14327681c;

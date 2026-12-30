@@ -10,9 +10,9 @@ namespace {
 struct Struct_140aa88f0_p {
     void* buffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long bufferEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char unk20;  // 20
+    char isBufferOwned;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140aa88f0_p) == 0x28, "Struct_140aa88f0_p layout");
@@ -26,8 +26,8 @@ extern "C" BOOL sub_140aa88f0(Struct_140aa88f0_p* monitorState /* src: GUESS (hi
     Struct_140aa88f0_p* p = monitorState;
     LPVOID monitorStream = TlsGetValue(hkMonitorStream_m_instance);
     char* buffer = (char*)p->buffer;
-    if (buffer && p->unk20) {
-        unsigned int n = (unsigned int)p->unk10 - (unsigned int)(unsigned long long)buffer;
+    if (buffer && p->isBufferOwned) {
+        unsigned int n = (unsigned int)p->bufferEnd - (unsigned int)(unsigned long long)buffer;
         hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = t->debug;
         obj->bufFree(buffer, n);

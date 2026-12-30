@@ -7,7 +7,7 @@ namespace {
 // Struct_1409a83c0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409a83c0_DAT_1431a5690 {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* context;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a83c0_DAT_1431a5690) == 0x68, "Struct_1409a83c0_DAT_1431a5690 layout");
 }
@@ -63,7 +63,7 @@ extern "C" void sub_1409a83c0(unsigned long long* movieView /* src: GUESS (low) 
         ButtonBarOwner owner;
         owner.unk00 = movieView;
         owner.unk10 = request;
-        ControlSub* sub = (ControlSub*)((Struct_1409a83c0_DAT_1431a5690*)ControlMap_pInstance)->unk60;
+        ControlSub* sub = (ControlSub*)((Struct_1409a83c0_DAT_1431a5690*)ControlMap_pInstance)->context;
         if (isGamepad) {
             owner.unk08 = 2;
             Entry* cur = sub->arr2.size ? sub->arr2.data : nullptr;
@@ -83,7 +83,7 @@ extern "C" void sub_1409a83c0(unsigned long long* movieView /* src: GUESS (low) 
             owner.unk00 = movieView;
             owner.unk08 = 0;
             owner.unk10 = request;
-            ControlSub* sub0 = (ControlSub*)((Struct_1409a83c0_DAT_1431a5690*)ControlMap_pInstance)->unk60;
+            ControlSub* sub0 = (ControlSub*)((Struct_1409a83c0_DAT_1431a5690*)ControlMap_pInstance)->context;
             Entry* cur0 = sub0->arr0.size ? sub0->arr0.data : nullptr;
             for (; cur0 != (sub0->arr0.size ? sub0->arr0.data + sub0->arr0.size : nullptr); ++cur0) {
                 if (cur0->enabled) {

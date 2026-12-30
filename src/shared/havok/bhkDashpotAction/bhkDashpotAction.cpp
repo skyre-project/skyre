@@ -20,7 +20,7 @@ namespace {
 // Struct_1410bd3c0_scaleSource: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410bd3c0_scaleSource {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410bd3c0_scaleSource) == 0x6C, "Struct_1410bd3c0_scaleSource layout");
 }
@@ -234,7 +234,7 @@ __int64 bhkDashpotAction::CopyMembers(bhkSerializable* unkArg /* src: GUESS (low
     SKD_FN(1410bd3c0);
     char isValid;  // src: GUESS (low) out-flag written by the vcall
     __m128* rows = (__m128*)((void* (*)(void*, char*))(*(const bhkDashpotAction_vtbl**)this)->CreateCinfo)(this, &isValid);  // src: GUESS (low)
-    float scale = ((Struct_1410bd3c0_scaleSource*)scaleSource)->unk68;  // src: GUESS (low)
+    float scale = ((Struct_1410bd3c0_scaleSource*)scaleSource)->scale;  // src: GUESS (low)
     // broadcast scale to all four lanes
     __m128 scaleVec = _mm_shuffle_ps(_mm_set_ss(scale), _mm_set_ss(scale), 0);  // src: GUESS (low)
     if (scale != 1.0f) {

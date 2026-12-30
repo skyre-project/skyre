@@ -10,7 +10,7 @@ namespace {
 // Struct_140ba49e0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba49e0_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* constraintData;  // 08  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ extern "C" void** sub_140ba49e0(hkpPoweredChainMapper* self) {
     if (self->links.size > 0) {
         long long offset = 0;
         do {
-            void* constraintData = ((Struct_140ba49e0_data*)((char*)self->links.data + offset))->unk08;
+            void* constraintData = ((Struct_140ba49e0_data*)((char*)self->links.data + offset))->constraintData;
             if (constraintData)
                 hkReferencedObject_RemoveReference((RefObj*)constraintData);
             ++index;

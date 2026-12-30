@@ -11,7 +11,7 @@ namespace {
 // Struct_140911ac0_argList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140911ac0_argList {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movieView;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140911ac0_argList) == 0x18, "Struct_140911ac0_argList layout");
 }
@@ -21,7 +21,7 @@ struct Struct_140911ac0_args {
     unsigned char _pad_0[0x18];
     unsigned long long argList;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long args;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140911ac0_args) == 0x30, "Struct_140911ac0_args layout");
 }
@@ -272,7 +272,7 @@ void ContainerMenu::ZoomItemModel() {
     SKD_FN(140911ac0);
     Struct_140911ac0_args* args /* src: GUESS (low) */ = (Struct_140911ac0_args*)this;
     Struct_140911ac0_argList* argList = (Struct_140911ac0_argList*)args->argList;  // src: GUESS (low)
-    double direction = *reinterpret_cast<double*>((uintptr_t)args->unk28 + 0x10);  // src: GUESS (medium)
+    double direction = *reinterpret_cast<double*>((uintptr_t)args->args + 0x10);  // src: GUESS (medium)
     GFxValue val(direction);  // src: GUESS (medium)
 
     if ((val == GFxValue(-1.0) &&
@@ -285,7 +285,7 @@ void ContainerMenu::ZoomItemModel() {
          Inventory3DManager_ToggleItemZoom(g_pInventory3DManager))) {
         Provider response;  // src: GUESS (medium)
         FxValue_AssignAndInvokeCall(
-            argList->unk10,
+            argList->movieView,
             "ToggleMenuFade",
             &response,
             nullptr);

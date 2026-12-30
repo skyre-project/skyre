@@ -16,7 +16,7 @@ namespace {
 struct Struct_140a3c830_frame {
     void* unk00;  // 00  owning stack
     unsigned char _pad_8[0x30];
-    unsigned int unk38;  // 38  argument count
+    unsigned int argCount;  // 38  argument count  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140a3c830_frame) == 0x40, "Struct_140a3c830_frame layout");
@@ -89,7 +89,7 @@ struct Guard {
 unsigned int NativeFunction2::MarshallAndDispatch_TESLevSpell(int* parsed /* src: GUESS (low) */, void* callbackCtx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, unsigned long long* resultOut /* src: GUESS (medium) */, void** stackArgs /* src: GUESS (medium) */) {
     SKD_FN(140a3c830);
     unsigned int argIndex = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*stackArgs, (unsigned long long)stackArgs);  // src: GUESS (medium)
-    unsigned int argCount = ((Struct_140a3c830_frame*)stackArgs)->unk38;  // src: GUESS (medium)
+    unsigned int argCount = ((Struct_140a3c830_frame*)stackArgs)->argCount;  // src: GUESS (medium)
     Opaque_140a3c830_arg0Obj* arg0Obj = nullptr;  // src: GUESS (medium)
 
     if (argCount != 0) {
@@ -114,7 +114,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESLevSpell(int* parsed /* src
                 }
             }
         }
-        argCount = ((Struct_140a3c830_frame*)stackArgs)->unk38;
+        argCount = ((Struct_140a3c830_frame*)stackArgs)->argCount;
     }
 
     int arg1Val;  // src: GUESS (medium)

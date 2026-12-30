@@ -4,7 +4,7 @@
 namespace {
 // Struct_14043e230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043e230_self {
-    float* unk00;  // 00
+    float* elements;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned int rowCount;                 // 18  src: GUESS (low)
     unsigned int colCount;                 // 1C  src: GUESS (low)
@@ -23,7 +23,7 @@ extern "C" float sub_14043e230(Struct_14043e230_self* self) {
         unsigned unrolledCount = 0;  // src: GUESS (medium) (elements handled by the 4-wide unrolled loop)
         if (colCount >= 4) {
             // Unrolled by 4; the count is pre-biased so the loop runs at least once.
-            float* elem = (self->unk00 + 2) + (size_t)colCount * row;  // src: GUESS (medium) (current element in row)
+            float* elem = (self->elements + 2) + (size_t)colCount * row;  // src: GUESS (medium) (current element in row)
             unsigned unrollIters = ((colCount - 4) >> 2) + 1;  // src: GUESS (medium) (unrolled loop iterations)
             unrolledCount = 4 * unrollIters;
             do {
@@ -36,7 +36,7 @@ extern "C" float sub_14043e230(Struct_14043e230_self* self) {
         }
         if (unrolledCount < colCount) {
             // Tail elements not covered by the unrolled loop.
-            float* tail = (float*)self->unk00 + (size_t)colCount * row + unrolledCount;  // src: GUESS (medium) (tail start)
+            float* tail = (float*)self->elements + (size_t)colCount * row + unrolledCount;  // src: GUESS (medium) (tail start)
             unsigned tailCount = colCount - unrolledCount;  // src: GUESS (medium) (remaining elements)
             do {
                 float value = *tail++;  // src: GUESS (high) (matrix element)

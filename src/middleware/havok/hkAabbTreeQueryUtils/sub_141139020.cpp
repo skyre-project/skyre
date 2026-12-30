@@ -8,7 +8,7 @@
 namespace {
 // Struct_141139020_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141139020_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* hits;                        // 08  src: GUESS (medium)
     int hitCount;                          // 10  src: GUESS (medium)
     int hitCapacity;                          // 14  src: GUESS (medium)
@@ -23,7 +23,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void* sub_141139020(Struct_141139020_self* a1, char flags) {
     Struct_141139020_self* self = a1;
-    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_AllHitsCollector_vftable;
+    self->vtbl = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_AllHitsCollector_vftable;
     int unk14 = self->hitCapacity;
     self->hitCount = 0;
     if (unk14 >= 0) {
@@ -31,7 +31,7 @@ extern "C" void* sub_141139020(Struct_141139020_self* a1, char flags) {
     }
     self->hits = 0;
     self->hitCapacity = 0x80000000;
-    self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_Collector_vftable;
+    self->vtbl = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_Collector_vftable;
     if ((flags & 1) != 0)
         operator_delete_sized(a1, 0x418);
     return a1;

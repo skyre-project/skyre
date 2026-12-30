@@ -31,7 +31,7 @@ namespace {
 // Struct_1404b7590_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b7590_inner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b7590_inner) == 0xC, "Struct_1404b7590_inner layout");
 }
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_1404b7170_vtbl) == 0x10, "Struct_1404b7170_vtbl layo
 namespace {
 // Struct_1404b7590_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b7590_resolved {
-    void* unk00;  // 00
+    void* movementController;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b7590_resolved) == 0x8, "Struct_1404b7590_resolved layout");
 }
@@ -57,9 +57,9 @@ namespace {
 // Struct_1404b7170_res120: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404b7170_res120 {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* sequences;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2];
-    unsigned short unk5A;  // 5A
+    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1404b7170_res120) == 0x60, "Struct_1404b7170_res120 layout");
@@ -394,8 +394,8 @@ void BSTerrainEffect::BeginEffect() {
         NiTimeController* obj18 = this->model->controllers;
         if (obj18) {
             Struct_1404b7170_res120* res120 = (Struct_1404b7170_res120*)((char* (*)(char*))(*(const NiTimeController_vtbl**)((char*)obj18))->AsNiControllerManager)((char*)obj18);  // class: GUESS (confidence: medium) (read, not recorded)
-            if (res120 && res120->unk5A > 0) {
-                NiControllerSequence* elem = (NiControllerSequence*)(*(char**)res120->unk50);
+            if (res120 && res120->sequenceCount > 0) {
+                NiControllerSequence* elem = (NiControllerSequence*)(*(char**)res120->sequences);
                 elem->offset = this->age - fCellAppTime;
                 elem->Activate(0, 0, 1.0f, 0.0f, nullptr, 0);
             }
@@ -482,8 +482,8 @@ char BSTerrainEffect::SetFollowNode(volatile long* newRef /* src: GUESS (medium)
             if (*slotRef) {
                 if (Actor_GetCurrentProcessType((char*)target) == 0) {
                     Struct_1404b7590_resolved* resolved = (Struct_1404b7590_resolved*)Actor_QMovementControllerNPC((char*)target);  // src: GUESS (medium)
-                    Struct_1404b7590_inner* inner = (Struct_1404b7590_inner*)resolved->unk00;  // src: GUESS (medium)
-                    volatile long* innerCount = (volatile long*)&inner->unk08;  // src: GUESS (medium)
+                    Struct_1404b7590_inner* inner = (Struct_1404b7590_inner*)resolved->movementController;  // src: GUESS (medium)
+                    volatile long* innerCount = (volatile long*)&inner->refCount;  // src: GUESS (medium)
                     char* innerObj = (char*)inner;  // src: GUESS (medium)
                     if (inner) {
                         _InterlockedIncrement(innerCount);

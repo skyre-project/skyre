@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140f5d220_unk00) == 0x68, "Struct_140f5d220_unk00 la
 namespace {
 // Struct_140f5d220_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5d220_ctx {
-    Struct_140f5d220_unk00* unk00;  // 00
+    Struct_140f5d220_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x298];
     void* stream;  // 2A0  src: GUESS (low)
 };
@@ -85,7 +85,7 @@ int NiBlendInterpolator__InterpArrayItem::SaveBinary(void* ctx__p) {
     NiBlendInterpolator__InterpArrayItem* record /* src: GUESS (low) */ = this;
     Struct_140f5d220_ctx* ctx /* src: GUESS (low) */ = (Struct_140f5d220_ctx*)ctx__p;
     int itemSize = 4;  // element size passed to the stream write; reused per field (src: GUESS (low))
-    (*(void (**)(void*, void*))(ctx->unk00)->unk60)(ctx, record->interpolator);
+    (*(void (**)(void*, void*))(ctx->vtbl)->unk60)(ctx, record->interpolator);
     Struct_140f5d220_stream* stream = (Struct_140f5d220_stream*)ctx->stream;  // src: GUESS (medium) stream object at ctx+0x2a0
     int bytesWritten = (((int (*)(void*, void*, int, int*, int))stream->writeProc))(stream, &record->weight, 4, &itemSize, 1);  // src: GUESS (low)
     itemSize = 4;

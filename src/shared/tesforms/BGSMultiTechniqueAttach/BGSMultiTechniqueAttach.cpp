@@ -106,7 +106,7 @@ namespace {
 // Struct_1401f8090_list: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f8090_list {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8090_list) == 0xC, "Struct_1401f8090_list layout");
 }
@@ -298,7 +298,7 @@ long long BGSMultiTechniqueAttach::PerformMultiAttach(Struct_1401f8090* listPtr 
                         void* allocArgs[2];  // src: GUESS (low) allocator functor + list
                         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                         allocArgs[1] = list;
-                        unsigned newIndex = BSTArrayBase_AddUninitialized(&*(unsigned int*)&list->unk10, allocArgs, (((Struct_1401f8090_list*)list)->unk08), 8);  // src: GUESS (medium)
+                        unsigned newIndex = BSTArrayBase_AddUninitialized(&*(unsigned int*)&list->unk10, allocArgs, (((Struct_1401f8090_list*)list)->capacity), 8);  // src: GUESS (medium)
                         allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (newIndex != 0xFFFFFFFF) {
                             void** arr = (void**)list->unk00;  // src: GUESS (medium)

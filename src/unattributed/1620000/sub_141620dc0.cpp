@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_141620dc0_self) == 0x68, "Struct_141620dc0_self layo
 namespace {
 // Struct_141620dc0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141620dc0_inner {
-    Struct_141620dc0_unk00* unk00;  // 00
+    Struct_141620dc0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA8];
     void* lastPosition;  // B0  src: GUESS (low)
 };
@@ -63,5 +63,5 @@ extern "C" long long sub_141620dc0(Struct_141620dc0_self* self /* src: GUESS (me
     pt.x = x;
     pt.y = y;
     pt.z = 0;
-    return (*(long long (**)(void*, void*))(inner->unk00)->unk40)(inner, &pt);
+    return (*(long long (**)(void*, void*))(inner->vtbl)->unk40)(inner, &pt);
 }

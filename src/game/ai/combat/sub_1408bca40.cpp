@@ -10,7 +10,7 @@ namespace {
 // Struct_1408bca40_threadBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bca40_threadBlock {
     unsigned char _pad_0[0x6A0];
-    char* thread;  // 6A0  src: GUESS (low)
+    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_1408bca40_threadBlock) == 0x6A8, "Struct_1408bca40_threadBlock layout");
 }
@@ -41,7 +41,7 @@ extern "C" __int64 sub_1408bca40(Struct_1408bca40_objRef* objRef /* src: GUESS (
     if (typeTag == 5) {
         unsigned int threadIdx = g_tls_index;  // src: GUESS (medium)
         Struct_1408bca40_threadBlock* threadBlock = (Struct_1408bca40_threadBlock*)((char**)__readgsqword(0x58))[threadIdx];  // src: GUESS (medium)
-        Opaque_1408bca40_thread* thread = (Opaque_1408bca40_thread*)threadBlock->thread;  // src: GUESS (medium)
+        Opaque_1408bca40_thread* thread = (Opaque_1408bca40_thread*)threadBlock->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus(thread, (char*)1);
         return ((__int64 (*)(char*))CombatBehaviorThread_Ascend)((char*)thread);
     } else {
@@ -49,7 +49,7 @@ extern "C" __int64 sub_1408bca40(Struct_1408bca40_objRef* objRef /* src: GUESS (
         if (adjusted > 2) {
             unsigned int threadIdx = g_tls_index;  // src: GUESS (medium)
             Struct_1408bca40_threadBlock* threadBlock = (Struct_1408bca40_threadBlock*)((char**)__readgsqword(0x58))[threadIdx];  // src: GUESS (medium)
-            return ((__int64 (*)(char*))CombatBehaviorThread_Ascend)(threadBlock->thread);
+            return ((__int64 (*)(char*))CombatBehaviorThread_Ascend)(threadBlock->currentThread);
         }
         return adjusted;
     }

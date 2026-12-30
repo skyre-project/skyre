@@ -211,7 +211,7 @@ namespace {
 // Struct_141058f10_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058f10_refObj {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058f10_refObj) == 0x158, "Struct_141058f10_refObj layout");
 }
@@ -220,7 +220,7 @@ namespace {
 // Struct_141058fb0_referencedObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058fb0_referencedObject {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058fb0_referencedObject) == 0x158, "Struct_141058fb0_referencedObject layout");
 }
@@ -369,7 +369,7 @@ namespace {
 // Struct_141058590_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058590_target {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* world;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058590_target) == 0x40, "Struct_141058590_target layout");
 }
@@ -732,7 +732,7 @@ namespace {
 // Struct_1410586b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410586b0_p {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* userData;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410586b0_p) == 0x438, "Struct_1410586b0_p layout");
 }
@@ -742,7 +742,7 @@ namespace {
 // Struct_1410586b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410586b0_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* actionClass;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410586b0_entry) == 0x28, "Struct_1410586b0_entry layout");
 }
@@ -1324,7 +1324,7 @@ unsigned int bhkRigidBody::ForceAdd(bhkWorld* obj /* src: GUESS (low) (object st
         // Slot 0x98 of the looked-up object's vtable, called with no extra args.
         Struct_141058590_target* target = (Struct_141058590_target*)((void* (*)(void*))(*(bhkNiCollisionObject_vtbl**)lookedUp)->AsBhkBlendCollisionObject)(lookedUp);  // src: GUESS (low)
         if (target)
-            target->unk38 = obj;
+            target->world = obj;
     }
     return (unsigned int)(bool)(moved);
 }
@@ -1459,7 +1459,7 @@ void bhkRigidBody::SetLinearImpulse(char* impulse /* src: GUESS (low) */) {
         }
         hkpEntity_Activate((char*)refObj);
         // subobject at +0x150: vtable slot 0x13 (offset 0x98), takes impulse
-        ((hkpMotion*)&refObj->unk150)->applyLinearImpulse(impulse);
+        ((hkpMotion*)&refObj->motion)->applyLinearImpulse(impulse);
     }
 }
 
@@ -1477,7 +1477,7 @@ void bhkRigidBody::SetAngularImpulse(long long angularImpulse /* src: GUESS (low
             if (userData) bhkWorld_LockForWrite(userData);
         }
         hkpEntity_Activate((char*)referencedObject);
-        ((hkpMotion*)&referencedObject->unk150)->applyAngularImpulse((void*)angularImpulse);
+        ((hkpMotion*)&referencedObject->motion)->applyAngularImpulse((void*)angularImpulse);
         if (world) {
             char* userData = (char*)world->userData;
             if (userData) bhkWorld_UnlockForWrite(userData);
@@ -1692,7 +1692,7 @@ char bhkRigidBody::SetMotionType(int newState /* src: GUESS (medium) */) {
         s64 idx = 0;  // src: GUESS (medium)
         while (!found) {
             Struct_1410586b0_entry* entry = (Struct_1410586b0_entry*)((char**)refObj->actions.data)[idx];  // src: GUESS (low)
-            found = entry && (char*)entry->unk20 == hkpConstraintChainInstanceActionClass;
+            found = entry && (char*)entry->actionClass == hkpConstraintChainInstanceActionClass;
             if (++idx >= count)
                 break;
         }
@@ -1704,7 +1704,7 @@ char bhkRigidBody::SetMotionType(int newState /* src: GUESS (medium) */) {
     RelGuard_1410586b0 relGuard;  // src: GUESS (low)
     relGuard.p = (char*)refObj->world;
     if (relGuard.p) {
-        Opaque_1410586b0_ctrl* ctrl = (Opaque_1410586b0_ctrl*)((Struct_1410586b0_p*)relGuard.p)->unk430;  // src: GUESS (low)
+        Opaque_1410586b0_ctrl* ctrl = (Opaque_1410586b0_ctrl*)((Struct_1410586b0_p*)relGuard.p)->userData;  // src: GUESS (low)
         if (ctrl)
             ((void (*)(void* ctrl /* src: GUESS (low) */))bhkWorld_LockForWrite)(ctrl);
     }

@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140f20200_unk00) == 0x20, "Struct_140f20200_unk00 la
 namespace {
 // Struct_140f20200_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f20200_self {
-    Struct_140f20200_unk00* unk00;  // 00
+    Struct_140f20200_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* collisionObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xD0];
@@ -31,7 +31,7 @@ extern "C" char sub_140f20200(void* node /* src: GUESS (low) */, unsigned char r
         return 1;
     if (!recurse)
         return 0;
-    if (!(*(void* (**)(void*))((char*)(self->unk00)->unk18))(self))
+    if (!(*(void* (**)(void*))((char*)(self->vtbl)->unk18))(self))
         return 0;
     unsigned int childCount = self->childCount;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (low)

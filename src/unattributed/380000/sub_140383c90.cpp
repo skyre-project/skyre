@@ -6,8 +6,8 @@ namespace {
 // Struct_140383c90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383c90_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x200];         // 20  src: SHAPE (embedded object: address only)
-    int unk220;                         // 220
+    unsigned char buffer[0x200];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int file;                         // 220  src: GUESS (medium)
     unsigned char _pad_224[0xC];
     unsigned int pendingCount;  // 230  src: GUESS (low)
 };
@@ -28,10 +28,10 @@ extern "C" void sub_140383c90(Struct_140383c90_self* self /* src: GUESS (medium)
     // Reset the vtable, then flush any pending bytes before chaining to the base dtor.
     *(void**)self = OutputInfoStream_vftable;
     pendingCount = self->pendingCount;
-    fileHandle = &self->unk220;
+    fileHandle = &self->file;
     if (pendingCount) {
         written = 0;
-        result = BSSystemFile_DoWrite(fileHandle, &self->unk20, pendingCount, &written);
+        result = BSSystemFile_DoWrite(fileHandle, &self->buffer, pendingCount, &written);
         *fileHandle &= 0xA0000000;
         *fileHandle |= result;
         self->pendingCount = 0;

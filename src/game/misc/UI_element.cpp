@@ -11,7 +11,7 @@ namespace {
 // Struct_1415e7780_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e7780_this {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int hitId;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e7780_this) == 0x54, "Struct_1415e7780_this layout");
 }
@@ -137,7 +137,7 @@ char UI_element::sub_1415e7780(float* point /* src: GUESS (medium) */, Struct_14
 noChildHit:
     // No child hit: report this node as the owner with its stored id.
     hitOut->unk00 = this;
-    hitOut->unk14 = ((Struct_1415e7780_this*)this)->unk50;
+    hitOut->unk14 = ((Struct_1415e7780_this*)this)->hitId;
     return 1;
 }
 

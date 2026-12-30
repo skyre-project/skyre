@@ -11,9 +11,9 @@ namespace {
 // Struct_140d74b90_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d74b90_v7 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* handlers;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d74b90_v7) == 0x28, "Struct_140d74b90_v7 layout");
 }
@@ -46,8 +46,8 @@ extern "C" unsigned int sub_140d74b90(GSemaphore* self /* src: GUESS (medium) */
         GWaitable_HandlerArray_CallWaitHandlers(handlerOwner);
     unsigned int unk24 = self->acquiredCount;
     if (object && _InterlockedExchangeAdd(object, -1) == 1) {
-        ((void (*)(void*))GLock_dtor)(((Struct_140d74b90_v7*)object)->unk20);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ((Struct_140d74b90_v7*)object)->unk08);
+        ((void (*)(void*))GLock_dtor)(((Struct_140d74b90_v7*)object)->lock);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ((Struct_140d74b90_v7*)object)->handlers);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)object);
     }
     return unk24;

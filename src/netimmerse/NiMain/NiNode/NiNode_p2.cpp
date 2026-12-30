@@ -71,7 +71,7 @@ namespace {
 struct Struct_140ee1d60_p {
     unsigned char _pad_0[0x30];
     long long unk30;                    // 30
-    int unk38;                          // 38
+    int parentIndex;                          // 38  src: GUESS (low) (field of NiAVObject)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140ee1d60_p) == 0x40, "Struct_140ee1d60_p layout");
@@ -103,7 +103,7 @@ namespace {
 // Struct_1402757e0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402757e0_q {
     unsigned char _pad_0[0x8];
-    Struct_1402757e0_q* unk08;  // 08
+    Struct_1402757e0_q* parentRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402757e0_q) == 0x10, "Struct_1402757e0_q layout");
 }
@@ -424,7 +424,7 @@ void* NiNode::FindChildOfTypeRecursive() {
                 if (asNode) {
                     result = (Opaque_1402757e0_result*)((NiNode*)c.o)->FindChildOfTypeRecursive();  // recurse into child this
                 } else {
-                    for (Struct_1402757e0_q* q = (Struct_1402757e0_q*)((NiObject*)c.o)->GetRTTI(); q; q = q->unk08) {  // src: GUESS (low) (walks RTTI parent chain)
+                    for (Struct_1402757e0_q* q = (Struct_1402757e0_q*)((NiObject*)c.o)->GetRTTI(); q; q = q->parentRtti) {  // src: GUESS (low) (walks RTTI parent chain)
                         if ((char*)q == NiLight_ms_RTTI) return c.o;
                     }
                 }
@@ -509,7 +509,7 @@ long long NiNode::DetachChild1(NiAVObject* child, void* childOut__p) {
         Ref_140ee1d60 cur(((Obj_140ee1d60*)this->children.data[i]));  // src: GUESS (medium)
         if (cur.p && cur.p == (Obj_140ee1d60*)child) {  // an empty slot is no match for a null child
             ((Struct_140ee1d60_p*)cur.p)->unk30 = 0;
-            ((Struct_140ee1d60_p*)cur.p)->unk38 = -1;
+            ((Struct_140ee1d60_p*)cur.p)->parentIndex = -1;
             {
                 Ref_140ee1d60 removed;  // src: GUESS (medium)
                 NiTArray_NiPointer_NiTNewInterface_RemoveAt(&this->children, &removed.p, i);

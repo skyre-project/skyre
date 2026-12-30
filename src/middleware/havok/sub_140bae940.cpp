@@ -7,7 +7,7 @@ namespace {
 // Struct_140bae940_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bae940_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inertia[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bae940_p) == 0x28, "Struct_140bae940_p layout");
 }
@@ -16,5 +16,5 @@ extern "C" void sub_140bae940(float s, Struct_140bae940_p* p) {
     __m128 v = _mm_shuffle_ps(_mm_set_ss(s), _mm_set_ss(s), 0);
     float t = s * ((float*)p)[1];
     ((float*)p)[1] = t;
-    hkMatrix3_mul_ab1e0(p->unk20, &v);
+    hkMatrix3_mul_ab1e0(p->inertia, &v);
 }

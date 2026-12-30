@@ -13,9 +13,9 @@ struct Opaque_140a61c20_a3;
 namespace {
 // Struct_140a61c20_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a61c20_v {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a61c20_v) == 0x10, "Struct_140a61c20_v layout");
 }
@@ -67,13 +67,13 @@ extern "C" unsigned int sub_140a61c20(NativeFunction1* nativeFunction /* src: GU
     bool flag;
     if (frame->size > 0) {
         Struct_140a61c20_v* v = (Struct_140a61c20_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, nullptr, idx);
-        unsigned t = v->unk00;
+        unsigned t = v->type;
         if (t >= 0x10u) {
             bool isObj = (t - 0xBu <= 4u) || ((t & 1u) != 0);
             t = isObj ? 0xBu : 1u;
         }
         if (t == 5u) {
-            flag = v->unk08 != 0;
+            flag = v->boolValue != 0;
         } else {
             flag = false;
         }

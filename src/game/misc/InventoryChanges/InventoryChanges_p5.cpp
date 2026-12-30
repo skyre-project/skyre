@@ -95,7 +95,7 @@ namespace {
 // Struct_1401e0a10_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401e0a10_i {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long boundObject;  // 08  src: GUESS (medium)
 };
 }
 
@@ -117,7 +117,7 @@ namespace {
 // Struct_140239b70_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140239b70_cursor {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long boundObject;  // 08  src: GUESS (medium)
 };
 }
 
@@ -901,7 +901,7 @@ namespace {
 // Struct_14023a5a0_formPtr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023a5a0_formPtr_2 {
     unsigned char _pad_0[0x198];
-    unsigned short unk198;  // 198
+    unsigned short flags;  // 198  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023a5a0_formPtr_2) == 0x19A, "Struct_14023a5a0_formPtr_2 layout");
 }
@@ -980,7 +980,7 @@ namespace {
 // Struct_14023bd30_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023bd30_payload {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023bd30_payload) == 0x20, "Struct_14023bd30_payload layout");
 }
@@ -1163,7 +1163,7 @@ static_assert(sizeof(Struct_14023f390_queue) == 0x10E0, "Struct_14023f390_queue 
 namespace {
 // Struct_14023f390_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14023f390_bucket {
-    unsigned short unk00;  // 00
+    unsigned short uniqueID;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x6];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -1195,7 +1195,7 @@ struct Event {
 namespace {
 // Struct_140234260_keyed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140234260_keyed {
-    void* unk00;  // 00
+    void* boundObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140234260_keyed) == 0x8, "Struct_140234260_keyed layout");
 }
@@ -1217,7 +1217,7 @@ unsigned char InventoryChanges::HasItem_e0a10(TESBoundObject* key /* src: GUESS 
         unsigned int i = 0;  // src: GUESS (medium)
         do {
             unsigned int c = count;  // src: GUESS (low)
-            if (((Struct_1401e0a10_i*)entries[i])->unk08 == (long long)key)
+            if (((Struct_1401e0a10_i*)entries[i])->boundObject == (long long)key)
                 found = 1;
             else
                 c = i;
@@ -2261,7 +2261,7 @@ void InventoryChanges::RemoveItem_140231280(TESBoundObject* baseForm /* src: GUE
                 if (rec29 && !ModelLoader_IsReferenceQueued(ModelLoader_pInstance, actor)) {
                     if ((void*)actor != ((char*)g_pPlayer)) {
                         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-                        if (!TaskQueueInterface_ShouldUseTaskQueue() || (void*)actor == tlsBase->unk5F8) {
+                        if (!TaskQueueInterface_ShouldUseTaskQueue() || (void*)actor == tlsBase->backgroundLoadingRef) {
                             if (!AIProcess_Test3DUpdateFlags(actor->currentProcess, 1))
                                 TESObjectREFR_AttachWeapon(actor, rec29[0], equipIndex);
                         } else {
@@ -3337,7 +3337,7 @@ int InventoryChanges::GetGoldAmount() {
             if (count) {
                 u64 remaining = count;  // src: GUESS (medium)
                 do {
-                    long long key = ((Struct_140239b70_cursor*)(*cursor))->unk08;  // src: GUESS (medium)
+                    long long key = ((Struct_140239b70_cursor*)(*cursor))->boundObject;  // src: GUESS (medium)
                     if (key && TESContainer_IsGold((char*)key)) {
                         __int64** node = *(__int64***)this;  // src: GUESS (medium)
                         char searching = 1;  // src: GUESS (medium)
@@ -3580,7 +3580,7 @@ uint64_t* InventoryChanges::TransferAllItems_14023a5a0(s64 unusedArg2 /* src: GU
         }
 
         TESBoundObject* formPtr = entryData->object;  // src: GUESS (medium)
-        if (formPtr && (formPtr->formType != 0x29 || (((((Struct_14023a5a0_formPtr_2*)formPtr)->unk198) >> 13) & 1) == 0) && formPtr && formPtr->GetPlayable()) {
+        if (formPtr && (formPtr->formType != 0x29 || (((((Struct_14023a5a0_formPtr_2*)formPtr)->flags) >> 13) & 1) == 0) && formPtr && formPtr->GetPlayable()) {
             bool hasFlag = false;
             for (InventoryEntryData* extraNode = (InventoryEntryData*)entryData->extraLists; extraNode && extraNode->object;) {  // src: GUESS (medium)
                 hasFlag = ((unsigned char (*)(char* s))ExtraDataList_HasLeveledItem)((char*)extraNode->object) != 0;
@@ -4194,9 +4194,9 @@ LAB_bd73:
         }
         innerNode = innerNode->next;
     }
-    if (*((char*)((Struct_14023bd30_payload*)entry->object)->unk1A) != '*') {
+    if (*((char*)((Struct_14023bd30_payload*)entry->object)->formType) != '*') {
         weights[0] = TESWeightForm_GetFormWeight(entry->object);  // retail 0x14023bdc9: rcx = *entry
-        flag = *((char*)((Struct_14023bd30_payload*)entry->object)->unk1A);
+        flag = *((char*)((Struct_14023bd30_payload*)entry->object)->formType);
         if (flag != ')') {
             count = 1;
             if (flag == 0x1a) {
@@ -4711,7 +4711,7 @@ void InventoryChanges::UpdateUniqueIDForExtra(BaseExtraList* actor /* src: GUESS
             if (visitor.data) {
                 Struct_14023f390_bucket* bucket = &((Struct_14023f390_bucket*)visitor.data)[(hash & ((unsigned)visitor.q14 - 1))];  // src: GUESS (low)
                 if (bucket->next) {
-                    while (bucket->unk00 != probeId) {
+                    while (bucket->uniqueID != probeId) {
                         bucket = (Struct_14023f390_bucket*)bucket->next;
                         if (bucket == visitor.sentinel) goto next;
                     }
@@ -4750,7 +4750,7 @@ BaseExtraList* InventoryChanges::WearingObject(TESBoundObject* key /* src: GUESS
     while (entry) {
         if (!searching) break;
         Struct_140234260_keyed* keyed = (Struct_140234260_keyed*)entry->item;  // src: GUESS (medium)
-        if (keyed && keyed->unk00 == key)
+        if (keyed && keyed->boundObject == key)
             searching = false;
         else
             entry = entry->next;  // src: GUESS (low)

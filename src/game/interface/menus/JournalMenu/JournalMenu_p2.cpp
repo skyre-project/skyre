@@ -60,7 +60,7 @@ namespace {
 // Struct_1409abe30_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409abe30_DAT_14219e5c0 {
     unsigned char _pad_0[0x170];
-    unsigned int unk170;  // 170
+    unsigned int numDontHideCursorWhenTopmost;  // 170  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1409abe30_DAT_14219e5c0) == 0x174, "Struct_1409abe30_DAT_14219e5c0 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_1409abe30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409abe30_self {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC[0x4];  // DC  src: SHAPE (embedded object: address only)
+    unsigned char previousLongRepeatRate[0x4];  // DC  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409abe30_self) == 0xE0, "Struct_1409abe30_self layout");
 }
@@ -427,7 +427,7 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* message /* src: GU
                 resp.Add(tmp);
                 tmp.ReleaseRaw();
             }
-            bool tabsDisabled = JournalMenu_bTabsDisabled || ((Struct_1409abe30_DAT_14219e5c0*)UI_pInstance)->unk170 > 0;  // src: GUESS (confidence: high)
+            bool tabsDisabled = JournalMenu_bTabsDisabled || ((Struct_1409abe30_DAT_14219e5c0*)UI_pInstance)->numDontHideCursorWhenTopmost > 0;  // src: GUESS (confidence: high)
             {
                 GFxValue tmp(GFxValue::Raw{}, tabsDisabled);
                 resp.Add(tmp);
@@ -441,7 +441,7 @@ unsigned int JournalMenu::ProcessMessage_1409abe30(UIMessage* message /* src: GU
             } else {
                 sub_1409ad230((char*)this);
             }
-            sub_14095f6f0((*(char**)&g_pMenuControls), (char*)&this->previousShortRepeatRate, (char*)((Struct_1409abe30_self*)this)->unkDC);
+            sub_14095f6f0((*(char**)&g_pMenuControls), (char*)&this->previousShortRepeatRate, (char*)((Struct_1409abe30_self*)this)->previousLongRepeatRate);
             sub_14095f710((*(char**)&g_pMenuControls), fJournalShortRepeatRate_Interface, fJournalLongRepeatRate_Interface);
             EmptyFunction_a6450(&this->systemTab);
         }

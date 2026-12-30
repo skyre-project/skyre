@@ -78,7 +78,7 @@ namespace {
 // Struct_141048e80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141048e80_ref {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141048e80_ref) == 0x10, "Struct_141048e80_ref layout");
@@ -90,7 +90,7 @@ namespace {
 // Struct_14104c2f0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104c2f0_info {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104c2f0_info) == 0x20, "Struct_14104c2f0_info layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_14104eca0_flagNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104eca0_flagNode {
     unsigned char _pad_0[0x28];
-    unsigned char unk28;  // 28
+    unsigned char flags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104eca0_flagNode) == 0x29, "Struct_14104eca0_flagNode layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_14104e8e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e8e0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* owner;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104e8e0_entry) == 0x18, "Struct_14104e8e0_entry layout");
 }
@@ -795,7 +795,7 @@ namespace {
 // Struct_14104bcf0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104bcf0_tls {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_14104bcf0_tls) == 0x770, "Struct_14104bcf0_tls layout");
@@ -824,7 +824,7 @@ namespace {
 // Struct_14104d1c0_flagsOwner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104d1c0_flagsOwner {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char value;  // 18  src: GUESS (low) (field of BSXFlags)
 };
 static_assert(sizeof(Struct_14104d1c0_flagsOwner) == 0x19, "Struct_14104d1c0_flagsOwner layout");
 }
@@ -903,7 +903,7 @@ void bhkWorld::Destruct() {
             u64 remaining = refCount;  // src: GUESS (low)
             do {
                 Struct_141048e80_ref* ref = (Struct_141048e80_ref*)*refData;  // src: GUESS (medium)
-                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+                if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                     ((NiRefObject*)ref)->DeleteThis();
                 ++refData;
             } while (--remaining);
@@ -1011,7 +1011,7 @@ char bhkWorld::AddObjects(NiAVObject* object /* src: GUESS (medium) */, char vis
         return 0;
     if (!skipCheck) {
         NiExtraData* info = (NiExtraData*)NiObjectNET_GetTypedExtraData(object);  // src: GUESS (low)
-        if (!info || (*((unsigned char*)((Struct_14104c2f0_info*)info)->unk18) & 2) == 0)
+        if (!info || (*((unsigned char*)((Struct_14104c2f0_info*)info)->flags) & 2) == 0)
             return 0;
     }
     this->added = 1;
@@ -1044,7 +1044,7 @@ __int64 bhkWorld::Init(char* arg__p /* src: GUESS (low) */) {
     SKD_FN(14104d480);
     __int64 arg = (__int64)arg__p;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (unsigned long long)(g_tls_index));  // src: GUESS (medium) TLS block for this thread
-    TagScope_14104d480 tag((unsigned*)&tlsBlock->allocTag, 0x30);  // src: GUESS (low) RAII tag set for the scope
+    TagScope_14104d480 tag((unsigned*)&tlsBlock->memContext, 0x30);  // src: GUESS (low) RAII tag set for the scope
 
     bhkWorldCinfo* initData = (bhkWorldCinfo*)(arg - 0x100);  // src: GUESS (low) [retyped initData -> bhkWorldCinfo: GUESS (confidence: medium), read off the code]
     if (!arg)
@@ -1187,7 +1187,7 @@ long long bhkWorld::RemoveBatchedConstraints() {
                 do {
                     char outByte;  // src: GUESS (low)
                     Struct_14104e8e0_entry* entry = (Struct_14104e8e0_entry*)((char**)self->pendingConstraintsAndRemovals)[(size_t)idx];  // src: GUESS (medium)
-                    if (entry && entry->unk10)
+                    if (entry && entry->owner)
                         hkpWorld_removeConstraint((char*)ctx, (unsigned char*)&outByte, (char*)entry);
                     Opaque_14104e8e0_entry2* entry2 = (Opaque_14104e8e0_entry2*)((char**)self->pendingConstraintsAndRemovals)[(size_t)idx];  // src: GUESS (medium)
                     if (entry2)
@@ -1250,7 +1250,7 @@ void bhkWorld::FlushPendingRemovals() {
                 hkpWorldObject* elem = ((hkpWorldObject*)this->pendingAddPhantoms.items[i]);  // src: GUESS (medium) (pending array entry)
                 Struct_14104eca0_flagNode* flagNode;  // src: GUESS (medium) (node whose flags hold bit 4)
                 if (elem && (flagNode = (Struct_14104eca0_flagNode*)elem->userData) != 0)
-                    flagNode->unk28 &= 0xef;
+                    flagNode->flags &= 0xef;
                 else
                     target->RemovePhantom(elem);
                 unsigned long long extraTmp;  // src: GUESS (low) (out-param for sub_141047d80)
@@ -1896,7 +1896,7 @@ char bhkWorld::SetRestitution(NiNode* obj /* src: GUESS (medium) */, float value
     if (!skipValidate) {
         // Validation: the owner record must carry flag 0x2 at +0x18.
         NiExtraData* flagsOwner = (NiExtraData*)((BSXFlags * (*)(NiNode * p)) NiObjectNET_GetTypedExtraData)(obj);  // src: GUESS (medium) (owner record from lookup)
-        if (!flagsOwner || (((Struct_14104d1c0_flagsOwner*)flagsOwner)->unk18 & 2) == 0)
+        if (!flagsOwner || (((Struct_14104d1c0_flagsOwner*)flagsOwner)->value & 2) == 0)
             return 0;
     }
     Rec r;

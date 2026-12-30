@@ -9,7 +9,7 @@ namespace {
 // Struct_140383d10_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383d10_holder {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140383d10_holder) == 0x10, "Struct_140383d10_holder layout");
@@ -23,7 +23,7 @@ void** TESObjectREFRDef__IAliasFunctor::Destruct() {
     SKD_FN(140383d10);
     Struct_140383d10_holder* holder = (Struct_140383d10_holder*)*(void**)&this->unk08;  // src: GUESS (medium) refcounted object pointed to by unk08
     // Drop one reference; the last owner calls the holder's release slot.
-    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->unk08, -1) == 1)
+    if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     ((void**)this)[0] = TESObjectREFRDef_IAliasFunctor_vftable;
     return (void**)TESObjectREFRDef_IAliasFunctor_vftable;

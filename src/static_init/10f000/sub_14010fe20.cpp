@@ -7,7 +7,7 @@ namespace {
 // Struct_14010fe20_v3: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14010fe20_v3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int length;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14010fe20_v3) == 0x10, "Struct_14010fe20_v3 layout");
@@ -17,7 +17,7 @@ namespace {
 // Struct_14010fe20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010fe20_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* entries;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14010fe20_a1) == 0x10, "Struct_14010fe20_a1 layout");
 }
@@ -29,11 +29,11 @@ extern "C" bool sub_14010fe20(Struct_14010fe20_a1* array /* src: GUESS (medium) 
   bool result;
   if (count) {
     try {
-      Struct_14010fe20_v3* cursor = (Struct_14010fe20_v3*)(array->unk08 + ((unsigned long long)startIndex << 4));
+      Struct_14010fe20_v3* cursor = (Struct_14010fe20_v3*)(array->entries + ((unsigned long long)startIndex << 4));
       unsigned long long n = count;
       do {
         *(void**)cursor = 0;
-        *(unsigned*)&cursor->unk08 = 0;
+        *(unsigned*)&cursor->length = 0;
         result = BSString_Set_0d710((BSStr*)cursor, str_Empty_19, 0);
         ++cursor;
         --n;

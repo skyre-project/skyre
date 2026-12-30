@@ -9,7 +9,7 @@ namespace {
 // Struct_1414c7880_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c7880_this {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c7880_this) == 0x20, "Struct_1414c7880_this layout");
 }
@@ -26,7 +26,7 @@ void** BSTStaticFreeList::Construct_FunctionMessage() {
         // first vtable is installed before the item buffer is constructed
         *(void***)this = (void**)BSTStaticFreeList_BSScript_Internal_FunctionMessage_1024_vftable;
         // 1024 slots of 0x20 bytes starting at offset 0x18
-        CRT_EHVectorDestructorIterator(((Struct_1414c7880_this*)this)->unk18, 0x20, 0x400, EmptyFunction_c72b0);
+        CRT_EHVectorDestructorIterator(((Struct_1414c7880_this*)this)->items, 0x20, 0x400, EmptyFunction_c72b0);
         // final vtable replaces the temporary one
         *(void***)this = (void**)BSTFreeList_BSScript_Internal_FunctionMessage_vftable;
         return (void**)BSTFreeList_BSScript_Internal_FunctionMessage_vftable;

@@ -8,7 +8,7 @@ struct TESForm;
 namespace {
 // Struct_140399ce0_outGlobal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140399ce0_outGlobal {
-    void* unk00;  // 00
+    void* global;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140399ce0_outGlobal) == 0x8, "Struct_140399ce0_outGlobal layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_140399ce0(BGSLoadGameBuffer* key /* src: GUESS (medium) key 
     unsigned int formID = 0;  // src: GUESS (medium) formID parsed from the key string
     bool parsed = key->ReadTag3((int*)&formID);  // src: GUESS (medium) parse success flag
     TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium) form found by ID
-    outGlobal->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESGlobal_TypeDescriptor, 0);  // RTDynamicCast to TESGlobal
+    outGlobal->global = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESGlobal_TypeDescriptor, 0);  // RTDynamicCast to TESGlobal
     return parsed;  // src: GUESS (low)
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_14025e4e0_entry2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14025e4e0_entry2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* requiredItem;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025e4e0_entry2) == 0x10, "Struct_14025e4e0_entry2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 struct Struct_14025e4e0_entry {
     int entryCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* requiredItem;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025e4e0_entry) == 0x10, "Struct_14025e4e0_entry layout");
 }
@@ -53,7 +53,7 @@ char BGSConstructibleObject::Create() {
             int entryCount = entry->entryCount;  // src: GUESS (low)
             Opaque_14025e4e0_query* query = (Opaque_14025e4e0_query*)InventoryUtils_QuestItemFilter_vftable;  // src: GUESS (low)
             if (invData)
-                matched = sub_140239600((char*)invData, (char*)entry->unk08, (void**)&query);
+                matched = sub_140239600((char*)invData, (char*)entry->requiredItem, (void**)&query);
             else
                 matched = 0;
             required = entryCount < 0 ? -entryCount : entryCount;
@@ -71,7 +71,7 @@ char BGSConstructibleObject::Create() {
     if (count) {
         do {
             Struct_14025e4e0_entry2* entry2 = (Struct_14025e4e0_entry2*)*(unsigned int**)((char*)this->requiredItems.containerObjects + 8 * j);  // src: GUESS (medium)
-            if (sub_14025e640(entry2->unk08, *(unsigned int*)entry2) != 1)
+            if (sub_14025e640(entry2->requiredItem, *(unsigned int*)entry2) != 1)
                 j = this->requiredItems.numContainerObjects;
             j = j + 1;
         } while (j < this->requiredItems.numContainerObjects);

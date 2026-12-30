@@ -8,7 +8,7 @@ struct SkyrimVM;
 namespace {
 // Struct_140a44940_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a44940_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int flags;                 // 0C  src: GUESS (low)
     unsigned int sourceHandle;                 // 10  src: GUESS (medium)
@@ -48,7 +48,7 @@ extern "C" __int64 sub_140a44940(volatile int* owner /* src: GUESS (medium) */, 
         unsigned* sourceVec = source->GetHandle(&sourceOut);  // src: GUESS (low)
         functor->refCount = 0;
         functor->flags = flags;
-        functor->unk00 = SkyrimScript_TetherFunctor_vftable;
+        functor->vtbl = SkyrimScript_TetherFunctor_vftable;
         functor->sourceHandle = *sourceVec;
         functor->targetHandle = *targetVec;
         // Functor holds a reference on the owner.

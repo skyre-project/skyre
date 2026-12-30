@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1404533f0_unk00_el) == 0x30, "Struct_1404533f0_unk00
 namespace {
 // Struct_1404533f0_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404533f0_records {
-    Struct_1404533f0_unk00_el* unk00;  // 00
+    Struct_1404533f0_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404533f0_records) == 0x8, "Struct_1404533f0_records layout");
 }
@@ -24,7 +24,7 @@ extern "C" long long sub_1404533f0(Struct_1404533f0_records* records /* src: GUE
     if (count) {
         u64 remaining = count;  // src: GUESS (high)
         // Each record is 0x30 bytes; the first field is a vtable pointer.
-        char* rec = (char*)(records->unk00)[(unsigned long long)startIndex].unk00;  // src: GUESS (medium)
+        char* rec = (char*)(records->entries)[(unsigned long long)startIndex].unk00;  // src: GUESS (medium)
         do {
             lastResult = (*(long long (**)(void*, int))(*(char**)rec))(rec, 0);
             rec += 0x30;

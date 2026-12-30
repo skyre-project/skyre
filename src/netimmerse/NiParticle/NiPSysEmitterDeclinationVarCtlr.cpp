@@ -85,7 +85,7 @@ NiPSysEmitterDeclinationVarCtlr* NiPSysEmitterDeclinationVarCtlr::CreateClone(Ni
     SKD_FN(140fadfe0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBlock[tlsIndex]->allocTag, 0x42);  // src: GUESS (low)
+    TagScope tagScope((unsigned*)&tlsBlock[tlsIndex]->memContext, 0x42);  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPSysEmitterDeclinationVarCtlr* obj = (NiPSysEmitterDeclinationVarCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0u, false);  // src: GUESS (medium)

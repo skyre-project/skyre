@@ -10,7 +10,7 @@ namespace {
 // Struct_140954550_menu: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140954550_menu {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* itemList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140954550_menu) == 0x38, "Struct_140954550_menu layout");
 }
@@ -77,7 +77,7 @@ struct ItemEntry {
 extern "C" void sub_140954550(Struct_140954550_menu* menu /* src: GUESS (low) */, char* extra /* src: GUESS (low) */) {
     TagScope tag(0x46);
     // menu+0x30 holds the selected entry handle
-    ItemEntry* entry = reinterpret_cast<ItemEntry*>(MagicItemList_GetSelectedItem(menu->unk30));
+    ItemEntry* entry = reinterpret_cast<ItemEntry*>(MagicItemList_GetSelectedItem(menu->itemList));
     if (entry) {
         TESBoundObject* form = (TESBoundObject*)entry->form;
         bool enabled;
@@ -109,7 +109,7 @@ extern "C" void sub_140954550(Struct_140954550_menu* menu /* src: GUESS (low) */
                 } else if (formType == 0x77) {
                     ActorEquipManager_ToggleEquipShout(ActorEquipManager_pInstance, g_pPlayer, form);
                 }
-                MagicItemList_Update_Impl(menu->unk30, (TESObjectREFR*)g_pPlayer);
+                MagicItemList_Update_Impl(menu->itemList, (TESObjectREFR*)g_pPlayer);
             }
         }
     }

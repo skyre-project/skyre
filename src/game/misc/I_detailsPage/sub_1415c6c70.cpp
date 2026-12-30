@@ -7,7 +7,7 @@ namespace {
 // Struct_1415c6c70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c6c70_self {
     unsigned char _pad_0[0xD8];
-    void* unkD8;  // D8
+    void* childElement;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c6c70_self) == 0xE0, "Struct_1415c6c70_self layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1415c6c70_self) == 0xE0, "Struct_1415c6c70_self layo
 extern "C" char DAT_141b5c4e0[];
 
 extern "C" long long sub_1415c6c70(Struct_1415c6c70_self* self /* src: GUESS (high) */) {
-    void* child = self->unkD8;  // src: GUESS (medium) (object stored at +0xd8, used as call receiver)
+    void* child = self->childElement;  // src: GUESS (medium) (object stored at +0xd8, used as call receiver)
     __m128i constant = *(const __m128i*)kVec4_65_150_1940_350;  // src: GUESS (medium) (16-byte global copied by value)
     return (*(long long (**)(void*, __m128i*))(*(char**)child + 0x40))(child, &constant);
 }

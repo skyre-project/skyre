@@ -8,7 +8,7 @@
 namespace {
 // Struct_140c87280_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c87280_r {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int memSizeAndRefCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* contactMgr;                        // 10  src: GUESS (low)
@@ -27,7 +27,7 @@ extern "C" void* sub_140c87280(void* a1, void* a2, void* a3, void* contactMgr /*
     Struct_140c87280_r* r = (Struct_140c87280_r*)pool->blockAlloc(0x20);
     r->memSizeAndRefCount = 0x1FFFF;
     r->contactMgr = contactMgr;
-    r->unk00 = hkpSphereBoxAgent_vftable;
+    r->vtbl = hkpSphereBoxAgent_vftable;
     r->contactPointId = 0xFFFF;
     return r;
 }

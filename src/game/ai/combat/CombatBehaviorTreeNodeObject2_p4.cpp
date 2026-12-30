@@ -7,7 +7,7 @@ namespace {
 // Struct_14087c0b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087c0b0_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char resourceName[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087c0b0_this) == 0x30, "Struct_14087c0b0_this layout");
 }
@@ -49,7 +49,7 @@ extern "C" char CombatBehaviorAcquireResource_Enter(char* p);  // 140872020
 // sub_14087c0b0: init sub-object at +0x28, base init, optional release when bit0 of flag set; returns this.
 CombatBehaviorTreeNodeObject2* CombatBehaviorTreeNodeObject2::DeletingDtor_CombatBehaviorAcquireResource(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14087c0b0);
-    BSFixedString_Release(((Struct_14087c0b0_this*)this)->unk28);
+    BSFixedString_Release(((Struct_14087c0b0_this*)this)->resourceName);
     this->Destruct();
     if ((flags & 1) != 0)  // bit0 requests release of the object
         ((void (*)(void*, int))operator_delete_sized)(this, 0x38);

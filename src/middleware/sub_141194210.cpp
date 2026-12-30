@@ -13,7 +13,7 @@ namespace {
 // Struct_141194210_DAT_1433408b0_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141194210_DAT_1433408b0_el {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long pageTable;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141194210_DAT_1433408b0_el) == 0x10, "Struct_141194210_DAT_1433408b0_el layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_141194210_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141194210_v11 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int segmentType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141194210_v11) == 0x1C, "Struct_141194210_v11 layout");
 }
@@ -44,13 +44,13 @@ extern "C" unsigned long long sub_141194210(Struct_141193720* self, unsigned lon
     unsigned long long rootIndex = 2 * ((oldPtr >> 0x1c) & 0xfff);
     unsigned long long pageNumber = oldPtr >> 0xc;
     unsigned long long middleIndex = 2ULL * (unsigned char)(oldPtr >> 0x14);
-    unsigned long long P1 = ((Struct_141194210_DAT_1433408b0_el*)Scaleform_HeapPT_GlobalPageTable)[oldPtr >> 0x34].unk08;
+    unsigned long long P1 = ((Struct_141194210_DAT_1433408b0_el*)Scaleform_HeapPT_GlobalPageTable)[oldPtr >> 0x34].pageTable;
     unsigned long long P2 = *(unsigned long long*)(P1 + 0x10 * ((oldPtr >> 0x28) & 0xfff));
     unsigned long long Q1 = *(unsigned long long*)(P2 + 8 * rootIndex);
     unsigned long long Q2 = *(unsigned long long*)(Q1 + 8 * middleIndex);
     Struct_141194210_v11* segment = (Struct_141194210_v11*)*(unsigned long long*)(Q2 + 8 * (unsigned char)pageNumber);
     unsigned long long alignedNewSize = ~self->minAlignMask & (self->minAlignMask + curNewSize);
-    unsigned int unk18 = segment->unk18;
+    unsigned int unk18 = segment->segmentType;
     long long result = 0;
     if (unk18 > 7) {
         if (unk18 == 0xA) {

@@ -12,7 +12,7 @@ struct Character;
 namespace {
 // Struct_140a5d7a0_items: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5d7a0_items {
-    char* unk00;                        // 00
+    char* entries;                        // 00  src: GUESS (medium)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -26,7 +26,7 @@ struct Struct_140a5d7a0_node;
 namespace {
 // Struct_140a5d7a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a5d7a0_node {
-    void* unk00;                        // 00
+    void* handle;                        // 00  src: GUESS (medium)
     Struct_140a5d7a0_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5d7a0_node) == 0x10, "Struct_140a5d7a0_node layout");
@@ -57,7 +57,7 @@ extern "C" char sub_140a5d7a0(unsigned formKey /* src: GUESS (medium) */, Charac
     if (node) {
         for (;;) {
             if (found) return found;
-            unsigned* handle = (unsigned int*)node->unk00;  // src: GUESS (high) passed to GetSmartPointer
+            unsigned* handle = (unsigned int*)node->handle;  // src: GUESS (high) passed to GetSmartPointer
             if (handle) {
                 Character* target = 0;  // src: GUESS (medium) resolved node target [retyped target -> Character: GUESS (confidence: medium), read off the code]
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &target);
@@ -94,7 +94,7 @@ extern "C" char sub_140a5d7a0(unsigned formKey /* src: GUESS (medium) */, Charac
     unsigned index = 0;  // src: GUESS (medium) loop counter
     u64 offset = 0;  // src: GUESS (medium) byte offset into item storage
     do {
-        char* item = (capacity <= 1) ? (char*)items : items->unk00;  // src: GUESS (medium)
+        char* item = (capacity <= 1) ? (char*)items : items->entries;  // src: GUESS (medium)
         if (*(unsigned*)(item + offset) == formKey) return 1;
         offset += 8;
         ++index;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1410735a0_inner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410735a0_inner {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* userData;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410735a0_inner) == 0x438, "Struct_1410735a0_inner layout");
 }
@@ -36,7 +36,7 @@ extern "C" void sub_1410735a0(hkpEntity* self /* src: GUESS (high) */) {
     Struct_1410735a0_inner* inner = (Struct_1410735a0_inner*)self->world;  // src: GUESS (medium) object at +0x10
     ReleaseGuard g{(char*)inner};  // src: GUESS (low) scope guard that releases inner on exit
     if (inner) {
-        Opaque_1410735a0_sub* sub = (Opaque_1410735a0_sub*)inner->unk430;  // src: GUESS (medium) member at +0x430
+        Opaque_1410735a0_sub* sub = (Opaque_1410735a0_sub*)inner->userData;  // src: GUESS (medium) member at +0x430
         if (sub) bhkWorld_LockForWrite(sub);
     }
     // Re-init only when state at +0x160 is not 4 or the flag at +0x4a is not set.

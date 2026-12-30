@@ -9,7 +9,7 @@ namespace {
 // Struct_1405acb00_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405acb00_payload {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405acb00_payload) == 0x10, "Struct_1405acb00_payload layout");
 }
@@ -20,7 +20,7 @@ struct Opaque_1405acb00_payload;
 namespace {
 // Struct_1405acb00_source: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405acb00_source {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -47,7 +47,7 @@ extern "C" char* sub_1405acb00(clib::BSTArray<void>* array /* src: GUESS (medium
     BSTArrayBase_InitialReserve(&array->size, allocInit, source->entryCount, 0x10);
     unsigned entryCount = source->entryCount;  // src: GUESS (high)
     if (entryCount) {
-        void** entry = (void**)source->unk00;  // src: GUESS (medium)
+        void** entry = (void**)source->entries;  // src: GUESS (medium)
         void** end = entry + 2 * entryCount;  // src: GUESS (medium)
         while (entry != end) {
             void* allocArgs[2];  // src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" char* sub_1405acb00(clib::BSTArray<void>* array /* src: GUESS (medium
                 dst[1] = 0;
                 Opaque_1405acb00_payload* payload = (Opaque_1405acb00_payload*)entry[1];  // src: GUESS (medium)
                 if (payload)
-                    _InterlockedIncrement((volatile long*)((Struct_1405acb00_payload*)payload)->unk08);  // refcount bump
+                    _InterlockedIncrement((volatile long*)((Struct_1405acb00_payload*)payload)->refCount);  // refcount bump
                 dst[0] = entry[0];
                 dst[1] = entry[1];
             }

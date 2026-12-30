@@ -48,7 +48,7 @@ extern "C" char sub_14035b910(
         actor->actorState2.weaponState = flagsNew;
         // log only when TLS debug flag 0x600 is set
         ModuleTlsBlock* threadData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block
-        if (threadData->unk600)
+        if (threadData->systemOutput)
             ConsoleLog_PrintLine(g_pConsoleLog, str_SetForceSneakF);
     }
     return 1;

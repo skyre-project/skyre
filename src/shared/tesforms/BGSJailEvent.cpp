@@ -85,7 +85,7 @@ long long BGSJailEvent::CreateMembers(s64 ret /* src: GUESS (low) */, void* reco
     Opaque_14052fe10_recordArg* recordData /* src: GUESS (low) */ = (Opaque_14052fe10_recordArg*)recordData__p;
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium) per-thread block
-    TagScope tagScope((unsigned*)&tlsBlock->allocTag);  // src: GUESS (medium) saves and restores the tag
+    TagScope tagScope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium) saves and restores the tag
 
     IAllocatorFunctor allocFunctor;  // src: GUESS (high) IAllocatorFunctor
     unsigned slot;  // src: GUESS (medium) array index returned by sub_140ce0a20

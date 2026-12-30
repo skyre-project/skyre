@@ -6,7 +6,7 @@ namespace {
 // Struct_1403db240_cfg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403db240_cfg {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int state;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1403db240_cfg) == 0x40, "Struct_1403db240_cfg layout");
@@ -29,7 +29,7 @@ extern "C" int sub_1403db240(void* ctx /* src: GUESS (low) */, Struct_1403db240_
                 innerHolder = (char*)&holderArray->size;
             }
             // cfg+0x38 is a small state field gating the cleanup path
-            if (cfg && cfg->unk38 < 2) {
+            if (cfg && cfg->state < 2) {
                 if (holderArray->data) {
                     BSTArrayHeapAllocator_Deallocate(holderArray);
                     *(int*)innerHolder = 0;

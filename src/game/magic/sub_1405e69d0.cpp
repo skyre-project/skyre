@@ -34,7 +34,7 @@ struct TagScope {
 extern "C" void* sub_1405e69d0(TESObjectREFR* initArg0 /* src: GUESS (low) */, MagicItem* initArg1 /* src: GUESS (low) */, long long initArg2 /* src: GUESS (low) */) {
     // per-thread slot; TagScope sets 0x5F here and restores it on return
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    TagScope tag((unsigned*)&tls->allocTag);  // src: GUESS (low) RAII guard for the TLS tag
+    TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (low) RAII guard for the TLS tag
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     TelekinesisEffect* effect = (TelekinesisEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium) new TelekinesisEffect instance

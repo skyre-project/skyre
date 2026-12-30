@@ -24,7 +24,7 @@
 namespace {
 // Struct_1405504b0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405504b0_data_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char instance[0x8];  // 00  src: GUESS (low)
 };
 }
 struct Actor;
@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_1405504b0_self) == 0x28, "Struct_1405504b0_self layo
 namespace {
 // Struct_1405504b0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405504b0_list {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -212,7 +212,7 @@ struct Opaque_140550730_entry;
 namespace {
 // Struct_140550730_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140550730_slot {
-    void* unk00;  // 00
+    void* instance;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140550730_slot) == 0x8, "Struct_140550730_slot layout");
 }
@@ -522,11 +522,11 @@ void* BGSSynchronizedAnimationManager::RemoveScenesContainingReference(int* keyP
     BSReadWriteLock_LockForWrite(lock);
     void** it = nullptr;  // src: GUESS (medium) iterator over the array
     if (list->count)
-        it = (void**)list->unk00;
+        it = (void**)list->entries;
     Opaque_1405504b0_end* end;  // src: GUESS (medium) one past the last element
     for (;;) {
         unsigned count = list->count;  // src: GUESS (medium) element count
-        char* data = (char*)list->unk00;  // src: GUESS (medium) array base
+        char* data = (char*)list->entries;  // src: GUESS (medium) array base
         end = (Opaque_1405504b0_end*)(count ? (void*)&((Struct_1405504b0_data_el*)data)[count] : nullptr);
         if (it == (void**)end)
             break;
@@ -594,7 +594,7 @@ unsigned char BGSSynchronizedAnimationManager::GetScenesForReference(int* key /*
                 if (slot) {
                     if (entry)
                         hkReferencedObject_AddReference((char*)entry);  // keep a reference for the array copy
-                    slot->unk00 = entry;
+                    slot->instance = entry;
                 }
             }
             found = 1;

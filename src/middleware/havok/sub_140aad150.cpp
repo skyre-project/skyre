@@ -5,7 +5,7 @@ namespace {
 // Struct_140aad150_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aad150_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* fileHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aad150_self) == 0x18, "Struct_140aad150_self layout");
 }
@@ -13,6 +13,6 @@ extern "C" __declspec(dllimport) void* fopen(const char* filename, const char* m
 
 extern "C" void* sub_140aad150(Struct_140aad150_self* self, const const char* path, const const char* mode) {
     void* result = fopen(path, mode);
-    self->unk10 = result;
+    self->fileHandle = result;
     return result;
 }

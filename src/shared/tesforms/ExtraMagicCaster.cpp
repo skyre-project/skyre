@@ -7,9 +7,9 @@ struct MagicCaster;
 namespace {
 // Struct_1405d97d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d97d0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char magicCaster[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d97d0_self) == 0x18, "Struct_1405d97d0_self layout");
 }
@@ -21,8 +21,8 @@ extern "C" char DAT_1417e5f20[];
 ExtraMagicCaster* ExtraMagicCaster::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1405d97d0);
     Struct_1405d97d0_self* self = (Struct_1405d97d0_self*)this;  // src: GUESS (high) (object the dtor operates on)
-    MagicCaster_dtor_ca050((MagicCaster*)&self->unk10);
-    self->unk00 = BSExtraData_vftable;
+    MagicCaster_dtor_ca050((MagicCaster*)&self->magicCaster);
+    self->vtbl = BSExtraData_vftable;
     if ((flags & 1) != 0)  // bit 0 set: free the object (size 0x58)
         operator_delete_sized(self, 0x58);
     return (ExtraMagicCaster*)self;

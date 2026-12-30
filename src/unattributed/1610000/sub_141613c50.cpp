@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141613c50_unk00) == 0x30, "Struct_141613c50_unk00 la
 namespace {
 // Struct_141613c50_flagHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613c50_flagHolder {
-    Struct_141613c50_unk00* unk00;      // 00
+    Struct_141613c50_unk00* vtbl;      // 00  src: GUESS (medium)
     char isActive;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
@@ -87,13 +87,13 @@ extern "C" void** sub_141613c50(Struct_141613c50_owner* owner /* src: GUESS (med
     if (doBlock) {
         // Disable the UI flag object when the index is at its boundary.
         Struct_141613c50_flagHolder* uiObj = owner->uiObj;  // src: GUESS (medium) (UI_Button3 object)
-        if (uiObj->unk00 == (void*)UI_Button3_vftable)
+        if (uiObj->vtbl == (void*)UI_Button3_vftable)
             uiObj->isActive = 0;
         else
-            (*(void (**)(void*, bool))(uiObj->unk00)->unk28)(uiObj, false);
+            (*(void (**)(void*, bool))(uiObj->vtbl)->unk28)(uiObj, false);
     }
     Struct_141613c50_flagHolder* flagHolder = owner->flagHolder;  // src: GUESS (medium) (object whose flag is set at the end)
-    void** vt = (void**)flagHolder->unk00;  // src: GUESS (low) (vtable pointer)
+    void** vt = (void**)flagHolder->vtbl;  // src: GUESS (low) (vtable pointer)
     if (vt == (void**)UI_Button3_vftable) {
         flagHolder->isActive = 1;
         return vt;  // src: GUESS (low)

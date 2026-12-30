@@ -8,7 +8,7 @@ namespace {
 // Struct_1408d2f70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d2f70_self {
     unsigned char _pad_0[0x1E8];
-    long long unk1E8;  // 1E8
+    long long coverSearch;  // 1E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d2f70_self) == 0x1F0, "Struct_1408d2f70_self layout");
 }
@@ -17,5 +17,5 @@ extern "C" bool sub_140814fc0(void* a1, CombatCoverSearch* a2);
 
 extern "C" bool sub_1408d2f70(Struct_1408d2f70_self* self /* src: GUESS (medium) */, CombatNavmeshSearchCandidate* request /* src: GUESS (low) */) {
     // Forwards to sub_140814fc0 (IsEntryFlagMaskMatch per known names): request sub-object at +8 and the 64-bit value at self+0x1E8.
-    return sub_140814fc0(&request->target, (CombatCoverSearch*)self->unk1E8);
+    return sub_140814fc0(&request->target, (CombatCoverSearch*)self->coverSearch);
 }

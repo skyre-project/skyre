@@ -35,7 +35,7 @@ extern "C" char sub_14033e5c0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
             *(long long*)outValue = 0x3ff0000000000000LL;
         // Log only when the per-thread flag at +0x600 is set.
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-        if (tls->unk600) {
+        if (tls->systemOutput) {
             double absValue = fabs(*outValue);  // src: GUESS (medium)
             const char* fmt = str_False;  // src: GUESS (medium) format string, default branch
             ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) log sink

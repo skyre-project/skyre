@@ -8,8 +8,8 @@ namespace {
 // Struct_1405a1040_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405a1040_a1 {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x7E4];         // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk818[0x8];          // 818  src: SHAPE (embedded object: address only)
+    unsigned char literalTable[0x7E4];         // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char distanceTable[0x8];          // 818  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a1040_a1) == 0x820, "Struct_1405a1040_a1 layout");
 }
@@ -120,9 +120,9 @@ extern "C" int sub_1405a1040(Struct_1405a1040_a1* decoder /* src: GUESS (medium)
     }
 
     // Build the literal/length and distance Huffman tables into the output state.
-    if (!stbi_zhuffman_build(&decoder->unk34, len_codes, hlit))
+    if (!stbi_zhuffman_build(&decoder->literalTable, len_codes, hlit))
         return 0;
-    if (!stbi_zhuffman_build(&decoder->unk818, len_codes + hlit, hdist))
+    if (!stbi_zhuffman_build(&decoder->distanceTable, len_codes + hlit, hdist))
         return 0;
     return 1;
 }

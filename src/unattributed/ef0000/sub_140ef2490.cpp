@@ -13,16 +13,16 @@ namespace {
 // Struct_140ef2490_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef2490_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef2490_stream) == 0x20, "Struct_140ef2490_stream layout");
 }
 extern "C" long long sub_140ef2490(Struct_140ef2490_self* self /* src: GUESS (medium) */, long long buf /* src: GUESS (low) */, int count /* src: GUESS (medium) */) {
     Struct_140ef2490_stream* stream = (Struct_140ef2490_stream*)self->stream;  // src: GUESS (low)
     int sizeInOut = 2;  // src: GUESS (low)
-    long long bytesDone = (((long long (*)(void*, long long, unsigned int, int*, int))stream->unk18))(stream, buf, 2 * count, &sizeInOut, 1);  // src: GUESS (low)
-    stream->unk08 += (int)bytesDone;
+    long long bytesDone = (((long long (*)(void*, long long, unsigned int, int*, int))stream->writeFunc))(stream, buf, 2 * count, &sizeInOut, 1);  // src: GUESS (low)
+    stream->position += (int)bytesDone;
     return bytesDone;  // src: GUESS (low)
 }

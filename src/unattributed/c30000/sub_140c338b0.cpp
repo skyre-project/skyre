@@ -5,7 +5,7 @@ namespace {
 // Struct_140c338b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c338b0_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char agentTrack[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c338b0_owner) == 0x10, "Struct_140c338b0_owner layout");
 }
@@ -16,5 +16,5 @@ extern "C" __int64 hkAgent1nMachine_WarpTime(unsigned int*** track, float oldTim
 
 extern "C" __int64 sub_140c338b0(void* /*self*/, Struct_140c338b0_owner* owner /* src: GUESS (low) */, float oldTime /* src: GUESS (low) */, float newTime /* src: GUESS (low) */, Opaque_140c338b0_ctx* ctx /* src: GUESS (low) */) {
     // Forwards to the subobject at offset +8 of the owner.
-    return hkAgent1nMachine_WarpTime((unsigned int***)&owner->unk08, oldTime, newTime, (__int64*)ctx);
+    return hkAgent1nMachine_WarpTime((unsigned int***)&owner->agentTrack, oldTime, newTime, (__int64*)ctx);
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140605710_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140605710_base {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140605710_base) == 0x40, "Struct_140605710_base layout");
 }
@@ -43,10 +43,10 @@ extern "C" void sub_140605710(Struct_140605670* self /* src: GUESS (medium) */) 
     }
     Struct_140605710_base* base = (Struct_140605710_base*)&self->unk08[0];  // src: GUESS (low)
     // object owned at +0x40 (base+0x38); same release pattern, embedded check against base
-    void* ownedAt40 = base->unk38;  // src: GUESS (low)
+    void* ownedAt40 = base->callable;  // src: GUESS (low)
     if (ownedAt40) {
         ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)ownedAt40)->DeleteThis)(ownedAt40, ownedAt40 != (void*)base);
-        base->unk38 = 0;
+        base->callable = 0;
     }
     g_pDownloadAll = 0;
 }

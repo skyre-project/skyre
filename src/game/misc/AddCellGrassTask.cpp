@@ -15,8 +15,8 @@ namespace {
 // Struct_14019edb0_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019edb0_t {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x4];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk44[0x4];           // 44  src: SHAPE (embedded object: address only)
+    unsigned char cellX[0x4];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char cellY[0x4];           // 44  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019edb0_t) == 0x48, "Struct_14019edb0_t layout");
 }
@@ -56,7 +56,7 @@ void AddCellGrassTask::CreateGrassLoadTaskForCell() {
             FLD<void*>(t, 0) = vtbl_1417f3dd8;
             FLD<void*>(t, 0x38) = self;
             FLD<char>(t, 0x48) = 0;
-            TESObjectCELL_GetDataXandY(self, ((Struct_14019edb0_t*)t)->unk40, ((Struct_14019edb0_t*)t)->unk44);
+            TESObjectCELL_GetDataXandY(self, ((Struct_14019edb0_t*)t)->cellX, ((Struct_14019edb0_t*)t)->cellY);
         }
         RefObj* nt = (RefObj*)t;  // src: GUESS (medium)
         if (task.p != nt) {

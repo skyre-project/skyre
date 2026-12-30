@@ -9,7 +9,7 @@ namespace {
 // Struct_140c65cd0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c65cd0_v6 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c65cd0_v6) == 0xA, "Struct_140c65cd0_v6 layout");
 }
@@ -63,7 +63,7 @@ extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* implPtr /* src: GUESS (m
         hkMemoryAllocator* o = Value->heap;
         unsigned int sz = 0x98;
         Struct_140c65cd0_v6* packfileObj = (Struct_140c65cd0_v6*)o->blockAlloc(sz);
-        packfileObj->unk08 = 0x98;
+        packfileObj->allocSize = 0x98;
         long long packfileData = (long long)hkPackfileData_ctor((char*)packfileObj);
         long long savedPackfileData = packfileData;
         if (FR_Q(0x70) && FR_Q(0x70) != packfileData)

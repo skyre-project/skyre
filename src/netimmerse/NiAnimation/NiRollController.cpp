@@ -200,7 +200,7 @@ NiRollController* NiRollController::CreateObject() {
     SKD_FN(140f860c0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for this thread's heap table
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium) per-thread block from TEB
-    TagScope_140f860c0 tagScope((unsigned*)&tlsBase->allocTag, 0x3F);  // src: GUESS (medium) allocation tag, restored on exit
+    TagScope_140f860c0 tagScope((unsigned*)&tlsBase->memContext, 0x3F);  // src: GUESS (medium) allocation tag, restored on exit
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
     NiFloatController* rollController = (NiFloatController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (high) allocation of 0x58 bytes

@@ -38,7 +38,7 @@ namespace {
 // Struct_140ee4280_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee4280_b {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int size;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee4280_b) == 0x30, "Struct_140ee4280_b layout");
 }
@@ -600,7 +600,7 @@ unsigned int NiStream::Save2(void** out1 /* src: GUESS (medium) */, unsigned* ou
     SKD_FN(140ee4280);
     Q q;  // src: GUESS (high) query object passed to the virtual
     unsigned char result = this->Save1((NiBinaryStream*)&q);  // src: GUESS (medium) virtual call result
-    *out2 = ((Struct_140ee4280_b*)q.b)->unk2C;
+    *out2 = ((Struct_140ee4280_b*)q.b)->size;
     *out1 = NiMemStream_Str(&q);
     return (unsigned int)(unsigned char)(result);
 }

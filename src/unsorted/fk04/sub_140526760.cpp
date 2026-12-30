@@ -7,7 +7,7 @@ namespace {
 // Struct_140526760_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140526760_subObj {
     unsigned char _pad_0[0x130];
-    unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
+    unsigned char updateNode[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140526760_subObj) == 0x138, "Struct_140526760_subObj layout");
 }
@@ -34,7 +34,7 @@ extern "C" void sub_140526760(Struct_140526760_self* self) {
     Struct_140526760_subObj* subObj = (Struct_140526760_subObj*)self->unk10;
     ListNode* prev = nullptr;
     ListNode* cur = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;
-    ListNode* target = (ListNode*)&subObj->unk130;
+    ListNode* target = (ListNode*)&subObj->updateNode;
     if (!cur)
         return;
     while (cur != target) {

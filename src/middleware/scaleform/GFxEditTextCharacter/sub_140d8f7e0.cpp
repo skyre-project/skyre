@@ -5,7 +5,7 @@
 namespace {
 // Struct_140d8f7e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d8f7e0_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8E];
     char Flags;  // 96  src: GUESS (low) (field of GFxEditTextCharacter)
     unsigned char _pad_97[0x1];
@@ -39,7 +39,7 @@ extern "C" int sub_140d8f7e0(GFxEditTextCharacter* self /* src: GUESS (low) */, 
         if (((Struct_140d8f7e0_unk138*)self->variableName)->length != 0)
             goto L8a7;
         {
-            char* target = (char*)(*(long long (**)(void*))((((Struct_140d8f7e0_self*)self)->unk00) + 0xa8))(self);  // src: GUESS (low)
+            char* target = (char*)(*(long long (**)(void*))((((Struct_140d8f7e0_self*)self)->vtbl) + 0xa8))(self);  // src: GUESS (low)
             if ((*(char*)&self->stateFlags & 1) != 0) {
                 char* subObj = ((Struct_140d8f7e0_unk118*)self->textDocView)->editorKit;  // src: GUESS (low)
                 if (subObj != 0) {

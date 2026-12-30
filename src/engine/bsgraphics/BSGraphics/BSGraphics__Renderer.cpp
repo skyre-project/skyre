@@ -410,7 +410,7 @@ namespace {
 // Struct_14100a530_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14100a530_self_2 {
     unsigned char _pad_0[0x2020];
-    unsigned char unk2020[0x8];  // 2020  src: SHAPE (embedded object: address only)
+    unsigned char depthStencilViews[0x8];  // 2020  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100a530_self_2) == 0x2028, "Struct_14100a530_self_2 layout");
 }
@@ -678,7 +678,7 @@ namespace {
 // Struct_14100f980_dstObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100f980_dstObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char shaderResourceView[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100f980_dstObj) == 0x18, "Struct_14100f980_dstObj layout");
 }
@@ -1390,7 +1390,7 @@ long long BSGraphics__Renderer::ClearDepthStencil(unsigned int slot /* src: GUES
     self->unk32 = 0;  // reset the flag at +0x32 before the render call
     char* renderContext = BSGraphics_pContext;  // src: GUESS (medium)
     long long tableIndex = (long long)g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_qword * 0x13 + g_BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget_int;  // src: GUESS (low)
-    Opaque_14100a530_tableEntry* tableEntry = (Opaque_14100a530_tableEntry*)((void**)(((Struct_14100a530_self_2*)self)->unk2020))[tableIndex];  // src: GUESS (low)
+    Opaque_14100a530_tableEntry* tableEntry = (Opaque_14100a530_tableEntry*)((void**)(((Struct_14100a530_self_2*)self)->depthStencilViews))[tableIndex];  // src: GUESS (low)
     bool flag = self->stencilClearValue;  // src: GUESS (low)
     return ((long long (*)(void*, void*, unsigned int, float, bool))(*(ID3D11DeviceContext_vtbl**)renderContext)->ClearDepthStencilView)(renderContext, tableEntry, slot, kFloat_1_copy10, flag);
 }
@@ -1859,7 +1859,7 @@ void BSGraphics__Renderer::CopyTexturesOffline(void* dstObj__p, unsigned int src
     SKD_FN(14100f980);
     BSGraphics__Renderer* owner /* src: GUESS (low) */ = this;
     Struct_14100f980_dstObj* dstObj /* src: GUESS (medium) */ = (Struct_14100f980_dstObj*)dstObj__p;
-    ComObject** dstViewSlot = (ComObject**)&dstObj->unk10;  // src: GUESS (medium)
+    ComObject** dstViewSlot = (ComObject**)&dstObj->shaderResourceView;  // src: GUESS (medium)
     ComPtr dstRes;
     (*dstViewSlot)->vtbl->GetResource(*dstViewSlot, &dstRes.p);
 

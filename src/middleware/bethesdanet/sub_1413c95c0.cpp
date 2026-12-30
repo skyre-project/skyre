@@ -8,7 +8,7 @@ namespace {
 // Struct_1413c95c0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c95c0_c2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c95c0_c2) == 0xC, "Struct_1413c95c0_c2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1413c95c0_c3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c95c0_c3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413c95c0_c3) == 0xC, "Struct_1413c95c0_c3 layout");
 }
@@ -47,7 +47,7 @@ extern "C" void** sub_1413c95c0(void** out /* src: GUESS (medium) */, void** acc
     pair.y = 0;
     Struct_1413c95c0_c3* c3 = (Struct_1413c95c0_c3*)session[1];
     if (c3) {
-        _InterlockedIncrement((volatile long*)&c3->unk08);
+        _InterlockedIncrement((volatile long*)&c3->refCount);
         c3 = (Struct_1413c95c0_c3*)session[1];
     }
     void* t3 = session[0];
@@ -58,7 +58,7 @@ extern "C" void** sub_1413c95c0(void** out /* src: GUESS (medium) */, void** acc
     copy.y = 0;
     Struct_1413c95c0_c2* c2 = (Struct_1413c95c0_c2*)account[1];
     if (c2) {
-        _InterlockedIncrement((volatile long*)&c2->unk08);
+        _InterlockedIncrement((volatile long*)&c2->refCount);
         c2 = (Struct_1413c95c0_c2*)account[1];
     }
     copy.x = account[0];

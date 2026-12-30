@@ -8,9 +8,9 @@
 namespace {
 // Struct_140d53d10_arr_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d53d10_arr_el {
-    unsigned int unk00;  // 00
+    unsigned int level;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* sprite;  // 08  src: GUESS (medium)
 };
 }
 
@@ -32,11 +32,11 @@ extern "C" float* sub_140d53d10(GFxMovieRoot* self, float* pointOut /* src: GUES
     if (n) {
         char* arr = (char*)self->MovieLevels;
         unsigned long long j = 0;
-        while (*(unsigned*)&((Struct_140d53d10_arr_el*)arr)[j].unk00) {
+        while (*(unsigned*)&((Struct_140d53d10_arr_el*)arr)[j].level) {
             j = ++idx;
             if (idx >= n) goto L7;
         }
-        obj = ((Struct_140d53d10_arr_el*)arr)[j].unk08;
+        obj = ((Struct_140d53d10_arr_el*)arr)[j].sprite;
     }
 L7:
     GFxMatrix2D_SetIdentity(matrix);

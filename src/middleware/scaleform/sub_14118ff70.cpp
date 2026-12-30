@@ -7,7 +7,7 @@ namespace {
 // Struct_14118ff70_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14118ff70_self_h {
     unsigned char _pad_0[0x240];
-    unsigned char unk240[0x8];  // 240
+    unsigned char pixelShaders[0x8];  // 240  src: GUESS (medium)
 };
 }
 extern "C" long long sub_14118ff70(GVClass_141ab7768* self, int idx) {
@@ -15,7 +15,7 @@ extern "C" long long sub_14118ff70(GVClass_141ab7768* self, int idx) {
     long long i = idx;
     if (idx != self->pixelShaderIndex) {
         void* obj = self->deviceContext;
-        result = ((long long (*)(void*, void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, ((void**)((Struct_14118ff70_self_h*)self)->unk240)[i], nullptr, nullptr);
+        result = ((long long (*)(void*, void*, void*, void*))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, ((void**)((Struct_14118ff70_self_h*)self)->pixelShaders)[i], nullptr, nullptr);
         self->pixelShaderIndex = idx;
     }
     return result;

@@ -10,7 +10,7 @@ namespace {
 // Struct_1408cd950_sharedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cd950_sharedRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cd950_sharedRef) == 0xC, "Struct_1408cd950_sharedRef layout");
 }
@@ -59,10 +59,10 @@ extern "C" CombatPathBuilderT* sub_1408cd950(Struct_1408cd950_sharedRef* sharedR
     if (alloc) {
         g.ref0 = (char*)sharedRef;  // take a ref for the builder
         if (sharedRef)
-            _InterlockedIncrement((volatile long*)&sharedRef->unk08);
+            _InterlockedIncrement((volatile long*)&sharedRef->refCount);
         g.ref1 = (char*)sharedRef;  // second ref, released by guard on failure
         if (sharedRef)
-            _InterlockedIncrement((volatile long*)&sharedRef->unk08);
+            _InterlockedIncrement((volatile long*)&sharedRef->refCount);
         g.flags = 3;
         ((CombatPathBuilderStandard*)alloc)->Construct(&g.ref1, (volatile long**)buildParams);
         *result = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard_CombatPa_vftable;

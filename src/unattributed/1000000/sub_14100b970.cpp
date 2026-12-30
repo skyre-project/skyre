@@ -10,7 +10,7 @@
 namespace {
 // Struct_14100b970_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100b970_refHolder {
-    void* unk00;  // 00
+    void* vertexBuffer;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14100b970_refHolder) == 0x8, "Struct_14100b970_refHolder layout");
 }
@@ -82,7 +82,7 @@ extern "C" BSGraphicsBufferPairRecord* sub_14100b970(Struct_14100b970_owner* own
     const Opaque_14100b970_srcData* srcPtr = srcData;  // src: GUESS (medium)
     char* dispatcher = (char*)owner->dispatcher;  // src: GUESS (medium)
     ((void (*)(void*, void*, const void**, void*, unsigned long long))(*(ID3D11Device_vtbl**)dispatcher)->CreateBuffer)(dispatcher, &desc, (const void**)&srcPtr, record, -2);
-    void* refObj = refHolder->unk00;  // src: GUESS (medium)
+    void* refObj = refHolder->vertexBuffer;  // src: GUESS (medium)
     record->vertexBuffer = refObj;
     ((void (*)(void*))(*(IUnknown_vtbl**)refObj)->AddRef)(refObj);
     return record;  // src: GUESS (low)

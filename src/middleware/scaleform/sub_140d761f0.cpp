@@ -20,7 +20,7 @@ namespace {
 // Struct_140d761f0_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d761f0_rb {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* handlers;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d761f0_rb) == 0x10, "Struct_140d761f0_rb layout");
 }
@@ -60,7 +60,7 @@ extern "C" long long sub_140d761f0(GEvent* self) {
             GLock_dtor((char*)&handlerArray->HandlersLock);  // retail: lea rcx,[rdi+0x20] (the released block's critical section)
             GMemoryHeap* g = GMemory_pGlobalHeap;
             Struct_140d761f0_rb* rb = (Struct_140d761f0_rb*)curUnk10;
-            g->vtbl->Free(g, rb->unk08);
+            g->vtbl->Free(g, rb->handlers);
             g = GMemory_pGlobalHeap;
             return ((long long (*)(GMemoryHeap*, void*))g->vtbl->Free)(g, rb);
         }

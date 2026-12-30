@@ -6,7 +6,7 @@ namespace {
 // Struct_1403f5d40_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f5d40_obj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char entities[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403f5d40_obj) == 0x30, "Struct_1403f5d40_obj layout");
@@ -23,7 +23,7 @@ extern "C" void* sub_1403f5d40(Opaque_1403f5d40_obj* obj /* src: GUESS (medium) 
     void** self = (void**)obj;  // src: GUESS (high) vtable slot writes at offset 0
     *self = BGSAcousticSpaceListener_vftable;
     sub_1403f68b0(((Struct_1403f5d40_obj*)obj)->unk28);
-    BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(((Struct_1403f5d40_obj*)obj)->unk10);
+    BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(((Struct_1403f5d40_obj*)obj)->entities);
     *self = hkpEntityListener_vftable;
     return hkpEntityListener_vftable;
 }

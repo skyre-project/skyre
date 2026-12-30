@@ -11,7 +11,7 @@ namespace {
 // Struct_1408e3420_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3420_owner {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 }
@@ -37,7 +37,7 @@ void BSRayCastPathRequest::Destruct() {
         BSPathingLocation_dtor_b6ab0(&self->startLocation[8]);
         Struct_1408e3420_owner* owner = (Struct_1408e3420_owner*)*(char**)&self->startLocation;  // held self at +8; class not known (src: GUESS (low))
         if (owner) {
-            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&owner->unk08, -1);  // refcount value before decrement (src: GUESS (medium))
+            long prevRefCount = _InterlockedExchangeAdd((volatile long*)&owner->refCount, -1);  // refcount value before decrement (src: GUESS (medium))
             if (prevRefCount == 1) {
                 ((PolymorphicObject*)owner)->DeletingDtor(1);  // last ref: destroy via vtbl slot 0
             }

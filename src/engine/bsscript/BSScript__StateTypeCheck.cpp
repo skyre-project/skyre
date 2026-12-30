@@ -63,7 +63,7 @@ long long BSScript__StateTypeCheck::sub_1414e3d00(long long state /* src: GUESS 
     {
         // TLS slot holds the per-thread tag used while reporting
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-        int* tagSlot = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+        int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
         TagScope tagGuard(tagSlot, 0x14);  // src: GUESS (low)
         const char* objectName = ctx->objectType->unk08;  // src: GUESS (medium)
         Struct_1414e3d00_emptyStateObj* stateObj = (Struct_1414e3d00_emptyStateObj*)(*(void* (**)(void*))(*(char**)state + 0x18))((void*)state);  // src: GUESS (low)

@@ -13,7 +13,7 @@ namespace {
 struct Struct_140508550_taskEntry {
     unsigned char _pad_0[0xC];
     int stateWord;                          // 0C  src: GUESS (low)
-    void* unk10;                        // 10
+    void* cacheSlot;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* ref;  // 20  src: GUESS (low)
 };
@@ -99,9 +99,9 @@ extern "C" void sub_140508550(int64_t ioManager /* src: GUESS (medium) */, Struc
         }
     }
 
-    BSResourceCacheSlot* entry = (BSResourceCacheSlot*)taskEntry->unk10;  // src: GUESS (medium)
+    BSResourceCacheSlot* entry = (BSResourceCacheSlot*)taskEntry->cacheSlot;  // src: GUESS (medium)
     unsigned int spinCount = 0;  // src: GUESS (low)
-    taskEntry->unk10 = 0;
+    taskEntry->cacheSlot = 0;
     int64_t handle = (int64_t)entry->name;  // src: GUESS (low)
     int releaseState = 1;  // src: GUESS (low)
 

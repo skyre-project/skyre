@@ -7,7 +7,7 @@ namespace {
 // Struct_1412a6280_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a6280_v3 {
     unsigned char _pad_0[0xA];
-    char unk0A;  // 0A
+    char isInitialized;  // 0A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412a6280_v3) == 0xB, "Struct_1412a6280_v3 layout");
 }
@@ -31,7 +31,7 @@ extern "C" int sub_1412a6280(long long* owner /* src: GUESS (medium) */, unsigne
     *balanceOut = 0;
     Struct_1412a6280_v3* accountInfo = (Struct_1412a6280_v3*)*owner;
     unsigned status = 2;
-    if (!accountInfo || !accountInfo->unk0A || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
+    if (!accountInfo || !accountInfo->isInitialized || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return 5;
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v8 (f), class 25
     typedef Func f_ff_t;

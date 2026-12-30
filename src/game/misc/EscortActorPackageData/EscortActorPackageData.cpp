@@ -34,7 +34,7 @@ namespace {
 // Struct_1407b9740_apCustomLoadGameBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b9740_apCustomLoadGameBuffer {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char loadFormData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b9740_apCustomLoadGameBuffer) == 0x30, "Struct_1407b9740_apCustomLoadGameBuffer layout");
 }
@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_1407b9580_self) == 0x30, "Struct_1407b9580_self layo
 namespace {
 // Struct_1407b9580_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b9580_cur {
-    int unk00;  // 00
+    int actorHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -174,7 +174,7 @@ unsigned long long EscortActorPackageData::LoadGame(BGSLoadGameBuffer* apCustomL
     if (package)
         packageData = (TESEscortPackageData*)TESPackage_GetEscortPackageData(package);
     this->packageData = packageData;
-    Actor* ref = BGSLoadFormData_GetActor(((Struct_1407b9740_apCustomLoadGameBuffer*)apCustomLoadGameBuffer)->unk28);  // src: GUESS (medium) (object reference from string offset 0x28)
+    Actor* ref = BGSLoadFormData_GetActor(((Struct_1407b9740_apCustomLoadGameBuffer*)apCustomLoadGameBuffer)->loadFormData);  // src: GUESS (medium) (object reference from string offset 0x28)
     unsigned long long result;  // src: GUESS (medium) (function return value)
     if (!ref || (ref->_refCount & 0x3ff) != 0) {
         BSPointerHandleManager_GetHandle(&formKey, ref);
@@ -197,7 +197,7 @@ void EscortActorPackageData::AddEscortedActor(int* ahActor /* name src: FO4_PDB 
     if (listHead != 0) {
         Struct_1407b9580_cur* cur = (Struct_1407b9580_cur*)listHead;  // src: GUESS (medium)
         do {
-            if (cur->unk00 == *ahActor) return;  // duplicate id: ignore
+            if (cur->actorHandle == *ahActor) return;  // duplicate id: ignore
             cur = (Struct_1407b9580_cur*)cur->next;
         } while (cur != 0);
     }

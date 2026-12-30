@@ -43,7 +43,7 @@ namespace {
 // Struct_140645c80_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140645c80_unk20 {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140645c80_unk20) == 0x38, "Struct_140645c80_unk20 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140645ef0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140645ef0_p {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140645ef0_p) == 0x38, "Struct_140645ef0_p layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140645fe0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140645fe0_target {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140645fe0_target) == 0x38, "Struct_140645fe0_target layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140646040_timeObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140646040_timeObj {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140646040_timeObj) == 0x38, "Struct_140646040_timeObj layout");
 }
@@ -116,7 +116,7 @@ namespace {
 // Struct_140646bb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140646bb0_p {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140646bb0_p) == 0x38, "Struct_140646bb0_p layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_140646bb0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140646bb0_a1 {
     unsigned char _pad_0[0x3C];
-    float unk3C;  // 3C
+    float rawDaysPassed;  // 3C  src: GUESS (low) (field of Calendar)
 };
 static_assert(sizeof(Struct_140646bb0_a1) == 0x40, "Struct_140646bb0_a1 layout");
 }
@@ -132,7 +132,7 @@ namespace {
 // Struct_140645fa0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140645fa0_owner {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34  src: GUESS (low) (field of TESGlobal)
 };
 static_assert(sizeof(Struct_140645fa0_owner) == 0x38, "Struct_140645fa0_owner layout");
 }
@@ -212,7 +212,7 @@ Struct_140645ef0* Calendar::Construct() {
         handles->gameDaysPassed = TESForm_GetFormByNumericID(0x39);  // src: GUESS (low)
         handles->unk30 = TESForm_GetFormByNumericID(0x3a);  // src: GUESS (low)
         // Float at +0x34 of handle 5 is adjusted by handle 4's value scaled by a global factor.
-        ((TESGlobal*)handles->gameDaysPassed)->value = ((Struct_140645c80_unk20*)handles->unk20)->unk34 * kFloat_0p04166667 + ((TESGlobal*)handles->gameDaysPassed)->value;
+        ((TESGlobal*)handles->gameDaysPassed)->value = ((Struct_140645c80_unk20*)handles->unk20)->value * kFloat_0p04166667 + ((TESGlobal*)handles->gameDaysPassed)->value;
         handles->unk38 = 0;
         return handles;  // src: GUESS (low)
     } catch (...) {
@@ -275,7 +275,7 @@ long long Calendar::GetYear() {
     Struct_140645ef0* self /* src: GUESS (low) */ = (Struct_140645ef0*)this;
     // Reads a float at +0x34 of the object at +8; 0x4d is returned when that pointer is null.
     Struct_140645ef0_p* p = (Struct_140645ef0_p*)self->gameYear;
-    if (p) return p->unk34;
+    if (p) return p->value;
     return 0x4d;
 }
 
@@ -286,7 +286,7 @@ float Calendar::GetHour() {
     const Struct_140645ef0* self /* src: GUESS (medium) */ = (const Struct_140645ef0*)this;
     const Struct_140645fe0_target* target = (Struct_140645fe0_target*)self->unk20;  // src: GUESS (medium)
     if (target)
-        return target->unk34;
+        return target->value;
     return 12.0f;
 }
 
@@ -298,7 +298,7 @@ long long Calendar::GetHoursPassed() {
     SKD_FN(140646040);
     Struct_140645ef0* self = (Struct_140645ef0*)this;
     Struct_140646040_timeObj* timeObj = (Struct_140646040_timeObj*)self->gameDaysPassed;  // src: GUESS (medium) (object at +0x28 supplying the time value)
-    float frames = (timeObj ? timeObj->unk34 : kFloat_1_copy10) * kFloat_24;  // src: GUESS (medium) (time scaled to frames)
+    float frames = (timeObj ? timeObj->value : kFloat_1_copy10) * kFloat_24;  // src: GUESS (medium) (time scaled to frames)
     return FloorF(frames);
 }
 
@@ -429,12 +429,12 @@ void Calendar::SetRawDaysPassed() {
     SKD_FN(140646bb0);
     Struct_140645ef0* calendar = (Struct_140645ef0*)this;
     Struct_140646bb0_p* p = (Struct_140646bb0_p*)calendar->gameDaysPassed;
-    __m128 v = _mm_set_ss(p->unk34);
+    __m128 v = _mm_set_ss(p->value);
     int i = _mm_cvttss_si32(v);
     if (i != (int)0x80000000u && (float)i != _mm_cvtss_f32(v)) {
         v = _mm_cvt_si2ss(v, i - (_mm_movemask_ps(_mm_unpacklo_ps(v, v)) & 1));
     }
-    ((Struct_140646bb0_a1*)calendar)->unk3C = _mm_cvtss_f32(v);
+    ((Struct_140646bb0_a1*)calendar)->rawDaysPassed = _mm_cvtss_f32(v);
 }
 
 // sub_140645fa0  name: Calendar::GetMonth  // src: LE_MAP (matched by hand, confidence: medium: body, callers; Calendar::GetMonth: gives the value of the global gameMonth as a whole number, 7 without it)
@@ -442,6 +442,6 @@ int Calendar::GetMonth() {
     SKD_FN(140645fa0);
     Struct_140645ef0* self /* src: GUESS (high) */ = (Struct_140645ef0*)this;
     Struct_140645fa0_owner* owner = (Struct_140645fa0_owner*)self->gameMonth;  // src: GUESS (medium) pointer stored at +0x10
-    if (owner) return (signed char)(int)owner->unk34;
+    if (owner) return (signed char)(int)owner->value;
     return 7;
 }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140355900_obj1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140355900_obj1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140355900_obj1) == 0x28, "Struct_140355900_obj1 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140355900_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140355900_obj2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140355900_obj2) == 0x28, "Struct_140355900_obj2 layout");
 }
@@ -64,8 +64,8 @@ extern "C" bool sub_140355900(SCRIPT_PARAMETER* self /* src: GUESS (medium) scri
 
     if (console_tls600) {
         // debug console output: "<actor1> reaction to <actor2> is <value>"
-        BaseFormComponent* comp2 = reinterpret_cast<BaseFormComponent*>((char*)&obj2->unk20);  // src: GUESS (medium) name source for second actor
-        BaseFormComponent* comp1 = reinterpret_cast<BaseFormComponent*>((char*)&obj1->unk20);  // src: GUESS (medium) name source for first actor
+        BaseFormComponent* comp2 = reinterpret_cast<BaseFormComponent*>((char*)&obj2->fullName);  // src: GUESS (medium) name source for second actor
+        BaseFormComponent* comp1 = reinterpret_cast<BaseFormComponent*>((char*)&obj1->fullName);  // src: GUESS (medium) name source for first actor
         ConsoleLog_PrintLine(
             g_pConsoleLog,
             "%.20s reaction to %.20s is %.1f",

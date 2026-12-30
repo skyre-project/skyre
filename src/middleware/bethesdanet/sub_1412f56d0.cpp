@@ -16,7 +16,7 @@ namespace {
 // Struct_1412f56d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f56d0_p {
     unsigned char _pad_0[0x1A70];
-    Struct_1412f56d0_unk1A70* unk1A70;  // 1A70
+    Struct_1412f56d0_unk1A70* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f56d0_p) == 0x1A78, "Struct_1412f56d0_p layout");
 }
@@ -44,7 +44,7 @@ extern "C" void sub_1412f56d0(Q* object /* src: GUESS (low) */, void* eventType 
     JsonWriter_BeginObject_Named(object, str_metadata);
     JsonWriter_WriteTextMember(object, str_eventType, eventType);
     Struct_1412f56d0_p* p = (Struct_1412f56d0_p*)bnet_GetGlobalContext();
-    unsigned long long environmentName = bnet_Telemetry_GetEnvironmentName(p->unk1A70->unkD9C0);
+    unsigned long long environmentName = bnet_Telemetry_GetEnvironmentName(p->network->unkD9C0);
     JsonWriter_WriteTextMember(object, str_gameEnvironment, (void*)environmentName);
     JsonWriter_WriteTextMember(object, str_gameVersion, kBdkVersion);
     sub_1412f4df0(object, str_timestamp, milliseconds);

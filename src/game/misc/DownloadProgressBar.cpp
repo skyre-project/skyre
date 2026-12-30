@@ -17,7 +17,7 @@ namespace {
 // Struct_1415c3cc0_elems: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c3cc0_elems {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c3cc0_elems) == 0x10, "Struct_1415c3cc0_elems layout");
 }
@@ -75,7 +75,7 @@ void DownloadProgressBar::Destruct() {
     if (elems) {
         unsigned count = this->callbacks.size;  // src: GUESS (medium) element count at +0x98
         if (count) {
-            char* elem = (char*)&elems->unk08;  // src: GUESS (low) first element's held pointer (16-byte stride)
+            char* elem = (char*)&elems->controlBlock;  // src: GUESS (low) first element's held pointer (16-byte stride)
             u64 remaining = count;  // src: GUESS (medium) loop counter
             do {
                 if (*(void**)elem)

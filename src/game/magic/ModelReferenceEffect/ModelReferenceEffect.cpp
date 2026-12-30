@@ -93,7 +93,7 @@ namespace {
 // Struct_1405d7770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d7770_self {
     unsigned char _pad_0[0x70];
-    unsigned int unk70;  // 70
+    unsigned int flags;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d7770_self) == 0x74, "Struct_1405d7770_self layout");
 }
@@ -246,7 +246,7 @@ namespace {
 // Struct_1405d83b0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as ModelReferenceEffect by the code it comes from or goes to, field names from there)
 struct Struct_1405d83b0_a1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x68];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char animGraphHolder[0x68];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char loadGameSubBuffer[0x18];          // B0  src: SHAPE (embedded object: address only)
     char* artObject3D;                        // C8
 };
@@ -258,7 +258,7 @@ namespace {
 // Struct_1405d83b0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d83b0_v3 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* controllers;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d83b0_v3) == 0x20, "Struct_1405d83b0_v3 layout");
 }
@@ -580,7 +580,7 @@ BSEventNotifyControl ModelReferenceEffect::ProcessEvent(const BSAnimationGraphEv
     if (child)
         child->DeleteThis();
     if (*((long long*)event) == *(long long*)&((FixedStrings*)FixedStrings_GetSingleton())->endAnim)
-        self->unk70 |= 8u;
+        self->flags |= 8u;
     return BSEventNotifyControl::kContinue;
 }
 
@@ -754,10 +754,10 @@ void ModelReferenceEffect::Shutdown() {
         BGSLoadGameSubBuffer_CreateLoadFormData(unkB0, &lb, 0);
         visitor[0] = AnimationStreamLoadGame_vftable;
         visitor[1] = loadBuffer;
-        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((IAnimationGraphManagerHolder*)&object->unk48, (IAnimationStreamRead*)visitor)) {
+        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160((IAnimationGraphManagerHolder*)&object->animGraphHolder, (IAnimationStreamRead*)visitor)) {
             Struct_1405d83b0_v3* unkC8 = (Struct_1405d83b0_v3*)object->artObject3D;
             if (unkC8) {
-                NiObject* unk18 = (NiObject*)unkC8->unk18;
+                NiObject* unk18 = (NiObject*)unkC8->controllers;
                 if (unk18) {
                     NiControllerManager* controllerManager = unk18->AsNiControllerManager();
                     if (controllerManager)

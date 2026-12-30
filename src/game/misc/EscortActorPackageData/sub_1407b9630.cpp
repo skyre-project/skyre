@@ -7,7 +7,7 @@ namespace {
 // Struct_1407b9630_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b9630_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char listHead[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* next;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b9630_owner) == 0x30, "Struct_1407b9630_owner layout");
@@ -24,7 +24,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" __int64 sub_1407b9630(Struct_1407b9630_owner* owner /* src: GUESS (low) */, unsigned int* keyPtr /* src: GUESS (medium) */) {
     try {
         Struct_1407b9630_owner* self = owner;
-        unsigned int* head = (unsigned int*)&self->unk20;  // list sentinel: head value at +0x20, first node at +0x28 (src: GUESS (low))
+        unsigned int* head = (unsigned int*)&self->listHead;  // list sentinel: head value at +0x20, first node at +0x28 (src: GUESS (low))
         unsigned int key = *keyPtr;
         if (key == 0)
             return key;

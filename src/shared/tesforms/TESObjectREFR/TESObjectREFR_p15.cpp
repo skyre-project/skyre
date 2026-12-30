@@ -53,7 +53,7 @@ namespace {
 // Struct_1402e01b0_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e01b0_handler {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* topic;  // 30  src: GUESS (medium)
 };
 }
 struct BGSStoryTeller;
@@ -135,7 +135,7 @@ const uint16_t kMovesReference = 4;
 namespace {
 // bhkNiCollisionObject::flags
 unsigned int& ThreadFlags() {
-    return static_cast<ModuleTlsBlock*>(((void**)__readgsqword(0x58))[_tls_index])->unk670;
+    return static_cast<ModuleTlsBlock*>(((void**)__readgsqword(0x58))[_tls_index])->threadSpecificFlags;
 }
 }
 namespace {
@@ -359,7 +359,7 @@ TESTopicInfo* TESObjectREFR::GetTopicInfoForPlayerGreeting() {
         if (!handler) return BGSStoryTeller_pInstance->GetRunningQuestTopicInfo(7, 0x4f, self, (Actor*)g_pPlayer, 0, 0);
     }
     char resolveFlag = 0;  // src: GUESS (low) out-param for sub_1403ef3c0
-    if (handler->unk30) return TESTopic_GetBestTopicInfo(handler->unk30, &resolveFlag, self, g_pPlayer, 0, 0, 0);
+    if (handler->topic) return TESTopic_GetBestTopicInfo(handler->topic, &resolveFlag, self, g_pPlayer, 0, 0, 0);
     return nullptr;
 }
 

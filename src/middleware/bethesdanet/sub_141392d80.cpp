@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141392d80_v5) == 0x10, "Struct_141392d80_v5 layout")
 namespace {
 // Struct_141392d80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141392d80_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* weakControl;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
@@ -40,7 +40,7 @@ extern "C" void* sub_141392d80(Struct_141392d80_self* self, char flags) {
     volatile Struct_141392d80_v5* unk10 = (Struct_141392d80_v5*)self->weakControl;
     if (unk10 && _InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)
         (*(void (**)(void*))(*(char**)unk10 + 8))((void*)unk10);
-    self->unk00 = bnet_NotificationConnection_CounterBase_vftable;
+    self->vtbl = bnet_NotificationConnection_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_NotificationConnectionCount, -1);
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x88);

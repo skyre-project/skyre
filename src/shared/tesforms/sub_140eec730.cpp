@@ -11,7 +11,7 @@ namespace { struct Struct_140eec730_obj; }
 namespace {
 // Struct_140eec730_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eec730_slot {
-    Struct_140eec730_obj* unk00;        // 00
+    Struct_140eec730_obj* refObject;        // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eec730_slot) == 0x8, "Struct_140eec730_slot layout");
 }
@@ -46,9 +46,9 @@ extern "C" void sub_140eec730(char flag /* src: GUESS (low) */) {
   if (index < g_RefHandleTable_BindSlotRef_int) {
     do {
       Struct_140eec730_slot* slot = (Struct_140eec730_slot*)(g_RefHandleTable_BindSlotRef_pRefObj + index);  // src: GUESS (medium)
-      NiRefObject* obj = (NiRefObject*)(slot->unk00);  // src: GUESS (medium)
+      NiRefObject* obj = (NiRefObject*)(slot->refObject);  // src: GUESS (medium)
       if (obj != nullptr) {
-        slot->unk00 = nullptr;
+        slot->refObject = nullptr;
         // refcount at obj+8; on last release call virtual slot 1 (destructor)
         if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1) {
           EHCALL(((void (*)(void*))(*(const NiRefObject_vtbl**)obj)->DeleteThis)(obj));

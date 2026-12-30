@@ -156,7 +156,7 @@ namespace {
 // Struct_140864600_targetSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140864600_targetSub {
     unsigned char _pad_0[0xCC];
-    float unkCC;  // CC
+    float damage;  // CC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864600_targetSub) == 0xD0, "Struct_140864600_targetSub layout");
 }
@@ -325,9 +325,9 @@ struct RefRel {
 namespace {
 // Struct_140864fc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140864fc0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* threat;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864fc0_node) == 0x18, "Struct_140864fc0_node layout");
@@ -514,7 +514,7 @@ void CombatThreatMap::AddThreat(Projectile* obj /* src: GUESS (medium) */) {
     Struct_140864600_targetSub* targetSub = (Struct_140864600_targetSub*)target->targetSub;  // src: GUESS (low)
     unsigned int targetFlags = target->targetFlags;  // src: GUESS (low)
     if (((targetFlags >> 1) & 1) && targetSub) {
-        damageTotal = damageTotal + targetSub->unkCC;
+        damageTotal = damageTotal + targetSub->damage;
         if ((targetFlags >> 2) & 1) {
             // Explosion timer overrides the alt value when it differs from the default.
             float timer = obj->explosionTimer;  // src: GUESS (low)
@@ -735,8 +735,8 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
         if (buckets) {
             Struct_140864fc0_node* node = &((Struct_140864fc0_node*)buckets)[((unsigned)bucket_hash & (this->threatMap.capacity - 1))];  // src: GUESS (medium)
             for (bool at_sentinel = node->next == 0; !at_sentinel; at_sentinel = (char*)node == (char*)this->threatMap.sentinel) {  // src: GUESS (low)
-                if (node->unk00 == key_hash) {
-                    CombatThreat* rec = (CombatThreat*)node->unk08;  // src: GUESS (medium)
+                if (node->key == key_hash) {
+                    CombatThreat* rec = (CombatThreat*)node->threat;  // src: GUESS (medium)
                     if (rec) {
                         found_threat = (CombatThreat*)rec;
                         _InterlockedIncrement((volatile long*)&rec->_refCount);

@@ -5,16 +5,16 @@ namespace {
 // Struct_140f9d650_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9d650_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9d650_self) == 0x18, "Struct_140f9d650_self layout");
 }
 extern "C" unsigned int sub_140f9d650(Struct_140f9d650_self* self /* src: GUESS (medium) */, unsigned int* out /* src: GUESS (high) */) {
     int initial4 = 4;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
-    self->unk08 += (((int (*)(char*, unsigned int*, int, int*, int))self->unk10))((char*)self, &value, 4, &initial4, 1);
+    self->position += (((int (*)(char*, unsigned int*, int, int*, int))self->readFn))((char*)self, &value, 4, &initial4, 1);
     *out = value;
     return value;  // src: GUESS (low)
 }

@@ -33,7 +33,7 @@ extern "C" char sub_14033a190(TESObjectREFR* self /* src: GUESS (medium) */, BGS
         // Per-thread debug block lookup via TLS slot.
         unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium)
-        if (tlsBlock->unk600) {
+        if (tlsBlock->systemOutput) {
             ConsoleLog_PrintLine(g_pConsoleLog, str_WornHasKeywordF, *(double*)out);
         }
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1409a8f30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a8f30_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* movieValue;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a8f30_a1) == 0x30, "Struct_1409a8f30_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1409a8f30_setting: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a8f30_setting {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float settingValue;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a8f30_setting) == 0x38, "Struct_1409a8f30_setting layout");
 }
@@ -129,7 +129,7 @@ __forceinline float Clamp01(float val) {
 }  // namespace
 
 extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* entry /* src: GUESS (medium) */) {
-    GFxValue* src = (GFxValue*)entry->unk28;
+    GFxValue* src = (GFxValue*)entry->movieValue;
     GFxValue arr(*src);
 
     if ((arr.Type & 0x8F) == 7) {
@@ -188,7 +188,7 @@ extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* entry /* src: GUESS (medium) 
 
         arr.GetElement(5, &elem);
         Struct_1409a8f30_setting* setting = (Struct_1409a8f30_setting*)BGSDefaultObjectManager_GetDefaultObject(0x14A);
-        if (setting && setting->unk34 == 1.0f) {
+        if (setting && setting->settingValue == 1.0f) {
             val.SetNumber(5.0);
             elem.SetMember(str_ID_2, val);
             val.SetNumber(IsSurvivalModeEnabled() ? 1.0 : 0.0);

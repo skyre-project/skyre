@@ -20,7 +20,7 @@ namespace {
 // Struct_14066d520_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066d520_owner {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14066d520_owner) == 0xC0, "Struct_14066d520_owner layout");
 }
@@ -55,7 +55,7 @@ BSEventNotifyControl SkillIncreaseToMiscStatHandler::ProcessEvent(SkillIncrease_
         MiscStatManager_Increment(&TESTrackedEvents_strSkillIncreases, 0);
         Tmp8 tmpKey;  // src: GUESS (low) (temp copy of the key)
         BSFixedString_ctor_b1040(&tmpKey, &TESTrackedEvents_strSkillIncreases);  // copy key into temp
-        ActorValueOwner* vcallObj = (ActorValueOwner*)&owner->unkB8;  // src: GUESS (medium) (object at +0xB8 of owner)
+        ActorValueOwner* vcallObj = (ActorValueOwner*)&owner->actorValueOwner;  // src: GUESS (medium) (object at +0xB8 of owner)
         int score = vcallObj->GetBaseActorValue((args->actorValue));  // src: GUESS (medium) (vcall result)
         Opaque_14066d520_holder* holder = (Opaque_14066d520_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (high) (returned by ScriptEventSourceHolder::GetSingleton)
         Tmp16 tmpOut;  // src: GUESS (low) (event payload: key + score)

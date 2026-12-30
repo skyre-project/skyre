@@ -5,7 +5,7 @@
 namespace {
 // Struct_140573bd0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140573bd0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xF0];
     unsigned char isLoggedIn;  // F8  src: GUESS (medium)
     unsigned char _pad_F9[0x2];
@@ -43,7 +43,7 @@ extern "C" long long sub_140573bd0(Struct_140573bd0_a1* object /* src: GUESS (lo
         return ContentMenu_SetDefaultEmail(object, sDeveloperEmail_Bethesda_net);
     }
     if (IsLoginError(code)) {
-        return (*(long long (**)(void*, unsigned, int))(object->unk00))(object, code, 0);
+        return (*(long long (**)(void*, unsigned, int))(object->vtbl))(object, code, 0);
     }
     return ContentMenu_OnLoginError(object, code);
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140dd1340_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd1340_v3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd1340_v3) == 0x18, "Struct_140dd1340_v3 layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_140dd1340(GASFnCall* fnCall) {
     char* environment = (char*)fnCall->Env;
     if (environment) {
         Struct_140dd1340_v3* movieRoot = (Struct_140dd1340_v3*)GASEnvironment_GetMovieRoot(environment);
-        char* obj = (char*)&movieRoot->unk10;
+        char* obj = (char*)&movieRoot->stateBag;
         char* manager = (*(char* (**)(char*, int))(*(char**)obj + 0x18))(obj, 0x1b);
         unsigned char unk08 = 0;
         if (manager) {

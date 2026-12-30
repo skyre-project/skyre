@@ -7,7 +7,7 @@ namespace {
 // Struct_1413e7030_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e7030_a3 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e7030_a3) == 0x28, "Struct_1413e7030_a3 layout");
 }
@@ -23,7 +23,7 @@ extern "C" int sub_1413e7030(void* object /* src: GUESS (low) */, void* str /* s
         unsigned long long stringStart = out[0];
         unsigned long long length = out[1];
         ((unsigned long long*)dest)[3] = 0;
-        *(unsigned char*)&dest->unk20 = r;
+        *(unsigned char*)&dest->inlineBuffer = r;
         ((unsigned long long*)dest)[1] = ((unsigned long long*)dest)[0];
         FixedString_Append_bae20((unsigned long long*)dest, (const char*)stringStart, length);
         return 0;

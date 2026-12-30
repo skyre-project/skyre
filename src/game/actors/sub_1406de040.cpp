@@ -79,7 +79,7 @@ extern "C" void* sub_1406de040(void* unused /* src: GUESS (high) */, Actor* acto
     ExtraCannotWear_ctor(record, false);  // src: GUESS (low)
     if (cache->shouldQueue) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (size_t)g_tls_index * 8);  // src: GUESS (medium)
-        cache->unk18 = tlsBase->unk680;
+        cache->unk18 = tlsBase->slotCurrentlyBeingReplaced;
         Actor_QueueUnequipObject(actor, form, cache);
     } else {
         char dispatchResult = actor->UnequipObject(form, (char*)cache);  // src: GUESS (medium)

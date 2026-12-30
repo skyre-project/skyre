@@ -131,7 +131,7 @@ namespace {
 // Struct_1406e0680_refHelper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e0680_refHelper {
     unsigned char _pad_0[0x20];
-    Struct_1406e0680_unk20* unk20;  // 20
+    Struct_1406e0680_unk20* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e0680_refHelper) == 0x28, "Struct_1406e0680_refHelper layout");
 }
@@ -140,7 +140,7 @@ namespace {
 struct Struct_1406e0680_child {
     void* unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESPackage)
     unsigned char _pad_18[0xC];
     char flagByte;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
@@ -287,7 +287,7 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
     Struct_1406e0680_child* owner = (Struct_1406e0680_child*)record->package;  // src: GUESS (medium)
     s64 status = 0;  // src: GUESS (low)
     if (owner) {
-        if (TESDataHandler_IsFormIDCreated((TESDataHandler*)g_pTESDataHandler, (char*)(unsigned long long)owner->unk14)) {
+        if (TESDataHandler_IsFormIDCreated((TESDataHandler*)g_pTESDataHandler, (char*)(unsigned long long)owner->formID)) {
             Struct_1406e0680_child* child = (Struct_1406e0680_child*)record->package;  // src: GUESS (medium)
             char flagByte = child->flagByte;  // src: GUESS (low)
             bool accepted = ((TESPackage*)child)->IsPackageOwner(version);  // src: GUESS (low)
@@ -330,7 +330,7 @@ long long ActorPackage::SaveGame(BGSSaveFormBuffer* archive /* src: GUESS (mediu
             unsigned r = old - 1;  // src: GUESS (low)
             status = r;
             if ((r & 0x3FF) == 0)
-                ((NiRefObject*)&refHelper->unk20)->DeleteThis();
+                ((NiRefObject*)&refHelper->handleRefObject)->DeleteThis();
         }
     }
     return status;  // src: GUESS (low)

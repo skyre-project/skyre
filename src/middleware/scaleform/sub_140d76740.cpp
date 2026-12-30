@@ -8,7 +8,7 @@ namespace {
 // Struct_140d76740_l_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d76740_l_2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long handlers;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d76740_l_2) == 0x10, "Struct_140d76740_l_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_140d76740_l {
     long RefCount;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long handlers;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     unsigned char HandlersLock[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -47,7 +47,7 @@ extern "C" void sub_140d76740(GEvent* self) {
         GWaitable_HandlerArray_CallWaitHandlers((void*)l);
         if (_InterlockedExchangeAdd(&l->RefCount, -1) == 1) {
             GLock_dtor((char*)&l->HandlersLock);
-            ((void (*)(void*, long long))VT(GMemory_pGlobalHeap, 0x60))(GMemory_pGlobalHeap, ((Struct_140d76740_l_2*)l)->unk08);
+            ((void (*)(void*, long long))VT(GMemory_pGlobalHeap, 0x60))(GMemory_pGlobalHeap, ((Struct_140d76740_l_2*)l)->handlers);
             ((void (*)(void*, void*))VT(GMemory_pGlobalHeap, 0x60))(GMemory_pGlobalHeap, (void*)l);
         }
     }

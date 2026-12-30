@@ -18,7 +18,7 @@ namespace {
 // Struct_14065e0b0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065e0b0_cell {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_14065e0b0_cell) == 0x130, "Struct_14065e0b0_cell layout");
 }
@@ -171,7 +171,7 @@ found_cell:
             if ((*(char*)&((TESObjectCELL*)cell)->cellFlags & 1) != 0) {
                 g_tes->LoadInterior((TESObjectCELL*)cell, &pos.x);
             } else {
-                TES_SetWorldSpace(g_tes, (TESWorldSpace*)cell->unk128, 1);
+                TES_SetWorldSpace(g_tes, (TESWorldSpace*)cell->worldSpace, 1);
                 TESObjectCELL_GetWorldXandY((TESObjectCELL*)result->cell, &pos.x, &pos.y);
                 pos.x = pos.x + kFloat_2048_copy2;
                 pos.z = 0.0f;

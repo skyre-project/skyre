@@ -6,7 +6,7 @@ namespace {
 // Struct_14021e990_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021e990_entry {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14021e990_entry) == 0x10, "Struct_14021e990_entry layout");
@@ -18,7 +18,7 @@ struct Struct_14021e990_base {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021e990_base) == 0x20, "Struct_14021e990_base layout");
 }
@@ -38,7 +38,7 @@ extern "C" void sub_14021e990(ScrapArray* scrapArr /* src: GUESS (medium) */) {
     ArrGuard g{scrapArr};
     Struct_14021e990_base* base = (Struct_14021e990_base*)g.p;  // src: GUESS (low)
     void** entries = (void**)base->entries;  // src: GUESS (medium)
-    unsigned int* count = (unsigned int*)&base->unk18;  // src: GUESS (medium)
+    unsigned int* count = (unsigned int*)&base->count;  // src: GUESS (medium)
     if (entries) {
         if (*count) {
             size_t remaining = *count;  // src: GUESS (medium)
@@ -46,7 +46,7 @@ extern "C" void sub_14021e990(ScrapArray* scrapArr /* src: GUESS (medium) */) {
             do {
                 // Drop one reference per entry; the last release runs the object's virtual destructor.
                 Struct_14021e990_entry* entry = (Struct_14021e990_entry*)*cursor;  // src: GUESS (medium)
-                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->unk08, -1) == 1)
+                if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
                     ((PolymorphicObject*)entry)->DeletingDtor(1);
                 ++cursor;
                 --remaining;

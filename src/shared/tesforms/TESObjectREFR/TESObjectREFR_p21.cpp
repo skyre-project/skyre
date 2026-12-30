@@ -24,7 +24,7 @@ namespace {
 // Struct_1402e9000_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e9000_baseForm {
     unsigned char _pad_0[0xEC];
-    unsigned int unkEC;  // EC
+    unsigned int lightFlags;  // EC  src: GUESS (medium)
 };
 }
 extern "C" char DAT_14207bc80;
@@ -69,7 +69,7 @@ int TESObjectREFR::FilteredAddObject(NiCollisionObject* self, CollisionUpdateReq
                 if (TESContainer_ContainerCanHoldType(baseForm->formType)) {
                     needFallback = 0;
                     baseForm = refr->data.objectReference;
-                    if ((char)baseForm->formType == 0x1f && baseForm && !((((Struct_1402e9000_baseForm*)baseForm)->unkEC >> 1) & 1)) {
+                    if ((char)baseForm->formType == 0x1f && baseForm && !((((Struct_1402e9000_baseForm*)baseForm)->lightFlags >> 1) & 1)) {
                         needFallback = 1;
                     } else {
                         sceneNode->flags = (sceneNode->flags & 0xfffffff9) | 0x10;

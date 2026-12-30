@@ -26,7 +26,7 @@ struct StandardItemData;
 namespace {
 // Struct_140904f70_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140904f70_item {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* objectInterface;                        // 18  src: GUESS (medium)
     unsigned int valueType;                 // 20  src: GUESS (medium)
@@ -86,7 +86,7 @@ void ItemList::ClearItems() {
                     GFxValue_ObjectInterface_ObjectRelease(item->objectInterface, &item->objectInterface, item->managedValue);
                     item->objectInterface = 0;
                 }
-                item->unk00 = StandardItemData_vftable;
+                item->vtbl = StandardItemData_vftable;
                 operator_delete_sized(item, 0x40);
             }
         }

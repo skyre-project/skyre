@@ -74,7 +74,7 @@ namespace {
 // Struct_140268000_otherObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140268000_otherObj {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140268000_otherObj) == 0x38, "Struct_140268000_otherObj layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_1402679c0_candidate: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402679c0_candidate {
     unsigned char _pad_0[0x40];
-    signed char unk40;  // 40
+    signed char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402679c0_candidate) == 0x41, "Struct_1402679c0_candidate layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_140267bf0_ownerActor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140267bf0_ownerActor {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140267bf0_ownerActor) == 0x38, "Struct_140267bf0_ownerActor layout");
 }
@@ -241,7 +241,7 @@ unsigned long long DoorLock::IsAnOwner(Struct_140268000* expected /* src: GUESS 
             }
         }
         if (kindObj != nullptr && otherObj != nullptr) {
-            char rangeResult = TESActorBaseData_GetFactionRank((TESActorBaseData*)((Struct_140268000_otherObj*)otherObj)->unk30, kindObj, 0);  // src: GUESS (low)
+            char rangeResult = TESActorBaseData_GetFactionRank((TESActorBaseData*)((Struct_140268000_otherObj*)otherObj)->actorBaseData, kindObj, 0);  // src: GUESS (low)
             if ((int)rangeResult < self->unk38) {
                 result = 0;
             }
@@ -284,9 +284,9 @@ unsigned char DoorLock::CanActorIgnoreDoorLock(Actor* actor /* src: GUESS (mediu
             candidate = (Struct_1402679c0_candidate*)(char*)ctx->teleportDoorCell;
             if (!candidate || ctx->unk00 == 0x64)
                 return result;
-            if (!(candidate->unk40 & 1))
+            if (!(candidate->cellFlags & 1))
                 return 1;
-            notFlagged = (candidate->unk40 & 0x20) == 0;
+            notFlagged = (candidate->cellFlags & 0x20) == 0;
             goto LABEL_26;
         }
     }
@@ -346,7 +346,7 @@ bool DoorLock::IsAnOwner_140267bf0(TESObjectREFR* target /* src: GUESS (medium) 
     // The faction rank is a SIGNED byte (0xFE / 0xFF = not a member): retail +0x100 call sub_1401dd650; +0x105 movsx ecx,al;
     // +0x108 cmp ecx,[r14+0x38]; jge. Zero-extended, a non-member had rank 254 >= the required rank, so every NPC counted
     // as an owner of every faction-owned door / container (TESObjectDOOR::Activate never got to the key test).
-    if ((int)(signed char)((unsigned char (*)(TESActorBaseData* self, const TESFaction* target, bool strict))TESActorBaseData_GetFactionRank)((TESActorBaseData*)&ownerActor->unk30, faction, target == TESObjectREFR_pPlayerRefr) >= pred->unk38)
+    if ((int)(signed char)((unsigned char (*)(TESActorBaseData* self, const TESFaction* target, bool strict))TESActorBaseData_GetFactionRank)((TESActorBaseData*)&ownerActor->actorBaseData, faction, target == TESObjectREFR_pPlayerRefr) >= pred->unk38)
         return result;
     if (target != TESObjectREFR_pPlayerRefr)
         return false;

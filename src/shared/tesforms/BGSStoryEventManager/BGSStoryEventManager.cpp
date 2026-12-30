@@ -8,7 +8,7 @@ struct BGSStoryEventManager;
 namespace {
 // Struct_1405339b0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405339b0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char storyEvent[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_1405339b0_data_el) == 0x38, "Struct_1405339b0_data_el layout");
@@ -76,6 +76,6 @@ unsigned BGSStoryEventManager::AddEvent_Impl(unsigned eventType /* src: GUESS (l
     fn.arr = &this->events;
     unsigned idx = BSTArrayBase_AddUninitialized(&this->events.size, &fn, this->events.capacity, 0x38);  // src: GUESS (medium)
     fn.vt = vtbl_1417e1408;
-    if (idx != 0xffffffffu) BGSStoryEventArgs_ctor_32820((BGSStoryEventManager*)((Struct_1405339b0_data_el*)this->events.data)[(unsigned long long)idx].unk00, eventType, eventData);
-    return BGSStoryEventManager_GetOrAssignEventID(((Struct_1405339b0_data_el*)this->events.data)[(unsigned long long)idx].unk00);
+    if (idx != 0xffffffffu) BGSStoryEventArgs_ctor_32820((BGSStoryEventManager*)((Struct_1405339b0_data_el*)this->events.data)[(unsigned long long)idx].storyEvent, eventType, eventData);
+    return BGSStoryEventManager_GetOrAssignEventID(((Struct_1405339b0_data_el*)this->events.data)[(unsigned long long)idx].storyEvent);
 }

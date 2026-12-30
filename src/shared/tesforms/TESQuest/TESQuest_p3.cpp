@@ -90,7 +90,7 @@ namespace {
 // Struct_1403d0070_item: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403d0070_item {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char flags;  // 20  src: GUESS (low) (field of BGSQuestObjective)
 };
 static_assert(sizeof(Struct_1403d0070_item) == 0x21, "Struct_1403d0070_item layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_1403cfc20_nullptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403cfc20_nullptr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* ownerQuest;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cfc20_nullptr) == 0x10, "Struct_1403cfc20_nullptr layout");
 }
@@ -127,7 +127,7 @@ namespace {
 // Struct_1403d0aa0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d0aa0_a2 {
     unsigned char _pad_0[0x15];
-    unsigned char unk15;  // 15
+    unsigned char itemIndex;  // 15  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d0aa0_a2) == 0x16, "Struct_1403d0aa0_a2 layout");
 }
@@ -136,7 +136,7 @@ namespace {
 // Struct_1403d1540_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d1540_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1403d1540_DAT_14219e5c0) == 0x164, "Struct_1403d1540_DAT_14219e5c0 layout");
 }
@@ -293,7 +293,7 @@ namespace {
 // Struct_1403cfc20_curItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403cfc20_curItem {
     unsigned char _pad_0[0x1C];
-    unsigned short unk1C;  // 1C
+    unsigned short index;  // 1C  src: GUESS (low) (field of BGSQuestObjective)
     unsigned char _pad_1E[0x2];
 };
 static_assert(sizeof(Struct_1403cfc20_curItem) == 0x20, "Struct_1403cfc20_curItem layout");
@@ -303,7 +303,7 @@ namespace {
 // Struct_1403d04d0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d04d0_item {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char stageFlags;  // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1403d04d0_item) == 0x8, "Struct_1403d04d0_item layout");
@@ -312,7 +312,7 @@ static_assert(sizeof(Struct_1403d04d0_item) == 0x8, "Struct_1403d04d0_item layou
 namespace {
 // Struct_1403d0970_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d0970_node {
-    Struct_1403d0970_node* unk00;  // 00
+    Struct_1403d0970_node* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d0970_node) == 0x8, "Struct_1403d0970_node layout");
 }
@@ -320,7 +320,7 @@ static_assert(sizeof(Struct_1403d0970_node) == 0x8, "Struct_1403d0970_node layou
 namespace {
 // Struct_1403d1900_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d1900_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     Struct_1403d1900_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d1900_node) == 0x10, "Struct_1403d1900_node layout");
@@ -338,7 +338,7 @@ namespace {
 // Struct_1403d32d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d32d0_entry {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int aliasID;  // 18  src: GUESS (low) (field of BGSBaseAlias)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1403d32d0_entry) == 0x20, "Struct_1403d32d0_entry layout");
@@ -387,7 +387,7 @@ struct Struct_1403d82d0_alias {
     unsigned char _pad_0[0x8];
     void* aliasName;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int aliasID;  // 18  src: GUESS (low) (field of BGSBaseAlias)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1403d82d0_alias) == 0x20, "Struct_1403d82d0_alias layout");
@@ -420,7 +420,7 @@ struct ListNode {
 namespace {
 // Struct_1403cffd0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cffd0_list {
-    void* unk00;                        // 00
+    void* objective;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cffd0_list) == 0x10, "Struct_1403cffd0_list layout");
@@ -504,7 +504,7 @@ namespace {
 // Struct_1403d0b20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d0b20_entry {
     unsigned short currentStage;               // 00  src: GUESS (medium)
-    unsigned char unk02;                // 02
+    unsigned char stageFlags;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1403d0b20_entry) == 0x8, "Struct_1403d0b20_entry layout");
@@ -514,7 +514,7 @@ extern "C" char BGSScene_RestartActiveActionForAlias(char* self, unsigned key); 
 namespace {
 // Struct_1403d0dc0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d0dc0_cursor {
-    unsigned long long unk00;           // 00
+    unsigned long long stage;           // 00  src: GUESS (medium)
     unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d0dc0_cursor) == 0x10, "Struct_1403d0dc0_cursor layout");
@@ -1058,9 +1058,9 @@ __forceinline uintptr_t* CallGetType(void* obj /* src: GUESS (high) */) {
 namespace {
 // Struct_1403d8610_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d8610_entry {
-    int unk00;  // 00
+    int aliasId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* location;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d8610_entry) == 0x18, "Struct_1403d8610_entry layout");
@@ -1149,7 +1149,7 @@ void TESQuest::AddObjective(char* item /* src: GUESS (low) */) {
     SKD_FN(1403cfc20);
     ListNode* head = (ListNode*)&this->objectives;  // src: GUESS (medium) (objectives list at +0xF8)
     if (!item) {
-        ((Struct_1403cfc20_nullptr*)nullptr)->unk08 = (char*)this;
+        ((Struct_1403cfc20_nullptr*)nullptr)->ownerQuest = (char*)this;
         return;
     }
     bool done = false;  // src: GUESS (medium) (loop exit flag)
@@ -1166,7 +1166,7 @@ void TESQuest::AddObjective(char* item /* src: GUESS (low) */) {
         if (!curItem) {
             cur->item = item;
             done = true;
-        } else if (((BGSQuestObjective*)item)->index > curItem->unk1C) {
+        } else if (((BGSQuestObjective*)item)->index > curItem->index) {
             if (!cur->next) {
                 cur->next = new ListNode(item);
                 done = true;
@@ -1199,7 +1199,7 @@ void TESQuest::ResetObjectives() {
     Struct_1403cffd0_list* list = (Struct_1403cffd0_list*)&this->objectives;  // list head is the objectives BSSimpleList at 0xF8 (src: GUESS (low))
     if (list) {
         do {
-            ObjectiveStateNode* node = (ObjectiveStateNode*)list->unk00;  // src: GUESS (medium)
+            ObjectiveStateNode* node = (ObjectiveStateNode*)list->objective;  // src: GUESS (medium)
             if (!node)
                 break;
             unsigned char objType = node->state;  // src: GUESS (low)
@@ -1251,7 +1251,7 @@ void TESQuest::GetVisibleObjectives(Opaque_1403d0070_arr__p* arr__p, char* targe
         char* item = node->item;  // src: GUESS (medium)
         if (item == target) {
             unsigned* pSize = &arr->size;  // src: GUESS (medium)
-            if (*pSize == 0 || (((Struct_1403d0070_item*)item)->unk20 & 1) == 0) {
+            if (*pSize == 0 || (((Struct_1403d0070_item*)item)->flags & 1) == 0) {
                 if (arr->data) {
                     BSTArrayHeapAllocator_Deallocate(reinterpret_cast<void**>(arr));
                     *pSize = 0;
@@ -1266,7 +1266,7 @@ void TESQuest::GetVisibleObjectives(Opaque_1403d0070_arr__p* arr__p, char* targe
                 }
             }
             found = true;
-        } else if ((((Struct_1403d0070_item*)item)->unk20 & 1) != 0) {
+        } else if ((((Struct_1403d0070_item*)item)->flags & 1) != 0) {
             unsigned idx;  // src: GUESS (low)
             {
                 ArrayAllocFunctor func(arr);
@@ -1377,9 +1377,9 @@ char TESQuest::CalcKeepInstance() {
     Struct_1403cffd0_list* listNode = (Struct_1403cffd0_list*)&this->objectives;  // src: GUESS (medium) (linked list head at +0xf8)
     if (listNode) {
         do {
-            if (!listNode->next && !listNode->unk00) break;
+            if (!listNode->next && !listNode->objective) break;
             if (result) goto L19;
-            Opaque_1403d04d0_entry* entry = (Opaque_1403d04d0_entry*)listNode->unk00;  // src: GUESS (low) (list payload)
+            Opaque_1403d04d0_entry* entry = (Opaque_1403d04d0_entry*)listNode->objective;  // src: GUESS (low) (list payload)
             listNode = (Struct_1403cffd0_list*)listNode->next;
             char keyBuf[16];  // src: GUESS (low) (scratch key built from instance ID)
             BGSInstancedQuestObjective_ctor(keyBuf, (char*)entry, (char*)(uintptr_t)this->currentInstanceID);
@@ -1401,10 +1401,10 @@ char TESQuest::CalcKeepInstance() {
         Struct_1403cffd0_list* node2 = (Struct_1403cffd0_list*)&this->executedStages;  // src: GUESS (medium) (second list at +0xe8)
         if (node2) {
             do {
-                if (!node2->next && !node2->unk00) break;
-                Struct_1403d04d0_item* item = (Struct_1403d04d0_item*)node2->unk00;  // src: GUESS (low) (list payload)
+                if (!node2->next && !node2->objective) break;
+                Struct_1403d04d0_item* item = (Struct_1403d04d0_item*)node2->objective;  // src: GUESS (low) (list payload)
                 node2 = (Struct_1403cffd0_list*)node2->next;
-                result = ((item->unk02) & 9) == 9;
+                result = ((item->stageFlags) & 9) == 9;
             } while (node2);
             if (result) goto L19;
         }
@@ -1471,7 +1471,7 @@ char* TESQuest::BuildConditionCopy(Struct_1403d0970* srcList /* src: GUESS (low)
     TESCondition_Copy(container, conditions, 0);  // TESCondition::Copy
     TESCondition_ForceTrailingAnd(container);  // src: GUESS (low)
     if (srcList) {
-        for (Struct_1403d0970_node* node = (Struct_1403d0970_node*)srcList->unk30; node; node = node->unk00) {
+        for (Struct_1403d0970_node* node = (Struct_1403d0970_node*)srcList->unk30; node; node = node->next) {
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             Struct_1404a7390* nodeBlock = (Struct_1404a7390*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (low) raw block
@@ -1498,7 +1498,7 @@ __int64 TESQuest::GetStageIndexForStageItem(__int64 wantedItem /* src: GUESS (lo
             if (!link->next && !link->stageIdPtr)
                 break;
             unsigned short* stageIdPtr = (unsigned short*)link->stageIdPtr;  // src: GUESS (medium)
-            if (wantedItem == (__int64)TESQuestStage_GetStageItem((void*)link->stageIdPtr, ((Struct_1403d0aa0_a2*)wantedItem)->unk15))  // src: GUESS (low)
+            if (wantedItem == (__int64)TESQuestStage_GetStageItem((void*)link->stageIdPtr, ((Struct_1403d0aa0_a2*)wantedItem)->itemIndex))  // src: GUESS (low)
                 return *stageIdPtr;  // src: GUESS (low)
             link = (Struct_1403cfa80_cur*)*nextLink;
         } while (*nextLink);
@@ -1514,11 +1514,11 @@ void TESQuest::ProcessPendingStages() {
     Struct_1403cffd0_list* cursor = (Struct_1403cffd0_list*)&this->executedStages;  // src: GUESS (medium) -- list cursor starting at the E8 field
     if (cursor) {
         do {
-            if (!cursor->next && !cursor->unk00)
+            if (!cursor->next && !cursor->objective)
                 break;
-            Struct_1403d0b20_entry* entry = (Struct_1403d0b20_entry*)cursor->unk00;  // src: GUESS (medium) -- current list entry
+            Struct_1403d0b20_entry* entry = (Struct_1403d0b20_entry*)cursor->objective;  // src: GUESS (medium) -- current list entry
             cursor = (Struct_1403cffd0_list*)cursor->next;
-            if ((entry->unk02 & 2) != 0) {
+            if ((entry->stageFlags & 2) != 0) {
                 TESQuestStage_SetDone((unsigned short*)entry, this, 0);
                 if (entry->currentStage > this->currentStage)
                     this->currentStage = entry->currentStage;
@@ -1561,9 +1561,9 @@ char TESQuest::SetStage(unsigned short stageID /* src: GUESS (medium) */) {
     unsigned short* node = 0;  // src: GUESS (medium)
     Struct_1403d0dc0_cursor* cursor = (Struct_1403d0dc0_cursor*)&this->executedStages;  // src: GUESS (medium)
     do {
-        if (!cursor || (!cursor->next && !cursor->unk00))
+        if (!cursor || (!cursor->next && !cursor->stage))
             break;
-        node = (unsigned short*)cursor->unk00;
+        node = (unsigned short*)cursor->stage;
         if (*node != stageID) {
             node = match;
             cursor = (Struct_1403d0dc0_cursor*)cursor->next;
@@ -1586,7 +1586,7 @@ unsigned char TESQuest::IsStageDone(unsigned short id /* src: GUESS (medium) sta
     Struct_1403cffd0_list* node = (Struct_1403cffd0_list*)&this->executedStages;  // src: GUESS (medium) list head lives at +0xe8
     while (node) {
         char* next = (char*)node->next;  // src: GUESS (medium) link to the following node
-        Struct_1403d0ec0_entry* entry = (Struct_1403d0ec0_entry*)node->unk00;  // src: GUESS (medium) node data pointer
+        Struct_1403d0ec0_entry* entry = (Struct_1403d0ec0_entry*)node->objective;  // src: GUESS (medium) node data pointer
         if (!next && !entry) break;
         if (entry->stageIndex == id) return entry->stageFlags & 1;
         node = (Struct_1403cffd0_list*)next;
@@ -1638,13 +1638,13 @@ void TESQuest::ProcessScenes() {
         if (sceneIt != sceneEnd) {
             do {
                 BGSScene* scene = (BGSScene*)*sceneIt;  // src: GUESS (medium)
-                if (scene && scene->isPlaying && ((Struct_1403d1540_DAT_14219e5c0*)UI_pInstance)->unk160 == 0)
+                if (scene && scene->isPlaying && ((Struct_1403d1540_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0)
                     scene->Update();
                 ++sceneIt;
             } while (sceneIt != sceneEnd);
         }
     }
-    if (((Struct_1403d1540_DAT_14219e5c0*)UI_pInstance)->unk160 == 0) {
+    if (((Struct_1403d1540_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0) {
         unsigned sceneCount2 = this->scenes.size;  // src: GUESS (low)
         if (sceneCount2) {
             char** activeCursor = (char**)this->scenes.data;  // src: GUESS (low)
@@ -1668,7 +1668,7 @@ void TESQuest::UpdateScenes_1403d16d0() {
         void** end = sceneIt + sceneCount;
         for (; sceneIt != end; ++sceneIt) {
             BGSScene* scene = (BGSScene*)*sceneIt;  // src: GUESS (medium)
-            if (scene && scene->isPlaying && !((Struct_1403d1540_DAT_14219e5c0*)UI_pInstance)->unk160)
+            if (scene && scene->isPlaying && !((Struct_1403d1540_DAT_14219e5c0*)UI_pInstance)->numPausesGame)
                 scene->Update();
         }
     }
@@ -1704,13 +1704,13 @@ char TESQuest::ProcessInstanceDataList(Struct_1403d17c0* record /* src: GUESS (m
         Struct_1403cffd0_list* node = (Struct_1403cffd0_list*)&this->objectives;  // src: GUESS (medium)
         if ((&this->objectives)) {
             do {
-                if (!node->unk00)
+                if (!node->objective)
                     break;
                 struct {
                     unsigned long long lo;
                     unsigned hi;
                 } keyParts;  // src: GUESS (medium)
-                BGSInstancedQuestObjective_ctor((char*)&keyParts, (char*)node->unk00, (char*)(uintptr_t)this->currentInstanceID);
+                BGSInstancedQuestObjective_ctor((char*)&keyParts, (char*)node->objective, (char*)(uintptr_t)this->currentInstanceID);
                 unsigned long long key = keyParts.lo | ((unsigned long long)keyParts.hi << 32);  // src: GUESS (medium)
                 unsigned hash;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hash, key);
@@ -1719,7 +1719,7 @@ char TESQuest::ProcessInstanceDataList(Struct_1403d17c0* record /* src: GUESS (m
                 if (table) {
                     Struct_1403d0dc0_cursor* entry = ARRAY_ELEMENT(Struct_1403d0dc0_cursor, table, (hash & (unsigned)(hashMap->capacity - 1)));  // src: GUESS (low)
                     if (entry->next) {
-                        while (entry->unk00 != key) {
+                        while (entry->stage != key) {
                             entry = (Struct_1403d0dc0_cursor*)entry->next;
                             if ((unsigned long long*)entry == (unsigned long long*)hashMap->sentinel)
                                 goto done;
@@ -1735,11 +1735,11 @@ char TESQuest::ProcessInstanceDataList(Struct_1403d17c0* record /* src: GUESS (m
                         char* node;
                         char flag;
                     } ctx;  // src: GUESS (medium)
-                    ctx.node = (char*)node->unk00;
+                    ctx.node = (char*)node->objective;
                     ctx.p2 = (char*)record;
                     ctx.p1 = (char*)this;
                     ctx.flag = flag;
-                    result = sub_1403dd910((char*)node->unk00, &ctx);
+                    result = sub_1403dd910((char*)node->objective, &ctx);
                 }
                 node = (Struct_1403cffd0_list*)node->next;
             } while (node);
@@ -1773,7 +1773,7 @@ char TESQuest::VisitAliasesInMap(Struct_1403d1900* out /* src: GUESS (medium) */
             if (buckets) {
                 Struct_1403d1900_node* node = &((Struct_1403d1900_node*)buckets)[(unsigned long long)(hash & (map->capacity - 1))];  // src: GUESS (medium)
                 if (node->next) {
-                    while (node->unk00 != key) {
+                    while (node->key != key) {
                         node = node->next;
                         if ((char*)node == (char*)map->sentinel) goto done;
                     }
@@ -2178,7 +2178,7 @@ void* TESQuest::FindAliasByKey(unsigned int key /* src: GUESS (high) */) {
         char** aliasArray = (char**)this->aliases.data;  // src: GUESS (low)
         for (;;) {
             Struct_1403d32d0_entry* entry = (Struct_1403d32d0_entry*)aliasArray[index];  // src: GUESS (medium)
-            if (entry && entry->unk18 == key) break;
+            if (entry && entry->aliasID == key) break;
             index++;
             if (index >= count) goto L8;
         }
@@ -3115,7 +3115,7 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* alias /* src: GUESS (high) *
             }
         }
 
-        Opaque_1403d7b90_ref66* ref66 = (Opaque_1403d7b90_ref66*)((Struct_1403cfc20_nullptr*)obj66)->unk08;
+        Opaque_1403d7b90_ref66* ref66 = (Opaque_1403d7b90_ref66*)((Struct_1403cfc20_nullptr*)obj66)->ownerQuest;
         if (ref66) release_1403d7b90((char*)ref66);
         if (storeB.data) {
             BSScrapArrayAllocator_Deallocate(&storeB);
@@ -3247,7 +3247,7 @@ void TESQuest::OutputAliases() {
             Struct_1403d82d0_alias* alias = (Struct_1403d82d0_alias*)*(char**)((uintptr_t)this->aliases.data + offset);  // src: GUESS (medium) (reference alias)
             if (alias && *CallGetType(alias) == ((uintptr_t)g_strRef)) {
                 unsigned handle = (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (medium) (default/none handle)
-                unsigned key = alias->unk18;  // src: GUESS (medium) (alias ID key)
+                unsigned key = alias->aliasID;  // src: GUESS (medium) (alias ID key)
                 unsigned hash;  // src: GUESS (high) (filled by sub_140ce2570)
                 BSCRC32_CRC_4Bytes(&hash, key);
 
@@ -3281,7 +3281,7 @@ void TESQuest::OutputAliases() {
             } else {
                 Struct_1403d82d0_alias* locAlias = (Struct_1403d82d0_alias*)*(char**)((uintptr_t)this->aliases.data + offset);  // src: GUESS (medium) (location alias)
                 if (locAlias && *CallGetType(locAlias) == (BGSLocAlias_Type)) {
-                    unsigned key = locAlias->unk18;  // src: GUESS (medium) (alias ID key)
+                    unsigned key = locAlias->aliasID;  // src: GUESS (medium) (alias ID key)
                     unsigned hash;  // src: GUESS (high) (filled by sub_140ce2570)
                     BSCRC32_CRC_4Bytes(&hash, key);
 
@@ -3333,8 +3333,8 @@ BGSLocation* TESQuest::GetAliasedLoc(int key /* src: GUESS (medium) */) {
             Struct_1403d8610_entry* entry = &((Struct_1403d8610_entry*)buckets)[(unsigned long long)((((int)this->aliasedLocMap.capacity) - 1U) & hash)];  // src: GUESS (medium) -- bucket entry
             // an empty bucket has next == 0; a chain ends at the map sentinel entry (+0xb8), not at a null next
             for (bool done = entry->next == 0; !done; done = (char*)entry == ((char*)this->aliasedLocMap.sentinel)) {
-                if (entry->unk00 == key) {
-                    found = (BGSLocation*)entry->unk08;
+                if (entry->aliasId == key) {
+                    found = (BGSLocation*)entry->location;
                     break;
                 }
                 entry = (Struct_1403d8610_entry*)entry->next;

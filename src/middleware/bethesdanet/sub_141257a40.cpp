@@ -6,7 +6,7 @@ namespace {
 // Struct_141257a40_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141257a40_a5 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141257a40_a5) == 0x40, "Struct_141257a40_a5 layout");
 }
@@ -38,7 +38,7 @@ extern "C" long long sub_141257a40(char* self /* src: GUESS (medium) */, void* f
         slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
         static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
         copy = 0;
-        void* unk38 = callbackHolder->unk38;
+        void* unk38 = callbackHolder->function;
         if (unk38)
             copy = (long long)(*(void* (**)(void*, void*))(*(char**)unk38))(unk38, buf);
         result = (*(long long (**)(void*, long long, long long, void*, long long))(*(char**)fileRequest + 0x18))(

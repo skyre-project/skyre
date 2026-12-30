@@ -33,7 +33,7 @@ namespace {
 // Struct_141496e70_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141496e70_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 extern "C" unsigned long DAT_14369a278;
@@ -194,7 +194,7 @@ namespace {
 // Struct_1414acfb0_classPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414acfb0_classPtr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414acfb0_classPtr) == 0x10, "Struct_1414acfb0_classPtr layout");
 }
@@ -373,7 +373,7 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
     SKD_FN(141496e70);
     Struct_141496e70_refHolder* refHolder /* src: GUESS (medium) */ = (Struct_141496e70_refHolder*)refHolder__p;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope tag((unsigned*)&tls->allocTag, 0x14);  // src: GUESS (low) RAII save/restore of a TLS slot
+    TagScope tag((unsigned*)&tls->memContext, 0x14);  // src: GUESS (low) RAII save/restore of a TLS slot
     unsigned char result = 1;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -390,7 +390,7 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
             _InterlockedIncrement((volatile long*)&obj->_refCount);
             refHolder->ptr = obj;
             if (oldRef) {
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_141496e70_unk00*)oldRef)->unk08[0], -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&((Struct_141496e70_unk00*)oldRef)->refCount[0], -1) == 1)
                     ((PolymorphicObject*)oldRef)->DeletingDtor(1);
             }
         }
@@ -401,7 +401,7 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
         __int64 oldRef = (long long)refHolder->ptr;  // src: GUESS (medium)
         if (oldRef) {
             refHolder->ptr = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_141496e70_unk00*)oldRef)->unk08[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_141496e70_unk00*)oldRef)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
         *outA = 0;
@@ -608,7 +608,7 @@ bool BSScript::TypeAsString(unsigned int* typeTag /* src: GUESS (high) */, u64* 
             u64 classPtr = classWord & ~1ull;  // src: GUESS (medium)
             if (!classPtr)
                 goto unknown;
-            crt_sprintf_s_18990(buf, 0x400, "%s%s", ((Struct_1414acfb0_classPtr*)classPtr)->unk08, "[]");
+            crt_sprintf_s_18990(buf, 0x400, "%s%s", ((Struct_1414acfb0_classPtr*)classPtr)->name, "[]");
             BSFixedString_write(outName, buf);
             break;
         }

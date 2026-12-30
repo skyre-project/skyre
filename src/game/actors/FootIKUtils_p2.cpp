@@ -23,7 +23,7 @@ namespace {
 // Struct_1407dd840_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dd840_candidate {
     unsigned char _pad_0[0x218];
-    unsigned int unk218;  // 218
+    unsigned int flags;  // 218  src: GUESS (low) (field of bhkCharacterController)
     unsigned char _pad_21C[0x4];
 };
 }
@@ -91,7 +91,7 @@ void FootIKUtils::SetPositionUsingCastResults(const float* pos) {
     posCopy[2] = pos[2];
     Struct_1407dd840_candidate* candidate = (Struct_1407dd840_candidate*)((char* (*)(char*))Actor_GetCharController)((char*)selfBytes);  // src: GUESS (low)
     // Bit 17 of the candidate's flags at +0x218 gates the z-override path.
-    if (!candidate || ((candidate->unk218 >> 17) & 1) == 0) {
+    if (!candidate || ((candidate->flags >> 17) & 1) == 0) {
         unsigned char useObjZ = 0;  // src: GUESS (medium)
         BGSFootIkRaycastInterfaceDB_GetCastResults(BGSFootIkRaycastInterfaceDB_pInstance, selfBytes, (char*)&useObjZ);
         if (useObjZ)

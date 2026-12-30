@@ -7,7 +7,7 @@
 namespace {
 // Struct_140662830_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140662830_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140662830_self) == 0x8, "Struct_140662830_self layout");
 }
@@ -35,7 +35,7 @@ struct ElemPtr {
 
 extern "C" void sub_140662830(Struct_140662830_self* self /* src: GUESS (high) */, unsigned start /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     if (count) {
-        ElemPtr* cur = (ElemPtr*)self->unk00 + start;  // src: GUESS (medium)
+        ElemPtr* cur = (ElemPtr*)self->entries + start;  // src: GUESS (medium)
         size_t n = count;  // src: GUESS (low)
         do {
             cur->~ElemPtr();

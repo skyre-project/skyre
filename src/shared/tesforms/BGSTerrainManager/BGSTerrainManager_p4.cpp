@@ -15,7 +15,7 @@ namespace {
 // Struct_140516750_firstEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140516750_firstEntry {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int nodeState;  // 40  src: GUESS (low) (field of BGSTerrainNode)
 };
 static_assert(sizeof(Struct_140516750_firstEntry) == 0x44, "Struct_140516750_firstEntry layout");
 }
@@ -69,7 +69,7 @@ void BGSTerrainManager::RegisterCellGridEntries(TESObjectCELL* cellObj /* src: G
     if (!grid) return;
     Struct_140516750_firstEntry* firstEntry = (Struct_140516750_firstEntry*)grid->GetNodeForPoint((long long)pos0, this->treeLevel);  // src: GUESS (low) grid entry for first cell
     if (!firstEntry) return;
-    firstEntry->unk40 |= 0x2000;
+    firstEntry->nodeState |= 0x2000;
     int gx, gy;  // src: GUESS (medium) grid coordinates of the cell
     TESObjectCELL_GetDataXandY(cellObj, &gx, &gy);
     float pos1[3];  // src: GUESS (medium) lookup position, second grid
@@ -100,7 +100,7 @@ void BGSTerrainManager::RegisterCellGridEntries(TESObjectCELL* cellObj /* src: G
         f.arr = arr;
         unsigned idx = BSTArrayBase_AddUninitialized(&arr->size, &f, (*(int*)&arr->capacity), 8);  // src: GUESS (medium) slot index returned by reserve
         if (idx != 0xFFFFFFFFu) ((char**)arr->data)[idx] = (char*)secondEntry;
-        secondEntry->unk40 |= 0x1000;
+        secondEntry->nodeState |= 0x1000;
     }
     _mm_lfence();
     if (lock[0] == GetCurrentThreadId()) {

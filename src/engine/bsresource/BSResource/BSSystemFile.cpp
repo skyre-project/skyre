@@ -41,7 +41,7 @@ namespace {
 // Struct_140ec08f0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec08f0_out {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char lastWriteTime[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char createTime[0x8];      // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSSystemFile::Info::CreateTime)
     long long fileSize;                 // 18  // src: FO4_PDB (confidence: medium) (BSSystemFile::Info::uiFileSize)
 };
@@ -54,7 +54,7 @@ extern "C" int BSSystemFile_DoSetEndOfFile(BSResourceStreamCursor*);  // 140ec06
 namespace {
 // Struct_140ec0590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec0590_self {
-    int unk00;  // 00
+    int state;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long fileHandle;  // 08  // src: FO4_PDB (confidence: medium) (BSSystemFile::hFile)
 };
@@ -207,7 +207,7 @@ int BSSystemFile::DoGetInfo(void* out__p) {
     SKD_FN(140ec08f0);
     Struct_140ec01e0* self = (Struct_140ec01e0*)this;
     Struct_140ec08f0_out* out = (Struct_140ec08f0_out*)out__p;
-    if (GetFileTime((HANDLE)self->fileHandle, (LPFILETIME)&out->createTime, (LPFILETIME)out, (LPFILETIME)&out->unk08))
+    if (GetFileTime((HANDLE)self->fileHandle, (LPFILETIME)&out->createTime, (LPFILETIME)out, (LPFILETIME)&out->lastWriteTime))
         return QueryFileSize((HANDLE)self->fileHandle, out->fileSize);
     return 7;
 }
@@ -244,7 +244,7 @@ int BSSystemFile::DoRead(void* buf /* src: GUESS (medium) */, unsigned size /* s
     SKD_FN(140ec0590);
     Struct_140ec0590_self* self = (Struct_140ec0590_self*)this;
     out->bytesRead = 0;
-    if (self->unk00 >= 0) {  // state word at offset 0; negative means async
+    if (self->state >= 0) {  // state word at offset 0; negative means async
         DWORD got = 0;  // src: GUESS (high)
         if (!ReadFile((HANDLE)self->fileHandle, buf, size, &got, nullptr)) return BSTranslateFileError(GetLastError());
         out->bytesRead = got;

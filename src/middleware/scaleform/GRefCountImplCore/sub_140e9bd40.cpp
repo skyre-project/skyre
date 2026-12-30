@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e9bd40_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9bd40_v12 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -63,9 +63,9 @@ extern "C" void* sub_140e9bd40(Struct_140e9bd40_self* fileWrapper /* src: GUESS 
         Struct_140e9bd40_v12* fileMemory = (Struct_140e9bd40_v12*)((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, 0x10, 0);
         void* newFile = fileMemory;
         if (fileMemory) {
-            fileMemory->unk00 = GRefCountImplCore_vftable;
+            fileMemory->vtbl = GRefCountImplCore_vftable;
             fileMemory->refCount = 1;
-            fileMemory->unk00 = GUnopenedFile_vftable;
+            fileMemory->vtbl = GUnopenedFile_vftable;
         } else {
             newFile = 0;
         }

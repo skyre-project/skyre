@@ -6,7 +6,7 @@ namespace {
 // Struct_141388580_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141388580_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char sharedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141388580_a1) == 0x10, "Struct_141388580_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" FnPtr sub_141388580(Struct_141388580_a1* self /* src: GUESS (medium) 
         void* obj;
         char* cs;
     } g;
-    bnet_SharedState_Lock_879b0(&self->unk08, &g);
+    bnet_SharedState_Lock_879b0(&self->sharedState, &g);
     void* pendingObject = g.obj;
     if (pendingObject) {
         unsigned long long copy[2];

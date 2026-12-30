@@ -28,7 +28,7 @@ struct Struct_1414165f0_holder {
     DeleterFn modelDeleter;             // 88  // src: GUESS (confidence: medium) (frees model)
     long long resultCode;               // 90  // src: GUESS (confidence: medium) (the code made from the answer)
     unsigned char _pad_98[0x4C8 - 0x98];
-    unsigned char unk4C8;  // 4C8 // src: GUESS (confidence: low) (set to 1 when done)
+    unsigned char isDone;  // 4C8 // src: GUESS (confidence: low) (set to 1 when done); name src: GUESS (low)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_1414165f0_holder) == 0x4D0, "Struct_1414165f0_holder layout");
@@ -211,7 +211,7 @@ extern "C" Struct_1414165f0_out* sub_1414165f0(Struct_1414165f0_self* self /* sr
     holder->model = models;
     if (oldDeleter)
         oldDeleter(oldModel);
-    holder->unk4C8 = 1;
+    holder->isDone = 1;
     Struct_1414165f0_holder* finished = self->callback;
     self->callback = nullptr;
     out->object = finished;

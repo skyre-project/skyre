@@ -82,7 +82,7 @@ namespace {
 // Struct_14065c730_g_Main_UpdateComplexCount_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14065c730_g_Main_UpdateComplexCount_data {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 namespace {
@@ -316,7 +316,7 @@ namespace {
 // Struct_140654480_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140654480_DAT_143230530 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char wnd[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Main)
 };
 static_assert(sizeof(Struct_140654480_DAT_143230530) == 0x20, "Struct_140654480_DAT_143230530 layout");
 }
@@ -688,7 +688,7 @@ namespace {
 // Struct_1406553f0_settings: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406553f0_settings {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long mainWindow;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406553f0_settings) == 0x20, "Struct_1406553f0_settings layout");
 }
@@ -972,7 +972,7 @@ namespace {
 // Struct_140659d10_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140659d10_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_140659d10_DAT_1431a5720) == 0x24, "Struct_140659d10_DAT_1431a5720 layout");
 }
@@ -1042,7 +1042,7 @@ namespace {
 // Struct_14065b6a0_singleton: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065b6a0_singleton {
     unsigned char _pad_0[0x11D];
-    unsigned char unk11D[0x3];  // 11D  src: SHAPE (embedded object: address only)
+    unsigned char isExitRequested[0x3];  // 11D  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065b6a0_singleton) == 0x120, "Struct_14065b6a0_singleton layout");
 }
@@ -1230,7 +1230,7 @@ namespace {
 struct Struct_14065c560_prevMenu {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of SceneGraph)
 };
 static_assert(sizeof(Struct_14065c560_prevMenu) == 0xC, "Struct_14065c560_prevMenu layout");
 }
@@ -1317,7 +1317,7 @@ namespace {
 // Struct_14065d510_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065d510_DAT_143230778 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065d510_DAT_143230778) == 0xC0, "Struct_14065d510_DAT_143230778 layout");
 }
@@ -1375,7 +1375,7 @@ void Main::Run() {
     slf_v4_t1& resumeKind = *reinterpret_cast<slf_v4_t1*>(slf_v4 + 0x0 + 0x8);  // src: GUESS (low) value 4 stored with the idle-exit request
     static_assert(sizeof(slf_v4_t1) <= 0x4, "splitlocal_fix: v5 overruns its retail slot");
     memset(&Msg, 0, sizeof(Msg));
-    HWND mainWindow = *(HWND*)((Struct_140654480_DAT_143230530*)appMain)->unk18;  // src: GUESS (high) compared against GetActiveWindow()
+    HWND mainWindow = *(HWND*)((Struct_140654480_DAT_143230530*)appMain)->wnd;  // src: GUESS (high) compared against GetActiveWindow()
     while (1) {
         while (PeekMessageA(&Msg, nullptr, 0, 0, 1u)) {
             TranslateMessage(&Msg);
@@ -1955,7 +1955,7 @@ void Main::Main_AudioInit() {
         }
         BSFixedString_assign_b11e0(&cfg.s0.p, &tmp.p);
     }
-    cfg.f08 = settings->unk18;
+    cfg.f08 = settings->mainWindow;
     cfg.f10 = (bEnableAudio_Audio == 0);
     cfg.f11 = (char)bEnableAudioCache_Audio;
     cfg.f14 = uiInitialCacheSize_Audio;
@@ -2310,7 +2310,7 @@ void Main::OnIdle_UpdateTimer() {
     long long quotient = elapsed / interval;  // src: GUESS (medium)
     FrameTimer_Update(g_appTimer, quotient);
     g_Main_OnIdle_UpdateTimer_float = fHavokTauRatio;
-    bool isMode4 = ((Struct_140659d10_DAT_1431a5720*)VATS_pInstance)->unk20 == 4;  // src: GUESS (low)
+    bool isMode4 = ((Struct_140659d10_DAT_1431a5720*)VATS_pInstance)->mode == 4;  // src: GUESS (low)
     bool hasFlag = (*(unsigned int*)&Main_iSceneIsComplex) != 0;  // src: GUESS (low)
     UpdateSimulationTimeStep(appTimer_2, hasFlag, isMode4);
     if ((*(unsigned char*)&Main_bInMenuMode))
@@ -2480,7 +2480,7 @@ bool Main::CheckForExit() {
     SKD_FN(14065b6a0);
     // +0x11d lies inside unk060 (no named member), so the access stays a raw byte offset.
     BSWin32SystemUtility* singleton = BSWin32SystemUtility_func();  // src: GUESS (medium)
-    return *((char*)((Struct_14065b6a0_singleton*)singleton)->unk11D) != 0;
+    return *((char*)((Struct_14065b6a0_singleton*)singleton)->isExitRequested) != 0;
 }
 
 // sub_14065b6c0  name: Main::PerformGameReset  // src: FO4_PDB (order: between 140658870 and 14065bfd0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1756, here 2213)
@@ -2803,7 +2803,7 @@ SceneGraph* Main::CreateMenuRootNode() {
         g_pSceneGraph = menu;
         // Drop the global's reference on the old object; destroy it when the count hits zero.
         if (prevMenu) {
-            menu = (SceneGraph*)(unsigned long long)(unsigned int)_InterlockedExchangeAdd((volatile long*)&prevMenu->unk08, -1);
+            menu = (SceneGraph*)(unsigned long long)(unsigned int)_InterlockedExchangeAdd((volatile long*)&prevMenu->_refCount, -1);
             if ((unsigned int)menu == 1)
                 return (SceneGraph*)(((long long (*)(void*))(*(const NiRefObject_vtbl**)prevMenu)->DeleteThis)((void*)prevMenu));
         }
@@ -2903,7 +2903,7 @@ long long Main::UpdateComplexCount() {
             }
             if (*(long long*)(*(void**)&g_Main_UpdateComplexCount_data)) {
                 NiRefObject* innerRef = (NiRefObject*)(*(long long*)(*(void**)&g_Main_UpdateComplexCount_data) + 0x20LL);  // src: GUESS (low) (embedded refcount block)
-                if ((_InterlockedDecrement((volatile long*)&((Struct_14065c730_g_Main_UpdateComplexCount_data*)(*(long long*)(*(void**)&g_Main_UpdateComplexCount_data)))->unk28[0]) & 0x3FF) == 0)
+                if ((_InterlockedDecrement((volatile long*)&((Struct_14065c730_g_Main_UpdateComplexCount_data*)(*(long long*)(*(void**)&g_Main_UpdateComplexCount_data)))->refCount[0]) & 0x3FF) == 0)
                     innerRef->DeleteThis();
             }
             (*(int*)&g_Main_UpdateComplexCount_BSTArrayBase) = 0;
@@ -3039,7 +3039,7 @@ void Main::InitTES() {
     ((long long (*)(void* a1))CharacterProgression_InitializeData)(PlayerSkillsOf((PlayerCharacter*)g_pPlayer));
 
     // Health check: if the value is 0 and the bound object's source file resolves, report it.
-    if (((ActorValueOwner*)((Struct_14065d510_DAT_143230778*)g_pPlayer)->unkB8)->GetActorValue(0x18) == 0.0f && TESForm_GetFile(boundObj, 0)) {
+    if (((ActorValueOwner*)((Struct_14065d510_DAT_143230778*)g_pPlayer)->actorValueOwner)->GetActorValue(0x18) == 0.0f && TESForm_GetFile(boundObj, 0)) {
         Warning_4c670("ERROR: Health value is 0 on the Player. Fix '%s' with the editor.",
                       TESForm_GetFile(boundObj, 0)->fileName);
     }

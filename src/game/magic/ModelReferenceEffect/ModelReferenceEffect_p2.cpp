@@ -34,7 +34,7 @@ struct Struct_RelGuard_p {
 namespace {
 // Struct_1405d82e0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405d82e0_self {
-    unsigned int unk00;                 // 00
+    unsigned int targetHandle;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -288,7 +288,7 @@ bool ModelReferenceEffect::SetupAnimEventSinks(long long* animGraphRef /* src: G
         return 0;
     long long sinkBase = (((long long)self) == 0x48) ? 0 : (long long)self + 0x18;  // src: GUESS (low) (base offset of holder)
     BSTEventSource_BSAnimationGraphEvent_AddEventSink((long long*)(animGraph + 0x68), sinkBase);
-    unsigned handle = *(unsigned*)&((Struct_1405d82e0_self*)self)[-1].unk00;  // src: GUESS (high) (target handle at self+0x38, passed by pointer to the lookup)
+    unsigned handle = *(unsigned*)&((Struct_1405d82e0_self*)self)[-1].targetHandle;  // src: GUESS (high) (target handle at self+0x38, passed by pointer to the lookup)
     long long smartPtr = 0;  // src: GUESS (medium) (out-param of the handle lookup)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&smartPtr);
     {

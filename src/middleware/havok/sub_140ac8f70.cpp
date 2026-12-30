@@ -6,7 +6,7 @@ namespace {
 // Struct_140ac8f70_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkbRagdollDriver, field names from there)
 struct Struct_140ac8f70_a1 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char rigidBodyMap[0x18];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* ragdoll;                        // 88
 };
 static_assert(sizeof(Struct_140ac8f70_a1) == 0x90, "Struct_140ac8f70_a1 layout");
@@ -19,6 +19,6 @@ extern "C" char DAT_1420bce08[];
 extern "C" void sub_140ac8f70(Struct_140ac8f70_a1* driver /* src: GUESS (high) */, unsigned long long rigidBody /* src: GUESS (high) */) {
     if (driver->ragdoll) {
         if (hkaRagdollInstance_FindBoneIndexForRigidBody(driver->ragdoll, rigidBody) != -1)
-            hkMapBase_insert_a6a60((Map*)&driver->unk70, hkContainerHeapAllocator_s_alloc, rigidBody, 1);
+            hkMapBase_insert_a6a60((Map*)&driver->rigidBodyMap, hkContainerHeapAllocator_s_alloc, rigidBody, 1);
     }
 }

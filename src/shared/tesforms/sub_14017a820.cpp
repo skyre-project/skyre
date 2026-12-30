@@ -7,7 +7,7 @@
 namespace {
 // Struct_14017a820_outCast: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017a820_outCast {
-    void* unk00;  // 00
+    void* global;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017a820_outCast) == 0x8, "Struct_14017a820_outCast layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_14017a820(BGSLoadGameBuffer* formIdText /* src: GUESS (mediu
     bool parsed = formIdText->ReadTag3(&formKey);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formKey);  // src: GUESS (medium)
     // RTTI cast of the looked-up form to the target type
-    outCast->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESGlobal_TypeDescriptor, 0);
+    outCast->global = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESGlobal_TypeDescriptor, 0);
     return parsed;  // src: GUESS (low)
 }

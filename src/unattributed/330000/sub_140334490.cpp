@@ -25,7 +25,7 @@ extern "C" char sub_140334490(TESObjectREFR* self, TESNPC* name /* src: GUESS (m
         ModuleTlsBlock* tlsSlot = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
         *outValue = deadCount;
         // debug print only when the TLS flag at +0x600 is set
-        if (tlsSlot->unk600)
+        if (tlsSlot->systemOutput)
             ConsoleLog_PrintLine(g_pConsoleLog, str_DeadCountF, deadCount);
     }
     return 1;

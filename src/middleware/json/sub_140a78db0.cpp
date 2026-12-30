@@ -6,7 +6,7 @@ namespace {
 // Struct_140a78db0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a78db0_v {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a78db0_v) == 0x28, "Struct_140a78db0_v layout");
 }
@@ -21,7 +21,7 @@ extern "C" Struct_140a78d50* sub_140a78db0(char* object /* src: GUESS (low) */, 
     v->unk18 = 0;
     void* b = *valuePtr;
     try {
-        Json_Value_CZString_ctor((char*)((Struct_140a78db0_v*)v)->unk20, b);
+        Json_Value_CZString_ctor((char*)((Struct_140a78db0_v*)v)->key, b);
         *(unsigned char*)&v->unk38 = 0;
         v->unk38 &= ~0x100u;
         v->unk40 = 0;

@@ -6,7 +6,7 @@ namespace {
 // Struct_1409a6ac0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a6ac0_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* movieValue;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a6ac0_a1) == 0x30, "Struct_1409a6ac0_a1 layout");
 }
@@ -51,7 +51,7 @@ struct DispatchData {
 }
 
 extern "C" void sub_1409a6ac0(Struct_1409a6ac0_a1* entry /* src: GUESS (medium) */) {
-    GFxValue v(*(const GFxValue*)entry->unk28);
+    GFxValue v(*(const GFxValue*)entry->movieValue);
     bool flag = BSInputManager_IsGamepadConnected(g_Main_ctor_ptr);
     char* target = (char*)BGSDefaultObjectManager_GetDefaultObject((int)flag + 0xBA);
     if (target && (v.type & 0x8F) == 7) {

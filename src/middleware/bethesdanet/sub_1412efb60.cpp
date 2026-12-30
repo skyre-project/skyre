@@ -8,7 +8,7 @@ namespace {
 // Struct_1412efb60_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412efb60_p {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412efb60_p) == 0x1A78, "Struct_1412efb60_p layout");
 }
@@ -35,6 +35,6 @@ extern "C" void* sub_1412efb60(void* self /* src: GUESS (medium) */, int a2, int
     g.obj = bnet_SimpleDownloadRequest_ctor_78520(memory, a2, body, bodySize, progress, callback, 0);
     g.fn = bnet_DeleteObject_ede90;
     Struct_1412efb60_p* p = (Struct_1412efb60_p*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(p->unk1A70, self, &g.obj);
+    bnet_Network_StartRequest(p->network, self, &g.obj);
     return self;
 }

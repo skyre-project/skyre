@@ -639,8 +639,8 @@ void TESObjectLIGH::UnClone3D(TESObjectREFR* ref) {
 long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, long long* parentNode /* src: GUESS (medium) */, unsigned char castShadows /* src: GUESS (low) */, char ignoreRefRadius /* src: GUESS (low) */, char refreshOnly /* src: GUESS (low) */) {
     SKD_FN(140274390);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
-    unsigned savedTag = tlsBlock->allocTag;  // src: GUESS (medium)
-    tlsBlock->allocTag = 0x67;
+    unsigned savedTag = tlsBlock->memContext;  // src: GUESS (medium)
+    tlsBlock->memContext = 0x67;
 
     Struct_140274390_light* light;  // src: GUESS (medium)
     Struct_140274390_lVar5* extraDataPayload;
@@ -825,7 +825,7 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
     light->fade = unk134;
 
 LAB_a90:
-    tlsBlock->allocTag = savedTag;
+    tlsBlock->memContext = savedTag;
     return (long long*)light;  // src: GUESS (low)
 }
 
@@ -835,7 +835,7 @@ char* TESObjectLIGH::LoadGraphics(TESObjectREFR* apRef /* name src: FO4_PDB */) 
     SKD_FN(1402750b0);
     u64 tlsSlot = g_tls_index;  // src: GUESS (low)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (low)
-    TagScope_1402750b0 tag((int*)&tlsBase->allocTag);  // src: GUESS (low)
+    TagScope_1402750b0 tag((int*)&tlsBase->memContext);  // src: GUESS (low)
 
     char* name = (char*)((TESModel*)(&static_cast<TESModelTextureSwap&>(*this)))->GetModel();  // src: GUESS (low)
     size_t nameLen = -1;  // src: GUESS (high)

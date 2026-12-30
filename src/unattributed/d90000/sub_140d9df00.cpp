@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140d9df00_subobj) == 0x25E8, "Struct_140d9df00_subob
 namespace {
 // Struct_140d9df00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9df00_self {
-    Struct_140d9df00_unk00* unk00;  // 00
+    Struct_140d9df00_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     Struct_140d9df00_subobj* docView;  // 118  src: GUESS (low)
 };
@@ -41,7 +41,7 @@ extern "C" long long sub_140d9df00(Struct_140d9df00_self* self, bool flag /* src
             inner->unk88 |= 0x100;
         else
             GFxTextEditorKit_ClearWideCursor((char*)inner);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11)
-        subobj = (Struct_140d9df00_subobj*)(*(char* (**)(void*))(self->unk00)->unkA8)(self);  // reused: virtual call result
+        subobj = (Struct_140d9df00_subobj*)(*(char* (**)(void*))(self->vtbl)->unkA8)(self);  // reused: virtual call result
         if (subobj)
             subobj->flags |= 0x400;
     }

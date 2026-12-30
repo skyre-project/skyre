@@ -9,7 +9,7 @@ namespace {
 // Struct_1404429a0_waiterNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404429a0_waiterNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404429a0_waiterNode) == 0x10, "Struct_1404429a0_waiterNode layout");
 }
@@ -56,7 +56,7 @@ extern "C" DWORD sub_1404429a0() {
     }
     Struct_1404429a0_waiterNode* waiterNode = (Struct_1404429a0_waiterNode*)g_RegisterTrackedRecord_pNode;  // src: GUESS (medium) (head of the waiter list being drained)
     while (waiterNode) {
-        void** nextPtr = (void**)&waiterNode->unk08;  // src: GUESS (medium) (link field at +8)
+        void** nextPtr = (void**)&waiterNode->next;  // src: GUESS (medium) (link field at +8)
         waiterNode = (Struct_1404429a0_waiterNode*)*nextPtr;
         *nextPtr = 0;
         Struct_140441930* head = (Struct_140441930*)g_RegisterTrackedRecord_pNode;  // src: GUESS (low) (list head re-read before processing)

@@ -10,7 +10,7 @@ namespace {
 // Struct_140ad7910_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7910_result {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* worldFromModel;  // 88  src: GUESS (low) (field of hkbCharacter)
 };
 static_assert(sizeof(Struct_140ad7910_result) == 0x90, "Struct_140ad7910_result layout");
 }
@@ -33,7 +33,7 @@ extern "C" __int64 sub_140ad7910(hkbCharacter* self, float maxDistance, ArrData*
     for (; i < n; ++i) {
         __int64* arr = (long long*)self->nearbyCharacters.data;
         result = (Struct_140ad7910_result*)arr[i];
-        __m128 delta = _mm_sub_ps(*(__m128*)result->unk88, *q);
+        __m128 delta = _mm_sub_ps(*(__m128*)result->worldFromModel, *q);
         __m128 squared = _mm_mul_ps(delta, delta);
         float sumXY = _mm_cvtss_f32(_mm_shuffle_ps(squared, squared, 0x55)) + _mm_cvtss_f32(squared);
         __m128 sumLane = _mm_shuffle_ps(squared, squared, 0xAA);

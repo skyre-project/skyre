@@ -5,8 +5,8 @@ namespace {
 // Struct_140e3c3e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3c3e0_self {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    char* unk38;                        // 38
+    void* paragraphFormat;                        // 30  src: GUESS (medium)
+    char* textFormat;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3c3e0_self) == 0x40, "Struct_140e3c3e0_self layout");
 }
@@ -15,5 +15,5 @@ extern "C" long long GFxStyledText_AppendString(void* self, const char* str, lon
 
 extern "C" long long sub_140e3c3e0(Doc* self /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, long long len /* src: GUESS (medium) */, int keepCRLF /* src: GUESS (medium) */) {
     // fmt and pfmt are read from the object, not passed by the caller
-    return GFxStyledText_AppendString(self, str, len, keepCRLF, ((Struct_140e3c3e0_self*)self)->unk38, ((Struct_140e3c3e0_self*)self)->unk30);
+    return GFxStyledText_AppendString(self, str, len, keepCRLF, ((Struct_140e3c3e0_self*)self)->textFormat, ((Struct_140e3c3e0_self*)self)->paragraphFormat);
 }

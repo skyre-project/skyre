@@ -11,7 +11,7 @@
 namespace {
 // Struct_140bb5a50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb5a50_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSComputeAddBoneAnimModifier)
 };
@@ -86,13 +86,13 @@ BSComputeAddBoneAnimModifier* BSComputeAddBoneAnimModifier::Construct_140bb5a50(
     this->cachedBindables.data = 0;
     this->cachedBindables.size = 0;
     this->areBindablesCached = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     // Sub-object at +0x38 is initialised by a helper.
     hkStringPtr_ctor_a77c0((char*)&self->name);  // src: GUESS (low)
     this->userData |= 1ULL;
     this->id = 0xFFFF;
     // Final vtable for the finished object.
-    self->unk00 = BSComputeAddBoneAnimModifier_vftable;
+    self->vtbl = BSComputeAddBoneAnimModifier_vftable;
     return (BSComputeAddBoneAnimModifier*)self;  // src: GUESS (low)
 }
 

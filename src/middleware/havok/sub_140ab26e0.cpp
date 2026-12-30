@@ -5,8 +5,8 @@
 namespace {
 // Struct_140ab26e0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab26e0_src {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* nodes;                        // 00  src: GUESS (medium)
+    unsigned int nodeCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* alloc;                        // 10  src: GUESS (low)
     unsigned int rootNode;                 // 18  src: GUESS (medium)
@@ -25,7 +25,7 @@ extern "C" void* sub_140ab26e0(hkStackTracer__CallTree* tree /* src: GUESS (medi
     *(unsigned int*)&self->nodes.size = 0;
     void* alloc = src->alloc;
     *(void**)&self->allocator = alloc;
-    hkArrayBase_hkStackTracer_CallTree_Node_insertAt(tree, alloc, 0, src->unk00, src->unk08);
+    hkArrayBase_hkStackTracer_CallTree_Node_insertAt(tree, alloc, 0, src->nodes, src->nodeCount);
     *(unsigned int*)&self->rootNode = src->rootNode;
     *(unsigned int*)&self->firstFreeNode = src->firstFreeNode;
     return tree;

@@ -10,7 +10,7 @@ namespace {
 // Struct_141058bb0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058bb0_refObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidableShape[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058bb0_refObj) == 0x28, "Struct_141058bb0_refObj layout");
 }
@@ -27,7 +27,7 @@ void bhkRigidBody::GetAabbWorldspace(void* outAabb__p) {
     __m128 transform[4];  // src: GUESS (high) hkTransform (rotation 3x__m128 + translation): vfunc +0x1d0 fills all 0x40 bytes (retail rsp+0x40..0x80)
     (*(bhkRigidBody_vtbl**)(this))->GetTransform(this, transform);
     Struct_141058bb0_refObj* refObj = (Struct_141058bb0_refObj*)this->referencedObject;  // src: GUESS (medium)
-    char** worldSlot = (char**)&refObj->unk20;  // src: GUESS (low)
+    char** worldSlot = (char**)&refObj->collidableShape;  // src: GUESS (low)
     if (!refObj)
         worldSlot = nullptr;
     hkpShape* queryObj = nullptr;  // src: GUESS (low)

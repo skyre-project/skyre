@@ -12,7 +12,7 @@ namespace {
 // Struct_14068c6b0_viewer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068c6b0_viewer {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14068c6b0_viewer) == 0xEC, "Struct_14068c6b0_viewer layout");
 }
@@ -90,7 +90,7 @@ extern "C" bool sub_14068c6b0(char* viewer /* src: GUESS (medium) */, Actor* tar
         if (factionHostile && getVal(viewer, 3) > 0.0f) {
             valueHostile = true;
         } else {
-            if (!((((Struct_14068c6b0_viewer*)viewer)->unkE8 >> 26) & 1)) {
+            if (!((((Struct_14068c6b0_viewer*)viewer)->boolBits >> 26) & 1)) {
                 // fallthrough to LABEL_21
             } else {
                 if ((char*)target == (char*)g_pPlayer) return !Actor_IsAngryWithPlayer(viewer);

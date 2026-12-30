@@ -21,7 +21,7 @@ namespace {
 // Struct_1401f2140_saveBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f2140_saveBuffer {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char changeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f2140_saveBuffer) == 0x20, "Struct_1401f2140_saveBuffer layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1401f2140_list: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f2140_list {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int levSpellCount;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f2140_list) == 0x20, "Struct_1401f2140_list layout");
 }
@@ -298,7 +298,7 @@ namespace {
 // Struct_1401f1740_playerData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f1740_playerData {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char spellList[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f1740_playerData) == 0xA8, "Struct_1401f1740_playerData layout");
 }
@@ -754,7 +754,7 @@ char TESSpellList::AddSpellOrShoutForm(void* form /* src: GUESS (medium) */) {
     SKD_FN(1401f1ab0);
     // per-thread flag at +0x5d8 short-circuits the casts below
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
-    if (tls->unk5D8) {
+    if (tls->saveLoad) {
         ::TESSpellList_AddSpell(this, form);
         return 1;
     }
@@ -774,7 +774,7 @@ char TESSpellList::AddSpellOrShoutForm(void* form /* src: GUESS (medium) */) {
 // sub_1401f2140 (SkyrimSE.exe 1.7.104.0): if (p2->+0x1b bit 4) serialize three u64 arrays of the record at *(self+8): count-prefixed via sub_140639cd0, each entry via sub_140639b00
 void TESSpellList::SaveGame(char* saveBuffer /* src: GUESS (medium) save buffer the writers append to */) {
     SKD_FN(1401f2140);
-    if (((*(unsigned int*)((Struct_1401f2140_saveBuffer*)saveBuffer)->unk1B) >> 4 & 1) != 0) {
+    if (((*(unsigned int*)((Struct_1401f2140_saveBuffer*)saveBuffer)->changeFlags) >> 4 & 1) != 0) {
         Struct_1401f1440* list = this->actorEffects;  // src: GUESS (medium) record's array block at this+8
         unsigned long long count = 0;  // src: GUESS (medium) element count of each array
         if (list != 0) count = *(unsigned int*)&list->spellCount;
@@ -788,7 +788,7 @@ void TESSpellList::SaveGame(char* saveBuffer /* src: GUESS (medium) save buffer 
             } while (count != 0);
         }
         count = 0;
-        if (list != 0) count = (((Struct_1401f2140_list*)list)->unk1C);
+        if (list != 0) count = (((Struct_1401f2140_list*)list)->levSpellCount);
         BGSSaveGameBuffer_SaveVariableSizedValue(saveBuffer, count);  // write count prefix
         byteOffset = 0;
         if ((int)count != 0) {
@@ -859,7 +859,7 @@ bool TESSpellList::AddSpell_1401f1740(void* item__p) {
         }
     }
     Struct_1401f1740_playerData* playerData = (Struct_1401f1740_playerData*)*(char**)&g_pPlayer->data.objectReference;  // src: GUESS (low)
-    Holder* specialHolder = playerData ? (Holder*)&playerData->unkA0 : nullptr;  // src: GUESS (low)
+    Holder* specialHolder = playerData ? (Holder*)&playerData->spellList : nullptr;  // src: GUESS (low)
     if (self == specialHolder)
         return false;
     if (!container) {

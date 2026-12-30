@@ -7,7 +7,7 @@ namespace {
 // Struct_1406ccbd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ccbd0_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char graphManagerHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ccbd0_self) == 0x40, "Struct_1406ccbd0_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" unsigned char sub_1406ccbd0(Struct_1406ccbd0_self* self /* src: GUESS (low) */) {
     unsigned char flag = 0;  // src: GUESS (high) (returned to caller)
     FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium) (FixedStrings::GetSingleton)
-    char* member = (char*)&self->unk38;  // src: GUESS (low) (object passed as this to the virtual call)
+    char* member = (char*)&self->graphManagerHolder;  // src: GUESS (low) (object passed as this to the virtual call)
     (*(void (**)(void*, void*, unsigned char*))(*(char**)member + 0x90))(member, &fixedStrings->bMRh_Ready, &flag);
     return flag;  // src: GUESS (low)
 }

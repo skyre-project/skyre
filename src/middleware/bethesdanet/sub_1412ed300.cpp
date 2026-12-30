@@ -7,9 +7,9 @@ namespace {
 // Struct_1412ed300_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ed300_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ed300_a1) == 0x18, "Struct_1412ed300_a1 layout");
 }
@@ -23,5 +23,5 @@ extern "C" unsigned sub_1412ed300(Struct_1412ed300_a1* array /* src: GUESS (medi
     // retail: the functor is {lea 0x1417e16e8, array} at rsp+0x28 (was an invented C++ class with a compiler vtable
     // and no array pointer)
     void* f[2] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (char*)array};
-    return BSTArrayBase_AddUninitialized((unsigned*)&array->unk10, (IAllocatorFunctor*)f, array->unk08, 8u);
+    return BSTArrayBase_AddUninitialized((unsigned*)&array->size, (IAllocatorFunctor*)f, array->capacity, 8u);
 }

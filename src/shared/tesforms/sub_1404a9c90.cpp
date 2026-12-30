@@ -9,7 +9,7 @@ namespace {
 // Struct_1404a9c90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a9c90_entry {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int key;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a9c90_entry) == 0x2C, "Struct_1404a9c90_entry layout");
 }
@@ -33,7 +33,7 @@ extern "C" char sub_1404a9c90(Struct_1404a9c90_out* out, int key) {
         do {
             if (found) return found;
             Struct_1404a9c90_entry* entry = (Struct_1404a9c90_entry*)g_FindAndRemoveGlobalEntryByKey_BSTArrayHeapAllocator[index];  // src: GUESS (medium) list element at index
-            if (entry->unk28 == key) {
+            if (entry->key == key) {
                 long long* prev = (long long*)out->prev;  // src: GUESS (medium) value previously held by *out
                 if (prev != (long long*)entry) {
                     // refcount bump on the new entry, then release the old one

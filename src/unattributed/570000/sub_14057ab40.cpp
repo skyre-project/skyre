@@ -8,8 +8,8 @@ namespace {
 // Struct_14057ab40_zstate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057ab40_zstate {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x7E4];         // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk818[0x8];          // 818  src: SHAPE (embedded object: address only)
+    unsigned char lengthTable[0x7E4];         // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char distanceTable[0x8];          // 818  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057ab40_zstate) == 0x820, "Struct_14057ab40_zstate layout");
 }
@@ -101,8 +101,8 @@ extern "C" int sub_14057ab40(Struct_14057ab40_zstate* zstate /* src: GUESS (high
                     for (int i = 280; i <= 287; ++i) g_ParseZlibStream_int[i - 280] = 8;  // src: GUESS (medium) loop index over literal/length code lengths
                     for (int i = 0; i <= 31; ++i) g_ParseZlibStream_data_3[i] = 5;  // src: GUESS (medium) loop index over distance code lengths
                 }
-                if (!BuildZlibHuffmanTable(&zstate->unk34, g_ParseZlibStream_data, 288)) return 0;
-                if (!BuildZlibHuffmanTable(&zstate->unk818, g_ParseZlibStream_data_3, 32)) return 0;
+                if (!BuildZlibHuffmanTable(&zstate->lengthTable, g_ParseZlibStream_data, 288)) return 0;
+                if (!BuildZlibHuffmanTable(&zstate->distanceTable, g_ParseZlibStream_data_3, 32)) return 0;
             } else {
                 if (!Zlib_ComputeHuffmanCodes((char*)zstate)) return 0;
             }

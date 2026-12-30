@@ -9,7 +9,7 @@ namespace {
 // Struct_140d98ec0_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d98ec0_unk118 {
     unsigned char _pad_0[0x180];
-    char* unk180;  // 180
+    char* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d98ec0_unk118) == 0x188, "Struct_140d98ec0_unk118 layout");
 }
@@ -28,8 +28,8 @@ extern "C" void sub_140d98ec0(GFxEditTextCharacter* self, const unsigned short* 
         Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
         if (documentView->editorKit) {
             unsigned long long textLength = StyledText_GetTextLength((char*)documentView->styledText);
-            if (GFxTextEditorKit_GetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->unk180) > textLength)
-                GFxTextEditorKit_SetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->unk180, textLength, 0);
+            if (GFxTextEditorKit_GetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->editorKit) > textLength)
+                GFxTextEditorKit_SetCursorPos(((Struct_140d98ec0_unk118*)self->textDocView)->editorKit, textLength, 0);
         }
         GFxEditTextCharacter_UpdateVariable(self);
         GFxEditTextCharacter_NotifyChanged(self);

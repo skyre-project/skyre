@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1415fe5b0_unk00) == 0x30, "Struct_1415fe5b0_unk00 la
 namespace {
 // Struct_1415fe5b0_button3A: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fe5b0_button3A {
-    Struct_1415fe5b0_unk00* unk00;      // 00
+    Struct_1415fe5b0_unk00* vtbl;      // 00  src: GUESS (medium)
     bool active;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -85,10 +85,10 @@ extern "C" void** sub_1415fe5b0(Struct_1415fe5b0_self* self /* src: GUESS (high)
     }
     Struct_1415fe5b0_button3A* button3A = self->nextButton;  // src: GUESS (medium)
     bool active = clampedTarget > upperLimit;  // src: GUESS (medium)
-    if ((char*)button3A->unk00 == UI_Button3_vftable) {
+    if ((char*)button3A->vtbl == UI_Button3_vftable) {
         button3A->active = active;
     } else {
-        (*(void (**)(void*, bool))(button3A->unk00)->unk28)(button3A, active);
+        (*(void (**)(void*, bool))(button3A->vtbl)->unk28)(button3A, active);
     }
     Struct_1415fe5b0_button3B* button3B = self->prevButton;  // src: GUESS (medium)
     void** vtbl = (void**)button3B->unk00;  // src: GUESS (medium)

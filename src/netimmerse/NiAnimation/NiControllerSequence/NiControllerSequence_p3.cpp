@@ -236,7 +236,7 @@ struct Struct_140f57fc0_entry {
     void* interp;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* subController;                        // 10  src: GUESS (low)
-    char unk18;                         // 18
+    char blendIndex;                         // 18  src: GUESS (medium)
     unsigned char index;                // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
@@ -517,7 +517,7 @@ namespace {
 // Struct_140f55d90_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f55d90_p1 {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float phase;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f55d90_p1) == 0x20, "Struct_140f55d90_p1 layout");
@@ -756,8 +756,8 @@ namespace {
 // Struct_140f59be0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f59be0_e {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18;                // 18
+    void* blendInterpolator;                        // 10  src: GUESS (medium)
+    unsigned char blendIndex;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140f59be0_e) == 0x20, "Struct_140f59be0_e layout");
@@ -1020,7 +1020,7 @@ namespace {
 struct Struct_140f56b10_key {
     float unk00;  // 00  time
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only; the key text)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only; the key text); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f56b10_key) == 0x10, "Struct_140f56b10_key layout");
 }
@@ -1048,7 +1048,7 @@ float NiControllerSequence::GetTimeAt(char* predicate /* src: GUESS (medium) */,
     float* keyTimePtr = (float*)keyData;  // src: GUESS (medium)
     do {
         // predicate is a functor; slot 0x10 tests the key record at keyData + 8 + index*16
-        if (((NiTextKeyMatch*)predicate)->IsKeyMatch((char**)keyData[index].unk08)) {
+        if (((NiTextKeyMatch*)predicate)->IsKeyMatch((char**)keyData[index].text)) {
             anyMatched = 1;
             if (*keyTimePtr >= baseTime) {
                 candidateTime = *keyTimePtr;
@@ -1383,7 +1383,7 @@ bool NiControllerSequence::StartBlend(NiControllerSequence* target /* src: GUESS
                     if (idx == 0xFF) {
                         idx = defaultIdx;
                     }
-                    entry->unk18 = (*(char (**)(char*, char*, float, unsigned char, float))(*(char**)subController + 0x1c8))(
+                    entry->blendIndex = (*(char (**)(char*, char*, float, unsigned char, float))(*(char**)subController + 0x1c8))(
                         subController,
                         (char*)interp,
                         this->seqWeight,
@@ -1892,7 +1892,7 @@ void NiControllerSequence::SetState(int newState /* src: GUESS (medium) */) {
 NiControllerSequence* NiControllerSequence::CreateObject() {
     SKD_FN(140f55160);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (thread-local base)
-    TagScope g((unsigned*)&tls->allocTag, 0x3F);  // temporarily set the TLS tag for the allocation
+    TagScope g((unsigned*)&tls->memContext, 0x3F);  // temporarily set the TLS tag for the allocation
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiControllerSequence* sequence = (NiControllerSequence*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, false);  // src: GUESS (medium) (raw block for NiControllerSequence)
@@ -2094,7 +2094,7 @@ void NiControllerSequence::SetPhase(float value /* src: GUESS (low) */, bool upd
                 char* entryTag = object->arr28[i].ptr10;
                 if (entryTag) {
                     if (entryTag[2] != 'T' || entryTag[7] != 'f') {
-                        entryBlock->unk18 = value;
+                        entryBlock->phase = value;
                     }
                 }
             }
@@ -2370,9 +2370,9 @@ void NiControllerSequence::DetachInterpolators() {
         unsigned long long idx = i;  // src: GUESS (low)
         // interpArray holds 0x20-byte entries; the first 8 bytes are the entry base pointer
         Struct_140f59be0_e* e = (Struct_140f59be0_e*)(*(char**)&this->interpArray + (idx << 5));  // src: GUESS (medium)
-        void* obj = e->unk10;  // src: GUESS (medium)
+        void* obj = e->blendInterpolator;  // src: GUESS (medium)
         if (obj)
-            (*(void (**)(void*, unsigned char))(*(char**)obj + 0x1d0))(obj, e->unk18);
+            (*(void (**)(void*, unsigned char))(*(char**)obj + 0x1d0))(obj, e->blendIndex);
     }
 }
 

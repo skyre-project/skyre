@@ -26,7 +26,7 @@ namespace {
 // Struct_14037b8d0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14037b8d0_obj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_14037b8d0_obj) == 0x1B, "Struct_14037b8d0_obj layout");
 }
@@ -77,7 +77,7 @@ extern "C" bool sub_14037b8d0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION
             SmartPtr vm;
             void* policy = (*(void* (**)(RefTarget*))((Struct_14037b8d0_vtbl*)vm.p->vtbl)->unk168)(vm.p);
             unsigned long long handle = (*(unsigned long long (**)(void*, unsigned int, void*))(*(char**)policy + 0x20))(
-                policy, obj->unk1A, obj);
+                policy, obj->formType, obj);
             SkyrimScript_Profiler_UnregisterObjectForProfile(profiler, handle);
         } else {
             ConsoleLog_PrintLine(g_pConsoleLog, "Papyrus profiling is disabled - profile request ignored");

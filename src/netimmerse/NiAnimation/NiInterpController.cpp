@@ -45,7 +45,7 @@ struct Opaque_140f5f870_child;
 namespace {
 // Struct_140f5f870_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5f870_self {
-    Struct_140f5f870_unk00* unk00;  // 00
+    Struct_140f5f870_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* controllers;  // 18  src: GUESS (low) (field of NiAVObject)
 };
@@ -126,7 +126,7 @@ __int64 NiInterpController::GuaranteeTimeRange_140f5f870(void* self__p, float ti
         if (hookTarget)
             hookTarget->GuaranteeTimeRange(timeStep, scale);
     }
-    Struct_140f5f870_altNode* altNode = (Struct_140f5f870_altNode*)(*(char* (**)(void*))(self->unk00)->unk38)(self);  // src: GUESS (medium)
+    Struct_140f5f870_altNode* altNode = (Struct_140f5f870_altNode*)(*(char* (**)(void*))(self->vtbl)->unk38)(self);  // src: GUESS (medium)
     if (altNode) {
         int remaining = 2;  // src: GUESS (medium)
         char* slotPtr = (char*)&altNode->attachedObjects;  // src: GUESS (medium)

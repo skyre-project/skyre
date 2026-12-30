@@ -9,7 +9,7 @@ namespace {
 // Struct_140d4f970_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4f970_a1_2 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short keyCode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4f970_a1_2) == 0xA, "Struct_140d4f970_a1_2 layout");
 }
@@ -61,7 +61,7 @@ extern "C" long long sub_140d4f970(GFxSwfEvent* swfEvent /* src: GUESS (low) */,
         nextPos = nextPos + 1;
         (*(int64_t*)&streamContext->CurByteIndex) = nextPos;
         --actionLen;
-        (((Struct_140d4f970_a1_2*)eventCopy)->unk08) = cl;
+        (((Struct_140d4f970_a1_2*)eventCopy)->keyCode) = cl;
     }
     GASActionBufferData* actionData = GASActionBufferData_CreateNew();
     void* old = eventCopy->pActionOpData;

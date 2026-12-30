@@ -7,8 +7,8 @@ namespace {
 // Struct_1404350b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404350b0_self {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    char* owner;                        // 10  src: GUESS (medium)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404350b0_self) == 0x20, "Struct_1404350b0_self layout");
 }
@@ -59,7 +59,7 @@ struct LockGuard {
 }
 
 extern "C" bool sub_1404350b0(Struct_1404350b0_self* self /* src: GUESS (medium) */, volatile long** refSlot /* src: GUESS (medium) */) {
-    volatile long* lock = (volatile long*)&self->unk18;  // src: GUESS (high)
+    volatile long* lock = (volatile long*)&self->lock;  // src: GUESS (high)
     long prevLockValue = _InterlockedCompareExchange(lock, 1, 0);  // src: GUESS (medium)
     bool acquired = prevLockValue == 0;  // src: GUESS (medium)
     LockGuard guard = {lock, acquired};  // src: GUESS (medium)
@@ -73,7 +73,7 @@ extern "C" bool sub_1404350b0(Struct_1404350b0_self* self /* src: GUESS (medium)
             oldRef->DeleteThis();
     }
     if (acquired) {
-        Struct_1404350b0_owner* owner = (Struct_1404350b0_owner*)self->unk10;  // src: GUESS (medium)
+        Struct_1404350b0_owner* owner = (Struct_1404350b0_owner*)self->owner;  // src: GUESS (medium)
         if (owner) {
             Struct_1404350b0_ownerParent* ownerParent = owner->ownerParent;  // src: GUESS (low)
             if (ownerParent) {

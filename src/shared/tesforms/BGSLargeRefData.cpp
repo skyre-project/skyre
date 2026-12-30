@@ -46,7 +46,7 @@ namespace {
 // Struct_140290e50_owner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140290e50_owner {
     unsigned char _pad_0[0x88];
-    unsigned char unk88;  // 88
+    unsigned char flags;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140290e50_owner) == 0x89, "Struct_140290e50_owner layout");
 }
@@ -263,7 +263,7 @@ bool BGSLargeRefData::IsLargeRef(TESObjectREFR* self) {
         TESBoundObject* owner = self->data.objectReference;  // src: GUESS (medium)
         if (owner) {
             unsigned char ownerType = owner->formType;  // src: GUESS (high)
-            if (ownerType == 0x22 || (ownerType == 0x24 && (((Struct_140290e50_owner*)owner)->unk88 & 4))) {
+            if (ownerType == 0x22 || (ownerType == 0x24 && (((Struct_140290e50_owner*)owner)->flags & 4))) {
                 BGSPrimitiveBox* primBox = ExtraDataList_GetPrimitive(&self->extraList);  // src: GUESS (medium)
                 float magnitude;  // src: GUESS (medium)
                 if (primBox) {

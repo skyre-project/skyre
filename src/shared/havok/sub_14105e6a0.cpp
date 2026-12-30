@@ -27,7 +27,7 @@ struct TagScope {
 extern "C" bhkCharacterPointCollector* sub_14105e6a0(bhkCharacterPointCollector* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
     {
         // release the +0x220 refcounted ref while the tag is set
         TagScope g(tagSlot);

@@ -10,7 +10,7 @@
 namespace {
 // Struct_14127b630_asyncReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127b630_asyncReq {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     unsigned char callback[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -151,7 +151,7 @@ extern "C" uint64_t sub_14127b630(uint64_t contextKey /* src: GUESS (medium) */,
             Struct_14127b630_asyncReq* asyncReq = (Struct_14127b630_asyncReq*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88ULL, 0, false);
             if (asyncReq) {
                 BSAsyncRequestBase_ctor((void**)asyncReq, (void**)&req);
-                asyncReq->unk00 = vtbl_141ad16e8;
+                asyncReq->vtbl = vtbl_141ad16e8;
                 Struct_14127b630_fnDst* fnDst = (Struct_14127b630_fnDst*)&asyncReq->callback;
                 fnDst->impl = nullptr;
                 char* fnSrc = callback->fnSrc;

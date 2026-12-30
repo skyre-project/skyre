@@ -9,7 +9,7 @@ namespace {
 // Struct_14060b770_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060b770_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char fileEntries[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk38;           // 38
 };
 static_assert(sizeof(Struct_14060b770_a1) == 0x40, "Struct_14060b770_a1 layout");
@@ -112,7 +112,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* owner /* src: GUESS (medium) 
     dataPath.ptr = nullptr;
     dataPath.len = 0;
 
-    ClearContentFileEntries((char*)&owner->unk08);
+    ClearContentFileEntries((char*)&owner->fileEntries);
     owner->unk38 = ~0ULL;
 
     BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();

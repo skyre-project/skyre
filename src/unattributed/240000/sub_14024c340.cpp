@@ -15,7 +15,7 @@ namespace {
 // Struct_14024c340_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024c340_entry {
     unsigned char _pad_0[0x8];
-    Struct_14024c340_entry* unk08;  // 08
+    Struct_14024c340_entry* baseRTTI;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024c340_entry) == 0x10, "Struct_14024c340_entry layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14024c340_childHost: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14024c340_childHost {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -43,7 +43,7 @@ extern "C" void* sub_14024c340(BSFadeNode* self /* src: GUESS (low) */, BSFadeNo
     if (obj != nullptr) {
         Struct_14024c340_entry* entry = (Struct_14024c340_entry*)((void* (*)(void*))(*(void***)obj)[2])(obj);  // src: GUESS (medium)
         bool found = false;  // src: GUESS (medium)
-        for (; entry != nullptr; entry = entry->unk08) {
+        for (; entry != nullptr; entry = entry->baseRTTI) {
             if ((char*)entry == fBS2HkScaleSC) {
                 found = true;
                 break;
@@ -65,7 +65,7 @@ extern "C" void* sub_14024c340(BSFadeNode* self /* src: GUESS (low) */, BSFadeNo
                 if ((unsigned int)resultAcc == 1) {
                     return (void*)resultAcc;
                 }
-                lastResult = sub_14024c340((BSFadeNode*)(*(void***)((char*)childHost->unk118 + byteOff)), ctx);  // src: GUESS (low)
+                lastResult = sub_14024c340((BSFadeNode*)(*(void***)((char*)childHost->children + byteOff)), ctx);  // src: GUESS (low)
                 resultAcc = (unsigned long long)(unsigned int)(unsigned long long)lastResult;
                 idx = idx + 1;
                 byteOff += 8;

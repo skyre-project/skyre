@@ -16,7 +16,7 @@
 namespace {
 // Struct_1410bb9c0_prism: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bb9c0_prism {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -153,7 +153,7 @@ __int64 bhkWheelConstraint::GetOrCreateCinfo(bool* wasEmpty /* src: GUESS (mediu
         prism->unk10 = 1;
         prism->unk18 = 0;
         prism->unk20 = 0;
-        prism->unk00 = hkWheelConstraintCinfo_vftable;
+        prism->vtbl = hkWheelConstraintCinfo_vftable;
         this->serializable = (bhkSerializable*)&prism->unk08;
         if (this->referencedObject) {
             u64 cinfoRef = (u64)&prism->unk08;  // src: GUESS (low)
@@ -239,7 +239,7 @@ bhkWheelConstraint* bhkWheelConstraint::Create_1410bbb70() {
     SKD_FN(1410bbb70);
     // per-thread block; the tag slot at +0x768 is set for the duration of the allocation
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + (unsigned)(*(int*)&g_tls_index));  // src: GUESS (medium)
-    TagScope_1410bbb70 tag((unsigned*)&tlsData->allocTag, 0x32);
+    TagScope_1410bbb70 tag((unsigned*)&tlsData->memContext, 0x32);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     bhkConstraint* obj = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)

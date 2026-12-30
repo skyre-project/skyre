@@ -6,7 +6,7 @@ namespace {
 // Struct_140ea30f0_dev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea30f0_dev {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int handle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ea30f0_dev) == 0x10, "Struct_140ea30f0_dev layout");
@@ -29,7 +29,7 @@ extern "C" uint32_t sub_140ea30f0(void* deviceId /* src: GUESS (medium) */, uint
     CmdBuf buf = {};
     buf.bytes[0] = 0x12;
 
-    if ((uint32_t)libScePad_GetFeatureReport(dev->unk08, &buf, 0x10))
+    if ((uint32_t)libScePad_GetFeatureReport(dev->handle, &buf, 0x10))
         return 0x809200FFu;
 
     *(uint64_t*)outBytes = 0;

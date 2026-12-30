@@ -12,7 +12,7 @@ namespace {
 // Struct_14066f750_elem2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066f750_elem2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char eventSource[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14066f750_elem2) == 0x18, "Struct_14066f750_elem2 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14066f750_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14066f750_self {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14066f750_self) == 0x110, "Struct_14066f750_self layout");
 }
@@ -81,7 +81,7 @@ struct OwnerLockGuard {
 extern "C" void sub_14066f750(_A0xafcbe69d__NavmeshMovementPostPhysicsListener* self /* src: GUESS (medium) */, ahkpWorld* owner /* src: GUESS (medium) */) {
     {
         // Lock guards the entry array at +0x100 / +0x108
-        SpinLockGuard guard((volatile unsigned long*)((Struct_14066f750_self*)self)->unk108);
+        SpinLockGuard guard((volatile unsigned long*)((Struct_14066f750_self*)self)->lock);
         uint32_t count = self->controllerCount;
         int* sbo_cap = (int*)&self->controllers[0];  // src: GUESS (medium)
         if (count) {
@@ -109,7 +109,7 @@ extern "C" void sub_14066f750(_A0xafcbe69d__NavmeshMovementPostPhysicsListener* 
                 if (*sbo_cap >= 0)
                     base2 = *(char**)base2;
                 Struct_14066f750_elem2* elem2 = (Struct_14066f750_elem2*)*(char**)(base2 + offset);
-                BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(&elem2->unk10, scaled);
+                BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(&elem2->eventSource, scaled);
 
                 offset += 8;
                 --rem;

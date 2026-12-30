@@ -7,7 +7,7 @@ namespace {
 // Struct_141323f40_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141323f40_v7 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141323f40_v7) == 0x1A78, "Struct_141323f40_v7 layout");
 }
@@ -30,7 +30,7 @@ extern "C" char* sub_141323f40(char* out /* src: GUESS (medium) */, char* reques
     r.p = bnet_Account_ResendVerificationRequest_ctor(requestMem, request, copy);
     r.f = bnet_DeleteObject_ede90;
     Struct_141323f40_v7* globalContext = (Struct_141323f40_v7*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->unk1A70, out, &r);
+    bnet_Network_StartRequest(globalContext->network, out, &r);
     if (r.f)
         r.f(r.p);
     r.p = 0;

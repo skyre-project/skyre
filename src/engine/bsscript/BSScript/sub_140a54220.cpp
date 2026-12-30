@@ -9,7 +9,7 @@ namespace {
 // Struct_140a54220_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a54220_unk30 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long paramType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a54220_unk30) == 0x10, "Struct_140a54220_unk30 layout");
 }
@@ -35,7 +35,7 @@ extern "C" Struct_140a54220* sub_140a54220(Struct_140a54220* self /* src: GUESS 
     self->unk28 = t;
     unsigned long long t2 = 0;  // src: GUESS (low) packed value, low dword 2
     *(unsigned int*)&t2 = 2;
-    ((Struct_140a54220_unk30*)self->unk30)->unk08 = t2;
+    ((Struct_140a54220_unk30*)self->unk30)->paramType = t2;
     *tag = old;
     return self;
 }

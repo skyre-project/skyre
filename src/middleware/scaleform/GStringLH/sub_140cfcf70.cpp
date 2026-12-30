@@ -16,7 +16,7 @@ namespace {
 // Struct_140cfcf70_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfcf70_data {
     unsigned long long size;           // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140cfcf70_data) == 0x10, "Struct_140cfcf70_data layout");
@@ -34,7 +34,7 @@ extern "C" unsigned long long* sub_140cfcf70(GStringLH* outHandle /* src: GUESS 
         // Allocate a block holding a size-prefixed buffer.
         data = (Struct_140cfcf70_data*)(*(void* (**)(void*, unsigned long long, unsigned long long))(*(char**)pool + 0x50))(pool, size + 0x10, 0);
         ((Struct_140cfcf70_data_b*)((char*)data + size))->unk0C = 0;
-        data->unk08 = 1;
+        data->refCount = 1;
         data->size = size;
     } else {
         // Empty case: bump the shared counter and use the static sentinel.

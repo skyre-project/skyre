@@ -8,7 +8,7 @@ namespace {
 // Struct_140542ce0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140542ce0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* array;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140542ce0_self) == 0x10, "Struct_140542ce0_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void* sub_140542ce0(Struct_140542ce0_self* self /* src: GUESS (high) */) {
-    Opaque_140542ce0_child* child = (Opaque_140542ce0_child*)self->unk08;  // src: GUESS (medium)
+    Opaque_140542ce0_child* child = (Opaque_140542ce0_child*)self->array;  // src: GUESS (medium)
     if (child) {
         BSTSmallArray_Clear_44790(child);
         operator_delete_sized(child, 0x18);

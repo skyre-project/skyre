@@ -12,7 +12,7 @@
 namespace {
 // Struct_14120a0b0_keyBuf_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14120a0b0_keyBuf_el {
-    unsigned* unk00;  // 00
+    unsigned* navmeshInfo;  // 00  src: GUESS (low)
 };
 }
 struct BSNavmeshInfoMap;
@@ -30,7 +30,7 @@ struct Opaque_14120a0b0_owner;
 namespace {
 // Struct_14120a0b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120a0b0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_14120a0b0_node* next;  // 10  src: GUESS (medium)
 };
@@ -87,14 +87,14 @@ extern "C" void sub_14120a0b0(Opaque_14120a0b0_owner* owner /* src: GUESS (low) 
         BSNavmeshInfoMap_FindPreferredConnectedNavmeshInfosFromPoint(navCtx, entryList, ctx, scale, &keyBuf[0]);
         // for each collected key, hash it and walk its bucket chain looking for an exact key match
         for (size_t idx = 0; (unsigned)idx < r.v18[0]; idx = (unsigned)(idx + 1)) {  // src: GUESS (medium)
-            unsigned key = **(unsigned**)&((Struct_14120a0b0_keyBuf_el*)keyBuf[1])[idx].unk00;  // src: GUESS (medium)
+            unsigned key = **(unsigned**)&((Struct_14120a0b0_keyBuf_el*)keyBuf[1])[idx].navmeshInfo;  // src: GUESS (medium)
             BSCRC32_CRC_4Bytes(&hashed, key);
             char* bucket = (char*)table->entries;  // src: GUESS (medium)
             if (bucket) {
                 Struct_14120a0b0_node* node = ARRAY_ELEMENT(Struct_14120a0b0_node, bucket, (hashed & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
                 bool atEnd = node->next == nullptr;  // src: GUESS (medium)
                 for (; !atEnd; atEnd = (char*)node == (char*)table->sentinel) {
-                    if (node->unk00 == key) {
+                    if (node->key == key) {
                         // match: hand the matching element to the handler
                         BSTArrayBase_FindOrAppendU64(owner, (char*)ARRAY_ELEMENT(Struct_14120a0b0_keyBuf_el, keyBuf[1], idx));
                         break;

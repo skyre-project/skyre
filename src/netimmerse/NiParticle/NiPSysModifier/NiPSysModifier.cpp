@@ -12,7 +12,7 @@
 namespace {
 // Struct_140fa11d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa11d0_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long resolved;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -175,7 +175,7 @@ void NiPSysModifier::ProcessClone(long long cloning__p /* src: GUESS (medium) */
     if (bucketsSelf) {
         node = &((Struct_140fa11d0_node*)bucketsSelf)[((unsigned long long)(cloning->capacity - 1) & (unsigned long long)selfHash)];
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = (Struct_140fa11d0_node*)node->next;
                 if ((char*)node == (char*)cloning->sentinel)
                     goto L7;
@@ -191,7 +191,7 @@ L7:
     if (bucketsTarget) {
         targetNode = &((Struct_140fa11d0_node*)bucketsTarget)[((unsigned long long)(cloning->capacity - 1) & (unsigned long long)targetHash)];
         if (targetNode->next) {
-            while (targetNode->unk00 != targetKey) {
+            while (targetNode->key != targetKey) {
                 targetNode = (Struct_140fa11d0_node*)targetNode->next;
                 if ((char*)targetNode == (char*)cloning->sentinel)
                     goto LCALL;

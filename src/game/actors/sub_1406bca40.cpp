@@ -7,7 +7,7 @@
 namespace {
 // Struct_1406bca40_dataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bca40_dataPtr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406bca40_dataPtr) == 0x8, "Struct_1406bca40_dataPtr layout");
 }
@@ -29,7 +29,7 @@ extern "C" void sub_1406bca40(clib::BSTArray<void>* arr, s64* val) {
     } catch (...) { throw; }
     if (slot != 0xFFFFFFFFu) {
         Struct_1406bca40_dataPtr* dataPtr = (Struct_1406bca40_dataPtr*)arr;  // src: GUESS (medium) data pointer of the array
-        s64* dst = &(((long long*)dataPtr->unk00))[slot];  // src: GUESS (medium) element written by the push
+        s64* dst = &(((long long*)dataPtr->entries))[slot];  // src: GUESS (medium) element written by the push
         *dst = *val;
     }
 }

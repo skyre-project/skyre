@@ -17,7 +17,7 @@
 namespace {
 // Struct_140344ca0_sourceFiles_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140344ca0_sourceFiles_el {
-    int unk00;                          // 00
+    int paramType;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140344ca0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140344ca0_data {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;  // 01
+    unsigned char refIndex;  // 01  src: GUESS (medium)
 };
 }
 
@@ -34,8 +34,8 @@ namespace {
 // Struct_140342c80_apCompileData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140342c80_apCompileData {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char variables[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refObjects[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140342c80_apCompileData) == 0x68, "Struct_140342c80_apCompileData layout");
 }
@@ -48,9 +48,9 @@ namespace {
 // Struct_140343d00_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140343d00_tlsBlock {
     unsigned char _pad_0[0x600];
-    char isConsoleMode;  // 600  src: GUESS (medium)
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x167];
-    unsigned int allocTag;  // 768  src: GUESS (medium)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140343d00_tlsBlock) == 0x770, "Struct_140343d00_tlsBlock layout");
@@ -78,7 +78,7 @@ namespace {
 struct TlsWordGuard {
     char* tls;
     unsigned old;
-    ~TlsWordGuard() { ((ModuleTls*)tls)->allocTag = old; }
+    ~TlsWordGuard() { ((ModuleTls*)tls)->memContext = old; }
 };
 }
 extern "C" {
@@ -188,8 +188,8 @@ unsigned long long Script::Init(Struct_140342c80* apCompileData /* name src: FO4
             Script_ClearRefObjects(this);  // src: GUESS (low)
             this->ClearVariables();  // src: GUESS (low)
             if (this->header.dataSize) {
-                Script_CopyVariableList((Node*)((Struct_140342c80_apCompileData*)apCompileData)->unk60, (Node*)&this->refObjects, this);  // src: GUESS (low)
-                Script_CopyRecordList((Node*)((Struct_140342c80_apCompileData*)apCompileData)->unk50, (Node*)&this->variables, this);  // src: GUESS (low)
+                Script_CopyVariableList((Node*)((Struct_140342c80_apCompileData*)apCompileData)->refObjects, (Node*)&this->refObjects, this);  // src: GUESS (low)
+                Script_CopyRecordList((Node*)((Struct_140342c80_apCompileData*)apCompileData)->variables, (Node*)&this->variables, this);  // src: GUESS (low)
             }
             ((unsigned long long (*)(void*, bool))(*(const Script_vtbl**)this)->SetDelete)(this, false);
             return ((unsigned long long (*)(void*, bool))(*(const Script_vtbl**)this)->SetAltered)(this, true);
@@ -209,14 +209,14 @@ int Script::CompileAndRun(ScriptCompiler* ctx /* src: GUESS (low) */, unsigned m
     {
         TlsWordGuard g;
         g.tls = (char*)tlsBlock;
-        g.old = tlsBlock->allocTag;
-        tlsBlock->allocTag = 0x14;
+        g.old = tlsBlock->memContext;
+        tlsBlock->memContext = 0x14;
         ok = ScriptCompiler_CompilePartialScript(ctx, this, targetRef, mode, 0);  // src: GUESS (low)
         if (ok && this->header.dataSize) {
             if (mode == 1)
-                tlsBlock->isConsoleMode = 1;
+                tlsBlock->systemOutput = 1;
             ok = Script_Run(this, targetRef, 0, 0, 1);  // src: GUESS (low)
-            tlsBlock->isConsoleMode = 0;
+            tlsBlock->systemOutput = 0;
         }
     }
     return ok;  // src: GUESS (low)
@@ -233,13 +233,13 @@ bool Script::ParseParameters(char* data, unsigned* off, TESObjectREFR* primaryRe
     short count = *(short*)(data + *off);
     *off += 2;
     for (short i = 0; i < count; ++i) {
-        int type = ((Struct_140344ca0_sourceFiles_el*)(&this->sourceFiles))[(long long)i].unk00;
+        int type = ((Struct_140344ca0_sourceFiles_el*)(&this->sourceFiles))[(long long)i].paramType;
         if (g_Script_ParseParameters_data[(long long)type * 8] != 0) {
             unsigned o = *off;
             char c = data[o];
             *off = o + 1;
             if (c != 'r') return false;
-            short idx = *(short*)&((Struct_140344ca0_data*)((char*)data + o))->unk01;
+            short idx = *(short*)&((Struct_140344ca0_data*)((char*)data + o))->refIndex;
             *off = o + 3;
             ScriptVariableEntry* ref = script->GetVariable((unsigned)(int)idx, (ScriptLocals*)ctx);
             if (!HASOUT || !ref) return false;

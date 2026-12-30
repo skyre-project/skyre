@@ -14,7 +14,7 @@ namespace {
 // Struct_140c592f0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c592f0_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long pointee;           // 08  src: GUESS (medium)
     void* entryCls;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
@@ -131,7 +131,7 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
                     do {
                         Struct_140c592f0_base* base = (Struct_140c592f0_base*)(col.entries + offset);
                         char* entryCls = (char*)base->entryCls;
-                        unsigned long long unk08 = base->unk08;
+                        unsigned long long unk08 = base->pointee;
                         char* v40_ptr = entryCls;
                         if (entryCls && unk08) {
                             if (base->unk18 && hkMapBase_findKey(&self->sectionOverrideByPointer, unk08) > self->sectionOverrideByPointer.hashMod) {

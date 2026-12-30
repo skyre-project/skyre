@@ -7,7 +7,7 @@ namespace {
 struct Struct_141344070_p {
     char* unk00;  // 00
     unsigned char _pad_8[0x200];
-    unsigned char unk208[0x2F94];       // 208  src: SHAPE (embedded object: address only)
+    unsigned char state[0x2F94];       // 208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int error;                        // 319C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141344070_p) == 0x31A0, "Struct_141344070_p layout");
@@ -20,7 +20,7 @@ extern "C" void sub_141344070(Struct_141344070_p* p, int error /* src: GUESS (me
         char* vt = p->unk00;
         p->error = error;
         if (!(*(bool (**)(void*))(vt + 0x30))(p)) {
-            _InterlockedExchange((volatile long*)&p->unk208, 2);
+            _InterlockedExchange((volatile long*)&p->state, 2);
             bnet_WinHttpTransport_CloseRequestHandle(p);
         }
     }

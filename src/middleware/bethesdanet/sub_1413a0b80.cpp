@@ -8,7 +8,7 @@ namespace {
 // Struct_1413a0b80_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a0b80_rc {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a0b80_rc) == 0xC, "Struct_1413a0b80_rc layout");
 }
@@ -62,7 +62,7 @@ extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS 
     sessionToken.rc = 0;
     Struct_1413a0b80_rc* rc = (Struct_1413a0b80_rc*)object->rc;
     if (rc) {
-        _InterlockedIncrement((volatile long*)&rc->unk08);
+        _InterlockedIncrement((volatile long*)&rc->refCount);
         rc = (Struct_1413a0b80_rc*)object->rc;
     }
     sessionToken.p = object->p;
@@ -76,7 +76,7 @@ extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS 
     copy.rc = 0;
     rc = (Struct_1413a0b80_rc*)object->rc;
     if (rc) {
-        _InterlockedIncrement((volatile long*)&rc->unk08);
+        _InterlockedIncrement((volatile long*)&rc->refCount);
         rc = (Struct_1413a0b80_rc*)object->rc;
     }
     copy.p = object->p;

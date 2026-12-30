@@ -9,7 +9,7 @@ namespace {
 // Struct_140fcb0f0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcb0f0_self_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcb0f0_self_2) == 0x130, "Struct_140fcb0f0_self_2 layout");
 }
@@ -40,7 +40,7 @@ extern "C" void sub_140fcb0f0(Struct_140fcb0f0_self* self /* src: GUESS (high) *
         if (previous == 0x10000000 || previous == 0x20000000) {
             observed = _InterlockedCompareExchange(state, 0x40000000, previous);
             if (observed == previous) {
-                JobQueue_140fcb0f0& queue = *(JobQueue_140fcb0f0*)((Struct_140fcb0f0_self_2*)self)->unk128;
+                JobQueue_140fcb0f0& queue = *(JobQueue_140fcb0f0*)((Struct_140fcb0f0_self_2*)self)->releaseQueue;
                 BSResource_EntryDB_QueueReleasedEntry(&queue, node, queue.count + 1);
                 return;
             }

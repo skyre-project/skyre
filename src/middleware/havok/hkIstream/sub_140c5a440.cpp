@@ -5,7 +5,7 @@ namespace {
 // Struct_140c5a440_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5a440_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* stream;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5a440_self) == 0x18, "Struct_140c5a440_self layout");
 }
@@ -16,11 +16,11 @@ extern "C" int sub_140c5a440(Struct_140c5a440_self* self, char* buf, int max, ch
     long long lim = max;
     int n = 0;
     long long i = 0;
-    hkIstream_eatwhite(self->unk10);
+    hkIstream_eatwhite(self->stream);
     if (lim <= 0)
         return -1;
     for (;;) {
-        int c = hkStreamReader_ReadByte(self->unk10);
+        int c = hkStreamReader_ReadByte(self->stream);
         if (c == -1 || c == (int)delim)
             break;
         buf[i] = (char)c;

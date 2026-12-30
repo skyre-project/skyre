@@ -9,7 +9,7 @@ namespace {
 // Struct_140a12340_argVar: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a12340_argVar {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a12340_argVar) == 0x10, "Struct_140a12340_argVar layout");
 }
@@ -72,7 +72,7 @@ extern "C" unsigned int sub_140a12340(NativeFunction3* binder /* src: GUESS (low
     if (count > 1) {
         Struct_140a12340_argVar* argVar = (Struct_140a12340_argVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->v2, frame, (void*)1, baseIdx);  // src: GUESS (low)
         if (GetVarType((unsigned*)argVar) == 5)
-            boolArg1 = argVar->unk08 != 0;
+            boolArg1 = argVar->payload != 0;
         else
             boolArg1 = false;
         count = frame->count;
@@ -84,7 +84,7 @@ extern "C" unsigned int sub_140a12340(NativeFunction3* binder /* src: GUESS (low
     if (count > 2) {
         Struct_140a12340_argVar* argVar = (Struct_140a12340_argVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->v2, frame, (void*)2, baseIdx);  // src: GUESS (low)
         if (GetVarType((unsigned*)argVar) == 5)
-            boolArg2 = argVar->unk08 != 0;
+            boolArg2 = argVar->payload != 0;
         else
             boolArg2 = false;
     } else {

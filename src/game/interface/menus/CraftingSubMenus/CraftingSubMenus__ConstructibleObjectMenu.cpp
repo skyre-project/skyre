@@ -46,9 +46,9 @@ namespace {
 // Struct_140923fa0_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140923fa0_ret {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x25];
-    long long unk40;  // 40
+    long long createdItem;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140923fa0_ret) == 0x48, "Struct_140923fa0_ret layout");
 }
@@ -215,7 +215,7 @@ extern "C" double DAT_141974198;
 namespace {
 // Struct_1409225f0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409225f0_data_el {
-    char* unk00;  // 00
+    char* recipe;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1409225f0_data_el) == 0x10, "Struct_1409225f0_data_el layout");
@@ -550,9 +550,9 @@ __int64 CraftingSubMenus__ConstructibleObjectMenu::SetItemTypeProperty(Struct_14
         unsigned long long slotIndex = this->currentIndex;
         ret = (Struct_140923fa0_ret*)slotTable[slotIndex * 2];
         if (ret) {
-            ret = (Struct_140923fa0_ret*)ret->unk40;
+            ret = (Struct_140923fa0_ret*)ret->createdItem;
             if (ret) {
-                target = (ret->unk1A == 0x1A) ? (void*)ret : (void*)0;
+                target = (ret->formType == 0x1A) ? (void*)ret : (void*)0;
                 if (target) {
                     ret = (Struct_140923fa0_ret*)(*(__int64 (**)(void*))(*(char**)target + 0xC8))(target);
                     if (!(char)(__int64)ret) {
@@ -583,7 +583,7 @@ void CraftingSubMenus__ConstructibleObjectMenu::FinishCraftItem() {
     if (idx >= this->recipes.size)
         return;
 
-    BGSConstructibleObject* entry = (BGSConstructibleObject*)((Struct_1409225f0_data_el*)this->recipes.data)[(size_t)idx].unk00;  // src: GUESS (medium) selected recipe
+    BGSConstructibleObject* entry = (BGSConstructibleObject*)((Struct_1409225f0_data_el*)this->recipes.data)[(size_t)idx].recipe;  // src: GUESS (medium) selected recipe
     if (!entry->Create())
         return;
 

@@ -8,7 +8,7 @@ namespace {
 // Struct_1412ca950_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ca950_v4 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ca950_v4) == 0x88, "Struct_1412ca950_v4 layout");
 }
@@ -47,7 +47,7 @@ extern "C" long long sub_1412ca950(char* unusedArg /* src: GUESS (low) */, unsig
         Struct_1412ca950_v4* typedRequest = (Struct_1412ca950_v4*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
         if (typedRequest) {
             int status = BSPlatform_GetBNetResultFromError(key);
-            char* unk80 = typedRequest->unk80;
+            char* unk80 = typedRequest->callback;
             if (unk80) {
                 unsigned long long copy = requestId;
                 int savedStatus = status;

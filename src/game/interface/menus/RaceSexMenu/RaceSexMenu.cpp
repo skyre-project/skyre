@@ -624,7 +624,7 @@ namespace {
 // Struct_140969860_sliderArgs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140969860_sliderArgs {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double sliderValue;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     double index;  // 28  src: GUESS (low)
 };
@@ -872,9 +872,9 @@ static_assert(sizeof(Struct_14096ae30_optionList) == 0xB0, "Struct_14096ae30_opt
 namespace {
 // Struct_14096ae30_sliderArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14096ae30_sliderArray {
-    void* unk00;  // 00
+    void* presets;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int presetCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14096ae30_sliderArray) == 0x18, "Struct_14096ae30_sliderArray layout");
@@ -1168,7 +1168,7 @@ namespace {
 // Struct_140969af0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140969af0_src {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double sliderValue;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     double index;  // 28  src: GUESS (low)
 };
@@ -1342,9 +1342,9 @@ namespace {
 // Struct_14096a390_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14096a390_info {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double color;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    double unk28;  // 28
+    double maskIndex;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14096a390_info) == 0x30, "Struct_14096a390_info layout");
 }
@@ -2209,7 +2209,7 @@ void RaceSexMenu::ChangeWeight(FxDelegateArgs* self /* src: GUESS (medium) */) {
         size_t offset = 0x138ULL * idx;
         float curVal = *(float*)(presetBlock + offset + 0x130);
 
-        float newVal = sliderArgs->unk10;
+        float newVal = sliderArgs->sliderValue;
         newVal = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(newVal), _mm_setzero_ps()));
         newVal = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(newVal), _mm_set_ss(1.0f)));
 
@@ -2362,14 +2362,14 @@ long long RaceSexMenu::ChangeHeadPreset_14096ae30(char flag /* src: GUESS (mediu
         Struct_14096ae30_optionList* optionList = (Struct_14096ae30_optionList*)*(char**)(raceData + (long long)sexIdx * 8 + 0x4a8);  // src: GUESS (medium)
         if (optionList) {
             Struct_14096ae30_sliderArray* sliderArray = (Struct_14096ae30_sliderArray*)optionList->sliderArray;  // src: GUESS (medium)
-            if (sliderArray && index < sliderArray->unk10) {
+            if (sliderArray && index < sliderArray->presetCount) {
                 unsigned int activeIdx = *(unsigned int*)&this->raceIndex;  // src: GUESS (low)
                 char* entryBase = *(char**)(((char*)this) + 0x18ULL * this->sex + 0x140);  // src: GUESS (low)
                 char* sliderEntry = *(char**)(entryBase + 0x28ULL * activeIdx + 8);  // src: GUESS (low)
                 float value = (float)(long long)index;  // src: GUESS (medium)
                 if (value != *(float*)(sliderEntry + 0x138ULL * slot + 0x130)) {
                     *(float*)(sliderEntry + 0x138ULL * slot + 0x130) = value;
-                    this->SetUpOptionSliders((TESNPC*)((void**)(sliderArray->unk00))[index], true);
+                    this->SetUpOptionSliders((TESNPC*)((void**)(sliderArray->presets))[index], true);
                     ((long long (*)(char* a))RaceSexMenu_ResetPlayer3D)((char*)this);
                 }
             }
@@ -2684,7 +2684,7 @@ void RaceSexMenu::ChangeFaceDetails() {
         const unsigned int index = (unsigned int)src->index;  // src: GUESS (medium) (index from payload)
         // the slider is only changed for a valid index; the callee may change active and selected
         if (index < FaceDetailsCurrent_140969af0(state).limit)
-            RaceSexMenu_SetSliderValue_6cf10((RaceSexMenu*)state, (float)src->unk10, index);  // RaceSexMenu::ChangePreset
+            RaceSexMenu_SetSliderValue_6cf10((RaceSexMenu*)state, (float)src->sliderValue, index);  // RaceSexMenu::ChangePreset
         FaceDetailsCurrent_140969af0(state).dirty = true;  // mark the entry picked after the call
     }
 }
@@ -2809,7 +2809,7 @@ void RaceSexMenu::ChangeMaskColor() {
     RaceSexMenu* obj = (RaceSexMenu*)*(char**)&self->_handler;  // src: GUESS (medium) [retyped member RaceSexMenu: GUESS (confidence: medium), read off the code]
     if (obj && self->_numArgs == 2) {
         Struct_14096a390_info* info = (Struct_14096a390_info*)*(char**)&self->_args;  // src: GUESS (medium)
-        obj->SetEntryValue((long long)info->unk10, (long long)info->unk28);
+        obj->SetEntryValue((long long)info->color, (long long)info->maskIndex);
         ((long long (*)(void* self /* src: GUESS (medium) */))RaceSexMenu_OnTintingDataChanged)(obj);
         unsigned long long index1 = obj->sex;  // src: GUESS (low)
         char* record = ((char**)((RaceSexMenu*)obj)->racesBySex)[(index1 * 3)];  // src: GUESS (low)

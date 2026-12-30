@@ -28,7 +28,7 @@ extern "C" char sub_1403364f0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (low) TLS index
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlot];  // src: GUESS (medium) per-thread block
     // debug logging gated by a flag in the TLS block
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetLockLevelF, *outLockLevel);
     }
     return 1;

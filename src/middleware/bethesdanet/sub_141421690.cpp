@@ -8,8 +8,8 @@ namespace {
 // Struct_141421690_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141421690_a1 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0xE0];          // E0  src: SHAPE (embedded object: address only)
-    void* unk1C0;                       // 1C0
+    unsigned char lock[0xE0];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* pendingCount;                       // 1C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141421690_a1) == 0x1C8, "Struct_141421690_a1 layout");
 }
@@ -33,8 +33,8 @@ struct ShLockGuard {
 extern "C" bool sub_141421690(Struct_141421690_a1* self /* src: GUESS (high) */) {
     bool v;
     {
-        ShLockGuard g((char*)&self->unkE0);
+        ShLockGuard g((char*)&self->lock);
         v = bnet_Task_IsFinished(self);
     }
-    return v && self->unk1C0 == 0;
+    return v && self->pendingCount == 0;
 }

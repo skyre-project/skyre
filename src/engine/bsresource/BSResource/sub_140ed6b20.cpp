@@ -12,7 +12,7 @@ namespace {
 // Struct_140ed6b20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed6b20_self {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int file;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed6b20_self) == 0x24, "Struct_140ed6b20_self layout");
 }
@@ -38,7 +38,7 @@ extern "C" unsigned sub_140ed6b20(BSResource___A0x5f811faa__LooseFileStreamBase*
     if (prefix) strcat_s(path, 0x103, prefix);
     if (middle) strcat_s(path, 0x103, middle);
     if (suffix) strcat_s(path, 0x103, suffix);
-    unsigned* state = &((Struct_140ed6b20_self*)self)->unk20;  // src: GUESS (medium)
+    unsigned* state = &((Struct_140ed6b20_self*)self)->file;  // src: GUESS (medium)
     if (isDir) {
         BSSystemFile_assign(state, BSSystemFile_ctor_bfd70(tmpPath.d, path, 1, 1, c, 0));  // src: GUESS (low)
     } else {

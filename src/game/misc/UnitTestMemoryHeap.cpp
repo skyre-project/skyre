@@ -10,9 +10,9 @@ struct AbstractHeap;
 namespace {
 // Struct_140ce8af0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce8af0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2A0];
-    unsigned char unk2A8[0x8];  // 2A8  src: SHAPE (embedded object: address only)
+    unsigned char isDestroyed[0x8];  // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ce8af0_self) == 0x2B0, "Struct_140ce8af0_self layout");
 }
@@ -53,11 +53,11 @@ struct CsGuard {
 UnitTestMemoryHeap* UnitTestMemoryHeap::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140ce8af0);
     Struct_140ce8af0_self* self = (Struct_140ce8af0_self*)this;
-    self->unk00 = vtbl_141a22590;
+    self->vtbl = vtbl_141a22590;
     {
         BaseGuard g{(void*)self};  // src: GUESS (low) (scope guard for base teardown)
         AbstractHeap_DeleteHeap((AbstractHeap*)self);
-        *(char*)&self->unk2A8 = 1;
+        *(char*)&self->isDestroyed = 1;
     }
     if (flags & 1) operator_delete_sized(self, 0x2b0);
     return (UnitTestMemoryHeap*)self;

@@ -8,7 +8,7 @@
 namespace {
 // Struct_140b32bd0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b32bd0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char memberName[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140b32bd0_data_el) == 0x10, "Struct_140b32bd0_data_el layout");
@@ -24,7 +24,7 @@ extern "C" void** sub_140b32bd0(hkMemoryResourceHandle* self) {
     *(char**)self = hkMemoryResourceHandle_vftable;
     int remaining = self->references.size - 1;
     if (remaining >= 0) {
-        char* unk00 = (char*)((Struct_140b32bd0_data_el*)self->references.data)[(long long)remaining].unk00;
+        char* unk00 = (char*)((Struct_140b32bd0_data_el*)self->references.data)[(long long)remaining].memberName;
         do {
             hkStringPtr_dtor(unk00 + 8);
             hkStringPtr_dtor(unk00);

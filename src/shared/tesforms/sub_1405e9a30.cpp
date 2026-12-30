@@ -8,7 +8,7 @@ namespace {
 // Struct_1405e9a30_cachedPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e9a30_cachedPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e9a30_cachedPtr) == 0x28, "Struct_1405e9a30_cachedPtr layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1405e9a30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e9a30_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* noActivationSound;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e9a30_self) == 0x38, "Struct_1405e9a30_self layout");
 }
@@ -29,10 +29,10 @@ extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void* DAT_1432119d8;
 
 extern "C" void sub_1405e9a30(Struct_1405e9a30_self* self /* src: GUESS (medium) */, Opaque_1405e9a30_unused* unused /* src: GUESS (low) */) {
-    Struct_1405e9a30_cachedPtr* cachedPtr = (Struct_1405e9a30_cachedPtr*)self->unk30;  // src: GUESS (medium) field at +0x30, stored to global below
+    Struct_1405e9a30_cachedPtr* cachedPtr = (Struct_1405e9a30_cachedPtr*)self->noActivationSound;  // src: GUESS (medium) field at +0x30, stored to global below
     pNoActivationSound = cachedPtr;  // global keeps the sub-object for later lookups
     if (cachedPtr) {
         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) BSAudioManager::GetSingleton
-        audioManager->PrecacheDescriptor((void**)&cachedPtr->unk20, 0x10);  // src: GUESS (medium) BSAudioManager::PrecacheDescriptor
+        audioManager->PrecacheDescriptor((void**)&cachedPtr->soundDescriptor, 0x10);  // src: GUESS (medium) BSAudioManager::PrecacheDescriptor
     }
 }

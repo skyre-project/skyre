@@ -6,7 +6,7 @@ namespace {
 // Struct_140ba59f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba59f0_v2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char shapeCollectionFilter[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba59f0_v2) == 0x30, "Struct_140ba59f0_v2 layout");
 }
@@ -15,14 +15,14 @@ namespace {
 // Struct_140ba59f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba59f0_a1 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* filter;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba59f0_a1) == 0x30, "Struct_140ba59f0_a1 layout");
 }
 extern "C" unsigned char* sub_140ba59f0(Struct_140ba59f0_a1* self, unsigned char* out /* src: GUESS (medium) */) {
-    Struct_140ba59f0_v2* unk28 = (Struct_140ba59f0_v2*)self->unk28;
+    Struct_140ba59f0_v2* unk28 = (Struct_140ba59f0_v2*)self->filter;
     if (unk28) {
-        char* obj = (char*)&unk28->unk28;
+        char* obj = (char*)&unk28->shapeCollectionFilter;
         unsigned char enabledStorage;
         unsigned char* r = (*(unsigned char* (**)(void*, void*))(*(char**)obj + 8))(obj, &enabledStorage);
         if (*r == 0) {

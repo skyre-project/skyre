@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140df2e60_a1) == 0x20, "Struct_140df2e60_a1 layout")
 namespace {
 // Struct_140df2e60_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df2e60_v11 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int stateType;  // 10  src: GUESS (medium)
@@ -59,8 +59,8 @@ extern "C" long long sub_140df2e60(GFxLoader* self, GFxLoader__LoaderConfig* con
         Struct_140df2e60_v11* stateBlock;
         if (stateMemory) {
             stateMemory->stateType = 0xD;
-            *(void* volatile*)&stateMemory->unk00 = (void*)GRefCountImplCore_vftable;
-            stateMemory->unk00 = DAT_141a3bcd8;
+            *(void* volatile*)&stateMemory->vtbl = (void*)GRefCountImplCore_vftable;
+            stateMemory->vtbl = DAT_141a3bcd8;
             stateMemory->refCount = 1;
             stateMemory->unk18 = 0;
             stateBlock = stateMemory;

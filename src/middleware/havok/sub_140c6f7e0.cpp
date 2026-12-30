@@ -10,7 +10,7 @@ namespace {
 // Struct_140c6f7e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c6f7e0_a1 {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6f7e0_a1) == 0x118, "Struct_140c6f7e0_a1 layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c6f7e0(Struct_140c6f7e0_a1* reader /* src: GUESS (low) */, void* key /* src: GUESS (medium) */) {
-    char* nameMap = (char*)&reader->unk110;
+    char* nameMap = (char*)&reader->nameMap;
     void* result = hkCachedHashMap_getWithDefault(nameMap, key, 0);
     if (!result) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

@@ -13,9 +13,9 @@ namespace {
 // Struct_140f610e0_reader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f610e0_reader {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f610e0_reader) == 0x18, "Struct_140f610e0_reader layout");
 }
@@ -24,7 +24,7 @@ extern "C" unsigned int sub_140f610e0(Struct_140f610e0_self* self /* src: GUESS 
     int size = 4;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
     // reader's read callback fills value with 4 bytes; its return adds to the byte counter at +8
-    reader->unk08 += ((int (*)(void*, unsigned int*, unsigned int, int*, int))(reader->unk10))(reader, &value, 4, &size, 1);
+    reader->position += ((int (*)(void*, unsigned int*, unsigned int, int*, int))(reader->readFn))(reader, &value, 4, &size, 1);
     *outValue = value;
     return value;  // src: GUESS (low)
 }

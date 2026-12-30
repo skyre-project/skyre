@@ -7,7 +7,7 @@
 namespace {
 // Struct_140dc8aa0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc8aa0_target {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc8aa0_target) == 0x8, "Struct_140dc8aa0_target layout");
 }
@@ -21,7 +21,7 @@ extern "C" long long sub_140dc8aa0(Struct_140d125c0* self) {
     Struct_140dc8aa0_target* target = (Struct_140dc8aa0_target*)self->unk108;  // src: GUESS (low)
     if (target) {
         // Same global manager vfunc+0x60 is called for the old and the current target.
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, target->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, target->buffer);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk108);
     }
     GFxTextFormat_dtor((char*)&self->unk68);

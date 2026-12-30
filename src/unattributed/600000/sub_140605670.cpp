@@ -8,7 +8,7 @@ namespace {
 // Struct_140605670_member: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140605670_member {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140605670_member) == 0x18, "Struct_140605670_member layout");
 }
@@ -32,7 +32,7 @@ extern "C" Struct_140605670* sub_140605670(Struct_140605670* self /* src: GUESS 
         self->unkA0 = 0;
         Struct_140605670_member* member = (Struct_140605670_member*)&self->unkA8[0];  // src: GUESS (medium) sub-object at +0xa8
         BSTArrayHeapAllocator_ctor(member);
-        BSTArrayBase_ctor(&member->unk10);
+        BSTArrayBase_ctor(&member->count);
         f.fieldA = 0;
         f.fieldB = 0;
         DownloadAll_SetCallbacks(self, f.scratchB, f.scratchA);  // src: GUESS (low)

@@ -5,7 +5,7 @@ namespace {
 // Struct_140bada00_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bada00_a2 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char motors[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bada00_a2) == 0xE8, "Struct_140bada00_a2 layout");
 }
@@ -15,7 +15,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 struct Opaque_140bada00_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140bada00(Opaque_140bada00_a1* src /* src: GUESS (medium) */, Struct_140bada00_a2* object /* src: GUESS (low) */) {
     sub_140b88120((char*)object, src);
-    char** unkE0 = (char**)&object->unkE0;
+    char** unkE0 = (char**)&object->motors;
     long long remaining = 3;
     do {
         if (*unkE0)

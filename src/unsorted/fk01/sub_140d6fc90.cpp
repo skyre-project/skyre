@@ -9,7 +9,7 @@ struct Opaque_140d6fc90_a2;
 namespace {
 // Struct_140d6fc90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6fc90_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* owner;                        // 08  src: GUESS (medium)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
@@ -37,7 +37,7 @@ extern "C" char vtbl_141a2d1f0[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d6fc90(Struct_140d6fc90_self* self, Opaque_140d6fc90_a2* owner /* src: GUESS (medium) */, double delay /* src: GUESS (medium) */) {
     self->owner = owner;
-    self->unk00 = vtbl_141a2cf60;
+    self->vtbl = vtbl_141a2cf60;
     self->unk10 = 0;
 
     _ReadWriteBarrier();
@@ -47,7 +47,7 @@ extern "C" void* sub_140d6fc90(Struct_140d6fc90_self* self, Opaque_140d6fc90_a2*
     self->styleFlags = (self->styleFlags & 0xA0u) | 0x20u;
     self->flagByte = (flagByte & 0xF1u) | 0x01u;
     self->unk25 = 0;
-    self->unk00 = vtbl_141a2d170;
+    self->vtbl = vtbl_141a2d170;
     self->unk18 = vtbl_141a2d1f0;
 
     char* buf = (char*)&self->inlineText;

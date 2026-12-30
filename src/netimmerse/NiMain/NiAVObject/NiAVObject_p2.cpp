@@ -61,7 +61,7 @@ namespace {
 // Struct_140405d70_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140405d70_children {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -221,7 +221,7 @@ extern "C" __int64 sub_140ee0fb0(NiAVObject* self);
 namespace {
 // Struct_14105c290_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105c290_value {
-    unsigned char unk00;  // 00
+    unsigned char layer;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14105c290_value) == 0x8, "Struct_14105c290_value layout");
@@ -269,7 +269,7 @@ unsigned long long NiAVObject::FindCollisionObjectRecursive(void** outNode /* sr
                 if ((unsigned int)ret == 1)
                     return ret;  // src: GUESS (low)
                 count = NiAVObject_FindCollisionObjectRecursive(  // src: GUESS (low)
-                    ((long long**)children->unk118)[(long long)idx], outNode);
+                    ((long long**)children->children)[(long long)idx], outNode);
                 ret = (unsigned int)count;
                 ++idx;
             } while (idx < childCount);
@@ -594,7 +594,7 @@ unsigned long long NiAVObject::SetCollisionLayerRecursive_14105c290(void* value_
     void* subObject = bhkCollisionObject_GetbhkCollisionObject(self);  // src: GUESS (medium)
     if (subObject != 0) {
         subObject = ((bhkRigidBody * (*)(void* p)) bhkCollisionObject_func)(subObject);
-        if (subObject != 0) bhkWorldObject_UpdateConstraints(subObject, value->unk00);  // src: GUESS (low)
+        if (subObject != 0) bhkWorldObject_UpdateConstraints(subObject, value->layer);  // src: GUESS (low)
     }
     // vtbl slot 3 is AsNode
     NiNode* rootNode = self->AsNode();  // src: GUESS (medium)

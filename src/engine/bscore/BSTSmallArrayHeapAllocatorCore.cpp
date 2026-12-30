@@ -12,7 +12,7 @@ namespace {
 // Struct_140ce26c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce26c0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* buffer;  // 08  src: GUESS (low) (field of BSTSmallArrayHeapAllocatorCore)
 };
 static_assert(sizeof(Struct_140ce26c0_self) == 0x10, "Struct_140ce26c0_self layout");
 }
@@ -45,7 +45,7 @@ bool BSTSmallArrayHeapAllocatorCore::Allocate(unsigned auiMinNewSize /* name src
     if (capacity < auiMinNewSize) capacity = auiMinNewSize;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_140ce26c0_buffer* buffer = (Opaque_140ce26c0_buffer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, capacity * auiElemSize, 0, 0);  // src: GUESS (medium)
-    ((Struct_140ce26c0_self*)self)->unk08 = buffer;
+    ((Struct_140ce26c0_self*)self)->buffer = buffer;
     if (buffer != 0) {
         *self = capacity & 0x7fffffff;
         return true;

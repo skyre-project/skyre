@@ -42,14 +42,14 @@ struct Struct_140f096e0_worldTransformArray {
 namespace {
 // Struct_140f0a420_bones: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f0a420_bones {
-    unsigned long long unk00;  // 00
+    unsigned long long bone;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140f0a420_byteOff: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f0a420_byteOff {
-    unsigned long long unk00;  // 00
+    unsigned long long boneTransform;  // 00  src: GUESS (medium)
 };
 }
 
@@ -78,7 +78,7 @@ struct Opaque_140f096e0_bone;
 namespace {
 // Struct_140f09490_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f09490_bucket {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long next;  // 10  src: GUESS (medium)
 };
@@ -239,7 +239,7 @@ NiObject* NiSkinInstance::CreateClone(void* table__p /* src: GUESS (low) */) {
     if (bucketArray) {
         Struct_140f09490_bucket* bucket = &((Struct_140f09490_bucket*)bucketArray)[(hash1 & (table->cloneMap.capacity - 1))];  // src: GUESS (medium)
         if (bucket->next) {
-            while (bucket->unk00 != key) {
+            while (bucket->key != key) {
                 bucket = (Struct_140f09490_bucket*)bucket->next;
                 if ((uint64_t*)bucket == (uint64_t*)table->cloneMap.sentinel)
                     goto check_children;
@@ -261,7 +261,7 @@ check_children: {
         if (bucketArray2) {
             Struct_140f09490_bucket* bucket2 = &((Struct_140f09490_bucket*)bucketArray2)[(hash2 & (table->cloneMap.capacity - 1))];  // src: GUESS (medium)
             if (bucket2->next) {
-                while (bucket2->unk00 != boneKey) {
+                while (bucket2->key != boneKey) {
                     bucket2 = (Struct_140f09490_bucket*)bucket2->next;
                     if ((uint64_t*)bucket2 == (uint64_t*)table->cloneMap.sentinel)
                         goto next_iter;
@@ -646,10 +646,10 @@ int64_t NiSkinInstance::BuildBoneWorldTranformArray() {
         uint64_t byteOff = 0;  // src: GUESS (medium)
         do {
             byteOff += 8;
-            uint64_t elem = *(uint64_t*)&((Struct_140f0a420_bones*)((char*)(((BSDismemberSkinInstance*)this)->bones) + byteOff))[-1].unk00;  // src: GUESS (low)
+            uint64_t elem = *(uint64_t*)&((Struct_140f0a420_bones*)((char*)(((BSDismemberSkinInstance*)this)->bones) + byteOff))[-1].bone;  // src: GUESS (low)
             ptrArray = (uint64_t)((BSDismemberSkinInstance*)this)->boneWorldTransforms;
             // null entries stay null, others get the +0x7C offset
-            *(uint64_t*)&((Struct_140f0a420_byteOff*)((char*)byteOff + ptrArray))[-1].unk00 = elem ? (elem + 0x7C) : 0;
+            *(uint64_t*)&((Struct_140f0a420_byteOff*)((char*)byteOff + ptrArray))[-1].boneTransform = elem ? (elem + 0x7C) : 0;
             --remaining;
         } while (remaining);
     }

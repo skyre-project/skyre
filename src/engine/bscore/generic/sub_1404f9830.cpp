@@ -20,9 +20,9 @@ namespace {
 // Struct_1404f9830_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f9830_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f9830_arr) == 0x18, "Struct_1404f9830_arr layout");
 }
@@ -48,7 +48,7 @@ extern "C" unsigned sub_1404f9830(Struct_140502030* self /* src: GUESS (medium) 
     Struct_1404f9830_arr* arr = (Struct_1404f9830_arr*)&self->pathPoints;  // src: GUESS (medium) array header at +0x90
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor[1] = arr;
-    unsigned index = BSTArrayBase_AddUninitialized(&arr->unk10, allocFunctor, arr->unk08, 0x48);  // src: GUESS (medium) index of the newly reserved slot
+    unsigned index = BSTArrayBase_AddUninitialized(&arr->count, allocFunctor, arr->capacity, 0x48);  // src: GUESS (medium) index of the newly reserved slot
     allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFFu) {
         Struct_1411b6ab0* dstRef = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(bufB, srcRef);  // src: GUESS (low)

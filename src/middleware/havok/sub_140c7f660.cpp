@@ -8,7 +8,7 @@ namespace {
 // Struct_140c7f660_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7f660_v9 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short allocSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7f660_v9) == 0xA, "Struct_140c7f660_v9 layout");
 }
@@ -22,6 +22,6 @@ extern "C" __int64 sub_140c7f660(__int64 bodyA, __int64 bodyB, Opaque_140c7f660_
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = value->heap;
     Struct_140c7f660_v9* agentBlock = (Struct_140c7f660_v9*)(__int64)alloc->blockAlloc(0x50);
-    agentBlock->unk08 = 0x50;
+    agentBlock->allocSize = 0x50;
     return hkpBvTreeStreamAgent_ctor(agentBlock, bodyA, bodyB, input, mgr);
 }

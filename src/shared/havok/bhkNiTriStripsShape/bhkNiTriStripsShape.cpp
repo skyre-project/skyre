@@ -34,7 +34,7 @@ namespace {
 // Struct_14108a6d0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108a6d0_refObj {
     unsigned char _pad_0[0xBC];
-    int unkBC;  // BC
+    int subShapeCount;  // BC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108a6d0_refObj) == 0xC0, "Struct_14108a6d0_refObj layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14108a6d0_refObjNow: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108a6d0_refObjNow {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* subShapes;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108a6d0_refObjNow) == 0xB8, "Struct_14108a6d0_refObjNow layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_14108ad20_context: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108ad20_context {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108ad20_context) == 0x6C, "Struct_14108ad20_context layout");
 }
@@ -281,7 +281,7 @@ namespace {
 // Struct_14108b2e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108b2e0_entry {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int materialId;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14108b2e0_entry) == 0x58, "Struct_14108b2e0_entry layout");
@@ -398,7 +398,7 @@ long long bhkNiTriStripsShape::VisitSubShapes(NiStream* visitor /* src: GUESS (l
     int i = 0;  // src: GUESS (high)
     int count;  // src: GUESS (medium)
     if (refObj)
-        count = ((Struct_14108a6d0_refObj*)refObj)->unkBC;
+        count = ((Struct_14108a6d0_refObj*)refObj)->subShapeCount;
     else
         count = 0;
     if (count > 0) {
@@ -406,7 +406,7 @@ long long bhkNiTriStripsShape::VisitSubShapes(NiStream* visitor /* src: GUESS (l
             hkReferencedObject* refObjNow = this->referencedObject;  // src: GUESS (medium)
             void** entry;  // src: GUESS (medium)
             if (refObjNow)
-                entry = (void**)(((Struct_14108a6d0_refObjNow*)refObjNow)->unkB0 + 0x10 * (unsigned)i);
+                entry = (void**)(((Struct_14108a6d0_refObjNow*)refObjNow)->subShapes + 0x10 * (unsigned)i);
             else
                 entry = (void**)g_bhkNiTriStripsShape_pNiRefObject;
             if (*entry)
@@ -509,8 +509,8 @@ bool bhkNiTriStripsShape::IsEqual(NiObject* other /* src: GUESS (medium) */) {
     bool equal = this->bhkShape::IsEqual(other);  // src: GUESS (high)
     if (equal) {
         const bhkNiTriStripsShape* otherShape = (const bhkNiTriStripsShape*)other;
-        int selfField = this->referencedObject ? ((Struct_14108a6d0_refObj*)this->referencedObject)->unkBC : 0;  // src: GUESS (medium)
-        int otherField = otherShape->referencedObject ? ((Struct_14108a6d0_refObj*)otherShape->referencedObject)->unkBC : 0;  // src: GUESS (low)
+        int selfField = this->referencedObject ? ((Struct_14108a6d0_refObj*)this->referencedObject)->subShapeCount : 0;  // src: GUESS (medium)
+        int otherField = otherShape->referencedObject ? ((Struct_14108a6d0_refObj*)otherShape->referencedObject)->subShapeCount : 0;  // src: GUESS (low)
         equal = selfField == otherField;  // src: GUESS (low)
     }
     return equal;
@@ -544,8 +544,8 @@ long long bhkNiTriStripsShape::CopyMembers(bhkNiTriStripsShape* param2 /* src: G
     char out;  // src: GUESS (medium) output buffer for the Unk_2F call
     // Unk_2F fills a 16-byte-aligned block; scale its last row by the float at context+0x68.
     __m128* rows = (__m128*)this->CreateCinfo((bool*)&out);  // src: GUESS (low)
-    __m128 scale = _mm_shuffle_ps(_mm_load_ss(&((Struct_14108ad20_context*)context)->unk68),  // src: GUESS (low)
-                                  _mm_load_ss(&((Struct_14108ad20_context*)context)->unk68), 0);  // src: GUESS (medium)
+    __m128 scale = _mm_shuffle_ps(_mm_load_ss(&((Struct_14108ad20_context*)context)->scale),  // src: GUESS (low)
+                                  _mm_load_ss(&((Struct_14108ad20_context*)context)->scale), 0);  // src: GUESS (medium)
     rows[3] = _mm_mul_ps(scale, rows[3]);
     return bhkShape_CopyMembers(this, param2, context);
 }
@@ -555,7 +555,7 @@ long long bhkNiTriStripsShape::CopyMembers(bhkNiTriStripsShape* param2 /* src: G
 long long bhkNiTriStripsShape::Init(void* arg /* src: GUESS (low) */) {
     SKD_FN(14108aed0);
     ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    TagScope_14108aed0 ts((int*)&base->allocTag);
+    TagScope_14108aed0 ts((int*)&base->memContext);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     hkNiTriStripsShape* allocated = (hkNiTriStripsShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD0ULL, 0x10u, true);  // src: GUESS (medium)
@@ -686,7 +686,7 @@ unsigned int bhkNiTriStripsShape::QSubMaterial_14108b2e0(unsigned int index) {
 
     Struct_14108b2e0_entry* entry = (Struct_14108b2e0_entry*)*slot;
     if (entry) {
-        return entry->unk50;
+        return entry->materialId;
     }
     return 0;
 }

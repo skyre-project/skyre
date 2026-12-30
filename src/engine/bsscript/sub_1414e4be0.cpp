@@ -7,7 +7,7 @@ namespace {
 // Struct_1414e4be0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e4be0_table {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e4be0_table) == 0x18, "Struct_1414e4be0_table layout");
 }
@@ -34,7 +34,7 @@ extern "C" void sub_1414e4be0(clib::BSTScatterTable* self /* src: GUESS (medium)
             self->good = capacity;
             if (capacity) {
                 // Zero the first qword of each 0x18-byte entry.
-                entry = &table->unk10;
+                entry = &table->next;
                 do {
                     *entry = 0;
                     entry += 3;

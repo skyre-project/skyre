@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140e3e8f0_textFactory) == 0x8, "Struct_140e3e8f0_tex
 namespace {
 // Struct_140e3e8f0_textContext: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3e8f0_textContext {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int RefCount;                 // 08  src: GUESS (low) (field of GFxTextAllocator)
     unsigned char _pad_C[0x4];
     void* TextFormatStorage;                        // 10  src: GUESS (low) (field of GFxTextAllocator)
@@ -58,9 +58,9 @@ extern "C" StyledTextContextRecord* sub_140e3e8f0(GFxStyledText* self /* src: GU
         Struct_140e3e8f0_textContext* textContext = (Struct_140e3e8f0_textContext*)((void* (*)(void*, unsigned long long, unsigned int))(*(const GMemoryHeap_vtbl**)textFactory)->Alloc_A)(textFactory, 0x88, 0);  // src: GUESS (medium) (0x88-byte allocation via factory vcall); class: GUESS (confidence: medium) (read, not recorded)
         result = 0;
         if (textContext != 0) {
-            textContext->unk00 = GRefCountImplCore_vftable;
+            textContext->vtbl = GRefCountImplCore_vftable;
             textContext->RefCount = 1;
-            textContext->unk00 = GFxTextAllocator_vftable;
+            textContext->vtbl = GFxTextAllocator_vftable;
             textContext->TextFormatStorage = 0;
             textContext->paragraphFormats = 0;
             textContext->TextFormatStorageCap = 100;

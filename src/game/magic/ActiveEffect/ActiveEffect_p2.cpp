@@ -13,7 +13,7 @@ namespace {
 // Struct_1405bb3b0_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405bb3b0_x10 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int flags;  // 68  src: GUESS (medium)
 };
 }
 extern "C" float MagicFormulas_CalcActiveEffectMagnitude(float, float, float, float, float);  // 1404220e0
@@ -72,7 +72,7 @@ void ActiveEffect::Dispel(char force /* src: GUESS (medium) */) {
     if (!spell) return;
     unsigned spellType = spell->GetSpellType();  // src: GUESS (medium) (vtable slot 0x298 type query)
     if (spellType < 0xb && ((0x412u >> (spellType & 0x1f)) & 1) &&
-        ((((Struct_1405bb3b0_x10*)(*(void**)&this->effect->baseEffect))->unk68 >> 1) & 1)) {
+        ((((Struct_1405bb3b0_x10*)(*(void**)&this->effect->baseEffect))->flags >> 1) & 1)) {
         if (fl->bit16 && !fl->bit7 && this->displacementSpell == 0 && !fl->dirty) goto go;
     }
 }

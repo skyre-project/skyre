@@ -21,7 +21,7 @@ namespace {
 // Struct_1406ff2b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ff2b0_self {
     unsigned char _pad_0[0x10];
-    Struct_1406ff2b0_owner* unk10;  // 10
+    Struct_1406ff2b0_owner* owner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ff2b0_self) == 0x18, "Struct_1406ff2b0_self layout");
 }
@@ -44,7 +44,7 @@ struct Obj40 {
 };
 }
 extern "C" void sub_1406ff2b0(Struct_1406ff2b0_self* self /* src: GUESS (low) */, Opaque_1406ff2b0_initA* initA /* src: GUESS (low) */, TESForm* initB /* src: GUESS (low) */) throw(...) {
-    Struct_1406ff2b0_owner* owner = self->unk10;  // src: GUESS (medium)
+    Struct_1406ff2b0_owner* owner = self->owner;  // src: GUESS (medium)
     if (owner && owner->unk3C8 == 0) {
         Obj40* lazy = new Obj40(initA, (void*)initB);  // src: GUESS (medium)
         F_(void*, F_(char*, self, 0x10), 0x3c8) = lazy;

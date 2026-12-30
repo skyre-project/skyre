@@ -9,7 +9,7 @@ struct Struct_14022b540_node;
 namespace {
 // Struct_14022b540_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022b540_list {
-    Struct_14022b540_node* unk00;  // 00
+    Struct_14022b540_node* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b540_list) == 0x8, "Struct_14022b540_list layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14022b540_list) == 0x8, "Struct_14022b540_list layou
 namespace {
 // Struct_14022b540_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022b540_node {
-    void* unk00;                        // 00
+    void* entry;                        // 00  src: GUESS (medium)
     Struct_14022b540_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b540_node) == 0x10, "Struct_14022b540_node layout");
@@ -38,9 +38,9 @@ extern "C" unsigned char sub_14022b540(Struct_14022b540_list* list /* src: GUESS
         visitor.vt = InventoryUtils_IsWornVisitor_vftable;
         visitor.val = value;
         visitor.res = 0;
-        Struct_14022b540_node* node = list->unk00;  // src: GUESS (medium)
+        Struct_14022b540_node* node = list->head;  // src: GUESS (medium)
         while (node) {
-            if (!node->unk00)
+            if (!node->entry)
                 break;
             node = node->next;
             void** vtbl = (void**)InventoryUtils_IsWornVisitor_vftable;  // src: GUESS (medium)

@@ -10,7 +10,7 @@ namespace {
 struct Struct_140a7fb70_self {
     unsigned char _pad_0[0x90];
     void* lastValue;                        // 90
-    unsigned long long unk98;           // 98
+    unsigned long long commentsBefore;           // 98  src: GUESS (low)
     unsigned char _pad_A0[0x1C];
     unsigned char collectComments;  // BC
     unsigned char _pad_BD[0x3];
@@ -82,6 +82,6 @@ extern "C" void sub_140a7fb70(Struct_140a7fb70_self* self, char* begin, char* en
         if (normalized.res >= 0x10) {
             cstr = normalized.ptr;
         }
-        std_string_append_14530(&self->unk98, cstr, normalized.size);
+        std_string_append_14530(&self->commentsBefore, cstr, normalized.size);
     }
 }

@@ -4,7 +4,7 @@
 namespace {
 // Struct_141409440_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141409440_result {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* number;  // 10  src: GUESS (medium)
@@ -28,9 +28,9 @@ extern "C" char DAT_141b106a8[];
 
 extern "C" void* sub_141409440(Struct_141409440_src* src) {
     Struct_141409440_result* result = (Struct_141409440_result*)g_bnet_ModDetails_dtor_pItem(0x18);
-    result->unk00 = bnet_CustomData_Value_vftable;
+    result->vtbl = bnet_CustomData_Value_vftable;
     unsigned int unk08 = src->unk08;
-    result->unk00 = bnet_CustomData_DoubleValue_vftable;
+    result->vtbl = bnet_CustomData_DoubleValue_vftable;
     result->unk08 = unk08;
     result->number = src->number;
     return result;

@@ -36,7 +36,7 @@ namespace {
 // Struct_1405d78f0_outVal: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405d78f0_outVal {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short systemGroup;  // 02  src: GUESS (low)
 };
 }
 
@@ -52,7 +52,7 @@ namespace {
 // Struct_1405d78f0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d78f0_newNode {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_1405d78f0_newNode) == 0xC, "Struct_1405d78f0_newNode layout");
 }
@@ -193,7 +193,7 @@ char ModelReferenceEffect::AttachHitEffectArt() {
         NiRefObject* oldNode = (NiRefObject*)*(char**)&this->hitEffectArtData.attachedArt;  // src: GUESS (medium) previously cached node
         if (((char*)oldNode) != (char*)newNode) {
             if (newNode)
-                _InterlockedIncrement((volatile long*)&newNode->unk08);
+                _InterlockedIncrement((volatile long*)&newNode->_refCount);
             this->hitEffectArtData.attachedArt = newNode;
             if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->_refCount, -1) == 1)
                 oldNode->DeleteThis();
@@ -211,7 +211,7 @@ char ModelReferenceEffect::AttachHitEffectArt() {
     *(unsigned long long*)&this->hitEffectArtData.physicsWorld = worldHandle;
     unsigned long long outVal = 0;  // src: GUESS (low) out-parameter for collision query
     if (actor)
-        this->hitEffectArtData.collisionFilter = ((Struct_1405d78f0_outVal*)(actor->GetCollisionFilter((unsigned*)&outVal)))->unk02;
+        this->hitEffectArtData.collisionFilter = ((Struct_1405d78f0_outVal*)(actor->GetCollisionFilter((unsigned*)&outVal)))->systemGroup;
     unsigned char flag = BGSAttachTechniques_AttachItem((char*)&this->hitEffectArtData);  // src: GUESS (low) result flag
     if (this->hitEffectArtData.physicsWorld)
         bhkWorld_EnableCollision(this->hitEffectArtData.attachedArt, 1, 1, 0);

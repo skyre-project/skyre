@@ -29,7 +29,7 @@ namespace {
 // Struct_1410931a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410931a0_p {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410931a0_p) == 0x18, "Struct_1410931a0_p layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1410931c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410931c0_p {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410931c0_p) == 0x18, "Struct_1410931c0_p layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1410932b0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410932b0_v5 {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* userData;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410932b0_v5) == 0x438, "Struct_1410932b0_v5 layout");
 }
@@ -114,7 +114,7 @@ void* bhkAction::GetWorld1_1410931a0() {
     SKD_FN(1410931a0);
     Struct_1410931a0_p* p = (Struct_1410931a0_p*)this->referencedObject;
     if (p)
-        return p->unk10;
+        return p->world;
     return p;
 }
 
@@ -124,7 +124,7 @@ void* bhkAction::GetWorld2_1410931c0() {
     SKD_FN(1410931c0);
     Struct_1410931c0_p* p = (Struct_1410931c0_p*)this->referencedObject;
     if (p)
-        return p->unk10;
+        return p->world;
     return 0;
 }
 
@@ -136,7 +136,7 @@ unsigned int bhkAction::RemoveFromCurrentWorld_1410932b0() {
     TagScope_1410932b0 scope(0x31);
     bool res = false;
     Struct_1410932b0_v5* worldHolder = (Struct_1410932b0_v5*)((char* (*)(void**))(*(const bhkAction_vtbl**)((void**)this))->GetWorld1)((void**)this);  // class: GUESS (confidence: medium) (read, not recorded)
-    bhkWorld* world = (bhkWorld*)(worldHolder ? worldHolder->unk430 : nullptr);  // src: GUESS (confidence: medium)
+    bhkWorld* world = (bhkWorld*)(worldHolder ? worldHolder->userData : nullptr);  // src: GUESS (confidence: medium)
     if (world) {
         res = bhkWorld_RemoveEntity(world, this->referencedObject);
     }

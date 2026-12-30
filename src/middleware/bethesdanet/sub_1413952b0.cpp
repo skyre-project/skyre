@@ -8,12 +8,12 @@ namespace {
 // Struct_1413952b0_owner: the one field this function touches; src: SHAPE (a view, class not known)
 struct Struct_1413952b0_owner {
     unsigned char _pad_0[0x19];
-    volatile char unk19;  // 19  // src: GUESS (confidence: low) (flag that is set once and reports whether it was already set)
+    volatile char isStopped;  // 19  // src: GUESS (confidence: low) (flag that is set once and reports whether it was already set); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413952b0_owner) == 0x1A, "Struct_1413952b0_owner layout");
-static_assert(offsetof(Struct_1413952b0_owner, unk19) == 0x19, "Struct_1413952b0_owner::unk19 offset");
+static_assert(offsetof(Struct_1413952b0_owner, isStopped) == 0x19, "Struct_1413952b0_owner::unk19 offset");
 }
 
 extern "C" char sub_1413952b0(Struct_1413952b0_owner* self /* src: GUESS (high) */) {
-    return _InterlockedExchange8(&self->unk19, 1);
+    return _InterlockedExchange8(&self->isStopped, 1);
 }

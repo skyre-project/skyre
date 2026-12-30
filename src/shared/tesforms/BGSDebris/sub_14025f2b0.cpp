@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_14025f2b0_bodyInfo) == 0x128, "Struct_14025f2b0_body
 namespace {
 // Struct_14025f2b0_collisionObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025f2b0_collisionObj {
-    Struct_14025f2b0_unk00* unk00;  // 00
+    Struct_14025f2b0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* collisionObject;  // 40  src: GUESS (medium)
 };
@@ -72,7 +72,7 @@ extern "C" char sub_14025f2b0(Struct_14025f2b0_collisionObj* collisionObj /* src
         }
     } else {
     LABEL_6:
-        bodyInfo = (Struct_14025f2b0_bodyInfo*)(*(void* (**)(void*))(collisionObj->unk00)->unk18)(collisionObj);
+        bodyInfo = (Struct_14025f2b0_bodyInfo*)(*(void* (**)(void*))(collisionObj->vtbl)->unk18)(collisionObj);
         children = bodyInfo;
         if (bodyInfo && children->childCount) {
             do {

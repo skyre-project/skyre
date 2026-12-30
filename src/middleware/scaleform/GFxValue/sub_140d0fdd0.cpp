@@ -9,7 +9,7 @@ namespace {
 // Struct_140d0fdd0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0fdd0_arr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0fdd0_arr) == 0x10, "Struct_140d0fdd0_arr layout");
 }
@@ -25,7 +25,7 @@ extern "C" char sub_140d0fdd0(Struct_140d0fdd0* self, GRefCountCollector_323* po
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk88, (char*)pool);
     Struct_140d0fdd0_arr* arr = (Struct_140d0fdd0_arr*)self->childObjects;
     if (arr) {
-        unsigned long long n = arr->unk08;
+        unsigned long long n = arr->count;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
                 char** base = *(char***)(self->childObjects);

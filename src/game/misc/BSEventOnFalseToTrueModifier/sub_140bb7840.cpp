@@ -5,7 +5,7 @@
 namespace {
 // Struct_140bb7840_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb7840_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int memSizeAndFlags;                          // 08  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
     unsigned char _pad_C[0x4];
     long long variableBindingSet;                    // 10  src: GUESS (low) (field of BSEventOnFalseToTrueModifier)
@@ -55,13 +55,13 @@ extern "C" __int64 sub_140bb7840(__int64 thisPtr /* src: GUESS (medium) */) {
     self->unk24 = 0x80000000;
     self->areBindablesCached = 0;
     // base-class vtable is installed first; it is overwritten by the derived vtable below
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     self->userData = 0;
     hkStringPtr_ctor_a76c0(&self->name);
     self->id = 0xFFFF;
     self->cloneState = 0;
     self->enable = 1;
-    self->unk00 = BSEventOnFalseToTrueModifier_vftable;
+    self->vtbl = BSEventOnFalseToTrueModifier_vftable;
     self->isFirstEventEnabled = 0;
     self->firstEventId = -1;
     self->firstEventPayload = 0;

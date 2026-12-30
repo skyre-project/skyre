@@ -6,7 +6,7 @@ namespace {
 // Struct_140971310_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140971310_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -20,7 +20,7 @@ struct Struct_140971310_subList {
     unsigned char _pad_0[0x40];
     void* subBegin;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int entryCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140971310_subList) == 0x58, "Struct_140971310_subList layout");
@@ -31,7 +31,7 @@ extern "C" unsigned int sub_140971310(char* table /* src: GUESS (medium) */, int
     unsigned int result = 0;  // src: GUESS (medium)
     unsigned int count = list->count;  // src: GUESS (low)
     if (count) {
-        long long* it = (long long*)list->unk08;
+        long long* it = (long long*)list->entries;
         long long* end = it + count;  // src: GUESS (medium)
         if (it != end) {
             for (;;) {
@@ -56,7 +56,7 @@ extern "C" unsigned int sub_140971310(char* table /* src: GUESS (medium) */, int
                 ++found;
             }
         }
-        if (found < subList->unk50)
+        if (found < subList->entryCount)
             return found;  // src: GUESS (low)
     }
     return result;

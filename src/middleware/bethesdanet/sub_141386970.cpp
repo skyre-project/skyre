@@ -7,7 +7,7 @@ namespace {
 // Struct_141386970_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141386970_a1 {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char jobShards[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141386970_a1) == 0x100, "Struct_141386970_a1 layout");
 }
@@ -19,7 +19,7 @@ extern "C" char DAT_141ae63e8[];
 
 extern "C" void sub_141386970(Struct_141386970_a1* self /* src: GUESS (medium) */) {
     try {
-        CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
+        CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
     } catch (...) {
         throw;
     }

@@ -23,7 +23,7 @@ namespace {
 // Struct_1403d4fa0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d4fa0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int size;  // 10  src: GUESS (low)
 };
@@ -149,7 +149,7 @@ void TESQuest::ForceRefIntoAlias(unsigned stage, TESForm* ref) {
             AllocFunctor f;
             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.arr = (char*)arr;
-            unsigned n = BSTArrayBase_AddUninitialized(&arr->size, (IAllocatorFunctor*)&f, arr->unk08, 4);
+            unsigned n = BSTArrayBase_AddUninitialized(&arr->size, (IAllocatorFunctor*)&f, arr->capacity, 4);
             if (n != 0xffffffffu)
                 *(unsigned*)(*(char**)arr + 4ULL * n) = curHandle;
             BGSDynamicPersistenceManager_pInstance->PromoteReference(ref, this);

@@ -18,8 +18,8 @@ struct Struct_140bf73a0_a1 {
     char* unk00;                        // 00
     int outCapacity;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int cols;                          // 10  src: GUESS (low)
+    int rows;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bf73a0_a1) == 0x18, "Struct_140bf73a0_a1 layout");
 }
@@ -67,8 +67,8 @@ __forceinline void FreeArr(ArrData& a, int elemShift) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140bf73a0(Struct_140bf73a0_a1* matrix /* src: GUESS (medium) */) {
-    int stride = (matrix->unk10 + 3) & ~3;
-    intptr_t n = matrix->unk14;
+    int stride = (matrix->cols + 3) & ~3;
+    intptr_t n = matrix->rows;
     int vecsPerRow = ((int)n + 3) >> 2;
 
     InplaceArr<int, 32> colPerm;

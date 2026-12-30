@@ -10,7 +10,7 @@ namespace {
 // Struct_14033df60_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033df60_actor {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14033df60_actor) == 0x100, "Struct_14033df60_actor layout");
 }
@@ -33,8 +33,8 @@ extern "C" char sub_14033df60(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         if (self->formType == 0x3e)
             actor = (Struct_14033df60_actor*)self;
         if (actor) {
-            if (actor->unkF8) {
-                float bumpRadians = sub_140701230(actor->unkF8);  // src: GUESS (medium)
+            if (actor->currentProcess) {
+                float bumpRadians = sub_140701230(actor->currentProcess);  // src: GUESS (medium)
                 float degrees = bumpRadians * 57.295776f;  // src: GUESS (medium)
                 // Wrap into [0, 360).
                 if (degrees <= 360.0f) {
@@ -46,7 +46,7 @@ extern "C" char sub_14033df60(TESObjectREFR* self /* src: GUESS (medium) */, Opa
                 double degreesOut = degrees;  // src: GUESS (medium)
                 ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
                 *outDegrees = degreesOut;
-                if (tls->unk600) {
+                if (tls->systemOutput) {
                     ConsoleLog_PrintLine(g_pConsoleLog, "GetLastBumpDirection >> %0.2f", degreesOut);
                     return 1;
                 }

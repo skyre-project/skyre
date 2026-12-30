@@ -10,7 +10,7 @@ namespace {
 // Struct_140b40fe0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b40fe0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* hkpRemoveTerminalsMoppModifier2Vtbl;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b40fe0_a1) == 0x18, "Struct_140b40fe0_a1 layout");
 }
@@ -30,11 +30,11 @@ extern "C" hkpRemoveTerminalsMoppModifier2* sub_140b40fe0(hkpRemoveTerminalsMopp
     self->removeInfo.capacityAndFlags = 0x80000000;
     self->tempShapesToRemove = 0;
     *(void**)self = hkpRemoveTerminalsMoppModifier2_vftable;
-    ((Struct_140b40fe0_a1*)self)->unk10 = hkpRemoveTerminalsMoppModifier2_vftable_10;
+    ((Struct_140b40fe0_a1*)self)->hkpRemoveTerminalsMoppModifier2Vtbl = hkpRemoveTerminalsMoppModifier2_vftable_10;
     *(void**)&self->enabledKeys = enabledKeys;
     queryBox[1] = *(__m128*)DAT_1419eb190;
     queryBox[0] = *(__m128*)DAT_1419eb1a0;
-    hkMoppModifyVirtualMachine_queryAabb(moppCode, queryBox, &((Struct_140b40fe0_a1*)self)->unk10);
+    hkMoppModifyVirtualMachine_queryAabb(moppCode, queryBox, &((Struct_140b40fe0_a1*)self)->hkpRemoveTerminalsMoppModifier2Vtbl);
     self->enabledKeys = 0;
     return self;
 }

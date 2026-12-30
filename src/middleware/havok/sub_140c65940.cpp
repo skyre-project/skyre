@@ -7,7 +7,7 @@ namespace {
 // Struct_140c65940_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c65940_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char accessorTarget[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c65940_a1) == 0x18, "Struct_140c65940_a1 layout");
 }
@@ -21,6 +21,6 @@ struct Opaque_140c65940_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" unsigned int sub_140c65940(Struct_140c65940_a1* self /* src: GUESS (medium) */, Opaque_140c65940_a2* name /* name src: FO4_PDB */) {
     long long accessor[3];
     bool isValid;
-    hkClassMemberAccessor_ctor_b0160((char*)accessor, (char*)&self->unk10, name);
+    hkClassMemberAccessor_ctor_b0160((char*)accessor, (char*)&self->accessorTarget, name);
     return (unsigned int)(bool)(*hkClassMemberAccessor_isOk((char*)accessor, (char*)&isValid) != 0);
 }

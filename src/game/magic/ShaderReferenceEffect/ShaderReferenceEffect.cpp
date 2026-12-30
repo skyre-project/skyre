@@ -179,7 +179,7 @@ namespace {
 // Struct_1405df6c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405df6c0_node {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1405df6c0_node) == 0x14, "Struct_1405df6c0_node layout");
 }
@@ -197,7 +197,7 @@ namespace {
 // Struct_1405dfee0_resolvedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405dfee0_resolvedRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;                // 1A
+    unsigned char formType;                // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1405dfee0_resolvedRef) == 0x1B, "Struct_1405dfee0_resolvedRef layout");
 }
@@ -307,7 +307,7 @@ namespace {
 // Struct_1405df7a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405df7a0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int formFlags;                 // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405df7a0_obj) == 0x18, "Struct_1405df7a0_obj layout");
@@ -317,7 +317,7 @@ namespace {
 // Struct_1405dfee0_resolvedData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405dfee0_resolvedData {
     unsigned char _pad_0[0x108];
-    unsigned int unk108;                // 108
+    unsigned int flags;                // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1405dfee0_resolvedData) == 0x110, "Struct_1405dfee0_resolvedData layout");
@@ -1392,7 +1392,7 @@ int ShaderReferenceEffect::Suspend_1405df6c0() {
         NodeRef g;  // src: GUESS (medium) RAII guard that releases the looked-up node
         *(unsigned char*)&result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &out);
         g.node = out;
-        if (g.node && (((Struct_1405df6c0_node*)g.node)->unk10 & 0x820) == 0) {
+        if (g.node && (((Struct_1405df6c0_node*)g.node)->formFlags & 0x820) == 0) {
           NiAVObject* attachRoot = (*(const ShaderReferenceEffect_vtbl**)(this))->GetAttachRoot(this);  // src: GUESS (medium) root passed as filter
           TESEffectShader_StopEffectShader(this->effectData, (long long*)attachRoot, (long long*)this->effectShaderData);
         }
@@ -1415,7 +1415,7 @@ void ShaderReferenceEffect::Resume() {
             RefGuard_1405df7a0 ref;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
             Struct_1405df7a0_obj* obj = (Struct_1405df7a0_obj*)ref.p;  // src: GUESS (low)
-            if (obj && (obj->unk10 & 0x820) == 0) {
+            if (obj && (obj->formFlags & 0x820) == 0) {
                 NiAVObject* attachRoot = (*(const ShaderReferenceEffect_vtbl**)(this))->GetAttachRoot(this);  // src: GUESS (medium)
                 TESEffectShader_StartEffectShader(this->effectData, attachRoot, this->effectShaderData, 0);
             }
@@ -1610,12 +1610,12 @@ bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect /* src: GUESS
   holder.p = (char*)resolvedRef;
   Struct_1405dfee0_resolvedActor* resolvedActor = 0;  // src: GUESS (low)
   Struct_1405dfee0_resolvedData* resolvedData = 0;  // src: GUESS (low)
-  if (resolvedRef && resolvedRef->unk1A == 0x3e)
+  if (resolvedRef && resolvedRef->formType == 0x3e)
     resolvedActor = (Struct_1405dfee0_resolvedActor*)resolvedRef;
   if (resolvedActor)
     resolvedData = resolvedActor->resolvedData;
   if (resolvedData)
-    result = (resolvedData->unk108 & 0x20000000) == 0;
+    result = (resolvedData->flags & 0x20000000) == 0;
   return result;
 }
 

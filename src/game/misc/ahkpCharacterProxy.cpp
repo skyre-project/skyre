@@ -19,7 +19,7 @@ namespace {
 // Struct_1410deb70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410deb70_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char pointCollector[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410deb70_self) == 0x28, "Struct_1410deb70_self layout");
 }
@@ -120,6 +120,6 @@ __int64 ahkpCharacterProxy::RemoveEntityListeners() {
         }
         referenced->phantoms.size = 0;
     }
-    char* subObj = (char*)((Struct_1410deb70_self*)self)->unk20;  // src: GUESS (medium) collector sub-object at 0x20
+    char* subObj = (char*)((Struct_1410deb70_self*)self)->pointCollector;  // src: GUESS (medium) collector sub-object at 0x20
     return ((long long (*)(char*))(*(const hkpCdPointCollector_vtbl**)subObj)->reset)(subObj);
 }

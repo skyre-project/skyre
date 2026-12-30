@@ -24,7 +24,7 @@ namespace {
 // Struct_140475950_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140475950_src {
     unsigned char _pad_0[0x48];
-    unsigned char unk48;  // 48
+    unsigned char flags;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140475950_src) == 0x49, "Struct_140475950_src layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140475b60_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140475b60_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140475b60_refObj) == 0x10, "Struct_140475b60_refObj layout");
@@ -60,7 +60,7 @@ struct Opaque_140475b60_procKey;
 namespace {
 // Struct_140475770_name: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140475770_name {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140475770_name) == 0x8, "Struct_140475770_name layout");
 }
@@ -174,7 +174,7 @@ void BGSProcedureHoverExecState::SaveGame(char* buf /* src: GUESS (medium) */) {
     if (hasObj) {
         char* obj = (char*)this->targetLocation;
         Struct_140475770_name* name = (Struct_140475770_name*)(*(void* (**)(void*))(*(char**)obj + 0x98))(obj);  // src: GUESS (low)
-        ((Fn3)BGSSaveGameBuffer_SaveString)(buf, (const char*)name->unk00, 0);
+        ((Fn3)BGSSaveGameBuffer_SaveString)(buf, (const char*)name->name, 0);
         (*(void (**)(void*, void*))(*(char**)obj + 0xa0))(obj, buf);
     }
     // second flag: whether unk10 is set, stored in unk18
@@ -229,7 +229,7 @@ void BGSProcedureHoverExecState::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (
 // Updates ref-counted member at a1+0x10 from a2+0x28 when enabled
 void BGSProcedureHoverExecState::InitLoadGame(char* src /* src: GUESS (low) */) {
     SKD_FN(140475950);
-    unsigned char flags = ((Struct_140475950_src*)src)->unk48;  // src: GUESS (medium)
+    unsigned char flags = ((Struct_140475950_src*)src)->flags;  // src: GUESS (medium)
     // bit 5 gates the update; the state byte at 0x18 must be set as well
     if (!((flags >> 5) & 1) && this->hasPathingRequest != 0) {
         Actor* target = (Actor*)BGSLoadFormData_GetActor(src + 0x28);  // src: GUESS (low)
@@ -256,7 +256,7 @@ BGSProcedureHoverExecState* BGSProcedureHoverExecState::DeletingDtor(unsigned in
     this->targetLocation = 0;
     Struct_140475b60_refObj* refObj = (Struct_140475b60_refObj*)this->pathRequest;  // src: GUESS (medium) refcounted object at +0x10
     // Drop the reference; the last holder destroys the object.
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     if ((flags & 1) != 0)

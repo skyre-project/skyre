@@ -26,7 +26,7 @@ namespace {
 // Struct_140a3a360_arStackFrame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3a360_arStackFrame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3a360_arStackFrame) == 0x3C, "Struct_140a3a360_arStackFrame layout");
 }
@@ -37,7 +37,7 @@ struct Opaque_140a1ebc0_resolved;
 namespace {
 // Struct_140a15870_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a15870_entry {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     float resultValue;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
@@ -175,7 +175,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSBaseAlias(int* lookup /* sr
     float value;  // src: GUESS (low)
     if (frame->size) {
         Struct_140a15870_entry* entry = (Struct_140a15870_entry*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 0, tableIndex);  // src: GUESS (low)
-        if (entry->unk00 == 4)
+        if (entry->type == 4)
             value = entry->resultValue;
         else
             value = 0.0f;
@@ -218,7 +218,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSSoundCategory(int* arSelf /
     float value;  // src: GUESS (medium)
     if (arStackFrame->size) {
         Struct_140a15870_entry* entry = (Struct_140a15870_entry*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, 0, idx);  // src: GUESS (medium)
-        if (entry->unk00 == 4)
+        if (entry->type == 4)
             value = entry->resultValue;
         else
             value = 0.0f;
@@ -280,9 +280,9 @@ unsigned int NativeFunction1::ResolveAndDispatch(void* arSelf /* name src: FO4_P
     SKD_FN(140a3a360);
     unsigned resolvedIdx = BSScript_Stack_GetPageForFrame(*arStackFrame, (unsigned long long)(arStackFrame));  // src: GUESS (medium)
     float x6 = 0.0f;  // src: GUESS (low)
-    if (((Struct_140a3a360_arStackFrame*)arStackFrame)->unk38) {
+    if (((Struct_140a3a360_arStackFrame*)arStackFrame)->argCount) {
         Struct_140a15870_entry* rec = (Struct_140a15870_entry*)BSScript_Stack_GetStackFrameVariable(*arStackFrame, arStackFrame, nullptr, resolvedIdx);  // src: GUESS (medium)
-        unsigned kind = rec->unk00;  // src: GUESS (medium)
+        unsigned kind = rec->type;  // src: GUESS (medium)
         unsigned slotKind = 1;  // src: GUESS (low)
         if (kind >= 0x10) {
             if (kind - 0xb <= 4 || (kind & 1)) slotKind = 0xb;
@@ -330,7 +330,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESImageSpaceModifier(int* arS
     float resultValue;  // src: GUESS (medium)
     if (arStackFrame->size) {
         Struct_140a15870_entry* var = (Struct_140a15870_entry*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, 0, slotIndex);  // src: GUESS (medium)
-        if (var->unk00 == 4)
+        if (var->type == 4)
             resultValue = var->resultValue;
         else
             resultValue = 0.0f;
@@ -374,7 +374,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESObjectCELL_Float(int* arSel
     float value;  // src: GUESS (medium)
     if (arStackFrame->size) {
         Struct_140a15870_entry* entry = (Struct_140a15870_entry*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, 0, slot);  // src: GUESS (low)
-        if (entry->unk00 == 4)
+        if (entry->type == 4)
             value = entry->resultValue;
         else
             value = 0.0f;

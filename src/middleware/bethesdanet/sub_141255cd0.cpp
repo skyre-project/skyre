@@ -6,7 +6,7 @@ namespace {
 // Struct_141255cd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255cd0_a1 {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* userContentManager;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141255cd0_a1) == 0xD0, "Struct_141255cd0_a1 layout");
 }
@@ -33,14 +33,14 @@ extern "C" long long sub_141255cd0(Struct_141255cd0_a1* self /* src: GUESS (medi
     Guard g;
     long long startSearchForId = -1;
     if (((char*)self)[9]) {
-        if (self->unkC8) {
+        if (self->userContentManager) {
             volatile long long& copy = *reinterpret_cast<volatile long long*>(g.d + 0x38);
             copy = 0;
             char* unk38 = object->function;
             if (unk38) {
                 copy = (*(long long (**)(void*, void*))(*(char**)unk38 + 0))(unk38, &g);
             }
-            startSearchForId = BSPlatform_BNet_UserContentManager_StartSearch_ForId(self->unkC8, query, &g);
+            startSearchForId = BSPlatform_BNet_UserContentManager_StartSearch_ForId(self->userContentManager, query, &g);
         }
     }
     char* function = object->function;

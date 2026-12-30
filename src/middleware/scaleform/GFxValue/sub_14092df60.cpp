@@ -11,7 +11,7 @@ namespace {
 // Struct_14092df60_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092df60_DAT_143230778 {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092df60_DAT_143230778) == 0x100, "Struct_14092df60_DAT_143230778 layout");
 }
@@ -73,7 +73,7 @@ extern "C" long long sub_14092df60(FavoritesMenu* self, long long equipContext /
                         ActorEquipManager_ToggleEquipShout((char*)ActorEquipManager_pInstance, (char*)g_pPlayer, boundObject);
                 } else {
                     ActorEquipManager_ToggleEquipItem(ActorEquipManager_pInstance, g_pPlayer, ((char**)data)[k + 1], equipContext, true);
-                    long long unkF8 = ((Struct_14092df60_DAT_143230778*)g_pPlayer)->unkF8;
+                    long long unkF8 = ((Struct_14092df60_DAT_143230778*)g_pPlayer)->currentProcess;
                     if (unkF8) {
                         AIProcess_Update3DModel_Impl(unkF8, (long long*)g_pPlayer);
                         if (boundObject->formType == 0x1a) {

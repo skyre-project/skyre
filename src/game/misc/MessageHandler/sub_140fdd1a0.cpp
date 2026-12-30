@@ -7,7 +7,7 @@ namespace {
 // Struct_140fdd1a0_bstArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fdd1a0_bstArray {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -37,7 +37,7 @@ extern "C" unsigned sub_140fdd1a0(Struct_140fdd1a0_bstArray* bstArray /* src: GU
             void* allocFunctor[2];  // src: GUESS (medium)
             allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocFunctor[1] = bstArray;
-            foundIndex = BSTArrayBase_AddUninitialized(&bstArray->count, allocFunctor, bstArray->unk08, 8u);  // src: GUESS (low)
+            foundIndex = BSTArrayBase_AddUninitialized(&bstArray->count, allocFunctor, bstArray->capacity, 8u);  // src: GUESS (low)
             if (foundIndex != 0xFFFFFFFFu)
                 ((unsigned long long*)*(void**)bstArray)[foundIndex] = *needle;
         }

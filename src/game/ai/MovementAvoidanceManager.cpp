@@ -72,7 +72,7 @@ namespace {
 // Struct_140793d10_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140793d10_form {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
+    unsigned char actorState[0x8];           // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140793d10_form) == 0xC8, "Struct_140793d10_form layout");
 }
@@ -149,7 +149,7 @@ struct Struct_1407934c0_self_2 {
 namespace {
 // Struct_1407934c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as IMovementAvoidanceManager by the code it comes from or goes to, field names from there)
 struct Struct_1407934c0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char unk08[0x1];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk09[0x3];           // 09  src: SHAPE (embedded object: address only)
     unsigned char _pad_C[0xC];
@@ -196,7 +196,7 @@ struct Actor;
 namespace {
 // Struct_140793eb0_gate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140793eb0_gate {
-    void* unk00;                        // 00
+    void* movementController;                        // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140793eb0_gate) == 0x8, "Struct_140793eb0_gate layout");
 }
@@ -290,9 +290,9 @@ long long MovementAvoidanceManager::GetAvoidancePriority(unsigned formID /* src:
     TESForm* form = TESForm_GetFormByNumericID(formID);  // src: GUESS (medium)
     if (form && form->formType == FormType::kActorCharacter) {
         // sub-object at +0xC0; vtable slots 5 and 9 are called on it
-        char* obj = (char*)((Struct_140793d10_form*)form)->unkC0;  // src: GUESS (medium)
+        char* obj = (char*)((Struct_140793d10_form*)form)->actorState;  // src: GUESS (medium)
         float f4 = (*(float (**)(void*))(*(char**)obj + 0x28))(obj);  // src: GUESS (low)
-        char* obj2 = (char*)((Struct_140793d10_form*)form)->unkC0;  // src: GUESS (medium)
+        char* obj2 = (char*)((Struct_140793d10_form*)form)->actorState;  // src: GUESS (medium)
         float f3 = (*(float (**)(void*))(*(char**)obj2 + 0x48))(obj2);  // src: GUESS (low)
         MovementAvoidanceManager_GetAvoidancePriorityHelper(this, form, formID, f3, f4, out);
         __assume(0);
@@ -374,13 +374,13 @@ IMovementAvoidanceManager* MovementAvoidanceManager::Construct() {
     (*(void**)&IMovementAvoidanceManager_pInstance) = subobject - 8;
   else
     (*(void**)&IMovementAvoidanceManager_pInstance) = 0;
-  *(void*volatile*)&self->unk00 = IMovementAvoidanceManager_vftable;
+  *(void*volatile*)&self->vtbl = IMovementAvoidanceManager_vftable;
   char* otherSubobject = (char*)&self->unk09;  // src: GUESS (low)
   if (otherSubobject)
     (*(void**)&g_pMovementAvoidanceManager) = otherSubobject - 9;
   else
     (*(void**)&g_pMovementAvoidanceManager) = 0;
-  self->unk00 = MovementAvoidanceManager_vftable;
+  self->vtbl = MovementAvoidanceManager_vftable;
   *(void**)((Struct_1407934c0_self_2*)self)->trackedActorsLock = 0;
   {
     Guard g((char*)&self->trackedActors);  // src: GUESS (low)
@@ -471,7 +471,7 @@ int MovementAvoidanceManager::GetAvoidancePriorityHelper(TESObjectREFR* ref /* s
     }
     if (*(char**)Actor_QMovementControllerNPC((Actor*)ref)) {
         Struct_140793eb0_gate* gate = (Struct_140793eb0_gate*)Actor_QMovementControllerNPC((Actor*)ref);  // src: GUESS (medium)
-        if (((MovementControllerNPC*)gate->unk00)->GetAIDriven() && threshold > 5.0f) {
+        if (((MovementControllerNPC*)gate->movementController)->GetAIDriven() && threshold > 5.0f) {
             int castValue = (int)(long long)valueF;  // src: GUESS (medium)
             outPair[1] = valueB;
             outPair[0] = castValue;

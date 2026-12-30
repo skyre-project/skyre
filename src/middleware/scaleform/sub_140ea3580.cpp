@@ -7,7 +7,7 @@ namespace {
 // Struct_140ea3580_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea3580_v5 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x6];  // 02  src: SHAPE (embedded object: address only)
+    unsigned char featureValue[0x6];  // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea3580_v5) == 0x8, "Struct_140ea3580_v5 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140ea3580_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea3580_v3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ea3580_v3) == 0x10, "Struct_140ea3580_v3 layout");
@@ -36,7 +36,7 @@ extern "C" int sub_140ea3580(void* deviceId /* src: GUESS (medium) */, int featu
     }
     memset(destination, 0, sizeof(destination));
     *(unsigned short*)&destination[0] = 0xE0;
-    *((unsigned char*)((Struct_140ea3580_v5*)destination)->unk02) = featureByte;
-    int r = scePad_SetFeatureReport(entry->unk08, destination, 3);
+    *((unsigned char*)((Struct_140ea3580_v5*)destination)->featureValue) = featureByte;
+    int r = scePad_SetFeatureReport(entry->handle, destination, 3);
     return r ? 0x809200FF : r;
 }

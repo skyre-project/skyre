@@ -6,7 +6,7 @@
 namespace {
 // Struct_1405adaf0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405adaf0_unk08_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_1405adaf0_unk08_el) == 0x28, "Struct_1405adaf0_unk08_el layout");
@@ -21,7 +21,7 @@ extern "C" void* sub_1405adaf0(Struct_1405adaf0* self /* src: GUESS (medium) */,
     Opaque_1405adaf0_result* result;  // src: GUESS (medium)
     if (count) {
         unsigned int remaining = count;  // src: GUESS (medium)
-        char* record = (char*)((Struct_1405adaf0_unk08_el*)self->entries)[index].unk00;  // src: GUESS (medium)
+        char* record = (char*)((Struct_1405adaf0_unk08_el*)self->entries)[index].contentId;  // src: GUESS (medium)
         do {
             result = (Opaque_1405adaf0_result*)BSPlatform_ContentId_ctor_5ac80(record);
             record += 0x28;

@@ -17,7 +17,7 @@
 namespace {
 // Struct_1410b5fe0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b5fe0_block {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -163,7 +163,7 @@ bhkSerializable* bhkBallAndSocketConstraint::GetCinfo(bool* isNull /* src: GUESS
         block->unk10 = 1;
         block->unk18 = 0;
         block->unk20 = 0;
-        block->unk00 = hkBallAndSocketConstraintCinfo_vftable;
+        block->vtbl = hkBallAndSocketConstraintCinfo_vftable;
         this->serializable = (bhkSerializable*)&block->unk08;
         if (this->referencedObject) {
             u64 blockSerializableAddr = (u64)&block->unk08;  // src: GUESS (low)
@@ -216,7 +216,7 @@ void bhkBallAndSocketConstraint::KillCinfo(bool doRelease /* src: GUESS (medium)
 bhkBallAndSocketConstraint* bhkBallAndSocketConstraint::Create_1410b5e10() {
     SKD_FN(1410b5e10);
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    TagScope_1410b5e10 tagScope((int*)&tlsArray[g_tls_index]->allocTag);  // src: GUESS (medium)
+    TagScope_1410b5e10 tagScope((int*)&tlsArray[g_tls_index]->memContext);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkConstraint* constraint = (bhkConstraint*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)

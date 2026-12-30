@@ -5,9 +5,9 @@
 namespace {
 // Struct_141457770_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141457770_a1 {
-    long long unk00;  // 00
+    long long first;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long capacityEnd;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141457770_a1) == 0x18, "Struct_141457770_a1 layout");
 }
@@ -16,7 +16,7 @@ extern "C" __declspec(noreturn) void std_vector_Xlen_564e0();
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141457770(Struct_141457770_a1* allocator /* src: GUESS (medium) */, unsigned long long capacity /* src: GUESS (medium) */) {
     __int64 hi;
-    __int64 bytes = allocator->unk10 - allocator->unk00;
+    __int64 bytes = allocator->capacityEnd - allocator->first;
     _mul128(bytes, 0x2AAAAAAAAAAAAAABLL, &hi);
     __int64 t = hi >> 4;
     unsigned long long s = (unsigned long long)t >> 63;

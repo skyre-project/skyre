@@ -5,7 +5,7 @@ namespace {
 // Struct_14106b720_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106b720_target {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106b720_target) == 0x80, "Struct_14106b720_target layout");
 }
@@ -39,7 +39,7 @@ extern "C" float sub_14106b720(bhkNiCollisionObject* obj /* src: GUESS (medium) 
         }
         if (!target)
             target = obj;
-        NiMatrix3_GetEulerAngles(((Struct_14106b720_target*)target)->unk7C, &value, &r9Out, &r8Out);  // src: GUESS (low)
+        NiMatrix3_GetEulerAngles(((Struct_14106b720_target*)target)->rotation, &value, &r9Out, &r8Out);  // src: GUESS (low)
         return value;  // src: GUESS (low)
     }
     return defaultValue;  // src: GUESS (low)

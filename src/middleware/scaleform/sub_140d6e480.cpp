@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140d6e480_unk00) == 0x10, "Struct_140d6e480_unk00 la
 namespace {
 // Struct_140d6e480_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6e480_cur {
-    Struct_140d6e480_unk00* unk00;  // 00
+    Struct_140d6e480_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -32,6 +32,6 @@ extern "C" void sub_140d6e480(GRenderer* s) {
     while (node != sent) {
         Struct_140d6e480_cur* cur = (Struct_140d6e480_cur*)node;
         node = (char*)cur->next;
-        (*(void (**)(void*, void*, unsigned int))(cur->unk00)->unk08)(cur, s, 0);
+        (*(void (**)(void*, void*, unsigned int))(cur->vtbl)->unk08)(cur, s, 0);
     }
 }

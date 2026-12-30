@@ -8,7 +8,7 @@ namespace {
 // Struct_140aa2ed0_impl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aa2ed0_impl {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* slabs;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa2ed0_impl) == 0x18, "Struct_140aa2ed0_impl layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140aa2ed0_impl) == 0x18, "Struct_140aa2ed0_impl layo
 extern "C" __int64 sub_140aa2ed0(hkLifoAllocator* self) {
     hkMemoryAllocator* alloc = self->internalAllocator;
     if (self->cur) {
-        alloc->blockFree(*(void**)((Struct_140aa2ed0_impl*)self->impl)->unk10, self->slabSize);
+        alloc->blockFree(*(void**)((Struct_140aa2ed0_impl*)self->impl)->slabs, self->slabSize);
     }
     void* cachedEmptySlab = self->cachedEmptySlab;
     if (cachedEmptySlab) {

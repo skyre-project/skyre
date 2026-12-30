@@ -13,13 +13,13 @@ namespace {
 // Struct_1410e9570_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e9570_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e9570_self) == 0xC, "Struct_1410e9570_self layout");
 }
 extern "C" void hkpCompressedMeshShapeBuilder_snapVertex(void* elem, float v);  // 1410e95c0
 
 extern "C" void sub_1410e9570(Struct_1410e9570_self* self, float v) {
-    for (int i = 0; i < self->unk08; ++i)
+    for (int i = 0; i < self->count; ++i)
         hkpCompressedMeshShapeBuilder_snapVertex((char*)ARRAY_ELEMENT(Struct_1410e9570_self_el, (*(char**)self), i), v);
 }

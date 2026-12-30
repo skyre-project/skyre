@@ -7,7 +7,7 @@
 namespace {
 // Struct_14078be20_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14078be20_holder {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -19,7 +19,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
 // Releases each refcounted entry in the holder's array, then resets the count to zero.
 extern "C" void sub_14078be20(Struct_14078be20_holder* holder /* src: GUESS (medium) */, unsigned char releaseHolder /* src: GUESS (low) */) {
-    char* entry = (char*)holder->unk00;  // src: GUESS (medium)
+    char* entry = (char*)holder->entries;  // src: GUESS (medium)
     if (entry) {
         unsigned int count = holder->count;  // src: GUESS (medium)
         if (count) {

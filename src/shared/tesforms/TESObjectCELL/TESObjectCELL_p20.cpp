@@ -68,7 +68,7 @@ namespace {
 // Struct_1402bf600_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402bf600_a1 {
     unsigned char _pad_0[0x40];
-    unsigned short unk40;  // 40
+    unsigned short cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_1402bf600_a1) == 0x48, "Struct_1402bf600_a1 layout");
@@ -153,8 +153,8 @@ namespace {
 // Struct_1402c1800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c1800_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x90];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char references[0x90];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char spinLock[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402c1800_self) == 0x128, "Struct_1402c1800_self layout");
 }
@@ -410,7 +410,7 @@ namespace {
 // Struct_1402da3b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402da3b0_p {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x8];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char waterRefs[0x8];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402da3b0_p) == 0x108, "Struct_1402da3b0_p layout");
 }
@@ -466,7 +466,7 @@ void TESObjectCELL::SetWaterType(void* value /* src: GUESS (medium) */) {
 bool TESObjectCELL::IsCrimeFlagSet() {
     SKD_FN(1402bf600);
     Struct_1402bf600_a1* cell = (Struct_1402bf600_a1*)this;
-    uint16_t v = cell->unk40;
+    uint16_t v = cell->cellFlags;
     if ((uint8_t)((uint8_t)v >> 5) & 1)
         return true;
     if ((uint8_t)((uint8_t)v >> 6) & 1)
@@ -607,11 +607,11 @@ void TESObjectCELL::AddMapMarkersToList(long long val) {
     SKD_FN(1402c1800);
     Struct_1402c1800_self* self = (Struct_1402c1800_self*)this;
     TagScope tag(0x63);
-    SpinLock* lock = (SpinLock*)&self->unk120;
+    SpinLock* lock = (SpinLock*)&self->spinLock;
     BSRecursiveLock_Lock(lock, 0);
     long long v = val;
     Opaque_1402c1800_pv* pv = (Opaque_1402c1800_pv*)&v;
-    sub_1402ce1f0(&self->unk90, &pv);
+    sub_1402ce1f0(&self->references, &pv);
     UnlockSpinLock(lock);
 }
 
@@ -795,7 +795,7 @@ HandleListNode* TESObjectCELL::GetWaterRefList() {
     Struct_1402da3b0* cell = (Struct_1402da3b0*)this;
     Struct_1402da3b0_p* p = (Struct_1402da3b0_p*)cell->unk130;
     if (p)
-        return (HandleListNode*)&p->unk100;
+        return (HandleListNode*)&p->waterRefs;
     return nullptr;
 }
 

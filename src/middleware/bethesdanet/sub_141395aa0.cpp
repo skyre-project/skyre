@@ -5,7 +5,7 @@ namespace {
 // Struct_141395aa0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141395aa0_a1 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long timestamp;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141395aa0_a1) == 0x28, "Struct_141395aa0_a1 layout");
 }
@@ -16,6 +16,6 @@ extern "C" long long sub_141395aa0(Struct_141395aa0_a1* self /* src: GUESS (medi
     long long freq = crt_Query_perf_frequency();
     long long counter = crt_Query_perf_counter();
     long long result = 1000000000LL * (counter / freq) + (1000000000LL * (counter % freq)) / freq;
-    self->unk20 = result;
+    self->timestamp = result;
     return result;
 }

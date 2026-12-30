@@ -9,7 +9,7 @@ namespace {
 // Struct_14014b150_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014b150_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014b150_a1) == 0x30, "Struct_14014b150_a1 layout");
 }
@@ -28,11 +28,11 @@ struct TagScope {
 }
 
 extern "C" bool sub_14014b150(Struct_14014b150_a1* setting /* src: GUESS (medium) */, char* text /* src: GUESS (medium) */) {
-    void** p = (void**)&setting->unk28;
+    void** p = (void**)&setting->fullName;
     bool result = BGSLocalizedString_GetEquals(p, text);
     if (!result) {
         ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);
-        TagScope tag((int*)&base->allocTag, 0x65);
+        TagScope tag((int*)&base->memContext, 0x65);
         result = UpdateTaggedString(p, text);
     }
     return result;

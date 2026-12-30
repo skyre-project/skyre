@@ -15,8 +15,8 @@
 namespace {
 // Struct_1411ddaa0_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ddaa0_raw {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char elements[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ddaa0_raw) == 0x10, "Struct_1411ddaa0_raw layout");
 }
@@ -77,8 +77,8 @@ void BSNavmeshGrid::Read(PathingStreamMasterFileRead* visitor /* src: GUESS (med
         Struct_1411ddaa0_raw* raw = (Struct_1411ddaa0_raw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) raw allocation
         char* newElems;  // src: GUESS (medium) new element table base
         if (raw) {
-            raw->unk00 = remaining;
-            newElems = (char*)&raw->unk08;
+            raw->count = remaining;
+            newElems = (char*)&raw->elements;
             EHVectorConstructorIterator(newElems, 0x18, remaining, BSTArray_ctor_de870, BSTArray_dtor_de8a0);
         } else {
             newElems = nullptr;

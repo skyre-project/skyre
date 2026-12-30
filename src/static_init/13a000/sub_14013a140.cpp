@@ -7,10 +7,10 @@
 namespace {
 // Struct_14013a140_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14013a140_str {
-    char* unk00;                        // 00
+    char* chars;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long size;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013a140_str) == 0x20, "Struct_14013a140_str layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long sub_14013a140(Struct_14013a140_str* str, const unsigned cha
     ++n;
   } while (set[n] != 0);
   const char* data = (char*)str;
-  if ((u64)str->unk18 >= 0x10) data = (const char*)str->unk00;
+  if ((u64)str->capacity >= 0x10) data = (const char*)str->chars;
   u64 size = (u64)str->size;
   if (n != 0 && pos < size) {
     char table[256];

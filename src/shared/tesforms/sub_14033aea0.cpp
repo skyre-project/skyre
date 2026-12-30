@@ -15,9 +15,9 @@ namespace {
 // Struct_14033aea0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14033aea0_tlsData {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x1F];
-    void* locRaw;  // 620  src: GUESS (low)
+    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
 };
 static_assert(sizeof(Struct_14033aea0_tlsData) == 0x628, "Struct_14033aea0_tlsData layout");
 }
@@ -29,7 +29,7 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" char sub_14033aea0(TESObjectREFR* self /* src: GUESS (low) */, Opaque_14033aea0_unusedArg2* unusedArg2 /* src: GUESS (low) */, BGSKeyword* keyword /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
     *outValue = 0;
     Struct_14033aea0_tlsData* tlsData = (Struct_14033aea0_tlsData*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TESQuest* locRaw = (TESQuest*)tlsData->locRaw;  // src: GUESS (low)
+    TESQuest* locRaw = (TESQuest*)tlsData->scopeQuest;  // src: GUESS (low)
     if (locRaw) {
         BGSLocation* loc = locRaw->GetAliasedLoc(0);  // src: GUESS (low)
         if (loc) {
@@ -37,7 +37,7 @@ extern "C" char sub_14033aea0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
             *(double*)outValue = keywordValue;
         }
     }
-    if (tlsData->unk600) {  // debug logging flag
+    if (tlsData->systemOutput) {  // debug logging flag
         double logValue = *(double*)outValue;  // src: GUESS (high)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetKeywordDataForLocAlias >> %0.2f", logValue);
     }

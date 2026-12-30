@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_140e29810_parent) == 0x58, "Struct_140e29810_parent 
 namespace {
 // Struct_140e29810_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e29810_self {
-    Struct_140e29810_unk00* unk00;      // 00
+    Struct_140e29810_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned char bounds[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char shapeFlags;                // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
@@ -156,11 +156,11 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
         self->shapeFlags |= 0x10;
         GFxStream_ReadRect((char*)parent, (float*)&self->bounds);
         if (((unsigned)(tag - 0x4b) & ~8u) != 0) {
-            (*(void (**)(char*, void*))(self->unk00)->unk10)((char*)self, &self->bounds);
+            (*(void (**)(char*, void*))(self->vtbl)->unk10)((char*)self, &self->bounds);
         } else {  // DefineShape4 / DefineFont3 style: an edge-bounds RECT and a flags byte follow
             alignas(16) float r[4] = {0, 0, 0, 0};
             GFxStream_ReadRect((char*)parent, r);
-            (*(void (**)(char*, void*))(self->unk00)->unk10)((char*)self, r);
+            (*(void (**)(char*, void*))(self->vtbl)->unk10)((char*)self, r);
             unsigned p = parent->bufferPos;
             parent->unusedBits = 0;
             if ((int)(parent->bufferDataSize - p) < 1) {
@@ -430,7 +430,7 @@ extern "C" void sub_140e29810(Struct_140e29810_self* self, Struct_140e05a40* ctx
                 mw = mw > v ? mw : v;
             }
         }
-        (*(void (**)(char*, float))(self->unk00)->unk68)((char*)self, mw);
+        (*(void (**)(char*, float))(self->vtbl)->unk68)((char*)self, mw);
     }
     GFxStream_dtor(strm);
 }

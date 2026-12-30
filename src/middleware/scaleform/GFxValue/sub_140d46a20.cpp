@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140d46a20_unk00) == 0xF0, "Struct_140d46a20_unk00 la
 namespace {
 // Struct_140d46a20_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d46a20_v9 {
-    Struct_140d46a20_unk00* unk00;  // 00
+    Struct_140d46a20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     void* parent;  // 30  src: GUESS (medium)
 };
@@ -55,7 +55,7 @@ extern "C" long long sub_140d46a20(GFxMovieRoot* self, GFxDisplayContext* contex
             *(long long*)&context->pParentMatrix3D = (long long)worldMatrix;
             *(long long*)&context->pParentMatrix = (long long)matrix;
             *(long long*)&context->pParentCxform = (long long)buffer;
-            (*(void (**)(void*, long long*))(topmostCharacter->unk00)->unkE8)(topmostCharacter, (long long*)context);
+            (*(void (**)(void*, long long*))(topmostCharacter->vtbl)->unkE8)(topmostCharacter, (long long*)context);
             ++index;
         } while (index < unk25F0);
         result = savedResult;

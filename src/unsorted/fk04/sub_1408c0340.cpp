@@ -11,8 +11,8 @@ namespace {
 // Struct_1408c0340_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c0340_self {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char destination[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c0340_self) == 0x98, "Struct_1408c0340_self layout");
 }
@@ -89,8 +89,8 @@ extern "C" void sub_1408c0340(CombatPathT* self, BGSLoadGameBuffer* buf) {
         }
     }
     sub_1408bd120(&self->unk40, buf);
-    CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408c0340_self*)self)->unk78, buf);
-    CombatPathDestinationLocation_LoadGame((CombatPathT*)((Struct_1408c0340_self*)self)->unk90, buf);
+    CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408c0340_self*)self)->searchPolicy, buf);
+    CombatPathDestinationLocation_LoadGame((CombatPathT*)((Struct_1408c0340_self*)self)->destination, buf);
     if (self->state == 6)
         CombatPath_Queue(self);
 }

@@ -12,7 +12,7 @@ struct Opaque_140d6ffe0_a3;
 namespace {
 // Struct_140d6ffe0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6ffe0_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* owner;                        // 08  src: GUESS (medium)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
@@ -39,7 +39,7 @@ extern "C" char vtbl_141a2d160[];
 
 extern "C" void* sub_140d6ffe0(Struct_140d6ffe0_a1* object /* src: GUESS (low) */, Opaque_140d6ffe0_a2* owner /* src: GUESS (low) */, Opaque_140d6ffe0_a3* val /* src: GUESS (low) */) {
     object->owner = owner;
-    object->unk00 = vtbl_141a2cf60;
+    object->vtbl = vtbl_141a2cf60;
     object->unk10 = 0;
 
     uint8_t unk26 = object->packedFlags;
@@ -53,7 +53,7 @@ extern "C" void* sub_140d6ffe0(Struct_140d6ffe0_a1* object /* src: GUESS (low) *
 
     _ReadWriteBarrier();
 
-    object->unk00 = vtbl_141a2d0e0;
+    object->vtbl = vtbl_141a2d0e0;
     object->unk18 = vtbl_141a2d160;
     char* buf = (char*)&object->inlineText;
     object->buffer = buf;

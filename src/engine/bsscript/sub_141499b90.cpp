@@ -7,7 +7,7 @@ namespace {
 // Struct_141499b90_pool: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141499b90_pool {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int allocatedSize;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* availNodes;  // 18  // src: FO4_PDB (confidence: high) (BSTBTreePolicy<BSFixedString,BSFixedString,BSTScrapSet<BSFixedString>::Entry,BSTObjectArenaScrapAlloc,128,0>::pAvailNodes)
 };
@@ -22,7 +22,7 @@ extern "C" char* sub_141499b90(Struct_141499b90_pool* pool /* src: GUESS (medium
         pool->availNodes = node->unk30;
     } else {
         node = (Struct_1414991b0*)((char* (*)(char*, unsigned long long))AllocateFromScrapHeap)((char*)pool, 0x80);
-        pool->unk0C += 6;  // src: GUESS (low) usage counter bump on allocation
+        pool->allocatedSize += 6;  // src: GUESS (low) usage counter bump on allocation
     }
     node->unk30 = 0;
     node->unk68 = 0;

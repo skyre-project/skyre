@@ -191,7 +191,7 @@ static_assert(sizeof(Struct_1415cad60_p2) == 0x80, "Struct_1415cad60_p2 layout")
 namespace {
 // Struct_1415cad60_w178: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cad60_w178 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
@@ -248,7 +248,7 @@ static_assert(sizeof(Struct_1415cad60_w1f8) == 0x68, "Struct_1415cad60_w1f8 layo
 namespace {
 // Struct_1415cad60_w1d8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cad60_w1d8 {
-    Struct_1415cad60_unk00* unk00;      // 00
+    Struct_1415cad60_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned char notCC;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -269,7 +269,7 @@ static_assert(sizeof(Struct_1415cad60_wE8) == 0xE0, "Struct_1415cad60_wE8 layout
 namespace {
 // Struct_1415cad60_t110: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cad60_t110 {
-    Struct_1415cad60_unk00* unk00;      // 00
+    Struct_1415cad60_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned char isVisible;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0xB1];
     unsigned char unkBA;  // BA
@@ -284,7 +284,7 @@ static_assert(sizeof(Struct_1415cad60_t110) == 0xE8, "Struct_1415cad60_t110 layo
 namespace {
 // Struct_1415cad60_w180: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cad60_w180 {
-    Struct_1415cad60_unk00_2* unk00;  // 00
+    Struct_1415cad60_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x80];
     unsigned long long currentAmount;           // 88  src: GUESS (low)
     unsigned long long maxAmount;           // 90  src: GUESS (low)
@@ -549,10 +549,10 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
             FindSizerItemFlags(self->sizer, self->salePriceText)[2] &= ~0x400u;
 
             Struct_1415cad60_w178* saleDisplay = (Struct_1415cad60_w178*)*(char**)&self->saleDisplay;
-            if (saleDisplay->unk00 == vtbl_141b583a0) {
+            if (saleDisplay->vtbl == vtbl_141b583a0) {
                 saleDisplay->isVisible = 1;
             } else {
-                (*(void (**)(char*, bool))(saleDisplay->unk00 + 0x28))((char*)saleDisplay, true);
+                (*(void (**)(char*, bool))(saleDisplay->vtbl + 0x28))((char*)saleDisplay, true);
             }
 
             FindSizerItemFlags(self->sizer, self->saleDisplay)[2] &= ~0x400u;
@@ -561,17 +561,17 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
 
     bool notCC = ((Struct_1415cad60_unk68*)self->itDesc)->unkE8 == 0;
     Struct_1415cad60_w1d8* w1d8 = self->bookmarkButton;
-    if ((char*)w1d8->unk00 == vtbl_141b59880)
+    if ((char*)w1d8->vtbl == vtbl_141b59880)
         w1d8->notCC = notCC;
     else
-        (*(void (**)(char*, bool))(w1d8->unk00)->unk28)((char*)w1d8, notCC);
+        (*(void (**)(char*, bool))(w1d8->vtbl)->unk28)((char*)w1d8, notCC);
 
     bool notCC2 = ((Struct_1415cad60_unk68*)self->itDesc)->unkE8 == 0;
     Struct_1415cad60_t110* bookmarkWidget = self->bookmarkText;
-    if ((char*)bookmarkWidget->unk00 == vtbl_141b599b8)
+    if ((char*)bookmarkWidget->vtbl == vtbl_141b599b8)
         bookmarkWidget->isVisible = notCC2;
     else
-        (*(void (**)(char*, bool))(bookmarkWidget->unk00)->unk28)((char*)bookmarkWidget, notCC2);
+        (*(void (**)(char*, bool))(bookmarkWidget->vtbl)->unk28)((char*)bookmarkWidget, notCC2);
 
     Struct_1415c9cc0* curItem = (Struct_1415c9cc0*)self->itDesc;
     if (!curItem->unkE8) {
@@ -852,7 +852,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     Struct_1415cad60_w180* progressBar = self->progressBar;
     progressBar->currentAmount = b0Val;
     progressBar->isBelowMax = b0Val < progressBar->maxAmount;
-    (*(void (**)(char*))(progressBar->unk00)->unk70)((char*)progressBar);
+    (*(void (**)(char*))(progressBar->vtbl)->unk70)((char*)progressBar);
 
     IDetailsPage_UpdateActionButtons((char*)self);
     if (self->isItemChanged)

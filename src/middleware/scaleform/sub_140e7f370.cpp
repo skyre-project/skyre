@@ -8,7 +8,7 @@ struct Struct_140e7f370_a1 {
     unsigned char _pad_0[0x10];
     void* buffer;  // 10  src: GUESS (low)
     unsigned char _pad_18[0xC0];
-    unsigned int unkD8;  // D8
+    unsigned int writePosition;  // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_140e7f370_a1) == 0xE0, "Struct_140e7f370_a1 layout");
@@ -24,7 +24,7 @@ struct PagedBuffer {
 }
 
 extern "C" void sub_140e7f370(Struct_140e7f370_a1* writer /* src: GUESS (medium) */, int16_t codeWord /* src: GUESS (medium) */) {
-    uint32_t pos = writer->unkD8;
+    uint32_t pos = writer->writePosition;
     PagedBuffer* buf = (PagedBuffer*)writer->buffer;
     buf->pages[pos >> 12][pos & 0xFFF] = codeWord;
     uint32_t next = pos + 1;

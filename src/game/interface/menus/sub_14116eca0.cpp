@@ -12,7 +12,7 @@ namespace {
 // Struct_14116eca0_message: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14116eca0_message {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* scaleformEvent;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116eca0_message) == 0x18, "Struct_14116eca0_message layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_14116eca0(void* src /* src: GUESS (medium) */, void* payload
     TagScope t;  // src: GUESS (low) (RAII guard, scope only)
     if (g_pUIMessageQueue) {
         Struct_14116eca0_message* message /* src: GUESS (medium) */ = (Struct_14116eca0_message*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIScaleformData);
-        message->unk10 = payload;
+        message->scaleformEvent = payload;
         g_pUIMessageQueue->AddMessage(src, 6, (IUIMessageData*)message);
     }
 }

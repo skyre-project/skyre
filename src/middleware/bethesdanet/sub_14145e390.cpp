@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14145e390_a1) == 0x2C8, "Struct_14145e390_a1 layout"
 namespace {
 // Struct_14145e390_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14145e390_v2 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
@@ -64,7 +64,7 @@ struct ScopedDeleter {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14145e390(Struct_14145e390_a1* self /* src: GUESS (medium) */) {
     Struct_14145e390_v2* result = (Struct_14145e390_v2*)g_bnet_ModDetails_dtor_pItem(0x2C8);
-    result->unk00 = vtbl_141b1cad0;
+    result->vtbl = vtbl_141b1cad0;
     Struct_14145e390_dst_sbo* dst_sbo = (Struct_14145e390_dst_sbo*)&result->callback;
     ((long long*)dst_sbo)[0] = 0;
     ((long long*)dst_sbo)[1] = 0;
@@ -96,6 +96,6 @@ extern "C" void* sub_14145e390(Struct_14145e390_a1* self /* src: GUESS (medium) 
     FixedString_FixedString_Move_60320((long long*)&result->unk98, (long long*)&self->unk98);
     result->unk2B8 = self->unk2B8;
     result->unk2C0 = self->unk2C0;
-    result->unk00 = vtbl_141b1cae8;
+    result->vtbl = vtbl_141b1cae8;
     return result;
 }

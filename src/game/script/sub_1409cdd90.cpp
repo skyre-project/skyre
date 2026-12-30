@@ -9,7 +9,7 @@ namespace {
 // Struct_1409cdd90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cdd90_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cdd90_obj) == 0x10, "Struct_1409cdd90_obj layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_1409cdd90(Container* self, __int64 context /* src: GUESS (lo
                 Struct_1409cdd90_obj* obj = (Struct_1409cdd90_obj*)*slot;  // src: GUESS (medium)
                 if (obj) {
                     // refcount at +8; release the object when this drops the last reference
-                    if (_InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1) {
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     }
                 }

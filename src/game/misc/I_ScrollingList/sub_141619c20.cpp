@@ -11,8 +11,8 @@ namespace {
 // Struct_141619c20_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141619c20_out {
     void* sizer;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int width;                 // 08  src: GUESS (low)
+    unsigned int height;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141619c20_out) == 0x10, "Struct_141619c20_out layout");
 }
@@ -51,7 +51,7 @@ extern "C" void* sub_141619c20(Struct_141619c20_out* out, UI_ScrollingList* pare
     BoxSizer* sizer = new BoxSizer((void*)parent);  // src: GUESS (medium)
     out->sizer = sizer;
     // default size 55.0f stored in both fields
-    out->unk0C = 0x425c0000;
-    out->unk08 = 0x425c0000;
+    out->height = 0x425c0000;
+    out->width = 0x425c0000;
     return out;
 }

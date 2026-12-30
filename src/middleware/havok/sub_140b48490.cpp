@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140b48490_a2_2) == 0x68, "Struct_140b48490_a2_2 layo
 namespace {
 // Struct_140b48490_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b48490_a2 {
-    Struct_140b48490_unk00* unk00;  // 00
+    Struct_140b48490_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     int xRes;                          // 20  src: GUESS (medium)
     int zRes;                          // 24  src: GUESS (medium)
@@ -61,7 +61,7 @@ extern "C" void* sub_140b48490(hkpCompressedSampledHeightFieldShape* self, Struc
     heightField->heightfieldType = 1;
     heightField->xRes = srcData->xRes;
     heightField->zRes = srcData->zRes;
-    (*(void (**)(void*, unsigned char*))(srcData->unk00)->unk70)(srcData, &flag);
+    (*(void (**)(void*, unsigned char*))(srcData->vtbl)->unk70)(srcData, &flag);
     int cellCount = heightField->zRes * heightField->xRes;
     *(unsigned char*)&heightField->triangleFlip = flag;
     *(int*)&heightField->heightCenter = srcData->heightCenter;
@@ -85,7 +85,7 @@ extern "C" void* sub_140b48490(hkpCompressedSampledHeightFieldShape* self, Struc
     heightField->storage.size = cellCount;
     for (; rowIdx < heightField->zRes; ++rowIdx) {
         for (int i = 0; i < heightField->xRes;) {
-            float x = (*(float (**)(void*, int, int))(srcData->unk00)->unk68)(srcData, i, rowIdx);
+            float x = (*(float (**)(void*, int, int))(srcData->vtbl)->unk68)(srcData, i, rowIdx);
             ++i;
             minHeight = x < minHeight ? x : minHeight;
             maxHeight = x > maxHeight ? x : maxHeight;
@@ -96,7 +96,7 @@ extern "C" void* sub_140b48490(hkpCompressedSampledHeightFieldShape* self, Struc
     int encRow = 0;
     for (; encRow < heightField->zRes; ++encRow) {
         for (int j = 0; j < heightField->xRes;) {
-            float x = (*(float (**)(void*, int, int))(srcData->unk00)->unk68)(srcData, j, encRow);
+            float x = (*(float (**)(void*, int, int))(srcData->vtbl)->unk68)(srcData, j, encRow);
             int idx = heightField->xRes * encRow + j;
             ++j;
             float q = (x - heightField->offset) / heightField->scale;

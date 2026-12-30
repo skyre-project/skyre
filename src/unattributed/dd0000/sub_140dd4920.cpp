@@ -41,7 +41,7 @@ struct Opaque_140dd4920_request;
 namespace {
 // Struct_140dd4920_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd4920_refObj {
-    Struct_140dd4920_unk00* unk00;      // 00
+    Struct_140dd4920_unk00* vtbl;      // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -79,12 +79,12 @@ extern "C" long long sub_140dd4920(GFxIMEManager* self /* src: GUESS (medium) */
                 ++refObj->refCount;
                 ++refObj->refCount;
                 GRefCountNTSImpl_Release(refObj);
-                if ((*(unsigned (**)(void*))(refObj->unk00)->unk160)(refObj) == 4) {
-                    (*(void (**)(void*))(refObj->unk00)->unk330)(refObj);
-                    char* refVtbl = (char*)refObj->unk00;  // src: GUESS (low)
+                if ((*(unsigned (**)(void*))(refObj->vtbl)->unk160)(refObj) == 4) {
+                    (*(void (**)(void*))(refObj->vtbl)->unk330)(refObj);
+                    char* refVtbl = (char*)refObj->vtbl;  // src: GUESS (low)
                     unsigned long long key = crt_wcslen(request);  // src: GUESS (low)
                     (*(void (**)(void*, void*, unsigned long long))(refVtbl + 0x350))(refObj, request, key);
-                    (*(void (**)(void*, void*, unsigned long long))(refObj->unk00)->unk348)(refObj, request, 0xFFFFFFFFFFFFFFFFull);
+                    (*(void (**)(void*, void*, unsigned long long))(refObj->vtbl)->unk348)(refObj, request, 0xFFFFFFFFFFFFFFFFull);
                 }
                 return GRefCountNTSImpl_Release(refObj);
             } else {

@@ -89,7 +89,7 @@ static_assert(sizeof(Struct_1414a85e0_store) == 0xC, "Struct_1414a85e0_store lay
 namespace {
 // Struct_1414a69c0_nameEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a69c0_nameEntry {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a69c0_nameEntry) == 0x8, "Struct_1414a69c0_nameEntry layout");
 }
@@ -546,7 +546,7 @@ bool BSScript__CompiledScriptLoader::LoadFunctionByName(char* arsName /* name sr
     // Name lookup failed: report the error through the store's vtable entry.
     if (!BSScript_Internal_ReadableStringTable_ReadString((CompiledScriptStringTable*)&this->readableStringTable, this->scriptStore, arsName)) {
         nameEntry = (Struct_1414a69c0_nameEntry*)(char**)this->scriptStore->StoreName();
-        BSScript_ErrorLogger_PostError_99f20(this->errorHandler, (char*)nameEntry->unk00, str_ErrorReadingFunctionNameFromStore, 3);
+        BSScript_ErrorLogger_PostError_99f20(this->errorHandler, (char*)nameEntry->name, str_ErrorReadingFunctionNameFromStore, 3);
         return false;
     }
     if (BSScript_CompiledScriptLoader_ReadFunctionData(this, (const char* const*)arsName, (Fn**)arpResult))

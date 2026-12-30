@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_141517ad0_container) == 0x128, "Struct_141517ad0_con
 namespace {
 // Struct_141517ad0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141517ad0_holder {
-    Struct_141517ad0_unk00* unk00;  // 00
+    Struct_141517ad0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x70];
     void* list;  // 78  src: GUESS (low)
 };
@@ -87,7 +87,7 @@ extern "C" unsigned int sub_141517ad0(void* node /* src: GUESS (medium) */, Stru
         if (root) {
             Struct_141517ad0_holder* holder = root->shaderProperty;  // src: GUESS (low)
             if (holder) {
-                if ((char*)(*(void* (**)(void*))(holder->unk00)->unk10)(holder) == BSLightingShaderProperty_ms_RTTI) {
+                if ((char*)(*(void* (**)(void*))(holder->vtbl)->unk10)(holder) == BSLightingShaderProperty_ms_RTTI) {
                     void* childBuf[20];  // src: GUESS (medium) batch of up to 20 entries
                     void* list = holder->list;  // src: GUESS (low)
                     unsigned int count = (*(unsigned int (**)(void*, void*, int))(*(char**)list + 0x58))(list, childBuf, 0x14);  // src: GUESS (low)

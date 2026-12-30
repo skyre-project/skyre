@@ -9,7 +9,7 @@ namespace {
 // Struct_140d8a4a0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8a4a0_v3 {
     unsigned char _pad_0[0x80];
-    long long unk80;  // 80
+    long long documentView;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8a4a0_v3) == 0x88, "Struct_140d8a4a0_v3 layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_140d8a4a0(GASFnCall* p) {
     __int64 result;
     double lineOffsetValue;
     if (lineIndex >= 0) {
-        __int64* documentViewPtr = textField ? (__int64*)&textField->unk80 : (__int64*)0x118;
+        __int64* documentViewPtr = textField ? (__int64*)&textField->documentView : (__int64*)0x118;
         __int64 lineOffset = GFxTextDocView_GetLineOffset(*documentViewPtr, lineIndex);
         result = (long long)fnCall->Result;
         if (lineOffset != -1) {

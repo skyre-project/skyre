@@ -19,9 +19,9 @@ namespace {
 // Struct_140f8aa00_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f8aa00_obj {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunction;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8aa00_obj) == 0x20, "Struct_140f8aa00_obj layout");
 }
@@ -132,8 +132,8 @@ unsigned long long BSAnimNotes::SaveBinary(void** arStream /* name src: FO4_PDB 
     NiObject_SaveBinary();
     Struct_140f8aa00_obj* obj = (Struct_140f8aa00_obj*)((void**)arStream)[0x54];  // src: GUESS (low)
     int flags = 2;  // src: GUESS (low) passed by pointer to the vtable call
-    unsigned int hits = (((unsigned int (*)(void*, void*, unsigned int, int*, int))obj->unk18))(obj, &this->numNotes, 2, &flags, 1);  // src: GUESS (medium)
-    obj->unk08 += hits;
+    unsigned int hits = (((unsigned int (*)(void*, void*, unsigned int, int*, int))obj->writeFunction))(obj, &this->numNotes, 2, &flags, 1);  // src: GUESS (medium)
+    obj->position += hits;
     unsigned int noteIdx = 0;  // src: GUESS (high) loop index over noteA
     if (this->numNotes) {
         do {

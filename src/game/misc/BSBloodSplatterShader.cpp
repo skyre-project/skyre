@@ -11,7 +11,7 @@ namespace {
 // Struct_14152dcd0_curValue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152dcd0_curValue {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long resourceView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14152dcd0_curValue) == 0x18, "Struct_14152dcd0_curValue layout");
 }
@@ -77,7 +77,7 @@ unsigned int BSBloodSplatterShader::SetupTechnique(int eventId /* src: GUESS (me
             if (g_BSBloodSplatterShader_index <= 0) {
                 curValue = ((long long)g_pNiSourceTexture_8->rendererTexture);
                 if (curValue)
-                    curValue = ((Struct_14152dcd0_curValue*)curValue)->unk10;
+                    curValue = ((Struct_14152dcd0_curValue*)curValue)->resourceView;
             } else {
                 curValue = g_BSBloodSplatterShader_SetupTechnique_data[6 * g_BSBloodSplatterShader_index];
             }

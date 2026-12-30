@@ -117,7 +117,7 @@ static_assert(sizeof(Struct_14109cec0_rtti) == 0x10, "Struct_14109cec0_rtti layo
 namespace {
 // Struct_14109cec0_v32: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14109cec0_v32 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
 };
@@ -419,10 +419,10 @@ done_rtti:
                 if (p) {
                     bhkRefObject_ctor(p);
                     constraint->unk18 = nullptr;
-                    constraint->unk00 = vtbl_141864f78;
+                    constraint->vtbl = vtbl_141864f78;
                     bhkConstraint_Init((void**)constraint, (char*)&cinfoRecord->constraintData);
                     ++bhkConstraint_iCount;
-                    constraint->unk00 = vtbl_141a8a0c0;
+                    constraint->vtbl = vtbl_141a8a0c0;
                     ++g_bhkBallAndSocketConstraint_count;
                 } else {
                     constraint = nullptr;
@@ -442,9 +442,9 @@ done_rtti:
                 if (p) {
                     bhkRefObject_ctor(p);
                     constraint->unk18 = nullptr;
-                    constraint->unk00 = vtbl_141864f78;
+                    constraint->vtbl = vtbl_141864f78;
                     ++bhkConstraint_iCount;
-                    constraint->unk00 = vtbl_141941580;
+                    constraint->vtbl = vtbl_141941580;
                     bhkConstraint_Init((void**)constraint, (char*)&cinfoRecord->constraintData);
                     ++bhkHingeConstraint_iCount;
                 } else {
@@ -465,9 +465,9 @@ done_rtti:
                 if (p) {
                     bhkRefObject_ctor(p);
                     constraint->unk18 = nullptr;
-                    constraint->unk00 = vtbl_141864f78;
+                    constraint->vtbl = vtbl_141864f78;
                     ++bhkConstraint_iCount;
-                    constraint->unk00 = vtbl_141a82c38;
+                    constraint->vtbl = vtbl_141a82c38;
                     bhkConstraint_Init((void**)constraint, (char*)&cinfoRecord->constraintData);
                     ++g_WeaponObject_Constrain_count;
                 } else {
@@ -488,9 +488,9 @@ done_rtti:
                 if (p) {
                     bhkRefObject_ctor(p);
                     constraint->unk18 = nullptr;
-                    constraint->unk00 = vtbl_141864f78;
+                    constraint->vtbl = vtbl_141864f78;
                     ++bhkConstraint_iCount;
-                    constraint->unk00 = vtbl_141a8a528;
+                    constraint->vtbl = vtbl_141a8a528;
                     bhkConstraint_Init((void**)constraint, (char*)&cinfoRecord->constraintData);
                     ++g_bhkRagdollConstraint_count;
                 } else {
@@ -511,9 +511,9 @@ done_rtti:
                 if (p) {
                     bhkRefObject_ctor(p);
                     constraint->unk18 = nullptr;
-                    constraint->unk00 = vtbl_141864f78;
+                    constraint->vtbl = vtbl_141864f78;
                     ++bhkConstraint_iCount;
-                    constraint->unk00 = vtbl_141a85b30;
+                    constraint->vtbl = vtbl_141a85b30;
                     bhkConstraint_Init((void**)constraint, (char*)&cinfoRecord->constraintData);
                     ++g_bhkMalleableConstraint_count;
                 } else {

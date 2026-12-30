@@ -16,7 +16,7 @@ namespace {
 // Struct_140ba83a0_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba83a0_body {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int damageMultiplier;  // E8  src: GUESS (low) (field of hkpRigidBody)
 };
 static_assert(sizeof(Struct_140ba83a0_body) == 0xEC, "Struct_140ba83a0_body layout");
 }
@@ -138,7 +138,7 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* gun /* src: GUESS (medium) */, 
 
     hkReferencedObject_RemoveReference((RefObj*)info.shape);
 
-    body->unkE8 = *(uint32_t*)&gun->damageMultiplier;
+    body->damageMultiplier = *(uint32_t*)&gun->damageMultiplier;
     if (gun->listeners.size > 0) {
         int i = 0;
         uintptr_t offset = 0;

@@ -18,7 +18,7 @@ struct Opaque_141612b50_val;
 namespace {
 // Struct_141612b50_element: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141612b50_element {
-    Struct_141612b50_unk00* unk00;  // 00
+    Struct_141612b50_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     void* item;  // 58  src: GUESS (medium)
 };
@@ -42,7 +42,7 @@ extern "C" unsigned long long sub_141612b50(Struct_141612b50_self* self /* src: 
         if ((unsigned long long)i < count) {
             Struct_141612b50_element* element = (Struct_141612b50_element*)*(char**)(begin + 8 * i);  // src: GUESS (medium) element at idx
             element->item = val;
-            (*(void (**)(void*))(element->unk00)->unk70)(element);
+            (*(void (**)(void*))(element->vtbl)->unk70)(element);
             char* element2 = ((char**)self->begin)[i];  // src: GUESS (medium) element re-fetched after the call
             return (*(unsigned long long (**)(void*))(*(char**)element2 + 0x70))(element2);
         }

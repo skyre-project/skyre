@@ -8,8 +8,8 @@
 namespace {
 // Struct_140ad8460_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad8460_a1 {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* buffer;                        // 00  src: GUESS (medium)
+    char isOwner;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140ad8460_a1) == 0x10, "Struct_140ad8460_a1 layout");
@@ -19,10 +19,10 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
 
 extern "C" void* sub_140ad8460(Struct_140ad8460_a1* self, int numBytes /* src: GUESS (medium) */) {
-    self->unk08 = 1;
+    self->isOwner = 1;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* unk00 = hkMemoryRouter_easyAlloc((void**)Value->heap, numBytes & 0xFFFFFFF0);
-    self->unk00 = unk00;
+    self->buffer = unk00;
     *(int*)unk00 = numBytes;
     return self;
 }

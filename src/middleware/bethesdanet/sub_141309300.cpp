@@ -5,7 +5,7 @@ namespace {
 // Struct_141309300_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141309300_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* unk20;                        // 20
 };
 static_assert(sizeof(Struct_141309300_a1) == 0x28, "Struct_141309300_a1 layout");
@@ -34,7 +34,7 @@ struct LockGuard {
 }
 
 extern "C" void sub_141309300(Struct_141309300_a1* self /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */, int state /* src: GUESS (medium) */) {
-    LockGuard g((char*)&self->unk18);
+    LockGuard g((char*)&self->lock);
     if (g.p) ((void (*)(void*))bnet_SharedMutex_lock)(g.p);
     Struct_141309300_ptr* ptr = (Struct_141309300_ptr*)self->unk20;
     FixedString_assign_080c0(ptr, text);

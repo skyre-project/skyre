@@ -7,7 +7,7 @@ namespace {
 // Struct_140dcf7a0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dcf7a0_v3 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char snapshotData[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcf7a0_v3) == 0x70, "Struct_140dcf7a0_v3 layout");
 }
@@ -44,7 +44,7 @@ extern "C" long long sub_140dcf7a0(GASFnCall* fnCall) {
             void* colorArgument = GASFnCall_Arg(fnCall, 0);
             int color = ((unsigned (*)(void*, unsigned long long))GASValue_ToUInt32)(colorArgument, (unsigned long long)fnCall->Env);
             ((unsigned char*)&color)[3] = 0xFF;
-            return GFxStaticTextSnapshotData_SetSelectColor(((Struct_140dcf7a0_v3*)snapshotObject)->unk68, &color);
+            return GFxStaticTextSnapshotData_SetSelectColor(((Struct_140dcf7a0_v3*)snapshotObject)->snapshotData, &color);
         }
     }
     return result;

@@ -6,9 +6,9 @@ namespace {
 // Struct_1405d96e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d96e0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d96e0_self) == 0x20, "Struct_1405d96e0_self layout");
 }
@@ -26,11 +26,11 @@ struct TagScope {
 
 extern "C" void sub_1405d96e0(Struct_1405d96e0_self* self, unsigned idx /* src: GUESS (medium) */) {
     TagScope scope(0x5F);
-    unsigned* sizePtr = (unsigned*)&self->unk18;  // src: GUESS (medium)
+    unsigned* sizePtr = (unsigned*)&self->entryCount;  // src: GUESS (medium)
     unsigned count = *sizePtr;  // src: GUESS (medium)
     unsigned tailCount = count - idx - 1;  // src: GUESS (medium)
     // Move at most one element's worth of tail; the array shifts down over idx.
     unsigned moveCount = tailCount < 1 ? tailCount : 1;  // src: GUESS (medium)
-    BSTArrayBase_MoveItems(sizePtr, self->unk08, idx, count - moveCount, moveCount, 4);
+    BSTArrayBase_MoveItems(sizePtr, self->entries, idx, count - moveCount, moveCount, 4);
     --*sizePtr;
 }

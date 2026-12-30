@@ -36,8 +36,8 @@ namespace {
 // Struct_14055cc60_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055cc60_refHolder {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055cc60_refHolder) == 0x2C, "Struct_14055cc60_refHolder layout");
 }
@@ -330,8 +330,8 @@ L8:
 L9: {
     long long result = (long long)refHolder;
     if (refHolder) {
-        char* helperObj = (char*)&refHolder->unk20;  // src: GUESS (medium)
-        int oldCount = _InterlockedExchangeAdd((volatile long*)&refHolder->unk28, -1);  // src: GUESS (medium)
+        char* helperObj = (char*)&refHolder->handleRefObject;  // src: GUESS (medium)
+        int oldCount = _InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1);  // src: GUESS (medium)
         unsigned refCountAfter = oldCount - 1;  // src: GUESS (medium)
         result = refCountAfter;
         // release the helper when its refcount reaches a 0x400 boundary

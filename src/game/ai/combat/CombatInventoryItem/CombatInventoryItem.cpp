@@ -19,7 +19,7 @@ namespace {
 // Struct_14082cd30_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082cd30_item {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_14082cd30_item) == 0x20, "Struct_14082cd30_item layout");
 }
@@ -77,7 +77,7 @@ void CombatInventoryItem::Destruct() {
     CombatInventoryItem* self = this;
     (*(const void**)self) = vtbl_141947468;
     try {
-        if (self->item != nullptr && *((char*)((Struct_14082cd30_item*)self->item)->unk1A) == '.' && TESForm_IsCreated(self->item)) {  // retail: rcx = item
+        if (self->item != nullptr && *((char*)((Struct_14082cd30_item*)self->item)->formType) == '.' && TESForm_IsCreated(self->item)) {  // retail: rcx = item
             BGSSaveLoadGame* worldState = (BGSSaveLoadGame*)pSaveLoadGame;  // src: GUESS (medium)
             if (worldState == 0 || ((*(volatile unsigned int*)&worldState->globalFlags >> 1) & 1) == 0)
                 BGSCreatedObjectManager_DecrementRef(BGSCreatedObjectManager_pInstance, self->item);  // BGSCreatedObjectManager::DecrementRef

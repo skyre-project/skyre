@@ -22,7 +22,7 @@ namespace {
 // Struct_141621fb0_cb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141621fb0_cb {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char eventHandler[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141621fb0_cb) == 0x18, "Struct_141621fb0_cb layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_141621a00_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141621a00_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141621a00_arr) == 0x18, "Struct_141621a00_arr layout");
 }
@@ -210,7 +210,7 @@ void MissingContent::PopulateList(void* a2, Opaque_141621a00_a3__p* a3__p, int a
                 unsigned elemIdx;
                 {
                     FunctorGuard fg(((char*)arr));
-                    elemIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &fg.f, arr->unk08, 0x10);
+                    elemIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->arraySize, &fg.f, arr->capacity, 0x10);
                 }
                 if (elemIdx != 0xFFFFFFFFu) {
                     BSStr* elem = (BSStr*)(*(char**)arr + ((u64)elemIdx << 4));
@@ -447,7 +447,7 @@ no_tex:
         fn.self = nullptr;
     }
 
-    *(char**)&this->eventHandler = (char*)((Struct_141621fb0_cb*)cb)->unk10;
+    *(char**)&this->eventHandler = (char*)((Struct_141621fb0_cb*)cb)->eventHandler;
     Opaque_141621be0_buf* old108 = (Opaque_141621be0_buf*)this->eventHandlerControl;
     this->eventHandlerControl = cb;
     if (old108) {

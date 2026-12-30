@@ -12,7 +12,7 @@ namespace {
 // Struct_1415f2210_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f2210_this {
     unsigned char _pad_0[0x5C];
-    float unk5C;  // 5C
+    float textPadding;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f2210_this) == 0x60, "Struct_1415f2210_this layout");
 }
@@ -67,7 +67,7 @@ void UI_Button3::SetText(const char* text /* src: GUESS (high) */) {
     UIComponent_SetLabelText((UI_Text*)childSlot, text);
     float pref = ((float (*)(void*))(*(void***)childSlot)[0x58 / 8])(childSlot);  // src: GUESS (medium) (preferred size of child)
     float leftEdge = this->left;  // src: GUESS (medium) (label rect left edge)
-    float pad = ((Struct_1415f2210_this*)this)->unk5C;  // src: GUESS (low) (horizontal padding)
+    float pad = ((Struct_1415f2210_this*)this)->textPadding;  // src: GUESS (low) (horizontal padding)
     if (!(this->right - leftEdge >= pad + pref)) {
         float r[4];  // src: GUESS (medium) (replacement label rect)
         r[0] = leftEdge;

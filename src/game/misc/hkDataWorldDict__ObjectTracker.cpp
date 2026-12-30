@@ -56,7 +56,7 @@ namespace {
 // Struct_140c61d60_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c61d60_obj {
     unsigned char _pad_0[0xA];
-    short unk0A;  // 0A
+    short refCount;  // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c61d60_obj) == 0xC, "Struct_140c61d60_obj layout");
 }
@@ -253,7 +253,7 @@ void hkDataWorldDict__ObjectTracker::removeClassContent(char* classRef /* src: G
                 if ((char*)trackerObj->topLevelObject == (char*)obj)
                     trackerObj->topLevelObject = 0;
                 obj = (Struct_140c61d60_obj*)*(char**)((char*)data + off);
-                if (obj->unk0A > 0) {
+                if (obj->refCount > 0) {
                     void* stream[4];
                     char buf[512];
                     hkErrStream_ctor(stream, buf, 0x200);

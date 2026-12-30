@@ -9,7 +9,7 @@ namespace {
 // Struct_140b06cb0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b06cb0_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkbComputeRotationFromAxisAngleModifier)
 };
 static_assert(sizeof(Struct_140b06cb0_v3) == 0xA, "Struct_140b06cb0_v3 layout");
 }
@@ -22,6 +22,6 @@ extern "C" void* sub_140b06cb0(hkbComputeRotationFromAxisAngleModifier* mod /* s
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b06cb0_v3* clone = (Struct_140b06cb0_v3*)(char*)obj->blockAlloc(0x80);
-    clone->unk08 = 0x80;
+    clone->memSizeAndFlags = 0x80;
     return hkbComputeRotationFromAxisAngleModifier_ctor_06c30(clone, mod);
 }

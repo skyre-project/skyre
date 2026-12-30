@@ -8,7 +8,7 @@ namespace {
 // Struct_14153dd50_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14153dd50_ctx {
     void* renderObj;                        // 00  src: GUESS (low)
-    char unk08;                         // 08
+    char isEnabled;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14153dd50_ctx) == 0x10, "Struct_14153dd50_ctx layout");
@@ -39,7 +39,7 @@ extern "C" int sub_14153dd50(Struct_14153dd50_ctx* ctx /* src: GUESS (medium) */
                              int inValue /* src: GUESS (low) */,
                              int targetIndex /* src: GUESS (low) */) {
     s64 resultValue = inValue;  // src: GUESS (low) returned sign-extended at the end
-    if (!ctx->unk08)
+    if (!ctx->isEnabled)
         return inValue;
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, targetIndex, 3, 1);
     float scale = fReflectionsIntensityScale_Display * kFloat_0p8_copy2;  // src: GUESS (medium)

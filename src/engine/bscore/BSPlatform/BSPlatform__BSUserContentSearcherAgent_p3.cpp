@@ -12,7 +12,7 @@ struct MemoryManager;
 namespace {
 // Struct_14132b910_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132b910_ctx {
-    void* unk00;  // 00
+    void* manager;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132b910_ctx) == 0x8, "Struct_14132b910_ctx layout");
 }
@@ -190,7 +190,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::RequestListBookmarkedContent(cha
         {
             CallbackObj cb((char*)this);
             Struct_14132b910_ctx* ctx = (Struct_14132b910_ctx*)(((void*** (*)())sub_1412b71c0)());
-            sub_1412e3590(&ret, ctx->unk00, &req, &cb);
+            sub_1412e3590(&ret, ctx->manager, &req, &cb);
         }
         result = ret.handle;
         if (result != -1) {

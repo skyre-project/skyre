@@ -27,7 +27,7 @@ namespace {
 // Struct_1412036d0_copied: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412036d0_copied {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412036d0_copied) == 0x10, "Struct_1412036d0_copied layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_141203b50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141203b50_self {
     unsigned char _pad_0[0x2B];
-    unsigned char unk2B[0x5];  // 2B  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x5];  // 2B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141203b50_self) == 0x30, "Struct_141203b50_self layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_141203c00_old: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141203c00_old {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141203c00_old) == 0x10, "Struct_141203c00_old layout");
 }
@@ -134,7 +134,7 @@ Struct_1411b6600* BSVirtualPathingNode::Construct_1412036d0(Struct_1411b6f20* sr
     dst->actionAtNode = (MovementMessageActivateDoor*)src->activateDoorMessage;
     Opaque_1412036d0_copied* copied = (Opaque_1412036d0_copied*)src->activateDoorMessage;  // src: GUESS (medium)
     if (copied)
-        _InterlockedIncrement((volatile long*)((Struct_1412036d0_copied*)copied)->unk08);  // refcount at +8 of the shared object
+        _InterlockedIncrement((volatile long*)((Struct_1412036d0_copied*)copied)->refCount);  // refcount at +8 of the shared object
     return dst;  // src: GUESS (low)
 }
 
@@ -289,13 +289,13 @@ char BSVirtualPathingNode::SetLocation(void* arLocation__p) {
     SKD_FN(141203b50);
     Rec* self /* src: GUESS (high) */ = (Rec*)this;
     const Rec* arLocation /* name src: FO4_PDB */ = (const Rec*)arLocation__p;
-    unsigned char flags = *((unsigned char*)((Struct_141203b50_self*)self)->unk2B);  // src: GUESS (medium)
+    unsigned char flags = *((unsigned char*)((Struct_141203b50_self*)self)->flags);  // src: GUESS (medium)
     BSPathingLocation_assign(self, arLocation);
     unsigned char newFlags = flags | 2;  // src: GUESS (medium)
     char result = ((char (*)(char*))BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self);  // src: GUESS (medium)
     if (result)
         newFlags |= 1;
-    *((unsigned char*)((Struct_141203b50_self*)self)->unk2B) = newFlags;
+    *((unsigned char*)((Struct_141203b50_self*)self)->flags) = newFlags;
     return result;
 }
 
@@ -324,7 +324,7 @@ char BSVirtualPathingNode::GetActionAtNode(void* dst__p) {
         dst->ptr = src;
         if (old) {
             // Last reference dropped on the old object: call its release slot.
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_141203c00_old*)old)->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)((Struct_141203c00_old*)old)->refCount, -1) == 1)
                 ((PolymorphicObject*)old)->DeletingDtor(1);
         }
     }

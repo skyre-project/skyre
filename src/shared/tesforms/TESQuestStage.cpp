@@ -11,7 +11,7 @@ namespace {
 // Struct_1403e1640_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e1640_out {
     unsigned short dataWord;               // 00  src: GUESS (low)
-    char unk02;                         // 02
+    char stageFlags;                         // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1403e1640_out) == 0x8, "Struct_1403e1640_out layout");
@@ -75,7 +75,7 @@ void TESQuestStage::Load(TESFile* self /* src: GUESS (high) */) {
             unsigned short dataWord = 0;  // src: GUESS (low)
             self->ReadData(&dataWord, 2u);
             out->dataWord = (unsigned char)dataWord;
-            out->unk02 = (char)(unsigned char)(dataWord >> 8);
+            out->stageFlags = (char)(unsigned char)(dataWord >> 8);
         } else {
             sub_1403e21a0(self, out);
         }

@@ -7,7 +7,7 @@ namespace {
 // Struct_1408589c0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408589c0_dst {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char maxAngle[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408589c0_dst) == 0x10, "Struct_1408589c0_dst layout");
 }
@@ -20,5 +20,5 @@ void CombatTargetLocationAngle::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* 
     apLoadGameBuffer->LoadDataEndian(dst, 4u);  // four consecutive 4-byte reads
     apLoadGameBuffer->LoadDataEndian(&dst->unk04, 4u);
     apLoadGameBuffer->LoadDataEndian(&dst->unk08, 4u);
-    apLoadGameBuffer->LoadDataEndian(((Struct_1408589c0_dst*)dst)->unk0C, 4u);
+    apLoadGameBuffer->LoadDataEndian(((Struct_1408589c0_dst*)dst)->maxAngle, 4u);
 }

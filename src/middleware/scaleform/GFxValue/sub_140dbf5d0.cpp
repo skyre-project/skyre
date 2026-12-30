@@ -9,7 +9,7 @@ namespace {
 // Struct_140dbf5d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbf5d0_v3 {
     unsigned char _pad_0[0x150];
-    void* unk150;  // 150
+    void* userEventHandler;  // 150  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbf5d0_v3) == 0x158, "Struct_140dbf5d0_v3 layout");
 }
@@ -26,13 +26,13 @@ extern "C" void sub_140dbf5d0(GASFnCall* fnCall) {
     GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->T = 0;
     Struct_140dbf5d0_v3* movieRoot = (Struct_140dbf5d0_v3*)((char* (*)(char*))(void*)GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
-    char* unk150 = (char*)movieRoot->unk150;
+    char* unk150 = (char*)movieRoot->userEventHandler;
     if (unk150) {
         int mouseIndex = 0;
         if (fnCall->NArgs >= 1) {
             char* argumentSlot = (char*)GASFnCall_Arg(fnCall, 0);
             mouseIndex = ((unsigned long long (*)(char*, char*))(void*)GASValue_ToUInt32)(argumentSlot, (char*)fnCall->Env);
-            unk150 = (char*)movieRoot->unk150;
+            unk150 = (char*)movieRoot->userEventHandler;
         }
         struct Ev {
             long long k;

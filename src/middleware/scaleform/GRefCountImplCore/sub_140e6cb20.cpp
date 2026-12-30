@@ -7,8 +7,8 @@
 namespace {
 // Struct_140e6cb20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6cb20_cur {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* vtbl;                        // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e6cb20_cur) == 0x10, "Struct_140e6cb20_cur layout");
@@ -23,9 +23,9 @@ extern "C" void sub_140e6cb20(GImageInfoBaseImpl* imageInfo /* src: GUESS (low) 
         (*(void (**)(void*, void*))(*(char**)obj + 0x58))(obj, owner);
         Struct_140e6cb20_cur* cur = (Struct_140e6cb20_cur*)*slot;
         if (cur) {
-            if (_InterlockedExchangeAdd((volatile long*)&cur->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&cur->refCount, -1) == 1) {
                 if (cur)
-                    (*(void (**)(void*, uint32_t))(cur->unk00))(cur, 1);
+                    (*(void (**)(void*, uint32_t))(cur->vtbl))(cur, 1);
             }
         }
         *slot = nullptr;

@@ -47,7 +47,7 @@ struct Variant {
 // Struct_1409c02d0_bound: a record only this function uses (the object at binding+0x20); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1409c02d0_bound {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char hashMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c02d0_bound) == 0x10, "Struct_1409c02d0_bound layout");
 // Struct_1409c02d0_elem: a record only this function uses (one 0x18-byte element of the scrap array); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
@@ -297,7 +297,7 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                     }
                     if (SkyrimScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(binding, value, objType, propName, false, &var.v)) {
                         char dummy;
-                        BSTScatterTable_Insert_bf8f0(((Struct_1409c02d0_bound*)binding->propertyValues)->unk08, propName, &var.v, &dummy);
+                        BSTScatterTable_Insert_bf8f0(((Struct_1409c02d0_bound*)binding->propertyValues)->hashMap, propName, &var.v, &dummy);
                     }
                 } else {
                     ScrapElemArray elemArr;
@@ -321,7 +321,7 @@ extern "C" int sub_1409c02d0(PropertyBindContext* binding /* src: GUESS (low) */
                         ScopedVariant arrVar(info.type);
                         BSScript_Variable_FromArray((char*)&arrVar.v, (void**)&arrObj.p);
                         char dummy2;
-                        BSTScatterTable_Insert_bf8f0(((Struct_1409c02d0_bound*)binding->propertyValues)->unk08, propName, &arrVar.v, &dummy2);
+                        BSTScatterTable_Insert_bf8f0(((Struct_1409c02d0_bound*)binding->propertyValues)->hashMap, propName, &arrVar.v, &dummy2);
                     } else {
                         FixedStr errObjName;
                         errObjName.data = nullptr;

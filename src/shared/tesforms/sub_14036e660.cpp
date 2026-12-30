@@ -39,7 +39,7 @@ extern "C" char sub_14036e660() {
     {
         // TLS debug flag gates the log line
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-        if (tls->unk600) {
+        if (tls->systemOutput) {
             const char* stateName = "On";  // src: GUESS (high) log label for state
             if (!state)
                 stateName = "Off";

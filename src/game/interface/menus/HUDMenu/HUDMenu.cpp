@@ -52,7 +52,7 @@ namespace {
 // Struct_140932540_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140932540_DAT_143230778 {
     unsigned char _pad_0[0x9C0];
-    void* unk9C0;  // 9C0
+    void* skills;  // 9C0  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_140932540_DAT_143230778) == 0x9C8, "Struct_140932540_DAT_143230778 layout");
 }
@@ -380,7 +380,7 @@ HUDMenu* HUDMenu::Construct() {
 
         unsigned int out1 = 0;  // src: GUESS (low)
         float out2 = 0.0f;  // src: GUESS (low)
-        CharacterProgression_GetLevelInfo((unsigned int**)((Struct_140932540_DAT_143230778*)g_pPlayer)->unk9C0, &out1, &out2);
+        CharacterProgression_GetLevelInfo((unsigned int**)((Struct_140932540_DAT_143230778*)g_pPlayer)->skills, &out1, &out2);
         *(unsigned int*)&item7->levelPoints = out1;
 
         StealthMeter* item8 = (StealthMeter*)AllocMem(0x98);  // src: GUESS (low)

@@ -22,7 +22,7 @@ namespace {
 // Struct_140ac5f00_memberInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac5f00_memberInfo {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char typeName[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* subType;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac5f00_memberInfo) == 0x28, "Struct_140ac5f00_memberInfo layout");
@@ -86,7 +86,7 @@ void hkTrackerArrayLayoutHandler::calcReferencedTypes_140ac5f00(void* a2__p, voi
 
     char* attrOut;
     if (!hkTrackerSnapshot_findExactAllocation((char*)snapshot, dataPtr)) {
-        if (!*hkSubString_equals_bb490(&a2->memberInfo->unk08, &attrOut, "hkInplaceArray"))
+        if (!*hkSubString_equals_bb490(&a2->memberInfo->typeName, &attrOut, "hkInplaceArray"))
             return;
         if ((unsigned long long)(dataPtr - (long long)arr - 0x10) > 0x10)
             return;

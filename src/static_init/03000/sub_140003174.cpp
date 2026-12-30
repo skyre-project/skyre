@@ -10,7 +10,7 @@ namespace {
 // Struct_140003174_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140003174_dst {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
+    unsigned int channelMask;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140003174_dst) == 0x18, "Struct_140003174_dst layout");
 }
@@ -34,7 +34,7 @@ extern "C" unsigned short* sub_140003174(const unsigned short* pSourceFormat /* 
             dst[9] = pSourceFormat[7];
             unsigned mask = XAPOBaseWaveHlpNameSpace_ChannelMaskFromWaveFormat(pSourceFormat, 1);
             dst[8] = 0x16;
-            *(unsigned*)&((Struct_140003174_dst*)dst)->unk14 = mask;
+            *(unsigned*)&((Struct_140003174_dst*)dst)->channelMask = mask;
             dst[0] = 0xfffe;
             GUID_ g;
             _mm_storeu_si128((__m128i*)&g, _mm_loadu_si128((const __m128i*)&DAT_141a21300));

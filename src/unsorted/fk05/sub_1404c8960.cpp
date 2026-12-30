@@ -9,7 +9,7 @@ namespace {
 // Struct_1404c8960_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c8960_item {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char data[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1404c8960_item) == 0x48, "Struct_1404c8960_item layout");
 }
@@ -157,7 +157,7 @@ extern "C" uintptr_t sub_1404c8960(TESObjectCELL* cell /* src: GUESS (low) */, C
 
     while (cur != end2) {
         Struct_1404c8960_item* item = (Struct_1404c8960_item*)cur->value;
-        uintptr_t key = *(uintptr_t*)&item->unk40;
+        uintptr_t key = *(uintptr_t*)&item->data;
         if (key && key == context->target) {
             ScrapArray* arr = context->arr;
             unsigned int idx = 0xFFFFFFFF;

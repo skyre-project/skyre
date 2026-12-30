@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1415c2c50_unk00) == 0x30, "Struct_1415c2c50_unk00 la
 namespace {
 // Struct_1415c2c50_imgObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c2c50_imgObj {
-    Struct_1415c2c50_unk00* unk00;      // 00
+    Struct_1415c2c50_unk00* vtbl;      // 00  src: GUESS (medium)
     bool showSale;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -117,17 +117,17 @@ extern "C" void sub_1415c2c50(Struct_1415c2c50_self* self /* src: GUESS (medium)
         UI_Text_SetText((UI_Text*)self->textObj, &s);
 
         Struct_1415c2c50_imgObj* textObj = self->textObj;  // src: GUESS (medium)
-        if (textObj->unk00 == (void*)vtbl_141b599b8) {
+        if (textObj->vtbl == (void*)vtbl_141b599b8) {
             textObj->showSale = showSale;
         } else {
-            (*(void (**)(char*, unsigned int))(textObj->unk00)->unk28)((char*)textObj, showSale);
+            (*(void (**)(char*, unsigned int))(textObj->vtbl)->unk28)((char*)textObj, showSale);
         }
 
         Struct_1415c2c50_imgObj* imgObj = self->imgObj;  // src: GUESS (medium)
-        if (imgObj->unk00 == (void*)vtbl_141b59880) {
+        if (imgObj->vtbl == (void*)vtbl_141b59880) {
             imgObj->showSale = showSale;
         } else {
-            (*(void (**)(char*, unsigned int))(imgObj->unk00)->unk28)((char*)imgObj, showSale);
+            (*(void (**)(char*, unsigned int))(imgObj->vtbl)->unk28)((char*)imgObj, showSale);
         }
 
         self->isDirty = true;

@@ -12,7 +12,7 @@ namespace {
 // Struct_1412a5a10_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a5a10_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a5a10_a3) == 0x40, "Struct_1412a5a10_a3 layout");
 }
@@ -107,10 +107,10 @@ extern "C" unsigned long long sub_1412a5a10(void** owner /* src: GUESS (medium) 
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, "bnet::Legal::AcceptLegalDocument", 0, 0);
         }
     }
-    void* unk38 = object->unk38;
+    void* unk38 = object->callable;
     if (unk38) {
         (*(void (**)(void*, bool))(*(uint64_t*)unk38 + 0x20))(unk38, unk38 != (void*)object);
-        object->unk38 = nullptr;
+        object->callable = nullptr;
     }
     return handle;
 }

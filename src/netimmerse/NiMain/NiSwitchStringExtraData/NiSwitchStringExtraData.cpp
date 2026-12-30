@@ -301,7 +301,7 @@ NiSwitchStringExtraData* NiSwitchStringExtraData::DeletingDtor(unsigned int dele
 NiSwitchStringExtraData* NiSwitchStringExtraData::CreateObject_140f16bb0() {
     SKD_FN(140f16bb0);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);
-    unsigned* tag = &tls->allocTag;
+    unsigned* tag = &tls->memContext;
     TagGuard g(tag);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

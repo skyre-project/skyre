@@ -94,7 +94,7 @@ namespace {
 // Struct_14157b440_p1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157b440_p1 {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* material;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157b440_p1) == 0x80, "Struct_14157b440_p1 layout");
 }
@@ -221,7 +221,7 @@ void BSLightingShaderPropertyUShortController::GetTargetFloatValue_14157b440(flo
     uint32_t idx = this->type;
     uint32_t mapped = g_BSLightingShaderPropertyUShortController_GetTargetFloatValue_data[idx];
     Struct_14157b440_p1* targetHolder = (Struct_14157b440_p1*)this->target;
-    uint16_t* arr = (uint16_t*)targetHolder->unk78;
+    uint16_t* arr = (uint16_t*)targetHolder->material;
     *out = arr[mapped];
 }
 

@@ -6,7 +6,7 @@ namespace {
 // Struct_1412f59f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f59f0_p {
     unsigned char _pad_0[0xD9C0];
-    unsigned int unkD9C0;  // D9C0
+    unsigned int environment;  // D9C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f59f0_p) == 0xD9C4, "Struct_1412f59f0_p layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1412f59f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f59f0_v8 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f59f0_v8) == 0x1A78, "Struct_1412f59f0_v8 layout");
 }
@@ -38,8 +38,8 @@ extern "C" void sub_1412f59f0(Q* object /* src: GUESS (low) */, void* eventType 
     JsonWriter_BeginObject_Named(object, "metadata");
     JsonWriter_WriteTextMember((void*)object, "eventType", eventType);
     Struct_1412f59f0_v8* globalContext = (Struct_1412f59f0_v8*)bnet_GetGlobalContext();
-    Struct_1412f59f0_p* p = (Struct_1412f59f0_p*)globalContext->unk1A70;
-    unsigned int id = p->unkD9C0;
+    Struct_1412f59f0_p* p = (Struct_1412f59f0_p*)globalContext->network;
+    unsigned int id = p->environment;
     void* environmentName = bnet_Telemetry_GetEnvironmentName(id);
     JsonWriter_WriteTextMember((void*)object, "gameEnvironment", environmentName);
     void* librarySettings = bnet_GetLibrarySettings();

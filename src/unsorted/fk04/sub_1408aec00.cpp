@@ -7,7 +7,7 @@ namespace {
 // Struct_1408aec00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aec00_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aec00_a1) == 0x10, "Struct_1408aec00_a1 layout");
 }
@@ -55,7 +55,7 @@ extern "C" unsigned sub_1408aec00(Struct_1408aec00_a1* container /* src: GUESS (
         RefObj* p = *handle;
         if (p)
             _InterlockedIncrement(&p->refCount);
-        RefObj** data = (*(int32_t*)container < 0) ? (RefObj**)&container->unk08 : (RefObj**)container->unk08;
+        RefObj** data = (*(int32_t*)container < 0) ? (RefObj**)&container->entries : (RefObj**)container->entries;
         data[idx] = p;
         Release(p);  // retail +0x7c: the temporary is released after the store
     }

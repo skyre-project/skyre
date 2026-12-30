@@ -5,7 +5,7 @@
 namespace {
 // Struct_1405889a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405889a0_slot {
-    void* unk00;  // 00
+    void* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405889a0_slot) == 0x8, "Struct_1405889a0_slot layout");
 }
@@ -20,8 +20,8 @@ extern "C" char DAT_141b58020[];
 extern "C" void sub_1405889a0(Struct_1405889a0_slot* slot /* src: GUESS (medium) */, Opaque_1405889a0_target* target /* src: GUESS (low) */) {
     try {
         char* str = str_Empty_19;  // src: GUESS (medium) default string when *slot is null
-        if (slot->unk00)
-            str = (char*)slot->unk00;
+        if (slot->path)
+            str = (char*)slot->path;
         BSPlatform_ContentId_SetFromPath(target, str);
     } catch (...) {
         throw;

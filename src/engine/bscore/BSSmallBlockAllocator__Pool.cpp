@@ -8,7 +8,7 @@ namespace {
 // Struct_140ceb0b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ceb0b0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ceb0b0_self) == 0x28, "Struct_140ceb0b0_self layout");
 }
@@ -35,5 +35,5 @@ void* BSSmallBlockAllocator__Pool::Pool() {
 void BSSmallBlockAllocator__Pool::Destruct_140ceb0b0() {
     SKD_FN(140ceb0b0);
     Opaque_140ceb0b0_self* self = (Opaque_140ceb0b0_self*)this;
-    DeleteCriticalSection((CRITICAL_SECTION*)((Struct_140ceb0b0_self*)self)->unk20);
+    DeleteCriticalSection((CRITICAL_SECTION*)((Struct_140ceb0b0_self*)self)->criticalSection);
 }

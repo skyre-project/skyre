@@ -8,7 +8,7 @@ struct Struct_140bc5f70_queue {
     unsigned char _pad_4[0x4];
     char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc5f70_queue) == 0x30, "Struct_140bc5f70_queue layout");
 }
@@ -22,7 +22,7 @@ extern "C" void sub_140bc5f70(Struct_140bc5f70_queue* queue /* src: GUESS (mediu
     char* data = (char*)&queue->entries;  // src: GUESS (medium)
     if (flags >= 0)
         data = queue->entries;
-    unsigned int* count = (unsigned int*)&queue->unk28;  // src: GUESS (medium)
+    unsigned int* count = (unsigned int*)&queue->count;  // src: GUESS (medium)
     if (data) {
         // Only tear down entries when the array has a data pointer.
         if (flags >= 0)

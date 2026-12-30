@@ -14,7 +14,7 @@ namespace {
 // Struct_140a28f20_bindTarget: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140a28f20_bindTarget {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a28f20_bindTarget) == 0x10, "Struct_140a28f20_bindTarget layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a28f20_recSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a28f20_recSlot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a28f20_recSlot) == 0x10, "Struct_140a28f20_recSlot layout");
 }
@@ -133,14 +133,14 @@ extern "C" Variant* sub_140a28f20(Variant* out /* src: GUESS (medium) */, TESObj
     void* typeTable = ((BSScript__IVirtualMachine*)resolver)->GetObjectHandlePolicy1();  // src: GUESS (low)
     void* entry = (void*)((BSScript__IObjectHandlePolicy*)typeTable)->GetHandleForObject(0x3E, (void*)source);  // src: GUESS (low)
 
-    if (!((BSScript__IVirtualMachine*)resolver)->FindBoundObject((uint64_t)entry, (const char*)(((Struct_140a28f20_bindTarget*)bindTarget)->unk08), (void*)&recSlot) &&
+    if (!((BSScript__IVirtualMachine*)resolver)->FindBoundObject((uint64_t)entry, (const char*)(((Struct_140a28f20_bindTarget*)bindTarget)->name), (void*)&recSlot) &&
         ((bool (*)(void*, unsigned long long, long long*))(*(const BSScript__IVirtualMachine_vtbl**)resolver)->CreateObject2)(  // class: RECORDED (memory, call not seen)
             resolver, bindTarget + 8, &recSlot)) {
         if (recSlot) {
             unsigned long long* altTable = (unsigned long long*)((BSScript__IVirtualMachine*)resolver)->GetObjectHandlePolicy1();  // src: GUESS (low)
             unsigned int handle = 0;  // src: GUESS (low)
             RefPtr refHold;  // src: GUESS (medium)
-            RefObj* rawObj = (RefObj*)((Struct_140a28f20_recSlot*)recSlot)->unk08;  // src: GUESS (medium)
+            RefObj* rawObj = (RefObj*)((Struct_140a28f20_recSlot*)recSlot)->typeInfo;  // src: GUESS (medium)
             if (rawObj) {
                 _InterlockedIncrement(&rawObj->refCount);
                 refHold.p = rawObj;

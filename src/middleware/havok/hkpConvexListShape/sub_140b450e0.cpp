@@ -8,7 +8,7 @@ namespace {
 struct Struct_140b450e0_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;  // 28
+    void* hkpConvexListShapeVtbl;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b450e0_p) == 0x30, "Struct_140b450e0_p layout");
 }
@@ -23,7 +23,7 @@ extern "C" void* sub_140b450e0(hkpConvexListShape* self, char** shapeArray, int 
     (*(void**)p) = hkpConvexListShape_vftable;
     *(void**)&p->userData = 0;
     *(unsigned int*)&p->radius = 0;
-    ((Struct_140b450e0_p*)p)->unk28 = hkpConvexListShape_vftable_28;
+    ((Struct_140b450e0_p*)p)->hkpConvexListShapeVtbl = hkpConvexListShape_vftable_28;
     p->type = 0x17;
     p->childShapes.data = 0;
     p->childShapes.size = 0;

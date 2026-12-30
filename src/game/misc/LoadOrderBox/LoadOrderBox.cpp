@@ -100,7 +100,7 @@ struct Opaque_141603e80_unkArg3;
 namespace {
 // Struct_141601df0_img2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141601df0_img2 {
-    Struct_141601df0_unk00* unk00;  // 00
+    Struct_141601df0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int left;                 // 0C  src: GUESS (medium)
     unsigned int top;                 // 10  src: GUESS (medium)
@@ -112,7 +112,7 @@ static_assert(sizeof(Struct_141601df0_img2) == 0x18, "Struct_141601df0_img2 layo
 namespace {
 // Struct_141601df0_img1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141601df0_img1 {
-    Struct_141601df0_unk00* unk00;  // 00
+    Struct_141601df0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned char topLeft[0x8];           // 0C  src: GUESS (medium)
     unsigned int right;                 // 14  src: GUESS (medium)
@@ -299,12 +299,12 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     Struct_141601df0_btn1* btn1 = (Struct_141601df0_btn1*)this->scrollDownButton;  // src: GUESS (medium)
     *(__m128*)innerRect = kVec4_0_0_160_70;
     Struct_141601df0_img1* img1 = btn1->content;  // src: GUESS (low)
-    if ((char*)img1->unk00 == vtbl_141b59880) {
+    if ((char*)img1->vtbl == vtbl_141b59880) {
         (*(uint64_t*)&img1->topLeft) = 0;
         img1->right = 0x43200000;
         img1->bottom = 0x428C0000;
     } else {
-        (*(void (**)(void*, float*))(img1->unk00)->unk40)(img1, innerRect);
+        (*(void (**)(void*, float*))(img1->vtbl)->unk40)(img1, innerRect);
     }
 
     float centerLeft = (this->right - this->left) * 0.5f;  // src: GUESS (low)
@@ -348,12 +348,12 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     Struct_141601df0_btn2* btn2 = (Struct_141601df0_btn2*)this->scrollUpButton;  // src: GUESS (medium)
     *(__m128*)innerRect = kVec4_0_70_160_0;
     Struct_141601df0_img2* img2 = btn2->content;  // src: GUESS (low)
-    if ((char*)img2->unk00 == vtbl_141b59880) {
+    if ((char*)img2->vtbl == vtbl_141b59880) {
         img2->left = 0;
         img2->top = 0x428C0000;
         *(uint64_t*)&img2->bottomRight = 0x43200000;
     } else {
-        (*(void (**)(void*, float*))(img2->unk00)->unk40)(img2, innerRect);
+        (*(void (**)(void*, float*))(img2->vtbl)->unk40)(img2, innerRect);
     }
 
     float centerRight = (this->right - this->left) * 0.5f;  // src: GUESS (low)

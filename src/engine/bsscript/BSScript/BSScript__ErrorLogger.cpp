@@ -9,7 +9,7 @@
 namespace {
 // Struct_141499d90_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141499d90_buckets_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char threadId[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_141499d90_buckets_el) == 0x18, "Struct_141499d90_buckets_el layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_14149a1f0_n_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149a1f0_n_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char counts[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149a1f0_n_2) == 0x8, "Struct_14149a1f0_n_2 layout");
 }
@@ -32,7 +32,7 @@ struct Struct_14149a2d0_n;
 namespace {
 // Struct_14149a1f0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149a1f0_n {
-    unsigned int unk00;  // 00
+    unsigned int threadId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_14149a1f0_n* next;  // 10  src: GUESS (medium)
 };
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_14149a1f0_n) == 0x18, "Struct_14149a1f0_n layout");
 namespace {
 // Struct_14149a2d0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149a2d0_n {
-    unsigned int unk00;  // 00
+    unsigned int threadId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     Struct_14149a2d0_n* next;  // 10  src: GUESS (medium)
 };
@@ -107,7 +107,7 @@ void BSScript__ErrorLogger::RecordError(void* a /* src: GUESS (low) */, unsigned
         BSCRC32_CRC_4Bytes(&hash, tid);
         Node* buckets = (Node*)this->threadErrors.entries;  // src: GUESS (medium)
         if (buckets) {
-            Node* n = (Node*)((Struct_141499d90_buckets_el*)buckets)[(unsigned long long)(this->threadErrors.capacity - 1 & hash)].unk00;  // src: GUESS (low)
+            Node* n = (Node*)((Struct_141499d90_buckets_el*)buckets)[(unsigned long long)(this->threadErrors.capacity - 1 & hash)].threadId;  // src: GUESS (low)
             bool end = n->next == 0;  // src: GUESS (medium)
             while (!end) {
                 if (n->tid == tid) {
@@ -152,8 +152,8 @@ unsigned BSScript__ErrorLogger::GetThreadErrorCount() {
         Struct_14149a1f0_n* n = &((Struct_14149a1f0_n*)buckets)[(unsigned long long)(this->threadErrors.capacity - 1 & hash)];  // src: GUESS (medium) current node
         bool end = n->next == nullptr;  // src: GUESS (medium) chain end flag
         while (!end) {
-            if (n->unk00 == tid) {
-                P p = *(P*)((Struct_14149a1f0_n_2*)n)->unk04;  // src: GUESS (medium) counter pair at node+4
+            if (n->threadId == tid) {
+                P p = *(P*)((Struct_14149a1f0_n_2*)n)->counts;  // src: GUESS (medium) counter pair at node+4
                 r = p.lo;
                 break;
             }
@@ -184,8 +184,8 @@ unsigned BSScript__ErrorLogger::GetThreadWarningCount() {
         Struct_14149a2d0_n* n = &((Struct_14149a2d0_n*)buckets)[(unsigned long long)(this->threadErrors.capacity - 1 & hash)];  // src: GUESS (medium)
         bool end = n->next == nullptr;  // src: GUESS (medium)
         while (!end) {
-            if (n->unk00 == tid) {
-                v.q = *(unsigned long long*)((Struct_14149a1f0_n_2*)n)->unk04;
+            if (n->threadId == tid) {
+                v.q = *(unsigned long long*)((Struct_14149a1f0_n_2*)n)->counts;
                 break;
             }
             n = n->next;

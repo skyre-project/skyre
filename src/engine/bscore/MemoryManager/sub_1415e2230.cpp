@@ -19,7 +19,7 @@ namespace {
 // Struct_1415e2230_listener: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e2230_listener {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int categoryType;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1415e2230_listener) == 0x58, "Struct_1415e2230_listener layout");
@@ -89,7 +89,7 @@ extern "C" void sub_1415e2230(void* unusedCtx /* src: GUESS (high) */, char*** e
             Struct_1415e2230_listener* listener;  // src: GUESS (medium)
             while (1) {
                 listener = (Struct_1415e2230_listener*)listeners[idx];
-                if (listener->unk50 == 7)
+                if (listener->categoryType == 7)
                     break;
                 if (++idx >= listenerCount)
                     return;

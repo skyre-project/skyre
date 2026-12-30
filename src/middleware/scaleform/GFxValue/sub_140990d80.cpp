@@ -8,7 +8,7 @@ namespace {
 // Struct_140990d80_args: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140990d80_args {
     unsigned char _pad_0[0x28];
-    double unk28;  // 28
+    double number;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140990d80_args) == 0x30, "Struct_140990d80_args layout");
 }
@@ -19,7 +19,7 @@ extern "C" void PostUIMessage(void* menuName, int data, int messageType);  // 14
 
 extern "C" void sub_140990d80(FxDelegateArgs* args) {
     UISaveLoadManager* manager = UISaveLoadManager_pInstance;
-    const double batchSize = ((Struct_140990d80_args*)args->_args)->unk28;  // the number in the second argument
+    const double batchSize = ((Struct_140990d80_args*)args->_args)->number;  // the number in the second argument
     GFxValue_assign(&manager->entryList, args->_args);
     manager->batchSize = (unsigned char)(int)batchSize;
     PostUIMessage(&UISaveLoadManager_pInstance->menuName, 0, 5);

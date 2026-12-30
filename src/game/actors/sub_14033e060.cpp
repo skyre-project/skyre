@@ -31,7 +31,7 @@ extern "C" char sub_14033e060(TESObjectREFR* self /* src: GUESS (medium) */, TES
         *(double*)outGold = (double)(unsigned int)g_pPlayer->GetTotalAccumulatedCrimeGold((unsigned long long)faction);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread data block
     // TLS flag 0x600 enables logging of the total
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_TotalInfamyCrimeGoldOfFToThePlayer, *(double*)outGold);
     return 1;
 }

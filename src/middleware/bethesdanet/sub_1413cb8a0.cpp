@@ -8,8 +8,8 @@ namespace {
 // Struct_1413cb8a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413cb8a0_a1 {
     unsigned char _pad_0[0x148];
-    unsigned char unk148[0x28];         // 148  src: SHAPE (embedded object: address only)
-    void* unk170;                       // 170
+    unsigned char weakState[0x28];         // 148  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* request;                       // 170  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413cb8a0_a1) == 0x178, "Struct_1413cb8a0_a1 layout");
 }
@@ -45,7 +45,7 @@ typedef unsigned char (*PredFn)(char*);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1413cb8a0(Struct_1413cb8a0_a1* self /* src: GUESS (medium) */) {
     SPRef r;
-    char* sharedState = *(char**)bnet_unknown_GetShared((char*)&self->unk148, &r);
-    bool result = !reinterpret_cast<PredFn>(&bnet_SharedState_IsFinished_AtOffset_0x40)(sharedState) && bnet_Task_IsFinished((char*)self) && !self->unk170;
+    char* sharedState = *(char**)bnet_unknown_GetShared((char*)&self->weakState, &r);
+    bool result = !reinterpret_cast<PredFn>(&bnet_SharedState_IsFinished_AtOffset_0x40)(sharedState) && bnet_Task_IsFinished((char*)self) && !self->request;
     return (unsigned int)(bool)(result);
 }

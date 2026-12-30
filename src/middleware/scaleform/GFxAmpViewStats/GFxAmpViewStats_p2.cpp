@@ -7,7 +7,7 @@ namespace {
 // Struct_140de8510_curTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de8510_curTable {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long slotCount;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
@@ -18,7 +18,7 @@ namespace {
 struct Struct_140de8510_table {
     unsigned char _pad_0[0x8];
     unsigned long long slotCount;           // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstSlot[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de8510_table) == 0x18, "Struct_140de8510_table layout");
 }
@@ -39,7 +39,7 @@ void GFxAmpViewStats::ClearAmpInstructionStats() {
     Struct_140de8510_table* table = (Struct_140de8510_table*)self->InstructionTimingsMap;  // src: GUESS (medium) first table
     if (table) {
         unsigned long long slotCount = table->slotCount;  // src: GUESS (medium) bound
-        unsigned long long* slotFlag = (unsigned long long*)&table->unk10;  // src: GUESS (medium) entry flag
+        unsigned long long* slotFlag = (unsigned long long*)&table->firstSlot;  // src: GUESS (medium) entry flag
         do {
             // -2 marks a free slot; stop at the first used one
             if (*slotFlag != 0xFFFFFFFFFFFFFFFEull)
@@ -51,7 +51,7 @@ void GFxAmpViewStats::ClearAmpInstructionStats() {
     }
     while (cursor) {
         Struct_140de8510_curTable* curTable = (Struct_140de8510_curTable*)*cursor;  // src: GUESS (medium) current table
-        if (!*cursor || (long long)slotIndex > curTable->unk08)
+        if (!*cursor || (long long)slotIndex > curTable->slotCount)
             break;
         crt_memset(*(void**)(*(long long*)(0x20 * slotIndex + (long long)curTable + 0x28) + 0x10LL),
                    0,

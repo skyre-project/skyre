@@ -6,7 +6,7 @@ namespace {
 // Struct_140d6b140_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6b140_q {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d6b140_q) == 0x18, "Struct_140d6b140_q layout");
@@ -32,9 +32,9 @@ extern "C" char sub_140d6b140(GASArraySortFunctor* functor /* src: GUESS (low) *
     if (!(v & 1)) {
         Struct_140d6b140_q* q = (Struct_140d6b140_q*)functor->Func_LocalFrame;
         if (q) {
-            int d = q->unk10;
+            int d = q->refCount;
             if (d & 0x3ffffff) {
-                q->unk10 = d - 1;
+                q->refCount = d - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)q);
                 v = (unsigned int)d - 1;
             }

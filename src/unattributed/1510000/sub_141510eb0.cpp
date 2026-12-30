@@ -29,7 +29,7 @@ struct TagScope {
 extern "C" unsigned sub_141510eb0(ShadowSceneNode* self, volatile int* fogProperty /* src: GUESS (medium) */) {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    TagScope tagScope((unsigned*)&tlsBase->allocTag, 0x1A);  // src: GUESS (medium)
+    TagScope tagScope((unsigned*)&tlsBase->memContext, 0x1A);  // src: GUESS (medium)
 
     if (fogProperty) {
         volatile int* oldFog = (volatile int*)self->fogProperty;  // src: GUESS (high)

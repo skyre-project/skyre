@@ -8,7 +8,7 @@ namespace {
 // Struct_1414733b0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414733b0_ptr {
     unsigned char _pad_0[0x4B8];
-    unsigned long long unk4B8;  // 4B8
+    unsigned long long userID;  // 4B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414733b0_ptr) == 0x4C0, "Struct_1414733b0_ptr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1414733b0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414733b0_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414733b0_ctx) == 0x1A78, "Struct_1414733b0_ctx layout");
 }
@@ -87,7 +87,7 @@ extern "C" char* sub_1414733b0(char* result /* src: GUESS (medium) */, unsigned 
     } else {
         Holder h14;
         (*(void (**)(void**, Holder*))((char*)*factory + 0x18))(factory, &h14);
-        ((Struct_1414733b0_ptr*)h14.ptr)->unk4B8 = key;
+        ((Struct_1414733b0_ptr*)h14.ptr)->userID = key;
 
         Out found;
         bnet_UserRegistry_Find(&found, key);
@@ -102,7 +102,7 @@ extern "C" char* sub_1414733b0(char* result /* src: GUESS (medium) */, unsigned 
             taskArg.f30 = 0;
             taskArg.f38 = 0;
             Struct_1414733b0_ctx* ctx = (Struct_1414733b0_ctx*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(ctx->unk1A70, result, &taskArg);
+            bnet_Network_StartRequest(ctx->network, result, &taskArg);
         }
     }
     return result;

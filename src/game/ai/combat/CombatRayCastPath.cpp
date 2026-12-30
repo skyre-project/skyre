@@ -136,7 +136,7 @@ namespace {
 // Struct_1408de880_shared: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408de880_shared {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408de880_shared) == 0xC, "Struct_1408de880_shared layout");
 }
@@ -288,7 +288,7 @@ bool CombatRayCastPath::GetResult(void* out__p) {
         Opaque_1408de880_field* field = (Opaque_1408de880_field*)(((char*)self) + sizeOff);  // src: GUESS (medium) sub-object pointer passed to sub_1411f36e0
         Struct_1408de880_shared* shared = (Struct_1408de880_shared*)*(void**)self;  // src: GUESS (medium) refcounted object held at +0
         if (shared) {
-            _InterlockedIncrement((volatile long*)&shared->unk08);
+            _InterlockedIncrement((volatile long*)&shared->refCount);
             flags = self->flags;
         }
         bool noFlag2 = (flags & 2) == 0;  // src: GUESS (medium) passed as final flag to sub_1411f36e0
@@ -296,7 +296,7 @@ bool CombatRayCastPath::GetResult(void* out__p) {
         // sub_1411f36e0 is FindEntryByKeyAndDispatch
         self->result = BSPathManager_GetRayCastPathToNavMesh(mgr, &shared, &sa18, field, &sa15, noFlag2);
         void* sharedCopy = shared;  // src: GUESS (medium) release target
-        if (shared && _InterlockedExchangeAdd((volatile long*)&shared->unk08, -1) == 1) {
+        if (shared && _InterlockedExchangeAdd((volatile long*)&shared->refCount, -1) == 1) {
             ((PolymorphicObject*)sharedCopy)->DeletingDtor(1);
         }
         // sub_1404f3240 is CopyRecordArray

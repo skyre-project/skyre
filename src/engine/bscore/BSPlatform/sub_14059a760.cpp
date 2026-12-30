@@ -12,7 +12,7 @@ namespace {
 // Struct_14059a760_secondRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059a760_secondRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059a760_secondRef) == 0xC, "Struct_14059a760_secondRef layout");
 }
@@ -54,7 +54,7 @@ extern "C" char sub_14059a760(Struct_140575800* pair /* src: GUESS (medium) */) 
     keyPair.q = 0;
     Struct_14059a760_secondRef* secondRef = (Struct_14059a760_secondRef*)pair->controlBlock;  // src: GUESS (medium)
     if (secondRef) {
-        _InterlockedIncrement((volatile long*)&secondRef->unk08);
+        _InterlockedIncrement((volatile long*)&secondRef->refCount);
         secondRef = (Struct_14059a760_secondRef*)pair->controlBlock;
     }
     keyPair.p = pair->response;

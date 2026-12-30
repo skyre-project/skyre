@@ -16,7 +16,7 @@ namespace {
 // Struct_14100fe80_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100fe80_request {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resource;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100fe80_request) == 0x10, "Struct_14100fe80_request layout");
 }
@@ -25,7 +25,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14100fe80(Opaque_14100fe80_ctx* ctx /* src: GUESS (low) */, Struct_14100fe80_request* request /* src: GUESS (low) */) {
-    void* obj = request->unk08;  // src: GUESS (medium) optional object, released via vslot 2
+    void* obj = request->resource;  // src: GUESS (medium) optional object, released via vslot 2
     if (obj)
         ((void (*)(void*))(*(IUnknown_vtbl**)obj)->Release)(obj);
     // once-init guard: DAT_14369ac98 == 2 means the setup already ran (OneTimeInit)

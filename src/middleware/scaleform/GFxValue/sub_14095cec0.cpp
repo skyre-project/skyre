@@ -5,7 +5,7 @@ namespace {
 // Struct_14095cec0_DAT_1421a05c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095cec0_DAT_1421a05c8 {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+    unsigned char menuName[0x8];  // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095cec0_DAT_1421a05c8) == 0xB0, "Struct_14095cec0_DAT_1421a05c8 layout");
 }
@@ -16,5 +16,5 @@ extern "C" void* DAT_1421a05c8;
 
 extern "C" long long sub_14095cec0() {
     ModManagerMenu_CloseWhenIdle();
-    return SendUIMessage_6eb60(((Struct_14095cec0_DAT_1421a05c8*)g_pInterfaceStrings)->unkA8, 9u, 0u);
+    return SendUIMessage_6eb60(((Struct_14095cec0_DAT_1421a05c8*)g_pInterfaceStrings)->menuName, 9u, 0u);
 }

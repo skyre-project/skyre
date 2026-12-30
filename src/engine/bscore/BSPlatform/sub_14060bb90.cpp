@@ -9,7 +9,7 @@ namespace {
 // Struct_14060bb90_raw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060bb90_raw {
     unsigned char _pad_0[0x24C];
-    int unk24C;  // 24C
+    int errorCode;  // 24C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060bb90_raw) == 0x250, "Struct_14060bb90_raw layout");
 }
@@ -62,7 +62,7 @@ extern "C" void sub_14060bb90(Opaque_14060bb90_ctx* visitCtx /* src: GUESS (low)
     int status = 1;  // src: GUESS (medium) 1 = continue iterating
     DirIter iter(dirPath);
 
-    int err = ((Struct_14060bb90_raw*)iter.raw)->unk24C;  // src: GUESS (medium) iterator error code
+    int err = ((Struct_14060bb90_raw*)iter.raw)->errorCode;  // src: GUESS (medium) iterator error code
     if (!err) {
         bool done = false;  // src: GUESS (high) set by sub_140ec0ce0 at end of listing
         while (!done && !err) {
@@ -73,7 +73,7 @@ extern "C" void sub_14060bb90(Opaque_14060bb90_ctx* visitCtx /* src: GUESS (low)
             }
             if (status != 1)
                 break;
-            err = ((Struct_14060bb90_raw*)iter.raw)->unk24C;
+            err = ((Struct_14060bb90_raw*)iter.raw)->errorCode;
         }
     }
 }

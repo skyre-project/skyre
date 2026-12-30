@@ -11,7 +11,7 @@ namespace {
 // Struct_140332e50_threadData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140332e50_threadData {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
 };
 static_assert(sizeof(Struct_140332e50_threadData) == 0x601, "Struct_140332e50_threadData layout");
 }
@@ -36,7 +36,7 @@ extern "C" char sub_140332e50(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     Struct_140332e50_threadData* threadData = (Struct_140332e50_threadData*)tlsSlots[g_tls_index];  // src: GUESS (medium)
     *stateOut = state;
     // Per-thread flag at +0x600 gates the logging; no flag means nothing to report.
-    if (!threadData->unk600)
+    if (!threadData->systemOutput)
         return 1;
     if (fabs(state) <= 0.0001) {
         ConsoleLog_PrintLine(g_pConsoleLog, "Flying Mount not in a patrol queued state.");

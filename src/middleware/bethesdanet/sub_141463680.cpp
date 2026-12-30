@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141463680_unk00) == 0x10, "Struct_141463680_unk00 la
 namespace {
 // Struct_141463680_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141463680_v6 {
-    Struct_141463680_unk00* unk00;      // 00
+    Struct_141463680_unk00* vtbl;      // 00  src: GUESS (medium)
     unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_141463680_v6) == 0x10, "Struct_141463680_v6 layout")
 namespace {
 // Struct_141463680_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141463680_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     Struct_141463680_v6* controlBlock;         // 20  src: GUESS (medium)
     void* begin;                        // 28  src: GUESS (medium)
@@ -64,12 +64,12 @@ extern "C" void* sub_141463680(void* self, char flags) {
     Struct_141463680_v6* unk20 = p->controlBlock;
     if (unk20) {
         if (_InterlockedExchangeAdd((volatile long*)&unk20->useCount, -1) == 1) {
-            (*(void (**)(void*))(unk20->unk00))(unk20);
+            (*(void (**)(void*))(unk20->vtbl))(unk20);
             if (_InterlockedExchangeAdd((volatile long*)&unk20->weakCount, -1) == 1)
-                (*(void (**)(void*))(unk20->unk00)->unk08)(unk20);
+                (*(void (**)(void*))(unk20->vtbl)->unk08)(unk20);
         }
     }
-    p->unk00 = bnet_Job_vftable;
+    p->vtbl = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x190);
     return self;

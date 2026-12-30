@@ -16,7 +16,7 @@ namespace {
 // Struct_1405169f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405169f0_entry {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int index;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1405169f0_entry) == 0x40, "Struct_1405169f0_entry layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_1405169f0_globalObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405169f0_globalObj {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];          // 110
+    unsigned char children[0x8];          // 110  src: GUESS (low) (field of NiNode)
     void* slotArray;                       // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
     unsigned short slotCount;  // 122  src: GUESS (medium)
@@ -89,7 +89,7 @@ void BGSTerrainManager::UnloadAll(bool resetState /* src: GUESS (medium) */, uns
         if (NiPointer_NiNode_BGSTerrainManager_spTreeNode) {
             NiPointer_NiNode_BGSTerrainManager_spTreeNode->DetachAllChildren();
             Struct_1405169f0_globalObj* globalObj = (Struct_1405169f0_globalObj*)NiPointer_NiNode_BGSTerrainManager_spTreeNode;  // src: GUESS (low)
-            BSTSmartPointerArray_Shrink(&globalObj->unk110);
+            BSTSmartPointerArray_Shrink(&globalObj->children);
             unsigned short slotCount = globalObj->slotCount;  // src: GUESS (low)
             if (slotCount) {
                 unsigned short lastIdx = slotCount;  // src: GUESS (low)
@@ -103,7 +103,7 @@ void BGSTerrainManager::UnloadAll(bool resetState /* src: GUESS (medium) */, uns
             }
             for (unsigned i = 0; i < (unsigned)slotCount; slotCount = globalObj->slotCount) {  // src: GUESS (low)
                 Struct_1405169f0_entry* entry = (Struct_1405169f0_entry*)(F_(char*, globalObj->slotArray, 8ull * i));  // src: GUESS (low)
-                if (entry) entry->unk38 = i;
+                if (entry) entry->index = i;
                 ++i;
             }
         }

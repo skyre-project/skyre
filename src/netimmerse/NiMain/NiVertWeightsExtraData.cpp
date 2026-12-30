@@ -102,7 +102,7 @@ NiVertWeightsExtraData* NiVertWeightsExtraData::Create() {
     u64 tlsIndex = g_tls_index;  // src: GUESS (low) [retyped tlsIndex -> u64: GUESS (confidence: low), read off the code]
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (low)
     TagScope_140f092e0 tagGuard;  // src: GUESS (medium)
-    tagGuard.slot = (int*)&tlsBase->allocTag;
+    tagGuard.slot = (int*)&tlsBase->memContext;
     tagGuard.saved = *tagGuard.slot;
     *tagGuard.slot = 0x3e;
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -122,7 +122,7 @@ NiVertWeightsExtraData* NiVertWeightsExtraData::Create() {
 NiVertWeightsExtraData* NiVertWeightsExtraData::Create_140f09390() {
     SKD_FN(140f09390);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread storage block
-    int* tagSlot = (int*)&tls->allocTag;  // src: GUESS (medium) TLS slot holding the current tag
+    int* tagSlot = (int*)&tls->memContext;  // src: GUESS (medium) TLS slot holding the current tag
     TagScope_140f09390 tagScope(tagSlot);  // src: GUESS (medium) RAII restore of the tag on exit
     if ((*(unsigned int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&(*(unsigned int*)&MemoryManager_Instance_uiinitFence));

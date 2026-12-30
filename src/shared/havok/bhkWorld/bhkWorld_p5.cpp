@@ -12,7 +12,7 @@ namespace {
 // Struct_14104ca70_rec: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14104ca70_rec {
     unsigned char _pad_0[0x18];
-    signed char unk18;  // 18
+    signed char flags;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104ca70_rec) == 0x19, "Struct_14104ca70_rec layout");
 }
@@ -38,7 +38,7 @@ char bhkWorld::RemoveObjects(NiAVObject* self_14104ca70, unsigned char b /* src:
             // sub_140fd2f90 = NiObjectNET::GetTypedExtraData
             Struct_14104ca70_rec* rec = (Struct_14104ca70_rec*)NiObjectNET_GetTypedExtraData(self);  // src: GUESS (medium)
             // Flag byte at +0x18 gates dispatch unless forced.
-            if (!rec || !(rec->unk18 & 2)) return 0;
+            if (!rec || !(rec->flags & 2)) return 0;
         }
         Ev ev;  // src: GUESS (medium)
         ev.z = 0;

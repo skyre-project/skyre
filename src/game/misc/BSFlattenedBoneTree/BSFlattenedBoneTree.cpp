@@ -12,7 +12,7 @@ namespace {
 // Struct_140ef4980_boneEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef4980_boneEntries {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char boneName[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef4980_boneEntries) == 0x80, "Struct_140ef4980_boneEntries layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140ef5620_boneEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef5620_boneEntries {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char boneName[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef5620_boneEntries) == 0x80, "Struct_140ef5620_boneEntries layout");
 }
@@ -92,7 +92,7 @@ void BSFlattenedBoneTree::Destruct() {
         Struct_140ef4980_boneEntries* boneEntries = (Struct_140ef4980_boneEntries*)this->boneEntries;
         if (boneEntries) {
             // Release the name field of each bone entry (entries are 0x80 bytes).
-            char* entryName = (char*)&boneEntries->unk78;  // src: GUESS (low)
+            char* entryName = (char*)&boneEntries->boneName;  // src: GUESS (low)
             do {
                 BSFixedString_Release((clib::BSFixedString*)entryName);
                 entryName += 0x80;
@@ -179,7 +179,7 @@ BSFlattenedBoneTree* BSFlattenedBoneTree::DeletingDtor_140ef5620(unsigned int fr
     if (remainingBones) {
         Struct_140ef5620_boneEntries* boneEntries = (Struct_140ef5620_boneEntries*)this->boneEntries;  // src: GUESS (medium) BoneEntry array
         if (boneEntries) {
-            char* entry = (char*)&boneEntries->unk78;  // src: GUESS (medium) first entry member
+            char* entry = (char*)&boneEntries->boneName;  // src: GUESS (medium) first entry member
             do {
                 // release each bone entry's embedded object
                 BSFixedString_Release((clib::BSFixedString*)entry);

@@ -21,7 +21,7 @@ namespace {
 // Struct_140255320_regionForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140255320_regionForm {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESRegion)
 };
 static_assert(sizeof(Struct_140255320_regionForm) == 0x18, "Struct_140255320_regionForm layout");
 }
@@ -58,10 +58,10 @@ extern "C" long long TESRegionList_GetDerivedData_558b0(void* self, unsigned int
 namespace {
 // Struct_1402555a0_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402555a0_listNode {
-    void* unk00;                        // 00
+    void* region;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    int unk14;  // 14
+    int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402555a0_listNode) == 0x18, "Struct_1402555a0_listNode layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_1402558b0_reg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402558b0_reg {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* dataList;  // 20  src: GUESS (low) (field of TESRegion)
 };
 static_assert(sizeof(Struct_1402558b0_reg) == 0x28, "Struct_1402558b0_reg layout");
 }
@@ -215,7 +215,7 @@ bool TESRegionList::RemoveRL(char* regionForm /* src: GUESS (medium) */) {
         }
     } else {
     find_by_id:
-        uint32_t formID = ((Struct_140255320_regionForm*)regionForm)->unk14;  // src: GUESS (medium) (form ID at +0x14)
+        uint32_t formID = ((Struct_140255320_regionForm*)regionForm)->formID;  // src: GUESS (medium) (form ID at +0x14)
         Node_140255320* scan = this ? head : nullptr;  // src: GUESS (medium) (list cursor)
         if (scan) {
             while (true) {
@@ -343,8 +343,8 @@ TESRegion* TESRegionList::Find_1402555a0(int key /* src: GUESS (medium) */) {
     SKD_FN(1402555a0);
     Struct_1402555a0_listNode* listNode = (Struct_1402555a0_listNode*)(this ? (void**)(&this->_listHead) : 0);  // src: GUESS (medium) current list node
     while (listNode) {
-        Struct_1402555a0_listNode* item = (Struct_1402555a0_listNode*)listNode->unk00;  // src: GUESS (medium) list entry payload
-        if (item && item->unk14 == key) return (TESRegion*)item;
+        Struct_1402555a0_listNode* item = (Struct_1402555a0_listNode*)listNode->region;  // src: GUESS (medium) list entry payload
+        if (item && item->formId == key) return (TESRegion*)item;
         listNode = (Struct_1402555a0_listNode*)listNode->next;
     }
     return (TESRegion*)listNode;  // src: GUESS (low)
@@ -463,7 +463,7 @@ void* TESRegionList::GetDerivedData(int typeCode /* src: GUESS (medium) */, floa
             if (!reg) {
                 break;
             }
-            RegionData* rdata = (RegionData*)((TESRegionData * (*)(void* listSelf, int typeCode)) TESRegionDataList_Find)(reg->unk20, typeCode);
+            RegionData* rdata = (RegionData*)((TESRegionData * (*)(void* listSelf, int typeCode)) TESRegionDataList_Find)(reg->dataList, typeCode);
             if (rdata) {
                 if (rdata->bOverride) {
                     hasOverride = true;

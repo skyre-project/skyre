@@ -13,7 +13,7 @@ namespace {
 // Struct_14035ec00_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14035ec00_objectReference {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int actorBaseFlags;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035ec00_objectReference) == 0x3C, "Struct_14035ec00_objectReference layout");
 }
@@ -34,7 +34,7 @@ extern "C" bool sub_14035ec00(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             char* flagPtr = (char*)&actorAsActor->extraList;  // src: GUESS (medium) flag field at +0x70
             bool wantSet = flagValue != 0;  // src: GUESS (medium) requested flag state
             // compare requested state with the bit-13 state read from the object's sub-record
-            bool curSet = ((((Struct_14035ec00_objectReference*)actorAsActor->data.objectReference)->unk38 >> 13) & 1) != 0;  // src: GUESS (low) current state bit 13
+            bool curSet = ((((Struct_14035ec00_objectReference*)actorAsActor->data.objectReference)->actorBaseFlags >> 13) & 1) != 0;  // src: GUESS (low) current state bit 13
             if (wantSet == curSet)
                 BaseExtraList_RemoveExtraByType_0x4d(flagPtr);
             else

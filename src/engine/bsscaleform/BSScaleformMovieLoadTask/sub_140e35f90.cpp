@@ -10,7 +10,7 @@ struct Struct_140e35f90_target {
     unsigned char _pad_0[0x3C];
     short scaledShort;  // 3C  src: GUESS (low)
     unsigned char _pad_3E[0x4];
-    unsigned short unk42;  // 42
+    unsigned short flags;  // 42  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140e35f90_target) == 0x48, "Struct_140e35f90_target layout");
@@ -47,7 +47,7 @@ extern "C" long long sub_140e35f90(long long unusedCtx /* src: GUESS (low) */, S
                     do {
                         ret = (long long)targets->data;
                         Struct_140e35f90_target* target = (Struct_140e35f90_target*)((void**)targets->data)[i++];  // src: GUESS (medium) target object
-                        target->unk42 |= 2;
+                        target->flags |= 2;
                         target->scaledShort = scaledShort;
                     } while (i < targets->count);
                 }

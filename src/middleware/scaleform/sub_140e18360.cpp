@@ -13,8 +13,8 @@ struct Struct_140e18360_self {
     void* pFont;                        // 18
     void* pTGData;                        // 20
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* keyInterface;                        // 30  src: GUESS (medium)
+    void* keyData;                        // 38  src: GUESS (medium)
     char HandlerArrayFlag;                         // 40
     unsigned char _pad_41[0x7];
     void* pHandler;  // 48
@@ -49,9 +49,9 @@ extern "C" void* sub_140e18360(Struct_140e18360_self* self) {
             } while ((size_t)index < ((ItemArr*)self->pHandler)->count);
         }
     }
-    void* unk30 = self->unk30;
+    void* unk30 = self->keyInterface;
     if (unk30)
-        (*(void (**)(void*, void*))(*(char**)unk30 + 0x10))(unk30, self->unk38);
+        (*(void (**)(void*, void*))(*(char**)unk30 + 0x10))(unk30, self->keyData);
     void* unk20 = self->pTGData;
     if (unk20)
         GRefCountNTSImpl_Release(unk20);

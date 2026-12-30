@@ -14,7 +14,7 @@ namespace {
 // Struct_140603d10_srcPair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140603d10_srcPair {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char version[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140603d10_srcPair) == 0x30, "Struct_140603d10_srcPair layout");
 }
@@ -29,7 +29,7 @@ extern "C" void* sub_140603d10(Struct_140603d10_srcPair* srcPair /* src: GUESS (
         char recSecond[24];  // src: GUESS (medium)
         char recFirst[72];  // src: GUESS (medium)
         void* volatile guard = recSecond;  // src: GUESS (low)
-        void* copySecond = Rec_ctor_e7ac0(recSecond, &srcPair->unk28);  // src: GUESS (low)
+        void* copySecond = Rec_ctor_e7ac0(recSecond, &srcPair->version);  // src: GUESS (low)
         Opaque_140603d10_copyFirst* copyFirst = (Opaque_140603d10_copyFirst*)BSPlatform_ContentId_ContentId_Copy(recFirst, srcPair);  // src: GUESS (low)
         BuildManifestPath(copyFirst, copySecond, (const char*)g_pszCreations, &pairText);  // src: GUESS (low)
         BSString_Set_0d710(outStr, (const char*)pairText, 0u);

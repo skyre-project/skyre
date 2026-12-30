@@ -160,7 +160,7 @@ BSPSysStripUpdateModifier* BSPSysStripUpdateModifier::CreateObject() {
     SKD_FN(141002aa0);
     unsigned idx = (*(int*)&g_tls_index);  // src: GUESS (medium) (TLS slot index)
     ModuleTlsBlock** tlsp = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array pointer)
-    unsigned* tagSlot = &tlsp[idx]->allocTag;  // src: GUESS (medium) (per-thread tag slot)
+    unsigned* tagSlot = &tlsp[idx]->memContext;  // src: GUESS (medium) (per-thread tag slot)
     TagScope_141002aa0 tag(tagSlot, 0x3D);  // src: GUESS (medium) (RAII tag scope)
     BSPSysStripUpdateModifier* result;  // src: GUESS (medium) (returned object)
     if (MemoryManager_Instance_uiinitFence != 2)

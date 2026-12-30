@@ -14,7 +14,7 @@ namespace {
 // Struct_140dc1e20_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc1e20_v29 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc1e20_v29) == 0x14, "Struct_140dc1e20_v29 layout");
 }
@@ -117,8 +117,8 @@ extern "C" char sub_140dc1e20(GASFnCall* fnCall) {
             }
         }
         out.b = 0;
-        alias->unk10 += -1;
-        if (alias->unk10 == 0)
+        alias->refCount += -1;
+        if (alias->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)alias);
     }
     return result;

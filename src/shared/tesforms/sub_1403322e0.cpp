@@ -28,7 +28,7 @@ extern "C" char sub_1403322e0(TESObjectREFR* self /* src: GUESS (low) */, TESQue
     }
     // TLS slot lookup for the per-thread debug flag
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetStageF, stage);
     return 1;
 }

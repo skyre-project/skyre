@@ -55,7 +55,7 @@ namespace {
 // Struct_1404d62d0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d62d0_prev {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404d62d0_prev) == 0x10, "Struct_1404d62d0_prev layout");
@@ -65,7 +65,7 @@ namespace {
 // Struct_1404d62d0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d62d0_src {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d62d0_src) == 0xC, "Struct_1404d62d0_src layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_1404d6320_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d6320_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d6320_obj) == 0xC, "Struct_1404d6320_obj layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_1404d6320_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d6320_old {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404d6320_old) == 0x10, "Struct_1404d6320_old layout");
@@ -178,11 +178,11 @@ char ObstacleTaskData::CopyRefFromUnk30(void** dstRef /* src: GUESS (medium) */)
     if (src) {
         Struct_1404d62d0_prev* prev = (Struct_1404d62d0_prev*)*dstRef;  // src: GUESS (medium)
         if ((char*)src != (char*)prev) {
-            _InterlockedIncrement((volatile long*)&src->unk08);
+            _InterlockedIncrement((volatile long*)&src->refCount);
             *dstRef = src;
             if (prev) {
                 // Last reference dropped: call the object's vtable slot 0 (destructor-style).
-                if (_InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
                     ((PolymorphicObject*)prev)->DeletingDtor(1);
             }
         }
@@ -199,11 +199,11 @@ char ObstacleTaskData::AssignRefCountedPtr(void** dst /* src: GUESS (medium) */)
         Struct_1404d6320_old* old = (Struct_1404d6320_old*)*dst;  // src: GUESS (medium)
         if ((char*)obj != (char*)old) {
             // refcount lives at +8 of the pointee
-            _InterlockedIncrement((volatile long*)&obj->unk08);
+            _InterlockedIncrement((volatile long*)&obj->refCount);
             *dst = obj;
             if (old) {
                 // last reference dropped: destroy through vtable slot 0 (deleting dtor)
-                if (_InterlockedExchangeAdd((volatile long*)&old->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&old->refCount, -1) == 1)
                     ((PolymorphicObject*)old)->DeletingDtor(1);
             }
         }

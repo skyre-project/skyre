@@ -8,7 +8,7 @@ namespace {
 // Struct_140f19030_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f19030_owner {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int refCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f19030_owner) == 0x1C, "Struct_140f19030_owner layout");
 }
@@ -53,7 +53,7 @@ short NiTriStripsData::Replace(unsigned short stripCount /* src: GUESS (high) */
             Struct_140f19030_owner* owner = (Struct_140f19030_owner*)this->GetGroup();  // src: GUESS (low)
             Opaque_140f19030_ownerSave* ownerSave = (Opaque_140f19030_ownerSave*)owner;  // src: GUESS (low)
             // drop this owner's reference; free the group when the last one releases
-            if (--owner->unk18 == 0) {
+            if (--owner->refCount == 0) {
                 NiObjectGroup_dtor(owner);  // src: GUESS (low)
                 operator_delete_sized(ownerSave, 0x20);
             }
@@ -62,7 +62,7 @@ short NiTriStripsData::Replace(unsigned short stripCount /* src: GUESS (high) */
             Struct_140f19030_owner* owner = (Struct_140f19030_owner*)this->GetGroup();  // src: GUESS (low)
             Opaque_140f19030_ownerSave2* ownerSave2 = (Opaque_140f19030_ownerSave2*)owner;  // src: GUESS (low)
             // same release for the strip-list owner
-            if (--owner->unk18 == 0) {
+            if (--owner->refCount == 0) {
                 NiObjectGroup_dtor(owner);  // src: GUESS (low)
                 operator_delete_sized(ownerSave2, 0x20);
             }

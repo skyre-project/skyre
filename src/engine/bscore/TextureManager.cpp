@@ -11,7 +11,7 @@ namespace {
 // Struct_14059b870_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059b870_ctrl {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059b870_ctrl) == 0xC, "Struct_14059b870_ctrl layout");
 }
@@ -78,7 +78,7 @@ void TextureManager::ProcessNextCreateTask() {
         // release refcounted object at task+0x40 (count at +8)
         Struct_14059b870_ctrl* ctrl = (Struct_14059b870_ctrl*)taskObj->ctrl;  // src: GUESS (low) refcounted member
         if (ctrl) {
-            if (_InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&ctrl->refCount, -1) == 1) {
                 if (ctrl) {
                     ((PolymorphicObject*)ctrl)->DeletingDtor(1);
                 }

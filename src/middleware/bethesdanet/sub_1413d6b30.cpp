@@ -8,7 +8,7 @@ namespace {
 // Struct_1413d6b30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d6b30_a1 {
     unsigned char _pad_0[0x3B0];
-    unsigned int unk3B0;  // 3B0
+    unsigned int redirectCount;  // 3B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413d6b30_a1) == 0x3B4, "Struct_1413d6b30_a1 layout");
 }
@@ -35,7 +35,7 @@ extern "C" Str* bnet_Request_GetUrlText(char* self, Str* a2);  // 1413d69e0
 
 }  // namespace
 extern "C" void sub_1413d6b30(Struct_1413d6b30_a1* self /* src: GUESS (medium) */) {
-    if (self->unk3B0 > 3) {
+    if (self->redirectCount > 3) {
         (*(void (**)(char*, unsigned long long))(*(char**)self + 0x80))((char*)self, 0x1000000000001ULL);
         return;
     }

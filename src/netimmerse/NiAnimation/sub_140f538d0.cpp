@@ -6,7 +6,7 @@
 namespace {
 // Struct_140f538d0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f538d0_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long valueOut;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -25,7 +25,7 @@ extern "C" unsigned char sub_140f538d0(clib::BSTScatterTable* mapTable /* src: G
         Struct_140f538d0_node* node = (Struct_140f538d0_node*)(buckets + 0x18ULL * (hash & (unsigned int)(mapTable->capacity - 1)));  // src: GUESS (medium)
         if (node->next) {
             unsigned long long key = *keyPtr;  // src: GUESS (medium)
-            while (node->unk00 != key) {
+            while (node->key != key) {
                 node = (Struct_140f538d0_node*)node->next;
                 // Chain wrapped back to the table sentinel: key not present.
                 if ((unsigned long long*)node == (unsigned long long*)mapTable->sentinel)

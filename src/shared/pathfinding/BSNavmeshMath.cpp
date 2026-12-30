@@ -51,8 +51,8 @@ struct Pt {
 namespace {
 // Struct_1411faea0_pa: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411faea0_pa {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411faea0_pa) == 0x8, "Struct_1411faea0_pa layout");
 }
@@ -512,8 +512,8 @@ float* BSNavmeshMath::ClosestPointOnSegmentToLine(void* pa__p, float* pb /* src:
     float cy = pc[1];  // src: GUESS (low)
     float by = pb[1];  // src: GUESS (low)
     float bx = pb[0];  // src: GUESS (low)
-    float ay = pa->unk04;  // src: GUESS (low)
-    float ax = pa->unk00;  // src: GUESS (low)
+    float ay = pa->y;  // src: GUESS (low)
+    float ax = pa->x;  // src: GUESS (low)
     float* result = out;
     // signed-area style orientation terms for the two segments
     float crossFromB = (float)((float)(cx - bx) * (float)(dy - by)) - (float)((float)(dx - bx) * (float)(cy - by));  // src: GUESS (low)

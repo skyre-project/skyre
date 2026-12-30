@@ -10,8 +10,8 @@ namespace {
 // Struct_1404e02f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e02f0_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int worldSpaceID;                 // 10  src: GUESS (medium)
+    unsigned int cellKey;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e02f0_self) == 0x18, "Struct_1404e02f0_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" char* sub_1404e08c0(TESWorldSpace* self, unsigned int id);
 extern "C" char* DAT_1431df208;
 
 extern "C" TESObjectCELL* /* src: FO4_PDB */ sub_1404e02f0(Struct_1404e02f0_self* self /* src: GUESS (medium) */) {
-    unsigned id = self->unk10;  // src: GUESS (medium)
+    unsigned id = self->worldSpaceID;  // src: GUESS (medium)
     if (!id)
         return nullptr;
     typedef char* (*lookup_fn)(char*, char*);
@@ -33,6 +33,6 @@ extern "C" TESObjectCELL* /* src: FO4_PDB */ sub_1404e02f0(Struct_1404e02f0_self
     if (entry->formType == 0x47)
         match = entry;
     if (match)
-        return (TESObjectCELL*)sub_1404e08c0(match, self->unk14);
+        return (TESObjectCELL*)sub_1404e08c0(match, self->cellKey);
     return nullptr;
 }

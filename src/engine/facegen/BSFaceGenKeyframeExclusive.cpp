@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140430dc0_vt) == 0x90, "Struct_140430dc0_vt layout")
 namespace {
 // Struct_140430b50_kf1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140430b50_kf1 {
-    Struct_140430b50_unk00* unk00;      // 00
+    Struct_140430b50_unk00* vtbl;      // 00  src: GUESS (medium)
     int keyframeType;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -104,14 +104,14 @@ char BSFaceGenKeyframeExclusive::Interpolate_140430b50(void* keyframe1 /* src: G
     else
         weight = 0.0f;  // src: GUESS (low)
     if (keyframeType != this->type) this->type = keyframeType;
-    if ((*(char (**)(void*))(firstKey->unk00)->unk70)(firstKey) >= 0 &&
+    if ((*(char (**)(void*))(firstKey->vtbl)->unk70)(firstKey) >= 0 &&
         (*(char (**)(void*))(*(char**)keyframe2 + 0x70))(keyframe2) >= 0) {
         char* selfVtbl = *(char**)this;  // src: GUESS (high) object's vtable pointer, reloaded for each slot call
         if (weight < 0.5f) {
-            unsigned char kf1State = (*(unsigned char (**)(void*))(firstKey->unk00)->unk70)(firstKey);  // src: GUESS (low) firstKey state byte
+            unsigned char kf1State = (*(unsigned char (**)(void*))(firstKey->vtbl)->unk70)(firstKey);  // src: GUESS (low) firstKey state byte
             (*(void (**)(void*, unsigned char))(selfVtbl + 0x78))(this, kf1State);
             char* selfVtblLater = *(char**)this;  // src: GUESS (high) vtable reloaded after the state set
-            float f = (*(float (**)(void*))(firstKey->unk00)->unk80)(firstKey);  // src: GUESS (low) firstKey value
+            float f = (*(float (**)(void*))(firstKey->vtbl)->unk80)(firstKey);  // src: GUESS (low) firstKey value
             float t = ((weight - 0.5f) + weight) - 0.5f;  // src: GUESS (low)
             return (*(char (**)(void*, float))(selfVtblLater + 0x88))(this, f * (1.0f - t));
         }
@@ -122,12 +122,12 @@ char BSFaceGenKeyframeExclusive::Interpolate_140430b50(void* keyframe1 /* src: G
         float t = ((weight - 0.5f) + weight) - 0.5f;  // src: GUESS (low)
         return (*(char (**)(void*, float))(selfVtblB + 0x88))(this, f * t);
     }
-    if ((*(char (**)(void*))(firstKey->unk00)->unk70)(firstKey) >= 0) {
+    if ((*(char (**)(void*))(firstKey->vtbl)->unk70)(firstKey) >= 0) {
         char* selfVtblC = *(char**)this;  // src: GUESS (high) object's vtable pointer
-        unsigned char kf1StateB = (*(unsigned char (**)(void*))(firstKey->unk00)->unk70)(firstKey);  // src: GUESS (low) firstKey state byte
+        unsigned char kf1StateB = (*(unsigned char (**)(void*))(firstKey->vtbl)->unk70)(firstKey);  // src: GUESS (low) firstKey state byte
         (*(void (**)(void*, unsigned char))(selfVtblC + 0x78))(this, kf1StateB);
         char* selfVtblD = *(char**)this;  // src: GUESS (high) vtable reloaded after the state set
-        float f = (*(float (**)(void*))(firstKey->unk00)->unk80)(firstKey);  // src: GUESS (low) firstKey value
+        float f = (*(float (**)(void*))(firstKey->vtbl)->unk80)(firstKey);  // src: GUESS (low) firstKey value
         return (*(char (**)(void*, float))(selfVtblD + 0x88))(this, f * (1.0f - weight));
     }
     char kf2Val = (*(char (**)(void*))(*(char**)keyframe2 + 0x70))(keyframe2);  // src: GUESS (low) kf2 state, signed test below

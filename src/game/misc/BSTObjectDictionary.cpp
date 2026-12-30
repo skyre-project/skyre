@@ -10,7 +10,7 @@ struct Struct_1407db040_self {
     unsigned char _pad_0[0x8];
     char* unk08;  // 08
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407db040_self) == 0x28, "Struct_1407db040_self layout");
 }
@@ -21,7 +21,7 @@ struct Struct_1407db0a0_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407db0a0_self) == 0x28, "Struct_1407db0a0_self layout");
 }
@@ -41,7 +41,7 @@ BSTObjectDictionary* BSTObjectDictionary::DeletingDtor_BSFixedStringCI(unsigned 
     SKD_FN(1407db040);
     BSTObjectDictionary* self /* src: GUESS (high) */ = this;
     // sub_1407daed0 is ReleaseEntryArray: releases the embedded entry array at +0x20
-    ReleaseEntryArray_daed0(((Struct_1407db040_self*)self)->unk20);  // src: GUESS (low)
+    ReleaseEntryArray_daed0(((Struct_1407db040_self*)self)->entries);  // src: GUESS (low)
     ((Struct_1407db040_self*)self)->unk08 = PreloadResponsesInitializationPolicy_DoNothingUnhandledPolicy_BSTSmartPointerIntrusiveRefCount_BSFixedS_vftabl;
     *(char**)self = ResponseDefinitionMissPolicy_DoNothingUnhandledPolicy_BSTSmartPointerIntrusiveRefCount_BSFixedS_vftable;
     g_pBSTObjectDictionary = 0;
@@ -56,7 +56,7 @@ BSTObjectDictionary* BSTObjectDictionary::DeletingDtor_BSFixedStringCI(unsigned 
 BSTObjectDictionary* BSTObjectDictionary::DeletingDtor_Actor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(1407db0a0);
     BSTObjectDictionary* self /* src: GUESS (high) */ = this;
-    BSResource_ClearEntryArray_c8140(((Struct_1407db0a0_self*)self)->unk20);  // BSResource::ClearEntryArray on the +0x20 sub-object
+    BSResource_ClearEntryArray_c8140(((Struct_1407db0a0_self*)self)->entries);  // BSResource::ClearEntryArray on the +0x20 sub-object
     ((Struct_1407db0a0_self*)self)->unk08 = NoInitializationPolicy_BSFixedStringCI_BSTSmartPointerIntrusiveRefCount_vftable;
     *(void**)self = HandlerCreationMissPolicy_BSFixedStringCI_BSTSmartPointerIntrusiveRefCount_vftable;
     g_pBSTObjectDictionary_2 = 0;

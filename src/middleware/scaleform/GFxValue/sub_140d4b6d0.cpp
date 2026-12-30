@@ -11,7 +11,7 @@ namespace {
 // Struct_140d4b6d0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4b6d0_unk20 {
     unsigned char _pad_0[0xC8];
-    char unkC8;  // C8
+    char isStreaming;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4b6d0_unk20) == 0xC9, "Struct_140d4b6d0_unk20 layout");
 }
@@ -20,7 +20,7 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140d4b6d0(GFxLoadQueueEntryMT_LoadCSS* mtLoadCSS, long long unusedArg /* src: GUESS (low) */) {
-    if (((Struct_140d4b6d0_unk20*)mtLoadCSS->pQueueEntry)->unkC8)
+    if (((Struct_140d4b6d0_unk20*)mtLoadCSS->pQueueEntry)->isStreaming)
         return ((int)mtLoadCSS->pTask->Done) == 1;
     if (((int)mtLoadCSS->pTask->Done) != 1)
         return false;

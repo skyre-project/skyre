@@ -12,7 +12,7 @@ struct Struct_14044b0a0_entry;
 namespace {
 // Struct_14044b0a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044b0a0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* unk08;                        // 08
     Struct_14044b0a0_entry* next;      // 10  src: GUESS (medium)
 };
@@ -31,7 +31,7 @@ extern "C" bool sub_14044b0a0(clib::BSTScatterTable* table /* src: GUESS (medium
     Struct_14044b0a0_entry* entry = &((Struct_14044b0a0_entry*)buckets)[index];  // src: GUESS (medium)
     if (entry->next == nullptr)
         return 0;
-    while (entry->unk00 != *key) {
+    while (entry->key != *key) {
         entry = entry->next;
         if ((char*)entry == (char*)table->sentinel)
             return 0;

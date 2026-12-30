@@ -23,7 +23,7 @@ namespace {
 // Struct_140223940_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140223940_extra {
     unsigned char _pad_0[0xC0];
-    char* unkC0;  // C0
+    char* objectPalette;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140223940_extra) == 0xC8, "Struct_140223940_extra layout");
 }
@@ -91,7 +91,7 @@ char NiRefObject::ProcessPendingUpdate() {
     AddRef((char*)this);
     Struct_140223940_extra* extra = (Struct_140223940_extra*)NiObjectNET_GetController((NiObjectNET*)this, NiControllerManager_ms_RTTI);  // src: GUESS (medium)
     if (extra) {
-        char* payload = extra->unkC0;  // src: GUESS (medium)
+        char* payload = extra->objectPalette;  // src: GUESS (medium)
         char* prev = holder;  // src: GUESS (medium)
         if (prev != payload) {
             if (payload)

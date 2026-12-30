@@ -12,7 +12,7 @@ namespace {
 // Struct_1407bcbc0_old_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407bcbc0_old_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407bcbc0_old_2) == 0x28, "Struct_1407bcbc0_old_2 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1407bcbc0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bcbc0_next {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407bcbc0_next) == 0x2C, "Struct_1407bcbc0_next layout");
 }
@@ -130,13 +130,13 @@ bool PatrolActorPackageData::BuildReferenceArray(unsigned* handle /* src: GUESS 
             if ((char*)cur != (char*)next) {
                 TESObjectREFR* old = cur;
                 if (next)
-                    _InterlockedIncrement((volatile long*)&next->unk28);
+                    _InterlockedIncrement((volatile long*)&next->refCount);
                 cur = (TESObjectREFR*)next;
                 guard.p = (char*)next;
                 if (old) {
                     volatile long* rc = (volatile long*)(int*)&old->_refCount;
                     if (((_InterlockedExchangeAdd(rc, -1) - 1) & 0x3FF) == 0) {
-                        BSHandleRefObject* obj = (BSHandleRefObject*)&(*(unsigned char(*)[8])((Struct_1407bcbc0_old_2*)old)->unk20);
+                        BSHandleRefObject* obj = (BSHandleRefObject*)&(*(unsigned char(*)[8])((Struct_1407bcbc0_old_2*)old)->handleRefObject);
                         obj->DeleteThis();
                     }
                     cur = (TESObjectREFR*)guard.p;

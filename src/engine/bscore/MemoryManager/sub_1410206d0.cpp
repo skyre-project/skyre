@@ -11,7 +11,7 @@ struct MemoryManager;
 namespace {
 // Struct_1410206d0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410206d0_block {
-    unsigned long long unk00;           // 00
+    unsigned long long buffer;           // 00  src: GUESS (medium)
     unsigned long long size;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410206d0_block) == 0x10, "Struct_1410206d0_block layout");
@@ -29,7 +29,7 @@ extern "C" long long sub_1410206d0(Struct_1410206d0_block* block /* src: GUESS (
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void* result = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0x10u, true);
-    block->unk00 = (unsigned long long)result;
+    block->buffer = (unsigned long long)result;
     if (!result) {
         MemoryManager_FreeAligned16(block);
         return 0x8007000ELL;

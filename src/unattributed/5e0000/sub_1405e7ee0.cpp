@@ -21,7 +21,7 @@ namespace {
 // Struct_1405e7ee0_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e7ee0_threadBlock {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memoryContext;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e7ee0_threadBlock) == 0x76C, "Struct_1405e7ee0_threadBlock layout");
 }
@@ -41,7 +41,7 @@ extern "C" WerewolfFeedEffect* sub_1405e7ee0(TESObjectREFR* initArg1 /* src: GUE
     unsigned tlsIdx = g_tls_index;  // src: GUESS (medium) (per-thread slot index)
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from gs:0x58)
     Struct_1405e7ee0_threadBlock* threadBlock = (Struct_1405e7ee0_threadBlock*)tls[tlsIdx];  // src: GUESS (medium) (this thread's block)
-    TagScope tagScope((unsigned*)&threadBlock->unk768, 0x5F);  // src: GUESS (medium) (tag restored on exit)
+    TagScope tagScope((unsigned*)&threadBlock->memoryContext, 0x5F);  // src: GUESS (medium) (tag restored on exit)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the allocator
     ActiveEffect* effect = (ActiveEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x90, 0, 0);  // src: GUESS (high) (allocated object)

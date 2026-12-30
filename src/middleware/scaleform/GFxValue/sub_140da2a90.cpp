@@ -23,7 +23,7 @@ namespace {
 // Struct_140da2a90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da2a90_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da2a90_a1) == 0x28, "Struct_140da2a90_a1 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140da2a90_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da2a90_a3 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da2a90_a3) == 0xF8, "Struct_140da2a90_a3 layout");
 }
@@ -60,8 +60,8 @@ extern "C" float* sub_140da2a90(Struct_140da2a90_a1* self /* src: GUESS (medium)
     GFxMatrix2D_SetIdentity(out);
     char buffer[32];
     buffer[0] = 0;
-    char* unkF0 = (char*)&env->unkF0;
-    char* unk20 = (char*)&self->unk20;
+    char* unkF0 = (char*)&env->stringContext;
+    char* unk20 = (char*)&self->objectInterface;
     float one = 1.0f;
     float zero = 0.0f;
     float t;

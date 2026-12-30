@@ -467,7 +467,7 @@ long long* BSResourceNiBinaryStream::Construct_140f012f0(Struct_1404271e0* strea
 
     // per-thread TLS block; field at +0x768 is saved and restored around this ctor
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (low)
-    unsigned* tlsFlags = &tls->allocTag;  // src: GUESS (low)
+    unsigned* tlsFlags = &tls->memContext;  // src: GUESS (low)
     unsigned savedTlsFlags = *tlsFlags;  // src: GUESS (low)
     *tlsFlags = 10;
 

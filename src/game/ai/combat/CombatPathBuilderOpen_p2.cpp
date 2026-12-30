@@ -207,7 +207,7 @@ namespace {
 // Struct_1408e17c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e17c0_self {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char rayCastPathRequest[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPathBuilderOpen)
 };
 static_assert(sizeof(Struct_1408e17c0_self) == 0x58, "Struct_1408e17c0_self layout");
 }
@@ -284,7 +284,7 @@ bool CombatPathBuilderOpen::ValidateStart() {
     CombatPathBuilder* self = (CombatPathBuilder*)this;
     // state 1 means a pending request is already in flight; resolve it first
     if ((uint32_t)self->state == 1) {
-        bool res = CombatRayCastPath_GetResult(((Struct_1408e17c0_self*)self)->unk50, &self->startLocation[0]);  // src: GUESS (high)
+        bool res = CombatRayCastPath_GetResult(((Struct_1408e17c0_self*)self)->rayCastPathRequest, &self->startLocation[0]);  // src: GUESS (high)
         if (!res)
             self->state = 4;
         return res;
@@ -295,7 +295,7 @@ bool CombatPathBuilderOpen::ValidateStart() {
 
     LocalScrapArray arr;  // src: GUESS (medium)
     if (CombatPathBuilder_FindCloseEdges(self, &self->startLocation[0], fCombatPathingStartRayCastPathDistance, &arr)) {
-        self->state = 2 - (uint32_t)CombatRayCastPath_BuildPath_de410(((Struct_1408e17c0_self*)self)->unk50, &self->startLocation[0], &arr);
+        self->state = 2 - (uint32_t)CombatRayCastPath_BuildPath_de410(((Struct_1408e17c0_self*)self)->rayCastPathRequest, &self->startLocation[0], &arr);
     } else {
         self->state = 4;
     }

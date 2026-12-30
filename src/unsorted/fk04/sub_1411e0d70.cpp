@@ -6,7 +6,7 @@ namespace {
 // Struct_1411e0d70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e0d70_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e0d70_a1) == 0x30, "Struct_1411e0d70_a1 layout");
 }
@@ -27,7 +27,7 @@ struct Entry {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1411e0d70(Struct_1411e0d70_a1* table /* src: GUESS (low) */, uint16_t index /* src: GUESS (low) */) {
-    Entry* p = (Entry*)((char*)table->unk28 + ((size_t)index << 4));
+    Entry* p = (Entry*)((char*)table->triangles + ((size_t)index << 4));
     uint32_t flags = p->flags;
 
     uint16_t firstVertex = p->v0;

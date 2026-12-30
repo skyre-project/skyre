@@ -18,7 +18,7 @@ namespace {
 // Struct_14099ec70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099ec70_this {
     unsigned char _pad_0[0x30300];
-    unsigned char unk30300[0x8];  // 30300  src: SHAPE (embedded object: address only)
+    unsigned char localMapCamera[0x8];  // 30300  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099ec70_this) == 0x30308, "Struct_14099ec70_this layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14099ee30_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099ee30_DAT_14219e5c0 {
     unsigned char _pad_0[0x1C1];
-    unsigned char unk1C1[0x7];  // 1C1  src: SHAPE (embedded object: address only)
+    unsigned char closingAllMenus[0x7];  // 1C1  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_14099ee30_DAT_14219e5c0) == 0x1C8, "Struct_14099ee30_DAT_14219e5c0 layout");
 }
@@ -111,7 +111,7 @@ char MapMenu::ShowCurrentLocation() {
     }
     if (this->localMapMenu.unk303FC) {
     LABEL_7:
-        LocalMapCamera_Reset((char*)((Struct_14099ec70_this*)this)->unk30300);
+        LocalMapCamera_Reset((char*)((Struct_14099ec70_this*)this)->localMapCamera);
         return 1;
     }
     if (!this->hasPlayerMapPosition)
@@ -176,7 +176,7 @@ char MapMenu::ResetState() {
             --remaining;
         } while (remaining);
         menu->lookHandler->isLookModeHeld = 0;
-        if (!*((unsigned char*)((Struct_14099ee30_DAT_14219e5c0*)UI_pInstance)->unk1C1))
+        if (!*((unsigned char*)((Struct_14099ee30_DAT_14219e5c0*)UI_pInstance)->closingAllMenus))
             result = ShowFaderMenu(true, true, fMapTransitionSpeed_MapMenu * 0.5f, true, 0.0f);
         if (MapMenu_bPrevLocalMap) {
             WorldCameraMode_ReturnAllToNormal(0);

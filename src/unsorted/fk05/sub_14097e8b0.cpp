@@ -14,7 +14,7 @@ namespace {
 // Struct_14097e8b0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14097e8b0_a2 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int scale;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14097e8b0_a2) == 0x24, "Struct_14097e8b0_a2 layout");
 }
@@ -91,7 +91,7 @@ extern "C" void sub_14097e8b0(StatsMenu* menu /* src: GUESS (medium) */, const S
                 NiCamera* dst = menu->camera;
                 _mm_storeu_ps((float*)&dst->local, _mm_loadu_ps((const float*)cameraPose));
                 _mm_storeu_ps(&dst->local.rotate.entry[1][1], _mm_loadu_ps((const float*)((const char*)cameraPose + 0x10)));
-                *(unsigned int*)&dst->local.rotate.entry[2][2] = cameraPose->unk20;
+                *(unsigned int*)&dst->local.rotate.entry[2][2] = cameraPose->scale;
                 *(unsigned int*)&menu->horizontalVelocity = 0;
 
                 intptr_t oldOff = (intptr_t)((int)menu->selectedTree) << 4;

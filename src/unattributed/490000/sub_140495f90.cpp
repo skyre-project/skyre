@@ -7,7 +7,7 @@
 namespace {
 // Struct_140495f90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140495f90_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* handler;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -27,7 +27,7 @@ extern "C" __int64 sub_140495f90(void) {
         Struct_140495f90_entry* entry = (Struct_140495f90_entry*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) 0x18-byte bucket node
         if (entry->next) {
             u64 key = BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName;
-            while (entry->unk00 != key) {
+            while (entry->key != key) {
                 entry = (Struct_140495f90_entry*)entry->next;  // walk the collision chain
                 if ((char*)entry == (char*)mgr->endMarker) return key;
             }

@@ -14,7 +14,7 @@ struct Struct_140c8a1e0_shape {
     unsigned char _pad_0[0x28];
     unsigned long long shape;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char childTransform[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8a1e0_shape) == 0x58, "Struct_140c8a1e0_shape layout");
 }
@@ -34,7 +34,7 @@ struct TempCdBody {
 extern "C" void sub_140c8a1e0(hkpTransformAgent* transformAgent /* src: GUESS (high) */, hkpCdBody* bodyA /* src: GUESS (high) */, hkpCdBody* bodyB /* src: LE_MAP */, hkpCollisionInput* collisionInput /* src: GUESS (high) */, hkpCdPointCollector* pointCollector /* src: LE_MAP */) {
     Struct_140c8a1e0_shape* shape = (Struct_140c8a1e0_shape*)bodyA->shape;
     __m128 transform[4];
-    hkTransform_setMul(transform, (const __m128*)bodyA->motion, (const __m128*)&shape->unk50);
+    hkTransform_setMul(transform, (const __m128*)bodyA->motion, (const __m128*)&shape->childTransform);
 
     hkpCollisionAgent* subAgent = transformAgent->childAgent;
     TempCdBody tempBody;

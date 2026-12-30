@@ -57,7 +57,7 @@ namespace {
 // Struct_140791b50_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140791b50_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140791b50_refObj) == 0xC, "Struct_140791b50_refObj layout");
 }
@@ -66,9 +66,9 @@ namespace {
 // Struct_140791f50_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140791f50_outObj {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char goalLocation[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_60[0x22];
-    signed char unk82;  // 82
+    signed char flags;  // 82  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140791f50_outObj) == 0x83, "Struct_140791f50_outObj layout");
 }
@@ -91,7 +91,7 @@ struct Opaque_140790830_q;
 namespace {
 // Struct_140790830_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140790830_res {
-    void* unk00;  // 00
+    void* controller;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140790830_res) == 0x8, "Struct_140790830_res layout");
 }
@@ -245,7 +245,7 @@ struct Struct_140790020_obj {
     unsigned char _pad_4C[0x8];
     float goalSlack;  // 54  src: GUESS (low)
     unsigned char _pad_58[0x2B];
-    char unk83;  // 83
+    char flags;  // 83  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_140790020_obj) == 0x88, "Struct_140790020_obj layout");
@@ -310,11 +310,11 @@ __int64 ActorMover::SendPositionRequest(float* pos /* src: GUESS (medium) */, fl
     if (angleDeg == -1.0f)
         heading = fDefaultAngleTolerance * 0.017453292f;
     Struct_140790830_res* res = (Struct_140790830_res*)Actor_QMovementControllerNPC((char*)this->actor);
-    volatile signed __int32* holder = (volatile int*)res->unk00;  // src: GUESS (medium)
+    volatile signed __int32* holder = (volatile int*)res->controller;  // src: GUESS (medium)
     volatile signed __int32* heldRef = holder;  // src: GUESS (medium)
     IMovementSetState* result = 0;
     __int64 unusedResult = 0;  // src: GUESS (low)
-    if (res->unk00) {
+    if (res->controller) {
         _InterlockedIncrement((volatile long*)(holder + 2));
         holder = heldRef;
     }
@@ -436,7 +436,7 @@ unsigned char ActorMover::DidPathingFail() {
         }
     };
     Struct_140790830_res* slot = (Struct_140790830_res*)Actor_QMovementControllerNPC((char*)this->actor);  // src: GUESS (low) (lookup result, only shape known)
-    Struct_140791750_obj* obj = (Struct_140791750_obj*)slot->unk00;  // src: GUESS (medium) (refcounted object held in slot)
+    Struct_140791750_obj* obj = (Struct_140791750_obj*)slot->controller;  // src: GUESS (medium) (refcounted object held in slot)
     RefRelease objRef = {(char*)obj};  // src: GUESS (low)
     unsigned char flagByte = 0;  // returned flag byte, zero if no sub-interface (src: GUESS (low))
     if (obj) {
@@ -471,7 +471,7 @@ unsigned char ActorMover::IsWaitingOnPath() {
     SKD_FN(140791b50);
     unsigned char result = 0;  // src: GUESS (medium) returned byte from the queried object's vtbl+0x68 call
     Struct_140791b50_refObj* refObj = (Struct_140791b50_refObj*)*(char**)Actor_QMovementControllerNPC((char*)this->actor);  // src: GUESS (medium) object held by the actor's ref slot
-    volatile long* refCount = (volatile long*)&refObj->unk08;  // src: GUESS (medium) refcount field of refObj
+    volatile long* refCount = (volatile long*)&refObj->refCount;  // src: GUESS (medium) refcount field of refObj
     if (refObj)
         _InterlockedIncrement(refCount);
     RefGuard g = {(char*)refObj, refCount};  // releases the acquired ref on scope exit
@@ -531,8 +531,8 @@ unsigned char ActorMover::GetCurrentGoal(void* dst__p) {
             char ok = lookup->GetCurrentRequest(&outObj);  // src: GUESS (low)
             MovementControllerNPC* obj = (MovementControllerNPC*)outObj;  // src: GUESS (low) [retyped obj -> MovementControllerNPC: GUESS (confidence: medium), read off the code]
             // flag bit 0x2 at +0x82 marks the record as not copyable
-            if (ok && (outObj->unk82 & 2) == 0) {
-                BSPathingLocation_assign((Rec*)dst, (const Rec*)&outObj->unk58);
+            if (ok && (outObj->flags & 2) == 0) {
+                BSPathingLocation_assign((Rec*)dst, (const Rec*)&outObj->goalLocation);
                 copied = 1;
                 obj = (MovementControllerNPC*)outObj;
             }
@@ -555,7 +555,7 @@ bool ActorMover::GetCurrentRequest(void** outHandle /* src: GUESS (medium) */) {
     SKD_FN(140792040);
     bool success = false;  // src: GUESS (high)
     Struct_140790830_res* managerSlot = (Struct_140790830_res*)((void** (*)(void*))Actor_QMovementControllerNPC)(this->actor);  // src: GUESS (medium)
-    Hold managerRef(managerSlot->unk00);  // src: GUESS (medium) -- holds a counted ref to the manager for the call
+    Hold managerRef(managerSlot->controller);  // src: GUESS (medium) -- holds a counted ref to the manager for the call
     if (managerRef.p) {
         Struct_140790830_res* resultObj = (Struct_140790830_res*)(((void* (*)(void*, void*))(*(const IMovementControllerRegisterInterface_vtbl**)managerRef.p)->GetInterface_3)(managerRef.p, IMovementQueryPathingState_TypeString));  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
         if (resultObj) {
@@ -599,7 +599,7 @@ unsigned long long ActorMover::SetGoalAndAngle(void* goalPos /* src: GUESS (low)
     ActorMover::BuildRequest(actor, (char**)&req, (Struct_1411b6f20*)buf, tolerance, (Opaque_140792650_trav__p*)trav);
     BSPathingLocation_dtor_b6ab0(buf);
     obj = (Struct_140790020_obj*)req;
-    obj->unk83 = ((unsigned char)obj->unk83 & 0xF7) | 4;
+    obj->flags = ((unsigned char)obj->flags & 0xF7) | 4;
     obj->goalRange = goalRange;
     obj->goalSlack = goalSlack;
     ret = ActorMover_SetGoal_8fca0(this, &req);  // src: GUESS (low)

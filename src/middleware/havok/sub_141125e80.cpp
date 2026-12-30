@@ -9,8 +9,8 @@
 namespace {
 // Struct_141125e80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141125e80_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* vtbl;                        // 00  src: GUESS (medium)
+    void* hkKdTreeCastCollectorVtbl;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
     void* unk18;                        // 18
 };
@@ -28,8 +28,8 @@ extern "C" void* sub_141125e80(hkCpuWorldLinearCastCollector* collector /* src: 
     Struct_141125e80_self* self = (Struct_141125e80_self*)collector;
     self->unk18 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
     self->unk10 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_vftable;
-    self->unk08 = hkKdTreeCastCollector_vftable;
-    self->unk00 = hkpBroadPhaseCastCollector_vftable;
+    self->hkKdTreeCastCollectorVtbl = hkKdTreeCastCollector_vftable;
+    self->vtbl = hkpBroadPhaseCastCollector_vftable;
     if (deleteFlags & 1) {
         if (!(deleteFlags & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

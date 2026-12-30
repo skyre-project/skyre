@@ -20,7 +20,7 @@ namespace {
 // Struct_14028fbc0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14028fbc0_buf {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char changeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028fbc0_buf) == 0x20, "Struct_14028fbc0_buf layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140773100_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140773100_found {
     unsigned char _pad_0[0x220];
-    void* unk220;  // 220
+    void* cell;  // 220  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140773100_found) == 0x228, "Struct_140773100_found layout");
 }
@@ -182,12 +182,12 @@ unsigned int BGSEncounterZone::InitItemImpl_14028f850() {
 long long BGSEncounterZone::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(14028fbc0);
     this->TESForm::SaveGame((BGSSaveFormBuffer*)buf);
-    int flags = *(int*)((Struct_14028fbc0_buf*)buf)->unk1B;  // src: GUESS (medium) (save-buffer flag word at +0x1b)
+    int flags = *(int*)((Struct_14028fbc0_buf*)buf)->changeFlags;  // src: GUESS (medium) (save-buffer flag word at +0x1b)
     long long ret = (unsigned)flags >> 1;  // src: GUESS (low)
     if (flags & 2) {
         unsigned char flag = ((char*)this)[0x32] & 1;  // src: GUESS (medium)
         ret = ((Copy5Fn)BGSSaveGameBuffer_SaveDataEndian)(buf, &flag, 1, 1, 0);
-        flags = *(int*)((Struct_14028fbc0_buf*)buf)->unk1B;
+        flags = *(int*)((Struct_14028fbc0_buf*)buf)->changeFlags;
     }
     if (flags < 0)
         return ((Copy5Fn)BGSSaveGameBuffer_SaveDataEndian)(buf, &this->gameData, 0x10, 1, 0);
@@ -249,7 +249,7 @@ void* BGSEncounterZone::RebindCellCallbacks() {
         found = g_pPlayer->GetWorldSpace();  // src: GUESS (low)
         if (found) {
             found = g_pPlayer->GetWorldSpace();  // src: GUESS (low)
-            currentCell = (TESObjectCELL*)((Struct_140773100_found*)found)->unk220;
+            currentCell = (TESObjectCELL*)((Struct_140773100_found*)found)->cell;
         }
     }
     if (currentCell != newCell) {

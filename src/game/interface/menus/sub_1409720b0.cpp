@@ -10,7 +10,7 @@ namespace {
 // Struct_1409720b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409720b0_entry {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* eventName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409720b0_entry) == 0x20, "Struct_1409720b0_entry layout");
 }
@@ -24,6 +24,6 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" void sub_1409720b0() {
     // entry is looked up by key at +0x48 of the global, then passed on as the message data
     IUIMessageData* entry = BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (low)
-    BSFixedString_assign_b11e0(&((Struct_1409720b0_entry*)entry)->unk18, g_strVirtualKeyboardCancelled_2);
+    BSFixedString_assign_b11e0(&((Struct_1409720b0_entry*)entry)->eventName, g_strVirtualKeyboardCancelled_2);
     return g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->raceSexMenu, 0, entry);
 }

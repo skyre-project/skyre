@@ -9,7 +9,7 @@ namespace {
 // Struct_140e24520_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e24520_v2 {
     unsigned char _pad_0[0x5];
-    unsigned char unk05[0x3];  // 05  src: SHAPE (embedded object: address only)
+    unsigned char vertexData[0x3];  // 05  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e24520_v2) == 0x8, "Struct_140e24520_v2 layout");
 }
@@ -51,7 +51,7 @@ extern "C" void* sub_140e24520(GFxPathData__EdgesIterator* self, GFxPathData__Pa
     if ((ch & 1) != 0) {
         self->CurEdgesInfo = (ch >> 3) & 0xF;
         *(int*)&self->EdgesCount = ((ch >> 1) & 3) + 1;
-        char* q = (char*)(((uintptr_t)&curPathsPtr->unk05) & ~(uintptr_t)1);
+        char* q = (char*)(((uintptr_t)&curPathsPtr->vertexData) & ~(uintptr_t)1);
         self->pVertices16 = q;
         self->MoveX = *(short*)q;
         q += 2;

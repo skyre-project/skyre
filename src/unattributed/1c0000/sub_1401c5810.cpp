@@ -5,7 +5,7 @@
 namespace {
 // Struct_1401c5810_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c5810_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -23,7 +23,7 @@ extern "C" bool sub_1401c5810(Struct_1401c5810_self* self /* src: GUESS (medium)
         while (foundIdx == 0xFFFFFFFF) {
             foundIdx = idx;
             u64 idx64 = idx++;  // src: GUESS (low)
-            if (((unsigned long long*)self->unk00)[idx64] != *key)
+            if (((unsigned long long*)self->entries)[idx64] != *key)
                 foundIdx = 0xFFFFFFFF;
             if (idx >= count) {
                 if (foundIdx == 0xFFFFFFFF)
@@ -31,7 +31,7 @@ extern "C" bool sub_1401c5810(Struct_1401c5810_self* self /* src: GUESS (medium)
                 break;
             }
         }
-        char* data = (char*)self->unk00;  // src: GUESS (medium)
+        char* data = (char*)self->entries;  // src: GUESS (medium)
         if (count == 1) {
             if (data)
                 *countPtr = 0;

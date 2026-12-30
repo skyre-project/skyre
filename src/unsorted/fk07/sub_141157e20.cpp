@@ -32,7 +32,7 @@ struct Struct_141157e20_block {
     unsigned char _pad_0[0x1008];
     void* bprev;                      // 1008  src: GUESS (low)
     void* bnext;                      // 1010  src: GUESS (low)
-    unsigned int unk1018;               // 1018
+    unsigned int usedCount;               // 1018  src: GUESS (medium)
     unsigned char _pad_101C[0x4];
 };
 static_assert(sizeof(Struct_141157e20_block) == 0x1020, "Struct_141157e20_block layout");
@@ -69,7 +69,7 @@ extern "C" void sub_141157e20(ListHead* self, Node* node) {
     --self->count;
 
     Struct_141157e20_block* block = (Struct_141157e20_block*)node->block;
-    if (--block->unk1018 == 0) {
+    if (--block->usedCount == 0) {
         Struct_141157e20_bprev* bprev = (Struct_141157e20_bprev*)block->bprev;
         char* bnext = (char*)block->bnext;
         if (bprev) {

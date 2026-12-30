@@ -38,7 +38,7 @@ namespace {
 // Struct_140a32d70_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a32d70_oldPtr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a32d70_oldPtr) == 0x10, "Struct_140a32d70_oldPtr layout");
@@ -265,7 +265,7 @@ L16:
         if (newPtr)
             _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
         this->vm = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, 0xFFFFFFFF) == 1)
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, 0xFFFFFFFF) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     return (unsigned int)(unsigned char)(result);

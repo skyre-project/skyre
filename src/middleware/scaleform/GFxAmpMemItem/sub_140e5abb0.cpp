@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140e5abb0_owner) == 0x40, "Struct_140e5abb0_owner la
 namespace {
 // Struct_140e5abb0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5abb0_record {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char name[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -58,9 +58,9 @@ extern "C" GFxAmpMemItem* sub_140e5abb0(Struct_140e5abb0_owner* owner /* src: GU
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     Struct_140e5abb0_record* record = (Struct_140e5abb0_record*)obj->vtbl->AllocAutoHeap_E(obj, owner, 0x48, &statId);  // src: GUESS (low)
     if (record) {
-        record->unk00 = GRefCountImplCore_vftable;
+        record->vtbl = GRefCountImplCore_vftable;
         record->refCount = 1;
-        record->unk00 = FunctionTable_BSScaleform_GFxObjectArray_dtor;
+        record->vtbl = FunctionTable_BSScaleform_GFxObjectArray_dtor;
         GStringLH_ctor_fd1b0(&record->name);  // src: GUESS (low)
         record->itemKind = tag;
         record->numberValue = 0;

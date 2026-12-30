@@ -6,7 +6,7 @@ namespace {
 // Struct_140eb8a00_unk1B8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb8a00_unk1B8_el {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* files;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb8a00_unk1B8_el) == 0x18, "Struct_140eb8a00_unk1B8_el layout");
 }
@@ -23,7 +23,7 @@ extern "C" char* sub_140eb8a00(Archive* self, Opaque_140eb8a00_key* key /* src: 
         unsigned long long folderSlot = folderIndex;  // src: GUESS (medium)
         if (Archive_FindFileInDirectory(self, folderIndex, hash, &fileIndex, path, 1)) {
             // 0x18-byte folder entries at self+0x1B8 table; 0x10-byte file records
-            return ((Struct_140eb8a00_unk1B8_el*)self->directoryEntries)[folderSlot].unk10 + 0x10 * fileIndex;
+            return ((Struct_140eb8a00_unk1B8_el*)self->directoryEntries)[folderSlot].files + 0x10 * fileIndex;
         }
     }
     return 0;

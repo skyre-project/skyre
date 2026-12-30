@@ -61,7 +61,7 @@ namespace {
 // Struct_1405c1060_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405c1060_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1405c1060_DAT_14219e5c0) == 0x164, "Struct_1405c1060_DAT_14219e5c0 layout");
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_1405c0150_effectBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c0150_effectBase {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int archetype;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x18];
     unsigned int unkDC;  // DC
 };
@@ -312,8 +312,8 @@ namespace {
 // Struct_1405c18f0_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405c18f0_ret {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x80];          // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unk88;           // 88
+    unsigned char refCount[0x80];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long light;           // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c18f0_ret) == 0x90, "Struct_1405c18f0_ret layout");
 }
@@ -709,7 +709,7 @@ unsigned int ActorMagicCaster::CheckCast(MagicItem* spell /* src: GUESS (high) *
                     if (effect) {
                         uint8_t effectFlags = this->actor->WhoIsCasting();  // src: GUESS (medium)
                         Struct_1405c0150_effectBase* effectBase = effect->effectBase;  // src: GUESS (medium)
-                        if (effectBase->unkDC == 0 && ((g_EffectSetting_InitItemImpl_data[6ULL * effectBase->unkC0] >> 5) & 1) != 0) {
+                        if (effectBase->unkDC == 0 && ((g_EffectSetting_InitItemImpl_data[6ULL * effectBase->archetype] >> 5) & 1) != 0) {
                             int bit = this->castingSource;
                             long mask = effectFlags;
                             _bittestandreset(&mask, bit);
@@ -829,7 +829,7 @@ long long ActorMagicCaster::SelectSpellImpl_1405c1060() {
             TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, actor, this->castingSource, 1, 1);
             return 0;
         }
-        if (((Struct_1405c1060_DAT_14219e5c0*)UI_pInstance)->unk160 == 0) {
+        if (((Struct_1405c1060_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0) {
             TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(TaskQueueInterface_pInstance, actor, this->castingSource, 1, 1);
             return 0;
         }
@@ -881,7 +881,7 @@ long long ActorMagicCaster::AttachLight() {
         unsigned long long effectData;  // src: GUESS (low)
         if (slotEntry) {
             ret = (long long)slotEntry->GetAVEffect();  // src: GUESS (low)
-            effectData = ((Struct_1405c18f0_ret*)ret)->unk88;
+            effectData = ((Struct_1405c18f0_ret*)ret)->light;
         } else {
             effectData = 0;
         }
@@ -893,7 +893,7 @@ long long ActorMagicCaster::AttachLight() {
             BSLight* currentLight = caster->light;  // src: GUESS (medium)
             if (((char*)currentLight) != (char*)ret) {
                 if (ret)
-                    _InterlockedIncrement((volatile long*)((Struct_1405c18f0_ret*)ret)->unk08);
+                    _InterlockedIncrement((volatile long*)((Struct_1405c18f0_ret*)ret)->refCount);
                 *(long long*)&caster->light = ret;
                 if (currentLight) {
                     ret = (unsigned)_InterlockedExchangeAdd((volatile long*)&currentLight->_refCount, -1);

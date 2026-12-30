@@ -19,7 +19,7 @@ namespace {
 // Struct_140877130_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140877130_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140877130_unk158) == 0x28, "Struct_140877130_unk158 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140877130_pathObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140877130_pathObj {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int flags;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140877130_pathObj) == 0x108, "Struct_140877130_pathObj layout");
 }
@@ -111,7 +111,7 @@ namespace {
 // Struct_140877320_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140877320_tls {
     unsigned char _pad_0[0x6A0];
-    char* combatThread;  // 6A0  src: GUESS (medium)
+    char* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
     unsigned char _pad_6A8[0x2360];
     int initEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
@@ -256,7 +256,7 @@ void CombatBehaviorAcquireItem::Enter() {
     SKD_FN(140877130);
     CombatBehaviorAcquireItem* pathState /* src: GUESS (low) */ = this;
     CombatBehaviorThreadLocalData* threadCtx = (CombatBehaviorThreadLocalData*)tls_6a0;  // src: GUESS (medium) (TLS context pointer)
-    Struct_140877130* combatState = (Struct_140877130*)((Struct_140877130_unk158*)threadCtx->unk158)->unk20;  // src: GUESS (low) (sub-context of thread ctx)
+    Struct_140877130* combatState = (Struct_140877130*)((Struct_140877130_unk158*)threadCtx->unk158)->combatController;  // src: GUESS (low) (sub-context of thread ctx)
 
     Actor* actor;  // src: GUESS (medium) (actor being driven) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handle;  // src: GUESS (medium) (actor handle)
@@ -307,7 +307,7 @@ void CombatBehaviorAcquireItem::Enter() {
 
         CombatPath* curPathRef = (CombatPath*)pathState->path;  // src: GUESS (medium) (current stored ref)
         Struct_140877130_pathObj* pathObj = (Struct_140877130_pathObj*)curPathRef->GetRequest();  // src: GUESS (low) (object behind path ref)
-        pathObj->unk104 |= 0x20u;
+        pathObj->flags |= 0x20u;
         CombatPath_Start(pathState->path);  // src: GUESS (high) (CombatPath::Start)
     } else {
         Struct_140882010* combatCtx = (Struct_140882010*)tls_6a0;  // src: GUESS (medium) (TLS context reloaded for the no-target path)
@@ -384,7 +384,7 @@ void CombatBehaviorAcquireItem::Update() {
     float now = AITimer_fTimer;  // src: GUESS (medium)
     if (thread->pickupTimer.targetTime != 0.0f && (now - thread->pickupTimer.startTime) > thread->pickupTimer.targetTime) {
         Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
-        Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->combatThread)->behaviorController + 0x20);  // src: GUESS (medium)
+        Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->currentThread)->behaviorController + 0x20);  // src: GUESS (medium)
         HandleRef ref1;
         char* actor;  // src: GUESS (medium)
         unsigned h;  // src: GUESS (medium)
@@ -429,7 +429,7 @@ void CombatBehaviorAcquireItem::Update() {
                 baseFormArg = (long long)thread->itemObject;
             }
             weaponRefPtr->ActivateRef(actor, 1, baseFormArg, itemCount, false);
-            Struct_140877320_mgr2* mgr2 = (Struct_140877320_mgr2*)*(char**)(((Struct_140877320_unk6A0*)tls->combatThread)->behaviorController + 0x20);  // src: GUESS (medium)
+            Struct_140877320_mgr2* mgr2 = (Struct_140877320_mgr2*)*(char**)(((Struct_140877320_unk6A0*)tls->currentThread)->behaviorController + 0x20);  // src: GUESS (medium)
             CombatInventory_ForceEquipmentUpdate(mgr2->inventory);
         }
         *(unsigned int*)&thread->pickupTimer.targetTime = 0;
@@ -449,7 +449,7 @@ void CombatBehaviorAcquireItem::Update() {
                 CombatBehaviorAccessors_Fail();
             } else {
                 Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
-                Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->combatThread)->behaviorController + 0x20);  // src: GUESS (medium)
+                Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->currentThread)->behaviorController + 0x20);  // src: GUESS (medium)
                 HandleRef ref_player;
                 Struct_140877320_actor* actor;  // src: GUESS (medium)
                 unsigned hp;  // src: GUESS (medium)

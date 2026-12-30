@@ -27,7 +27,7 @@ struct TagScope {
 
 extern "C" bhkConvexTransformShape* sub_1410accb0() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    unsigned* tagSlot = &((ModuleTlsBlock**)__readgsqword(0x58))[tlsIndex]->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &((ModuleTlsBlock**)__readgsqword(0x58))[tlsIndex]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot, 0x35);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

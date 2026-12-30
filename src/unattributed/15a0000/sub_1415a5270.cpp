@@ -9,7 +9,7 @@ struct Struct_1415a5270_owner {
     unsigned char _pad_0[0x18];
     void* table;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1415a5270_owner) == 0x30, "Struct_1415a5270_owner layout");
@@ -31,7 +31,7 @@ extern "C" void* sub_1415a5270(Struct_1415a5270_owner* owner /* src: GUESS (medi
     Guard tableLock;  // src: GUESS (medium) scoped lock held while the record is read
     u64 recordIndex = index;  // src: GUESS (medium) index widened to 64 bits for the offset
     char* table = 0;  // src: GUESS (medium) table base is only set when the count at +0x28 is nonzero
-    if (owner->unk28)
+    if (owner->count)
         table = (char*)owner->table;
     char* entry = table + recordIndex * 0x30;  // src: GUESS (medium) 0x30-byte record
     if (!entry)

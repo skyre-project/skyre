@@ -16,7 +16,7 @@
 namespace {
 // Struct_1410c8f60_charShape: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkReferencedObject, field names from there)
 struct Struct_1410c8f60_charShape {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSizeAndFlags;               // 08
     unsigned char _pad_A[0x6];
 };
@@ -117,7 +117,7 @@ extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /*
             Struct_1410c8f60_charShape* charShape = (Struct_1410c8f60_charShape*)(char*)((hkMemoryAllocator*)memRouter)->blockAlloc(0x90);  // src: GUESS (medium) hkCharControllerShape; class: RECORDED (receiver seen in the original game)
             charShape->memSizeAndFlags = 0x90;
             hkpConvexVerticesShape_ctor_3a870(charShape, &sv, &L.arr2, L.radius);
-            charShape->unk00 = hkCharControllerShape_vftable;
+            charShape->vtbl = hkCharControllerShape_vftable;
             wrapper->SetReferencedObject((hkReferencedObject*)charShape);
             hkReferencedObject_RemoveReference((hkReferencedObject*)charShape);
             wrapper->PostInit((char*)&L);

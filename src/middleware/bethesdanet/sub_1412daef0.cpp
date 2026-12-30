@@ -6,7 +6,7 @@ namespace {
 // Struct_1412daef0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412daef0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* operation;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412daef0_a1) == 0x10, "Struct_1412daef0_a1 layout");
 }
@@ -34,7 +34,7 @@ extern "C" Proxy* sub_1412daef0(Proxy* self /* src: GUESS (medium) */, void* fla
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, flags);
     g.st = 1;
     *(void**)((char*)*callback + 0x90) = flags;
-    *(void**)((char*)*callback + 0x78) = ((Struct_1412daef0_a1*)self)->unk08;
+    *(void**)((char*)*callback + 0x78) = ((Struct_1412daef0_a1*)self)->operation;
     rec.obj = (long long)*callback;
     rec.fn = (void (*)(long long))callback[1];
     *callback = 0;

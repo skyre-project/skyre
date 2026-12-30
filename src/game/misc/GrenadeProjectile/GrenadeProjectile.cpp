@@ -35,7 +35,7 @@ namespace {
 // Struct_1407ebb80_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ebb80_refObj {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float position;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ebb80_refObj) == 0x58, "Struct_1407ebb80_refObj layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1407eb640_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407eb640_base {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x20];
     float unkA4;  // A4
 };
@@ -55,7 +55,7 @@ namespace {
 // Struct_1407eba00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407eba00_this {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* grenadeProjectileVtbl;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407eba00_this) == 0x38, "Struct_1407eba00_this layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_1407ecca0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ecca0_state {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ecca0_state) == 0x84, "Struct_1407ecca0_state layout");
 }
@@ -81,9 +81,9 @@ static_assert(sizeof(Struct_1407ecca0_state) == 0x84, "Struct_1407ecca0_state la
 namespace {
 // Struct_1407eb550_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407eb550_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* grenadeProjectileVtbl;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* unk30;                        // 30
     void* unk38;                        // 38
@@ -174,8 +174,8 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb550() {
     SKD_FN(1407eb550);
     Struct_1407eb550_self* self /* src: GUESS (high) */ = (Struct_1407eb550_self*)this;
     Projectile_ctor_f8850((char*)self);
-    self->unk00 = GrenadeProjectile_vftable;
-    self->unk20 = GrenadeProjectile_vftable_BSHandleRefObject;
+    self->vtbl = GrenadeProjectile_vftable;
+    self->grenadeProjectileVtbl = GrenadeProjectile_vftable_BSHandleRefObject;
     self->unk30 = GrenadeProjectile_vftable_BSTEventSink;
     self->unk38 = GrenadeProjectile_vftable_IAnimationGraphManagerHolder;
     ((GrenadeProjectile*)self)->collisionGroupReset = false;
@@ -219,7 +219,7 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb640(Struct_1407dfe20* laun
 
     MagicCaster* caster = self->DetermineMagicCaster();  // src: GUESS (medium)
     Struct_1407eb640_base* base = (Struct_1407eb640_base*)this->data.objectReference;  // src: GUESS (medium)
-    if (((base->unk80 >> 2) & 1) != 0 && base->unkA4 > 0.0f && caster) {
+    if (((base->flags >> 2) & 1) != 0 && base->unkA4 > 0.0f && caster) {
         float ang[3];  // src: GUESS (medium) rbp-0x71: x, y, z
         ang[0] = *(float*)NiPoint3_ZERO;
         ang[1] = *(float*)g_HighProcessData_ctor_float;
@@ -299,7 +299,7 @@ void* GrenadeProjectile::Destruct() {
     SKD_FN(1407eba00);
     (*(void**)this) = GrenadeProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = GrenadeProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407eba00_this*)this)->unk30 = GrenadeProjectile_vftable_BSTEventSink;
+    ((Struct_1407eba00_this*)this)->grenadeProjectileVtbl = GrenadeProjectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = GrenadeProjectile_vftable_IAnimationGraphManagerHolder;
     if (this->decalGroup) {
         BGSDecalGroup_RemoveAllDecals((unsigned char*)this->decalGroup);
@@ -382,7 +382,7 @@ void GrenadeProjectile::UpdateImpl(float dt /* src: GUESS (high) */) {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&refHandle, &ref.p);
         Struct_1407ebb80_refObj* refObj = (Struct_1407ebb80_refObj*)ref.p;  // src: GUESS (medium)
         if (refObj) {
-            TESObjectREFR_SetLocationOnReference(this, &refObj->unk54);  // TESObjectREFR::SetPosition
+            TESObjectREFR_SetLocationOnReference(this, &refObj->position);  // TESObjectREFR::SetPosition
         }
     }
 
@@ -435,8 +435,8 @@ unsigned long GrenadeProjectile::OnKill_1407ebd40() {
 unsigned int GrenadeProjectile::ReportHavokDeactivation_1407ec3a0() {
     SKD_FN(1407ec3a0);
     Struct_1407eb640_base* state = (Struct_1407eb640_base*)this->data.objectReference;  // src: GUESS (medium) sub-object at +0x40
-    unsigned int bits = state->unk80 >> 2;  // src: GUESS (medium) flag bits at +0x80
-    if ((state->unk80 & 4) && state->unkA4 > 0.0f) {
+    unsigned int bits = state->flags >> 2;  // src: GUESS (medium) flag bits at +0x80
+    if ((state->flags & 4) && state->unkA4 > 0.0f) {
         // Bit 2 set and the float at +0xA4 is positive: notify through the vtable, then set motion type.
         NiAVObject* body = this->Get3D2();  // src: GUESS (low) body from vslot 0x380
         return bhkWorld::SetMotion(body, 5, 1, 0, 1);
@@ -521,7 +521,7 @@ void GrenadeProjectile::Handle3DLoaded() {
         this->flags = flags;
     }
     Struct_1407ecca0_state* state = (Struct_1407ecca0_state*)this->data.objectReference;  // sub-object at +0x40; its +0x80 word gates bit 0x2000 (src: GUESS (low))
-    if ((state->unk80 & 6) == 2) {
+    if ((state->flags & 6) == 2) {
         flags |= 0x2000u;
     } else {
         flags &= ~0x2000u;

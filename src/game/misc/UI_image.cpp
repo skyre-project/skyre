@@ -10,7 +10,7 @@ namespace {
 // Struct_1415f5af0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f5af0_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f5af0_ref) == 0xC, "Struct_1415f5af0_ref layout");
 }
@@ -84,7 +84,7 @@ void UI_image::sub_1415f5af0() {
             blk.v16 = 0xFFFFFFFFu;
             Struct_1415f5af0_ref* ref = (Struct_1415f5af0_ref*)holder->texture;  // src: GUESS (medium) refcounted object
             if (ref) {
-                _InterlockedExchangeAdd((volatile long*)&ref->unk08, 1);  // hold a ref for the call
+                _InterlockedExchangeAdd((volatile long*)&ref->refCount, 1);  // hold a ref for the call
                 ref = (Struct_1415f5af0_ref*)holder->texture;
             }
             {

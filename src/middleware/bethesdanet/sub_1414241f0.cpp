@@ -6,7 +6,7 @@
 namespace {
 // Struct_1414241f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414241f0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long callback;        // 23028  src: GUESS (medium)
@@ -23,7 +23,7 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 
 extern "C" void* sub_1414241f0(Struct_1414241f0_self* self, unsigned int requestId /* src: GUESS (medium) */, void* argument /* src: GUESS (medium) */, int queue /* src: GUESS (medium) */, const wchar_t* urlText /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, requestId, argument, queue, a6, a7);
-    self->unk00 = bnet_Legal_ListDocumentsRequest_Base_vftable;
+    self->vtbl = bnet_Legal_ListDocumentsRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     const wchar_t* copy = urlText;
     self->callback = *(unsigned long long*)copy;

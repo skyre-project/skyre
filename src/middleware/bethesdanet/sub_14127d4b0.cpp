@@ -10,7 +10,7 @@ namespace {
 // Struct_14127d4b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127d4b0_a1 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* callable;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127d4b0_a1) == 0x50, "Struct_14127d4b0_a1 layout");
 }
@@ -44,7 +44,7 @@ extern "C" void* sub_14127d4b0(Struct_14127d4b0_a1* self /* src: GUESS (medium) 
     Frame f;
     f.v12 = 0xFFFFFFFFFFFFFFFEull;
     f.v11 = 0;
-    void** unk48 = (void**)self->unk48;
+    void** unk48 = (void**)self->callable;
     if (unk48)
         f.v11 = (*(void* (**)(void*, void*))(*(char**)unk48))(unk48, f.v10);
     unsigned long long content = download[1];

@@ -27,8 +27,8 @@ namespace {
 // Struct_140d6edb0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6edb0_this {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x30];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char buttonNameMap[0x30];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char deviceButtons[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6edb0_this) == 0x50, "Struct_140d6edb0_this layout");
 }
@@ -143,8 +143,8 @@ BSWin32MouseDevice* BSWin32MouseDevice::DeletingDtor(unsigned int deleteFlag /* 
     SKD_FN(140d6edb0);
     (*(void**)this) = BSInputDevice_vftable;
     this->ClearButtonMaps();  // src: GUESS (low)
-    CallNoexcept(BSInputDevice_FreeEntryTable, ((Struct_140d6edb0_this*)this)->unk48);  // src: GUESS (low)
-    CallNoexcept(BSTHashMap_dtor_fbf10, ((Struct_140d6edb0_this*)this)->unk18);  // src: GUESS (low)
+    CallNoexcept(BSInputDevice_FreeEntryTable, ((Struct_140d6edb0_this*)this)->deviceButtons);  // src: GUESS (low)
+    CallNoexcept(BSTHashMap_dtor_fbf10, ((Struct_140d6edb0_this*)this)->buttonNameMap);  // src: GUESS (low)
     (*(void**)this) = BSIInputDevice_vftable;
     // bit 0 of the flag requests the scalar-deleting free of the 0xb8-byte object
     if (deleteFlag & 1)

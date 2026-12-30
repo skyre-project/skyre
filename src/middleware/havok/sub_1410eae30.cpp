@@ -17,7 +17,7 @@ namespace {
 // Struct_1410eae30_a8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410eae30_a8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char triangles[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410eae30_a8) == 0x18, "Struct_1410eae30_a8 layout");
 }
@@ -57,7 +57,7 @@ extern "C" __m128* sub_1410eae30(int indexA /* src: GUESS (medium) */, int index
     mappedTriangle[0] = (*vertexMap)[indexA];
     mappedTriangle[1] = (*vertexMap)[indexB];
     mappedTriangle[2] = (*vertexMap)[indexC];
-    ArrData* b = (ArrData*)((Struct_1410eae30_a8*)object)->unk10;
+    ArrData* b = (ArrData*)((Struct_1410eae30_a8*)object)->triangles;
     if (b->count == (int)(b->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, b, 16);
     __m128 vv = _mm_loadu_ps((const float*)mappedTriangle);

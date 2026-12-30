@@ -21,7 +21,7 @@ namespace {
 // Struct_1410c0c60_settings: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c0c60_settings {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c0c60_settings) == 0x6C, "Struct_1410c0c60_settings layout");
 }
@@ -223,7 +223,7 @@ __int64 bhkSpringAction::CopyMembers(bhkSerializable* ctx /* src: GUESS (low) */
     char scratch;  // src: GUESS (medium) out-param for Unk_2F, value unused
     // Unk_2F returns a pointer to the 4x4 transform rows (rows 2 and 3 are scaled below)
     __m128* transform /* src: GUESS (medium) */ = (__m128*)this->CreateCinfo((bool*)&scratch);
-    float scale = ((Struct_1410c0c60_settings*)settings)->unk68;  // src: GUESS (medium)
+    float scale = ((Struct_1410c0c60_settings*)settings)->scale;  // src: GUESS (medium)
     __m128 scaleVec = _mm_shuffle_ps(_mm_load_ss(&scale), _mm_load_ss(&scale), 0);  // src: GUESS (medium)
     // scale of exactly 1.0 means the rows are already correct, so skip the multiply
     if (scale != 1.0f) {
@@ -418,7 +418,7 @@ bhkSpringAction* bhkSpringAction::Create_1410c0aa0() {
     SKD_FN(1410c0aa0);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) thread-local slot index
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (low)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (low)
+    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (low)
     TagScope_1410c0aa0 tagScope(tagSlot);  // src: GUESS (medium) RAII restore of the tag
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

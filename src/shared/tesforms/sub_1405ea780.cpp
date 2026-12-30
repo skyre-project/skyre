@@ -8,7 +8,7 @@ struct TESForm;
 namespace {
 // Struct_1405ea780_outForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ea780_outForm {
-    void* unk00;  // 00
+    void* soundDescriptor;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ea780_outForm) == 0x8, "Struct_1405ea780_outForm layout");
 }
@@ -22,6 +22,6 @@ extern "C" bool sub_1405ea780(BGSLoadGameBuffer* key /* src: GUESS (medium) */, 
     bool found = key->ReadTag3((int*)&formId);  // src: GUESS (low)
     TESForm* form = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) form lookup by id
     // RTDynamicCast to the type given by the DAT_ type-info pair
-    outForm->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSSoundDescriptorForm_TypeDescriptor, 0);
+    outForm->soundDescriptor = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSSoundDescriptorForm_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

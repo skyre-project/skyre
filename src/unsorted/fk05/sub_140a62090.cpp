@@ -10,7 +10,7 @@ namespace {
 // Struct_140a62090_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a62090_v {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int intValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a62090_v) == 0xC, "Struct_140a62090_v layout");
 }
@@ -73,7 +73,7 @@ extern "C" unsigned int sub_140a62090(NativeFunction2* nativeFunction /* src: GU
     if (count != 0) {
         Struct_140a62090_v* v = (Struct_140a62090_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, nullptr, base);
         if (GetType((const unsigned int*)v) == 3) {
-            int val = v->unk08;
+            int val = v->intValue;
             intArgument = 0;
             if (val >= 0)
                 intArgument = val;
@@ -92,7 +92,7 @@ extern "C" unsigned int sub_140a62090(NativeFunction2* nativeFunction /* src: GU
     if (count > 1) {
         Struct_140a62090_v* v = (Struct_140a62090_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, base);
         if (GetType((const unsigned int*)v) == 5)
-            isEnabled = *(unsigned long long*)&v->unk08 != 0;
+            isEnabled = *(unsigned long long*)&v->intValue != 0;
         else
             isEnabled = false;
     } else {

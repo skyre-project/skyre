@@ -28,7 +28,7 @@ namespace {
 // Struct_1401942d0_slotOffset: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401942d0_slotOffset {
     unsigned char _pad_0[0x108];
-    unsigned char* unk108;  // 108
+    unsigned char* modelPath;  // 108  src: GUESS (medium)
 };
 }
 
@@ -231,7 +231,7 @@ unsigned long long QueuedReference::PopulateProjectToLoadArray(long long* srcRef
         long long nameSlot = (unsigned long long)&this->projectToLoadA;  // src: GUESS (medium)
         long long slotOffset = 0;  // src: GUESS (medium)
         do {
-            unsigned char* modelPath = ((Struct_1401942d0_slotOffset*)((char*)slotOffset + scrap.data))->unk108;  // src: GUESS (medium)
+            unsigned char* modelPath = ((Struct_1401942d0_slotOffset*)((char*)slotOffset + scrap.data))->modelPath;  // src: GUESS (medium)
             unsigned char* pathStr = (modelPath != 0) ? modelPath : (unsigned char*)str_Empty_19;  // src: GUESS (medium)
             BSString_Assign_9ebc0(nameSlot, pathStr, 0);
             nameSlot += 0x118;

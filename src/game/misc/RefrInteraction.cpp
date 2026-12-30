@@ -60,7 +60,7 @@
 namespace {
 // Struct_14078c580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078c580_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long unk10;  // 10
 };
@@ -82,7 +82,7 @@ namespace {
 // Struct_14078d010_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078d010_refPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 }
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx /* src: GUESS (low) */);  // 1401573e0
@@ -115,7 +115,7 @@ namespace {
 // Struct_14078d610_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078d610_p {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14078d610_p) == 0x78, "Struct_14078d610_p layout");
 }
@@ -131,7 +131,7 @@ RefrInteraction* RefrInteraction::Construct(TESObjectREFR* arActor /* name src: 
     SKD_FN(14078c580);
     Struct_14078c580_self* self /* src: GUESS (high) */ = (Struct_14078c580_self*)this;
     this->_refCount = 0;
-    self->unk00 = vtbl_14192d890;
+    self->vtbl = vtbl_14192d890;
     self->unk10 = 0;
     *(char*)&this->synced = 0;
     char handleBuf[8];  // src: GUESS (medium) scratch buffer passed to both lookups
@@ -183,7 +183,7 @@ int RefrInteraction::Desync(Actor* self) {
         if (ref) {
             // drop our reference; call slot 0 when the count hits zero
             volatile Struct_14078d010_refPtr* refPtr = (Struct_14078d010_refPtr*)ref;  // src: GUESS (low)
-            long refCount = _InterlockedExchangeAdd((volatile long*)&refPtr->unk08, -1);  // src: GUESS (low)
+            long refCount = _InterlockedExchangeAdd((volatile long*)&refPtr->refCount, -1);  // src: GUESS (low)
             if (refCount == 1)
                 result = (char)((PolymorphicObject*)refPtr)->DeletingDtor(1);
         }
@@ -221,7 +221,7 @@ void RefrInteraction::ClearHelper(void* arg__p) {
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&id, &owner.p);
     if (owner.p) {
         NiP t;  // src: GUESS (low) (temporary NiPointer released after call)
-        ExtraDataList_SetInteraction(((Struct_14078d610_p*)owner.p)->unk70, &t.p);
+        ExtraDataList_SetInteraction(((Struct_14078d610_p*)owner.p)->extraList, &t.p);
     }
     {
         NiP outPtr;  // src: GUESS (low) (NiPointer returned by vfunc[6])

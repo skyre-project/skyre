@@ -8,7 +8,7 @@ namespace {
 // Struct_1411c74c0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c74c0_unk08 {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* points;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c74c0_unk08) == 0x98, "Struct_1411c74c0_unk08 layout");
 }
@@ -184,7 +184,7 @@ extern "C" bool sub_1411c74c0(Struct_1411c74c0* path /* src: GUESS (low) */) {
             float sz_val = s * elem->z;
             float sy_val = s * elem->y;
             float sx_val = s * elem->x;
-            char* dstBase = ((Struct_1411c74c0_unk08*)path->unk08)->unk90;
+            char* dstBase = ((Struct_1411c74c0_unk08*)path->unk08)->points;
             float* dst = (float*)(dstBase + j * 0x48 + 0x38);
             dst[0] = sx_val;
             dst[1] = sy_val;

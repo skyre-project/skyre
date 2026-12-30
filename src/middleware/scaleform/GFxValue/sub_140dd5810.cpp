@@ -7,7 +7,7 @@ namespace {
 // Struct_140dd5810_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd5810_v4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dd5810_v4) == 0x18, "Struct_140dd5810_v4 layout");
@@ -27,7 +27,7 @@ extern "C" void sub_140dd5810(GASFnCall* self /* src: GUESS (medium) */) {
         GASValue_ToStringImpl(argValue, &imeName, (long long)rdi, -1, 0);
         GASIme_BroadcastOnSetConversionMode((Struct_140d192f0*)self->Env, &imeName);
         Struct_140dd5810_v4* stringNode = (Struct_140dd5810_v4*)imeName;
-        if (--stringNode->unk10 == 0)
+        if (--stringNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)stringNode);
     }
 }

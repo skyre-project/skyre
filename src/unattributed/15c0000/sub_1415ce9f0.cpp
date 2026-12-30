@@ -8,7 +8,7 @@ namespace {
 // Struct_1415ce9f0_type7Item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ce9f0_type7Item {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int categoryType;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1415ce9f0_type7Item) == 0x58, "Struct_1415ce9f0_type7Item layout");
@@ -72,7 +72,7 @@ extern "C" void sub_1415ce9f0(void* unusedCtx /* src: GUESS (low) */, const char
                 void** itemArray = g_Marketplace_GetSideBarNodeForCommand_BSTArrayHeapAllocator;  // src: GUESS (medium) (global item array)
                 while (true) {
                     Struct_1415ce9f0_type7Item* entry = (Struct_1415ce9f0_type7Item*)itemArray[idx];  // src: GUESS (medium) (current item)
-                    if (entry->unk50 == 7) {  // type 7 handler
+                    if (entry->categoryType == 7) {  // type 7 handler
                         type7Item = entry;
                         break;
                     }

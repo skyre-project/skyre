@@ -26,7 +26,7 @@ struct TagScope {
 
 extern "C" bhkCapsuleShape* sub_1410883f0() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread TLS block)
-    TagScope tagScope((int*)&tlsBase->allocTag, 0x35);  // src: GUESS (high) (RAII restore of tag word)
+    TagScope tagScope((int*)&tlsBase->memContext, 0x35);  // src: GUESS (high) (RAII restore of tag word)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkCapsuleShape* block = (bhkCapsuleShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) (0x28-byte allocation, matches bhkCapsuleShape size)

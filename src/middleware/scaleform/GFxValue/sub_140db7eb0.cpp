@@ -56,7 +56,7 @@ struct Struct_140db7eb0_v7 {
     unsigned char _pad_28[0x8];
     long long pProto;  // 30
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
+    void* gasPrototypeGASMathGASEnvironmentVtbl;                        // 68  src: GUESS (medium)
     long long unk70;                    // 70
     long long unk78;                    // 78
     unsigned char unk80;                // 80
@@ -161,11 +161,11 @@ extern "C" GASFunctionRef* sub_140db7eb0(GASFunctionRef* functionRef, Struct_140
         mathObject->unkA0 = 0;
         mathObject->__vftable = GASPrototype_GASMath_GASEnvironment_vftable;
         mathObject->objectInterfaceVtable = GASPrototype_GASMath_GASEnvironment_vftable_20;
-        mathObject->unk68 = GASPrototype_GASMath_GASEnvironment_vftable_68;
-        GASObject_SetConstMemberRaw((char*)&mathObject->unk68, (char*)mathObject, (long long**)&stringContext, functionRef);
+        mathObject->gasPrototypeGASMathGASEnvironmentVtbl = GASPrototype_GASMath_GASEnvironment_vftable_68;
+        GASObject_SetConstMemberRaw((char*)&mathObject->gasPrototypeGASMathGASEnvironmentVtbl, (char*)mathObject, (long long**)&stringContext, functionRef);
         mathObject->__vftable = DAT_141a343a0;
         mathObject->objectInterfaceVtable = DAT_141a343e8;
-        mathObject->unk68 = DAT_141a34490;
+        mathObject->gasPrototypeGASMathGASEnvironmentVtbl = DAT_141a34490;
         mathObject->RefCount = (mathObject->RefCount + 1) & 0x8FFFFFFF;
     } else {
         mathObject = 0;

@@ -15,9 +15,9 @@ struct Struct_SetMember_a0_2 {
 namespace {
 // Struct_140926f90_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140926f90_a2 {
-    char* unk00;  // 00
+    char* inventoryData;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned char unk0C;                // 0C
+    unsigned char equipState;                // 0C  src: GUESS (medium)
     unsigned char bval;                // 0D  src: GUESS (medium)
     unsigned char _pad_E[0x2];
 };
@@ -56,11 +56,11 @@ __forceinline void SetMember(char* a1, const char* name, GFxVal& val) {
 
 extern "C" void sub_140926f90(char* itemMovie /* src: GUESS (medium) */, Struct_140926f90_a2* entry /* src: GUESS (medium) */) {
     {
-        GFxVal v((double)(entry->unk0C != 0));
+        GFxVal v((double)(entry->equipState != 0));
         SetMember(itemMovie, "equipState", v);
     }
     {
-        int count = InventoryEntryData_GetCountDelta(entry->unk00);
+        int count = InventoryEntryData_GetCountDelta(entry->inventoryData);
         GFxVal v((double)count);
         SetMember(itemMovie, "count", v);
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1412c27b0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c27b0_v2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c27b0_v2) == 0xC, "Struct_1412c27b0_v2 layout");
 }
@@ -21,7 +21,7 @@ extern "C" void** sub_1412c27b0(void** impl /* src: GUESS (medium) */, void** ou
     out[2] = nullptr;
     Struct_1412c27b0_v2* refCount = (Struct_1412c27b0_v2*)impl[2];
     if (refCount)
-        _InterlockedIncrement((volatile long*)&refCount->unk08);
+        _InterlockedIncrement((volatile long*)&refCount->refCount);
     out[1] = impl[1];
     out[2] = impl[2];
     return out;

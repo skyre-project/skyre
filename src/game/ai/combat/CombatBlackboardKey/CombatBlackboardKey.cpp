@@ -12,7 +12,7 @@ namespace {
 // Struct_14089ece0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089ece0_this {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089ece0_this) == 0x10, "Struct_14089ece0_this layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_1408108f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408108f0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char keyMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408108f0_self) == 0x10, "Struct_1408108f0_self layout");
 }
@@ -192,7 +192,7 @@ void* CombatBlackboardKey::LoadObject(BGSLoadGameBuffer* keyStr /* src: GUESS (m
 CombatBlackboardKey* CombatBlackboardKey::DeletingDtor_BSTTuple(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14089ece0);
     // first call works on the embedded subobject at offset 8
-    BSFixedString_Release((clib::BSFixedString*)((Struct_14089ece0_this*)this)->unk08);
+    BSFixedString_Release((clib::BSFixedString*)((Struct_14089ece0_this*)this)->name);
     CombatBlackboardKeyBase_dtor((void**)this);  // src: GUESS (low)
     if (flags & 1)
         operator_delete_sized(this, 0x10u);
@@ -285,5 +285,5 @@ long long CombatBlackboardKey::Construct_1408108f0(CombatBlackboardKey* source /
     CombatBlackboardKeyBase* sourceCopy = source;  // src: GUESS (medium) passed by address below
     Opaque_1408108f0_fetchedValue* fetchedValue = (Opaque_1408108f0_fetchedValue*)((void* (*)(void*))(*(const CombatBlackboardKey_vtbl**)source)->QName)(source);  // src: GUESS (medium) vtable+0x20 getter; class: GUESS (confidence: medium) (read, not recorded)
     char out;  // src: GUESS (low) out-parameter slot
-    return BSScatterTable_Insert_10b80(&self->unk08, fetchedValue, &sourceCopy, &out);
+    return BSScatterTable_Insert_10b80(&self->keyMap, fetchedValue, &sourceCopy, &out);
 }

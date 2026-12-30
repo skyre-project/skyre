@@ -29,7 +29,7 @@ namespace {
 // Struct_1408742a0_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408742a0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140874360_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140874360_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
 };
 }
 namespace {
@@ -92,7 +92,7 @@ static_assert(sizeof(Struct_140880fb0_node_2) == 0x10, "Struct_140880fb0_node_2 
 namespace {
 // Struct_140880fb0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140880fb0_node {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned char condition[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long conditionTail;           // 38  src: GUESS (low)
@@ -103,7 +103,7 @@ static_assert(sizeof(Struct_140880fb0_node) == 0x40, "Struct_140880fb0_node layo
 namespace {
 // Struct_1408810e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408810e0_node {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned char condition[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long conditionTail;           // 38  src: GUESS (low)
@@ -270,7 +270,7 @@ namespace {
 // Struct_1408742a0_boot_tls6a0_1408742a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408742a0_boot_tls6a0_1408742a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 }
 namespace {
@@ -408,7 +408,7 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* name /* src: G
     result = (CombatBehaviorTree*)alloc;
     if (alloc) {
         ((char* (*)(char* obj /* src: GUESS (medium) */))CombatBehaviorTreeNode_ctor)(alloc);
-        node->unk00 = CombatBehaviorTreeConditionalNode_Ptr_CombatBehaviorTree_CombatBehaviorAttacker_vftable;
+        node->vtbl = CombatBehaviorTreeConditionalNode_Ptr_CombatBehaviorTree_CombatBehaviorAttacker_vftable;
         _mm_storeu_si128((__m128i*)&node->condition, _mm_loadu_si128((const __m128i*)condData));
         node->conditionTail = ((Struct_140880fb0_condData*)condData)->sourceTail;
         ((Struct_140880fb0_node_b*)node)->isEnabled = 1;
@@ -443,7 +443,7 @@ CombatBehaviorTree* CombatBehaviorTree::AddRandomNode(const char* nodeId /* src:
     fixedName = (__int64)node;
     if (node) {
         ((char* (*)(char* a))CombatBehaviorTreeNode_ctor)((char*)node);
-        node->unk00 = CombatBehaviorTreeConditionalNode_CombatBehaviorAttacker_CombatBehaviorTree_CombatBehaviorTarget_vftable;
+        node->vtbl = CombatBehaviorTreeConditionalNode_CombatBehaviorAttacker_CombatBehaviorTree_CombatBehaviorTarget_vftable;
         _mm_storeu_si128((__m128i*)&node->condition, _mm_loadu_si128((const __m128i*)callbackBlock));
         node->conditionTail = ((Struct_140880fb0_condData*)callbackBlock)->sourceTail;
         node->isInterruptible = 1;
@@ -509,7 +509,7 @@ CombatBehaviorTreeLinkNode* CombatBehaviorTree::CreateLink(const char* apLinkNam
 char* CombatBehaviorTree::GetAttacker() {
     SKD_FN(1408742a0);
     RelGuard guard;  // src: GUESS (medium) (releases the temporary strong ref on exit)
-    Struct_1408742a0* ctx = (Struct_1408742a0*)((Struct_1408742a0_unk158*)(((Struct_1408742a0_boot_tls6a0_1408742a0*)boot_tls6a0)->unk158))->unk20;  // src: GUESS (low) (per-thread context sub-object)
+    Struct_1408742a0* ctx = (Struct_1408742a0*)((Struct_1408742a0_unk158*)(((Struct_1408742a0_boot_tls6a0_1408742a0*)boot_tls6a0)->controller))->combatController;  // src: GUESS (low) (per-thread context sub-object)
     Handle handle;  // src: GUESS (medium) (handle entry looked up from ctx)
     if (ctx->isAttackerCached) {
         handle.n = 0;
@@ -534,7 +534,7 @@ char* CombatBehaviorTree::GetAttacker() {
 // static
 char* CombatBehaviorTree::GetTarget() {
     SKD_FN(140874360);
-    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140874360_unk158*)(((Struct_1408742a0_boot_tls6a0_140874360*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium)
+    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140874360_unk158*)(((Struct_1408742a0_boot_tls6a0_140874360*)ptr_tls6a0)->unk158))->combatController;  // src: GUESS (medium)
     HandlePair_140874360 hp;  // src: GUESS (medium)
     if (ctx->useActorPointers != 0) {
         hp.ptr = (char*)ctx->target;

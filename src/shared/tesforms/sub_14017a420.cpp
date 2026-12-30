@@ -7,7 +7,7 @@
 namespace {
 // Struct_14017a420_outCast: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017a420_outCast {
-    void* unk00;  // 00
+    void* alchemyItem;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017a420_outCast) == 0x8, "Struct_14017a420_outCast layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_14017a420(BGSLoadGameBuffer* keyStr /* src: GUESS (medium) *
     int formKey = 0;  // src: GUESS (medium)
     bool found = keyStr->ReadTag3(&formKey);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formKey);  // src: GUESS (medium)
-    outCast->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, AlchemyItem_TypeDescriptor, 0);
+    outCast->alchemyItem = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, AlchemyItem_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

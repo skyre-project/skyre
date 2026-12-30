@@ -175,7 +175,7 @@ extern "C" void sub_1408b4520(CombatBehaviorTreeNode* node /* src: GUESS (low) *
         return;
 
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408b4520_mgr* mgr = (Struct_1408b4520_mgr*)((Struct_1408b4520_unk158*)(((Struct_1408b4520_unk6A0*)tlsBase->unk6A0)->currentThread))->combatContext;
+    Struct_1408b4520_mgr* mgr = (Struct_1408b4520_mgr*)((Struct_1408b4520_unk158*)(((Struct_1408b4520_unk6A0*)tlsBase->currentThread)->currentThread))->combatContext;
 
     char* targetPtr;
     unsigned int handleVal;

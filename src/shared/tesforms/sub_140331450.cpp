@@ -8,7 +8,7 @@ namespace {
 // Struct_140331450_selfBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140331450_selfBase {
     unsigned char _pad_0[0x158];
-    long long unk158;  // 158
+    long long race;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140331450_selfBase) == 0x160, "Struct_140331450_selfBase layout");
 }
@@ -38,7 +38,7 @@ extern "C" char sub_140331450(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
     if (playerRef && *(char*)((char*)playerRef->data.objectReference + 0x1a) == 0x2b)
         playerBase = (Struct_140331450_selfBase*)*(char**)&playerRef->data.objectReference;
     raceMatch = 0.0;
-    if (selfBase && playerBase && selfBase->unk158 == playerBase->unk158) {
+    if (selfBase && playerBase && selfBase->race == playerBase->race) {
         raceMatch = 1.0;
         *((uint64_t*)outBits) = 0x3FF0000000000000ULL;
     }

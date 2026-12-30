@@ -1826,8 +1826,8 @@ unsigned TaskQueueInterface::QueueUpdateNiObject(NiPointLight* niObject /* src: 
     SKD_FN(140667c60);
     // Per-thread slot; the tag at +0x768 is saved and restored around the call.
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
-    unsigned prevTag = tls->allocTag;  // src: GUESS (medium)
-    tls->allocTag = 0x59;
+    unsigned prevTag = tls->memContext;  // src: GUESS (medium)
+    tls->memContext = 0x59;
     if (niObject) {
         if (g_TESDataHandler_ClearData_flag) {
             Guard g((volatile unsigned long*)g_TaskQueueInterface_QueueUpdateNiObject_data);
@@ -1844,7 +1844,7 @@ unsigned TaskQueueInterface::QueueUpdateNiObject(NiPointLight* niObject /* src: 
             ((void (*)(NiAVObject* self, NiUpdateData* arg))NiAVObject_Update)(niObject, (NiUpdateData*)&pr);
         }
     }
-    tls->allocTag = prevTag;
+    tls->memContext = prevTag;
     return prevTag;  // src: GUESS (low)
 }
 

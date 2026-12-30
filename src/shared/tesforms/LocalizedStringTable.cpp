@@ -23,7 +23,7 @@ namespace {
 // Struct_140211cf0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140211cf0_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char streamFlags[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140211cf0_entries) == 0x18, "Struct_140211cf0_entries layout");
 }
@@ -45,7 +45,7 @@ namespace {
 struct Struct_140211cf0_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10;  // 10
+    unsigned char streamFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140211cf0_obj) == 0x18, "Struct_140211cf0_obj layout");
@@ -184,7 +184,7 @@ void LocalizedStringTable::ResolveID(int key /* src: GUESS (low) */, char** outS
                 bool ok;  // src: GUESS (high) read succeeded
                 Struct_140211cf0_obj* obj = (Struct_140211cf0_obj*)this->entries;  // src: GUESS (medium) stream object
                 if (((int (*)(void*, unsigned int, int, unsigned long long*))(*(const BSResource__Stream_vtbl**)obj)->DoSeek)(obj, this->count + idx, 0, &nread) == 0  // class: GUESS (confidence: medium) (read, not recorded)
-                    && !(*((unsigned char*)((Struct_140211cf0_entries*)this->entries)->unk10) & 1) && ((VRead30)(*(const BSResource__Stream_vtbl**)this->entries)->DoRead)(this->entries, &cnt, 4, &nread) == 0  // class: GUESS (confidence: medium) (read, not recorded)
+                    && !(*((unsigned char*)((Struct_140211cf0_entries*)this->entries)->streamFlags) & 1) && ((VRead30)(*(const BSResource__Stream_vtbl**)this->entries)->DoRead)(this->entries, &cnt, 4, &nread) == 0  // class: GUESS (confidence: medium) (read, not recorded)
                     && nread == 4)
                     ok = true;
                 else
@@ -195,7 +195,7 @@ void LocalizedStringTable::ResolveID(int key /* src: GUESS (low) */, char** outS
                     Opaque_140211cf0_data* data = (Opaque_140211cf0_data*)buf.p;  // src: GUESS (medium) element data
                     unsigned n = cnt;  // src: GUESS (low) byte count for data read
                     Struct_140211cf0_obj* reader;  // src: GUESS (medium) stream object for data read
-                    if (ok && (reader = (Struct_140211cf0_obj*)this->entries, !(reader->unk10 & 1)) && ((VRead30)(*(const BSResource__Stream_vtbl**)reader)->DoRead)(reader, data, n, &nread) == 0  // class: GUESS (confidence: medium) (read, not recorded)
+                    if (ok && (reader = (Struct_140211cf0_obj*)this->entries, !(reader->streamFlags & 1)) && ((VRead30)(*(const BSResource__Stream_vtbl**)reader)->DoRead)(reader, data, n, &nread) == 0  // class: GUESS (confidence: medium) (read, not recorded)
                         && nread == n)
                         ok = true;
                     else

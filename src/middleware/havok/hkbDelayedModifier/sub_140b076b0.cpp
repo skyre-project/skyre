@@ -9,7 +9,7 @@ namespace {
 // Struct_140b076b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b076b0_obj {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b076b0_obj) == 0xA, "Struct_140b076b0_obj layout");
 }
@@ -23,6 +23,6 @@ extern "C" void* sub_140b076b0(Opaque_140b076b0_a1* mod /* src: GUESS (medium) *
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     Struct_140b076b0_obj* obj = (Struct_140b076b0_obj*)mm->blockAlloc(0x68);
-    obj->unk08 = 0x68;
+    obj->memSize = 0x68;
     return hkbDelayedModifier_ctor_07530(obj, mod);
 }

@@ -43,7 +43,7 @@ extern "C" char DAT_1418c3ac8[];
 namespace {
 // Struct_140448bc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140448bc0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int x;                 // 08  src: GUESS (medium)
     unsigned int y;                 // 0C  src: GUESS (medium)
     unsigned int z;                 // 10  src: GUESS (medium)
@@ -201,7 +201,7 @@ BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius::DeletingDtor(unsig
 char* BGSAIWorldLocationPointRadius::Construct() {
     SKD_FN(140448bc0);
     Struct_140448bc0_self* self /* src: GUESS (high) */ = (Struct_140448bc0_self*)this;
-    self->unk00 = vtbl_1418c3e88;
+    self->vtbl = vtbl_1418c3e88;
     self->x = NiPoint3_INFINITY_POINT3;
     self->y = g_ConstructElem34Range_float;
     self->z = g_ConstructElem34Range_float_2;

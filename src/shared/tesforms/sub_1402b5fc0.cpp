@@ -6,7 +6,7 @@
 namespace {
 // Struct_1402b5fc0_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b5fc0_smartPtr {
-    void* unk00;  // 00
+    void* refTarget;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b5fc0_smartPtr) == 0x8, "Struct_1402b5fc0_smartPtr layout");
 }
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1402b5fc0_smartPtr) == 0x8, "Struct_1402b5fc0_smartP
 extern "C" long long sub_1402b5fc0(Struct_1402b5fc0_smartPtr* smartPtr /* src: GUESS (medium) */) {
     long long result;  // src: GUESS (medium)
     try {
-        volatile long* refObj = (volatile long*)smartPtr->unk00;  // src: GUESS (medium)
+        volatile long* refObj = (volatile long*)smartPtr->refTarget;  // src: GUESS (medium)
         if (refObj) {
             // refcount lives at +8; the object releases itself via vtable slot 1 when it hits zero
             result = (unsigned int)_InterlockedExchangeAdd(refObj + 2, -1);

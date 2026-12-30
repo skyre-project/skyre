@@ -7,9 +7,9 @@ namespace {
 // Struct_1412b7730_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b7730_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b7730_a1) == 0x18, "Struct_1412b7730_a1 layout");
 }
@@ -24,7 +24,7 @@ extern "C" unsigned sub_1412b7730(Struct_1412b7730_a1* owner /* src: GUESS (medi
         void* f[2];
         f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f[1] = owner;
-        return BSTArrayBase_AddUninitialized((unsigned*)&owner->unk10, (IAllocatorFunctor*)f, owner->unk08, 8u);
+        return BSTArrayBase_AddUninitialized((unsigned*)&owner->size, (IAllocatorFunctor*)f, owner->capacity, 8u);
     } catch (...) {
         throw;
     }

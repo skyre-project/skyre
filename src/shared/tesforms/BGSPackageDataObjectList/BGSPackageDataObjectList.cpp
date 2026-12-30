@@ -46,7 +46,7 @@ namespace {
 // Struct_140451b00_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140451b00_entries {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char packageData[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140451b00_entries) == 0x10, "Struct_140451b00_entries layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140451710_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140451710_this {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char iterInterface[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPackageDataObjectList)
 };
 static_assert(sizeof(Struct_140451710_this) == 0x20, "Struct_140451710_this layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140451950_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140451950_p {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140451950_p) == 0x18, "Struct_140451950_p layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140451710_matchA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140451710_matchA {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nameAndFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140451710_matchA) == 0x18, "Struct_140451710_matchA layout");
 }
@@ -200,7 +200,7 @@ namespace {
 // Struct_140451d60_objectListItem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140451d60_objectListItem {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char handle[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140451d60_objectListItem) == 0x18, "Struct_140451d60_objectListItem layout");
 }
@@ -235,12 +235,12 @@ bool BGSPackageDataObjectList::Compare(void* apCompare /* name src: FO4_PDB */) 
     // RTTI-cast other to the first package-data type (DAT_1420ee670 is the type info)
     Struct_140451710_matchA* matchA = (Struct_140451710_matchA*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IAITarget, 0);  // src: GUESS (medium)
     if (matchA) {
-        if ((((this->unk08) ^ matchA->unk10) & 0xFFFFFFFFFFFFFFFCull) == 0) {
+        if ((((this->unk08) ^ matchA->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0) {
             // second RTTI check against the other package-data type
             BGSPackageDataObjectList* matchB = (BGSPackageDataObjectList*)RTDynamicCast_a97da(apCompare, 0, IPackageData_TypeDescriptor, BGSPackageDataObjectList_TypeDescriptor, 0);  // src: GUESS (medium)
             if (matchB) {
                 if (matchB->radius == (*(float*)&this->unk30) &&
-                    RTDynamicCast_52810(((Struct_140451710_this*)this)->unk18, &matchB->array, &flag))
+                    RTDynamicCast_52810(((Struct_140451710_this*)this)->iterInterface, &matchB->array, &flag))
                     return false;
             }
         }
@@ -321,7 +321,7 @@ void BGSPackageDataObjectList::GetDescription(Opaque_140451950_dst* dst /* src: 
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)(it + 0x10), &ref.p);
         if (ref.p) {
             Str tmp;
-            unsigned formID = ((Struct_140451950_p*)ref.p)->unk14;  // src: GUESS (medium) form ID of referenced object
+            unsigned formID = ((Struct_140451950_p*)ref.p)->formID;  // src: GUESS (medium) form ID of referenced object
             const char* name = ((const char* (*)(char*))(*(void***)ref.p)[0x190 / 8])(ref.p);  // src: GUESS (medium) name via vfunc +0x190
             FormatString_27190(&tmp, "%c %s(%08X)", first ? 0x3a : 0x2c, name, formID);
             BSString_Append_497e0(dst, tmp.data ? tmp.data : str_Empty_19);
@@ -345,7 +345,7 @@ char BGSPackageDataObjectList::Validate(Opaque_140451b00_context* arContext /* n
         return 0;
     typedef char (*fn_t)(void*, void*);
     // Sub-object lives at +8 of each 0x30-byte entry; stop as soon as one vfunc reports success.
-    for (char* entry = (char*)&entries->unk08;; entry += 0x30) {  // src: GUESS (medium)
+    for (char* entry = (char*)&entries->packageData;; entry += 0x30) {  // src: GUESS (medium)
         char result = ((char (*)(void*, void*))(*(const IPackageData_vtbl**)entry)->Validate)(entry, arContext);  // src: GUESS (medium)
         if (result)
             return 1;
@@ -569,7 +569,7 @@ void* BGSPackageDataObjectList::GetObjectA(void* a2__p) {
     if ((unsigned int)this->unk30 == 0) {
         p = (const OutVal*)&BSUntypedPointerHandle_16_10_hNull;
     } else {
-        p = (const OutVal*)((Struct_140451d60_objectListItem*)this->array)->unk10;
+        p = (const OutVal*)((Struct_140451d60_objectListItem*)this->array)->handle;
     }
     *outHandle = *p;
     return outHandle;

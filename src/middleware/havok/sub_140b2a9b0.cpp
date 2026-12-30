@@ -10,7 +10,7 @@ namespace {
 // Struct_140b2a9b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b2a9b0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* hkaRaycastInterfaceVtbl;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2a9b0_self) == 0x18, "Struct_140b2a9b0_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbDefaultRaycastInterface* sub_140b2a9b0(hkbDefaultRaycastInterface* self, char deleteFlags /* src: GUESS (high) */) {
-    ((Struct_140b2a9b0_self*)self)->unk10 = hkaRaycastInterface_vftable;
+    ((Struct_140b2a9b0_self*)self)->hkaRaycastInterfaceVtbl = hkaRaycastInterface_vftable;
     *(void**)self = hkBaseObject_vftable;
     if ((deleteFlags & 1) == 0)
         return self;

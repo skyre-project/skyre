@@ -26,9 +26,9 @@ struct Struct_14051a9b0_handleSlot {
 namespace {
 // Struct_14051c4b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051c4b0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char newChunks[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSQueuedTerrainUpgrade)
 };
 static_assert(sizeof(Struct_14051c4b0_self) == 0x20, "Struct_14051c4b0_self layout");
 }
@@ -56,8 +56,8 @@ namespace {
 // Struct_14051aac0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051aac0_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char queue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int queueOrder;                         // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051aac0_manager) == 0x22C, "Struct_14051aac0_manager layout");
 }
@@ -288,7 +288,7 @@ void BGSQueuedTerrainUpgrade::ReleaseSlots() {
                 }
                 refCount = _InterlockedCompareExchange((volatile long*)&refObj->refCount, 0x40000000, 0x30000001);
             } while (refCount != 0x30000001);
-            BSResource_EntryQueue_Push_14ca0((char*)&manager->unk1F8, (char*)refObj, (long)manager->unk228 + 1);
+            BSResource_EntryQueue_Push_14ca0((char*)&manager->queue, (char*)refObj, (long)manager->queueOrder + 1);
         }
     LABEL_7:
         ++slotPtr;
@@ -301,7 +301,7 @@ namespace {
 // the base-class part of the destructor: its destructor installs the base vtable when the scope ends
 struct BaseDtor_14051c4b0 {
     Struct_14051c4b0_self* self;
-    ~BaseDtor_14051c4b0() noexcept { self->unk00 = BGSQueuedTerrainUpdate_vftable; }
+    ~BaseDtor_14051c4b0() noexcept { self->vtbl = BGSQueuedTerrainUpdate_vftable; }
 };
 }
 
@@ -314,7 +314,7 @@ BGSQueuedTerrainUpgrade* BGSQueuedTerrainUpgrade::DeletingDtor(unsigned int dele
     {
         // the member array is destroyed while this object is alive; its destructor stores the vtable afterwards
         BaseDtor_14051c4b0 base = {self};
-        CRT_EHVectorDestructorIterator(&self->unk18, 8, 4, BSResource_ReleaseEntryRef_12840);
+        CRT_EHVectorDestructorIterator(&self->newChunks, 8, 4, BSResource_ReleaseEntryRef_12840);
     }
     if (deleteFlags & 1)  // bit 0 requests sized delete of this object
         operator_delete_sized(self, 0x38);

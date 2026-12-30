@@ -10,7 +10,7 @@
 namespace {
 // Struct_140b6f210_rcx_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b6f210_rcx_el {
-    unsigned int unk00;                 // 00
+    unsigned int useContinuousPhysics;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x3C];         // 04
 };
 }
@@ -51,7 +51,7 @@ extern "C" long long sub_140b6f210(void* a1, hkpAgentNnEntry* entry /* src: GUES
     *(long long*)&output->potentialContacts = 0;
     long long rcx = (long long)input->dispatcher;
     *(long long*)&input->collisionQualityInfo = rcx + 0x2790;
-    input->createPredictiveAgents = *(unsigned*)&((Struct_140b6f210_rcx_el*)&((hkpCollisionDispatcher*)rcx)->collisionQualityInfo[0].useContinuousPhysics)[(long long)(signed char)entry->collisionQualityIndex].unk00;
+    input->createPredictiveAgents = *(unsigned*)&((Struct_140b6f210_rcx_el*)&((hkpCollisionDispatcher*)rcx)->collisionQualityInfo[0].useContinuousPhysics)[(long long)(signed char)entry->collisionQualityIndex].useContinuousPhysics;
     long long result = hkAgentNnMachine_ProcessAgent(entry, input, output, entry->contactMgr);
     if (hkOutOfMemoryState != 1 && (char*)(void*)output->firstFreeContactPoint != rbp) {
         hkpContactMgr* obj = entry->contactMgr;

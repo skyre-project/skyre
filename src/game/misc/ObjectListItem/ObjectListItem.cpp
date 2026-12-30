@@ -15,7 +15,7 @@ namespace {
 // Struct_140451520_out_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140451520_out_2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int targetHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
     unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
 };
@@ -26,7 +26,7 @@ namespace {
 // Struct_140450f40_fallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140450f40_fallback {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140450f40_fallback) == 0x2C, "Struct_140450f40_fallback layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140451110_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140451110_candidate {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long acquireType;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140451110_candidate) == 0x48, "Struct_140451110_candidate layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_140451170_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140451170_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int targetHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140451170_a1) == 0x10, "Struct_140451170_a1 layout");
@@ -230,7 +230,7 @@ unsigned int ObjectListItem::IsRefAtLocation(void** fallbackPtr /* src: GUESS (l
         Struct_140450f40_fallback* fallback = (Struct_140450f40_fallback*)*fallbackPtr;
         if (!fallback)
             return (unsigned int)(bool)(result);
-        _InterlockedIncrement((volatile long*)&fallback->unk28);
+        _InterlockedIncrement((volatile long*)&fallback->refCount);
         p = (TESObjectREFR*)fallback;
         ref.p = (char*)fallback;
     }
@@ -274,7 +274,7 @@ __int64 ObjectListItem::GetAcquireType(__int64 context /* src: GUESS (low) */) {
 // sub_140451110  name: ObjectListItem::IsValidTarget  // src: FO4_PDB (order: between 140450f40 and 140451160; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 31, here 28)
 bool ObjectListItem::IsValidTarget(Opaque_140451110_context* context /* src: GUESS (low) */, ObjectListItem* candidate /* src: GUESS (low) */) {
     SKD_FN(140451110);
-    long long candidateKey = ((Struct_140451110_candidate*)candidate)->unk40;  // src: GUESS (low)
+    long long candidateKey = ((Struct_140451110_candidate*)candidate)->acquireType;  // src: GUESS (low)
     return candidateKey == ((long long (*)(void*, void*))(*(const ObjectListItem_vtbl**)this)->GetAcquireType)(this, context);  // src: GUESS (low)
 }
 
@@ -334,7 +334,7 @@ void ObjectListItem::LoadBuffer(BGSLoadGameBuffer* apLoadGameBuffer /* name src:
     } else {
         refHandle = (BSUntypedPointerHandle_16_10_hNull);
     }
-    (((Struct_140451520_out_2*)out)->unk08) = refHandle;
+    (((Struct_140451520_out_2*)out)->targetHandle) = refHandle;
     formId = 0;
     BGSLoadGameBuffer_LoadFormID_37ab0(apLoadGameBuffer, (int*)&formId);
     TESForm* secondForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
@@ -384,7 +384,7 @@ unsigned int ObjectListItem::GetCount_140451160() {
 unsigned int ObjectListItem::Validate_140451170() {
     SKD_FN(140451170);
     const Struct_140451170_a1* item = (const Struct_140451170_a1*)this;
-    uint32_t handle = item->unk08;
+    uint32_t handle = item->targetHandle;
     uint32_t idx = handle & 0xFFFFFu;
     const HandleEntry* entry = &BSPointerHandleManager_5_HandleEntries[idx];
     uint32_t val = entry->flags;

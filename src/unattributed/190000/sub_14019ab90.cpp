@@ -7,7 +7,7 @@ namespace {
 // Struct_14019ab90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019ab90_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char firstBlock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019ab90_self) == 0x10, "Struct_14019ab90_self layout");
 }
@@ -35,7 +35,7 @@ extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
 extern "C" void ScrapHeapAllocator_Dtor(void*);  // 140ce3f60
 
 extern "C" void sub_14019ab90(Struct_14019ab90_self* self) {
-    void** blockMapSlot = (void**)&self->unk08;  // src: GUESS (medium) (slot at +8 later stored as block-map pointer)
+    void** blockMapSlot = (void**)&self->firstBlock;  // src: GUESS (medium) (slot at +8 later stored as block-map pointer)
     Struct_14019ab90_curBlk* curBlk;  // src: GUESS (medium) (current block being walked)
     if (FLD<int>(self, 0x38) == 0) {  // +0x38: element count
         curBlk = (Struct_14019ab90_curBlk*)*blockMapSlot;

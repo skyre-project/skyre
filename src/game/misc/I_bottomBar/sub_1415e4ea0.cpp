@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1415e4ea0_unk00) == 0x48, "Struct_1415e4ea0_unk00 la
 namespace {
 // Struct_1415e4ea0_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e4ea0_child {
-    Struct_1415e4ea0_unk00* unk00;  // 00
+    Struct_1415e4ea0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int x;                 // 0C  src: GUESS (medium)
     unsigned int y;                 // 10  src: GUESS (medium)
@@ -59,7 +59,7 @@ extern "C" long long sub_1415e4ea0(Struct_1415e4ea0* self /* src: GUESS (high) *
     layout.q = *(__m128*)kVec4_0_Neg100_3840_130;
     // scale factor used for the child and parent rects
     float ratio = (float)g_MenuManager_UpdateViewportLayout_int_3 / g_MenuManager_UpdateViewportLayout_float;  // src: GUESS (low)
-    if ((char*)child->unk00 == UI_image3_vftable) {
+    if ((char*)child->vtbl == UI_image3_vftable) {
         // known child type: write its rect directly
         child->x = 0;
         child->y = 0xC2C80000u;
@@ -67,7 +67,7 @@ extern "C" long long sub_1415e4ea0(Struct_1415e4ea0* self /* src: GUESS (high) *
         child->height = 0x43020000u;
     } else {
         // otherwise let the child lay itself out via its vtable
-        (*(void (**)(void*, void*))(child->unk00)->unk40)(child, &layout);
+        (*(void (**)(void*, void*))(child->vtbl)->unk40)(child, &layout);
     }
     Struct_1415e4ea0_unk00* parent = (Struct_1415e4ea0_unk00*)self->unk00;  // src: GUESS (medium)
     layout.f[2] = kFloat_3840;

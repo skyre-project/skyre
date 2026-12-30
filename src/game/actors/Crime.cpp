@@ -36,7 +36,7 @@ namespace {
 // Struct_1407b6cb0_subobj28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b6cb0_subobj28 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char handleCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b6cb0_subobj28) == 0x18, "Struct_1407b6cb0_subobj28 layout");
 }
@@ -126,7 +126,7 @@ namespace {
 // Struct_1407b7550_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b7550_actor {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407b7550_actor) == 0x100, "Struct_1407b7550_actor layout");
 }
@@ -262,8 +262,8 @@ namespace {
 // Struct_1407b7de0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b7de0_self {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    int unk20;                          // 20
+    char* objectStolen;                        // 18  src: GUESS (low) (field of Crime)
+    int itemCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1407b7de0_self) == 0x28, "Struct_1407b7de0_self layout");
@@ -279,7 +279,7 @@ Struct_1407b6cb0* Crime::Construct_1407b6cb0() {
         self->unk08 = 0;
         Struct_1407b6cb0_subobj28* subobj28 = (Struct_1407b6cb0_subobj28*)&self->unk28[0];  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(subobj28);
-        BSTArrayBase_ctor(&subobj28->unk10);
+        BSTArrayBase_ctor(&subobj28->handleCount);
         self->crimeTimeStamp = 0xFF7FFFFFu;
         BSReadWriteLock_ctor(&self->_pad_6C);
     } catch (...) {
@@ -504,7 +504,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&((unsigned int*)record->actorHandles.data)[i], &actor);
             if (!actor || !((TESObjectREFR*)actor)->IsDead(true))
                 ok = false;
-            else if (char* proc = actor->unkF8)  // src: GUESS (medium) (actor's current process)
+            else if (char* proc = actor->currentProcess)  // src: GUESS (medium) (actor's current process)
                 if (AIProcess_GetCrimeReaction((AIProcess*)proc) == (char*)record)
                     ok = false;
             ReleaseRef((TESObjectREFR*)actor);
@@ -638,11 +638,11 @@ void Crime::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (high) */) {
 int Crime::CalculateValueofStolenItem() {
     SKD_FN(1407b7de0);
     Struct_1407b7de0_self* self = (Struct_1407b7de0_self*)this;
-    TESObjectWEAP* target = (TESObjectWEAP*)self->unk18;  // src: GUESS (low) (pointer at self+0x18, sub-object)
+    TESObjectWEAP* target = (TESObjectWEAP*)self->objectStolen;  // src: GUESS (low) (pointer at self+0x18, sub-object)
     if (target != 0) {
         // Byte at target+0x1A holds a '+' marker that short-circuits to the global.
         if (((char*)target)[0x1a] == '+') return iCrimeGoldStealHorse;
-        return TESValueForm::GetFormValue(target) * self->unk20;
+        return TESValueForm::GetFormValue(target) * self->itemCount;
     }
     return 0;
 }

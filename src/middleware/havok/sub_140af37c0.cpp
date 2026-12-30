@@ -9,8 +9,8 @@ namespace {
 // Struct_140af37c0_transitionsData: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140af37c0_transitionsData {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* transitionEffect;                        // 20  src: GUESS (medium)
+    void* condition;                        // 28  src: GUESS (medium)
 };
 }
 struct RefObj;
@@ -26,10 +26,10 @@ extern "C" void** sub_140af37c0(hkbStateMachine__TransitionInfoArray* self) {
         long long offset = 0;
         do {
             char* transitionsData = *(char**)&self->transitions;
-            void* transitionEffect = ((Struct_140af37c0_transitionsData*)((char*)transitionsData + offset))->unk20;
+            void* transitionEffect = ((Struct_140af37c0_transitionsData*)((char*)transitionsData + offset))->transitionEffect;
             if (transitionEffect)
                 hkReferencedObject_RemoveReference((RefObj*)transitionEffect);
-            void* condition = ((Struct_140af37c0_transitionsData*)((char*)transitionsData + offset))->unk28;
+            void* condition = ((Struct_140af37c0_transitionsData*)((char*)transitionsData + offset))->condition;
             if (condition)
                 hkReferencedObject_RemoveReference((RefObj*)condition);
             offset += 0x48;

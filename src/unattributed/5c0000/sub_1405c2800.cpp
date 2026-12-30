@@ -8,7 +8,7 @@ namespace {
 // Struct_1405c2800_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c2800_owner {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c2800_owner) == 0x24, "Struct_1405c2800_owner layout");
 }
@@ -18,7 +18,7 @@ extern "C" __int64 sub_1405c2800(s64* ownerPtr /* src: GUESS (medium) */) {
     try {
         Struct_1405c2800_owner* owner = (Struct_1405c2800_owner*)*ownerPtr;  // src: GUESS (medium)
         if (owner) {
-            volatile long* refCounted = (volatile long*)&owner->unk20;  // src: GUESS (medium)
+            volatile long* refCounted = (volatile long*)&owner->handleRefObject;  // src: GUESS (medium)
             result = (unsigned int)(_InterlockedExchangeAdd(refCounted + 2, -1) - 1);
             if ((result & 0x3FF) == 0)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refCounted)->DeleteThis)(refCounted);

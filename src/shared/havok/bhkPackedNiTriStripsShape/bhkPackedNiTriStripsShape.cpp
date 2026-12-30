@@ -62,7 +62,7 @@ namespace {
 // Struct_14108c0c0_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108c0c0_params {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108c0c0_params) == 0x6C, "Struct_14108c0c0_params layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_14108c120_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108c120_record {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scale[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108c120_record) == 0x28, "Struct_14108c120_record layout");
 }
@@ -255,9 +255,9 @@ namespace {
 // Struct_14108c600_p2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108c600_p2 {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short subShapeCount;  // 18  src: GUESS (low)
     unsigned char _pad_1A[0x1E];
-    unsigned long long unk38;  // 38
+    unsigned long long subShapes;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108c600_p2) == 0x40, "Struct_14108c600_p2 layout");
 }
@@ -354,7 +354,7 @@ unsigned int bhkPackedNiTriStripsShape::ApplyScale(bhkShape* buf /* src: GUESS (
     {
         char scratch;  // src: GUESS (low)  out-param for the vtbl call
         __m128* vecs = (__m128*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
-        const __m128 scale = _mm_set1_ps(((Struct_14108c0c0_params*)params)->unk68);  // src: GUESS (medium)  float at +0x68
+        const __m128 scale = _mm_set1_ps(((Struct_14108c0c0_params*)params)->scale);  // src: GUESS (medium)  float at +0x68
         vecs[2] = _mm_mul_ps(scale, vecs[2]);
     }
     return this->bhkShape::CopyMembers(buf, params);
@@ -384,7 +384,7 @@ __int64 bhkPackedNiTriStripsShape::GetOrCreateRecord(bool* outIsEmpty /* src: GU
                 if (_InterlockedExchangeAdd((volatile long*)(oldRefObj + 2), -1) == 1)
                     ((NiRefObject*)oldRefObj)->DeleteThis();
             }
-            *(__m128i*)((Struct_14108c120_record*)record)->unk20 = *(const __m128i*)kVec4_1;
+            *(__m128i*)((Struct_14108c120_record*)record)->scale = *(const __m128i*)kVec4_1;
         } else {
             record = 0;
         }
@@ -395,7 +395,7 @@ __int64 bhkPackedNiTriStripsShape::GetOrCreateRecord(bool* outIsEmpty /* src: GU
             if (linked) {
                 sub_141086d10((void*)linked, record);
             } else {
-                *(__m128i*)((Struct_14108c120_record*)record)->unk20 = *(const __m128i*)kVec4_1;
+                *(__m128i*)((Struct_14108c120_record*)record)->scale = *(const __m128i*)kVec4_1;
                 record->unk10 = 0;
             }
         }
@@ -513,8 +513,8 @@ uint32_t bhkPackedNiTriStripsShape::QSubMaterial_14108c600(uint32_t materialKey 
     if (materialKey != 0xFFFFFFFFu) {
         const char* shapeData = (const char* const)this->referencedObject;
         const Struct_14108c600_p2* materialTable = (Struct_14108c600_p2*)*(const char* const*)(shapeData + 0x98);
-        if (idx < (const uint16_t)materialTable->unk18) {
-            const char* arr = (const char* const)materialTable->unk38;
+        if (idx < (const uint16_t)materialTable->subShapeCount) {
+            const char* arr = (const char* const)materialTable->subShapes;
             return *(const uint32_t*)(arr + (uintptr_t)idx * 12 + 8);
         }
     }

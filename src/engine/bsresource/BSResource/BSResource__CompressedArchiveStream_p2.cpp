@@ -13,9 +13,9 @@ namespace {
 // Struct_140ec7940_shared: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec7940_shared {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* location;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char bufferedStream[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec7940_shared) == 0x30, "Struct_140ec7940_shared layout");
 }
@@ -100,7 +100,7 @@ unsigned int BSResource__CompressedArchiveStream::ReadBlockHeader() {
         _mm_mfence();
         long long offset = readOffset;  // src: GUESS (low)
         Struct_140ec7940_shared* shared = (Struct_140ec7940_shared*)streamRef.p;  // src: GUESS (medium)
-        status = BSBufferedStream_Read(&shared->unk28, &blockSize, (void*)offset, 4, &readLen);  // src: GUESS (low)
+        status = BSBufferedStream_Read(&shared->bufferedStream, &blockSize, (void*)offset, 4, &readLen);  // src: GUESS (low)
         if (lock) {
             *lock = 0;
             _mm_mfence();
@@ -115,7 +115,7 @@ unsigned int BSResource__CompressedArchiveStream::ReadBlockHeader() {
                 this->currentOffset = nextPos;
             unsigned int remaining = this->startOffset - this->currentOffset + prevSize;  // src: GUESS (medium)
             if (*(unsigned char*)&this->flags & 0x20) {
-                char* obj = shared->unk18;
+                char* obj = shared->location;
                 unsigned int value = ((BSResource__Location*)obj)->DoQBufferHint();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 status = Return8_db740(this, remaining, value);  // src: GUESS (low)
             } else {

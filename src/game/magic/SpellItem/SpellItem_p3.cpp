@@ -10,7 +10,7 @@ namespace {
 // Struct_140155120_a0: the fields this code uses; src: SHAPE (8 accesses, class not known)
 struct Struct_140155120_a0 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* spellItemVtbl;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     void* unk40;  // 40
     unsigned char _pad_48[0x48];
@@ -36,7 +36,7 @@ void SpellItem::Construct_140155120() {
     SKD_FN(140155120);
     // Each vtable slot is installed before base init, then reset to the final vtable.
     (*(void**)this) = SpellItem_vftable;
-    (((Struct_140155120_a0*)this)->unk30) = SpellItem_vftable_TESFullName;
+    (((Struct_140155120_a0*)this)->spellItemVtbl) = SpellItem_vftable_TESFullName;
     (((Struct_140155120_a0*)this)->unk40) = SpellItem_vftable_BGSKeywordForm;
     (((Struct_140155120_a0*)this)->unk90) = SpellItem_vftable_BGSEquipType;
     (((Struct_140155120_a0*)this)->unkA0) = SpellItem_vftable_BGSMenuDisplayObject;

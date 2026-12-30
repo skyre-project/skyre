@@ -10,8 +10,8 @@ namespace {
 // Struct_140291cf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140291cf0_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x44];          // 90  src: SHAPE (embedded object: address only)
-    unsigned int unkD4;                 // D4
+    unsigned char lock[0x44];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // D4  src: GUESS (medium)
     unsigned char _pad_D8[0x8];
     void* sentinel;  // E0  src: GUESS (low)
     unsigned char _pad_E8[0x8];
@@ -70,12 +70,12 @@ extern "C" bool sub_140291cf0(Struct_140291cf0_self* self /* src: GUESS (low) */
         int half = gridSize >> 1;  // src: GUESS (medium)
         if (absDeltaX <= half && absDeltaY <= half) {
             unsigned int key = ((unsigned int)gridX << 16) | (unsigned short)gridY;  // src: GUESS (medium)
-            SpinLockGuard guard((volatile unsigned long*)&self->unk90);  // src: GUESS (medium)
+            SpinLockGuard guard((volatile unsigned long*)&self->lock);  // src: GUESS (medium)
             unsigned int hash;  // src: GUESS (medium)
             BSCRC32_CRC_4Bytes(&hash, key);
             Entry* table = (Entry*)self->table;  // src: GUESS (medium)
             if (table) {
-                unsigned int mask = self->unkD4 - 1;  // src: GUESS (medium)
+                unsigned int mask = self->capacity - 1;  // src: GUESS (medium)
                 Entry* cur = &table[hash & mask];  // src: GUESS (medium)
                 if (cur->next != nullptr) {
                     Entry* sentinel = (Entry*)self->sentinel;  // src: GUESS (medium)

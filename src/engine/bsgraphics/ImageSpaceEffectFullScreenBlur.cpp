@@ -39,7 +39,7 @@ namespace {
 // Struct_141584580_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141584580_data {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* finalEffect;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141584580_data) == 0x48, "Struct_141584580_data layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_141584580_data_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141584580_data_2 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* finalParam;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141584580_data_2) == 0x48, "Struct_141584580_data_2 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_141584800_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141584800_data {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* texture;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141584800_data) == 0x10, "Struct_141584800_data layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_1415849a0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415849a0_data {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* textureSlot;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415849a0_data) == 0x20, "Struct_1415849a0_data layout");
 }
@@ -342,10 +342,10 @@ void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* shape /* src: GUESS (hig
 
     this->ApplyEffectTextures(8u);
     this->UpdateParams(param);
-    ImageSpaceEffect* finalEffect = (ImageSpaceEffect*)((Struct_141584580_data*)this->effects.data)->unk40;  // src: GUESS (medium)
+    ImageSpaceEffect* finalEffect = (ImageSpaceEffect*)((Struct_141584580_data*)this->effects.data)->finalEffect;  // src: GUESS (medium)
     unsigned char finalSaved = *(unsigned char*)&finalEffect->usesDynamicResolution;  // src: GUESS (medium)
     finalEffect->usesDynamicResolution = this->usesDynamicResolution;
-    Opaque_141584580_finalParam* finalParam = (Opaque_141584580_finalParam*)((Struct_141584580_data_2*)this->effectParams.data)->unk40;  // src: GUESS (medium)
+    Opaque_141584580_finalParam* finalParam = (Opaque_141584580_finalParam*)((Struct_141584580_data_2*)this->effectParams.data)->finalParam;  // src: GUESS (medium)
     finalEffect->Render(shape, (ImageSpaceEffectParam*)finalParam);
     *(unsigned char*)&finalEffect->usesDynamicResolution = finalSaved;
 
@@ -361,7 +361,7 @@ void ImageSpaceEffectFullScreenBlur::Render(BSTriShape* shape /* src: GUESS (hig
 char ImageSpaceEffectFullScreenBlur::UpdateParams() {
     SKD_FN(141584800);
     int sizeW, sizeH;  // src: GUESS (low)
-    ImageSpaceTexture_GetDimensions(((Struct_141584800_data*)this->effectTextures.data)->unk08, &sizeW, &sizeH);
+    ImageSpaceTexture_GetDimensions(((Struct_141584800_data*)this->effectTextures.data)->texture, &sizeW, &sizeH);
     float width = sizeW;  // src: GUESS (medium)
     ImageSpaceShaderParam* effectA = (ImageSpaceShaderParam*)*(char**)this->effectParams.data;  // src: GUESS (low)
     float height = sizeH;  // src: GUESS (medium)
@@ -370,7 +370,7 @@ char ImageSpaceEffectFullScreenBlur::UpdateParams() {
     ImageSpaceShaderParam_SetPixelConstant_2b170(effectA, 1, 1.0f / width, 1.0f / height, 0, 0);
     ImageSpaceTexture_GetDimensions(*(char**)this->effectTextures.data, &sizeW, &sizeH);
     float width2 = sizeW;  // src: GUESS (medium)
-    ImageSpaceShaderParam* effectB = (ImageSpaceShaderParam*)((Struct_141584580_data*)this->effectParams.data)->unk40;  // src: GUESS (low)
+    ImageSpaceShaderParam* effectB = (ImageSpaceShaderParam*)((Struct_141584580_data*)this->effectParams.data)->finalEffect;  // src: GUESS (low)
     float height2 = sizeH;  // src: GUESS (medium)
     ((bool (*)(char* a))ImageSpaceShaderParam_SetBlurClearMode)((char*)effectB);
     float alpha = ImageSpaceManager_pInstance->data.modData.data[4];  // src: GUESS (medium)
@@ -408,7 +408,7 @@ void* ImageSpaceEffectFullScreenBlur::BorrowTextures() {
     Struct_141554f40* linkSlotB = (Struct_141554f40*)&base->unkB0[0];  // src: GUESS (medium)
     ImageSpaceTexture_SetTextureRenderTarget(linkSlotB, 0x1A);
     if (this->effectTextures.freeIdx > 3) {
-        Opaque_1415849a0_prevLinkB* prevLinkB = (Opaque_1415849a0_prevLinkB*)((Struct_1415849a0_data*)this->effectTextures.data)->unk18;  // src: GUESS (medium)
+        Opaque_1415849a0_prevLinkB* prevLinkB = (Opaque_1415849a0_prevLinkB*)((Struct_1415849a0_data*)this->effectTextures.data)->textureSlot;  // src: GUESS (medium)
         if (!linkSlotB) {
             if (prevLinkB)
                 --this->effectTextures.size;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140b87dc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87dc0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpPulleyConstraintData)
 };
 static_assert(sizeof(Struct_140b87dc0_a1) == 0x28, "Struct_140b87dc0_a1 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b87dc0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87dc0_r {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char atoms[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpPulleyConstraintData)
 };
 static_assert(sizeof(Struct_140b87dc0_r) == 0x28, "Struct_140b87dc0_r layout");
 }
@@ -36,6 +36,6 @@ extern "C" char* sub_140b87dc0(Struct_140b87dc0_a1* src /* src: GUESS (high) */)
     hkpPulleyConstraintData* p = (hkpPulleyConstraintData*)(char*)obj->blockAlloc(0x90u);
     p->memSizeAndFlags = 0x90;
     Struct_140b87dc0_r* r = (Struct_140b87dc0_r*)hkpPulleyConstraintData_ctor((char*)p);
-    hkString_memCpy((char*)&r->unk20, (char*)&src->unk20, (char*)0x70);
+    hkString_memCpy((char*)&r->atoms, (char*)&src->atoms, (char*)0x70);
     return (char*)r;
 }

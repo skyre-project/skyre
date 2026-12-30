@@ -11,7 +11,7 @@ namespace {
 // Struct_141510b60_subjectAddr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141510b60_subjectAddr {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141510b60_subjectAddr) == 0xA8, "Struct_141510b60_subjectAddr layout");
 }
@@ -58,7 +58,7 @@ extern "C" void** sub_141510b60(ShadowSceneNode* self /* src: GUESS (high) */, N
             BSOcclusionPlane* target = (BSOcclusionPlane*)*entry;  // src: GUESS (medium)
             if (target) {
                 if (target->IsOcclusionPlane()) {
-                    unsigned char predA = BSOcclusionPlane_WithinAdjustedFrustum((char*)target, *(const Pt*)((Struct_141510b60_subjectAddr*)subjectAddr)->unkA0);  // src: GUESS (low)
+                    unsigned char predA = BSOcclusionPlane_WithinAdjustedFrustum((char*)target, *(const Pt*)((Struct_141510b60_subjectAddr*)subjectAddr)->position);  // src: GUESS (low)
                     *(int*)&target->cullResult = ((predA & BSOcclusionPlane_ViewerOnCorrectSide((char*)target, (float*)&subject->world.translate) ^ 1) + 1);
                 }
             }

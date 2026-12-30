@@ -18,7 +18,7 @@ struct BSSystemFileStorage;
 namespace {
 // Struct_140ec2890_outRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec2890_outRoot {
-    void* unk00;  // 00
+    void* rootPath;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec2890_outRoot) == 0x8, "Struct_140ec2890_outRoot layout");
 }
@@ -142,7 +142,7 @@ extern "C" unsigned sub_140ec2890(BSStorage* stream /* src: GUESS (high) */, Str
             BSResource_NormalizePath(out.ptr ? out.ptr : str_Empty_19, &out, 0);
             if (out.ptr) _strlwr_s(out.ptr, (unsigned short)out.len + 1);
             BSScrapArray_Push_c2770(reportSink, out.ptr ? out.ptr : str_Empty_19);
-            BSString_Format_c9390(&out, str_SS_copy2, outRoot->unk00, out.ptr ? out.ptr : str_Empty_19);
+            BSString_Format_c9390(&out, str_SS_copy2, outRoot->rootPath, out.ptr ? out.ptr : str_Empty_19);
             result = 4;
             if (ValidatePathPrefixes(out.ptr ? out.ptr : str_Empty_19)) {
                 OutFile f;

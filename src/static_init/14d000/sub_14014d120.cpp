@@ -5,7 +5,7 @@ namespace {
 // Struct_14014d120_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014d120_p {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;                 // 68
+    unsigned int flags;                 // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014d120_p) == 0x6C, "Struct_14014d120_p layout");
 }
@@ -13,5 +13,5 @@ extern "C" char* EffectSettingCollection_GetEffectSetting(void* self);  // 14014
 
 extern "C" void sub_14014d120(void* self) {
     Struct_14014d120_p* p = (Struct_14014d120_p*)EffectSettingCollection_GetEffectSetting(self);
-    if (p) p->unk68 |= 0x1000000u;
+    if (p) p->flags |= 0x1000000u;
 }

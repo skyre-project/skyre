@@ -270,7 +270,7 @@ void CombatBehaviorAdvance::Enter() {
     SKD_FN(140882ab0);
     RefObj** slots /* src: GUESS (medium) */ = (RefObj**)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_140882ab0_tlsObj* tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->unk6A0;
+    Struct_140882ab0_tlsObj* tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->currentThread;
     Struct_140882ab0_ctxA* ctxA = (Struct_140882ab0_ctxA*)(tlsObj->behaviorController)->unk20;  // src: GUESS (low) actor context
 
     HandlePair firstPair;
@@ -286,7 +286,7 @@ void CombatBehaviorAdvance::Enter() {
     if (firstPair.h) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.h, &firstGuard.ref);
         firstPair.p = firstGuard.ref;
-        tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->unk6A0;
+        tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->currentThread;
     }
     firstGuard.ptr = firstPair.p;
 
@@ -304,7 +304,7 @@ void CombatBehaviorAdvance::Enter() {
     if (secondPair.h) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.h, &secondGuard.ref);
         secondPair.p = secondGuard.ref;
-        tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->unk6A0;
+        tlsObj = (Struct_140882ab0_tlsObj*)tlsBase->currentThread;
     }
     secondGuard.ptr = secondPair.p;
 
@@ -336,7 +336,7 @@ void CombatBehaviorAdvance::Enter() {
     Struct_140882ab0_pathState* pathState = (Struct_140882ab0_pathState*)((CombatPath*)slots[0])->GetRequest();  // src: GUESS (low) path state
     pathState->flags |= 4u;
 
-    Obj30* pathData = new Obj30((Struct_140882ab0_Obj30_tls*)tlsBase->unk6A0);  // src: GUESS (low) path data
+    Obj30* pathData = new Obj30((Struct_140882ab0_Obj30_tls*)tlsBase->currentThread);  // src: GUESS (low) path data
     if (pathData) {
         float maxRange = maxDist + baseValue;
         float minRange = minDist + baseValue;
@@ -360,7 +360,7 @@ void CombatBehaviorAdvance::Enter() {
         uint32_t off;
         uint32_t pad;
     };
-    Pair128 pairRef = *(Pair128*)((Struct_140882ab0_unk6A0*)tlsBase->unk6A0)->currentContext;  // src: GUESS (low) target slot pair
+    Pair128 pairRef = *(Pair128*)((Struct_140882ab0_unk6A0*)tlsBase->currentThread)->currentContext;  // src: GUESS (low) target slot pair
     Struct_140882ab0_pTarget* pTarget = (Struct_140882ab0_pTarget*)(pairRef.p ? (char**)(*pairRef.p + pairRef.off) : nullptr);
     Struct_140882ab0_target* target = pTarget->aimController;
     target->ownerID |= 2u;

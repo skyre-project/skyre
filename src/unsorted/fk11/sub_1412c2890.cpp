@@ -6,7 +6,7 @@ namespace {
 // Struct_1412c2890_rep: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c2890_rep {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c2890_rep) == 0xC, "Struct_1412c2890_rep layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1412c2890_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c2890_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* sharedObject;                        // 08  src: GUESS (low)
     void* rep;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412c2890_self) == 0x18, "Struct_1412c2890_self layout");
@@ -29,9 +29,9 @@ extern "C" void* sub_1412c2890(Struct_1412c2890_self* self, void** dst) {
     dst[2] = 0;
     Struct_1412c2890_rep* rep = (Struct_1412c2890_rep*)self->rep;
     if (rep) {
-        _InterlockedIncrement((volatile long*)&rep->unk08);
+        _InterlockedIncrement((volatile long*)&rep->refCount);
     }
-    dst[1] = self->unk08;
+    dst[1] = self->sharedObject;
     dst[2] = self->rep;
     return dst;
 }

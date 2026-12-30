@@ -73,8 +73,8 @@ static_assert(sizeof(Struct_140f5be50_e) == 0x18, "Struct_140f5be50_e layout");
 namespace {
 // Struct_140f5cba0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5cba0_block {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char entries[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5cba0_block) == 0x10, "Struct_140f5cba0_block layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_140f5c9f0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5c9f0_found {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long singleInterpolator;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5c9f0_found) == 0x30, "Struct_140f5c9f0_found layout");
 }
@@ -753,7 +753,7 @@ LABEL_7:
         LABEL_16:
             result = (long long)this->singleInterpolator;
         }
-        found->unk28 = result;
+        found->singleInterpolator = result;
     }
     return result;
 }
@@ -811,8 +811,8 @@ long long NiBlendInterpolator::Construct_140f5cba0(char flag /* src: GUESS (low)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         Struct_140f5cba0_block* block = (Struct_140f5cba0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, 0);  // src: GUESS (medium)
         if (block) {
-            block->unk00 = n;
-            elements = (char*)&block->unk08;
+            block->count = n;
+            elements = (char*)&block->entries;
             EHVectorConstructorIterator(elements, 0x20, n, (void(__cdecl*)(void*))NiBlendInterpolator_InterpArrayItem_ctor, (void(__cdecl*)(void*))NiPointer_DecRefAndRelease);
         }
         this->interpArray = elements;

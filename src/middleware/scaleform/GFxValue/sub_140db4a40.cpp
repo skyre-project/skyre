@@ -10,7 +10,7 @@ namespace {
 // Struct_140db4a40_140db4a40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140db4a40_140db4a40 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ extern "C" void sub_140db4a40(GVClass_141a338f0* self) {
     self->unk78 = GASPrototype_GASNumberObject_GASEnvironment_vftable_78;
     GASPrototypeBase_dtor((Rec*)&self->unk78);
     uintptr_t p = (uintptr_t)self->unk70 & ~(uintptr_t)3;
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140db4a40_140db4a40*)p)->unk08[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140db4a40_140db4a40*)p)->refCount[0], -1) == 1) {
         GMemoryHeap* g = GMemory_pGlobalHeap;
         g->vtbl->Free(g, (void*)(p));
     }

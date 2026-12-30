@@ -19,7 +19,7 @@ namespace {
 // Struct_1403ae570_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ae570_request {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long specificTopicID;  // 08  src: GUESS (low) (field of BGSTopicSubtypeUnion)
 };
 static_assert(sizeof(Struct_1403ae570_request) == 0x10, "Struct_1403ae570_request layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1403ae840_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ae840_record {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long specificTopicID;  // 08  src: GUESS (low) (field of BGSTopicSubtypeUnion)
 };
 static_assert(sizeof(Struct_1403ae840_record) == 0x10, "Struct_1403ae840_record layout");
 }
@@ -77,13 +77,13 @@ TESTopicInfo* BGSTopicSubtypeUnion::GetTopicInfo(Actor* firstKey /* src: GUESS (
     *outFlag = 0;
     // a zero flag means the request is forwarded to the object held at +8
     if (*(int*)request == 0) {
-        TESTopic* target = (TESTopic*)request->unk08;  // src: GUESS (low)
+        TESTopic* target = (TESTopic*)request->specificTopicID;  // src: GUESS (low)
         // sub_1403ef3c0 = TESTopic::GetBestTopicInfo
         if (target)
             return target->GetBestTopicInfo(outFlag, firstKey, secondKey, 0, 0, 0);
         return nullptr;
     }
-    long long kind = *(int*)&request->unk08;  // src: GUESS (low)
+    long long kind = *(int*)&request->specificTopicID;  // src: GUESS (low)
     unsigned int tableIndex;  // src: GUESS (low)
     // kinds at or above 0x67 share the default slot
     if ((int)kind >= 0x67)
@@ -142,8 +142,8 @@ unsigned long long BGSTopicSubtypeUnion::SaveGame(BGSSaveGameBuffer* apSaveGameB
     Struct_1403ae840_record* record /* src: GUESS (medium) */ = (Struct_1403ae840_record*)this;
     f140639f00_5((char*)apSaveGameBuffer, record, 4, 4, 0);
     if (((unsigned int*)record)[0] == 0)
-        return f140639b00_3((char*)apSaveGameBuffer, record->unk08, 0);
-    return f140639f00_5((char*)apSaveGameBuffer, &record->unk08, 4, 4, 0);
+        return f140639b00_3((char*)apSaveGameBuffer, record->specificTopicID, 0);
+    return f140639f00_5((char*)apSaveGameBuffer, &record->specificTopicID, 4, 4, 0);
 }
 
 // sub_1403ae8c0  name: BGSTopicSubtypeUnion::LoadGame  // src: LE_MAP (?LoadGame@BGSTopicSubtypeUnion@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

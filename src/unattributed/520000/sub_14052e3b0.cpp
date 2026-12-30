@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_14052e3b0_linked) == 0x30, "Struct_14052e3b0_linked 
 namespace {
 // Struct_14052e3b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14052e3b0_node {
-    Struct_14052e3b0_unk00* unk00;  // 00
+    Struct_14052e3b0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA4];
     int waterHeight;  // AC  src: GUESS (medium)
 };
@@ -93,7 +93,7 @@ extern "C" long long sub_14052e3b0(Struct_14052e3b0_self* self /* src: GUESS (me
     if (!self) return 0;
     Struct_14052e3b0_node* node = (Struct_14052e3b0_node*)self->shaderProperty;  // src: GUESS (low)
     if (!node) return 0;
-    if ((char*)(*(void* (**)(void*))(node->unk00)->unk10)(node) != g_SetShaderPropertyValueRecursive_data) return 0;
+    if ((char*)(*(void* (**)(void*))(node->vtbl)->unk10)(node) != g_SetShaderPropertyValueRecursive_data) return 0;
     node->waterHeight = *(int*)&self->height;
     unsigned int count = TESWaterSystem_pInstance->waterObjects.size;  // src: GUESS (medium)
     if (!count) return 0;
@@ -126,7 +126,7 @@ found:
                 if (owner) {
                     Struct_14052e3b0_node* ownerChild = owner->ownerChild;  // src: GUESS (medium)
                     if (ownerChild) {
-                        if ((char*)(*(void* (**)(void*))(ownerChild->unk00)->unk10)(ownerChild) == g_SetShaderPropertyValueRecursive_data)
+                        if ((char*)(*(void* (**)(void*))(ownerChild->vtbl)->unk10)(ownerChild) == g_SetShaderPropertyValueRecursive_data)
                             ownerChild->waterHeight = *(int*)&self->height;
                     }
                 }

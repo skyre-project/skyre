@@ -10,7 +10,7 @@ namespace {
 // Struct_1408a5ab0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a5ab0_holder {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a5ab0_holder) == 0xC, "Struct_1408a5ab0_holder layout");
 }
@@ -59,10 +59,10 @@ extern "C" CombatPathBuilderT* sub_1408a5ab0(Struct_1408a5ab0_holder* holder /* 
     if (obj) {
         g.ref0 = (char*)holder;
         if (holder)
-            _InterlockedIncrement((volatile long*)&holder->unk08);
+            _InterlockedIncrement((volatile long*)&holder->refCount);
         g.ref1 = (char*)holder;
         if (holder)
-            _InterlockedIncrement((volatile long*)&holder->unk08);
+            _InterlockedIncrement((volatile long*)&holder->refCount);
         g.flags = 3;
         ((CombatPathBuilderStandard*)obj)->Construct(&g.ref1, (volatile long**)outerRef);
         *result = CombatPathBuilderT_CombatPathBuilderStandard_CombatPathingGoalPolicyStandard_CombatPa_vftable;

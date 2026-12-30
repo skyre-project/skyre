@@ -14,7 +14,7 @@ namespace {
 // Struct_141136230_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141136230_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141136230_a1) == 0xC, "Struct_141136230_a1 layout");
 }
@@ -23,7 +23,7 @@ struct Opaque_141136230_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_141136230_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" char* sub_141136230(Struct_141131b40* self /* src: GUESS (medium) */, Opaque_141136230_a2* rootNode /* src: GUESS (low) */, Opaque_141136230_a3* rootIndex /* src: GUESS (low) */, int* nodeIndexOut /* src: GUESS (medium) */) {
     if ((int)self->unk18 == 0)
-        hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_reserve(self, ((Struct_141136230_a1*)self)->unk08 + 0x80, rootNode, rootIndex);
+        hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_reserve(self, ((Struct_141136230_a1*)self)->count + 0x80, rootNode, rootIndex);
     int* arr = (int*)self->unk10;
     *nodeIndexOut = arr[(int)self->unk18 - 1];
     (*(int*)&self->unk18)--;

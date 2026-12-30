@@ -11,7 +11,7 @@ namespace {
 // Struct_140d7da90_locked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7da90_locked {
     unsigned char _pad_0[0x138];
-    unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 138  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7da90_locked) == 0x140, "Struct_140d7da90_locked layout");
 }
@@ -48,5 +48,5 @@ extern "C" void sub_140d7da90(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
     if (!frame.result && frame.held)
         GFxResource_Release_07fb0(frame.held);
     if (locked)
-        LeaveCriticalSection((LPCRITICAL_SECTION)&locked->unk138);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&locked->lock);
 }

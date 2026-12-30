@@ -48,7 +48,7 @@ namespace {
 // Struct_140332990_GetInstance: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140332990_GetInstance {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* currentWeather;  // 48  src: GUESS (low) (field of Sky)
 };
 }
 
@@ -56,14 +56,14 @@ namespace {
 // Struct_140335e40_tebPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140335e40_tebPtr {
     unsigned char _pad_0[0x600];
-    signed char unk600;  // 600
+    signed char isEchoEnabled;  // 600  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14032fb10_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14032fb10_actor {
     unsigned char _pad_0[0xF0];
-    int unkF0;  // F0
+    int criticalStage;  // F0  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14032fb10_actor) == 0xF4, "Struct_14032fb10_actor layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140330730_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140330730_ctx {
     unsigned char _pad_0[0x30];
-    char unk30;  // 30
+    char hasSecondsPassed;  // 30  src: GUESS (low)
     unsigned char _pad_31[0x1F];
     float secondsPassed;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -181,7 +181,7 @@ namespace {
 // Struct_140332650_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140332650_threadData {
     unsigned char _pad_0[0x600];
-    unsigned char unk600;  // 600
+    unsigned char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
 };
 static_assert(sizeof(Struct_140332650_threadData) == 0x608, "Struct_140332650_threadData layout");
@@ -275,7 +275,7 @@ namespace {
 // Struct_1403604c0_noteRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403604c0_noteRef {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403604c0_noteRef) == 0x60, "Struct_1403604c0_noteRef layout");
 }
@@ -290,7 +290,7 @@ namespace {
 // Struct_140363cd0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140363cd0_p {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140363cd0_p) == 0x18, "Struct_140363cd0_p layout");
 }
@@ -463,7 +463,7 @@ namespace {
 // Struct_140373a10_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140373a10_actor_2 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140373a10_actor_2) == 0xC0, "Struct_140373a10_actor_2 layout");
 }
@@ -471,7 +471,7 @@ namespace {
 // Struct_140373a10_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140373a10_objectReference {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140373a10_objectReference) == 0xF0, "Struct_140373a10_objectReference layout");
 }
@@ -592,7 +592,7 @@ char Script::IsInCritStageConditionFunction(TESObjectREFR* self /* src: GUESS (m
     stageMatch = 0.0;
     if (self->formType == 0x3E)
         actor = (Struct_14032fb10_actor*)self;
-    if (actor && actor->unkF0 == stageId) {
+    if (actor && actor->criticalStage == stageId) {
         stageMatch = 1.0;
         *((unsigned long long*)outBits) = 0x3FF0000000000000ULL;
     }
@@ -650,7 +650,7 @@ char Script::GetSecondsPassedConditionFunction(TESObjectREFR* self /* src: GUESS
     Struct_140330730_ctx* ctx /* src: GUESS (low) */ = (Struct_140330730_ctx*)ctx__p;
     Opaque_140330730_param3* param3 /* src: GUESS (low) */ = (Opaque_140330730_param3*)param3__p;
     double secondsPassed;  // src: GUESS (medium)
-    if (ctx && ctx->unk30 && (ctx->secondsPassed > 0.0f)) {
+    if (ctx && ctx->hasSecondsPassed && (ctx->secondsPassed > 0.0f)) {
         secondsPassed = ctx->secondsPassed;
     } else {
         secondsPassed = *(float*)appTimer_2;
@@ -703,7 +703,7 @@ char Script::GetGoldConditionFunction(TESObjectREFR* form /* src: GUESS (medium)
     }
     unsigned tlsIndex /* src: GUESS (medium) */ = g_tls_index;
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];
-    if (tlsData->unk600)  // debug logging flag
+    if (tlsData->systemOutput)  // debug logging flag
         ConsoleLog_PrintLine(g_pConsoleLog, "GetGold >> %0.2f", *(double*)goldOut);
     return 1;
 }
@@ -728,7 +728,7 @@ char Script::GetTalkedToPCConditionFunction(TESObjectREFR* self /* src: GUESS (m
     }
     // Per-thread TLS block; byte at +0x600 gates the debug print.
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(void**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetTalkedToPC >> %0.2f", flagValue);
     return 1;
 }
@@ -829,7 +829,7 @@ char Script::GetIsPleasantConditionFunction(TESObjectREFR* self /* src: GUESS (l
     double pleasantSum = pleasantTail + ownerAValue;  // src: GUESS (medium) (blended pair sum written to *pleasantOut)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((void**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) (thread-local block)
     *pleasantOut = pleasantSum;
-    if (tlsBlock->unk600)  // TLS debug flag gates the log line
+    if (tlsBlock->systemOutput)  // TLS debug flag gates the log line
         ConsoleLog_PrintLine(g_pConsoleLog, "GetIsPleasant >> %0.2f", pleasantSum);
     return 1;
 }
@@ -859,7 +859,7 @@ char Script::GetIsCloudyConditionFunction(TESObjectREFR* self /* src: GUESS (low
     // per-thread slot holds the debug/log flag
     Struct_140332650_threadData* threadData = (Struct_140332650_threadData*)*(char**)(teb + (size_t)(unsigned)g_tls_index * 8);  // src: GUESS (medium)
     *outBlend = blended;
-    if (threadData->unk600)
+    if (threadData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetIsCloudy >> %0.2f", blended);
     return 1;
 }
@@ -872,7 +872,7 @@ char Script::GetIsCurrentWeatherConditionFunction(TESObjectREFR* self /* src: GU
     Opaque_140332990_unused* unused /* src: GUESS (low) */ = (Opaque_140332990_unused*)unused__p;
     *(unsigned long long*)result = 0;
     // Sky singleton +0x48 holds the current weather
-    TESWeather* currentWeather /* src: GUESS (medium) */ = *(TESWeather**)&((Struct_140332990_GetInstance*)(Sky::GetInstance()))->unk48;
+    TESWeather* currentWeather /* src: GUESS (medium) */ = *(TESWeather**)&((Struct_140332990_GetInstance*)(Sky::GetInstance()))->currentWeather;
     if (refr && currentWeather) {
         unsigned char refrType /* src: GUESS (medium) */ = refr->formType;
         if (refrType == 0x36) {
@@ -888,7 +888,7 @@ char Script::GetIsCurrentWeatherConditionFunction(TESObjectREFR* self /* src: GU
 L9: {
     // Debug trace is gated by a flag in the thread-local block
     ModuleTlsBlock* debugTls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];
-    if (debugTls->unk600)
+    if (debugTls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetIsCurrentWeather >> %0.2f", *result);
 }
     return 1;
@@ -965,7 +965,7 @@ char Script::GetIsCreatureTypeConditionFunction(TESObjectREFR* self /* src: GUES
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     *outResult = 0;
     // per-thread debug flag gates the trace output
-    if (tlsBlock[tlsIndex]->unk600)
+    if (tlsBlock[tlsIndex]->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetIsCreatureType >> %0.2f", 0.0);
     return 1;
 }
@@ -980,7 +980,7 @@ char Script::GetIsChildConditionFunction(TESObjectREFR* self, void* unk2__p, voi
     if (self && self->IsChild())  // vtbl slot 05E = IsChild
         *(long long*)outValue = 0x3ff0000000000000LL;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (per-thread block indexed by TLS slot)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         double value = *outValue;  // src: GUESS (medium)
         ConsoleLog_PrintLine(g_pConsoleLog, "IsChild >> %0.2f", value);
     }
@@ -998,7 +998,7 @@ char Script::GetIsUsedItemConditionFunction(TESObjectREFR* self /* src: GUESS (l
         *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;  // 1.0
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         char* itemName;  // src: GUESS (medium)
         if (item)
             itemName = (char*)item->GetFormEditorID();
@@ -1029,7 +1029,7 @@ char Script::IsTrespassingConditionFunction(TESObjectREFR* self /* src: GUESS (l
     char* tebPtr = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     char* threadData = ((char**)tebPtr)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
     // debug-logging gate byte in the per-thread data
-    if (((Struct_140335e40_tebPtr*)threadData)->unk600)
+    if (((Struct_140335e40_tebPtr*)threadData)->isEchoEnabled)
         ConsoleLog_PrintLine(g_pConsoleLog, "Is Trespassing Value %0.2f", trespassValue);
     return 1;
 }
@@ -1058,7 +1058,7 @@ char Script::IsInMyOwnedCellConditionFunction(TESObjectREFR* self /* src: GUESS 
     }
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // debug log gated by a TLS flag byte
-    if (tlsBase->unk600)
+    if (tlsBase->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "Is in owned cell value %0.2f", *(double*)outValue);
     return 1;
 }
@@ -1081,7 +1081,7 @@ char Script::IsContinuingPackagePCNearConditionFunction(TESObjectREFR* self /* s
     }
     // per-thread block indexed by a TLS slot; byte +0x600 is the debug-log enable flag
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "is continuing package near PC value %0.2f", value);
     return 1;
 }
@@ -1126,7 +1126,7 @@ char Script::CanHaveFlamesConditionFunction(TESObjectREFR* self /* src: GUESS (h
     }
     // TLS slot holds the per-thread debug flag used by the log gate below
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(g_tls_index)];  // src: GUESS (medium)
-    if (tlsBase->unk600)
+    if (tlsBase->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "CanHaveFlames >> %0.2f", *outFlag);
     return 1;
 }
@@ -1142,7 +1142,7 @@ char Script::IsXboxConditionFunction(TESObjectREFR* self /* src: GUESS (low) */,
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     *outValue = 0;
     // flag at +0x600 of this thread's TLS block gates the log
-    if (tlsBase[tlsSlot]->unk600) {
+    if (tlsBase[tlsSlot]->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, "IsXBox >> %1.0f", 0.0);
     }
     return 1;
@@ -1158,7 +1158,7 @@ char Script::IsPS3ConditionFunction(TESObjectREFR* self /* src: GUESS (low) */, 
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     *outValue = 0;
     // TLS per-thread flag byte at +0x600 enables the IsPS3 debug print
-    if (tlsBlock[tlsSlot]->unk600)
+    if (tlsBlock[tlsSlot]->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "IsPS3 >> %1.0f", 0.0);
     return 1;
 }
@@ -1183,7 +1183,7 @@ char Script::GetCauseofDeathConditionFunction(TESObjectREFR* self /* src: GUESS 
     }
     // TLS slot holds the per-thread block; byte +0x600 is the debug flag
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "Cause of death is >> %0.2f", cause);
     return 1;
 }
@@ -1196,7 +1196,7 @@ unsigned int Script::GetIgnoreFriendlyHitsFunction(SCRIPT_PARAMETER* self /* src
     unsigned char ignoresFriendlyHits = Script_GetIgnoreFriendlyHitsConditionFunction((char*)actor, 0, 0, (char*)hitValue);  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // TLS byte at +0x600 is the debug-log enable flag
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         const char* message = "Actor ignores friendly hits";  // src: GUESS (medium)
         if (*hitValue == 0.0)
             message = "Actor counts friendly hits";
@@ -1214,7 +1214,7 @@ char Script::GetTimeDeadFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, 
     unsigned tlsSlotIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsSlotIndex];  // src: GUESS (medium)
     // TLS flag at +0x600 gates the debug log
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, "time dead >> %0.2f", *timeDeadPtr);
     }
     return 1;
@@ -1236,7 +1236,7 @@ bool Script::RemoveNoteFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) scrip
     }
     if (((char**)__readgsqword(0x58))[_tls_index][0x600] != 0) {  // only log when the console/debug flag is set
         ConsoleLog* log = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) log sink passed to sub_14090f1b0
-        char* subObj = (char*)&noteRef->unk58;  // src: GUESS (medium) sub-object of the note
+        char* subObj = (char*)&noteRef->fullName;  // src: GUESS (medium) sub-object of the note
         const char* name = (*(const char* (**)(void*))(*(char**)subObj + 0x28))(subObj);  // src: GUESS (medium) note name via virtual getter
         log->PrintLine("Removed Note %s from Player ", name);
     }
@@ -1261,7 +1261,7 @@ char Script::SetGlobalTimeMultiplierFunction(SCRIPT_PARAMETER* apParameters /* n
         unsigned long slot = (g_tls_index);  // src: GUESS (medium) - TLS slot index
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
         // log only when the debug flag at TLS+0x600 is set
-        if (tls[slot]->unk600)
+        if (tls[slot]->systemOutput)
             // ConsoleLog::PrintLine
             ConsoleLog_PrintLine(g_pConsoleLog, "Global Time Multiplier >> '%0.2f'", (double)multiplierOut[0]);
         return 1;
@@ -1294,7 +1294,7 @@ bool Script::GetObjectiveDisplayedFunction(SCRIPT_PARAMETER* apParameters /* nam
             *afReturnValue = displayed;
             ModuleTlsBlock* tlsSlot = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
             // debug flag in the thread block enables the trace print
-            if (tlsSlot->unk600)
+            if (tlsSlot->systemOutput)
                 ((float (*)(void* a, void* b, ...))ConsoleLog_PrintLine)(g_pConsoleLog, "GetObjectiveDisplayed >> %0.2f", displayed);
         }
     }
@@ -1314,11 +1314,11 @@ char Script::GetPlayerGrabbedRefFunction(SCRIPT_PARAMETER* self /* src: GUESS (l
     grabHold.p = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&grabbedHandle, &grabHold.p);
     if (grabHold.p) {
-        refId = ((Struct_140363cd0_p*)grabHold.p)->unk14;
+        refId = ((Struct_140363cd0_p*)grabHold.p)->formID;
         Script_PutNumericIDInFloat((char*)&refId, (char*)outRef);
     }
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsData->unk600)
+    if (tlsData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetPlayerGrabbedRef >> (%08x)", refId);
     return 1;
 }
@@ -1834,10 +1834,10 @@ bool Script::GetActorValueInfoFunction(SCRIPT_PARAMETER* apParameters /* name sr
     }
 
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (per-thread debug flag block)
-    if ((char)tlsBase->unk600 != 0 && actor != nullptr) {
+    if ((char)tlsBase->systemOutput != 0 && actor != nullptr) {
         long long idx = avIndex;  // src: GUESS (high) (ActorValue index, widened)
         if ((unsigned int)idx <= 0xA3) {
-            void* avOwner = &(*(unsigned char(*)[8])((Struct_140373a10_actor_2*)actor)->unkB8);  // src: GUESS (medium) (actor's ActorValue owner subobject)
+            void* avOwner = &(*(unsigned char(*)[8])((Struct_140373a10_actor_2*)actor)->actorValueOwner);  // src: GUESS (medium) (actor's ActorValue owner subobject)
             float computedBase = (*(float (**)(void*, unsigned int))(*(long long*)avOwner + 0x18))(avOwner, idx);  // src: GUESS (medium)
 
             ConsoleLog* log = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) (debug log sink)
@@ -1850,7 +1850,7 @@ bool Script::GetActorValueInfoFunction(SCRIPT_PARAMETER* apParameters /* name sr
             float currentVal = (*(float (**)(void*, unsigned int))(*(long long*)avOwner + 0x08))(avOwner, idx);  // src: GUESS (medium)
             ((float (*)(void* a, void* b, ...))ConsoleLog_PrintLine)(log, "...Current Value: %.2f Computed Base: %.2f ", (double)currentVal, computedBaseD);
 
-            void* baseAvOwner = ((Struct_140373a10_objectReference*)actor->data.objectReference)->unkE8;  // src: GUESS (medium) (base actor's ActorValue owner)
+            void* baseAvOwner = ((Struct_140373a10_objectReference*)actor->data.objectReference)->actorValueOwner;  // src: GUESS (medium) (base actor's ActorValue owner)
             float refBase = (*(float (**)(void*, unsigned int))(*(long long*)baseAvOwner + 0x08))(baseAvOwner, idx);  // src: GUESS (medium)
 
             float derivedVal = 0.0f;  // src: GUESS (medium) (out-param of sub_1404435b0)

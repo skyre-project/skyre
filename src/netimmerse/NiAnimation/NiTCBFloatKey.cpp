@@ -18,7 +18,7 @@ namespace {
 // Struct_140f93e40_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f93e40_block {
     unsigned long long count;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f93e40_block) == 0x10, "Struct_140f93e40_block layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140f93e40_elems: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f93e40_elems {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char continuity[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f93e40_elems) == 0x10, "Struct_140f93e40_elems layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140f94080_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94080_records {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char continuity[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f94080_records) == 0x10, "Struct_140f94080_records layout");
 }
@@ -107,13 +107,13 @@ void* NiTCBFloatKey::CreateFromStream(NiStream* self, unsigned int count /* src:
     Struct_140f93e40_elems* elems;  // src: GUESS (medium) first element, after count header
     if (block) {
         block->count = count;
-        elems = (Struct_140f93e40_elems*)&block->unk08;
+        elems = (Struct_140f93e40_elems*)&block->keys;
         EHVectorConstructorIterator(elems, 0x1c, count, sub_140f94820, EmptyFunction_94830);  // src: GUESS (low)
     } else {
         elems = 0;
     }
     if (count) {
-        char* cursor = (char*)&elems->unk0C;  // src: GUESS (medium) points at field 2 of current element
+        char* cursor = (char*)&elems->continuity;  // src: GUESS (medium) points at field 2 of current element
         do {
             NiFloatKey_LoadBinary(cursor - 0xC, self);
             NiBinaryStream* stream = self->iStr;  // src: GUESS (medium) binary stream for reads
@@ -163,7 +163,7 @@ void NiTCBFloatKey::SaveToStream(Struct_140f60230* self /* src: GUESS (medium) *
     SKD_FN(140f94080);
     Struct_140f94080_records* records /* src: GUESS (medium) */ = (Struct_140f94080_records*)records__p;
     if (recordCount) {
-        char* cursor = (char*)&records->unk0C;  // src: GUESS (medium) first 0x1C record field block, +0xC points at the 3 ints
+        char* cursor = (char*)&records->continuity;  // src: GUESS (medium) first 0x1C record field block, +0xC points at the 3 ints
         unsigned int remaining = recordCount;  // src: GUESS (medium) loop counter
         int readSize;  // src: GUESS (low) byte count passed to the stream vtable
         do {

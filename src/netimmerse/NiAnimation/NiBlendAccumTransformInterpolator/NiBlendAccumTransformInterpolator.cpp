@@ -93,9 +93,9 @@ struct Opaque_140f6b3e0_activeInfo;
 namespace {
 // Struct_140f6b080_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6b080_entry {
-    void* unk00;  // 00
+    void* interpolator;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    float unk0C;  // 0C
+    float normalizedWeight;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     float entryTime;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -446,7 +446,7 @@ char NiBlendAccumTransformInterpolator::Update(float time /* src: GUESS (medium)
         for (unsigned char i = 0; i < this->arraySize; ++i) {  // src: GUESS (medium)
             float entryTime = time;  // src: GUESS (low)
             Struct_140f6b080_entry* entry = &((Struct_140f6b080_entry*)this->interpArray)[i];  // src: GUESS (medium)
-            if (entry->unk00 && entry->unk0C != 0.0f) {
+            if (entry->interpolator && entry->normalizedWeight != 0.0f) {
                 if ((this->flags & 1) != 0)
                     entryTime = entry->entryTime;
                 unsigned negmax_bits = 0xFF7FFFFFu;  // src: GUESS (medium) -- bit pattern of -FLT_MAX

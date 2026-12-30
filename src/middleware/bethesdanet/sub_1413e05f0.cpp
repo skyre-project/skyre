@@ -14,14 +14,14 @@ namespace {
 // Struct_1413e05f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e05f0_self {
     unsigned char _pad_0[0x648];
-    unsigned char unk648[0x8];  // 648  src: SHAPE (embedded object: address only)
+    unsigned char jsonDocument[0x8];  // 648  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e05f0_self) == 0x650, "Struct_1413e05f0_self layout");
 }
 extern "C" void bnet_JsonDocument_Parse(void*);  // 141446710
 
 extern "C" char* sub_1413e05f0(Struct_1413e05f0_self* self) {
-    Struct_1413e05f0_p* p = (Struct_1413e05f0_p*)&self->unk648;
+    Struct_1413e05f0_p* p = (Struct_1413e05f0_p*)&self->jsonDocument;
     bnet_JsonDocument_Parse(p);
     return (char*)&p->unk1790;
 }

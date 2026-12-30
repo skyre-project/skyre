@@ -7,7 +7,7 @@ namespace {
 // Struct_141473170_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141473170_p {
     unsigned char _pad_0[0x238];
-    int unk238;  // 238
+    int type;  // 238  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141473170_p) == 0x23C, "Struct_141473170_p layout");
 }
@@ -37,7 +37,7 @@ __forceinline void RelSlot(char* a, int off) {
 
 extern "C" void sub_141473170(char* self /* src: GUESS (medium) */) {
     Frame fr = {self};
-    int v = ((Struct_141473170_p*)fr.p)->unk238;
+    int v = ((Struct_141473170_p*)fr.p)->type;
     if (v != 0x7FFFFFFF) {
         if (v != 0) {
             if (v == 1) {

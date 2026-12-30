@@ -52,7 +52,7 @@ namespace {
 // Struct_14094fad0_DAT_1432580c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094fad0_DAT_1432580c8 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float previousDelta;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094fad0_DAT_1432580c8) == 0x8, "Struct_14094fad0_DAT_1432580c8 layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140950280_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140950280_entry {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140950280_entry) == 0x30, "Struct_140950280_entry layout");
 }
@@ -163,7 +163,7 @@ namespace {
 // Struct_14094e2d0_node50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094e2d0_node50 {
     unsigned char _pad_0[0x28];
-    Struct_14094fd40_child* unk28;  // 28
+    Struct_14094fd40_child* modelNode;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094e2d0_node50) == 0x30, "Struct_14094e2d0_node50 layout");
 }
@@ -469,7 +469,7 @@ namespace {
 struct Struct_14094e3d0_out {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char z[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094e3d0_out) == 0x10, "Struct_14094e3d0_out layout");
 }
@@ -687,7 +687,7 @@ void LockpickingMenu::CleanupMenu() {
         BSSoundHandle_NonForwardingRelease((int*)&this->pickTensionSoundHandle);
         Struct_14094e2d0_node50* node50 = (Struct_14094e2d0_node50*)*(char**)&this->pickModel.entry;  // src: GUESS (medium) (child node at +0x50)
         if (node50)
-            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node50->unk28);
+            UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node50->modelNode);
         Struct_14094e2d0_node48* node48 = (Struct_14094e2d0_node48*)*(char**)&this->lockModel.entry;  // src: GUESS (medium) (child node at +0x48)
         if (node48)
             UI3DSceneManager_pInstance->DetachChild((BSFadeNode*)node48->data);
@@ -1024,13 +1024,13 @@ void LockpickingMenu::RotateLockpick(float delta /* src: GUESS (high) */) {
     bool sound = false;  // src: GUESS (high)
     if ((delta > 0.0f && before > after) || (delta < 0.0f && after > before))
         sound = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 10) == 0;
-    if (sound || (delta != 0.0f && ((Struct_14094fad0_DAT_1432580c8*)LocksPicked_func_guard)->unk04 == 0.0f))
+    if (sound || (delta != 0.0f && ((Struct_14094fad0_DAT_1432580c8*)LocksPicked_func_guard)->previousDelta == 0.0f))
         UIUtils_PlayMenuSound_920a0("UILockpickingPickMovement");
 
     FxArgs1_14094fad0 args;  // src: GUESS (high)
     args.SetNumber_14094fad0(this->pickAngle);
     ((void (*)(void* movie, const char* name, void* args))FxValue_AssignAndInvokeCall)(this->uiMovie, "UpdatePickAngle", &args);
-    ((Struct_14094fad0_DAT_1432580c8*)LocksPicked_func_guard)->unk04 = delta;
+    ((Struct_14094fad0_DAT_1432580c8*)LocksPicked_func_guard)->previousDelta = delta;
 }
 
 // sub_14094fd40  name: LockpickingMenu::RotateLockpickModel  // src: LE_MAP (?RotateLockpickModel@LockpickingMenu@@IAEXM@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
@@ -1153,7 +1153,7 @@ double LockpickingMenu::RotateLockModel(float scale /* src: GUESS (medium) */) {
         float hi = seq->endKeyTime;  // src: GUESS (low) upper bound of phase range
         float lerp = (hi - lo) * d + lo;  // src: GUESS (medium) phase lerped from scale
         NiControllerSequence_SetPhase(seq, lerp, false);
-        NiAVObject* obj = (NiAVObject*)*(void***)&((Struct_140950280_entry*)this->lockModel.entry)->unk28;  // src: GUESS (low) scene object target
+        NiAVObject* obj = (NiAVObject*)*(void***)&((Struct_140950280_entry*)this->lockModel.entry)->modelNode;  // src: GUESS (low) scene object target
         NiAVObject_Update(obj, &updateTime);
         return ret;  // src: GUESS (low)
     }
@@ -1208,7 +1208,7 @@ void* LockpickingMenu::GetLockCenterOffset(void* out__p) {
     // flip sign of Y component via xor with sign mask
     negY = _mm_xor_ps(negY, kMask_AllS_copy3);
     _mm_store_ss((float*)out, negY);
-    _mm_store_ss((float*)&out->unk08, scaledX);
+    _mm_store_ss((float*)&out->z, scaledX);
     return out;  // src: GUESS (low)
 }
 

@@ -5,7 +5,7 @@
 namespace {
 // Struct_140a7e220_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7e220_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     char* buffer;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long length;           // 18  src: GUESS (medium)
@@ -20,7 +20,7 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void* sub_140a7e220(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     Struct_140a7e220_p* p = (Struct_140a7e220_p*)self;
-    p->unk00 = Json_FastWriter_vftable;
+    p->vtbl = Json_FastWriter_vftable;
     unsigned long long cap = p->capacity;
     if (cap >= 0x10) {
         char* buf = p->buffer;
@@ -34,7 +34,7 @@ extern "C" void* sub_140a7e220(void* self /* src: GUESS (medium) */, char flags 
     p->length = 0;
     p->capacity = 0xF;
     *(char*)&p->buffer = 0;
-    p->unk00 = Json_Writer_vftable;
+    p->vtbl = Json_Writer_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x30);
     return self;

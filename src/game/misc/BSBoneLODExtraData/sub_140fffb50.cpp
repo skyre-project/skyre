@@ -6,7 +6,7 @@
 namespace {
 // Struct_140fffb50_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fffb50_data_el {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
 };
 static_assert(sizeof(Struct_140fffb50_data_el) == 0x10, "Struct_140fffb50_data_el layout");
@@ -28,7 +28,7 @@ extern "C" unsigned int sub_140fffb50(clib::BSTArray<void>* self /* src: GUESS (
         if (res != 0xFFFFFFFFu)
             return res;
         unsigned int mid = lo + ((int)(hi - lo) >> 1);  // src: GUESS (medium) midpoint of range
-        unsigned int v = ((Struct_140fffb50_data_el*)self->data)[(unsigned long long)mid].unk00;  // src: GUESS (medium) key of entry at mid
+        unsigned int v = ((Struct_140fffb50_data_el*)self->data)[(unsigned long long)mid].key;  // src: GUESS (medium) key of entry at mid
         if (*key > v) {
             lo = mid + 1;
         } else if (*key >= v) {

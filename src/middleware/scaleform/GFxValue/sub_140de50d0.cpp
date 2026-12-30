@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140de50d0_a3) == 0x18, "Struct_140de50d0_a3 layout")
 namespace {
 // Struct_140de50d0_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de50d0_b {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long unk08;                    // 08
     long long unk10;                    // 10
     unsigned char unk18;                // 18
@@ -149,13 +149,13 @@ extern "C" char* sub_140de50d0(Struct_140de50d0_a1* self, long long** stringCont
     b->unk38 = 0;
     self->__vftable = GASPrototype_GASColorMatrixFilterObject_vftable;
     self->objectInterfaceVtable = GASPrototype_GASColorMatrixFilterObject_vftable_20;
-    b->unk00 = GASPrototype_GASColorMatrixFilterObject_vftable_108;
+    b->vtbl = GASPrototype_GASColorMatrixFilterObject_vftable_108;
     GASObject_SetConstMemberRaw((char*)b, (char*)self, stringContext, constructor);
 
     flags = 0;
     self->__vftable = DAT_141a3b0e8;
     self->objectInterfaceVtable = DAT_141a3b130;
-    b->unk00 = DAT_141a3b1d8;
+    b->vtbl = DAT_141a3b1d8;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)b, (long long)self, (long long*)stringContext,
                                          (long long*)DAT_141a3aee0, (unsigned long long)&flags);
     return (char*)self;

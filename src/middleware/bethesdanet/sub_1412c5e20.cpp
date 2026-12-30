@@ -8,7 +8,7 @@ namespace {
 // Struct_1412c5e20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c5e20_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c5e20_self) == 0x10, "Struct_1412c5e20_self layout");
 }
@@ -23,7 +23,7 @@ extern "C" unsigned sub_1412c5e20(void* owner /* src: GUESS (low) */, void* purc
     Struct_1412c5e20_self* self = (Struct_1412c5e20_self*)owner;
     unsigned* statusSlot = (unsigned*)&owner;
     *statusSlot = 2;
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08))
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->platform))
         return 5;
     void* callbackStorage[9];
     callbackStorage[0] = std_Func_impl_no_alloc_lambda_06ccc8604b61f2cd09364280ed33d423_void_BSPlatform_BNetResult_unsigned_int64_vftab;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1405716f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405716f0_a1 {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char imageLoader[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405716f0_a1) == 0x168, "Struct_1405716f0_a1 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1405716f0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405716f0_item {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* name;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405716f0_item) == 0x30, "Struct_1405716f0_item layout");
 }
@@ -136,11 +136,11 @@ extern "C" void sub_1405716f0(Struct_1405716f0_a1* menu /* src: GUESS (high) */)
 
     while (it != (n ? data + n : nullptr)) {
         Struct_1405716f0_item* item = (Struct_1405716f0_item*)it->first;
-        char* raw = (char*)item->unk28;
+        char* raw = (char*)item->name;
         {
             TempStr str(raw);
             const char* cstr = str.s.data ? str.s.data : str_Empty_19;
-            ImageLoader_DeleteEntryByName((char*)&menu->unk160, cstr);
+            ImageLoader_DeleteEntryByName((char*)&menu->imageLoader, cstr);
         }
         ++it;
         n = arr.sz.size;

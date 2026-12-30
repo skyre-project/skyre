@@ -120,7 +120,7 @@ namespace {
 // Struct_140342340_active: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140342340_active {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int variableID;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140342340_active) == 0x20, "Struct_140342340_active layout");
@@ -181,7 +181,7 @@ namespace {
 // Struct_1403426b0_tlsEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403426b0_tlsEntry {
     unsigned char _pad_0[0x608];
-    void* cachedEvent;                       // 608  src: GUESS (low)
+    void* lastRefSearchScript;                       // 608  // src: LE_MAP (Script::pLastRefSearchScript)
     unsigned int cachedIndex;                // 610  src: GUESS (low)
     unsigned char _pad_614[0x4];
     void* cached;  // 618  src: GUESS (low)
@@ -524,7 +524,7 @@ void ScriptLocals::SetVariable(uint32_t variableId /* src: GUESS (medium) */, do
             item->value = amount;
             if (tls_slot_tls628 == locals) {
                 Struct_140342340_active* active = (Struct_140342340_active*)tls_slot_tls618;
-                if (active && active->unk18 == variableId) {
+                if (active && active->variableID == variableId) {
                     tls_slot_tls628 = nullptr;
                     tls_slot_tls618 = nullptr;
                     tls_slot_tls608 = nullptr;
@@ -572,7 +572,7 @@ void ScriptLocals::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
                     if ((long long*)tlsEntry->cachedLocals == (__int64*)this) {
                         Struct_1403426b0_cached* cached = (Struct_1403426b0_cached*)tlsEntry->cached;  // src: GUESS (low)
                         if (cached && cached->variableID == search_id) {
-                            tlsEntry->cachedEvent = nullptr;
+                            tlsEntry->lastRefSearchScript = nullptr;
                             tlsEntry->cachedLocals = nullptr;
                             tlsEntry->cachedIndex = 0xFFFFFFFF;
                             tlsEntry->cached = nullptr;

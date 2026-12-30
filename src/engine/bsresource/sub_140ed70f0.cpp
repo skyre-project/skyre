@@ -15,7 +15,7 @@ namespace {
 // Struct_140ed70f0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed70f0_d {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int attributes;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed70f0_d) == 0xC, "Struct_140ed70f0_d layout");
 }
@@ -59,7 +59,7 @@ extern "C" void sub_140ed70f0(char* buf /* src: GUESS (high) */, Opaque_140ed70f
     int status;  // src: GUESS (medium) iterator next() result
     for (status = BSSystemDir_NextEntry(it.d, &done); !done; status = BSSystemDir_NextEntry(it.d, &done)) {
         if (status) break;
-        unsigned attrs = ((Struct_140ed70f0_d*)it.d)->unk08;  // src: GUESS (high) entry attribute word
+        unsigned attrs = ((Struct_140ed70f0_d*)it.d)->attributes;  // src: GUESS (high) entry attribute word
         char* name = it.d + 0x34;  // src: GUESS (high) entry file name
         // "." and ".." entries are treated like plain files so they are reported, not recursed into
         if (!(attrs & 0x10) ||

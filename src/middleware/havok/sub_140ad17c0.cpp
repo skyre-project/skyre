@@ -8,7 +8,7 @@ namespace {
 // Struct_140ad17c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of hkbBehaviorGraph at the same offsets
 struct Struct_140ad17c0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;           // 18
     unsigned int unk20;                 // 20
@@ -45,10 +45,10 @@ extern "C" char* sub_140ad17c0(Struct_140ad17c0_a1* self /* src: GUESS (high) */
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk28 = 0;
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&self->name);
     self->nodeId = 0xFFFF;
-    self->unk00 = hkbBehaviorGraph_vftable;
+    self->vtbl = hkbBehaviorGraph_vftable;
     self->unk50 = 0;
     self->unk58 = 0;
     self->unk5C = 0x80000000;

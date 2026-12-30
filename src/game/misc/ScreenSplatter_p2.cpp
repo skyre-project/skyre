@@ -19,7 +19,7 @@ namespace {
 // Struct_14024cc20_extraData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024cc20_extraData {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fadeSource[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024cc20_extraData) == 0x28, "Struct_14024cc20_extraData layout");
 }
@@ -96,7 +96,7 @@ void ScreenSplatter::Activate(ScreenSplatter* self, unsigned requested /* src: G
             // owner taken from self+8; it receives the new node via its virtual slot 0x1a8
             NiNode* owner = self->root;  // src: GUESS (medium)
             owner->AttachChild((NiAVObject*)splatNode, true);
-            BSBloodSplatterShaderProperty_SetFadeSourceRecurse((NiAVObject*)splatNode, ((Struct_14024cc20_extraData*)extraData)->unk20);
+            BSBloodSplatterShaderProperty_SetFadeSourceRecurse((NiAVObject*)splatNode, ((Struct_14024cc20_extraData*)extraData)->fadeSource);
             s64 clearedSlot = 0;  // src: GUESS (medium)
             NiAVObject_Update(self->root, (NiUpdateData*)&clearedSlot);
         }

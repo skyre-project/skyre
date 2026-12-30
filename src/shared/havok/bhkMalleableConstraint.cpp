@@ -17,7 +17,7 @@
 namespace {
 // Struct_141090450_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141090450_cinfo {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -113,7 +113,7 @@ long long bhkMalleableConstraint::DeletingDtor_141090310(long long unused /* src
 void** bhkMalleableConstraint::AttachNewRefObject(void* arg /* src: GUESS (low) */) {
     SKD_FN(141090350);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls[g_tls_index]->memContext;  // src: GUESS (medium)
     int savedTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 0x32;
     // restores the previous TLS tag when the function returns
@@ -157,7 +157,7 @@ bhkSerializable* bhkMalleableConstraint::GetOrCreateCInfo(bool* out /* src: GUES
         cinfo->unk10 = 1;
         cinfo->unk18 = 0;
         cinfo->unk20 = 0;
-        cinfo->unk00 = hkMalleableConstraintCinfo_vftable;
+        cinfo->vtbl = hkMalleableConstraintCinfo_vftable;
         this->serializable = (bhkSerializable*)&cinfo->unk08;
         if (this->referencedObject) {
             char* cinfoData = (char*)&cinfo->unk08;  // src: GUESS (low)

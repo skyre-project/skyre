@@ -114,7 +114,7 @@ namespace {
 // Struct_1407e3380_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e3380_this {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* coneProjectileVtbl;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e3380_this) == 0x38, "Struct_1407e3380_this layout");
 }
@@ -196,7 +196,7 @@ struct Struct_1407e1890_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0xE4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e1890_node) == 0xF8, "Struct_1407e1890_node layout");
 }
@@ -281,10 +281,10 @@ struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
         tls = (char*)*((void**)__readgsqword(0x58) + g_tls_index);
-        old = ((ModuleTls*)tls)->allocTag;
-        ((ModuleTls*)tls)->allocTag = v;
+        old = ((ModuleTls*)tls)->memContext;
+        ((ModuleTls*)tls)->memContext = v;
     }
-    ~TagScope() { ((ModuleTls*)tls)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)tls)->memContext = old; }
 };
 struct Pair {
     int a;
@@ -435,7 +435,7 @@ void* ConeProjectile::Process3D_1407e1890() {
                 if (!node)
                     return node;  // src: GUESS (low)
             }
-            root3D->unkF4 &= ~1u;
+            root3D->flags &= ~1u;
         }
     }
     return node;  // src: GUESS (low)
@@ -871,7 +871,7 @@ ConeProjectile* ConeProjectile::DeletingDtor(unsigned int freeMemory /* src: GUE
     SKD_FN(1407e3380);
     (*(void**)this) = ConeProjectile_vftable;
     *(void**)&static_cast<BSHandleRefObject&>(*this) = ConeProjectile_vftable_BSHandleRefObject;
-    ((Struct_1407e3380_this*)this)->unk30 = ConeProjectile_vftable_BSTEventSink;
+    ((Struct_1407e3380_this*)this)->coneProjectileVtbl = ConeProjectile_vftable_BSTEventSink;
     *(void**)(&static_cast<IAnimationGraphManagerHolder&>(*this)) = ConeProjectile_vftable_IAnimationGraphManagerHolder;
     this->TESObjectREFR::Predestroy();
     // release the collision list before the base teardown

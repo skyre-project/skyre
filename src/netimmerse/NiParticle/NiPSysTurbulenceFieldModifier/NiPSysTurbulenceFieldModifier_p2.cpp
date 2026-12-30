@@ -16,9 +16,9 @@ namespace {
 // Struct_140fbba40_particleData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fbba40_particleData {
     unsigned char _pad_0[0x7C];
-    unsigned short unk7C;  // 7C
+    unsigned short active;  // 7C  src: GUESS (low) (field of NiPSysData)
     unsigned char _pad_7E[0x12];
-    void* unk90;  // 90
+    void* particleInfo;  // 90  src: GUESS (low) (field of NiPSysData)
 };
 static_assert(sizeof(Struct_140fbba40_particleData) == 0x98, "Struct_140fbba40_particleData layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140fbbdf0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fbbdf0_obj {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int lastUpdateTime;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fbbdf0_obj) == 0x5C, "Struct_140fbbdf0_obj layout");
 }
@@ -77,8 +77,8 @@ void NiPSysTurbulenceFieldModifier::UpateNoAttenuationNoDistance(void* unusedArg
     Struct_140fbba40_particleData* particleData /* src: GUESS (low) */ = (Struct_140fbba40_particleData*)particleData__p;
     (void)unusedArg;
     // particleData+0x7C holds the particle count; +0x90 holds the particle array base
-    for (uint16_t i /* src: GUESS (medium) */ = 0; i < particleData->unk7C;) {
-        char* base /* src: GUESS (medium) */ = (char*)particleData->unk90;
+    for (uint16_t i /* src: GUESS (medium) */ = 0; i < particleData->active;) {
+        char* base /* src: GUESS (medium) */ = (char*)particleData->particleInfo;
         float rx /* src: GUESS (medium) */ = (float)rand() * kFloat_6p103702em5 - kFloat_1_copy10;
         float ry /* src: GUESS (medium) */ = (float)rand() * kFloat_6p103702em5 - kFloat_1_copy10;
         int rand3 /* src: GUESS (medium) */ = rand();
@@ -107,7 +107,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier::Create() {
         (*(void**)obj) = NiPSysTurbulenceFieldModifier_vftable;
         // frequency fields are written as raw bit patterns (0 and 10000.0f)
         *(unsigned*)&obj->frequency = 0;
-        ((Struct_140fbbdf0_obj*)obj)->unk58 = 0xFF7FFFFF;
+        ((Struct_140fbbdf0_obj*)obj)->lastUpdateTime = 0xFF7FFFFF;
         obj->frequencyUpdateTime = 10000.0f;
     } else {
         obj = nullptr;

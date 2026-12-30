@@ -5,15 +5,15 @@ namespace {
 // Struct_140f66ee0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f66ee0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f66ee0_self) == 0x20, "Struct_140f66ee0_self layout");
 }
 extern "C" int sub_140f66ee0(Struct_140f66ee0_self* self /* src: GUESS (medium) */, long long input /* src: GUESS (low) */) {
     int inOutValue = 4;  // src: GUESS (low) -- passed by pointer to the virtual call, so it is an out/in value
-    int bytesRead = (((int (*)(void*, long long, int, int*, int))self->unk18))(self, input, 4, &inOutValue, 1);  // src: GUESS (low) -- returned count is added to the field at +8
-    self->unk08 += bytesRead;  // accumulates the call's result into the field at +8
+    int bytesRead = (((int (*)(void*, long long, int, int*, int))self->writeFn))(self, input, 4, &inOutValue, 1);  // src: GUESS (low) -- returned count is added to the field at +8
+    self->position += bytesRead;  // accumulates the call's result into the field at +8
     return bytesRead;  // src: GUESS (low)
 }

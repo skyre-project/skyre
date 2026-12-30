@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141613980_unk00) == 0x30, "Struct_141613980_unk00 la
 namespace {
 // Struct_141613980_sub1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613980_sub1 {
-    Struct_141613980_unk00* unk00;      // 00
+    Struct_141613980_unk00* vtbl;      // 00  src: GUESS (medium)
     char isEnabled;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -79,13 +79,13 @@ extern "C" void** sub_141613980(Struct_141613980_self* self /* src: GUESS (high)
     }
     Struct_141613980_sub1* sub1 = self->nextButton;  // src: GUESS (medium)
     bool flag = target > floor;  // src: GUESS (medium)
-    if ((char*)sub1->unk00 == UI_Button3_vftable) {
+    if ((char*)sub1->vtbl == UI_Button3_vftable) {
         sub1->isEnabled = flag;
     } else {
-        (*(void (**)(void*, bool))(sub1->unk00)->unk28)(sub1, flag);
+        (*(void (**)(void*, bool))(sub1->vtbl)->unk28)(sub1, flag);
     }
     Struct_141613980_sub1* sub2 = self->previousButton;  // src: GUESS (medium)
-    Struct_141613980_unk00* vtbl = sub2->unk00;  // src: GUESS (low)
+    Struct_141613980_unk00* vtbl = sub2->vtbl;  // src: GUESS (low)
     if ((char*)vtbl == UI_Button3_vftable) {
         sub2->isEnabled = 1;
         return (void**)vtbl;  // src: GUESS (low)

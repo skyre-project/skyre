@@ -285,7 +285,7 @@ namespace {
 // Struct_1402661b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402661b0_a1 {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1402661b0_a1) == 0x88, "Struct_1402661b0_a1 layout");
@@ -313,7 +313,7 @@ namespace {
 // Struct_140266140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140266140_a1 {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140266140_a1) == 0x84, "Struct_140266140_a1 layout");
 }
@@ -727,7 +727,7 @@ float BGSProjectile::GetRelaunchInterval() {
 unsigned int BGSProjectile::GetProjectileRefFormType() {
     SKD_FN(1402661b0);
     const Struct_1402661b0_a1* projectileBase = (const Struct_1402661b0_a1*)this;
-    switch ((const unsigned int)projectileBase->unk80 & 0x7F0000u) {
+    switch ((const unsigned int)projectileBase->flags & 0x7F0000u) {
     case 0x010000u:
         return 0x3Fu;
     case 0x020000u:
@@ -770,7 +770,7 @@ unsigned int BGSProjectile::GetCollisionLayer() {
 bool BGSProjectile::IsStateFlagsSettled() {
     SKD_FN(140266140);
     const Struct_140266140_a1* flagsOwner = (const Struct_140266140_a1*)this;
-    uint32_t unk80 = (const uint32_t)flagsOwner->unk80;
+    uint32_t unk80 = (const uint32_t)flagsOwner->flags;
     uint32_t stateBits = unk80 & 0x7F0000;
     if (stateBits == 0x20000)
         return true;

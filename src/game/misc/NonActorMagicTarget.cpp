@@ -9,9 +9,9 @@ struct MagicTarget;
 namespace {
 // Struct_14017dfb0_base: a record only this function uses, as far as it is known; src: SHAPE (used as NonActorMagicTarget by the code it comes from or goes to, field names from there)
 struct Struct_14017dfb0_base {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char activeEffects[0x8];           // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14017dfb0_base) == 0x38, "Struct_14017dfb0_base layout");
@@ -29,8 +29,8 @@ void* NonActorMagicTarget::DeletingDtor(unsigned int flags /* src: GUESS (high) 
     SKD_FN(14017dfb0);
     Struct_14017dfb0_base* base = (Struct_14017dfb0_base*)this;  // src: GUESS (medium) (byte view of this for member offsets)
     DestroyLinkedNodeChain(&base->activeEffects);  // src: GUESS (low) (DestroyLinkedNodeChain on the member at +0x30)
-    MagicTarget_dtor_d0d60((MagicTarget*)&base->unk10);  // src: GUESS (low) (MagicTarget::Destruct on the base subobject)
-    base->unk00 = BSExtraData_vftable;
+    MagicTarget_dtor_d0d60((MagicTarget*)&base->magicTarget);  // src: GUESS (low) (MagicTarget::Destruct on the base subobject)
+    base->vtbl = BSExtraData_vftable;
     if (flags & 1)
         operator_delete_sized(base, 0x40);
     return base;  // src: GUESS (low)

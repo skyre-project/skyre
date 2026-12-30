@@ -12,7 +12,7 @@ struct Struct_14146b780_ptr {
     unsigned char _pad_0[0x78];
     void* unk78;  // 78
     unsigned char _pad_80[0x88];
-    void* unk108;  // 108
+    void* errorCode;  // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146b780_ptr) == 0x110, "Struct_14146b780_ptr layout");
 }
@@ -133,7 +133,7 @@ extern "C" void** sub_14146b780(long long* socket /* src: GUESS (low) */, void**
         UniquePtr up;
         (*(void (**)(void*, UniquePtr*))(*(long long*)owner + 0x18))(owner, &up);
         ((Struct_14146b780_ptr*)up.ptr)->unk78 = err.proxy.p1;
-        ((Struct_14146b780_ptr*)up.ptr)->unk108 = code;
+        ((Struct_14146b780_ptr*)up.ptr)->errorCode = code;
         {
             TempStr msg("Socket was terminated during request");
             FixedString_FixedString_Copy_627a0(up.ptr + 0x110, &msg);

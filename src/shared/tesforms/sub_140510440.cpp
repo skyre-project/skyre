@@ -64,7 +64,7 @@ extern "C" void sub_140510440(Struct_1404271e0* sourceRef /* src: GUESS (low) */
     BGSTerrainChunk* savedTag;  // src: GUESS (low)
     BSResourceLoadRequest* created = nullptr;  // src: GUESS (low)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-    int* tagSlot = (int*)&tls->allocTag;  // src: GUESS (low)
+    int* tagSlot = (int*)&tls->memContext;  // src: GUESS (low)
     TagScope tag(tagSlot);  // src: GUESS (low)
     flags[1] = tag.old;
 

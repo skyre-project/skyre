@@ -7,7 +7,7 @@ namespace {
 // Struct_14033e690_tagged: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033e690_tagged {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14033e690_tagged) == 0x100, "Struct_14033e690_tagged layout");
 }
@@ -25,7 +25,7 @@ extern "C" char sub_14033e690(TESObjectREFR* self /* src: GUESS (medium) */, Opa
     if (self) {
         if (self->formType == 0x3e)
             tagged = (Struct_14033e690_tagged*)self;
-        if (tagged && tagged->unkF8 && !AIProcess_GetBumped((AIProcess*)tagged->unkF8))
+        if (tagged && tagged->currentProcess && !AIProcess_GetBumped((AIProcess*)tagged->currentProcess))
             *((unsigned long long*)outBits) = 0x3FF0000000000000ULL;
     }
     return 1;

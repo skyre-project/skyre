@@ -40,7 +40,7 @@ namespace {
 // Struct_1403ac2e0_resolved_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ac2e0_resolved_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ac2e0_resolved_2) == 0x30, "Struct_1403ac2e0_resolved_2 layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_1403ac2e0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ac2e0_resolved {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* handleRef;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ac2e0_resolved) == 0x28, "Struct_1403ac2e0_resolved layout");
 }
@@ -378,8 +378,8 @@ void BGSSceneActionPackage::UpdateAction_1403ac2e0(BGSScene* scene /* src: GUESS
     }
     // release the reference taken by GetSmartPointer
     if (resolved) {
-        if (((_InterlockedExchangeAdd((volatile long*)((Struct_1403ac2e0_resolved_2*)resolved)->unk28, -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&resolved->unk20)->DeleteThis();
+        if (((_InterlockedExchangeAdd((volatile long*)((Struct_1403ac2e0_resolved_2*)resolved)->refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&resolved->handleRef)->DeleteThis();
     }
 }
 

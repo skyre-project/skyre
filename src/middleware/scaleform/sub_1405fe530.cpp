@@ -10,7 +10,7 @@
 namespace {
 // Struct_1405fe530_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fe530_v8 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -83,7 +83,7 @@ extern "C" long long sub_1405fe530() {
             Struct_1405fe530_v8* unk10 = (Struct_1405fe530_v8*)object->sharedOwner;
             if (unk10) {
                 if (_InterlockedExchangeAdd((volatile long*)&unk10->refCount, -1) == 1) {
-                    (*(void (**)(void*))(unk10->unk00))(unk10);
+                    (*(void (**)(void*))(unk10->vtbl))(unk10);
                     if (_InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)
                         ((NiRefObject*)unk10)->DeleteThis();
                 }

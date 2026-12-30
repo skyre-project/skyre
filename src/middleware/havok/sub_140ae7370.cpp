@@ -8,7 +8,7 @@ namespace {
 // Struct_140ae7370_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ae7370_base_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // 10
+    unsigned char eventPayload[0x10];  // 10  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140ae7370_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae7370_data {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char eventPayload[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae7370_data) == 0x18, "Struct_140ae7370_data layout");
 }
@@ -65,7 +65,7 @@ extern "C" hkbClipTriggerArray* sub_140ae7370(hkbClipTriggerArray* self, hkbClip
     }
     Struct_140ae7370_data* data = (Struct_140ae7370_data*)self->triggers.data;
     if (curN > 0) {
-        char* rb = (char*)&data->unk10;
+        char* rb = (char*)&data->eventPayload;
         long long off = (char*)clipTriggerArray->triggers.data - (char*)data;
         long long cnt = curN;
         do {
@@ -86,7 +86,7 @@ extern "C" hkbClipTriggerArray* sub_140ae7370(hkbClipTriggerArray* self, hkbClip
     if (triggersLeft > 0) {
         char* base = (char*)self->triggers.data;
         long long off = (char*)clipTriggerArray->triggers.data - base;
-        char* rb = (char*)&((Struct_140ae7370_base_el*)base)[(long long)curN].unk10[0];
+        char* rb = (char*)&((Struct_140ae7370_base_el*)base)[(long long)curN].eventPayload[0];
         do {
             char* ep = rb - 0x10;
             if (ep) {

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140d73010_mgr) == 0x28, "Struct_140d73010_mgr layout
 namespace {
 // Struct_140d73010_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d73010_alloc {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* pParentFmt;                        // 08  src: GUESS (medium)
     unsigned char isConverted;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
@@ -152,7 +152,7 @@ extern "C" void sub_140d73010(GDoubleFormatter* doubleFmt /* src: GUESS (medium)
                     double d = doubleFmt->Value;
                     double adj = (d > 0.0) ? (d + 0.5) : (d - 0.5);
                     alloc->pParentFmt = doubleFmt->pParentFmt;
-                    alloc->unk00 = vtbl_141a2d290;
+                    alloc->vtbl = vtbl_141a2d290;
                     alloc->isConverted = 0;
                     alloc->adj = adj;
                     alloc->unk20 = 0;

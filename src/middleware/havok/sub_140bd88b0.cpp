@@ -7,7 +7,7 @@ namespace {
 // Struct_140bd88b0_hkContainerHeapAllocator_s_alloc: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bd88b0_hkContainerHeapAllocator_s_alloc {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char bufFree[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ extern "C" void sub_140bd88b0(Struct_140bd88b0_a1* self /* src: GUESS (high) */)
     unsigned int cap = self->capacityAndFlags;
     if ((int)cap >= 0) {
         typedef void (*FreeFn)(void*, void*, unsigned int);
-        FreeFn fn = *(FreeFn*)&((Struct_140bd88b0_hkContainerHeapAllocator_s_alloc*)(*(char**)hkContainerHeapAllocator_s_alloc))->unk20[0];
+        FreeFn fn = *(FreeFn*)&((Struct_140bd88b0_hkContainerHeapAllocator_s_alloc*)(*(char**)hkContainerHeapAllocator_s_alloc))->bufFree[0];
         try {
             fn(hkContainerHeapAllocator_s_alloc, self->data, 0x30 * (cap & 0x3fffffffu));
         } catch (...) {

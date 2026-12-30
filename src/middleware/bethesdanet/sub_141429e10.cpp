@@ -5,8 +5,8 @@
 namespace {
 // Struct_141429e10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141429e10_a2 {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* list;                        // 00  src: GUESS (medium)
+    char* deleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141429e10_a2) == 0x10, "Struct_141429e10_a2 layout");
 }
@@ -20,8 +20,8 @@ extern "C" char* sub_141429e10(char*** context /* src: GUESS (medium) */, Struct
     try {
         char* node;
         FindJsonMemberDefault(**context, a3, (char*)&node);
-        out->unk00 = JsonValue_Create(node);
-        out->unk08 = (char*)bnet_JsonValue_DeleteList_260b0;
+        out->list = JsonValue_Create(node);
+        out->deleter = (char*)bnet_JsonValue_DeleteList_260b0;
         return (char*)out;
     } catch (...) {
         throw;

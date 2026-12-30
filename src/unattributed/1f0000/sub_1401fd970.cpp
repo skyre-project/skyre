@@ -5,7 +5,7 @@ namespace {
 // Struct_1401fd970_bytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fd970_bytes {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -20,7 +20,7 @@ extern "C" void sub_1401fd970(Struct_1401fd970_bytes* self /* src: GUESS (medium
     try {
         Struct_1401fd970_bytes* bytes = self;  // src: GUESS (medium)
         // Only release the buffer and reset the count when one is allocated.
-        if (bytes->unk08) {
+        if (bytes->entries) {
             BSScrapArrayAllocator_Deallocate(bytes);
             bytes->unk18 = 0;
         }

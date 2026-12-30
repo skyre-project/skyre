@@ -28,7 +28,7 @@ namespace {
 // Struct_1407968b0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407968b0_a0 {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int movementType;  // 98  src: GUESS (medium)
 };
 }
 
@@ -291,7 +291,7 @@ namespace {
 // Struct_1407968e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407968e0_a1 {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int movementType;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_1407968e0_a1) == 0xA0, "Struct_1407968e0_a1 layout");
@@ -565,7 +565,7 @@ bool MovementControllerNPC::FindMatchingEntry(void* key /* src: GUESS (low) */, 
 unsigned int MovementControllerNPC::GetMotionDriven() {
     SKD_FN(1407968b0);
     const void* self = (const void*)this;
-    switch (((Struct_1407968b0_a0*)self)->unk98) {
+    switch (((Struct_1407968b0_a0*)self)->movementType) {
     case 1:
     case 2:
     case 3:
@@ -588,7 +588,7 @@ unsigned int MovementControllerNPC::GetMotionDriven() {
 unsigned int MovementControllerNPC::GetAnimationDriven() {
     SKD_FN(1407968e0);
     Struct_1407968e0_a1* controller = (Struct_1407968e0_a1*)this;
-    switch (controller->unk98) {
+    switch (controller->movementType) {
     case 0:
     case 4:
     case 5:

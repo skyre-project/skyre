@@ -8,7 +8,7 @@ namespace {
 // Struct_1406a1de0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a1de0_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_1406a1de0_form) == 0x20, "Struct_1406a1de0_form layout");
 }
@@ -23,7 +23,7 @@ extern "C" void sub_1406a1de0(unsigned int key /* src: GUESS (medium) */, bool e
         return;
     }
     // Only entries whose type byte at +0x1A is 0x3E are valid targets.
-    char* target = (*(unsigned char*)&form->unk1A == 0x3E) ? (char*)form : nullptr;  // src: GUESS (medium)
+    char* target = (*(unsigned char*)&form->formType == 0x3E) ? (char*)form : nullptr;  // src: GUESS (medium)
     if (!target) {
         return;
     }

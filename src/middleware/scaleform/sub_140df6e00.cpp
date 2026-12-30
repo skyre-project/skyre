@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140df6e00_a3) == 0x10, "Struct_140df6e00_a3 layout")
 namespace {
 // Struct_140df6e00_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df6e00_v12 {
-    Struct_140df6e00_unk00* unk00;  // 00
+    Struct_140df6e00_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x14];
     unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
@@ -100,9 +100,9 @@ extern "C" bool sub_140df6e00(void* self, GFxFontData* hdata /* src: GUESS (medi
             Struct_140df6e00_v11* unk18 = (Struct_140df6e00_v11*)((Struct_140df6e00_unk40*)(((Struct_140df6e00_unk18*)substituteDef->unk38->unk18)->unk40))->firstFont;
             while (unk18) {
                 Struct_140df6e00_v12* unk08 = unk18->font;
-                if ((*(unsigned int (**)(void*))(unk08->unk00)->unk70)(unk08)) {
+                if ((*(unsigned int (**)(void*))(unk08->vtbl)->unk70)(unk08)) {
                     unsigned int unk1C = unk08->fontFlags;
-                    char* defName = (char*)(*(void* (**)(void*))(unk08->unk00)->unk78)(unk08);
+                    char* defName = (char*)(*(void* (**)(void*))(unk08->vtbl)->unk78)(unk08);
                     unsigned int styleMask = 3;
                     if (unk1C & 0x300) styleMask = 0x303;
                     if (((unsigned int)hdata->Flags & styleMask) == (unk1C & 0x303)) {

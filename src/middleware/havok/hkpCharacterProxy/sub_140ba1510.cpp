@@ -7,7 +7,7 @@ namespace {
 // Struct_140ba1510_offset: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba1510_offset {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float distance;  // 1C  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ extern "C" void sub_140ba1510(ahkpCharacterProxy* self, PtrList* ptrArr /* src: 
     if (count > 0) {
         int64_t offset = 0;
         do {
-            if (tolerance > ((Struct_140ba1510_offset*)((char*)(entryArr->data) + offset))->unk1C) {
+            if (tolerance > ((Struct_140ba1510_offset*)((char*)(entryArr->data) + offset))->distance) {
                 hkpCharacterProxy_triggerVolumeTouched(self, ptrArr->data[i], trigArr);
             }
             ++i;

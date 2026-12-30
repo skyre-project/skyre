@@ -7,8 +7,8 @@ namespace {
 // Struct_14117c1c0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GMemoryHeapPT, field names from there)
 struct Struct_14117c1c0_a1 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x28];          // 98  src: SHAPE (embedded object: address only)
-    char unkC0;                         // C0
+    unsigned char lock[0x28];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char useLock;                         // C0  src: GUESS (medium)
     unsigned char _pad_C1[0x7];
     void* pEngine;  // C8
 };
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_14117c1c0_a1) == 0xD0, "Struct_14117c1c0_a1 layout")
 extern "C" __int64 GHeapAllocEngine_Alloc_939c0(void* p, __int64 size);  // 1411939c0
 
 extern "C" __int64 sub_14117c1c0(Struct_14117c1c0_a1* self, __int64 size) {
-    if (!self->unkC0)
+    if (!self->useLock)
         return GHeapAllocEngine_Alloc_939c0(self->pEngine, size);
-    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&self->unk98;
+    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&self->lock;
     EnterCriticalSection(cs);
     __int64 memory = GHeapAllocEngine_Alloc_939c0(self->pEngine, size);
     LeaveCriticalSection(cs);

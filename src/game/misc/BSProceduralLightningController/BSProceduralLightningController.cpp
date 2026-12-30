@@ -32,7 +32,7 @@ namespace {
 // Struct_140ffd8a0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ffd8a0_self {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108
+    unsigned char interpolators[0x8];  // 108  src: GUESS (medium)
 };
 }
 
@@ -1033,7 +1033,7 @@ void BSProceduralLightningController::SetInterpolator_140ffd8a0(void* obj__p, ui
     SKD_FN(140ffd8a0);
     char* self = (char*)this;
     RefObject* obj = (RefObject*)obj__p;
-    RefObject** slot = reinterpret_cast<RefObject**>((RefObject**)&((void**)((Struct_140ffd8a0_self*)self)->unk108)[index]);
+    RefObject** slot = reinterpret_cast<RefObject**>((RefObject**)&((void**)((Struct_140ffd8a0_self*)self)->interpolators)[index]);
     RefObject* old = *slot;
     if (old != obj) {
         if (obj) {
@@ -1075,7 +1075,7 @@ BSProceduralLightningController* BSProceduralLightningController::CreateObject_1
     // per-thread TLS block; the slot index comes from (*(unsigned*)&DAT_14369a278)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium)
     // temporarily tag this thread's TLS word at +0x768, restored on scope exit
-    TagScope_140ffdf50 tlsTag((unsigned*)&tlsBase->allocTag, 0x3F);  // src: GUESS (medium)
+    TagScope_140ffdf50 tlsTag((unsigned*)&tlsBase->memContext, 0x3F);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
     BSProceduralLightningController* obj = (BSProceduralLightningController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x190, 0, 0);  // src: GUESS (low)

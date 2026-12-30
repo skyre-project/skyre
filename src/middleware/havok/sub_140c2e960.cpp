@@ -8,15 +8,15 @@ namespace {
 // Struct_140c2e960_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2e960_a2 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x3E];          // 02  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char contactPointIds[0x3E];          // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nextEntry[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2e960_a2) == 0x48, "Struct_140c2e960_a2 layout");
 }
 extern "C" long long sub_140c2e960(char* a1, Struct_140c2e960_a2* agentEntry /* src: GUESS (medium) */, hkpSimpleConstraintContactMgr* simpleConstraintContactMgr, hkpSimulationIsland* simulationIsland) {
     int index = 0;
     if (((char*)agentEntry)[0x21]) {
-        unsigned short* unk02 = (unsigned short*)&agentEntry->unk02;
+        unsigned short* unk02 = (unsigned short*)&agentEntry->contactPointIds;
         do {
             unsigned int contactPointId = *unk02;
             if ((unsigned short)contactPointId != 0xFFFF)
@@ -27,5 +27,5 @@ extern "C" long long sub_140c2e960(char* a1, Struct_140c2e960_a2* agentEntry /* 
     }
     ((char*)agentEntry)[0x21] = 0;
     a1[2] = 0;
-    return (long long)&agentEntry->unk40;
+    return (long long)&agentEntry->nextEntry;
 }

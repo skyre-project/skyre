@@ -6,7 +6,7 @@ namespace {
 // Struct_1405bea30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405bea30_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bea30_self) == 0x10, "Struct_1405bea30_self layout");
 }
@@ -15,7 +15,7 @@ extern "C" void* sub_1405bea30(void** self, unsigned flags) {
     Struct_1405bea30_self* node = (Struct_1405bea30_self*)self[1];  // src: GUESS (medium)
     while (node) {
         // detach the next link before the current node is destroyed
-        void** link = &node->unk08;  // src: GUESS (medium)
+        void** link = &node->next;  // src: GUESS (medium)
         node = (Struct_1405bea30_self*)*link;
         *link = 0;
         if (self[1]) { TRYC(sub_1405bea30((void**)self[1], 1)); }

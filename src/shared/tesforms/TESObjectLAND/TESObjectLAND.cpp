@@ -77,7 +77,7 @@ struct Struct_1402a9170_d40_h {
 namespace {
 // Struct_Sec_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_Sec_this {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -271,7 +271,7 @@ namespace {
 // Struct_1402af630_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402af630_out {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
+    float y;                        // 04  src: GUESS (medium)
     unsigned int unk08;                 // 08
 };
 static_assert(sizeof(Struct_1402af630_out) == 0xC, "Struct_1402af630_out layout");
@@ -281,7 +281,7 @@ namespace {
 // Struct_1402b04b0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b04b0_data {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float heights;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b04b0_data) == 0x24, "Struct_1402b04b0_data layout");
 }
@@ -300,9 +300,9 @@ namespace {
 // Struct_1402b09c0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b09c0_src {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int quadrant;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x20];
-    unsigned int unk3C;  // 3C
+    unsigned int vertexIndex;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402b09c0_src) == 0x40, "Struct_1402b09c0_src layout");
 }
@@ -311,7 +311,7 @@ namespace {
 // Struct_1402b0f50_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b0f50_buf {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int quadrant;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b0f50_buf) == 0x1C, "Struct_1402b0f50_buf layout");
 }
@@ -359,7 +359,7 @@ namespace {
 // Struct_1402aec40_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402aec40_child {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402aec40_child) == 0x38, "Struct_1402aec40_child layout");
 }
@@ -399,7 +399,7 @@ static_assert(sizeof(Struct_1402aae40_texelRec) == 0x1238, "Struct_1402aae40_tex
 namespace {
 // Struct_1402aaf70_alphaByte: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402aaf70_alphaByte {
-    unsigned char unk00;  // 00
+    unsigned char opacity;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1402aaf70_alphaByte) == 0x8, "Struct_1402aaf70_alphaByte layout");
@@ -504,7 +504,7 @@ struct Sec {
     void* vt;
     char pad[0x10];
     Sec() {
-        ((Struct_Sec_this*)this)[-1].unk00 = vtbl_141820c00;
+        ((Struct_Sec_this*)this)[-1].vtbl = vtbl_141820c00;
         vt = vtbl_141820de0;
     }
     ~Sec() { TESChildCell_dtor_b6020(this); }
@@ -1209,9 +1209,9 @@ void TESObjectLAND::SetTexturePercent(unsigned char quadrant /* src: GUESS (medi
             // 6 layers per texel; 0x121 texels per quadrant; 0x308 is added to the texel index before the quadrant stride
             Struct_1402aaf70_alphaByte* alphaByte = (Struct_1402aaf70_alphaByte*)&((unsigned char(*)[6])landData)[0x121LL * quadrant + (unsigned long long)(texelIdx + 0x308ULL)][layerSlot];  // src: GUESS (medium)
             if (alpha > 0.0f)
-                alphaByte->unk00 = (unsigned char)(int)(alpha * 255.0f);
+                alphaByte->opacity = (unsigned char)(int)(alpha * 255.0f);
             else
-                alphaByte->unk00 = 0;
+                alphaByte->opacity = 0;
         }
     }
 }
@@ -1506,7 +1506,7 @@ unsigned int TESObjectLAND::ReleaseQueuedAndLoadedData() {
         LandTextureLayerData* data2 = this->loadedData;  // src: GUESS (low)
         Struct_1402aec40_child* child = (Struct_1402aec40_child*)data2->unk4880;  // src: GUESS (low)
         if (child) {
-            NiNode* parent = (NiNode*)child->unk30;  // src: GUESS (low)
+            NiNode* parent = (NiNode*)child->parent;  // src: GUESS (low)
             if (parent) {
                 parent->DetachChild2((NiAVObject*)child);  // retail rdx = the child (DetachChild)
                 data2 = this->loadedData;
@@ -1564,7 +1564,7 @@ unsigned int TESObjectLAND::GetVertexLocation(char flagBits /* src: GUESS (mediu
     }
     ((Struct_1402af630_out*)out)->unk08 = 0;
     *out = (float)((index % 17u) << 7) + ((float)((unsigned char)(flagBits & 1) << 11) + packedX);
-    ((Struct_1402af630_out*)out)->unk04 = ((float)((unsigned char)(flagBits & 2) << 10) + (float)(int)(valueB << 12)) + (float)(int)((index / 17u) << 7);
+    ((Struct_1402af630_out*)out)->y = ((float)((unsigned char)(flagBits & 2) << 10) + (float)(int)(valueB << 12)) + (float)(int)((index / 17u) << 7);
     return (index / 17u) << 7;
 }
 
@@ -1572,7 +1572,7 @@ namespace {
 // Struct_1402afb20_loadedData_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1402afb20_loadedData_a {
     unsigned char _pad_0[0x4890];
-    void* unk4890[1];  // 4890
+    void* defaultTextures[1];  // 4890  src: GUESS (medium)
 };
 }
 
@@ -1580,7 +1580,7 @@ namespace {
 // Struct_1402afb20_e_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1402afb20_e_a {
     unsigned char _pad_0[0x28];
-    float unk28[1];  // 28
+    float weights[1];  // 28  src: GUESS (medium)
 };
 }
 
@@ -1604,7 +1604,7 @@ unsigned TESObjectLAND::GetGrassParameters(int quadX /* src: GUESS (high) */, in
     int limit = iMaxGrassTypesPerTexure_Grass;  // src: GUESS (medium) max nodes per list
     unsigned count = 0;  // src: GUESS (high) records written so far
 
-    Opaque_1402afb20_list0* list0 = (Opaque_1402afb20_list0*)*(char**)&((Struct_1402afb20_loadedData_a*)this->loadedData)->unk4890[x];  // src: GUESS (medium)
+    Opaque_1402afb20_list0* list0 = (Opaque_1402afb20_list0*)*(char**)&((Struct_1402afb20_loadedData_a*)this->loadedData)->defaultTextures[x];  // src: GUESS (medium)
     if (list0) {
         char** node = (char**)TESLandTexture_GetGrassList((char*)list0);  // src: GUESS (medium)
         int n = 0;  // src: GUESS (medium) nodes visited in this list
@@ -1620,7 +1620,7 @@ unsigned TESObjectLAND::GetGrassParameters(int quadX /* src: GUESS (high) */, in
                 static const int offs[9] = {-0x12, -0x11, -0x10, -1, 0, 1, 0x10, 0x11, 0x12};
                 for (int k = 0; k < 9; ++k) {
                     float w = this->GetDefaultTexturePercent(quadX, quadY + offs[k]);  // src: GUESS (medium)
-                    ((Struct_1402afb20_e_a*)e)->unk28[k] = (w > weightCutoff) ? layerWeight : 0.0f;
+                    ((Struct_1402afb20_e_a*)e)->weights[k] = (w > weightCutoff) ? layerWeight : 0.0f;
                 }
                 cutoff(e, weightCutoff);
                 ++n;
@@ -1693,7 +1693,7 @@ bool TESObjectLAND::GetLandHeight(void* pos /* src: GUESS (medium) world positio
     int row = t.row * 0x121;  // 17x17 grid stride per row  // src: GUESS (medium)
     LandTextureLayerData* data = this->loadedData;
     float base = data->baseHeight;  // src: GUESS (medium) base height offset
-    float* hts = &((Struct_1402b04b0_data*)data)->unk20;  // src: GUESS (medium) vertex height array
+    float* hts = &((Struct_1402b04b0_data*)data)->heights;  // src: GUESS (medium) vertex height array
     float heightV0 = base + hts[t.idx[0] + row];  // src: GUESS (medium) vertex 0 height
     float heightV1 = base + hts[t.idx[1] + row];  // src: GUESS (medium) vertex 1 height
     float heightV2 = base + hts[t.idx[2] + row];  // src: GUESS (medium) vertex 2 height
@@ -1813,7 +1813,7 @@ void* TESObjectLAND::GetMinMaxLandHeight(char* out /* src: GUESS (medium) */) {
 // sub_1402b09c0 -- sub_1402b39f0(self, p2->+0x18, p2->+0x3c, a3); return true.
 bool TESObjectLAND::GetLandColor(char* src /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
     SKD_FN(1402b09c0);
-    this->GetVertexColor(((Struct_1402b09c0_src*)src)->unk18, ((Struct_1402b09c0_src*)src)->unk3C, (float*)extra);
+    this->GetVertexColor(((Struct_1402b09c0_src*)src)->quadrant, ((Struct_1402b09c0_src*)src)->vertexIndex, (float*)extra);
     return true;
 }
 
@@ -1826,7 +1826,7 @@ unsigned long long TESObjectLAND::GetGeometry(long long position /* src: GUESS (
     if ((unsigned char)this->GetCoordData((float*)buf, (float*)position, 8)) {
         long long landData = (long long)this->loadedData;  // src: GUESS (medium) loadedData array pointer
         if (landData != 0) {
-            unsigned int idx = ((Struct_1402b0f50_buf*)buf)->unk18;  // src: GUESS (medium) index into loadedData
+            unsigned int idx = ((Struct_1402b0f50_buf*)buf)->quadrant;  // src: GUESS (medium) index into loadedData
             Struct_1402ad340_quad* entry = (Struct_1402ad340_quad*)((long long*)landData)[(unsigned long long)idx];  // src: GUESS (medium) per-entry pointer
             if (entry != 0 && entry->childCount != 0) {
                 return *(unsigned long long*)entry->entryTable;
@@ -2335,7 +2335,7 @@ TESObjectLAND* TESObjectLAND::DeletingDtor(unsigned int freeMem /* src: GUESS (m
     SKD_FN(1402b62c0);
     {
         ModuleTlsBlock* base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-        TagScope_1402b62c0 t((unsigned*)&base->allocTag, 0x6c);  // src: GUESS (medium)
+        TagScope_1402b62c0 t((unsigned*)&base->memContext, 0x6c);  // src: GUESS (medium)
         (*(void**)this) = TESObjectLAND_vftable;
         (*(void**)&static_cast<TESChildCell&>(*this)) = TESObjectLAND_vftable_TESChildCell;
         this->UnLoadVertices();

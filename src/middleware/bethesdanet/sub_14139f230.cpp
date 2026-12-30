@@ -5,7 +5,7 @@
 namespace {
 // Struct_14139f230_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139f230_s {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long callback;        // 23028  src: GUESS (medium)
@@ -25,7 +25,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void* sub_14139f230(void* self, int requestId /* src: GUESS (medium) */, void* a3, int a4, unsigned long long* source /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     Struct_14139f230_s* s = (Struct_14139f230_s*)self;
     bnet_Request_ctor_d39a0(self, requestId, a3, a4, a6, a7);
-    s->unk00 = bnet_Wallet_ListWalletsRequest_Base_vftable;
+    s->vtbl = bnet_Wallet_ListWalletsRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&s->jsonWriter);
     s->callback = source[0];
     s->callbackDeleter = source[1];

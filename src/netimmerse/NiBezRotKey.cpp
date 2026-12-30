@@ -23,7 +23,7 @@ namespace {
 // Struct_140f8f6e0_newSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8f6e0_newSlot {
     float time;                        // 00  src: GUESS (low)
-    float unk04;                        // 04
+    float rotation;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8f6e0_newSlot) == 0x8, "Struct_140f8f6e0_newSlot layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_140f8fa70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8fa70_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8fa70_self) == 0x8, "Struct_140f8fa70_self layout");
 }
@@ -226,7 +226,7 @@ bool NiBezRotKey::Insert(float time /* src: GUESS (high) */, void* keys__p, unsi
 
     Struct_140f8f6e0_newSlot* newSlot = (Struct_140f8f6e0_newSlot*)(newKeys + 0x24ULL * idx);  // src: GUESS (high) slot being filled
     newSlot->time = time;
-    _mm_storeu_ps(&newSlot->unk04, interp.v);
+    _mm_storeu_ps(&newSlot->rotation, interp.v);
 
     ++*keyCount;
     if (oldKeys) {
@@ -285,6 +285,6 @@ char* NiBezRotKey::Construct_140f8fa70() {
     SKD_FN(140f8fa70);
     Struct_140f8fa70_self* self /* src: GUESS (high) */ = (Struct_140f8fa70_self*)this;
     // Zero the four floats at offset 4 of the object; the object itself is returned.
-    NiQuaternion_ctor_f8a30(&self->unk04, 0.0f, 0.0f, 0.0f, 0.0f);  // src: GUESS (low)
+    NiQuaternion_ctor_f8a30(&self->rotation, 0.0f, 0.0f, 0.0f, 0.0f);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }

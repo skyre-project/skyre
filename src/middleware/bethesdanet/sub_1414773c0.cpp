@@ -7,8 +7,8 @@ namespace {
 // Struct_1414773c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414773c0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x30];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char count[0x30];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char elements[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414773c0_a1) == 0x50, "Struct_1414773c0_a1 layout");
 }
@@ -104,7 +104,7 @@ struct Elem {
 }
 
 extern "C" void sub_1414773c0(Struct_1414773c0_a1* self /* src: GUESS (high) */) {
-    Elem* elems = (Elem*)&self->unk48;
-    for (size_t i = 0; i < *(size_t*)&self->unk18; ++i)
+    Elem* elems = (Elem*)&self->elements;
+    for (size_t i = 0; i < *(size_t*)&self->count; ++i)
         elems[i].Elem::~Elem();
 }

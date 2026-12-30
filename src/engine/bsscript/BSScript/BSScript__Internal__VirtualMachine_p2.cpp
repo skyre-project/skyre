@@ -81,7 +81,7 @@ namespace {
 struct Struct_1414c1870_slot {
     unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* stack;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1414c1870_slot) == 0x18, "Struct_1414c1870_slot layout");
@@ -254,7 +254,7 @@ bool BSScript__Internal__VirtualMachine::LoadMessages(BSMemStorage* stream /* sr
                     char* data = (*(char**)&arr->data);  // src: GUESS (medium)
                     Struct_1414c1870_slot* slot = (Struct_1414c1870_slot*)(data + (uintptr_t)idx * 0x18);  // src: GUESS (medium)
                     slot->type = entry.type;
-                    slot->unk08 = entry.obj1;
+                    slot->stack = entry.obj1;
                     if (entry.obj1)
                         _InterlockedIncrement((volatile long*)entry.obj1);
                     slot->unk10 = entry.obj2;

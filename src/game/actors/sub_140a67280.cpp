@@ -13,7 +13,7 @@ namespace {
 // Struct_140a67280_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a67280_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 static_assert(sizeof(Struct_140a67280_DAT_1431a5690) == 0x124, "Struct_140a67280_DAT_1431a5690 layout");
 }
@@ -102,7 +102,7 @@ extern "C" void sub_140a67280(void* a1, Struct_140a670e0* userEvent /* src: GUES
     unsigned char key = GetUserEventIndex(&userEvent->userEvent);
     bool handled = false;
 
-    if (!g_pMenuControls[0x81] && (((Struct_140a67280_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x908) == 0x908) {
+    if (!g_pMenuControls[0x81] && (((Struct_140a67280_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x908) == 0x908) {
         if (key == 0xFF) {
             char buf[0x40] = {0};
             strcpy_s(buf, 0x40, (const char*)userEvent->userEvent);

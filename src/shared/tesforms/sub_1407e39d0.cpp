@@ -9,7 +9,7 @@ namespace {
 // Struct_1407e39d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e39d0_obj {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407e39d0_obj) == 0x10, "Struct_1407e39d0_obj layout");
@@ -77,7 +77,7 @@ extern "C" void sub_1407e39d0(HandleArray* table /* src: GUESS (medium) */, unsi
         uint32_t eflags = entry->flags;  // src: GUESS (medium) entry flags snapshot
         if (_bittest((const long*)&eflags, 26) && (eflags & 0x3F00000) == seq) {  // generation check
             Struct_1407e39d0_obj* obj = (Struct_1407e39d0_obj*)entry->ptr;  // src: GUESS (low) referenced object
-            obj->unk08 &= 0x3FFu;
+            obj->refCount &= 0x3FFu;
             volatile long* rcObj = (volatile long*)entry->ptr;  // src: GUESS (medium) refcounted object
             if (rcObj != nullptr) {
                 entry->ptr = nullptr;

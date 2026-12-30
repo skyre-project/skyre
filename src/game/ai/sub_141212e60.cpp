@@ -8,8 +8,8 @@ namespace {
 // Struct_141212e60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141212e60_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x2B8];         // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk2C0[0x8];          // 2C0  src: SHAPE (embedded object: address only)
+    unsigned char boundsArray[0x2B8];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char location[0x8];          // 2C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141212e60_entry) == 0x2C8, "Struct_141212e60_entry layout");
 }
@@ -34,8 +34,8 @@ extern "C" void sub_141212e60(Struct_141212de0* self, unsigned firstIndex /* src
                     if (entry) {
                         // Last reference: destroy the object.
                         if (_InterlockedExchangeAdd((volatile long*)entry, -1) == 1) {
-                            BSPathingLocation_dtor_b6ab0(&entry->unk2C0);
-                            BSTArray_dtor_12bf0(&entry->unk08);  // MovementPlannerAgentNavmeshBounds::Clear
+                            BSPathingLocation_dtor_b6ab0(&entry->location);
+                            BSTArray_dtor_12bf0(&entry->boundsArray);  // MovementPlannerAgentNavmeshBounds::Clear
                             operator_delete_sized(entry, 0x2f8);
                         }
                     }

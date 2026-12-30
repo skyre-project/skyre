@@ -9,7 +9,7 @@ namespace {
 // Struct_1410b6270_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b6270_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410b6270_self) == 0x10, "Struct_1410b6270_self layout");
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1410b6270_tlsData) == 0x60, "Struct_1410b6270_tlsDat
 extern "C" unsigned long DAT_14325a844;
 
 extern "C" long long sub_1410b6270(Struct_1410b6270_self* self /* src: GUESS (medium) */, unsigned int fallbackId /* src: GUESS (low) */) {
-    unsigned int key = self->unk08;  // src: GUESS (medium) 16-bit field, 0xFFFF means unset
+    unsigned int key = self->memSize;  // src: GUESS (medium) 16-bit field, 0xFFFF means unset
     try {
         hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
         hkMemoryAllocator* handler = tlsData->heap;  // src: GUESS (medium)

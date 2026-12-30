@@ -6,7 +6,7 @@ namespace {
 // Struct_141038dd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141038dd0_a1 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char secondEndpoint[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141038dd0_a1) == 0x8, "Struct_141038dd0_a1 layout");
 }
@@ -33,6 +33,6 @@ extern "C" long long sub_141038dd0(Struct_141038dd0_a1* self /* src: GUESS (medi
     v[13] = _mm_cvtss_f32(_mm_loadu_ps((const float*)colors + 52));
     v[14] = _mm_cvtss_f32(_mm_loadu_ps((const float*)colors + 56));
     v[15] = _mm_cvtss_f32(_mm_loadu_ps((const float*)colors + 60));
-    ComputeBC4AlphaEndpoints(v, self, &self->unk01);
+    ComputeBC4AlphaEndpoints(v, self, &self->secondEndpoint);
     return DirectX_FindClosestUNORM(self, v);
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_141554f40_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141554f40_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141554f40_obj) == 0x10, "Struct_141554f40_obj layout");
 }
@@ -77,7 +77,7 @@ void ImageSpaceTexture::SetTextureRenderTarget(int value /* src: GUESS (low) */)
     Struct_141554f40_obj* obj = (Struct_141554f40_obj*)*(char**)self;  // src: GUESS (medium) refcounted pointer held at +0
     if (obj) {
         *(void**)self = 0;
-        long refCountBefore = _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);  // src: GUESS (medium) refcount at +8
+        long refCountBefore = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);  // src: GUESS (medium) refcount at +8
         if (refCountBefore == 1)
             ((NiRefObject*)obj)->DeleteThis();  // last reference: vtbl slot 1
     }

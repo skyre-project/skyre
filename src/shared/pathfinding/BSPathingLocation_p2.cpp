@@ -142,7 +142,7 @@ namespace {
 // Struct_1411b6e50_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6e50_held {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411b6e50_held) == 0x10, "Struct_1411b6e50_held layout");
@@ -289,7 +289,7 @@ bool BSPathingLocation::GetNavMesh(void* pp__p) {
     if (held != 0) {
         pp->ptr = 0;
         // refcount at +8; last reference drops through vtable slot 0
-        if (_InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
             ((PolymorphicObject*)held)->DeletingDtor(1);
     }
     if (self->navMesh != 0) BSNavmeshInfo_GetNavMesh(self->navMesh, pp);

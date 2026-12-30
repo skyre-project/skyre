@@ -9,7 +9,7 @@ namespace {
 // Struct_140cc16a0_spans: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cc16a0_spans {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int end;  // 04  src: GUESS (medium)
 };
 }
 
@@ -86,7 +86,7 @@ extern "C" void sub_140cc16a0(hkXmlStreamParser* self) {
         do {
             char* spans = (char*)self->lexemes.data;
             intptr_t start = *(int*)(spans + offset);
-            int len = ((Struct_140cc16a0_spans*)((char*)spans + offset))->unk04 - (int)start;
+            int len = ((Struct_140cc16a0_spans*)((char*)spans + offset))->end - (int)start;
             char* src = (char*)self->lex.buffer.buffer.data + self->lex.buffer.bufferStart + start;
             hkString_strNcpy(dst, src, (char*)(intptr_t)len);
             dst[len] = 0;

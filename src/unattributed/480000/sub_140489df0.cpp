@@ -8,7 +8,7 @@
 namespace {
 // Struct_140489df0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140489df0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* handler;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -32,7 +32,7 @@ extern "C" long long sub_140489df0(void) {
         if (entry->next) {
             u64 key = BGSProcedureTyped_BGSProcedureBase_kProcedureTravelParamTypes_ProcedureTypeName;  // src: GUESS (medium) lookup key copy
             // Walk the collision chain until the key matches or the chain sentinel is reached.
-            while (entry->unk00 != key) {
+            while (entry->key != key) {
                 entry = (Struct_140489df0_entry*)entry->next;
                 if ((char*)entry == (char*)self->endMarker)
                     return key;

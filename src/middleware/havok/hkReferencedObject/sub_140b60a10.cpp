@@ -11,7 +11,7 @@ namespace {
 // Struct_140b60a10_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b60a10_v8 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* island;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b60a10_v8) == 0x20, "Struct_140b60a10_v8 layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long sub_140b60a10(ahkpWorld* self, hkpRigidBody* entity, ArrDat
         unsigned long long offset = 0;
         do {
             Struct_140b60a10_v8* action = (Struct_140b60a10_v8*)*(char**)((char*)entity->actions.data + offset);
-            if (action->unk18 == (char*)self->fixedIsland) {
+            if (action->island == (char*)self->fixedIsland) {
                 if (actionsToBeMoved->count == (int)(actionsToBeMoved->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, actionsToBeMoved, 8);
                 actionsToBeMoved->data[(int)(actionsToBeMoved->count)++] = action;

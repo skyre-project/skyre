@@ -37,7 +37,7 @@ struct TagScope {
 
 extern "C" bool sub_140665080(_A0x3b6c7024__MemoryManagerFileFactory* ctx /* src: GUESS (low) unused by body */, Struct_14060a920* initArg /* src: GUESS (low) forwarded to constructor */, Struct_140665080_outPtr* outPtr /* src: GUESS (high) receives new object */) {
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (high) thread-local base
-    TagScope tag((unsigned*)&tls->allocTag, 8);  // src: GUESS (medium) scoped memory tag
+    TagScope tag((unsigned*)&tls->memContext, 8);  // src: GUESS (medium) scoped memory tag
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManagerFile* file = (MemoryManagerFile*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) MemoryManagerFile allocation

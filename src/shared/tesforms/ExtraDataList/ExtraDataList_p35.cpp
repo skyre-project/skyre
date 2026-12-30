@@ -19,7 +19,7 @@ namespace {
 // Struct_140163610_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140163610_record {
     unsigned char _pad_0[0x11];
-    char unk11;  // 11
+    char lockLevel;  // 11  src: GUESS (low) (field of ExtraTerminalState)
 };
 static_assert(sizeof(Struct_140163610_record) == 0x12, "Struct_140163610_record layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140163610_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140163610_state {
     unsigned char _pad_0[0x11];
-    char unk11;  // 11
+    char lockLevel;  // 11  src: GUESS (low) (field of ExtraTerminalState)
 };
 static_assert(sizeof(Struct_140163610_state) == 0x12, "Struct_140163610_state layout");
 }
@@ -199,9 +199,9 @@ long long ExtraDataList::SetTerminalState_140163610(char flag /* src: GUESS (med
                     state = (Struct_140163610_state*)self->Add(0);  // src: GUESS (low)
                 }
             }
-            record->unk11 = flag;
+            record->lockLevel = flag;
         } else if (state) {
-            state->unk11 = 0;
+            state->lockLevel = 0;
         }
     }
     *tlsTag = savedTag;

@@ -6,7 +6,7 @@ namespace {
 // Struct_141255b10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141255b10_a1 {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* userContentManager;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141255b10_a1) == 0xD0, "Struct_141255b10_a1 layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long sub_1412be910(void*, unsigned int, void*);
 extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsigned int flags /* src: GUESS (low) */, Struct_141255b10_a3* copy) {
     long long result = -1;
     if (((char*)bethesdaPlatform)[9]) {
-        void* p = bethesdaPlatform->unkC8;
+        void* p = bethesdaPlatform->userContentManager;
         if (p) {
             alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,callbackResult), class 25
             typedef char v11_ff_t[56];
@@ -36,7 +36,7 @@ extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsign
             void** unk38 = (void**)copy->function;
             if (unk38) {
                 callbackResult = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
-                p = bethesdaPlatform->unkC8;
+                p = bethesdaPlatform->userContentManager;
             }
             result = sub_1412be910(p, flags, buffer);
         }

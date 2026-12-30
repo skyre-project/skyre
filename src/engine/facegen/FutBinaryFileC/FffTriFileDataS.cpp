@@ -25,7 +25,7 @@ namespace {
 // Struct_1415a5070_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a5070_entry {
     unsigned char _pad_0[0x28];
-    float unk28;  // 28
+    float scale;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1415a5070_entry) == 0x30, "Struct_1415a5070_entry layout");
@@ -82,7 +82,7 @@ float FffTriFileDataS::GetDMScale(unsigned int index /* src: GUESS (medium) */) 
         entries = 0;
     entry = (Struct_1415a5070_entry*)(entries + 0x38 * entryIndex);
     if (entry)
-        value = entry->unk28;
+        value = entry->scale;
     else
         value = 0.0f;
     CompactingStore_Accessor_dtor(lockSlot);

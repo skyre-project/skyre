@@ -7,7 +7,7 @@ namespace {
 // Struct_140002a14_wfx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140002a14_wfx {
     unsigned char _pad_0[0xE];
-    short unk0E;                        // 0E
+    short bitsPerSample;                        // 0E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140002a14_wfx) == 0x10, "Struct_140002a14_wfx layout");
 }
@@ -19,7 +19,7 @@ extern "C" void sub_140002a14(void* buf, unsigned long long cb, const Struct_140
         val = 0;
     } else {
         val = 0;
-        if ((const short)wfx->unk0E == 8) val = 0x80;
+        if ((const short)wfx->bitsPerSample == 8) val = 0x80;
     }
     memset(buf, val, cb);
 }

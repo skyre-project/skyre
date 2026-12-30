@@ -8,8 +8,8 @@ namespace {
 // Struct_1402dd2a0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dd2a0_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    char* unk10;                        // 10
+    void* key;                        // 08  src: GUESS (medium)
+    char* record;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402dd2a0_owner) == 0x18, "Struct_1402dd2a0_owner layout");
 }
@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_1402dd2a0_owner) == 0x18, "Struct_1402dd2a0_owner la
 namespace {
 // Struct_1402dc930_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dc930_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dc930_self) == 0x18, "Struct_1402dc930_self layout");
 }
@@ -35,9 +35,9 @@ extern "C" char** QueuedAttachRecord_assign(char** s, char** o);  // 1402dc530
 NiTMapBase* NiTMapBase::Destruct_1402dc930(char flags /* src: GUESS (low) */) {
     SKD_FN(1402dc930);
     Struct_1402dc930_self* self /* src: GUESS (medium) */ = (Struct_1402dc930_self*)this;
-    self->unk00 = NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
+    self->vtbl = NiTMapBase_Ptr_QUEUED_ATTACH_vftable;
     NiTMapBase_RemoveAll_dcf20((char*)self);
-    crt_NiFree(self->unk10);
+    crt_NiFree(self->buckets);
     // bit 0 of the scalar-deleting flags: free the object itself
     if (flags & 1)
         operator_delete_sized(self, 0x20);
@@ -50,8 +50,8 @@ void NiTMapBase::SetValue(char** owner /* src: GUESS (medium) */, BSFadeNode* va
     SKD_FN(1402dd2a0);
     try {
         // owner+8 holds the stored value; owner+0x10 is a subobject passed to sub_1402dc530
-        ((Struct_1402dd2a0_owner*)owner)->unk08 = value;
-        QueuedAttachRecord_assign(&((Struct_1402dd2a0_owner*)owner)->unk10, other);
+        ((Struct_1402dd2a0_owner*)owner)->key = value;
+        QueuedAttachRecord_assign(&((Struct_1402dd2a0_owner*)owner)->record, other);
     } catch (...) {
         throw;
     }

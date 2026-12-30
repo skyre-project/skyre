@@ -7,7 +7,7 @@ namespace {
 // Struct_1405f5350_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f5350_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f5350_self) == 0x10, "Struct_1405f5350_self layout");
 }
@@ -86,7 +86,7 @@ extern "C" unsigned long long sub_1405f5350(Struct_1405f5350_self* self, unsigne
         if (h == -1)
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         else
-            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)h);
+            BNETRequestList_Add((char*)&self->requestList, requestCode, srcName, (void*)h);
         return resultHandle;
     } else {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);

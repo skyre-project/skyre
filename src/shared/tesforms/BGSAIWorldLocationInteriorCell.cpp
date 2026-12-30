@@ -15,7 +15,7 @@ namespace {
 // Struct_1404492b0_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404492b0_allocated {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float location;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404492b0_allocated) == 0x14, "Struct_1404492b0_allocated layout");
 }
@@ -73,7 +73,7 @@ char* BGSAIWorldLocationInteriorCell::Clone() {
     Struct_1404492b0_allocated* allocated = (Struct_1404492b0_allocated*)memMgr->CreateImpl();  // src: GUESS (medium)
     ((BGSAIWorldLocationInteriorCell*)allocated)->cell = interiorCell;
     float rot[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low) zeroed rotation out-param
-    interiorCell->DetermineCOCPlacement(&allocated->unk10, rot);  // src: GUESS (low)
+    interiorCell->DetermineCOCPlacement(&allocated->location, rot);  // src: GUESS (low)
     return (char*)allocated;  // src: GUESS (low)
 }
 

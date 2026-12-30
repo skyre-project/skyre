@@ -7,7 +7,7 @@
 namespace {
 // Struct_1415e2cc0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e2cc0_slot {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e2cc0_slot) == 0x8, "Struct_1415e2cc0_slot layout");
 }
@@ -24,12 +24,12 @@ extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e29
 extern "C" unsigned long long sub_1415e2cc0(Struct_1415e2cc0_slot* slot /* src: GUESS (medium) */) {
     try {
         unsigned long long result = FindMarketplaceItem(slot);  // src: GUESS (high)
-        Opaque_1415e2cc0_ptr* ptr = (Opaque_1415e2cc0_ptr*)slot->unk00;  // src: GUESS (medium)
+        Opaque_1415e2cc0_ptr* ptr = (Opaque_1415e2cc0_ptr*)slot->name;  // src: GUESS (medium)
         if (ptr) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
-            slot->unk00 = nullptr;
+            slot->name = nullptr;
         }
         return result;
     } catch (...) {

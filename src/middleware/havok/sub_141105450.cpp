@@ -5,7 +5,7 @@ namespace {
 // Struct_141105450_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141105450_result {
     unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
+    void* nodeMap;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141105450_result) == 0xA8, "Struct_141105450_result layout");
 }
@@ -17,6 +17,6 @@ struct Opaque_141105450_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" long long sub_141105450(Opaque_141105450_a1* clientRef /* src: GUESS (low) */, Opaque_141105450_a2* stateId /* src: GUESS (low) */, short nodeId /* src: GUESS (medium) */) {
     Struct_141105450_result* result = (Struct_141105450_result*)hkbBehaviorClient_getCharacterStateById(clientRef, stateId);
     if (result)
-        return hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(result->unkA0, nodeId, 0);
+        return hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(result->nodeMap, nodeId, 0);
     return (long long)result;
 }

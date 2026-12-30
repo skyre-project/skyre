@@ -95,7 +95,7 @@ struct FHandle {
 extern "C" unsigned int sub_14087db70() {
     bool result = false;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    Struct_14087db70_ctx* ctx = (Struct_14087db70_ctx*)((Struct_14087db70_unk158*)(((Struct_14087db70_unk6A0*)tls->unk6A0)->controller))->unk20;  // src: GUESS (low)
+    Struct_14087db70_ctx* ctx = (Struct_14087db70_ctx*)((Struct_14087db70_unk158*)(((Struct_14087db70_unk6A0*)tls->currentThread)->controller))->unk20;  // src: GUESS (low)
     if (ctx->unk08->unk68 == AITimer_fTimer) {
         HandleRef targetRef;  // src: GUESS (medium)
         char* resolved = 0;  // src: GUESS (medium)

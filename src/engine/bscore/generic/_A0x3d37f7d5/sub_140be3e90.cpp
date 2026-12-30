@@ -6,7 +6,7 @@ namespace {
 // Struct_140be3e90_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be3e90_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be3e90_self) == 0xA, "Struct_140be3e90_self layout");
 }
@@ -26,7 +26,7 @@ extern "C" void* sub_140be3e90(Loader* self /* src: GUESS (high) */, char flags 
             crt_global_delete(self, 0x88);
             return self;
         }
-        unsigned short id = ((Struct_140be3e90_self*)self)->unk08;  // src: GUESS (medium)
+        unsigned short id = ((Struct_140be3e90_self*)self)->memSize;  // src: GUESS (medium)
         if (id == 0xFFFF)
             size = 0x88;
         else

@@ -8,7 +8,7 @@
 namespace {
 // Struct_140998f30_eventSource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140998f30_eventSource {
-    void* unk00;  // 00
+    void* eventName;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140998f30_eventSource) == 0x8, "Struct_140998f30_eventSource layout");
 }
@@ -23,7 +23,7 @@ bool MapMoveHandler::CanProcess(InputEvent* event__p /* src: GUESS (medium) */) 
     InputEvent* event = event__p;
     UserEvents* globalBase = g_pUserEvents;  // src: GUESS (medium) global base pointer
     Struct_140998f30_eventSource* eventSource = (Struct_140998f30_eventSource*)event->QUserEvent();  // src: GUESS (medium) object returned by event vfunc
-    return (void*)globalBase->cursor.data == eventSource->unk00;
+    return (void*)globalBase->cursor.data == eventSource->eventName;
 }
 
 // sub_14099f9c0  name: MapMoveHandler::~MapMoveHandler  // src: COMMONLIB (vtable slot 0x0: ~MapMoveHandler() override)

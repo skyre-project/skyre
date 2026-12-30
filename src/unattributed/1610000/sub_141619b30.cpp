@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_141619b30_holder) == 0x8, "Struct_141619b30_holder l
 namespace {
 // Struct_141619b30_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141619b30_owner {
-    Struct_141619b30_unk00* unk00;  // 00
+    Struct_141619b30_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x50];
     void* unk58;                        // 58
     void* unk60;                        // 60
@@ -40,5 +40,5 @@ extern "C" long long sub_141619b30(Struct_141619b30_holder* holder /* src: GUESS
     if (owner->unk58 == owner->unk60)
         UI_Button3_SetHighlighted(component, 1);
     component->vf9(holder->unk00);
-    return (*(long long (**)(void*, void*, int, int, int))(owner->unk00)->unk78)(owner, component, 1, 1, 0xC);
+    return (*(long long (**)(void*, void*, int, int, int))(owner->vtbl)->unk78)(owner, component, 1, 1, 0xC);
 }

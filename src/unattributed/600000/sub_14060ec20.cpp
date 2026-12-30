@@ -10,8 +10,8 @@ namespace {
 // Struct_14060ec20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060ec20_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long eventHandle;           // 08  src: GUESS (medium)
+    void* callback;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060ec20_entry) == 0x18, "Struct_14060ec20_entry layout");
 }
@@ -31,8 +31,8 @@ extern "C" void sub_14060ec20(char* self /* src: GUESS (medium) */, unsigned int
         if (BSJobs_JobList_GetNumPendingJobsInList(*(char**)((char*)g_MainLoop_SetupJobs_BSTArrayHeapAllocator + slotOffset /* src: GUESS (low) */))) {
             Struct_14060ec20_entry* entry = (Struct_14060ec20_entry*)*(char**)((char*)g_MainLoop_SetupJobs_BSTArrayHeapAllocator + slotOffset);  // src: GUESS (medium)
             BSJobs_JobList_Submit(entry, 0, 0);
-            WaitForSingleObjectEx((HANDLE)entry->unk08, 0xFFFFFFFF, 0);
-            void (**hook)(void*) = (void (**)(void*))entry->unk10;  // src: GUESS (low)
+            WaitForSingleObjectEx((HANDLE)entry->eventHandle, 0xFFFFFFFF, 0);
+            void (**hook)(void*) = (void (**)(void*))entry->callback;  // src: GUESS (low)
             if (hook)
                 (*hook)(0);
         }

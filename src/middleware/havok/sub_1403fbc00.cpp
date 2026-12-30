@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1403fbc00_v6) == 0xC, "Struct_1403fbc00_v6 layout");
 namespace {
 // Struct_1403fbc00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403fbc00_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* records;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
@@ -42,7 +42,7 @@ extern "C" void* DAT_1421a05b8;
 // hkpContactListener-style teardown: release element array, reset vptr, return final vtable.
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_1403fbc00(Struct_1403fbc00_a1* self) {
-    self->unk00 = FOCollisionListener_vftable;
+    self->vtbl = FOCollisionListener_vftable;
     Struct_1403fbc00_v2* unk10 = (Struct_1403fbc00_v2*)self->records;
     if (unk10) {
         unsigned int unk20 = self->recordCount;
@@ -63,6 +63,6 @@ extern "C" void** sub_1403fbc00(Struct_1403fbc00_a1* self) {
     }
     ReleaseRecordArray_fc660((char*)&self->records);
     g_pFOCollisionListener = 0;
-    self->unk00 = hkpContactListener_vftable;
+    self->vtbl = hkpContactListener_vftable;
     return (void**)hkpContactListener_vftable;
 }

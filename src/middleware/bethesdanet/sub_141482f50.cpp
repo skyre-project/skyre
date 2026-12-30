@@ -7,7 +7,7 @@ namespace {
 // Struct_141482f50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141482f50_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* capturedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141482f50_a1) == 0x10, "Struct_141482f50_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" void** sub_141482f50(Struct_141482f50_a1* self /* src: GUESS (medium)
     try {
         void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
         copy[0] = bnet_std_Functional_SecureSocket_IsTokenComplete_vftable;
-        copy[1] = self->unk08;
+        copy[1] = self->capturedState;
         out[0] = copy;
         out[1] = (void*)bnet_DeleteObject_5d000;
         sub_14147e120(nullptr);

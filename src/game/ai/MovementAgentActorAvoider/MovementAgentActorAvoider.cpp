@@ -91,7 +91,7 @@ namespace {
 // Struct_14121e100_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121e100_a0 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* defaultParameters;  // F8  src: GUESS (low) (field of BSPathingRequest)
 };
 }
 
@@ -130,7 +130,7 @@ namespace {
 // Struct_14121e100_parameters_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121e100_parameters_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121e100_parameters_p) == 0x10, "Struct_14121e100_parameters_p layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_14121d9a0_subobject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121d9a0_subobject {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121d9a0_subobject) == 0x18, "Struct_14121d9a0_subobject layout");
 }
@@ -429,7 +429,7 @@ MovementAgentActorAvoider* MovementAgentActorAvoider::Construct() {
         this->request = nullptr;
         Struct_14121d9a0_subobject* subobject = (Struct_14121d9a0_subobject*)&this->avoidActorsA;  // src: GUESS (low) (sub-object at 0x48, built by two member ctors)
         BSTArrayHeapAllocator_ctor((char*)subobject);
-        BSTArrayBase_ctor((char*)&subobject->unk10);
+        BSTArrayBase_ctor((char*)&subobject->arraySize);
         // 0x60 and 0x64 fall in an untyped gap of the layout; raw stores kept
         this->priorityPriority = -1;
         *(unsigned long long*)&this->priorityTieBreaker = 0;
@@ -693,8 +693,8 @@ void MovementAgentActorAvoider::AddRestrictionsForRepath(void** requestPointer /
 
     QueryPair avoidance = {0xFFFFFFFF, 0};
     RefHolder parameters;
-    parameters.p = ((Struct_14121e100_a0*)(*requestPointer))->unkF8;  // BSPathingRequest::defaultParameters; src: COMMONLIB
-    if (parameters.p) _InterlockedIncrement((volatile long*)((Struct_14121e100_parameters_p*)parameters.p)->unk08);
+    parameters.p = ((Struct_14121e100_a0*)(*requestPointer))->defaultParameters;  // BSPathingRequest::defaultParameters; src: COMMONLIB
+    if (parameters.p) _InterlockedIncrement((volatile long*)((Struct_14121e100_parameters_p*)parameters.p)->refCount);
     const float maxSpeed = parameters.p ? ((IMovementParameters*)parameters.p)->GetMaxSpeed() : 1.0f;
     const float speed = ((IMovementState*)owner)->DoGetMovementRadius();
     const float ownRadius = IMovementState_DenormalizeSpeed(owner, maxSpeed);

@@ -13,7 +13,7 @@ namespace {
 // Struct_14053bbf0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053bbf0_blk {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053bbf0_blk) == 0x76C, "Struct_14053bbf0_blk layout");
 }
@@ -80,7 +80,7 @@ long long* BGSStoryTeller::RunStartUpQuests() {
     long long* ret = (long long*)__readgsqword(0x58);  // src: GUESS (low)
     unsigned int idx = g_tls_index;  // src: GUESS (medium)
     Struct_14053bbf0_blk* blk = (Struct_14053bbf0_blk*)ret[idx];  // src: GUESS (medium)
-    TagScope tag((unsigned int*)&blk->unk768, 0x6F);  // src: GUESS (medium)
+    TagScope tag((unsigned int*)&blk->allocTag, 0x6F);  // src: GUESS (medium)
     if (!this->startUpQuestsInitialized) {  // first call only
         TES_ShowLoadingMenu(1, 0, 0, 1);
         TESDataHandler* listOwner = g_pTESDataHandler;  // src: GUESS (low)

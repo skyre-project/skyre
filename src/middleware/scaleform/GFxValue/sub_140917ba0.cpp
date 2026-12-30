@@ -8,7 +8,7 @@
 namespace {
 // Struct_140917ba0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140917ba0_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char inventoryData[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_140917ba0_unk00_el) == 0x30, "Struct_140917ba0_unk00_el layout");
@@ -65,7 +65,7 @@ extern "C" void sub_140917ba0(CraftingSubMenus__SmithingMenu* menu /* src: GUESS
         double one = kDouble_1;
         while (true) {
             unsigned int count = snapshot->entryCount;
-            char* end = count ? ((char*)((Struct_140917ba0_unk00_el*)snapshot->entries)[count].unk00) : nullptr;
+            char* end = count ? ((char*)((Struct_140917ba0_unk00_el*)snapshot->entries)[count].inventoryData) : nullptr;
             if (cur == end)
                 break;
 

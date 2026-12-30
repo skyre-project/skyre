@@ -17,7 +17,7 @@ namespace {
 // Struct_14035da90_thread: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035da90_thread {
     unsigned char _pad_0[0x768];
-    unsigned int tlsContext;  // 768  src: GUESS (low)
+    unsigned int memContext;  // 768  // src: LE_MAP (etMemContextS)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_14035da90_thread) == 0x770, "Struct_14035da90_thread layout");
@@ -51,10 +51,10 @@ extern "C" bool sub_14035da90(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (target->Get3D2()) {
                 Opaque_14035da90_tlsBlock* tlsBlock = (Opaque_14035da90_tlsBlock*)__readgsqword(0x58);  // src: GUESS (low)
                 Struct_14035da90_thread* thread = (Struct_14035da90_thread*)((char**)tlsBlock)[g_tls_index];  // src: GUESS (low)
-                unsigned savedFlag = thread->tlsContext;  // save and restore around the call (src: GUESS (low))
-                thread->tlsContext = 0x5F;
+                unsigned savedFlag = thread->memContext;  // save and restore around the call (src: GUESS (low))
+                thread->memContext = 0x5F;
                 target->ApplyEffectShader((TESEffectShader*)frame.a, duration, nullptr, false, nullptr, nullptr, false);  // src: GUESS (low)
-                thread->tlsContext = savedFlag;
+                thread->memContext = savedFlag;
             }
         }
         return true;

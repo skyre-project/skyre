@@ -12,7 +12,7 @@ struct Struct_1401500c0_a0 {
     unsigned char _pad_0[0x30];
     void* unk30;  // 30
     unsigned char _pad_38[0x8];
-    void* unk40;  // 40
+    void* magicItemVtbl;  // 40  src: GUESS (medium)
 };
 }
 struct BGSKeywordForm;
@@ -34,7 +34,7 @@ void MagicItem::Destruct() {
     SKD_FN(1401500c0);
     (*(void**)this) = MagicItem_vftable;
     (((Struct_1401500c0_a0*)this)->unk30) = MagicItem_vftable_TESFullName;
-    (((Struct_1401500c0_a0*)this)->unk40) = MagicItem_vftable_BGSKeywordForm;
+    (((Struct_1401500c0_a0*)this)->magicItemVtbl) = MagicItem_vftable_BGSKeywordForm;
     this->ClearEffects();
     {
         // release the refcounted object at +0x88; destroy it when the count drops to zero

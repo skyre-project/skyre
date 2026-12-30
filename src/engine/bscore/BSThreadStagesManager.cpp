@@ -9,8 +9,8 @@
 namespace {
 // Struct_140ec1c40_group: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec1c40_group {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* events;                        // 00  src: GUESS (medium)
+    unsigned int eventCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ec1c40_group) == 0x10, "Struct_140ec1c40_group layout");
@@ -19,7 +19,7 @@ extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* h);
 namespace {
 // Struct_140ec1cc0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec1cc0_entry {
-    void* unk00;  // 00
+    void* events;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec1cc0_entry) == 0x8, "Struct_140ec1cc0_entry layout");
 }
@@ -28,7 +28,7 @@ namespace {
 namespace {
 // Struct_140ec1d80_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec1d80_slot {
-    void* unk00;  // 00
+    void* events;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec1d80_slot) == 0x8, "Struct_140ec1d80_slot layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140ec1d30_DAT_143220a98: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec1d30_DAT_143220a98 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* threadEntries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec1d30_DAT_143220a98) == 0x10, "Struct_140ec1d30_DAT_143220a98 layout");
 }
@@ -65,8 +65,8 @@ int BSThreadStagesManager::Reset() {
         Struct_140ec1c40_group* group = (Struct_140ec1c40_group*)((void**)lastResult)[groupIndex];  // src: GUESS (medium)
         if (group) {
             unsigned eventIndex;  // src: GUESS (medium)
-            for (eventIndex = 0; eventIndex < group->unk08; eventIndex = eventIndex + 1) {
-                lastResult = (unsigned)ResetEvent(((void**)group->unk00)[eventIndex]);
+            for (eventIndex = 0; eventIndex < group->eventCount; eventIndex = eventIndex + 1) {
+                lastResult = (unsigned)ResetEvent(((void**)group->events)[eventIndex]);
             }
         }
     }
@@ -80,7 +80,7 @@ bool BSThreadStagesManager::Test(unsigned int auiThread /* name src: FO4_PDB */,
     Struct_140ec1cc0_entry* entry = (Struct_140ec1cc0_entry*)((void**)(table->threadEntries))[auiThread];  // src: GUESS (medium)
     if (!entry)
         return true;
-    HANDLE handle = ((HANDLE*)(entry->unk00))[auiStage];  // src: GUESS (medium)
+    HANDLE handle = ((HANDLE*)(entry->events))[auiStage];  // src: GUESS (medium)
     return WaitForSingleObject(handle, 0) == 0;  // zero timeout: poll whether the handle is signaled
 }
 
@@ -93,7 +93,7 @@ bool BSThreadStagesManager::TestThreadStage(unsigned int slotIndex /* src: GUESS
     Struct_140ec1d80_slot* slot = (Struct_140ec1d80_slot*)slotTable[slotIndex];  // src: GUESS (medium)
     if (!slot)
         return true;  // no slot entry means nothing to wait on
-    void** obj = (void**)slot->unk00;  // src: GUESS (medium)
+    void** obj = (void**)slot->events;  // src: GUESS (medium)
     HANDLE eventHandle = obj[entryIndex];  // src: GUESS (medium)
     return WaitForSingleObject(eventHandle, 0) == 0;  // zero timeout: poll only
 }
@@ -117,7 +117,7 @@ int BSThreadStagesManager::SetThreadStage(unsigned idx /* src: GUESS (high) */) 
     Struct_140ec1d30_tlsBlock* tlsBlock = (Struct_140ec1d30_tlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium) module TLS block
     unsigned threadSlot = tlsBlock->threadSlot;  // src: GUESS (medium) per-thread slot number
     int fallbackRet = (int)(long long)BSTSingletonSDMBase_QInstancePtr_pinstanceS_2;  // src: GUESS (low) returned when no table entry
-    void*** eventTable = ((void****)(((Struct_140ec1d30_DAT_143220a98*)BSTSingletonSDMBase_QInstancePtr_pinstanceS_2)->unk08))[(unsigned long long)threadSlot];  // src: GUESS (medium) event array for this slot
+    void*** eventTable = ((void****)(((Struct_140ec1d30_DAT_143220a98*)BSTSingletonSDMBase_QInstancePtr_pinstanceS_2)->threadEntries))[(unsigned long long)threadSlot];  // src: GUESS (medium) event array for this slot
     if (eventTable) return SetEvent((*(void***)eventTable)[eventIndex]);
     return fallbackRet;  // src: GUESS (low)
 }

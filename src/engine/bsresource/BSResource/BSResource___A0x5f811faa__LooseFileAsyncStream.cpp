@@ -10,7 +10,7 @@ namespace {
 // Struct_140ed5c80_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ed5c80_this {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60
+    unsigned char openCount[0x8];  // 60  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140ed5df0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ed5df0_this {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60
+    unsigned char openCount[0x8];  // 60  src: GUESS (medium)
 };
 }
 
@@ -134,7 +134,7 @@ long long* BSResource___A0x5f811faa__LooseFileAsyncStream::CreateAsyncChild(void
 void BSResource___A0x5f811faa__LooseFileAsyncStream::ReleaseSecondary() {
     SKD_FN(140ed5c80);
     // Atomic decrement of the refcount at +0x60; only the thread that sees 1 -> 0 proceeds.
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140ed5c80_this*)this)->unk60[0], -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140ed5c80_this*)this)->openCount[0], -1) == 1) {
         BSSystemFile_assign(((char*)this) - 0x10, BSSystemFile_ctor_c0190());
     }
 }
@@ -147,7 +147,7 @@ void BSResource___A0x5f811faa__LooseFileAsyncStream::ReleaseSecondary() {
 unsigned BSResource___A0x5f811faa__LooseFileAsyncStream::BeginOpen() {
     SKD_FN(140ed5df0);
     unsigned status = 1;  // src: GUESS (medium) -- also the "first caller" value of the counter
-    if (_InterlockedIncrement((volatile long*)&((Struct_140ed5df0_this*)this)->unk60[0]) != (long)status) return 0;
+    if (_InterlockedIncrement((volatile long*)&((Struct_140ed5df0_this*)this)->openCount[0]) != (long)status) return 0;
     unsigned flags = *(unsigned*)&this->unk10.data;  // src: GUESS (medium) -- flags field of the object
     int prepResult = BSResource_LooseFileStreamBase_OpenFile(((char*)this) - 0x30, (unsigned char)flags & (unsigned char)status, status);  // src: GUESS (medium)
     if (prepResult == 0) {

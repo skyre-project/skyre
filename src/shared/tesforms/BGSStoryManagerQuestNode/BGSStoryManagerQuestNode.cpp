@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_140538710_e) == 0x18, "Struct_140538710_e layout");
 namespace {
 // Struct_1405382a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405382a0_node {
-    unsigned long long unk00;           // 00
+    unsigned long long quest;           // 00  src: GUESS (medium)
     float hoursUntilReset;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -294,7 +294,7 @@ float BGSStoryManagerQuestNode::GetPerQuestHoursUntilReset(TESQuest* key /* src:
         if (node->next) {
             bool found = false;
             do {
-                if (node->unk00 == (unsigned long long)key) {
+                if (node->quest == (unsigned long long)key) {
                     hoursUntilReset = node->hoursUntilReset;
                     found = true;
                 } else {

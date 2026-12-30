@@ -67,7 +67,7 @@ extern "C" char sub_14035b310(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
         logId = handleId;
     }
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local storage block
-    if (tlsBlock->unk600)  // log only when the TLS flag is set
+    if (tlsBlock->systemOutput)  // log only when the TLS flag is set
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetPackageTargetX, logId);
     return 1;
 }

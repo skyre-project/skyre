@@ -8,7 +8,7 @@ namespace {
 // Struct_140dc5be0_r11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc5be0_r11 {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc5be0_r11) == 0x2518, "Struct_140dc5be0_r11 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140dc5be0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc5be0_v14 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc5be0_v14) == 0xC, "Struct_140dc5be0_v14 layout");
 }
@@ -92,13 +92,13 @@ extern "C" long long sub_140dc5be0(char* environment /* src: GUESS (medium) */, 
     GASValue_dtor((char*)&controllerElement);
 
     Struct_140dc5be0_r11* r11 = (Struct_140dc5be0_r11*)((Fn27d70)GASEnvironment_GetMovieRoot)(environment);
-    Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&r11->unk2510, 4);
+    Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&r11->actionQueue, 4);
     char* r13 = (char*)((Fn27d70)GASEnvironment_GetMovieRoot)(environment);
     Struct_140dc5be0_v14* value = (Struct_140dc5be0_v14*)GFxMovieRoot_GetLevelMovie(r13, 0);
     actionEntry->actionType = 4;
     char* heldCharacter = (char*)value;
     if (value)
-        ++value->unk08;
+        ++value->refCount;
     char* unk10 = (char*)actionEntry->character;
     if (unk10)
         GRefCountNTSImpl_Release(unk10);

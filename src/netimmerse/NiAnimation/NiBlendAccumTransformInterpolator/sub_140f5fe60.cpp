@@ -11,7 +11,7 @@ namespace {
 // Struct_140f5fe60_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5fe60_out {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int rotationX;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5fe60_out) == 0x14, "Struct_140f5fe60_out layout");
 }
@@ -50,7 +50,7 @@ extern "C" float* sub_140f5fe60(float* parent /* src: GUESS (medium) */, float* 
     memcpy(rotMat, NiMatrix3_IDENTITY, 32);
     memcpy(rotMat + 8, g_Sun_Update_float_2, 4);
     if (parentRotInvalid || child[4] == INV) {
-        ((Struct_140f5fe60_out*)out)->unk10 = 0xFF7FFFFF;
+        ((Struct_140f5fe60_out*)out)->rotationX = 0xFF7FFFFF;
     } else {
         float quat[4];  // src: GUESS (medium)
         NiQuaternion_multiply_f96e0(parent + 3, quat, child + 3);

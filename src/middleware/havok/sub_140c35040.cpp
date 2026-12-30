@@ -9,7 +9,7 @@ namespace {
 // Struct_140c35040_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c35040_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char track[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c35040_a2) == 0x10, "Struct_140c35040_a2 layout");
 }
@@ -20,6 +20,6 @@ extern "C" void hkpAgentMachineUtil_calc1nStatistics(void*, void*, void*);  // 1
 struct Opaque_140c35040_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140c35040(hkpAgentEntry* agentEntry /* src: LE_MAP */, Struct_140c35040_a2* agentData /* src: GUESS (medium) */, Opaque_140c35040_a3* input /* src: GUESS (medium) */, hkpCollisionInput* collisionInput) {
     (*(void (**)(void*, const char*))&collisionInput->dispatcher->contactMgrFactory[0][3])(collisionInput, str_hkBvTreeAgent3);
-    hkpAgentMachineUtil_calc1nStatistics(&agentData->unk08, input, collisionInput);
+    hkpAgentMachineUtil_calc1nStatistics(&agentData->track, input, collisionInput);
     return (*(long long (**)(void*))&collisionInput->dispatcher->contactMgrFactory[0][4])(collisionInput);
 }

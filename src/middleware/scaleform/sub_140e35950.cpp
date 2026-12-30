@@ -6,9 +6,9 @@ namespace {
 // Struct_140e35950_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e35950_target {
     unsigned char _pad_0[0x3E];
-    unsigned short unk3E;  // 3E
+    unsigned short fontSize;  // 3E  src: GUESS (medium)
     unsigned char _pad_40[0x2];
-    unsigned short unk42;  // 42
+    unsigned short presentMask;  // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e35950_target) == 0x44, "Struct_140e35950_target layout");
 }
@@ -36,9 +36,9 @@ extern "C" long long sub_140e35950(long long ctx /* src: GUESS (low) */, unsigne
                         else
                             ret = (unsigned int)(int)(scale * 20.0f);
                         // 0x42 gets flag bit 3 set; 0x3E receives the scaled 16-bit value
-                        target->unk42 |= 8u;
+                        target->presentMask |= 8u;
                         ++index;
-                        target->unk3E = ret;
+                        target->fontSize = ret;
                     } while (index < targets[1]);
                 }
             }

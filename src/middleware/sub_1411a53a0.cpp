@@ -7,7 +7,7 @@ struct Struct_1411a53a0_a1 {
     unsigned char _pad_0[0x88];
     char* UsedSeg;  // 88
     unsigned char _pad_90[0x8];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char liteAllocator[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a53a0_a1) == 0xA0, "Struct_1411a53a0_a1 layout");
 }
@@ -16,5 +16,5 @@ extern "C" void sub_1411b16e0(char* a, char* b, char* c);
 
 extern "C" void sub_1411a53a0(Struct_1411a53a0_a1* self, char* visitor, unsigned catSeg, unsigned catUnused) {
     GHeapSegmentTree_Visit((char*)self, self->UsedSeg, visitor, catSeg);
-    sub_1411b16e0((char*)&self->unk98, visitor, (char*)(size_t)catUnused);
+    sub_1411b16e0((char*)&self->liteAllocator, visitor, (char*)(size_t)catUnused);
 }

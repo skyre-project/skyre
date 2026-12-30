@@ -21,7 +21,7 @@ struct Opaque_140a44e70_ctx;
 namespace {
 // Struct_140a44e70_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a44e70_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned int eventId;                 // 0C  src: GUESS (low)
     unsigned int refHandle;                 // 10  src: GUESS (medium)
@@ -103,7 +103,7 @@ extern "C" char sub_140a44e70(volatile Struct_140a44e70_holder* holder /* src: G
         unsigned* srcId = refr->GetHandle(&outId);  // src: GUESS (low)
         functor->refCount = 0;
         functor->eventId = eventId;
-        functor->unk00 = SkyrimScript_ApplyHavokImpulseFunctor_vftable;
+        functor->vtbl = SkyrimScript_ApplyHavokImpulseFunctor_vftable;
         functor->refHandle = *srcId;
         functor->dirX = dirX;
         functor->dirY = dirY;

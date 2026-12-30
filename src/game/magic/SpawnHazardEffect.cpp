@@ -38,7 +38,7 @@ namespace {
 // Struct_140666d30_cause: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140666d30_cause {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int refCount;  // 14  src: GUESS (low) (field of ActorCause)
 };
 static_assert(sizeof(Struct_140666d30_cause) == 0x18, "Struct_140666d30_cause layout");
 }
@@ -156,7 +156,7 @@ SpawnHazardEffect* SpawnHazardEffect::Construct_140666d30(MagicItem* spell /* sr
             ActorCause* oldCause = hazard->actorCause;  // src: GUESS (medium)
             if (((char*)oldCause) != (char*)cause) {
                 if (cause)
-                    _InterlockedIncrement((volatile long*)&cause->unk14);
+                    _InterlockedIncrement((volatile long*)&cause->refCount);
                 *(char**)&hazard->actorCause = (char*)cause;
                 if (oldCause)
                     oldCause->DecRefCount();

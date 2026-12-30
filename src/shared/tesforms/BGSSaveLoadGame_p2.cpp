@@ -33,7 +33,7 @@ namespace {
 // Struct_140616430_actorRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140616430_actorRef {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140616430_actorRef) == 0x100, "Struct_140616430_actorRef layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140616430_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140616430_self {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char cellReferences[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140616430_self) == 0x100, "Struct_140616430_self layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_140616ee0_m: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140616ee0_m {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char rwLock[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveLoadChangesMap)
 };
 }
 // Opaque_140616ee0_v: an object the code only passes on; src: SHAPE (class not known)
@@ -246,7 +246,7 @@ namespace {
 struct Struct_140616740_child {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18;  // 18
+    unsigned char inGameFormFlags;  // 18  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140616740_child) == 0x20, "Struct_140616740_child layout");
@@ -258,7 +258,7 @@ namespace {
 // Struct_140616c40_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140616c40_tls {
     unsigned char _pad_0[0x670];
-    unsigned char unk670;  // 670
+    unsigned char threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
     unsigned char _pad_671[0x7];
 };
 static_assert(sizeof(Struct_140616c40_tls) == 0x678, "Struct_140616c40_tls layout");
@@ -310,7 +310,7 @@ namespace {
 // Struct_14061a410_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061a410_ctx {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char initPackageLocations[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061a410_ctx) == 0xA8, "Struct_14061a410_ctx layout");
 }
@@ -395,7 +395,7 @@ namespace {
 // Struct_140616e00_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140616e00_src {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140616e00_src) == 0x18, "Struct_140616e00_src layout");
 }
@@ -555,7 +555,7 @@ void BGSSaveLoadGame::UnloadForm(TESObjectREFR* apForm /* name src: FO4_PDB */, 
         return;
     }
     TESObjectREFR* actorRef = (TESObjectREFR*)((char)apForm->formType == 0x3e ? ((char*)apForm) : 0);  // src: GUESS (low)
-    if (actorRef && ((Struct_140616430_actorRef*)actorRef)->unkF8) {
+    if (actorRef && ((Struct_140616430_actorRef*)actorRef)->currentProcess) {
         ((Actor*)actorRef)->MovetoLow();
     }
     SaveBuffer buf;
@@ -580,7 +580,7 @@ void BGSSaveLoadGame::UnloadForm(TESObjectREFR* apForm /* name src: FO4_PDB */, 
         TESObjectCELL* cell = apForm->parentCell;
         TESForm* worldspace = (TESForm*)apForm->GetWorldSpace();  // src: GUESS (medium)
         if (cell && ((*(unsigned char*)&cell->cellFlags & 1) || Bit(cell->formFlags, 13))) {
-            sub_1406314b0(((Struct_140616430_self*)self)->unkF8, (cell->formID), id);
+            sub_1406314b0(((Struct_140616430_self*)self)->cellReferences, (cell->formID), id);
         } else if (worldspace) {
             BGSSaveLoadReferencesMap_AddReference(&self->references, worldspace->formID, id, &apForm->data.location);
         } else {
@@ -600,7 +600,7 @@ void BGSSaveLoadGame::RemoveChanges(TESObjectREFR* form /* src: GUESS (medium) *
     BGSSaveLoadGame* self = this;
     unsigned key = form->formID;  // src: GUESS (medium) (refr formID used as map key)
     BGSSaveLoadChangesMap* m = self->changesMap;  // src: GUESS (medium) (form-ID map at self+0x330)
-    WriteGuard g((*(char(*)[8])((Struct_140616ee0_m*)m)->unk30));  // src: GUESS (medium) (RAII write lock guard)
+    WriteGuard g((*(char(*)[8])((Struct_140616ee0_m*)m)->rwLock));  // src: GUESS (medium) (RAII write lock guard)
     unsigned h;  // src: GUESS (low) (hash output from CRC32)
     BSCRC32_CRC_4Bytes(&h, key);
     if (!m->changes.entries) return;
@@ -789,7 +789,7 @@ bool BGSSaveLoadGame::ShouldUnloadForm(clib::BSTArray<void>* obj /* src: GUESS (
     (void)unused;
     if ((obj->size & 0x4000) == 0) {
         Struct_140616740_child* child = (Struct_140616740_child*)(*(void* (**)(void*))((Struct_140616740_data*)obj->data)->unk160)(obj);  // src: GUESS (medium) (vfunc 0x160 result)
-        if (!child || ((!((TESObjectREFR*)child)->AsProjectile() || ((Projectile*)child)->IsPermanent()) && !((TESObjectREFR*)child)->AsExplosion() && (child->unk18 & 1) == 0)) {
+        if (!child || ((!((TESObjectREFR*)child)->AsProjectile() || ((Projectile*)child)->IsPermanent()) && !((TESObjectREFR*)child)->AsExplosion() && (child->inGameFormFlags & 1) == 0)) {
             return true;
         }
     }
@@ -803,7 +803,7 @@ bool BGSSaveLoadGame::ShouldAddChanges(TESForm* apForm /* name src: FO4_PDB */, 
     bool result = false;
     Struct_140616c40_tls* tls = (Struct_140616c40_tls*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread state
     // Proceed when the TLS and object flags are clear, or when forced.
-    if ((((tls->unk670) & 1) == 0 && ((*(unsigned char*)&self->globalFlags) & 1) == 0) || abForceAdd) {
+    if ((((tls->threadSpecificFlags) & 1) == 0 && ((*(unsigned char*)&self->globalFlags) & 1) == 0) || abForceAdd) {
         unsigned int recordFlags = apForm->formFlags;  // src: GUESS (medium)
         if ((recordFlags & 0x4000) == 0) {
             unsigned int recordSize = apForm->formID;  // src: GUESS (medium)
@@ -919,7 +919,7 @@ void BGSSaveLoadGame::QueueInitPackageLocations(TESObjectREFR* ref /* src: GUESS
             resolvedValue = BSUntypedPointerHandle_16_10_hNull;
         else
             BSPointerHandleManager_GetHandle(&resolvedValue, ref);
-        BSTScatterTable_InsertOrAssign_1abb0(&ctx->unkA0, &refFormID, &resolvedValue, &flagOut);
+        BSTScatterTable_InsertOrAssign_1abb0(&ctx->initPackageLocations, &refFormID, &resolvedValue, &flagOut);
     }
 }
 
@@ -1006,7 +1006,7 @@ void* BGSSaveLoadGame::GetChangeFlags(void* out__p, void* src__p) {
     Opaque_140616e00_out* out /* src: GUESS (medium) */ = (Opaque_140616e00_out*)out__p;
     Struct_140616e00_src* src /* src: GUESS (medium) */ = (Struct_140616e00_src*)src__p;
     // sub_140613330 is BSScatterTable::Lookup (known name, comment only)
-    BGSSaveLoadChangesMap_GetChangeFlags(self->changesMap, out, src->unk14);  // src: GUESS (low)
+    BGSSaveLoadChangesMap_GetChangeFlags(self->changesMap, out, src->formID);  // src: GUESS (low)
     return out;  // src: GUESS (low)
 }
 

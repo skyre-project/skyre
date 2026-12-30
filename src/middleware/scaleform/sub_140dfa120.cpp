@@ -11,7 +11,7 @@ namespace {
 // Struct_140dfa120_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dfa120_base {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (low)
 };
 }
 
@@ -53,7 +53,7 @@ extern "C" void sub_140dfa120(GFxFontManager* self /* src: GUESS (high) */) {
         unsigned long long n = arr->unk08 + 1;
         do {
             char* base = (char*)self->CreatedFonts;
-            if (((Struct_140dfa120_base*)((char*)base + idx))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+            if (((Struct_140dfa120_base*)((char*)base + idx))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)(base + idx + 0x10) = 0xFFFFFFFFFFFFFFFEull;
             idx += 0x18;
             --n;

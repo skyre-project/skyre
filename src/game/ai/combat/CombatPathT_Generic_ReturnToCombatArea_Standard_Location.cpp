@@ -30,7 +30,7 @@ namespace {
 // Struct_1408c0580_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c0580_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c0580_p) == 0x10, "Struct_1408c0580_p layout");
 }
@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1408c05f0_request) == 0x158, "Struct_1408c05f0_reque
 namespace {
 // Struct_1408c0740_newReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c0740_newReq {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk118;                       // 118
     unsigned short unk120;              // 120
@@ -212,7 +212,7 @@ unsigned int CombatPathT_Generic_ReturnToCombatArea_Standard_Location::ResolveRe
     RefGuard_1408c0580 g;  // src: GUESS (low) (local scope guard for the acquired ref)
     g.p = this->request;
     if (g.p)
-        _InterlockedIncrement((volatile long*)((Struct_1408c0580_p*)g.p)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1408c0580_p*)g.p)->refCount);
     bool resolved = CombatPathManager_QueueRequest(CombatPathManager_pInstance, this, &g.p);  // src: GUESS (medium) (bool result of the table lookup)
     return (unsigned int)(bool)(resolved);
 }
@@ -254,7 +254,7 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::RefreshPathingRe
     if (!current)
         return request;  // src: GUESS (low)
     // Last reference to the old request: release it via vtable slot 0 (__vecDelDtor, flags=1).
-    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408c0580_p*)current)->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408c0580_p*)current)->refCount, -1) == 1)
         (*(const CombatPathT_vtbl**)current)->__vecDelDtor((CombatPathT*)current, 1);
     return this->request;
 }
@@ -274,7 +274,7 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::CloneCombatPathi
     if (alloc) {
         src = (Struct_1408c0740_src*)this->request;
         alloc->Construct_140887c50((CombatPathingRequest*)src);
-        newReq->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyReturnToCombatA_vftable;
+        newReq->vtbl = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyReturnToCombatA_vftable;
         newReq->unk118 = src->unk118;
         newReq->unk120 = src->unk120;
         newReq->unk128 = src->unk128;

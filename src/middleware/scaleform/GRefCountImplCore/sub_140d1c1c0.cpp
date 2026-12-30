@@ -8,7 +8,7 @@ namespace {
 // Struct_140d1c1c0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1c1c0_v6 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* emptyString;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1c1c0_v6) == 0x18, "Struct_140d1c1c0_v6 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d1c1c0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1c1c0_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d1c1c0_v7) == 0x18, "Struct_140d1c1c0_v7 layout");
@@ -37,9 +37,9 @@ extern "C" GASActionBuffer* sub_140d1c1c0(GASActionBuffer* self, void** stringCo
     self->Dictionary = 0;
     self->unk20 = 0;
     self->unk28 = 0;
-    Struct_140d1c1c0_v7* unk10 = (Struct_140d1c1c0_v7*)globalContext->unk10;
+    Struct_140d1c1c0_v7* unk10 = (Struct_140d1c1c0_v7*)globalContext->emptyString;
     self->emptyString = unk10;
-    ++unk10->unk10;
+    ++unk10->refCount;
     self->DeclDictProcessedAt = -1;
     return self;
 }

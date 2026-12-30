@@ -352,8 +352,8 @@ void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium
     SKD_FN(1410937f0);
     Struct_1410937f0_srcBytes* srcBytes = (Struct_1410937f0_srcBytes*)src;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    unsigned int savedState = tls->allocTag;  // src: GUESS (low)
-    tls->allocTag = 0x35;
+    unsigned int savedState = tls->memContext;  // src: GUESS (low)
+    tls->memContext = 0x35;
     ShapeBuf buf;  // src: GUESS (medium)
     hkpSampledHeightFieldShape_ctor(&buf, &srcBytes->shapeInfo, 2);
     buf.vt = hkBSHeightFieldShape_vftable;
@@ -388,7 +388,7 @@ void** bhkTriSampledHeightFieldBvTreeShape::Init(void* src /* src: GUESS (medium
     hkReferencedObject_RemoveReference((RefObj*)shapeB);
     this->PostInit((char*)src);
     hkBaseObject_dtor_46df0((void**)&buf);
-    tls->allocTag = savedState;
+    tls->memContext = savedState;
     return 0;
 }
 

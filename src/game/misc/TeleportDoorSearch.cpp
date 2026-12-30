@@ -23,7 +23,7 @@
 namespace {
 // Struct_MemA_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_MemA_this {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x128];        // 08
 };
 }
@@ -216,7 +216,7 @@ struct MemA {
     __forceinline MemA() {
         cap = 0x80000000u;
         flag = 0;
-        ((Struct_MemA_this*)this)[-1].unk00 = vtbl_1418ddd20;
+        ((Struct_MemA_this*)this)[-1].vtbl = vtbl_1418ddd20;
     }
     __forceinline ~MemA() { BSTArrayBase_dtor_e0ca0(&b); }
 };

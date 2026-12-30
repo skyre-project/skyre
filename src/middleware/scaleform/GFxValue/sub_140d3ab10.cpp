@@ -6,9 +6,9 @@ namespace {
 // Struct_140d3ab10_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3ab10_r {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x6E];
-    unsigned short unk96;  // 96
+    unsigned short flags;  // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3ab10_r) == 0x98, "Struct_140d3ab10_r layout");
 }
@@ -19,8 +19,8 @@ extern "C" void* sub_140d3ab10(GFxDisplayList* self, int depth) {
     if (v == -1)
         return 0;
     Struct_140d3ab10_r* r = (Struct_140d3ab10_r*)((char**)self->DisplayObjectArray)[v];
-    if (r->unk24 != depth)
+    if (r->depth != depth)
         return 0;
-    r->unk96 &= (unsigned short)0xffbf;
+    r->flags &= (unsigned short)0xffbf;
     return r;
 }

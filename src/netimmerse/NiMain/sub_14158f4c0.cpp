@@ -21,7 +21,7 @@ struct Struct_14158f4c0_self {
     void* mmBlockA;                        // 08  src: GUESS (low)
     void* mmBlockB;                        // 10  src: GUESS (low)
     void* mmBlockC;                        // 18  src: GUESS (low)
-    void* unk20;                        // 20
+    void* refObject;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14158f4c0_self) == 0x28, "Struct_14158f4c0_self layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_14158f4c0(Struct_14158f4c0_self* self /* src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(mmBlockC, 0);
-    NiRefObject* refCounted = (NiRefObject*)self->unk20;  // src: GUESS (medium) (refcounted object at +0x20)
+    NiRefObject* refCounted = (NiRefObject*)self->refObject;  // src: GUESS (medium) (refcounted object at +0x20)
     if (refCounted) {
         // refcount lives at +0x10 of the object; drop it and destroy on last release
         if (_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)

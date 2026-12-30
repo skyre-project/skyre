@@ -5,8 +5,8 @@
 namespace {
 // Struct_14032e0f0_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14032e0f0_str {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char firstChar;                // 00  src: GUESS (medium)
+    unsigned char nextChar;                // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_14032e0f0_str) == 0x8, "Struct_14032e0f0_str layout");
@@ -19,9 +19,9 @@ unsigned char TESScript::IsAnInteger(void* str__p) {
     SKD_FN(14032e0f0);
     const Struct_14032e0f0_str* str /* src: GUESS (high) */ = (const Struct_14032e0f0_str*)str__p;
     if (!str) return 0;
-    unsigned char first = str->unk00;  // src: GUESS (high)
+    unsigned char first = str->firstChar;  // src: GUESS (high)
     if ((unsigned char)(first - 0x30) > 9 && first != 0x2d) return 0;
-    unsigned char ch = str->unk01;  // src: GUESS (medium)
+    unsigned char ch = str->nextChar;  // src: GUESS (medium)
     if (!ch && first == 0x2d) return 0;  // lone '-' has no digits
     const unsigned char* cursor = (const unsigned char*)str + 2;  // src: GUESS (medium)
     unsigned char allDigits = 1;  // src: GUESS (medium)

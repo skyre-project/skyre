@@ -5,7 +5,7 @@ namespace {
 // Struct_1403eaef0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403eaef0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403eaef0_self) == 0x18, "Struct_1403eaef0_self layout");
 }
@@ -15,7 +15,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* sub_1403eaef0(Struct_1403eaef0_self* self /* src: GUESS (low) */) {
     try {
         BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
-        BSTArrayBase_ctor(&self->unk10);  // src: GUESS (low)
+        BSTArrayBase_ctor(&self->count);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

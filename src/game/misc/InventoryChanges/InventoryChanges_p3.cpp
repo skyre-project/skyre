@@ -87,7 +87,7 @@ struct Opaque_14023f770_entry;
 namespace {
 // Struct_14023f770_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14023f770_list {
-    void* unk00;                        // 00
+    void* item;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023f770_list) == 0x10, "Struct_14023f770_list layout");
@@ -272,7 +272,7 @@ void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* wearer /* 
         if (node) {
             Opaque_14023f770_entry* entry;  // src: GUESS (medium)
             while (1) {
-                entry = (Opaque_14023f770_entry*)node->unk00;
+                entry = (Opaque_14023f770_entry*)node->item;
                 if (entry) {
                     if (((bool (*)(void* self, char a, char b))ExtraDataList_IsWorn)(entry, 0, secondPass))
                         break;
@@ -282,7 +282,7 @@ void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* wearer /* 
                     goto LABEL_16;
             }
             int shortId = (short)((unsigned int (*)(void* self))ExtraDataList_GetCount_648f0)(entry);  // src: GUESS (medium) (truncated to 16 bits)
-            TESBoundObject* first = (TESBoundObject*)(list->unk00);  // src: GUESS (medium)
+            TESBoundObject* first = (TESBoundObject*)(list->item);  // src: GUESS (medium)
             if (!InventoryChanges_RemoveWorn(this, (char*)outFlag, first, shortId, target, nullptr, secondPass) && target) {
                 AIProcess* dispatch = target->currentProcess;  // src: GUESS (low)
                 if (dispatch)

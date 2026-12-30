@@ -26,7 +26,7 @@ namespace {
 // Struct_1405e31c0_eff: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e31c0_eff {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e31c0_eff) == 0x10, "Struct_1405e31c0_eff layout");
 }
@@ -267,7 +267,7 @@ void SummonCreatureEffect::Start() {
     SummonPlacementEffect* oldEff = this->summonPlacementEffect;
     if (((char*)oldEff) != (char*)eff) {
         if (eff) {
-            _InterlockedIncrement((volatile long*)((Struct_1405e31c0_eff*)eff)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1405e31c0_eff*)eff)->refCount);
         }
         *(SummonPlacementEffect_1405e31c0**)&this->summonPlacementEffect = eff;
         if (oldEff) {

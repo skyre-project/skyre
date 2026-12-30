@@ -12,7 +12,7 @@ namespace {
 // Struct_140a53ec0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a53ec0_payload {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long paramType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a53ec0_payload) == 0x10, "Struct_140a53ec0_payload layout");
 }
@@ -35,7 +35,7 @@ extern "C" void* sub_140a53ec0(Struct_140a53ec0* self /* src: GUESS (high) */, c
             *(unsigned*)&typeWord = 4;  // return type code: float
             self->unk28 = typeWord;
             Struct_140a53ec0_payload* payload = (Struct_140a53ec0_payload*)self->unk30;  // src: GUESS (low)
-            payload->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&arg, (BSScript__IVirtualMachine*)*arg);
+            payload->paramType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&arg, (BSScript__IVirtualMachine*)*arg);
         } catch (...) {
             core1_tlsAllocTag = savedTag;
             throw;

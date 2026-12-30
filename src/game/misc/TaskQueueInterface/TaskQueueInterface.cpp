@@ -50,9 +50,9 @@ struct __declspec(align(8)) Ev88 {
 namespace {
 // Struct_140668f70_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140668f70_b {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* effect;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140668f70_b) == 0x10, "Struct_140668f70_b layout");
 }
@@ -191,9 +191,9 @@ void TaskQueueInterface::QueueDeleteActiveEffect(ActiveEffect* obj /* src: GUESS
     // Only act once per effect: bit 30 of flags marks it as already posted.
     if (obj != nullptr && ((obj->flags >> 30) & 1) == 0) {
         Ev88 event;  // src: GUESS (medium) -- event buffer posted to the dispatcher
-        ((Struct_140668f70_b*)event.b)->unk00 = 0x37;
+        ((Struct_140668f70_b*)event.b)->type = 0x37;
         obj->flags |= 0x40000000u;
-        ((Struct_140668f70_b*)event.b)->unk08 = (char*)obj;
+        ((Struct_140668f70_b*)event.b)->effect = (char*)obj;
         obj->ClearTarget();
         ((void (*)(void*, void*))TaskQueueInterface_TryQueueTask)(disp, &event);
     }

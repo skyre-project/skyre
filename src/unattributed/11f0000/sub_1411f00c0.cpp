@@ -8,7 +8,7 @@ namespace {
 // Struct_1411f00c0_listHead: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1411f00c0_listHead {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long prev;  // 08  src: GUESS (medium)
 };
 }
 typedef unsigned long long u64;
@@ -35,7 +35,7 @@ extern "C" void sub_1411f00c0(u64* listHead /* src: GUESS (medium) */) {
             } while (next != (u64*)*listHead);
         }
         // Reset the sentinel to point at itself before freeing the head slot.
-        ((Struct_1411f00c0_listHead*)head)->unk08 = (u64)head;
+        ((Struct_1411f00c0_listHead*)head)->prev = (u64)head;
         *(u64*)*listHead = *listHead;
         u64 pending = *listHead;  // src: GUESS (medium)
         if (pending) {

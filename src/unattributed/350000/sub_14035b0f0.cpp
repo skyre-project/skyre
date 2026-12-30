@@ -27,7 +27,7 @@ extern "C" bool sub_14035b0f0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     }
     // Debug trace is gated by a per-thread flag at TLS offset 0x600.
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsData->unk600)
+    if (tlsData->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetSelfX, value);
     return true;
 }

@@ -32,7 +32,7 @@ void* NiPSysFieldAttenuationCtlr::CreateClone_140fafae0() {
     SKD_FN(140fafae0);
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium) TLS slot index for the thread block
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread block from TEB
-    TagScope scope((unsigned*)&tlsBlock->allocTag);  // src: GUESS (medium) RAII tag set for the duration of the allocation
+    TagScope scope((unsigned*)&tlsBlock->memContext);  // src: GUESS (medium) RAII tag set for the duration of the allocation
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPSysFieldAttenuationCtlr* obj = (NiPSysFieldAttenuationCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation

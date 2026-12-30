@@ -9,7 +9,7 @@ namespace {
 // Struct_140152240_baseEffect: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140152240_baseEffect {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B;  // 6B
+    unsigned char flags;  // 6B  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140152240_baseEffect) == 0x6C, "Struct_140152240_baseEffect layout");
 }
@@ -20,7 +20,7 @@ extern "C" int sub_140152240(GetCostliestEffectFunctor* self, Effect* apItem /* 
     unsigned char areaOnly = self->areaOnly;
     int delivery = self->delivery;
     int effectiveCost = EffectItem_GetCost((char*)apItem, nullptr);
-    if ((((Struct_140152240_baseEffect*)apItem->baseEffect)->unk6B & 1) == 0 && effectiveCost > self->maxCost && (!areaOnly || EffectItem_GetArea(apItem) > 0)) {
+    if ((((Struct_140152240_baseEffect*)apItem->baseEffect)->flags & 1) == 0 && effectiveCost > self->maxCost && (!areaOnly || EffectItem_GetArea(apItem) > 0)) {
         int itemDelivery;
         if (delivery == 5) {
             itemDelivery = 5;

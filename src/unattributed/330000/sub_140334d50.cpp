@@ -55,7 +55,7 @@ extern "C" char sub_140334d50(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     }
     // TLS debug flag at +0x600 of the thread-local block gates the log line
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "Is Left Up >> %0.2f", *(double*)result);
     return 1;
 }

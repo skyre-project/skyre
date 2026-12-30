@@ -37,7 +37,7 @@ namespace {
 // Struct_1410980a0_unk30: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410980a0_unk30 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_141098b80_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141098b80_unk10 {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
 };
 }
 
@@ -71,7 +71,7 @@ namespace {
 // Struct_141098fa0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141098fa0_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* collidable;  // 08  src: GUESS (low)
 };
 }
 
@@ -90,7 +90,7 @@ namespace {
 // Struct_141098800_proxyObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098800_proxyObj {
     unsigned char _pad_0[0x70];
-    float unk70;  // 70
+    float velocity;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141098800_proxyObj) == 0x74, "Struct_141098800_proxyObj layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_1410980a0_eventData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410980a0_eventData {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* hitBody;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410980a0_eventData) == 0x38, "Struct_1410980a0_eventData layout");
 }
@@ -470,7 +470,7 @@ namespace {
 // Struct_141098140_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098140_a3 {
     unsigned char _pad_0[0x30];
-    Struct_141098140_p* unk30;  // 30
+    Struct_141098140_p* hitBody;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141098140_a3) == 0x38, "Struct_141098140_a3 layout");
 }
@@ -478,7 +478,7 @@ namespace {
 // Struct_141098140_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141098140_p {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141098140_p) == 0x30, "Struct_141098140_p layout");
 }
@@ -562,7 +562,7 @@ struct Velocity_1410980a0 {
 void bhkCharProxyController::contactPointAddedCallback(hkpCharacterProxy* proxy /* src: GUESS (high) */, char* eventData /* src: GUESS (low) */) {
     SKD_FN(1410980a0);
     (void)((void*)proxy);
-    FilterInfo_1410980a0 filter = { ((Struct_1410980a0_unk30*)(((Struct_1410980a0_eventData*)eventData)->unk30))->unk2C };  // src: GUESS (low): collision filter word of the other body
+    FilterInfo_1410980a0 filter = { ((Struct_1410980a0_unk30*)(((Struct_1410980a0_eventData*)eventData)->hitBody))->collisionFilterInfo };  // src: GUESS (low): collision filter word of the other body
     if (filter.GetLayer() == 0x1e && (!this->contactFilterGroup || filter.GetGroup() == this->contactFilterGroup)) {  // 0 = any group
         ++this->charContactCount;  // matched-event counter
         if (this->stopsOnContact) {
@@ -762,7 +762,7 @@ void bhkCharProxyController::SetPositionImpl(char* pos /* src: GUESS (high) */, 
         savedInner = 0;
     }
     sub_140b9dda0((char*)proxyObj, (char*)&target);
-    _mm_storeu_ps(&proxyObj->unk70, _mm_setzero_ps());
+    _mm_storeu_ps(&proxyObj->velocity, _mm_setzero_ps());
     ((Struct_141098800_ret*)(hkpCharacterProxy_GetManifoldAddress((char*)proxyObj)))->unk08 = 0;
     if (rbx) {
         Opaque_141098800_inner* innerB = (Opaque_141098800_inner*)rbx->userData;  // src: GUESS (low)
@@ -872,7 +872,7 @@ unsigned int* bhkCharProxyController::GetCollisionFilterInfo(unsigned int* outFi
         filterData = filterInfo->filterData;
         if (filterData != 0 && filterData + 0x20 != 0) {
             // collision filter word sits at +0x2C inside the filter data block
-            unsigned int collisionFilter = ((Struct_141098b80_unk10*)filterData)->unk4C;  // src: GUESS (medium)
+            unsigned int collisionFilter = ((Struct_141098b80_unk10*)filterData)->collisionFilterInfo;  // src: GUESS (medium)
             *outFilter = collisionFilter;
             return outFilter;  // src: GUESS (low)
         }
@@ -1023,7 +1023,7 @@ char bhkCharProxyController::GetCurrentCollisionsImpl(char* out__p /* src: GUESS
     if (obj->collisionDetails.size > 0) {
         s64 off = 0;  // src: GUESS (high)
         do {
-            Opaque_141098fa0_entry* entry = (Opaque_141098fa0_entry*)((Struct_141098fa0_data*)((char*)obj->collisionDetails.data + off))->unk08;  // src: GUESS (medium)
+            Opaque_141098fa0_entry* entry = (Opaque_141098fa0_entry*)((Struct_141098fa0_data*)((char*)obj->collisionDetails.data + off))->collidable;  // src: GUESS (medium)
             unsigned idx;  // src: GUESS (medium)
             {
                 ScrapFunctor f((void*)out);
@@ -1109,8 +1109,8 @@ void bhkCharProxyController::contactPointRemovedCallback_141098140(hkpCharacterP
     (void)((void*)proxy);
     uint32_t count = (this->charContactCount);
     if (count) {
-        Struct_141098140_p* p = eventNode->unk30;
-        uint32_t val = p->unk2C;
+        Struct_141098140_p* p = eventNode->hitBody;
+        uint32_t val = p->collisionFilterInfo;
         if ((uint8_t)(val & 0x7F) == 0x1E) {
             uint32_t filter = this->contactFilterGroup;
             if (!filter || (val >> 16) == filter) {

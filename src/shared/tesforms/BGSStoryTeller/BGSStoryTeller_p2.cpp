@@ -12,7 +12,7 @@ namespace {
 // Struct_14053a2a0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14053a2a0_entry {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char isQueuedStart;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053a2a0_entry) == 0x21, "Struct_14053a2a0_entry layout");
 }
@@ -45,7 +45,7 @@ void BGSStoryTeller::AddStoryEvent(Struct_14053a2a0* aStoryEvent /* name src: FO
     TagScope tag(0x6f);  // src: GUESS (low) -- RAII restore of the alloc tag on return
     unsigned id = aStoryEvent->index;  // src: GUESS (medium)
     Struct_14053a2a0_entry* entry = (Struct_14053a2a0_entry*)BGSStoryEventManager_GetEventData((BGSStoryEventManager*)BGSStoryEventManager_func(), (void*)id);  // src: GUESS (medium)
-    if (entry && entry->unk20)
+    if (entry && entry->isQueuedStart)
         BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(&this->queuedStartQuests, aStoryEvent);
     else
         BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(&this->runningQuests, aStoryEvent);

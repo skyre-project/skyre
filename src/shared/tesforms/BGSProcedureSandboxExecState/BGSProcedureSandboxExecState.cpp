@@ -132,7 +132,7 @@ namespace {
 // Struct_14047fb20_r15_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14047fb20_r15_actor {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorState;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047fb20_r15_actor) == 0xCC, "Struct_14047fb20_r15_actor layout");
 }
@@ -140,7 +140,7 @@ static_assert(sizeof(Struct_14047fb20_r15_actor) == 0xCC, "Struct_14047fb20_r15_
 namespace {
 // Struct_14047dd90_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047dd90_subobj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned long long unk10;           // 10
     unsigned long long helperObject;           // 18  src: GUESS (low)
@@ -229,7 +229,7 @@ namespace {
 // Struct_14047e090_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047e090_obj {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14047e090_obj) == 0x100, "Struct_14047e090_obj layout");
 }
@@ -237,7 +237,7 @@ static_assert(sizeof(Struct_14047e090_obj) == 0x100, "Struct_14047e090_obj layou
 namespace {
 // Struct_14047eee0_b83: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047eee0_b83 {
-    unsigned char unk00;  // 00
+    unsigned char flags;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14047eee0_b83) == 0x8, "Struct_14047eee0_b83 layout");
@@ -692,13 +692,13 @@ BGSProcedureSandboxExecState* BGSProcedureSandboxExecState::Construct() {
     Struct_14047dd90_subobj* subobj = (Struct_14047dd90_subobj*)&self->targetWrapper;  // src: GUESS (medium)
     *(volatile uint64_t*)&subobj->unk10 = 1;
     subobj->unk10 = 0;
-    subobj->unk00 = vtbl_1418c5d00;
+    subobj->vtbl = vtbl_1418c5d00;
     subobj->unk08 = vtbl_1418c5d70;
     subobj->helperObject = 0;
 
     void* helperObject = new MM18();  // src: GUESS (medium)
     *(void**)&subobj->helperObject = helperObject;
-    subobj->unk00 = vtbl_1418c5de0;
+    subobj->vtbl = vtbl_1418c5de0;
     subobj->unk08 = vtbl_1418c5e50;
 
     *(uint64_t*)&self->procedureDuration = 0;
@@ -788,7 +788,7 @@ void BGSProcedureSandboxExecState::CleanUp(void** arContext /* name src: FO4_PDB
         // vtable slot 1 (offset 8) of the handle object: release it
         handle->CleanUp();
         Struct_14047e090_obj* obj = (Struct_14047e090_obj*)*arContext;
-        Opaque_14047e090_child* child = (Opaque_14047e090_child*)obj->unkF8;  // src: GUESS (low)
+        Opaque_14047e090_child* child = (Opaque_14047e090_child*)obj->currentProcess;  // src: GUESS (low)
         if (child)
             AIProcess_SetSandboxLocation((char*)child, 0);
     }
@@ -1323,7 +1323,7 @@ void BGSProcedureSandboxExecState::ProcessLow(char*** targetHolder /* src: GUESS
                 Opaque_14047eee0_v36* newPoint = (Opaque_14047eee0_v36*)owner3->GetLocationCoord();  // src: GUESS (low)
                 actor->BuildRequest(heldRef, newPoint, res, newSpace, dist, nullptr);  // src: GUESS (low)
                 Struct_14047eee0_b83* requestFlags = (Struct_14047eee0_b83*)((unsigned char*)*heldRef + 0x83);
-                requestFlags->unk00 = (requestFlags->unk00 & 0xFE) | 2;
+                requestFlags->flags = (requestFlags->flags & 0xFE) | 2;
                 Actor_SetPathfindingGoal_a56b0(actor, (char**)heldRef);
             }
         } else {
@@ -1486,7 +1486,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor* actor /* src: 
                     r15_actor = target;
                 }
                 if (r15_actor) {
-                    if ((((Struct_14047fb20_r15_actor*)r15_actor)->unkC8 & 0x3C000) == 0x1C000) {
+                    if ((((Struct_14047fb20_r15_actor*)r15_actor)->actorState & 0x3C000) == 0x1C000) {
                         radius = kFloat_90;
                         flag_r9 = false;
                     } else {

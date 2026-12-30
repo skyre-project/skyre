@@ -7,7 +7,7 @@ namespace {
 // Struct_140ab7550_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ab7550_base {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140ab7550_a1 {
     unsigned char _pad_0[0x8];
     void* items;                        // 08
-    int unk10;                          // 10
+    int itemCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ab7550_a1) == 0x18, "Struct_140ab7550_a1 layout");
@@ -38,7 +38,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" unsigned int sub_140ab7550(Struct_140ab7550_a1* type /* src: GUESS (low) */, int mask /* src: GUESS (high) */, ArrData* bits /* src: GUESS (low) */, int* bitsOver /* src: GUESS (low) */) {
     unsigned int anyUnmatched = 0;
     bits->size = 0;
-    int i = type->unk10 - 1;
+    int i = type->itemCount - 1;
     long long idx = i;
     if (i >= 0) {
         long long off = idx << 4;
@@ -48,7 +48,7 @@ extern "C" unsigned int sub_140ab7550(Struct_140ab7550_a1* type /* src: GUESS (l
             char* base = (char*)type->items;
             int m = *(int*)(base + off);
             if ((mask & m) == m) {
-                void* v = ((Struct_140ab7550_base*)((char*)base + off))->unk08;
+                void* v = ((Struct_140ab7550_base*)((char*)base + off))->name;
                 if (bits->size == (int)(bits->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, bits, 8);
                 bits->data[bits->size++] = v;

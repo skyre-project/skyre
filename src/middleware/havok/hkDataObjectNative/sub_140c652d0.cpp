@@ -6,7 +6,7 @@ namespace {
 // Struct_140c652d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c652d0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char instance[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c652d0_a1) == 0x18, "Struct_140c652d0_a1 layout");
 }
@@ -16,6 +16,6 @@ extern "C" unsigned long long hkClassMemberAccessor_getAddress(char* a);  // 140
 struct Opaque_140c652d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" unsigned long long sub_140c652d0(Struct_140c652d0_a1* self /* src: GUESS (medium) */, Opaque_140c652d0_a2* memberName /* src: GUESS (medium) */) {
     char accessor[24];
-    hkClassMemberAccessor_ctor_b0160(accessor, (char*)&self->unk10, memberName);
+    hkClassMemberAccessor_ctor_b0160(accessor, (char*)&self->instance, memberName);
     return hkClassMemberAccessor_getAddress(accessor);
 }

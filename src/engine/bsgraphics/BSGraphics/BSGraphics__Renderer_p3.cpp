@@ -207,7 +207,7 @@ namespace {
 // Struct_14100dcc0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100dcc0_result {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int refCount;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100dcc0_result) == 0x24, "Struct_14100dcc0_result layout");
 }
@@ -225,13 +225,13 @@ namespace {
 // Struct_14100f7e0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100f7e0_self_h {
     unsigned char _pad_0[0xA70];
-    unsigned char unkA70[0x8];  // A70
+    unsigned char renderTargets[0x8];  // A70  src: GUESS (low) (field of BSGraphics__Renderer)
 };
 }
 namespace {
 // Struct_14100f7e0_self_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100f7e0_self_el {
-    unsigned long long unk00;           // 00
+    unsigned long long resourceView;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -356,7 +356,7 @@ long long BSGraphics__Renderer::CreateCubeMapRenderTargetSlot(unsigned int index
 void* BSGraphics__Renderer::CreateRenderTexture(int width /* src: GUESS (low) */, int height /* src: GUESS (low) */) {
     SKD_FN(14100d990);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
-    TagScope tag /* src: GUESS (medium) */ ((int*)&tls[g_tls_index]->allocTag);  // restores the tag word on return
+    TagScope tag /* src: GUESS (medium) */ ((int*)&tls[g_tls_index]->memContext);  // restores the tag word on return
     Req req /* src: GUESS (medium) */;
     req.a = width;
     req.b = height;
@@ -411,7 +411,7 @@ long long BSGraphics__Renderer::CleanupDynamicTriShapeData(BSResourceNiBinaryStr
     char buf[0x80];  // src: GUESS (medium)
     LoadDDSFromStream(BSGraphics_pDevice, outBuf, &result, buf, 0, 0);
     if (result) {
-        result->unk20 = 1;
+        result->refCount = 1;
     }
     return (long long)result;
 }
@@ -420,7 +420,7 @@ long long BSGraphics__Renderer::CleanupDynamicTriShapeData(BSResourceNiBinaryStr
 void BSGraphics__Renderer::SetCSTextureRenderTarget(unsigned idx /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */) {
     SKD_FN(14100f7e0);
     char* self /* src: GUESS (medium) */ = (char*)this;
-    unsigned long long value = ((Struct_14100f7e0_self_el*)((Struct_14100f7e0_self_h*)self)->unkA70)[(long long)slot].unk00;  // src: GUESS (medium)
+    unsigned long long value = ((Struct_14100f7e0_self_el*)((Struct_14100f7e0_self_h*)self)->renderTargets)[(long long)slot].resourceView;  // src: GUESS (medium)
     u64* renderState = (unsigned long long*)(g_BSGraphics_RenderLocalMap_pStateCache + 0x240) + idx;  // src: GUESS (medium)
     if (*renderState != value) {
         *renderState = value;

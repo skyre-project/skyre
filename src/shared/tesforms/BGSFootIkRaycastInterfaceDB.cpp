@@ -41,9 +41,9 @@ namespace {
 // Struct_14054abe0_cachedRaycastData: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14054abe0_cachedRaycastData {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int actorHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x24];
-    unsigned char unk30;  // 30
+    unsigned char hasHit;  // 30  src: GUESS (medium)
 };
 }
 
@@ -184,7 +184,7 @@ namespace {
 // Struct_14054a6e0_pool_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054a6e0_pool_block {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054a6e0_pool_block) == 0x18, "Struct_14054a6e0_pool_block layout");
 }
@@ -404,7 +404,7 @@ long long BGSFootIkRaycastInterfaceDB::Construct_14054a6e0() {
         if (pool_block) {
             int remaining = g_BGSFootIkRaycastInterfaceDB_ctor_4a6e0_int;  // src: GUESS (medium) (slot count left to clear)
             if (remaining) {
-                unsigned long long* slot_tail = &((Struct_14054a6e0_pool_block*)pool_block)->unk10;  // src: GUESS (low) (zeroes the third qword of each slot)
+                unsigned long long* slot_tail = &((Struct_14054a6e0_pool_block*)pool_block)->next;  // src: GUESS (low) (zeroes the third qword of each slot)
                 do {
                     *slot_tail = 0;
                     slot_tail += 3;
@@ -448,11 +448,11 @@ unsigned char BGSFootIkRaycastInterfaceDB::GetCastResults(Actor* arRefr /* name 
         char* entry = (char*)this->cachedRaycasts.items;  // src: GUESS (medium) (base of the entry array)
         // skip entries whose flag byte at +0x2E is set
         if (!entry[entryOffset + 0x2E]) {
-            unsigned key = ((Struct_14054abe0_cachedRaycastData*)((char*)this->cachedRaycasts.items + entryOffset))->unk08;  // src: GUESS (medium) (hashed key stored at entry +8)
+            unsigned key = ((Struct_14054abe0_cachedRaycastData*)((char*)this->cachedRaycasts.items + entryOffset))->actorHandle;  // src: GUESS (medium) (hashed key stored at entry +8)
             unsigned tmp;  // src: GUESS (low) (scratch out-param for GetHandle)
             if (key == *arRefr->GetHandle(&tmp)) {
                 hit = 1;
-                *arbHit = ((Struct_14054abe0_cachedRaycastData*)((char*)this->cachedRaycasts.items + entryOffset))->unk30;
+                *arbHit = ((Struct_14054abe0_cachedRaycastData*)((char*)this->cachedRaycasts.items + entryOffset))->hasHit;
             }
         }
         ++index;

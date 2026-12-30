@@ -11,9 +11,9 @@ struct DebugText;
 namespace {
 // Struct_1415f4760_strField: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f4760_strField {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f4760_strField) == 0x20, "Struct_1415f4760_strField layout");
 }
@@ -158,7 +158,7 @@ void UI_Text::sub_1415f4760() {
         if (!this->isUpperCase)
             strField = (Struct_1415f4760_strField*)&this->plainText;
         // SSO-style string: heap pointer when capacity >= 16, otherwise inline buffer
-        void* keyStr = (strField->unk18 >= 0x10ULL) ? strField->unk00 : (void*)strField;  // src: GUESS (medium)
+        void* keyStr = (strField->capacity >= 0x10ULL) ? strField->buffer : (void*)strField;  // src: GUESS (medium)
         DebugText* resolved = CreateTextField_815b0(g_pGFxDrawTextManager, keyStr, &this->left, &this->textColor);  // src: GUESS (medium)
         DebugText* oldResolved = this->debugText;  // src: GUESS (medium)
         DebugText* newResolved = resolved;  // src: GUESS (medium)

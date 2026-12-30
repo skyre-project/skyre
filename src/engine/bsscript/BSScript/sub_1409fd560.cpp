@@ -14,7 +14,7 @@ namespace {
 // Struct_1409fd560_resolvedKey: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409fd560_resolvedKey {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409fd560_resolvedKey) == 0x10, "Struct_1409fd560_resolvedKey layout");
 }
@@ -74,7 +74,7 @@ extern "C" unsigned long long* sub_1409fd560(unsigned long long* out /* src: GUE
     void* typeCtx = (*(void*(__fastcall**)(void*))((char*)*ctx + 0x168))(ctx);  // src: GUESS (low)
     void* typeInfo = (*(void*(__fastcall**)(void*, unsigned int, long long))(*(char**)typeCtx + 0x20))(typeCtx, 0x3E, handle);  // src: GUESS (low)
     if (!(*(bool(__fastcall**)(void*, void*, unsigned long long, long long*))((char*)*ctx + 0xE0))(
-            ctx, typeInfo, ((Struct_1409fd560_resolvedKey*)resolvedKey)->unk08, (long long*)&boundObject) &&
+            ctx, typeInfo, ((Struct_1409fd560_resolvedKey*)resolvedKey)->name, (long long*)&boundObject) &&
         (*(bool(__fastcall**)(void*, unsigned long long, long long*))((char*)*ctx + 0xA8))(
             ctx, resolvedKey + 8, (long long*)&boundObject)) {
         if (!boundObject)

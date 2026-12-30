@@ -6,9 +6,9 @@ namespace {
 // Struct_1406101c0_DAT_143220e70: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406101c0_DAT_143220e70 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406101c0_DAT_143220e70) == 0x20, "Struct_1406101c0_DAT_143220e70 layout");
@@ -24,8 +24,8 @@ extern "C" char sub_1406101c0(void* a1, const char* name /* src: GUESS (medium) 
     char** end;  // src: GUESS (medium) table end
     unsigned long long count;  // src: GUESS (medium) table entry count
     BSFixedString_ctor_b0f90(&key, name);
-    count = ((Struct_1406101c0_DAT_143220e70*)g_InitGlobalManager_ptr)->unk18;
-    if (!(unsigned)count || (cur = (char**)((Struct_1406101c0_DAT_143220e70*)g_InitGlobalManager_ptr)->unk08, end = &cur[count], cur == end)) {
+    count = ((Struct_1406101c0_DAT_143220e70*)g_InitGlobalManager_ptr)->entryCount;
+    if (!(unsigned)count || (cur = (char**)((Struct_1406101c0_DAT_143220e70*)g_InitGlobalManager_ptr)->entries, end = &cur[count], cur == end)) {
     LABEL_5:
         BSFixedString_Release(&key);
         return 0;

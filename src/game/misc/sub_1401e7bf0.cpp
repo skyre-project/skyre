@@ -7,8 +7,8 @@
 namespace {
 // Struct_1401e7bf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e7bf0_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long mapped;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e7bf0_node) == 0x18, "Struct_1401e7bf0_node layout");
@@ -35,8 +35,8 @@ extern "C" bool sub_1401e7bf0(clib::BSTScatterTable* self, long long key, s64* o
         Struct_1401e7bf0_node* node = &((Struct_1401e7bf0_node*)self->entries)[(unsigned long long)((self->capacity - 1u) & hash)];  // src: GUESS (medium) (bucket entry)
         if (node->next != 0) {
             do {
-                if (node->unk00 == key_handle.h) {
-                    *out = node->unk08;
+                if (node->key == key_handle.h) {
+                    *out = node->mapped;
                     found = true;
                     break;
                 }

@@ -91,8 +91,8 @@ namespace {
 // Struct_1407bb4b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bb4b0_entry {
     unsigned char _pad_0[0x20];
-    Struct_1407bb4b0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1407bb4b0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407bb4b0_entry) == 0x30, "Struct_1407bb4b0_entry layout");
 }
@@ -554,10 +554,10 @@ long long FleePackage::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */
             buf->WriteTag3((unsigned long long)entry);
             if (entry) {
                 // release one reference; destroy via vtable slot 1 when the count hits a boundary
-                unsigned newCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&entry->unk28, -1) - 1;  // src: GUESS (medium)
+                unsigned newCount = (unsigned)_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1;  // src: GUESS (medium)
                 lastRefCount = newCount;
                 if ((newCount & 0x3FF) == 0)
-                    ((NiRefObject*)&entry->unk20)->DeleteThis();
+                    ((NiRefObject*)&entry->handleRefObject)->DeleteThis();
             }
             byteOffset += 4;
             --remaining;

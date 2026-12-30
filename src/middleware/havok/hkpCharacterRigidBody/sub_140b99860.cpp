@@ -7,7 +7,7 @@ namespace {
 // Struct_140b99860_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpCharacterRigidBody, field names from there)
 struct Struct_140b99860_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char postSimulationListener[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* __vftable_hkpWorldPostSimulationListener_;                        // 18
 };
 static_assert(sizeof(Struct_140b99860_a1) == 0x20, "Struct_140b99860_a1 layout");
@@ -19,7 +19,7 @@ extern "C" void sub_140b99860(Struct_140b99860_a1* self /* src: GUESS (medium) *
     char* characterBody = (char*)self - 0x10;
     hkReferencedObject_AddReference(characterBody);
     if (self->__vftable_hkpWorldPostSimulationListener_) {
-        void* worldListener = characterBody ? (void*)&self->unk08 : (void*)0;
+        void* worldListener = characterBody ? (void*)&self->postSimulationListener : (void*)0;
         hkpWorld_addWorldPostSimulationListener(*(char**)&worldObject->world, worldListener);
     }
 }

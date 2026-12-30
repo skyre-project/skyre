@@ -106,7 +106,7 @@ CommandSummonedEffect* CommandSummonedEffect::DeletingDtor(unsigned int flags) {
 CommandSummonedEffect* CommandSummonedEffect::Instantiate(TESObjectREFR* apCaster /* name src: FO4_PDB */, MagicItem* apSpell /* name src: FO4_PDB */, long long apEffect /* name src: FO4_PDB */) {
     SKD_FN(1405c4ed0);
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBlock[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tg(tagSlot);  // src: GUESS (medium) (RAII guard restoring the TLS tag on exit)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

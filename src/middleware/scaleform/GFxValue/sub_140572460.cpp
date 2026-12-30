@@ -18,7 +18,7 @@ struct BoolArray {
 // Struct_140572460_menu: the menu as this function uses it; src: SHAPE (unk<offset>)
 struct Struct_140572460_menu {
     unsigned char _pad_0[0x68];
-    gfx::PlayerValue unk68;  // 68  the movie's root
+    gfx::PlayerValue root;  // 68  the movie's root  src: GUESS (medium)
     unsigned char _pad_80[0x40];
     unsigned pages;  // C0  the number of EULA pages  src: GUESS (low)
     unsigned _pad_C4;
@@ -54,6 +54,6 @@ extern "C" void sub_140572460(Struct_140572460_menu* menu /* src: GUESS (high) *
             __stosb((unsigned char*)read.data + read.size, 0, pages);  // memset, inlined as retail has it
         read.size += pages;
     }
-    gfx::PlayerValue& root = menu->unk68;
+    gfx::PlayerValue& root = menu->root;
     GFxValue_ObjectInterface_Invoke(root.objectInterface, root.object, nullptr, "onEULAPopulated", nullptr, 0, root.Kind() == gfx::PlayerValue::kDisplayObject);
 }

@@ -13,7 +13,7 @@ namespace {
 // Struct_1408e6740_member118: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e6740_member118 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408e6740_member118) == 0x10, "Struct_1408e6740_member118 layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_1408ef190_oldRequest: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ef190_oldRequest {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ef190_oldRequest) == 0x10, "Struct_1408ef190_oldRequest layout");
 }
@@ -119,7 +119,7 @@ void CombatPathingRequestAdapter::LoadGame(BGSLoadGameBuffer* ctx /* src: GUESS 
 CombatPathingRequestAdapter* CombatPathingRequestAdapter::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1408e6740);
     Struct_1408e6740_member118* member118 = (Struct_1408e6740_member118*)((void**)this)[0x23];  // src: GUESS (medium) (refcounted member at +0x118)
-    if (member118 && _InterlockedExchangeAdd((volatile long*)&member118->unk08, -1) == 1)
+    if (member118 && _InterlockedExchangeAdd((volatile long*)&member118->refCount, -1) == 1)
         ((PolymorphicObject*)member118)->DeletingDtor(1);
     volatile long* member110 = (volatile long*)((void**)this)[0x22];  // src: GUESS (medium) (refcounted member at +0x110)
     *((void**)this) = CombatPathingRequest_vftable;  // reset vtable before releasing the second member
@@ -150,7 +150,7 @@ CombatPathingRequestAdapter* CombatPathingRequestAdapter::Construct(PathingReque
             _InterlockedIncrement((volatile long*)&request->_refCount);
         ((void**)this)[0x23] = request;
         // release the previous holder if this was its last reference
-        if (oldRequest && _InterlockedExchangeAdd((volatile long*)((Struct_1408ef190_oldRequest*)oldRequest)->unk08, -1) == 1)
+        if (oldRequest && _InterlockedExchangeAdd((volatile long*)((Struct_1408ef190_oldRequest*)oldRequest)->refCount, -1) == 1)
             ((PolymorphicObject*)oldRequest)->DeletingDtor(1);
     }
     // drop the extra reference taken above

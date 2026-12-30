@@ -280,7 +280,7 @@ char PathingStreamSaveGame::DoWrite(char** arText /* name src: FO4_PDB */) {
 bool PathingStreamSaveGame::DoWritePathingRequest(void** keyRef /* src: GUESS (medium) */) {
     SKD_FN(1407ac610);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) TLS block of current thread
-    Table* tbl = (Table*)tls->unk690;  // src: GUESS (medium) per-thread object table
+    Table* tbl = (Table*)tls->pathingStreamScrapMaps;  // src: GUESS (medium) per-thread object table
     Opaque_1407ac610_key* key = (Opaque_1407ac610_key*)*keyRef;  // src: GUESS (medium) lookup key
     Opaque_1407ac610_key* keyCopy = key;  // src: GUESS (medium) copy of key passed by address to insert
 

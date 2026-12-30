@@ -15,7 +15,7 @@ namespace {
 // Struct_14059f130_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059f130_item {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* texture;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059f130_item) == 0x48, "Struct_14059f130_item layout");
 }
@@ -242,11 +242,11 @@ unsigned int ImageCreationThread::Run() {
                 if (*res) {
                     _InterlockedExchangeAdd(&(*res)->refCount, 1);
                 }
-                RefObj* old = (RefObj*)item->unk40;  // src: GUESS (medium) (previously held ref)
+                RefObj* old = (RefObj*)item->texture;  // src: GUESS (medium) (previously held ref)
                 if (old && _InterlockedExchangeAdd(&old->refCount, -1) == 1 && old) {
                     ((PolymorphicObject*)old)->DeletingDtor(1);
                 }
-                item->unk40 = *res;
+                item->texture = *res;
             }
             PushItem((char*)this, (char*)item);
             item = (Struct_14059f130_item*)PopItem((char*)this, (volatile unsigned long*)&this->pendingTaskLock[0]);

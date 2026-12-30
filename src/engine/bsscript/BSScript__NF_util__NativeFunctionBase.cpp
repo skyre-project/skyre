@@ -23,7 +23,7 @@ namespace {
 // Struct_1414a9c10_frame: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a9c10_frame {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long selfVariable;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a9c10_frame) == 0x30, "Struct_1414a9c10_frame layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1414a9a10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a9a10_this {
     unsigned char _pad_0[0x38];
-    unsigned short unk38;  // 38
+    unsigned short paramCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a9a10_this) == 0x3A, "Struct_1414a9a10_this layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1414a9b10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a9b10_this {
     unsigned char _pad_0[0x3A];
-    unsigned short unk3A;  // 3A
+    unsigned short totalEntryCount;  // 3A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a9b10_this) == 0x3C, "Struct_1414a9b10_this layout");
 }
@@ -159,7 +159,7 @@ long long BSScript__NF_util__NativeFunctionBase::GetParam_a9a10(unsigned int aui
     SKD_FN(1414a9a10);
     long long* entry;  // src: GUESS (medium)
     // out-of-range index falls back to the shared default entry
-    if (auiParam >= ((Struct_1414a9a10_this*)this)->unk38)
+    if (auiParam >= ((Struct_1414a9a10_this*)this)->paramCount)
         entry = (long long*)BSScript_GetEmptyParamInfo();
     else
         entry = (long long*)ARRAY_ELEMENT(Struct_Holder_cap_el, (*(char**)&this->_descTable), auiParam);
@@ -179,11 +179,11 @@ long long BSScript__NF_util__NativeFunctionBase::GetParam_a9a10(unsigned int aui
 // +0x70 mov rcx,rbx; +0x73 call sub_140eb11e0; +0x78 movzx eax,dil.
 unsigned int BSScript__NF_util__NativeFunctionBase::GetVarName(unsigned int auiIndex /* name src: FO4_PDB */, char** arsVariableName /* name src: FO4_PDB */) {
     SKD_FN(1414a9b10);
-    bool inRange = auiIndex < ((Struct_1414a9b10_this*)this)->unk3A;  // src: GUESS (medium)
+    bool inRange = auiIndex < ((Struct_1414a9b10_this*)this)->totalEntryCount;  // src: GUESS (medium)
     char** src;  // src: GUESS (medium) -- element pointer or the shared empty string
     if (inRange) {
         // Bounds check is repeated here: the element access was inlined with its own guard.
-        if (auiIndex < ((Struct_1414a9b10_this*)this)->unk3A)
+        if (auiIndex < ((Struct_1414a9b10_this*)this)->totalEntryCount)
             src = (char**)(*(char**)&this->_descTable + 0x10ull * auiIndex);
         else
             src = (char**)BSScript_GetEmptyParamInfo();
@@ -232,7 +232,7 @@ unsigned BSScript__NF_util__NativeFunctionBase::Call(long long* stackRef /* src:
     unsigned long long resultVar[2] = {0, 0};  // src: GUESS (high)  result Variant
     unsigned long long argVar[2] = {0, 0};  // src: GUESS (high)  argument Variant
     Struct_1414a9c10_frame* frame = (Struct_1414a9c10_frame*)*(char**)&((Struct_14149e920*)(*stackRef))->topFrame;  // src: GUESS (medium)  frame object from the stack
-    BSScript_Variable_Assign(argVar, &frame->unk28);
+    BSScript_Variable_Assign(argVar, &frame->selfVariable);
     if (!this->HasStub()) {
         crt_sprintf_s_18990(serrorStr, 0x400, "Cannot call native function %s because the binding is NULL", (const char*)this->_name.data);
         BSScript_FormatError_9ab10(*stackRef, serrorStr, 2, out, 0x400);

@@ -5,13 +5,13 @@
 namespace {
 // Struct_140435c20_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140435c20_smartPtr {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140435c20_smartPtr) == 0x8, "Struct_140435c20_smartPtr layout");
 }
 
 extern "C" long long sub_140435c20(Struct_140435c20_smartPtr* smartPtr /* src: GUESS (medium) */) {
-    volatile __int32* refCounted = (volatile __int32*)smartPtr->unk00;  // src: GUESS (medium)
+    volatile __int32* refCounted = (volatile __int32*)smartPtr->refObject;  // src: GUESS (medium)
     long long prevCount = 0;  // src: GUESS (high)
     try {
         if (refCounted) {

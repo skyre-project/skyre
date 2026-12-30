@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140f202a0_unk00) == 0x20, "Struct_140f202a0_unk00 la
 namespace {
 // Struct_140f202a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f202a0_self {
-    Struct_140f202a0_unk00* unk00;  // 00
+    Struct_140f202a0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* collisionObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xD0];
@@ -40,7 +40,7 @@ extern "C" long long sub_140f202a0(Struct_140f202a0_self* self /* src: GUESS (me
         block[10] = transform[1];
         block[11] = transform[2];
     }
-    long long visitResult = (*(long long (**)(void*))(self->unk00)->unk18)(self);
+    long long visitResult = (*(long long (**)(void*))(self->vtbl)->unk18)(self);
     if (visitResult) {
         unsigned short childCount = self->childCount;  // src: GUESS (medium)
         unsigned long long offset = 0;  // src: GUESS (medium)

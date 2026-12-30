@@ -8,7 +8,7 @@ namespace {
 // Struct_1404e9ef0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e9ef0_self {
     unsigned char _pad_0[0x48];
-    unsigned int unk48;  // 48
+    unsigned int count;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e9ef0_self) == 0x4C, "Struct_1404e9ef0_self layout");
 }
@@ -32,7 +32,7 @@ extern "C" unsigned sub_1404e9ef0(Struct_1404e9ef0_self* self /* src: GUESS (low
         f.self = (unsigned*)self;
         unsigned cap = *(unsigned*)self & 0x7FFFFFFFu;  // src: GUESS (medium) (capacity masked from first dword)
         // grow the array at +0x48 through the slot helper (known name: BSTArrayBase::ReserveSlot)
-        return BSTArrayBase_AddUninitialized(&self->unk48, &f, cap, 0x10);
+        return BSTArrayBase_AddUninitialized(&self->count, &f, cap, 0x10);
     } catch (...) {
         throw;
     }

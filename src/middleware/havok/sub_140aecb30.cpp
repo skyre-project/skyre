@@ -5,8 +5,8 @@ namespace {
 // Struct_140aecb30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aecb30_p {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    short unk0C;                        // 0C
+    unsigned char trackFlags[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    short boneCapacity;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aecb30_p) == 0xE, "Struct_140aecb30_p layout");
 }
@@ -15,7 +15,7 @@ extern "C" int sub_140aecb30(unsigned n, Struct_140aecb30_p* p) {
     int s = 0;
     unsigned long long k = n;
     if (0 < (int)n) {
-        unsigned char* q = (unsigned char*)&p->unk04;
+        unsigned char* q = (unsigned char*)&p->trackFlags;
         do {
             s = s + (((int)*(short*)(q - 2) * (int)*(short*)(q - 4) + 0xfu) & 0xfffffff0u);
             if ((*q & 6) != 0) s = s + (((int)*(short*)(q - 4) + 0xfu) & 0xfffffff0u);
@@ -24,7 +24,7 @@ extern "C" int sub_140aecb30(unsigned n, Struct_140aecb30_p* p) {
         } while (k != 0);
     }
     if (2 < (int)n) {
-        int r = hkbGeneratorOutput_GetMaskSize(p->unk0C);
+        int r = hkbGeneratorOutput_GetMaskSize(p->boneCapacity);
         s = s + r;
     }
     return (n + 1) * 0x10 + s;

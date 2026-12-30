@@ -89,7 +89,7 @@ struct TagScope {
 
 extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */, unsigned kind /* src: GUESS (low) */, Opaque_1409b3640_srcA* srcA /* src: GUESS (low) */, Opaque_1409b3640_srcB* srcB /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagSlot = &tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot);
     Struct_1409b3640_lockWord* lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;  // src: GUESS (medium)
     // BSRecursiveLock::Lock on the object's lock word

@@ -5,7 +5,7 @@
 namespace {
 // Struct_14017ac40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14017ac40_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -21,7 +21,7 @@ extern "C" bool sub_14017ac40(Struct_14017ac40_self* self, u64* key /* src: GUES
     if (count) {
         while (foundIdx == -1) {
             foundIdx = i;
-            if (((unsigned long long*)self->unk00)[i] != *key)
+            if (((unsigned long long*)self->entries)[i] != *key)
                 foundIdx = -1;
             i++;
             if (i >= count) {
@@ -30,7 +30,7 @@ extern "C" bool sub_14017ac40(Struct_14017ac40_self* self, u64* key /* src: GUES
                 break;
             }
         }
-        char* data = (char*)self->unk00;  // src: GUESS (medium) (element array pointer at +0x0)
+        char* data = (char*)self->entries;  // src: GUESS (medium) (element array pointer at +0x0)
         int moveCount = 1;  // src: GUESS (low) (number of elements to shift)
         unsigned tailCount = count - (unsigned)foundIdx - 1;  // src: GUESS (medium) (elements after the match)
         if (tailCount < 1)

@@ -16,7 +16,7 @@ namespace {
 // Struct_1411b1340_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1340_parent {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long leftChild;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b1340_parent) == 0x38, "Struct_1411b1340_parent layout");
 }
@@ -69,7 +69,7 @@ extern "C" void sub_1411b1340(unsigned long long* root_head /* src: GUESS (mediu
             *root_head = (unsigned long long)successor;
         } else {
             parent_link = 0x30;  // left child slot
-            if (parent->unk30 != (unsigned long long)node)
+            if (parent->leftChild != (unsigned long long)node)
                 parent_link = 0x38;  // right child slot
             *(unsigned long long*)(parent_link + (unsigned long long)parent) = (unsigned long long)successor;
         }

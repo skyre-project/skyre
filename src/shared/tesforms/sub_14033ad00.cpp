@@ -22,7 +22,7 @@ extern "C" char sub_14033ad00(TESObjectREFR* self /* src: GUESS (medium) */, TES
         *(unsigned long long*)outResult = 0x3FF0000000000000ULL;  // bit pattern of 1.0
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
     // TLS debug flag at +0x600 gates the trace log
-    if (tls->unk600)
+    if (tls->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "IsLinkedTo >> %0.2f", *outResult);
     return 1;
 }

@@ -52,7 +52,7 @@ namespace {
 // Struct_140f10e80_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f10e80_dst {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int value;  // 18  src: GUESS (low) (field of NiFloatExtraData)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f10e80_dst) == 0x20, "Struct_140f10e80_dst layout");
@@ -176,8 +176,8 @@ unsigned int NiFloatExtraData::CopyMembers_140f10e80(void* pDest__p, NiCloningPr
     Struct_140f10e80_dst* src /* src: GUESS (medium) */ = (Struct_140f10e80_dst*)this;
     Struct_140f10e80_dst* pDest /* name src: FO4_PDB */ = (Struct_140f10e80_dst*)pDest__p;
     NiExtraData_CopyMembers((NiExtraData*)src, (NiExtraData*)pDest, kCloning);
-    unsigned int value = src->unk18;  // src: GUESS (medium)
-    pDest->unk18 = value;  // copy the 32-bit field at 0x18 to the destination
+    unsigned int value = src->value;  // src: GUESS (medium)
+    pDest->value = value;  // copy the 32-bit field at 0x18 to the destination
     return value;  // src: GUESS (low)
 }
 

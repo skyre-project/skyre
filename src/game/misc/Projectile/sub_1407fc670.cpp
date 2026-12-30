@@ -11,7 +11,7 @@ namespace {
 // Struct_1407fc670_hkpObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fc670_hkpObject {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fc670_hkpObject) == 0x28, "Struct_1407fc670_hkpObject layout");
 }
@@ -123,7 +123,7 @@ extern "C" bool sub_1407fc670(Struct_1407fc670_owner* owner /* src: GUESS (low) 
             Node1402fa190* rigidBody = bhkCollisionObject_func(reinterpret_cast<char*>(collisionObj));  // src: GUESS (medium)
             if (rigidBody) {
                 Struct_1407fc670_hkpObject* hkpObject = (Struct_1407fc670_hkpObject*)rigidBody->unk10;  // src: GUESS (medium)
-                uint32_t* collidable = hkpObject ? reinterpret_cast<uint32_t*>((char*)&hkpObject->unk20) : nullptr;  // src: GUESS (medium)
+                uint32_t* collidable = hkpObject ? reinterpret_cast<uint32_t*>((char*)&hkpObject->collidable) : nullptr;  // src: GUESS (medium)
                 if (collidable && *reinterpret_cast<void**>(collidable)) {
                     Struct_1407fc670_shape* shape = (Struct_1407fc670_shape*)*reinterpret_cast<char**>(*reinterpret_cast<char**>(collidable) + 0x10);  // src: GUESS (medium)
                     if (shape) {

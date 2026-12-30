@@ -16,7 +16,7 @@ namespace {
 // Struct_140d56e50_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56e50_v2 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d56e50_v2) == 0xA0, "Struct_140d56e50_v2 layout");
 }
@@ -68,7 +68,7 @@ extern "C" char sub_140d56e50(GASFnCall* fnCall) {
         GASObject* object = 0;
         char* targetSprite;
         if (result)
-            targetSprite = (char*)GASObjectInterface_ToSprite_14810((void**)&result->unk98);
+            targetSprite = (char*)GASObjectInterface_ToSprite_14810((void**)&result->objectInterface);
         else
             targetSprite = 0;
         float boundsRect[4];

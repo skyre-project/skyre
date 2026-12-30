@@ -10,9 +10,9 @@ struct Opaque_1409b74a0_next;
 namespace {
 // Struct_1409b74a0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b74a0_dst {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char item[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* next;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b74a0_dst) == 0x28, "Struct_1409b74a0_dst layout");
@@ -58,8 +58,8 @@ extern "C" void* sub_1409b74a0(Struct_1409b74a0_dst* dst /* src: GUESS (medium) 
                                Opaque_1409b74a0_next* next /* src: GUESS (medium) */,
                                const uint32_t* key /* src: GUESS (medium) */,
                                void* const* val /* src: GUESS (medium) */) {
-    dst->unk00 = *key;
-    char* payload = (char*)&dst->unk08;  // src: GUESS (medium)
+    dst->key = *key;
+    char* payload = (char*)&dst->item;  // src: GUESS (medium)
     __assume(payload != nullptr);
     new (payload) ValPayload(val);
     dst->next = next;

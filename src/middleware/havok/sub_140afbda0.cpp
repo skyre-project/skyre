@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140afbda0_v4) == 0xF0, "Struct_140afbda0_v4 layout")
 namespace {
 // Struct_140afbda0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140afbda0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140afbda0_unk10_el* elements;   // 10  src: GUESS (medium)
     int elementCount;                          // 18  src: GUESS (medium)
@@ -57,6 +57,6 @@ extern "C" long long sub_140afbda0(Struct_140afbda0_a1* self) {
     }
     self->elements = 0;
     self->elementCapacity = 0x80000000u;
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     return result;
 }

@@ -10,7 +10,7 @@ struct CombatTargetSelectorStandard;
 namespace {
 // Struct_140854fa0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140854fa0_tlsSlot {
-    void* unk00;  // 00
+    void* saveLoadManager;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140854fa0_tlsSlot) == 0x8, "Struct_140854fa0_tlsSlot layout");
 }
@@ -59,12 +59,12 @@ void CombatObject::Save(BGSSaveGameBuffer* self /* src: GUESS (medium) */, void*
     NullRef ref;  // dead RAII local: gives the -2 EH frame and the dead [home+0x18]=0 store
     if (obj) {
         Struct_140854fa0_tlsSlot* tlsSlot = (Struct_140854fa0_tlsSlot*)&tls_slot_698;  // src: GUESS (medium)
-        if (!BSTScatterTable_Lookup_55450(tlsSlot->unk00, refKey)) {  // retail: edx = low32(obj) (rdx untouched)
+        if (!BSTScatterTable_Lookup_55450(tlsSlot->saveLoadManager, refKey)) {  // retail: edx = low32(obj) (rdx untouched)
             refKey |= 1;
             BGSSaveGameBuffer_SaveDataEndian(self, &refKey, 4, 4, 0);
             unsigned typeId = ((unsigned (*)(void*))obj->vt[0x10 / 8])(obj);  // src: GUESS (low)
             BGSSaveGameBuffer_SaveDataEndian(self, &typeId, 4, 4, 0);
-            CombatObjectSaveLoadManager_SetObject(tlsSlot->unk00, refKey & ~1u, obj);
+            CombatObjectSaveLoadManager_SetObject(tlsSlot->saveLoadManager, refKey & ~1u, obj);
             ((void (*)(void*, void*))obj->vt[0x18 / 8])(obj, self);
             return;
         }

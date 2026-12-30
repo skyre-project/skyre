@@ -5,7 +5,7 @@
 namespace {
 // Struct_14094c840_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14094c840_array {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -23,7 +23,7 @@ extern "C" bool sub_14094c840(Struct_14094c840_array* array /* src: GUESS (mediu
         while (foundIdx == 0xFFFFFFFF) {
             foundIdx = idx;
             unsigned curIdx = idx++;  // src: GUESS (medium)
-            if (((long long*)array->unk00)[curIdx] != *value)
+            if (((long long*)array->entries)[curIdx] != *value)
                 foundIdx = 0xFFFFFFFF;
             if (idx >= count) {
                 if (foundIdx == 0xFFFFFFFF)
@@ -31,7 +31,7 @@ extern "C" bool sub_14094c840(Struct_14094c840_array* array /* src: GUESS (mediu
                 break;
             }
         }
-        long long* data = (long long*)array->unk00;  // src: GUESS (medium)
+        long long* data = (long long*)array->entries;  // src: GUESS (medium)
         if (count == 1) {
             if (data)
                 *countPtr = 0;

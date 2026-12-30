@@ -8,7 +8,7 @@ namespace {
 // Struct_140dd6d20_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd6d20_o {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd6d20_o) == 0x14, "Struct_140dd6d20_o layout");
 }
@@ -34,9 +34,9 @@ extern "C" void* sub_140dd6d20(void* self, char flags /* src: GUESS (medium) */)
     }
     Struct_140dd6d20_o* o = (Struct_140dd6d20_o*)p->scriptObject;
     if (o) {
-        unsigned int v = o->unk10;
+        unsigned int v = o->refCount;
         if (v & 0x3ffffff) {
-            o->unk10 = v - 1;
+            o->refCount = v - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)o);
         }
     }

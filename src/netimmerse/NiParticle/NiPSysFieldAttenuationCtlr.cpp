@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140fafa20_node) == 0x18, "Struct_140fafa20_node layo
 namespace {
 // Struct_140fafa20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fafa20_entry {
-    Struct_140fafa20_unk00* unk00;  // 00
+    Struct_140fafa20_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (medium)
 };
@@ -103,7 +103,7 @@ struct TagScope {
 NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::CreateClone(long long initArg /* src: GUESS (low) */) {
     SKD_FN(140faf7e0);
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    volatile int* tlsSlot = (volatile int*)&tlsBase[g_tls_index]->allocTag;  // src: GUESS (medium)
+    volatile int* tlsSlot = (volatile int*)&tlsBase[g_tls_index]->memContext;  // src: GUESS (medium)
     int savedSlot = *tlsSlot;  // src: GUESS (medium)
     TlsRestore restore = {tlsSlot, savedSlot};  // src: GUESS (medium)
     *tlsSlot = 0x42;
@@ -161,7 +161,7 @@ bool NiPSysFieldAttenuationCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* s
         if (!node)
             goto L6;
     }
-    chain = (Struct_140fafa20_chain*)(*(void* (**)(void*))(entry->unk00)->unk10)(entry);
+    chain = (Struct_140fafa20_chain*)(*(void* (**)(void*))(entry->vtbl)->unk10)(entry);
     if (chain) {
         while (chain != (void*)NiPSysFieldModifier_ms_RTTI) {
             chain = chain->next;
@@ -191,7 +191,7 @@ NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::CreateObject() {
     // Per-thread TLS block selected by a global index; the tag slot lives at +0x768.
     unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope tagGuard(tagSlot, 0x42);  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

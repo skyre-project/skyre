@@ -15,7 +15,7 @@ namespace {
 // Struct_1405cfde0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cfde0_actor {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405cfde0_actor) == 0x2C, "Struct_1405cfde0_actor layout");
 }
@@ -50,7 +50,7 @@ long long PermanentMagicFunctor::func(TESForm* object /* src: GUESS (medium) */)
     controller->state = 0;
     controller->SetCurrentSpellImpl((MagicItem*)object);
     int handle = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)
-    if (actor != 0 && (actor->unk28 & 0x3ff) != 0) {
+    if (actor != 0 && (actor->refCount & 0x3ff) != 0) {
         int tmp;  // src: GUESS (low)
         CreateRefHandle(&tmp, (TESObjectREFR*)actor);
         handle = tmp;

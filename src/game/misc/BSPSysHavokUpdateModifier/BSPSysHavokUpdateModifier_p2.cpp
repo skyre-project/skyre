@@ -17,7 +17,7 @@ namespace {
 // Struct_140f9d8e0_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9d8e0_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9d8e0_newRef) == 0x10, "Struct_140f9d8e0_newRef layout");
 }
@@ -51,7 +51,7 @@ long long BSPSysHavokUpdateModifier::CopyMembers(BSPSysHavokUpdateModifier* dest
         oldRef = dest->rotationModifier;
         if ((void*)oldRef != (void*)newRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)((Struct_140f9d8e0_newRef*)newRef)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_140f9d8e0_newRef*)newRef)->refCount);
             dest->rotationModifier = (NiPSysRotationModifier*)(newRef);
             if (oldRef) {
                 newRef = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1);

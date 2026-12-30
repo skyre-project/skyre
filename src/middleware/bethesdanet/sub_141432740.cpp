@@ -7,7 +7,7 @@ namespace {
 struct Struct_141432740_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* sessionStepsVtbl;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x100];
     void* unk120;  // 120
     unsigned char _pad_128[0x70];
@@ -25,7 +25,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_141432740(Struct_141432740_self* self, char flag) {
     *(void**)self = bnet_SessionSteps_vftable;
-    self->unk18 = bnet_SessionSteps_vftable_for_IJobCollection;
+    self->sessionStepsVtbl = bnet_SessionSteps_vftable_for_IJobCollection;
     self->unk120 = bnet_SessionSteps_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*fn)(void*) = *(void (**)(void*))(&self->deleter);

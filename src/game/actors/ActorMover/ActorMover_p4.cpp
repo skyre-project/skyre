@@ -37,7 +37,7 @@ namespace {
 // Struct_140790c30_action: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140790c30_action {
     unsigned char _pad_0[0x83];
-    unsigned char unk83[0x5];  // 83  src: SHAPE (embedded object: address only)
+    unsigned char clientData[0x5];  // 83  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140790c30_action) == 0x88, "Struct_140790c30_action layout");
 }
@@ -178,9 +178,9 @@ bool ActorMover::RequestRotateActor(float targetHeading /* src: GUESS (medium) *
     }
     {
         TempRec endTemp(Pathing_pInstance, (char*)this->actor);  // src: GUESS (low)
-        char saved = *((char*)((Struct_140790c30_action*)action)->unk83);  // src: GUESS (low)
+        char saved = *((char*)((Struct_140790c30_action*)action)->clientData);  // src: GUESS (low)
         BSPathingLocation_assign(&action->rec2, &endTemp.r);
-        *((char*)((Struct_140790c30_action*)action)->unk83) = saved;
+        *((char*)((Struct_140790c30_action*)action)->clientData) = saved;
     }
 
     Params params;  // src: GUESS (medium)

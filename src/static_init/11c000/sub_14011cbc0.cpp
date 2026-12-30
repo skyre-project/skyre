@@ -5,13 +5,13 @@ namespace {
 // Struct_14011cbc0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011cbc0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* last;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011cbc0_p) == 0x10, "Struct_14011cbc0_p layout");
 }
 extern "C" void sub_8(void* obj);
 
 extern "C" void sub_14011cbc0(Struct_14011cbc0_p* p) {
-  sub_8(p->unk08);
-  *(unsigned long long*)&p->unk08 += 0x170;
+  sub_8(p->last);
+  *(unsigned long long*)&p->last += 0x170;
 }

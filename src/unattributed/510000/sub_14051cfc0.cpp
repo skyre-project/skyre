@@ -8,7 +8,7 @@ namespace {
 // Struct_14051cfc0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051cfc0_data {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int words;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int wordCount;  // 10  src: GUESS (low)
 };
@@ -36,8 +36,8 @@ extern "C" unsigned char sub_14051cfc0(void** bitset /* src: GUESS (medium) */, 
     }
     long word;  // src: GUESS (medium) selected storage word
     if (wordCount == 1)
-        word = data->unk08;
+        word = data->words;
     else
-        word = ((long*)*(char**)&data->unk08)[wordIndex];  // src: GUESS (low)
+        word = ((long*)*(char**)&data->words)[wordIndex];  // src: GUESS (low)
     return _bittest(&word, bitOffset);  // src: GUESS (low)
 }

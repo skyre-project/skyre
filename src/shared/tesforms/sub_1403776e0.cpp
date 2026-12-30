@@ -44,7 +44,7 @@ extern "C" char sub_1403776e0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptDat
     }
     Script_SetProcessScripts(savedScriptFlags);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (tlsBlock->unk600)
+    if (tlsBlock->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_AllQuestStagesCompleted, *(double*)logArg);
     return 1;
 }

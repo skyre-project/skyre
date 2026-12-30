@@ -8,7 +8,7 @@
 namespace {
 // Struct_140449f20_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140449f20_data_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char translation[0xC];  // 00  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ extern "C" int crt_memcmp(const void* a, const void* b, unsigned int n);  // 141
 namespace {
 // Struct_140449f20_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140449f20_container {
-    unsigned char unk00;  // 00
+    unsigned char flags;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
     unsigned int count;  // 08  src: GUESS (low)
 };
@@ -157,7 +157,7 @@ bool BGSAttackData::GetAttackClipData(void* name /* src: GUESS (low) */, long lo
     Struct_140449f20_container* container = (Struct_140449f20_container*)lookup.second;  // src: GUESS (medium) (object holding the entry array)
     uint32_t count = container->count;  // src: GUESS (medium) (entry count)
     uint32_t* entry;  // src: GUESS (medium) (selected 12-byte entry)
-    if (count <= ((container->unk00 ^ 1u) & 1u)) {
+    if (count <= ((container->flags ^ 1u) & 1u)) {
         entry = (uint32_t*)GetNiPoint3_ZERO();
         container = (Struct_140449f20_container*)lookup.second;
     } else {

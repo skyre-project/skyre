@@ -24,7 +24,7 @@ extern "C" char sub_140336a70(TESObjectREFR* self /* src: GUESS (low) */, TESFac
         *outIsEnemy = 1.0;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     // TLS flag at +0x600 gates the debug message
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         void* msg = str_PCIsAnEnemyOfTheFaction;  // src: GUESS (medium)
         if (fabs(*outIsEnemy) <= 0.0001)
             msg = str_PCIsNotAnEnemyOfThisFaction;

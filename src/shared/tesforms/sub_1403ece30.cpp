@@ -11,7 +11,7 @@ namespace {
 // Struct_1403ece30_response: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ece30_response {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* linkedResponse;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ece30_response) == 0x30, "Struct_1403ece30_response layout");
 }
@@ -51,10 +51,10 @@ extern "C" void sub_1403ece30(char* owner /* src: GUESS (medium) */, char* outNa
         respRef = (TESForm*)response;
         baseForm = (Struct_1403ece30_baseForm*)parentForm;
         if (response) {
-            linked = (Struct_1403ece30_linked*)response->unk28;
+            linked = (Struct_1403ece30_linked*)response->linkedResponse;
             if (linked) {
                 baseForm = (Struct_1403ece30_baseForm*)linked->baseForm;
-                respRef = (TESForm*)response->unk28;
+                respRef = (TESForm*)response->linkedResponse;
             }
             flagByte = (unsigned char)owner[0x10];
             if (owner[0x10]) {

@@ -59,7 +59,7 @@ struct Struct_RefHold_p {
 namespace {
 // Struct_1405bf420_DAT_1420b4850_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405bf420_DAT_1420b4850_el {
-    int unk00;                          // 00
+    int actionIndex;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -67,7 +67,7 @@ struct Struct_1405bf420_DAT_1420b4850_el {
 namespace {
 // Struct_1405bf500_DAT_1420b4854_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405bf500_DAT_1420b4854_el {
-    int unk00;                          // 00
+    int actionIndex;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -75,7 +75,7 @@ struct Struct_1405bf500_DAT_1420b4854_el {
 namespace {
 // Struct_1405bf5c0_DAT_1420b4858_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405bf5c0_DAT_1420b4858_el {
-    unsigned int unk00;                 // 00
+    unsigned int actionIndex;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];          // 04
 };
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_1405c0c70_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c0c70_target {
     unsigned char _pad_0[0x48];
-    Struct_1405c0c70_target* unk48;  // 48
+    Struct_1405c0c70_target* light;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c0c70_target) == 0x50, "Struct_1405c0c70_target layout");
 }
@@ -375,8 +375,8 @@ char ActorMagicCaster::StartChargeImpl() {
         } else {
             int tableIndex = this->castingSource;  // src: GUESS (low) (index into DAT_1420b4850 table)
             Actor* caster = this->GetCasterAsActor();  // src: GUESS (medium) (caster actor from vtable)
-            if ((unsigned)(tableIndex - 3) > 1 && ((Struct_1405bf420_DAT_1420b4850_el*)gSourceActionMap)[(long long)tableIndex].unk00 != 0x174)
-                castResult = SourceActionMap_DoAction(caster, ((Struct_1405bf420_DAT_1420b4850_el*)gSourceActionMap)[(long long)tableIndex].unk00);  // src: GUESS (low)
+            if ((unsigned)(tableIndex - 3) > 1 && ((Struct_1405bf420_DAT_1420b4850_el*)gSourceActionMap)[(long long)tableIndex].actionIndex != 0x174)
+                castResult = SourceActionMap_DoAction(caster, ((Struct_1405bf420_DAT_1420b4850_el*)gSourceActionMap)[(long long)tableIndex].actionIndex);  // src: GUESS (low)
         }
         if (this->castingTimer > 0.0f) {
             if (!castResult)
@@ -422,11 +422,11 @@ int ActorMagicCaster::StartReadyImpl_1405bf500() {
         this->StartCast();  // MagicCaster::StartCast
         return castResult;  // src: GUESS (low)
     }
-    if (((Struct_1405bf500_DAT_1420b4854_el*)g_ActorMagicCaster_StartReadyImpl_data)[stateIndex].unk00 == 0x174) {
+    if (((Struct_1405bf500_DAT_1420b4854_el*)g_ActorMagicCaster_StartReadyImpl_data)[stateIndex].actionIndex == 0x174) {
         this->StartCast();  // MagicCaster::StartCast
         return castResult;  // src: GUESS (low)
     }
-    castResult = ((unsigned char (*)(Actor* a, int a2))SourceActionMap_DoAction)(casterActor, ((Struct_1405bf500_DAT_1420b4854_el*)g_ActorMagicCaster_StartReadyImpl_data)[stateIndex].unk00);  // SourceActionMap::DoAction (src: GUESS (low))
+    castResult = ((unsigned char (*)(Actor* a, int a2))SourceActionMap_DoAction)(casterActor, ((Struct_1405bf500_DAT_1420b4854_el*)g_ActorMagicCaster_StartReadyImpl_data)[stateIndex].actionIndex);  // SourceActionMap::DoAction (src: GUESS (low))
     if (!(unsigned char)castResult) {
         this->StartCast();  // MagicCaster::StartCast
         return castResult;  // src: GUESS (low)
@@ -456,7 +456,7 @@ long long ActorMagicCaster::StartCastImpl_1405bf5c0() {
     long long r;
     if ((unsigned int)(sourceIndex - 3) <= 1)
         goto L_caae0;
-    actionCode = ((Struct_1405bf5c0_DAT_1420b4858_el*)g_ActorMagicCaster_StartCastImpl_data)[sourceIndex].unk00;
+    actionCode = ((Struct_1405bf5c0_DAT_1420b4858_el*)g_ActorMagicCaster_StartCastImpl_data)[sourceIndex].actionIndex;
     if (actionCode == 0x174)
         goto L_caae0;
     r = ((long long (*)(Actor* p, int a2))SourceActionMap_DoAction)(casterActor, actionCode);
@@ -538,7 +538,7 @@ long long ActorMagicCaster::AdjustLight(float* offset /* src: GUESS (medium) */)
     SKD_FN(1405c0c70);
     Struct_1405c0c70_target* target = (Struct_1405c0c70_target*)*(long long*)&this->light;  // light's +0x48 object (src: GUESS (low))
     if (target) {
-        target = target->unk48;
+        target = target->light;
         if (target) {
             float* position = (float*)target;  // object whose +0xa0..+0xa8 is adjusted (src: GUESS (low))
             float position_a0 = position[0xa0 / 4], position_a4 = position[0xa4 / 4], position_a8 = position[0xa8 / 4];  // src: GUESS (low)

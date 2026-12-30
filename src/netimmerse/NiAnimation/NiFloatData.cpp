@@ -50,7 +50,7 @@ namespace {
 // field names: those of NiFloatData at the same offsets
 struct Struct_140f60df0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
+    unsigned char numKeys[0x8];           // 10  src: GUESS (low) (field of NiFloatData)
     long long keys;                    // 18
     int type;                          // 20
     unsigned char _pad_24[0x4];
@@ -244,7 +244,7 @@ long long NiFloatData::GuaranteeKeysAtStartAndEnd(float x /* src: GUESS (low) */
     Struct_140f60df0_self* self /* src: GUESS (medium) */ = (Struct_140f60df0_self*)this;
     int ctx = self->type;  // src: GUESS (low) (second int argument forwarded to callee)
     long long value = self->keys;  // src: GUESS (medium) (read back and written to same slot)
-    NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, ctx, &value, &self->unk10, x, y);
+    NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, ctx, &value, &self->numKeys, x, y);
     s64 retval = value;  // src: GUESS (medium) (copy of updated value)
     self->keys = value;
     return retval;  // src: GUESS (low)
@@ -305,7 +305,7 @@ __int64 NiFloatData::GetSequenceData(float startTime /* src: GUESS (low) */, flo
 void* NiFloatData::Create() {
     SKD_FN(140f60fa0);
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* threadTag = &tlsBlock[g_tls_index]->allocTag;  // src: GUESS (medium)
+    unsigned* threadTag = &tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tagGuard(threadTag);  // restores the previous tag on return (src: GUESS (low))
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

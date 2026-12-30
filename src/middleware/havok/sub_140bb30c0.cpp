@@ -9,7 +9,7 @@ namespace {
 // Struct_140bb30c0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb30c0_v7 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* generator;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb30c0_v7) == 0x38, "Struct_140bb30c0_v7 layout");
 }
@@ -29,7 +29,7 @@ extern "C" void** sub_140bb30c0(BSBoneSwitchGenerator* self) {
             do {
                 Struct_140bb30c0_v7* boneGenerator = (Struct_140bb30c0_v7*)*(void**)((char*)self->childrenAData + off);
                 if (boneGenerator) {
-                    void* unk30 = boneGenerator->unk30;
+                    void* unk30 = boneGenerator->generator;
                     if (unk30)
                         hkReferencedObject_RemoveReference((RefObj*)unk30);
                     hkReferencedObject_RemoveReference((RefObj*)*(void**)((char*)self->childrenAData + off));

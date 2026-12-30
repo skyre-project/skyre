@@ -5,7 +5,7 @@
 namespace {
 // Struct_14133dc80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133dc80_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -17,7 +17,7 @@ extern "C" char DAT_141adfc00[];
 
 extern "C" void* sub_14133dc80(Struct_14133dc80_self* self) {
     self->unk08 = 0;
-    self->unk00 = bnet_Mods_BaseUpdatePreferenceInfo_vftable;
+    self->vtbl = bnet_Mods_BaseUpdatePreferenceInfo_vftable;
     self->unk10 = sub_1412e28b0();
     self->unk18 = 0;
     return self;

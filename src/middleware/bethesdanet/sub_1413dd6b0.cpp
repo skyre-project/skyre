@@ -6,7 +6,7 @@ namespace {
 // Struct_1413dd6b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413dd6b0_a1 {
     unsigned char _pad_0[0x150];
-    long long unk150;                   // 150
+    long long cachedSession;                   // 150  src: GUESS (low)
     long long controlBlock;                   // 158  src: GUESS (low)
     unsigned char _pad_160[0x30];
     long long unk190;  // 190
@@ -41,7 +41,7 @@ extern "C" void* sub_1413dd6b0(Struct_1413dd6b0_a1* self /* src: GUESS (medium) 
         _InterlockedIncrement((volatile long*)(controlBlock + 0xc));
         controlBlock = object[1];
     }
-    self->unk150 = *object;
+    self->cachedSession = *object;
     volatile long* unk158 = (volatile long*)self->controlBlock;
     self->controlBlock = controlBlock;
     if (unk158 && _InterlockedExchangeAdd(unk158 + 3, -1) == 1)

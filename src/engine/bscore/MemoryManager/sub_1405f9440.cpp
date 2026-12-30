@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1405f9440_list) == 0x50, "Struct_1405f9440_list layo
 namespace {
 // Struct_1405f9440_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f9440_obj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     int requestId;                          // 10  src: GUESS (low)
@@ -101,7 +101,7 @@ extern "C" void sub_1405f9440(Struct_1405f9440_list* list /* src: GUESS (medium)
     if (req) {
         req->useCount = 1;
         req->weakCount = 1;
-        req->unk00 = std_Ref_count_obj_BNETRequester_ModListRequestResponse_vftable;
+        req->vtbl = std_Ref_count_obj_BNETRequester_ModListRequestResponse_vftable;
         pair.a = &req->requestId;
         req->requestId = record->requestId;
         req->name = 0;

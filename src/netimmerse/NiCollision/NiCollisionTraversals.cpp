@@ -52,9 +52,9 @@ namespace {
 // Struct_140f204c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f204c0_node {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f204c0_node) == 0x128, "Struct_140f204c0_node layout");
@@ -129,7 +129,7 @@ struct Opaque_140f20730_virtualResult;
 namespace {
 // Struct_140f20730_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f20730_self {
-    Struct_140f20730_unk00* unk00;  // 00
+    Struct_140f20730_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* collisionObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xD0];
@@ -355,7 +355,7 @@ namespace {
 // Struct_140f22630_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f22630_unk40 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int propagationMode;  // 30  src: GUESS (low) (field of NiCollisionData)
 };
 static_assert(sizeof(Struct_140f22630_unk40) == 0x34, "Struct_140f22630_unk40 layout");
 }
@@ -382,7 +382,7 @@ namespace {
 // Struct_140f229a0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f229a0_unk40 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int propagationMode;  // 30  src: GUESS (low) (field of NiCollisionData)
 };
 static_assert(sizeof(Struct_140f229a0_unk40) == 0x34, "Struct_140f229a0_unk40 layout");
 }
@@ -410,9 +410,9 @@ namespace {
 // Struct_140f22d50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f22d50_owner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x8];
     int index;  // 12C  src: GUESS (low)
 };
@@ -448,8 +448,8 @@ void NiCollisionTraversals::DestroyWorldVertices(NiAVObject* node /* src: FO4_PD
         if (node->collisionObject)
             NiCollisionData_DestroyWorldVertices((NiCollisionData*)node->collisionObject);
         if (node->AsNode()) {
-            for (unsigned i = 0; i < ((Struct_140f204c0_node*)node)->unk122; i++) {  // src: GUESS (high)
-                Opaque_140f204c0_child* child = (Opaque_140f204c0_child*)*(void**)(((Struct_140f204c0_node*)node)->unk118 + 8 * i);  // src: GUESS (high)
+            for (unsigned i = 0; i < ((Struct_140f204c0_node*)node)->childCount; i++) {  // src: GUESS (high)
+                Opaque_140f204c0_child* child = (Opaque_140f204c0_child*)*(void**)(((Struct_140f204c0_node*)node)->children + 8 * i);  // src: GUESS (high)
                 if (child)
                     NiCollisionTraversals_DestroyWorldVertices((NiAVObject*)child);
             }
@@ -515,7 +515,7 @@ void NiCollisionTraversals::UpdateWorldData(void* node /* src: GUESS (medium) */
         out.f = 0.0f;
         (*(void (**)(void*, Out*))(*(char**)obj + 0x130))(obj, &out);
     }
-    Opaque_140f20730_virtualResult* virtualResult = (Opaque_140f20730_virtualResult*)(*(void* (**)(void*))((char*)(self->unk00)->unk18))(self);  // src: GUESS (low) virtual check result
+    Opaque_140f20730_virtualResult* virtualResult = (Opaque_140f20730_virtualResult*)(*(void* (**)(void*))((char*)(self->vtbl)->unk18))(self);  // src: GUESS (low) virtual check result
     if (virtualResult && self->childCount) {
         do {
             void* child = *(void**)((char*)self->children + 8 * childIndex);  // src: GUESS (medium) array element
@@ -1008,8 +1008,8 @@ long long NiCollisionTraversals::Test_NIBOUNDvsNIBOUND(float fTime /* src: GUESS
     *outFlag = 1;
     unsigned int collideResult = NiCollisionData_TestCollisionProcessing(  // src: GUESS (medium)
         (NiCollisionData*)refA->unk40,
-        (char*)(uintptr_t)((Struct_140f22630_unk40*)refA->unk40)->unk30,
-        (char*)(uintptr_t)((Struct_140f22630_unk40*)refB->unk40)->unk30);
+        (char*)(uintptr_t)((Struct_140f22630_unk40*)refA->unk40)->propagationMode,
+        (char*)(uintptr_t)((Struct_140f22630_unk40*)refB->unk40)->propagationMode);
     if (collideResult != 1)
         return 0;
     return collideResult;  // src: GUESS (low)
@@ -1071,8 +1071,8 @@ long long NiCollisionTraversals::Test_ABVvsABV(float fTime /* src: GUESS (high) 
         return 0;
     *hitFlag = 1;
     unsigned int cmpResult = ((unsigned int (*)(NiCollisionData* a, void* b, void* c))NiCollisionData_TestCollisionProcessing)((NiCollisionData*)objA->unk40,  // src: GUESS (low)
-                                                                                                                               (char*)(uintptr_t)((Struct_140f229a0_unk40*)objA->unk40)->unk30,
-                                                                                                                               (char*)(uintptr_t)((Struct_140f229a0_unk40*)objB->unk40)->unk30);  // src: GUESS (medium)
+                                                                                                                               (char*)(uintptr_t)((Struct_140f229a0_unk40*)objA->unk40)->propagationMode,
+                                                                                                                               (char*)(uintptr_t)((Struct_140f229a0_unk40*)objB->unk40)->propagationMode);  // src: GUESS (medium)
     if (cmpResult != 1)
         return 0;
     return cmpResult;  // src: GUESS (low)
@@ -1188,8 +1188,8 @@ bool NiCollisionTraversals::FindIntersectionsSwitchNode(float* startPoint /* src
         // Early-out when the query already matches the first two flags and the last field is set.
         if (query[0] == 1 && query[1] == 1 && query[0xE])
             return true;
-        if (index < owner->unk122) {
-            BSGeometry* entry = (BSGeometry*)((char**)owner->unk118)[(long long)index];  // src: GUESS (medium) child pointer table
+        if (index < owner->childCount) {
+            BSGeometry* entry = (BSGeometry*)((char**)owner->children)[(long long)index];  // src: GUESS (medium) child pointer table
             if (entry)
                 // NiPick::TestObject: ray test against the active child only
                 return NiCollisionTraversals_FindIntersections(startPoint, endPoint, (NiPick*)query, entry) != 0;

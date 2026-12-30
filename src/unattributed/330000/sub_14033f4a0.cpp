@@ -27,7 +27,7 @@ extern "C" char sub_14033f4a0(TESObjectREFR* self /* src: GUESS (low) */, TESFor
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     *out = flagValue;
     // TLS debug flag gates the logging path
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         ConsoleLog* logStream = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
         void* stateName = (void*)actor->GetFormEditorID();  // src: GUESS (low)
         const char* boolText = str_DoesnTKnow;  // src: GUESS (medium)

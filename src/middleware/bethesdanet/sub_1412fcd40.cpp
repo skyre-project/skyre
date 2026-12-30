@@ -19,7 +19,7 @@ namespace {
 // Struct_1412fcd40_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fcd40_result {
     unsigned char _pad_0[0x70];
-    char* unk70;  // 70
+    char* callback;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fcd40_result) == 0x78, "Struct_1412fcd40_result layout");
 }
@@ -31,7 +31,7 @@ extern "C" long long sub_1412fcd40(Struct_1412fcd40_a1* self /* src: GUESS (medi
         long long c;
     };
     Struct_1412fcd40_result* result = (Struct_1412fcd40_result*)self->unk08;
-    char* unk70 = result->unk70;
+    char* unk70 = result->callback;
     if (unk70) {
         Args v;
         v.a = *a2;

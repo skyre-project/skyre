@@ -6,7 +6,7 @@ namespace {
 // Struct_140296ed0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140296ed0_self {
     unsigned char _pad_0[0x208];
-    unsigned char unk208[0x8];  // 208  src: SHAPE (embedded object: address only)
+    unsigned char refSet[0x8];  // 208  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140296ed0_self) == 0x210, "Struct_140296ed0_self layout");
 }
@@ -28,5 +28,5 @@ extern "C" __int64 sub_140296ed0(Struct_140296ed0_self* self, s64 first /* src: 
     v.f = scale;
     v.b = second;
     v.c = third;
-    return sub_140297790(&self->unk208, &v);
+    return sub_140297790(&self->refSet, &v);
 }

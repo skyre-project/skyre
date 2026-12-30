@@ -411,7 +411,7 @@ namespace {
 // Struct_140539f70_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140539f70_arr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140539f70_arr) == 0x18, "Struct_140539f70_arr layout");
 }
@@ -1211,7 +1211,7 @@ BGSStoryTeller* BGSStoryTeller::Construct_140539f70() {
         for (int i = 0; i < 6; ++i) {  // src: GUESS (low)
             Struct_140539f70_arr* arr = &((Struct_140539f70_arr*)(&this->queuedStartQuests))[i];  // src: GUESS (low)
             ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(arr);
-            ((char* (*)(void* a))BSTArrayBase_ctor)(&arr->unk10);
+            ((char* (*)(void* a))BSTArrayBase_ctor)(&arr->count);
         }
         *(unsigned char*)&this->startUpQuestsInitialized = 0;
         *(unsigned long long*)&this->questStageWaitMap.capacity = 0;

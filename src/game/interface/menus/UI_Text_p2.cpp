@@ -9,7 +9,7 @@ namespace {
 struct Struct_1415f50e0_selected {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f50e0_selected) == 0x20, "Struct_1415f50e0_selected layout");
 }
@@ -28,7 +28,7 @@ float UI_Text::UIText_MeasureSelectedString() {
     if (!this->isUpperCase)
         selected = (Struct_1415f50e0_selected*)&this->plainText;
     // Long/heap form: the 0x18 field holds a capacity >= 16, so the first word is a pointer.
-    if (selected->unk18 >= 0x10ULL)
+    if (selected->capacity >= 0x10ULL)
         selected = (Struct_1415f50e0_selected*)selected->next;
     MeasureTextExtent(g_pGFxDrawTextManager, out_pair, selected,  // src: GUESS (low)
                       this->right - this->left,

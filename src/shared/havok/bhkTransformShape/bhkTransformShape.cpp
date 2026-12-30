@@ -67,7 +67,7 @@ namespace {
 // Struct_1410b3c60_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b3c60_block {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int rotYy;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b3c60_block) == 0x28, "Struct_1410b3c60_block layout");
 }
@@ -339,10 +339,10 @@ struct TagScope_1410b3c60 {
     char* base;
     unsigned old;
     TagScope_1410b3c60(char* b) : base(b) {
-        old = ((ModuleTls*)b)->allocTag;
-        ((ModuleTls*)b)->allocTag = 0x35;
+        old = ((ModuleTls*)b)->memContext;
+        ((ModuleTls*)b)->memContext = 0x35;
     }
-    ~TagScope_1410b3c60() { ((ModuleTls*)base)->allocTag = old; }
+    ~TagScope_1410b3c60() { ((ModuleTls*)base)->memContext = old; }
 };
 }
 typedef unsigned long long u64;
@@ -640,7 +640,7 @@ long long bhkTransformShape::GetOrCreateSerializable(bool* outWasNull /* src: GU
             block->unk30 = 0;
             block->rotZz = 0;
             *(int*)&block->rotXx = 0x3F800000;
-            ((Struct_1410b3c60_block*)block)->unk24 = 0x3F800000;
+            ((Struct_1410b3c60_block*)block)->rotYy = 0x3F800000;
             *(int*)&block->rotZz = 0x3F800000;
             block->unk40 = 0;
             block->unk48 = 0;
@@ -785,7 +785,7 @@ void bhkTransformShape::UpdateReferencedObjectRef(bool acquire /* src: GUESS (me
     } else {
         // Tag slot guards the release path; restored when the scope ends.
         ModuleTlsBlock* tb = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (low)
-        TagScope_1410b4160 g((unsigned*)&tb->allocTag, 0x35);  // src: GUESS (medium)
+        TagScope_1410b4160 g((unsigned*)&tb->memContext, 0x35);  // src: GUESS (medium)
         char* refObj = (char*)this->referencedObject;  // src: GUESS (medium)
         if (refObj) {
             char* refData = (char*)((hkpTransformShape*)refObj)->childShape.childShape;  // src: GUESS (low)

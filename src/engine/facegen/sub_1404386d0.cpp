@@ -5,7 +5,7 @@ namespace {
 // Struct_1404386d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404386d0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* triData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404386d0_self) == 0x18, "Struct_1404386d0_self layout");
 }
@@ -18,9 +18,9 @@ extern "C" long long sub_1404386d0(Struct_1404386d0_self* self /* src: GUESS (lo
         // byte at self+0x4A selects the callee; values >= 0xB0 use a second table
         unsigned int opcode = (unsigned char)((char*)self)[(long long)gate + 0x4a];  // src: GUESS (medium)
         if (opcode < 0xB0) {
-            r = FffTriFileDataS_GetDiffMorph(self->unk10, ctx, opcode, 0);
+            r = FffTriFileDataS_GetDiffMorph(self->triData, ctx, opcode, 0);
         } else if (opcode < 0xFF) {
-            r = FffTriFileDataS_GetStatMorph(self->unk10, ctx, opcode - 0xB0, 0);
+            r = FffTriFileDataS_GetStatMorph(self->triData, ctx, opcode - 0xB0, 0);
         }
     }
     return r;

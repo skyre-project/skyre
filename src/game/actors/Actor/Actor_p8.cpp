@@ -69,9 +69,9 @@ namespace {
 // Struct_140679a70_140679a70: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140679a70_140679a70 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleRefObject;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x90];
-    void* unkB8;  // B8
+    void* actorValueOwner;  // B8  src: GUESS (medium)
 };
 }
 
@@ -103,7 +103,7 @@ namespace {
 // Struct_1406d61e0_Data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406d61e0_Data {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int flags;  // 04  src: GUESS (medium)
 };
 }
 
@@ -690,7 +690,7 @@ float Actor::GetStaminaPercentage() {
     float r;  // src: GUESS (medium) (result: 1.0 or 0.0)
     if (this->GetControllingActor(&h)) {
         float oneValue = kFloat_1_copy10;  // src: GUESS (medium) (1.0 constant)
-        ActorValueOwner* sub = (ActorValueOwner*)&(((Struct_140679a70_140679a70*)h)->unkB8);  // src: GUESS (medium) (ActorValueOwner interface at +0xB8)
+        ActorValueOwner* sub = (ActorValueOwner*)&(((Struct_140679a70_140679a70*)h)->actorValueOwner);  // src: GUESS (medium) (ActorValueOwner interface at +0xB8)
         float a = sub->GetPermanentActorValue(0x1a);  // src: GUESS (low) (stamina max)
         float ratio;  // src: GUESS (low) (current / max)
         if (a == 0.0f)
@@ -703,7 +703,7 @@ float Actor::GetStaminaPercentage() {
     if (h) {
         // release the handle reference; destroy the handle when the count hits zero
         if (((_InterlockedExchangeAdd((long*)&h->_refCount, -1) - 1) & 0x3ff) == 0) {
-            BSHandleRefObject* o = (BSHandleRefObject*)&(((Struct_140679a70_140679a70*)h)->unk20);  // src: GUESS (medium) (BSHandleRefObject base of h)
+            BSHandleRefObject* o = (BSHandleRefObject*)&(((Struct_140679a70_140679a70*)h)->handleRefObject);  // src: GUESS (medium) (BSHandleRefObject base of h)
             o->DeleteThis();
         }
     }
@@ -1120,7 +1120,7 @@ void Actor::DispelPermanentMagic(bool fromBase /* src: GUESS (high) */, bool fro
             Spell* s = l->data[i];  // src: GUESS (medium)
             if (!s) break;
             if (IsAbilityType(s->Type())) {
-                if (!(((Struct_1406d61e0_Data*)(s->Data()))->unk04 & 0x20000)) {
+                if (!(((Struct_1406d61e0_Data*)(s->Data()))->flags & 0x20000)) {
                     unsigned h = (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (low)
                     MagicTarget_Dispel_d0ed0(&static_cast<MagicTarget&>(*this), s, &h, 0);
                 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_14095ab80_DAT_143258220: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095ab80_DAT_143258220 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movieView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095ab80_DAT_143258220) == 0x18, "Struct_14095ab80_DAT_143258220 layout");
 }
@@ -93,5 +93,5 @@ extern "C" void sub_14095ab80() {
     } else {
         args.Add(GFxTempStr(sConfirmNew));
     }
-    FxValue_AssignAndInvokeCall(((Struct_14095ab80_DAT_143258220*)pMainMenu_G)->unk10, (int*)"ConfirmNewGame", (Provider*)&args);
+    FxValue_AssignAndInvokeCall(((Struct_14095ab80_DAT_143258220*)pMainMenu_G)->movieView, (int*)"ConfirmNewGame", (Provider*)&args);
 }

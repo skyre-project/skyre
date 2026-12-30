@@ -19,7 +19,7 @@ namespace {
 // Struct_14132a3d0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132a3d0_v21 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132a3d0_v21) == 0x1A78, "Struct_14132a3d0_v21 layout");
 }
@@ -249,7 +249,7 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
         taskHolder.deleter = &bnet_DeleteObject_27d30;
 
         Struct_14132a3d0_v21* globalContext = (Struct_14132a3d0_v21*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(globalContext->unk1A70, object, &taskHolder);
+        bnet_Network_StartRequest(globalContext->network, object, &taskHolder);
     }
 
     return object;

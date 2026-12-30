@@ -27,7 +27,7 @@ struct TlsRec16 {
 extern "C" __int64 sub_140889b10(void) {
     // Per-thread block from the TLS slot index stored in DAT_14369a278
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    Struct_140889b10_module* module = (Struct_140889b10_module*)tlsBlock->unk6A0;  // src: GUESS (low)
+    Struct_140889b10_module* module = (Struct_140889b10_module*)tlsBlock->currentThread;  // src: GUESS (low)
     TlsRec16 rec = *(TlsRec16*)module->unk128;  // src: GUESS (medium)
     if (rec.p)
         return *(long long*)rec.p + (unsigned __int64)rec.d;

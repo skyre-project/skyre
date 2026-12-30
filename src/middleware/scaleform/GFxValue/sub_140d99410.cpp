@@ -9,7 +9,7 @@ namespace {
 // Struct_140d99410_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d99410_v7 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d99410_v7) == 0x25E8, "Struct_140d99410_v7 layout");
@@ -28,7 +28,7 @@ extern "C" long long sub_140d99410(GFxEditTextCharacter* self, unsigned short* t
             Initialize_53920(unk28, text, textLength);
             Struct_140d99410_v7* movieRoot = (Struct_140d99410_v7*)((char* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
             if (movieRoot)
-                movieRoot->unk25E0 |= 0x400u;
+                movieRoot->flags |= 0x400u;
             return GRefCountNTSImpl_Release(unk28);
         }
     }

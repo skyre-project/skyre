@@ -7,7 +7,7 @@ namespace {
 // Struct_140527ca0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140527ca0_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140527ca0_self) == 0x1C, "Struct_140527ca0_self layout");
 }
@@ -30,7 +30,7 @@ extern "C" unsigned sub_140527ca0(Struct_140527ca0_self* self /* src: GUESS (med
         AllocFunctor f;  // src: GUESS (low) (stack allocator functor passed to ReserveSlot)
         f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
         f.self = (unsigned int*)self;
-        return BSTArrayBase_AddUninitialized(&self->unk18, &f, *(unsigned int*)self & 0x7FFFFFFFu, 0x10);
+        return BSTArrayBase_AddUninitialized(&self->count, &f, *(unsigned int*)self & 0x7FFFFFFFu, 0x10);
     } catch (...) {
         throw;
     }

@@ -47,7 +47,7 @@ namespace {
 // Struct_1409b2780_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2780_oldRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2780_oldRef) == 0xC, "Struct_1409b2780_oldRef layout");
 }
@@ -132,7 +132,7 @@ bool SkyrimScript__DelayFunctor::LoadAndCreate(BSMemStorage* self /* src: GUESS 
     if (oldRef) {
         // Release the previously bound object before rebinding.
         slot->ref = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     unsigned char index;  // src: GUESS (medium)

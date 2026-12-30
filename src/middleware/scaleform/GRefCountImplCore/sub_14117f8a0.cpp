@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_14117f8a0_fontCacheMgr) == 0x18, "Struct_14117f8a0_f
 namespace {
 // Struct_14117f8a0_obj20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117f8a0_obj20 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_14117f8a0_obj20) == 0x40, "Struct_14117f8a0_obj20 la
 namespace {
 // Struct_14117f8a0_newLog: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117f8a0_newLog {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int stateType;  // 10  src: GUESS (medium)
@@ -75,7 +75,7 @@ static_assert(sizeof(Struct_14117f8a0_newLog) == 0x20, "Struct_14117f8a0_newLog 
 namespace {
 // Struct_14117f8a0_stateBag: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117f8a0_stateBag {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -168,9 +168,9 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
     GMemoryHeap* gHeap1 = GMemory_pGlobalHeap;
     Struct_14117f8a0_stateBag* stateBag = (Struct_14117f8a0_stateBag*)gHeap1->vtbl->Alloc_A(gHeap1, 0x60, nullptr);
     if (stateBag) {
-        stateBag->unk00 = vtbl_1418ef390;
+        stateBag->vtbl = vtbl_1418ef390;
         stateBag->refCount = 1;
-        stateBag->unk00 = vtbl_141a2aa70;
+        stateBag->vtbl = vtbl_141a2aa70;
         stateBag->unk10 = vtbl_141a2aa78;
         stateBag->unk20 = vtbl_141a2aaa0;
         stateBag->delegateState = nullptr;
@@ -198,10 +198,10 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
         GMemoryHeap* gHeap2 = GMemory_pGlobalHeap;
         Struct_14117f8a0_newLog* newLog = (Struct_14117f8a0_newLog*)gHeap2->vtbl->Alloc_A(gHeap2, 0x20, nullptr);
         if (newLog) {
-            newLog->unk00 = vtbl_1418ef390;
+            newLog->vtbl = vtbl_1418ef390;
             newLog->refCount = 1;
             newLog->stateType = 4;
-            newLog->unk00 = vtbl_141a9aa50;
+            newLog->vtbl = vtbl_141a9aa50;
             newLog->unk18 = vtbl_141a9aa68;
             logObj = (RefObj*)newLog;
         } else {
@@ -230,9 +230,9 @@ extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* textManager /* 
     Struct_14117f8a0_obj20* obj20 = (Struct_14117f8a0_obj20*)gHeap3->vtbl->Alloc_A(gHeap3, 0x40, nullptr);
     if (obj20) {
         Struct_14117f8a0_bagPtr* bagPtr = (Struct_14117f8a0_bagPtr*)*(char**)textManager->pImpl;
-        obj20->unk00 = vtbl_1418ef390;
+        obj20->vtbl = vtbl_1418ef390;
         obj20->refCount = 1;
-        obj20->unk00 = vtbl_141a2ac20;
+        obj20->vtbl = vtbl_141a2ac20;
         obj20->unk10 = vtbl_141a2ac28;
         char* bagSub = bagPtr ? (char*)&bagPtr->stateInterface : nullptr;
         obj20->unk18 = nullptr;

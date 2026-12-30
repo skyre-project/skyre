@@ -7,7 +7,7 @@
 namespace {
 // Struct_140c7fac0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c7fac0_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned short memSize;               // 08  src: GUESS (low)
     unsigned char _pad_A[0xE];
     void* entries;                        // 18  src: GUESS (medium)
@@ -32,7 +32,7 @@ extern "C" void* sub_140c7fac0(Struct_140c7fac0_self* a1, char deleteFlags /* sr
     }
     self->entries = 0;
     self->capacity = 0x80000000u;
-    self->unk00 = hkBaseObject_vftable;
+    self->vtbl = hkBaseObject_vftable;
     if ((deleteFlags & 1) == 0)
         return a1;
     if ((deleteFlags & 4) != 0) {

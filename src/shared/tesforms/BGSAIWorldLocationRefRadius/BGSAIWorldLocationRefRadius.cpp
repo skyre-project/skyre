@@ -53,7 +53,7 @@ namespace {
 // Struct_140447e00_srcRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140447e00_srcRef {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long baseObject;  // 40  src: GUESS (medium)
 };
 }
 
@@ -61,7 +61,7 @@ namespace {
 // Struct_140448350_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140448350_object {
     unsigned char _pad_0[0x54];
-    int unk54;  // 54
+    int location;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140448350_object) == 0x58, "Struct_140448350_object layout");
 }
@@ -102,8 +102,8 @@ namespace {
 // Struct_1404484b0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404484b0_child {
     unsigned char _pad_0[0x20];
-    Struct_1404484b0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1404484b0_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404484b0_child) == 0x30, "Struct_1404484b0_child layout");
 }
@@ -272,7 +272,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 namespace {
 // Struct_140447c90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140447c90_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long ref;                    // 08  src: GUESS (low) (field of BGSAIWorldLocationRefRadius)
     long long height;                    // 10  src: GUESS (low) (field of BGSAIWorldLocationRefRadius)
     unsigned char preferSoftPathing;    // 18  // src: FO4_PDB (confidence: medium) (BGSAIWorldLocationRefRadius::bPreferSoftPathing)
@@ -315,7 +315,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::Construct_140447e00(vo
     TESObjectREFR_GetHandle_f60c0((char*)*srcRef, &this->ref);
     this->radius = 0.0f;  // zero bit pattern, same store as the integer 0
     this->height = maxss(F(fAIMinLocationHeight), minRadius);
-    long long formType = ((Struct_140447e00_srcRef*)(*srcRef))->unk40;  // src: GUESS (medium) form type word at +0x40
+    long long formType = ((Struct_140447e00_srcRef*)(*srcRef))->baseObject;  // src: GUESS (medium) form type word at +0x40
     if (formType == ((long long)pXMarkerHeading) || formType == ((long long)pXMarker)) {
         this->radius = maxss(F(fAIMarkerDestinationRadius), radius);
         this->angleTolerance = F(fHeadingMarkerAngleTolerance) * F(kFloat_0p01745329);
@@ -437,7 +437,7 @@ int* BGSAIWorldLocationRefRadius::GetLocationCoord() {
     guard.p = (char*)object;
     if (!object)
         return (int*)NiPoint3_INFINITY_POINT3;
-    return &object->unk54;
+    return &object->location;
 }
 
 // sub_1404483c0  name: BGSAIWorldLocationRefRadius::GetParentCell  // src: LE_MAP (?GetParentCell@BGSAIWorldLocationRefRadius@@UBEPAVTESObjectCELL@@XZ, matched by vtable slot 0x8 of BGSAIWorldLocationRefRadius)
@@ -484,9 +484,9 @@ unsigned int BGSAIWorldLocationRefRadius::IsMobile() {
     bool isMatch = child && TESObjectREFR_CanBeMoved((char*)child);  // src: GUESS (low) result of CanBeMoved test
     if (childPtr) {
         // Drop our reference; the last release runs the object's destructor vfunc.
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&childPtr->unk28, -1);  // src: GUESS (medium) refcount decrement
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)&childPtr->refCount, -1);  // src: GUESS (medium) refcount decrement
         if ((((unsigned)(oldRefCount - 1)) & 0x3ff) == 0)
-            ((NiRefObject*)&childPtr->unk20)->DeleteThis();
+            ((NiRefObject*)&childPtr->handleRefObject)->DeleteThis();
     }
     return (unsigned int)(bool)(isMatch);
 }
@@ -629,7 +629,7 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::DeletingDtor(unsigned 
 char* BGSAIWorldLocationRefRadius::Construct_140447c90() {
     SKD_FN(140447c90);
     Struct_140447c90_self* self /* src: GUESS (high) */ = (Struct_140447c90_self*)this;
-    self->unk00 = vtbl_1418c3d08;
+    self->vtbl = vtbl_1418c3d08;
     self->ref = 0;
     self->height = 0;
     self->preferSoftPathing = 1;

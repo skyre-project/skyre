@@ -11,7 +11,7 @@
 namespace {
 // Struct_140bfbdd0_boneInvariants_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bfbdd0_boneInvariants_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char invariant[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140bfbdd0_boneInvariants_el) == 0x10, "Struct_140bfbdd0_boneInvariants_el layout");
@@ -51,6 +51,6 @@ extern "C" hkaMirroredSkeleton* sub_140bfbdd0(hkaMirroredSkeleton* self, hkaSkel
         } while ((int)i < self->numBones);
     }
     int n2 = self->numBones;
-    *(__m128i*)((Struct_140bfbdd0_boneInvariants_el*)self->boneInvariants)[(long long)n2].unk00 = *(__m128i*)kVec4_0_0_0_1;
+    *(__m128i*)((Struct_140bfbdd0_boneInvariants_el*)self->boneInvariants)[(long long)n2].invariant = *(__m128i*)kVec4_0_0_0_1;
     return self;
 }

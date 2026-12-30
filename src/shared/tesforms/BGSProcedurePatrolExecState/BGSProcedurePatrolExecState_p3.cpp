@@ -13,7 +13,7 @@ namespace {
 // Struct_14047bd20_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047bd20_refCounted {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14047bd20_refCounted) == 0x10, "Struct_14047bd20_refCounted layout");
@@ -61,7 +61,7 @@ void** BGSProcedurePatrolExecState::Destruct() {
     }
     this->sitSleepExecState = 0;
     Struct_14047bd20_refCounted* refCounted = (Struct_14047bd20_refCounted*)this->pathRequest;  // src: GUESS (medium) (refcounted object at unk48)
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1) {
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1) {
         void** vtbl = (void**)refCounted->unk00;  // src: GUESS (high) (vtable slot call)
         ((void (*)(void*, int))vtbl[0])(refCounted, 1);
     }

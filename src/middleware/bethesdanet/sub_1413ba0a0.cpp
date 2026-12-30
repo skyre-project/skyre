@@ -6,7 +6,7 @@
 namespace {
 // Struct_1413ba0a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ba0a0_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x8];  // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
@@ -54,7 +54,7 @@ extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* pathSu
     flag = 1;
     void* arg = (((void**)url)[2] == ((void**)url)[0]) ? (void*)&url->inlineBuffer : ((void**)url)[0];
     bnet_Request_ctor_d39a0(object, 4, arg, 0, 0, 1);
-    self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
+    self->vtbl = bnet_Account_DeviceAuthRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     ((void**)self)[0x4605] = ownedSlot[0];
     ((void**)self)[0x4606] = ownedSlot[1];
@@ -71,7 +71,7 @@ extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* pathSu
         urlStorage[1] = 0;
         urlStorage[2] = 0;
     }
-    self->unk00 = DAT_141b065c0;
+    self->vtbl = DAT_141b065c0;
     bnet_Request_AddStandardHeaders(self);
     reinterpret_cast<void (*)(void*)>(sub_1413d4070)(self);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);

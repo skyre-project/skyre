@@ -25,7 +25,7 @@ extern "C" char sub_14035b6a0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     if (actor && (actor->actorState2.weaponState & 2) != 0)  // flag word at 0xcc, bit 1
         *((long long*)outDouble) = 0x3FF0000000000000LL;
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread data block)
-    if (tlsData->unk600)  // TLS debug byte
+    if (tlsData->systemOutput)  // TLS debug byte
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetForceRunF, *(double*)outDouble);
     return 1;
 }

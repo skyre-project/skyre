@@ -84,7 +84,7 @@ long long CombatBehaviorTreeCreateContextNode2::Enter_ba5d0(char* ctx /* src: GU
     char* dst = *(char**)ctx + savedOff;  // src: GUESS (medium)
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock** tebTls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    Struct_1408ba5d0_threadState* threadState = (Struct_1408ba5d0_threadState*)*(char**)&tebTls[tlsIndex]->unk6A0;  // src: GUESS (medium)
+    Struct_1408ba5d0_threadState* threadState = (Struct_1408ba5d0_threadState*)*(char**)&tebTls[tlsIndex]->currentThread;  // src: GUESS (medium)
     slot = *(P16*)threadState->contextStack;
     char* arg;  // src: GUESS (medium)
     if (slot.p)

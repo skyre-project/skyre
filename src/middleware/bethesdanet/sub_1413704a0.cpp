@@ -9,8 +9,8 @@ namespace {
 // Struct_1413704a0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413704a0_v8 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0xC58];         // 80  src: SHAPE (embedded object: address only)
-    char unkCD8;                        // CD8
+    unsigned char url[0xC58];         // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isDone;                        // CD8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413704a0_v8) == 0xCD9, "Struct_1413704a0_v8 layout");
 }
@@ -97,7 +97,7 @@ extern "C" void** sub_1413704a0(void** client /* src: GUESS (medium) */, void** 
                 (*(void (**)(void*, void*, long long))(*(char**)client + 0x20))(client, out, err_code);
             } else {
                 Struct_1413704a0_v8* targetState = (Struct_1413704a0_v8*)client[0x4605];
-                BnetString* dst = (BnetString*)&targetState->unk80;
+                BnetString* dst = (BnetString*)&targetState->url;
                 dst->len = 0;
                 dst->inline_buf[0] = 0;
                 dst->end = dst->ptr;
@@ -127,7 +127,7 @@ extern "C" void** sub_1413704a0(void** client /* src: GUESS (medium) */, void** 
                 s.inline_buf[0] = 0;
                 s.end = s.ptr;
 
-                targetState->unkCD8 = 1;
+                targetState->isDone = 1;
                 *(long long*)((char*)client[0x4605] + 0x8A0) = mappedError;
                 void* resultObject = client[0x4605];
                 client[0x4605] = nullptr;

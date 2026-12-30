@@ -9,7 +9,7 @@ namespace {
 // Struct_14055a900_subAt30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055a900_subAt30 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055a900_subAt30) == 0x18, "Struct_14055a900_subAt30 layout");
 }
@@ -27,7 +27,7 @@ extern "C" char* sub_14055a900(Struct_14055a900* self /* src: GUESS (medium) */)
         self->unk28 = 0;
         Struct_14055a900_subAt30* subAt30 = (Struct_14055a900_subAt30*)&self->unk30[0];  // src: GUESS (medium) first embedded sub-object
         BSTArrayHeapAllocator_ctor(subAt30);
-        BSTArrayBase_ctor(&subAt30->unk10);
+        BSTArrayBase_ctor(&subAt30->count);
         BSTArrayHeapAllocator_ctor(&self->unk48[0]);  // src: GUESS (low)
         BSTArrayBase_ctor(&self->unk58[0]);  // src: GUESS (low)
         self->cloudShape = 0;

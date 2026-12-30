@@ -9,7 +9,7 @@ namespace {
 // Struct_140d86d30_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d86d30_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d86d30_v11) == 0x14, "Struct_140d86d30_v11 layout");
 }
@@ -63,6 +63,6 @@ extern "C" void sub_140d86d30(GASFnCall* fnCall) {
     resultSlot->T = 2;
     *(uint8_t*)&resultSlot->payload = 1;
     Struct_140d86d30_v11* urlNode = (Struct_140d86d30_v11*)urlText;
-    if (--urlNode->unk10 == 0)
+    if (--urlNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)urlNode);
 }

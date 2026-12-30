@@ -7,7 +7,7 @@ namespace {
 // Struct_140ef89f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef89f0_self {
     unsigned char _pad_0[0x18];
-    bool unk18;  // 18
+    bool bOrtho;  // 18  src: GUESS (low) (field of NiFrustum)
 };
 static_assert(sizeof(Struct_140ef89f0_self) == 0x19, "Struct_140ef89f0_self layout");
 }
@@ -20,7 +20,7 @@ float* NiFrustum::Construct_140ef89f0(float left /* src: GUESS (medium) */, floa
     float* self = (float*)this;
     self[3] = bottom;
     self[0] = left;
-    ((Struct_140ef89f0_self*)self)->unk18 = ortho;
+    ((Struct_140ef89f0_self*)self)->bOrtho = ortho;
     self[5] = farZ;
     self[1] = right;
     self[2] = top;

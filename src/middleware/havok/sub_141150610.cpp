@@ -7,7 +7,7 @@ namespace {
 // Struct_141150610_ptr_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141150610_ptr_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_141150610_a4_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141150610_a4_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];  // 08
+    unsigned char edgeData[0x20];  // 08  src: GUESS (medium)
 };
 }
 
@@ -36,9 +36,9 @@ extern "C" void sub_141150610(void* a1, Opaque_141150610_a2* dataOut /* src: GUE
     char* p = flagArr;
     do {
         if (*p)
-            hkgpTriangulatorBase_EdgeData_Append_AtOffset_0x460(dataOut, (__int64)edgeRef, (__int64)((char*)&((Struct_141150610_a4_el*)flagArr)[(int64_t)i].unk08[0]));
+            hkgpTriangulatorBase_EdgeData_Append_AtOffset_0x460(dataOut, (__int64)edgeRef, (__int64)((char*)&((Struct_141150610_a4_el*)flagArr)[(int64_t)i].edgeData[0]));
         int64_t idx = edgeRef->idx;
-        uint64_t link = ((uint64_t*)((Struct_141150610_ptr_h*)edgeRef->ptr)->unk28)[idx];
+        uint64_t link = ((uint64_t*)((Struct_141150610_ptr_h*)edgeRef->ptr)->links)[idx];
         if ((link & ~3ULL) == 0)
             break;
         ++i;

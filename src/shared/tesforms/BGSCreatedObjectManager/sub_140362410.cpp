@@ -17,7 +17,7 @@ namespace {
 // Struct_140362410_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140362410_item {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140362410_item) == 0x1B, "Struct_140362410_item layout");
 }
@@ -130,7 +130,7 @@ extern "C" bool sub_140362410(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
         Struct_140362410_item* item = (Struct_140362410_item*)outItem;  // src: GUESS (medium)
         if (item) {
             typedef bool (*CheckFn)(char*);
-            if (((CheckFn)TESForm_IsCreated)((char*)item) && item->unk1A == 0x2E)
+            if (((CheckFn)TESForm_IsCreated)((char*)item) && item->formType == 0x2E)
                 BGSCreatedObjectManager_DecrementRef(BGSCreatedObjectManager_pInstance, (AlchemyItem*)item);
         }
     }

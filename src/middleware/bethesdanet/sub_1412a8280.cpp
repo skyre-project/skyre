@@ -9,7 +9,7 @@ namespace {
 // Struct_1412a8280_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412a8280_v4 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412a8280_v4) == 0x20, "Struct_1412a8280_v4 layout");
 }
@@ -40,7 +40,7 @@ extern "C" void** sub_1412a8280(void** out /* src: GUESS (medium) */, Struct_141
         void* sourceCallable = *unk08;
         if (sourceCallable && sourceCallable == (char*)&object->inlineStorage) {
             Tmp t;
-            void* ret = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &t, ((Struct_1412a8280_v4*)newCallback)->unk18, 0x60);
+            void* ret = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &t, ((Struct_1412a8280_v4*)newCallback)->inlineStorage, 0x60);
             bnet_std_Functional_assign_acc60((long long*)&newCallback->callable, (long long*)ret);
             if (t.fn)
                 t.fn(t.obj);

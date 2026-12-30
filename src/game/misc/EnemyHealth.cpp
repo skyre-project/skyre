@@ -27,7 +27,7 @@ namespace {
 // Struct_140939270_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140939270_child {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int dataType;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140939270_child) == 0x14, "Struct_140939270_child layout");
 }
@@ -390,7 +390,7 @@ char EnemyHealth::TryApplyTypedChild(UIMessage* ref__p /* src: GUESS (low) */) {
     if (!ref)
         return 0;
     IUIMessageData* child = ref->data;  // src: GUESS (medium)
-    if (!child || ((Struct_140939270_child*)child)->unk10 != 8)
+    if (!child || ((Struct_140939270_child*)child)->dataType != 8)
         return 0;
     ::sub_1409390e0(this, child);
     return 1;

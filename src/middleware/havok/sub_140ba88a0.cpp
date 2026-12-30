@@ -9,7 +9,7 @@ namespace {
 // Struct_140ba88a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba88a0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char contactListener[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba88a0_a1) == 0x18, "Struct_140ba88a0_a1 layout");
 }
@@ -23,7 +23,7 @@ extern "C" long long sub_140ba88a0(hkpGunProjectile* self /* src: GUESS (medium)
         unsigned char out;
         result = (long long)bodyRef->world->RemoveEntity(&out, (char*)bodyRef);
         if (self->flags & 4)
-            return hkpEntity_RemoveContactListener(self->body, (char*)((Struct_140ba88a0_a1*)self)->unk10);
+            return hkpEntity_RemoveContactListener(self->body, (char*)((Struct_140ba88a0_a1*)self)->contactListener);
     }
     return result;
 }

@@ -6,7 +6,7 @@ namespace {
 // Struct_1409b0df0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b0df0_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b0df0_data) == 0x10, "Struct_1409b0df0_data layout");
 }
@@ -20,7 +20,7 @@ extern "C" void sub_1409b0df0(clib::BSTArray<void>* array /* src: GUESS (medium)
     if (array->data) {
         if (*count) {
             // Each 16-byte element has a BSFixedString at +8 that gets released.
-            char* elem = (char*)((Struct_1409b0df0_data*)array->data)->unk08;  // src: GUESS (medium)
+            char* elem = (char*)((Struct_1409b0df0_data*)array->data)->name;  // src: GUESS (medium)
             unsigned long long remaining = (unsigned)*count;  // src: GUESS (medium)
             do {
                 BSFixedString_Release(elem);  // BSFixedString::Release

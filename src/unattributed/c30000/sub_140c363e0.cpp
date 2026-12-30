@@ -7,7 +7,7 @@ struct Struct_140c363e0_self {
     unsigned char _pad_0[0x4];
     float scale;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c363e0_self) == 0x28, "Struct_140c363e0_self layout");
 }
@@ -18,5 +18,5 @@ extern "C" void sub_140c363e0(Struct_140c363e0_self* self, float newScale /* src
     float ratio = newScale / self->scale;  // src: GUESS (medium)
     self->scale = newScale;
     __m128 broadcast = _mm_shuffle_ps(_mm_set_ss(ratio), _mm_set_ss(ratio), 0);  // src: GUESS (medium)
-    hkMatrix3_mul_ab1e0(&self->unk20, &broadcast);
+    hkMatrix3_mul_ab1e0(&self->transform, &broadcast);
 }

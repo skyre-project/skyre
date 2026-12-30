@@ -6,7 +6,7 @@ namespace {
 // Struct_14141f790_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141f790_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char capturedState[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14141f790_self) == 0x10, "Struct_14141f790_self layout");
 }
@@ -26,7 +26,7 @@ extern "C" void* bnet_std_Functional_ctor_1c480(void*, void*, void*, unsigned lo
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14141f790(Struct_14141f790_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CallGuard g;
-    unsigned long long* stored = (unsigned long long*)bnet_std_Functional_ctor_1c480(&g, &self->unk08, buffer, room);
+    unsigned long long* stored = (unsigned long long*)bnet_std_Functional_ctor_1c480(&g, &self->capturedState, buffer, room);
     unsigned long long* o = (unsigned long long*)out;
     o[0] = stored[0];
     o[1] = stored[1];

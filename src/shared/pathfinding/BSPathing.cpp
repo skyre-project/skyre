@@ -775,8 +775,8 @@ namespace {
 // Struct_1411b9070_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b9070_sub {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int deltaZAbove;                 // 08  src: GUESS (low)
+    unsigned int deltaZBelow;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b9070_sub) == 0x10, "Struct_1411b9070_sub layout");
 }
@@ -1094,7 +1094,7 @@ namespace {
 // Struct_1411bb0d0_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411bb0d0_heldObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411bb0d0_heldObj) == 0x10, "Struct_1411bb0d0_heldObj layout");
@@ -1377,7 +1377,7 @@ struct Struct_1411bfa50_mesh {
     unsigned char _pad_0[0x10];
     void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411bfa50_mesh) == 0x30, "Struct_1411bfa50_mesh layout");
 }
@@ -2175,8 +2175,8 @@ BSPathing* BSPathing::Construct_1411b9070() {
     *(void**)this = vtbl_141abc9a0;
     *(void**)sub = vtbl_141868420;
     // Stored as raw float bits (180.0f, 64.0f); kept as integers to keep the codegen identical.
-    sub->unk08 = 0x43340000;
-    sub->unk0C = 0x42800000;
+    sub->deltaZAbove = 0x43340000;
+    sub->deltaZBelow = 0x42800000;
     return this;  // src: GUESS (low)
 }
 
@@ -2539,7 +2539,7 @@ unsigned char BSPathing::CheckLineOfSight_1411bb0d0(void* queryData__p, void* qu
             char ok = ((char (*)(void* self /* src: GUESS (medium) */, void* unused, void* out))BSPathingLocation_GetNavMeshAndTriangle_b6f20)(buf, handleSlots, &outBuf);  // src: GUESS (medium) (validation result)
             Struct_1411bb0d0_heldObj* heldObj = (Struct_1411bb0d0_heldObj*)handleSlots[0];  // src: GUESS (medium) (ref-counted object returned by the call)
             result = ok && handleSlots[0] == expectedObj && *(unsigned short*)&outBuf == expectedWord;
-            if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->unk08, -1) == 1)
+            if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->refCount, -1) == 1)
                 ((PolymorphicObject*)heldObj)->DeletingDtor(1);
         }
     }
@@ -2848,7 +2848,7 @@ bool BSPathing::FindBestActorLocationFromTriangleEdge(void* edge_ref__p, float t
     ((Pt * (*)(char* mesh, Pt* out, unsigned short tri)) BSNavmesh_GetNormal)(edge_ref->mesh, &norm, edge_ref->tri);
 
     Struct_1411bfa50_mesh* mesh = (Struct_1411bfa50_mesh*)edge_ref->mesh;
-    uint16_t* tri_ptr = (uint16_t*)&((Struct_1411bfa50_unk28_el*)mesh->unk28)[(uint64_t)edge_ref->tri];
+    uint16_t* tri_ptr = (uint16_t*)&((Struct_1411bfa50_unk28_el*)mesh->triangles)[(uint64_t)edge_ref->tri];
     float* verts = (float*)mesh->verts;
 
     uint64_t offsetA = (uint64_t)tri_ptr[0] * 3;

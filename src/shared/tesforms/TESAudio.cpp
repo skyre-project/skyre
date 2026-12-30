@@ -215,7 +215,7 @@ struct Struct_1405e8840_entry {
 }
 // Struct_1405e8840_functor: a record only this function uses (allocator callback: vtable, context); fields as it accesses them (unk<offset>); src: SHAPE (class not known)
 struct Struct_1405e8840_functor {
-    void* unk00;                        // 00  vtable
+    void* vtbl;                        // 00  vtable  src: GUESS (medium)
     void* targetArray;                        // 08  context  src: GUESS (low)
 };
 namespace {
@@ -287,11 +287,11 @@ struct TagScope_1405e85e0 {
     unsigned int old;
     TagScope_1405e85e0() {
         base = *(char**)((char*)__readgsqword(0x58) + (size_t)g_tls_index * 8);
-        old = ((ModuleTls*)base)->allocTag;
-        ((ModuleTls*)base)->allocTag = 0x2C;
+        old = ((ModuleTls*)base)->memContext;
+        ((ModuleTls*)base)->memContext = 0x2C;
     }
     ~TagScope_1405e85e0() {
-        ((ModuleTls*)base)->allocTag = old;
+        ((ModuleTls*)base)->memContext = old;
     }
 };
 }
@@ -492,7 +492,7 @@ namespace {
 // Struct_1405e9780_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e9780_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    int unk160;  // 160
+    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1405e9780_DAT_14219e5c0) == 0x164, "Struct_1405e9780_DAT_14219e5c0 layout");
 }
@@ -503,7 +503,7 @@ namespace {
 // Struct_1405e9880_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e9880_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1405e9880_DAT_14219e5c0) == 0x164, "Struct_1405e9880_DAT_14219e5c0 layout");
 }
@@ -523,7 +523,7 @@ namespace {
 // Struct_1405e9ae0_DAT_1432119d8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e9ae0_DAT_1432119d8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e9ae0_DAT_1432119d8) == 0x28, "Struct_1405e9ae0_DAT_1432119d8 layout");
 }
@@ -538,7 +538,7 @@ namespace {
 // Struct_1405e9e30_DAT_1420b4a20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e9e30_DAT_1420b4a20 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e9e30_DAT_1420b4a20) == 0x18, "Struct_1405e9e30_DAT_1420b4a20 layout");
 }
@@ -546,7 +546,7 @@ namespace {
 // Struct_1405e9e30_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e9e30_item {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char musicType[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e9e30_item) == 0x28, "Struct_1405e9e30_item layout");
 }
@@ -608,7 +608,7 @@ unsigned long TESAudio::CategorizeVoice(Actor* self, Struct_1405e8840* handle /*
     rec.stamp = stampValue;
 
     Struct_1405e8840_functor functor;  // src: GUESS (low) array allocator callback args
-    functor.unk00 = vtbl_1417e16e8;
+    functor.vtbl = vtbl_1417e16e8;
     functor.targetArray = g_ReinitStaticHolder_data;
     unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)g_ReinitStaticHolder_BSTArrayBase, (IAllocatorFunctor*)&functor, g_TESAudio_CategorizeVoice_int_2, 0x18);  // src: GUESS (medium) array index or -1
     if (slot != 0xFFFFFFFFu) {
@@ -1039,7 +1039,7 @@ void TESAudio::SetAcousticSpace(BGSAcousticSpace* self /* src: GUESS (high) */) 
     if (pCurrentSpace != (char*)self) {
         BGSSoundDescriptorForm* loopingSound = self->loopingSound;
         // Stop the old handle outright if the state flag is set, otherwise fade it out.
-        if (((Struct_1405e9780_DAT_14219e5c0*)UI_pInstance)->unk160) {
+        if (((Struct_1405e9780_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
             ((bool (*)(void* self))BSSoundHandle_Stop)(((char*)AmbientLoop));
             ((bool (*)(void* self))BSSoundHandle_NonForwardingRelease)(((char*)AmbientLoop));
         } else {
@@ -1072,7 +1072,7 @@ void TESAudio::ClearAcousticSpace(BGSAcousticSpace* self /* src: GUESS (medium) 
     // Cancel only the pending request, unless suppressed or a different request was passed in.
     if (bLockAcousticSpace == 0 && (*(void**)&pCurrentSpace) != 0 && (self == 0 || ((void*)self) == (*(void**)&pCurrentSpace))) {
         // Field at +0x160 nonzero: the sound is live, so stop it outright; otherwise fade it out.
-        if (UI_pInstance != 0 && ((Struct_1405e9880_DAT_14219e5c0*)UI_pInstance)->unk160 != 0) {
+        if (UI_pInstance != 0 && ((Struct_1405e9880_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0) {
             ((bool (*)(void*))BSSoundHandle_Stop)(((char*)AmbientLoop));  // BSSoundHandle::Stop
             ((bool (*)(void*))BSSoundHandle_NonForwardingRelease)(((char*)AmbientLoop));  // BSSoundHandle::Stop
         } else {
@@ -1097,7 +1097,7 @@ BGSSoundDescriptorForm* TESAudio::GetNoActivationSound() {
     if ((*(void**)&pNoActivationSound) == 0) {
         (*(void**)&pNoActivationSound) = BGSDefaultObjectManager_GetDefaultObject(0x86);
         if ((*(void**)&pNoActivationSound) != 0) {
-            char* descriptor = (char*)((Struct_1405e9ae0_DAT_1432119d8*)(*(void**)&pNoActivationSound))->unk20;  // src: GUESS (low) (buffer passed to PrecacheDescriptor)
+            char* descriptor = (char*)((Struct_1405e9ae0_DAT_1432119d8*)(*(void**)&pNoActivationSound))->soundDescriptor;  // src: GUESS (low) (buffer passed to PrecacheDescriptor)
             BSAudioManager* audioManager = (BSAudioManager*)((void* (*)())BSAudioManager_GetSingleton_ca610)();  // src: GUESS (medium) (BSAudioManager::GetSingleton result)
             audioManager->PrecacheDescriptor((void**)descriptor, 0x10);
         }
@@ -1139,7 +1139,7 @@ void TESAudio::Revert() {
     if ((*(void**)&g_TESAudio_qword)) {
         remaining = g_TESAudio_int;
         if (remaining) {
-            entry = (char*)((Struct_1405e9e30_DAT_1420b4a20*)(*(void**)&g_TESAudio_qword))->unk10;
+            entry = (char*)((Struct_1405e9e30_DAT_1420b4a20*)(*(void**)&g_TESAudio_qword))->entries;
             do {
                 --remaining;
                 if (*(void**)entry) {
@@ -1178,7 +1178,7 @@ void TESAudio::Revert() {
                     int n;
                 } msg;  // src: GUESS (low) message payload
                 msg.n = 2;
-                msg.p = ((Struct_1405e9e30_item*)item)->unk20;
+                msg.p = ((Struct_1405e9e30_item*)item)->musicType;
                 BSMusicManager* obj = g_pBSMusicManager;  // src: GUESS (medium) dispatch object
                 ((void (*)(void*, void*, int))(*(BSMusicManager_vtbl**)(obj))->ProcessEvent)(obj, &msg, 0);
             }

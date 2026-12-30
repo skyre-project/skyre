@@ -5,7 +5,7 @@ namespace {
 // Struct_1404c7600_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c7600_base {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long buffer;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -19,7 +19,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void sub_1404c7600(ScrapArray* self /* src: GUESS (medium) */) {
     Struct_1404c7600_base* base = (Struct_1404c7600_base*)self;  // src: GUESS (low)
     try {
-        if (base->unk08) {
+        if (base->buffer) {
             BSScrapArrayAllocator_Deallocate(self);
             base->unk18 = 0;
         }

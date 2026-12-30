@@ -6,7 +6,7 @@ namespace {
 // Struct_1415a67a0_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1415a67a0_elem {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x24];
 };
 static_assert(sizeof(Struct_1415a67a0_elem) == 0x38, "Struct_1415a67a0_elem layout");
@@ -37,9 +37,9 @@ extern "C" bool sub_1415a67a0(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                 do {
                     if (*(void**)elem) {
                         BSTArrayHeapAllocator_Deallocate(elem);
-                        elem->unk10 = 0;
+                        elem->count = 0;
                     }
-                    BSTArrayBase_dtor_e0ca0(&elem->unk10);
+                    BSTArrayBase_dtor_e0ca0(&elem->count);
                     BSTArrayHeapAllocator_dtor(elem);
                     BSFixedString_Release(base);
                     base += 0x38;

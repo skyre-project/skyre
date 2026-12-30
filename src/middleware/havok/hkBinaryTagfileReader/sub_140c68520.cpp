@@ -4,7 +4,7 @@ namespace {
 // Struct_140c68520_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c68520_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c68520_a1) == 0x10, "Struct_140c68520_a1 layout");
 }
@@ -12,7 +12,7 @@ extern "C" void hkIArchive_readArrayGeneric(void* stream, void* buf, unsigned in
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140c68520(Struct_140c68520_a1* self /* src: GUESS (medium) */) {
-    char* p = (char*)&self->unk08;
+    char* p = (char*)&self->stream;
     unsigned char b;
     hkIArchive_readArrayGeneric(p, &b, 1, 1);
     int flag = b & 1;

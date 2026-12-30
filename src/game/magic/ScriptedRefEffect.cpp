@@ -185,7 +185,7 @@ bool ScriptedRefEffect::CheckTarget(void* self__p) {
 ScriptedRefEffect* ScriptedRefEffect::Instantiate_1405dddc0(TESObjectREFR* initArg /* src: GUESS (low) */, MagicItem* owner /* src: GUESS (low) */, Effect* extra /* src: GUESS (low) */) {
     SKD_FN(1405dddc0);
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    volatile int* tagSlot = (volatile int*)&threadLocals[g_tls_index]->allocTag;  // src: GUESS (medium)
+    volatile int* tagSlot = (volatile int*)&threadLocals[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot, 0x5F);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

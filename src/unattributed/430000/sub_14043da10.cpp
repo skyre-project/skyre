@@ -11,7 +11,7 @@
 namespace {
 // Struct_14043da10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043da10_a2 {
-    void* unk00;  // 00
+    void* color;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043da10_a2) == 0x8, "Struct_14043da10_a2 layout");
 }
@@ -44,7 +44,7 @@ extern "C" int sub_14043da10(NiObject* self, Struct_14043da10_a2* colorSource /*
                 BSShaderMaterial* sub = prop->material;
                 if (sub) {
                     if (sub->GetFeature() == 5) {
-                        Vec3* src = (Vec3*)colorSource->unk00;
+                        Vec3* src = (Vec3*)colorSource->color;
                         *(Vec3*)((uintptr_t)sub + 0xA0) = *src;
                     }
                 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140478ac0_refcounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140478ac0_refcounted {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140478ac0_refcounted) == 0x10, "Struct_140478ac0_refcounted layout");
@@ -24,7 +24,7 @@ namespace {
 // Struct_140478e90_refcount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140478e90_refcount {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140478e90_refcount) == 0x10, "Struct_140478e90_refcount layout");
@@ -34,7 +34,7 @@ namespace {
 // Struct_1404790a0_refCountBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404790a0_refCountBlock {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404790a0_refCountBlock) == 0x10, "Struct_1404790a0_refCountBlock layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_140478e00_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140478e00_owner {
     unsigned char _pad_0[0x48];
-    unsigned char unk48;  // 48
+    unsigned char flags;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140478e00_owner) == 0x49, "Struct_140478e00_owner layout");
 }
@@ -77,7 +77,7 @@ struct Opaque_1404790a0_manager;
 namespace {
 // Struct_140478bf0_nameRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140478bf0_nameRef {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140478bf0_nameRef) == 0x8, "Struct_140478bf0_nameRef layout");
 }
@@ -148,7 +148,7 @@ void** BGSProcedureOrbitExecState::Destruct() {
     }
     ((void**)this)[1] = 0;
     Struct_140478ac0_refcounted* refcounted = (Struct_140478ac0_refcounted*)((void**)this)[2];  // src: GUESS (medium) (refcount at +8, released on last ref)
-    if (refcounted && _InterlockedExchangeAdd((volatile long*)&refcounted->unk08, -1) == 1)
+    if (refcounted && _InterlockedExchangeAdd((volatile long*)&refcounted->refCount, -1) == 1)
         ((PolymorphicObject*)refcounted)->DeletingDtor(1);
     *(char**)this = IProcedureTreeExecState_vftable;
     return (void**)IProcedureTreeExecState_vftable;
@@ -182,7 +182,7 @@ void BGSProcedureOrbitExecState::SaveGame(BGSSaveGameBuffer* stream /* src: GUES
     stream->SaveDataEndian(&hasPtr, 1);
     if (hasPtr) {
         Struct_140478bf0_nameRef* nameRef = (Struct_140478bf0_nameRef*)(*(void* (**)(void*))(*(char**)this->targetLocation + 0x98))(this->targetLocation);  // src: GUESS (low)
-        stream->SaveString((const char*)nameRef->unk00);
+        stream->SaveString((const char*)nameRef->name);
         (*(void (**)(void*, void*))(*(char**)this->targetLocation + 0xA0))(this->targetLocation, stream);
     }
     this->hasPathingRequest = this->pathRequest != 0;
@@ -244,7 +244,7 @@ void BGSProcedureOrbitExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
 // sub_140478e00: if flag bit5 of a2+0x48 is clear and a1[0x19] is set, resolve a2+0x28 and release the returned ref; returns flags>>5 or the release result low byte.
 char BGSProcedureOrbitExecState::InitLoadGame(char* owner /* src: GUESS (low) */) {
     SKD_FN(140478e00);
-    unsigned char flags = ((Struct_140478e00_owner*)owner)->unk48;  // src: GUESS (medium)
+    unsigned char flags = ((Struct_140478e00_owner*)owner)->flags;  // src: GUESS (medium)
     char result = flags >> 5;  // src: GUESS (medium)
     if (!(result & 1)) {
         if (this->hasPathingRequest) {
@@ -277,7 +277,7 @@ long long BGSProcedureOrbitExecState::CleanUp(void** arCleanUpContext /* name sr
                 Struct_140478e90_refcount* refcount = (Struct_140478e90_refcount*)this->pathRequest;  // src: GUESS (medium)
                 if (refcount) {
                     this->pathRequest = 0;
-                    ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refcount->unk08, -1);
+                    ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refcount->refCount, -1);
                     if ((int)ret == 1)
                         return (long long)((PolymorphicObject*)refcount)->DeletingDtor(1);
                 }
@@ -305,7 +305,7 @@ unsigned long long* BGSProcedureOrbitExecState::DeletingDtor(unsigned int freeFl
     self->targetLocation = 0;
     Struct_1404790a0_refCountBlock* refCountBlock = (Struct_1404790a0_refCountBlock*)self->pathRequest;  // src: GUESS (low)
     // drop one reference; destroy the block when the count hits zero
-    if (refCountBlock && _InterlockedExchangeAdd((volatile long*)&refCountBlock->unk08, -1) == 1)
+    if (refCountBlock && _InterlockedExchangeAdd((volatile long*)&refCountBlock->refCount, -1) == 1)
         ((PolymorphicObject*)refCountBlock)->DeletingDtor(1);
     *object = (unsigned long long)IProcedureTreeExecState_vftable;  // final vtable
     if ((freeFlags & 1) != 0)

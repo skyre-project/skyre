@@ -16,7 +16,7 @@ namespace {
 // Struct_140b2c940_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b2c940_item {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;           // 48
+    unsigned long long behaviorName;           // 48  src: GUESS (medium)
     void* childObj;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b2c940_item) == 0x58, "Struct_140b2c940_item layout");
@@ -62,7 +62,7 @@ extern "C" void sub_140b2c940(Struct_140b2c940_a1* val /* src: GUESS (medium) */
             uintptr_t offset = 0;
             do {
                 Struct_140b2c940_item* item = (Struct_140b2c940_item*)*(char**)((char*)arr.data + offset);
-                uintptr_t childKey = (uintptr_t)item->unk48 & ~(uintptr_t)1;
+                uintptr_t childKey = (uintptr_t)item->behaviorName & ~(uintptr_t)1;
                 char* childObj = (char*)item->childObj;
                 sub_140b2c940((Struct_140b2c940_a1*)childObj, loadCtx, (const char*)childKey, loader, tbl);
                 ++i;

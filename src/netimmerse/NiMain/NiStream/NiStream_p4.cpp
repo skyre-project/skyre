@@ -52,7 +52,7 @@ namespace {
 // Struct_140ee4480_outRatios_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee4480_outRatios_2 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float linkProgress;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee4480_outRatios_2) == 0x8, "Struct_140ee4480_outRatios_2 layout");
 }
@@ -87,7 +87,7 @@ struct Struct_140ee45a0_self {
     unsigned char _pad_0[0x2D8];
     int backgroundLoadStatus;  // 2D8
     unsigned char _pad_2DC[0x14];
-    void* unk2F0;  // 2F0
+    void* backgroundThread;  // 2F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee45a0_self) == 0x2F8, "Struct_140ee45a0_self layout");
 }
@@ -99,7 +99,7 @@ struct Struct_140ee45e0_self {
     unsigned char _pad_0[0x2D8];
     unsigned int backgroundLoadStatus;  // 2D8
     unsigned char _pad_2DC[0x14];
-    void* unk2F0;  // 2F0
+    void* backgroundThread;  // 2F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee45e0_self) == 0x2F8, "Struct_140ee45e0_self layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_140ee50f0_scrap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee50f0_scrap {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char linkIds[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee50f0_scrap) == 0x20, "Struct_140ee50f0_scrap layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_140ee5390_bsr34_tls9c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee5390_bsr34_tls9c0 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* linkIds;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee5390_bsr34_tls9c0) == 0x10, "Struct_140ee5390_bsr34_tls9c0 layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_140ee53f0_bsr34_tls9b8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee53f0_bsr34_tls9b8 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* linkIdCounts;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee53f0_bsr34_tls9b8) == 0x10, "Struct_140ee53f0_bsr34_tls9b8 layout");
 }
@@ -150,7 +150,7 @@ namespace {
 // Struct_140ee5430_scrap_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee5430_scrap_3 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee5430_scrap_3) == 0x1C, "Struct_140ee5430_scrap_3 layout");
 }
@@ -159,7 +159,7 @@ namespace {
 struct Struct_140ee5430_scrap_2 {
     unsigned char _pad_0[0x8];
     char* items;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ee5430_scrap_2) == 0x18, "Struct_140ee5430_scrap_2 layout");
@@ -255,7 +255,7 @@ namespace {
 // Struct_140ee70c0_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee70c0_parent {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short retval;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -369,9 +369,9 @@ namespace {
 // Struct_140ee8830_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee8830_target {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee8830_target) == 0x20, "Struct_140ee8830_target layout");
 }
@@ -454,7 +454,7 @@ unsigned int NiStream::UpdateLoadStateAndGetProgress(void* outRatios__p) {
         } else {
             unsigned int duration = self->duration;  // src: GUESS (medium)
             *(float*)outRatios = (float)progress / (float)duration;
-            ((Struct_140ee4480_outRatios_2*)outRatios)->unk04 =
+            ((Struct_140ee4480_outRatios_2*)outRatios)->linkProgress =
                 (float)(self->link + self->postLink) /
                 (float)(2 * duration);
         }
@@ -470,7 +470,7 @@ unsigned int NiStream::ProcessPendingStateCompletion() {
     Struct_140ee45a0_self* self /* src: GUESS (high) */ = (Struct_140ee45a0_self*)this;
     unsigned int calleeResult;  // src: GUESS (high)
     if (self->backgroundLoadStatus == 4) {
-        calleeResult = NiThread_Resume_Thunk(self->unk2F0);
+        calleeResult = NiThread_Resume_Thunk(self->backgroundThread);
         self->backgroundLoadStatus = 1;
     }
     return calleeResult;  // src: GUESS (low)
@@ -483,7 +483,7 @@ unsigned NiStream::Deactivate() {
     Struct_140ee45e0_self* self /* src: GUESS (medium) */ = (Struct_140ee45e0_self*)this;
     unsigned state = self->backgroundLoadStatus;  // src: GUESS (high) prior state, returned to caller
     if (state == 4) {
-        state = NiThread_Resume_Thunk(self->unk2F0);
+        state = NiThread_Resume_Thunk(self->backgroundThread);
         self->backgroundLoadStatus = 2;
     } else if (state == 1) {
         self->backgroundLoadStatus = 2;
@@ -559,7 +559,7 @@ void NiStream::ReadLinkID() noexcept {
     Functor functor;  // src: GUESS (medium)
     functor.vtbl = vtbl_1417efb40;
     functor.owner = scrap;
-    uint32_t index = BSTArrayBase_AddUninitialized(((Struct_140ee50f0_scrap*)scrap)->unk18, &functor, scrap->unk10, 4);  // src: GUESS (medium)
+    uint32_t index = BSTArrayBase_AddUninitialized(((Struct_140ee50f0_scrap*)scrap)->linkIds, &functor, scrap->unk10, 4);  // src: GUESS (medium)
     if (index != 0xffffffffu) {
         ((unsigned*)scrap->unk08)[(unsigned long long)index] = value;
     }
@@ -586,7 +586,7 @@ void* NiStream::GetObjectFromLinkID() {
     NiStreamData* s = (NiStreamData*)this;
     unsigned cursor = s->linkCursor;  // src: GUESS (high) read before advancing
     s->linkCursor = cursor + 1;
-    unsigned* linkIds = (unsigned int*)((Struct_140ee5390_bsr34_tls9c0*)bsr34_tls9c0)->unk08;  // src: GUESS (medium) id list from TLS
+    unsigned* linkIds = (unsigned int*)((Struct_140ee5390_bsr34_tls9c0*)bsr34_tls9c0)->linkIds;  // src: GUESS (medium) id list from TLS
     unsigned linkId = linkIds[cursor];  // src: GUESS (medium) id at cursor
     if (linkId == 0xFFFFFFFF) return 0;  // -1 marks end of links
     return s->objs.data[linkId];
@@ -599,7 +599,7 @@ unsigned NiStream::GetNumberOfLinkIDs() {
     SKD_FN(140ee53f0);
     unsigned idx = this->linkBlockIndex;  // src: GUESS (high) (cursor value before post-increment)
     this->linkBlockIndex = idx + 1;
-    return ((unsigned*)((Struct_140ee53f0_bsr34_tls9b8*)bsr34_tls9b8)->unk08)[idx];
+    return ((unsigned*)((Struct_140ee53f0_bsr34_tls9b8*)bsr34_tls9b8)->linkIdCounts)[idx];
 }
 
 // sub_140ee5430  name: NiStream::SetNumberOfLinkIDs  // src: FO4_PDB (order: between 140ee5390 and 140ee57a0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 114, here 117)
@@ -617,7 +617,7 @@ __int64 NiStream::SetNumberOfLinkIDs(unsigned value /* src: GUESS (medium) */) {
         functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.p = (char*)scrap;
         // BSTArray slot reservation (sub_140ce0a20); 0xFFFFFFFF signals failure
-        unsigned index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_140ee5430_scrap_3*)scrap)->unk18, &functor, scrap->unk10, 4);  // src: GUESS (medium)
+        unsigned index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_140ee5430_scrap_3*)scrap)->count, &functor, scrap->capacity, 4);  // src: GUESS (medium)
         __int64 result = index;  // src: GUESS (medium)
         if (index != 0xFFFFFFFFu) {
             Opaque_140ee5430_items* items = (Opaque_140ee5430_items*)scrap->items;  // src: GUESS (medium)
@@ -1043,7 +1043,7 @@ long long NiStream::SetSelectiveUpdateFlagsTTTFRecursive(void* node /* src: GUES
         unsigned childIndex = 0;  // src: GUESS (medium)
         if ((unsigned short)childIndex < parent->retval) {
             do {
-                Opaque_140ee70c0_child* child = (Opaque_140ee70c0_child*)((void**)parent->unk118)[childIndex];  // src: GUESS (medium)
+                Opaque_140ee70c0_child* child = (Opaque_140ee70c0_child*)((void**)parent->children)[childIndex];  // src: GUESS (medium)
                 if (child)
                     NiStream_SetSelectiveUpdateFlagsTTTFRecursive(context, child);
                 retval = parent->retval;
@@ -1217,7 +1217,7 @@ int NiStream::WriteByte(void* arg__p) {
     Opaque_140ee8830_arg* arg /* src: GUESS (low) */ = (Opaque_140ee8830_arg*)arg__p;
     Struct_140ee8830_target* target = (Struct_140ee8830_target*)self->oStr;  // src: GUESS (low)
     int flag = 1;  // src: GUESS (medium) passed by pointer to the callee
-    int result = (((int (*)(void*, void*, int, int*, int))target->unk18))(target, arg, 1, &flag, 1);
-    target->unk08 += result;
+    int result = (((int (*)(void*, void*, int, int*, int))target->writeFn))(target, arg, 1, &flag, 1);
+    target->position += result;
     return result;
 }

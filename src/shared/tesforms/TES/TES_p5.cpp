@@ -30,7 +30,7 @@ namespace {
 // Struct_1401a30a0_sky: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401a30a0_sky {
     unsigned char _pad_0[0x1BC];
-    int unk1BC;  // 1BC
+    int mode;  // 1BC  src: GUESS (low) (field of Sky)
 };
 static_assert(sizeof(Struct_1401a30a0_sky) == 0x1C0, "Struct_1401a30a0_sky layout");
 }
@@ -397,7 +397,7 @@ void TES::LeaveInterior(float* pos) {
     }
     sub_14150f340(g_pMainShadowSceneNode, true, true);  // retail 0x1401a3692: r8b = 1, edx = r8b
     Opaque_1401a30a0_sky* sky = (Opaque_1401a30a0_sky*)(*(char**)&self->sky);  // src: GUESS (low) (TES+0x100 sky)
-    if (((Struct_1401a30a0_sky*)sky)->unk1BC != 0) {
+    if (((Struct_1401a30a0_sky*)sky)->mode != 0) {
         char isWet = 0;  // src: GUESS (low)
         int lodMode = 3;  // src: GUESS (low)
         u64 waterPlane = zeroValue;  // src: GUESS (low)

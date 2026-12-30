@@ -6,7 +6,7 @@ namespace {
 // Struct_1414dc070_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dc070_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -64,14 +64,14 @@ struct Item {
 
 extern "C" void sub_1414dc070(Struct_1414dc070_self* self /* src: GUESS (high) */, bool releaseBuffer /* src: GUESS (medium) */) {
     uint32_t count = self->count;  // src: GUESS (medium)
-    Item** begin = (Item**)self->unk08;  // src: GUESS (medium)
+    Item** begin = (Item**)self->items;  // src: GUESS (medium)
     if (count) {
         Item** end = begin + count;  // src: GUESS (medium)
         for (Item** it = begin; it != end; ++it) {  // src: GUESS (high)
             delete *it;
         }
         // Reload the element pointer: the loop above may have changed it.
-        begin = (Item**)self->unk08;
+        begin = (Item**)self->items;
     }
     if (begin) {
         if (releaseBuffer) {

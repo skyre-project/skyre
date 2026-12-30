@@ -8,8 +8,8 @@ namespace {
 // Struct_14014f490_arData: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14014f490_arData {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    float unk0C;                        // 0C
+    int skill;                          // 08  src: GUESS (medium)
+    float experience;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014f490_arData) == 0x10, "Struct_14014f490_arData layout");
 }
@@ -28,10 +28,10 @@ extern float DAT_142076700;
 extern "C" unsigned long long sub_14014f490(IngredientItem* item /* src: GUESS (low) */, Opaque_14014f490_param_2* arData /* name src: FO4_PDB */) {
     char cVar1 = vcall<0x2e8, char>((void*)item);
     if (cVar1 != 0) return 0;
-    ((Struct_14014f490_arData*)arData)->unk08 = 0x10;
+    ((Struct_14014f490_arData*)arData)->skill = 0x10;
     float fVar2 = IngredientItem_fSkillUseModifier;
     if (IngredientItem_fSkillUseModifier == -1.0f) fVar2 = fDefaultIngredientSkillUseModifier;
     float t = item->CalculateTotalGoldValue(0);
-    ((Struct_14014f490_arData*)arData)->unk0C = t * fVar2;
+    ((Struct_14014f490_arData*)arData)->experience = t * fVar2;
     return 1;
 }

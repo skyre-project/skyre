@@ -46,7 +46,7 @@ struct Struct_RefRel_p {
 namespace {
 // Struct_1405bd8f0_g_EffectSetting_InitItemImpl_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405bd8f0_g_EffectSetting_InitItemImpl_data_el {
-    unsigned int unk00;                 // 00
+    unsigned int flags;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];         // 04
 };
 }
@@ -125,7 +125,7 @@ void DetectLifeEffect::Update_1405bd8f0(float afSecondsElapsed /* name src: FO4_
         unsigned casterHandle = self->caster;  // src: GUESS (medium)
         Actor* casterRef = 0;  // src: GUESS (medium)
         if (self->spell &&
-            (*(unsigned*)&((Struct_1405bd8f0_g_EffectSetting_InitItemImpl_data_el*)g_EffectSetting_InitItemImpl_data)[(size_t)(self->effect->baseEffect->data.archetype)].unk00 & 0x80)) {
+            (*(unsigned*)&((Struct_1405bd8f0_g_EffectSetting_InitItemImpl_data_el*)g_EffectSetting_InitItemImpl_data)[(size_t)(self->effect->baseEffect->data.archetype)].flags & 0x80)) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&casterHandle, (char**)&casterRef);
             Actor* resolvedRef = casterRef;  // src: GUESS (medium)
             refGuard.p = (char*)resolvedRef;
@@ -193,7 +193,7 @@ bool DetectLifeEffect::CheckTarget(void* arArgs__p) {
 DetectLifeEffect* DetectLifeEffect::Instantiate(TESObjectREFR* ctxA /* src: GUESS (low) */, MagicItem* ctxB /* src: GUESS (low) */, long long ctxC /* src: GUESS (low) */) {
     SKD_FN(1405c5940);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    volatile int* tagSlot = (volatile int*)&tlsBase->allocTag;  // src: GUESS (medium)
+    volatile int* tagSlot = (volatile int*)&tlsBase->memContext;  // src: GUESS (medium)
     TagScope_1405c5940 tagScope(tagSlot, 0x5F);  // src: GUESS (low)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

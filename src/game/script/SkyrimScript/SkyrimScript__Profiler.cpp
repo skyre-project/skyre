@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_1409c4190_lockHandle) == 0x8, "Struct_1409c4190_lock
 namespace {
 // Struct_1409c43f0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c43f0_e {
-    unsigned int unk00;  // 00
+    unsigned int stackID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long log;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c43f0_e) == 0x18, "Struct_1409c43f0_e layout");
@@ -306,8 +306,8 @@ long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medi
         if (tbl) {
             Struct_1409c43f0_e* e = (Struct_1409c43f0_e*)((char*)tbl + 0x18ULL * (hash & (unsigned)(*(int*)((char*)this + 0x1C) - 1)));
             while (e->next != 0) {
-                if (e->unk00 == id) {
-                    payload = e->unk08;
+                if (e->stackID == id) {
+                    payload = e->log;
                     BSTHashMap_Erase_c6040(&this->stackLogs, &idCopy);
                     if (payload) {
                         SkyrimScript_Log_Close((void*)payload);

@@ -8,7 +8,7 @@ namespace {
 // Struct_14104db50_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104db50_rec {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104db50_rec) == 0x28, "Struct_14104db50_rec layout");
 }
@@ -43,7 +43,7 @@ extern "C" int sub_14104db50(bhkNiCollisionObject* owner /* src: GUESS (low) */,
     unsigned filter = query->filter;  // src: GUESS (low)
     unsigned want = query->want;  // src: GUESS (low)
     Struct_14104db50_rec* rec = (Struct_14104db50_rec*)*(char**)&refObj->referencedObject;  // src: GUESS (medium)
-    Struct_14104db50_flagsBase* flagsBase = (Struct_14104db50_flagsBase*)(rec ? (char*)&rec->unk20 : (char*)0);  // src: GUESS (medium)
+    Struct_14104db50_flagsBase* flagsBase = (Struct_14104db50_flagsBase*)(rec ? (char*)&rec->collidable : (char*)0);  // src: GUESS (medium)
     if (flagsBase)
         flags = flagsBase->flags;
     unsigned masked = flags & 0x7f;  // src: GUESS (medium)

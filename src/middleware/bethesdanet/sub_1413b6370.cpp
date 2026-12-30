@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1413b6370_unk148) == 0x80, "Struct_1413b6370_unk148 
 namespace {
 // Struct_1413b6370_cs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b6370_cs {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char criticalSection[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1413b6370_cs) == 0x18, "Struct_1413b6370_cs layout")
 namespace {
 // Struct_1413b6370_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b6370_q {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     char* callable;                        // 08  src: GUESS (medium)
     void* callableDeleter;                        // 10  src: GUESS (medium)
     void* callableStorage;                        // 18  src: GUESS (medium)
@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_1413b6370_q) == 0x4D0, "Struct_1413b6370_q layout");
 namespace {
 // Struct_1413b6370_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b6370_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned char jobCollection[0xC8];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* jobQueue;                        // E0  src: GUESS (medium)
@@ -133,12 +133,12 @@ struct Holder {
 extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* req /* src: GUESS (medium) */, void* a3, long long* initialValue /* src: GUESS (low) */, long long* callback /* src: GUESS (low) */) {
     bnet_TaskList_ctor(self);
     char* unk18 = (char*)&self->jobCollection;
-    self->unk00 = vtbl_141ae8860;
+    self->vtbl = vtbl_141ae8860;
     *(void**)unk18 = vtbl_141ae88b0;
     self->jobQueue = vtbl_141ae8830;
     self->unkE8 = 0;
     EHVectorConstructorIterator(&self->jobLists, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
-    self->unk00 = vtbl_141ae88c0;
+    self->vtbl = vtbl_141ae88c0;
     *(void**)unk18 = vtbl_141ae8910;
     Struct_1413b6370_sub* sub = (Struct_1413b6370_sub*)&self->asyncOperation;
     bnet_AsyncOperation_ctor(sub);
@@ -146,11 +146,11 @@ extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* req /* src: GU
     sub->proxy = 0;
     Struct_1413b6370_cs* cs = (Struct_1413b6370_cs*)g_bnet_ModDetails_dtor_pItem(0x38);
     cs->refCount = 1;
-    cs->unk00 = vtbl_141ae87c8;
+    cs->vtbl = vtbl_141ae87c8;
     bnet_CriticalSection_ctor(&cs->criticalSection);
     sub->state = (char*)cs;
     sub->unk20 = 0;
-    self->unk00 = vtbl_141b05848;
+    self->vtbl = vtbl_141b05848;
     *(void**)unk18 = vtbl_141b05898;
     sub->vtbl = vtbl_141b058a8;
     self->callback = callback[0];
@@ -180,7 +180,7 @@ extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* req /* src: GU
     q->unk2C0 = 0;
     q->unk4C0 = 0;
     q->unk4C8 = 0;
-    q->unk00 = vtbl_141ad7ed8;
+    q->vtbl = vtbl_141ad7ed8;
     FnOwner callbackHolder = {(char*)q, bnet_DeleteObject_a8fe0};
     void* r = g_bnet_ModDetails_dtor_pItem(0x23040);
     FnOwner requestOwner = {bnet_Account_RetrieveExternalAccountRequest_ctor(r, req, a3, &callbackHolder), bnet_DeleteObject_b61e0};

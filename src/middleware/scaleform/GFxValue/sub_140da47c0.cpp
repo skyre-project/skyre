@@ -8,7 +8,7 @@ namespace {
 // Struct_140da47c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140da47c0_a1 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da47c0_a1) == 0x70, "Struct_140da47c0_a1 layout");
 }
@@ -23,7 +23,7 @@ extern "C" void** sub_140da47c0(GVClass_141a31270* self, GASEnvironment* environ
     GASObject_ctor_10f50((void**)self, (char*)environment);
     ((void**)self)[0] = GASColorTransformObject_vftable;
     self->objectInterface = GASColorTransformObject_vftable_GASObjectInterface;
-    GRenderer_Cxform_ctor((char*)((Struct_140da47c0_a1*)self)->unk68);
+    GRenderer_Cxform_ctor((char*)((Struct_140da47c0_a1*)self)->colorTransform);
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)(void*)environment->StringContext_pContext, 0x10);
     GASObject_Set_proto(&self->objectInterface, (long long*)(void**)&environment->StringContext_pContext, (char*)protoObj);
     return (void**)self;

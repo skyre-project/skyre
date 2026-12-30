@@ -10,7 +10,7 @@ namespace {
 // Struct_1415d0650_group: NamedObjectRecord with the members this function uses; src: SHAPE (unk<offset>)
 struct Struct_1415d0650_group {
     unsigned char _pad_0[0x60];
-    BSStringRaw unk60;  // 60  its name
+    BSStringRaw name;  // 60  its name  src: GUESS (medium)
     unsigned char _pad_70[0x58];
     msvc::Vector<msvc::String> tags;  // C8  its tags  src: GUESS (low)
     unsigned char _pad_E0[0x18];
@@ -65,11 +65,11 @@ __forceinline NamedObjectRecord* FindGroup(const BSStringRaw& name) {
 
 __forceinline NamedObjectRecord* FindOrAddGroup(const Struct_1415d0650_group* source) {
     BSStringRaw name;  // src: GUESS (high)
-    name.Construct(source->unk60.data);
+    name.Construct(source->name.data);
     NamedObjectRecord* group = FindMarketplaceCollection(&name);  // src: GUESS (high)
     if (!group) {
         BSStringRaw copy;  // src: GUESS (high)
-        copy.Construct(source->unk60.data);
+        copy.Construct(source->name.data);
         group = GetOrCreateNamedRecord(&copy);
         group->operator=((NamedObjectRecord*)source);
     }
@@ -83,7 +83,7 @@ extern "C" void sub_1415d0650(MarketplaceCategory* category /* src: GUESS (high)
         AddTag(&groups->first[i], category->tag.Data());
 
         BSStringRaw name;  // src: GUESS (high)
-        name.Construct(groups->first[i].unk60.data);
+        name.Construct(groups->first[i].name.data);
         NamedObjectRecord* group = FindGroup(name);  // src: GUESS (high)
         if (!group)
             group = FindOrAddGroup(&groups->first[i]);

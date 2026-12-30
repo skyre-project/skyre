@@ -34,8 +34,8 @@ namespace {
 // Struct_1405dcb90_enchantVisuals: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405dcb90_enchantVisuals {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* enchantEffectArt;                        // 20  src: GUESS (medium)
+    void* enchantShader;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405dcb90_enchantVisuals) == 0x30, "Struct_1405dcb90_enchantVisuals layout");
 }
@@ -136,14 +136,14 @@ WeaponEnchantmentController* WeaponEnchantmentController::Construct(Opaque_1405d
     else if (magicItem->data.enchantVisuals == nullptr)
         cachedA = magicItem->data.enchantShader;
     else
-        cachedA = (TESEffectShader*)((Struct_1405dcb90_enchantVisuals*)magicItem->data.enchantVisuals)->unk28;
+        cachedA = (TESEffectShader*)((Struct_1405dcb90_enchantVisuals*)magicItem->data.enchantVisuals)->enchantShader;
     ((void**)this)[3] = cachedA;
     BGSArtObject* cachedB = 0;  // src: GUESS (low) second cached pointer, stored in this[4]
     if (magicItem != 0) {
         if (magicItem->data.enchantVisuals == nullptr)
             cachedB = magicItem->data.enchantEffectArt;
         else
-            cachedB = (BGSArtObject*)((Struct_1405dcb90_enchantVisuals*)magicItem->data.enchantVisuals)->unk20;
+            cachedB = (BGSArtObject*)((Struct_1405dcb90_enchantVisuals*)magicItem->data.enchantVisuals)->enchantEffectArt;
     }
     ((void**)this)[4] = cachedB;
     unsigned char flag;  // src: GUESS (medium) true when target is the singleton and its predicate holds

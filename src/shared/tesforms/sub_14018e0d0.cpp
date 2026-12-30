@@ -7,7 +7,7 @@
 namespace {
 // Struct_14018e0d0_outForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018e0d0_outForm {
-    void* unk00;  // 00
+    void* message;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018e0d0_outForm) == 0x8, "Struct_14018e0d0_outForm layout");
 }
@@ -23,6 +23,6 @@ extern "C" bool sub_14018e0d0(BGSLoadGameBuffer* lookupName /* src: GUESS (low) 
     int formKey = 0;  // src: GUESS (medium) (filled by sub_140637ab0, passed to sub_1401e5860)
     bool found = lookupName->ReadTag3(&formKey);  // src: GUESS (medium) (return value is the function result)
     TESForm* form = TESForm_GetFormByNumericID(formKey);  // src: GUESS (low)
-    outForm->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSMessage_TypeDescriptor, 0);  // src: GUESS (low)
+    outForm->message = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSMessage_TypeDescriptor, 0);  // src: GUESS (low)
     return found;  // src: GUESS (low)
 }

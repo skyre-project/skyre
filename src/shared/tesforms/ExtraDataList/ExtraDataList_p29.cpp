@@ -12,7 +12,7 @@ namespace {
 // Struct_140171690_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140171690_e {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long ammo;                    // 10  src: GUESS (low) (field of ExtraAmmo)
     int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -45,7 +45,7 @@ void ExtraDataList::SetExtraAmmo(long long ptr /* src: GUESS (low) */, int cnt /
             }
             this->Add(n);
         } else {
-            e->unk10 = ptr;
+            e->ammo = ptr;
             e->count = cnt;
         }
     }

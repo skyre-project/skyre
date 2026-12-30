@@ -10,7 +10,7 @@ namespace {
 // Struct_140a47370_a2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140a47370_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* animGraphHolder;  // 38  src: GUESS (medium)
 };
 }
 struct BSScript__IVirtualMachine;
@@ -36,7 +36,7 @@ extern "C" char sub_140a47370(BSScript__Internal__VirtualMachine* obj /* src: GU
         TmpGuard guard;  // src: GUESS (low)
         BSFixedString_ctor_b1040(&guard.v, argsSrc);
         // holder vtable slot 1 (+8); the holder's type is not in the shown headers
-        char result = ((char (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)&(((Struct_140a47370_a2*)self)->unk38))->NotifyAnimationGraph)(&(((Struct_140a47370_a2*)self)->unk38), &guard.v);  // src: GUESS (low)
+        char result = ((char (*)(void*, void*))(*(const IAnimationGraphManagerHolder_vtbl**)&(((Struct_140a47370_a2*)self)->animGraphHolder))->NotifyAnimationGraph)(&(((Struct_140a47370_a2*)self)->animGraphHolder), &guard.v);  // src: GUESS (low)
         return result;
     }
     // actor path forwards to SkyrimScript::DispatchByItemName (known name)

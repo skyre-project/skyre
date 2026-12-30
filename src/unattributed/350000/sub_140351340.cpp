@@ -15,7 +15,7 @@ namespace {
 // Struct_140351340_spellForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140351340_spellForm {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140351340_spellForm) == 0x38, "Struct_140351340_spellForm layout");
 }
@@ -55,7 +55,7 @@ extern "C" char sub_140351340(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 *((long long*)afReturnValue) = 0x3FF0000000000000LL;
                 ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) log sink
                 char* actorName = ((char* (*)(char*))TESObjectREFR_GetBaseFullName)((char*)actor);  // src: GUESS (medium) actor name
-                char* formObj = (char*)&spellForm->unk30;  // src: GUESS (medium) form sub-object
+                char* formObj = (char*)&spellForm->fullName;  // src: GUESS (medium) form sub-object
                 char* formVt = *(char**)formObj;  // src: GUESS (medium) vtable of form sub-object
                 const char* formName = (*(const char* (**)(char*))(formVt + 0x28))(formObj);  // src: GUESS (medium) spell name
                 ConsoleLog_PrintLine(logger, str_SpellSAddedToS, (void*)formName, (void*)actorName);
@@ -84,7 +84,7 @@ extern "C" char sub_140351340(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             } else {
                 ConsoleLog* logger2 = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) log sink
                 char* actorName2 = ((char* (*)(char*))TESObjectREFR_GetBaseFullName)((char*)actor);  // src: GUESS (medium) actor name
-                char* formObj3 = (char*)&spellForm->unk30;  // src: GUESS (medium) form sub-object
+                char* formObj3 = (char*)&spellForm->fullName;  // src: GUESS (medium) form sub-object
                 char* formVt3 = *(char**)formObj3;  // src: GUESS (medium) vtable of form sub-object
                 const char* formName3 = (*(const char* (**)(char*))(formVt3 + 0x28))(formObj3);  // src: GUESS (medium) spell name
                 ConsoleLog_PrintLine(logger2, str_SpellSNotAddedToS, (void*)formName3, (void*)actorName2);

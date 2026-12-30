@@ -10,7 +10,7 @@
 namespace {
 // Struct_14122c610_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122c610_self {
-    void* unk00;  // 00
+    void* movementState;  // 00  src: GUESS (medium)
 };
 }
 extern "C" char DAT_141ac8820[];
@@ -48,7 +48,7 @@ bool MovementHandlerAgentDirectionPassThrough::UpdateSmallDelta(Struct_14122c610
     M3 desiredRotation;  // src: GUESS (high) (matrix filled by sub_14120e350)
     M3 resultRotation;  // src: GUESS (high) (product desiredRotation * currentRotation)
 
-    IMovementState_GetRotation(((Struct_14122c610_self*)self)[-1].unk00, &currentRotation);
+    IMovementState_GetRotation(((Struct_14122c610_self*)self)[-1].movementState, &currentRotation);
 
     float m1_0 = currentRotation.m[0];  // src: GUESS (medium)
     float m1_1 = currentRotation.m[1];  // src: GUESS (medium)

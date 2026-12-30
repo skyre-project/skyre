@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140df6fd0_unk40) == 0x40, "Struct_140df6fd0_unk40 la
 namespace {
 // Struct_140df6fd0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df6fd0_p {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;                        // 20
     int parseFlags;                          // 28  src: GUESS (medium)
@@ -87,7 +87,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void* sub_140df6fd0(GFxLoadProcess* self, GVClass_141a2ddb8* pdataDef, GFxLoadStates* pstates, int loadFlags) {
     Struct_140df6fd0_p* p = (Struct_140df6fd0_p*)self;
     GFxLoaderTask_ctor(self, pstates, 0x20001);
-    p->unk00 = vtbl_141a3c310;
+    p->vtbl = vtbl_141a3c310;
     p->unk20 = vtbl_141a3c328;
     p->unk30 = 0;
     p->loadData = 0;

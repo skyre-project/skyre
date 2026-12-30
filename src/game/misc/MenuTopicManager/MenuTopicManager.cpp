@@ -119,7 +119,7 @@ namespace {
 // Struct_1405ee910_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ee910_handle {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Character)
 };
 static_assert(sizeof(Struct_1405ee910_handle) == 0x78, "Struct_1405ee910_handle layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_1405f0a50_foundObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f0a50_foundObj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f0a50_foundObj) == 0x1B, "Struct_1405f0a50_foundObj layout");
 }
@@ -174,7 +174,7 @@ static_assert(sizeof(Struct_1405f1560_key) == 0x1B, "Struct_1405f1560_key layout
 namespace {
 // Struct_1405ee360_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ee360_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
     unsigned char criticalSection[0x40];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MenuTopicManager)
@@ -218,8 +218,8 @@ namespace {
 // Struct_1405ee850_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ee850_outObj {
     unsigned char _pad_0[0x20];
-    Struct_1405ee850_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1405ee850_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ee850_outObj) == 0x30, "Struct_1405ee850_outObj layout");
 }
@@ -717,7 +717,7 @@ namespace {
 // Struct_1405f0730_runObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f0730_runObj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f0730_runObj) == 0x1B, "Struct_1405f0730_runObj layout");
 }
@@ -885,7 +885,7 @@ MenuTopicManager* MenuTopicManager::ctor() {
     SKD_FN(1405ee360);
     Struct_1405ee360_self* self /* src: GUESS (high) */ = (Struct_1405ee360_self*)this;
     MenuTopicManager_pInstance = (&self->unk10) ? (char*)self : 0;
-    self->unk00 = MenuTopicManager_vftable;
+    self->vtbl = MenuTopicManager_vftable;
     *(void**)&this->unk08 = MenuTopicManager_vftable_BSTEventSink;
     this->selectedResponseNode = 0;
     this->dialogueList = nullptr;
@@ -930,9 +930,9 @@ long long MenuTopicManager::ProcessEvent(MenuOpenCloseEvent* request /* src: GUE
             this->isStoppingDialogue = false;
             if (refObj) {
                 // drop the reference taken by the lookup; release when the count hits zero
-                long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1);  // src: GUESS (medium) value before decrement
+                long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium) value before decrement
                 if (((oldRefCount - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&refObj->unk20)->DeleteThis();
+                    ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
             }
         }
     } catch (...) {
@@ -981,7 +981,7 @@ void MenuTopicManager::ClearData() {
             resetOwner = true;
         } else {
             char* ownerCheck = (handle->formType == 0x3e) ? (char*)handle : 0;  // src: GUESS (low)
-            if (ownerCheck || !sub_14016e0c0(((Struct_1405ee910_handle*)handle)->unk70))
+            if (ownerCheck || !sub_14016e0c0(((Struct_1405ee910_handle*)handle)->extraList))
                 resetOwner = true;
         }
     }
@@ -1459,7 +1459,7 @@ bool MenuTopicManager::GetSpeakerAsActor(void** outObj /* src: GUESS (medium) */
     RefGuard_1405f0a50 lookupGuard;  // src: GUESS (medium) (releases the lookup reference on exit)
     lookupGuard.p = (char*)foundObj;
     char* storedObj = 0;  // src: GUESS (medium) (value stored to *outObj, null unless tag matches)
-    if (foundObj && foundObj->unk1A == 0x3E)
+    if (foundObj && foundObj->formType == 0x3E)
         storedObj = (char*)foundObj;
     *outObj = storedObj;
     bool wasStored = storedObj != 0;  // src: GUESS (medium) (true if the object was stored)
@@ -1475,7 +1475,7 @@ long long MenuTopicManager::SetTargetFromHandle(TESTopic* other /* src: GUESS (l
         Struct_1405f0a50_foundObj* handleRef = 0;  // src: GUESS (medium) (ref resolved from this+0x68)
         BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&handleRef);
         long long result = (long long)handleRef;  // src: GUESS (low) (return value, defaults to the resolved ref)
-        if (handleRef && handleRef->unk1A == 0x3E)
+        if (handleRef && handleRef->formType == 0x3E)
             validRef = (Struct_1405f1110_validRef*)handleRef;
         if (handleRef) {
             // Drop the reference; the last release calls the object's destructor slot.
@@ -1873,7 +1873,7 @@ void MenuTopicManager::UpdateSpeaker() {
         }
     }
     if (runObj) {
-        if (this->menuOpen || runObj->unk1A != 0x3e)
+        if (this->menuOpen || runObj->formType != 0x3e)
             ((TESBoundObject*)runObj)->GetActivateText(nullptr, nullptr);
     }
 }

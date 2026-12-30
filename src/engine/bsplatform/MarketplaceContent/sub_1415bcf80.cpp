@@ -8,7 +8,7 @@
 namespace {
 // Struct_1415bcf80_nameHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bcf80_nameHandle {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bcf80_nameHandle) == 0x8, "Struct_1415bcf80_nameHandle layout");
 }
@@ -33,7 +33,7 @@ struct SlotGuard {
 
 extern "C" bool sub_1415bcf80(Opaque_1415bcf80_ctx* ctx /* src: GUESS (low) */, Struct_1415bcf80_nameHandle* nameHandle /* src: GUESS (medium) */) {
     SlotGuard guard(((void**)nameHandle));  // src: GUESS (low)
-    void* handle = nameHandle->unk00;  // src: GUESS (medium)
+    void* handle = nameHandle->name;  // src: GUESS (medium)
     const char* name = str_Empty_19;  // src: GUESS (high)
     if (handle)
         name = (const char*)handle;
@@ -42,7 +42,7 @@ extern "C" bool sub_1415bcf80(Opaque_1415bcf80_ctx* ctx /* src: GUESS (low) */, 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(handle, 0);
-        nameHandle->unk00 = nullptr;
+        nameHandle->name = nullptr;
     }
     return matches;  // src: GUESS (low)
 }

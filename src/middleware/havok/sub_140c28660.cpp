@@ -10,7 +10,7 @@ namespace {
 // Struct_140c28660_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c28660_a1 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* hkpStorageMeshShapeVtbl;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c28660_a1) == 0x28, "Struct_140c28660_a1 layout");
 }
@@ -24,7 +24,7 @@ extern "C" char DAT_141a103f0[];
 extern "C" long long sub_140c28660(hkpStorageMeshShape* self) {
     *(char**)self = hkpStorageMeshShape_vftable;
     int index = 0;
-    ((Struct_140c28660_a1*)self)->unk20 = hkpStorageMeshShape_vftable_20;
+    ((Struct_140c28660_a1*)self)->hkpStorageMeshShapeVtbl = hkpStorageMeshShape_vftable_20;
     if (self->storage.size > 0) {
         long long offset = 0;
         do {

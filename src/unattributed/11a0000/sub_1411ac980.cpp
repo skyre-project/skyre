@@ -7,9 +7,9 @@ namespace {
 // Struct_1411ac980_png_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ac980_png_ptr {
     unsigned char _pad_0[0x248];
-    unsigned short unk248;  // 248
+    unsigned short numPalette;  // 248  src: GUESS (medium)
     unsigned char _pad_24A[0x1C6];
-    unsigned int unk410;  // 410
+    unsigned int mngFeatures;  // 410  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411ac980_png_ptr) == 0x414, "Struct_1411ac980_png_ptr layout");
 }
@@ -67,8 +67,8 @@ extern "C" void sub_1411ac980(uint8_t* png_ptr /* src: GUESS (high) */, const pn
     uint8_t buf[6];  // src: GUESS (medium) (scratch bytes for the serialized color value)
 
     if (color_type == 3) {
-        uint16_t num_palette = ((Struct_1411ac980_png_ptr*)png_ptr)->unk248;  // src: GUESS (medium) (palette entry count)
-        if ((num_palette != 0 || (((Struct_1411ac980_png_ptr*)png_ptr)->unk410 & 1) == 0) &&
+        uint16_t num_palette = ((Struct_1411ac980_png_ptr*)png_ptr)->numPalette;  // src: GUESS (medium) (palette entry count)
+        if ((num_palette != 0 || (((Struct_1411ac980_png_ptr*)png_ptr)->mngFeatures & 1) == 0) &&
             back->index > num_palette) {
             png_warning_a16f0((PngReadContext*)png_ptr, "Invalid background palette index");
             return;

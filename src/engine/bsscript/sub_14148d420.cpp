@@ -6,7 +6,7 @@
 namespace {
 // Struct_14148d420_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148d420_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char element[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_14148d420_data_el) == 0x18, "Struct_14148d420_data_el layout");
@@ -16,7 +16,7 @@ extern "C" void BSScript_SimpleValue_dtor(void* rec);  // 141497120
 extern "C" void sub_14148d420(ScriptVariableRange* owner /* src: GUESS (medium) */, unsigned int firstIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (count) {
         u64 remaining = count;  // src: GUESS (high)
-        char* rec = (char*)((Struct_14148d420_data_el*)owner->data)[firstIndex].unk00;  // src: GUESS (medium)
+        char* rec = (char*)((Struct_14148d420_data_el*)owner->data)[firstIndex].element;  // src: GUESS (medium)
         do {
             BSScript_SimpleValue_dtor(rec);
             rec += 0x18;

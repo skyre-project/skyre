@@ -39,7 +39,7 @@ namespace {
 // Struct_140f8cf30_refobj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8cf30_refobj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiFloatData)
 };
 static_assert(sizeof(Struct_140f8cf30_refobj) == 0x10, "Struct_140f8cf30_refobj layout");
 }
@@ -243,7 +243,7 @@ BSTreadTransfInterpolator* BSTreadTransfInterpolator::Construct_140f8cf30(int ki
     this->lerpData = (NiFloatData*)(refobj);
     // take a reference on the referenced object (refcount at +8)
     if (refobj)
-        _InterlockedIncrement((volatile long*)((Struct_140f8cf30_refobj*)refobj)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_140f8cf30_refobj*)refobj)->_refCount);
     return this;
 }
 

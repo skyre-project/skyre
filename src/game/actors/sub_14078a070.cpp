@@ -12,7 +12,7 @@
 namespace {
 // Struct_14078a070_arr_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14078a070_arr_el {
-    void* unk00;  // 00
+    void* tempEffect;  // 00  src: GUESS (medium)
 };
 }
 struct GarbageCollector;
@@ -74,7 +74,7 @@ extern "C" unsigned long long sub_14078a070(clib::BSTArray<void>* arr /* src: GU
             n = 1;
             remaining = arr->size - (unsigned)index - 1;
             n = remaining < 1 ? (int)remaining : 1;
-            refCtrl = (NiRefObject*)*(volatile signed __int32**)&((Struct_14078a070_arr_el*)(*(char**)arr))[(unsigned long long)(unsigned)index].unk00;
+            refCtrl = (NiRefObject*)*(volatile signed __int32**)&((Struct_14078a070_arr_el*)(*(char**)arr))[(unsigned long long)(unsigned)index].tempEffect;
             if (refCtrl && _InterlockedExchangeAdd((volatile long*)&refCtrl->_refCount, -1) == 1)
                 refCtrl->DeleteThis();
             BSTArrayBase_MoveItems(&arr->size, arr->data, index,

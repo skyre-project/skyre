@@ -43,7 +43,7 @@ namespace {
 // Struct_1408ea680_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ea680_this {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char destination[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ea680_this) == 0x50, "Struct_1408ea680_this layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1408ea750_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ea750_ref {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ea750_ref) == 0x10, "Struct_1408ea750_ref layout");
 }
@@ -92,7 +92,7 @@ void* CombatPathT_Standard_Location::SaveGame_1408ea680(BGSSaveGameBuffer* write
     SKD_FN(1408ea680);
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
     CombatPathRequest_CombatPathingRequestStandard_SaveGame(&this->request, writer);
-    return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408ea680_this*)this)->unk48, writer);
+    return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408ea680_this*)this)->destination, writer);
 }
 // sub_1408ea6c0  name: CombatPathT<CombatPathRequestStandard,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 // sub_1408ea6c0: init sub-objects at +0x38/+0x48, then if [+0x14]==6 tail-call sub_1408d8fd0; else return sub-object result.
@@ -100,7 +100,7 @@ void* CombatPathT_Standard_Location::LoadGame_1408ea6c0(BGSLoadGameBuffer* r /* 
     SKD_FN(1408ea6c0);
     ((CombatPath*)this)->CombatPath::LoadGame(r);  // base CombatPath::LoadGame runs first
     CombatPathRequest_CombatPathingRequestStandard_LoadGame(&this->request, r);
-    void* sub48Result = ((void* (*)(void* self, BGSLoadGameBuffer* r))CombatPathDestinationLocation_LoadGame)(((Struct_1408ea680_this*)this)->unk48, r);  // src: GUESS (medium)
+    void* sub48Result = ((void* (*)(void* self, BGSLoadGameBuffer* r))CombatPathDestinationLocation_LoadGame)(((Struct_1408ea680_this*)this)->destination, r);  // src: GUESS (medium)
     // state 6 (raw int at +0x14) needs the post-load fixup, done as a tail call
     if ((int)this->state == 6)
         return ((void* (*)(void*))CombatPath_Queue)(this);
@@ -111,7 +111,7 @@ unsigned int CombatPathT_Standard_Location::ValidateTargetRef() {
     SKD_FN(1408ea750);
     Struct_1408ea750_ref* ref = (Struct_1408ea750_ref*)this->request;  // src: GUESS (medium)
     if (ref)
-        _InterlockedIncrement((volatile long*)ref->unk08);
+        _InterlockedIncrement((volatile long*)ref->refCount);
     bool result = CombatPathManager_QueueRequest(CombatPathManager_pInstance, (char*)this, (void**)&ref);  // src: GUESS (medium)
     RefRel g;  // src: GUESS (low)
     g.p = ref;

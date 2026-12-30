@@ -17,7 +17,7 @@
 namespace {
 // Struct_140df3650_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3650_v10 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140df3650_v10) == 0x40, "Struct_140df3650_v10 layout
 namespace {
 // Struct_140df3650_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3650_v14 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int stateType;  // 10  src: GUESS (medium)
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140df3650_v14) == 0x20, "Struct_140df3650_v14 layout
 namespace {
 // Struct_140df3650_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3650_v16 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int stateType;  // 10  src: GUESS (medium)
@@ -113,9 +113,9 @@ extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pow
     }
     Struct_140df3650_v10* stateBagObj = (Struct_140df3650_v10*)HeapAlloc(0x60);
     if (stateBagObj) {
-        stateBagObj->unk00 = vtbl_1418ef390;
+        stateBagObj->vtbl = vtbl_1418ef390;
         stateBagObj->refCount = 1;
-        stateBagObj->unk00 = vtbl_141a2aa70;
+        stateBagObj->vtbl = vtbl_141a2aa70;
         stateBagObj->unk10 = vtbl_141a2aa78;
         stateBagObj->unk20 = vtbl_141a2aaa0;
         stateBagObj->delegateState = 0;
@@ -133,10 +133,10 @@ extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pow
     if (stateBagObj) {
         Struct_140df3650_v14* object = (Struct_140df3650_v14*)HeapAlloc(0x20);
         if (object) {
-            object->unk00 = vtbl_1418ef390;
+            object->vtbl = vtbl_1418ef390;
             object->refCount = 1;
             object->stateType = 4;
-            object->unk00 = vtbl_141a9aa50;
+            object->vtbl = vtbl_141a9aa50;
             object->unk18 = vtbl_141a9aa68;
         } else {
             object = 0;
@@ -146,10 +146,10 @@ extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pow
 
         Struct_140df3650_v16* fontCache = (Struct_140df3650_v16*)HeapAlloc(0x20);
         if (fontCache) {
-            fontCache->unk00 = vtbl_1418ef390;
+            fontCache->vtbl = vtbl_1418ef390;
             fontCache->refCount = 1;
             fontCache->stateType = 0xC;
-            fontCache->unk00 = vtbl_141a3bdf8;
+            fontCache->vtbl = vtbl_141a3bdf8;
             fontCache->unk18 = 0;
         } else {
             fontCache = 0;

@@ -9,9 +9,9 @@ struct Struct_1409b7a00_node;
 namespace {
 // Struct_1409b7a00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7a00_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* refObject;                        // 08  src: GUESS (medium)
     Struct_1409b7a00_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7a00_node) == 0x18, "Struct_1409b7a00_node layout");
@@ -30,12 +30,12 @@ extern "C" unsigned int sub_1409b7a00(clib::BSTScatterTable* self, unsigned* key
         Struct_1409b7a00_node* node = &((Struct_1409b7a00_node*)buckets)[(bucketHash & (self->capacity - 1))];  // src: GUESS (medium)
         if (node->next) {
             // Walk the collision chain until the key matches or the chain wraps to the sentinel.
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return 0;
             }
-            volatile long* refObj = (volatile long*)node->unk08;  // src: GUESS (medium)
+            volatile long* refObj = (volatile long*)node->refObject;  // src: GUESS (medium)
             volatile long* prevObj = *out;  // src: GUESS (medium)
             // Only swap refcounts when the target actually changes.
             if (refObj != prevObj) {

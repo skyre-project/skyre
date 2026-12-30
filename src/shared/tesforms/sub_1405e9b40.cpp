@@ -8,7 +8,7 @@ namespace {
 // Struct_1405e9b40_targetForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e9b40_targetForm {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char soundDescriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e9b40_targetForm) == 0x28, "Struct_1405e9b40_targetForm layout");
 }
@@ -63,7 +63,7 @@ L18:
         BSSoundHandle_Stop(hPlayerStatusSoundHandle);
         BSSoundHandle_NonForwardingRelease(hPlayerStatusSoundHandle);
         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) BSAudioManager::GetSingleton
-        audioManager->GetSoundHandle((int*)hPlayerStatusSoundHandle, &targetForm->unk20, 0);
+        audioManager->GetSoundHandle((int*)hPlayerStatusSoundHandle, &targetForm->soundDescriptor, 0);
         g_UpdateHeartbeatSound_flag = 1;
         BSSoundHandle_Play(hPlayerStatusSoundHandle);
     }

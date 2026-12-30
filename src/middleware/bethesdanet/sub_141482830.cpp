@@ -4,7 +4,7 @@
 namespace {
 // Struct_141482830_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141482830_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     void* callback;                        // 28  src: GUESS (medium)
     unsigned char callbackDeleter[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -27,7 +27,7 @@ extern "C" char DAT_141afd3e0[];
 
 // Constructs/tears down an object with embedded subobjects; optionally frees it (flag bit 0).
 extern "C" char* sub_141482830(Struct_141482830_self* self, char flag) {
-    self->unk00 = DAT_141b20a88;
+    self->vtbl = DAT_141b20a88;
     self->observable = DAT_141b20ac8;
     bnet_Subscription_Detach((char*)&self->observable);
     self->unk2150 = 0;
@@ -35,12 +35,12 @@ extern "C" char* sub_141482830(Struct_141482830_self* self, char flag) {
     bnet_Buffer_Close_61830((char*)&self->unk108);
     self->observable = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->observable);
-    self->unk00 = bnet_BaseCallbackJob_SecureSocket_vftable;
+    self->vtbl = bnet_BaseCallbackJob_SecureSocket_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)
         fn(self->callback);
     self->callback = 0;
-    self->unk00 = bnet_Job_vftable;
+    self->vtbl = bnet_Job_vftable;
     if (flag & 1)
         operator_delete_sized((char*)self, 0x2198);
     return (char*)self;

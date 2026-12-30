@@ -110,7 +110,7 @@ namespace {
 namespace {
 // Struct_1406227f0_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406227f0_req {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x118];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long name;          // 120  src: GUESS (low)
     unsigned int nameLength;                // 128  src: GUESS (low)
@@ -382,7 +382,7 @@ namespace {
 // Struct_140622290_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140622290_obj {
     unsigned char _pad_0[0x254];
-    char unk254;  // 254
+    char hasSaves;  // 254  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140622290_obj) == 0x255, "Struct_140622290_obj layout");
 }
@@ -497,7 +497,7 @@ namespace {
 struct Struct_140629000_outBase {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char missingNames[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140629000_outBase) == 0x38, "Struct_140629000_outBase layout");
 }
@@ -702,7 +702,7 @@ namespace {
 // Struct_1406225b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406225b0_self {
     unsigned char _pad_0[0x64];
-    unsigned char unk64[0xB4C];         // 64  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0xB4C];         // 64  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* path;                       // BB0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406225b0_self) == 0xBB8, "Struct_1406225b0_self layout");
@@ -951,7 +951,7 @@ char BGSSaveLoadManager::Save_Impl(unsigned int saveKind /* src: GUESS (medium) 
                                     Struct_1406227f0_saveEntry* takenObj = saveEntry;  // src: GUESS (low)
                                     saveEntry = nullptr;
                                     BGSSaveLoadRequest_ctor(req, 0x40000001, 1);
-                                    req->unk00 = vtbl_14190abf8;
+                                    req->vtbl = vtbl_14190abf8;
                                     req->name = 0;
                                     req->nameLength = 0;
                                     (*(__m128i*)&req->saveDataRequest) = opDesc.lo;
@@ -1493,12 +1493,12 @@ void* BGSSaveLoadManager::Create() {
         BSWin32SaveDataSystemUtility* probeUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) same singleton, second lookup
         if (((int (*)(void*, const char*, unsigned int, unsigned int))(*(const BSSaveDataSystemUtility_vtbl**)probeUtil)->Unk_0C)(probeUtil, "Saves/", 0, 0)) {
             Struct_140622290_obj* obj = (Struct_140622290_obj*)pSaveLoadManager;  // src: GUESS (medium) the object built above
-            obj->unk254 = 1;
+            obj->hasSaves = 1;
             return obj;  // src: GUESS (low)
         }
     }
     Struct_140622290_obj* obj = (Struct_140622290_obj*)pSaveLoadManager;  // src: GUESS (medium) the object built above
-    obj->unk254 = 0;
+    obj->hasSaves = 0;
     return obj;  // src: GUESS (low)
 }
 
@@ -1789,7 +1789,7 @@ void BGSSaveLoadManager::PartitionStringList(void* src__p, void* outBase__p) {
             } else if (alt) {
                 PushPair((ArrayHeader*)outBase, resolvedName, originalName);
             } else {
-                PushSingle((ArrayHeader*)&outBase->unk30, s);
+                PushSingle((ArrayHeader*)&outBase->missingNames, s);
             }
         }
     }
@@ -1983,7 +1983,7 @@ int BGSSaveLoadManager::CloseSaveFile(void* self__p, bool createBackup /* src: G
         path = (const char*)self->path;
     int copyResult = ((int (*)(char*, size_t, const char*))strcpy_s)(destPath, 0x104, path);  // src: GUESS (low)
     if (createBackup) {
-        bool sourceFound /* src: GUESS (low) */ = crt_strstr_a97e6((char*)&self->unk64, sLocalCharacterDataPath_General) != 0;
+        bool sourceFound /* src: GUESS (low) */ = crt_strstr_a97e6((char*)&self->fileName, sLocalCharacterDataPath_General) != 0;
         BSWin32SaveDataSystemUtility* utility /* src: GUESS (medium) */ = BSWin32SaveDataSystemUtility::GetSingleton();
         bool preserveSource /* src: GUESS (low) */ = sourceFound;
         ((void (*)(void*, char*, char*, int, bool))(*(BSWin32SaveDataSystemUtility_vtbl**)utility)->PrepareFileSavePath)(utility, destPath, sourceName, createBackup, preserveSource);

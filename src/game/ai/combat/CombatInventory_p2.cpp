@@ -360,8 +360,8 @@ namespace {
 // Struct_140829b20_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140829b20_ownerRef {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x10];          // B8  src: SHAPE (embedded object: address only)
-    unsigned int unkC8;                 // C8
+    unsigned char actorValueOwner[0x10];          // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int actorStateFlags;                 // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140829b20_ownerRef) == 0xCC, "Struct_140829b20_ownerRef layout");
 }
@@ -900,10 +900,10 @@ void CombatInventory::UpdateTargetStateFromOwnerHandle() {
     }
     guard.p2 = (char*)ownerRef;
 
-    if ((ownerRef->unkC8 & 0x1E00000u) == 0xE00000u) {
+    if ((ownerRef->actorStateFlags & 0x1E00000u) == 0xE00000u) {
         s->itemRestrictions = 0xFFFFFFFFu;
     } else {
-        ActorValueOwner* actorValueOwner = (ActorValueOwner*)&ownerRef->unkB8;  // src: GUESS (low) (object holding actor values) [retyped actorValueOwner -> ActorValueOwner: GUESS (confidence: medium), read off the code]
+        ActorValueOwner* actorValueOwner = (ActorValueOwner*)&ownerRef->actorValueOwner;  // src: GUESS (low) (object holding actor values) [retyped actorValueOwner -> ActorValueOwner: GUESS (confidence: medium), read off the code]
         float actorValue = actorValueOwner->GetActorValue(0x36u);  // src: GUESS (low) (actor value 0x36)
         if (actorValue > 0.0f) {
             RefObj* firstItem = nullptr;  // src: GUESS (low) (first item in list at +0x8)

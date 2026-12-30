@@ -7,7 +7,7 @@ namespace {
 // Struct_14160fd60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160fd60_self {
     unsigned char _pad_0[0xA8];
-    void* unkA8;  // A8
+    void* textWidget;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160fd60_self) == 0xB0, "Struct_14160fd60_self layout");
 }
@@ -60,5 +60,5 @@ extern "C" void sub_14160fd60(Struct_14160fd60_self* self /* src: GUESS (low) */
         ++tokenLen;
     while (((const char*)interned)[tokenLen]);
     std_string_append_14530(tempName.Src, (const char*)interned, tokenLen);
-    UI_Text2_SetText((UI_Text2*)self->unkA8, tempName.Src);
+    UI_Text2_SetText((UI_Text2*)self->textWidget, tempName.Src);
 }

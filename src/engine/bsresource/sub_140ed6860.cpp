@@ -13,7 +13,7 @@ struct LooseFileBlockCache;
 namespace {
 // Struct_140ed6860_blockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed6860_blockPtr {
-    void* unk00;  // 00
+    void* cursor;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed6860_blockPtr) == 0x8, "Struct_140ed6860_blockPtr layout");
 }
@@ -113,7 +113,7 @@ L34:
     if (curBlockStart >= blockEnd || curBlockStart > pos || pos >= blockEnd) {
         *blockLeft = 0;
     } else {
-        blockPtr->unk00 = (void*)(pos + (unsigned long long)self->owner - curBlockStart);
+        blockPtr->cursor = (void*)(pos + (unsigned long long)self->owner - curBlockStart);
         *blockLeft = (unsigned)*blockEndField - (unsigned)pos;
     }
     return status;  // src: GUESS (low)

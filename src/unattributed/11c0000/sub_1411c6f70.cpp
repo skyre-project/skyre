@@ -7,7 +7,7 @@ namespace {
 // Struct_1411c6f70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c6f70_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c6f70_self) == 0x10, "Struct_1411c6f70_self layout");
 }
@@ -19,7 +19,7 @@ extern "C" void sub_1411c6f70(Struct_1411c6f70_self* self /* src: GUESS (low) */
     if (count == 0)
         return;
     u64 remaining = count;  // src: GUESS (high)
-    unsigned long long* entry = (unsigned long long*)(self->unk08 + (unsigned long long)start * 8);  // src: GUESS (high)
+    unsigned long long* entry = (unsigned long long*)(self->entries + (unsigned long long)start * 8);  // src: GUESS (high)
     do {
         unsigned long long* obj = (unsigned long long*)*entry;  // src: GUESS (medium)
         if (obj != 0) {

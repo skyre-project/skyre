@@ -11,7 +11,7 @@ struct TESObjectREFR;
 namespace {
 // Struct_140295d80_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140295d80_entry {
-    int unk00;  // 00
+    int formId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_140295d80_entry* next;  // 08  src: GUESS (medium)
 };
@@ -46,7 +46,7 @@ extern "C" bool sub_140295d80(Struct_140295d80* self, TESObjectREFR* obj) {
     if (self->buckets != nullptr) {
         Struct_140295d80_entry* entry = &((Struct_140295d80_entry*)self->buckets)[(unsigned long long)((self->unk0C - 1u) & hash[0])];  // src: GUESS (medium) bucket walk
         while (entry->next != 0) {
-            if (entry->unk00 == key) return false;
+            if (entry->formId == key) return false;
             entry = entry->next;
             if ((long long*)entry == (long long*)self->endMarker) break;
         }

@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140d50600_a1) == 0x28, "Struct_140d50600_a1 layout")
 namespace {
 // Struct_140d50600_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d50600_a2 {
-    Struct_140d50600_unk00* unk00;  // 00
+    Struct_140d50600_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x58];
     void* limit;  // 60  src: GUESS (medium)
 };
@@ -57,8 +57,8 @@ extern "C" void* sub_140d50600(GFxMovieRoot__MemoryContextImpl__HeapLimit* self,
         memContext = self->MemContext;
     }
     GASRefCountCollector_ForceEmergencyCollect(memContext->ASGC);
-    ((*(void**)&self->LastCollectionFootprint)) = (*(void* (**)(void*))(heap->unk00)->unkA0)(heap);
-    (*(void (**)(void*, unsigned int))(heap->unk00)->unk30)(heap, 0x20000u);
+    ((*(void**)&self->LastCollectionFootprint)) = (*(void* (**)(void*))(heap->vtbl)->unkA0)(heap);
+    (*(void (**)(void*, unsigned int))(heap->vtbl)->unk30)(heap, 0x20000u);
     void* res = heap->limit;
     ((*(void**)&self->CurrentLimit)) = res;
     return res;

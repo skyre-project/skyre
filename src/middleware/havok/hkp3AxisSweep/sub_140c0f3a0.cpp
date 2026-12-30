@@ -44,7 +44,7 @@ namespace {
 // Struct_140c0f3a0_axis: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0f3a0_axis {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int size;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c0f3a0_axis) == 0x10, "Struct_140c0f3a0_axis layout");
@@ -266,10 +266,10 @@ extern "C" void sub_140c0f3a0(hkp3AxisSweep* self, const float* shift, float* ou
         long long i, end, step;
         if (d < 0) {
             i = 1;
-            end = *(int*)&axis->unk08 - 1;
+            end = *(int*)&axis->size - 1;
             step = 1;
         } else {
-            i = *(int*)&axis->unk08 - 2;
+            i = *(int*)&axis->size - 2;
             end = 0;
             step = -1;
         }

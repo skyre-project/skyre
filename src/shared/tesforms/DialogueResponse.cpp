@@ -40,7 +40,7 @@ struct Struct_1405ed180_self {
     void* text;  // 00
     unsigned char _pad_8[0x8];
     unsigned char animFaceArchType[0x4];           // 10
-    unsigned char unk14[0x4];           // 14
+    unsigned char percent[0x4];           // 14  src: GUESS (low) (field of DialogueResponse)
     void* voice;                        // 18
     unsigned long long speakerIdle;           // 20
     unsigned long long listenIdle;           // 28
@@ -165,7 +165,7 @@ long long DialogueResponse::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (mediu
     BGSSaveGameBuffer_SaveString(buf, (const char*)self->voice, 0);
     // 32-bit values at 0x10 and 0x14
     BGSSaveGameBuffer_SaveDataEndian(buf, &self->animFaceArchType, 4, 4, 0);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk14, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->percent, 4, 4, 0);
     // single byte flag at 0x38
     BGSSaveGameBuffer_SaveDataEndian(buf, &self->useEmotion, 1, 1, 0);
     // three 64-bit values at 0x20, 0x28, 0x30

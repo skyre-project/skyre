@@ -7,7 +7,7 @@ namespace {
 // Struct_140c61840_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c61840_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char classNames[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c61840_self) == 0x98, "Struct_140c61840_self layout");
 }
@@ -29,7 +29,7 @@ extern "C" havok::InternedName** sub_140c61840(havok::ObjectTracker* self, havok
     Assign(*handle, &g_InternedStringRefCounted);
     if (!name) return handle;
 
-    unsigned char* classNames = ((Struct_140c61840_self*)self)->unk90;  // hkStringMap: name -> InternedName
+    unsigned char* classNames = ((Struct_140c61840_self*)self)->classNames;  // hkStringMap: name -> InternedName
     auto* interned = (havok::InternedName*)hkCachedHashMap_getWithDefault(classNames, name, 0);
     if (!interned) {
         interned = (havok::InternedName*)havok::AllocateObject<sizeof(havok::InternedName)>();

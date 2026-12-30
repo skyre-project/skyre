@@ -12,7 +12,7 @@ struct MemoryManager;
 namespace {
 // Struct_140ec2f70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec2f70_entry {
-    void* unk00;                        // 00
+    void* path;                        // 00  src: GUESS (medium)
     void* name;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec2f70_entry) == 0x10, "Struct_140ec2f70_entry layout");
@@ -83,7 +83,7 @@ struct ScopedBuffer {
 }
 
 extern "C" unsigned int sub_140ec2f70(Stream* stream /* src: GUESS (high) */, Struct_140ec2f70_entry* entry /* src: GUESS (high) */) {
-    Storage storage(entry->unk00);  // src: GUESS (medium) archive handle opened on entry path
+    Storage storage(entry->path);  // src: GUESS (medium) archive handle opened on entry path
     unsigned long long fileSize = 0;  // src: GUESS (high) 64-bit size written after the name
     if (BSSystemFileStorage_IsGood((BSSystemFileStorage*)storage.data)) {
         BSSystemFileStorage_RefreshFileAttributes((BSSystemFileStorage*)storage.data, &fileSize);

@@ -4,7 +4,7 @@
 namespace {
 // Struct_140861850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140861850_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -15,7 +15,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void sub_140861850(Struct_140861850_self* self /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
     unsigned int size = self->size;  // src: GUESS (medium) element count at +0x10
-    char* data = (char*)self->unk00;  // src: GUESS (medium) array base at +0x00
+    char* data = (char*)self->entries;  // src: GUESS (medium) array base at +0x00
     if (count == (int)size) {
         if (data)
             self->size = 0;

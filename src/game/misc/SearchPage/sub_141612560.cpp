@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_141612560_unkA8) == 0x5A, "Struct_141612560_unkA8 la
 namespace {
 // Struct_141612560_contentBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141612560_contentBase {
-    Struct_141612560_unk00_2* unk00;    // 00
+    Struct_141612560_unk00_2* vtbl;    // 00  src: GUESS (medium)
     char visible;                         // 08  src: GUESS (low) (field of MissingContent)
     unsigned char _pad_9[0x7];
 };
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_141612560_contentBase) == 0x10, "Struct_141612560_co
 namespace {
 // Struct_141612560_widget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141612560_widget {
-    Struct_141612560_unk00_3* unk00;  // 00
+    Struct_141612560_unk00_3* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA8];
     void* imageSlot;  // B0  src: GUESS (medium)
 };
@@ -71,7 +71,7 @@ namespace {
 // Struct_141612560_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of SearchPage at the same offsets
 struct Struct_141612560_self {
-    Struct_141612560_unk00* unk00;  // 00
+    Struct_141612560_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned char origin[0x8];           // 0C  src: GUESS (low)
     unsigned int right;                 // 14  src: GUESS (low)
@@ -224,17 +224,17 @@ extern "C" void sub_141612560(Struct_141612560_self* self /* src: GUESS (medium)
     Obj90* panel = new Obj90(((char*)self));  // src: GUESS (medium)
     self->panel = panel;
     UI_bottomBar_Initialize(panel, parent);
-    (*(void (**)(char*))(self->unk00)->unk88)((char*)self);
+    (*(void (**)(char*))(self->vtbl)->unk88)((char*)self);
 
     MissingContent* content = new MissingContent();  // src: GUESS (medium)
     self->contentBase = content;
     MissingContent_SetupUI(content, parent);
 
     Struct_141612560_contentBase* contentBase = (Struct_141612560_contentBase*)self->contentBase;  // src: GUESS (medium)
-    if ((void**)contentBase->unk00 == vtbl_141b5ba50) {
+    if ((void**)contentBase->vtbl == vtbl_141b5ba50) {
         contentBase->visible = 0;
     } else {
-        (*(void (**)(char*, unsigned))(contentBase->unk00)->unk28)((char*)contentBase, 0);
+        (*(void (**)(char*, unsigned))(contentBase->vtbl)->unk28)((char*)contentBase, 0);
     }
 
     self->hasMissingContent = (g_MemoryManager_Shutdown_bb9b0_int == 1);
@@ -271,7 +271,7 @@ found_done:
     rect.zero = 0;
     rect.w = w;
     rect.h = h;
-    (*(void (**)(char*, void*))(widget->unk00)->unk40)((char*)widget, &rect);
+    (*(void (**)(char*, void*))(widget->vtbl)->unk40)((char*)widget, &rect);
 
     ((Struct_141612560_unkA8*)self->widget)->unk59 = 1;
     uint32_t* words = (uint32_t*)self->widget;  // src: GUESS (medium)

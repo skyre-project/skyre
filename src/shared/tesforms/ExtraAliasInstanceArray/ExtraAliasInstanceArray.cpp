@@ -27,7 +27,7 @@ namespace {
 // Struct_140187920_it: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140187920_it {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long alias;  // 08  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_140187f30_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140187f30_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long alias;  // 08  src: GUESS (medium)
 };
 }
 
@@ -61,7 +61,7 @@ namespace {
 // Struct_140188680_cursor: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140188680_cursor {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* alias;  // 08  src: GUESS (medium)
 };
 }
 
@@ -69,7 +69,7 @@ namespace {
 // Struct_140188810_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140188810_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* alias;  // 08  src: GUESS (medium)
 };
 }
 
@@ -77,7 +77,7 @@ namespace {
 // Struct_1401888b0_cur: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1401888b0_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* alias;  // 08  src: GUESS (medium)
 };
 }
 
@@ -85,7 +85,7 @@ namespace {
 // Struct_140188940_it: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140188940_it {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* alias;  // 08  src: GUESS (medium)
 };
 }
 
@@ -129,7 +129,7 @@ namespace {
 // Struct_140187820_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140187820_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long alias;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140187820_entry) == 0x10, "Struct_140187820_entry layout");
 }
@@ -179,7 +179,7 @@ namespace {
 // Struct_1401888b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401888b0_entry {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int flags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401888b0_entry) == 0x20, "Struct_1401888b0_entry layout");
 }
@@ -209,7 +209,7 @@ static_assert(sizeof(Struct_1401885a0_entry) == 0x10, "Struct_1401885a0_entry la
 namespace {
 // Struct_140188680_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140188680_bucket {
-    void* unk00;                        // 00
+    void* alias;                        // 00  src: GUESS (medium)
     void* predicate;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -321,8 +321,8 @@ struct LockRel {
 namespace {
 // Struct_1401889d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401889d0_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* quest;                        // 00  src: GUESS (medium)
+    void* alias;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401889d0_entry) == 0x10, "Struct_1401889d0_entry layout");
 }
@@ -423,14 +423,14 @@ namespace {
 // Struct_140188c40_lhs: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140188c40_lhs {
     unsigned char _pad_0[0xDE];
-    unsigned char unkDE;  // DE
+    unsigned char priority;  // DE  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140188c40_rhs: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140188c40_rhs {
     unsigned char _pad_0[0xDE];
-    unsigned char unkDE;  // DE
+    unsigned char priority;  // DE  src: GUESS (medium)
 };
 }
 
@@ -498,7 +498,7 @@ __int64 ExtraAliasInstanceArray::RemoveAlias(BGSRefAlias* key /* src: GUESS (med
         Struct_140187820_entry* entry;  // src: GUESS (medium)
         for (;;) {
             entry = (Struct_140187820_entry*)elems[idx];
-            if (entry->unk08 == (__int64)key)
+            if (entry->alias == (__int64)key)
                 break;
             idx++;
             if (idx >= count)
@@ -531,8 +531,8 @@ void ExtraAliasInstanceArray::ForEachAlias(long long* arkFunctor /* name src: FO
         long long* it = (long long*)this->aliases.data;  // src: GUESS (medium)
         long long* end = it + count;  // src: GUESS (medium)
         while (it != end) {
-            if (*it != 0 && ((Struct_140187920_it*)(*it))->unk08 != 0) {
-                if (((int (*)(void*, long long))(*(const TESObjectREFRDef__IAliasFunctor_vtbl**)arkFunctor)->operator__)(arkFunctor, ((Struct_140187920_it*)(*it))->unk08) != 1) break;
+            if (*it != 0 && ((Struct_140187920_it*)(*it))->alias != 0) {
+                if (((int (*)(void*, long long))(*(const TESObjectREFRDef__IAliasFunctor_vtbl**)arkFunctor)->operator__)(arkFunctor, ((Struct_140187920_it*)(*it))->alias) != 1) break;
             }
             it++;
         }
@@ -712,7 +712,7 @@ long long ExtraAliasInstanceArray::FindEnterCombatOverrideInteruptPackage(Actor*
     do {
         Opaque_140187f30_entry* entry = (Opaque_140187f30_entry*)(*(char***)&this->aliases.data)[idx];  // src: GUESS (medium)
         if (entry != 0) {
-            long long key = ((Struct_140187f30_entry*)entry)->unk08;  // src: GUESS (medium)
+            long long key = ((Struct_140187f30_entry*)entry)->alias;  // src: GUESS (medium)
             unsigned bucketHash;  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(&bucketHash, key);
             FNode* node;  // src: GUESS (medium)
@@ -721,7 +721,7 @@ long long ExtraAliasInstanceArray::FindEnterCombatOverrideInteruptPackage(Actor*
                 do {
                     if (node->key == key) {
                         if (node->value != 0) {
-                            result = ((Struct_140187f30_entry*)entry)->unk08;
+                            result = ((Struct_140187f30_entry*)entry)->alias;
                             Opaque_140187f30_record* record = 0;  // src: GUESS (medium)
                             BSCRC32_CRC_8Bytes(&bucketHash, result);
                             FNode* recNode;  // src: GUESS (medium)
@@ -834,7 +834,7 @@ bool ExtraAliasInstanceArray::HasKeyWord(BGSKeyword* context /* src: GUESS (low)
         end = cursor + count;
         for (; cursor != end; cursor++) {
             if (*cursor) {
-                key = ((Struct_140188680_cursor*)(*cursor))->unk08;
+                key = ((Struct_140188680_cursor*)(*cursor))->alias;
                 if (key) {
                     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
                     if (!g_BGSRefAlias_ptr_4) goto L9;
@@ -842,7 +842,7 @@ bool ExtraAliasInstanceArray::HasKeyWord(BGSKeyword* context /* src: GUESS (low)
                     bucketIdx = (unsigned long long)(g_BGSRefAlias_int_5 - 1) & hash;
                     bucket = &((Struct_140188680_bucket*)g_BGSRefAlias_ptr_4)[bucketIdx];
                     if (!bucket->next) goto L9;
-                    while ((char*)bucket->unk00 != key) {
+                    while ((char*)bucket->alias != key) {
                         bucket = (Struct_140188680_bucket*)bucket->next;
                         if ((char*)bucket == (char*)g_BGSRefAlias_pScatterEntry_6) goto L9;
                     }
@@ -876,7 +876,7 @@ bool ExtraAliasInstanceArray::HasNonStartsEnabledAlias() {
             found = false;
             for (;;) {
                 if (*cur) {
-                    Struct_1401879d0_alias* chain = (Struct_1401879d0_alias*)((Struct_140188810_cur*)(*cur))->unk08;  // src: GUESS (low)
+                    Struct_1401879d0_alias* chain = (Struct_1401879d0_alias*)((Struct_140188810_cur*)(*cur))->alias;  // src: GUESS (low)
                     if (chain) {
                         char* head = (char*)chain->list;  // src: GUESS (low)
                         if (head) {
@@ -908,9 +908,9 @@ bool ExtraAliasInstanceArray::IsEssential() {
         // stop at the first alias instance carrying flag 0x40
         for (; cur != last; ++cur) {
             if (*cur) {
-                Struct_1401888b0_entry* entry = (Struct_1401888b0_entry*)((Struct_1401888b0_cur*)(*cur))->unk08;  // src: GUESS (low) alias instance at +8
+                Struct_1401888b0_entry* entry = (Struct_1401888b0_entry*)((Struct_1401888b0_cur*)(*cur))->alias;  // src: GUESS (low) alias instance at +8
                 if (entry) {
-                    found = (entry->unk1C & 0x40) != 0;
+                    found = (entry->flags & 0x40) != 0;
                     if (found)
                         break;
                 }
@@ -934,9 +934,9 @@ bool ExtraAliasInstanceArray::IsProtected() {
         char** end = it + cnt;  // src: GUESS (medium) (one past last alias)
         for (; it != end; ++it) {
             if (*it) {
-                Struct_1401888b0_entry* typeInfo = (Struct_1401888b0_entry*)((Struct_140188940_it*)(*it))->unk08;  // src: GUESS (low) (type-info pointer of alias instance)
+                Struct_1401888b0_entry* typeInfo = (Struct_1401888b0_entry*)((Struct_140188940_it*)(*it))->alias;  // src: GUESS (low) (type-info pointer of alias instance)
                 if (typeInfo) {
-                    found = (typeInfo->unk1C & 0x400) != 0;
+                    found = (typeInfo->flags & 0x400) != 0;
                     if (found)
                         break;
                 }
@@ -959,8 +959,8 @@ unsigned int ExtraAliasInstanceArray::GetAliasID(TESQuest* key /* src: FO4_PDB *
         for (; it != end; ++it) {
             Struct_1401889d0_entry* entry = (Struct_1401889d0_entry*)*it;  // src: GUESS (medium)
             if (entry) {
-                if (entry->unk00 == key) {
-                    result = *(unsigned int*)((char*)entry->unk08 + 0x18);
+                if (entry->quest == key) {
+                    result = *(unsigned int*)((char*)entry->alias + 0x18);
                     if (result != 0xFFFFFFFF)
                         break;
                 }
@@ -1062,8 +1062,8 @@ long long ExtraAliasInstanceArray::PrinttoDebugtxtPackageList(long long* printer
 // static
 int ExtraAliasInstanceArray::PrioritySortFunc(char*** lhs /* src: GUESS (medium) */, char*** rhs /* src: GUESS (medium) */) {
     SKD_FN(140188c40);
-    unsigned char lhsByte = ((Struct_140188c40_lhs*)(**lhs))->unkDE;  // src: GUESS (medium)
-    unsigned char rhsByte = ((Struct_140188c40_rhs*)(**rhs))->unkDE;  // src: GUESS (medium)
+    unsigned char lhsByte = ((Struct_140188c40_lhs*)(**lhs))->priority;  // src: GUESS (medium)
+    unsigned char rhsByte = ((Struct_140188c40_rhs*)(**rhs))->priority;  // src: GUESS (medium)
     if (rhsByte > lhsByte)
         return 1;
     return -(rhsByte < lhsByte);

@@ -7,7 +7,7 @@ namespace {
 struct Struct_140984980_hiRec {
     unsigned char _pad_0[0x18];
     float loKey;                        // 18  src: GUESS (low)
-    unsigned char unk1C;                // 1C
+    unsigned char isSelected;                // 1C  src: GUESS (low)
     unsigned char _pad_1D[0x3];
 };
 static_assert(sizeof(Struct_140984980_hiRec) == 0x20, "Struct_140984980_hiRec layout");
@@ -36,7 +36,7 @@ extern "C" unsigned int sub_140984980(s64* base /* src: GUESS (medium) */, __int
     L_outer1:
         pivotFlag = *(unsigned char*)(records + pivotOff + 0x1c);
         hiRec = (Struct_140984980_hiRec*)(recordsReload + ((unsigned long long)hiIdx << 5));
-        if (hiRec->unk1C)
+        if (hiRec->isSelected)
             goto L_b;
         if (!pivotFlag)
             goto L_9;
@@ -52,7 +52,7 @@ extern "C" unsigned int sub_140984980(s64* base /* src: GUESS (medium) */, __int
             goto L_10;
     L_5:
         loRec = (Struct_140984980_hiRec*)(recordsReload + ((unsigned long long)loIdx << 5));
-        if (loRec->unk1C) {
+        if (loRec->isSelected) {
             if (!pivotFlag)
                 goto L_16;
         } else if (pivotFlag) {

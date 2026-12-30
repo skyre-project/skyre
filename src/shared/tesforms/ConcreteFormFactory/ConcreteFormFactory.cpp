@@ -125,7 +125,7 @@ static_assert(sizeof(Struct_140154580_Obj27bb90_p) == 0x178, "Struct_140154580_O
 namespace {
 // Struct_140287a00_member58: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140287a00_member58 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140287a00_member58) == 0x10, "Struct_140287a00_member58 layout");
@@ -134,7 +134,7 @@ static_assert(sizeof(Struct_140287a00_member58) == 0x10, "Struct_140287a00_membe
 namespace {
 // Struct_140329070_embedded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140329070_embedded {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140329070_embedded) == 0x10, "Struct_140329070_embedded layout");
@@ -143,7 +143,7 @@ static_assert(sizeof(Struct_140329070_embedded) == 0x10, "Struct_140329070_embed
 namespace {
 // Struct_1403b2510_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b2510_inner {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b2510_inner) == 0x10, "Struct_1403b2510_inner layout");
@@ -174,7 +174,7 @@ namespace {
 // Struct_140266870_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140266870_object {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* bgsStaticCollectionVtbl;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140266870_object) == 0x38, "Struct_140266870_object layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_14026d5b0_flora: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026d5b0_flora {
     unsigned char _pad_0[0xC8];
-    char* unkC8;  // C8
+    char* tesFloraVtbl;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14026d5b0_flora) == 0xD0, "Struct_14026d5b0_flora layout");
 }
@@ -192,7 +192,7 @@ namespace {
 // Struct_1402719c0_levItem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402719c0_levItem {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* tesLevItemVtbl;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402719c0_levItem) == 0x38, "Struct_1402719c0_levItem layout");
 }
@@ -224,7 +224,7 @@ namespace {
 // Struct_140295300_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140295300_obj {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char lightingColors[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140295300_obj) == 0x50, "Struct_140295300_obj layout");
 }
@@ -232,7 +232,7 @@ static_assert(sizeof(Struct_140295300_obj) == 0x50, "Struct_140295300_obj layout
 namespace {
 // Struct_14024edc0_region: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024edc0_region {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x12];
     signed char formType;  // +1A  src: GUESS (low) (field of TESRegion)
     unsigned char _pad_1B[0x5];
@@ -250,11 +250,11 @@ static_assert(sizeof(Struct_14024edc0_region) == 0x50, "Struct_14024edc0_region 
 namespace {
 // Struct_14025b540_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025b540_node {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x12];
     signed char unk1A;  // +1A
     unsigned char _pad_1B[0x15];
-    void* unk30;  // 30
+    void* bgsAddonNodeVtbl;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x30];
     int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -267,13 +267,13 @@ static_assert(sizeof(Struct_14025b540_node) == 0x80, "Struct_14025b540_node layo
 namespace {
 // Struct_1403875f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403875f0_obj {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x12];
     unsigned char formType;  // 1A  src: GUESS (low) (field of TESShout)
     unsigned char _pad_1B[0x5];
     char* unk20;                        // 20
     unsigned char fullNameString[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    char* unk30;                        // 30
+    char* tesShoutVtbl;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     char* unk40;  // 40
     unsigned char _pad_48[0x8];
@@ -302,7 +302,7 @@ struct Struct_1404b8e30_obj {
     unsigned char formType;  // 1A  src: GUESS (low) (field of NavMesh)
     unsigned char _pad_1B[0x5];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* navMeshVtbl;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b8e30_obj) == 0x30, "Struct_1404b8e30_obj layout");
 }
@@ -1605,7 +1605,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESRegion() {
     if (!region)
         return 0;
     ((TESForm*)region)->TESForm::Construct();  // src: GUESS (low)
-    region->unk00 = TESRegion_vftable;
+    region->vtbl = TESRegion_vftable;
     region->emittanceColor = 0;
     region->unk48 = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1662,9 +1662,9 @@ struct AddonNode_14025b540 : AddonBound_14025b540 {
     static void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
     AddonNode_14025b540() {
         Struct_14025b540_node* node = (Struct_14025b540_node*)this;
-        BGSModelMaterialSwap_ctor((TESModelTextureSwap*)&node->unk30);  // src: GUESS (low)
-        node->unk00 = BGSAddonNode_vftable;
-        node->unk30 = BGSAddonNode_vftable_TESModelTextureSwap;
+        BGSModelMaterialSwap_ctor((TESModelTextureSwap*)&node->bgsAddonNodeVtbl);  // src: GUESS (low)
+        node->vtbl = BGSAddonNode_vftable;
+        node->bgsAddonNodeVtbl = BGSAddonNode_vftable_TESModelTextureSwap;
         node->unk68 = -1;
         node->unk78 = 0;
         node->unk1A = 0x5e;
@@ -2096,9 +2096,9 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSStaticCollection() {
         if (!object)
             return nullptr;
         object->TESBoundObject::Construct();  // src: GUESS (low)
-        BGSModelMaterialSwap_ctor((TESModelTextureSwap*)&((Struct_140266870_object*)object)->unk30);  // src: GUESS (low)
+        BGSModelMaterialSwap_ctor((TESModelTextureSwap*)&((Struct_140266870_object*)object)->bgsStaticCollectionVtbl);  // src: GUESS (low)
         (*(void**)object) = BGSStaticCollection_vftable;
-        ((Struct_140266870_object*)object)->unk30 = BGSStaticCollection_vftable_TESModelTextureSwap;
+        ((Struct_140266870_object*)object)->bgsStaticCollectionVtbl = BGSStaticCollection_vftable_TESModelTextureSwap;
         object->formType = 0x23;
         return object;  // src: GUESS (low)
     } catch (...) {
@@ -2279,14 +2279,14 @@ TESForm* ConcreteFormFactory::CreateImpl_TESFlora() {
         if (!allocated)
             return 0;
         allocated->TESObjectACTI::Construct();
-        TESProduceForm_ctor((char*)&((Struct_14026d5b0_flora*)flora)->unkC8);  // src: GUESS (low)
+        TESProduceForm_ctor((char*)&((Struct_14026d5b0_flora*)flora)->tesFloraVtbl);  // src: GUESS (low)
         (*(char**)flora) = TESFlora_vftable;
         *(char**)&static_cast<TESFullName&>(*flora) = TESFlora_vftable_TESFullName;
         *(char**)&static_cast<TESModelTextureSwap&>(*flora) = TESFlora_vftable_TESModelTextureSwap;
         *(char**)&static_cast<BGSDestructibleObjectForm&>(*flora) = TESFlora_vftable_BGSDestructibleObjectForm;
         *(char**)&static_cast<BGSOpenCloseForm&>(*flora) = TESFlora_vftable_BGSOpenCloseForm;
         *(char**)&static_cast<BGSKeywordForm&>(*flora) = TESFlora_vftable_BGSKeywordForm;
-        ((Struct_14026d5b0_flora*)flora)->unkC8 = TESFlora_vftable_TESProduceForm;
+        ((Struct_14026d5b0_flora*)flora)->tesFloraVtbl = TESFlora_vftable_TESProduceForm;
         flora->formType = 0x27;
         ((unsigned int (*)(char* flora /* src: GUESS (low) */, char* flag /* src: GUESS (low) */))TESForm_SetInitialized)((char*)flora, (char*)1);  // src: GUESS (low)
         ((unsigned int (*)(char* obj /* src: GUESS (low) */))TESObjectACTI_InitializeData)((char*)flora);  // src: GUESS (low)
@@ -2465,10 +2465,10 @@ TESForm* ConcreteFormFactory::CreateImpl_TESLevItem() {
         if (!levItem)
             return nullptr;
         levItem->TESBoundObject::Construct();  // src: GUESS (low)
-        TESLeveledList_ctor((char*)&((Struct_1402719c0_levItem*)levItem)->unk30);  // src: GUESS (low)
+        TESLeveledList_ctor((char*)&((Struct_1402719c0_levItem*)levItem)->tesLevItemVtbl);  // src: GUESS (low)
         // vtable-style pointers at +0x00 and +0x30
         *(char**)levItem = TESLevItem_vftable;
-        ((Struct_1402719c0_levItem*)levItem)->unk30 = TESLevItem_vftable_TESLeveledList;
+        ((Struct_1402719c0_levItem*)levItem)->tesLevItemVtbl = TESLevItem_vftable_TESLeveledList;
         levItem->formType = 0x35;  // TESBoundObject::formType at +0x1A
         TESForm_InitializeData(levItem);
         return levItem;  // src: GUESS (low)
@@ -2926,12 +2926,12 @@ TESForm* ConcreteFormFactory::CreateImpl_TESObjectTREE() {
     tree->TESBoundObject::Construct();  // src: GUESS (low)
     TESModel_ctor((void**)&static_cast<TESModel&>(*tree));  // src: GUESS (low)
     Struct_140287a00_member58* member58 = (Struct_140287a00_member58*)&static_cast<TESFullName&>(*tree);  // src: GUESS (low)
-    member58->unk00 = vtbl_1417e1430;
+    member58->vtbl = vtbl_1417e1430;
     BGSLocalizedString_ctor(&member58->fullName);
     TESProduceForm_ctor((char*)&static_cast<TESProduceForm&>(*tree));  // src: GUESS (low)
     *(void**)tree = vtbl_141819390;
     *(void**)&static_cast<TESModel&>(*tree) = vtbl_141819630;
-    member58->unk00 = vtbl_141819670;
+    member58->vtbl = vtbl_141819670;
     *(void**)&static_cast<TESProduceForm&>(*tree) = vtbl_1418196a8;
     tree->baseData = 0;
     ((TESBoundObject*)tree)->formType = 0x26;  // formType at 0x1A (uint8_t)
@@ -3078,7 +3078,7 @@ long long ConcreteFormFactory::CreateImpl_BGSLightingTemplate() {
     if (alloc) {
         obj->TESForm::Construct();
         *(void**)obj = BGSLightingTemplate_vftable;  // vtable pointer
-        LightingColors_Init((char*)((Struct_140295300_obj*)obj)->unk48);
+        LightingColors_Init((char*)((Struct_140295300_obj*)obj)->lightingColors);
         // zero the field block at +0x20..+0x40
         *(unsigned long long*)&obj->data.ambient.red = 0;
         *(unsigned long long*)&obj->data.fogColorNear.red = 0;
@@ -4213,10 +4213,10 @@ TESForm* ConcreteFormFactory::CreateImpl_BGSSoundCategory() {
             category->TESForm::Construct();  // src: GUESS (low)
             // embedded sub-object at +0x20, its vtable and +0x28 member are set up below
             Struct_140329070_embedded* embedded = (Struct_140329070_embedded*)&static_cast<TESFullName&>(*category);  // src: GUESS (medium) (sub-object at offset 0x20)
-            embedded->unk00 = TESFullName_vftable;
+            embedded->vtbl = TESFullName_vftable;
             BGSLocalizedString_ctor(&embedded->fullName);
             *(void**)category = BGSSoundCategory_vftable;
-            embedded->unk00 = BGSSoundCategory_vftable_TESFullName;
+            embedded->vtbl = BGSSoundCategory_vftable_TESFullName;
             *(void**)&static_cast<BSISoundCategory&>(*category) = BGSSoundCategory_vftable_BSISoundCategory;
             category->flags = 0;
             category->parentCategory = 0;
@@ -4450,12 +4450,12 @@ TESForm* ConcreteFormFactory::CreateImpl_TESShout() {
     ((TESForm*)obj)->TESForm::Construct();  // src: GUESS (low)
     obj->unk20 = TESFullName_vftable;
     BGSLocalizedString_ctor(&obj->fullNameString);  // src: GUESS (low)
-    BGSMenuDisplayObject_ctor((char*)&obj->unk30);  // src: GUESS (low)
+    BGSMenuDisplayObject_ctor((char*)&obj->tesShoutVtbl);  // src: GUESS (low)
     ((char* (*)(char* self /* src: GUESS (low) */))BGSEquipType_ctor)((char*)&obj->unk40);  // src: GUESS (low)
     ((TESDescription*)&obj->unk50)->Construct();  // src: GUESS (low)
-    obj->unk00 = TESShout_vftable;
+    obj->vtbl = TESShout_vftable;
     obj->unk20 = TESShout_vftable_TESFullName;
-    obj->unk30 = TESShout_vftable_BGSMenuDisplayObject;
+    obj->tesShoutVtbl = TESShout_vftable_BGSMenuDisplayObject;
     obj->unk40 = TESShout_vftable_BGSEquipType;
     obj->unk50 = TESShout_vftable_TESDescription;
     obj->variations = 0;
@@ -4880,7 +4880,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESClass() {
             return 0;
         obj->TESForm::Construct();  // src: GUESS (low)
         Struct_1403b2510_inner* inner = (Struct_1403b2510_inner*)&static_cast<TESFullName&>(*obj);  // src: GUESS (low) embedded sub-object at +0x20
-        inner->unk00 = vtbl_1417e1430;
+        inner->vtbl = vtbl_1417e1430;
         BGSLocalizedString_ctor(&inner->fullName);
         (&static_cast<TESDescription&>(*obj))->Construct();  // src: GUESS (low)
         TESTexture_ctor((char*)&static_cast<TESTexture&>(*obj));  // src: GUESS (low)
@@ -5216,11 +5216,11 @@ TESForm* ConcreteFormFactory::CreateImpl_NavMesh() {
     // base TESForm init on the new object
     ((TESForm*)obj)->TESForm::Construct();  // src: GUESS (low)
     obj->unk20 = TESChildCell_vftable;
-    BSNavmesh_ctor(&obj->unk28);  // src: GUESS (low)
+    BSNavmesh_ctor(&obj->navMeshVtbl);  // src: GUESS (low)
     // offset 0 is the vtable pointer (__vftable)
     (*(void**)obj) = NavMesh_vftable;
     obj->unk20 = NavMesh_vftable_TESChildCell;
-    obj->unk28 = NavMesh_vftable_BSNavmesh;
+    obj->navMeshVtbl = NavMesh_vftable_BSNavmesh;
     obj->formType = 0x49;  // type/flag byte set on the new object
     return (TESForm*)(obj);  // src: GUESS (low)
 }

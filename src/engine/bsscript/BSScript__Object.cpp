@@ -368,7 +368,7 @@ namespace {
 // Struct_14148f680_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148f680_record {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char variables[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148f680_record) == 0x38, "Struct_14148f680_record layout");
 }
@@ -378,11 +378,11 @@ extern "C" void BSScript_Object_Construct(void* p);  // 14148f420
 namespace {
 // Struct_14148f710_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148f710_self {
-    unsigned char unk00;  // 00
+    unsigned char constructed;  // 00  src: GUESS (low) (field of BSScript__Object)
     unsigned char _pad_1[0x7];
     void* type;  // 08  // src: FO4_PDB (confidence: medium) (BSScript::Object::pType)
     unsigned char _pad_10[0x20];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char variables[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148f710_self) == 0x38, "Struct_14148f710_self layout");
 }
@@ -392,7 +392,7 @@ namespace {
 // Struct_14148fa10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148fa10_self {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int variables;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148fa10_self) == 0x34, "Struct_14148fa10_self layout");
 }
@@ -400,7 +400,7 @@ namespace {
 // Struct_14148fa10_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148fa10_slot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148fa10_slot) == 0x10, "Struct_14148fa10_slot layout");
 }
@@ -1244,7 +1244,7 @@ unsigned int BSScript__Object::Reset(unsigned int highBits /* src: GUESS (medium
     if (*(unsigned char*)record & 1) {
         unsigned int count = BSScript_ObjectTypeInfo_GetVariableCount(record->object);  // src: GUESS (medium) element count of the variant array
         if (count) {
-            char* variant = (char*)((Struct_14148f680_record*)record)->unk30;  // src: GUESS (medium) first Variant_14148f680 in the array
+            char* variant = (char*)((Struct_14148f680_record*)record)->variables;  // src: GUESS (medium) first Variant_14148f680 in the array
             u64 remaining = count;  // src: GUESS (medium) loop counter
             do {
                 BSScript_Variable_Cleanup(variant);
@@ -1265,10 +1265,10 @@ unsigned int BSScript__Object::Reset(unsigned int highBits /* src: GUESS (medium
 void BSScript__Object::DestructVariables() {
     SKD_FN(14148f710);
     Struct_14148f710_self* self /* src: GUESS (low) (object with flags word at +0 and sub-object at +8) */ = (Struct_14148f710_self*)this;
-    if ((self->unk00 & 1) != 0) {
+    if ((self->constructed & 1) != 0) {
         unsigned int entryCount = BSScript_ObjectTypeInfo_GetVariableCount(self->type);  // src: GUESS (medium) (count of 16-byte entries)
         if (entryCount) {
-            char* entry = (char*)&self->unk30;  // src: GUESS (medium) (first entry array at +0x30)
+            char* entry = (char*)&self->variables;  // src: GUESS (medium) (first entry array at +0x30)
             unsigned int remaining = entryCount;  // src: GUESS (high) (loop counter)
             do {
                 BSScript_Variable_Cleanup(entry);
@@ -1288,7 +1288,7 @@ void BSScript__Object::ClearObjectVariables() {
     outSlot.value = 0;
     unsigned count = BSScript_ObjectTypeInfo_GetVariableCount(this->type);  // src: GUESS (medium) element count
     if (count) {
-        Struct_14148fa10_slot* slot = (Struct_14148fa10_slot*)&((Struct_14148fa10_self*)this)->unk30;  // src: GUESS (high) first variant slot
+        Struct_14148fa10_slot* slot = (Struct_14148fa10_slot*)&((Struct_14148fa10_self*)this)->variables;  // src: GUESS (high) first variant slot
         unsigned remaining = count;  // src: GUESS (high) loop counter
         for (;;) {
             unsigned tag = *(unsigned*)slot;  // src: GUESS (medium) low dword of the variant
@@ -1316,7 +1316,7 @@ void BSScript__Object::ClearObjectVariables() {
                 if (kind2 != 1) goto L22;
             }
         L21:
-            if (slot->unk08 == 0) goto L35;
+            if (slot->payload == 0) goto L35;
         L22: {
             unsigned long long wide;  // src: GUESS (low) widened tag
             unsigned tagCopy = tag;  // src: GUESS (low) copy of tag

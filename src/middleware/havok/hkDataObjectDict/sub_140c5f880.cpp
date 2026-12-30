@@ -11,7 +11,7 @@ namespace {
 // Struct_140c5f880_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5f880_unk18_el {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long memberValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -39,5 +39,5 @@ extern "C" long long sub_140c5f880(hkDataObjectDict* self /* src: LE_MAP */, Opa
     hkDataObjectDict_readAccess(self, &o, handle, 0);
     if ((unsigned int)(o.p->unk18 - 1) > 1)
         return 0;
-    return ((Struct_140c5f880_unk18_el*)((char*)self->memberEntries))[(long long)o.v].unk08;
+    return ((Struct_140c5f880_unk18_el*)((char*)self->memberEntries))[(long long)o.v].memberValue;
 }

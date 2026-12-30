@@ -35,7 +35,7 @@ namespace {
 // Struct_14067ff40_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14067ff40_form {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_14067ff40_form) == 0x78, "Struct_14067ff40_form layout");
 }
@@ -280,7 +280,7 @@ void Actor::InitiateSummonCreatureDefendPackage(TESForm* form /* src: GUESS (hig
                 BSPointerHandleManager_GetHandle(&refKey, this);
             }
 
-            ExtraDataList_AddFollower((char*)((Struct_14067ff40_form*)form)->unk70, (const int*)&refKey, (timeOffset + timeBase) * kFloat_0p5_copy3);
+            ExtraDataList_AddFollower((char*)((Struct_14067ff40_form*)form)->extraList, (const int*)&refKey, (timeOffset + timeBase) * kFloat_0p5_copy3);
             form->AddChange(0x800);
             ((void (*)(char*, char*, void*, bool))(*(const Actor_vtbl**)(this))->PutCreatedPackage)((char*)this, (char*)procedure, nullptr, true);
             unsigned* keyOut = ((TESObjectREFR*)form)->GetHandle(&refKey);  // src: GUESS (low)

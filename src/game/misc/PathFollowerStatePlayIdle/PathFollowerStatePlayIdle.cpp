@@ -15,9 +15,9 @@
 namespace {
 // Struct_141245760_refCount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141245760_refCount {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xE4];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char idleName[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141245760_refCount) == 0xF0, "Struct_141245760_refCount layout");
 }
@@ -144,8 +144,8 @@ void** PathFollowerStatePlayIdle::Destruct() {
     volatile Struct_141245760_refCount* refCount = (Struct_141245760_refCount*)this->idleData;  // src: GUESS (medium)
     (*(void**)this) = PathFollowerStatePlayIdle_vftable;
     // Drop the reference held at +08; the last release tears down the shared block.
-    if (refCount && _InterlockedExchangeAdd(&refCount->unk00, -1) == 1) {
-        BSFixedString_Release((clib::BSFixedString*)&refCount->unkE8);
+    if (refCount && _InterlockedExchangeAdd(&refCount->refCount, -1) == 1) {
+        BSFixedString_Release((clib::BSFixedString*)&refCount->idleName);
         EmptyDtor();
         operator_delete_sized((void*)refCount, 0xF8);
     }

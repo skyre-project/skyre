@@ -7,7 +7,7 @@ namespace {
 // Struct_140c768d0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c768d0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char writeObject[0x8];  // 18  src: GUESS (low)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140c768d0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c768d0_a3 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* versionName;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c768d0_a3) == 0x18, "Struct_140c768d0_a3 layout");
 }
@@ -72,7 +72,7 @@ extern "C" void sub_140c768d0(void* writer /* src: GUESS (low) */, void* a2, Str
     hkString_memCpy(pkt.field_10, (char*)((int32_t*)sectionHdr + 1), (char*)(uintptr_t)4u);
     pkt.param4 = sectionParam;
     hkString_memSet(pkt.field_3c, (char*)(uintptr_t)0xFFFFFFFFu, (char*)(uintptr_t)4u);
-    char* str = sectionHdr->unk10;
+    char* str = sectionHdr->versionName;
     if (str)
         hkString_strNcpy(pkt.name, str, (char*)(uintptr_t)0x10u);
     else
@@ -94,7 +94,7 @@ extern "C" void sub_140c768d0(void* writer /* src: GUESS (low) */, void* a2, Str
     grp.end = 0;
 
     typedef void(__fastcall * VFunc)(void*, void*, Packet*, void*, ArrGroup*);
-    VFunc fn = *(VFunc*)&((Struct_140c768d0_a1*)(*(char**)writer))->unk18[0];
+    VFunc fn = *(VFunc*)&((Struct_140c768d0_a1*)(*(char**)writer))->writeObject[0];
     fn(writer, a2, &pkt, hkPackfileHeaderClass, &grp);
     hkRelocationInfo_dtor((char*)&grp);
 }

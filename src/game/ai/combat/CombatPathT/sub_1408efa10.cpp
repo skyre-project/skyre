@@ -16,7 +16,7 @@ namespace {
 // Struct_1408efa10_previous: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408efa10_previous {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408efa10_previous) == 0x10, "Struct_1408efa10_previous layout");
@@ -48,7 +48,7 @@ extern "C" CombatPathingRequestStandard* sub_1408efa10(s64* slot /* src: GUESS (
     if (!previous)
         return standard;
     // drop the reference on the old object; destroy it when the count hits zero
-    if (_InterlockedExchangeAdd((volatile long*)&previous->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&previous->refCount, -1) == 1)
         ((PolymorphicObject*)previous)->DeletingDtor(1);
     return (CombatPathingRequestStandard*)(*slot);  // src: GUESS (low)
 }

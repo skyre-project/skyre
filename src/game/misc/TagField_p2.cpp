@@ -18,7 +18,7 @@ namespace {
 // Struct_14160b470_str: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14160b470_str {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160b470_str) == 0x20, "Struct_14160b470_str layout");
 }
@@ -76,7 +76,7 @@ long long TagField::AddTaggedNode(char* str) {
     SKD_FN(14160b470);
     StrReset guard{str};  // src: GUESS (medium) (RAII guard that resets str on return)
     char* text = str;  // src: GUESS (medium) (C-string view of str, SSO when short)
-    if (((Struct_14160b470_str*)str)->unk18 >= 0x10)
+    if (((Struct_14160b470_str*)str)->capacity >= 0x10)
         text = *(char**)str;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

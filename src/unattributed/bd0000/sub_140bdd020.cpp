@@ -9,7 +9,7 @@ namespace {
 // Struct_140bdd020_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdd020_record {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char typeName[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdd020_record) == 0x18, "Struct_140bdd020_record layout");
 }
@@ -62,7 +62,7 @@ struct Obj {
 
 extern "C" void* sub_140bdd020(Struct_140bdd020_record* record /* src: GUESS (medium) */) {
     FixedStr name;  // src: GUESS (medium) // holds the looked-up string, freed by the destructor
-    Struct_140bdd020_keyStr* keyStr /* src: GUESS (medium) */ = (Struct_140bdd020_keyStr*)BSFixedString_ctor_b0f90(&name.data, (char*)&record->unk14);
+    Struct_140bdd020_keyStr* keyStr /* src: GUESS (medium) */ = (Struct_140bdd020_keyStr*)BSFixedString_ctor_b0f90(&name.data, (char*)&record->typeName);
     Obj* factoryInst /* src: GUESS (medium) */ = nullptr;
 
     // Lazy one-time init of the factory table, guarded by a TLS-relative counter.

@@ -15,7 +15,7 @@ namespace {
 // Struct_14030cb50_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14030cb50_record {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int baseFileOffset;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030cb50_record) == 0x1C, "Struct_14030cb50_record layout");
 }
@@ -196,7 +196,7 @@ char TESWorldSpace::FindCellInFile(TESFile* file /* src: GUESS (high) */, unsign
     unsigned cellOffset = (*(unsigned**)record)[cellIndex];  // src: GUESS (medium) offset relative to base
     if (!cellOffset)
         return 0;
-    file->Seek(record->unk18 + cellOffset);
+    file->Seek(record->baseFileOffset + cellOffset);
     return 1;
 }
 

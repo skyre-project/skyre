@@ -7,7 +7,7 @@ struct IntervalRangeArray;
 namespace {
 // Struct_140e406c0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e406c0_out {
-    long long unk00;                    // 00
+    long long rangeArray;                    // 00  src: GUESS (medium)
     long long index;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e406c0_out) == 0x10, "Struct_140e406c0_out layout");
@@ -16,7 +16,7 @@ extern "C" unsigned long long IntervalMap_FindRangeIndex(IntervalRangeArray* a, 
 
 extern "C" long long* sub_140e406c0(IntervalRangeArray* self /* src: GUESS (medium) */, Struct_140e406c0_out* out /* src: GUESS (medium) */, s64 lookupArg /* src: GUESS (low) */) {
     long long rangeIndex = IntervalMap_FindRangeIndex(self, lookupArg);  // src: GUESS (medium)
-    out->unk00 = (long long)self;
+    out->rangeArray = (long long)self;
     u64 index = rangeIndex;  // src: GUESS (medium)
     if (rangeIndex >= 0) {
         unsigned long long count = self->count;  // src: GUESS (medium)

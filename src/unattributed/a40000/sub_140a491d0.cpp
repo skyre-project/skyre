@@ -35,7 +35,7 @@ struct Opaque_140a491d0_ctx;
 namespace {
 // Struct_140a491d0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a491d0_functor {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int requestId;                 // 0C  src: GUESS (low)
     unsigned int refHandle;                 // 10  src: GUESS (medium)
@@ -96,7 +96,7 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
             srcId = ref->GetHandle(&srcBuf);
             functor->refCount = 0;
             functor->requestId = requestId;
-            functor->unk00 = SkyrimScript_SetMotionTypeFunctor_vftable;
+            functor->vtbl = SkyrimScript_SetMotionTypeFunctor_vftable;
             functor->refHandle = *srcId;
             functor->motionType = motionType;
             functor->task = task;

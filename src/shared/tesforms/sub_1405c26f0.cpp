@@ -7,7 +7,7 @@
 namespace {
 // Struct_1405c26f0_artOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c26f0_artOut {
-    void* unk00;  // 00
+    void* artObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405c26f0_artOut) == 0x8, "Struct_1405c26f0_artOut layout");
 }
@@ -21,6 +21,6 @@ extern "C" bool sub_1405c26f0(BGSLoadGameBuffer* key /* src: GUESS (medium) */, 
     int formKey = 0;  // src: GUESS (medium) -- key parsed out of the string
     bool ok = key->ReadTag3(&formKey);  // src: GUESS (high) -- returned to caller
     TESForm* form = TESForm_GetFormByNumericID((unsigned)formKey);  // src: GUESS (medium) -- TESForm::LookupByID
-    artOut->unk00 = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dbd30, 0);  // RTDynamicCast to BGSArtObject
+    artOut->artObject = RTDynamicCast_a97da(form, 0, desc_1420db9f8, desc_1420dbd30, 0);  // RTDynamicCast to BGSArtObject
     return ok;  // src: GUESS (low)
 }

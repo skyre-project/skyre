@@ -7,13 +7,13 @@ namespace {
 // Struct_140ec5a40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec5a40_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec5a40_self) == 0xC, "Struct_140ec5a40_self layout");
 }
 
 extern "C" unsigned long sub_140ec5a40(Struct_140ec5a40_self* self /* src: GUESS (medium) */) {
     unsigned long waitResult = WaitForSingleObject(*(HANDLE*)self, INFINITE);  // src: GUESS (medium)
-    if (!waitResult) _InterlockedDecrement((volatile long*)&self->unk08);
+    if (!waitResult) _InterlockedDecrement((volatile long*)&self->count);
     return waitResult;  // src: GUESS (low)
 }

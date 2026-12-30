@@ -8,7 +8,7 @@
 namespace {
 // Struct_1413811a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413811a0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* callback;                     // 23028  src: GUESS (medium)
@@ -103,7 +103,7 @@ extern "C" void* sub_1413811a0(
     char* token /* src: GUESS (medium) */,
     void** source /* src: GUESS (low) */) {
     bnet_Request_ctor_d39a0(req, 6, g_pszTelemetryEventsPath, 1, 0, 1);
-    req->unk00 = vtbl_141aed4d8;
+    req->vtbl = vtbl_141aed4d8;
 
     char* writer = (char*)&req->jsonWriter;
     JsonWriter_ctor_ffec0(writer);
@@ -120,7 +120,7 @@ extern "C" void* sub_1413811a0(
     void* acceptVal = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)req, wstr_Accept, &acceptVal);
 
-    req->unk00 = vtbl_141afd108;
+    req->vtbl = vtbl_141afd108;
     bnet_Request_AddMaskedField_d4330((long long)req, str_persistentUuid);
     bnet_Request_AddMaskedField_d4330((long long)req, str_buid);
     bnet_Request_AddStandardHeaders(req);

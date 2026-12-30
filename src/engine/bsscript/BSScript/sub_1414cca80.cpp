@@ -5,7 +5,7 @@
 namespace {
 // Struct_1414cca80_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414cca80_arr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -17,7 +17,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void sub_1414cca80(Struct_1414cca80_arr* arr /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     unsigned int size = arr->size;  // src: GUESS (medium) element count at +0x10
-    char* data = (char*)arr->unk00;  // src: GUESS (medium) element buffer at +0
+    char* data = (char*)arr->entries;  // src: GUESS (medium) element buffer at +0
     if (count == size) {
         // Removing every element: destroy them all and reset the count.
         if (data) {
@@ -41,7 +41,7 @@ extern "C" void sub_1414cca80(Struct_1414cca80_arr* arr /* src: GUESS (medium) *
                 --remaining;
             } while (remaining);
             size = arr->size;
-            data = (char*)arr->unk00;
+            data = (char*)arr->entries;
         }
         // Shift the tail down over the erased range.
         BSTArrayBase_MoveItems(&arr->size, data, index, index + count, size - index - count, 0x10);

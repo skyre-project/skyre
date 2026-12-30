@@ -20,7 +20,7 @@ namespace {
 // Struct_140151780_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140151780_child {
     unsigned char _pad_0[0x10];
-    Struct_140151780_child_unk10* unk10;  // 10
+    Struct_140151780_child_unk10* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140151780_child) == 0x18, "Struct_140151780_child layout");
 }
@@ -29,9 +29,9 @@ namespace {
 // Struct_140150aa0_childData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140150aa0_childData {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B;  // 6B
+    unsigned char flags;  // 6B  src: GUESS (medium)
     unsigned char _pad_6C[0x5C];
-    long long unkC8;  // C8
+    long long projectile;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140150aa0_childData) == 0xD0, "Struct_140150aa0_childData layout");
 }
@@ -67,8 +67,8 @@ TESForm* MagicItem::GetAVEffect() {
                 unsigned long long child = ((unsigned long long*)children)[index];  // src: GUESS (medium)
                 Struct_140150aa0_childData* childData = (Struct_140150aa0_childData*)*(char**)&((Effect*)child)->baseEffect;  // src: GUESS (low)
                 // Skip flagged children; mode 2 additionally requires the field at +0xC8 to be set.
-                if ((((childData->unk6B & 1) == 0) && (bestScore < (int)score)) &&
-                    (mode != 2 || childData->unkC8 != 0)) {
+                if ((((childData->flags & 1) == 0) && (bestScore < (int)score)) &&
+                    (mode != 2 || childData->projectile != 0)) {
                     bestChild = child;
                     bestScore = score;
                 }
@@ -103,7 +103,7 @@ float MagicItem::CalculateTotalGoldValue(void* ctx /* src: GUESS (low) */) {
             unsigned idx = 0;  // src: GUESS (high) -- loop index over children
             do {
                 Struct_140151780_child* child = (Struct_140151780_child*)((void**)((MagicItem*)((void**)this))->effects.data)[idx];  // src: GUESS (medium)
-                if (!(child->unk10->unk6B & 1))
+                if (!(child->baseEffect->unk6B & 1))
                     total = total + EffectItem_GetCost((Effect*)child, (PlayerCharacter*)childCtx);
                 ++idx;
             } while (idx < this->effects.size);

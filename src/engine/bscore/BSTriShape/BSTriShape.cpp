@@ -20,7 +20,7 @@ namespace {
 // Struct_140ef1e50_particle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef1e50_particle {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char particleData[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef1e50_particle) == 0x8, "Struct_140ef1e50_particle layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140ef1c30_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef1c30_buf {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char particleData[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef1c30_buf) == 0x8, "Struct_140ef1c30_buf layout");
 }
@@ -187,7 +187,7 @@ unsigned long long BSTriShape::LoadBinary_140ef1c30(NiStream* stream /* src: GUE
         this->particleDataBlock = buf;
         binStream = stream->iStr;
         ioSize = 2;
-        int readBytes2 = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &buf->unk04, 2 * dataSize, &ioSize, 1);  // src: GUESS (low)
+        int readBytes2 = (((int (*)(void*, void*, unsigned int, int*, int))binStream->_readFn))(binStream, &buf->particleData, 2 * dataSize, &ioSize, 1);  // src: GUESS (low)
         *(int*)&binStream->_absoluteCurrentPos += readBytes2;
         void* dataPtr = this->particleDataBlock;  // src: GUESS (low)
         *(int*)dataPtr = 1;
@@ -254,7 +254,7 @@ void BSTriShape::SaveBinary(NiStream* stream /* src: GUESS (medium) */) {
     Struct_140ef1e50_particle* particle = (Struct_140ef1e50_particle*)this->particleDataBlock;  // src: GUESS (medium)
     if (particle) {
         elem = 2;
-        Write((char*)stream, &particle->unk04, particleSize * 2, &elem);
+        Write((char*)stream, &particle->particleData, particleSize * 2, &elem);
     }
 }
 

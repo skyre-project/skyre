@@ -11,10 +11,10 @@ namespace {
 // Struct_140ec77b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec77b0_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long size;           // 08  src: GUESS (low)
     int flags;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    unsigned int unk20;  // 20
+    unsigned int startPosition;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     void* state;  // 30  src: GUESS (low)
 };
@@ -29,7 +29,7 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" void sub_140ec77b0(Struct_140ec77b0_self* self) {
     Struct_140f02100* state = (Struct_140f02100*)self->state;  // src: GUESS (medium) decompression state pointer at +0x30
     if (state) {
-        self->unk08 = (unsigned)(*(unsigned int*)&state->position - self->unk20);
+        self->size = (unsigned)(*(unsigned int*)&state->position - self->startPosition);
         sub_1415aea90((void*)state->unk00);
         int flags = self->flags;  // src: GUESS (medium) allocation flags, tested for 0x40/0x80
         Struct_140f02100* block = (Struct_140f02100*)self->state;  // src: GUESS (medium) block to free

@@ -8,7 +8,7 @@ namespace {
 // Struct_140b236f0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b236f0_a2 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float weight;  // 40  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ extern "C" float sub_140b236f0(hkbBlenderGenerator* blendNode /* src: GUESS (med
     }
 
     char** arr = (char**)blendNode->children.data;
-    float val = ((Struct_140b236f0_a2*)arr[childIndex])->unk40;
+    float val = ((Struct_140b236f0_a2*)arr[childIndex])->weight;
     float clamped = 0.0f;
     if (val >= 0.0f)
         clamped = val < 1.0f ? val : 1.0f;

@@ -6,7 +6,7 @@ namespace {
 // Struct_140d71090_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d71090_a1 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char textBuffer[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d71090_a1) == 0x50, "Struct_140d71090_a1 layout");
 }
@@ -72,7 +72,7 @@ extern "C" void sub_140d71090(GDoubleFormatter* doubleFormatter /* src: GUESS (h
             crt_sprintf_s_0aef0(buf, 0x20, fmt, width, prec);
         }
 
-        char* outBuf = (char*)((Struct_140d71090_a1*)doubleFormatter)->unk48;
+        char* outBuf = (char*)((Struct_140d71090_a1*)doubleFormatter)->textBuffer;
         doubleFormatter->Len = crt_sprintf_s_0aef0(outBuf, 0x15C, buf, doubleFormatter->Value);
         doubleFormatter->ValueStr = outBuf;
         char ch = *outBuf;

@@ -5,7 +5,7 @@ namespace {
 // Struct_141411a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141411a00_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineElements[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141411a00_self) == 0x28, "Struct_141411a00_self layout");
 }
@@ -26,7 +26,7 @@ extern "C" void sub_141411a00(Struct_141411a00_self* self, unsigned long long n)
     }
     unsigned long long i = 0;
     if (p[3]) {
-        char* src = (char*)&self->unk20;
+        char* src = (char*)&self->inlineElements;
         do {
             if (p[2] == p[1]) {
                 std_vector_0x60_Emplace_reallocate_f7550((char*)self, (void*)p[1], src);

@@ -12,7 +12,7 @@ namespace {
 // Struct_1410a1a60_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a1a60_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char threadCountSetting[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a1a60_a1) == 0x10, "Struct_1410a1a60_a1 layout");
 }
@@ -34,7 +34,7 @@ struct TagScope {
 
 extern "C" Struct_140bcb290* sub_1410a1a60(Struct_140bcb290* collection) {
     bhkMultithreadedSystem_pInstance = collection;
-    void** unk08 = (void**)((Struct_1410a1a60_a1*)collection)->unk08;
+    void** unk08 = (void**)((Struct_1410a1a60_a1*)collection)->threadCountSetting;
     collection->unk18 = str_iNumThreadsHAVOK;
     collection->unk10 = 1;
     *unk08 = SettingT_INISettingCollection_vftable;

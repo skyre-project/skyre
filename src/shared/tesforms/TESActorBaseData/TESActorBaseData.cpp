@@ -16,7 +16,7 @@ namespace {
 // Struct_1401dc4c0_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401dc4c0_this {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int level;  // 10  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_1401dd3b0_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401dd3b0_refData {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dd3b0_refData) == 0x38, "Struct_1401dd3b0_refData layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_1401dda10_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401dda10_obj {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char headerChangeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveFormBuffer)
 };
 static_assert(sizeof(Struct_1401dda10_obj) == 0x20, "Struct_1401dda10_obj layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_1401ddaf0_loadBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ddaf0_loadBuffer {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int changeFlags;  // 40  src: GUESS (low) (field of BGSLoadFormBuffer)
 };
 static_assert(sizeof(Struct_1401ddaf0_loadBuffer) == 0x44, "Struct_1401ddaf0_loadBuffer layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_1401ddf00_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ddf00_cursor {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char rank;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ddf00_cursor) == 0x9, "Struct_1401ddf00_cursor layout");
 }
@@ -385,7 +385,7 @@ namespace {
 // Struct_1401ddf90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ddf90_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* factions;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
@@ -413,7 +413,7 @@ void* TESActorBaseData::Construct() {
     BSTArrayBase_ctor((long long*)&this->factions.size);
     *(long long*)&this->actorData.actorBaseFlags = 0;
     this->actorData.healthOffset = 0;
-    ((Struct_1401dc4c0_this*)((long long*)this))->unk10 = 1;
+    ((Struct_1401dc4c0_this*)((long long*)this))->level = 1;
     *(unsigned*)&this->actorData.calcLevelMax = 0x640000;
     this->actorData.baseDisposition = iBaseDisposition;
     this->voiceType = 0;
@@ -540,7 +540,7 @@ uint16_t TESActorBaseData::func() {
     uint16_t value = obj->actorData.level;  // src: GUESS (medium)
     if ((uint8_t)((const uint32_t)obj->actorData.actorBaseFlags >> 7) & 1) {
         Struct_1401dd3b0_refData* refData = (Struct_1401dd3b0_refData*)*(char**)&g_pPlayer->data.objectReference;  // src: GUESS (low)
-        Struct_1401dd3b0_statBlock* statBlock = (Struct_1401dd3b0_statBlock*)(refData ? (char*)&refData->unk30 : nullptr);  // src: GUESS (low)
+        Struct_1401dd3b0_statBlock* statBlock = (Struct_1401dd3b0_statBlock*)(refData ? (char*)&refData->actorBaseData : nullptr);  // src: GUESS (low)
         if (statBlock) {
             uint16_t scale = statBlock->scale;  // src: GUESS (low)
             value = (uint16_t)(int)((float)scale * (float)value * 0.001f);
@@ -560,12 +560,12 @@ uint16_t TESActorBaseData::func() {
 // sub_1401dda10: walks obj's flag bits 1/6 and, for each 0x10-byte entry in self's table, issues helper calls on obj.
 long long TESActorBaseData::SaveGame(char* obj /* src: GUESS (medium) */) {
     SKD_FN(1401dda10);
-    unsigned flags = *(unsigned*)((Struct_1401dda10_obj*)obj)->unk1B;  // src: GUESS (medium) (flag word read from obj at +0x1B)
+    unsigned flags = *(unsigned*)((Struct_1401dda10_obj*)obj)->headerChangeFlags;  // src: GUESS (medium) (flag word read from obj at +0x1B)
     long long ret = flags >> 1;  // src: GUESS (low) (result of the shift, returned unless overwritten)
     if ((flags & 2) != 0) {
         // flag bit 1: save the 0x18-byte block at this+8
         ret = ((F00Fn)BGSSaveGameBuffer_SaveDataEndian)(obj, &this->actorData, 0x18, 1, 0);
-        flags = *(unsigned*)((Struct_1401dda10_obj*)obj)->unk1B;
+        flags = *(unsigned*)((Struct_1401dda10_obj*)obj)->headerChangeFlags;
     }
     if ((flags & 0x40) != 0) {
         // flag bit 6: save the count header and then each table entry
@@ -597,7 +597,7 @@ void TESActorBaseData::LoadGame(char* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1401ddaf0);
     TagScope_1401ddaf0 tagScope(0x65);
 
-    if ((((Struct_1401ddaf0_loadBuffer*)loadBuffer)->unk40 >> 1) & 1) {
+    if ((((Struct_1401ddaf0_loadBuffer*)loadBuffer)->changeFlags >> 1) & 1) {
         uint8_t oldBit = *(uint8_t*)&this->actorData.actorBaseFlags & 1;
         BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &this->actorData, 0x18, 1);
         if ((*(uint8_t*)&this->actorData.actorBaseFlags & 1) != oldBit) {
@@ -623,7 +623,7 @@ void TESActorBaseData::LoadGame(char* loadBuffer /* src: GUESS (medium) */) {
         }
     }
 
-    if ((((Struct_1401ddaf0_loadBuffer*)loadBuffer)->unk40 >> 6) & 1) {
+    if ((((Struct_1401ddaf0_loadBuffer*)loadBuffer)->changeFlags >> 6) & 1) {
         uint32_t count = BGSLoadGameBuffer_ReadVarCount(loadBuffer);
         FactionArray* arr = (FactionArray*)&this->factions;
         if (arr->data) {
@@ -735,7 +735,7 @@ unsigned char TESActorBaseData::HasUnflaggedFactionEntry(TESFaction* key) {
         if (!keepScanning) return found;
         if (((long long)key) == *(long long*)cursor) {
             stopScan = true;
-            found = (unsigned char)(~cursor->unk08) >> 7;
+            found = (unsigned char)(~cursor->rank) >> 7;
         }
         cursor = (Struct_1401ddf00_cursor*)((long long*)cursor + 2);
     }
@@ -1044,7 +1044,7 @@ void TESActorBaseData::ClearFactions_1401ddf90() {
     SKD_FN(1401ddf90);
     Struct_1401ddf90_self* self = (Struct_1401ddf90_self*)this;
     TagScope_1401ddf90 scope(0x65);
-    if (self->unk40) {
+    if (self->factions) {
         self->unk50 = 0;
     }
 }

@@ -18,7 +18,7 @@ namespace {
 // Struct_140616ce0_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140616ce0_tls {
     unsigned char _pad_0[0x670];
-    signed char unk670;  // 670
+    signed char threadSpecificFlags;  // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
 };
 static_assert(sizeof(Struct_140616ce0_tls) == 0x671, "Struct_140616ce0_tls layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140616990_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140616990_DAT_143230778 {
     unsigned char _pad_0[0xB60];
-    unsigned char unkB60[0x8];  // B60  src: SHAPE (embedded object: address only)
+    unsigned char tintMasks[0x8];  // B60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140616990_DAT_143230778) == 0xB68, "Struct_140616990_DAT_143230778 layout");
 }
@@ -174,7 +174,7 @@ void BGSSaveLoadGame::LoadGameFormData(BSSaveDataSystemUtilityFile* stream /* sr
 
     (*(void (**)(char*, LoadFormBuffer*))(*(char**)form + 0x78))(form, &loadBuf);
 
-    BGSFaceGen_LoadTintData((char*)((Struct_140616990_DAT_143230778*)g_pPlayer)->unkB60, &loadBuf, form);
+    BGSFaceGen_LoadTintData((char*)((Struct_140616990_DAT_143230778*)g_pPlayer)->tintMasks, &loadBuf, form);
 
     uint64_t val = g_pPlayer->savedRace;  // src: GUESS (low) value copied to form +0x158
     *(uint64_t*)(Actor_GetActorBase(form) + 0x158) = val;
@@ -196,7 +196,7 @@ char BGSSaveLoadGame::AddChange(int* form /* src: GUESS (low) */, unsigned flags
     SKD_FN(140616ce0);
     Struct_140616ce0_tls* tls = (Struct_140616ce0_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) per-thread state block
     // Bail out while the thread or the object is in a restricted state, unless forced.
-    if (((tls->unk670 & 1) || (this->globalFlags & 1)) && !force)
+    if (((tls->threadSpecificFlags & 1) || (this->globalFlags & 1)) && !force)
         return 0;
     int formFlags = form[4];  // src: GUESS (medium)
     if (formFlags & 0x4000)

@@ -8,9 +8,9 @@ namespace {
 // Struct_140a24ad0_setting: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a24ad0_setting {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (low) (field of Setting)
 };
 static_assert(sizeof(Struct_140a24ad0_setting) == 0x18, "Struct_140a24ad0_setting layout");
 }
@@ -32,8 +32,8 @@ extern "C" float sub_140a24ad0(BSScript__Internal__VirtualMachine* self /* src: 
     long long settingRaw = BSTHashMap_Find_6d960((char*)settingsCollection, (long long)settingName);  // src: GUESS (low)
     if (settingRaw) {
         Struct_140a24ad0_setting* setting = (Struct_140a24ad0_setting*)settingRaw;  // src: GUESS (medium)
-        if (Setting_DataType(setting->unk10) == 5)
-            return setting->unk08;
+        if (Setting_DataType(setting->name) == 5)
+            return setting->settingValue;
         crt_sprintf_s_18990(Buffer, 0x400u, str_GameSettingSIsNotAS, settingName, (const char*)str_float);
     } else {
         crt_sprintf_s_18990(Buffer, 0x400u, str_GameSettingSDoesNotExist, settingName);

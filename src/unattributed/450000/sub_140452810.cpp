@@ -6,7 +6,7 @@
 namespace {
 // Struct_140452810_recordsA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140452810_recordsA {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -42,8 +42,8 @@ extern "C" char sub_140452810(Struct_140452810_recordsA* recordsA /* src: GUESS 
         do {
             if (!ok)
                 break;
-            char* dataB = (char*)recordsB->unk00;  // src: GUESS (medium)
-            char* dataA = (char*)recordsA->unk00;  // src: GUESS (medium)
+            char* dataB = (char*)recordsB->entries;  // src: GUESS (medium)
+            char* dataA = (char*)recordsA->entries;  // src: GUESS (medium)
             {
                 // Resolve each record's handle to its object; both refs are held until the compare is done.
                 char* refB = 0;  // src: GUESS (low)

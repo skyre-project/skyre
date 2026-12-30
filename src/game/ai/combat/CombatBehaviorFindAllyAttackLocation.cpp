@@ -224,7 +224,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     SKD_FN(14088e5b0);
     CombatBehaviorFindAllyAttackLocation* outHandle /* src: GUESS (medium) */ = this;
     ModuleTlsBlock* tls_base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_14088e5b0_t* tls_obj = (Struct_14088e5b0_t*)tls_base->unk6A0;
+    Struct_14088e5b0_t* tls_obj = (Struct_14088e5b0_t*)tls_base->currentThread;
     Struct_14088e5b0_ctx* ctx = (tls_obj->behaviorContext)->unk20;
 
     unsigned int h1_val;  // src: GUESS (medium)
@@ -249,7 +249,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     if (h1_val != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair1.h, &attackerGuard.ptr);
         primaryRef = (Actor*)attackerGuard.ptr;
-        tls_obj = (Struct_14088e5b0_t*)tls_base->unk6A0;
+        tls_obj = (Struct_14088e5b0_t*)tls_base->currentThread;
     }
     Actor* primaryRef_copy = primaryRef;  // src: GUESS (medium)
 
@@ -281,7 +281,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
 
     ScrapArrayScope scrap;
 
-    Struct_14088e5b0_ctxChain* ctxChain = (Struct_14088e5b0_ctxChain*)*(char***)(((Struct_14088e5b0_unk6A0*)tls_base->unk6A0)->behaviorContext + 0x20);  // src: GUESS (medium)
+    Struct_14088e5b0_ctxChain* ctxChain = (Struct_14088e5b0_ctxChain*)*(char***)(((Struct_14088e5b0_unk6A0*)tls_base->currentThread)->behaviorContext + 0x20);  // src: GUESS (medium)
     Struct_14088e5b0_ctxChain* ctxChainSaved = ctxChain;  // src: GUESS (medium)
     Struct_14088e5b0_candidateList* candidateList = ctxChain->list;  // src: GUESS (medium)
 
@@ -314,7 +314,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
                         if (attackDistSq <= max_dist * max_dist) {
                             if ((candidateRef->combatController != nullptr && ((char*)ctxChain->unk08)[9] != 0) ||
                                 Actor_Request360LOS(candidateRef, secondaryRef_copy, 1) != 0) {
-                                CombatController* cur_ctx = (CombatController*)(*(char**)(((Struct_14088e5b0_unk6A0*)tls_base->unk6A0)->behaviorContext + 0x20));  // src: GUESS (medium)
+                                CombatController* cur_ctx = (CombatController*)(*(char**)(((Struct_14088e5b0_unk6A0*)tls_base->currentThread)->behaviorContext + 0x20));  // src: GUESS (medium)
                                 if (cur_ctx->CheckMovement((Struct_1408c78c0*)&item_pos, 0.0f) != 0) {
                                     float bonus = fCombatFindAllyAttackLocationAllyRadius;  // src: GUESS (low)
                                     float ix = *(float*)&item_pos.coords[0];  // src: GUESS (low)
@@ -373,7 +373,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
         outHandle->checkLOSTimerStartTime = AITimer_fTimer;
         outHandle->checkLOSTimerTargetTime = 0x3F800000;
     } else {
-        Struct_14088e5b0_t* t = (Struct_14088e5b0_t*)tls_base->unk6A0;  // src: GUESS (medium)
+        Struct_14088e5b0_t* t = (Struct_14088e5b0_t*)tls_base->currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)t, (char*)1);
         CombatBehaviorThread_Ascend((char*)t);
     }

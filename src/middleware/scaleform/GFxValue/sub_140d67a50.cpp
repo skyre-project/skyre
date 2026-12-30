@@ -12,7 +12,7 @@ namespace {
 // Struct_140d67a50_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d67a50_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char arrayPrototype[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d67a50_owner) == 0x28, "Struct_140d67a50_owner layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_140d67a50(GASFnCall* fnCall) {
     arrayBase->unk94 = 0;
     GASEnvironment* ctx = (GASEnvironment*)(*(void**)&fnCall->Env);
     GASGlobalContext* owner = ctx->StringContext_pContext;
-    GASObject* object = GASEnvironment_OperatorNew_2c5e0(ctx, (char*)(void*)owner->pGlobal, ((Struct_140d67a50_owner*)owner)->unk20, 0, 0xFFFFFFFF);
+    GASObject* object = GASEnvironment_OperatorNew_2c5e0(ctx, (char*)(void*)owner->pGlobal, ((Struct_140d67a50_owner*)owner)->arrayPrototype, 0, 0xFFFFFFFF);
     if (object) {
         unsigned char environment[32];
         GASValue_ctor_0bb00(environment, (char*)arrayBase);

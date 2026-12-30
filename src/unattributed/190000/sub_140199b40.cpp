@@ -8,15 +8,15 @@ namespace {
 // Struct_140199b40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140199b40_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int totalBytes;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFunc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140199b40_self) == 0x20, "Struct_140199b40_self layout");
 }
 extern "C" int sub_140199b40(Struct_140199b40_self* self, Opaque_140199b40_buffer* buffer /* src: GUESS (low) */, int count /* src: GUESS (medium) */) {
     int elemSize = 4;  // src: GUESS (medium) passed by pointer as the element size
-    int written = (((int (*)(void*, void*, int, int*, int))self->unk18))(self, buffer, 4 * count, &elemSize, 1);  // src: GUESS (medium) return value is a byte or element count
-    self->unk08 += written;
+    int written = (((int (*)(void*, void*, int, int*, int))self->writeFunc))(self, buffer, 4 * count, &elemSize, 1);  // src: GUESS (medium) return value is a byte or element count
+    self->totalBytes += written;
     return written;  // src: GUESS (low)
 }

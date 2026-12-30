@@ -10,7 +10,7 @@ namespace {
 // Struct_140d8c7e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8c7e0_a3 {
     unsigned char _pad_0[0xA8];
-    char* unkA8;  // A8
+    char* prototype;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8c7e0_a3) == 0xB0, "Struct_140d8c7e0_a3 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d8c7e0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8c7e0_v7 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8c7e0_v7) == 0xF8, "Struct_140d8c7e0_v7 layout");
 }
@@ -43,8 +43,8 @@ extern "C" GASTextFieldObject* sub_140d8c7e0(GASTextFieldObject* self, long long
         weakProxy = 0;
     *(long long*)&self->pTextField = weakProxy;
     Struct_140d8c7e0_v7* environmentOwner = (Struct_140d8c7e0_v7*)(*(long long (**)(char*))(*(char**)object + 0xe0))((char*)object);
-    GFxValueStorage* unkA8 = (GFxValueStorage*)object->unkA8;
-    char* unkF0 = (char*)&environmentOwner->unkF0;
+    GFxValueStorage* unkA8 = (GFxValueStorage*)object->prototype;
+    char* unkF0 = (char*)&environmentOwner->stringContext;
     if (!(*(GFxValueStorage**)&self->pProto)) {
         Struct_140d8c7e0* unk20 = (Struct_140d8c7e0*)self->unk20;
         long long memberNames = *(long long*)unkF0 + 0x280;

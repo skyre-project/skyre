@@ -8,7 +8,7 @@ namespace {
 // Struct_1404065b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404065b0_p {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1404065b0_p) == 0x18, "Struct_1404065b0_p layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1404065b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404065b0_self {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* entries;                        // 28  src: GUESS (medium)
     int entryCount;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
@@ -63,14 +63,14 @@ bool ActiveTriggers::ContactEvent(void* self__p, unsigned* handle /* src: GUESS 
     {
         RefGuard innerGuard;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer(&formId, &innerGuard.p);
-        handleFormId = ((Struct_1404065b0_p*)innerGuard.p)->unk14;
+        handleFormId = ((Struct_1404065b0_p*)innerGuard.p)->formID;
         innerGuard.ReleaseUnchecked();
         innerGuard.p = nullptr;
     }
 
     long long entryCount = self->entryCount;  // src: GUESS (medium)
     if (entryCount > 0) {
-        int* entry = (int*)self->unk28;  // src: GUESS (medium)
+        int* entry = (int*)self->entries;  // src: GUESS (medium)
         do {
             if (handleFormId == *entry) {
                 outerGuard.ReleaseUnchecked();

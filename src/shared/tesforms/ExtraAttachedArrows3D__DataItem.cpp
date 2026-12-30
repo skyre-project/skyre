@@ -157,7 +157,7 @@ namespace {
 // Struct_14018b020_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018b020_node {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long sceneNode;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018b020_node) == 0x38, "Struct_14018b020_node layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_14018a870_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018a870_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long startTime;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018a870_self) == 0x10, "Struct_14018a870_self layout");
 }
@@ -197,9 +197,9 @@ namespace {
 // Struct_14018a980_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018a980_target {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x11];
-    unsigned char unk109;  // 109
+    unsigned char fadeFlags;  // 109  src: GUESS (medium)
     unsigned char _pad_10A[0x6];
 };
 static_assert(sizeof(Struct_14018a980_target) == 0x110, "Struct_14018a980_target layout");
@@ -381,7 +381,7 @@ bool ExtraAttachedArrows3D__DataItem::GetTreeIndex(BSFadeNode* searchCtx /* src:
     Struct_14018b020_node* node = (Struct_14018b020_node*)(*objHolder);  // src: GUESS (medium)
     if (!node || !searchCtx)
         return 0;
-    long long collisionObj = (long long)((NiCollisionObject * (*)(NiAVObject * p1)) NiAVObject_GetCollisionObject)((NiAVObject*)(node->unk30));  // src: GUESS (medium)
+    long long collisionObj = (long long)((NiCollisionObject * (*)(NiAVObject * p1)) NiAVObject_GetCollisionObject)((NiAVObject*)(node->sceneNode));  // src: GUESS (medium)
     int result = ((long long (*)(BSFadeNode* p1, long long, char p3, char p4, char p5))GetCollisionObjectIndexInSceneGraph_23d10)(searchCtx, collisionObj, true, true, true);  // src: GUESS (medium)
     *outHandle = result;
     return result >= 0;
@@ -395,7 +395,7 @@ bool ExtraAttachedArrows3D__DataItem::IsExpired() {
     unsigned twoTo64Bits = 0x5F800000;  // src: GUESS (high) bit pattern of float 2^64
     float two64 = *(float*)&twoTo64Bits;  // src: GUESS (high)
     u64 tickNow = GetTickCount();  // src: GUESS (high) GetTickCount call
-    s64 elapsed = (long long)tickNow - self->unk08;  // src: GUESS (medium) elapsed ms since stored tick [retyped elapsed -> s64: GUESS (confidence: low), read off the code]
+    s64 elapsed = (long long)tickNow - self->startTime;  // src: GUESS (medium) elapsed ms since stored tick [retyped elapsed -> s64: GUESS (confidence: low), read off the code]
     float elapsedF = elapsed;  // src: GUESS (medium)
     // Negative difference means the 64-bit value wrapped, so add 2^64 back.
     if (elapsed < 0)
@@ -431,8 +431,8 @@ void ExtraAttachedArrows3D__DataItem::FadeOut() {
     if (owner) {
         Struct_14018a980_target* target = (Struct_14018a980_target*)(*(void* (**)(void*))(*(char**)owner + 0x28))((void*)owner);  // src: GUESS (medium) (object from vtbl slot 0x28)
         if (target) {
-            target->unkF4 &= 0xffff7fffu;
-            target->unk109 |= 1u;
+            target->flags &= 0xffff7fffu;
+            target->fadeFlags |= 1u;
         }
     }
 }

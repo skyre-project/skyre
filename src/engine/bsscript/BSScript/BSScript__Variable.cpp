@@ -45,7 +45,7 @@ namespace {
 // Struct_1414906d0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414906d0_state {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* text;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414906d0_state) == 0x10, "Struct_1414906d0_state layout");
 }
@@ -329,9 +329,9 @@ long long BSScript__Variable::FromString(void* const* src /* src: GUESS (medium)
     }
     if ((int)ret == 2) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        TagScope tagGuard((int*)&tls->allocTag, 0x14);  // src: GUESS (medium)
+        TagScope tagGuard((int*)&tls->memContext, 0x14);  // src: GUESS (medium)
         BSScript_Variable_Cleanup(state);
-        ret = (long long)BSFixedString_ctor_b1040(&state->unk08, (void*)src);  // src: GUESS (low)
+        ret = (long long)BSFixedString_ctor_b1040(&state->text, (void*)src);  // src: GUESS (low)
     }
     return ret;  // src: GUESS (low)
 }

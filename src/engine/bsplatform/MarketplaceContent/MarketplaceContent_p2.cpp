@@ -54,9 +54,9 @@ namespace {
 // Struct_1415bcc00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415bcc00_this {
     unsigned char _pad_0[0x140];
-    void* unk140;  // 140
+    void* strings;  // 140  src: GUESS (medium)
     unsigned char _pad_148[0x8];
-    unsigned int unk150;  // 150
+    unsigned int stringCount;  // 150  src: GUESS (medium)
     unsigned char _pad_154[0x4];
 };
 static_assert(sizeof(Struct_1415bcc00_this) == 0x158, "Struct_1415bcc00_this layout");
@@ -571,11 +571,11 @@ void MarketplaceContent::CopyStringsToScrapArray(clib::BSScrapArray<void>* scrap
     SKD_FN(1415bcc00);
     // Clear the destination scrap array before refilling it.
     ScrapArray_Clear_0e050((char*)scrapArray, 1);
-    unsigned int count = ((Struct_1415bcc00_this*)this)->unk150;  // src: GUESS (medium)
+    unsigned int count = ((Struct_1415bcc00_this*)this)->stringCount;  // src: GUESS (medium)
     if (!count)
         return;
 
-    BSStr_1415bcc00* it = (BSStr_1415bcc00*)((Struct_1415bcc00_this*)this)->unk140;  // src: GUESS (medium)
+    BSStr_1415bcc00* it = (BSStr_1415bcc00*)((Struct_1415bcc00_this*)this)->strings;  // src: GUESS (medium)
     BSStr_1415bcc00* end = it + count;  // src: GUESS (medium)
     for (; it != end; ++it) {
         unsigned int idx;  // src: GUESS (medium)

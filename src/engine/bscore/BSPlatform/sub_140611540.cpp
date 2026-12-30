@@ -13,7 +13,7 @@ namespace {
 // Struct_140611540_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140611540_elem {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char version[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140611540_elem) == 0x30, "Struct_140611540_elem layout");
 }
@@ -77,7 +77,7 @@ extern "C" unsigned char sub_140611540() {
             char keyC[32];  // src: GUESS (low)
             char keyD[64];  // src: GUESS (low)
             BSPlatform_ContentId_ContentId_Copy(keyA, elem);
-            Rec_ctor_e7ac0(keyB, &elem->unk28);
+            Rec_ctor_e7ac0(keyB, &elem->version);
             Rec_ctor_e7ac0(keyC, keyB);
             BSPlatform_ContentId_ContentId_Copy(keyD, keyA);
             if (sub_140611ac0(keyD, keyC)) {

@@ -8,7 +8,7 @@
 namespace {
 // Struct_141436220_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141436220_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x21FB0];
     unsigned char jsonWriter[0x1070];     // 21FB8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long callback;        // 23028  src: GUESS (medium)
@@ -66,7 +66,7 @@ extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS
     Struct_141436220_self* self = (Struct_141436220_self*)a1;
     void* jsonType;
     bnet_Request_ctor_d39a0(self, 1, str_accountsRetrieveExternalAccount, 1, 0, 1);
-    self->unk00 = bnet_Account_RetrieveExternalAccountRequest_Base_vftable;
+    self->vtbl = bnet_Account_RetrieveExternalAccountRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->jsonWriter);
     self->callback = src[0];
     self->callbackDeleter = src[1];
@@ -76,7 +76,7 @@ extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS
     bnet_Request_AddAgentHeader_36640(self);
     jsonType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &jsonType);
-    self->unk00 = DAT_141b16790;
+    self->vtbl = DAT_141b16790;
     if (bnet_IsNullOrEmpty((char*)a3))
         bnet_Request_AddStandardHeaders(self);
     else

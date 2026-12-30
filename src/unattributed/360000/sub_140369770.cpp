@@ -26,7 +26,7 @@ extern "C" char DAT_14183ef50[];
 extern "C" unsigned int sub_140369770(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* rotationDelta /* src: GUESS (medium) */) {
     unsigned char handled = IsRotating_Condition(reference, 0, 0, rotationDelta);  // src: GUESS (low)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // the TLS block (one deref) // src: GUESS (medium)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         const char* msg = str_False;  // src: GUESS (low)
         if (fabs(*rotationDelta) > kVec4_Neg1p889097e26_0p6023999_4p712389_0)
             msg = str_True;

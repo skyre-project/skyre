@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14106b940_unk00) == 0x20, "Struct_14106b940_unk00 la
 namespace {
 // Struct_14106b940_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14106b940_a1 {
-    Struct_14106b940_unk00* unk00;  // 00
+    Struct_14106b940_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* ctrl;  // 40  src: GUESS (low)
 };
@@ -47,7 +47,7 @@ extern "C" uint32_t sub_14106b940(Struct_14106b940_a1* ownerObj /* src: GUESS (m
         }
     }
 
-    Struct_14106b940_node* node = (Struct_14106b940_node*)(*(char* (**)(char*))(ownerObj->unk00)->unk18)((char*)ownerObj);
+    Struct_14106b940_node* node = (Struct_14106b940_node*)(*(char* (**)(char*))(ownerObj->vtbl)->unk18)((char*)ownerObj);
     if (!node)
         return 0;
 

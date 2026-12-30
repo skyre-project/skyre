@@ -9,7 +9,7 @@ namespace {
 // Struct_140c6e0e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6e0e0_a1 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char parserBuffer[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6e0e0_a1) == 0x60, "Struct_140c6e0e0_a1 layout");
 }
@@ -28,7 +28,7 @@ extern "C" void sub_140c6e0e0(hkXmlStreamParser* self) {
     }
     self->lexemes.data = 0;
     self->lexemes.capacityAndFlags = 0x80000000;
-    hkParserBuffer_dtor_c08a0((char*)((Struct_140c6e0e0_a1*)self)->unk58);
+    hkParserBuffer_dtor_c08a0((char*)((Struct_140c6e0e0_a1*)self)->parserBuffer);
     (*(void**)&self->lex) = hkBaseObject_vftable;
     int storageFlags = self->keyStorage.capacityAndFlags;
     self->keyStorage.size = 0;

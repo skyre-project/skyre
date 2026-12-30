@@ -6,8 +6,8 @@
 namespace {
 // Struct_140465090_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140465090_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* creator;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140465090_node) == 0x18, "Struct_140465090_node layout");
@@ -28,12 +28,12 @@ extern "C" long long sub_140465090(void) {
         Struct_140465090_node* node = (Struct_140465090_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) (chain head node)
         if (node->next) {
             ret = BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName;
-            while (node->unk00 != BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName) {
+            while (node->key != BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName) {
                 node = (Struct_140465090_node*)node->next;
                 if ((char*)node == (char*)self->endMarker)
                     return ret;  // src: GUESS (low)
             }
-            char* object = (char*)node->unk08;  // src: GUESS (low) (value stored in the matching node)
+            char* object = (char*)node->creator;  // src: GUESS (low) (value stored in the matching node)
             if (object) {
                 ret = (*(long long (**)(void*))(*(char**)object + 8))(object);
                 if (ret)

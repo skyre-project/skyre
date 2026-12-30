@@ -148,7 +148,7 @@ namespace {
 // Struct_140883250_combat_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140883250_combat_tls6a0 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_140883250_combat_tls6a0) == 0x130, "Struct_140883250_combat_tls6a0 layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_140883250_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883250_target {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int flags;  // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883250_target) == 0x40, "Struct_140883250_target layout");
 }
@@ -270,14 +270,14 @@ void CombatBehaviorAdvance::Update() {
 // static
 void CombatBehaviorAdvance::Exit() {
     SKD_FN(140883250);
-    Pair128 slot = *(Pair128*)((Struct_140883250_combat_tls6a0*)combat_tls6a0)->unk128;  // src: GUESS (medium)
+    Pair128 slot = *(Pair128*)((Struct_140883250_combat_tls6a0*)combat_tls6a0)->currentContextPtr;  // src: GUESS (medium)
     Struct_140883250_target* target;  // src: GUESS (medium)
     if (slot.base) {
         target = (Struct_140883250_target*)*(char**)(*slot.base + slot.offset);
     } else {
         target = (Struct_140883250_target*)*(char**)0;
     }
-    target->unk3C &= ~2u;
+    target->flags &= ~2u;
 }
 
 // sub_140883300  name: CombatBehaviorAdvance::LoadGame  // src: FO4_PDB (order: between 1408832b0 and 140884280; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 223, here 250)

@@ -60,7 +60,7 @@ namespace {
 // Struct_140b7e7b0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7e7b0_a3 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e7b0_a3) == 0x21, "Struct_140b7e7b0_a3 layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_140b7e9f0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7e9f0_v4 {
     unsigned char _pad_0[0x298];
-    short unk298;  // 298
+    short contactListenerCount;  // 298  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e9f0_v4) == 0x29A, "Struct_140b7e9f0_v4 layout");
 }
@@ -146,7 +146,7 @@ struct Struct_140b7e9f0_v3 {
     unsigned char _pad_0[0x10];
     long long world;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x280];
-    short unk298;  // 298
+    short contactListenerCount;  // 298  src: GUESS (medium)
     unsigned char _pad_29A[0x6];
 };
 static_assert(sizeof(Struct_140b7e9f0_v3) == 0x2A0, "Struct_140b7e9f0_v3 layout");
@@ -174,7 +174,7 @@ namespace {
 // Struct_140b7eb80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7eb80_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7eb80_a1) == 0x18, "Struct_140b7eb80_a1 layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_140b7eb80_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7eb80_v7 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7eb80_v7) == 0xA, "Struct_140b7eb80_v7 layout");
 }
@@ -415,10 +415,10 @@ unsigned long long hkpReportContactMgr::processContactImpl_140b7e7b0(char* colli
     unsigned long long result = (unsigned int)(unk30 - 1);
     self->contactPointCallbackDelay = unk30 - 1;
     if ((unsigned short)unk30 == 0) {
-        hkpEntity* entity = (hkpEntity*)(collidableB + ((Struct_140b7e7b0_a3*)collidableB)->unk20);
+        hkpEntity* entity = (hkpEntity*)(collidableB + ((Struct_140b7e7b0_a3*)collidableB)->ownerOffset);
         unsigned long long event[262];
         event[0] = (unsigned long long)collidableA;
-        hkpEntity* firstEntity = (hkpEntity*)(collidableA + ((Struct_140b7e7b0_a3*)collidableA)->unk20);
+        hkpEntity* firstEntity = (hkpEntity*)(collidableA + ((Struct_140b7e7b0_a3*)collidableA)->ownerOffset);
         event[1] = (unsigned long long)collidableB;
         unsigned short contactPointCallbackDelay = entity->contactPointCallbackDelay;
         if (firstEntity->contactPointCallbackDelay < contactPointCallbackDelay)
@@ -491,9 +491,9 @@ unsigned __int64 hkpReportContactMgr::removeToiImpl_140b7e9f0(__int64 constraint
     f.v3 = (__int64)entity;
     f.v4 = (__int64)entityB;
     unsigned __int64 result = ((unsigned __int64 (*)(__int64 a, __int64 b))hkpWorldCallbackUtil_fireContactPointRemoved)(world, (__int64)&f);
-    if (entity->unk298 != 0)
+    if (entity->contactListenerCount != 0)
         result = ((unsigned __int64 (*)(__int64 a, __int64 b))hkpEntityCallbackUtil_fireContactPointRemovedInternal)((__int64)entity, (__int64)&f);
-    if (entityB->unk298 != 0)
+    if (entityB->contactListenerCount != 0)
         return ((unsigned __int64 (*)(__int64 a, __int64 b))hkpEntityCallbackUtil_fireContactPointRemovedInternal)((__int64)entityB, (__int64)&f);
     return result;
 }
@@ -538,13 +538,13 @@ unsigned long long hkpReportContactMgr::confirmToi_140b7ea80(unsigned long long*
 __int64 hkpReportContactMgr::createContactMgr(char* collidableA /* src: GUESS (medium) */, char* collidableB /* src: GUESS (medium) */) {
     SKD_FN(140b7eb80);
     Struct_140b7eb80_a1* self = (Struct_140b7eb80_a1*)this;
-    char* bodyA = collidableA + ((Struct_140b7e7b0_a3*)collidableA)->unk20;
-    char* bodyB = collidableB + ((Struct_140b7e7b0_a3*)collidableB)->unk20;
+    char* bodyA = collidableA + ((Struct_140b7e7b0_a3*)collidableA)->ownerOffset;
+    char* bodyB = collidableB + ((Struct_140b7e7b0_a3*)collidableB)->ownerOffset;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
     Struct_140b7eb80_v7* memory = (Struct_140b7eb80_v7*)obj->blockAlloc(0x38);
-    memory->unk08 = 0x38;
-    return hkpReportContactMgr_ctor(memory, self->unk10, bodyA, bodyB);
+    memory->memSize = 0x38;
+    return hkpReportContactMgr_ctor(memory, self->world, bodyA, bodyB);
 }
 
 // sub_140b7ebf0  name: hkpReportContactMgr::Factory::~Factory  // src: EXE (RTTI: slot 0 of hkpReportContactMgr::Factory's vtable, the deleting destructor)

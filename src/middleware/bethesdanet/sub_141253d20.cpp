@@ -6,7 +6,7 @@ namespace {
 // Struct_141253d20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141253d20_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* legalService;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141253d20_a1) == 0x40, "Struct_141253d20_a1 layout");
 }
@@ -30,13 +30,13 @@ extern "C" __int64 sub_141253d20(Struct_141253d20_a1* self /* src: GUESS (medium
     typedef volatile __int64 v10_ff_t;
     v10_ff_t& copy = *reinterpret_cast<v10_ff_t*>(v9_ff + 0x38);
     if (((char*)self)[9]) {
-        void* unk38 = self->unk38;
+        void* unk38 = self->legalService;
         if (unk38) {
             copy = 0;
             void* obj = object->pendingCallback;
             if (obj) {
                 copy = (*(__int64 (**)(void*, char*))(*(char**)obj))(obj, buffer);
-                unk38 = self->unk38;
+                unk38 = self->legalService;
             }
             result = bnet_Legal_ListUnacceptedLegalDocuments(unk38, buffer);
         }

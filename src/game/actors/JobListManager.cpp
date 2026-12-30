@@ -19,7 +19,7 @@ namespace {
 // Struct_14060e7f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060e7f0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char handle[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060e7f0_entry) == 0x10, "Struct_14060e7f0_entry layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14060e7f0_tableEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060e7f0_tableEntry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long handle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060e7f0_tableEntry) == 0x10, "Struct_14060e7f0_tableEntry layout");
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_14060eb80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060eb80_self {
     unsigned char _pad_0[0x6C];
-    int unk6C;  // 6C
+    int workState;  // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060eb80_self) == 0x70, "Struct_14060eb80_self layout");
 }
@@ -297,7 +297,7 @@ void JobListManager::Kill() {
             do {
                 Struct_14060e7f0_entry* entry = (Struct_14060e7f0_entry*)*handleSlot;  // src: GUESS (medium)
                 if (entry) {
-                    CloseHandle(*(HANDLE*)&entry->unk08);
+                    CloseHandle(*(HANDLE*)&entry->handle);
                     BSFile_Release(entry);
                     reinterpret_cast<void (*)(void*, unsigned)>(operator_delete_sized)(entry, 0x18);
                     *handleSlot = 0;
@@ -324,7 +324,7 @@ void JobListManager::Kill() {
         Struct_14060e7f0_tableEntry* tableEntry = (Struct_14060e7f0_tableEntry*)*initTable;  // src: GUESS (medium)
         *initTable = 0;
         if (tableEntry) {
-            CloseHandle((HANDLE)tableEntry->unk08);
+            CloseHandle((HANDLE)tableEntry->handle);
             BSFile_Release(tableEntry);
             reinterpret_cast<void (*)(void*, unsigned)>(operator_delete_sized)(tableEntry, 0x18);
         }
@@ -483,11 +483,11 @@ unsigned long JobListManager::WaitForJobCompletion() {
     DWORD waitResult;  // src: GUESS (high)
     if (self) {
         // states[] starts at 0x68; the int at 0x6c is the state word checked here.
-        if (((Struct_14060eb80_self*)self)->unk6C == 1) {
+        if (((Struct_14060eb80_self*)self)->workState == 1) {
             Opaque_14060eb80_workDoneEvent* workDoneEvent = (Opaque_14060eb80_workDoneEvent*)self->workDone.event;  // src: GUESS (medium)
             *(int*)&self->states = 0;
             waitResult = WaitForSingleObjectEx(workDoneEvent, 0xFFFFFFFF, 0);
-            ((Struct_14060eb80_self*)self)->unk6C = 0;
+            ((Struct_14060eb80_self*)self)->workState = 0;
         }
     }
     return waitResult;  // src: GUESS (low)

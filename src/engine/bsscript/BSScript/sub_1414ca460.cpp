@@ -7,7 +7,7 @@
 namespace {
 // Struct_1414ca460_outVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ca460_outVal {
-    void* unk00;  // 00
+    void* scriptObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ca460_outVal) == 0x8, "Struct_1414ca460_outVal layout");
 }
@@ -38,11 +38,11 @@ extern "C" bool sub_1414ca460(clib::BSTScatterTable* map /* src: GUESS (medium) 
                     return 0;
             }
             BSScript__Object* newVal = (BSScript__Object*)node->val;  // src: GUESS (medium)
-            BSScript__Object* oldVal = (BSScript__Object*)outVal->unk00;  // src: GUESS (medium)
+            BSScript__Object* oldVal = (BSScript__Object*)outVal->scriptObject;  // src: GUESS (medium)
             if (newVal != oldVal) {
                 if (newVal)
                     newVal->IncRef();  // addref new value
-                outVal->unk00 = newVal;
+                outVal->scriptObject = newVal;
                 oldVal->ReleaseAndFree();  // release old value
             }
             return 1;

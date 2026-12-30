@@ -8,7 +8,7 @@ namespace {
 // Struct_140dc6a30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc6a30_a1 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc6a30_a1) == 0x70, "Struct_140dc6a30_a1 layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140dc6a30_a1) == 0x70, "Struct_140dc6a30_a1 layout")
 namespace {
 // Struct_140dc6a30_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc6a30_v4 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc6a30_v4) == 0x8, "Struct_140dc6a30_v4 layout");
 }
@@ -32,8 +32,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a36e48* sub_140dc6a30(GVClass_141a36e48* self, char flags) {
     *(void**)self = GASPrototype_GASAmpMarker_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_20;
-    Struct_140dc6a30_v4* unk68 = (Struct_140dc6a30_v4*)((Struct_140dc6a30_a1*)self)->unk68;
-    unk68->unk00 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_68;
+    Struct_140dc6a30_v4* unk68 = (Struct_140dc6a30_v4*)((Struct_140dc6a30_a1*)self)->prototypeBase;
+    unk68->vtbl = GASPrototype_GASAmpMarker_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)unk68);
     GASObject_dtor((char*)self);
     if (flags & 1) {

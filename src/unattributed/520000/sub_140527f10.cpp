@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140527f10_child) == 0x30, "Struct_140527f10_child la
 namespace {
 // Struct_140527f10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140527f10_node {
-    Struct_140527f10_unk00_2* unk00;  // 00
+    Struct_140527f10_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA4];
     unsigned int waterHeight;  // AC  src: GUESS (medium)
 };
@@ -127,7 +127,7 @@ extern "C" void sub_140527f10(Struct_140527f10_self* selfRef /* src: GUESS (medi
                 Struct_140527f10_node* node = subobjRoot->shaderProperty;  // src: GUESS (low) node at +0x128
                 if (node) {
                     // only update the node when its vtable query matches the known singleton
-                    if ((*(void* (**)(void*))(node->unk00)->unk10)(node) == (void*)g_SetShaderPropertyValueRecursive_data)
+                    if ((*(void* (**)(void*))(node->vtbl)->unk10)(node) == (void*)g_SetShaderPropertyValueRecursive_data)
                         node->waterHeight = *(unsigned int*)&srcData->height;
                 }
             }

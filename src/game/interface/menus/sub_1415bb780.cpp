@@ -6,7 +6,7 @@ namespace {
 // Struct_1415bb780_DAT_14369ace8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415bb780_DAT_14369ace8 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int frameCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bb780_DAT_14369ace8) == 0x8, "Struct_1415bb780_DAT_14369ace8 layout");
 }
@@ -23,8 +23,8 @@ extern "C" void MarketplaceMenu_HandleInput(void);  // 1415ef170
 extern "C" long long UI_Update(float, float);  // 1415efe80
 
 extern "C" long long sub_1415bb780(float frameTime /* src: GUESS (medium) */) {
-    unsigned newCount = ((Struct_1415bb780_DAT_14369ace8*)g_UpdateFrameCounterAndCycleIndex_float)->unk04 + 1;  // src: GUESS (medium)
-    ((Struct_1415bb780_DAT_14369ace8*)g_UpdateFrameCounterAndCycleIndex_float)->unk04 = newCount;
+    unsigned newCount = ((Struct_1415bb780_DAT_14369ace8*)g_UpdateFrameCounterAndCycleIndex_float)->frameCount + 1;  // src: GUESS (medium)
+    ((Struct_1415bb780_DAT_14369ace8*)g_UpdateFrameCounterAndCycleIndex_float)->frameCount = newCount;
     float timerA = *(float*)g_UpdateFrameCounterAndCycleIndex_float + frameTime;  // src: GUESS (low)
     *(float*)g_UpdateFrameCounterAndCycleIndex_float = timerA;
     if (timerA > *(float*)kFloat_1_copy10) {

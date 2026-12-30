@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14118c140_a4) == 0xC, "Struct_14118c140_a4 layout");
 namespace {
 // Struct_14118c140_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118c140_v10 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_14118c140_v10) == 0x10, "Struct_14118c140_v10 layout
 namespace {
 // Struct_14118c140_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118c140_v8 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_14118c140_v8) == 0x10, "Struct_14118c140_v8 layout")
 namespace {
 // Struct_14118c140_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118c140_v9 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -97,7 +97,7 @@ extern "C" char sub_14118c140(GVClass_141ab7728* self /* src: GUESS (medium) */,
         _InterlockedExchangeAdd((volatile long*)&object->refCount, 1);
     Struct_14118c140_v8* unk38 = (Struct_14118c140_v8*)self->renderTexture;
     if (unk38 && _InterlockedExchangeAdd((volatile long*)&unk38->refCount, -1) == 1)
-        (*(void (**)(void*, int))(unk38->unk00))(unk38, 1);
+        (*(void (**)(void*, int))(unk38->vtbl))(unk38, 1);
     self->renderTexture = object;
     self->unk60 = object->width;
     self->unk64 = object->height;
@@ -111,13 +111,13 @@ extern "C" char sub_14118c140(GVClass_141ab7728* self /* src: GUESS (medium) */,
         _InterlockedExchangeAdd((volatile long*)&primaryTarget->refCount, 1);
         Struct_14118c140_v9* unk40 = (Struct_14118c140_v9*)self->depthStencilTexture;
         if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->refCount, -1) == 1)
-            (*(void (**)(void*, int))(unk40->unk00))(unk40, 1);
+            (*(void (**)(void*, int))(unk40->vtbl))(unk40, 1);
         self->depthStencilTexture = primaryTarget;
     } else if (fallbackTarget) {
         _InterlockedExchangeAdd((volatile long*)&fallbackTarget->refCount, 1);
         Struct_14118c140_v10* unk40 = (Struct_14118c140_v10*)self->depthStencilTexture;
         if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->refCount, -1) == 1)
-            (*(void (**)(void*, int))(unk40->unk00))(unk40, 1);
+            (*(void (**)(void*, int))(unk40->vtbl))(unk40, 1);
         self->depthStencilTexture = fallbackTarget;
     }
     Struct_14118c140_v11* targetTexture = (Struct_14118c140_v11*)self->depthStencilTexture;

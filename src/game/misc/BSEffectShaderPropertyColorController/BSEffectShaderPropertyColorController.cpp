@@ -67,7 +67,7 @@ namespace {
 // Struct_14157c460_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157c460_base {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int allocTag;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157c460_base) == 0x76C, "Struct_14157c460_base layout");
 }
@@ -245,7 +245,7 @@ BSEffectShaderPropertyColorController* BSEffectShaderPropertyColorController::Cr
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     int idx = g_tls_index;  // src: GUESS (medium)
     Struct_14157c460_base* base = (Struct_14157c460_base*)*(char**)(tls + (long long)idx * 8);  // src: GUESS (medium)
-    int* p = &base->unk768;  // src: GUESS (medium)
+    int* p = &base->allocTag;  // src: GUESS (medium)
     TagScope_14157c460 scope(p);  // src: GUESS (medium)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

@@ -12,7 +12,7 @@ namespace {
 // Struct_14094a7b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094a7b0_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char hasText[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094a7b0_a1) == 0x38, "Struct_14094a7b0_a1 layout");
 }
@@ -80,12 +80,12 @@ extern "C" __int64 sub_14094a7b0(GetMagicItemDescriptionFunctor* self, Effect* e
                 length = (unsigned short)f.v13.len;
             }
             if ((unsigned int)length) {
-                if (*((char*)((Struct_14094a7b0_a1*)self)->unk30))
+                if (*((char*)((Struct_14094a7b0_a1*)self)->hasText))
                     BSString_Append_497e0(self_->buffer, " ");
                 const char* textStr = str_Empty_19;
                 if (data) textStr = data;
                 BSString_Append_497e0(self_->buffer, textStr);
-                *((char*)((Struct_14094a7b0_a1*)self)->unk30) = 1;
+                *((char*)((Struct_14094a7b0_a1*)self)->hasText) = 1;
             }
         }
         if (data) {

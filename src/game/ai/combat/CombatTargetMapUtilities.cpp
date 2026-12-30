@@ -84,7 +84,7 @@ namespace {
 // Struct_14085ca40_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085ca40_DAT_143254a78 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* targetMap;  // 38  src: GUESS (medium)
 };
 }
 struct Pathing;
@@ -197,12 +197,12 @@ bool CombatTargetMapUtilities::ReserveCurrentLocation(TESObjectREFR* self, TESOb
     win[2] = wrap(head - half);
     win[3] = wrap(half + head);
     int searchKey = pos;  // src: GUESS (low)
-    if (sub_14085bfa0(((Struct_14085ca40_DAT_143254a78*)pCombatManager)->unk38, target->formID, &searchKey, win)) {
+    if (sub_14085bfa0(((Struct_14085ca40_DAT_143254a78*)pCombatManager)->targetMap, target->formID, &searchKey, win)) {
         Tmp t;
         Pathing_MakePathingLocation_d71a0(Pathing_pInstance, t.d, (Actor*)target);
         if (CombatUtilities_CheckNavmeshLocation(t.d, (float*)actor + 0x15)) {
             int reserveKeyCopy = pos;  // src: GUESS (low)
-            CombatTargetLocation* newRef = (CombatTargetLocation*)CombatTargetMap_ReserveTarget(((Struct_14085ca40_DAT_143254a78*)pCombatManager)->unk38, target->formID, &reserveKeyCopy, win);  // src: GUESS (low)
+            CombatTargetLocation* newRef = (CombatTargetLocation*)CombatTargetMap_ReserveTarget(((Struct_14085ca40_DAT_143254a78*)pCombatManager)->targetMap, target->formID, &reserveKeyCopy, win);  // src: GUESS (low)
             NiRefObject* old = (NiRefObject*)*outRef;  // src: GUESS (medium) -- previously stored ref
             if ((volatile long*)old != (volatile long*)newRef) {
                 if (newRef) _InterlockedIncrement((volatile long*)&newRef->_refCount);

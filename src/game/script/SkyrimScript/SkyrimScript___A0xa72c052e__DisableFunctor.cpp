@@ -37,7 +37,7 @@ namespace {
 // Struct_140a42cb0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a42cb0_oldPtr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a42cb0_oldPtr) == 0x10, "Struct_140a42cb0_oldPtr layout");
@@ -170,7 +170,7 @@ unsigned int SkyrimScript___A0xa72c052e__DisableFunctor::UpdateDebugInterfaceSta
     if (newPtr)
         _InterlockedIncrement((volatile long*)&*(int*)&newPtr->_refCount);
     this->vm = newPtr;
-    if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->unk08, -1) == 1) {
+    if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->refCount, -1) == 1) {
         ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
         this->startTime = (appTimer);
         return (unsigned int)(unsigned char)(ok);

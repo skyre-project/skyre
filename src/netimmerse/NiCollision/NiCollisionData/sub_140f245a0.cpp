@@ -15,9 +15,9 @@ namespace {
 // Struct_140f245a0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f245a0_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f245a0_stream) == 0x18, "Struct_140f245a0_stream layout");
 }
@@ -27,7 +27,7 @@ extern "C" unsigned int sub_140f245a0(Struct_140f245a0_self* self /* src: GUESS 
     Struct_140f245a0_stream* stream = (Struct_140f245a0_stream*)self->stream;  // src: GUESS (medium) (stream object owned by self, offset 0x298 not in NiCollisionData header)
     int count = 4;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
-    stream->unk08 += ((Fn)stream->unk10)(stream, &value, 4, &count, 1);
+    stream->position += ((Fn)stream->readFn)(stream, &value, 4, &count, 1);
     unsigned int result = value;  // src: GUESS (medium)
     *outValue = result;
     return result;

@@ -5,9 +5,9 @@ namespace {
 // Struct_140bd79d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd79d0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* items;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd79d0_a1) == 0x20, "Struct_140bd79d0_a1 layout");
 }
@@ -19,8 +19,8 @@ extern "C" void BSFixedString_Release(void);  // 140eb1100
 
 extern "C" void* sub_140bd79d0(Struct_140bd79d0_a1* self /* src: GUESS (high) */) {
     try {
-        char* b = self->unk08;
-        unsigned* cnt = (unsigned*)&self->unk18;
+        char* b = self->items;
+        unsigned* cnt = (unsigned*)&self->count;
         if (b) {
             if (*cnt) {
                 size_t n = *cnt;

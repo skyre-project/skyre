@@ -6,7 +6,7 @@
 namespace {
 // Struct_1415be3b0_objPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415be3b0_objPtr {
-    void* unk00;  // 00
+    void* record;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415be3b0_objPtr) == 0x8, "Struct_1415be3b0_objPtr layout");
 }
@@ -18,7 +18,7 @@ extern "C" char DAT_141b58020[];
 
 extern "C" void sub_1415be3b0(long long self /* src: GUESS (low) unused */, Struct_1415be3b0_objPtr* objPtr /* src: GUESS (medium) */, int skip /* src: GUESS (low) */) {
     if (!skip) {
-        NamedObjectRecord* obj = (NamedObjectRecord*)*(long long*)objPtr->unk00;  // src: GUESS (medium) object whose +0x60 holds the name
+        NamedObjectRecord* obj = (NamedObjectRecord*)*(long long*)objPtr->record;  // src: GUESS (medium) object whose +0x60 holds the name
         if (obj) {
             const char* name = str_Empty_19;  // src: GUESS (medium) default name
             struct {

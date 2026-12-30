@@ -6,8 +6,8 @@
 namespace {
 // Struct_1411e9bb0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e9bb0_obj {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* vtbl;                        // 00  src: GUESS (medium)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411e9bb0_obj) == 0x10, "Struct_1411e9bb0_obj layout");
@@ -22,9 +22,9 @@ extern "C" long long sub_1411e9bb0(Struct_1411e9b70* arr /* src: GUESS (medium) 
             Struct_1411e9bb0_obj* obj = (Struct_1411e9bb0_obj*)*entry;  // src: GUESS (medium)
             if (obj) {
                 // refcount lives at +8; release the object when the count drops to zero
-                result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
+                result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
                 if ((int)result == 1)
-                    result = (*(long long (**)(void*, int))(obj->unk00))(obj, 1);
+                    result = (*(long long (**)(void*, int))(obj->vtbl))(obj, 1);
             }
             entry += 2;
             --remaining;

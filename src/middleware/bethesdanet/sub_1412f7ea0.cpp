@@ -13,7 +13,7 @@ struct Struct_1412f7ea0_self {
     unsigned char primaryThread[0x13D0];      // B938  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char items[0xB20];       // CD08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char secondaryTasks[0xE8];        // D828  src: SHAPE (embedded object: address only); name src: GUESS (low)
-    void* unkD910;                      // D910
+    void* iProducerConsumerQueueJobVtbl;                      // D910  src: GUESS (medium)
     unsigned char _pad_D918[0x8];
     unsigned char secondaryShards[0x80];        // D920  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char secondaryThread[0x30];        // D9A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -48,7 +48,7 @@ extern "C" void* sub_1412f7ea0(Struct_1412f7ea0_self* self) {
         }
         Thread_dtor(&self->secondaryThread);
         CRT_EHVectorDestructorIterator(&self->secondaryShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        self->unkD910 = bnet_IProducerConsumerQueue_Job_vftable;
+        self->iProducerConsumerQueueJobVtbl = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)&self->secondaryTasks);
         bnet_FixedVector_dtor_f99b0(&self->items);
         Thread_dtor(&self->primaryThread);

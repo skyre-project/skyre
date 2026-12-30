@@ -8,7 +8,7 @@ namespace {
 // Struct_1411048e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411048e0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char commandListeners[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411048e0_a1) == 0x18, "Struct_1411048e0_a1 layout");
 }
@@ -33,5 +33,5 @@ extern "C" void sub_1411048e0(Struct_1411048e0_a1* display /* src: GUESS (medium
     cmd.value = *eventId;
     cmd.id = 0x1FFFF;
     cmd.flag = 0;
-    CallFunctionPointer_At8((char*)&display->unk10, (char*)&cmd);
+    CallFunctionPointer_At8((char*)&display->commandListeners, (char*)&cmd);
 }

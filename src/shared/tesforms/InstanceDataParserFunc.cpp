@@ -38,7 +38,7 @@ namespace {
 // Struct_14039a950_found1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14039a950_found1 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_14039a950_found1) == 0x20, "Struct_14039a950_found1 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14039a950_found2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14039a950_found2 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_14039a950_found2) == 0x20, "Struct_14039a950_found2 layout");
 }
@@ -157,7 +157,7 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
                     }
                     found1 = (Struct_14039a950_found1*)TESForm_GetFormByNumericID(cur1[1]);
                 L13:
-                    if (found1 && *(char*)&found1->unk1A == 0x2b) form1 = (char*)found1;
+                    if (found1 && *(char*)&found1->formType == 0x2b) form1 = (char*)found1;
                 }
             }
         }
@@ -187,7 +187,7 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
                     }
                     found2 = (Struct_14039a950_found2*)TESForm_GetFormByNumericID(cur2[1]);
                 L28:
-                    if (found2 && *(char*)&found2->unk1A == 0x2b) form2 = (char*)found2;
+                    if (found2 && *(char*)&found2->formType == 0x2b) form2 = (char*)found2;
                 }
             }
         }

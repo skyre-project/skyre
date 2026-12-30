@@ -7,7 +7,7 @@ namespace {
 // Struct_14031bd90_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14031bd90_array {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char count[0x8];  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031bd90_array) == 0x18, "Struct_14031bd90_array layout");
 }
@@ -22,7 +22,7 @@ extern "C" unsigned sub_14031bd90(clib::BSTArray<void>* array /* src: GUESS (med
     try {
         allocCtx[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocCtx[1] = array;
-        index = BSTArrayBase_AddUninitialized(((Struct_14031bd90_array*)array)->unk10, allocCtx,  // src: GUESS (low)
+        index = BSTArrayBase_AddUninitialized(((Struct_14031bd90_array*)array)->count, allocCtx,  // src: GUESS (low)
                                               array->capacity, 8);
         // 0xFFFFFFFF means the grow failed; nothing to store
         if (index != 0xFFFFFFFFu)

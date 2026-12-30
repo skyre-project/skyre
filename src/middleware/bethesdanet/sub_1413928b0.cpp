@@ -4,7 +4,7 @@
 namespace {
 // Struct_1413928b0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413928b0_v3 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -26,9 +26,9 @@ extern "C" void* sub_1413928b0(Struct_1413928b0_self* self, char flag) {
     Struct_1413928b0_v3* controlBlock = (Struct_1413928b0_v3*)self->controlBlock;
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
-            (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
+            (*(void (**)(void*))(controlBlock->vtbl))(controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                (*(void (**)(void*))((controlBlock->unk00) + 8))(controlBlock);
+                (*(void (**)(void*))((controlBlock->vtbl) + 8))(controlBlock);
         }
     }
     if (flag & 1)

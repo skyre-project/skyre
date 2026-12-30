@@ -7,7 +7,7 @@ namespace {
 // Struct_1403fb2f0_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403fb2f0_unk28 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* childShape;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fb2f0_unk28) == 0x38, "Struct_1403fb2f0_unk28 layout");
 }
@@ -37,7 +37,7 @@ void CellMopp__HeightFieldWeldingTasklet::ReleaseRef() throw(...) {
     SKD_FN(1403fb2f0);
     TagScope tag(0x30);  // src: GUESS (low) (RAII TLS tag for the release)
     Struct_1403fb2f0_unk28* welded = (Struct_1403fb2f0_unk28*)this->moppShape;
-    WeldShape(welded->unk30, welded);
+    WeldShape(welded->childShape, welded);
     if (this->moppShape)
         hkReferencedObject_RemoveReference((RefObj*)this->moppShape);
     this->moppShape = 0;

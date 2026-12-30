@@ -8,7 +8,7 @@ namespace {
 // field names: those of GASEnvironment at the same offsets
 struct Struct_140d5a9b0_a1 {
     void* __vftable;                        // 00
-    void* unk08;                        // 08
+    void* count;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5a9b0_a1) == 0x10, "Struct_140d5a9b0_a1 layout");
 }
@@ -17,7 +17,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140d5a9b0(Struct_140d5a9b0_a1* self) {
-    unsigned long long unk08 = (unsigned long long)self->unk08;
+    unsigned long long unk08 = (unsigned long long)self->count;
     char* i = (char*)self->__vftable + (unk08 << 5) - 0x20;
     for (; unk08; --unk08) {
         GASValue_dtor(i);

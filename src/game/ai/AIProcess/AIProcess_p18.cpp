@@ -44,7 +44,7 @@ namespace {
 // Struct_1406fd3e0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406fd3e0_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -606,7 +606,7 @@ void AIProcess::StartNewPackage(Actor* actor /* src: GUESS (medium) */, TESPacka
             {
                 Rec queueRec;  // src: GUESS (low)
                 queueRec.h.p = actorPtr.p;
-                if (queueRec.h.p) _InterlockedIncrement((volatile long*)&((Struct_1406fd3e0_p*)queueRec.h.p)->unk28[0]);
+                if (queueRec.h.p) _InterlockedIncrement((volatile long*)&((Struct_1406fd3e0_p*)queueRec.h.p)->refCount[0]);
                 queueRec.val = formId;
                 queueRec.zero = 0;
                 BSTEventSource_TESPackageEvent_Notify(&eventHolder->__vftable_BSTEventSource__948, &queueRec);  // src: GUESS (low) the event source at +0x948

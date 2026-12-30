@@ -18,7 +18,7 @@ namespace {
 // Struct_1412e5500_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e5500_ctx {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e5500_ctx) == 0x1A78, "Struct_1412e5500_ctx layout");
 }
@@ -146,7 +146,7 @@ extern "C" void* sub_1412e5500(void* self /* src: GUESS (medium) */, unsigned lo
                 void* obj = bnet_Mods_UpdateContentStatusRequest_ctor(mem, (unsigned long long*)&spArg, contentIdPtr, (unsigned long long*)&req);
                 TaskPair task(obj, &bnet_DeleteObject_d7740);
                 Struct_1412e5500_ctx* ctx = (Struct_1412e5500_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, self, &task);
+                bnet_Network_StartRequest(ctx->network, self, &task);
                 task.reset();
             } else {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {

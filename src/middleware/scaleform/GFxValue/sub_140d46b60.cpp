@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140d46b60_i) == 0x58, "Struct_140d46b60_i layout");
 namespace {
 // Struct_140d46b60_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d46b60_v3 {
-    Struct_140d46b60_unk00* unk00;  // 00
+    Struct_140d46b60_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8E];
     char characterFlags;  // 96  src: GUESS (medium)
     unsigned char _pad_97[0x1];
@@ -59,16 +59,16 @@ extern "C" __int64 sub_140d46b60(GFxMovieRoot* movieRoot /* src: GUESS (medium) 
         if (targetChar && !((targetChar->characterFlags >> 4) & 1)) {
             switch (i->unk08) {
             case 1:
-                (*(void (**)(void*, void*))(targetChar->unk00)->unk298)(targetChar, i->actionBuffer);
+                (*(void (**)(void*, void*))(targetChar->vtbl)->unk298)(targetChar, i->actionBuffer);
                 break;
             case 2:
-                (*(void (**)(void*, void*))(targetChar->unk00)->unk2A0)(targetChar, ((Struct_140d46b60_i*)i)->eventId);
+                (*(void (**)(void*, void*))(targetChar->vtbl)->unk2A0)(targetChar, ((Struct_140d46b60_i*)i)->eventId);
                 break;
             case 3:
-                (*(void (**)(void*, void*, void*))(targetChar->unk00)->unk2A8)(targetChar, &i->function, ((Struct_140d46b60_i*)i)->arguments);
+                (*(void (**)(void*, void*, void*))(targetChar->vtbl)->unk2A8)(targetChar, &i->function, ((Struct_140d46b60_i*)i)->arguments);
                 break;
             case 4:
-                (*(void (**)(void*, __int64, void*))(targetChar->unk00)->unk2B0)(targetChar, i->unk48, ((Struct_140d46b60_i*)i)->arguments);
+                (*(void (**)(void*, __int64, void*))(targetChar->vtbl)->unk2B0)(targetChar, i->unk48, ((Struct_140d46b60_i*)i)->arguments);
                 break;
             }
         }

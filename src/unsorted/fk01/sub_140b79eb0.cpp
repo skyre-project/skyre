@@ -8,7 +8,7 @@
 namespace {
 // Struct_140b79eb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b79eb0_p {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char vtbl[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b79eb0_p) == 0x8, "Struct_140b79eb0_p layout");
 }
@@ -19,7 +19,7 @@ extern "C" RagdollConstraintMotorRecord* sub_140b79eb0(void* self) {
     hkpPositionConstraintMotor* p = (hkpPositionConstraintMotor*)self;
     *reinterpret_cast<uint32_t*>((char*)&p->memSizeAndFlags) = 0x1FFFF;
     p->type = 0;
-    *reinterpret_cast<void**>((char*)((Struct_140b79eb0_p*)p)->unk00) = vtbl_1419f3f10;
+    *reinterpret_cast<void**>((char*)((Struct_140b79eb0_p*)p)->vtbl) = vtbl_1419f3f10;
     _ReadWriteBarrier();
     p->type = 1;
     p->minForce = -1000000.0f;

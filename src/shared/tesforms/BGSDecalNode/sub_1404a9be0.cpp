@@ -8,7 +8,7 @@ namespace {
 // Struct_1404a9be0_entry_b: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1404a9be0_entry_b {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long key;  // 28  src: GUESS (low)
 };
 }
 
@@ -35,7 +35,7 @@ extern "C" char sub_1404a9be0(Struct_1404a9be0_out* out /* src: GUESS (medium) *
         do {
             if (found != 0) return found;
             long long* entry = g_BSTempEffectSimpleDecal_FinalizeGeometry_BSTArrayHeapAllocator[idx];  // src: GUESS (medium)
-            if ((int)((Struct_1404a9be0_entry_b*)entry)->unk28 == key) {
+            if ((int)((Struct_1404a9be0_entry_b*)entry)->key == key) {
                 long long* prev = (long long*)out->prev;  // src: GUESS (medium)
                 if (prev != entry) {
                     AddRef8(entry);

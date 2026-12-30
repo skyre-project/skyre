@@ -16,14 +16,14 @@ struct Opaque_140bc4700_result;
 namespace {
 // Struct_140bc4700_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc4700_self {
-    Struct_140bc4700_unk00* unk00;  // 00
+    Struct_140bc4700_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* cachedResult;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc4700_self) == 0x28, "Struct_140bc4700_self layout");
 }
 extern "C" void* sub_140bc4700(Struct_140bc4700_self* self) {
-    Opaque_140bc4700_result* result = (Opaque_140bc4700_result*)(*(void* (**)(void*))(self->unk00)->unk48)(self);  // src: GUESS (medium)
+    Opaque_140bc4700_result* result = (Opaque_140bc4700_result*)(*(void* (**)(void*))(self->vtbl)->unk48)(self);  // src: GUESS (medium)
     self->cachedResult = result;
     return result;
 }

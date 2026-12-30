@@ -47,7 +47,7 @@ namespace {
 // Struct_1414e5460_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414e5460_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* paramType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e5460_entry) == 0x10, "Struct_1414e5460_entry layout");
 }
@@ -233,7 +233,7 @@ long long BSScript__Internal__ScriptFunction::InitializeLocalVariables(long long
             else
                 entry = (char*)ARRAY_ELEMENT(Struct_Holder_cap_el, (*(char**)&this->descTable), idx);
             Tmp tmp;  // src: GUESS (low)
-            tmp.v[0] = *(void**)&((Struct_1414e5460_entry*)entry)->unk08;
+            tmp.v[0] = *(void**)&((Struct_1414e5460_entry*)entry)->paramType;
             tmp.v[1] = 0;
             long long argVar = BSScript_Stack_GetStackFrameVariable((char*)*args, args, (void*)(unsigned long long)idx, frameId);  // src: GUESS (low)
             BSScript_Variable_Assign((unsigned long long*)argVar, (unsigned long long*)&tmp);

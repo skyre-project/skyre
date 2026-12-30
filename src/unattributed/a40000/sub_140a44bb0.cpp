@@ -16,7 +16,7 @@ struct Opaque_140a44bb0_functor;
 namespace {
 // Struct_140a44bb0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a44bb0_item {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int count;                 // 0C  src: GUESS (low)
     unsigned int containerHandle;                 // 10  src: GUESS (medium)
@@ -78,7 +78,7 @@ extern "C" char sub_140a44bb0(volatile int* owner /* src: GUESS (low) */, unsign
             unsigned* keyPtr = srcName->GetHandle((unsigned*)&tmpKey);  // src: GUESS (low)
             item->refCount = 0;
             item->count = count;
-            item->unk00 = SkyrimScript_AddItemFunctor_vftable;
+            item->vtbl = SkyrimScript_AddItemFunctor_vftable;
             item->containerHandle = *keyPtr;
             item->formId = formId;
             item->itemCount = extra;

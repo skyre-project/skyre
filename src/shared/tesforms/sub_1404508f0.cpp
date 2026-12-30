@@ -6,8 +6,8 @@
 namespace {
 // Struct_1404508f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404508f0_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* creator;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404508f0_entry) == 0x18, "Struct_1404508f0_entry layout");
@@ -28,12 +28,12 @@ extern "C" long long sub_1404508f0(u64* keyPtr /* src: GUESS (medium) */) {
     if (!entry->next)
         return 0;
     // Walk the chain until the stored key matches; stop at the chain sentinel.
-    while (entry->unk00 != *keyPtr) {
+    while (entry->key != *keyPtr) {
         entry = (Struct_1404508f0_entry*)entry->next;
         if ((char*)entry == (char*)self->endMarker)
             return 0;
     }
-    BSTDerivedCreator* value = (BSTDerivedCreator*)entry->unk08;  // src: GUESS (medium)
+    BSTDerivedCreator* value = (BSTDerivedCreator*)entry->creator;  // src: GUESS (medium)
     if (!value)
         return 0;
     return (long long)value->CreateImpl();

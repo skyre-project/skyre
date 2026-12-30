@@ -11,7 +11,7 @@ struct BSInterpValueModifier;
 namespace {
 // Struct_140bb8240_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb8240_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x30];
     unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSInterpValueModifier)
 };
@@ -22,9 +22,9 @@ namespace {
 // Struct_140bb83e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb83e0_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of BSInterpValueModifier)
     unsigned char _pad_A[0x2E];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSInterpValueModifier)
 };
 static_assert(sizeof(Struct_140bb83e0_self) == 0x40, "Struct_140bb83e0_self layout");
 }
@@ -53,7 +53,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 namespace {
 // Struct_140bb8370_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb8370_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     unsigned long long userData;  // 30  src: GUESS (low) (field of BSInterpValueModifier)
     unsigned char _pad_38[0x10];
@@ -105,11 +105,11 @@ BSInterpValueModifier* BSInterpValueModifier::Construct_140bb8240() {
     this->cachedBindables.size = 0;
     this->areBindablesCached = 0;
     // base vtable is set first, then the member init runs before the derived vtable is installed
-    self->unk00 = hkbNode_vftable;
+    self->vtbl = hkbNode_vftable;
     hkStringPtr_ctor_a77c0(&self->name);  // src: GUESS (low)
     this->userData |= 2ULL;
     this->id = 0xFFFF;
-    self->unk00 = BSInterpValueModifier_vftable;
+    self->vtbl = BSInterpValueModifier_vftable;
     return (BSInterpValueModifier*)self;  // src: GUESS (low)
 }
 
@@ -140,7 +140,7 @@ BSInterpValueModifier* BSInterpValueModifier::DeletingDtor(long long flagsArg /*
     Obj* self /* src: GUESS (medium) */ = (Obj*)this;
     char flags = flagsArg;  // src: GUESS (medium)
     unsigned valueOrDefault;  // src: GUESS (low)
-    hkStringPtr_dtor(((Struct_140bb83e0_self*)self)->unk38, flagsArg, a3, a4);
+    hkStringPtr_dtor(((Struct_140bb83e0_self*)self)->name, flagsArg, a3, a4);
     hkbNode_dtor_d1a70((hkbNode*)self);
     if ((flags & 1) == 0)
         return (BSInterpValueModifier*)self;
@@ -148,7 +148,7 @@ BSInterpValueModifier* BSInterpValueModifier::DeletingDtor(long long flagsArg /*
         crt_global_delete(self, 0x68);
         return (BSInterpValueModifier*)self;
     }
-    unsigned short rawId = ((Struct_140bb83e0_self*)self)->unk08;  // src: GUESS (low)
+    unsigned short rawId = ((Struct_140bb83e0_self*)self)->memSizeAndFlags;  // src: GUESS (low)
     // 0xFFFF appears to mean "no id stored", so fall back to the object size 0x68
     if (rawId == 0xFFFF)
         valueOrDefault = 0x68;
@@ -166,9 +166,9 @@ void* BSInterpValueModifier::Construct_140bb8370(BSInterpValueModifier* mod /* n
     Struct_140bb8370_self* self = (Struct_140bb8370_self*)this;
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
     // Vtable pointer is written twice; the second store is the one that stays.
-    self->unk00 = hkbModifier_vftable;
+    self->vtbl = hkbModifier_vftable;
     self->enable = mod->enable;
-    self->unk00 = BSInterpValueModifier_vftable;
+    self->vtbl = BSInterpValueModifier_vftable;
     self->source = *(int*)&mod->source;
     self->target = *(int*)&mod->target;
     self->result = *(int*)&mod->result;

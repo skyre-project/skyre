@@ -39,7 +39,7 @@ namespace {
 // Struct_1415fad30_focused: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fad30_focused {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int elementType;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fad30_focused) == 0x54, "Struct_1415fad30_focused layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_1415fae50_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fae50_e {
     Struct_1415fb300_text* text;       // 00  src: GUESS (low)
-    char unk08;                         // 08
+    char isEnabled;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1415fae50_e) == 0x10, "Struct_1415fae50_e layout");
@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_1415fae50_e) == 0x10, "Struct_1415fae50_e layout");
 namespace {
 // Struct_1415fb300_text: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fb300_text {
-    Struct_1415fb300_unk00* unk00;      // 00
+    Struct_1415fb300_unk00* vtbl;      // 00  src: GUESS (medium)
     char isVisible;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x17];
     void* viewport;  // 20  src: GUESS (medium)
@@ -265,7 +265,7 @@ namespace {
 // Struct_1415fbe70_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fbe70_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isEnabled;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1415fbe70_item) == 0x10, "Struct_1415fbe70_item layout");
@@ -287,7 +287,7 @@ __forceinline void SetScrollerVisible_1415fbe70(ArrowScroller_1415fbe70* s, bool
 namespace {
 // Struct_1415fc030_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fc030_key {
-    unsigned long long unk00;  // 00
+    unsigned long long focusedElement;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int index;  // 0C  src: GUESS (low)
 };
@@ -427,7 +427,7 @@ void SideBar::UpdateFocus(Struct_1415fad30* focusEntry /* src: GUESS (medium) */
     SKD_FN(1415fad30);
     SideBar* const self = this;  // src: GUESS (high) object this function works on
     Struct_1415fad30_focused* focused = (Struct_1415fad30_focused*)focusEntry->unk00;  // src: GUESS (medium) focused menu entry
-    if (focused && focused->unk50 != 0xE) {
+    if (focused && focused->elementType != 0xE) {
         char* list = (char*)self->itemsBegin;  // src: GUESS (medium) entry array begin
         long long index = focusEntry->unk0C;  // src: GUESS (medium) new focus index
         if ((((long long)((char*)self->itemsEnd - list)) >> 3) > index &&
@@ -486,7 +486,7 @@ char SideBar::HitTest(float* pt /* src: GUESS (medium) */, Struct_1415fae50* out
                     if (cnt) {
                         for (;;) {
                             Struct_1415fae50_e* e = (Struct_1415fae50_e*)((char**)this->itemsBegin)[i];  // src: GUESS (medium) current child entry
-                            if (e->unk08) {
+                            if (e->isEnabled) {
                                 void* c = e->text;  // src: GUESS (medium) child object
                                 if ((*(char (**)(void*, float*, void*))(*(char**)c + 0x20))(c, pt, out)) {
                                     out->unk0C = i;
@@ -600,13 +600,13 @@ void SideBar::Render() {
     size_t entry_count = (char**)this->itemsEnd - (char**)this->itemsBegin;  // src: GUESS (medium)
     for (size_t i = 0; i < entry_count; ++i) {  // src: GUESS (low)
         Struct_1415fae50_e* entry = (Struct_1415fae50_e*)((char**)this->itemsBegin)[i];  // src: GUESS (medium)
-        if (entry->unk08) {
+        if (entry->isEnabled) {
             Struct_1415fb300_text* text = entry->text;  // src: GUESS (medium)
-            void (*text_fn)(void*) = *(void (**)(void*))(text->unk00)->unk10;  // src: GUESS (medium)
-            if ((char*)text->unk00 == vtbl_141b599b8) {
+            void (*text_fn)(void*) = *(void (**)(void*))(text->vtbl)->unk10;  // src: GUESS (medium)
+            if ((char*)text->vtbl == vtbl_141b599b8) {
                 if (text->textLength > 0) {
                     if (text->drawText == nullptr) {
-                        (*(void (**)(void*))(text->unk00)->unk70)(text);
+                        (*(void (**)(void*))(text->vtbl)->unk70)(text);
                     }
                 }
                 if (text->drawText != nullptr && text->isVisible) {
@@ -804,12 +804,12 @@ void SideBar::MoveToPrevEnabledItem() {
 
         this->selectedIndex = idx;
         Struct_1415fbe70_item* item = (Struct_1415fbe70_item*)((char**)this->itemsBegin)[idx];  // src: GUESS (medium) item record at idx
-        if (item->unk08 != 0) {
+        if (item->isEnabled != 0) {
             bool hasPrev = false;  // src: GUESS (medium) whether an enabled item precedes idx
             int32_t i = 0;  // src: GUESS (high) loop counter
             if (idx > 0) {
                 do {
-                    if (item->unk08 == 1) {
+                    if (item->isEnabled == 1) {
                         hasPrev = true;
                         break;
                     }
@@ -856,7 +856,7 @@ void SideBar::HandleFocusChange(void* key__p) {
     char** begin = (char**)this->itemsBegin;  // src: GUESS (medium)
     char** end = (char**)this->itemsEnd;  // src: GUESS (medium)
     if ((uint64_t)(end - begin) > (uint64_t)index) {
-        if (*(uint64_t*)begin[index] == key->unk00 && this->selectedIndex != (int32_t)index) {
+        if (*(uint64_t*)begin[index] == key->focusedElement && this->selectedIndex != (int32_t)index) {
             this->selectedIndex = index;
             this->hiddenBeforeSelected = 0;
             ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))SendMarketplaceEvent_c1cc0)(3u, "UIMenuFocus", nullptr, nullptr);

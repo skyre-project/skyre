@@ -7,7 +7,7 @@ namespace {
 // Struct_140dc6480_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc6480_v7 {
     unsigned char _pad_0[0x2BE0];
-    long long unk2BE0;  // 2BE0
+    long long viewStats;  // 2BE0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc6480_v7) == 0x2BE8, "Struct_140dc6480_v7 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 struct Struct_140dc6480_v10 {
     long long markerType;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc6480_v10) == 0x18, "Struct_140dc6480_v10 layout");
@@ -44,8 +44,8 @@ extern "C" char sub_140dc6480(GASFnCall* object /* src: GUESS (low) */) {
         GASValue_ToStringImpl(argumentSlot, (long long*)&markerNode, unk30, -1, 0);
         long long markerType = markerNode->markerType;
         Struct_140dc6480_v7* movieRoot = (Struct_140dc6480_v7*)((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)object->Env);
-        result = GFxAmpViewStats_AddMarker(movieRoot->unk2BE0, markerType);
-        if ((markerNode->unk10)-- == 1)
+        result = GFxAmpViewStats_AddMarker(movieRoot->viewStats, markerType);
+        if ((markerNode->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)markerNode);
     }
     return result;

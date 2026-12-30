@@ -366,7 +366,7 @@ bhkAngularDashpotAction* bhkAngularDashpotAction::DeletingDtor(unsigned int flag
 bhkAngularDashpotAction* bhkAngularDashpotAction::Construct_1410bc8a0() {
     SKD_FN(1410bc8a0);
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsArray[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsArray[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope_1410bc8a0 tagGuard(tagSlot);  // src: GUESS (medium)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

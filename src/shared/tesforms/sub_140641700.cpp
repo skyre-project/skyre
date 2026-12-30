@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140641700_next) == 0x10, "Struct_140641700_next layo
 namespace {
 // Struct_140641700_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140641700_prev {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long sentinel;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140641700_prev) == 0x10, "Struct_140641700_prev layout");

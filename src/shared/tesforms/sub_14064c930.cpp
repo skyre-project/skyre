@@ -14,7 +14,7 @@ namespace {
 // Struct_14064c930_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14064c930_a0 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* handleRefObject;  // 20  src: GUESS (medium)
 };
 }
 
@@ -65,7 +65,7 @@ extern "C" unsigned* sub_14064c930(unsigned* out /* src: GUESS (high) */, TESObj
                     unsigned b = e->bits;  // src: GUESS (medium)
                     e->bits = ((b + 0x100000) & 0x3f00000) | (b & 0xfc0fffff) | 0x4000000;
                     *out = g_BSPointerHandleManager_GetHandle_int | (e->bits & 0x3f00000);
-                    ::NiPointer_BSHandleRefObject_assign(&e->ptr, &(((Struct_14064c930_a0*)obj)->unk20));  // ref = BSHandleRefObject sub-object (+0x20)
+                    ::NiPointer_BSHandleRefObject_assign(&e->ptr, &(((Struct_14064c930_a0*)obj)->handleRefObject));  // ref = BSHandleRefObject sub-object (+0x20)
                     unsigned hd = g_BSPointerHandleManager_GetHandle_int;  // src: GUESS (medium)
                     obj->_refCount &= 0x3ff;
                     obj->_refCount |= (hd << 11) | 0x400;

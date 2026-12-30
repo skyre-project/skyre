@@ -14,7 +14,7 @@ namespace {
 // Struct_14038e660_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038e660_base {
     unsigned char _pad_0[0x768];
-    int memoryContext;  // 768  src: GUESS (medium)
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_14038e660_base) == 0x76C, "Struct_14038e660_base layout");
 }
@@ -128,7 +128,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
             Struct_14038e660_list* list = (Struct_14038e660_list*)listHolder;  // src: GUESS (medium)
             ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
             Struct_14038e660_base* base = (Struct_14038e660_base*)tls[g_tls_index];
-            int* tlsSlot = &base->memoryContext;  // src: GUESS (medium)  -- thread-local dispatch flag
+            int* tlsSlot = &base->memContext;  // src: GUESS (medium)  -- thread-local dispatch flag
             int savedSlot = *tlsSlot;  // src: GUESS (medium)
             *tlsSlot = 0x3A;
             Struct_14038e660_guard* guard = 0;  // src: GUESS (medium)

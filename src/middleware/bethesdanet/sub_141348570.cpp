@@ -5,7 +5,7 @@ namespace {
 // Struct_141348570_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141348570_a1 {
     unsigned char _pad_0[0x750];
-    unsigned char unk750[0x8];  // 750  src: SHAPE (embedded object: address only)
+    unsigned char operationQueues[0x8];  // 750  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141348570_a1) == 0x758, "Struct_141348570_a1 layout");
 }
@@ -14,7 +14,7 @@ extern "C" void bnet_OperationQueues_Push(void* p, void**);  // 141383340
 extern "C" void* sub_141348570(Struct_141348570_a1* self /* src: GUESS (medium) */, void** task /* src: GUESS (medium) */) {
     void* result;
     try {
-        bnet_OperationQueues_Push(&self->unk750, task);
+        bnet_OperationQueues_Push(&self->operationQueues, task);
         result = task[1];
         if (result)
             result = ((void* (*)(void*))result)(*task);

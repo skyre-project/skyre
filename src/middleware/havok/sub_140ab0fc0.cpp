@@ -7,7 +7,7 @@
 namespace {
 // Struct_140ab0fc0_DAT_1420bdd60_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ab0fc0_DAT_1420bdd60_el {
-    short unk00;                        // 00
+    short size;                        // 00  src: GUESS (medium)
     unsigned char _pad_2[0x16];         // 02
 };
 }
@@ -18,7 +18,7 @@ extern "C" char DAT_1420bdd60[];
 extern "C" int sub_140ab0fc0(hkClassMember* a) {
     if (hkClassMember_getArrayType(a) != 0x18) {
         if (hkClassMember_getArrayType(a) != 0x1f) {
-            if (hkClassMember_getArrayType(a) != 0x19) return ((Struct_140ab0fc0_DAT_1420bdd60_el*)g_hkClassMember_TypeProperties)[(long long)hkClassMember_getArrayType(a)].unk00;
+            if (hkClassMember_getArrayType(a) != 0x19) return ((Struct_140ab0fc0_DAT_1420bdd60_el*)g_hkClassMember_TypeProperties)[(long long)hkClassMember_getArrayType(a)].size;
             return hkClass_getObjectSize(hkClassMember_getStructClass(a));
         }
     }

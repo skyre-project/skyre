@@ -37,10 +37,10 @@ struct TagScope {
     char* p;
     int old;
     TagScope(char* tp) : p(tp) {
-        old = ((ModuleTls*)p)->allocTag;
-        ((ModuleTls*)p)->allocTag = 0x3F;
+        old = ((ModuleTls*)p)->memContext;
+        ((ModuleTls*)p)->memContext = 0x3F;
     }
-    ~TagScope() { ((ModuleTls*)p)->allocTag = old; }
+    ~TagScope() { ((ModuleTls*)p)->memContext = old; }
 };
 }
 extern "C" char* NiStream_ResolveLinkID(NiStream* p);  // 140ee5310

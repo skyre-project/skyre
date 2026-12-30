@@ -19,7 +19,7 @@ namespace {
 // Struct_140be77e0_taskBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be77e0_taskBuf {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be77e0_taskBuf) == 0x1C, "Struct_140be77e0_taskBuf layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140be7a70_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be7a70_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* request;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be7a70_entry) == 0x10, "Struct_140be7a70_entry layout");
 }
@@ -152,7 +152,7 @@ bool AnimationFileManagerSingleton::sub_140be77e0(unsigned int kind /* src: GUES
     SKD_FN(140be77e0);
     TagScope tag(0x3A);  // src: GUESS (low)
     bool res = false;  // src: GUESS (medium)
-    if (((Struct_140be77e0_taskBuf*)taskBuf)->unk18 > 0) {
+    if (((Struct_140be77e0_taskBuf*)taskBuf)->count > 0) {
         Context ctx(taskBuf, kind, (void*)userData);
         if (BSAnimationSetRequest_DemandSet(&ctx)) {
             // Completion: use the stored callback if set, otherwise the adapter's vtable slot 1
@@ -180,7 +180,7 @@ void AnimationFileManagerSingleton::DemandAllRequests() {
         Struct_140be7a70_entry* entry = (Struct_140be7a70_entry*)this->requestQueue.data;  // src: GUESS (medium)
         unsigned* entryEnd = (unsigned*)entry + (unsigned long long)count * 4;  // src: GUESS (medium)
         for (; (unsigned*)entry != entryEnd; ++entry) {
-            if (entry->unk08) AnimationFileManagerSingleton_ProcessPendingLoadRequests(entry->unk08, ((unsigned*)entry)[0]);
+            if (entry->request) AnimationFileManagerSingleton_ProcessPendingLoadRequests(entry->request, ((unsigned*)entry)[0]);
         }
     }
 }

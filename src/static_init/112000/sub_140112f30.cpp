@@ -4,7 +4,7 @@ namespace {
 // Struct_140112f30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140112f30_self {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* chars;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     unsigned long long unk30;           // 30
     unsigned long long capacity;           // 38  src: GUESS (low)
@@ -18,7 +18,7 @@ extern "C" __int64 sub_140112f30(__int64 a1, void* stringNode /* src: GUESS (med
     Struct_140112f30_self* self = (Struct_140112f30_self*)stringNode;
     unsigned long long cap = self->capacity;
     if (cap >= 0x10) {
-        char* p = self->unk20;
+        char* p = self->chars;
         if (cap + 1 >= 0x1000) {
             unsigned long long off = (unsigned long long)(p - *(char**)(p - 8) - 8);
             if (off > 0x1F)

@@ -15,7 +15,7 @@ namespace {
 // Struct_1414e78e0_i: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e78e0_i {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e78e0_i) == 0x30, "Struct_1414e78e0_i layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1414e78e0_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e78e0_tail {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e78e0_tail) == 0x30, "Struct_1414e78e0_tail layout");
 }
@@ -128,7 +128,7 @@ BSRenderPass* BSShaderProperty__RenderPassArray::Add(BSShader* renderArg2 /* src
     BSRenderPass* node = (BSRenderPass*)renderArg2->MakeRenderPass(renderArg3, (BSTriShape*)renderArg4, renderArg5, renderArg6, extra);  // src: GUESS (medium) - new pass node [retyped node -> BSRenderPass: GUESS (confidence: low), read off the code]
     Struct_1414e78e0_tail* tail = (Struct_1414e78e0_tail*)*chainHead;  // src: GUESS (medium) - current chain head
     if (tail) {
-        for (Struct_1414e78e0_i* i = (Struct_1414e78e0_i*)tail->unk28; i; i = (Struct_1414e78e0_i*)i->unk28)  // src: GUESS (medium) - walks to chain end
+        for (Struct_1414e78e0_i* i = (Struct_1414e78e0_i*)tail->next; i; i = (Struct_1414e78e0_i*)i->next)  // src: GUESS (medium) - walks to chain end
             tail = (Struct_1414e78e0_tail*)i;
         ((void (*)(BSRenderPass* tail, BSRenderPass* node))BSRenderPass_SetNext)((BSRenderPass*)tail, node);
     } else {

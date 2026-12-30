@@ -35,7 +35,7 @@ namespace {
 // Struct_1405160c0_DAT_143203520: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405160c0_DAT_143203520 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_1405160c0_DAT_143203520) == 0xF8, "Struct_1405160c0_DAT_143203520 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140517420_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140517420_self {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int nodeState;  // 40  src: GUESS (low) (field of BGSTerrainNode)
 };
 static_assert(sizeof(Struct_140517420_self) == 0x44, "Struct_140517420_self layout");
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_140516e40_DAT_143203350: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140516e40_DAT_143203350 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int pendingCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140516e40_DAT_143203350) == 0x14, "Struct_140516e40_DAT_143203350 layout");
 }
@@ -612,7 +612,7 @@ namespace {
 // Struct_140517290_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140517290_block {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
+    unsigned char nextBlock[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140517290_block) == 0x148, "Struct_140517290_block layout");
 }
@@ -621,7 +621,7 @@ namespace {
 // Struct_1405172e0_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405172e0_buffer {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char nextNode[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405172e0_buffer) == 0x58, "Struct_1405172e0_buffer layout");
 }
@@ -671,7 +671,7 @@ void BGSTerrainManager::Update(float* pos /* src: GUESS (low) */, unsigned int* 
     if (((char)mgr->hasLOD == 0 || ((self_->worldSpace->flags) & 0x40) != 0) && BGSTerrainManager_pActiveManager == (char*)mgr) {
         BGSTerrainManager_spLODObjectRoot->flags |= 1u;
         g_pNiNode_2->flags |= 1u;
-        ((Struct_1405160c0_DAT_143203520*)NiPointer_NiNode_BGSTerrainManager_spTreeNode)->unkF4 |= 1u;
+        ((Struct_1405160c0_DAT_143203520*)NiPointer_NiNode_BGSTerrainManager_spTreeNode)->flags |= 1u;
         BGSTerrainChunk_AttachWater(0, (long long)pos);
         return;
     }
@@ -808,7 +808,7 @@ long long BGSTerrainManager::RunUpdate(void* self /* src: GUESS (medium) */, Opa
     ((BSResource__IEntryDB*)BSResource_EntryDB_BGSBttDB_DB_pInstance)->FlushReleases();
     ret = ((long long (*)(void*))(*(const BSResource__IEntryDB_vtbl**)BSResource_EntryDB_BGSBtoDB_DB_pInstance)->FlushReleases)(BSResource_EntryDB_BGSBtoDB_DB_pInstance);
     // clear flag 0x1000 on the object after the hooks run
-    ((Struct_140517420_self*)self)->unk40 &= 0xffffefffu;
+    ((Struct_140517420_self*)self)->nodeState &= 0xffffefffu;
     return ret;  // src: GUESS (low)
 }
 
@@ -842,7 +842,7 @@ long long BGSTerrainManager::SetMapMode(char flag /* src: GUESS (medium) */, cha
             ret = ((long long (*)(void*))BGSTerrainNode_LeaveMapMode)(this->rootNode);  // src: GUESS (low)
             if (drain) {
                 // drain the global queue until its count at +0x10 reaches zero
-                while (((Struct_140516e40_DAT_143203350*)(*(void**)&BGSTerrainManager_pUpdateManager))->unk10)
+                while (((Struct_140516e40_DAT_143203350*)(*(void**)&BGSTerrainManager_pUpdateManager))->pendingCount)
                     ret = ((long long (*)(void*))BGSTerrainUpdateManager_ProcessUpdates)(BGSTerrainManager_pUpdateManager);  // src: GUESS (low)
             }
         }
@@ -1039,9 +1039,9 @@ SpatialQuadNode* BGSTerrainManager::AllotChildNodes() {
     SKD_FN(140517290);
     // this+0xB8 is the current bump pointer, this+0xC0 the end of the region
     Struct_140517290_block* block = (Struct_140517290_block*)this->childNodeBufferCurr;  // src: GUESS (medium)
-    if ((uintptr_t)&block->unk140 > (uintptr_t)this->childNodeBufferEnd)
+    if ((uintptr_t)&block->nextBlock > (uintptr_t)this->childNodeBufferEnd)
         return nullptr;
-    *(char**)&this->childNodeBufferCurr = (char*)&block->unk140;
+    *(char**)&this->childNodeBufferCurr = (char*)&block->nextBlock;
     return (SpatialQuadNode*)block;  // src: GUESS (low)
 }
 
@@ -1065,7 +1065,7 @@ void* BGSTerrainManager::InitChildNodeBuffer() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_1405172e0_buffer* buffer = (Opaque_1405172e0_buffer*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, bufferSize, 0, false);  // src: GUESS (medium)
     self->childNodeBufferStart = buffer;
-    self->childNodeBufferCurr = ((Struct_1405172e0_buffer*)buffer)->unk50;
+    self->childNodeBufferCurr = ((Struct_1405172e0_buffer*)buffer)->nextNode;
     self->childNodeBufferEnd = bufferSize + (unsigned long long)buffer;
     return buffer;  // src: GUESS (low)
 }

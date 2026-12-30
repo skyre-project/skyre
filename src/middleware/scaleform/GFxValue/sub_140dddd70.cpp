@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140dddd70_a2) == 0x508, "Struct_140dddd70_a2 layout"
 namespace {
 // Struct_140dddd70_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dddd70_s {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long unk08;                    // 08
     long long unk10;                    // 10
     char unk18;                         // 18
@@ -190,11 +190,11 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
         s->unk38 = 0;
         protoObject->__vftable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
         protoObject->objectInterfaceVtable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
-        s->unk00 = GASPrototype_GASBitmapFilterObject_vftable_108;
+        s->vtbl = GASPrototype_GASBitmapFilterObject_vftable_108;
         GASObject_SetConstMemberRaw(s, protoObject, &ctx, src);
         protoObject->__vftable = GASBitmapFilterProto_vftable;
         protoObject->objectInterfaceVtable = GASBitmapFilterProto_vftable_20;
-        s->unk00 = GASBitmapFilterProto_vftable_108;
+        s->vtbl = GASBitmapFilterProto_vftable_108;
         addRef((char*)protoObject);
     } else {
         protoObject = 0;

@@ -65,7 +65,7 @@ struct TagScope {
 NiColorExtraDataController* NiColorExtraDataController::Create(void* kCloning /* name src: FO4_PDB */) {
     SKD_FN(140f7bf00);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* slot = &tls[g_tls_index]->allocTag;  // src: GUESS (medium)
+    unsigned* slot = &tls[g_tls_index]->memContext;  // src: GUESS (medium)
     TagGuard g(slot, 0x3f);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -229,7 +229,7 @@ NiColorExtraDataController* NiColorExtraDataController::DeletingDtor(char delete
 NiExtraDataController* NiColorExtraDataController::CreateObject() {
     SKD_FN(140f7c030);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned*)&g_tls_index)];  // src: GUESS (medium) per-thread storage block
-    TagScope tag((unsigned*)&tls->allocTag, 0x3F);  // src: GUESS (medium) RAII restore of tag slot
+    TagScope tag((unsigned*)&tls->memContext, 0x3F);  // src: GUESS (medium) RAII restore of tag slot
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiColorExtraDataController* mem = (NiColorExtraDataController*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (high) raw allocation of 0x60 bytes

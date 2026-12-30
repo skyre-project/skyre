@@ -10,7 +10,7 @@ namespace {
 // Struct_140d883f0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d883f0_v12 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d883f0_v12) == 0x14, "Struct_140d883f0_v12 layout");
 }
@@ -34,10 +34,10 @@ extern "C" char* sub_140d883f0(GASLoadVarsObject* self, GASEnvironment* environm
     int firstArgBottomIndex = (((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + 0x20 * environment->Stack_Pages_Size - 0x20;
     Struct_140d883f0_v12* constStringNode = (Struct_140d883f0_v12*)GASStringManager_CreateConstStringNode(
         (char*)environment->StringContext_pContext->StringManager, "onLoad", 6, 0);
-    ++constStringNode->unk10;
+    ++constStringNode->refCount;
     char* pthis = self ? (char*)&self->__vftable_GASObjectInterface : 0;
     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, &constStringNode, 1, firstArgBottomIndex);
-    if (--constStringNode->unk10 == 0)
+    if (--constStringNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     GASValue_dtor((char*)environment->Stack);
     *(long long*)&environment->Stack -= 0x20;

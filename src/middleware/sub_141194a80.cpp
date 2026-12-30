@@ -11,7 +11,7 @@ namespace {
 // Struct_141194a80_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141194a80_g {
     unsigned char _pad_0[0x888];
-    unsigned char unk888[0x8];  // 888  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 888  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141194a80_g) == 0x890, "Struct_141194a80_g layout");
 }
@@ -24,7 +24,7 @@ extern "C" void GHeapAllocBitSet2_InitSegment(void* alloc, void* seg);  // 1411a
 
 extern "C" GHeapSegment* sub_141194a80(Struct_141193720* self, unsigned long long size /* src: GUESS (medium) */, unsigned long long minAlign /* src: GUESS (medium) */, unsigned long long granularity /* src: GUESS (low) */, void* limHandlerOK) {
     Struct_141194a80_g* g = (Struct_141194a80_g*)Scaleform_HeapPT_GlobalRoot;
-    EnterCriticalSection((LPCRITICAL_SECTION)&g->unk888);
+    EnterCriticalSection((LPCRITICAL_SECTION)&g->lock);
     unsigned long long copy = self->minAlignMask + 1;
     if (minAlign > copy)
         copy = minAlign;
@@ -38,6 +38,6 @@ extern "C" GHeapSegment* sub_141194a80(Struct_141193720* self, unsigned long lon
     Struct_141194860* r = GHeapAllocEngine_allocSegment(self, 0xA, alignedSize, 0x1000u, sz, limHandlerOK);
     if (r)
         GHeapAllocBitSet2_InitSegment(&self->bitSetShift, r);
-    LeaveCriticalSection((LPCRITICAL_SECTION)&g->unk888);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&g->lock);
     return (GHeapSegment*)r;
 }

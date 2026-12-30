@@ -15,7 +15,7 @@
 namespace {
 // Struct_1411dd1f0_array: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411dd1f0_array {
-    unsigned long long unk00;  // 00
+    unsigned long long count;  // 00  src: GUESS (medium)
 };
 }
 // sub_1411dd1f0: release array at this+0x28 (cookie-prefixed vector delete), reset this+0xC/+0x0
@@ -25,7 +25,7 @@ namespace {
 struct Struct_1411dd1f0_self {
     unsigned int gridSize;  // 00
     unsigned char _pad_4[0x8];
-    unsigned int unk0C;  // 0C
+    unsigned int minX;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     void* gridData;  // 28
 };
@@ -44,8 +44,8 @@ struct Struct_1411dd270_grid {
     float minX;                        // 0C  src: GUESS (low)
     float minY;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float maxX;                        // 18  src: GUESS (medium)
+    float maxY;                        // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned long long gridData;  // 28
 };
@@ -152,7 +152,7 @@ namespace {
 struct Struct_1411de020_cell {
     void* ids;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411de020_cell) == 0x18, "Struct_1411de020_cell layout");
@@ -203,14 +203,14 @@ long long BSNavmeshGrid::Clear() {
     s64 ret;  // src: GUESS (high)
     if (array) {
         unsigned long long* cookie = (unsigned long long*)(array - 8);  // src: GUESS (medium) element count stored before the buffer
-        CRT_EHVectorDestructorIterator(array, 0x18, ((Struct_1411dd1f0_array*)array)[-1].unk00, BSTArray_dtor_de8a0);
+        CRT_EHVectorDestructorIterator(array, 0x18, ((Struct_1411dd1f0_array*)array)[-1].count, BSTArray_dtor_de8a0);
         operator_delete_array_sized(cookie, 0x18ULL * *cookie + 8);
         ret = 0;
         self->gridData = 0;
     } else {
         ret = 0;
     }
-    self->unk0C = 0x7F7FFFFF;  // float max bit pattern
+    self->minX = 0x7F7FFFFF;  // float max bit pattern
     self->gridSize = 0;
     return ret;  // src: GUESS (low)
 }
@@ -223,13 +223,13 @@ void BSNavmeshGrid::GetTriangleData(float* pt /* src: GUESS (medium) */, u64* ou
     Struct_1411dd270_grid* grid /* src: GUESS (medium) */ = (Struct_1411dd270_grid*)this;
     float x = pt[0];  // src: GUESS (medium)
     float minX = grid->minX;  // src: GUESS (medium)
-    if (!(x >= minX) || x > grid->unk18) {
+    if (!(x >= minX) || x > grid->maxX) {
         *outCell = 0;
         return;
     }
     float y = pt[1];  // src: GUESS (medium)
     float minY = grid->minY;  // src: GUESS (medium)
-    if (!(y >= minY) || y > grid->unk1C) {
+    if (!(y >= minY) || y > grid->maxY) {
         *outCell = 0;
         return;
     }
@@ -399,7 +399,7 @@ void BSNavmeshGrid::BSGrid_QueryRectUniqueIds(float* rectMin /* src: GUESS (medi
         for (int col = col1; col <= col2; ++col) {
             unsigned idx = ((clib::BSNavmeshGrid*)this)->gridSize * (unsigned)row + (unsigned)col;  // src: GUESS (medium)
             Struct_1411de020_cell* cell = &(*(Struct_1411de020_cell**)&((clib::BSNavmeshGrid*)this)->gridData)[(unsigned long long)idx];  // src: GUESS (medium)
-            if (cell->unk10 != 0) {
+            if (cell->count != 0) {
                 unsigned k = 0;  // src: GUESS (medium)
                 do {
                     unsigned short* ids = (unsigned short*)cell->ids;  // src: GUESS (medium)
@@ -411,7 +411,7 @@ void BSNavmeshGrid::BSGrid_QueryRectUniqueIds(float* rectMin /* src: GUESS (medi
                     if (slot != 0xFFFFFFFFu)
                         ((unsigned short*)out->data)[(unsigned long long)slot] = ids[k];
                     ++k;
-                } while (k < cell->unk10);
+                } while (k < cell->count);
             }
         }
     }

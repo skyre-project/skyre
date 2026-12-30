@@ -11,7 +11,7 @@ namespace {
 // Struct_1401f6170_attachedObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401f6170_attachedObj {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long parent;  // 30  src: GUESS (medium)
 };
 }
 struct RefAttachTechniqueInput;
@@ -19,7 +19,7 @@ namespace {
 // Struct_1401f6170_attachedInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f6170_attachedInfo {
     unsigned char _pad_0[0x124];
-    short unk124;  // 124
+    short childCount;  // 124  src: GUESS (low)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_1401f6170_attachedInfo) == 0x128, "Struct_1401f6170_attachedInfo layout");
@@ -68,9 +68,9 @@ unsigned char BGSAttachTechniques::AttachItem(BSAttachTechniques__AttachTechniqu
         fn.vt = vtbl_1417fc950;
         BGSAttachTechniquesUtil_ProcessAttachTechniques((RefAttachTechniqueInput*)self, &fn);
         long long* attachedObj = (long long*)self->attachedArt;  // src: GUESS (medium) attachedArt as raw object
-        if (((Struct_1401f6170_attachedObj*)attachedObj)->unk30 == 0) {
+        if (((Struct_1401f6170_attachedObj*)attachedObj)->parent == 0) {
             Struct_1401f6170_attachedInfo* attachedInfo = (Struct_1401f6170_attachedInfo*)(long long)((NiObject*)attachedObj)->AsNode();  // src: GUESS (low) info returned by slot 3
-            if (attachedInfo->unk124 != 0) {
+            if (attachedInfo->childCount != 0) {
                 long long* root = (long long*)self->current3DRoot;  // src: GUESS (medium) current 3D root
                 if (root != 0) {
                     ((void (*)(void*, void*, bool))(*(const NiNode_vtbl**)root)->AttachChild)(root, self->attachedArt, true);  // class: RECORDED (receiver seen in the original game)

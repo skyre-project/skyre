@@ -11,7 +11,7 @@ namespace {
 // Struct_140450690_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140450690_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nameAndFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140450690_self) == 0x18, "Struct_140450690_self layout");
 }
@@ -21,7 +21,7 @@ struct Opaque_140454360_target;
 namespace {
 // Struct_140450620_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140450620_self {
-    unsigned long long unk00;           // 00
+    unsigned long long vtbl;           // 00  src: GUESS (medium)
     unsigned long long name;           // 08  src: GUESS (medium)
     unsigned long long target;           // 10  src: GUESS (medium)
 };
@@ -49,15 +49,15 @@ void* BGSPackageDataPointerTemplate::Destruct_IPackageData() {
     SKD_FN(140450620);
     Struct_140450620_self* self /* src: GUESS (medium) */ = (Struct_140450620_self*)this;
     uintptr_t heldBlock = self->target;  // src: GUESS (low)
-    self->unk00 = (uintptr_t)BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName_vftable;
+    self->vtbl = (uintptr_t)BGSPackageDataPointerTemplate_IPackageData_PackageTarget_RefkPackageDataTargetSelectorTypeName_vftable;
     if (heldBlock) {
         PackageTarget_dtor((void*)heldBlock);
         operator_delete_sized((void*)heldBlock, 0x18);
     }
     self->name &= ~(uintptr_t)3;
-    self->unk00 = (uintptr_t)BGSNamedPackageData_IPackageData_vftable;
+    self->vtbl = (uintptr_t)BGSNamedPackageData_IPackageData_vftable;
     BSFixedString_Release(&self->name);
-    self->unk00 = (uintptr_t)IPackageData_vftable;
+    self->vtbl = (uintptr_t)IPackageData_vftable;
     return IPackageData_vftable;
 }
 
@@ -72,7 +72,7 @@ void** BGSPackageDataPointerTemplate::Destruct_IPackageDataAIWorldLocationHandle
     child = (void**)self->packageLocation;
     if (child)
         ((PolymorphicObject*)child)->DeletingDtor(1);
-    ((Struct_140450690_self*)self)->unk10 &= ~(uintptr_t)3;  // clear low tag bits of the slot at self[2]
+    ((Struct_140450690_self*)self)->nameAndFlags &= ~(uintptr_t)3;  // clear low tag bits of the slot at self[2]
     (*(void**)self) = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
     self->unk08 = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
     BSFixedString_Release((void**)self + 2);

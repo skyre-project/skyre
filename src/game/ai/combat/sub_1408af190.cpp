@@ -5,7 +5,7 @@ namespace {
 // Struct_1408af190_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408af190_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408af190_entries) == 0x18, "Struct_1408af190_entries layout");
 }
@@ -16,7 +16,7 @@ struct Struct_1408af190_base {
     unsigned char _pad_0[0x8];
     char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408af190_base) == 0x20, "Struct_1408af190_base layout");
 }
@@ -29,10 +29,10 @@ extern "C" void sub_1408af190(ScrapArray* arr /* src: GUESS (medium) */) {
     try {
         Struct_1408af190_base* base = (Struct_1408af190_base*)arr;  // src: GUESS (high)
         Struct_1408af190_entries* entries = (Struct_1408af190_entries*)base->entries;  // src: GUESS (medium)
-        unsigned int* count = (unsigned int*)&base->unk18;  // src: GUESS (high)
+        unsigned int* count = (unsigned int*)&base->entryCount;  // src: GUESS (high)
         if (entries) {
             if (*count) {
-                char* entry = (char*)&entries->unk10;  // src: GUESS (medium)
+                char* entry = (char*)&entries->location;  // src: GUESS (medium)
                 size_t remaining = *count;  // src: GUESS (high)
                 do {
                     BSPathingLocation_dtor_b6ab0(entry);

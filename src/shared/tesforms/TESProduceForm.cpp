@@ -178,7 +178,7 @@ namespace {
 // Struct_1401eeb10_firstChild: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401eeb10_firstChild {
     unsigned char _pad_0[0x122];
-    unsigned short unk122;              // 122
+    unsigned short childCount;              // 122  src: GUESS (medium)
     unsigned short unk124;              // 124
     unsigned char _pad_126[0x6];
     unsigned int visibleBit;  // 12C  src: GUESS (low)
@@ -591,7 +591,7 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR* self, NiObject* target /* sr
             ((NiAVObject*)firstChild)->GetRTTI() == (void*)NiSwitchNode_ms_RTTI) {
             if (firstChild->unk124 == 2) {
                 unsigned visibleBit = (self->formFlags >> 0xd) & 1;  // src: GUESS (medium)
-                if (visibleBit < firstChild->unk122)
+                if (visibleBit < firstChild->childCount)
                     firstChild->visibleBit = visibleBit;
                 // splitlocal_fix: retail stack record rsp+0x38..0x40 {elapsedTime +0x0, extraCount +0x4} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_v10[0x8 + 0x10];  // src: GUESS (low)

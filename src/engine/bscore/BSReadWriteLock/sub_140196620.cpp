@@ -7,8 +7,8 @@ namespace {
 // Struct_140196620_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140196620_owner {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x88];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char queue[0x88];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140196620_owner) == 0xA0, "Struct_140196620_owner layout");
 }
@@ -37,7 +37,7 @@ struct LockGuard {
 extern "C" char sub_140196620(Struct_140196620_owner* owner /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (high) */, s64 extraId /* src: GUESS (low) */, int extraInt /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     if (!ref)
         return 0;
-    LockGuard guard((char*)&owner->unk98);  // src: GUESS (medium) RAII lock at owner+0x98
+    LockGuard guard((char*)&owner->lock);  // src: GUESS (medium) RAII lock at owner+0x98
     Blob rec;  // src: GUESS (medium) call record
     rec.objectRef = (long long)ref->data.objectReference;
     ref->GetHandle(rec.handle);
@@ -45,7 +45,7 @@ extern "C" char sub_140196620(Struct_140196620_owner* owner /* src: GUESS (low) 
     rec.extraInt = extraInt;
     rec.flag = flag;
     rec.result = 0;
-    sub_1401996e0(&owner->unk10, &rec.objectRef);
+    sub_1401996e0(&owner->queue, &rec.objectRef);
     char result = rec.result;  // src: GUESS (medium) record byte +0x45 per header comment
     return result;
 }

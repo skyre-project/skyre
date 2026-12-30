@@ -12,7 +12,7 @@ namespace {
 // Struct_141236fc0_refA: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141236fc0_refA {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct MovementControllerAI;
@@ -91,7 +91,7 @@ MovementMessagePathFailed* MovementMessagePathFailed::Construct_141236fc0(s64* r
     *(void* volatile*)this = vtbl_141aca2f0;
     *(long long*)&this->request = *refA;
     if (*refA)
-        _InterlockedIncrement((volatile long*)&((Struct_141236fc0_refA*)(*refA))->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_141236fc0_refA*)(*refA))->refCount[0]);
     // subclass part: switch to the derived vtable, then add-ref the second pointer
     *(void* volatile*)this = vtbl_141aca360;
     *(volatile long**)&this->path = *refB;

@@ -5,17 +5,17 @@ namespace {
 // Struct_14060fb30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060fb30_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060fb30_self) == 0x40, "Struct_14060fb30_self layout");
 }
 extern "C" long long sub_14060fb30(Struct_14060fb30_self* self) {
-    char* child = (char*)self->unk38;  // src: GUESS (medium)
+    char* child = (char*)self->callable;  // src: GUESS (medium)
     long long callResult;  // src: GUESS (medium)
     if (child) {
         // child is called with a flag telling whether it is a separate object from self
         callResult = (*(long long (**)(void*, bool))(*(char**)child + 0x20))(child, child != (char*)self);
-        self->unk38 = 0;
+        self->callable = 0;
     }
     return callResult;  // src: GUESS (low)
 }

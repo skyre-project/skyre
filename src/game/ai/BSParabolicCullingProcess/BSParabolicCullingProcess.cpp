@@ -21,7 +21,7 @@ namespace {
 // Struct_141586a00_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141586a00_this {
     unsigned char _pad_0[0x30198];
-    int unk30198;  // 30198
+    int cullingType;  // 30198  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141586a00_this) == 0x3019C, "Struct_141586a00_this layout");
 }
@@ -89,7 +89,7 @@ void BSParabolicCullingProcess::Destruct() {
 long long BSParabolicCullingProcess::Process_141586a00(NiAVObject* object /* src: GUESS (high) */, unsigned alphaGroupIndex /* src: GUESS (medium) */) {
     SKD_FN(141586a00);
     // cull mode enum at 0x30198 (REX::TEnum<BSCPCullingType>), read as int here
-    int cullingType = ((Struct_141586a00_this*)this)->unk30198;  // src: GUESS (low)
+    int cullingType = ((Struct_141586a00_this*)this)->cullingType;  // src: GUESS (low)
     long long retval = (unsigned)(cullingType - 1);  // src: GUESS (low)
     BSCompoundFrustum* compound;  // src: GUESS (medium)
     BSCompoundFrustum* compound2;  // src: GUESS (medium)

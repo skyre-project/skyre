@@ -8,7 +8,7 @@ namespace {
 struct Struct_141474e50_p {
     unsigned char _pad_0[0x30];
     long long count;                    // 30  src: GUESS (low)
-    char* unk38;                        // 38
+    char* nodes;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141474e50_p) == 0x40, "Struct_141474e50_p layout");
 }
@@ -34,7 +34,7 @@ extern "C" long long sub_141474e50(void* str /* src: GUESS (medium) */, int* tok
     if (nodeSet) {
         Struct_141474e50_p* p = (Struct_141474e50_p*)nodeSet;
         long long cnt = p->count;
-        char* data = p->unk38;
+        char* data = p->nodes;
         long long nodesBytes = 0x48LL * cnt;
         char* end = data + nodesBytes;
         long long q = __mulh(nodesBytes, 0xE38E38E38E38E39ULL) >> 2;

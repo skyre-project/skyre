@@ -11,7 +11,7 @@ namespace {
 // Struct_1412ec3d0_castReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ec3d0_castReq {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ec3d0_castReq) == 0x88, "Struct_1412ec3d0_castReq layout");
 }
@@ -70,7 +70,7 @@ extern "C" void sub_1412ec3d0(unsigned long long key /* src: GUESS (medium) */, 
     void* req = BSPlatform_BSAsyncRequestMap_Find(key);
     if (req) {
         Struct_1412ec3d0_castReq* castReq = (Struct_1412ec3d0_castReq*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_14218ecd0, 0);
-        if (castReq && castReq->unk80) {
+        if (castReq && castReq->callback) {
             unsigned long long totalSize = 0;
             unsigned long long* szBegin = (unsigned long long*)chunks[3];
             unsigned long long* szEnd = (unsigned long long*)chunks[4];
@@ -109,7 +109,7 @@ extern "C" void sub_1412ec3d0(unsigned long long key /* src: GUESS (medium) */, 
                 unsigned long long keyArg = key;
                 int resArg = status;
 
-                void* target = castReq->unk80;
+                void* target = castReq->callback;
                 if (!target) {
                     std_Xbad_function_call();
                 }

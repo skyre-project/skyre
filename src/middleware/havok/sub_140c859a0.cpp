@@ -10,7 +10,7 @@ namespace {
 // Struct_140c859a0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c859a0_v7 {
     unsigned char _pad_0[0x1C];
-    unsigned short unk1C;  // 1C
+    unsigned short contactPointId;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c859a0_v7) == 0x1E, "Struct_140c859a0_v7 layout");
 }
@@ -28,7 +28,7 @@ extern "C" hkpCapsuleTriangleAgent* sub_140c859a0(void* a1, void** bodyA /* src:
     newAgent->referenceCount = 1;
     *(void**)&newAgent->contactMgr = mgr;
     *(void**)newAgent = hkpCapsuleTriangleAgent_vftable;
-    ((Struct_140c859a0_v7*)newAgent)->unk1C = 0xFFFF;
+    ((Struct_140c859a0_v7*)newAgent)->contactPointId = 0xFFFF;
     *(unsigned int*)&newAgent->contactPointId = 0xFFFFFFFF;
     hkpCollideTriangleUtil_setupPointTriangleDistanceCache((char*)*bodyA + 0x30, &newAgent->triangleCache);
     return newAgent;

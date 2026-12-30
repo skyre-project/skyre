@@ -17,7 +17,7 @@
 namespace {
 // Struct_140e26380_fillStyles_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e26380_fillStyles_el {
-    unsigned char unk00;                // 00
+    unsigned char fillType;                // 00  src: GUESS (medium)
     unsigned char _pad_1[0x37];         // 01
 };
 }
@@ -25,7 +25,7 @@ struct Struct_140e26380_fillStyles_el {
 namespace {
 // Struct_140e26380_unk20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e26380_unk20_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char position[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -88,7 +88,7 @@ extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet,
                 if (innerIndex < 0)
                     innerIndex = rightStyle;
                 char* fillStyles = ((char* (*)(void*, void*))(*(void***)self)[0x48 / 8])(self, &fillStyleCount);
-                if ((innerIndex >= fillStyleCount || (((unsigned char)(((Struct_140e26380_fillStyles_el*)fillStyles)[innerIndex].unk00 - 0x41)) & 0xfd) == 0) &&
+                if ((innerIndex >= fillStyleCount || (((unsigned char)(((Struct_140e26380_fillStyles_el*)fillStyles)[innerIndex].fillType - 0x41)) & 0xfd) == 0) &&
                     innerIndex >= 0) {
                     sub_140e05000((char*)&((GFxFillStyle*)pfillStyles)[innerIndex], &fillTex, context, 1.0f, 0);
                     float directionMatrix[6];

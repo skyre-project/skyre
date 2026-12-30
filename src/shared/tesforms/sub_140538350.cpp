@@ -5,7 +5,7 @@ namespace {
 // Struct_140538350_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140538350_self {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char factorMap[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140538350_self) == 0xA0, "Struct_140538350_self layout");
 }
@@ -21,5 +21,5 @@ extern "C" long long sub_140538350(Opaque_140538350_self* self /* src: GUESS (me
     float factorCopy;  // src: GUESS (low)
     factorCopy = factor;
     valueCopy = value;
-    return BSTScatterTable_Insert_39420(((Struct_140538350_self*)self)->unk98, &valueCopy, &factorCopy, &unused);
+    return BSTScatterTable_Insert_39420(((Struct_140538350_self*)self)->factorMap, &valueCopy, &factorCopy, &unused);
 }

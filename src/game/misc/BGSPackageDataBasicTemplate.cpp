@@ -15,7 +15,7 @@ namespace {
 // Struct_14044ee90_lhs_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044ee90_lhs_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int targetHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044ee90_lhs_2) == 0x14, "Struct_14044ee90_lhs_2 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14044e6c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044e6c0_this {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int floatValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044e6c0_this) == 0x14, "Struct_14044e6c0_this layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_14044e9e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044e9e0_this {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int intValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044e9e0_this) == 0x14, "Struct_14044e9e0_this layout");
 }
@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_14044e6c0_found) == 0x14, "Struct_14044e6c0_found la
 namespace {
 // Struct_14044f040_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044f040_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long name;  // 10  src: GUESS (medium)
 };
@@ -100,7 +100,7 @@ namespace {
 // Struct_14044e9e0_castToClassB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044e9e0_castToClassB {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int intValue;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14044e9e0_castToClassB) == 0x18, "Struct_14044e9e0_castToClassB layout");
@@ -110,7 +110,7 @@ namespace {
 // Struct_14044ee50_castResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044ee50_castResult {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int targetHandle;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14044ee50_castResult) == 0x20, "Struct_14044ee50_castResult layout");
@@ -121,7 +121,7 @@ namespace {
 // Struct_14044ee90_castA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044ee90_castA {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nameAndFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044ee90_castA) == 0x18, "Struct_14044ee90_castA layout");
 }
@@ -151,7 +151,7 @@ long long BGSPackageDataBasicTemplate::Assign(BGSPackageDataFloat* src /* src: G
     Struct_14044e6c0_found* found = (Struct_14044e6c0_found*)RTDynamicCast_a97da(src, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_float_RefkPackageDataFloatTypeName_ReffPackageDataFloatDefault, 0);  // src: GUESS (medium)
     if (found) {
         found = (Struct_14044e6c0_found*)found->next;
-        ((Struct_14044e6c0_this*)this)->unk10 = (unsigned int)(unsigned long long)found;
+        ((Struct_14044e6c0_this*)this)->floatValue = (unsigned int)(unsigned long long)found;
     }
     return (long long)found;
 }
@@ -200,7 +200,7 @@ long long BGSPackageDataBasicTemplate::Assign(BGSPackageDataInt* src /* src: GUE
     long long ret = 0;  // src: GUESS (high)
     if (castForm) {
         ret = castForm->formFlags;
-        ((Struct_14044e6c0_this*)this)->unk10 = ret;
+        ((Struct_14044e6c0_this*)this)->floatValue = ret;
     }
     return ret;
 }
@@ -217,7 +217,7 @@ bool BGSPackageDataBasicTemplate::IsNotEqual(BGSPackageDataInt* obj /* src: GUES
             // Same header: cast obj to the second class and compare the int at 0x10.
             Struct_14044e9e0_castToClassB* castToClassB = (Struct_14044e9e0_castToClassB*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_int_RefkPackageDataIntTypeName_RefiPackageDataIntDefault, 0);  // src: GUESS (medium)
             if (castToClassB) {
-                if (((Struct_14044e9e0_this*)this)->unk10 == castToClassB->unk10)
+                if (((Struct_14044e9e0_this*)this)->intValue == castToClassB->intValue)
                     return false;
             }
         }
@@ -253,8 +253,8 @@ long long BGSPackageDataBasicTemplate::Assign(void* src /* src: GUESS (medium) *
     Struct_14044ee50_castResult* castResult = (Struct_14044ee50_castResult*)RTDynamicCast_a97da(src, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_6_RefkPackageDataRefTypeName_0, 0);  // src: GUESS (medium)
     if (castResult) {
         // Copy the dword at +0x18 of the cast object into dest+0x10.
-        unsigned value = castResult->unk18;  // src: GUESS (low)
-        dest->unk10 = value;
+        unsigned value = castResult->targetHandle;  // src: GUESS (low)
+        dest->floatValue = value;
         return value;
     }
     return 0;
@@ -270,13 +270,13 @@ bool BGSPackageDataBasicTemplate::IsNotEqual(char* obj /* src: GUESS (low) */) {
     bool differs = true;  // src: GUESS (medium)
     if (castA) {
         // compare the 64-bit word at +0x8 against castA+0x10, ignoring the low two bits
-        if (((lhs->nameAndFlags) ^ castA->unk10) & 0xFFFFFFFFFFFFFFFCULL) {
+        if (((lhs->nameAndFlags) ^ castA->nameAndFlags) & 0xFFFFFFFFFFFFFFFCULL) {
             return differs;  // src: GUESS (low)
         }
         // second cast: the field to compare against lives on the second type
         Struct_14044ee50_castResult* castB = (Struct_14044ee50_castResult*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_6_RefkPackageDataRefTypeName_0, 0);  // src: GUESS (medium)
         if (castB) {
-            if ((((Struct_14044ee90_lhs_2*)lhs)->unk10) == castB->unk18)
+            if ((((Struct_14044ee90_lhs_2*)lhs)->targetHandle) == castB->targetHandle)
                 return false;
         }
     }
@@ -326,13 +326,13 @@ BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IAITarget
     Struct_14044f040_self* self = (Struct_14044f040_self*)this;  // src: GUESS (high)
     // clear the low tag bits of the field at +0x10 before the base vtables are installed
     self->name &= ~3ULL;
-    self->unk00 = BGSNamedPackageData_IAITarget_vftable;
+    self->vtbl = BGSNamedPackageData_IAITarget_vftable;
     *(void**)&this->nameAndFlags = BGSNamedPackageData_IAITarget_vftable_IPackageData;
     // +0x10 holds a BSFixedString, released via sub_140eb1100 (BSFixedString::Release)
     BSFixedString_Release((clib::BSFixedString*)&self->name);
     // final vtables for the most-derived type
     *(void**)&this->nameAndFlags = IPackageData_vftable;
-    self->unk00 = IAIWorldLocationHandle_vftable;
+    self->vtbl = IAIWorldLocationHandle_vftable;
     // bit 0 of the flag requests freeing the 0x20-byte object
     if (freeMemory & 1)
         operator_delete_sized(self, 0x20);

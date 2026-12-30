@@ -8,7 +8,7 @@
 namespace {
 // Struct_14014fff0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is MagicItem, field names from there)
 struct Struct_14014fff0_a1 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     char* fullName;                        // 30  src: GUESS (medium)
     unsigned char fullNameText[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -37,7 +37,7 @@ extern "C" char* sub_14014fff0(Struct_14014fff0_a1* self /* src: GUESS (medium) 
     self->fullName = TESFullName_vftable;
     BGSLocalizedString_ctor((char*)&self->fullNameText);
     BGSKeywordForm_ctor((char*)&self->keywordForm);
-    self->unk00 = MagicItem_vftable;
+    self->vtbl = MagicItem_vftable;
     self->fullName = MagicItem_vftable_TESFullName;
     self->keywordForm = MagicItem_vftable_BGSKeywordForm;
     BSTArrayHeapAllocator_ctor((char*)&self->effects);

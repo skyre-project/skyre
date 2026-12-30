@@ -5,7 +5,7 @@ namespace {
 // Struct_14060bb60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060bb60_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char fileEntries[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk38;                    // 38
 };
 static_assert(sizeof(Struct_14060bb60_self) == 0x40, "Struct_14060bb60_self layout");
@@ -13,6 +13,6 @@ static_assert(sizeof(Struct_14060bb60_self) == 0x40, "Struct_14060bb60_self layo
 extern "C" void ClearContentFileEntries(void*);  // 14060ca70
 
 extern "C" void sub_14060bb60(Struct_14060bb60_self* self /* src: GUESS (medium) */) {
-    ClearContentFileEntries(&self->unk08);
+    ClearContentFileEntries(&self->fileEntries);
     self->unk38 = -1;
 }

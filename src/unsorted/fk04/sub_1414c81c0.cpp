@@ -7,7 +7,7 @@ namespace {
 // Struct_1414c81c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c81c0_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long argument;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c81c0_self) == 0x10, "Struct_1414c81c0_self layout");
 }
@@ -37,6 +37,6 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" bool sub_1414c81c0(BSScript__Internal___A0x16aab8a9__OneVariableArgument* self, Arr* output /* src: GUESS (medium) */) {
     TagScope scope(0x14);
     BSTArray_T_SetSize(output, 1u);
-    BSScript_Variable_Assign(output->data, &((Struct_1414c81c0_self*)self)->unk08);
+    BSScript_Variable_Assign(output->data, &((Struct_1414c81c0_self*)self)->argument);
     return true;
 }

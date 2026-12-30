@@ -18,7 +18,7 @@ namespace {
 // Struct_140469fe0_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140469fe0_refCounted {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140469fe0_refCounted) == 0x10, "Struct_140469fe0_refCounted layout");
@@ -200,7 +200,7 @@ void** BGSProcedureFleeExecState::Teardown() {
     BSTArrayBase_dtor_e0ca0(stateCounter);
     BSTArrayHeapAllocator_dtor(&this->avoidRefsA);
     Struct_140469fe0_refCounted* refCounted = (Struct_140469fe0_refCounted*)*(char**)&this->request;  // src: GUESS (medium)
-    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1) == 1)
+    if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1) == 1)
         ((PolymorphicObject*)refCounted)->DeletingDtor(1);
     (*(void**)this) = IProcedureTreeExecState_vftable;
     return (void**)IProcedureTreeExecState_vftable;

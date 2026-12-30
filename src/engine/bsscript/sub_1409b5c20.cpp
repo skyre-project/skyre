@@ -80,7 +80,7 @@ extern "C" __int64 sub_1409b5c20(Struct_1409b5c20_a1* table /* src: GUESS (low) 
     // Only build a new object when the lookup failed or the slot is empty.
     if (!(char)ok || !*slotRef) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (per-thread slot table)
-        TagScope tag((unsigned*)&tls->allocTag);  // src: GUESS (medium) (TLS tag slot)
+        TagScope tag((unsigned*)&tls->memContext);  // src: GUESS (medium) (TLS tag slot)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_1409b5c20_obj* obj = (Struct_1409b5c20_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) (0x38-byte refcounted object)

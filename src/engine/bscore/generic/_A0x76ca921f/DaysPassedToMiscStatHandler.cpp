@@ -10,7 +10,7 @@ namespace {
 // Struct_14066de30_recordA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14066de30_recordA {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float globalValue;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14066de30_recordA) == 0x38, "Struct_14066de30_recordA layout");
 }
@@ -29,9 +29,9 @@ BSEventNotifyControl DaysPassedToMiscStatHandler::ProcessEvent(int* valuePtr /* 
     TESForm* recordB = BGSDefaultObjectManager_GetDefaultObject(0xE5);  // src: GUESS (low) record for index 0xE5
     MiscStatManager_ModVal(TESTrackedEvents_strDaysPassed, *valuePtr);
     // +0x34 float has no header member yet, so it is read by offset
-    if (recordA && ((Struct_14066de30_recordA*)recordA)->unk34 != 0.0f)
+    if (recordA && ((Struct_14066de30_recordA*)recordA)->globalValue != 0.0f)
         MiscStatManager_ModVal(TESTrackedEvents_strVampireDays, *valuePtr);
-    if (recordB && ((Struct_14066de30_recordA*)recordB)->unk34 != 0.0f)
+    if (recordB && ((Struct_14066de30_recordA*)recordB)->globalValue != 0.0f)
         MiscStatManager_ModVal(TESTrackedEvents_strWerewolfDays, *valuePtr);
     return BSEventNotifyControl::kContinue;
 }

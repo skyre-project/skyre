@@ -33,7 +33,7 @@ extern "C" char sub_14033e100(TESObjectREFR* self /* src: GUESS (low) */, TESFac
         *crimeGold = g_pPlayer->GetViolentAccumulatedCrimeGoldValue((unsigned long long)form);
     }
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    if (tls->unk600) {
+    if (tls->systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_TotalViolentInfamyCrimeGoldOfFToThePlayer, *crimeGold);
     }
     return 1;

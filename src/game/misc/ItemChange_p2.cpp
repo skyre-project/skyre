@@ -64,9 +64,9 @@ namespace {
 // Struct_1402292f0_fetched: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402292f0_fetched {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long aliases;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int aliasCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 }
@@ -157,7 +157,7 @@ namespace {
 // Struct_140229260_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140229260_item {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int lock;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140229260_item) == 0x1C, "Struct_140229260_item layout");
 }
@@ -303,8 +303,8 @@ unsigned char ItemChange::IsMatchingQuestItem(long long owner /* src: GUESS (low
         anchor.f48 = 0;
         ScrapGuard& cnt = anchor.cnt;
 
-        for (unsigned i = 0; i < fetched->unk20; i++) {
-            long long* e = *(long long**)(fetched->unk10 + 8 * (unsigned long long)i);
+        for (unsigned i = 0; i < fetched->aliasCount; i++) {
+            long long* e = *(long long**)(fetched->aliases + 8 * (unsigned long long)i);
             if (e && (((unsigned char)(*(unsigned*)(e[1] + 0x1c) >> 2)) & 1)) {
                 void* functor[2];
                 functor[0] = vtbl_1417efb40;
@@ -520,7 +520,7 @@ bool ItemChange::HasUniqueID() {
             break;
         bool ok;
         {
-            LockGuard guard((unsigned*)&((Struct_140229260_item*)item)->unk18);
+            LockGuard guard((unsigned*)&((Struct_140229260_item*)item)->lock);
             ok = BaseExtraList_HasExtra(item, 0x9Fu);
         }
         res = ok != false;

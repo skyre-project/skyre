@@ -9,9 +9,9 @@
 namespace {
 // Struct_140c5e6d0_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5e6d0_v {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5e6d0_v) == 0x10, "Struct_140c5e6d0_v layout");
 }
@@ -28,8 +28,8 @@ extern "C" void* sub_140c5e6d0(hkDataObjectDict* self, char deleteFlags /* src: 
     hkDataObjectDict_selfDestruct(self);
     Struct_140c5e6d0_v* v = (Struct_140c5e6d0_v*)self->dataClass;
     if (v) {
-        if (--v->unk0C == 0)
-            (*(void (**)(void*, int))(v->unk00))(v, 1);
+        if (--v->refCount == 0)
+            (*(void (**)(void*, int))(v->vtbl))(v, 1);
     }
     self->dataClass = 0;
     (*(void**)self) = hkDataRefCounted_vftable;

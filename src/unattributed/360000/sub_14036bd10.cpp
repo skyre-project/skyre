@@ -24,9 +24,9 @@ namespace {
 // Struct_14036bd10_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14036bd10_tls {
     unsigned char _pad_0[0x600];
-    char unk600;  // 600
+    char systemOutput;  // 600  // src: LE_MAP (Script::m_bSystemOutput)
     unsigned char _pad_601[0x1F];
-    void* quest;  // 620  src: GUESS (low)
+    void* scopeQuest;  // 620  // src: LE_MAP (Script::pScopeQuest)
 };
 static_assert(sizeof(Struct_14036bd10_tls) == 0x628, "Struct_14036bd10_tls layout");
 }
@@ -62,7 +62,7 @@ extern "C" unsigned int sub_14036bd10(SCRIPT_PARAMETER* self /* src: GUESS (medi
     aliasValue = 0;
     if (ok) {
         Struct_14036bd10_tls* tls = (Struct_14036bd10_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) -- thread-local block
-        TESQuest* quest = (TESQuest*)tls->quest;  // src: GUESS (medium) -- quest from TLS
+        TESQuest* quest = (TESQuest*)tls->scopeQuest;  // src: GUESS (medium) -- quest from TLS
         if (quest) {
             quest->GetAliasedRef(&handle, uialiasID);
             ref = 0;
@@ -77,7 +77,7 @@ extern "C" unsigned int sub_14036bd10(SCRIPT_PARAMETER* self /* src: GUESS (medi
             }
             result = aliasValue;
         }
-        if (tls->unk600)
+        if (tls->systemOutput)
             ConsoleLog_PrintLine(g_pConsoleLog, "GetAliasedRef >> (%08x)", result);
     }
     return (unsigned int)(bool)(ok);

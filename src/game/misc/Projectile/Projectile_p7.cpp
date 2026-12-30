@@ -91,11 +91,11 @@ struct TagScope_1407ff230 {
     unsigned int old;
     TagScope_1407ff230() {
         tls = *(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        old = ((ModuleTls*)tls)->allocTag;
-        ((ModuleTls*)tls)->allocTag = 0x35;
+        old = ((ModuleTls*)tls)->memContext;
+        ((ModuleTls*)tls)->memContext = 0x35;
     }
     ~TagScope_1407ff230() {
-        ((ModuleTls*)tls)->allocTag = old;
+        ((ModuleTls*)tls)->memContext = old;
     }
 };
 
@@ -134,7 +134,7 @@ namespace {
 // Struct_1407ff6a0_cachedData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ff6a0_cachedData {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1407ff6a0_cachedData) == 0x28, "Struct_1407ff6a0_cachedData layout");
@@ -144,7 +144,7 @@ namespace {
 struct Struct_1407ff6a0_cachedShape {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* havokShape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ff6a0_cachedShape) == 0x18, "Struct_1407ff6a0_cachedShape layout");
 }
@@ -268,8 +268,8 @@ void* Projectile::GetCollisionShape_1407ff6a0() {
 
     Struct_1407ff6a0_cachedShape* cachedShape = (Struct_1407ff6a0_cachedShape*)g_Projectile_ShutdownSharedReferences_ptr_3;  // src: GUESS (medium)
     if (cachedShape) {
-        Struct_1407ff6a0_cachedData* cachedData = (Struct_1407ff6a0_cachedData*)cachedShape->unk10;  // src: GUESS (low)
-        float cachedRadius = cachedData ? cachedData->unk20 : g_bhkConvexVerticesShape_Create_af070_float;  // src: GUESS (low)
+        Struct_1407ff6a0_cachedData* cachedData = (Struct_1407ff6a0_cachedData*)cachedShape->havokShape;  // src: GUESS (low)
+        float cachedRadius = cachedData ? cachedData->radius : g_bhkConvexVerticesShape_Create_af070_float;  // src: GUESS (low)
         if (cachedRadius == radius * kFloat_0p0142875)
             return cachedShape;  // src: GUESS (low)
     }

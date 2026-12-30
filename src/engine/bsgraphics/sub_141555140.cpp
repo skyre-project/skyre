@@ -10,7 +10,7 @@
 namespace {
 // Struct_141555140_g_BSBloodSplatterShader_SetupTechnique_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141555140_g_BSBloodSplatterShader_SetupTechnique_data_el {
-    void* unk00;                        // 00
+    void* resourceView;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -69,7 +69,7 @@ extern "C" void sub_141555140(Struct_141555140_bindingRec* bindingRec /* src: GU
     Struct_141555140_srv* srv;  // src: GUESS (medium)
     long long rtIndex = bindingRec->rtIndex;  // src: GUESS (medium)
     if (rtIndex >= 0) {
-        srv = (Struct_141555140_srv*)((Struct_141555140_g_BSBloodSplatterShader_SetupTechnique_data_el*)g_BSBloodSplatterShader_SetupTechnique_data)[rtIndex].unk00;
+        srv = (Struct_141555140_srv*)((Struct_141555140_g_BSBloodSplatterShader_SetupTechnique_data_el*)g_BSBloodSplatterShader_SetupTechnique_data)[rtIndex].resourceView;
     } else {
         long long dsIndex = bindingRec->dsIndex;  // src: GUESS (medium)
         if (dsIndex >= 0) {

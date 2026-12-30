@@ -436,7 +436,7 @@ struct TagScope_14016b870 {
 namespace {
 // Struct_14016b9c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b9c0_node {
-    unsigned int unk00;  // 00
+    unsigned int roomHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     char* next;  // 08  src: GUESS (medium)
 };
@@ -517,7 +517,7 @@ namespace {
 struct Struct_1401734d0_rec {
     unsigned char _pad_0[0x10];
     long long outQword;                    // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401734d0_rec) == 0x20, "Struct_1401734d0_rec layout");
@@ -1652,7 +1652,7 @@ void ExtraDataList::RemoveDroppedItem(long long handleRef /* src: GUESS (low) */
     SKD_FN(1401664d0);
     ExtraDataList* self /* src: GUESS (medium) */ = this;
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    unsigned* tagField = &tlsSlots[g_tls_index]->allocTag;  // src: GUESS (low)
+    unsigned* tagField = &tlsSlots[g_tls_index]->memContext;  // src: GUESS (low)
     TagScope_1401664d0 tagGuard(tagField);  // src: GUESS (low)
     LockGuard lockGuard;  // src: GUESS (low)
     lockGuard.l = (char*)&self->_lock;
@@ -1764,7 +1764,7 @@ bool ExtraDataList::GetRoomIsLinked(unsigned int* key /* src: GUESS (medium) */)
     Struct_14016b9c0_node* node = (Struct_14016b9c0_node*)&listHead->linkedRoomHandle;  // src: GUESS (medium) first node, key at +0x0, next at +0x8
     unsigned int wanted = *key;  // src: GUESS (medium) dword key to match
     while (node) {
-        if (node->unk00 == wanted)
+        if (node->roomHandle == wanted)
             break;
         node = (Struct_14016b9c0_node*)node->next;
     }
@@ -1895,7 +1895,7 @@ bool ExtraDataList::GetGIDBuffer(u64* outQword /* src: GUESS (medium) */, unsign
     unsigned int value;  // src: GUESS (medium)
     if (rec) {
         *outQword = rec->outQword;
-        value = rec->unk18;
+        value = rec->count;
     } else {
         *outQword = 0;
         value = 0;

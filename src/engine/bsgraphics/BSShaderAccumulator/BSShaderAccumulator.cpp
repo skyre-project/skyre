@@ -34,7 +34,7 @@
 namespace {
 // Struct_14151ee90_DAT_1433d4b20_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14151ee90_DAT_1433d4b20_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char finishFunc[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -54,7 +54,7 @@ namespace {
 // Struct_14151e2f0_skin: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14151e2f0_skin {
     unsigned char _pad_0[0x98];
-    signed char unk98;  // 98
+    signed char visiblePartitions;  // 98  src: GUESS (low) (field of BSDismemberSkinInstance)
 };
 static_assert(sizeof(Struct_14151e2f0_skin) == 0x99, "Struct_14151e2f0_skin layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_1415212d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415212d0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415212d0_entry) == 0x10, "Struct_1415212d0_entry layout");
 }
@@ -317,8 +317,8 @@ struct FadeNodeMap {  // NiTPointerMap
 struct AllocTagScope {
     ModuleTlsBlock* block;
     unsigned saved;
-    __forceinline explicit AllocTagScope(unsigned tag) : block(((ModuleTlsBlock**)__readgsqword(0x58))[_tls_index]), saved(block->allocTag) { block->allocTag = tag; }
-    __forceinline ~AllocTagScope() { block->allocTag = saved; }
+    __forceinline explicit AllocTagScope(unsigned tag) : block(((ModuleTlsBlock**)__readgsqword(0x58))[_tls_index]), saved(block->memContext) { block->memContext = tag; }
+    __forceinline ~AllocTagScope() { block->memContext = saved; }
 };
 
 __forceinline void* Allocate(size_t bytes) {
@@ -578,7 +578,7 @@ char BSShaderAccumulator::ProcessGeometry(BSGeometry* geometry /* src: GUESS (hi
     SKD_FN(14151e2f0);
     BSShaderAccumulator* accumulator /* src: GUESS (medium) */ = this;
     Struct_14151e2f0_skin* skin = (Struct_14151e2f0_skin*)geometry->skinInstance;  // src: GUESS (medium)
-    if (skin && (char*)((NiObject*)skin)->GetRTTI() == BSDismemberSkinInstance_ms_RTTI && !skin->unk98)
+    if (skin && (char*)((NiObject*)skin)->GetRTTI() == BSDismemberSkinInstance_ms_RTTI && !skin->visiblePartitions)
         return 1;
     BSShaderProperty* shader = geometry->shaderProperty;  // src: GUESS (medium)
     if (!shader || (!geometry->rendererData && !geometry->skinInstance && !geometry->AsParticlesGeom() && geometry->type != 0xB)) {
@@ -849,7 +849,7 @@ long long BSShaderAccumulator::FinishAccumulatingPreResolveDepth(unsigned int re
     s64 idx = (int)this->renderMode;
     if (!(int)idx)
         return BSShaderAccumulator_RenderBatches_1ef40(this, renderFlags);
-    fn_t f = *(fn_t*)&((Struct_14151ee90_DAT_1433d4b20_el*)BSShaderAccumulator_pFinishAccumulatingFunc)[idx].unk00[0];
+    fn_t f = *(fn_t*)&((Struct_14151ee90_DAT_1433d4b20_el*)BSShaderAccumulator_pFinishAccumulatingFunc)[idx].finishFunc[0];
     if (f)
         return f(this, renderFlags);
     return ((fn_t) * (void**)BSShaderAccumulator_pFinishAccumulatingFunc)(this, renderFlags);
@@ -930,7 +930,7 @@ long long BSShaderAccumulator::RenderFirstPersonView_End(bool forced /* src: GUE
     if (forced || renderer->autoClearPasses) {
         Struct_1415212d0_entry* entry = (Struct_1415212d0_entry*)renderer->activePassIndexList.unk00;  // src: GUESS (medium) (list head at +0x60; overlaps activePassIndexList)
         while (entry) {
-            void** linkNext = (void**)&entry->unk08;  // src: GUESS (medium) (next link at +8)
+            void** linkNext = (void**)&entry->next;  // src: GUESS (medium) (next link at +8)
             entry = (Struct_1415212d0_entry*)*linkNext;
             *linkNext = 0;
             BSBatchRenderer_ReturnPassListNodeToPool(renderer->activePassIndexList.unk00, g_BSBatchRenderer_GeometryGroup_Render_data);

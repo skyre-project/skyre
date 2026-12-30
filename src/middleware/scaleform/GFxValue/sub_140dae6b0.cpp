@@ -10,7 +10,7 @@ namespace {
 // Struct_140dae6b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dae6b0_holder {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dae6b0_holder) == 0x10, "Struct_140dae6b0_holder layout");
 }
@@ -26,7 +26,7 @@ extern "C" char sub_140dae6b0(Struct_140d0fdd0* objectBase /* src: GUESS (medium
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk88, (char*)collector);
     Struct_140dae6b0_holder* holder = (Struct_140dae6b0_holder*)objectBase->childObjects;
     if (holder) {
-        unsigned long long n = holder->unk08;
+        unsigned long long n = holder->count;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
                 Struct_140dae5f0* b = (Struct_140dae5f0*)((char**)(*(char**)(objectBase->childObjects)))[i];

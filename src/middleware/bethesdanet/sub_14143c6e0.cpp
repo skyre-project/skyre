@@ -13,7 +13,7 @@ namespace {
 // Struct_14143c6e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143c6e0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long deadline;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143c6e0_a1) == 0x10, "Struct_14143c6e0_a1 layout");
 }
@@ -29,5 +29,5 @@ extern "C" bool sub_14143c6e0(Struct_14143c6e0_a1* deadline /* src: GUESS (mediu
     long long freq = crt_Query_perf_frequency();
     long long cnt = crt_Query_perf_counter();
     long long r = 0x3B9ACA00LL * (cnt / freq) + 0x3B9ACA00LL * (cnt % freq) / freq;
-    return r < deadline->unk08;
+    return r < deadline->deadline;
 }

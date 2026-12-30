@@ -7,7 +7,7 @@ namespace {
 // Struct_140dc6ce0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc6ce0_a2 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc6ce0_a2) == 0xF8, "Struct_140dc6ce0_a2 layout");
 }
@@ -25,7 +25,7 @@ extern "C" char sub_140dc6ce0(char* self, Struct_140dc6ce0_a2* environment, cons
     if (crt_strcmp(**name, str_addMarker)) {
         return ((char (*)(char*, char*, const char***, unsigned char*))GASObjectInterface_GetMember)(self, (char*)environment, name, pval);
     }
-    GASValue* value = GASValue_ctor_0bc20(valueStorage, &environment->unkF0, (void*)GASAmpMarkerCtorFunction_AddMarker);
+    GASValue* value = GASValue_ctor_0bc20(valueStorage, &environment->stringContext, (void*)GASAmpMarkerCtorFunction_AddMarker);
     GASValue_assign(pval, (unsigned char*)value);
     GASValue_dtor((char*)valueStorage);
     return 1;

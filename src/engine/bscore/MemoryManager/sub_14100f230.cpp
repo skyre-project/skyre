@@ -9,12 +9,12 @@ namespace {
 // Struct_14100f230_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100f230_holder {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* texture;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100f230_holder) == 0x18, "Struct_14100f230_holder layout");
 }
 extern "C" long long sub_14100f230(Opaque_14100f230_self* self /* src: GUESS (low) */, Struct_14100f230_holder* holder /* src: GUESS (low) */, int* outA /* src: GUESS (medium) */, int* outB /* src: GUESS (medium) */) {
-    void* inner = holder->unk10;  // src: GUESS (low)
+    void* inner = holder->texture;  // src: GUESS (low)
     s64 ret;  // src: GUESS (low)
     if (inner) {
         void* handle;  // src: GUESS (low)

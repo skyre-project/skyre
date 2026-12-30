@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140d15460_v2) == 0x18, "Struct_140d15460_v2 layout")
 namespace {
 // Struct_140d15460_v26: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d15460_v26 {
-    Struct_140d15460_unk00* unk00;  // 00
+    Struct_140d15460_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -216,7 +216,7 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
                            0x20 * environment->unk38 - 0x20;
         Params p;
         initParams(p, &value, (void*)interfaceRef, environment, count, nextArgument);
-        (*(void (**)(char*, Params*, long long, long long))(calledFunction->unk00)->unk50)((char*)calledFunction, &p, 0, 0);
+        (*(void (**)(char*, Params*, long long, long long))(calledFunction->vtbl)->unk50)((char*)calledFunction, &p, 0, 0);
         char flags = p.flags;
         p.vt = vtbl_141a23588;
         if ((flags & 2) == 0) {

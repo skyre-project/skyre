@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140ff3a80_entry_2) == 0x10, "Struct_140ff3a80_entry_
 namespace {
 // Struct_140ff3a00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff3a00_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned char boneNames[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSBoneMap)
 };
@@ -167,7 +167,7 @@ static_assert(sizeof(Struct_140ff3ea0_ctx_unk00) == 0x10, "Struct_140ff3ea0_ctx_
 namespace {
 // Struct_140ff3ea0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff3ea0_ctx {
-    Struct_140ff3ea0_ctx_unk00* unk00;  // 00
+    Struct_140ff3ea0_ctx_unk00* palette;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff3ea0_ctx) == 0x8, "Struct_140ff3ea0_ctx layout");
 }
@@ -287,7 +287,7 @@ BSBoneMap* BSBoneMap::Construct_140ff3a00(BSBoneMap* boneMap /* src: GUESS (medi
     Struct_140ff3a00_self* self = (Struct_140ff3a00_self*)this;
     try {
         NiExtraData_ctor_f9aa0((char*)self, BSBoneMap_TagS);
-        self->unk00 = BSBoneMap_vftable;
+        self->vtbl = BSBoneMap_vftable;
         Struct_140ff3a00_r* r = (Struct_140ff3a00_r*)&self->boneNames;
         (*(uint64_t*)&r->unk0C) = 0;
         r->unk14 = 0;
@@ -456,7 +456,7 @@ int BSBoneMap::AddTreeToPalette(void* ctx__p) {
     BSBoneMap* self = this;
     if (!this->AsGeometry()) {  // vtbl slot 007: AsGeometry
         Opaque_140ff3ea0_scratch* scratch = 0;  // src: GUESS (low)
-        NiDefaultAVObjectPalette_Insert(&ctx->unk00->unk08, &this->name, &self, &scratch);
+        NiDefaultAVObjectPalette_Insert(&ctx->palette->unk08, &this->name, &self, &scratch);
     }
     NiNode* children = this->AsNode();  // src: GUESS (medium)
     if (!children)

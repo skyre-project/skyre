@@ -22,7 +22,7 @@ struct BSNavmesh;
 namespace {
 // Struct_141201cd0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141201cd0_key {
-    void* unk00;  // 00
+    void* losMap;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141201cd0_key) == 0x8, "Struct_141201cd0_key layout");
 }
@@ -46,7 +46,7 @@ struct TmpRef {
 namespace {
 // Struct_141201e10_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141201e10_source {
-    void* unk00;  // 00
+    void* losMap;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141201e10_source) == 0x8, "Struct_141201e10_source layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_141201f60_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141201f60_ref {
     unsigned char _pad_0[0x28];
-    short unk28;  // 28
+    short triangle;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_141201f60_ref) == 0x30, "Struct_141201f60_ref layout");
@@ -103,7 +103,7 @@ struct Struct_141202030_self {
     unsigned char _pad_9[0x7];
     void* seenTriangleList;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int seenTriangleCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* navMeshInfo;                  // 28  // src: FO4_PDB (confidence: medium) (BSPathingLOSGridCell::pNavMeshInfo)
     unsigned int navMeshGridCellIndex;                 // 30
@@ -225,7 +225,7 @@ long long BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(void* key__p) {
     SKD_FN(141201cd0);
     BSPathingLOSGridCell* self /* src: GUESS (medium) */ = (BSPathingLOSGridCell*)this;
     Struct_141201cd0_key* key /* src: GUESS (low) */ = (Struct_141201cd0_key*)key__p;
-    long long entry = BSPathingLOSMap_GetArrayForNavMesh(key->unk00, *(unsigned int*)(self->navMeshInfo));  // src: GUESS (medium)
+    long long entry = BSPathingLOSMap_GetArrayForNavMesh(key->losMap, *(unsigned int*)(self->navMeshInfo));  // src: GUESS (medium)
     if (!entry)
         return entry;  // src: GUESS (low)
     {
@@ -301,7 +301,7 @@ bool BSPathingLOSGridCell::SetSeenTrianglesFromLOSMap(void* source__p) {
     SKD_FN(141201e10);
     BSPathingLOSGridCell* self /* src: GUESS (medium) */ = (BSPathingLOSGridCell*)this;
     Struct_141201e10_source* source /* src: GUESS (low) */ = (Struct_141201e10_source*)source__p;
-    long long indexBase = BSPathingLOSMap_GetArrayForNavMesh(source->unk00, *(unsigned int*)self->navMeshInfo);  // src: GUESS (medium)
+    long long indexBase = BSPathingLOSMap_GetArrayForNavMesh(source->losMap, *(unsigned int*)self->navMeshInfo);  // src: GUESS (medium)
     if (!indexBase)
         return false;
 
@@ -362,7 +362,7 @@ char BSPathingLOSGridCell::IsLocationSeen(void* ref__p) {
         unsigned int count = table->triangleCount;  // src: GUESS (medium)
         if (count == self->seenTriangleList.size && count) {
             char* keys = (char*)table->triangleIndices;  // src: GUESS (medium)
-            short key = ref->unk28;  // src: GUESS (medium)
+            short key = ref->triangle;  // src: GUESS (medium)
             // linear search of 16-bit keys; idx ends up as the matching slot
             while (*(short*)(keys + 2 * idx) != key) {
                 if (++idx >= count)
@@ -406,7 +406,7 @@ bool BSPathingLOSGridCell::SetLocationSeen(Struct_141201910* query /* src: GUESS
             }
         } else {
             unsigned int n = entry->count;  // src: GUESS (medium) entry count
-            if (n == self->unk20 && n != 0) {
+            if (n == self->seenTriangleCount && n != 0) {
                 uint16_t* idx = entry->indices;  // src: GUESS (medium) index key array
                 uint16_t target = query->triangle;  // src: GUESS (medium) query key
                 while (idx[i] != target) {

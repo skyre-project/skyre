@@ -9,7 +9,7 @@ namespace {
 struct Struct_140b9cae0_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* hkpCharacterProxyVtbl;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140b9cae0_p) == 0x20, "Struct_140b9cae0_p layout");
@@ -24,7 +24,7 @@ extern "C" void* sub_140b9cae0(hkpCharacterProxy* val /* src: GUESS (medium) */,
     hkpCharacterProxy* p = val;
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
     (*(void**)p) = hkpCharacterProxy_vftable;
-    ((Struct_140b9cae0_p*)p)->unk10 = hkpCharacterProxy_vftable_10;
+    ((Struct_140b9cae0_p*)p)->hkpCharacterProxyVtbl = hkpCharacterProxy_vftable_10;
     ((Struct_140b9cae0_p*)p)->unk18 = hkpCharacterProxy_vftable_18;
     self_->manifold.data = 0;
     self_->manifold.size = 0;

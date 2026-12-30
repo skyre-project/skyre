@@ -5,8 +5,8 @@ namespace {
 // Struct_1412c3420_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c3420_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* destArray;                        // 08  src: GUESS (low)
+    void* resultCode;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c3420_a1) == 0x18, "Struct_1412c3420_a1 layout");
 }
@@ -15,7 +15,7 @@ extern "C" void BSTArray_CopyTo_c1b50(void* a, void* b);  // 1412c1b50
 extern "C" void sub_1412c3420(Struct_1412c3420_a1* self /* src: GUESS (medium) */, unsigned* flagCode /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, void* object /* src: GUESS (low) */) {
     unsigned v = *flagCode;
     if (!v)
-        BSTArray_CopyTo_c1b50(object, self->unk08);
-    int* r = (int*)self->unk10;
+        BSTArray_CopyTo_c1b50(object, self->destArray);
+    int* r = (int*)self->resultCode;
     *r = v;
 }

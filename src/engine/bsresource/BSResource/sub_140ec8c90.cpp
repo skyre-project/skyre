@@ -8,7 +8,7 @@ namespace {
 // Struct_140ec8c90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec8c90_self {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+    unsigned char cursor[0x8];  // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8c90_self) == 0xB0, "Struct_140ec8c90_self layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140ec8c90_self) == 0xB0, "Struct_140ec8c90_self layo
 struct Opaque_140ec8c90_result;
 extern "C" void* BSBPlusTreeIterator_FetchNext(void*, void*, void*);  // 140ecb6c0
 extern "C" void* sub_140ec8c90(Struct_140ec8c90_self* self /* src: GUESS (medium) */, K12* key /* src: GUESS (medium) */) {
-    char** cursorSlot = (char**)&self->unkA8;  // src: GUESS (medium)
+    char** cursorSlot = (char**)&self->cursor;  // src: GUESS (medium)
     Opaque_140ec8c90_result* result = (Opaque_140ec8c90_result*)BSBPlusTreeIterator_FetchNext(g_BSResource_InitEntryDB_ptr + 0x10, self, cursorSlot);  // src: GUESS (low)
     K12* rec = (K12*)*cursorSlot;  // src: GUESS (medium)
     if (rec) {

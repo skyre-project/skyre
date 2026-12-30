@@ -5,7 +5,7 @@ namespace {
 // Struct_14062bed0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062bed0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stringMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062bed0_p) == 0x10, "Struct_14062bed0_p layout");
 }
@@ -14,7 +14,7 @@ extern "C" void BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(void* a
 
 extern "C" void sub_14062bed0(Struct_14062bed0_p* p) {
     try {
-        BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(&p->unk08, ((char*)&EmptyFunction_2f270), true);
+        BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(&p->stringMap, ((char*)&EmptyFunction_2f270), true);
     } catch (...) {
         throw;
     }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1412aad30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aad30_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     long long callable;                    // 08  src: GUESS (medium)
     unsigned char destroyFn[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -52,7 +52,7 @@ struct Guard {
 
 extern "C" void* sub_1412aad30(long long* source /* src: GUESS (medium) */) {
     Struct_1412aad30_self* self = (Struct_1412aad30_self*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    self->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
+    self->vtbl = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
     {
         Guard g;
         Slot* slot;
@@ -83,6 +83,6 @@ extern "C" void* sub_1412aad30(long long* source /* src: GUESS (medium) */) {
     ((unsigned char*)self)[0x4C8] = 0;
     self->unk78 = source[0xF];
     self->unk4C0 = source[0x98];
-    self->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
+    self->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Account_ExternalAccountInfoResult_bnet_HttpResponseInfo_vftable;
     return self;
 }

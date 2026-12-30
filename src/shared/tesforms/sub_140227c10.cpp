@@ -9,7 +9,7 @@ namespace {
 // Struct_140227c10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140227c10_p {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140227c10_p) == 0xC, "Struct_140227c10_p layout");
 }
@@ -39,7 +39,7 @@ extern "C" void sub_140227c10(void) {
     for (; idx < 0x100000; ++idx) {
         if ((slot->f & 0x4000000u) != 0) {
             // Clear the low 10 bits of the referenced object's counter field.
-            ((Struct_140227c10_p*)slot->p)->unk08 &= 0x3ffu;
+            ((Struct_140227c10_p*)slot->p)->refCount &= 0x3ffu;
             NiRefObject* obj = (NiRefObject*)slot->p;  // src: GUESS (medium) refcounted object
             if (obj) {
                 slot->p = 0;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140148680_db: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140148680_db {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;                 // 68
+    unsigned int flags;                 // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140148680_db) == 0x6C, "Struct_140148680_db layout");
 }
@@ -20,7 +20,7 @@ extern "C" bool sub_140148680(Effect* self, Effect* b) {
   EffectSetting* da = (EffectSetting*)((char*)self->baseEffect);
   Struct_140148680_db* db = (Struct_140148680_db*)(*(char**)&b->baseEffect);
   if ((char*)db == (char*)da) {
-    unsigned f1 = db->unk68;
+    unsigned f1 = db->flags;
     float xb = 0.0f;
     if (!((f1 >> 10) & 1)) xb = b->effectItem.magnitude;
     unsigned f2 = da->data.flags;

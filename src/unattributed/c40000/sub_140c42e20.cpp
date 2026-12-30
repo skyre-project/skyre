@@ -12,7 +12,7 @@ struct Struct_140c42e20_unk00_el {
 namespace {
 // Struct_140c42e20_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c42e20_arr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c42e20_arr) == 0x8, "Struct_140c42e20_arr layout");
 }
@@ -46,7 +46,7 @@ struct Elem {
 
 extern "C" void sub_140c42e20(Struct_140c42e20_arr* arr, unsigned start, unsigned count) {
     if (count == 0) return;
-    char* elem = (char*)&((Struct_140c42e20_unk00_el*)arr->unk00)[(unsigned long long)start].unk08[0];  // src: GUESS (medium) element cursor
+    char* elem = (char*)&((Struct_140c42e20_unk00_el*)arr->entries)[(unsigned long long)start].unk08[0];  // src: GUESS (medium) element cursor
     u64 remaining = count;  // src: GUESS (high) loop counter
     do {
         __assume(elem != 0);

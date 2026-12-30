@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140b59700_unk00) == 0x28, "Struct_140b59700_unk00 la
 namespace {
 // Struct_140b59700_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b59700_a2 {
-    Struct_140b59700_unk00* unk00;  // 00
+    Struct_140b59700_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* world;  // 10  src: GUESS (low) (field of hkpWorldExtension)
 };
@@ -39,7 +39,7 @@ extern "C" long long sub_140b59700(ahkpWorld* self, Struct_140b59700_a2* object 
     }
     index = -1;
 L6:
-    (*(void (**)(void*, void*, long long))(object->unk00)->unk20)(object, self, extension);
+    (*(void (**)(void*, void*, long long))(object->vtbl)->unk20)(object, self, extension);
     object->world = 0;
     hkReferencedObject_RemoveReference((RefObj*)object);
     int cnt = --self->worldExtensions.size;

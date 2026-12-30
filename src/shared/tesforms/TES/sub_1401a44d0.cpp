@@ -8,7 +8,7 @@ namespace {
 // Struct_1401a44d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a44d0_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a44d0_p) == 0x10, "Struct_1401a44d0_p layout");
 }
@@ -54,7 +54,7 @@ extern "C" void sub_1401a44d0(TES* self /* src: GUESS (low) */, void* lookupKey 
     if (lookupResult == 0) {
         Opaque_1401a44d0_curRef* curRef = (Opaque_1401a44d0_curRef*)slot->ref;  // src: GUESS (medium)
         if (curRef != localRef.p) {
-            if (localRef.p != 0) _InterlockedIncrement((volatile long*)((Struct_1401a44d0_p*)localRef.p)->unk08);
+            if (localRef.p != 0) _InterlockedIncrement((volatile long*)((Struct_1401a44d0_p*)localRef.p)->refCount);
             slot->ref = localRef.p;
             if (curRef != 0) RelB((NiRefObject*)curRef);
         }

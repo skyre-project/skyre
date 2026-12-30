@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14134dc00_c) == 0x10, "Struct_14134dc00_c layout");
 namespace {
 // Struct_14134dc00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134dc00_v10 {
-    Struct_14134dc00_c* unk00;          // 00
+    Struct_14134dc00_c* vtbl;          // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -104,9 +104,9 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** sharedSession /* s
     controlBlock = (Struct_14134dc00_v10*)sharedSession[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
-            (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
+            (*(void (**)(void*))(controlBlock->vtbl))(controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                (*(void (**)(void*))(controlBlock->unk00)->refCount)(controlBlock);
+                (*(void (**)(void*))(controlBlock->vtbl)->refCount)(controlBlock);
         }
     }
     return self;

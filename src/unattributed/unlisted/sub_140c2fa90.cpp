@@ -5,7 +5,7 @@ namespace {
 // Struct_140c2fa90_header: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2fa90_header {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2fa90_header) == 0x18, "Struct_140c2fa90_header layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140c2fa90_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2fa90_entry {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short key;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2fa90_entry) == 0x4, "Struct_140c2fa90_entry layout");
 }
@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_140c2fa90_entry) == 0x4, "Struct_140c2fa90_entry lay
 struct Opaque_140c2fa90_a1;
 extern "C" void sub_140c2fa90(Opaque_140c2fa90_a1* a1 /* src: GUESS (high) */, Struct_140c2fa90_header* header /* src: GUESS (medium) */, unsigned short key /* src: GUESS (medium) */) {
     long long count = ((unsigned char*)header)[0xe];  // src: GUESS (high) entry count byte at +0xe
-    Struct_140c2fa90_entry* entry = (Struct_140c2fa90_entry*)&header->unk10;  // src: GUESS (high) entry table at +0x10
+    Struct_140c2fa90_entry* entry = (Struct_140c2fa90_entry*)&header->entries;  // src: GUESS (high) entry table at +0x10
     for (s64 index = 0; index < count; ++index, entry += 2) {  // src: GUESS (high)
-        if (entry->unk02 == key) {
+        if (entry->key == key) {
             *(unsigned short*)entry = 0;
             return;
         }

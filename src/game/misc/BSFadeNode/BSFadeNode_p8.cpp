@@ -8,7 +8,7 @@ namespace {
 // Struct_14026eb30_castResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026eb30_castResult {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int markersSize;  // 28  src: GUESS (low) (field of BSFurnitureMarkerNode)
 };
 static_assert(sizeof(Struct_14026eb30_castResult) == 0x2C, "Struct_14026eb30_castResult layout");
 }
@@ -22,7 +22,7 @@ long long BSFadeNode::GetFurnitureMarkerAt(unsigned idx /* src: GUESS (medium) *
     SKD_FN(14026eb30);
     if (this != nullptr) {
         Struct_14026eb30_castResult* castResult = (Struct_14026eb30_castResult*)this->GetExtraData((long long*)g_strFRN);  // src: GUESS (medium)
-        if (castResult != 0 && idx < castResult->unk28) return BSFurnitureMarkerNode_GetMarker((long long)castResult, idx);
+        if (castResult != 0 && idx < castResult->markersSize) return BSFurnitureMarkerNode_GetMarker((long long)castResult, idx);
     }
     return 0;
 }

@@ -254,7 +254,7 @@ struct Opaque_140953800_unusedArg;
 namespace {
 // Struct_140953800_effect: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140953800_effect {
-    Struct_140953800_unk00* unk00;  // 00
+    Struct_140953800_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA];
     unsigned char wordFlags;  // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
@@ -305,7 +305,7 @@ namespace {
 // Struct_140953010_viewState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140953010_viewState {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char shouldShow[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140953010_viewState) == 0x18, "Struct_140953010_viewState layout");
 }
@@ -313,7 +313,7 @@ namespace {
 // Struct_140953010_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140953010_record {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* itemList;  // 30  src: GUESS (low) (field of MagicMenu)
 };
 static_assert(sizeof(Struct_140953010_record) == 0x38, "Struct_140953010_record layout");
 }
@@ -330,7 +330,7 @@ namespace {
 // Struct_1409536f0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409536f0_node {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* itemList;  // 30  src: GUESS (low) (field of MagicMenu)
 };
 static_assert(sizeof(Struct_1409536f0_node) == 0x38, "Struct_1409536f0_node layout");
 }
@@ -552,7 +552,7 @@ __int64 MagicMenu::SpendSoul() {
                     Struct_140953800_effect* effect;  // src: GUESS (low) first entry that passes the check
                     for (;; entry += 0x18) {
                         effect = (Struct_140953800_effect*)*(void**)entry;
-                        bool ok = (*(bool (**)(void*))(effect->unk00)->actorValueOwner)(effect);  // src: GUESS (low)
+                        bool ok = (*(bool (**)(void*))(effect->vtbl)->actorValueOwner)(effect);  // src: GUESS (low)
                         if (ok) {
                             if ((effect->wordFlags & 1) == 0)
                                 break;
@@ -616,8 +616,8 @@ void MagicMenu::UpdateItem3D() {
     Struct_140953010_record* record = (Struct_140953010_record*)*(void**)&self->_handler;  // src: GUESS (medium)
     if (record) {
         Struct_140953010_viewState* viewState = (Struct_140953010_viewState*)*(char**)&self->_args;  // src: GUESS (low)
-        if (*(char*)&viewState->unk10) {
-            Struct_140953010_item* item = (Struct_140953010_item*)MagicItemList_GetSelectedItem(record->unk30);  // src: GUESS (low)
+        if (*(char*)&viewState->shouldShow) {
+            Struct_140953010_item* item = (Struct_140953010_item*)MagicItemList_GetSelectedItem(record->itemList);  // src: GUESS (low)
             if (item) {
                 TESForm* itemData = (TESForm*)item->itemData;  // src: GUESS (low)
                 if (itemData)
@@ -636,7 +636,7 @@ void MagicMenu::ShowShoutFail() {
     FxDelegateArgs* self /* src: GUESS (high) */ = (FxDelegateArgs*)this;
     Struct_1409536f0_node* node = (Struct_1409536f0_node*)*(char**)&self->_handler;  // src: GUESS (medium) chain entry at +0x18
     if (node) {
-        Struct_140953010* owner = (Struct_140953010*)MagicItemList_GetSelectedItem(node->unk30);  // src: GUESS (medium)
+        Struct_140953010* owner = (Struct_140953010*)MagicItemList_GetSelectedItem(node->itemList);  // src: GUESS (medium)
         Struct_1409536f0_ownerRecord* target = 0;  // src: GUESS (medium)
         char* ownerRecord = owner ? (char*)owner->magicForm : 0;  // src: GUESS (medium)
         if (((TESShout*)ownerRecord)->formType == 0x77) {

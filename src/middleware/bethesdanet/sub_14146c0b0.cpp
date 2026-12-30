@@ -5,7 +5,7 @@
 namespace {
 // Struct_14146c0b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14146c0b0_obj {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -41,7 +41,7 @@ extern "C" void sub_14146c0b0(void** self /* src: GUESS (high) */) {
         long old = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1);
         if (old - 1 <= 0) {
             if (obj) {
-                (*(void (**)(void*, int))(obj->unk00))(obj, 0);
+                (*(void (**)(void*, int))(obj->vtbl))(obj, 0);
                 if (g_bnet_ModDetails_dtor_pItem) {
                     if (g_bnet_ModDetails_dtor_ptr)
                         ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(obj);

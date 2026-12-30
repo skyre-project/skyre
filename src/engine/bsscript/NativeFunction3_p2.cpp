@@ -12,7 +12,7 @@ namespace {
 // Struct_140a5aef0_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a5aef0_frame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5aef0_frame) == 0x3C, "Struct_140a5aef0_frame layout");
 }
@@ -84,7 +84,7 @@ unsigned int NativeFunction3::MarshallAndDispatch(unsigned* base /* src: GUESS (
     SKD_FN(140a5aef0);
     unsigned first = BSScript_Stack_GetPageForFrame(*frame, frame);  // src: GUESS (medium)
     Opaque_140a5aef0_arg0* topic;  // src: GUESS (medium)
-    if (((Struct_140a5aef0_frame*)frame)->unk38 > 0) {
+    if (((Struct_140a5aef0_frame*)frame)->argCount > 0) {
         Variant* v = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, nullptr, first);  // src: GUESS (medium)
         topic = 0;
         if (VarKind(v) == 1) {
@@ -107,7 +107,7 @@ unsigned int NativeFunction3::MarshallAndDispatch(unsigned* base /* src: GUESS (
     }
     long long actor = BSScript_TypeTraits_Actor_GetFromStackFrame(frame, 1, first, vm);  // src: GUESS (medium)
     bool isFlagged;  // src: GUESS (medium)
-    if (((Struct_140a5aef0_frame*)frame)->unk38 > 2)
+    if (((Struct_140a5aef0_frame*)frame)->argCount > 2)
         isFlagged = VarBool((Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)2, first));
     else
         isFlagged = false;

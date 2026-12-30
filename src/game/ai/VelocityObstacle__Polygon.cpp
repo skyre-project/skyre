@@ -109,8 +109,8 @@ namespace {
 // Struct_1412477d0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412477d0_elem {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char y[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char z[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412477d0_elem) == 0x10, "Struct_1412477d0_elem layout");
 }
@@ -321,8 +321,8 @@ long long VelocityObstacle__Polygon::Read(char* archive /* src: GUESS (medium) *
                 base = obj->vertexData;
             elem = (Struct_1412477d0_elem*)(base + 12 * index);
             (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, elem);
-            (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &elem->unk04);
-            status = (*(long long (**)(void*, void*))(*(char**)archive + 8))(archive, &elem->unk08);
+            (*(void (**)(void*, void*))(*(char**)archive + 8))(archive, &elem->y);
+            status = (*(long long (**)(void*, void*))(*(char**)archive + 8))(archive, &elem->z);
             index = index + 1;
         } while (index < count);
     }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140dd7000_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd7000_unkF0 {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd7000_unkF0) == 0x528, "Struct_140dd7000_unkF0 layout");
 }
@@ -18,7 +18,7 @@ extern "C" void** GASObject_ctor_10f50(void** self, GASEnvironment* ctx);  // 14
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
 extern "C" GVClass_141a38d00* sub_140dd7000(long long a1, GASEnvironment* environment /* src: GUESS (medium) */) {
-    char* obj = ((Struct_140dd7000_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk520;
+    char* obj = ((Struct_140dd7000_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->heap;
     GVClass_141a38d00* r = (GVClass_141a38d00*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 0x50))(obj, 0x70);
     if (r) {
         GASObject_ctor_10f50((void**)r, environment);

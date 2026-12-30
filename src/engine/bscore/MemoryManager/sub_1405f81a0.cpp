@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1405f81a0_self) == 0x50, "Struct_1405f81a0_self layo
 namespace {
 // Struct_1405f81a0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f81a0_block {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     int useCount;                          // 08  src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     int requestId;                          // 10  src: GUESS (low)
@@ -78,7 +78,7 @@ extern "C" void sub_1405f81a0(Struct_1405f81a0_self* self /* src: GUESS (medium)
     if (block) {
         block->useCount = 1;
         block->weakCount = 1;
-        block->unk00 = std_Ref_count_obj_BNETRequester_RequestResponse_vftable;
+        block->vtbl = std_Ref_count_obj_BNETRequester_RequestResponse_vftable;
         block->requestId = *(int*)request;
         block->name = 0;
         block->unk20 = 0;

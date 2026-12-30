@@ -12,7 +12,7 @@ namespace {
 // Struct_140a0bc70_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0bc70_slotObj {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long paramType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0bc70_slotObj) == 0x10, "Struct_140a0bc70_slotObj layout");
 }
@@ -35,7 +35,7 @@ extern "C" Struct_140a0bc70* sub_140a0bc70(Struct_140a0bc70* self /* src: GUESS 
             *(unsigned*)&tagValue = 5;
             self->unk28 = tagValue;
             Struct_140a0bc70_slotObj* slotObj = (Struct_140a0bc70_slotObj*)self->unk30;  // src: GUESS (medium)
-            slotObj->unk08 = *BSScript_TypeTraits_SpellItem_QTypeInfo(&argSlot, (void*)*argSlot);
+            slotObj->paramType = *BSScript_TypeTraits_SpellItem_QTypeInfo(&argSlot, (void*)*argSlot);
         } catch (...) {
             core1_tlsAllocTag = savedTag;
             throw;

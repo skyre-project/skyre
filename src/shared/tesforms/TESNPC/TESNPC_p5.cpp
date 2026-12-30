@@ -18,7 +18,7 @@ namespace {
 // Struct_1403c3b70_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c3b70_DAT_143230778 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* actorBase;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c3b70_DAT_143230778) == 0x48, "Struct_1403c3b70_DAT_143230778 layout");
 }
@@ -265,7 +265,7 @@ long long TESNPC::InitHead(BSFaceGenNiNode* heldRef__p, Struct_140fcb560* arg /*
             if (TESNPC_QueueHead(target, heldRef, arg))
                 return 1;
         }
-        if (bUseFaceGenPreprocessedHeads_General && ((char*)this) != ((Struct_1403c3b70_DAT_143230778*)g_pPlayer)->unk40 && !baseOverlays) {
+        if (bUseFaceGenPreprocessedHeads_General && ((char*)this) != ((Struct_1403c3b70_DAT_143230778*)g_pPlayer)->actorBase && !baseOverlays) {
             {
                 Holder tempHolder(*heldRef);  // src: GUESS (medium)
                 QueueNiRefObjectForDeferredRelease(&tempHolder.p);

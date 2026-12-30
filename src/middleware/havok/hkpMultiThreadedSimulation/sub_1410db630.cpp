@@ -14,8 +14,8 @@ namespace {
 // Struct_1410db630_v18_2b0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410db630_v18_2b0 {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float deltaTime;                        // 08  src: GUESS (medium)
+    float invDeltaTime;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410db630_v18_2b0) == 0x10, "Struct_1410db630_v18_2b0 layout");
 }
@@ -220,8 +220,8 @@ extern "C" void sub_1410db630(
         ctx.f30 = v18->dynamicsStepInfo.solverInfo.tauDivDamp * v18->dynamicsStepInfo.solverInfo.invDeltaTime;
         ctx.f34 = v18->dynamicsStepInfo.solverInfo.damping;
         ctx.f38 = v18->dynamicsStepInfo.solverInfo.frictionTauDivDamp * v18->dynamicsStepInfo.solverInfo.invDeltaTime;
-        ctx.f1C = v18_2b0->unk08;
-        ctx.f20 = v18_2b0->unk0C;
+        ctx.f1C = v18_2b0->deltaTime;
+        ctx.f20 = v18_2b0->invDeltaTime;
 
         __m128 violSqrd = _mm_load_ss((float*)&((hkpWorld*)v18)->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd);
         ctx.f70 = _mm_shuffle_ps(violSqrd, violSqrd, 0);

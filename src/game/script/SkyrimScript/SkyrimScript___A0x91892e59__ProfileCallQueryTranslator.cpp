@@ -6,7 +6,7 @@ namespace {
 // Struct_1409c57c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c57c0_this {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char functionName[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c57c0_this) == 0x40, "Struct_1409c57c0_this layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1409c57f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c57f0_this {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char scriptName[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c57f0_this) == 0x30, "Struct_1409c57f0_this layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1409c5860_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c5860_this {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char stateName[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c5860_this) == 0x38, "Struct_1409c5860_this layout");
 }
@@ -36,7 +36,7 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 void* SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetFunctionName() {
     SKD_FN(1409c57c0);
     SkyrimScript_ProfileCallQueryTranslator_FetchCallInfo(this);
-    return ((Struct_1409c57c0_this*)this)->unk38;
+    return ((Struct_1409c57c0_this*)this)->functionName;
 }
 
 // sub_1409c57f0  name: SkyrimScript::`anonymous namespace'::ProfileCallQueryTranslator::GetScriptName  // src: FO4_PDB (order: GameScript::`anonymous namespace'::ProfileCallQueryTranslator::GetScriptName; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 24, here 24)
@@ -44,7 +44,7 @@ void* SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetFunctionName() 
 void* SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetEmbeddedState() {
     SKD_FN(1409c57f0);
     SkyrimScript_ProfileCallQueryTranslator_FetchCallInfo(this);
-    return ((Struct_1409c57f0_this*)this)->unk28;
+    return ((Struct_1409c57f0_this*)this)->scriptName;
 }
 
 // sub_1409c5820  name: SkyrimScript::`anonymous namespace'::ProfileCallQueryTranslator::GetSelfVariable  // src: FO4_PDB (order: GameScript::`anonymous namespace'::ProfileCallQueryTranslator::GetSelfVariable; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 43, here 43)
@@ -60,5 +60,5 @@ void SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetValue(unsigned l
 char* SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetStateName() {
     SKD_FN(1409c5860);
     SkyrimScript_ProfileCallQueryTranslator_FetchCallInfo(this);
-    return (char*)((Struct_1409c5860_this*)this)->unk30;
+    return (char*)((Struct_1409c5860_this*)this)->stateName;
 }

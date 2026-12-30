@@ -4,7 +4,7 @@ namespace {
 // Struct_1412ca780_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ca780_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* status;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ca780_a1) == 0x10, "Struct_1412ca780_a1 layout");
 }
@@ -49,6 +49,6 @@ extern "C" unsigned long long sub_1412ca780(Struct_1412ca780_a1* a1, unsigned lo
     FixedString_511_FixedString_Move(firstText, (char*)(completion + 4));
     FixedString_511_FixedString_Move(secondText, (char*)(completion + 0x46));
     statusCode = completion[0x88];
-    *(int*)a1->unk08 = BSPlatform_GetBNetResultFromError((void*)loc.f1);
-    return BSPlatform_BSAsyncRequest_Finish_c6490(loc.f0, (void*)loc.f1, *(int*)a1->unk08, (unsigned long long)&loc.f2);
+    *(int*)a1->status = BSPlatform_GetBNetResultFromError((void*)loc.f1);
+    return BSPlatform_BSAsyncRequest_Finish_c6490(loc.f0, (void*)loc.f1, *(int*)a1->status, (unsigned long long)&loc.f2);
 }

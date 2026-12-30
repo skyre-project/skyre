@@ -8,7 +8,7 @@ struct TESForm;
 namespace {
 // Struct_1403ca8e0_outPart: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ca8e0_outPart {
-    void* unk00;  // 00
+    void* headPart;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ca8e0_outPart) == 0x8, "Struct_1403ca8e0_outPart layout");
 }
@@ -22,6 +22,6 @@ extern "C" bool sub_1403ca8e0(BGSLoadGameBuffer* name /* src: GUESS (low) */, St
     bool found = name->ReadTag3((int*)&key);  // src: GUESS (medium)
     TESForm* form = TESForm_GetFormByNumericID(key);  // src: GUESS (high) -- TESForm::LookupByID result
     // RTDynamicCast to BGSHeadPart; result stored through the out pointer
-    outPart->unk00 = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSHeadPart_TypeDescriptor, 0);
+    outPart->headPart = RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, BGSHeadPart_TypeDescriptor, 0);
     return found;  // src: GUESS (low)
 }

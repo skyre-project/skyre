@@ -130,7 +130,7 @@ struct Struct_1411ce920_self_b {
 namespace {
 // Struct_1411cea10_raw: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411cea10_raw {
-    void* unk00;                        // 00
+    void* movementState;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -264,7 +264,7 @@ namespace {
 // Struct_1411db230_p0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411db230_p0 {
     unsigned char _pad_0[0x38];
-    float unk38;  // 38
+    float tangent;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411db230_p0) == 0x3C, "Struct_1411db230_p0 layout");
 }
@@ -273,7 +273,7 @@ namespace {
 // Struct_1411db230_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411db230_p1 {
     unsigned char _pad_0[0x38];
-    float unk38;  // 38
+    float tangent;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411db230_p1) == 0x3C, "Struct_1411db230_p1 layout");
 }
@@ -320,7 +320,7 @@ namespace {
 // Struct_1411cf1a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411cf1a0_self {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cf1a0_self) == 0xF0, "Struct_1411cf1a0_self layout");
 }
@@ -1288,7 +1288,7 @@ namespace {
 // Struct_1411d2870_refB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d2870_refB {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411d2870_refB) == 0x10, "Struct_1411d2870_refB layout");
@@ -1712,7 +1712,7 @@ char MovementAgentPathFollowerStandard::CalculateMaximumSpeedToFollowPath(float 
     MovementPathRecord* pathData = outer->path;  // src: GUESS (low) path pointer
     if (!pathData || (int)pathData->pathNodes.size == 0)
         return 0;
-    IMovementState* subobject = *(IMovementState**)&((Struct_1411cea10_raw*)raw)[-1].unk00;  // src: GUESS (medium) subobject lives before this class's base area
+    IMovementState* subobject = *(IMovementState**)&((Struct_1411cea10_raw*)raw)[-1].movementState;  // src: GUESS (medium) subobject lives before this class's base area
     float timeEstimate = subobject->DoGetMovementSpeed();  // src: GUESS (low) float returned in xmm0
     if (maxTime <= 0.0f || speed <= 0.0f)
         return 0;
@@ -1855,7 +1855,7 @@ unsigned int MovementAgentPathFollowerStandard::GetStoppingPoint(Opaque_1411cf0b
 unsigned int MovementAgentPathFollowerStandard::GetDistanceToParameter(float f /* src: GUESS (low) */, Opaque_1411cf1a0_p3* distance /* src: GUESS (low) */) {
     SKD_FN(1411cf1a0);
     IMovementQueryPathFollowing* self = (IMovementQueryPathFollowing*)this;
-    void* lock = ((Struct_1411cf1a0_self*)self)->unkE8;  // src: GUESS (high)
+    void* lock = ((Struct_1411cf1a0_self*)self)->lock;  // src: GUESS (high)
     BSReadWriteLock_LockForRead((unsigned*)lock);
     LockGuard_1411cf1a0 guard(lock);  // src: GUESS (high)
     unsigned char result = MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)self - 0x28), f, (float*)distance);  // src: GUESS (medium)
@@ -2177,7 +2177,7 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
             char* pts = (char*)(*(void**)&this->pathNodes);
             Struct_1411db230_p0* previousNode = (Struct_1411db230_p0*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[(unsigned)idx];
             Struct_1411db230_p1* currentNode = (Struct_1411db230_p1*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[prev];
-            BSPathingSpline_SetKeys(seg, (float*)previousNode, &previousNode->unk38, (float*)currentNode, &currentNode->unk38);
+            BSPathingSpline_SetKeys(seg, (float*)previousNode, &previousNode->tangent, (float*)currentNode, &currentNode->tangent);
             found = BSPathingSpline_FindPointOnSpline(seg, capsule, 1.0f, radius_a, 0, out_param, out_point, radius_b);
         } else {
             *out_param = 0.0f;
@@ -2643,7 +2643,7 @@ void MovementAgentPathFollowerStandard::Reset_1411d2870() {
     }
     Struct_1411d2870_refB* refB = (Struct_1411d2870_refB*)((Struct_1411d2870_self*)this)->unk18;  // src: GUESS (medium) refcounted object at +0x18
     if (refB) {
-        if (_InterlockedExchangeAdd((volatile long*)&refB->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&refB->refCount, -1) == 1) {
             ((PolymorphicObject*)refB)->DeletingDtor(1u);
         }
     }

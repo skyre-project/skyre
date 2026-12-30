@@ -18,7 +18,7 @@ struct Struct_140def7d0_p_2 {
     unsigned char _pad_50[0x10];
     long long unk60;  // 60
     unsigned char _pad_68[0x78];
-    void* unkE0;  // E0
+    void* stats;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140def7d0_p_2) == 0xE8, "Struct_140def7d0_p_2 layout");
 }
@@ -83,7 +83,7 @@ extern "C" void* sub_140def7d0(GFxDisplayContext* self, __int64 pstate, __int64 
     p->pMeshCacheManager = 0;
     p->pWeakLib = 0;
     GFxMatrix2D_SetIdentity(&(*(unsigned char(*)[28])(&p->ViewportMatrix_M_)));
-    (((Struct_140def7d0_p_2*)p)->unkE0) = pstat;
+    (((Struct_140def7d0_p_2*)p)->stats) = pstat;
     GFxDisplayContext_Init(self, pstate, plib, pbinding, pixelScale, viewportMatrix);
     return self;
 }

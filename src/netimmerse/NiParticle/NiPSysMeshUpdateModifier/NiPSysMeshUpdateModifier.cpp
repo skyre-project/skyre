@@ -22,7 +22,7 @@ namespace {
 // Struct_140fa1710_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa1710_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiRefObject)
 };
 static_assert(sizeof(Struct_140fa1710_oldObj) == 0x10, "Struct_140fa1710_oldObj layout");
 }
@@ -311,7 +311,7 @@ long long NiPSysMeshUpdateModifier::LinkObject_140fa1710(NiStream* stream /* src
                     _InterlockedIncrement((volatile long*)&obj->_refCount);
                 *(char**)retval = (char*)obj;
                 if (oldObj) {
-                    retval = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1);
+                    retval = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1);
                     if ((int)retval == 1)
                         retval = ((long long (*)(char*))(*(const NiRefObject_vtbl**)oldObj)->DeleteThis)((char*)oldObj);
                 }
@@ -533,7 +533,7 @@ void* NiPSysMeshUpdateModifier::CreateClone_140fa1410(NiCloningProcess* cloningP
 NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::CreateObject() {
     SKD_FN(140fa1a80);
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);
-    unsigned* tag = &tlsBase[(*(unsigned*)&g_tls_index)]->allocTag;
+    unsigned* tag = &tlsBase[(*(unsigned*)&g_tls_index)]->memContext;
     TagScope_140fa1a80 g(tag);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -557,7 +557,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::CreateObject() {
 NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier::Create() {
     SKD_FN(140fa21c0);
     ModuleTlsBlock** tlsBase = (ModuleTlsBlock**)__readgsqword(0x58);
-    unsigned* tag = &tlsBase[(*(unsigned*)&g_tls_index)]->allocTag;
+    unsigned* tag = &tlsBase[(*(unsigned*)&g_tls_index)]->memContext;
     TagScope_140fa21c0 g(tag);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

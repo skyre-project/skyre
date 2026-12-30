@@ -30,7 +30,7 @@ namespace {
 // Struct_141576870_valueSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141576870_valueSlot {
     unsigned char _pad_0[0x128];
-    long long unk128;                   // 128
+    long long shaderProperty;                   // 128  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_141576870_x128: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141576870_x128 {
     unsigned char _pad_0[0x70];
-    long long unk70;                    // 70
+    long long lightData;                    // 70  src: GUESS (medium)
 };
 }
 
@@ -64,7 +64,7 @@ namespace {
 // Struct_141575af0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141575af0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* head;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141575af0_self) == 0x20, "Struct_141575af0_self layout");
 }
@@ -257,7 +257,7 @@ namespace {
 // Struct_1415772e0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415772e0_sub {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];          // 128  src: SHAPE (embedded object: address only)
+    unsigned char lights[0x8];          // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415772e0_sub) == 0x130, "Struct_1415772e0_sub layout");
 }
@@ -326,7 +326,7 @@ static_assert(sizeof(Struct_141578590_list) == 0x30, "Struct_141578590_list layo
 namespace {
 // Struct_141578590_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141578590_node {
-    Struct_141578590_unk00* unk00;                        // 00
+    Struct_141578590_unk00* vtbl;                        // 00  src: GUESS (medium)
     long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10C];
     void* children;                       // 118  src: GUESS (low)
@@ -365,7 +365,7 @@ namespace {
 // Struct_1415787b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415787b0_holder {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* refCounted;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415787b0_holder) == 0x18, "Struct_1415787b0_holder layout");
 }
@@ -378,7 +378,7 @@ void BSLight::Destruct() {
     char* self /* src: GUESS (high) */ = (char*)this;
     BSLight* const self_ = (BSLight*)self;  // src: GUESS (medium) typed view of self
     *(void**)self = BSLight_vftable;  // vtable reset to the BSLight base before teardown
-    void** listNode = (void**)((Struct_141575af0_self*)self)->unk18;  // src: GUESS (medium) owner list head at +0x18
+    void** listNode = (void**)((Struct_141575af0_self*)self)->head;  // src: GUESS (medium) owner list head at +0x18
     while (listNode) {
         void** entryPtr = listNode + 2;  // src: GUESS (medium) pointer slot inside list node
         listNode = (void**)*listNode;
@@ -565,7 +565,7 @@ void BSLight::RemoveAllGeometry() {
     long long* valueSlot = entry + 2;  // src: GUESS (low) address of the payload qword
     entry = (long long*)*entry;  // advance to next node before processing
     if (*valueSlot != 0) {
-      long long handle = ((Struct_141576870_x128*)(((Struct_141576870_valueSlot*)(*valueSlot))->unk128))->unk70;  // src: GUESS (low) handle reached through payload
+      long long handle = ((Struct_141576870_x128*)(((Struct_141576870_valueSlot*)(*valueSlot))->shaderProperty))->lightData;  // src: GUESS (low) handle reached through payload
       if (handle != 0) BSShaderPropertyLightData_RemoveLight((void*)handle, this);
     }
   }
@@ -741,7 +741,7 @@ void BSLight::RemoveFromPortalGraph() {
         if (elem) {
             Struct_1415772e0_sub* sub = elem->unk128;
             if (sub) {
-                PtrArr* arr = (PtrArr*)&sub->unk128;
+                PtrArr* arr = (PtrArr*)&sub->lights;
                 if (arr->size != 0) {
                     _ReadWriteBarrier();
                     uint32_t n = arr->size;
@@ -780,7 +780,7 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
     Struct_141578590_list* list /* src: GUESS (medium) */ = (Struct_141578590_list*)this;
     Struct_141578590_node* node /* src: GUESS (medium) */ = (Struct_141578590_node*)node__p;
   void* result;  // src: GUESS (low)
-  if ((*(void* (**)(void*))(node->unk00)->unk38)(node)) {
+  if ((*(void* (**)(void*))(node->vtbl)->unk38)(node)) {
     // Take a reference on the node while it is wrapped.
     _InterlockedIncrement(&node->refCount);
     // One-time init of the memory manager singleton.
@@ -817,7 +817,7 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
     if (_InterlockedExchangeAdd(&node->refCount, -1) == 1)
       result = ((void * (*)(void *))(*(const NiRefObject_vtbl**)node)->DeleteThis)(node);
   } else {
-    result = (*(void* (**)(void*))(node->unk00)->unk18)(node);
+    result = (*(void* (**)(void*))(node->vtbl)->unk18)(node);
     if (result) {
       unsigned long long childCount = node->childCount;  // src: GUESS (medium)
       if (node->childCount) {
@@ -917,10 +917,10 @@ long long BSLight::Destruct_1415787b0() {
     NiRefObject* refCounted;  // src: GUESS (medium) -- refcounted ptr at holder+0x10
     try {
         holder = (Struct_1415787b0_holder*)self->unk18;
-        refCounted = (NiRefObject*)holder->unk10;
+        refCounted = (NiRefObject*)holder->refCounted;
         if (refCounted) {
             // clear the slot first, then drop one reference; destroy on last release
-            holder->unk10 = 0;
+            holder->refCounted = 0;
             if (_InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
                 refCounted->DeleteThis();
         }

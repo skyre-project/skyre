@@ -42,7 +42,7 @@ namespace {
 // Struct_140f5ec90_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5ec90_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* target;                        // 08  src: GUESS (medium)
     void* apLink;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5ec90_slot) == 0x18, "Struct_140f5ec90_slot layout");
@@ -68,7 +68,7 @@ unsigned short BSMultiTargetTreadTransfController::AddInterpolatorTarget(NiAVObj
     // first slot whose +8 pointer is still null is free
     for (; index < count; ++index) {
         slot = (Struct_140f5ec90_slot*)((char**)this->linksA)[index];
-        if (slot->unk08 == 0)
+        if (slot->target == 0)
             goto found;
     }
     return kInt16_65535;

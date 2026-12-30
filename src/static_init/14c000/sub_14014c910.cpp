@@ -3,7 +3,7 @@
 namespace {
 // Struct_14014c910_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014c910_self {
-    char* unk00;                        // 00
+    char* entries;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -15,7 +15,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 // Remove a_count elements at index dstIdx from a 16-byte-element array (helper at +0x10).
 extern "C" long long sub_14014c910(Struct_14014c910_self* self, int dstIdx /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
   unsigned int cnt = (unsigned int)self->count;
-  char* base = self->unk00;
+  char* base = self->entries;
   if (removeCount == (int)cnt) {
     if (base)
       self->count = 0;

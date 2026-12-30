@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14038d630_target) == 0x1B, "Struct_14038d630_target 
 namespace {
 // Struct_14038d630_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038d630_entry {
-    Struct_14038d630_unk00* unk00;      // 00
+    Struct_14038d630_unk00* vtbl;      // 00  src: GUESS (medium)
     float actorValueId;                        // 08  src: GUESS (medium)
     float scale;                        // 0C  src: GUESS (low)
 };
@@ -45,7 +45,7 @@ extern "C" void sub_14038d630(Struct_14038d630_target* target /* src: GUESS (low
     }
 
     // entry type id must be 2 for the perk to apply
-    if (entry && (*(uint32_t (**)(char*))(entry->unk00)->unk08)((char*)entry) != 2)
+    if (entry && (*(uint32_t (**)(char*))(entry->vtbl)->unk08)((char*)entry) != 2)
         return;
 
     float* out = *values;  // src: GUESS (medium)

@@ -10,7 +10,7 @@ namespace {
 // Struct_140222700_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140222700_self {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140222700_self) == 0x10, "Struct_140222700_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" void operator_delete_sized(void* p /* src: GUESS (low) */, unsigned l
 #define EHCALL(x) try { x; } catch (...) { throw; }
 
 extern "C" void sub_140222700(clib::BSTArray<void>* self /* src: GUESS (medium) (record base, rc at +0xC) */) {
-  long prevRc = _InterlockedExchangeAdd((volatile long*)((Struct_140222700_self*)self)->unk0C, -1);  // src: GUESS (high) (value before decrement)
+  long prevRc = _InterlockedExchangeAdd((volatile long*)((Struct_140222700_self*)self)->refCount, -1);  // src: GUESS (high) (value before decrement)
   if (prevRc == 1 && self != nullptr) {
     BSFadeNode* buffer = (BSFadeNode*)(self->data);  // src: GUESS (medium) (ptr field @0)
     if (buffer != nullptr) {

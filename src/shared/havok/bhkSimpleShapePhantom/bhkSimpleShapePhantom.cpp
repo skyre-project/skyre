@@ -341,8 +341,8 @@ void bhkSimpleShapePhantom::Init(unsigned int* xform /* src: GUESS (medium) */) 
     SKD_FN(141087dc0);
     unsigned long long tlsIndex = (unsigned long long)(unsigned long)_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + tlsIndex * 8);  // src: GUESS (medium)  per-thread state block
-    unsigned savedTag = tls->allocTag;  // src: GUESS (medium)  restored at exit
-    tls->allocTag = 0x34;
+    unsigned savedTag = tls->memContext;  // src: GUESS (medium)  restored at exit
+    tls->memContext = 0x34;
 
     unsigned long long transform[8];  // src: GUESS (medium)
     transform[0] = ((Struct_141087dc0_xform*)xform)->xAxisLow;
@@ -363,7 +363,7 @@ void bhkSimpleShapePhantom::Init(unsigned int* xform /* src: GUESS (medium) */) 
     this->SetReferencedObject(cmdRecord);  // submit
     hkReferencedObject_RemoveReference((long long)cmdRecord);  // release our reference after submit
     this->PostInit((char*)xform);
-    tls->allocTag = savedTag;
+    tls->memContext = savedTag;
 }
 
 // sub_141087f20  name: bhkSimpleShapePhantom::LoadCInfo  // src: GUESS (confidence: high) (by vtable slot: slot 0x2d of bhkSerializable; 2 of 2 other sourced functions in this slot have the name)
@@ -431,7 +431,7 @@ bhkSimpleShapePhantom* bhkSimpleShapePhantom::Create_141087860() {
     SKD_FN(141087860);
     unsigned tlsIndex = (*(unsigned*)&g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    unsigned* slot = &tlsBase->allocTag;  // src: GUESS (medium)
+    unsigned* slot = &tlsBase->memContext;  // src: GUESS (medium)
     TagRestore tag;  // src: GUESS (low) (RAII guard that restores the TLS tag on scope exit)
     tag.slot = slot;
     tag.old = *slot;
@@ -464,7 +464,7 @@ bhkWorldObject* bhkSimpleShapePhantom::Create_141088200() {
     SKD_FN(141088200);
     unsigned tlsIdx = (*(unsigned*)&g_tls_index);  // src: GUESS (medium)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIdx];  // src: GUESS (medium)
-    TagScope_141088200 tag((unsigned*)&tlsBase->allocTag);  // tag scope for the allocation
+    TagScope_141088200 tag((unsigned*)&tlsBase->memContext);  // tag scope for the allocation
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init of the memory manager
     bhkSimpleShapePhantom* phantom = (bhkSimpleShapePhantom*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (high)

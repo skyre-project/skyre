@@ -10,7 +10,7 @@ namespace {
 // Struct_140db1c30_thisPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db1c30_thisPtr {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stringValue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db1c30_thisPtr) == 0x50, "Struct_140db1c30_thisPtr layout");
 }
@@ -107,7 +107,7 @@ extern "C" void sub_140db1c30(GASFnCall* fn) {
     }
 
     char* searchStr = (char*)searchNode->searchStr;
-    char* thisStrObj = thisPtr ? (char*)&thisPtr->unk48 : (char*)0x68;
+    char* thisStrObj = thisPtr ? (char*)&thisPtr->stringValue : (char*)0x68;
     int i = 0;
     int start = 0;
     char* str = **(char***)thisStrObj;

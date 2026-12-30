@@ -13,7 +13,7 @@ namespace {
 // Struct_14079b0c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079b0c0_elem {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14079b0c0_elem) == 0x10, "Struct_14079b0c0_elem layout");
@@ -55,7 +55,7 @@ extern "C" char sub_14079b0c0(PathingStreamLoadGame* self /* src: GUESS (medium)
                 unsigned left = remaining;  // src: GUESS (medium) (countdown for release loop)
                 do {
                     Struct_14079b0c0_elem* elem = (Struct_14079b0c0_elem*)*elems;  // src: GUESS (medium) (refcounted element)
-                    if (elem && _InterlockedExchangeAdd((volatile long*)&elem->unk08, -1) == 1)
+                    if (elem && _InterlockedExchangeAdd((volatile long*)&elem->refCount, -1) == 1)
                         ((PolymorphicObject*)elem)->DeletingDtor(1);
                     ++elems;
                     --left;

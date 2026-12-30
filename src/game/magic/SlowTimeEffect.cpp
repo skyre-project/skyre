@@ -42,7 +42,7 @@ namespace {
 // Struct_1405e2500_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e2500_threadCtx {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memContext;  // 768  // src: LE_MAP (etMemContextS)
 };
 static_assert(sizeof(Struct_1405e2500_threadCtx) == 0x76C, "Struct_1405e2500_threadCtx layout");
 }
@@ -173,7 +173,7 @@ SlowTimeEffect* SlowTimeEffect::Instantiate_1405e2500(void* initA__p, void* init
     Opaque_1405e2500_initB* initB /* src: GUESS (low) */ = (Opaque_1405e2500_initB*)initB__p;
     Opaque_1405e2500_tlsBlock* tlsBlock = (Opaque_1405e2500_tlsBlock*)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer
     Struct_1405e2500_threadCtx* threadCtx = (Struct_1405e2500_threadCtx*)((char**)tlsBlock)[g_tls_index];  // src: GUESS (medium) per-thread slot base
-    TagScope g((volatile int*)&threadCtx->unk768);
+    TagScope g((volatile int*)&threadCtx->memContext);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     SlowTimeEffect* effect = (SlowTimeEffect*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB0, 0, false);  // src: GUESS (medium) newly allocated 0xB0 object

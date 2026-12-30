@@ -7,7 +7,7 @@ namespace {
 // Struct_140dd5e50_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd5e50_unk18 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* activeTextField;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd5e50_unk18) == 0x10, "Struct_140dd5e50_unk18 layout");
 }
@@ -16,7 +16,7 @@ extern "C" long long sub_140dd5e50(GFxIMEManager* imeManager /* src: GUESS (medi
     char* q = (char*)p->unk08;
     if (q) {
         long long v = (*(long long (**)(void*))(*(char**)q + 0x2F8))(q);
-        q = ((Struct_140dd5e50_unk18*)imeManager->pImpl)->unk08;
+        q = ((Struct_140dd5e50_unk18*)imeManager->pImpl)->activeTextField;
         return (*(long long (**)(void*, long long))(*(char**)q + 0x358))(q, v);
     }
     return (long long)p;

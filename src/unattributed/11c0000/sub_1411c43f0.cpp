@@ -12,7 +12,7 @@ namespace {
 // Struct_1411c43f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c43f0_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411c43f0_obj) == 0x10, "Struct_1411c43f0_obj layout");
@@ -65,7 +65,7 @@ extern "C" void sub_1411c43f0(long long ctx /* src: GUESS (low) */, Opaque_1411c
                 do {
                     Struct_1411c43f0_obj* obj /* src: GUESS (medium) */ = (Struct_1411c43f0_obj*)*slot;
                     // release one ref; the last holder frees through the vtable's slot 0
-                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                    if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     ++slot;
                     --remaining;

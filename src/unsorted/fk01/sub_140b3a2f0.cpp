@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140b3a2f0_p_2) == 0x48, "Struct_140b3a2f0_p_2 layout
 namespace {
 // Struct_140b3a2f0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3a2f0_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -33,7 +33,7 @@ extern "C" char vtbl_1419e70f8[];
 extern "C" void* sub_140b3a2f0(Struct_140b3a2f0_p* self, const __m128* plane, const __m128* aabbCenter, const __m128* aabbHalfExtents) {
     Struct_140b3a2f0_p* p = self;
     p->unk08 = 0x1FFFF;
-    p->unk00 = vtbl_1419e70f8;
+    p->vtbl = vtbl_1419e70f8;
     p->unk10 = 0;
     p->shapeType = 0x1D;
     *(__m128*)&p->plane = *plane;

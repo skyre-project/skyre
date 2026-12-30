@@ -8,7 +8,7 @@
 namespace {
 // Struct_140ce8e10_start: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ce8e10_start {
-    unsigned long long unk00;  // 00
+    unsigned long long blockEnd;  // 00  src: GUESS (medium)
 };
 }
 struct Opaque_140ce8c20_base;
@@ -143,7 +143,7 @@ void* ZeroOverheadHeap::AllocateAlignImpl(size_t a_size /* src: GUESS (high) */,
         unsigned long long start = ((((unsigned long long)this->nextFreeMem + 7) & ~7ull) + 8 + alignMask) & ~alignMask;  // src: GUESS (medium) (aligned payload start after 8-byte end header)
         unsigned long long end = start + a_size;  // src: GUESS (medium) (end of the new block)
         if (end <= (unsigned long long)this->memoryBase + this->memSize) {  // memSize (0x08) holds the arena size
-            ((Struct_140ce8e10_start*)start)[-1].unk00 = end;
+            ((Struct_140ce8e10_start*)start)[-1].blockEnd = end;
             *(unsigned long long*)&this->nextFreeMem = end;
             block = start;
         }

@@ -122,7 +122,7 @@ namespace {
 // Struct_1404b0c40_DAT_1421a3df8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b0c40_DAT_1421a3df8 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int validSimpleDecalCount;  // 0C  src: GUESS (low) (field of BGSDecalManager)
 };
 static_assert(sizeof(Struct_1404b0c40_DAT_1421a3df8) == 0x10, "Struct_1404b0c40_DAT_1421a3df8 layout");
 }
@@ -164,7 +164,7 @@ namespace {
 // Struct_1404b3210_bufPair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404b3210_bufPair {
     unsigned long long vertexData;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long indexData;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b3210_bufPair) == 0x10, "Struct_1404b3210_bufPair layout");
 }
@@ -891,7 +891,7 @@ void** BSTempEffectSimpleDecal::Destruct() {
     }
     this->CleanUpMemory();
     if (this->validDecal && BGSDecalManager_pInstance)
-        --((Struct_1404b0c40_DAT_1421a3df8*)BGSDecalManager_pInstance)->unk0C;
+        --((Struct_1404b0c40_DAT_1421a3df8*)BGSDecalManager_pInstance)->validSimpleDecalCount;
     BSTriShape* avShapeRef = this->avShape;  // src: GUESS (low)
     if (avShapeRef)
         release_ref(avShapeRef);
@@ -1041,7 +1041,7 @@ void BSTempEffectSimpleDecal::ProcessShapeTriangles(BSTriShape* shape /* src: GU
 
     char* vertexData = (char*)rendererData->rawVertexData;  // src: GUESS (medium)
     bufPair->vertexData = (uint64_t)vertexData;
-    bufPair->unk08 = (uint64_t)rendererData->rawIndexData;
+    bufPair->indexData = (uint64_t)rendererData->rawIndexData;
 
     uint64_t vertexDesc = shape->vertexDesc.desc;  // src: GUESS (medium)
     unsigned int triIndex = 0;  // src: GUESS (medium)
@@ -1058,7 +1058,7 @@ void BSTempEffectSimpleDecal::ProcessShapeTriangles(BSTriShape* shape /* src: GU
         shaderProp->material->GetFeature() == 0x13) {
         indexBuf = (const uint16_t*)GetGlobal_b2640();
     } else {
-        indexBuf = (const uint16_t*)bufPair->unk08;
+        indexBuf = (const uint16_t*)bufPair->indexData;
     }
 
     operator_delete_sized(bufPair, 0x10);

@@ -7,7 +7,7 @@ namespace {
 // Struct_140de52e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de52e0_self {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de52e0_self) == 0x110, "Struct_140de52e0_self layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140de52e0_self) == 0x110, "Struct_140de52e0_self lay
 namespace {
 // Struct_140de52e0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de52e0_v {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de52e0_v) == 0x8, "Struct_140de52e0_v layout");
 }
@@ -33,8 +33,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a3aff0* sub_140de52e0(GVClass_141a3aff0* self, char flags /* src: GUESS (medium) */) {
     *(char**)self = GASPrototype_GASColorMatrixFilterObject_vftable;
     self->unk20 = GASPrototype_GASColorMatrixFilterObject_vftable_20;
-    Struct_140de52e0_v* v = (Struct_140de52e0_v*)((Struct_140de52e0_self*)self)->unk108;
-    v->unk00 = GASPrototype_GASColorMatrixFilterObject_vftable_108;
+    Struct_140de52e0_v* v = (Struct_140de52e0_v*)((Struct_140de52e0_self*)self)->prototypeBase;
+    v->vtbl = GASPrototype_GASColorMatrixFilterObject_vftable_108;
     GASPrototypeBase_dtor((Rec*)v);
     *(char**)self = GASColorMatrixFilterObject_vftable;
     self->unk20 = GASColorMatrixFilterObject_vftable_GASObjectInterface;

@@ -14,8 +14,8 @@ struct Struct_140d314a0_a1 {
     unsigned char _pad_0[0x2C];
     float unk2C;  // 2C
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x10];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char matrix[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d314a0_a1) == 0x50, "Struct_140d314a0_a1 layout");
 }
@@ -100,7 +100,7 @@ extern "C" void* sub_140d314a0(GFxSprite* self, void* newname /* src: GUESS (med
     uint16_t clipDepth = self->ClipDepth;
     uint32_t id = self->Id;
     _mm_storeu_si128((__m128i*)&desc.ptr0, _mm_setzero_si128());
-    __m128i colorTransform = _mm_loadu_si128((const __m128i*)((Struct_140d314a0_a1*)self)->unk38);
+    __m128i colorTransform = _mm_loadu_si128((const __m128i*)((Struct_140d314a0_a1*)self)->colorTransform);
     _mm_storeu_si128((__m128i*)&desc.o28, matrixCopy);
     desc.u58 = id;
     float f6c = self->unk6C;

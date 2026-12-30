@@ -8,8 +8,8 @@ namespace {
 struct Struct_140a935a0_v1 {
     void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a935a0_v1) == 0x20, "Struct_140a935a0_v1 layout");
 }
@@ -20,8 +20,8 @@ extern "C" void sub_140a935a0(Struct_140a92fa0* self /* src: GUESS (medium) */) 
     if (self->unk60) {
         Struct_140a935a0_v1* unk28 = (Struct_140a935a0_v1*)&self->indentText;
         void* stream = std_write_78a60(self->outputStream, 0xA);
-        unsigned long long unk10 = unk28->unk10;
-        if (unk28->unk18 >= 0x10)
+        unsigned long long unk10 = unk28->length;
+        if (unk28->capacity >= 0x10)
             unk28 = (Struct_140a935a0_v1*)unk28->next;
         std_Insert_string(stream, unk28, unk10);
     }

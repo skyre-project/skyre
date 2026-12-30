@@ -11,7 +11,7 @@
 namespace {
 // Struct_1414d6f00_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d6f00_base_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char variable[0x10];  // 00  src: GUESS (medium)
 };
 }
 struct BSScript__Stack;
@@ -19,9 +19,9 @@ struct BSScript__Stack;
 namespace {
 // Struct_1414d6f00_varBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d6f00_varBase {
-    char* unk00;  // 00
+    char* stack;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char selfVariable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d6f00_varBase) == 0x30, "Struct_1414d6f00_varBase layout");
 }
@@ -110,11 +110,11 @@ unsigned BSScript__Internal__AutoPropSetFunction::Call(long long* stack /* src: 
     SKD_FN(1414d6f00);
     bool ok = false;  // src: GUESS (medium) set when the object variable was found and written
     Struct_1414d6f00_varBase* varBase = (Struct_1414d6f00_varBase*)*(char**)&((Struct_14149e920*)(*stack))->topFrame;  // src: GUESS (medium)
-    Var* var = (Var*)&varBase->unk28;  // src: GUESS (medium) variable slot inside the frame
+    Var* var = (Var*)&varBase->selfVariable;  // src: GUESS (medium) variable slot inside the frame
 
     if (var->IsObject() && var->IsNotNull()) {
         unsigned* obj = BSScript_Variable_AsObjectReference(var);  // src: GUESS (medium) resolved object pointer
-        long long val = BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)varBase->unk00, varBase, nullptr, 0);  // src: GUESS (medium) source variant
+        long long val = BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)varBase->stack, varBase, nullptr, 0);  // src: GUESS (medium) source variant
         uint64_t idx = (uint64_t)(this->varIndex) + 3;  // src: GUESS (low) slot index with +3 header offset
         uint64_t base = *(uint64_t*)obj;  // src: GUESS (low) object's variable array base
         BSScript_Variable_Assign((unsigned long long*)ARRAY_ELEMENT(Struct_1414d6f00_base_el, base, idx), (unsigned long long*)val);

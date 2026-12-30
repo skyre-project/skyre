@@ -18,9 +18,9 @@ namespace {
 // Struct_141092fe0_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141092fe0_referenced {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* constraintData;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x19];
-    unsigned char unk39[0x7];  // 39  src: SHAPE (embedded object: address only)
+    unsigned char isDirty[0x7];  // 39  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141092fe0_referenced) == 0x40, "Struct_141092fe0_referenced layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_141092fe0_referenced) == 0x40, "Struct_141092fe0_ref
 namespace {
 // Struct_141092e30_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141092e30_cinfo {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -139,7 +139,7 @@ bhkPrismaticConstraint* bhkPrismaticConstraint::CreateClone(long long resolveArg
     SKD_FN(141092d30);
     unsigned int tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
-    TagScope tag((int*)&tlsBlock->allocTag);
+    TagScope tag((int*)&tlsBlock->memContext);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkPrismaticConstraint* clone = (bhkPrismaticConstraint*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
@@ -175,7 +175,7 @@ bhkSerializable* bhkPrismaticConstraint::GetOrCreateCinfo(bool* outIsNull /* src
         cinfo->unk10 = 1;
         cinfo->unk18 = 0;
         cinfo->unk20 = 0;
-        cinfo->unk00 = hkPrismaticConstraintCinfo_vftable;
+        cinfo->vtbl = hkPrismaticConstraintCinfo_vftable;
         this->serializable = (bhkSerializable*)&cinfo->unk08;
         if (this->referencedObject) {
             u64 cinfoRef = (u64)&cinfo->unk08;  // src: GUESS (low)
@@ -213,7 +213,7 @@ float* bhkPrismaticConstraint::GetHavokConstraint(char* arg /* src: GUESS (low) 
     hkReferencedObject* referenced = this->referencedObject;  // src: GUESS (medium)
     float* havokConstraint;  // src: GUESS (medium)
     if (referenced) {
-        havokConstraint = (float*)((Struct_141092fe0_referenced*)referenced)->unk18;
+        havokConstraint = (float*)((Struct_141092fe0_referenced*)referenced)->constraintData;
     } else {
         havokConstraint = (float*)this->serializable;
         if (!havokConstraint)
@@ -223,7 +223,7 @@ float* bhkPrismaticConstraint::GetHavokConstraint(char* arg /* src: GUESS (low) 
     // flag the referenced owner as dirty when the constraint's field at +0xCC is set
     if (havokConstraint && havokConstraint[0x33] != 0.0f) {
         if (referenced)
-            *((unsigned char*)((Struct_141092fe0_referenced*)referenced)->unk39) = 1;
+            *((unsigned char*)((Struct_141092fe0_referenced*)referenced)->isDirty) = 1;
     }
     return havokConstraint;  // src: GUESS (low)
 }

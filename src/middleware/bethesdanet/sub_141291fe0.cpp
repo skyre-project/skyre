@@ -8,8 +8,8 @@ namespace {
 // Struct_141291fe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141291fe0_a1 {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    int productID;                          // 04  src: GUESS (medium)
+    unsigned char folderName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141291fe0_a1) == 0x10, "Struct_141291fe0_a1 layout");
 }
@@ -29,7 +29,7 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141291fe0(Struct_141291fe0_a1* self /* src: GUESS (medium) */) {
     if (iBethesdaEntitlementsProductId_Bethesda_net > 0)
-        self->unk04 = iBethesdaEntitlementsProductId_Bethesda_net;
+        self->productID = iBethesdaEntitlementsProductId_Bethesda_net;
     struct {
         BSStr a;
         unsigned b;
@@ -43,7 +43,7 @@ extern "C" void sub_141291fe0(Struct_141291fe0_a1* self /* src: GUESS (medium) *
         const char* folderText = str_Empty_19;
         if (textBuffer)
             folderText = (const char*)textBuffer;
-        BSString_Set_0d710((BSStr*)&self->unk08, folderText, 0);
+        BSString_Set_0d710((BSStr*)&self->folderName, folderText, 0);
     }
     if (textBuffer) {
         if (MemoryManager_Instance_uiinitFence != 2)

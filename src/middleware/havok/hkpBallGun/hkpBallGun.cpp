@@ -14,7 +14,7 @@ namespace {
 // Struct_140ba7190_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba7190_body {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int damageMultiplier;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba7190_body) == 0xEC, "Struct_140ba7190_body layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140ba7190_oldBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba7190_oldBody {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba7190_oldBody) == 0x18, "Struct_140ba7190_oldBody layout");
 }
@@ -142,7 +142,7 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* world /* src: GUESS (medium) */, vo
     Struct_140ba7190_body* body = (Struct_140ba7190_body*)rawBody->ctor((char*)&cinfo);
     hkReferencedObject_RemoveReference((RefObj*)cinfo.shape);
 
-    body->unkE8 = *(uint32_t*)&this->damageMultiplier;
+    body->damageMultiplier = *(uint32_t*)&this->damageMultiplier;
     if (this->listeners.size > 0) {
         for (int i = 0; i < this->listeners.size; ++i) {
             void* listener = *(void**)((uint64_t)this->listeners.data + (int64_t)i * 8);
@@ -177,7 +177,7 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* world /* src: GUESS (medium) */, vo
             void* listener = *(void**)((uint64_t)this->listeners.data + i * 8);
             (*(void (**)(void*, char*))(*(uint64_t*)listener + 0x20))(listener, (char*)oldBody);
         }
-        if (oldBody->unk10 != 0) {
+        if (oldBody->world != 0) {
             unsigned char outByte;
             world->RemoveEntity(&outByte, (char*)oldBody);
         }

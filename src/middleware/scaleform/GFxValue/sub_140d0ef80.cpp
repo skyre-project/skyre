@@ -8,7 +8,7 @@ namespace {
 // Struct_140d0ef80_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0ef80_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d0ef80_v7) == 0x18, "Struct_140d0ef80_v7 layout");
@@ -25,7 +25,7 @@ extern "C" long long* sub_140d0ef80(GASValue* self, GASEnvironment* environment,
         else
             unk1A8 = (Struct_140d0ef80_v7*)globalContext->unk10;
         environment->__vftable = unk1A8;
-        ++unk1A8->unk10;
+        ++unk1A8->refCount;
         return (long long*)environment;
     } else {
         GASValue_ToStringImpl((char*)self, (long long*)environment, (long long)context, -1, 0);

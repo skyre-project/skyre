@@ -19,7 +19,7 @@ struct Struct_140369370_obj {
     unsigned char _pad_0[0x20];
     void* eff;                        // 20  src: GUESS (low)
     void* imod;                        // 28  src: GUESS (low)
-    unsigned char unk30;                // 30
+    unsigned char effectFlags;                // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_140369370_obj) == 0x38, "Struct_140369370_obj layout");
@@ -70,7 +70,7 @@ extern "C" bool sub_140369370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
 
                 Opaque_140369370_outRef* ref = outRef;  // src: GUESS (medium) (optional shader ref)
                 if (ref) {
-                    if ((obj->unk30 & 1) == 0) {
+                    if ((obj->effectFlags & 1) == 0) {
                         ref = nullptr;
                     }
                     outRef = ref;
@@ -79,7 +79,7 @@ extern "C" bool sub_140369370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                 BGSArtObject* eff = (BGSArtObject*)obj->eff;  // src: GUESS (medium) (art object)
                 TESEffectShader* imod = (TESEffectShader*)obj->imod;  // src: GUESS (medium) (image space modifier / shader)
                 if (eff) {
-                    unsigned int flags = *(unsigned int*)&obj->unk30;  // src: GUESS (low) (flag word)
+                    unsigned int flags = *(unsigned int*)&obj->effectFlags;  // src: GUESS (low) (flag word)
                     bool isFlagTwo = (flags >> 2) & 1;
                     bool isFlagOne = (flags >> 1) & 1;
                     target->ApplyArtObject(eff, duration, (TESObjectREFR*)ref, isFlagOne, isFlagTwo, nullptr, false);

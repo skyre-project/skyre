@@ -10,7 +10,7 @@ namespace {
 // Struct_140c770f0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c770f0_base {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int freeId;  // 04  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140c770f0_elem: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c770f0_elem {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int freeId;  // 04  src: GUESS (medium)
 };
 }
 
@@ -89,7 +89,7 @@ extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* self /* src: GUESS (high
         do {
             long long off = 8LL * cur;
             char* base = (char*)self->freeFromAlloc.elem;
-            if (((Struct_140c770f0_base*)((char*)base + off))->unk04 > 0) {
+            if (((Struct_140c770f0_base*)((char*)base + off))->freeId > 0) {
                 int allocId = *(int*)(base + off);
                 TempAllocStat stat;
                 *(unsigned long long*)&stat.minSize = 0;
@@ -103,7 +103,7 @@ extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* self /* src: GUESS (high
                     long long allocCount = (int)allocDepth;
                     if (!shouldIgnoreCallstack(self->tracer, self->child, allocTrace, allocDepth)) {
                         long long freeTrace[64];
-                        int freeId = ((Struct_140c770f0_elem*)((char*)self->freeFromAlloc.elem + off))->unk04;
+                        int freeId = ((Struct_140c770f0_elem*)((char*)self->freeFromAlloc.elem + off))->freeId;
                         int freeDepth = hkStackTracer_CallTree_getCallStack_b29c0((char**)&self->callTree, freeId, freeTrace, 0x40);
                         long long freeCount = freeDepth;
                         int common = 0;

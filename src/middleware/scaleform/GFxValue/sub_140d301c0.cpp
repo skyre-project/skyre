@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d301c0_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d301c0_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char filter[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x94];
 };
 static_assert(sizeof(Struct_140d301c0_unk00_el) == 0x9C, "Struct_140d301c0_unk00_el layout");
@@ -28,7 +28,7 @@ extern "C" unsigned long long* sub_140d301c0(Struct_140d7c720* pheapAddr /* src:
         }
         GArrayDataBase_Reserve_36d40(pheapAddr, pheapAddr, total + (total >> 2));
         pheapAddr->filterCount = total;
-        GArray_CopyFilterDescs(((Struct_140d301c0_unk00_el*)pheapAddr->filters)[(unsigned long long)idx].unk00, n, src);
+        GArray_CopyFilterDescs(((Struct_140d301c0_unk00_el*)pheapAddr->filters)[(unsigned long long)idx].filter, n, src);
     }
     return (unsigned long long*)pheapAddr;
 }

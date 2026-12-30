@@ -48,7 +48,7 @@ namespace {
 // Struct_14052d260_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052d260_elem {
     unsigned char _pad_0[0x20];
-    Struct_14052d260_elem_unk20* unk20;  // 20
+    Struct_14052d260_elem_unk20* shaderProperty;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14052d260_elem) == 0x28, "Struct_14052d260_elem layout");
 }
@@ -86,7 +86,7 @@ namespace {
 struct Struct_14052cfd0_entry {
     unsigned char _pad_0[0x10];
     void* entryObj;                        // 10  src: GUESS (low)
-    float unk18;                        // 18
+    float height;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14052cfd0_entry) == 0x20, "Struct_14052cfd0_entry layout");
@@ -476,7 +476,7 @@ char* TESWaterSystem::FindWaterDisplacement(float z /* src: GUESS (low) */, char
             bool sameKind = TESWaterForm_TestFlags_07010(entryObj);  // src: GUESS (medium)
             if (sameKind == TESWaterForm_TestFlags_07010(target)) {
                 // height match within 0.01 tolerance
-                float diff = entry->unk18 - z;  // src: GUESS (medium)
+                float diff = entry->height - z;  // src: GUESS (medium)
                 unsigned diffBits = *(unsigned*)&diff & 0x7FFFFFFFu;  // src: GUESS (high)
                 float absDiff = *(float*)&diffBits;  // src: GUESS (high)
                 if (absDiff <= 0.0099999998f)
@@ -507,7 +507,7 @@ bool TESWaterSystem::Enable() {
         do {
             Struct_14052d260_elem* elem = (Struct_14052d260_elem*)((char**)this->waterObjects.data)[i];  // src: GUESS (medium) array element sub-object
             i++;
-            elem->unk20->unkF4 &= 0xfffffffeu;
+            elem->shaderProperty->unkF4 &= 0xfffffffeu;
         } while (i < this->waterObjects.size);
     }
     return true;

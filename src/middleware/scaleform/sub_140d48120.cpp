@@ -8,8 +8,8 @@ namespace {
 // Struct_140d48120_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d48120_self {
     unsigned char _pad_0[0x9A3];
-    unsigned char unk9A3;  // 9A3
+    unsigned char backgroundAlpha;  // 9A3  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d48120_self) == 0x9A4, "Struct_140d48120_self layout");
 }
-extern "C" float sub_140d48120(GFxMovieRoot* self) { return (float)(int)((Struct_140d48120_self*)self)->unk9A3 / 255.0f; }
+extern "C" float sub_140d48120(GFxMovieRoot* self) { return (float)(int)((Struct_140d48120_self*)self)->backgroundAlpha / 255.0f; }

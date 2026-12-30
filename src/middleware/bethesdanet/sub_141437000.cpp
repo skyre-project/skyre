@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141437000_a1) == 0x21FC0, "Struct_141437000_a1 layou
 namespace {
 // Struct_141437000_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141437000_v12 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
 };
@@ -52,9 +52,9 @@ extern "C" void* sub_141437000(Struct_141437000_a1* self, long long* session /* 
     Struct_141437000_v12* controlBlock = (Struct_141437000_v12*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
-            (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
+            (*(void (**)(void*))(controlBlock->vtbl))(controlBlock);
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
-                (*(void (**)(void*))(controlBlock->unk00 + 8))(controlBlock);
+                (*(void (**)(void*))(controlBlock->vtbl + 8))(controlBlock);
         }
     }
     return self;

@@ -23,7 +23,7 @@ namespace {
 // Struct_140fd9370_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd9370_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd9370_entries) == 0x18, "Struct_140fd9370_entries layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140fd96a0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd96a0_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd96a0_entries) == 0x18, "Struct_140fd96a0_entries layout");
 }
@@ -49,8 +49,8 @@ static_assert(sizeof(Struct_140fd96a0_entries) == 0x18, "Struct_140fd96a0_entrie
 namespace {
 // Struct_140fd9900_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd9900_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long frustum;                    // 08  src: GUESS (medium)
     Struct_140fd9900_entry* next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd9900_entry) == 0x18, "Struct_140fd9900_entry layout");
@@ -180,7 +180,7 @@ void** BSPortalGraphEntry::Destruct() {
     if (entries) {
         count = this->visibilityMap.capacity;
         if (count) {
-            void** entry = (void**)&entries->unk10;  // src: GUESS (low)
+            void** entry = (void**)&entries->next;  // src: GUESS (low)
             do {
                 --count;
                 if (*entry) {
@@ -275,7 +275,7 @@ void BSPortalGraphEntry::ClearVisibility() {
       int n = this->visibilityMap.capacity;  // src: GUESS (medium) remaining slots to walk
       cnt = 0;
       if (n != 0) {
-        long long* p = &((Struct_140fd96a0_entries*)this->visibilityMap.entries)->unk10;  // src: GUESS (medium) cursor over 0x18-byte records
+        long long* p = &((Struct_140fd96a0_entries*)this->visibilityMap.entries)->next;  // src: GUESS (medium) cursor over 0x18-byte records
         do {
           n = n - 1;
           if (*p != 0) {
@@ -323,7 +323,7 @@ long long BSPortalGraphEntry::GetVisibilityFromMap(NiNode* key /* src: GUESS (me
     Struct_140fd9900_entry* entry = &((Struct_140fd9900_entry*)table)[index];  // src: GUESS (medium)
     bool isEmpty = entry->next == 0;  // src: GUESS (medium)
     while (!isEmpty) {
-      if (entry->unk00 == (long long)key) { result = entry->unk08; break; }
+      if (entry->key == (long long)key) { result = entry->frustum; break; }
       entry = entry->next;
       isEmpty = ((long long*)entry == ((long long*)this->visibilityMap.sentinel));
     }

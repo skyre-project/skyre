@@ -20,7 +20,7 @@ namespace {
 // Struct_140f12100_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f12100_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char value[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiIntegerExtraData)
 };
 static_assert(sizeof(Struct_140f12100_self) == 0x20, "Struct_140f12100_self layout");
 }
@@ -128,7 +128,7 @@ void NiIntegerExtraData::LoadBinary(NiStream* kStream /* name src: FO4_PDB */) {
     self->NiExtraData::LoadBinary(kStream);
     NiBinaryStream* binStream = kStream->iStr;  // src: GUESS (medium)  -- stream's binary stream pointer (+0x298)
     int compSize = 4;  // src: GUESS (high)  -- byte count passed by pointer to the read function
-    unsigned bytesRead = ((unsigned (*)(char*, void*, long long, int*, int))binStream->_readFn)((char*)binStream, ((Struct_140f12100_self*)self)->unk18, 4, &compSize, 1);  // src: GUESS (medium)  -- bytes actually read
+    unsigned bytesRead = ((unsigned (*)(char*, void*, long long, int*, int))binStream->_readFn)((char*)binStream, ((Struct_140f12100_self*)self)->value, 4, &compSize, 1);  // src: GUESS (medium)  -- bytes actually read
     binStream->_absoluteCurrentPos += bytesRead;
     return;  // src: GUESS (low)
 }
@@ -187,7 +187,7 @@ void* NiIntegerExtraData::Create_140f122c0() {
     unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsIndex);  // src: GUESS (medium)
     // Tag 0x3E marks the allocation scope for the memory manager.
-    TagScope_140f122c0 tag((unsigned*)&tls->allocTag, 0x3E);  // src: GUESS (medium)
+    TagScope_140f122c0 tag((unsigned*)&tls->memContext, 0x3E);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiIntegerExtraData* extraData = (NiIntegerExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ULL, 0u, false);  // src: GUESS (high)

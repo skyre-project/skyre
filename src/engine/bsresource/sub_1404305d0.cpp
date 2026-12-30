@@ -4,7 +4,7 @@
 namespace {
 // Struct_1404305d0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404305d0_table {
-    long long unk00;                    // 00
+    long long buckets;                    // 00  src: GUESS (medium)
     long long probes;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404305d0_table) == 0x10, "Struct_1404305d0_table layout");
@@ -15,8 +15,8 @@ extern "C" long long* sub_1404305d0(Struct_1404305d0_table* table /* src: GUESS 
     unsigned mask = probes - 1;  // src: GUESS (medium) capacity - 1
     unsigned idx = key[0] & mask;  // src: GUESS (medium) probe index
     do {
-        unsigned* node = ((unsigned**)table->unk00)[(unsigned long long)idx];  // src: GUESS (medium) entry at idx
-        long long* slot_ptr = &((long long*)table->unk00)[(unsigned long long)idx];  // src: GUESS (medium) address of entry at idx
+        unsigned* node = ((unsigned**)table->buckets)[(unsigned long long)idx];  // src: GUESS (medium) entry at idx
+        long long* slot_ptr = &((long long*)table->buckets)[(unsigned long long)idx];  // src: GUESS (medium) address of entry at idx
         long long* prev_match = match;  // src: GUESS (low) saved match before this probe
         if (node == 0) {
             // empty slot: prefer an earlier hinted/free slot if one was already seen

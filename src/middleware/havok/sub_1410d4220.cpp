@@ -7,7 +7,7 @@
 namespace {
 // Struct_1410d4220_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d4220_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x38];
     void* entries;                        // 40  src: GUESS (medium)
     unsigned int size;                 // 48  src: GUESS (medium)
@@ -25,7 +25,7 @@ extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Allo
 extern "C" void hkBaseObject_dtor_6ccd0(void** a);  // 140b6ccd0
 
 extern "C" void sub_1410d4220(Struct_1410d4220_a1* self) {
-    self->unk00 = hkpContinuousSimulation_vftable;
+    self->vtbl = hkpContinuousSimulation_vftable;
     void** unk60 = (void**)self->ownedObject;
     if (unk60)
         (*(void (**)(void*, int))(*(char**)unk60))(unk60, 1);

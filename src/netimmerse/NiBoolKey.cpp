@@ -10,7 +10,7 @@ namespace {
 // Struct_140f8fd60_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8fd60_other {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char boolValue[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8fd60_other) == 0x8, "Struct_140f8fd60_other layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140f8fdc0_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8fdc0_lhs {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char boolValue;  // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_140f8fdc0_lhs) == 0x8, "Struct_140f8fdc0_lhs layout");
@@ -36,7 +36,7 @@ int NiBoolKey::SaveBinary(Struct_140f60230* self /* src: GUESS (medium) */, void
     SKD_FN(140f8fd60);
     Struct_140f8fd60_other* other /* src: GUESS (medium) */ = (Struct_140f8fd60_other*)other__p;
     NiAnimationKey_SaveBinary(self, other);
-    bool flag = *((char*)other->unk04) != 0;  // src: GUESS (medium)
+    bool flag = *((char*)other->boolValue) != 0;  // src: GUESS (medium)
     int count = 1;  // src: GUESS (medium)
     Struct_140f6ebf0* obj = self->outputStream;  // src: GUESS (medium)
     int result = (((int (*)(void*, bool*, int, int*, int))obj->writeFunction))(obj, &flag, 1, &count, 1);  // src: GUESS (low)
@@ -74,5 +74,5 @@ bool NiBoolKey::Equal(void* lhs__p, void* rhs__p) {
     bool ok = FloatEqualsByPtr(lhs, rhs);  // src: GUESS (medium)
     if (!ok)
         return ok;  // src: GUESS (low)
-    return lhs->unk04 == rhs->unk04;
+    return lhs->boolValue == rhs->boolValue;
 }

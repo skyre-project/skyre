@@ -7,7 +7,7 @@ namespace {
 // Struct_140ac12e0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac12e0_v7 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long type;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac12e0_v7) == 0x30, "Struct_140ac12e0_v7 layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_140ac12e0(void* unusedArg /* src: GUESS (low) */, ArrData* o
         long long offset = 0;
         do {
             Struct_140ac12e0_v7* block = (Struct_140ac12e0_v7*)*(char**)((char*)object->data + offset);
-            unsigned long long unk28 = block->unk28;
+            unsigned long long unk28 = block->type;
             if (unk28) {
                 int index = hkMapBase_findKey(&m, unk28);
                 if (index > m.c) {

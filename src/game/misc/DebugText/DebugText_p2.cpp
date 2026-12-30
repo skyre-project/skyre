@@ -495,7 +495,7 @@ namespace {
 struct Struct_141179ff0_a1 {
     unsigned char _pad_0[0x10];
     void* nodeTextTail;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char floatingTextCount[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of DebugText)
 };
 static_assert(sizeof(Struct_141179ff0_a1) == 0x20, "Struct_141179ff0_a1 layout");
 }
@@ -593,7 +593,7 @@ static_assert(sizeof(Struct_141179dc0_vfResult) == 0x10, "Struct_141179dc0_vfRes
 namespace {
 // Struct_141179dc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141179dc0_entry {
-    Struct_141179dc0_unk00* unk00;  // 00
+    Struct_141179dc0_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     int key;                          // 30  src: GUESS (medium)
     unsigned int textId;                 // 34  src: GUESS (low)
@@ -919,7 +919,7 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
     SKD_FN(141178fa0);
     DebugText* self = (DebugText*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS slot base
-    TagScope_141178fa0 tagScope((int*)&tlsBase->allocTag, 6);  // src: GUESS (medium) re-entrancy tag, restored on exit
+    TagScope_141178fa0 tagScope((int*)&tlsBase->memContext, 6);  // src: GUESS (medium) re-entrancy tag, restored on exit
     Struct_141178fa0_lockRec* lockGuard;  // src: GUESS (medium) BSAutoLock storage
     bool found = false;  // src: GUESS (high) set when an existing record matched
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockGuard, &self->printLock);
@@ -1098,8 +1098,8 @@ __int64 DebugText::Destruct_141179ff0() {
     SKD_FN(141179ff0);
     Struct_141179ff0_a1* debugText = (Struct_141179ff0_a1*)this;
     try {
-        ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&debugText->unk18, nullptr, 0);
-        ((void (*)(void* pp))FreeBlockAndNull)(&debugText->unk18);
+        ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&debugText->floatingTextCount, nullptr, 0);
+        ((void (*)(void* pp))FreeBlockAndNull)(&debugText->floatingTextCount);
         volatile signed __int32* refObj = (volatile int*)debugText->nodeTextTail;  // src: GUESS (confidence: medium)
         if (refObj) {
             if (_InterlockedExchangeAdd((volatile long*)(refObj + 2), -1) == 1)
@@ -1126,7 +1126,7 @@ void* DebugText::GetFloatingText(void* container__p, void* unused /* src: GUESS 
         index++;
         entry = (Struct_141179dc0_entry*)((void**)container->entries)[slotIndex];
         if (entry) {
-            Struct_141179dc0_vfResult* vfResult = (Struct_141179dc0_vfResult*)(*(void* (**)(void*))(entry->unk00)->unk10)(entry);  // src: GUESS (low) vtbl+0x10 key lookup
+            Struct_141179dc0_vfResult* vfResult = (Struct_141179dc0_vfResult*)(*(void* (**)(void*))(entry->vtbl)->unk10)(entry);  // src: GUESS (low) vtbl+0x10 key lookup
             if (vfResult) {
                 // walk the +8 link chain until it reaches the sentinel DAT_14333c580 or runs out
                 while (vfResult != (void*)g_DebugText_ClearFloatingText_data) {

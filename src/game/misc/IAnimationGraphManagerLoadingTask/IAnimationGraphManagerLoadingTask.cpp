@@ -60,7 +60,7 @@ namespace {
 // Struct_140554fe0_DAT_14219e5e8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140554fe0_DAT_14219e5e8 {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* backgroundProcessThread;  // B0  src: GUESS (low) (field of ModelLoader)
 };
 static_assert(sizeof(Struct_140554fe0_DAT_14219e5e8) == 0xB8, "Struct_140554fe0_DAT_14219e5e8 layout");
 }
@@ -369,7 +369,7 @@ void IAnimationGraphManagerLoadingTask::TryQueue() {
     // Cheap read first, then CAS so only one caller claims the queue slot.
     if (*flag == 0 && _InterlockedCompareExchange(flag, 1, 0) == 0) {
         // Dispatch to BackgroundProcessThread::QueueObjectToBucket.
-        BackgroundProcessThread_QueueObjectToBucket(((Struct_140554fe0_DAT_14219e5e8*)ModelLoader_pInstance)->unkB0, (void**)this);
+        BackgroundProcessThread_QueueObjectToBucket(((Struct_140554fe0_DAT_14219e5e8*)ModelLoader_pInstance)->backgroundProcessThread, (void**)this);
     }
 }
 

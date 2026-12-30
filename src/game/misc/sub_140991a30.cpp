@@ -18,7 +18,7 @@ namespace {
 // Struct_140991a30_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140991a30_DAT_14219e5c0 {
     unsigned char _pad_0[0x1A0];
-    int unk1A0;  // 1A0
+    int currentTime;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140991a30_DAT_14219e5c0) == 0x1A4, "Struct_140991a30_DAT_14219e5c0 layout");
 }
@@ -59,7 +59,7 @@ extern "C" void sub_140991a30(const char* text /* src: GUESS (high) */, Struct_1
                 }
             }
             Cache& cache = *reinterpret_cast<Cache*>(SendHUDMessage_ShowHUDMessage_static_data);  // src: GUESS (high)
-            int now = ((Struct_140991a30_DAT_14219e5c0*)UI_pInstance)->unk1A0;  // src: GUESS (medium) (frame clock)
+            int now = ((Struct_140991a30_DAT_14219e5c0*)UI_pInstance)->currentTime;  // src: GUESS (medium) (frame clock)
             unsigned h;  // src: GUESS (medium) (text hash)
             BSCRC32_GenerateCRC_e2240(&h, text, 0);
             unsigned freeIdx = -1;  // src: GUESS (high) (last empty slot)

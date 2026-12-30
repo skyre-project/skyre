@@ -24,7 +24,7 @@ namespace {
 // Struct_1407ea3d0_proc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ea3d0_proc {
     unsigned char _pad_0[0x10A];
-    unsigned char unk10A;  // 10A
+    unsigned char flags;  // 10A  src: GUESS (medium)
     unsigned char _pad_10B[0x5];
 };
 static_assert(sizeof(Struct_1407ea3d0_proc) == 0x110, "Struct_1407ea3d0_proc layout");
@@ -118,7 +118,7 @@ void sub_1407ea3d0(FlameProjectile* projectile /* src: GUESS (medium) */, float 
                 }
                 if (actor) {
                     Struct_1407ea3d0_proc* proc = (Struct_1407ea3d0_proc*)actor->race;
-                    if ((proc && (proc->unk10A & 1) != 0) ||
+                    if ((proc && (proc->flags & 1) != 0) ||
                         projectile->ShouldUseDesiredTarget()) {
                         projectile->SetProjectileOrientation((float*)&mat);
                     } else {

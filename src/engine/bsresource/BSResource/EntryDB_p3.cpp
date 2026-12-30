@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_14050d9c0_base_2) == 0x148, "Struct_14050d9c0_base_2
 namespace {
 // Struct_14050d9c0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050d9c0_base {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC8];
     unsigned char loadQueue[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char loadQueueCursor[0x48];         // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_14050d9c0_base) == 0x240, "Struct_14050d9c0_base lay
 namespace {
 // Struct_140bc6b40_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc6b40_base {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC8];
     unsigned char queueManager[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char loadQueueCursor[0x48];         // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140bc6b40_base) == 0x240, "Struct_140bc6b40_base lay
 namespace {
 // Struct_140fcaaf0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fcaaf0_base {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xC8];
     unsigned char taskPool[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char loadQueueCursor[0x48];         // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -163,7 +163,7 @@ extern "C" void BSTaskPool_dtor(void* self);  // 140fca770
 void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (low) */) {
     SKD_FN(14050d9c0);
     Struct_14050d9c0_base* base = (Struct_14050d9c0_base*)this;  // src: GUESS (medium)
-    base->unk00 = BSResource_EntryDB_BGSBttDB_DBTraits_vftable;
+    base->vtbl = BSResource_EntryDB_BGSBttDB_DBTraits_vftable;
     _m_prefetchw(&base->loadQueueCursor);
     u64 bucket = 8;  // src: GUESS (medium) 8 buckets
     do {
@@ -281,7 +281,7 @@ long long EntryDB::AddEntryLocked(void* recordKey /* src: GUESS (low) */, void* 
 void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS (low) */) {
     SKD_FN(140bc6b40);
     Struct_140bc6b40_base* base = (Struct_140bc6b40_base*)this;  // src: GUESS (high) alias of self, same object
-    base->unk00 = BSResource_EntryDB_BShkbHkxDB_DBTraits_vftable;
+    base->vtbl = BSResource_EntryDB_BShkbHkxDB_DBTraits_vftable;
     _m_prefetchw(&base->loadQueueCursor);
     u64 bucketsLeft = 8;  // src: GUESS (medium) loop counter over 8 buckets
     do {
@@ -346,7 +346,7 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
 void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140fcaaf0);
     Struct_140fcaaf0_base* base = (Struct_140fcaaf0_base*)this;  // src: GUESS (medium) base pointer to the same object as self
-    base->unk00 = BSResource_EntryDB_BSModelDB_DBTraits_vftable;
+    base->vtbl = BSResource_EntryDB_BSModelDB_DBTraits_vftable;
     _m_prefetchw(&base->loadQueueCursor);
     u64 bucketsLeft = 8;  // src: GUESS (high) loop runs once per bucket
     do {

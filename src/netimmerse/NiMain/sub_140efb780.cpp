@@ -7,7 +7,7 @@
 namespace {
 // Struct_140efb780_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140efb780_slot {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140efb780_slot) == 0x8, "Struct_140efb780_slot layout");
 }
@@ -17,8 +17,8 @@ struct Opaque_140efb780_block;
 
 extern "C" void sub_140efb780(Struct_140efb780_slot* slot /* src: GUESS (high) */) {
     Opaque_140efb780_block* block;  // src: GUESS (medium)
-    block = (Opaque_140efb780_block*)slot->unk00;
+    block = (Opaque_140efb780_block*)slot->buffer;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(block, true);
-    slot->unk00 = 0;
+    slot->buffer = 0;
 }

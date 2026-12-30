@@ -28,8 +28,8 @@ namespace {
 // Struct_141003bd0_particleInfo: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141003bd0_particleInfo {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float age;                        // 0C  src: GUESS (medium)
+    float lifeSpan;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -252,8 +252,8 @@ char BSPSysScaleModifier::FillSizesFromCurve(Opaque_141003bd0_unusedArg* unusedA
         return 1;
     s64 remaining = vertexCount;  // src: GUESS (medium)
     do {
-        *sizes++ = BSTableCurve_GetSample(this->tableCurve, ((Struct_141003bd0_particleInfo*)((char*)particleData->particleInfo + recordOffset))->unk0C /
-                                                                ((Struct_141003bd0_particleInfo*)((char*)particleData->particleInfo + recordOffset))->unk10);
+        *sizes++ = BSTableCurve_GetSample(this->tableCurve, ((Struct_141003bd0_particleInfo*)((char*)particleData->particleInfo + recordOffset))->age /
+                                                                ((Struct_141003bd0_particleInfo*)((char*)particleData->particleInfo + recordOffset))->lifeSpan);
         recordOffset += 0x20;
         --remaining;
     } while (remaining);
@@ -329,7 +329,7 @@ BSPSysScaleModifier* BSPSysScaleModifier::Create() {
     SKD_FN(141003cb0);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
     unsigned idx = (*(int*)&g_tls_index);
-    unsigned* slot = &tls[idx]->allocTag;
+    unsigned* slot = &tls[idx]->memContext;
     TagScope_141003cb0 scope(slot, 0x3d);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

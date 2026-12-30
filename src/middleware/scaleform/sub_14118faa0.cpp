@@ -6,7 +6,7 @@
 namespace {
 // Struct_14118faa0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118faa0_v9 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -30,7 +30,7 @@ extern "C" void sub_14118faa0(Struct_14118f7e0* refArray /* src: GUESS (medium) 
             do {
                 Struct_14118faa0_v9* object = (Struct_14118faa0_v9*)*cursor;
                 if (object && _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) == 1 && object) {
-                    (*(void (**)(void*, int))(object->unk00))(object, 1);
+                    (*(void (**)(void*, int))(object->vtbl))(object, 1);
                 }
                 cursor -= 1;
                 --remaining;

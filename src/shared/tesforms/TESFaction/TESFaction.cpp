@@ -51,7 +51,7 @@ namespace {
 // Struct_1403b3940_extraObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b3940_extraObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char crimeGolds[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b3940_extraObj) == 0x10, "Struct_1403b3940_extraObj layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1403b3940_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b3940_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char femaleTitle[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b3940_entry) == 0x10, "Struct_1403b3940_entry layout");
 }
@@ -369,7 +369,7 @@ void TESFaction::ClearData() {
         Struct_1403b3940_entry* entry = (Struct_1403b3940_entry*)this->rankData.item;  // src: GUESS (medium) list head entry
         if (entry) {
             ((TESTexture*)&((Struct_TESFaction_rankData_item*)((void**)entry))->unk10[0])->Destruct();
-            BSFixedString_Release((clib::BSFixedString*)(&entry->unk08));
+            BSFixedString_Release((clib::BSFixedString*)(&entry->femaleTitle));
             BSFixedString_Release((clib::BSFixedString*)entry);
             operator_delete_sized(entry, 0x20);
             node = (ChainNode*)this->rankData.next;
@@ -393,7 +393,7 @@ void TESFaction::ClearData() {
     }
     FactionCrimeGoldRecord* extraObj = (FactionCrimeGoldRecord*)this->crimeGoldMap;  // src: GUESS (low) owned sub-object
     if (extraObj) {
-        BSTHashMap_TESNPC_const_unsigned_int_dtor((char*)((Struct_1403b3940_extraObj*)extraObj)->unk08);
+        BSTHashMap_TESNPC_const_unsigned_int_dtor((char*)((Struct_1403b3940_extraObj*)extraObj)->crimeGolds);
         operator_delete_sized(extraObj, 0x30);
     }
 }

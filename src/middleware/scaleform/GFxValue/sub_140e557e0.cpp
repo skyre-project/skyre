@@ -7,7 +7,7 @@ struct Opaque_140e557e0_v1;
 namespace {
 // Struct_140e557e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e557e0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
 };
@@ -20,11 +20,11 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void** sub_140e557e0(Struct_140e557e0_a1* self) {
     Opaque_140e557e0_v1* unk18 = (Opaque_140e557e0_v1*)(self->unk18);
-    self->unk00 = GFxCSSFileLoaderAndParserImpl_vftable;
+    self->vtbl = GFxCSSFileLoaderAndParserImpl_vftable;
     if (unk18) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         obj->vtbl->Free(obj, unk18);
     }
-    self->unk00 = GFxASCSSFileLoader_vftable;
+    self->vtbl = GFxASCSSFileLoader_vftable;
     return GRefCountImplCore_dtor_f3100((void**)self);
 }

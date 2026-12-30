@@ -11,7 +11,7 @@ struct Struct_1410fb930_self {
     void* planes;                        // 60  src: GUESS (low)
     int numPlanes;                          // 68  src: GUESS (low)
     unsigned char _pad_6C[0x154];
-    int unk1C0;  // 1C0
+    int instanceId;  // 1C0  src: GUESS (medium)
     unsigned char _pad_1C4[0x4];
 };
 static_assert(sizeof(Struct_1410fb930_self) == 0x1C8, "Struct_1410fb930_self layout");
@@ -39,7 +39,7 @@ extern "C" bool sub_1410fb930(
         char buf[512];
         hkErrStream_ctor(stream, buf, 0x200);
         void* s1 = hkOstream_write_char_const(stream, "No index available (");
-        char* s2 = hkOstream_write_unsigned_int(s1, self->unk1C0);
+        char* s2 = hkOstream_write_unsigned_int(s1, self->instanceId);
         hkOstream_write_char_const(s2, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         void* errObj = hkSingleton_hkError_s_instance;
         typedef int(__fastcall * ErrFn)(void*, int, uint32_t, const char*, const char*, int);

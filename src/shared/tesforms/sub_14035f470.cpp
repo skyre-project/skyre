@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_14035f470_unk00) == 0x710, "Struct_14035f470_unk00 l
 namespace {
 // Struct_14035f470_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14035f470_actor {
-    Struct_14035f470_unk00* unk00;  // 00
+    Struct_14035f470_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xB0];
     Struct_14035f470_unkB8* actorValueOwner;  // B8  src: GUESS (medium)
     unsigned char _pad_C0[0x38];
@@ -82,7 +82,7 @@ extern "C" char sub_14035f470(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             float weight = _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(rawValue), _mm_setzero_ps()), _mm_set_ss(kFloat_1_copy10)));  // src: GUESS (medium)
             if (weight > 0.0f && (char*)actor == g_pPlayer) {
                 // Special case for the default ref: call vslot +0x708, then interpolate via the two helpers.
-                (*(void (**)(void*))(actor->unk00)->unk708)(actor);
+                (*(void (**)(void*))(actor->vtbl)->unk708)(actor);
                 float pa = GetSetting_fInvisibilityMaxRefraction();  // src: GUESS (low)
                 float pb = GetSetting_fInvisibilityMinRefraction();  // src: GUESS (low)
                 float blendFactor = weight * kFloat_0p01_copy3;  // src: GUESS (low)
@@ -90,7 +90,7 @@ extern "C" char sub_14035f470(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 ((Actor*)actor)->SetRefraction(true, blendedRefraction);
             } else {
                 // Setter at vslot +0x618; a non-positive value disables and calls +0x700.
-                void (*setter)(void*, bool, float) = *(void (**)(void*, bool, float))(actor->unk00)->unk618;  // src: GUESS (medium)
+                void (*setter)(void*, bool, float) = *(void (**)(void*, bool, float))(actor->vtbl)->unk618;  // src: GUESS (medium)
                 if (refraction <= 0.0f) {
                     setter(actor, false, 0.0f);
                     ((Actor*)actor)->UpdateAlpha();

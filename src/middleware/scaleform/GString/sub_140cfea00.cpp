@@ -6,7 +6,7 @@ namespace {
 // Struct_140cfea00_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfea00_base {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfea00_base) == 0x10, "Struct_140cfea00_base layout");
 }
@@ -15,7 +15,7 @@ extern "C" long long Scaleform_UTF8Util_DecodeNextChar_Advance0(void*);  // 140d
 extern "C" long long sub_140cfea00(GString* taggedCursor /* src: GUESS (medium) */, long long count /* src: GUESS (low) */) {
     long long remaining = count;  // src: GUESS (medium)
     Struct_140cfea00_base* base = (Struct_140cfea00_base*)((long long)taggedCursor->_dataDesc.unk00 & -4LL);  // src: GUESS (medium)
-    char* cursor = (char*)&base->unk0C;  // src: GUESS (medium)
+    char* cursor = (char*)&base->chars;  // src: GUESS (medium)
     if (*(long long*)base >= 0) {
         for (;;) {
             long long current = remaining;  // src: GUESS (low)

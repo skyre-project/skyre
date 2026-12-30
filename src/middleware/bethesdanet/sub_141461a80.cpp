@@ -5,7 +5,7 @@ namespace {
 // Struct_141461a80_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141461a80_v {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141461a80_v) == 0x18, "Struct_141461a80_v layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_141461a80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141461a80_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* lockedObject;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141461a80_a1) == 0x10, "Struct_141461a80_a1 layout");
 }
@@ -22,8 +22,8 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
 extern "C" void sub_141461a80(Struct_141461a80_a1* guard /* src: GUESS (medium) */) {
     try {
-        Struct_141461a80_v* v = (Struct_141461a80_v*)guard->unk08;
-        if (v) ((void (*)(void*))bnet_CriticalSection_Unlock)(&v->unk10);
+        Struct_141461a80_v* v = (Struct_141461a80_v*)guard->lockedObject;
+        if (v) ((void (*)(void*))bnet_CriticalSection_Unlock)(&v->lock);
     } catch (...) {
         throw;
     }

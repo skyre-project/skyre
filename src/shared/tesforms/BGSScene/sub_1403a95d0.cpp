@@ -5,7 +5,7 @@ namespace {
 // Struct_1403a95d0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a95d0_target {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char runStateFlags[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a95d0_target) == 0x18, "Struct_1403a95d0_target layout");
 }
@@ -13,17 +13,17 @@ static_assert(sizeof(Struct_1403a95d0_target) == 0x18, "Struct_1403a95d0_target 
 namespace {
 // Struct_1403a95d0_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a95d0_ownerRef {
-    void* unk00;  // 00
+    void* scene;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403a95d0_ownerRef) == 0x8, "Struct_1403a95d0_ownerRef layout");
 }
 extern "C" long long sub_1403a95d0(Struct_1403a95d0_ownerRef* ownerRef /* src: GUESS (low) */, Struct_1403a95d0_target* target /* src: GUESS (low) */) {
     if (target) {
         // Only targets with bit 0 set and bit 1 clear are eligible.
-        unsigned char flags = *(unsigned char*)&target->unk14;  // src: GUESS (medium)
+        unsigned char flags = *(unsigned char*)&target->runStateFlags;  // src: GUESS (medium)
         if ((flags & 1) && !(flags & 2) &&
             (*(unsigned (**)(void*))(*(char**)target + 0x38))(target)) {
-            (*(void (**)(void*, void*))(*(char**)target + 0x80))(target, ownerRef->unk00);
+            (*(void (**)(void*, void*))(*(char**)target + 0x80))(target, ownerRef->scene);
         }
     }
     return 1;

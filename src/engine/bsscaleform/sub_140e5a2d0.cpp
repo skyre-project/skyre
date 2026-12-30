@@ -10,11 +10,11 @@ namespace {
 // Struct_140e5a2d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5a2d0_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (low)
     void* buffer;                        // 18  src: GUESS (low)
     unsigned long long count;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char hashSet[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5a2d0_self) == 0x38, "Struct_140e5a2d0_self layout");
 }
@@ -27,7 +27,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Destroy array-owned entries, release the mm-owned buffer, drop refcount, optionally free self.
 extern "C" char* sub_140e5a2d0(Struct_140e5a2d0_self* self /* src: GUESS (high) */, unsigned char flags /* src: GUESS (medium) */) {
-    GHashSetBase_Clear_e73c0(&self->unk30);  // src: GUESS (low)
+    GHashSetBase_Clear_e73c0(&self->hashSet);  // src: GUESS (low)
     unsigned long long count = self->count;  // src: GUESS (medium)
     char* buffer = (char*)self->buffer;  // src: GUESS (medium)
     void** entry = (void**)(buffer + 8 * (count - 1));  // src: GUESS (medium)
@@ -42,7 +42,7 @@ extern "C" char* sub_140e5a2d0(Struct_140e5a2d0_self* self /* src: GUESS (high) 
     }
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, buffer);
     // Low 2 bits of the handle are tag bits; the refcount lives 8 bytes into the block.
-    volatile long* refCount = (volatile long*)(((uintptr_t)self->unk10 & ~(uintptr_t)3) + 8);  // src: GUESS (medium)
+    volatile long* refCount = (volatile long*)(((uintptr_t)self->name & ~(uintptr_t)3) + 8);  // src: GUESS (medium)
     if (_InterlockedExchangeAdd(refCount, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (char*)refCount - 8);
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)

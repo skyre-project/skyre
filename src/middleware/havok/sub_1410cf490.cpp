@@ -6,7 +6,7 @@ namespace {
 // Struct_1410cf490_wrapper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410cf490_wrapper {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* constraintData;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410cf490_wrapper) == 0x10, "Struct_1410cf490_wrapper layout");
 }
@@ -36,7 +36,7 @@ extern "C" char* sub_1410cf490(int infoId /* src: GUESS (medium) */) {
     Struct_1410cf490_wrapper* wrapper = (Struct_1410cf490_wrapper*)bhkConstraintManager_GetInfo(infoId);
     if (wrapper) {
         (*(void (**)(void*))(*(char**)wrapper + 0x20))(wrapper);
-        result = wrapper->unk08;
+        result = wrapper->constraintData;
         hkReferencedObject_AddReference(result);
         (*(void (**)(void*, int))(*(char**)wrapper + 0x00))(wrapper, 1);
     }

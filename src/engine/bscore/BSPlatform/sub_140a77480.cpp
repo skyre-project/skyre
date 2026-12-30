@@ -8,7 +8,7 @@ namespace {
 // Struct_140a77480_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a77480_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char paths[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a77480_self) == 0x38, "Struct_140a77480_self layout");
 }
@@ -32,7 +32,7 @@ struct AllocFunctor {
 }  // namespace
 
 extern "C" void sub_140a77480(Struct_140a77480_self* self /* src: GUESS (high) */, Struct_140608660* srcArr /* src: GUESS (medium) */) {
-    clib::BSTArray<void>* bsArr = (clib::BSTArray<void>*)&self->unk30;  // src: GUESS (medium)
+    clib::BSTArray<void>* bsArr = (clib::BSTArray<void>*)&self->paths;  // src: GUESS (medium)
     char** elems = (char**)bsArr->data;  // src: GUESS (medium)
     unsigned outIdx = 0;  // src: GUESS (medium)
     unsigned curSize;  // src: GUESS (medium)

@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_141091180_v8) == 0x20, "Struct_141091180_v8 layout")
 namespace {
 // Struct_141091180_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141091180_a1 {
-    Struct_141091180_unk00_2* unk00;  // 00
+    Struct_141091180_unk00_2* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     Struct_141091180_v6* firstBody;         // 18  src: GUESS (low)
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_141091180_a1) == 0x28, "Struct_141091180_a1 layout")
 namespace {
 // Struct_141091180_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141091180_a2 {
-    Struct_141091180_unk00* unk00;  // 00
+    Struct_141091180_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x298];
     void* outputStream;  // 2A0  src: GUESS (low)
 };
@@ -82,12 +82,12 @@ extern "C" int sub_141091180(Struct_141091180_a1* self /* src: GUESS (medium) */
         firstUserData = firstBody->firstUserData;
     else
         firstUserData = 0;
-    (*(void (**)(void*, void*))(serializer->unk00)->unk60)(serializer, firstUserData);
+    (*(void (**)(void*, void*))(serializer->vtbl)->unk60)(serializer, firstUserData);
     Struct_141091180_v8* unk20 = self->secondBody;
     if (unk20)
         unk18 = unk20->userData;
-    (*(void (**)(void*, void*))(serializer->unk00)->unk60)(serializer, unk18);
-    (*(void (**)(void*))(self->unk00)->unk20)(self);
+    (*(void (**)(void*, void*))(serializer->vtbl)->unk60)(serializer, unk18);
+    (*(void (**)(void*))(self->vtbl)->unk20)(self);
     Struct_141091180_v2* outputStream = (Struct_141091180_v2*)serializer->outputStream;
     elementSize = 4;
     int result = (((int (*)(void*, void*, int, int*, int))outputStream->writeFunc))(outputStream, &self->unk10, 4, &elementSize, 1);

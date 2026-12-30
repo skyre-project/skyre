@@ -97,7 +97,7 @@ struct Struct_140fee1d0_group {
     unsigned char _pad_8[0x8];
     void* headChunk;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* readCursor;                        // 20  src: GUESS (medium)
     void* tailPtr;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fee1d0_group) == 0x30, "Struct_140fee1d0_group layout");
@@ -240,7 +240,7 @@ unsigned long BSCullingProcess::ProcessNonRecurse(NiBackToFrontAccumulator* accu
     // per-alpha-group chunked lists (+0x301d8)
     for (unsigned groupIdx = 0; (int)groupIdx <= this->alphaGroupIndex; ++groupIdx) {
         Struct_140fee1d0_group* group = (Struct_140fee1d0_group*)this->alphaGroups.items[groupIdx];  // src: GUESS (medium) chunked list header
-        void** cursor = (void**)group->unk20;  // src: GUESS (medium) current read position
+        void** cursor = (void**)group->readCursor;  // src: GUESS (medium) current read position
         void** cursorEnd = cursor;  // src: GUESS (medium) end of the current chunk
         Struct_140fee1d0_headChunk* headChunk = (Struct_140fee1d0_headChunk*)group->headChunk;  // src: GUESS (medium) first chunk
         if (headChunk && (unsigned long long)cursor >= (unsigned long long)&headChunk->cursorEnd && headChunk->cursorEnd)

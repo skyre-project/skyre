@@ -38,7 +38,7 @@ namespace {
 // Struct_140738460_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140738460_target {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float scale;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140738460_target) == 0x7C, "Struct_140738460_target layout");
 }
@@ -122,10 +122,10 @@ char* BSSimpleScaleController::Update_140738460() {
             float toScale = this->refScale;  // src: GUESS (medium) scale at the end of the range
             float fromScale = this->scale3D;  // src: GUESS (medium) scale at the start of the range
             if (rangeEnd == rangeStart)
-                target->unk78 = fabsf(toScale);
+                target->scale = fabsf(toScale);
             else
                 // lerp between fromScale and toScale over [rangeStart, rangeEnd]
-                target->unk78 = fabsf((input - rangeStart) / (rangeEnd - rangeStart) * (toScale - fromScale) + fromScale);
+                target->scale = fabsf((input - rangeStart) / (rangeEnd - rangeStart) * (toScale - fromScale) + fromScale);
         }
     }
     return (char*)target;  // src: GUESS (low)

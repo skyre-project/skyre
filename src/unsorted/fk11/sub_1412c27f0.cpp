@@ -7,7 +7,7 @@ namespace {
 // Struct_1412c27f0_rc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412c27f0_rc {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c27f0_rc) == 0x10, "Struct_1412c27f0_rc layout");
 }
@@ -24,7 +24,7 @@ extern "C" void** sub_1412c27f0(void** src, void** dst) {
     _ReadWriteBarrier();
     Opaque_1412c27f0_rc* rc = (Opaque_1412c27f0_rc*)src[2];
     if (rc)
-        _InterlockedIncrement((volatile long*)((Struct_1412c27f0_rc*)rc)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_1412c27f0_rc*)rc)->refCount);
     dst[1] = src[1];
     dst[2] = src[2];
     return dst;

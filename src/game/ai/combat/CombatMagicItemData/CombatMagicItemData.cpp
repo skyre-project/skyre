@@ -36,7 +36,7 @@ namespace {
 // Struct_1408385f0_unk10: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408385f0_unk10 {
     unsigned char _pad_0[0x7C];
-    int unk7C;  // 7C
+    int resistActorValue;  // 7C  src: GUESS (medium)
 };
 }
 
@@ -66,7 +66,7 @@ namespace {
 // Struct_140832ed0_bestEffectData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140832ed0_bestEffectData {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char createFunction[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140832ed0_bestEffectData) == 0x20, "Struct_140832ed0_bestEffectData layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_1408385f0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408385f0_ref {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (low) (field of Effect)
 };
 static_assert(sizeof(Struct_1408385f0_ref) == 0x18, "Struct_1408385f0_ref layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_140832f60_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140832f60_refCounted {
     unsigned char _pad_0[0x20];
-    Struct_140832f60_unk20* unk20;  // 20
+    Struct_140832f60_unk20* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140832f60_refCounted) == 0x28, "Struct_140832f60_refCounted layout");
 }
@@ -149,7 +149,7 @@ namespace {
 // Struct_140832f60_scaleData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140832f60_scaleData {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float costMult;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140832f60_scaleData) == 0x10, "Struct_140832f60_scaleData layout");
@@ -160,7 +160,7 @@ namespace {
 struct Struct_140832ed0_result {
     unsigned char _pad_0[0x38];
     float baseValue;                        // 38  src: GUESS (low)
-    float unk3C;                        // 3C
+    float power;                        // 3C  src: GUESS (low) (field of CombatInventoryItemMagic)
     unsigned char _pad_40[0x8];
     void* bestEffect;  // 48  src: GUESS (medium)
 };
@@ -309,7 +309,7 @@ long long CombatMagicItemData::operator()(Effect* apEffect /* name src: FO4_PDB 
 // sub_140832ed0  name: CombatMagicItemData::CreateMagicItem  // src: FO4_PDB (order: between 140832d20 and 140833340; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 143, here 128)
 void* CombatMagicItemData::CreateMagicItem(unsigned int flags /* src: GUESS (low) */, TESForm* target /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(140832ed0);
-    Struct_140832ed0_result* result = (Struct_140832ed0_result*)(*(FunctionPointer<void*(unsigned, void*, float)>*)((Struct_140832ed0_bestEffectData*)this->bestEffectData)->unk18)(flags, target, scale);  // src: GUESS (medium)
+    Struct_140832ed0_result* result = (Struct_140832ed0_result*)(*(FunctionPointer<void*(unsigned, void*, float)>*)((Struct_140832ed0_bestEffectData*)this->bestEffectData)->createFunction)(flags, target, scale);  // src: GUESS (medium)
     float baseValue;  // src: GUESS (low)
     if (this->concentration)
         baseValue = 0.0f;
@@ -318,7 +318,7 @@ void* CombatMagicItemData::CreateMagicItem(unsigned int flags /* src: GUESS (low
     result->bestEffect = this->bestEffect;
     float factor = EffectItem_GetMagnitude(this->bestEffect);  // src: GUESS (low)
     result->baseValue = baseValue;
-    result->unk3C = factor * _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(baseValue), _mm_set_ss(kFloat_1_copy10)));
+    result->power = factor * _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(baseValue), _mm_set_ss(kFloat_1_copy10)));
     return result;
 }
 
@@ -362,13 +362,13 @@ float CombatMagicItemData::CalculateCost() {
     float finalValue = baseValue;  // src: GUESS (medium)
     if (MagicUtilities_UsesResourceWhileCasting((void*)(long long)this->magic, 0)) {
         Struct_140832f60_scaleData* scaleData = (Struct_140832f60_scaleData*)((CombatMagicItemData*)this->bestEffectData)->magic;  // src: GUESS (low)
-        finalValue = baseValue * scaleData->unk08;
+        finalValue = baseValue * scaleData->costMult;
     }
     if (refCounted) {
         // Release the held reference; the object is freed when the count reaches zero.
         long newRefCount = _InterlockedExchangeAdd((volatile long*)&((Struct_140832b20_unkD0*)refCounted)->unk28[0], -1) - 1;  // src: GUESS (medium)
         if ((newRefCount & 0x3FF) == 0)
-            ((NiRefObject*)&refCounted->unk20)->DeleteThis();
+            ((NiRefObject*)&refCounted->handleRefObject)->DeleteThis();
     }
     return finalValue;  // src: GUESS (low)
 }
@@ -411,7 +411,7 @@ float CombatMagicItemData::GetScaledValue(char* ref /* src: GUESS (low) */, Opaq
     if (EffectItem_IsHostile(ref)) {
         // unk28 holds a target object; its +0xA0 subobject gets a virtual call
         Struct_1408385f0* target = this->target;  // src: GUESS (medium)
-        if (target != 0 && ((Struct_1408385f0_unk10*)(((Struct_1408385f0_ref*)ref)->unk10))->unk7C != -1) {
+        if (target != 0 && ((Struct_1408385f0_unk10*)(((Struct_1408385f0_ref*)ref)->baseEffect))->resistActorValue != -1) {
             float scaled = ((MagicTarget*)&target->unkA0)->CheckResistance(this->magic, (Effect*)ref, nullptr);  // src: GUESS (medium)
             return scaled * scale;
         }
@@ -427,7 +427,7 @@ float CombatMagicItemData::CalcScaledMagnitude(char* ref /* src: GUESS (low) */,
     if (EffectItem_IsHostile(ref)) {
         Struct_1408385f0* manager = this->target;  // src: GUESS (medium) manager pointer held by owner
         if (manager) {
-            if (((Struct_1408385f0_unk10*)(((Struct_1408385f0_ref*)ref)->unk10))->unk7C != -1) {
+            if (((Struct_1408385f0_unk10*)(((Struct_1408385f0_ref*)ref)->baseEffect))->resistActorValue != -1) {
                 float scaled = ((MagicTarget*)&manager->unkA0)->CheckResistance(this->magic, (Effect*)ref, nullptr);  // src: GUESS (medium) virtual query on manager
                 scaled = scaled * scale;
                 result = scaled;

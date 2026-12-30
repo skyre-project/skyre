@@ -152,7 +152,7 @@ namespace {
 // Struct_1408aff80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aff80_self {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char childSelector[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aff80_self) == 0x8, "Struct_1408aff80_self layout");
 }
@@ -221,9 +221,9 @@ void CombatBehavior::ResolveChildThread() {
     SKD_FN(1408aff80);
     CombatChildThreadSlot* self /* src: GUESS (medium) */ = (CombatChildThreadSlot*)this;
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block
-    char** threadSlot = (char**)&tlsBlock->unk6A0;  // src: GUESS (medium) slot holding the current thread object
+    char** threadSlot = (char**)&tlsBlock->currentThread;  // src: GUESS (medium) slot holding the current thread object
     // index is the result of the lookup on the thread object's +0x138 field; -1 means not found
-    int index = ConditionalChildSelector_SelectChild(((Struct_1408aff80_self*)self)->unk01, (const CombatBehaviorTreeNode*)*(char**)(*threadSlot + 0x138), -1);  // src: GUESS (medium)
+    int index = ConditionalChildSelector_SelectChild(((Struct_1408aff80_self*)self)->childSelector, (const CombatBehaviorTreeNode*)*(char**)(*threadSlot + 0x138), -1);  // src: GUESS (medium)
     self->selectedChildIndex = index;
     if (index != -1) {
         // known name: sub_14086d770 = CombatBehavior::CreateChildThread

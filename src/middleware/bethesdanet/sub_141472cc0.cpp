@@ -5,7 +5,7 @@ namespace {
 // Struct_141472cc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141472cc0_a1 {
     unsigned char _pad_0[0x238];
-    int unk238;  // 238
+    int type;  // 238  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141472cc0_a1) == 0x23C, "Struct_141472cc0_a1 layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_141472cc0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141472cc0_a2 {
     unsigned char _pad_0[0x238];
-    int unk238;  // 238
+    int type;  // 238  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141472cc0_a2) == 0x23C, "Struct_141472cc0_a2 layout");
 }
@@ -22,8 +22,8 @@ extern "C" void bnet_Catalog_FulfillmentItem_FulfillmentItem_Copy(void* dest, vo
 extern "C" void bnet_Catalog_CurrencyInfo_ctor(void* dest, void* a2);  // 141263540
 
 extern "C" void* sub_141472cc0(Struct_141472cc0_a1* self, Struct_141472cc0_a2* source /* src: GUESS (medium) */) {
-    int v = source->unk238;
-    self->unk238 = v;
+    int v = source->type;
+    self->type = v;
     if (v != 0x7fffffff) {
         if (v == 0) {
             bnet_Catalog_FulfillmentItem_FulfillmentItem_Copy(self, source);

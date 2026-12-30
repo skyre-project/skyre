@@ -32,9 +32,9 @@ namespace {
 // Struct_14157ac20_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157ac20_target {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* material;  // 78  src: GUESS (low) (field of BSShaderProperty)
     unsigned char _pad_80[0x78];
-    float unkF8;  // F8
+    float emissiveMult;  // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x4];
 };
 static_assert(sizeof(Struct_14157ac20_target) == 0x100, "Struct_14157ac20_target layout");
@@ -170,7 +170,7 @@ void BSLightingShaderPropertyFloatController::LoadBinary(NiStream* kStream /* na
 long long BSLightingShaderPropertyFloatController::LinkObject(BSStream* kStream /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(14157aa60);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread block of this module
-    int* slot = (int*)&tls->allocTag;  // src: GUESS (medium) module TLS tag slot
+    int* slot = (int*)&tls->memContext;  // src: GUESS (medium) module TLS tag slot
     int old = *slot;  // src: GUESS (medium) previous tag, restored on exit
     *slot = 0x1e;
     long long result;  // src: GUESS (medium) value returned by the wrapped call
@@ -243,7 +243,7 @@ do_update:
             float value = outVal;  // src: GUESS (low)
             if (idx == 0xB) {
                 // slot 0xB lives directly in the target object
-                ((Struct_14157ac20_target*)self->target)->unkF8 = value;
+                ((Struct_14157ac20_target*)self->target)->emissiveMult = value;
             } else {
                 u64 offset = BSLightingShaderPropertyFloatController_uiFloatOffsetTableA[idx];  // src: GUESS (low)
                 if (idx >= 0x14) {
@@ -251,7 +251,7 @@ do_update:
                     float* arr = (float*)((BSShaderProperty*)self->target)->material;  // src: GUESS (low)
                     arr[offset + tlsIdx] = value;
                 } else {
-                    float* arr = (float*)((Struct_14157ac20_target*)self->target)->unk78;  // src: GUESS (low)
+                    float* arr = (float*)((Struct_14157ac20_target*)self->target)->material;  // src: GUESS (low)
                     arr[offset] = value;
                 }
             }
@@ -304,7 +304,7 @@ void** BSLightingShaderPropertyFloatController::CreateObject() {
     SKD_FN(14157ab40);
     unsigned tlsIndex = (*(int*)&g_tls_index);  // src: GUESS (medium) TLS slot index for thread-local block
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) per-thread TLS array
-    unsigned* tagWord = &tlsBlock[tlsIndex]->allocTag;  // src: GUESS (low) per-thread tag word
+    unsigned* tagWord = &tlsBlock[tlsIndex]->memContext;  // src: GUESS (low) per-thread tag word
     TagScope_14157ab40 tag(tagWord, 0x3D);  // src: GUESS (low) scoped tag restored on return
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

@@ -19,7 +19,7 @@
 namespace {
 // Struct_1410ba570_cinfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ba570_cinfo {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -129,7 +129,7 @@ void** bhkRagdollLimitsConstraint::Destruct() {
 void** bhkRagdollLimitsConstraint::CreateAndAttachRuntimeObject(void* context /* src: GUESS (low) */) {
     SKD_FN(1410ba470);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-    unsigned* tagSlot = &tlsBlock->allocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tlsBlock->memContext;  // src: GUESS (medium)
     TagScope tag(tagSlot, 0x32);
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -169,7 +169,7 @@ __int64 bhkRagdollLimitsConstraint::GetOrCreateCinfo(bool* wasNull /* src: GUESS
         cinfo->unk10 = 1;
         cinfo->unk18 = 0;
         cinfo->unk20 = 0;
-        cinfo->unk00 = hkRagdollLimitsConstraintCinfo_vftable;
+        cinfo->vtbl = hkRagdollLimitsConstraintCinfo_vftable;
         uint64_t payload = (uint64_t)&cinfo->unk08;  // src: GUESS (low)
         *(uint64_t*)&this->serializable = payload;
         if (this->referencedObject) {

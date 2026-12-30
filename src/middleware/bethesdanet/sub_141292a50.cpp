@@ -7,7 +7,7 @@ namespace {
 // Struct_141292a50_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141292a50_a4 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141292a50_a4) == 0x40, "Struct_141292a50_a4 layout");
 }
@@ -53,7 +53,7 @@ extern "C" long long sub_141292a50(char* Source, long long requestId /* src: GUE
             Obj176 recordStorage;
             ParseDelimitedRecord_95180(&recordStorage, Source);
             copy = 0;
-            char* unk38 = callback->unk38;
+            char* unk38 = callback->callable;
             if (unk38)
                 copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
             result = BSBNETFile_RequestMarketplaceModDownload(&recordStorage, requestId, requestFlags, buffer, buffer);

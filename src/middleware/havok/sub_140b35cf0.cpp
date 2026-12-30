@@ -7,14 +7,14 @@ namespace {
 // Struct_140b35cf0_dispatcher_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b35cf0_dispatcher_h {
     unsigned char _pad_0[0xAB8];
-    unsigned char unkAB8[0x8];  // AB8
+    unsigned char agentFuncs[0x8];  // AB8  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b35cf0_dispatcher_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b35cf0_dispatcher_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char getPenetrations[0x28];  // 00  src: GUESS (medium)
 };
 }
 
@@ -170,7 +170,7 @@ extern "C" void sub_140b35cf0(
     int64_t typeA = shapeA->typeA;
     uint8_t agentIdx = *(uint8_t*)(dispatcher + (typeA << 5) + typeB + 0x2B0);
     typedef void (*GetPenetrationsFn)(void*, void*, void*, void*);
-    GetPenetrationsFn fn = *(GetPenetrationsFn*)&((Struct_140b35cf0_dispatcher_el*)((Struct_140b35cf0_dispatcher_h*)dispatcher)->unkAB8)[(size_t)agentIdx].unk00[0];
+    GetPenetrationsFn fn = *(GetPenetrationsFn*)&((Struct_140b35cf0_dispatcher_el*)((Struct_140b35cf0_dispatcher_h*)dispatcher)->agentFuncs)[(size_t)agentIdx].getPenetrations[0];
     fn(&colA, &colB, &input, pairCollector);
 
     convexFilter.vft = vtbl_141820b98;

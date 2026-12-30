@@ -30,7 +30,7 @@ namespace {
 // Struct_140bc52e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc52e0_self {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char entryCache[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc52e0_self) == 0xD8, "Struct_140bc52e0_self layout");
 }
@@ -120,7 +120,7 @@ unsigned int BShkbHkxDB::Demand(char* Source, Struct_140bc6940** outPath /* src:
     } else {
         Struct_140546d20* self = (Struct_140546d20*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) (global loader object)
         Struct_140ec9c20* resolvedId = (Struct_140ec9c20*)BSResource_ID_ctor(idBuf, resolvedPath);  // src: GUESS (medium) (id produced from resolved path)
-        loadResult = sub_140bc7900(((Struct_140bc52e0_self*)self)->unkD0, resolvedPath, resolvedId, outPath, flag, ctx);  // src: GUESS (low)
+        loadResult = sub_140bc7900(((Struct_140bc52e0_self*)self)->entryCache, resolvedPath, resolvedId, outPath, flag, ctx);  // src: GUESS (low)
     }
     // on failure, release and clear the output pointer
     if (loadResult) {

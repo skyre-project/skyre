@@ -12,7 +12,7 @@ namespace {
 // Struct_140e53160_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e53160_ref {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e53160_ref) == 0xC, "Struct_140e53160_ref layout");
 }
@@ -55,7 +55,7 @@ extern "C" unsigned long long sub_140e53160(GFxTextEditorKit* self /* src: GUESS
         Struct_140e53160_ref* ref = (Struct_140e53160_ref*)sub_140d93fb0((char*)stream);  // src: GUESS (low)
         if (ref) {
             // take a reference on the object while it is in use
-            ++ref->unk08;
+            ++ref->refCount;
             if (StyledText_GetTextLength((char*)ref)) {
                 char* queue = (char*)*(Struct_140e51400**)&self->pDocView;  // src: GUESS (low)
                 *(unsigned short*)&self->Flags &= (unsigned short)~0x40u;

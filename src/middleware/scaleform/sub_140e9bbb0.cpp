@@ -8,7 +8,7 @@ struct Struct_140e9bbb0_a1 {
     unsigned char _pad_0[0x38];
     void* pages;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x20];
-    void* unk60;                        // 60
+    void* sortedIndices;                        // 60  src: GUESS (medium)
     long long span;                    // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9bbb0_a1) == 0x70, "Struct_140e9bbb0_a1 layout");
@@ -22,7 +22,7 @@ extern "C" unsigned int sub_140e9bbb0(Struct_140e9bbb0_a1* self, unsigned int ke
     unsigned int keyA = kq[1];
     unsigned int keyB = kq[0];
     s64 span = index->span;
-    unsigned int* idx = (unsigned int*)index->unk60;
+    unsigned int* idx = (unsigned int*)index->sortedIndices;
 
     while (span > 0) {
         s64 midPos = (unsigned long long)(span >> 1) + lowPos;

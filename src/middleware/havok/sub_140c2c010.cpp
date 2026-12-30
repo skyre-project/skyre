@@ -15,7 +15,7 @@ namespace {
 // Struct_140c2c010_errorOut: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2c010_errorOut {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char message[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2c010_errorOut) == 0x10, "Struct_140c2c010_errorOut layout");
 }
@@ -55,7 +55,7 @@ extern "C" long long sub_140c2c010(hkDataWorld* world /* name src: FO4_PDB */, S
             unsigned long long key = sub_140c73700(versionManager, name, ver);
             if ((unsigned int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&versionManager->patchIndexFromUid, key, ~0ull) == 0xFFFFFFFFu) {
                 *(int*)errorOut = 4;
-                hkStringPtr_printf(errorOut->unk08, kFmt, name, ver);
+                hkStringPtr_printf(errorOut->message, kFmt, name, ver);
                 result = 0;
                 break;
             }

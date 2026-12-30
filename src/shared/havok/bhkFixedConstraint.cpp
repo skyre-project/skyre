@@ -207,7 +207,7 @@ bhkFixedConstraint* bhkFixedConstraint::DeletingDtor(int flags /* src: GUESS (hi
 bhkFixedConstraint* bhkFixedConstraint::Create_1410b8430() {
     SKD_FN(1410b8430);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    TagScope_1410b8430 tag((int*)&tls->allocTag);  // src: GUESS (medium)
+    TagScope_1410b8430 tag((int*)&tls->memContext);  // src: GUESS (medium)
     void** result;  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

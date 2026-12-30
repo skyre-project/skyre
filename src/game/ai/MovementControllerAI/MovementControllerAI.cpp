@@ -48,7 +48,7 @@ namespace {
 // Struct_141213890_a0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141213890_a0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -103,7 +103,7 @@ struct Struct_MovementControllerAI_unk050_el {
 namespace {
 // Struct_141213720_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141213720_base_el {
-    unsigned long long unk00;           // 00
+    unsigned long long interfaceName;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -111,7 +111,7 @@ struct Struct_141213720_base_el {
 namespace {
 // Struct_141213720_base2_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141213720_base2_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char interfaceName[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -586,7 +586,7 @@ struct SmallArr8 {  // BSTSmallArray<ptr, 8 bytes inline>
 }
 namespace {
 __forceinline void addRef(u64 p) {
-    if (p) _InterlockedIncrement((volatile long*)&((Struct_141213890_a0*)p)->unk08[0]);
+    if (p) _InterlockedIncrement((volatile long*)&((Struct_141213890_a0*)p)->refCount[0]);
 }
 }
 namespace {
@@ -1099,7 +1099,7 @@ void MovementControllerAI::UnregisterInterface(unsigned long long* arInterfaceTy
             if (this->interfaceCapacity >= 0)
                 base = *(char**)entries;
             matchIdx = i;
-            if (*arInterfaceType != ((Struct_141213720_base_el*)base)[(unsigned long long)i].unk00)
+            if (*arInterfaceType != ((Struct_141213720_base_el*)base)[(unsigned long long)i].interfaceName)
                 matchIdx = 0xFFFFFFFF;
             if (++i >= count) {
                 if (matchIdx == 0xFFFFFFFF)
@@ -1387,7 +1387,7 @@ bool MovementControllerAI::LoadSet(int* source /* src: GUESS (medium) */) {
                         *t = cp;
                         u64 old = cp;
                         if (cp) {
-                            _InterlockedIncrement((volatile long*)&((Struct_141213890_a0*)cp)->unk08[0]);
+                            _InterlockedIncrement((volatile long*)&((Struct_141213890_a0*)cp)->refCount[0]);
                             cp = *t;
                         }
                         *t = cp & ~1ull;
@@ -1481,7 +1481,7 @@ phase2: {
                         *t = cp;
                         u64 old = cp;
                         if (cp) {
-                            _InterlockedIncrement((volatile long*)&((Struct_141213890_a0*)cp)->unk08[0]);
+                            _InterlockedIncrement((volatile long*)&((Struct_141213890_a0*)cp)->refCount[0]);
                             cp = *t;
                         }
                         *t = cp & ~1ull;

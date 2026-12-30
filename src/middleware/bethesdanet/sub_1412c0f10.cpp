@@ -10,7 +10,7 @@ namespace {
 // Struct_1412c0f10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c0f10_a2 {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long callable;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c0f10_a2) == 0x40, "Struct_1412c0f10_a2 layout");
 }
@@ -35,11 +35,11 @@ extern "C" uint64_t* sub_1412c0f10(uint64_t* out /* src: GUESS (low) */, Struct_
         refCountObj = 0;
     out[0] = refCountObj + 0x10;
     out[1] = refCountObj;
-    long long unk38 = object->unk38;
+    long long unk38 = object->callable;
     if (unk38) {
         bool ne = (char*)unk38 != (char*)object;
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))((void*)unk38, ne);
-        object->unk38 = 0;
+        object->callable = 0;
     }
     return out;
 }

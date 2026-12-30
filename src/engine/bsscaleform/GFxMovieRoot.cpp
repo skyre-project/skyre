@@ -97,7 +97,7 @@ namespace {
 // Struct_140d47f90_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d47f90_obj {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int mode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d47f90_obj) == 0x1C, "Struct_140d47f90_obj layout");
 }
@@ -274,7 +274,7 @@ namespace {
 // Struct_140d4fb10_unk140: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4fb10_unk140 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char delegate[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4fb10_unk140) == 0x18, "Struct_140d4fb10_unk140 layout");
 }
@@ -300,7 +300,7 @@ namespace {
 // Struct_140d52400_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of GFxASCharacter at the same offsets
 struct Struct_140d52400_node {
-    Struct_140d52400_unk00* unk00;  // 00
+    Struct_140d52400_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xA8];
     unsigned long long pPlayNext;  // B0
 };
@@ -385,7 +385,7 @@ unsigned long long GFxMovieRoot::GetASTimerMs() {
     }
 
     RefCountImpl_Release(obj);
-    if (((Struct_140d47f90_obj*)obj)->unk18 == 0) {
+    if (((Struct_140d47f90_obj*)obj)->mode == 0) {
         unsigned long long elapsed = GTimer_GetTicks() / 1000ULL - this->StartTickMs;
         TempFormatter fmt;
         GLongFormatter_GLongFormatter_Int64(&fmt, (void*)elapsed);
@@ -684,7 +684,7 @@ long long GFxMovieRoot::DispatchRecordToChild() {
     Rec140d4fb10 rec;  // src: GUESS (medium)
     rec.v = (long long)this->pGlobalContext;
     rec.tag = 8;
-    GFxStateBag* child = (GFxStateBag*)((Struct_140d4fb10_unk140*)this->pStateBag)->unk10;  // src: GUESS (medium)
+    GFxStateBag* child = (GFxStateBag*)((Struct_140d4fb10_unk140*)this->pStateBag)->delegate;  // src: GUESS (medium)
     // child vtable slot 0x18 returns the result object for id 0x1C
     void* result = ((void* (*)(void*, unsigned int))child->vtbl->GetStateAddRef)(child, 0x1C);  // src: GUESS (medium)
     if (result) {
@@ -723,7 +723,7 @@ long long GFxMovieRoot::SetPause(unsigned char enable /* src: GUESS (medium) */)
     if (node) {
         do {
             Opaque_140d52400_next* next = (Opaque_140d52400_next*)node->pPlayNext;  // src: GUESS (low) (list link)
-            result = (*(long long (**)(void*, unsigned int))(node->unk00)->unk1F8)(node, enable);
+            result = (*(long long (**)(void*, unsigned int))(node->vtbl)->unk1F8)(node, enable);
             node = (Struct_140d52400_node*)next;
         } while (node);
     }

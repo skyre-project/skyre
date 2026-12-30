@@ -23,9 +23,9 @@ namespace {
 // Struct_1415f15c0_extentObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f15c0_extentObj {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float top;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    float unk18;  // 18
+    float bottom;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415f15c0_extentObj) == 0x20, "Struct_1415f15c0_extentObj layout");
@@ -35,9 +35,9 @@ namespace {
 // Struct_1415f16a0_range: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f16a0_range {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f16a0_range) == 0x18, "Struct_1415f16a0_range layout");
 }
@@ -147,7 +147,7 @@ float UI_Button3::GetLayoutHeight() {
     }
     Struct_1415f15c0_extentObj* extentObj = (Struct_1415f15c0_extentObj*)this->image3;  // src: GUESS (medium) optional trailing object
     if (extentObj)
-        return height + (extentObj->unk18 - extentObj->unk10);
+        return height + (extentObj->bottom - extentObj->top);
     return height;  // src: GUESS (low)
 }
 
@@ -161,7 +161,7 @@ float UI_Button3::sub_1415f16a0() {
         target->vfB();
     Struct_1415f16a0_range* range = (Struct_1415f16a0_range*)*(char**)(&this->image3);  // src: GUESS (low) sub-object holding two floats
     if (range)
-        return (range->unk14 - range->unk0C) + 0.0f;
+        return (range->right - range->left) + 0.0f;
     return fallback;  // src: GUESS (low)
 }
 

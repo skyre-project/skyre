@@ -7,7 +7,7 @@ namespace {
 // Struct_1417b7f80_DAT_143351420: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1417b7f80_DAT_143351420 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long callback;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1417b7f80_DAT_143351420) == 0x10, "Struct_1417b7f80_DAT_143351420 layout");
 }
@@ -16,9 +16,9 @@ extern "C" char DAT_143351420[];
 extern "C" long long sub_1417b7f80(void) {
     long long result;
     try {
-        result = ((Struct_1417b7f80_DAT_143351420*)g_bnet_AssertCallback)->unk08;
+        result = ((Struct_1417b7f80_DAT_143351420*)g_bnet_AssertCallback)->callback;
         if (result)
-            result = (*(FunctionPointer<long long(long long)>*)((char*)&((Struct_1417b7f80_DAT_143351420*)g_bnet_AssertCallback)->unk08))(*(long long *)g_bnet_AssertCallback);
+            result = (*(FunctionPointer<long long(long long)>*)((char*)&((Struct_1417b7f80_DAT_143351420*)g_bnet_AssertCallback)->callback))(*(long long *)g_bnet_AssertCallback);
         *(long long *)g_bnet_AssertCallback = 0;
     } catch (...) {
         throw;

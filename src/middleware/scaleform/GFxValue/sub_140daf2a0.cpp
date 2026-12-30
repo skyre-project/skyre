@@ -9,7 +9,7 @@ namespace {
 // Struct_140daf2a0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140daf2a0_v6 {
     unsigned char _pad_0[0x418];
-    unsigned char unk418[0x8];  // 418  src: SHAPE (embedded object: address only)
+    unsigned char xName[0x8];  // 418  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daf2a0_v6) == 0x420, "Struct_140daf2a0_v6 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140daf2a0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140daf2a0_unkF0 {
     unsigned char _pad_0[0x420];
-    unsigned char unk420[0x8];  // 420  src: SHAPE (embedded object: address only)
+    unsigned char yName[0x8];  // 420  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daf2a0_unkF0) == 0x428, "Struct_140daf2a0_unkF0 layout");
 }
@@ -33,8 +33,8 @@ extern "C" void sub_140daf2a0(GVClass_141a327d8* self, GASEnvironment* environme
     Struct_140daf2a0_v6* globalContext = (Struct_140daf2a0_v6*)(*(int64_t*)&environment->StringContext_pContext);
     vals[0][0] = 0;
     vals[1][0] = 0;
-    (((void (*)(char*, char*, char*, char*))unk20->unk58))((char*)&self->objectInterface, (char*)&environment->StringContext_pContext, (char*)&globalContext->unk418, vals[0]);
-    (*(void (**)(char*, char*, char*, char*))(*(char**)objectInterface + 0x58))(objectInterface, (char*)&environment->StringContext_pContext, (char*)((Struct_140daf2a0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk420, vals[1]);
+    (((void (*)(char*, char*, char*, char*))unk20->unk58))((char*)&self->objectInterface, (char*)&environment->StringContext_pContext, (char*)&globalContext->xName, vals[0]);
+    (*(void (**)(char*, char*, char*, char*))(*(char**)objectInterface + 0x58))(objectInterface, (char*)&environment->StringContext_pContext, (char*)((Struct_140daf2a0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->yName, vals[1]);
     double pointY = GASValue_ToNumber((Val*)vals[1], environment);
     *out = GASValue_ToNumber((Val*)vals[0], environment);
     char* cursor = (char*)vals + sizeof(vals);

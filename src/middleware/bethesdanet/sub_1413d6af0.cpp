@@ -6,7 +6,7 @@ namespace {
 // Struct_1413d6af0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d6af0_a1 {
     unsigned char _pad_0[0x217C0];
-    unsigned char unk217C0[0x8];  // 217C0  src: SHAPE (embedded object: address only)
+    unsigned char isLoggingEnabled[0x8];  // 217C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413d6af0_a1) == 0x217C8, "Struct_1413d6af0_a1 layout");
 }
@@ -15,7 +15,7 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int DAT_1420d5020;
 
 extern "C" bool sub_1413d6af0(Struct_1413d6af0_a1* self /* src: GUESS (medium) */) {
-    if (!*(char*)&self->unk217C0)
+    if (!*(char*)&self->isLoggingEnabled)
         return false;
     if (!bnet_Logger_IsStarted())
         return false;

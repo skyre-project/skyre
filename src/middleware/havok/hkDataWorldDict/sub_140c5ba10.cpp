@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140c5ba10_r15) == 0x18, "Struct_140c5ba10_r15 layout
 namespace {
 // Struct_140c5ba10_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5ba10_v11 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int refCount;  // 0C  src: GUESS (medium)
 };
@@ -107,7 +107,7 @@ extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* dat
         Struct_140c5ba10_v11* oldParent = (Struct_140c5ba10_v11*)klass->parent;
         if (oldParent) {
             if (--oldParent->refCount == 0)
-                (*(void (**)(void*, int))(oldParent->unk00))(oldParent, 1);
+                (*(void (**)(void*, int))(oldParent->vtbl))(oldParent, 1);
         }
         klass->parent = parentClass;
     }

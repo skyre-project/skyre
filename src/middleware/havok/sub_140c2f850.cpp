@@ -9,7 +9,7 @@ namespace {
 // Struct_140c2f850_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2f850_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2f850_a1) == 0x38, "Struct_140c2f850_a1 layout");
 }
@@ -51,7 +51,7 @@ extern "C" float** sub_140c2f850(float*** self /* src: GUESS (medium) */, int64_
     (*(void(__fastcall**)(float*, unsigned char*, uint64_t, unsigned char*))(*(uint64_t*)shapeB + 0x78))(
         shapeB, &((unsigned char*)cache)[2 * ctx.v14], ctx.v15, ctx.v20);
 
-    hkpGsk_getClosestFeature(&ctx, shapeA, shapeB, (char*)((Struct_140c2f850_a1*)self)->unk30, &separatingNormalOut);
+    hkpGsk_getClosestFeature(&ctx, shapeA, shapeB, (char*)((Struct_140c2f850_a1*)self)->transform, &separatingNormalOut);
     if (ctx.v18_hi) {
         hkpGsk_exitAndExportCacheImpl(&ctx.v14, cache);
     }

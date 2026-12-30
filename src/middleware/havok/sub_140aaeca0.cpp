@@ -7,13 +7,13 @@ namespace {
 // Struct_140aaeca0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aaeca0_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 }
 extern "C" char vtbl_1419bf0a0[];
 extern "C" void sub_140aa2870(void*);
 extern "C" void** sub_140aaeca0(void** self, void* backing) {
-    *(unsigned*)&((Struct_140aaeca0_self*)self)->unk08 = 0x1ffff;
+    *(unsigned*)&((Struct_140aaeca0_self*)self)->memSizeAndFlags = 0x1ffff;
     self[0] = vtbl_1419bf0a0;
     self[2] = backing;
     if (backing) sub_140aa2870(backing);

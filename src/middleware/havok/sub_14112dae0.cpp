@@ -6,7 +6,7 @@ namespace {
 // the owner object; only its threshold at +0x30 is read; src: SHAPE (unk<offset>)
 struct Struct_14112dae0_owner {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30  // src: GUESS (confidence: low) (threshold compared signed with *limit)
+    int maxDepth;  // 30  // src: GUESS (confidence: low) (threshold compared signed with *limit); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112dae0_owner) == 0x34, "Struct_14112dae0_owner layout");
 
@@ -22,7 +22,7 @@ extern "C" unsigned char* sub_14112dae0(Struct_14112dae0_owner* owner /* src: GU
                                         unsigned char* result /* src: GUESS (high) */,
                                         Struct_14112dae0_node* node /* src: GUESS (low) */,
                                         int* limit /* src: GUESS (low) */) {
-    if (node->unkC < 0x16 || *limit > owner->unk30) {
+    if (node->unkC < 0x16 || *limit > owner->maxDepth) {
         *result = 1;
         return result;
     }

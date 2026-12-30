@@ -6,14 +6,14 @@
 namespace {
 // Struct_1408788f0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408788f0_slot {
-    void* unk00;  // 00
+    void* sharedRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408788f0_slot) == 0x8, "Struct_1408788f0_slot layout");
 }
 
 extern "C" void sub_1408788f0(Struct_1408788f0_slot* slot /* src: GUESS (high) */) {
     try {
-        NiRefObject* obj = (NiRefObject*)slot->unk00;  // src: GUESS (medium)
+        NiRefObject* obj = (NiRefObject*)slot->sharedRef;  // src: GUESS (medium)
         if (obj) {
             long refCount = _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1);  // src: GUESS (medium)
             if (refCount == 1) {

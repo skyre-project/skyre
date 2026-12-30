@@ -17,7 +17,7 @@ namespace {
 // Struct_14054c830_syncTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054c830_syncTable {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int capacity;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
     void* sentinel;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x8];
@@ -30,7 +30,7 @@ namespace {
 // Struct_14054c830_generator: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054c830_generator {
     unsigned char _pad_0[0x6D];
-    bool unk6D;  // 6D
+    bool isLooping;  // 6D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054c830_generator) == 0x6E, "Struct_14054c830_generator layout");
 }
@@ -121,7 +121,7 @@ unsigned int BGSGamebryoSequenceGeneratorHolderSingleton::ActivateSequenceImpl(h
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key.data);
                 ScatterEntry* table = (ScatterEntry*)syncTable->table;  // src: GUESS (medium) (bucket array)
                 if (table) {
-                    unsigned mask = syncTable->unk7C - 1;  // src: GUESS (medium) (bucket count - 1)
+                    unsigned mask = syncTable->capacity - 1;  // src: GUESS (medium) (bucket count - 1)
                     ScatterEntry* entry = &table[hash & mask];  // src: GUESS (medium) (bucket for the hash)
                     if (entry->next) {
                         ScatterEntry* sentinel = (ScatterEntry*)syncTable->sentinel;  // src: GUESS (low) (end-of-chain marker)
@@ -144,7 +144,7 @@ unsigned int BGSGamebryoSequenceGeneratorHolderSingleton::ActivateSequenceImpl(h
         matched->Activate(0, 1, kFloat_1_copy10, 0.0f, nullptr, 0);
         matched->offset = -timeOffset;
         *(char**)&generator->userData = (char*)matched;
-        ((Struct_14054c830_generator*)generator)->unk6D = ((int)matched->cycleType == 0);
+        ((Struct_14054c830_generator*)generator)->isLooping = ((int)matched->cycleType == 0);
         *(char*)&animGraph->unk248 = 1;
         BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence(this, animGraph, (char*)matched, context);
         activated = true;

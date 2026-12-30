@@ -8,7 +8,7 @@ namespace {
 // Struct_1414689d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414689d0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long webSocketJob;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414689d0_a1) == 0x10, "Struct_1414689d0_a1 layout");
 }
@@ -45,7 +45,7 @@ extern "C" long long sub_1414689d0(Struct_1414689d0_a1* self /* src: GUESS (medi
     ScopeGuard g = {reasonText};
     FixedString_FixedString_Move_60320(reasonText, record + 4);
     reasonText[0x44] = record[0x48];
-    long long result = WebSocketJob_OnHandshakeReceived(self->unk08, &headerA);
+    long long result = WebSocketJob_OnHandshakeReceived(self->webSocketJob, &headerA);
     _ReadWriteBarrier();
     if (reasonText[0] && g_bnet_ModDetails_dtor_pItem) {
         result = (long long)g_bnet_ModDetails_dtor_ptr;

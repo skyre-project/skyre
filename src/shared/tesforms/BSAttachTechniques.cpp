@@ -11,7 +11,7 @@ namespace {
 // Struct_140fe0350_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe0350_table {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe0350_table) == 0x18, "Struct_140fe0350_table layout");
 }
@@ -48,7 +48,7 @@ void BSAttachTechniques::KillAll() {
         *(int*)g_BSAttachTechniques_KillAll_int_2 = 0;
         return;
     }
-    char* entry = (char*)&table->unk10;  // src: GUESS (medium) first entry, key at +0x10
+    char* entry = (char*)&table->next;  // src: GUESS (medium) first entry, key at +0x10
     do {
         --remaining;
         if (*(long long*)entry != 0) {

@@ -26,7 +26,7 @@ namespace {
 // Struct_14080f270_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080f270_state {
     unsigned char _pad_0[0x28];
-    float unk28;  // 28
+    float lastAttackedTime;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080f270_state) == 0x2C, "Struct_14080f270_state layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_14080f270_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080f270_this {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int updateInterval;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080f270_this) == 0x28, "Struct_14080f270_this layout");
 }
@@ -144,7 +144,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
     bool active = !(int)self->Actor::GetProcessLevel() && !CombatController_IsFleeing((char*)this->combatController);  // src: GUESS (high)
     this->isActive = active;
     if (active) {
-        float held = AITimer_fTimer - ((Struct_14080f270_state*)this->combatController->state)->unk28;  // src: GUESS (medium)
+        float held = AITimer_fTimer - ((Struct_14080f270_state*)this->combatController->state)->lastAttackedTime;  // src: GUESS (medium)
         bool take = true;  // src: GUESS (medium)
         Pos pos;
         if (held >= 1.0f && wasActive == (unsigned char)active) {
@@ -191,7 +191,7 @@ void CombatAreaStandard::UpdateWatchedPosition() {
         }
     }
     *(float*)&this->updateTimer = AITimer_fTimer;
-    ((Struct_14080f270_this*)this)->unk24 = 0x3f800000u;
+    ((Struct_14080f270_this*)this)->updateInterval = 0x3f800000u;
     ReleaseRef((char*)targetRef);
     ReleaseRef((char*)actorRef);
 }

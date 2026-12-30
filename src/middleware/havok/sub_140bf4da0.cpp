@@ -15,8 +15,8 @@ namespace {
 // Struct_140bf4da0_ch: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf4da0_ch {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf4da0_ch) == 0x28, "Struct_140bf4da0_ch layout");
 }
@@ -67,7 +67,7 @@ extern "C" void sub_140bf4da0(char* self, int idx, __m128* out) {
         a = _mm_add_ps(a, a);
         a = _mm_add_ps(a, T);
         out[0] = a;
-        __m128 r = *(__m128*)ch->unk10;
+        __m128 r = *(__m128*)ch->rotation;
         __m128 x0 = _mm_mul_ps(_mm_shuffle_ps(r, r, 0xc9), q_d2);
         __m128 x1 = _mm_mul_ps(_mm_shuffle_ps(r, r, 0xff), Q);
         __m128 x2 = _mm_mul_ps(_mm_shuffle_ps(r, r, 0xd2), q_c9);
@@ -84,7 +84,7 @@ extern "C" void sub_140bf4da0(char* self, int idx, __m128* out) {
         u = _mm_unpackhi_ps(u, y3);
         x2 = _mm_shuffle_ps(x2, u, 0xc4);
         out[1] = x2;
-        __m128 s = *(__m128*)ch->unk20;
+        __m128 s = *(__m128*)ch->scale;
         out[2] = _mm_mul_ps(s, S);
     } else {
         hkQsTransform_SetFromMatrix(out, (void*)(e + 0x170));

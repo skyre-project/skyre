@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_140d89af0_docView2) == 0x188, "Struct_140d89af0_docV
 namespace {
 // Struct_140d89af0_tf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d89af0_tf {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x110];
     void* docView;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x50];
@@ -192,7 +192,7 @@ extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
             GFxTextParagraphFormat_Release((int*)fmt1);
         }
 
-        Struct_140d89af0_dispObj* dispObj = (Struct_140d89af0_dispObj*)(*(char* (**)(char*))((void**)tf->unk00 + 21))((char*)tf);
+        Struct_140d89af0_dispObj* dispObj = (Struct_140d89af0_dispObj*)(*(char* (**)(char*))((void**)tf->vtbl + 21))((char*)tf);
         if (dispObj)
             dispObj->flags |= 0x400u;
     }

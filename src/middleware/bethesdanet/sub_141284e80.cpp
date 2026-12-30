@@ -7,7 +7,7 @@ namespace {
 // Struct_141284e80_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141284e80_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141284e80_p) == 0xC, "Struct_141284e80_p layout");
 }
@@ -40,7 +40,7 @@ extern "C" void sub_141284e80(void** self) {
             self[0] = 0;
         }
         Struct_141284e80_p* p = (Struct_141284e80_p*)self[1];
-        long left = _InterlockedExchangeAdd((volatile long*)&p->unk08, -1) - 1;
+        long left = _InterlockedExchangeAdd((volatile long*)&p->refCount, -1) - 1;
         if (left <= 0 && p) {
             (*(void (**)(void*, int)) * (void**)p)(p, 0);
             if (g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr)

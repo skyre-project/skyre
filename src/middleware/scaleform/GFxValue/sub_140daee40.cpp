@@ -8,7 +8,7 @@ namespace {
 // Struct_140daee40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140daee40_self {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daee40_self) == 0x70, "Struct_140daee40_self layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140daee40_self) == 0x70, "Struct_140daee40_self layo
 namespace {
 // Struct_140daee40_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140daee40_r {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daee40_r) == 0x8, "Struct_140daee40_r layout");
 }
@@ -32,8 +32,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a329c0* sub_140daee40(GVClass_141a329c0* self, char flags) {
     *(void**)self = GASPrototype_GASPointObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASPointObject_GASEnvironment_vftable_20;
-    Struct_140daee40_r* r = (Struct_140daee40_r*)((Struct_140daee40_self*)self)->unk68;
-    r->unk00 = GASPrototype_GASPointObject_GASEnvironment_vftable_68;
+    Struct_140daee40_r* r = (Struct_140daee40_r*)((Struct_140daee40_self*)self)->prototypeBase;
+    r->vtbl = GASPrototype_GASPointObject_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)r);
     GASObject_dtor((char*)self);
     if (flags & 1) {

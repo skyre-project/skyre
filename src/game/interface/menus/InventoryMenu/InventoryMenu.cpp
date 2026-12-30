@@ -45,7 +45,7 @@ namespace {
 // Struct_1409452b0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409452b0_v13 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char movieObject[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409452b0_v13) == 0x20, "Struct_1409452b0_v13 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_1409458f0_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409458f0_res {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char movieObject[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409458f0_res) == 0x20, "Struct_1409458f0_res layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1409452b0_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409452b0_v7 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1409452b0_v7) == 0x1B, "Struct_1409452b0_v7 layout");
 }
@@ -318,7 +318,7 @@ namespace {
 // Struct_140943fb0_itemNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140943fb0_itemNode {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* itemList;  // 48  src: GUESS (low) (field of InventoryMenu)
 };
 static_assert(sizeof(Struct_140943fb0_itemNode) == 0x50, "Struct_140943fb0_itemNode layout");
 }
@@ -542,7 +542,7 @@ namespace {
 // Struct_140944910_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140944910_state {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char isOpen[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140944910_state) == 0x18, "Struct_140944910_state layout");
 }
@@ -699,7 +699,7 @@ namespace {
 // Struct_140943d00_flags: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140943d00_flags {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char shouldShow[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140943d00_flags) == 0x18, "Struct_140943d00_flags layout");
 }
@@ -707,7 +707,7 @@ namespace {
 // Struct_140943d00_menu: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140943d00_menu {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* itemList;  // 48  src: GUESS (low) (field of InventoryMenu)
 };
 static_assert(sizeof(Struct_140943d00_menu) == 0x50, "Struct_140943d00_menu layout");
 }
@@ -749,7 +749,7 @@ namespace {
 // Struct_140943ed0_menuObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140943ed0_menuObj {
     unsigned char _pad_0[0x81];
-    char unk81;  // 81
+    char isClosing;  // 81  src: GUESS (low) (field of InventoryMenu)
 };
 static_assert(sizeof(Struct_140943ed0_menuObj) == 0x82, "Struct_140943ed0_menuObj layout");
 }
@@ -970,7 +970,7 @@ void InventoryMenu::RefreshItemList() {
             Struct_1409452b0_v7* ownerObj = (Struct_1409452b0_v7*)rg.p;  // src: GUESS (confidence: low)
             if (ownerObj) {
                 char* ownerActor = nullptr;
-                if (ownerObj->unk1A == 0x3E) {
+                if (ownerObj->formType == 0x3E) {
                     ownerActor = (char*)ownerObj;
                 }
                 if (ownerActor) {
@@ -982,7 +982,7 @@ void InventoryMenu::RefreshItemList() {
             while (inventoryItemAt) {
                 if (InventoryEntryData_IsPlayable((char*)inventoryItemAt)) {
                     Struct_1409452b0_v13* listEntry = (Struct_1409452b0_v13*)Menu_AddListEntry((char*)itemList, inventoryItemAt, &handle);
-                    ItemList_WriteSoulLevel((long long*)inventoryItemAt, (char*)&listEntry->unk18);
+                    ItemList_WriteSoulLevel((long long*)inventoryItemAt, (char*)&listEntry->movieObject);
                 } else {
                     InventoryEntryData_dtor(inventoryItemAt);
                     operator_delete_sized(inventoryItemAt, 0x18);
@@ -1188,7 +1188,7 @@ void InventoryMenu::FlushPendingUpdates() {
                     break;
                 if (InventoryEntryData_IsPlayable(*cur)) {
                     Struct_1409458f0_res* res = (Struct_1409458f0_res*)Menu_AddListEntry((char*)itemListRaw, *cur, &key);  // src: GUESS (low) lookup result
-                    ItemList_WriteSoulLevel((long long*)*cur, (char*)&res->unk18);
+                    ItemList_WriteSoulLevel((long long*)*cur, (char*)&res->movieObject);
                 } else {
                     Opaque_1409458f0_obj* obj = (Opaque_1409458f0_obj*)*cur;  // src: GUESS (medium) entry to free
                     if (obj) {
@@ -1276,7 +1276,7 @@ void InventoryMenu::ItemDrop(FxDelegateArgs* self /* src: GUESS (medium) */) {
     SKD_FN(140943fb0);
     Struct_140943fb0_itemNode* itemNode = (Struct_140943fb0_itemNode*)*(char**)&self->_handler;  // src: GUESS (medium) (field 0x18 of self)
     if (!itemNode) return;
-    InventoryEntryData* itemEntry = ItemList_GetSelectedEntry((ItemList*)itemNode->unk48);  // src: GUESS (medium) (resolved from node+0x48)
+    InventoryEntryData* itemEntry = ItemList_GetSelectedEntry((ItemList*)itemNode->itemList);  // src: GUESS (medium) (resolved from node+0x48)
     if (!itemEntry) return;
     if (((ItemChange*)itemEntry)->IsQuestObject()) {
         SendHUDMessage_ShowHUDMessage(sDropQuestItemWarning, 0, true);
@@ -1294,7 +1294,7 @@ void InventoryMenu::ItemDrop(FxDelegateArgs* self /* src: GUESS (medium) */) {
     char actionResult;  // src: GUESS (low) (output buffer of virtual call)
     ((void (*)(void*, char*, char*, void*, int, long long, long long))((const PlayerCharacter_vtbl*)dispatchVtbl)->DropObject)(dispatchMgr, &actionResult, (char*)itemBase, actionCtx, actionId, 0, 0);
     ProcessLists_KillInterfaceTempEffects(ProcessLists_pInstance);
-    ItemList_Update_Impl(itemNode->unk48, (*(PlayerCharacter**)&g_pPlayer));
+    ItemList_Update_Impl(itemNode->itemList, (*(PlayerCharacter**)&g_pPlayer));
 }
 
 // sub_1409440d0  name: InventoryMenu::ShowSoulGemList  // src: EXE (FxDelegate callback "ShowSoulGemList" registered by sub_140943850, vtable slot of that class)
@@ -1506,7 +1506,7 @@ long long InventoryMenu::QuantitySliderOpen(FxDelegateArgs* self /* src: GUESS (
     char* owner = (char*)self->_handler;  // src: GUESS (low) (flag at +0x80 checked)
     Struct_140944910_state* state = (Struct_140944910_state*)*(char**)&self->_args;  // src: GUESS (low) (flag at +0x10 checked)
     long long callResult;  // src: GUESS (high) (holds the last input-context call result)
-    if (*(char*)&state->unk10) {
+    if (*(char*)&state->isOpen) {
         // Active branch: pop context 4, then pop context 3; push 9 if the gamepad check fails.
         ControlMap_pInstance->PopInputContext(4);
         callResult = ControlMap_PopInputContext(ControlMap_pInstance, 3);  // src: GUESS (low)
@@ -1649,9 +1649,9 @@ void InventoryMenu::UpdateItem3D() {
     if (menu) {
         EmptyFunction_6f6a0();
         Struct_140943d00_flags* flags = (Struct_140943d00_flags*)*(char**)&self->_args;  // src: GUESS (low)
-        if (*(char*)&flags->unk10) {
+        if (*(char*)&flags->shouldShow) {
             // Flag set: load the item if one resolves (sub_14093ddd0 = Inventory3DManager::LoadInventoryItem)
-            InventoryEntryData* item = ((InventoryEntryData * (*)(ItemList * key /* src: GUESS (low) */)) ItemList_GetSelectedEntry)((ItemList*)menu->unk48);  // src: GUESS (low)
+            InventoryEntryData* item = ((InventoryEntryData * (*)(ItemList * key /* src: GUESS (low) */)) ItemList_GetSelectedEntry)((ItemList*)menu->itemList);  // src: GUESS (low)
             if (item)
                 Inventory3DManager_LoadInventoryItem_3ddd0(g_pInventory3DManager, item);
         } else {
@@ -1694,5 +1694,5 @@ void InventoryMenu::CloseTweenMenu() {
     Struct_140943ed0_menuObj* menuObj = (Struct_140943ed0_menuObj*)*(char**)&self->_handler;  // src: GUESS (low) cached object at +0x18
     sub_1408f99e0(PlayerCamera_pInstance);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->tweenMenu, 3, 0);  // UIMessageQueue::AddMessage
-    menuObj->unk81 = 1;
+    menuObj->isClosing = 1;
 }

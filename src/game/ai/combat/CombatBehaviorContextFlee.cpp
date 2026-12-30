@@ -40,7 +40,7 @@ namespace {
 // Struct_14089edc0_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089edc0_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 }
 extern "C" __declspec(thread) char* ptr_tls6a0;
@@ -484,7 +484,7 @@ namespace {
 // Struct_14089ef40_subsystem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089ef40_subsystem {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long combatController;  // 20  src: GUESS (low) (field of CombatBehaviorController)
 };
 static_assert(sizeof(Struct_14089ef40_subsystem) == 0x28, "Struct_14089ef40_subsystem layout");
 }
@@ -512,7 +512,7 @@ extern "C" void* DAT_1432543f0;
 // static
 unsigned int CombatBehaviorContextFlee::CheckShouldFlee() {
     SKD_FN(14089edc0);
-    CombatThreadContext* controller = (CombatThreadContext*)*(char**)(((Struct_14089edc0_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);  // src: GUESS (medium)
+    CombatThreadContext* controller = (CombatThreadContext*)*(char**)(((Struct_14089edc0_ptr_tls6a0*)ptr_tls6a0)->controller + 0x20);  // src: GUESS (medium)
     Actor* attacker;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
     if (controller->useActorPointers) {
@@ -527,7 +527,7 @@ unsigned int CombatBehaviorContextFlee::CheckShouldFlee() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &attackerRef);
         attacker = attackerRef;
     }
-    controller = (CombatThreadContext*)*(char**)(((Struct_14089edc0_ptr_tls6a0*)ptr_tls6a0)->unk158 + 0x20);
+    controller = (CombatThreadContext*)*(char**)(((Struct_14089edc0_ptr_tls6a0*)ptr_tls6a0)->controller + 0x20);
     TESObjectREFR* target;  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     if (controller->useActorPointers) {
@@ -644,7 +644,7 @@ char CombatBehaviorContextFlee::StartFlee() {
     // the module's thread-local slot at 6A0 holds the per-thread data block
     Struct_14089ef40_threadData* threadData = (Struct_14089ef40_threadData*)ptr_tls6a0;  // src: GUESS (low) (per-thread data block)
     Struct_14089ef40_subsystem* subsystem = threadData->subsystem;  // src: GUESS (low) (subsystem pointer inside thread data)
-    CombatController* handle = (CombatController*)(subsystem->unk20);  // src: GUESS (low) (handle argument passed to sub_140816f90)
+    CombatController* handle = (CombatController*)(subsystem->combatController);  // src: GUESS (low) (handle argument passed to sub_140816f90)
     CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, handle, 3, 0x1e, 1);
     return 1;
 }

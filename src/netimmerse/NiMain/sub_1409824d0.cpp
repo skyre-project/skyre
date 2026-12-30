@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1409824d0_arr) == 0x18, "Struct_1409824d0_arr layout
 namespace {
 // Struct_1409824d0_ln: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409824d0_ln {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned int refCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
@@ -203,7 +203,7 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
                 Opaque_1409824d0_proj* proj = (Opaque_1409824d0_proj*)g_pszInterfaceINTPerkLine01Nif;
                 SimpleAnimationGraphManagerHolder_ctor((char*)ln);
                 ln->refCount = 0;
-                ln->unk00 = vtbl_1419801c0;
+                ln->vtbl = vtbl_1419801c0;
                 ln->line = (char*)line;
                 _InterlockedIncrement((volatile long*)&line->_refCount);
                 ln->starNode = (char*)node0;

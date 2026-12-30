@@ -6,17 +6,17 @@ namespace {
 // Struct_140aa6680_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aa6680_map {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    unsigned int sizeAndFlags;                 // 08  src: GUESS (medium)
+    int hashMask;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aa6680_map) == 0x10, "Struct_140aa6680_map layout");
 }
 extern "C" void sub_140aa6680(Struct_140aa6680_map* map) {
-    int n = map->unk0C + 1;
+    int n = map->hashMask + 1;
     long long off = 0;
     for (long long k = n; n > 0 && k; --k) {
         *(long long*)(*(char**)map + off) = -1;
         off += 0x10;
     }
-    map->unk08 &= 0x80000000;
+    map->sizeAndFlags &= 0x80000000;
 }

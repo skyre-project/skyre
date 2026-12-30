@@ -7,7 +7,7 @@ namespace {
 // Struct_140605880_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140605880_self {
     unsigned char _pad_0[0x94];
-    unsigned int unk94;  // 94
+    unsigned int percent;  // 94  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140605880_self) == 0x98, "Struct_140605880_self layout");
 }
@@ -67,7 +67,7 @@ extern "C" uint32_t sub_140605880(Struct_140605880_self* self /* src: GUESS (med
     }
 
     DownloadAll_SetCallbacks(self, &resultA, &resultB);
-    self->unk94 = sub_140649020(g_GlobalSingleton_ctor_ptr);
+    self->percent = sub_140649020(g_GlobalSingleton_ctor_ptr);
 
     uint32_t result = 4;  // src: GUESS (medium) return code
     resultA.storage[0] = vtbl_141905148;

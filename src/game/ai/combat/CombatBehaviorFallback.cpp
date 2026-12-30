@@ -58,7 +58,7 @@ namespace {
 // Struct_140883b10_tls_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140883b10_tls_base {
     unsigned char _pad_0[0x6A0];
-    void* context;  // 6A0  src: GUESS (low)
+    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_140883b10_tls_base) == 0x6A8, "Struct_140883b10_tls_base layout");
 }
@@ -199,7 +199,7 @@ namespace {
 // Struct_140883e30_tls_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140883e30_tls_base {
     unsigned char _pad_0[0x6A0];
-    void* combatThread;  // 6A0  src: GUESS (medium)
+    void* currentThread;  // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
 };
 static_assert(sizeof(Struct_140883e30_tls_base) == 0x6A8, "Struct_140883e30_tls_base layout");
 }
@@ -264,7 +264,7 @@ struct TempBuffer {
 
 __forceinline char* get_tls_6a0() {
     ModuleTlsBlock* tls_base = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[(*(unsigned int*)&_tls_index)];
-    return (char*)tls_base->unk6A0;
+    return (char*)tls_base->currentThread;
 }
 
 __forceinline void release_ref_obj(RefObj** slot) {
@@ -286,9 +286,9 @@ namespace {
 // Struct_140884280_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorFallback by the code it comes from or goes to, field names from there)
 struct Struct_140884280_self {
     void* path;                        // 00
-    float unk08;                        // 08
+    float checkPathTimer;                        // 08  src: GUESS (low) (field of CombatBehaviorFallback)
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float waitTimer;  // 10  src: GUESS (low) (field of CombatBehaviorFallback)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140884280_self) == 0x18, "Struct_140884280_self layout");
@@ -304,7 +304,7 @@ void CombatBehaviorFallback::Enter() {
     SKD_FN(140883b10);
     clib::BSTArray<void>* pathSlot = (clib::BSTArray<void>*)this;
     Struct_140883b10_tls_base* tls_base = (Struct_140883b10_tls_base*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_140883b10_ctx* ctx = (Struct_140883b10_ctx*)tls_base->context;
+    Struct_140883b10_ctx* ctx = (Struct_140883b10_ctx*)tls_base->currentThread;
     Struct_140883b10_proc* proc = (ctx->behaviorController)->unk20;
 
     HandlePair firstPair;
@@ -324,7 +324,7 @@ void CombatBehaviorFallback::Enter() {
     if (firstId != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &firstGuard.ref);
         actor1 = (Actor*)firstGuard.ref;
-        ctx = (Struct_140883b10_ctx*)tls_base->context;
+        ctx = (Struct_140883b10_ctx*)tls_base->currentThread;
     }
     firstGuard.ptr = (char*)actor1;
 
@@ -364,7 +364,7 @@ void CombatBehaviorFallback::Enter() {
         diff[2] = dz;
 
         float dist = NiPoint3_Normalize_c2d40(diff);
-        Struct_140883b10_cur_ctx* cur_ctx = (Struct_140883b10_cur_ctx*)tls_base->context;
+        Struct_140883b10_cur_ctx* cur_ctx = (Struct_140883b10_cur_ctx*)tls_base->currentThread;
         CombatController* cur_proc = (CombatController*)((Struct_140883b10_unk158_2*)cur_ctx->behaviorController)->combatController;  // src: GUESS (confidence: low) (read off the code: cur_proc -> CombatController)
         float base_range = ((CombatInventory*)cur_proc->inventory)->optimalMinRange;
         float extra_range = CombatAIFormulas_CalcFallbackDistance((char*)actor1);
@@ -395,7 +395,7 @@ void CombatBehaviorFallback::Enter() {
     }
 
     if (pathSlot->data == nullptr) {
-        char* cur_ctx = (char*)tls_base->context;
+        char* cur_ctx = (char*)tls_base->currentThread;
         CombatBehaviorThread_SetStatus(cur_ctx, (char*)1);
         CombatBehaviorThread_Ascend(cur_ctx);
     }
@@ -472,7 +472,7 @@ void CombatBehaviorFallback::Update() {
     TempBuffer buf;
     if ((uint8_t)CombatPath_GetPathDestination(self->path, buf.data)) {
         Struct_140883e30_tls_base* tls_base = (Struct_140883e30_tls_base*)((char**)__readgsqword(0x58))[(*(unsigned int*)&_tls_index)];
-        Struct_140883e30_thread_ctx* thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->combatThread;  // src: GUESS (low)
+        Struct_140883e30_thread_ctx* thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->currentThread;  // src: GUESS (low)
         Struct_140883e30_handle_mgr* handle_mgr1 = (Struct_140883e30_handle_mgr*)((Struct_140883e30_unk158*)thread_ctx->behaviorController)->combatController;  // src: GUESS (medium)
 
         Character* ptr1 = nullptr;  // src: GUESS (low)
@@ -491,7 +491,7 @@ void CombatBehaviorFallback::Update() {
         if (firstId) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &guard1.ref);
             ptr1 = (Character*)guard1.ref;
-            thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->combatThread;
+            thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->currentThread;
         }
         guard1.ptr = (char*)ptr1;
 
@@ -521,7 +521,7 @@ void CombatBehaviorFallback::Update() {
 
         float r = ptr1->GetBoundRadius() * kFloat_1p5;  // src: GUESS (low) bound radius
         if ((dx * dx + dy * dy + dz * dz) > (r * r)) {
-            Struct_140883e30_thread_ctx2* thread_ctx3 = (Struct_140883e30_thread_ctx2*)tls_base->combatThread;  // src: GUESS (medium)
+            Struct_140883e30_thread_ctx2* thread_ctx3 = (Struct_140883e30_thread_ctx2*)tls_base->currentThread;  // src: GUESS (medium)
             Struct_140883e30_sub* sub = ((Struct_140883e30_unk20*)thread_ctx3->behaviorController->unk20)->inventory;  // src: GUESS (low)
             float thresh = sub->maxRange + fCombatFallbackDistanceMax;  // src: GUESS (low)
             float dist = CombatUtilities_CalculateAnticipatedDistanceSquared((char*)ptr1, (char*)ptr2, fCombatAnticipateTime);  // src: GUESS (low)
@@ -570,7 +570,7 @@ void CombatBehaviorFallback::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (m
     SKD_FN(140884280);
     Struct_140884280_self* self = (Struct_140884280_self*)this;
     // Save the two float sub-members at +0x8 and +0x10 first, then the nested object.
-    AITimer_SaveGame(&self->unk08, stream);
-    AITimer_SaveGame(&self->unk10, stream);
+    AITimer_SaveGame(&self->checkPathTimer, stream);
+    AITimer_SaveGame(&self->waitTimer, stream);
     return CombatObject_Save(stream, self->path);
 }

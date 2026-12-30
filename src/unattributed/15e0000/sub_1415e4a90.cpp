@@ -10,7 +10,7 @@ struct Opaque_1415e4a90_secondary;
 namespace {
 // Struct_1415e4a90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e4a90_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x3C];
     void* handler;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
@@ -29,7 +29,7 @@ extern "C" long long sub_1415e4a90(int key /* src: GUESS (high) */, Opaque_1415e
         void** table = (void**)g_pEntry_3;  // src: GUESS (medium)
         result = (long long)table;
         Struct_1415e4a90_entry* entry = (Struct_1415e4a90_entry*)table[i];  // src: GUESS (medium)
-        if (key == entry->unk00) {
+        if (key == entry->key) {
             void* handler = entry->handler;  // src: GUESS (low)
             if (handler) {
                 int flagsCopy = flags;  // src: GUESS (low)

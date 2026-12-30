@@ -9,7 +9,7 @@ namespace {
 struct Struct_140608210_entry {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140608210_entry) == 0x18, "Struct_140608210_entry layout");
 }
@@ -46,7 +46,7 @@ extern "C" unsigned sub_140608210(InstalledContent* self_ /* src: GUESS (medium)
         Rec40 rec;  // src: GUESS (low)
         BSFixedString_ctor_b1040(&first.p, entry);
         BSFixedString_ctor_b1040(&second.p, &entry->unk08);
-        BSPlatform_ContentId_ContentId_Copy(rec.d, &entry->unk10);
+        BSPlatform_ContentId_ContentId_Copy(rec.d, &entry->contentId);
         void* allocator[2];  // src: GUESS (medium)
         allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocator[1] = out;

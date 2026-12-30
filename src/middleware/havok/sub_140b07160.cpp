@@ -10,7 +10,7 @@ namespace {
 // Struct_140b07160_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b07160_v3 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low) (field of hkbDampingModifier)
 };
 static_assert(sizeof(Struct_140b07160_v3) == 0xA, "Struct_140b07160_v3 layout");
 }
@@ -23,6 +23,6 @@ extern "C" void* sub_140b07160(hkbDampingModifier* source /* src: GUESS (high) *
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
     Struct_140b07160_v3* clone = (Struct_140b07160_v3*)alloc->blockAlloc(0xC0);
-    clone->unk08 = 0xC0;
+    clone->memSizeAndFlags = 0xC0;
     return hkbDampingModifier_ctor_07090(clone, source);
 }

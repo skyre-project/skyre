@@ -30,7 +30,7 @@ namespace {
 // Struct_14078c890_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14078c890_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
@@ -170,7 +170,7 @@ namespace {
 // Struct_14078d720_self: a record only this function uses, as far as it is known; src: SHAPE (used as RefrInteraction by the code it comes from or goes to, field names from there)
 struct Struct_14078d720_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
     unsigned char targetRefr[0x4];  // 14  src: SHAPE (embedded object: address only)
 };
@@ -218,7 +218,7 @@ bool RefrInteraction::GetTargetAsActor(void** out /* src: GUESS (medium) */) {
     RefP tmp(obj);  // src: GUESS (low)
     char* prev = (char*)*out;  // src: GUESS (medium)
     if (prev != tmp.p) {
-        if (tmp.p) _InterlockedIncrement((long*)&((Struct_14078c890_p*)tmp.p)->unk28[0]);
+        if (tmp.p) _InterlockedIncrement((long*)&((Struct_14078c890_p*)tmp.p)->refCount[0]);
         *out = tmp.p;
         RelRef(prev);
     }
@@ -415,7 +415,7 @@ void RefrInteraction::AssignHelper(unsigned char notify /* src: GUESS (low) */) 
             if (oldHolder.p) ((void (*)(void*, unsigned char))RefrInteraction_ClearHelper)(oldHolder.p, notify);
             Ref8 newHolder;  // src: GUESS (medium)
             newHolder.p = (char*)self;
-            if (self) _InterlockedIncrement((volatile long*)&self->unk08);
+            if (self) _InterlockedIncrement((volatile long*)&self->refCount);
             ((void (*)(void*, void*))ExtraDataList_SetInteraction)(targetSub, &newHolder.p);
             (*(void (**)(char*, unsigned))(*(char**)handleRef.p + 0x50))(handleRef.p, 0x80000000u);
             (*(void (**)(char*, void*))(*(char**)self + 0x30))((char*)self, &newHolder.p);

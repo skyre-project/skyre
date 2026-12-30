@@ -11,7 +11,7 @@ namespace {
 // Struct_140a178e0_loc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a178e0_loc {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* parentLoc;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a178e0_loc) == 0x50, "Struct_140a178e0_loc layout");
 }
@@ -65,7 +65,7 @@ extern "C" unsigned int sub_140a178e0(BSScript__Internal__VirtualMachine* self /
                 *(uint8_t*)&hash = 0;
                 char dummy[8];  // src: GUESS (low) (scratch output of the insert call)
                 BSTScatterTable_Insert_18370(&table, &key, &hash, dummy);
-                cur = (BGSLocation*)loc->unk48;
+                cur = (BGSLocation*)loc->parentLoc;
             } while (cur);
         }
         if (table.capacity != table.freeCount) {
@@ -91,7 +91,7 @@ extern "C" unsigned int sub_140a178e0(BSScript__Internal__VirtualMachine* self /
                         }
                     }
                 }
-                i = loc->unk48;
+                i = loc->parentLoc;
             }
         }
     } else {

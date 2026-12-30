@@ -20,7 +20,7 @@ namespace {
 // Struct_140328e80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140328e80_a1 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short decayTime;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140328e80_a1) == 0x10, "Struct_140328e80_a1 layout");
@@ -30,7 +30,7 @@ namespace {
 // Struct_140328ec0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140328ec0_a1 {
     unsigned char _pad_0[0xE];
-    signed char unk0E;  // 0E
+    signed char reflectionLevel;  // 0E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140328ec0_a1) == 0xF, "Struct_140328ec0_a1 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140328ed0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140328ed0_a1 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11;  // 11
+    unsigned char reflectionDelay;  // 11  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140328ed0_a1) == 0x18, "Struct_140328ed0_a1 layout");
@@ -49,7 +49,7 @@ namespace {
 // Struct_140328ef0_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140328ef0_a1 {
     unsigned char _pad_0[0xF];
-    signed char unk0F;  // 0F
+    signed char reverbLevel;  // 0F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140328ef0_a1) == 0x10, "Struct_140328ef0_a1 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140328f00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140328f00_a1 {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;  // 12
+    unsigned char reverbDelay;  // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_140328f00_a1) == 0x18, "Struct_140328f00_a1 layout");
@@ -66,7 +66,7 @@ namespace {
 // Struct_140328f20_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140328f20_p {
     unsigned char _pad_0[0x13];
-    unsigned char unk13;  // 13
+    unsigned char diffusion;  // 13  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140328f20_p) == 0x18, "Struct_140328f20_p layout");
@@ -75,7 +75,7 @@ namespace {
 // Struct_140328f60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140328f60_a1 {
     unsigned char _pad_0[0xA];
-    unsigned short unk0A;  // 0A
+    unsigned short highFreqReference;  // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140328f60_a1) == 0x10, "Struct_140328f60_a1 layout");
@@ -173,7 +173,7 @@ BGSReverbParameters* BGSReverbParameters::DeletingDtor(unsigned int deleteFlag /
 float BGSReverbParameters::DoGetDecayTime() {
     SKD_FN(140328e80);
     const Struct_140328e80_a1* reverbParams = (const Struct_140328e80_a1*)this;
-    return (float)(const uint16_t)reverbParams->unk08 * 0.001f;
+    return (float)(const uint16_t)reverbParams->decayTime * 0.001f;
 }
 
 // sub_140328ea0  name: BGSReverbParameters::DoGetDecayHFRatio  // src: COMMONLIB (vtable slot 0x3: float DoGetDecayHFRatio() const override)
@@ -214,7 +214,7 @@ int BGSReverbParameters::DoGetRoomHFLevel() {
 int BGSReverbParameters::DoGetReflectionLevel() {
     SKD_FN(140328ec0);
     Struct_140328ec0_a1* reverbParams = (Struct_140328ec0_a1*)this;
-    return 100 * static_cast<int>(reverbParams->unk0E);
+    return 100 * static_cast<int>(reverbParams->reflectionLevel);
 }
 
 // sub_140328ed0  name: BGSReverbParameters::DoGetReflectionDelay  // src: COMMONLIB (vtable slot 0x5: float DoGetReflectionDelay() const override)
@@ -223,7 +223,7 @@ int BGSReverbParameters::DoGetReflectionLevel() {
 float BGSReverbParameters::DoGetReflectionDelay() {
     SKD_FN(140328ed0);
     const Struct_140328ed0_a1* reverbParams = (const Struct_140328ed0_a1*)this;
-    return (float)(const unsigned char)reverbParams->unk11 * 0.0012000001f;
+    return (float)(const unsigned char)reverbParams->reflectionDelay * 0.0012000001f;
 }
 
 // sub_140328ef0  name: BGSReverbParameters::DoGetReverbLevel  // src: COMMONLIB (vtable slot 0x6: std::int32_t DoGetReverbLevel() const override)
@@ -232,7 +232,7 @@ float BGSReverbParameters::DoGetReflectionDelay() {
 int BGSReverbParameters::DoGetReverbLevel() {
     SKD_FN(140328ef0);
     Struct_140328ef0_a1* reverbParams = (Struct_140328ef0_a1*)this;
-    return reverbParams->unk0F * 100;
+    return reverbParams->reverbLevel * 100;
 }
 
 // sub_140328f00  name: BGSReverbParameters::DoGetReverbDelay  // src: COMMONLIB (vtable slot 0x7: float DoGetReverbDelay() const override)
@@ -241,7 +241,7 @@ int BGSReverbParameters::DoGetReverbLevel() {
 float BGSReverbParameters::DoGetReverbDelay() {
     SKD_FN(140328f00);
     const Struct_140328f00_a1* reverbParams = (const Struct_140328f00_a1*)this;
-    return (float)(const uint8_t)reverbParams->unk12 * 0.001f;
+    return (float)(const uint8_t)reverbParams->reverbDelay * 0.001f;
 }
 
 // sub_140328f20  name: BGSReverbParameters::DoGetDiffusion  // src: COMMONLIB (vtable slot 0x8: float DoGetDiffusion() const override)
@@ -249,7 +249,7 @@ float BGSReverbParameters::DoGetReverbDelay() {
 float BGSReverbParameters::DoGetDiffusion() {
     SKD_FN(140328f20);
     const Struct_140328f20_p* p = (const Struct_140328f20_p*)this;
-    return (float)(const uint8_t)p->unk13;
+    return (float)(const uint8_t)p->diffusion;
 }
 
 // sub_140328f60  name: BGSReverbParameters::DoGetHFReference  // src: COMMONLIB (vtable slot 0xa: [[nodiscard]] float DoGetHFReference() const override)
@@ -258,5 +258,5 @@ float BGSReverbParameters::DoGetDiffusion() {
 float BGSReverbParameters::DoGetHFReference() {
     SKD_FN(140328f60);
     const Struct_140328f60_a1* reverbParams = (const Struct_140328f60_a1*)this;
-    return (float)(const uint16_t)reverbParams->unk0A;
+    return (float)(const uint16_t)reverbParams->highFreqReference;
 }

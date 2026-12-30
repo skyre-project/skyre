@@ -5,7 +5,7 @@
 namespace {
 // Struct_140482850_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140482850_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* handler;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -28,7 +28,7 @@ extern "C" long long sub_140482850(void) {
         Struct_140482850_node* node = (Struct_140482850_node*)(table + 0x18 * bucketIndex);  // src: GUESS (medium) (bucket entry, 0x18 stride)
         if (node->next) {
             result = BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName;
-            while (node->unk00 != BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName) {
+            while (node->key != BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName) {
                 node = (Struct_140482850_node*)node->next;
                 if ((char*)node == (char*)self->endMarker)
                     return result;

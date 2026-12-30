@@ -7,7 +7,7 @@ namespace {
 // Struct_140abefa0_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140abefa0_v {
     unsigned char _pad_0[0x2C0];
-    char* unk2C0;  // 2C0
+    char* allocator;  // 2C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abefa0_v) == 0x2C8, "Struct_140abefa0_v layout");
 }
@@ -16,6 +16,6 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" long long sub_140abefa0(unsigned int size /* src: GUESS (high) */) {
     Struct_140abefa0_v* v = (Struct_140abefa0_v*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    char* obj = v->unk2C0;
+    char* obj = v->allocator;
     return (*(long long (**)(void*, unsigned int))(*(char**)obj + 8))(obj, size);
 }

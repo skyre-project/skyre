@@ -12,7 +12,7 @@ namespace {
 // Struct_14033f3a0_ownerRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033f3a0_ownerRef {
     unsigned char _pad_0[0xD8];
-    char* unkD8;  // D8
+    char* fullName;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14033f3a0_ownerRef) == 0xE0, "Struct_14033f3a0_ownerRef layout");
 }
@@ -44,11 +44,11 @@ extern "C" char sub_14033f3a0(TESObjectREFR* self /* src: GUESS (medium) */, TES
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (low)
     *out = result;
     // TLS debug flag gates the log below.
-    if (tlsData->unk600) {
+    if (tlsData->systemOutput) {
         Struct_14033f3a0_ownerRef* ownerRef = (Struct_14033f3a0_ownerRef*)checkedForm->data.objectReference;  // src: GUESS (low)
         ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
         const char* targetName = target->GetFormEditorID();  // src: GUESS (low)
-        const char* ownerName = (*(char* (**)(void*))(ownerRef->unkD8 + 0x28))(&ownerRef->unkD8);  // src: GUESS (low)
+        const char* ownerName = (*(char* (**)(void*))(ownerRef->fullName + 0x28))(&ownerRef->fullName);  // src: GUESS (low)
         ConsoleLog_PrintLine(logger, str_SHasShoutSF, ownerName, targetName, result);
     }
     return 1;

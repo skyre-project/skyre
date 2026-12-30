@@ -17,7 +17,7 @@ namespace {
 // Struct_140196750_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140196750_self {
     unsigned char _pad_0[0xA8];
-    void* unkA8;  // A8
+    void* queue;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140196750_self) == 0xB0, "Struct_140196750_self layout");
 }
@@ -49,7 +49,7 @@ extern "C" char sub_140196750(Struct_140196750_self* self /* src: GUESS (medium)
     Opaque_140196750_guard_a* guard_a;  // src: GUESS (medium) first lock guard
     Opaque_140196750_guard_b* guard_b;  // src: GUESS (medium) guard taken on each reacquire
     try {
-        SynchronizedQueue* owner = (SynchronizedQueue*)self->unkA8;  // src: GUESS (medium) object at self+0xa8
+        SynchronizedQueue* owner = (SynchronizedQueue*)self->queue;  // src: GUESS (medium) object at self+0xa8
         BSAutoLock_BSSpinLock_ctor(&guard_a, &owner->queueLock);
         LFHandle* handle = (LFHandle*)(SynchronizedQueue_GetThreadInterface(owner));  // src: GUESS (low) handle from owner
         LockFreeQueue_Pop(handle, &held_ref);
@@ -59,7 +59,7 @@ extern "C" char sub_140196750(Struct_140196750_self* self /* src: GUESS (medium)
         while (held_ref) {
             // drop the previously held ref, then reacquire and fetch the next one
             (*(void (**)(volatile signed __int32*))(*(char**)held_ref + 0x30))(held_ref);
-            SynchronizedQueue* owner2 = (SynchronizedQueue*)self->unkA8;  // src: GUESS (medium) same owner, reloaded
+            SynchronizedQueue* owner2 = (SynchronizedQueue*)self->queue;  // src: GUESS (medium) same owner, reloaded
             BSAutoLock_BSSpinLock_ctor(&guard_b, &owner2->queueLock);
             LFHandle* handle2 = (LFHandle*)SynchronizedQueue_GetThreadInterface(owner2);  // src: GUESS (low) handle from owner2 [retyped handle2 -> LFHandle: GUESS (confidence: medium), read off the code]
             LockFreeQueue_Pop(handle2, &held_ref);

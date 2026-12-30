@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140a0c100_unk30) == 0x30, "Struct_140a0c100_unk30 la
 namespace {
 // Struct_140a36160_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction3 by the code it comes from or goes to, field names from there)
 struct Struct_140a36160_self {
-    char* unk00;  // 00
+    char* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     long long _retType;                    // 28
     char* paramTypes;                        // 30  src: GUESS (medium)
@@ -86,7 +86,7 @@ NativeFunction3* NativeFunction3::Construct_TESFaction(long long funcName /* src
     try {
         BSScript_NF_util_NativeFunctionBase_ctor(thisObj /* src: GUESS (low) */, (const char*)funcName, (const char*)funcClass, 0, 3);
     } catch (...) { throw; }
-    self->unk00 = vtbl_1419a48f0;
+    self->vtbl = vtbl_1419a48f0;
     self->stub = owner;
     unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)

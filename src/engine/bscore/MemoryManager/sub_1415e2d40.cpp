@@ -6,7 +6,7 @@ namespace {
 // Struct_1415e2d40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e2d40_self {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e2d40_self) == 0x88, "Struct_1415e2d40_self layout");
 }
@@ -14,7 +14,7 @@ extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e29
 extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* a, void* b);  // 1415bd0a0
 
 extern "C" bool sub_1415e2d40(Struct_1415e2d40_self* self /* src: GUESS (low) */) {
-    unsigned long long found = FindMarketplaceItem(&self->unk80);  // src: GUESS (medium)
+    unsigned long long found = FindMarketplaceItem(&self->name);  // src: GUESS (medium)
     if (found)
         MarketplaceContent_assign((MarketplaceContentEntry*)self, (void*)found);
     return found != 0;

@@ -7,8 +7,8 @@ namespace {
 // Struct_141474dd0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141474dd0_p {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    char* unk38;                        // 38
+    long long nodeCount;                    // 30  src: GUESS (medium)
+    char* nodes;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141474dd0_p) == 0x40, "Struct_141474dd0_p layout");
 }
@@ -25,8 +25,8 @@ extern "C" long long sub_141474dd0(long long text /* src: GUESS (medium) */, lon
     long long parseResult = result;
     if (nodeSet) {
         Struct_141474dd0_p* p = (Struct_141474dd0_p*)nodeSet;
-        char* unk38 = p->unk38;
-        long long nodesBytes = 0x48LL * p->unk30;
+        char* unk38 = p->nodes;
+        long long nodesBytes = 0x48LL * p->nodeCount;
         char* nodesEnd = unk38 + nodesBytes;
         long long hi = __mulh(nodesBytes, 0xE38E38E38E38E39ULL);
         unsigned long long countBits = hi >> 2;

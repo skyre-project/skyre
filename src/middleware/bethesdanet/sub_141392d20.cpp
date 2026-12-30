@@ -6,7 +6,7 @@
 namespace {
 // Struct_141392d20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141392d20_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];
     unsigned char operation[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char sharedOwner[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
@@ -25,7 +25,7 @@ extern "C" void* sub_141392d20(Struct_141392d20_a1* self /* src: GUESS (medium) 
     } catch (...) {
         throw;
     }
-    self->unk00 = bnet_Job_vftable;
+    self->vtbl = bnet_Job_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x80);
     return self;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1414c9b60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c9b60_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* typeInfo;                        // 08  src: GUESS (medium)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_1414c9b60_self) == 0x18, "Struct_1414c9b60_self layout");
@@ -19,7 +19,7 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  /
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" long long sub_1414c9b60(Struct_1414c9b60_self* self /* src: GUESS (medium) */) {
-    volatile long* refObj = (volatile long*)self->unk08;  // src: GUESS (medium) refcounted member at +8
+    volatile long* refObj = (volatile long*)self->typeInfo;  // src: GUESS (medium) refcounted member at +8
     self->unk10 = 0;
     if (refObj && _InterlockedExchangeAdd(refObj, 0xFFFFFFFF) == 1) {
         // Last reference dropped: destroy the object before freeing it.

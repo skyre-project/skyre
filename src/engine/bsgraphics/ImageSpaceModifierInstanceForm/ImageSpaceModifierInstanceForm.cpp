@@ -260,8 +260,8 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
     SKD_FN(1402a3940);
     TESImageSpaceModifier* self /* src: GUESS (medium) */ = (TESImageSpaceModifier*)this;
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)(unsigned long)_tls_index * 8);  // src: GUESS (medium)
-    unsigned savedTagScope = tlsData->allocTag;  // src: GUESS (medium)
-    tlsData->allocTag = 0x21;
+    unsigned savedTagScope = tlsData->memContext;  // src: GUESS (medium)
+    tlsData->memContext = 0x21;
 
     ImageSpaceModifierInstanceForm* result = 0;  // src: GUESS (high)
     if (self != nullptr) {
@@ -303,7 +303,7 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
                 ((VF)(*(const NiRefObject_vtbl**)((long long*)result))->DeleteThis)((long long*)result);
         }
     }
-    tlsData->allocTag = savedTagScope;
+    tlsData->memContext = savedTagScope;
     return (long long*)result;
 }
 

@@ -7,7 +7,7 @@
 namespace {
 // Struct_14066d640_flag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066d640_flag {
-    unsigned char unk00;  // 00
+    unsigned char isShoutComplete;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14066d640_flag) == 0x8, "Struct_14066d640_flag layout");
@@ -23,7 +23,7 @@ BSEventNotifyControl WordLearnedToMiscStatHandler::ProcessEvent(void* flag__p) {
     _A0x76ca921f__ordLearnedToMiscStatHandler* self /* src: GUESS (high) */ = (_A0x76ca921f__ordLearnedToMiscStatHandler*)this;
     Struct_14066d640_flag* flag /* src: GUESS (medium) */ = (Struct_14066d640_flag*)flag__p;
     MiscStatManager_Increment(&TESTrackedEvents_strWordsOfPowerLearned, 1);
-    if (flag->unk00)
+    if (flag->isShoutComplete)
         MiscStatManager_Increment(&TESTrackedEvents_strShoutsLearned, 1);
     return BSEventNotifyControl::kContinue;
 }

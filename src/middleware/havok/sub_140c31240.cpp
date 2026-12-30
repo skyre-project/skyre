@@ -7,7 +7,7 @@ namespace {
 // Struct_140c31240_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c31240_a3 {
     unsigned char _pad_0[0xB];
-    unsigned char unk0B[0x5];  // 0B  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x5];  // 0B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c31240_a3) == 0x10, "Struct_140c31240_a3 layout");
 }
@@ -16,7 +16,7 @@ extern "C" long long hkPredGskAgent3_create(void* shapePair, long long out, void
 struct Opaque_140c31240_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140c31240(Opaque_140c31240_a1* object /* src: GUESS (low) */, hkpAgent3Input* agent3Input, hkpAgentEntry* agentEntry) {
     long long r = hkPredGskAgent3_create(object, (long long)agent3Input, agentEntry);
-    unsigned char* p = ((Struct_140c31240_a3*)agentEntry)->unk0B;
+    unsigned char* p = ((Struct_140c31240_a3*)agentEntry)->flags;
     *p = (*p & 0xBF) | 0x20;
     return r;
 }

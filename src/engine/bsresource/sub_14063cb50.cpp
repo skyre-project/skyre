@@ -6,7 +6,7 @@ namespace {
 // Struct_14063cb50_oldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063cb50_oldObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063cb50_oldObj) == 0x10, "Struct_14063cb50_oldObj layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_14063cb50_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063cb50_newObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063cb50_newObj) == 0xC, "Struct_14063cb50_newObj layout");
 }
@@ -33,9 +33,9 @@ extern "C" void* sub_14063cb50(Struct_14063cb50_slot* slot /* src: GUESS (high) 
     void* oldObj = slot->ptr;  // src: GUESS (medium)
     if (newObj != oldObj) {
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk08);
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
         slot->ptr = newObj;
-        if (oldObj && _InterlockedExchangeAdd((volatile long*)((Struct_14063cb50_oldObj*)oldObj)->unk08, -1) == 1)
+        if (oldObj && _InterlockedExchangeAdd((volatile long*)((Struct_14063cb50_oldObj*)oldObj)->refCount, -1) == 1)
             ((PolymorphicObject*)oldObj)->DeletingDtor(1);
     }
     return slot;  // src: GUESS (low)

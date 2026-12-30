@@ -8,7 +8,7 @@ namespace {
 // Struct_140da7020_v15: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140da7020_v15 {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double numberValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da7020_v15) == 0x10, "Struct_140da7020_v15 layout");
 }
@@ -71,13 +71,13 @@ extern "C" void sub_140da7020(GASFnCall* fnCall) {
     double oldX = GASValue_ToNumber((Val*)rectangleValues, (char*)fnCall->Env);
     double deltaX = GASValue_ToNumber((Val*)offsetXValue, (char*)fnCall->Env);
     deltaValue[0] = 3;
-    ((Struct_140da7020_v15*)deltaValue)->unk08 = oldX + deltaX;
+    ((Struct_140da7020_v15*)deltaValue)->numberValue = oldX + deltaX;
     GASValue_assign((unsigned char*)rectangleValues, (unsigned char*)deltaValue);
     GASValue_dtor(deltaValue);
     double oldY = GASValue_ToNumber((Val*)rectangleY, (char*)fnCall->Env);
     double deltaY = GASValue_ToNumber((Val*)buffer, (char*)fnCall->Env);
     deltaValue[0] = 3;
-    ((Struct_140da7020_v15*)deltaValue)->unk08 = oldY + deltaY;
+    ((Struct_140da7020_v15*)deltaValue)->numberValue = oldY + deltaY;
     GASValue_assign((unsigned char*)rectangleY, (unsigned char*)deltaValue);
     GASValue_dtor(deltaValue);
     GASRectangleObject_SetProperties_a9970(rectBase, (char*)&fnCall->Env->StringContext_pContext, rectangleValues);

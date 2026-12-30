@@ -33,7 +33,7 @@ namespace {
 // Struct_140a11c10_argVar: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a11c10_argVar {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a11c10_argVar) == 0x10, "Struct_140a11c10_argVar layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140a59e40_var0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a59e40_var0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float floatValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a59e40_var0) == 0xC, "Struct_140a59e40_var0 layout");
 }
@@ -71,9 +71,9 @@ static_assert(sizeof(Struct_140a112f0_arg1Var) == 0x10, "Struct_140a112f0_arg1Va
 namespace {
 // Struct_140a5a560_arg1Var: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a5a560_arg1Var {
-    int unk00;  // 00
+    int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long boolValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a5a560_arg1Var) == 0x10, "Struct_140a5a560_arg1Var layout");
 }
@@ -387,7 +387,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_Actor_BoolBool(unsigned* arSel
     if (argCount) {
         Struct_140a11c10_argVar* argVar = (Struct_140a11c10_argVar*)((BSScript__Stack*)frame->v2)->GetStackFrameVariable(frame, nullptr, firstArgIdx);  // src: GUESS (medium)
         if (GetVarType((unsigned*)argVar) == 5)
-            firstFlag = argVar->unk08 != 0;
+            firstFlag = argVar->boolValue != 0;
         else
             firstFlag = false;
         argCount = frame->count;
@@ -399,7 +399,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_Actor_BoolBool(unsigned* arSel
     if (argCount > 1) {
         Struct_140a11c10_argVar* argVar = (Struct_140a11c10_argVar*)((BSScript__Stack*)frame->v2)->GetStackFrameVariable(frame, (void*)1, firstArgIdx);  // src: GUESS (medium)
         if (GetVarType((unsigned*)argVar) == 5)
-            secondFlag = argVar->unk08 != 0;
+            secondFlag = argVar->boolValue != 0;
         else
             secondFlag = false;
     } else {
@@ -515,7 +515,7 @@ NativeFunction2* NativeFunction2::Construct_TESObjectREFR(const char* name /* sr
     ((void**)this)[0] = BSScript_NativeFunction2_TESObjectREFR_bool_int_bool_vftable;  // vtable pointer (slot 0 of the object)
     ModuleTlsBlock** threadTls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block from gs:[0x58]
     this->stub = userData;  // user data stored past the header's last member
-    unsigned int* stateFlag = &threadTls[g_tls_index]->allocTag;  // src: GUESS (medium) per-thread flag
+    unsigned int* stateFlag = &threadTls[g_tls_index]->memContext;  // src: GUESS (medium) per-thread flag
     unsigned int savedState = *stateFlag;  // src: GUESS (medium) saved for restore at end
     *stateFlag = 0x14;
     unsigned long long slotValue = 0;  // src: GUESS (medium) 64-bit temp holding a 32-bit tag
@@ -573,7 +573,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_FloatFloat(unsig
     if (count != 0) {
         Struct_140a59e40_var0* var0 = (Struct_140a59e40_var0*)((BSScript__Stack*)*arStackFrame)->GetStackFrameVariable(arStackFrame, 0, idx);  // src: GUESS (medium)
         if (get_type((unsigned*)var0) == 4) {
-            arg0 = var0->unk08;
+            arg0 = var0->floatValue;
         }
         count = ((Struct_140a112f0_frame*)arStackFrame)->unk38;
     }
@@ -581,7 +581,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESObjectREFR_FloatFloat(unsig
     if (count > 1) {
         Struct_140a59e40_var0* var1 = (Struct_140a59e40_var0*)((BSScript__Stack*)*arStackFrame)->GetStackFrameVariable(arStackFrame, (void*)1, idx);  // src: GUESS (medium)
         if (get_type((unsigned*)var1) == 4) {
-            arg1 = var1->unk08;
+            arg1 = var1->floatValue;
         }
     }
 
@@ -619,8 +619,8 @@ char NativeFunction2::CallNativeIntBool(void* arSelf /* name src: FO4_PDB */, vo
     bool boolArg = false;  // src: GUESS (medium)
     if (((Struct_140a112f0_frame*)arStackFrame)->unk38 > 1) {
         Struct_140a5a560_arg1Var* arg1Var = (Struct_140a5a560_arg1Var*)((BSScript__Stack*)*arStackFrame)->GetStackFrameVariable(arStackFrame, (void*)1, stackId);  // src: GUESS (medium)
-        if (vtype(arg1Var->unk00) == 5)
-            boolArg = arg1Var->unk08 != 0;
+        if (vtype(arg1Var->type) == 5)
+            boolArg = arg1Var->boolValue != 0;
     }
     unsigned char (*fn)(void*, unsigned, long long, unsigned, bool) = *(unsigned char (**)(void*, unsigned, long long, unsigned, bool))(&this->stub);  // src: GUESS (medium)
     long long obj = ((long long (*)(void* a1, void* a2))BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable)(arSelf, arVM);  // src: GUESS (medium)

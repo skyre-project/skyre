@@ -134,7 +134,7 @@ void CombatBehaviorSearchCenter::Enter() {
     SKD_FN(1408c7f50);
     volatile long** out /* src: GUESS (medium) */ = (volatile long**)this;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) TLS block
-    Struct_1408c7f50_threadCtx* threadCtx = (Struct_1408c7f50_threadCtx*)tls->unk6A0;  // src: GUESS (medium) per-thread context
+    Struct_1408c7f50_threadCtx* threadCtx = (Struct_1408c7f50_threadCtx*)tls->currentThread;  // src: GUESS (medium) per-thread context
     Struct_1408c7f50_procObj* procObj = (threadCtx->controller)->unk20;  // src: GUESS (low) owner object
 
     Actor* actor;  // src: GUESS (medium) actor being resolved
@@ -155,7 +155,7 @@ void CombatBehaviorSearchCenter::Enter() {
     if (handle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair.handle, &refPair.ref);
         actor = (Actor*)refPair.ref;
-        threadCtx = (Struct_1408c7f50_threadCtx*)tls->unk6A0;
+        threadCtx = (Struct_1408c7f50_threadCtx*)tls->currentThread;
     }
     refPair.ptr = (char*)actor;
 
@@ -184,7 +184,7 @@ void CombatBehaviorSearchCenter::Enter() {
                 pos.x = query.data[0];
                 pos.y = query.data[1];
                 pos.z = query.data[2];
-                Struct_1408c7f50_curCtx* curCtx = (Struct_1408c7f50_curCtx*)tls->unk6A0;  // src: GUESS (medium) per-thread context
+                Struct_1408c7f50_curCtx* curCtx = (Struct_1408c7f50_curCtx*)tls->currentThread;  // src: GUESS (medium) per-thread context
                 Opaque_1408c7f50_curObj* curObj = (Opaque_1408c7f50_curObj*)((Struct_1408c7f50_unk158_2*)curCtx->controller)->combatController;  // src: GUESS (low) owner object
                 if (((CombatController*)curObj)->CheckMovement((Struct_1408c78c0*)&pos.x, 0.0f)) {
                     volatile long* pathRes = (volatile long*)CombatPathUtilities_CreatePath_ecad0((char*)actor, (int*)&pos.x, fCombatSearchCenterRadius, 1);  // src: GUESS (medium) path result
@@ -196,7 +196,7 @@ void CombatBehaviorSearchCenter::Enter() {
     }
 
     if (*out == nullptr) {
-        char* curCtx = (char*)tls->unk6A0;  // src: GUESS (medium) per-thread context
+        char* curCtx = (char*)tls->currentThread;  // src: GUESS (medium) per-thread context
         CombatBehaviorThread_SetStatus(curCtx, (char*)1);
         CombatBehaviorThread_Ascend(curCtx);
     }

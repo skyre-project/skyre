@@ -200,7 +200,7 @@ namespace {
 // Struct_14125e550_arr3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125e550_arr3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char reference[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14125e550_arr3) == 0x10, "Struct_14125e550_arr3 layout");
 }
@@ -505,7 +505,7 @@ void BSPlatform__BSUserContent::Reset() {
     if (arr3) {
         uint32_t count = this->unk228.size;
         if (count) {
-            RefObj** cur = (RefObj**)&arr3->unk08;
+            RefObj** cur = (RefObj**)&arr3->reference;
             uint64_t n = count;
             do {
                 ReleaseRef(*cur);

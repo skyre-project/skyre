@@ -7,13 +7,13 @@
 namespace {
 // Struct_1404c3850_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404c3850_smartPtr {
-    void* unk00;  // 00
+    void* door;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c3850_smartPtr) == 0x8, "Struct_1404c3850_smartPtr layout");
 }
 
 extern "C" void sub_1404c3850(Struct_1404c3850_smartPtr* smartPtr /* src: GUESS (high) */) {
-    PathingDoor* obj = (PathingDoor*)smartPtr->unk00;  // src: GUESS (medium) [retyped obj -> PathingDoor: GUESS (confidence: medium), read off the code]
+    PathingDoor* obj = (PathingDoor*)smartPtr->door;  // src: GUESS (medium) [retyped obj -> PathingDoor: GUESS (confidence: medium), read off the code]
     if (obj && _InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
         ((PolymorphicObject*)obj)->DeletingDtor(1);
 }

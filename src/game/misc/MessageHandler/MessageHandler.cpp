@@ -11,7 +11,7 @@ namespace {
 // Struct_140fdc660_subobject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fdc660_subobject {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fdc660_subobject) == 0x18, "Struct_140fdc660_subobject layout");
 }
@@ -91,7 +91,7 @@ MessageHandler* MessageHandler::Construct(char flag /* src: GUESS (medium) */) {
         BSTArrayHeapAllocator_ctor(subobject);
     } catch (...) { throw; }
     try {
-        BSTArrayBase_ctor(&subobject->unk10);
+        BSTArrayBase_ctor(&subobject->arraySize);
     } catch (...) { throw; }
     ((char*)this)[0x20] = flag;  // +0x20 flag
     g_pCondDelObj = (char*)this;  // publish singleton

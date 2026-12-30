@@ -18,7 +18,7 @@ namespace {
 // Struct_14047b5c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047b5c0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14047b5c0_node) == 0x10, "Struct_14047b5c0_node layout");
@@ -77,7 +77,7 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
 
         if (rem > 0.0f) {
             Struct_14047b5c0_node* node = (Struct_14047b5c0_node*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, ctx->params->unk10);  // src: GUESS (low)
-            bool flag = node ? (((node->unk08) >> 1) & 1) != 0 : false;  // src: GUESS (low)
+            bool flag = node ? (((node->flags) >> 1) & 1) != 0 : false;  // src: GUESS (low)
             if (!PatrolActorPackageData_SetNextReferenceForPatrol(pathCtx->patrolData, flag, (char)(nullptr))) {
                 pathCtx->isPatrolDone = 1;
                 BGSProcessContext_SetNodeSucceeded(ctx);

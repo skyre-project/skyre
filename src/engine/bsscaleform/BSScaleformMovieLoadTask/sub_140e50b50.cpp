@@ -10,7 +10,7 @@ struct BSScaleformLoadedMovieRecord;
 namespace {
 // Struct_140e50b50_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e50b50_self_2 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     long long entryArray;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x80];
@@ -51,7 +51,7 @@ extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 
 extern "C" GVClass_141a3f438* sub_140e50b50(GVClass_141a3f438* self /* src: GUESS (high) */, int deleteFlags /* src: GUESS (medium) */) {
-    (((Struct_140e50b50_self_2*)self)->unk00) = GFxTextEditorKit_vftable;
+    (((Struct_140e50b50_self_2*)self)->vtbl) = GFxTextEditorKit_vftable;
     BSScaleformLoadedMovieRecord* loadedObj = (BSScaleformLoadedMovieRecord*)Scaleform_Render_Text_DocView_CreateHighlighterManager(*(void**)((char*)(self->unk18) + 0x10));  // src: GUESS (medium)
     unsigned int* cursor = &((Struct_140e50b50_self_2*)self)->highlighterIds;  // src: GUESS (medium)
     int remaining = 10;  // src: GUESS (medium)

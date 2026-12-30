@@ -8,7 +8,7 @@ namespace {
 // Struct_140ffc200_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ffc200_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ffc200_self) == 0x18, "Struct_140ffc200_self layout");
@@ -24,7 +24,7 @@ extern "C" void sub_140ffc200(Struct_140ffc200_self* self /* src: GUESS (high) *
         if (pivot != 0)
             sub_140ffc200(self, a, lo, pivot - 1);
         // self+0x10 is an element count; the sort range ends at count - 1
-        unsigned count = self->unk10 - 1;  // src: GUESS (medium)
+        unsigned count = self->count - 1;  // src: GUESS (medium)
         if (pivot >= count)
             return;
         lo = pivot + 1;

@@ -228,7 +228,7 @@ struct Struct_1415f88c0_cur {
     unsigned char _pad_0[0x60];
     unsigned char unk60;  // 60
     unsigned char _pad_61[0x8];
-    unsigned char unk69;  // 69
+    unsigned char isEnabled;  // 69  src: GUESS (medium)
     unsigned char _pad_6A[0x106];
 };
 static_assert(sizeof(Struct_1415f88c0_cur) == 0x170, "Struct_1415f88c0_cur layout");
@@ -813,7 +813,7 @@ void LoadOrder::ApplyIfChanged() {
             if (*(unsigned long long*)cur >= 0x10u)
                 keyA = *(char**)keyA;
             size_t keyLen = *(size_t*)((long long)cur - 8);  // src: GUESS (medium) key length of A record
-            if (keyLen != *(size_t*)(delta + (long long)cur - 8) || crt_memcmp(keyA, keyB, keyLen) || cur->unk69 != *(unsigned char*)(delta + (long long)cur + 0x69) || cur->unk60 != *(unsigned char*)(delta + (long long)cur + 0x60)) {
+            if (keyLen != *(size_t*)(delta + (long long)cur - 8) || crt_memcmp(keyA, keyB, keyLen) || cur->isEnabled != *(unsigned char*)(delta + (long long)cur + 0x69) || cur->unk60 != *(unsigned char*)(delta + (long long)cur + 0x60)) {
                 SubmitLoadOrder(recordsA);
                 return;
             }

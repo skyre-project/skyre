@@ -6,7 +6,7 @@
 namespace {
 // Struct_1414626a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414626a0_a1 {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC8];
@@ -33,7 +33,7 @@ extern "C" char DAT_141ae63e8[];
 
 extern "C" void sub_1414626a0(Struct_1414626a0_a1* socketTask) {
     try {
-        socketTask->unk00 = bnet_SocketTask_vftable;
+        socketTask->vtbl = bnet_SocketTask_vftable;
         socketTask->jobCollectionVtable = bnet_SocketTask_vftable_for_IJobCollection;
         socketTask->operationHost = bnet_SocketTask_vftable_for_AsyncOperationHost;
         sub_141465ce0(&socketTask->operationHost);

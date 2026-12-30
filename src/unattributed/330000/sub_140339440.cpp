@@ -10,7 +10,7 @@ namespace {
 // Struct_140339440_typedObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140339440_typedObj {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140339440_typedObj) == 0x100, "Struct_140339440_typedObj layout");
 }
@@ -28,11 +28,11 @@ extern "C" char sub_140339440(TESObjectREFR* self /* src: GUESS (low) */, long l
         if (((char*)self)[0x1A] == 0x3E)
             typedObj = (Struct_140339440_typedObj*)self;
         if (typedObj) {
-            if (sub_1407232d0(typedObj->unkF8) == expectedId)
+            if (sub_1407232d0(typedObj->currentProcess) == expectedId)
                 *((long long*)outResult) = 0x3FF0000000000000LL;  // 1.0 as double
             // per-thread block; byte at +0x600 is the debug-log flag
             ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-            if (tlsBlock->unk600)
+            if (tlsBlock->systemOutput)
                 ConsoleLog_PrintLine(g_pConsoleLog, str_TheLastIdlePlayedWasD, *(double*)outResult);
         }
     }

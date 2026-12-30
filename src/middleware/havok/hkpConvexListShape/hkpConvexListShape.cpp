@@ -133,7 +133,7 @@ namespace {
 // Struct_140b459c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b459c0_a1 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b459c0_a1) == 0x30, "Struct_140b459c0_a1 layout");
 }
@@ -316,6 +316,6 @@ void* hkpConvexListShape::getContainer_140b459c0() {
     SKD_FN(140b459c0);
     Struct_140b459c0_a1* self = (Struct_140b459c0_a1*)this;
     if (self)
-        return &self->unk28;
+        return &self->shapeContainer;
     return nullptr;
 }

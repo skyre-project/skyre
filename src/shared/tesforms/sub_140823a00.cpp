@@ -8,7 +8,7 @@ struct Struct_140823a00_cursor {
     unsigned char _pad_0[0x8];
     unsigned int valueBuffer;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140823a00_cursor) == 0x18, "Struct_140823a00_cursor layout");
 }
@@ -40,7 +40,7 @@ extern "C" unsigned long long sub_140823a00(clib::BSTScatterTable* table /* src:
         do {
             if ((unsigned long long)cursor >= tableEnd)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 foundLive = 1;
             else
                 ++cursor;
@@ -61,7 +61,7 @@ extern "C" unsigned long long sub_140823a00(clib::BSTScatterTable* table /* src:
         // skip to the next live entry (non-null +0x10)
         do
             ++cursor;
-        while ((unsigned long long)cursor < tableEnd && !cursor->unk10);
+        while ((unsigned long long)cursor < tableEnd && !cursor->next);
     }
     return end;  // src: GUESS (low)
 }

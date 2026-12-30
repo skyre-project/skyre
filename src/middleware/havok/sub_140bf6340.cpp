@@ -9,7 +9,7 @@ namespace {
 // Struct_140bf6340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf6340_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* skeleton;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x78];
     void* ref;  // B8  src: GUESS (low)
 };
@@ -31,7 +31,7 @@ extern "C" void sub_140bf6340(Struct_140bf6340_a1* self /* src: GUESS (high) */,
         hkMemoryAllocator* obj = value->heap;
         hkaDefaultAnimationControlMapperData* mapperData = (hkaDefaultAnimationControlMapperData*)obj->blockAlloc(0x48);
         mapperData->memSizeAndFlags = 0x48;
-        self->ref = hkaDefaultAnimationControlMapperData_ctor(mapperData, mapper, self->unk38);
+        self->ref = hkaDefaultAnimationControlMapperData_ctor(mapperData, mapper, self->skeleton);
     } else {
         self->ref = 0;
     }

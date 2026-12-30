@@ -11,7 +11,7 @@ struct Struct_1406bac20_obj;
 namespace {
 // Struct_1406bac20_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bac20_slot {
-    Struct_1406bac20_obj* unk00;  // 00
+    Struct_1406bac20_obj* refTarget;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bac20_slot) == 0x8, "Struct_1406bac20_slot layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1406bac20_slot) == 0x8, "Struct_1406bac20_slot layou
 extern "C" long long sub_1406bac20(Struct_1406bac20_slot* slot /* src: GUESS (high) */) {
     long long ret = 0;  // src: GUESS (medium)
     try {
-        char* obj = (char*)slot->unk00;  // src: GUESS (medium)
+        char* obj = (char*)slot->refTarget;  // src: GUESS (medium)
         if (obj) {
             // Atomically decrement the refcount at +8; the old value decides whether to destroy.
             ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)(obj + 8), -1);

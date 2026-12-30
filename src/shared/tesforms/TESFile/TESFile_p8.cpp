@@ -24,7 +24,7 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 namespace {
 // Struct_1401cc4e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401cc4e0_node {
-    void* unk00;                        // 00
+    void* masterName;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401cc4e0_node) == 0x10, "Struct_1401cc4e0_node layout");
@@ -122,8 +122,8 @@ unsigned long long TESFile::CheckMastersPresent() {
     Struct_1401cc4e0_node* node = (Struct_1401cc4e0_node*)&this->masters;  // src: GUESS (medium) list head at masters
     if (node == 0) return 1;
     do {
-        if (node->next == 0 && node->unk00 == 0) break;  // empty tail node ends the walk
-        TESFile* found = g_pTESDataHandler->GetListFile((const char*)node->unk00);  // src: GUESS (medium) per-entry check result
+        if (node->next == 0 && node->masterName == 0) break;  // empty tail node ends the walk
+        TESFile* found = g_pTESDataHandler->GetListFile((const char*)node->masterName);  // src: GUESS (medium) per-entry check result
         if (found == 0) return 0;
         node = (Struct_1401cc4e0_node*)node->next;
     } while (node != 0);

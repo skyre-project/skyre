@@ -15,7 +15,7 @@
 namespace {
 // Struct_1403fecb0_unk10_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403fecb0_unk10_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1403fecb0_unk10_el) == 0x10, "Struct_1403fecb0_unk10_el layout");
@@ -264,7 +264,7 @@ long long HavokError::disableReport(const char* path /* src: GUESS (high) */, in
         count = this->disabledReportCount;
         next = count;
     }
-    __m128i* slot = (__m128i*)((Struct_1403fecb0_unk10_el*)this->disabledReports)[count].unk00;  // src: GUESS (medium) (element slot in the array)
+    __m128i* slot = (__m128i*)((Struct_1403fecb0_unk10_el*)this->disabledReports)[count].name;  // src: GUESS (medium) (element slot in the array)
     if (slot) {
         *slot = record;
         next = this->disabledReportCount;

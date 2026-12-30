@@ -38,7 +38,7 @@ namespace {
 // Struct_140421850_DAT_1420aaa40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140421850_DAT_1420aaa40 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140421850_DAT_1420aaa40) == 0xC, "Struct_140421850_DAT_1420aaa40 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140421a40_DAT_1420770b0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140421a40_DAT_1420770b0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140421a40_DAT_1420770b0) == 0xC, "Struct_140421a40_DAT_1420770b0 layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140421ab0_PTR_PTR_1420770b0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140421ab0_PTR_PTR_1420770b0 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140421ab0_PTR_PTR_1420770b0) == 0xC, "Struct_140421ab0_PTR_PTR_1420770b0 layout");
 }
@@ -251,7 +251,7 @@ float GamePlayFormulas::GetRechargeSkillUsage(float baseUsage /* src: GUESS (low
 float GamePlayFormulas::CalculateEnchantingPower(float a, float skill /* src: GUESS (medium) */) {
     SKD_FN(140421850);
     // 14.0f = 0x1418a15dc, 0.0117647061f = 0x1418a15d8
-    float t = ((Struct_140421850_DAT_1420aaa40*)Setting_fEnchantingSkillFactor)->unk08 - kFloat_1_copy10;
+    float t = ((Struct_140421850_DAT_1420aaa40*)Setting_fEnchantingSkillFactor)->settingValue - kFloat_1_copy10;
     float d = (skill - 14.0f) * 0.0117647061f;
     d = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(d), _mm_set_ss(kFloat_0p01_copy3)));
     return (skill * kFloat_0p01_copy3 * t * d + kFloat_1_copy10) * a;
@@ -282,8 +282,8 @@ float GamePlayFormulas::CalculateItemHealthDamageBonus(float value /* src: GUESS
     float rangeMin = one;  // src: GUESS (medium) lower bound of the input range
     float rangeSpan = one;  // src: GUESS (medium) width of the input range
     if (g_pSettingT && g_ExtraTextDisplayData_BuildDisplayName_ptr) {
-        rangeMin = ((Struct_140421a40_DAT_1420770b0*)g_pSettingT)->unk08;
-        rangeSpan = ((Struct_140421a40_DAT_1420770b0*)g_ExtraTextDisplayData_BuildDisplayName_ptr)->unk08 - rangeMin;
+        rangeMin = ((Struct_140421a40_DAT_1420770b0*)g_pSettingT)->settingValue;
+        rangeSpan = ((Struct_140421a40_DAT_1420770b0*)g_ExtraTextDisplayData_BuildDisplayName_ptr)->settingValue - rangeMin;
         if (rangeSpan == 0.0f) {  // avoid dividing by a zero-width range
             rangeSpan = one;
         }
@@ -303,8 +303,8 @@ float GamePlayFormulas::CalculateItemHealthArmorBonus(float value /* src: GUESS 
         rangeMin = 1.0f;
         rangeSpan = 1.0f;
     } else {
-        rangeMin = ((Struct_140421ab0_PTR_PTR_1420770b0*)PTR_PTR_1420770b0)->unk08;
-        rangeSpan = ((Struct_140421ab0_PTR_PTR_1420770b0*)PTR_PTR_142077128)->unk08 - rangeMin;
+        rangeMin = ((Struct_140421ab0_PTR_PTR_1420770b0*)PTR_PTR_1420770b0)->settingValue;
+        rangeSpan = ((Struct_140421ab0_PTR_PTR_1420770b0*)PTR_PTR_142077128)->settingValue - rangeMin;
         if (rangeSpan == 0.0f) rangeSpan = 1.0f;
     }
     float result = ((value - rangeMin) / rangeSpan) * (fSmithingArmorMax - 1.0f) + 1.0f;  // src: GUESS (medium)

@@ -39,7 +39,7 @@ namespace {
 // Struct_140347680_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140347680_self {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int refObjectCount;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140347680_self) == 0x44, "Struct_140347680_self layout");
 }
@@ -194,7 +194,7 @@ char ScriptCompileData::VerifyReferencedObjectList() {
 void* ScriptCompileData::GetReferencedObject_140347680(unsigned int index) {
     SKD_FN(140347680);
     Struct_140347680_self* self = (Struct_140347680_self*)this;
-    if (!index || index > self->unk40)
+    if (!index || index > self->refObjectCount)
         return 0;
 
     ListNode* node = (ListNode*)((ScriptCompileData*)self)->listRefObjects;

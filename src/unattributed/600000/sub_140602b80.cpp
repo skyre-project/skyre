@@ -15,7 +15,7 @@ namespace {
 struct Struct_140602b80_indexList {
     long long indexBase;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140602b80_indexList) == 0x18, "Struct_140602b80_indexList layout");
@@ -56,7 +56,7 @@ extern "C" long long sub_140602b80(volatile int** refHolder /* src: GUESS (mediu
             char* scratch = (char*)heap->Allocate(0xC * vertexCount, 8);  // src: GUESS (medium)
             Opaque_140602b80_dynData* dynData = (Opaque_140602b80_dynData*)BSDynamicTriShape_LockDynamicDataForRead(geom);  // src: GUESS (medium)
             BSGraphics_CopyVec4ArrayToVec3Array(dynData, scratch, vertexCount);
-            for (unsigned i = 0; i < indexList->unk10; ++i) {
+            for (unsigned i = 0; i < indexList->count; ++i) {
                 long long offset = 0x1CLL * i;  // src: GUESS (medium)
                 long long indexBase = indexList->indexBase;  // src: GUESS (medium)
                 unsigned vertIdx = *(unsigned*)(offset + indexBase);  // src: GUESS (medium)

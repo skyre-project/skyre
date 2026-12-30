@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_1410b6990_data) == 0x40, "Struct_1410b6990_data layo
 namespace {
 // Struct_1410b6990_blk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b6990_blk {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char cinfo[0x8];           // 08  src: GUESS (medium)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -150,7 +150,7 @@ void** bhkBallSocketConstraintChain::Destruct(__int64 freeFlags /* src: GUESS (l
 void** bhkBallSocketConstraintChain::CreateChainData(void* owner /* src: GUESS (low) */) {
     SKD_FN(1410b6880);
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
-    int* tagSlot = (int*)&tlsArray[g_tls_index]->allocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tlsArray[g_tls_index]->memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot);  // src: GUESS (medium) RAII tag set for the scope
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -199,7 +199,7 @@ bhkSerializable* bhkBallSocketConstraintChain::GetOrCreateCinfo(bool* created /*
         blk->unk28 = 0;
         blk->unk30 = 0;
         blk->unk34 = 0x80000000u;
-        blk->unk00 = vtbl_141a8e658;
+        blk->vtbl = vtbl_141a8e658;
         blk->pivots = 0;
         blk->pivotCount = 0;
         blk->pivotCapacity = 0x80000000u;

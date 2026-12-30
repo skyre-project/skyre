@@ -11,7 +11,7 @@ namespace {
 // Struct_140ef3c00_DAT_14331d888: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef3c00_DAT_14331d888 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* next;  // 38  src: GUESS (low) (field of NiTexture)
 };
 static_assert(sizeof(Struct_140ef3c00_DAT_14331d888) == 0x40, "Struct_140ef3c00_DAT_14331d888 layout");
 }
@@ -37,7 +37,7 @@ NiSourceTexture* NiSourceTexture::Construct() {
     EnterCriticalSection(g_NiSourceTexture_ctor_data);
     if (g_pNiTexture == 0) g_pNiTexture = (char*)this;
     if (g_pNiSourceTexture != 0) {
-        ((Struct_140ef3c00_DAT_14331d888*)g_pNiSourceTexture)->unk38 = (char*)this;
+        ((Struct_140ef3c00_DAT_14331d888*)g_pNiSourceTexture)->next = (char*)this;
         this->prev = (NiTexture*)g_pNiSourceTexture;
     } else {
         this->prev = nullptr;

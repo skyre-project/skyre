@@ -83,7 +83,7 @@ namespace {
 // Struct_1406cbd70_unkD0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406cbd70_unkD0 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* graphManagerHolder;  // 38  src: GUESS (medium)
 };
 }
 
@@ -100,7 +100,7 @@ namespace {
 // Struct_1406cbab0_weaponInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406cbab0_weaponInfo {
     unsigned char _pad_0[0x19D];
-    unsigned char unk19D;  // 19D
+    unsigned char weaponType;  // 19D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406cbab0_weaponInfo) == 0x19E, "Struct_1406cbab0_weaponInfo layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_1406cc490_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406cc490_p {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406cc490_p) == 0x1B, "Struct_1406cc490_p layout");
 }
@@ -122,7 +122,7 @@ namespace {
 // Struct_1406cc990_actorSource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cc990_actorSource {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406cc990_actorSource) == 0xC0, "Struct_1406cc990_actorSource layout");
 }
@@ -529,7 +529,7 @@ namespace {
 // Struct_1406d31f0_fetched: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d31f0_fetched {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int riderHandle;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d31f0_fetched) == 0x18, "Struct_1406d31f0_fetched layout");
 }
@@ -546,7 +546,7 @@ namespace {
 // Struct_1406d3ad0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d3ad0_p {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d3ad0_p) == 0x1B, "Struct_1406d3ad0_p layout");
 }
@@ -591,7 +591,7 @@ namespace {
 // Struct_1406d5550_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d5550_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1406d5550_DAT_14219e5c0) == 0x164, "Struct_1406d5550_DAT_14219e5c0 layout");
 }
@@ -599,7 +599,7 @@ namespace {
 // Struct_1406d5550_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d5550_self {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d5550_self) == 0xA8, "Struct_1406d5550_self layout");
 }
@@ -729,7 +729,7 @@ namespace {
 // Struct_1406d8ac0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d8ac0_result {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* currentPackage;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406d8ac0_result) == 0x28, "Struct_1406d8ac0_result layout");
 }
@@ -893,7 +893,7 @@ static_assert(sizeof(Struct_1406c8d50_record) == 0x30, "Struct_1406c8d50_record 
 namespace {
 // Struct_1406c8d50_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406c8d50_refObj {
-    long long unk00;  // 00
+    long long vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0xF0];
     Struct_1406c8d50_unkF8* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
@@ -916,7 +916,7 @@ bool Actor::IsAttackReady() {
         if (weapon) {
             TESBoundObject* weaponInfo = weapon->object;  // src: GUESS (low)
             if (weaponInfo) {
-                unsigned char typeCode = ((Struct_1406cbab0_weaponInfo*)weaponInfo)->unk19D;  // src: GUESS (medium)
+                unsigned char typeCode = ((Struct_1406cbab0_weaponInfo*)weaponInfo)->weaponType;  // src: GUESS (medium)
                 // type codes 7 and 9 both map to the alternate expected value
                 if (((unsigned char)(typeCode - 7) & 0xFD) == 0)
                     expectedCode = 0xD;
@@ -990,7 +990,7 @@ unsigned char Actor::GetFixedStringBoolFlag() {
     unsigned char result = 0;  // src: GUESS (medium) output byte written by the dispatched call
     FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (high) FixedStrings singleton, per known callee name
     // Embedded object at +0x38; its vtable slot 0x90 (index 0x12) is called. Slot name unknown.
-    ((IAnimationGraphManagerHolder*)(&(((Struct_1406cbd70_unkD0*)this)->unk38)))->GetGraphVariableImpl3(&strings->bEquipOK, &result);
+    ((IAnimationGraphManagerHolder*)(&(((Struct_1406cbd70_unkD0*)this)->graphManagerHolder)))->GetGraphVariableImpl3(&strings->bEquipOK, &result);
     return result;
 }
 
@@ -1008,7 +1008,7 @@ Character* Actor::FindMeleeTarget() {
     char inCombat = this->IsInCombat();  // src: GUESS (high)
     if (inCombat == 0 && h.p != 0) {
         result = 0;
-        if (((Struct_1406cc490_p*)h.p)->unk1A == '>') result = (Character*)h.p;
+        if (((Struct_1406cc490_p*)h.p)->formType == '>') result = (Character*)h.p;
         if (result != 0) return result;
     }
     long long* ctxPtr;  // src: GUESS (medium)
@@ -1043,7 +1043,7 @@ void Actor::DoCombatSpellApply(SpellItem* actor /* src: GUESS (medium) */, TESFo
             if (actorSource == 0) {
                 chancePct = 100;
             } else {
-                char* subObj = (char*)&actorSource->unkB8;  // src: GUESS (medium)
+                char* subObj = (char*)&actorSource->actorValueOwner;  // src: GUESS (medium)
                 float chanceF = ((ActorValueOwner*)subObj)->GetActorValue(0x2d);  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
                 chancePct = chanceF;
             }
@@ -1352,7 +1352,7 @@ unsigned* Actor::GetRiderHandle(unsigned* outValue /* src: GUESS (medium) */) {
         // sub_1402e6710 is Actor::TryGetMountHandle.
         if (canFetch && ((bool (*)(Actor* self, long long* p))TESObjectREFR_GetInteraction)(this, (long long*)&fetched)) {
             ref = (long long)fetched;
-            *outValue = fetched->unk14;
+            *outValue = fetched->riderHandle;
         } else {
             ref = (long long)fetched;
         }
@@ -1381,7 +1381,7 @@ void Actor::HandleFailedInteractionPackage() {
         ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(refKey, &refHandle.p);
         Actor* target = 0;  // src: GUESS (medium) (other actor-ref candidate)
         if (refHandle.p != 0) {
-            if (((Struct_1406d3ad0_p*)refHandle.p)->unk1A == '>') target = (Actor*)refHandle.p;
+            if (((Struct_1406d3ad0_p*)refHandle.p)->formType == '>') target = (Actor*)refHandle.p;
             if (target != 0 && ((target->boolFlags >> 1) & 1) != 0) {
                 Actor_SetMountDismount(this, 0);
                 Actor_SetMountDismount(target, 0);
@@ -1509,8 +1509,8 @@ void Actor::Eat(char* alchemyItem /* src: GUESS (medium) */, ExtraDataList* extr
         MagicCaster* magicCaster = (MagicCaster*)(((void* (*)(void*, int))(*(const TESObjectREFR_vtbl**)this)->GetMagicCaster)(this, 3));  // src: GUESS (medium)
         magicCaster->ProcessQuickRelease((long long*)alchemyItem, 0, 0, 0);
         ((TESObjectREFR*)this)->RemoveItem((unsigned int*)&knownEffectMask, (TESForm*)alchemyItem, 1, 0, (long long)extraData, 0, 0, 0);
-        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && ((Struct_1406d5550_DAT_14219e5c0*)UI_pInstance)->unk160 > 0)
-            MagicTarget_StartSpell(((Struct_1406d5550_self*)this)->unkA0, alchemyItem);
+        if (((char*)this) == ((char*)TESObjectREFR_pPlayerRefr) && ((Struct_1406d5550_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0)
+            MagicTarget_StartSpell(((Struct_1406d5550_self*)this)->magicTarget, alchemyItem);
         IngredientItem_fSkillUseModifier = savedScale;
     }
 }
@@ -1854,7 +1854,7 @@ long long Actor::CleanupCommandedActor(ActiveEffect* apActiveEffect /* name src:
         Actor_RemoveSpell(this, form);
     unsigned long long result = (unsigned long long)this->currentProcess;  // src: GUESS (medium)
     if (result) {
-        TESPackage* obj = (TESPackage*)(((Struct_1406d8ac0_result*)result)->unk20);  // src: GUESS (low)
+        TESPackage* obj = (TESPackage*)(((Struct_1406d8ac0_result*)result)->currentPackage);  // src: GUESS (low)
         if (obj)
             result = (unsigned)TESPackage_SetScriptPackage(obj, 0);
     }
@@ -2236,7 +2236,7 @@ long long Actor::AreCombatTargetsInCombatantFaction() {
                 unsigned char passed;  // src: GUESS (medium) item pass result
                 Struct_1406c8d50_record* record;  // src: GUESS (medium) record of refObj[0x1f]
                 if (refObj->currentProcess == 0 || (record = (refObj->currentProcess)->unk50) == 0 || ((~(unsigned char)(record->otherFlags >> 0x1b)) & 1) != 0)
-                    passed = (*(unsigned char (**)(void*))(refObj->unk00 + 0x698))(refObj);
+                    passed = (*(unsigned char (**)(void*))(refObj->vtbl + 0x698))(refObj);
                 else
                     passed = (unsigned char)(record->flags >> 3) & 1;
                 if (passed == 0) return 0;

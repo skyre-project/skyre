@@ -15,9 +15,9 @@ namespace {
 // Struct_140575bd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140575bd0_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140575bd0_self) == 0x18, "Struct_140575bd0_self layout");
 }
@@ -29,8 +29,8 @@ extern "C" unsigned sub_140575bd0(Struct_140575bd0_self* self, unsigned long lon
     void* allocator[4];
     allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator[1] = self;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, (IAllocatorFunctor*)allocator,
-                                                 self->unk08, 0x10);
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&self->count, (IAllocatorFunctor*)allocator,
+                                                 self->capacity, 0x10);
     unsigned long long* newElement = (unsigned long long*)&((Struct_140575bd0_self_el*)(*(char**)self))[(unsigned long long)idx];
     newElement[0] = 0;
     newElement[1] = 0;

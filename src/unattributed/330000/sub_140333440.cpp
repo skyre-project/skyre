@@ -25,7 +25,7 @@ extern "C" char sub_140333440(TESObjectREFR* self /* src: GUESS (low) */, char* 
     }
     // per-thread debug-enable flag at offset 0x600 of the TLS block
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tlsBase->unk600)
+    if (tlsBase->systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetShouldHelp >> %i", (int)flag);
     return 1;
 }

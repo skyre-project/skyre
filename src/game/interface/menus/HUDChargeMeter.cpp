@@ -12,7 +12,7 @@ namespace {
 // Struct_140938520_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140938520_payload {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int messageType;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140938520_payload) == 0x14, "Struct_140938520_payload layout");
 }
@@ -201,7 +201,7 @@ bool HUDChargeMeter::ProcessMessage(UIMessage* message__p /* src: GUESS (medium)
     // Only handle the fade message when the movie view exists and the message type matches.
     if (this->view && message && message->type == 0) {
         IUIMessageData* payload = message->data;  // src: GUESS (low)
-        if (payload && ((Struct_140938520_payload*)payload)->unk10 == 0x19 && (this->root.type & 0x8f) == 8) {
+        if (payload && ((Struct_140938520_payload*)payload)->messageType == 0x19 && (this->root.type & 0x8f) == 8) {
             GFxValue_ObjectInterface_Invoke((void**)this->root.objectInterface, (char*)this->root.value, 0, str_FadeOutChargeMeters, 0, 0,
                                             (this->root.type & 0x8f) == 8);
             (*(unsigned int*)&HUDChargeMeter_fPlayerLeftEnchantedItemCharge) = 0x7F7FFFFF;

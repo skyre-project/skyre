@@ -8,7 +8,7 @@ namespace {
 // Struct_1413962f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413962f0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* notificationUser;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413962f0_a1) == 0x10, "Struct_1413962f0_a1 layout");
 }
@@ -54,7 +54,7 @@ struct RequestCopy {
 
 extern "C" void sub_1413962f0(Struct_1413962f0_a1* owner /* src: GUESS (low) */, const RequestCopy* snapshot /* src: GUESS (low) */) {
     RequestCopy local(*snapshot);
-    void* target = owner->unk08;
+    void* target = owner->notificationUser;
     if (local.f10) {
         void* data = local.buf.inlineBuf;
         if (local.buf.ptr2 != local.buf.ptr0) {

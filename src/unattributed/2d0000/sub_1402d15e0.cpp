@@ -6,7 +6,7 @@ namespace {
 // Struct_1402d15e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d15e0_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* hashTable;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d15e0_self) == 0x18, "Struct_1402d15e0_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" void sub_1402d15e0(Struct_1402d15e0_self* self /* src: GUESS (high) *
     try {
         *(void**)self = NiTMapBase_BSUntypedPointerHandle_20_6_vftable;
         BSTHashMap_Clear_d5c50(self);
-        crt_NiFree(self->unk10);
+        crt_NiFree(self->hashTable);
     } catch (...) {
         throw;
     }

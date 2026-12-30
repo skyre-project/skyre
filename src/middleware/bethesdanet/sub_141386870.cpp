@@ -5,7 +5,7 @@ namespace {
 // Struct_141386870_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141386870_v1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141386870_v1) == 0x18, "Struct_141386870_v1 layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_141386870(Struct_141386870_a1* self /* src: GUESS (medium) *
     try {
         Struct_141386870_v1* lockedObject = (Struct_141386870_v1*)self->lockedObject;
         if (lockedObject)
-            ((void (*)(void*))bnet_CriticalSection_Unlock)(&lockedObject->unk10);
+            ((void (*)(void*))bnet_CriticalSection_Unlock)(&lockedObject->lock);
     } catch (...) {
         throw;
     }

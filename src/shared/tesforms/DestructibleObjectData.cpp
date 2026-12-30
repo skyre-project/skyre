@@ -8,7 +8,7 @@
 namespace {
 // Struct_1401d25e0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d25e0_ref {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
@@ -54,7 +54,7 @@ long long DestructibleObjectData::Destruct_1401d25e0() {
     if (ref) {
         remaining = (unsigned)_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);
         if ((int)remaining == 1)
-            return (*(long long (**)(void*, int))(ref->unk00))(ref, 1);
+            return (*(long long (**)(void*, int))(ref->vtbl))(ref, 1);
     }
     return remaining;  // src: GUESS (low)
 }

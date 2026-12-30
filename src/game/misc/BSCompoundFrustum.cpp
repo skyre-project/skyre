@@ -96,7 +96,7 @@ static_assert(sizeof(Struct_140ff7df0_functionOperators_data_el) == 0xC, "Struct
 namespace {
 // Struct_140ff7ce0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff7ce0_data_el {
-    unsigned int unk00;  // 00
+    unsigned int operatorType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
 };
 static_assert(sizeof(Struct_140ff7ce0_data_el) == 0xC, "Struct_140ff7ce0_data_el layout");
@@ -383,7 +383,7 @@ extern "C" float* NiCamera_ComputeFrustumPlanes(void*, const void*, const void*)
 namespace {
 // Struct_140ff7d30_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff7d30_data_el {
-    int unk00;  // 00
+    int operatorType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
 };
 static_assert(sizeof(Struct_140ff7d30_data_el) == 0xC, "Struct_140ff7d30_data_el layout");
@@ -662,7 +662,7 @@ void BSCompoundFrustum::StartGroupIntersection() {
         BSTArray_SetSize_f99b0(&this->functionOperators, (int)this->functionOperators.size + 10);  // BSTArrayBase::SetSize
         entryCount = this->freeOp;
     }
-    ((Struct_140ff7ce0_data_el*)this->functionOperators.data)[(unsigned long long)entryCount].unk00 = 4;  // write type=4 into the new 12-byte entry
+    ((Struct_140ff7ce0_data_el*)this->functionOperators.data)[(unsigned long long)entryCount].operatorType = 4;  // write type=4 into the new 12-byte entry
     *(int*)&this->freeOp += 1;
 }
 
@@ -676,7 +676,7 @@ void BSCompoundFrustum::EndGroup() {
         entryCount = this->freeOp;
     }
     *((char*)&this->prethreaded) = 0;
-    ((Struct_140ff7ce0_data_el*)this->functionOperators.data)[(unsigned long long)entryCount].unk00 = 6;
+    ((Struct_140ff7ce0_data_el*)this->functionOperators.data)[(unsigned long long)entryCount].operatorType = 6;
     *(int*)&this->freeOp += 1;
 }
 
@@ -934,7 +934,7 @@ void BSCompoundFrustum::StartGroupUnion() {
     // clear the flag byte at +0xc5 before writing the new entry
     this->prethreaded = 0;
     // write tag 5 into the new 12-byte slot at the end of the array
-    ((Struct_140ff7d30_data_el*)this->functionOperators.data)[(unsigned long long)count].unk00 = 5;
+    ((Struct_140ff7d30_data_el*)this->functionOperators.data)[(unsigned long long)count].operatorType = 5;
     this->freeOp = (int)this->freeOp + 1;
 }
 

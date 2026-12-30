@@ -5,8 +5,8 @@ namespace {
 // Struct_1411a6590_seg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a6590_seg {
     unsigned char _pad_0[0x38];
-    long long unk38;                    // 38
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    long long baseAddress;                    // 38  src: GUESS (medium)
+    unsigned char bitSet[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a6590_seg) == 0x48, "Struct_1411a6590_seg layout");
 }
@@ -14,5 +14,5 @@ extern "C" long long GHeapBitSet2_GetBlockSize(void* p, long long v);  // 1411a6
 
 extern "C" long long sub_1411a6590(long long* allocator /* src: GUESS (low) */, Struct_1411a6590_seg* seg /* name src: FO4_PDB */, long long ptr /* name src: FO4_PDB */) {
     long long sh = *allocator;
-    return GHeapBitSet2_GetBlockSize(&seg->unk40, (ptr - seg->unk38) >> sh) << sh;
+    return GHeapBitSet2_GetBlockSize(&seg->bitSet, (ptr - seg->baseAddress) >> sh) << sh;
 }

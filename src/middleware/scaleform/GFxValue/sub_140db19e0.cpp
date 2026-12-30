@@ -8,7 +8,7 @@ namespace {
 // Struct_140db19e0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db19e0_v2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char stringValue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db19e0_v2) == 0x50, "Struct_140db19e0_v2 layout");
 }
@@ -44,7 +44,7 @@ extern "C" void sub_140db19e0(GASFnCall* object /* src: GUESS (low) */) {
         return;
     }
     Struct_140db19e0_v2* unk10 = (Struct_140db19e0_v2*)object->ThisPtr;
-    char* stringBase = unk10 ? (char*)&unk10->unk48 : (char*)0x68;
+    char* stringBase = unk10 ? (char*)&unk10->stringValue : (char*)0x68;
     if (object->NArgs >= 1) {
         char* indexArg = GASFnCall_Arg((char*)object, 0);
         int innerIndex = GASValue_ToNumber((Val*)indexArg, (char*)object->Env);

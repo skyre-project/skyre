@@ -48,7 +48,7 @@ struct Out {
 extern "C" BSGraphicsHandleBlock* sub_14100db20(Opaque_14100db20_ctx* ctx /* src: GUESS (low) */, int flags /* src: GUESS (low) */, Opaque_14100db20_unused* unused /* src: GUESS (low) */, int mode /* src: GUESS (medium) */, int extra /* src: GUESS (low) */) {
     unsigned long long tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium)
-    TagGuard tagGuard((unsigned int*)&tlsBlock->allocTag);  // src: GUESS (medium)
+    TagGuard tagGuard((unsigned int*)&tlsBlock->memContext);  // src: GUESS (medium)
     unsigned long long handle = 0;  // src: GUESS (medium)
     BSGraphicsHandleBlock* result = 0;  // src: GUESS (medium)
     Req request;  // src: GUESS (medium)

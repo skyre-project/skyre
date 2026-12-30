@@ -10,7 +10,7 @@ namespace {
 // Struct_14174b300_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14174b300_o {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14174b300_o) == 0x10, "Struct_14174b300_o layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14174b300_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14174b300_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14174b300_p) == 0x28, "Struct_14174b300_p layout");
 }
@@ -30,8 +30,8 @@ extern "C" unsigned int sub_14174b300() {
     try {
         Struct_14174b300_p* p = (Struct_14174b300_p*)spTempConditionsRefG;
         if (p) {
-            Struct_14174b300_o* o = (Struct_14174b300_o*)&p->unk20;
-            unsigned int r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) - 1;
+            Struct_14174b300_o* o = (Struct_14174b300_o*)&p->handleRefObject;
+            unsigned int r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) - 1;
             if ((r & 0x3ff) == 0) {
                 return ((unsigned int (*)(void *))(*(const NiRefObject_vtbl**)o)->DeleteThis)(o);
             }

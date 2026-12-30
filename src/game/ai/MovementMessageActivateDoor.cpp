@@ -19,14 +19,14 @@ namespace {
 // Struct_141217470_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141217470_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1412175d0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1412175d0_self {
-    char* unk00;  // 00
+    char* door;  // 00  src: GUESS (medium)
 };
 }
 
@@ -60,7 +60,7 @@ namespace {
 // Struct_141217470_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141217470_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* movementMessageActivateDoorVtbl;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141217470_self) == 0x20, "Struct_141217470_self layout");
 }
@@ -110,9 +110,9 @@ MovementMessageActivateDoor* MovementMessageActivateDoor::Construct(Struct_14120
     *(long long*)&this->door = (long long)target->ptr;
     // take a reference on the target object when it is non-null
     if (target->ptr)
-        _InterlockedIncrement((volatile long*)&((Struct_141217470_unk00*)target->ptr)->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_141217470_unk00*)target->ptr)->refCount[0]);
     *(void**)self = MovementMessageActivateDoor_vftable;
-    self->unk18 = MovementMessageActivateDoor_vftable_IPathFollowerAction;
+    self->movementMessageActivateDoorVtbl = MovementMessageActivateDoor_vftable_IPathFollowerAction;
     return (MovementMessageActivateDoor*)self;  // src: GUESS (low)
 }
 
@@ -153,7 +153,7 @@ struct Point3 {
 bool MovementMessageActivateDoor::Init(Struct_1412175d0* ctx /* src: GUESS (low) */, float dt /* src: GUESS (low) */, float* outValue /* src: GUESS (medium) */) {
     SKD_FN(1412175d0);
     IPathFollowerAction* self /* src: GUESS (medium) */ = (IPathFollowerAction*)(void*)this;
-    PathingDoor* obj = (PathingDoor*)((Struct_1412175d0_self*)self)[-1].unk00;  // src: GUESS (medium) [retyped obj -> PathingDoor: GUESS (confidence: medium), read off the code]
+    PathingDoor* obj = (PathingDoor*)((Struct_1412175d0_self*)self)[-1].door;  // src: GUESS (medium) [retyped obj -> PathingDoor: GUESS (confidence: medium), read off the code]
     float speed = 0.0f;  // src: GUESS (low)
     if (obj) {
         speed = obj->GetApproachDistance();

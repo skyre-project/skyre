@@ -12,7 +12,7 @@ namespace {
 // Struct_140cc36a0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc36a0_self_2 {
     unsigned char _pad_0[0x46];
-    unsigned short unk46;  // 46
+    unsigned short contactPointId;  // 46  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc36a0_self_2) == 0x48, "Struct_140cc36a0_self_2 layout");
 }
@@ -43,7 +43,7 @@ void hkpGskfAgent::commitPotential_140cc36a0(uint16_t val) {
     int i = 0;
     int64_t count = self->manifold.numContactPoints;
     if (count > 0) {
-        uint16_t* p = &((Struct_140cc36a0_self_2*)self)->unk46;
+        uint16_t* p = &((Struct_140cc36a0_self_2*)self)->contactPointId;
         for (s64 j = 0; j < count; ++j, ++i, p += 4) {
             if (*p == 0xFFFF) {
                 *(uint16_t*)((char*)self + 8LL * i + 0x46) = val;

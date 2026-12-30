@@ -33,7 +33,7 @@ namespace {
 // Struct_1407b9340_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b9340_p {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407b9340_p) == 0x100, "Struct_1407b9340_p layout");
 }
@@ -43,8 +43,8 @@ namespace {
 // Struct_1407b8f70_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b8f70_refObj {
     unsigned char _pad_0[0x20];
-    Struct_1407b8f70_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1407b8f70_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b8f70_refObj) == 0x30, "Struct_1407b8f70_refObj layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_1407b91d0_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b91d0_objA {
     unsigned char _pad_0[0x204];
-    unsigned int unk204;  // 204
+    unsigned int boolFlags;  // 204  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1407b91d0_objA) == 0x208, "Struct_1407b91d0_objA layout");
 }
@@ -179,9 +179,9 @@ void DialoguePackage::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer /* name src: 
     apSaveGameBuffer->WriteTag3((unsigned long long)refObj);
     if (refObj) {
         // Drop our reference; destroy the object when the count reaches a multiple of 0x400.
-        long newRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1) - 1;  // src: GUESS (low)
+        long newRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1;  // src: GUESS (low)
         if ((newRefCount & 0x3ff) == 0)
-            ((NiRefObject*)&refObj->unk20)->DeleteThis();
+            ((NiRefObject*)&refObj->handleRefObject)->DeleteThis();
     }
     apSaveGameBuffer->SaveDataEndian((unsigned*)this + 0x3C, 1u);
     apSaveGameBuffer->SaveDataEndian((char*)this + 0xF1, 1u);
@@ -237,7 +237,7 @@ void DialoguePackage::SetSceneGenerated(char flag /* src: GUESS (medium) */) {
     uint32_t formHandle = this->targetActorHandle;  // src: GUESS (medium)
     LookB handleB(&formHandle);  // src: GUESS (low)
     Actor* targetPtr = (Actor*)handleB.p;  // src: GUESS (medium)
-    if (handleA.p != 0 && targetPtr != 0 && ((Struct_1407b9340_p*)handleA.p)->unkF8 != 0) {
+    if (handleA.p != 0 && targetPtr != 0 && ((Struct_1407b9340_p*)handleA.p)->currentProcess != 0) {
         targetPtr->PutCreatedPackage(this, 0, 1);
         Actor_StopMoving(targetPtr, 1.0f);
     }
@@ -257,7 +257,7 @@ bool DialoguePackage::Update() {
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&self->targetActorHandle, &handleB_ref.p);  // src: GUESS (low)
     Struct_1407b91d0_objA* objB = (Struct_1407b91d0_objA*)handleB_ref.p;  // src: GUESS (medium)
     Struct_1407b91d0_objA* objA = (Struct_1407b91d0_objA*)handleA_ref.p;  // src: GUESS (medium)
-    if (objA && objB && ((objA->unk204 >> 4) & 1) && ((objB->unk204 >> 4) & 1) && ((*(float*)&self->eventWaitTimer) >= 0.0f || (vcall((char*)objA) != 0 && vcall((char*)objB) == vcall((char*)objA))) && (!vcall((char*)objA) || !vcall((char*)objB))) {
+    if (objA && objB && ((objA->boolFlags >> 4) & 1) && ((objB->boolFlags >> 4) & 1) && ((*(float*)&self->eventWaitTimer) >= 0.0f || (vcall((char*)objA) != 0 && vcall((char*)objB) == vcall((char*)objA))) && (!vcall((char*)objA) || !vcall((char*)objB))) {
         // Gate passed: decrement the float at +0xF4 by the global constant.
         (*(float*)&self->eventWaitTimer) = (*(float*)&self->eventWaitTimer) - *(float*)appTimer_2;
     } else {

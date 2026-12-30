@@ -7,7 +7,7 @@ namespace {
 // Struct_140b4b1f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b4b1f0_v2 {
     unsigned char _pad_0[0xF8];
-    int unkF8;  // F8
+    int lockCount;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4b1f0_v2) == 0xFC, "Struct_140b4b1f0_v2 layout");
 }
@@ -23,7 +23,7 @@ struct TagArg {
 
 extern "C" void sub_140b4b1f0(hkpEntity* entity /* src: GUESS (high) */) {
     Struct_140b4b1f0_v2* v2 = (Struct_140b4b1f0_v2*)entity->world;
-    if (!v2 || v2->unkF8 == 0) {
+    if (!v2 || v2->lockCount == 0) {
         hkpEntity_deactivate((char*)entity);
         return;
     }

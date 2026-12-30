@@ -16,7 +16,7 @@ namespace {
 // Struct_140c66e90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c66e90_a1 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c66e90_a1) == 0x10, "Struct_140c66e90_a1 layout");
 }
@@ -27,7 +27,7 @@ extern "C" int hkMapBase_hkDataObject_Handle_hkDataObject_Handle_findKey(void* s
 extern "C" int sub_140c66e90(Struct_140c66e90_a1* self, void* keyPtr /* src: GUESS (medium) */, void* out /* src: GUESS (low) */) {
     __m128i keyVec = _mm_loadu_si128((const __m128i*)keyPtr);
     int idx = hkMapBase_hkDataObject_Handle_hkDataObject_Handle_findKey(self, &keyVec);
-    if (idx > self->unk0C)
+    if (idx > self->hashMask)
         return 1;
     __m128i valueVec = _mm_loadu_si128((const __m128i*)&((Struct_140c66e90_self_el*)(*(void**)self))[idx].unk10[0]);
     _mm_storeu_si128((__m128i*)out, valueVec);

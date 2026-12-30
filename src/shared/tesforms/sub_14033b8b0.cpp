@@ -24,7 +24,7 @@ extern "C" char sub_14033b8b0(TESObjectREFR* self /* src: GUESS (low) */, BGSSce
             *result = 1.0;
         // per-thread context; the byte at +0x600 is the logging flag
         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-        if (tls->unk600) {
+        if (tls->systemOutput) {
             // result is either exactly 0 or 1 here, so the fabs test picks the log format
             if (fabs(*result) <= 0.0001) {
                 ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)

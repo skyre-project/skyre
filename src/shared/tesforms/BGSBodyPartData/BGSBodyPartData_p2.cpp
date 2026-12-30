@@ -24,7 +24,7 @@ namespace {
 // Struct_14038b930_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038b930_entry {
     unsigned char _pad_0[0x7D];
-    unsigned char unk7D;  // 7D
+    unsigned char partIndex;  // 7D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038b930_entry) == 0x7E, "Struct_14038b930_entry layout");
 }
@@ -445,11 +445,11 @@ bool BGSBodyPartData::ValidateParts(Opaque_14038b930_ctx__p* ctx__p) {
         ptrMap.SetAt((uint64_t)obj, true);
 
         bool byteSeen = false;
-        if (byteMap.GetAt(((Struct_14038b930_entry*)entry)->unk7D, &byteSeen) && byteSeen) {
+        if (byteMap.GetAt(((Struct_14038b930_entry*)entry)->partIndex, &byteSeen) && byteSeen) {
             g_TESDataHandler_CleanUpBadForms_flag = 1;
             return false;
         }
-        byteMap.SetAt(((Struct_14038b930_entry*)entry)->unk7D, true);
+        byteMap.SetAt(((Struct_14038b930_entry*)entry)->partIndex, true);
     }
 
     return true;

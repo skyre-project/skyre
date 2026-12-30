@@ -10,7 +10,7 @@ namespace {
 // Struct_140995f30_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140995f30_payload {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140995f30_payload) == 0x28, "Struct_140995f30_payload layout");
 }
@@ -30,7 +30,7 @@ extern "C" u64* sub_140995f30(u64** listHead /* src: GUESS (medium) */) {
                 Struct_140995f30_payload* payload = (Struct_140995f30_payload*)node[2];  // src: GUESS (low)
                 if (payload) {
                     // refcount lives in the low 10 bits of the object at +0x28; last ref calls vtbl slot 1
-                    NiRefObject* refObj = (NiRefObject*)&payload->unk20;  // src: GUESS (low)
+                    NiRefObject* refObj = (NiRefObject*)&payload->handleRefObject;  // src: GUESS (low)
                     if ((_InterlockedDecrement((volatile long*)&refObj->_refCount) & 0x3FF) == 0)
                         refObj->DeleteThis();
                 }

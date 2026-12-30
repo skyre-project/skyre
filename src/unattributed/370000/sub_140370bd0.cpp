@@ -17,7 +17,7 @@ extern "C" bool sub_140370bd0() {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium) per-thread block
     // Logging is gated by a per-thread flag at +0x600.
-    if (tlsBlock->unk600) {
+    if (tlsBlock->systemOutput) {
         const char* state = "Off";  // src: GUESS (high)
         if (*((char*)&ProcessLists_pInstance->runAnimations))
             state = "On";

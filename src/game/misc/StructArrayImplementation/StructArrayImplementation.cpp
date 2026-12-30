@@ -48,7 +48,7 @@ namespace {
 // Struct_140c637e0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c637e0_unk10 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elementArray;  // 08  src: GUESS (medium)
 };
 }
 
@@ -367,7 +367,7 @@ __int64 StructArrayImplementation::setSize(unsigned int value /* src: GUESS (med
         __int64 byteOffset = 0;  // src: GUESS (high)
         do {
             // element pointer is stored at +8 of each 0x10-byte entry
-            StructArrayImplementation* element = *(StructArrayImplementation**)&((Struct_140c637e0_unk10*)((char*)this->memberDataData + byteOffset))->unk08;  // src: GUESS (medium) [retyped element -> StructArrayImplementation: GUESS (confidence: medium), read off the code]
+            StructArrayImplementation* element = *(StructArrayImplementation**)&((Struct_140c637e0_unk10*)((char*)this->memberDataData + byteOffset))->elementArray;  // src: GUESS (medium) [retyped element -> StructArrayImplementation: GUESS (confidence: medium), read off the code]
             result = ((long long (*)(void*, unsigned int))(*(const StructArrayImplementation_vtbl**)element)->setSize)(element, value);
             ++index;
             byteOffset += 0x10;

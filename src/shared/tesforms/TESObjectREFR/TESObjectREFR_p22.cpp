@@ -151,7 +151,7 @@ namespace {
 // Struct_1402e5f10_apNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402e5f10_apNode {
     unsigned char _pad_0[0x12C];
-    unsigned int unk12C;  // 12C
+    unsigned int value;  // 12C  src: GUESS (low) (field of BSValueNode)
 };
 static_assert(sizeof(Struct_1402e5f10_apNode) == 0x130, "Struct_1402e5f10_apNode layout");
 }
@@ -265,8 +265,8 @@ const unsigned int kLoadsGame = 2;  // of BGSSaveLoadGame::globalFlags; src: GUE
 // The model of a reference. While a thread is loading one, it is found through the thread.
 __forceinline NiAVObject* Current3D(TESObjectREFR* reference) {
     const ModuleTlsBlock* const thread = (const ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
-    if (reference == thread->unk5F8)
-        return (NiAVObject*)thread->unk5F0;
+    if (reference == thread->backgroundLoadingRef)
+        return (NiAVObject*)thread->backgroundLoading3D;
     return reference->loadedData ? reference->loadedData->data3D : nullptr;
 }
 
@@ -426,7 +426,7 @@ namespace {
 // Struct_1402f6700_model: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f6700_model {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char outputModel[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f6700_model) == 0x28, "Struct_1402f6700_model layout");
 }
@@ -478,7 +478,7 @@ namespace {
 // Struct_1402ffc80_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ffc80_self_2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1402ffc80_self_2) == 0x78, "Struct_1402ffc80_self_2 layout");
 }
@@ -486,7 +486,7 @@ namespace {
 // Struct_1402ffc80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ffc80_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ffc80_self) == 0x48, "Struct_1402ffc80_self layout");
 }
@@ -580,9 +580,9 @@ namespace {
 // Struct_140301e10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140301e10_self {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140301e10_self) == 0x78, "Struct_140301e10_self layout");
 }
@@ -595,7 +595,7 @@ namespace {
 // Struct_140303b60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140303b60_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140303b60_entry) == 0x10, "Struct_140303b60_entry layout");
 }
@@ -605,7 +605,7 @@ namespace {
 // Struct_1406cf420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cf420_self {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* aiProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406cf420_self) == 0x100, "Struct_1406cf420_self layout");
 }
@@ -841,7 +841,7 @@ unsigned char TESObjectREFR::RemoveMasterParticleAddonNodes(NiNode* apNode /* na
     Struct_1402e5f10_typeNode* typeNode = (Struct_1402e5f10_typeNode*)((char* (*)(void*))(*(const NiObject_vtbl**)apNode)->GetRTTI)(apNode);  // src: GUESS (medium) -- walks type chain
     while (typeNode) {
         if ((char*)typeNode == BSValueNode_ms_RTTI) {
-            BGSAddonNode* record = TESDataHandler_GetAddonNode(g_pTESDataHandler, ((Struct_1402e5f10_apNode*)apNode)->unk12C);  // src: GUESS (medium)
+            BGSAddonNode* record = TESDataHandler_GetAddonNode(g_pTESDataHandler, ((Struct_1402e5f10_apNode*)apNode)->value);  // src: GUESS (medium)
             if (record && (record->data.flags & 1)) {
                 apNode->flags |= 1;
                 flagged = 1;
@@ -1150,7 +1150,7 @@ void TESObjectREFR::SpeakSoundHelper(char* soundFile /* src: GUESS (medium) */, 
         BSResource_ID_ctor(soundData, pathPtr);
         BSAudioManager_GetSoundHandleByFile((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), soundHandle, soundData, 0x91, 0x80, soundFile);
         BSSoundHandle_CloneState(soundHandle, 0x40);
-        BSISoundOutputModel* outputObj = (BSISoundOutputModel*)&model->unk20;  // src: GUESS (low)
+        BSISoundOutputModel* outputObj = (BSISoundOutputModel*)&model->outputModel;  // src: GUESS (low)
         if (!model)
             outputObj = 0;
         BSSoundHandle_SetOutputModel(soundHandle, outputObj);
@@ -1254,10 +1254,10 @@ void TESObjectREFR::SetHealth(float newValue /* src: GUESS (medium) */) {
     SKD_FN(1402ffc80);
     Struct_1402ffc80_self* self /* src: GUESS (high) */ = (Struct_1402ffc80_self*)this;
     // RTDynamicCast of owner (+0x40) to TESHealthForm; known name: RTDynamicCast
-    void* healthForm = RTDynamicCast_a97da(self->unk40, 0, TESBoundObject_TypeDescriptor, TESHealthForm_TypeDescriptor, 0);  // src: GUESS (high)
+    void* healthForm = RTDynamicCast_a97da(self->baseForm, 0, TESBoundObject_TypeDescriptor, TESHealthForm_TypeDescriptor, 0);  // src: GUESS (high)
     if (healthForm) {
         // Sub-object at +0x70 holds the extra-data list; known name: BaseExtraList::GetExtraByType
-        BaseExtraList* subObj = (BaseExtraList*)((Struct_1402ffc80_self_2*)self)->unk70;  // src: GUESS (medium)
+        BaseExtraList* subObj = (BaseExtraList*)((Struct_1402ffc80_self_2*)self)->extraList;  // src: GUESS (medium)
         float* existing = (float*)subObj->GetExtraByType(0x25);  // src: GUESS (medium)
         unsigned currentValue = (*(unsigned (**)(void*))(*(char**)healthForm + 0x20))(healthForm);  // src: GUESS (medium)
         if (existing) {
@@ -1389,7 +1389,7 @@ void* TESObjectREFR::GetMultiBoundData() {
 int TESObjectREFR::SetSpawnContainer(int* containerHandle /* src: GUESS (medium) */) {
     SKD_FN(140301e10);
     Struct_140301e10_self* self = (Struct_140301e10_self*)this;
-    char* rec = self->unk40;
+    char* rec = self->baseForm;
     if (!TESContainer_ContainerCanHoldType(rec[0x1a]))
         return 0;
     TESObjectREFR* out = 0;
@@ -1405,7 +1405,7 @@ int TESObjectREFR::SetSpawnContainer(int* containerHandle /* src: GUESS (medium)
         nullHandle = BSUntypedPointerHandle_16_10_hNull;
         p = &nullHandle;
     }
-    ExtraDataList_SetSpawnContainer((ExtraDataList*)&self->unk70, p);
+    ExtraDataList_SetSpawnContainer((ExtraDataList*)&self->extraList, p);
     if (sourceRef) {
         long old = _InterlockedExchangeAdd((volatile long*)&sourceRef->_refCount, -1);
         if (((old - 1) & 0x3FF) == 0)
@@ -1446,7 +1446,7 @@ char* TESObjectREFR::GetPackageStartLocationCoord() {
     Actor* self = (Actor*)this;
     // self+0x70 is the extraList block (ExtraDataList at 0x70 in Actor)
     Struct_140303b60_entry* entry = (Struct_140303b60_entry*)ExtraDataList_GetPackageStartLocation(&self->extraList);  // src: GUESS (medium)
-    if (entry != 0) return (char*)&entry->unk08;
+    if (entry != 0) return (char*)&entry->location;
     return (char*)&self->data.location;
 }
 
@@ -1465,7 +1465,7 @@ void TESObjectREFR::SetPackageStartLocation(TESWorldSpace* extraData /* src: GUE
 void TESObjectREFR::SetItemOriginalReference(int* arg /* src: GUESS (low) */) {
     SKD_FN(1406cf420);
     Struct_1406cf420_self* self /* src: GUESS (medium) */ = (Struct_1406cf420_self*)this;
-    char* target = (char*)self->unkF8;  // src: GUESS (medium)
+    char* target = (char*)self->aiProcess;  // src: GUESS (medium)
     if (target) {
         int value = *arg;  // src: GUESS (low)
         sub_140727e90(target, &value);

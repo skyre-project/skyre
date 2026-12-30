@@ -6,7 +6,7 @@ namespace {
 // Struct_14173be60_DAT_14369ae00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14173be60_DAT_14369ae00 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14173be60_DAT_14369ae00) == 0x10, "Struct_14173be60_DAT_14369ae00 layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_14173be60() {
     try {
         if (g_ReleaseMenuEntryTable_BSTArrayHeapAllocator) {
             if (g_ShutdownMenuGlobals_BSTArrayBase) {
-                char* entry = (char*)((Struct_14173be60_DAT_14369ae00*)g_ReleaseMenuEntryTable_BSTArrayHeapAllocator)->unk08;  // src: GUESS (medium) stride-16 entry cursor
+                char* entry = (char*)((Struct_14173be60_DAT_14369ae00*)g_ReleaseMenuEntryTable_BSTArrayHeapAllocator)->controlBlock;  // src: GUESS (medium) stride-16 entry cursor
                 unsigned long long remaining = g_ShutdownMenuGlobals_BSTArrayBase;  // src: GUESS (medium) loop counter
                 do {
                     Opaque_14173be60_payload* payload = (Opaque_14173be60_payload*)*(void**)entry;  // src: GUESS (medium) pointer stored in each entry

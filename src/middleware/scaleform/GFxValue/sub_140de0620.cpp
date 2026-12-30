@@ -7,7 +7,7 @@
 namespace {
 // Struct_140de0620_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de0620_sub {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de0620_sub) == 0x8, "Struct_140de0620_sub layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140de0620_sub) == 0x8, "Struct_140de0620_sub layout"
 namespace {
 // Struct_140de0620_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de0620_self {
-    void* unk00;  // 00
+    void* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0xE0];
@@ -36,12 +36,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140de0620(Struct_140de0620_self* objectBase /* src: GUESS (medium) */, char flags) {
     Struct_140de0620_self* self = objectBase;
-    self->unk00 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable;
+    self->vtbl = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_20;
     Struct_140de0620_sub* sub = (Struct_140de0620_sub*)&self->prototypeBase;
-    sub->unk00 = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_108;
+    sub->vtbl = GASPrototype_GASGlowFilterObject_GASEnvironment_vftable_108;
     GASPrototypeBase_dtor((Rec*)sub);
-    self->unk00 = GASGlowFilterObject_vftable;
+    self->vtbl = GASGlowFilterObject_vftable;
     self->unk20 = GASGlowFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
     if (flags & 1) {

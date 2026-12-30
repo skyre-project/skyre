@@ -10,9 +10,9 @@ namespace {
 // Struct_1409a33e0_arrayField: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a33e0_arrayField {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a33e0_arrayField) == 0x18, "Struct_1409a33e0_arrayField layout");
 }
@@ -39,7 +39,7 @@ extern "C" BSEventNotifyControl sub_1409a33e0(FavoriteItemHandler* self /* src: 
     allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator[1] = arrayField;
     // reserve a free slot; 0xFFFFFFFF means no slot was obtained
-    unsigned slot = BSTArrayBase_AddUninitialized(&arrayField->unk10, allocator, arrayField->unk08, 8);  // src: GUESS (medium)
+    unsigned slot = BSTArrayBase_AddUninitialized(&arrayField->count, allocator, arrayField->capacity, 8);  // src: GUESS (medium)
     if (slot != 0xFFFFFFFF)
         *ARRAY_ELEMENT(unsigned long long, (*(char**)arrayField), slot) = *item;
     return BSEventNotifyControl::kContinue;

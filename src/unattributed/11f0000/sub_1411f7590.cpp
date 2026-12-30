@@ -10,7 +10,7 @@ namespace {
 // Struct_1411f7590_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f7590_entry {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f7590_entry) == 0x2C, "Struct_1411f7590_entry layout");
 }
@@ -29,7 +29,7 @@ extern "C" void sub_1411f7590(clib::BSTArray<void>* arrayHolder /* src: GUESS (m
                 do {
                     Struct_1411f7590_entry* entry = (Struct_1411f7590_entry*)*entries;  // src: GUESS (medium)
                     // refcount at +0x28; drop our reference and destroy the entry on the last release
-                    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->unk28, -1) == 1)
+                    if (entry && _InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) == 1)
                         ((PolymorphicObject*)entry)->DeletingDtor(1);  // vtbl slot 0: destroy
                     ++entries;
                     --remaining;

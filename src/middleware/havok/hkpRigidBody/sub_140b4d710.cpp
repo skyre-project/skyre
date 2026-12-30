@@ -9,8 +9,8 @@ namespace {
 // Struct_140b4d710_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b4d710_v8 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* entity;                        // 08  src: GUESS (medium)
+    char* newShape;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4d710_v8) == 0x18, "Struct_140b4d710_v8 layout");
 }
@@ -25,8 +25,8 @@ extern "C" int sub_140b4d710(hkpRigidBody* entity /* src: GUESS (medium) */, cha
     char scratch[0x18];
     hkpWorld* v2 = entity->world;
     if (v2 && v2->criticalOperationsLockCount) {
-        ((Struct_140b4d710_v8*)scratch)->unk08 = (char*)entity;
-        ((Struct_140b4d710_v8*)scratch)->unk10 = newShape;
+        ((Struct_140b4d710_v8*)scratch)->entity = (char*)entity;
+        ((Struct_140b4d710_v8*)scratch)->newShape = newShape;
         scratch[0] = 6;
         ((void (*)(char*, char*))hkpWorld_queueOperation)((char*)v2, scratch);
         return 0;

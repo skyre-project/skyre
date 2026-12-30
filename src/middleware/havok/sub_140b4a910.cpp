@@ -7,7 +7,7 @@ namespace {
 // Struct_140b4a910_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b4a910_a1 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char inlineHeightfield[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4a910_a1) == 0x68, "Struct_140b4a910_a1 layout");
 }
@@ -17,7 +17,7 @@ extern "C" long long sub_140b4a910(hkpTriSampledHeightFieldCollection* shape /* 
     long long v = ((long long (*)(void*, void*, int))(*(hkpSampledHeightFieldShape_vtbl**)obj)->calcSizeForSpu)(obj, spuIn, edi);
     if ((int)v < 0 || (int)v > edi)
         return -1;
-    if ((char*)shape->heightfield == (char*)((Struct_140b4a910_a1*)shape)->unk60) {
+    if ((char*)shape->heightfield == (char*)((Struct_140b4a910_a1*)shape)->inlineHeightfield) {
         shape->childSize = 0;
         return v + 0x60;
     }

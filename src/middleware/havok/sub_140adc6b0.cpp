@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140adc6b0_Value) == 0x28, "Struct_140adc6b0_Value la
 namespace {
 // Struct_140adc6b0_a5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140adc6b0_a5 {
-    long long unk00;                    // 00
-    float unk08;                        // 08
+    long long keys;                    // 00  src: GUESS (medium)
+    float time;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140adc6b0_a5) == 0x10, "Struct_140adc6b0_a5 layout");
@@ -104,8 +104,8 @@ static_assert(offsetof(Frame, v29) == 0x20 && offsetof(Frame, v30) == 0x60 && of
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140adc6b0(Struct_140adc6b0_a1* self /* src: GUESS (medium) */, float value /* src: GUESS (low) */, int* ids /* src: GUESS (low) */, int numOfKeys /* src: GUESS (medium) */, Struct_140adc6b0_a5* out /* src: GUESS (medium) */) {
     if (numOfKeys == 0) {
-        out->unk00 = -1;
-        out->unk08 = value * self->baseFrequency;
+        out->keys = -1;
+        out->time = value * self->baseFrequency;
     } else {
         Frame f;
         unsigned int byteSize = hkMapBase_getSizeInBytesFor(numOfKeys);

@@ -173,7 +173,7 @@ NiPSysEmitterPlanarAngleVarCtlr* NiPSysEmitterPlanarAngleVarCtlr::CreateObject()
     SKD_FN(140faf110);
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) index used to fetch this thread's TLS block
     ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) per-thread block from TEB TLS array
-    unsigned* tagWord = &threadLocals->allocTag;  // src: GUESS (medium) tag word at +0x768
+    unsigned* tagWord = &threadLocals->memContext;  // src: GUESS (medium) tag word at +0x768
     TagScope_140faf110 tagGuard(tagWord, 0x42);  // src: GUESS (medium) restores the old tag on scope exit
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

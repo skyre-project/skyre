@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14055af90_unk00) == 0x1F0, "Struct_14055af90_unk00 l
 namespace {
 // Struct_14055af90_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055af90_owner {
-    Struct_14055af90_unk00* unk00;  // 00
+    Struct_14055af90_unk00* vtbl;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x168];
     unsigned int isActive;  // 170  src: GUESS (low)
     unsigned char _pad_174[0x4];
@@ -62,7 +62,7 @@ extern "C" long long sub_14055af90(Struct_14055af90_self* self /* src: GUESS (me
     if (doRelease) {
         Struct_14055af90_owner* owner = self->owner;  // src: GUESS (low)
         if (owner->isActive)
-            return (*(long long (**)(void*, unsigned))(owner->unk00)->unk1E8)(owner, self->eventId);
+            return (*(long long (**)(void*, unsigned))(owner->vtbl)->unk1E8)(owner, self->eventId);
     }
     return result;
 }

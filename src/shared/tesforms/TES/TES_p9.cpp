@@ -30,8 +30,8 @@ struct Opaque_1401a73e0_g;
 namespace {
 // Struct_1401a73e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a73e0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* entry;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a73e0_node) == 0x10, "Struct_1401a73e0_node layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1401a7980_asObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a7980_asObj {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char graphHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a7980_asObj) == 0x40, "Struct_1401a7980_asObj layout");
 }
@@ -157,8 +157,8 @@ void TES::SaveGame(BGSSaveGameBuffer* ar) {
     u64 zero = 0;  // src: GUESS (medium) (zero constant used as the empty cell id)
     u32 mark = ar->StartVariableSizedValue();  // src: GUESS (low) (marker returned by the writer, reused as a count slot)
     unsigned written = 0;  // src: GUESS (medium) (count of keyed entries written)
-    for (Struct_1401a73e0_node* node = (Struct_1401a73e0_node*)&this->deadCount; node != 0; node = (Struct_1401a73e0_node*)node->unk08) {  // src: GUESS (medium) (walks the keyed list at +0x150)
-        u64* entry = (u64*)node->unk00;  // src: GUESS (medium) (keyed entry payload)
+    for (Struct_1401a73e0_node* node = (Struct_1401a73e0_node*)&this->deadCount; node != 0; node = (Struct_1401a73e0_node*)node->next) {  // src: GUESS (medium) (walks the keyed list at +0x150)
+        u64* entry = (u64*)node->entry;  // src: GUESS (medium) (keyed entry payload)
         if (entry != 0) {
             BGSSaveGameBuffer_SaveFormID_39b00(ar, entry[0], 0);
             BGSSaveGameBuffer_SaveDataEndian(ar, entry + 1, 2, 2, 0);
@@ -352,7 +352,7 @@ void TES::FinishLoadGame() {
                 Struct_1401a7980_asObj* asObj = 0;  // src: GUESS (medium) reference if its type tag is '>'
                 if (*(char*)((char*)r + 0x1a) == '>') asObj = (Struct_1401a7980_asObj*)r;
                 if (asObj != 0 && *(u64*)((char*)asObj + 0xf8) != 0) {
-                    IAnimationGraphManagerHolder_RevertAnimationGraphManager(&asObj->unk38);
+                    IAnimationGraphManagerHolder_RevertAnimationGraphManager(&asObj->graphHolder);
                     AIProcess_InitActorAnimPose(*(u64*)((char*)asObj + 0xf8), asObj);
                 }
             }

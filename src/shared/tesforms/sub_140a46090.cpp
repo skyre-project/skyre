@@ -12,8 +12,8 @@ namespace {
 // Struct_140a46090_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a46090_refHandle {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a46090_refHandle) == 0x2C, "Struct_140a46090_refHandle layout");
 }
@@ -73,8 +73,8 @@ extern "C" bool sub_140a46090(BSScript__Internal__VirtualMachine* unusedArg1 /* 
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(handleOut, &refHandle);
                     anyHandled = refHandle != 0;
                     if (refHandle) {
-                        char* holder = (char*)&refHandle->unk20;  // src: GUESS (low)
-                        if ((_InterlockedDecrement((volatile long*)&refHandle->unk28) & 0x3FF) == 0)
+                        char* holder = (char*)&refHandle->handleRefObject;  // src: GUESS (low)
+                        if ((_InterlockedDecrement((volatile long*)&refHandle->refCount) & 0x3FF) == 0)
                             ((NiRefObject*)holder)->DeleteThis();
                     }
                 }

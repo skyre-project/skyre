@@ -8,7 +8,7 @@ namespace {
 // Struct_140abac00_sa_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140abac00_sa_data {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short address;  // 02  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ extern "C" int sub_140abac00(hkBsdSocket* bsdSocket /* src: GUESS (high) */, con
     unsigned short port = htons(portNumber);
     *(unsigned short*)name.sa_data = port;
     if (*hkIsDigit(&digitBuf, (char*)(intptr_t)*host)) {
-        *(unsigned long*)&((Struct_140abac00_sa_data*)name.sa_data)->unk02 = inet_addr(host);
+        *(unsigned long*)&((Struct_140abac00_sa_data*)name.sa_data)->address = inet_addr(host);
     } else {
         HostEntX* h = gethostbyname(host);
         if (!h)

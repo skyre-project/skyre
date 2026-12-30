@@ -15,7 +15,7 @@ namespace {
 // Struct_1407cf4a0_lookup: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407cf4a0_lookup {
     unsigned char _pad_0[0xD8];
-    int unkD8;  // D8
+    int procedureType;  // D8  src: GUESS (low) (field of TESPackage)
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_1407cf4a0_lookup) == 0xE0, "Struct_1407cf4a0_lookup layout");
@@ -34,7 +34,7 @@ char VampireFeedEndHandler::executeHandler_cf4a0(Struct_1407cf4a0* ref /* src: G
     Struct_1407cf4a0_lookup* obj = lookup;  // src: GUESS (medium)
     if (obj) {
         // type tag 0x1B gates the follow-up calls
-        if (obj->unkD8 == 0x1B) {
+        if (obj->procedureType == 0x1B) {
             AIProcess* child = (AIProcess*)ref->unkF8;  // src: GUESS (medium)
             if (child) {
                 AIProcess_SetPickNewIdle(child, true);

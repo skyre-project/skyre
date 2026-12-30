@@ -6,9 +6,9 @@ namespace {
 // Struct_140a99730_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a99730_self {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int totalIn;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* state;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a99730_self) == 0x30, "Struct_140a99730_self layout");
 }
@@ -19,7 +19,7 @@ extern "C" int sub_140a99730(Struct_140a99730_self* self /* src: GUESS (high) */
     unsigned int flushResult = 0;  // src: GUESS (medium)
     if (!self)
         return -2;
-    int* record = (int*)self->unk28;  // src: GUESS (medium)
+    int* record = (int*)self->state;  // src: GUESS (medium)
     if (!record)
         return -2;
     unsigned int index = 6;  // src: GUESS (medium)
@@ -31,7 +31,7 @@ extern "C" int sub_140a99730(Struct_140a99730_self* self /* src: GUESS (high) */
     if ((strategy != (unsigned int)record[0x2C] ||
          *(unsigned long long*)(str_Empty_10 + 16 * record[0x2B] + 8) !=
              *(unsigned long long*)(str_Empty_10 + 16 * (int)index + 8)) &&
-        self->unk0C) {
+        self->totalIn) {
         flushResult = deflate(self, 5);
     }
     if (record[0x2B] != (int)index) {

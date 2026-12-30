@@ -35,7 +35,7 @@ struct Struct_14027ffd0_ret {
 namespace {
 // Struct_14027f520_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14027f520_subobj {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned char fullName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027f520_subobj) == 0x10, "Struct_14027f520_subobj layout");
@@ -63,7 +63,7 @@ namespace {
 // Struct_1402804e0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402804e0_buf {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B;  // 1B
+    unsigned char changeFlags;  // 1B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402804e0_buf) == 0x1C, "Struct_1402804e0_buf layout");
 }
@@ -243,9 +243,9 @@ namespace {
 // Struct_14027ff40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14027ff40_a1 {
     unsigned char _pad_0[0x110];
-    char unk110;  // 110
+    char bookFlags;  // 110  src: GUESS (medium)
     unsigned char _pad_111[0x7];
-    unsigned long long unk118;  // 118
+    unsigned long long taughtForm;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14027ff40_a1) == 0x120, "Struct_14027ff40_a1 layout");
 }
@@ -256,7 +256,7 @@ TESObjectBOOK* TESObjectBOOK::Construct() {
     SKD_FN(14027f520);
     this->TESBoundObject::Construct();
     Struct_14027f520_subobj* subobj = (Struct_14027f520_subobj*)&static_cast<TESFullName&>(*this);  // src: GUESS (medium) embedded sub-object at +0x30
-    subobj->unk00 = TESFullName_vftable;
+    subobj->vtbl = TESFullName_vftable;
     BGSLocalizedString_ctor(&subobj->fullName);
     BGSModelMaterialSwap_ctor(&static_cast<TESModelTextureSwap&>(*this));
     TESIcon_ctor((void**)&static_cast<TESIcon&>(*this));
@@ -689,7 +689,7 @@ long long TESObjectBOOK::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) 
     ((TESForm*)this)->TESForm::SaveGame((BGSSaveFormBuffer*)buf);
     long long saveResult = TESValueForm_SaveGame(&static_cast<TESValueForm&>(*this), buf);  // src: GUESS (medium)
     // flag bits 0x60 in the buffer header gate the 0x110 data block
-    if ((((Struct_1402804e0_buf*)buf)->unk1B & 0x60) != 0) {
+    if ((((Struct_1402804e0_buf*)buf)->changeFlags & 0x60) != 0) {
         buf->SaveDataEndian(&this->data_110, 1);  // BGSSaveGameBuffer::SaveDataEndian
     }
     return saveResult;  // src: GUESS (low)
@@ -789,8 +789,8 @@ void TESObjectBOOK::SetTeaches(SpellItem* spell) {
 void* TESObjectBOOK::ItemCard_GetFlaggedPointer() {
     SKD_FN(14027ff40);
     const Struct_14027ff40_a1* book = (const Struct_14027ff40_a1*)this;
-    if (((const char)book->unk110 & 4) != 0)
-        return (void* const)book->unk118;
+    if (((const char)book->bookFlags & 4) != 0)
+        return (void* const)book->taughtForm;
     else
         return nullptr;
 }

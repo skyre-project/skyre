@@ -36,7 +36,7 @@ struct Struct_1411f2e50_queue {
     unsigned long long unk40;           // 40
     unsigned int unk48;                 // 48
     unsigned char _pad_4C[0x4];
-    void* unk50;                        // 50
+    void* vtableVtbl;                        // 50  src: GUESS (medium)
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x804];
     unsigned long long unk860;          // 860
@@ -104,7 +104,7 @@ extern "C" char sub_1411f2e50(Struct_1411f2e50* outQueue /* src: GUESS (medium) 
         queue->unk48 = 0;
         queue->unk58 = 0;
         char* vtable = BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_vftable;  // src: GUESS (medium)
-        queue->unk50 = vtable;
+        queue->vtableVtbl = vtable;
         queue->unk860 = 0;
         queue->unk868 = 0;
         queue->unk878 = 0;

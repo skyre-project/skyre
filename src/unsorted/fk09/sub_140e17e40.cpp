@@ -7,7 +7,7 @@ struct Opaque_140e17e40_baseVtbl;
 namespace {
 // Struct_140e17e40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e17e40_a1 {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
@@ -49,9 +49,9 @@ extern "C" char vtbl_141a3dfd0[];
 
 extern "C" void* sub_140e17e40(Struct_140e17e40_a1* object /* src: GUESS (medium) */) {
     Opaque_140e17e40_baseVtbl* baseVtbl = (Opaque_140e17e40_baseVtbl*)(vtbl_1418ef390);
-    object->unk00 = baseVtbl;
+    object->vtbl = baseVtbl;
     _ReadWriteBarrier();
-    object->unk00 = vtbl_141a3dfd0;
+    object->vtbl = vtbl_141a3dfd0;
     object->refCount = 1;
     object->unk10 = 0;
     object->unk18 = 0;

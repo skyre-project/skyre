@@ -67,14 +67,14 @@ struct Struct_1411d25d0_a0 {
 namespace {
 // Struct_1411d1f80_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411d1f80_self {
-    unsigned char unk00[0x30];  // 00
+    unsigned char refCount[0x30];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411d1f90_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411d1f90_self {
-    unsigned char unk00[0x30];  // 00
+    unsigned char refCount[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -106,7 +106,7 @@ static_assert(sizeof(Struct_1411d11e0_state) == 0xF1, "Struct_1411d11e0_state la
 namespace {
 // Struct_1411d18a0_unk90_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d18a0_unk90_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_1411d18a0_unk90_el) == 0x48, "Struct_1411d18a0_unk90_el layout");
@@ -116,7 +116,7 @@ namespace {
 // Struct_1411d2230_unk90_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d2230_unk90_el {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long action;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
 };
 static_assert(sizeof(Struct_1411d2230_unk90_el) == 0x48, "Struct_1411d2230_unk90_el layout");
@@ -136,7 +136,7 @@ namespace {
 // Struct_1411da7e0_node0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411da7e0_node0 {
     unsigned char _pad_0[0x38];
-    float unk38;  // 38
+    float tangent;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411da7e0_node0) == 0x3C, "Struct_1411da7e0_node0 layout");
 }
@@ -170,7 +170,7 @@ namespace {
 // Struct_1411d19a0_lastElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d19a0_lastElem {
     unsigned char _pad_0[0x2B];
-    unsigned char unk2B;  // 2B
+    unsigned char flags;  // 2B  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411d19a0_lastElem) == 0x30, "Struct_1411d19a0_lastElem layout");
@@ -601,7 +601,7 @@ float MovementAgentPathFollowerStandard::ComputeDistanceToCurrentGoal(float scal
         float* refPoint = (float*)this->request;  // src: GUESS (medium)
         float* lastEntry;  // src: GUESS (medium)
         if (entryCount)
-            lastEntry = (float*)((Struct_1411d18a0_unk90_el*)curState->pathNodes.data)[(size_t)(unsigned)(entryCount - 1)].unk00;
+            lastEntry = (float*)((Struct_1411d18a0_unk90_el*)curState->pathNodes.data)[(size_t)(unsigned)(entryCount - 1)].position;
         else
             lastEntry = nullptr;
         float dy = lastEntry[1] - refPoint[0x17];  // src: GUESS (medium)
@@ -661,7 +661,7 @@ float MovementAgentPathFollowerStandard::ComputePointOnGoalRadiusParameter() {
     }
 
     float extra = 0.0f;  // src: GUESS (low) (extra offset term)
-    if ((lastElem->unk2B & 0x10) == 0) {
+    if ((lastElem->flags & 0x10) == 0) {
         PathingRequest* state = this->request;  // src: GUESS (low) (state block)
         extra = state->goal.zDelta;
     }
@@ -839,7 +839,7 @@ long long MovementAgentPathFollowerStandard::AdvanceToNextPathSlot() {
         if (found != 0xFFFFFFFFu) break;
         unsigned long long idx = slot;  // src: GUESS (low) (index into the 72-byte slot array)
         found = slot++;
-        result = ((Struct_1411d2230_unk90_el*)pathData->pathNodes.data)[idx].unk30;
+        result = ((Struct_1411d2230_unk90_el*)pathData->pathNodes.data)[idx].action;
         if (!result) found = 0xFFFFFFFFu;
     }
     this->nextNodeWithAction = found;
@@ -968,7 +968,7 @@ void MovementAgentPathFollowerStandard::FindClosestPointOnPath(Opaque_1411da7e0_
             seg.p[4].z = def_z;
             seg.max_dist_bits = 0x7F7FFFFF;
 
-            BSPathingSpline_SetKeys(&seg.p[0].x, (float*)node0, &node0->unk38, (float*)node1, &node1->unk38);
+            BSPathingSpline_SetKeys(&seg.p[0].x, (float*)node0, &node0->tangent, (float*)node1, &node1->tangent);
 
             Vec3_1411da7e0 cur_pt;  // src: GUESS (medium)
             *(uint64_t*)&cur_pt.x = 0;
@@ -1024,7 +1024,7 @@ void MovementAgentPathFollowerStandard::SelectIdleResultIncRef() {
     SKD_FN(1411d1f80);
     IMovementPlayIdleResult* self /* src: GUESS (high) */ = (IMovementPlayIdleResult*)this;
     // self points at the IMovementSetPathFollowing subobject (+0x30); step back to the object start
-    _InterlockedIncrement((volatile long*)&((Struct_1411d1f80_self*)self)[-1].unk00[0]);
+    _InterlockedIncrement((volatile long*)&((Struct_1411d1f80_self*)self)[-1].refCount[0]);
 }
 
 // sub_1411d1f90  name: MovementAgentPathFollowerStandard::SelectIdleResultDecRef  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of IMovementPlayIdleResult; the LE vtable of the class has the same number of slots and this function there)
@@ -1032,7 +1032,7 @@ void MovementAgentPathFollowerStandard::SelectIdleResultIncRef() {
 unsigned int MovementAgentPathFollowerStandard::SelectIdleResultDecRef() {
     SKD_FN(1411d1f90);
     IMovementPlayIdleResult* self /* src: GUESS (medium) */ = (IMovementPlayIdleResult*)this;
-    return _InterlockedDecrement((volatile long*)&((Struct_1411d1f90_self*)self)[-1].unk00[0]);
+    return _InterlockedDecrement((volatile long*)&((Struct_1411d1f90_self*)self)[-1].refCount[0]);
 }
 
 // sub_1411cfde0  name: MovementAgentPathFollowerStandard::GetHandlerAgentType  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of IMovementHandlerAgent; the LE vtable of the class has the same number of slots and this function there)

@@ -398,7 +398,7 @@ namespace {
 // Struct_1405254b0_hkObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405254b0_hkObj_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405254b0_hkObj_2) == 0x28, "Struct_1405254b0_hkObj_2 layout");
 }
@@ -510,7 +510,7 @@ struct Struct_140525090_node {
     unsigned char _pad_0[0x8];
     unsigned int flags;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x1C];
-    char* unk28;  // 28
+    char* next;  // 28  src: GUESS (low) (field of BGSWaterCollisionManager__BGSWaterUpdateI)
 };
 static_assert(sizeof(Struct_140525090_node) == 0x30, "Struct_140525090_node layout");
 }
@@ -1049,7 +1049,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::UpdateCollisionPairs(bhkRefObjec
     TempCollector collector;
     {
         WorldLockGuard lockGuard((char*)world);
-        hkpWorld_getPenetrations(world, (char*)((Struct_1405254b0_hkObj_2*)hkObj)->unk20, (hkpCollisionInput*)world->collisionInput, &collector);
+        hkpWorld_getPenetrations(world, (char*)((Struct_1405254b0_hkObj_2*)hkObj)->collidable, (hkpCollisionInput*)world->collisionInput, &collector);
     }
 
     unsigned int count = collector.size;
@@ -1137,7 +1137,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::SetAllEnabled(char disable /* sr
             // vtable slot 5 is called only when the flag is newly set
             (*(void (**)(void*))(*(char**)node + 0x28))(node);
         }
-        node = (Struct_140525090_node*)node->unk28;  // next node
+        node = (Struct_140525090_node*)node->next;  // next node
     }
 }
 

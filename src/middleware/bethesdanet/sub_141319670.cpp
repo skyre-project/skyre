@@ -6,7 +6,7 @@ namespace {
 // Struct_141319670_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141319670_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char taskQueue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141319670_a1) == 0x18, "Struct_141319670_a1 layout");
 }
@@ -15,7 +15,7 @@ extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1
 
 extern "C" void* sub_141319670(Struct_141319670_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, void** request /* src: GUESS (low) */) {
     try {
-        void** unk10 = (void**)&self->unk10;
+        void** unk10 = (void**)&self->taskQueue;
         void** operation = (void**)((char*)request[0] + 0x120);
         if (!request[0])
             operation = nullptr;

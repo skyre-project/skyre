@@ -22,7 +22,7 @@ namespace {
 // Struct_1401820a0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401820a0_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401820a0_unk08) == 0xC, "Struct_1401820a0_unk08 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140181f20_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140181f20_data_el {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int markerIndex;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_140181f20_data_el) == 0xC, "Struct_140181f20_data_el layout");
@@ -41,7 +41,7 @@ namespace {
 // Struct_1401820a0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401820a0_slot {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* handleRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401820a0_slot) == 0x10, "Struct_1401820a0_slot layout");
 }
@@ -75,7 +75,7 @@ char ExtraUsedMarkers::GetMarkerUsed(int key /* src: GUESS (low) */) {
     if (!n)
         return 0;
     do {
-        if (key == ((Struct_140181f20_data_el*)this->usedMarkers.data)[i].unk04)
+        if (key == ((Struct_140181f20_data_el*)this->usedMarkers.data)[i].markerIndex)
             return 1;
         i = (unsigned)(i + 1);
     } while ((unsigned)i < n);
@@ -147,7 +147,7 @@ found:
     Struct_1401820a0_slot* slot = &((Struct_1401820a0_slot*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)handleIndex];  // src: GUESS (medium)
     // handle is live only if the validity bit is set, generation bits match, and the owner index agrees
     if (((((unsigned*)slot)[0] >> 0x1a) & 1) && (((((unsigned*)slot)[0] ^ handle) & 0x3f00000) == 0) &&
-        (((Struct_1401820a0_unk08*)slot->unk08)->unk08 >> 0xb) == handleIndex) {
+        (((Struct_1401820a0_unk08*)slot->handleRef)->refCount >> 0xb) == handleIndex) {
         *out = handle;
         return out;
     }

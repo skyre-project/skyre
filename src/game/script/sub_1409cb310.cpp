@@ -8,7 +8,7 @@ namespace {
 // Struct_1409cb310_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb310_holder {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long heldReference;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_1409cb310_holder) == 0x18, "Struct_1409cb310_holder layout");
@@ -19,7 +19,7 @@ extern "C" void ReleaseAllEntries(void*);  // 1409cad00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" __int64 sub_1409cb310(Struct_1409cb310_holder* holder /* src: GUESS (medium) */) {
-    __int64 heldObj = holder->unk08;  // src: GUESS (medium)
+    __int64 heldObj = holder->heldReference;  // src: GUESS (medium)
     holder->unk10 = 0;
     s64 prevRefCount = 0;  // src: GUESS (medium)
     if (heldObj) {

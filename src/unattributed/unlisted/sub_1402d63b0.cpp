@@ -9,7 +9,7 @@ extern "C" long _tls_index;
 extern "C" bool sub_1402d63b0(long long, char enable /* src: GUESS (medium) (enable flag: nonzero clears bit 0) */) {
     unsigned long tlsIndex = _tls_index;  // src: GUESS (medium) (TLS slot index)
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)tlsIndex * 8);  // src: GUESS (medium) (this thread's TLS block)
-    unsigned* flags = &tlsBase->unk670;  // src: GUESS (medium) (per-thread flag word)
+    unsigned* flags = &tlsBase->threadSpecificFlags;  // src: GUESS (medium) (per-thread flag word)
     unsigned oldFlags = *flags;  // src: GUESS (high) (value read before update)
     unsigned newFlags = oldFlags & 0xfffffffe;  // src: GUESS (high) (bit 0 cleared)
     bool wasClear = (oldFlags & 1) == 0;  // src: GUESS (high) (return value: bit was clear)

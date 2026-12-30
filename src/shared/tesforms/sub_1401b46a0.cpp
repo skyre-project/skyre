@@ -6,7 +6,7 @@
 namespace {
 // Struct_1401b46a0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b46a0_item {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401b46a0_item) == 0x8, "Struct_1401b46a0_item layout");
 }
@@ -27,7 +27,7 @@ extern "C" unsigned sub_1401b46a0(clib::BSTArray<void>* arr /* src: GUESS (high)
                                                      arr->capacity, 8);
         // 0xFFFFFFFF means the allocation failed; nothing is stored then
         if (idx != 0xFFFFFFFFu)
-            ((void**)(*(char**)arr))[(unsigned long long)idx] = item->unk00;
+            ((void**)(*(char**)arr))[(unsigned long long)idx] = item->element;
         return idx;  // src: GUESS (low)
     } catch (...) {
         throw;

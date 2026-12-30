@@ -9,7 +9,7 @@ namespace {
 // Struct_1404eff30_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404eff30_self {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char frontierBuckets[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshSearchContext)
 };
 static_assert(sizeof(Struct_1404eff30_self) == 0x80, "Struct_1404eff30_self layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1404eff30_newHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eff30_newHead {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* bucketSlot;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eff30_newHead) == 0x58, "Struct_1404eff30_newHead layout");
 }
@@ -39,7 +39,7 @@ extern "C" char sub_1404eff30(NavMeshSearchContext* self /* src: GUESS (medium) 
     char threadOk = tlsObj->IsTaskletThread(tid);  // src: GUESS (low)
     self->isTaskletThread = threadOk;
     unsigned i = 0;  // src: GUESS (medium)
-    char* slot = (char*)((Struct_1404eff30_self*)self)->unk78;  // src: GUESS (medium)
+    char* slot = (char*)((Struct_1404eff30_self*)self)->frontierBuckets;  // src: GUESS (medium)
     NavMeshSearchNode* node = 0;  // src: GUESS (medium)
     while (!*(char**)slot) {
         ++i;
@@ -52,7 +52,7 @@ extern "C" char sub_1404eff30(NavMeshSearchContext* self /* src: GUESS (medium) 
         node = (NavMeshSearchNode*)*(char**)slot;
         char* newHead;  // src: GUESS (medium)
         if (next) {
-            next->unk50 = slot;
+            next->bucketSlot = slot;
             newHead = *(char**)(*(char**)slot + 0x58);
         } else {
             newHead = 0;

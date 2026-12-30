@@ -311,7 +311,7 @@ namespace {
 // Struct_1406e1ca0_ammo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e1ca0_ammo {
     unsigned char _pad_0[0x118];
-    unsigned char unk118;  // 118
+    unsigned char flags;  // 118  src: GUESS (medium)
     unsigned char _pad_119[0x7];
 };
 static_assert(sizeof(Struct_1406e1ca0_ammo) == 0x120, "Struct_1406e1ca0_ammo layout");
@@ -551,7 +551,7 @@ unsigned long long ActorStateManager::TestAction(TESActionData* actionData /* sr
                         // with ammunition: refused only when its kind does not fit the weapon (+0x118 bit 2 = non-bolt -> bow 7, else crossbow 9)
                         bool mismatch = true;  // src: GUESS (medium)
                         if (ammo != 0) {
-                            if ((~(ammo->unk118 >> 2) & 1) != 0)
+                            if ((~(ammo->flags >> 2) & 1) != 0)
                                 mismatch = (weaponType != 9);
                             else
                                 mismatch = (weaponType != 7);

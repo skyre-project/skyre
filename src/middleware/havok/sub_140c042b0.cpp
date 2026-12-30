@@ -8,7 +8,7 @@ namespace {
 // Struct_140c042b0_pair: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c042b0_pair {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char broadPhaseType;  // 04  src: GUESS (medium)
 };
 }
 
@@ -16,14 +16,14 @@ namespace {
 // Struct_140c042b0_pair_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c042b0_pair_b {
     unsigned char _pad_0[0x4];
-    signed char unk04;  // 04
+    signed char broadPhaseType;  // 04  src: GUESS (medium)
 };
 }
 
 extern "C" void sub_140c042b0(hkpTypedBroadPhaseDispatcher* tbl, char** pair, int n) {
     for (int i = n - 1; i >= 0; i--) {
-        long long ia = ((Struct_140c042b0_pair*)pair[0])->unk04;
-        long long ib = ((Struct_140c042b0_pair_b*)pair[1])->unk04;
+        long long ia = ((Struct_140c042b0_pair*)pair[0])->broadPhaseType;
+        long long ib = ((Struct_140c042b0_pair_b*)pair[1])->broadPhaseType;
         char* h = ((char**)tbl)[ib + ia * 8];
         ((void (*)(void*, void*))VT_(h, 0x10))(h, pair);
         pair += 2;

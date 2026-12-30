@@ -13,7 +13,7 @@ namespace {
 // Struct_14120d180_dirVec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14120d180_dirVec {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int turnSide;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120d180_dirVec) == 0x14, "Struct_14120d180_dirVec layout");
 }
@@ -37,7 +37,7 @@ typedef char (*Cb)(Rec* from, float* to, Rec* out, unsigned long long ctx);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* startLoc /* src: GUESS (medium) */, float* startPos /* src: GUESS (medium) */, Struct_14120d180_dirVec* dirVec /* src: GUESS (medium) */, Rec* outLoc /* src: GUESS (medium) */) {
     unsigned char res = 0;
-    float turnAngle = (dirVec->unk10 != 0) ? -0.2617993950843811f : 0.2617993950843811f;  // +-15 degrees (src: GUESS (low))
+    float turnAngle = (dirVec->turnSide != 0) ? -0.2617993950843811f : 0.2617993950843811f;  // +-15 degrees (src: GUESS (low))
     __m128 sc = sincosf_a8050(turnAngle);  // src: GUESS (low)
     float sinA = _mm_cvtss_f32(sc);  // src: GUESS (medium)
     float cosA = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));  // src: GUESS (medium)
@@ -76,7 +76,7 @@ extern "C" unsigned long long sub_14120d180(Cb cb /* src: GUESS (high) */, Rec* 
         for (;;) {
             float* P = (float*)dirVec;
             float* Qv = (float*)dirVec + 2;
-            if (dirVec->unk10 != 0) {
+            if (dirVec->turnSide != 0) {
                 P = (float*)dirVec + 2;
                 Qv = (float*)dirVec;
             }

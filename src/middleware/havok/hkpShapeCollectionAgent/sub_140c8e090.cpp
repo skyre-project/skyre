@@ -8,7 +8,7 @@ namespace {
 // Struct_140c8e090_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8e090_unk18 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* agent;  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ extern "C" void* sub_140c8e090(hkpShapeCollectionAgent* self, hkpConstraintOwner
         int i = 0;
         size_t off = 0;
         do {
-            hkpCollisionAgent* e = *(hkpCollisionAgent**)&((Struct_140c8e090_unk18*)((char*)p->agents.data + off))->unk08;
+            hkpCollisionAgent* e = *(hkpCollisionAgent**)&((Struct_140c8e090_unk18*)((char*)p->agents.data + off))->agent;
             (*(const hkpCollisionAgent_vtbl**)e)->cleanup(e, owner);
             ++i;
             off += 0x10;

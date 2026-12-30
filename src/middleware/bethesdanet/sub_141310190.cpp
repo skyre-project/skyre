@@ -8,7 +8,7 @@ namespace {
 // Struct_141310190_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141310190_r {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141310190_r) == 0xC, "Struct_141310190_r layout");
 }
@@ -27,7 +27,7 @@ extern "C" long long sub_141310190(long long* sharedSession /* src: GUESS (mediu
     v.b = 0;
     Struct_141310190_r* r = (Struct_141310190_r*)sharedSession[1];
     if (r) {
-        _InterlockedIncrement((volatile long*)&r->unk08);
+        _InterlockedIncrement((volatile long*)&r->refCount);
         r = (Struct_141310190_r*)sharedSession[1];
     }
     long long first = *sharedSession;

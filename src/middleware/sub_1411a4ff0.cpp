@@ -6,8 +6,8 @@ namespace {
 // Struct_1411a4ff0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a4ff0_a1 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x10];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char segmentTree[0x10];          // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char liteAllocator[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a4ff0_a1) == 0xA0, "Struct_1411a4ff0_a1 layout");
 }
@@ -16,8 +16,8 @@ extern "C" void GHeapAllocLite_Free(char* self, void* obj, unsigned long long ke
 extern "C" __int64 GHeapPageTree_FreeNode(char* self, Struct_1411a4f30* obj);  // 1411a5700
 
 extern "C" char sub_1411a4ff0(Struct_1411a4ff0_a1* self, unsigned long long address /* src: GUESS (medium) */, long long size /* src: GUESS (medium) */, void* alignSize) {
-    Struct_1411a4f30* seg = (Struct_1411a4f30*)GRadixTreeMulti_FindLeEq((char*)&self->unk88, address);
-    GHeapAllocLite_Free((char*)&self->unk98, seg, address, size, alignSize);
+    Struct_1411a4f30* seg = (Struct_1411a4f30*)GRadixTreeMulti_FindLeEq((char*)&self->segmentTree, address);
+    GHeapAllocLite_Free((char*)&self->liteAllocator, seg, address, size, alignSize);
     if (--seg->unk30 == 0)
         return GHeapPageTree_FreeNode((char*)self, seg);
     return 1;

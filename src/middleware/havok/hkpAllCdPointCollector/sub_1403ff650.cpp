@@ -12,7 +12,7 @@ namespace {
 struct Struct_1403ff650_a1 {
     unsigned char _pad_0[0x220];
     void* phantom;                       // 220  src: GUESS (medium)
-    unsigned char unk228;               // 228
+    unsigned char isReady;               // 228  src: GUESS (low)
     unsigned char _pad_229[0x3];
     int layer;  // 22C  src: GUESS (low)
 };
@@ -194,5 +194,5 @@ extern "C" void sub_1403ff650(Struct_1403ff650_a1* self /* src: GUESS (medium) *
     }
 
     *tlsSlot = oldTag;
-    self->unk228 = 1;
+    self->isReady = 1;
 }

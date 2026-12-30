@@ -9,7 +9,7 @@
 namespace {
 // Struct_1412bf700_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bf700_v9 {
-    char* unk00;                        // 00
+    char* vtbl;                        // 00  src: GUESS (medium)
     unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int weakCount;                          // 0C  src: GUESS (medium)
     unsigned char contentQuery[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
@@ -128,9 +128,9 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
             unk58 = queryState->lastRequestId;
             if (refCountObj) {
                 if (_InterlockedExchangeAdd((volatile long*)&refCountObj->refCount, -1) == 1) {
-                    (*(void (**)(void*))(refCountObj->unk00))(refCountObj);
+                    (*(void (**)(void*))(refCountObj->vtbl))(refCountObj);
                     if (_InterlockedExchangeAdd((volatile long*)&refCountObj->weakCount, -1) == 1)
-                        (*(void (**)(void*))(refCountObj->unk00 + 8))(refCountObj);
+                        (*(void (**)(void*))(refCountObj->vtbl + 8))(refCountObj);
                 }
             }
         }

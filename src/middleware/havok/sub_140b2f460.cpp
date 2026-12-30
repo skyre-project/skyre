@@ -7,7 +7,7 @@ namespace {
 // Struct_140b2f460_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2f460_a3 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMask;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2f460_a3) == 0x10, "Struct_140b2f460_a3 layout");
 }
@@ -16,7 +16,7 @@ extern "C" __int64 retargetClassInplace(__int64 a, __int64 b, __int64 c, unsigne
 
 extern "C" __int64 sub_140b2f460(hkStructureLayout* self, hkClass* klass, Struct_140b2f460_a3* classesDone, unsigned int recurse) {
     __int64 result = hkMapBase_findKey((__int64)classesDone, (__int64)klass);
-    if ((int)result > classesDone->unk0C)
+    if ((int)result > classesDone->hashMask)
         return retargetClassInplace((__int64)klass, (__int64)self, (__int64)classesDone, recurse);
     return result;
 }

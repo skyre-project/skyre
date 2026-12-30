@@ -11,7 +11,7 @@ namespace {
 // Struct_140c60210_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c60210_unk18_el {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* memberValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -36,6 +36,6 @@ extern "C" void* sub_140c60210(hkDataObjectDict* self /* src: GUESS (high) */, c
     hkMemoryAllocator* obj = tls->heap;
     void* dest = obj->blockAlloc(byteCount);
     hkString_memCpy((char*)dest, (char*)source, (char*)(uintptr_t)byteCount);
-    ((Struct_140c60210_unk18_el*)(char*)self->memberEntries)[(long long)out.v].unk08 = dest;
+    ((Struct_140c60210_unk18_el*)(char*)self->memberEntries)[(long long)out.v].memberValue = dest;
     return dest;
 }

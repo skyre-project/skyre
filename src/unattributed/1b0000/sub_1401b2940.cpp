@@ -6,7 +6,7 @@ namespace {
 // Struct_1401b2940_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b2940_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b2940_refObj) == 0x10, "Struct_1401b2940_refObj layout");
 }
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1401b2940_refObj) == 0x10, "Struct_1401b2940_refObj 
 namespace {
 // Struct_1401b2940_objSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b2940_objSlot {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b2940_objSlot) == 0x8, "Struct_1401b2940_objSlot layout");
 }
@@ -22,11 +22,11 @@ static_assert(sizeof(Struct_1401b2940_objSlot) == 0x8, "Struct_1401b2940_objSlot
 // Release a ref-counted object held via pointer-to-pointer; invoke vtable[1] when last ref drops.
 extern "C" __int64 sub_1401b2940(Struct_1401b2940_objSlot* objSlot /* src: GUESS (medium) */) {
     try {
-        Struct_1401b2940_refObj* refObj = (Struct_1401b2940_refObj*)objSlot->unk00;  // src: GUESS (medium)
+        Struct_1401b2940_refObj* refObj = (Struct_1401b2940_refObj*)objSlot->refObject;  // src: GUESS (medium)
         unsigned long prevRefCount = 0;  // src: GUESS (high)
         if (refObj) {
             // InterlockedExchangeAdd returns the count before the decrement
-            prevRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);
+            prevRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
             if (prevRefCount == 1)
                 return ((long long (*)(char*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)((char*)refObj);
         }

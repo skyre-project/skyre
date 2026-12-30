@@ -28,7 +28,7 @@ namespace {
 // Struct_140db06e0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db06e0_ctx {
     unsigned char _pad_0[0x558];
-    unsigned char unk558;  // 558
+    unsigned char hasExtensions;  // 558  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db06e0_ctx) == 0x559, "Struct_140db06e0_ctx layout");
 }
@@ -71,7 +71,7 @@ extern "C" unsigned char sub_140db06e0(GASStageCtorFunction* stageCtor /* src: G
     float rect[4];
     unsigned char tmp[0x20];
     Struct_140db06e0_ctx* ctx = (Struct_140db06e0_ctx*)(*(int64_t*)&environment->StringContext_pContext);
-    if (ctx->unk558 == 1) {
+    if (ctx->hasExtensions == 1) {
         if (nameIs((char*)environment, "visibleRect", 0xb, nameArg)) {
             char* o = GASEnvironment_GetMovieRoot((char*)environment);
             (*(void (**)(char*, void*))(*(char***)o + 0xf8 / 8))(o, rect);

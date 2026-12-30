@@ -14,7 +14,7 @@ namespace {
 // Struct_140c74e60_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140c74e60_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int key;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c74e60_p) == 0x10, "Struct_140c74e60_p layout");
@@ -24,7 +24,7 @@ namespace {
 // Struct_140c74e60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c74e60_a2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int key;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c74e60_a2) == 0xC, "Struct_140c74e60_a2 layout");
 }
@@ -48,11 +48,11 @@ extern "C" void* sub_140c74e60(Arr* a, Struct_140c74e60_a2* newEntry /* src: GUE
     int idx = 0;
     char* result = 0;
     if (n > 0) {
-        int key = newEntry->unk08;
+        int key = newEntry->key;
         Struct_140c74e60_p* p = (Struct_140c74e60_p*)a->data;
         long long i = 0;
         do {
-            if (key < p->unk08)
+            if (key < p->key)
                 return hkArrayBase_UidItem_insertAt_746a0(a, hkContainerHeapAllocator_s_alloc, idx, newEntry);
             ++idx;
             ++i;

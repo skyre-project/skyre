@@ -18,7 +18,7 @@ namespace {
 // Struct_140a6ae80_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a6ae80_ctx {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char installedContent[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6ae80_ctx) == 0x30, "Struct_140a6ae80_ctx layout");
 }
@@ -175,5 +175,5 @@ extern "C" void sub_140a6ae80(Struct_140a6aac0* ctx /* src: GUESS (low) */, Inpu
     char recBuf[0x28];  // src: GUESS (medium) storage for record copy
     Rec* recArg = (Rec*)Rec_ctor_e7ac0(recBuf, &recObj.r);  // src: GUESS (medium)
     Item itemArg(item);  // src: GUESS (medium) by-value argument copy
-    AddOrUpdateInstalledContent((const char*)args->p0, (const char*)args->p1, &itemArg, recArg, ((Struct_140a6ae80_ctx*)ctx)->unk28, false, false);
+    AddOrUpdateInstalledContent((const char*)args->p0, (const char*)args->p1, &itemArg, recArg, ((Struct_140a6ae80_ctx*)ctx)->installedContent, false, false);
 }

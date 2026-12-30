@@ -3,7 +3,7 @@
 namespace {
 // Struct_140450550_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140450550_self {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned long long name;           // 10  src: GUESS (medium)
 };
@@ -22,11 +22,11 @@ extern "C" void** sub_140450550(Struct_140450550_self* self /* src: GUESS (high)
     // low two bits of the qword at +0x10 are tag bits; cleared before base init
     self->name &= ~3ULL;
     // first vtable is the base-class vptr, second is the intermediate one
-    self->unk00 = BGSNamedPackageData_IAITarget_vftable;
+    self->vtbl = BGSNamedPackageData_IAITarget_vftable;
     self->unk08 = BGSNamedPackageData_IAITarget_vftable_IPackageData;
     BSFixedString_Release(&self->name);
     // final vptrs for the most-derived class
     self->unk08 = IPackageData_vftable;
-    self->unk00 = IAIWorldLocationHandle_vftable;
+    self->vtbl = IAIWorldLocationHandle_vftable;
     return (void**)IAIWorldLocationHandle_vftable;
 }

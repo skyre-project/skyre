@@ -18,7 +18,7 @@ namespace {
 // Struct_141236e50_src: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141236e50_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_141aca2f0[];
@@ -77,6 +77,6 @@ MovementMessagePathEvent* MovementMessagePathEvent::Construct_141236e50(s64* src
     *(void**)this = vtbl_141aca2f0;
     *(long long*)&this->request = *src;
     if (*src)
-        _InterlockedIncrement((volatile long*)&((Struct_141236e50_src*)(*src))->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_141236e50_src*)(*src))->refCount[0]);
     return this;  // src: GUESS (low)
 }

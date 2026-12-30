@@ -13,7 +13,7 @@
 namespace {
 // Struct_1408cbd40_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408cbd40_p {
-    void* unk00;                        // 00
+    void* vtbl;                        // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
@@ -58,10 +58,10 @@ extern "C" CombatPath* sub_1408cbd40() {
     Struct_1408cbd40_p* p = (Struct_1408cbd40_p*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x98, 0, false);
     if (!p)
         return nullptr;
-    p->unk00 = vtbl_1417fffb8;
+    p->vtbl = vtbl_1417fffb8;
     p->refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
-    p->unk00 = vtbl_1419547a0;
+    p->vtbl = vtbl_1419547a0;
     p->unk10 = 0;
     p->unk20 = 0;
     p->unk28 = 0;
@@ -72,6 +72,6 @@ extern "C" CombatPath* sub_1408cbd40() {
     req->unk48 = 0;
     req->unk50 = 0;
     req->unk53 = 0;
-    p->unk00 = vtbl_141964e48;
+    p->vtbl = vtbl_141964e48;
     return (CombatPath*)p;
 }

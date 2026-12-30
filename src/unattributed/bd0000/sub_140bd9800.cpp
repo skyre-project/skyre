@@ -8,7 +8,7 @@ namespace {
 // Struct_140bd9800_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd9800_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140bd9800_self) == 0x10, "Struct_140bd9800_self layout");
@@ -28,7 +28,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" long long sub_140bd9800(Struct_140bd9800_self* self /* src: GUESS (medium) */, unsigned int requestedCount /* src: GUESS (low) */) {
     try {
         unsigned int count = requestedCount;  // src: GUESS (medium)
-        unsigned short override16 = self->unk08;  // src: GUESS (medium)
+        unsigned short override16 = self->memSizeAndFlags;  // src: GUESS (medium)
         hkMemoryRouter* threadContext = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
         char* handler = (char*)threadContext->heap;  // src: GUESS (medium)
         if (override16 != 0xFFFF) count = override16;  // 0xFFFF means no override

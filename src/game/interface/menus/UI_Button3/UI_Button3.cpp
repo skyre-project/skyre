@@ -20,7 +20,7 @@ namespace {
 // Struct_1415f1a00_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415f1a00_elem {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* callableImpl;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f1a00_elem) == 0x40, "Struct_1415f1a00_elem layout");
 }
@@ -123,10 +123,10 @@ void UI_Button3::Destruct_1415f1a00() {
     char* elemEnd = (char*)obj->unk80;  // src: GUESS (medium) one past last element
     if ((char*)elem != elemEnd) {
       do {
-        char* sub = elem->unk38;  // src: GUESS (low) owned sub-object
+        char* sub = elem->callableImpl;  // src: GUESS (low) owned sub-object
         if (sub) {
           (*(void (**)(void*, bool))(*(char**)sub + 0x20))(sub, sub != (char*)elem);
-          elem->unk38 = 0;
+          elem->callableImpl = 0;
         }
         ++elem;
       } while ((char*)elem != elemEnd);

@@ -126,7 +126,7 @@ namespace {
 // Struct_14028c040_scopeArt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028c040_scopeArt {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* effectShader;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028c040_scopeArt) == 0x30, "Struct_14028c040_scopeArt layout");
 }
@@ -663,7 +663,7 @@ void* TESObjectWEAP::GetOrCreateScopeArt(Opaque_14028c040_payload* payload /* sr
         scopeArt = (Struct_14028c040_scopeArt*)this->scopeArt;
     }
     if (scopeArt)
-        scopeArt->unk28 = payload;
+        scopeArt->effectShader = payload;
     return scopeArt;
 }
 

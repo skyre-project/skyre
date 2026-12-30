@@ -29,7 +29,7 @@ namespace {
 // Struct_1401f3560_valueForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f3560_valueForm {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int value;  // 08  src: GUESS (low) (field of TESValueForm)
     unsigned char _pad_C[0x4];
 };
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1401f3660_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f3660_buffer {
     unsigned char _pad_0[0x1B];
-    unsigned char unk1B[0x5];  // 1B  src: SHAPE (embedded object: address only)
+    unsigned char changeFlags[0x5];  // 1B  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f3660_buffer) == 0x20, "Struct_1401f3660_buffer layout");
 }
@@ -90,7 +90,7 @@ TESValueForm* TESValueForm::DeletingDtor(unsigned int flags /* src: GUESS (high)
 int TESValueForm::GetFormValue(TESObjectWEAP* self) {
     SKD_FN(1401f3560);
     Struct_1401f3560_valueForm* valueForm = (Struct_1401f3560_valueForm*)__RTDynamicCast((void*)self, 0, desc_1420db9f8, desc_1420dc470, 0);  // src: GUESS (high) (TESValueForm cast result)
-    if (valueForm) return valueForm->unk08;
+    if (valueForm) return valueForm->value;
     MagicItem* item = (MagicItem*)(__RTDynamicCast((void*)self, 0, desc_1420db9f8, desc_1420dba60, 0));  // src: GUESS (medium) (MagicItem or AlchemyItem cast)
     if (item != 0) goto have;
     item = (MagicItem*)(__RTDynamicCast((void*)self, 0, desc_1420db9f8, desc_1420dba38, 0));
@@ -105,7 +105,7 @@ have:
 __int64 TESValueForm::SaveGame(void* buffer__p) {
     SKD_FN(1401f3660);
     Struct_1401f3660_buffer* buffer /* src: GUESS (medium) */ = (Struct_1401f3660_buffer*)buffer__p;
-    unsigned flags = *(unsigned*)buffer->unk1B >> 1;  // src: GUESS (medium) bit 0 selects the endian-save path
+    unsigned flags = *(unsigned*)buffer->changeFlags >> 1;  // src: GUESS (medium) bit 0 selects the endian-save path
     if (flags & 1)
         // Callee is really SaveDataEndian with 5 args; the cast matches that call shape.
         return ((__int64 (*)(char*, const void*, unsigned, unsigned, int))BGSSaveGameBuffer_SaveDataEndian)((char*)buffer, &this->value, 4, 4, 0);

@@ -6,7 +6,7 @@
 namespace {
 // Struct_1406baf30_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406baf30_handle {
-    void* unk00;  // 00
+    void* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406baf30_handle) == 0x8, "Struct_1406baf30_handle layout");
 }
@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1406baf30_handle) == 0x8, "Struct_1406baf30_handle l
 // sub_1406baf30: decrement refcount at +0x28 of *a1 (object +0x20); when low 10 bits hit 0, call vfunc[1].
 extern "C" long long sub_1406baf30(Struct_1406baf30_handle* handle /* src: GUESS (medium) */) {
     try {
-        TESObjectREFR* obj = (TESObjectREFR*)handle->unk00;  // src: GUESS (medium) (NiPointer<TESObjectREFR>: BSHandleRefObject base at +0x20, refcount +0x28)
+        TESObjectREFR* obj = (TESObjectREFR*)handle->reference;  // src: GUESS (medium) (NiPointer<TESObjectREFR>: BSHandleRefObject base at +0x20, refcount +0x28)
         if (obj) {
             volatile long* refCount = (volatile long*)&static_cast<BSHandleRefObject&>(*obj)._refCount;  // src: COMMONLIB (NiRefObject::_refCount via the BSHandleRefObject base at +0x20; low 10 bits = count)
             unsigned newCount = (unsigned)_InterlockedExchangeAdd(refCount, -1) - 1;  // src: GUESS (medium)

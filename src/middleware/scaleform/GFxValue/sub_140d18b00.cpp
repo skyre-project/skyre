@@ -6,9 +6,9 @@
 namespace {
 // Struct_140d18b00_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d18b00_v10 {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d18b00_v10) == 0x18, "Struct_140d18b00_v10 layout");
@@ -39,7 +39,7 @@ extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
         char* argSlot = (char*)GASFnCall_Arg((char*)object, 0);
         Struct_140d18b00_v10* textValue;
         GASValue_ToStringImpl(argSlot, (long long*)&textValue, ctx, -1, 0);
-        char* unk00 = (char*)textValue->unk00;
+        char* unk00 = (char*)textValue->text;
         char* EndPtr = 0;
         double quietNaN = G_strtod(unk00, &EndPtr);
         if (unk00 == EndPtr)
@@ -50,7 +50,7 @@ extern "C" void sub_140d18b00(GASFnCall* object /* src: GUESS (low) */) {
         unk08->quietNaN = quietNaN;
         unk08->T = 3;
         Struct_140d18b00_v10* textRef = textValue;
-        if ((textRef->unk10)-- == 1)
+        if ((textRef->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)textRef);
     }
 }

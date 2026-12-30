@@ -5,14 +5,14 @@ namespace {
 // Struct_1412c2cb0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c2cb0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* controlBlock;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c2cb0_a1) == 0x18, "Struct_1412c2cb0_a1 layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" long long sub_1412c2cb0(Struct_1412c2cb0_a1* self /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
-    volatile long* unk10 = (volatile long*)self->unk10;
+    volatile long* unk10 = (volatile long*)self->controlBlock;
     long long result = 0;
     if (unk10) {
         result = (unsigned)_InterlockedExchangeAdd(unk10 + 2, -1);

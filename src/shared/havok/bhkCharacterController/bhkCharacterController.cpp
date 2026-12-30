@@ -880,9 +880,9 @@ namespace {
 // Struct_141064690_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141064690_node {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141064690_node) == 0x24, "Struct_141064690_node layout");
 }
@@ -1470,7 +1470,7 @@ void* bhkCharacterController::ApplyRotation(const float* vec /* src: GUESS (medi
 __int64 bhkCharacterController::ClearHurtfulHits() {
     SKD_FN(1410667c0);
     ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
-    unsigned int* tagSlot = &tlsBlock[g_tls_index]->allocTag;  // src: GUESS (medium) per-thread tag word
+    unsigned int* tagSlot = &tlsBlock[g_tls_index]->memContext;  // src: GUESS (medium) per-thread tag word
     TagScope ts(tagSlot, 0x32);  // src: GUESS (medium) RAII tag set for this teardown
     s64 savedTag = ts.old;  // src: GUESS (medium) value restored on return
     Struct_1410667c0_entry* entry = (Struct_1410667c0_entry*)this->damageImpacts.entries;  // src: GUESS (medium) current 0x40-byte slot
@@ -2272,8 +2272,8 @@ float bhkCharacterController::GetRadius() {
         Struct_141064690_node* node = (Struct_141064690_node*)*(char**)&shapeRef->referencedObject;  // src: GUESS (medium)
         if (node) {
             // node type at +0x18 == 5 selects the float at +0x20
-            if (node->unk18 == 5)
-                return node->unk20;
+            if (node->shapeType == 5)
+                return node->radius;
         }
     }
     return defaultValue;  // src: GUESS (low)

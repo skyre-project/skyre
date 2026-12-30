@@ -9,7 +9,7 @@ namespace {
 // Struct_140de1b40_P: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de1b40_P {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de1b40_P) == 0x10, "Struct_140de1b40_P layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_140de1b40(Struct_140ddd240* objectBase /* src: GUESS (medium
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk128, (char*)collector);
     Struct_140de1b40_P* P = (Struct_140de1b40_P*)objectBase->unk140;
     if (P) {
-        unsigned long long n = P->unk08;
+        unsigned long long n = P->count;
         if (n) {
             unsigned long long i = 0;
             do {

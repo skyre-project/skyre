@@ -113,7 +113,7 @@ namespace {
 // Struct_14054dd10_clip: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054dd10_clip {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long name;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054dd10_clip) == 0x40, "Struct_14054dd10_clip layout");
 }
@@ -328,7 +328,7 @@ namespace {
 // Struct_14054e0d0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054e0d0_unk08 {
     unsigned char _pad_0[0x12A];
-    char unk12A;  // 12A
+    char isDirty;  // 12A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054e0d0_unk08) == 0x12B, "Struct_14054e0d0_unk08 layout");
 }
@@ -336,7 +336,7 @@ namespace {
 // Struct_14054e0d0_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14054e0d0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* target;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_14054e0d0_entry) == 0x18, "Struct_14054e0d0_entry layout");
@@ -867,7 +867,7 @@ void BGSSynchronizedAnimationInstance::SaveGame(BGSSaveGameBuffer* stream /* src
 
         const char* name;
         if (clip)
-            name = (const char*)((uintptr_t)clip->unk38 & ~(uintptr_t)1);
+            name = (const char*)((uintptr_t)clip->name & ~(uintptr_t)1);
         else
             name = "Bad Clip";
 
@@ -927,7 +927,7 @@ void BGSSynchronizedAnimationInstance::MarkAllTargetsDirty() {
         if ((char*)entry == entryEnd)
             break;
         // each entry's target object gets flag +0x12a set to 1
-        ((Struct_14054e0d0_unk08*)entry->unk08)->unk12A = 1;
+        ((Struct_14054e0d0_unk08*)entry->target)->isDirty = 1;
         ++entry;
     }
 }

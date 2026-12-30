@@ -6,8 +6,8 @@
 namespace {
 // Struct_1404547c0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404547c0_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* creator;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404547c0_entry) == 0x18, "Struct_1404547c0_entry layout");
@@ -32,13 +32,13 @@ extern "C" long long sub_1404547c0() {
         // bucket index = hash & (bucketCount - 1)
         Struct_1404547c0_entry* entry = (Struct_1404547c0_entry*)(buckets + 0x18 * (unsigned long long)(hash & (registry->bucketCount - 1)));  // src: GUESS (low) (current chain node)
         if (entry->next) {
-            while (entry->unk00 != BGSPackageDataTopic_Type) {
+            while (entry->key != BGSPackageDataTopic_Type) {
                 entry = (Struct_1404547c0_entry*)entry->next;
                 if ((char*)entry == (char*)registry->endMarker)
                     goto LABEL_8;
             }
             {
-                char* target = (char*)entry->unk08;  // src: GUESS (low) (object whose vfunc+8 is called)
+                char* target = (char*)entry->creator;  // src: GUESS (low) (object whose vfunc+8 is called)
                 if (target)
                     result = (*(long long (**)(char*))(*(char**)target + 8))(target);
             }

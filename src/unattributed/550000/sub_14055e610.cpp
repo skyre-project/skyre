@@ -21,7 +21,7 @@ extern "C" char sub_14055e610() {
     __m128i record;  // src: GUESS (medium) 16-byte block loaded from obj+0x128
     unsigned int slot = g_tls_index;  // src: GUESS (medium) TLS slot index
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)slot * 8);  // src: GUESS (medium) per-thread block
-    Struct_14055e610_obj* obj = (Struct_14055e610_obj*)tls->unk6A0;  // src: GUESS (medium) object held at TLS+0x6A0
+    Struct_14055e610_obj* obj = (Struct_14055e610_obj*)tls->currentThread;  // src: GUESS (medium) object held at TLS+0x6A0
     record = _mm_loadu_si128((const __m128i*)&obj->unk128);
     u64* recordPtr = (u64*)_mm_cvtsi128_si64(record);  // src: GUESS (medium) low qword of record
     if (recordPtr)
