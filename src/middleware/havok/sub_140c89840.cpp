@@ -12,10 +12,10 @@
 namespace {
 // Struct_140c89840_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c89840_ptr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c89840_ptr) == 0x18, "Struct_140c89840_ptr layout");
 }
@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_140c89840_ptr) == 0x18, "Struct_140c89840_ptr layout
 namespace {
 // Struct_140c89840_ptr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c89840_ptr2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c89840_ptr2) == 0x18, "Struct_140c89840_ptr2 layout");
 }
@@ -38,7 +38,7 @@ struct Struct_140c89840_shapeA {
     void* rays;                        // 20  src: GUESS (low)
     int numRays;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    float unk30;  // 30
+    float penetrationDistance;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140c89840_shapeA) == 0x38, "Struct_140c89840_shapeA layout");
@@ -48,9 +48,9 @@ namespace {
 // Struct_140c89840_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c89840_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c89840_tls) == 0x20, "Struct_140c89840_tls layout");
 }
@@ -59,9 +59,9 @@ namespace {
 // Struct_140c89840_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c89840_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c89840_tls2) == 0x20, "Struct_140c89840_tls2 layout");
 }
@@ -103,11 +103,11 @@ static_assert(offsetof(RayCastOutput, rootCollidable) == 0x50, "layout");
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c89840(hkpMultiRayConvexAgent* agent /* src: GUESS (low) */, hkpCdBody* bodyA /* src: GUESS (low) */, hkpCdBody* bodyB /* src: GUESS (low) */, int64_t inputCtx /* src: GUESS (low) */, __m128** outPtrs /* src: GUESS (low) */) {
     Struct_140c89840_tls* tls = (Struct_140c89840_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c89840_ptr* ptr = (Struct_140c89840_ptr*)tls->unk08;
-    if ((uint64_t)ptr < tls->unk18) {
-        ptr->unk00 = str_TtmultiRayCvx;
-        ptr->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&ptr->unk10;
+    Struct_140c89840_ptr* ptr = (Struct_140c89840_ptr*)tls->streamCursor;
+    if ((uint64_t)ptr < tls->streamEnd) {
+        ptr->timerName = str_TtmultiRayCvx;
+        ptr->timeStamp = __rdtsc();
+        tls->streamCursor = (uint64_t)&ptr->nextCommand;
     }
 
     Struct_140c89840_shapeA* shapeA = (Struct_140c89840_shapeA*)bodyA->shape;
@@ -159,7 +159,7 @@ extern "C" void sub_140c89840(hkpMultiRayConvexAgent* agent /* src: GUESS (low) 
                     _mm_mul_ps(rayIn.to, frac));
                 hkVector4_setTransformedPos_a71c0(cp, bodyB->motion, &interpPos);
                 hkVector4_setRotatedDir(cp + 1, bodyB->motion, &rayOut.normal);
-                ((float*)(cp + 1))[3] = (rayOut.hitFraction - one) * ((float*)rays)[3] + shapeA->unk30;
+                ((float*)(cp + 1))[3] = (rayOut.hitFraction - one) * ((float*)rays)[3] + shapeA->penetrationDistance;
 
                 uint16_t* ids = *(uint16_t**)&agent->contactInfo.data;
                 if (ids[idx] == 0xFFFF) {
@@ -186,10 +186,10 @@ extern "C" void sub_140c89840(hkpMultiRayConvexAgent* agent /* src: GUESS (low) 
     }
 
     Struct_140c89840_tls2* tls2 = (Struct_140c89840_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c89840_ptr2* ptr2 = (Struct_140c89840_ptr2*)tls2->unk08;
-    if ((uint64_t)ptr2 < tls2->unk18) {
-        ptr2->unk00 = str_Et;
-        ptr2->unk08 = __rdtsc();
-        tls2->unk08 = (uint64_t)&ptr2->unk10;
+    Struct_140c89840_ptr2* ptr2 = (Struct_140c89840_ptr2*)tls2->streamCursor;
+    if ((uint64_t)ptr2 < tls2->streamEnd) {
+        ptr2->timerName = str_Et;
+        ptr2->timeStamp = __rdtsc();
+        tls2->streamCursor = (uint64_t)&ptr2->nextCommand;
     }
 }

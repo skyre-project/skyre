@@ -9,7 +9,7 @@ namespace {
 // Struct_14093d8c0_sharedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093d8c0_sharedRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14093d8c0_sharedRef) == 0x10, "Struct_14093d8c0_sharedRef layout");
@@ -19,14 +19,14 @@ namespace {
 // Struct_14093d8c0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093d8c0_this {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
-    int unk60;                          // 60
+    unsigned char extraList[0x20];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int modelCapacity;                          // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
-    char* unk68;  // 68
+    char* models;  // 68  src: GUESS (medium)
     unsigned char _pad_70[0xD8];
-    unsigned int unk148;  // 148
+    unsigned int modelCount;  // 148  src: GUESS (medium)
     unsigned char _pad_14C[0xC];
-    char* unk158;  // 158
+    char* sharedResource;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14093d8c0_this) == 0x160, "Struct_14093d8c0_this layout");
 }
@@ -56,20 +56,20 @@ MenuEventHandler* MenuEventHandler::DeletingDtor(unsigned int flags /* src: GUES
 void* MenuEventHandler::Destruct_14093d8c0() {
     SKD_FN(14093d8c0);
     *(void**)this = Inventory3DManager_vftable;
-    Struct_14093d8c0_sharedRef* sharedRef = (Struct_14093d8c0_sharedRef*)((Struct_14093d8c0_this*)this)->unk158;  // src: GUESS (low)
-    if (sharedRef && _InterlockedExchangeAdd((volatile long*)&sharedRef->unk08, -1) == 1)
+    Struct_14093d8c0_sharedRef* sharedRef = (Struct_14093d8c0_sharedRef*)((Struct_14093d8c0_this*)this)->sharedResource;  // src: GUESS (low)
+    if (sharedRef && _InterlockedExchangeAdd((volatile long*)&sharedRef->refCount, -1) == 1)
         ((PolymorphicObject*)sharedRef)->DeletingDtor(1);
-    char* buf = (char*)&((Struct_14093d8c0_this*)this)->unk68;  // src: GUESS (low)
-    if (((Struct_14093d8c0_this*)this)->unk60 >= 0)
-        buf = ((Struct_14093d8c0_this*)this)->unk68;
-    unsigned* count = &((Struct_14093d8c0_this*)this)->unk148;  // src: GUESS (low)
+    char* buf = (char*)&((Struct_14093d8c0_this*)this)->models;  // src: GUESS (low)
+    if (((Struct_14093d8c0_this*)this)->modelCapacity >= 0)
+        buf = ((Struct_14093d8c0_this*)this)->models;
+    unsigned* count = &((Struct_14093d8c0_this*)this)->modelCount;  // src: GUESS (low)
     if (buf) {
-        BSTSmallArray_LoadedInventoryModel_7_DestroyItems(&((Struct_14093d8c0_this*)this)->unk60, 0, *count);
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&((Struct_14093d8c0_this*)this)->unk60);
+        BSTSmallArray_LoadedInventoryModel_7_DestroyItems(&((Struct_14093d8c0_this*)this)->modelCapacity, 0, *count);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&((Struct_14093d8c0_this*)this)->modelCapacity);
         *count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&((Struct_14093d8c0_this*)this)->unk148);
-    ExtraDataList_dtor_57470(((Struct_14093d8c0_this*)this)->unk40);
+    BSTArrayBase_dtor_e0ca0(&((Struct_14093d8c0_this*)this)->modelCount);
+    ExtraDataList_dtor_57470(((Struct_14093d8c0_this*)this)->extraList);
     *(void**)this = MenuEventHandler_vftable;
     g_pInventory3DManager = 0;
     return MenuEventHandler_vftable;

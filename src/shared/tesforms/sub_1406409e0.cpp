@@ -17,9 +17,9 @@ namespace {
 // Struct_1406409e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406409e0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* form;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406409e0_entry) == 0x20, "Struct_1406409e0_entry layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1406409e0_arrayBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406409e0_arrayBase {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406409e0_arrayBase) == 0x20, "Struct_1406409e0_arrayBase layout");
 }
@@ -42,9 +42,9 @@ struct Struct_1406409e0_container {
     unsigned char _pad_0[0xC];
     unsigned int count;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
-    int unk14;  // 14
+    int freeIndex;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406409e0_container) == 0x30, "Struct_1406409e0_container layout");
 }
@@ -56,7 +56,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) */, Struct_1406409e0_container* container /* src: GUESS (medium) */) {
-    char* entries = (char*)container->unk28;  // src: GUESS (medium) (array base at +0x28)
+    char* entries = (char*)container->entries;  // src: GUESS (medium) (array base at +0x28)
     Struct_1406409e0_entry* entry = 0;  // src: GUESS (medium) (cursor over entries)
     char* entriesEnd = 0;  // src: GUESS (medium) (one past last entry)
     char* end;  // src: GUESS (medium) (loop end sentinel)
@@ -69,7 +69,7 @@ extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) 
             // find the first entry whose +0x18 slot (object pointer) is set
             if ((char*)entry >= entriesEnd)
                 break;
-            if (entry->unk18)
+            if (entry->next)
                 found = 1;
             else
                 ++entry;
@@ -79,33 +79,33 @@ extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) 
         end = 0;
     }
     while ((char*)entry != end) {
-        TESForm* item = (TESForm*)entry->unk08;  // src: GUESS (medium) (object at entry +0x8)
+        TESForm* item = (TESForm*)entry->form;  // src: GUESS (medium) (object at entry +0x8)
         TESDataHandler_ReleaseForm(g_pTESDataHandler, item);  // remove from data handler
         if (item)
             ((void (*)(char*, int))(*(const TESForm_vtbl**)(item))->__vecDelDtor)((char*)item, 1);  // virtual slot 0: destroy
         do
             ++entry;
-        while ((char*)entry < entriesEnd && !entry->unk18);
+        while ((char*)entry < entriesEnd && !entry->next);
     }
-    Struct_1406409e0_arrayBase* arrayBase = (Struct_1406409e0_arrayBase*)container->unk28;  // src: GUESS (medium) (array to free)
+    Struct_1406409e0_arrayBase* arrayBase = (Struct_1406409e0_arrayBase*)container->entries;  // src: GUESS (medium) (array to free)
     if (arrayBase) {
         int count = container->count;  // src: GUESS (medium) (entry count)
         if (count) {
             do {
                 --count;
-                if (arrayBase->unk18) {
+                if (arrayBase->next) {
                     EmptyFunction_41120();
-                    arrayBase->unk18 = 0;
+                    arrayBase->next = 0;
                 }
                 ++arrayBase;
             } while (count);
-            arrayBase = (Struct_1406409e0_arrayBase*)container->unk28;
+            arrayBase = (Struct_1406409e0_arrayBase*)container->entries;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time MM init
         MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);  // free the array
-        container->unk28 = 0;
+        container->entries = 0;
     }
     *(unsigned long long*)&container->count = 0;
-    container->unk14 = 0;
+    container->freeIndex = 0;
 }

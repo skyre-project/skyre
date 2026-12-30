@@ -7,7 +7,7 @@ namespace {
 // Struct_140792f10_newBuckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140792f10_newBuckets {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140792f10_newBuckets) == 0x18, "Struct_140792f10_newBuckets layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140792f10_oldBuckets: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140792f10_oldBuckets {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mapped;           // 08  src: GUESS (low)
     unsigned long long freeNode;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140792f10_oldBuckets) == 0x18, "Struct_140792f10_oldBuckets layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_140792f10_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140792f10_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140792f10_candidate) == 0x18, "Struct_140792f10_candidate layout");
 }
@@ -52,8 +52,8 @@ static_assert(sizeof(Struct_140792f10_prev) == 0x18, "Struct_140792f10_prev layo
 namespace {
 // Struct_140792f10_freeNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140792f10_freeNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mapped;           // 08  src: GUESS (low)
     void* freeNode;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140792f10_freeNode) == 0x18, "Struct_140792f10_freeNode layout");
@@ -73,7 +73,7 @@ extern "C" unsigned long long sub_140792f10(Struct_140792b90* self /* src: GUESS
     *(char**)&self->unk618 = (char*)newBuckets;
     self->unk0C = result;
     if (newBuckets && (unsigned)result) {
-        unsigned long long* clearPtr = &newBuckets->unk10;  // src: GUESS (medium)
+        unsigned long long* clearPtr = &newBuckets->next;  // src: GUESS (medium)
         unsigned clearCount = result;  // src: GUESS (medium)
         do {
             *clearPtr = 0;
@@ -100,7 +100,7 @@ extern "C" unsigned long long sub_140792f10(Struct_140792b90* self /* src: GUESS
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
                                 self->unk0C = freeIdx;
                                 candidate = (Struct_140792f10_candidate*)(buckets + 0x18ULL * freeIdx);
-                                if (candidate->unk10)
+                                if (candidate->next)
                                     candidate = (Struct_140792f10_candidate*)freeNode;
                                 freeNode = (Struct_140792f10_freeNode*)candidate;
                             } while (!candidate);
@@ -111,8 +111,8 @@ extern "C" unsigned long long sub_140792f10(Struct_140792b90* self /* src: GUESS
                         Struct_140792f10_prev* prev = (Struct_140792f10_prev*)(buckets + 0x18ULL * ((unsigned)hash2 & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium)
                         if ((char*)slot == (char*)prev) {
                             if (freeNode) {
-                                freeNode->unk00 = *(unsigned long long*)oldBuckets;
-                                freeNode->unk08 = oldBuckets->unk08;
+                                freeNode->key = *(unsigned long long*)oldBuckets;
+                                freeNode->mapped = oldBuckets->mapped;
                                 *(unsigned long long*)&freeNode->freeNode = oldBuckets->freeNode;
                                 result = slot->freeNode;
                                 *(unsigned long long*)&freeNode->freeNode = result;
@@ -131,8 +131,8 @@ extern "C" unsigned long long sub_140792f10(Struct_140792b90* self /* src: GUESS
                                 cur = (Struct_140792f10_cur*)cur->next;
                             }
                             if (freeNode) {
-                                freeNode->unk00 = *(unsigned long long*)slot;
-                                freeNode->unk08 = slot->unk08;
+                                freeNode->key = *(unsigned long long*)slot;
+                                freeNode->mapped = slot->mapped;
                                 *(unsigned long long*)&freeNode->freeNode = slot->freeNode;
                             } else {
                                 *sub_1000000000001a1() = 0x16;
@@ -140,14 +140,14 @@ extern "C" unsigned long long sub_140792f10(Struct_140792b90* self /* src: GUESS
                             }
                             prev->freeNode = (char*)freeNode;
                             *(unsigned long long*)slot = *(unsigned long long*)oldBuckets;
-                            slot->unk08 = oldBuckets->unk08;
+                            slot->mapped = oldBuckets->mapped;
                             slot->freeNode = oldBuckets->freeNode;
                             result = self->unk10;
                             slot->freeNode = result;
                         }
                     } else {
                         *(unsigned long long*)slot = *(unsigned long long*)oldBuckets;
-                        slot->unk08 = oldBuckets->unk08;
+                        slot->mapped = oldBuckets->mapped;
                         slot->freeNode = oldBuckets->freeNode;
                         result = self->unk10;
                         slot->freeNode = result;

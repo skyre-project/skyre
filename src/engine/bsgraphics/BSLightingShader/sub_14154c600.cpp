@@ -30,8 +30,8 @@ struct Struct_14154c600_outBuf_b {
 namespace {
 // Struct_14154c600_outBuf_c: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_14154c600_outBuf_c {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float diffuseNormalTilingScale;                        // 00  src: GUESS (medium)
+    float normalDetailTilingScale;                        // 04  src: GUESS (medium)
     unsigned int unk08;                 // 08
     float unk0C;                        // 0C
 };
@@ -61,8 +61,8 @@ extern "C" long long sub_14154c600(LightingConstantBuffer* ctx /* src: GUESS (lo
         ((Struct_14154c600_outBuf_b*)(&((unsigned int*)outBuf)[slotB]))->unk0C = *(uint32_t*)&srcRecB->projectedUVColor.alpha;
     }
     unsigned long long slotResult = (unsigned char)(char)globals->projectedUVTilingParamsOffset;  // src: GUESS (medium)
-    ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->unk00 = fProjectedUVDiffuseNormalTilingScale_Display;
-    ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->unk04 = fProjectedUVNormalDetailTilingScale_Display;
+    ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->diffuseNormalTilingScale = fProjectedUVDiffuseNormalTilingScale_Display;
+    ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->normalDetailTilingScale = fProjectedUVNormalDetailTilingScale_Display;
     ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->unk08 = 0;
     if (useFlag) {
         ((Struct_14154c600_outBuf_c*)(&((unsigned int*)outBuf)[slotResult]))->unk0C = kFloat_1_copy10;

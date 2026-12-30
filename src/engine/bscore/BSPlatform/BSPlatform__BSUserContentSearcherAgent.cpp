@@ -44,9 +44,9 @@ namespace {
 // Struct_14132be60_query: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132be60_query {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long requestedCount;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    char* unk28;  // 28
+    char* searchText;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132be60_query) == 0x30, "Struct_14132be60_query layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_14132be60_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132be60_owner {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132be60_owner) == 0x40, "Struct_14132be60_owner layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_14132be60_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132be60_block {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char pagedSearch[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132be60_block) == 0x18, "Struct_14132be60_block layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_14132be60_objPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132be60_objPtr {
     unsigned char _pad_0[0x6E0];
-    long long unk6E0;  // 6E0
+    long long requestHandle;  // 6E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132be60_objPtr) == 0x6E8, "Struct_14132be60_objPtr layout");
 }
@@ -114,9 +114,9 @@ namespace {
 // Struct_14132d640_cbBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132d640_cbBase {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* callable;                        // 08  src: GUESS (medium)
+    void* destroyCallable;                        // 10  src: GUESS (medium)
+    void* callableStorage;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x58];
     long long unk78;                    // 78
     long long unk80;                    // 80
@@ -646,13 +646,13 @@ namespace {
 // Struct_14132e070_cb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132e070_cb {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
+    void* callable;                        // 08  src: GUESS (medium)
+    void* destroyCallable;                        // 10  src: GUESS (medium)
+    void* callableStorage;                        // 18  src: GUESS (medium)
+    unsigned long long owner;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x50];
     unsigned long long unk78;           // 78
-    unsigned long long unk80;           // 80
+    unsigned long long cleanupContext;           // 80  src: GUESS (low)
     unsigned char _pad_88[0x8];
     unsigned long long unk90;           // 90
     unsigned long long unk98;           // 98
@@ -669,7 +669,7 @@ namespace {
 // Struct_14132e070_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132e070_res {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long requestHandle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132e070_res) == 0x10, "Struct_14132e070_res layout");
 }
@@ -684,7 +684,7 @@ static_assert(sizeof(Struct_14132e070_owner) == 0x10, "Struct_14132e070_owner la
 namespace {
 // Struct_14132e070_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132e070_mgr {
-    void* unk00;  // 00
+    void* instance;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132e070_mgr) == 0x8, "Struct_14132e070_mgr layout");
 }
@@ -830,12 +830,12 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
             if (arr.data->data)
                 src = arr.data->data;
         } else {
-            if (((Struct_14132be60_query*)query)->unk28)
-                src = ((Struct_14132be60_query*)query)->unk28;
+            if (((Struct_14132be60_query*)query)->searchText)
+                src = ((Struct_14132be60_query*)query)->searchText;
         }
         BSString_Set_0d710(&searchStr, src, 0);
 
-        uint64_t count = ((Struct_14132be60_query*)query)->unk08;
+        uint64_t count = ((Struct_14132be60_query*)query)->requestedCount;
         char* strData = searchStr.data;
 
         if (count <= 0xC) {
@@ -854,16 +854,16 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
 
                 FuncBuf funcBuf;  // src: GUESS (medium) output buffer for the owner callback
                 funcBuf.vtable_ptr = 0;
-                void*** fnObj = (void***)((Struct_14132be60_owner*)owner)->unk38;
+                void*** fnObj = (void***)((Struct_14132be60_owner*)owner)->callback;
                 if (fnObj) {
                     funcBuf.vtable_ptr = ((uint64_t (*)(void***, void*))(*fnObj)[0])(fnObj, funcBuf.buf);
                 }
-                BSPlatform_pagedPlayerContentSearch_ctor(((Struct_14132be60_block*)block)->unk10, funcBuf.buf, searchReq, doubleCount, count, defStr);
+                BSPlatform_pagedPlayerContentSearch_ctor(((Struct_14132be60_block*)block)->pagedSearch, funcBuf.buf, searchReq, doubleCount, count, defStr);
             } else {
                 block = nullptr;
             }
 
-            Struct_14132be60_objPtr* objPtr = (Struct_14132be60_objPtr*)((Struct_14132be60_block*)block)->unk10;
+            Struct_14132be60_objPtr* objPtr = (Struct_14132be60_objPtr*)((Struct_14132be60_block*)block)->pagedSearch;
             SharedPtrPair sp = {nullptr, nullptr};
             if (block) {
                 _InterlockedIncrement(block + 2);
@@ -872,7 +872,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
             sp.ptr = objPtr;
             sp.ref = block;
             result = BSPlatform_pagedPlayerContentSearch_Start(&sp);
-            objPtr->unk6E0 = result;
+            objPtr->requestHandle = result;
 
             if (block) {
                 if (_InterlockedExchangeAdd(block + 2, -1) == 1) {
@@ -966,7 +966,7 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
                 u64 rem = cnt;
                 do {
                     FreeBlockAndNull((void**)&elem->data);
-                    elem = (BSStr*)((Struct_14132be60_block*)elem)->unk10;
+                    elem = (BSStr*)((Struct_14132be60_block*)elem)->pagedSearch;
                     --rem;
                 } while (rem);
             }
@@ -984,10 +984,10 @@ int64_t BSPlatform__BSUserContentSearcherAgent::SearchPlayerContent(char* query 
         bnet_SearchParams_dtor(searchReq);
     }
 
-    void*** fn = (void***)((Struct_14132be60_owner*)owner)->unk38;
+    void*** fn = (void***)((Struct_14132be60_owner*)owner)->callback;
     if (fn) {
         ((void (*)(void***, bool))(*fn)[4])(fn, (char*)fn != owner);
-        ((Struct_14132be60_owner*)owner)->unk38 = nullptr;
+        ((Struct_14132be60_owner*)owner)->callback = nullptr;
     }
 
     return result;
@@ -1013,9 +1013,9 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent(char* urlSrc /* src
         {
             unsigned long long callbacks[0x4d0 / 8];  // src: GUESS (medium) (callback block passed to sub_1412e1dd0)
             Struct_14132d640_cbBase* cbBase = (Struct_14132d640_cbBase*)callbacks;  // src: GUESS (low)
-            cbBase->unk18 = bnet_CopyableCallable_lambda_ba75da216330e677d7d9aaf12f4e48d7_vftable;
-            cbBase->unk08 = &cbBase->unk18;
-            cbBase->unk10 = (void*)DestroyObject_3b800;
+            cbBase->callableStorage = bnet_CopyableCallable_lambda_ba75da216330e677d7d9aaf12f4e48d7_vftable;
+            cbBase->callable = &cbBase->callableStorage;
+            cbBase->destroyCallable = (void*)DestroyObject_3b800;
             cbBase->unk78 = -1;
             cbBase->unk80 = 0;
             cbBase->unk88 = 0;
@@ -1077,9 +1077,9 @@ long long BSPlatform__BSUserContentSearcherAgent::GetContent_14132d840(char* req
         {
             unsigned long long cbBlob[0x4d0 / 8];  // src: GUESS (medium) (callback/request blob, 0x4d0 bytes)
             Struct_14132d640_cbBase* cbBase = (Struct_14132d640_cbBase*)cbBlob;  // src: GUESS (medium) (byte view of cbBlob)
-            cbBase->unk18 = bnet_CopyableCallable_lambda_d8d7aa5ad5983741e244fe5362712ecd_vftable;
-            cbBase->unk08 = &cbBase->unk18;
-            cbBase->unk10 = (void*)DestroyObject_3b820;
+            cbBase->callableStorage = bnet_CopyableCallable_lambda_d8d7aa5ad5983741e244fe5362712ecd_vftable;
+            cbBase->callable = &cbBase->callableStorage;
+            cbBase->destroyCallable = (void*)DestroyObject_3b820;
             cbBase->unk78 = -1;
             cbBase->unk80 = 0;
             cbBase->unk88 = 0;
@@ -1134,18 +1134,18 @@ void* BSPlatform__BSUserContentSearcherAgent::sub_14132da40(void* src /* src: GU
     static_assert(sizeof(slf_local_t1) <= 0x8, "splitlocal_fix: call_result overruns its retail slot");
     call_result = 0;
     try {
-        void* obj = ((Struct_14132be60_owner*)owner)->unk38;  // src: GUESS (medium) (held object at owner+0x38)
+        void* obj = ((Struct_14132be60_owner*)owner)->callback;  // src: GUESS (medium) (held object at owner+0x38)
         if (obj) {
             // optional vcall (slot 0) whose result lands in the stack temp
             call_result = (*(long long (**)(void*, void*))(*(char**)obj))(obj, local);
         }
         Opaque_14132da40_result* result /* src: GUESS (medium) */ = (Opaque_14132da40_result*)sub_14132eea0(this, src, local);
-        void* obj2 = ((Struct_14132be60_owner*)owner)->unk38;  // src: GUESS (low) (re-read of held object before release)
+        void* obj2 = ((Struct_14132be60_owner*)owner)->callback;  // src: GUESS (low) (re-read of held object before release)
         if (obj2) {
             bool nz /* src: GUESS (medium) */ = obj2 != (void*)owner;
             // release the held object via vfunc +0x20
             (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, nz);
-            ((Struct_14132be60_owner*)owner)->unk38 = 0;
+            ((Struct_14132be60_owner*)owner)->callback = 0;
         }
         return result;
     } catch (...) {
@@ -1300,17 +1300,17 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
                 *asyncReq = vtbl_141ad1848;
                 Struct_14132dae0_fnStorage* fnStorage = (Struct_14132dae0_fnStorage*)(asyncReq + 9);
                 fnStorage->impl = 0;
-                void* impl = ((Struct_14132be60_owner*)owner)->unk38;
+                void* impl = ((Struct_14132be60_owner*)owner)->callback;
                 if (impl) {
                     if (impl != (void*)owner) {
                         fnStorage->impl = impl;
-                        ((Struct_14132be60_owner*)owner)->unk38 = 0;
+                        ((Struct_14132be60_owner*)owner)->callback = 0;
                     } else {
                         fnStorage->impl = (*(void* (**)(void*, void**))(*(unsigned long long*)impl + 8))(impl, (void**)fnStorage);
-                        void* impl2 = ((Struct_14132be60_owner*)owner)->unk38;
+                        void* impl2 = ((Struct_14132be60_owner*)owner)->callback;
                         if (impl2) {
                             (*(void (**)(void*, bool))(*(unsigned long long*)impl2 + 0x20))(impl2, impl2 != (void*)owner);
-                            ((Struct_14132be60_owner*)owner)->unk38 = 0;
+                            ((Struct_14132be60_owner*)owner)->callback = 0;
                         }
                     }
                 }
@@ -1325,10 +1325,10 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
         bnet_Mods_SearchBundlesParams_dtor((char*)&req);
     }
 
-    void* impl = ((Struct_14132be60_owner*)owner)->unk38;
+    void* impl = ((Struct_14132be60_owner*)owner)->callback;
     if (impl) {
         (*(void (**)(void*, bool))(*(unsigned long long*)impl + 0x20))(impl, impl != (void*)owner);
-        ((Struct_14132be60_owner*)owner)->unk38 = 0;
+        ((Struct_14132be60_owner*)owner)->callback = 0;
     }
 
     return result;
@@ -1459,10 +1459,10 @@ uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 done
         ((Struct_14132e070_req*)blk.req)->unk330 = 0;
         blk.req[0x359] = 0;
 
-        ((Struct_14132e070_cb*)blk.cb)->unk20 = (uint64_t)owner;
-        ((Struct_14132e070_cb*)blk.cb)->unk18 = vtbl_141af01e0;
-        ((Struct_14132e070_cb*)blk.cb)->unk08 = blk.cb + 0x18;
-        ((Struct_14132e070_cb*)blk.cb)->unk10 = (void*)&DestroyObject_3b810;
+        ((Struct_14132e070_cb*)blk.cb)->owner = (uint64_t)owner;
+        ((Struct_14132e070_cb*)blk.cb)->callableStorage = vtbl_141af01e0;
+        ((Struct_14132e070_cb*)blk.cb)->callable = blk.cb + 0x18;
+        ((Struct_14132e070_cb*)blk.cb)->destroyCallable = (void*)&DestroyObject_3b810;
         ((Struct_14132e070_cb*)blk.cb)->unk78 = 0xFFFFFFFFFFFFFFFFULL;
         _mm_storeu_si128((__m128i*)(blk.cb + 0x80), _mm_setzero_si128());
         ((Struct_14132e070_cb*)blk.cb)->unk90 = 0;
@@ -1477,19 +1477,19 @@ uint64_t BSPlatform__BSUserContentSearcherAgent::ListAuthoredCollection(u64 done
 
         auto get_mgr = reinterpret_cast<void** (*)()>(&sub_1412b71c0);
         Struct_14132e070_mgr* mgr = (Struct_14132e070_mgr*)get_mgr();
-        sub_1412e3170(blk.res, mgr->unk00, blk.req, blk.cb);
+        sub_1412e3170(blk.res, mgr->instance, blk.req, blk.cb);
 
         void (*fn1)(uint64_t) = *(void (**)(uint64_t))(blk.cb + 0x88);
         if (fn1)
-            fn1(((Struct_14132e070_cb*)blk.cb)->unk80);
-        ((Struct_14132e070_cb*)blk.cb)->unk80 = 0;
+            fn1(((Struct_14132e070_cb*)blk.cb)->cleanupContext);
+        ((Struct_14132e070_cb*)blk.cb)->cleanupContext = 0;
 
         void (*fn2)(void*) = *(void (**)(void*))(blk.cb + 0x10);
         if (fn2)
-            fn2(((Struct_14132e070_cb*)blk.cb)->unk08);
-        ((Struct_14132e070_cb*)blk.cb)->unk08 = nullptr;
+            fn2(((Struct_14132e070_cb*)blk.cb)->callable);
+        ((Struct_14132e070_cb*)blk.cb)->callable = nullptr;
 
-        result = ((Struct_14132e070_res*)blk.res)->unk08;
+        result = ((Struct_14132e070_res*)blk.res)->requestHandle;
         if (result != 0xFFFFFFFFFFFFFFFFULL) {
             AsyncReqAlloc* reqAlloc = new AsyncReqAlloc(blk.res, doneCallback);  // src: GUESS (medium)
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)reqAlloc);

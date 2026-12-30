@@ -8,7 +8,7 @@ namespace {
 // Struct_140accb40_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140accb40_v5 {
     unsigned char _pad_0[0x8];
-    short unk08;  // 08
+    short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140accb40_v5) == 0xA, "Struct_140accb40_v5 layout");
 }
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140accb40_v5) == 0xA, "Struct_140accb40_v5 layout");
 namespace {
 // Struct_140accb40_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140accb40_v11 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    long long entries;                    // 00  src: GUESS (medium)
+    int entryCount;                          // 08  src: GUESS (medium)
+    int hashMask;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140accb40_v11) == 0x10, "Struct_140accb40_v11 layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140accb40_v11) == 0x10, "Struct_140accb40_v11 layout
 namespace {
 // Struct_140accb40_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140accb40_v13 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    long long entries;                    // 00  src: GUESS (medium)
+    int entryCount;                          // 08  src: GUESS (medium)
+    int hashMask;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140accb40_v13) == 0x10, "Struct_140accb40_v13 layout");
 }
@@ -54,7 +54,7 @@ inline long long tlsAlloc(long long size) {
 
 extern "C" hkbBehaviorGraph* /* src: FO4_PDB */ sub_140accb40(hkbBehaviorGraph* self, long long optionalRootGenerator /* name src: FO4_PDB */) {
     Struct_140accb40_v5* graphMemory = (Struct_140accb40_v5*)tlsAlloc(0x130);
-    graphMemory->unk08 = 0x130;
+    graphMemory->memSize = 0x130;
     if (!optionalRootGenerator)
         optionalRootGenerator = (long long)self->rootGenerator;
     hkbBehaviorGraph* behaviorGraph = (hkbBehaviorGraph*)hkbBehaviorGraph_ctor_cf070((long long)graphMemory, optionalRootGenerator, (long long)self->data, true);
@@ -70,18 +70,18 @@ extern "C" hkbBehaviorGraph* /* src: FO4_PDB */ sub_140accb40(hkbBehaviorGraph* 
     behaviorGraph->idToStateMachineTemplateMap.unk00 = self->idToStateMachineTemplateMap.unk00;
     Struct_140accb40_v11* unk00 = (Struct_140accb40_v11*)tlsAlloc(0x10);
     if (unk00) {
-        unk00->unk00 = 0;
-        unk00->unk08 = 0;
-        unk00->unk0C = -1;
+        unk00->entries = 0;
+        unk00->entryCount = 0;
+        unk00->hashMask = -1;
     } else {
         unk00 = 0;
     }
     behaviorGraph->nodeTemplateToCloneMap.unk00 = (long long)unk00;
     Struct_140accb40_v13* mapMemory = (Struct_140accb40_v13*)tlsAlloc(0x10);
     if (mapMemory) {
-        mapMemory->unk00 = 0;
-        mapMemory->unk08 = 0;
-        mapMemory->unk0C = -1;
+        mapMemory->entries = 0;
+        mapMemory->entryCount = 0;
+        mapMemory->hashMask = -1;
         behaviorGraph->nodeCloneToTemplateMap.unk00 = (long long)mapMemory;
         return behaviorGraph;
     } else {

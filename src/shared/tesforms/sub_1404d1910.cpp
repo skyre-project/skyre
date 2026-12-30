@@ -10,8 +10,8 @@ namespace {
 // Struct_1404d1910_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d1910_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* navmeshList;                        // 08  src: GUESS (medium)
+    char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d1910_entry) == 0x18, "Struct_1404d1910_entry layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1404d1910_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d1910_p {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d1910_p) == 0x2C, "Struct_1404d1910_p layout");
 }
@@ -40,7 +40,7 @@ struct Opaque_1404d1910_end;
 namespace {
 // Struct_1404d1910_logger: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d1910_logger {
-    void* unk00;  // 00
+    void* console;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d1910_logger) == 0x8, "Struct_1404d1910_logger layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1404d1910_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d1910_ref {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -91,52 +91,52 @@ extern "C" int sub_1404d1910(Struct_1404d1910_ref* ref /* src: GUESS (medium) */
     Opaque_1404d1910_end* end = nullptr;  // src: GUESS (medium)
     char* stop = nullptr;  // src: GUESS (low)
     if (entries) {
-        end = (Opaque_1404d1910_end*)(entries + 0x18 * ref->unk04);
+        end = (Opaque_1404d1910_end*)(entries + 0x18 * ref->capacity);
         unsigned char found = 0;  // src: GUESS (low)
         entry = (Struct_1404d1910_entry*)entries;
         do {
             if ((uintptr_t)entry >= (uintptr_t)end)
                 break;
-            if (entry->unk10)
+            if (entry->next)
                 found = 1;
             else
                 ++entry;
         } while (!found);
-        stop = entries + 0x18 * ref->unk04;
+        stop = entries + 0x18 * ref->capacity;
     }
     if ((char*)entry != stop) {
         do {
             {
                 // Hold a reference on the entry's ref for the duration of this block.
-                RefHold hold(entry->unk08);  // src: GUESS (low)
+                RefHold hold(entry->navmeshList);  // src: GUESS (low)
                 if (hold.p)
                     _InterlockedIncrement((volatile long*)(hold.p + 8));
                 unsigned int formId = *(unsigned int*)entry;  // src: GUESS (medium)
                 Struct_1404d1910_form* form = (Struct_1404d1910_form*)((char* (*)(char*, char*))Pathing_GetFormByNumericID)(Pathing_pInstance, (char*)(uintptr_t)formId);  // src: GUESS (low)
                 if (form) {
                     int typeCode = form->typeCode;  // src: GUESS (low)
-                    Struct_1404d1910_vtbl* vtbl = (Struct_1404d1910_vtbl*)*(char**)logger->unk00;  // src: GUESS (low)
+                    Struct_1404d1910_vtbl* vtbl = (Struct_1404d1910_vtbl*)*(char**)logger->console;  // src: GUESS (low)
                     char* displayName = (char*)((TESForm*)form)->GetFormEditorID();  // src: GUESS (low)
-                    (((void (*)(char*, int, int, const char*, ...))vtbl->unk30))((char*)logger->unk00, 1, 3, str_ReferenceSX, displayName, typeCode);
+                    (((void (*)(char*, int, int, const char*, ...))vtbl->unk30))((char*)logger->console, 1, 3, str_ReferenceSX, displayName, typeCode);
                 }
                 unsigned int i = 0;
-                if (((Struct_1404d1910_p*)hold.p)->unk28) {
+                if (((Struct_1404d1910_p*)hold.p)->count) {
                     do {
                         unsigned int j = 0;
                         if (*(unsigned int*)(ElemAt(hold.p, i) + 0xB0)) {
                             do {
                                 unsigned int navmeshId = **(unsigned int**)(*(char**)(ElemAt(hold.p, i) + 0xA0) + (uintptr_t)j * 8);  // src: GUESS (low)
-                                (*(void (**)(char*, int, int, const char*, ...))(*(char**)logger->unk00 + 0x30))((char*)logger->unk00, 1, 3, str_NavmeshX, navmeshId);
+                                (*(void (**)(char*, int, int, const char*, ...))(*(char**)logger->console + 0x30))((char*)logger->console, 1, 3, str_NavmeshX, navmeshId);
                                 j++;
                             } while (j < *(unsigned int*)(ElemAt(hold.p, i) + 0xB0));
                         }
                         i++;
-                    } while (i < ((Struct_1404d1910_p*)hold.p)->unk28);
+                    } while (i < ((Struct_1404d1910_p*)hold.p)->count);
                 }
             }
             do {
                 ++entry;
-            } while ((uintptr_t)entry < (uintptr_t)end && !entry->unk10);
+            } while ((uintptr_t)entry < (uintptr_t)end && !entry->next);
         } while ((char*)entry != stop);
     }
     return 1;

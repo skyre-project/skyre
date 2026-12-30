@@ -9,14 +9,14 @@ namespace {
 // Struct_140ada3a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ada3a0_a1 {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* listeners;                        // 30  src: GUESS (medium)
+    int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x20];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x18];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x38];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x38];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char eventLinker[0x20];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char annotationToEventIdMap[0x18];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char variableLinker[0x38];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char attributeLinker[0x38];          // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char characterPropertyLinker[0x8];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ada3a0_a1) == 0xF0, "Struct_140ada3a0_a1 layout");
 }
@@ -39,23 +39,23 @@ extern "C" void sub_140ada3a0(Struct_140ada3a0_a1* self /* src: GUESS (high) */,
     if ((char)graph->isLinked != 0) {
         sub_140b2aae0((char*)character);
     }
-    hkbBehaviorLinkingUtils_linkCharacter(character, (__int64)&self->unkB0, (__int64)&self->unk78, (__int64)&self->unk40, (__int64)&self->unkE8);
+    hkbBehaviorLinkingUtils_linkCharacter(character, (__int64)&self->attributeLinker, (__int64)&self->variableLinker, (__int64)&self->eventLinker, (__int64)&self->characterPropertyLinker);
     hkbBehaviorGraph_setGlobalTransitionData(graph, nullptr);
-    hkbBehaviorGraph_initializeGlobalTransitionData(graph, nullptr, nullptr, &self->unk40);
+    hkbBehaviorGraph_initializeGlobalTransitionData(graph, nullptr, nullptr, &self->eventLinker);
     sub_140ace8e0(graph);
     if (character->animationBindingSet || (character->setup && character->setup->animationBindingSet)) {
         void* animBindings = hkbCharacter_accessAnimationBindingSet(character);
-        sub_140b2bd30(animBindings, &self->unk60, 0);
+        sub_140b2bd30(animBindings, &self->annotationToEventIdMap, 0);
     }
-    hkbBehaviorLinkingUtils_addAnnotationTriggers_ToGraph(graph, &self->unk60);
+    hkbBehaviorLinkingUtils_addAnnotationTriggers_ToGraph(graph, &self->annotationToEventIdMap);
     int i = 0;
-    if (self->unk38 > 0) {
+    if (self->listenerCount > 0) {
         int64_t off = 0;
         do {
-            void* listener = *(void**)(self->unk30 + off);
+            void* listener = *(void**)(self->listeners + off);
             (*(void (**)(void*, char*))(*(char**)listener + 0x38))(listener, (char*)character);
             ++i;
             off += 8;
-        } while (i < self->unk38);
+        } while (i < self->listenerCount);
     }
 }

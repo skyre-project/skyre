@@ -13,7 +13,7 @@ namespace {
 // Struct_140d88e50_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d88e50_v2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88e50_v2) == 0x18, "Struct_140d88e50_v2 layout");
 }
@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_140d88e50_v2) == 0x18, "Struct_140d88e50_v2 layout")
 namespace {
 // Struct_140d88e50_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d88e50_unk00_el {
-    unsigned long long unk00;  // 00
+    unsigned long long fontName;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextInChain[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140d88e50_unk00_el) == 0x20, "Struct_140d88e50_unk00_el layout");
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d88e50_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d88e50_unk00 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88e50_unk00) == 0x10, "Struct_140d88e50_unk00 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140d88e50_tmp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d88e50_tmp {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* stringNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88e50_tmp) == 0x10, "Struct_140d88e50_tmp layout");
 }
@@ -51,8 +51,8 @@ namespace {
 // Struct_140d88e50_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d88e50_v26 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88e50_v26) == 0x18, "Struct_140d88e50_v26 layout");
 }
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140d88e50_v26) == 0x18, "Struct_140d88e50_v26 layout
 namespace {
 // Struct_140d88e50_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d88e50_v5 {
-    long long unk00;  // 00
+    long long hashTable;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88e50_v5) == 0x8, "Struct_140d88e50_v5 layout");
 }
@@ -82,7 +82,7 @@ extern "C" long long GHash_GString_GString_Destructor(void* p);  // 140d8dff0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
     Struct_140d88e50_v2* movieRoot = (Struct_140d88e50_v2*)GASEnvironment_GetMovieRoot((char*)fnCall->Env);
-    char* stateBag = (char*)&movieRoot->unk10;
+    char* stateBag = (char*)&movieRoot->stateBag;
     char* movieDefinition = (char*)(*(void* (**)(void*))(*(char**)movieRoot + 8))(movieRoot);
     void* arr[2];
     Struct_140d88e50_v26* fontnames = 0;
@@ -112,17 +112,17 @@ extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
     unsigned long long index = 0;
     Struct_140d88e50_v5* nameSet = 0;
     if (fontnames) {
-        char* unk10 = (char*)&fontnames->unk10;
+        char* unk10 = (char*)&fontnames->entries;
         do {
             if (*(long long*)unk10 != -2)
                 break;
             ++index;
             unk10 += 0x20;
-        } while (index <= fontnames->unk08);
+        } while (index <= fontnames->sizeMask);
         nameSet = (Struct_140d88e50_v5*)&fontnames;
     }
-    while (nameSet && nameSet->unk00 && (long long)index <= ((Struct_140d88e50_unk00*)nameSet->unk00)->unk08) {
-        unsigned long long stringData = ((Struct_140d88e50_unk00_el*)nameSet->unk00)[index + 1].unk00 & ~3ULL;
+    while (nameSet && nameSet->hashTable && (long long)index <= ((Struct_140d88e50_unk00*)nameSet->hashTable)->sizeMask) {
+        unsigned long long stringData = ((Struct_140d88e50_unk00_el*)nameSet->hashTable)[index + 1].fontName & ~3ULL;
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
             *(long long*)&fnCall->Env->StringContext_pContext->StringManager,
             (char*)(stringData + 0xc),
@@ -132,16 +132,16 @@ extern "C" long long sub_140d88e50(GASFnCall* fnCall) {
         typedef char tmp_ff_t[16];
         tmp_ff_t& tmp = *reinterpret_cast<tmp_ff_t*>(tmp_ff + 0x0);
         tmp[0] = 5;
-        ((Struct_140d88e50_tmp*)tmp)->unk08 = (char*)stringNode;
+        ((Struct_140d88e50_tmp*)tmp)->stringNode = (char*)stringNode;
         int ecx = stringNode->RefCount;
         stringNode->RefCount = ecx;
         if (!ecx)
             GASStringNode_ReleaseNode((Obj*)stringNode);
         GASArrayObject_PushBack_6cd40((char*)arrayObject, tmp);
         GASValue_dtor(tmp);
-        unsigned long long sizeMask = ((Struct_140d88e50_unk00*)nameSet->unk00)->unk08;
+        unsigned long long sizeMask = ((Struct_140d88e50_unk00*)nameSet->hashTable)->sizeMask;
         if ((long long)index <= (long long)sizeMask && ++index <= sizeMask) {
-            char* unk10 = (char*)((Struct_140d88e50_unk00_el*)nameSet->unk00)[index].unk10;
+            char* unk10 = (char*)((Struct_140d88e50_unk00_el*)nameSet->hashTable)[index].nextInChain;
             do {
                 if (*(long long*)unk10 != -2)
                     break;

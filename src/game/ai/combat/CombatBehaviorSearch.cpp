@@ -48,7 +48,7 @@ namespace {
 // Struct_1408c7060_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c7060_unk158_b {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -257,7 +257,7 @@ namespace {
 // Struct_1408c7060_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7060_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7060_unk158) == 0x28, "Struct_1408c7060_unk158 layout");
 }
@@ -265,7 +265,7 @@ namespace {
 // Struct_1408c7060_tlsObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7060_tlsObj {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7060_tlsObj) == 0x160, "Struct_1408c7060_tlsObj layout");
 }
@@ -281,14 +281,14 @@ namespace {
 // Struct_1408c7060_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7060_p {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7060_p) == 0x30, "Struct_1408c7060_p layout");
 }
 namespace {
 // Struct_1408c7060_proc2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c7060_proc2 {
-    Struct_1408c7060_unk00* unk00;  // 00
+    Struct_1408c7060_unk00* combatGroup;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7060_proc2) == 0x8, "Struct_1408c7060_proc2 layout");
 }
@@ -296,9 +296,9 @@ namespace {
 // Struct_1408c7060_proc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c7060_proc {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* targetPtr;  // D0  src: GUESS (low)
 };
@@ -688,14 +688,14 @@ void CombatBehaviorSearch::Update() {
     if ((AITimer_fTimer - self->unk08) > self->unk0C &&
         CombatPath_GetPathDestination(self->unk00, &query)) {
         Struct_1408c7060_tlsObj* tlsObj = (Struct_1408c7060_tlsObj*)unk_tls6a0;  // src: GUESS (medium) (thread-local actor/thread object)
-        Struct_1408c7060_proc* proc = (Struct_1408c7060_proc*)((Struct_1408c7060_unk158*)tlsObj->unk158)->unk20;  // src: GUESS (medium) (process/state object)
+        Struct_1408c7060_proc* proc = (Struct_1408c7060_proc*)((Struct_1408c7060_unk158*)tlsObj->behaviorController)->combatController;  // src: GUESS (medium) (process/state object)
         float* targetPtr;  // src: GUESS (medium) (target position pointer)
         unsigned handle;  // src: GUESS (medium) (target pointer handle)
-        if (proc->unkC8 != 0) {
+        if (proc->cacheCount != 0) {
             targetPtr = (float*)proc->targetPtr;
             handle = 0;
         } else {
-            handle = proc->unk28;
+            handle = proc->attackerHandle;
             targetPtr = nullptr;
         }
 
@@ -718,13 +718,13 @@ void CombatBehaviorSearch::Update() {
         if (distSq < maxDist * maxDist &&
             BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)&query) &&
             BSPathingLocation_HasNavMeshData((char*)&query)) {
-            Struct_1408c7060_proc2* proc2 = (Struct_1408c7060_proc2*)((Struct_1408c7060_unk158_b*)(((Struct_1408c7060_tlsObj*)unk_tls6a0)->unk158))->unk20;  // src: GUESS (medium) (process/state object)
-            BSPathingLOSGridMap* navObj = (BSPathingLOSGridMap*)(proc2->unk00)->unkE0;  // src: GUESS (medium) (navmesh object)
+            Struct_1408c7060_proc2* proc2 = (Struct_1408c7060_proc2*)((Struct_1408c7060_unk158_b*)(((Struct_1408c7060_tlsObj*)unk_tls6a0)->behaviorController))->combatController;  // src: GUESS (medium) (process/state object)
+            BSPathingLOSGridMap* navObj = (BSPathingLOSGridMap*)(proc2->combatGroup)->unkE0;  // src: GUESS (medium) (navmesh object)
             if (navObj && BSPathingLOSGridMap_IsLocationSeen(navObj, (char*)&query)) {
                 NavMeshPtr navMesh;  // src: GUESS (medium) (navmesh reference, released in destructor)
                 if (BSPathingLocation_GetNavMesh((char*)&query, (void**)&navMesh.p)) {
                     uint8_t count = 0;  // src: GUESS (medium) (count of valid edges in triangle)
-                    uint16_t* edgePtr = (uint16_t*)(((Struct_1408c7060_p*)navMesh.p)->unk28 + 6 + ((uint64_t)query.triIndex << 4));  // src: GUESS (medium) (triangle edge index cursor)
+                    uint16_t* edgePtr = (uint16_t*)(((Struct_1408c7060_p*)navMesh.p)->triangles + 6 + ((uint64_t)query.triIndex << 4));  // src: GUESS (medium) (triangle edge index cursor)
                     u64 rem = 3;  // src: GUESS (high) (three edges per triangle)
                     do {
                         uint8_t nextCount = count + 1;  // src: GUESS (medium) (running count)

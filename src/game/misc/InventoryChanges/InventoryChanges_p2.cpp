@@ -146,7 +146,7 @@ namespace {
 // Struct_1402343b0_nextPtr: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1402343b0_nextPtr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -154,7 +154,7 @@ namespace {
 // Struct_1402343b0_listNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402343b0_listNode {
     unsigned char _pad_0[0x8];
-    void** unk08;  // 08
+    void** extraLists;  // 08  src: GUESS (low) (field of InventoryEntryData)
 };
 }
 
@@ -675,7 +675,7 @@ namespace {
 // Struct_1402343b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402343b0_p {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402343b0_p) == 0x18, "Struct_1402343b0_p layout");
 }
@@ -683,7 +683,7 @@ namespace {
 // Struct_1402343b0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402343b0_record {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402343b0_record) == 0x18, "Struct_1402343b0_record layout");
 }
@@ -691,7 +691,7 @@ namespace {
 // Struct_1402343b0_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402343b0_match {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int countDelta;  // 10  src: GUESS (low) (field of InventoryEntryData)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402343b0_match) == 0x18, "Struct_1402343b0_match layout");
@@ -699,17 +699,17 @@ static_assert(sizeof(Struct_1402343b0_match) == 0x18, "Struct_1402343b0_match la
 namespace {
 // Struct_1402343b0_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402343b0_chain {
-    void* unk00;                        // 00
-    Struct_1402343b0_chain* unk08;      // 08
+    void* extraList;                        // 00  src: GUESS (medium)
+    Struct_1402343b0_chain* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402343b0_chain) == 0x10, "Struct_1402343b0_chain layout");
 }
 namespace {
 // Struct_1402343b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402343b0_entry {
-    int unk00;  // 00
+    int count;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1402343b0_record* unk08;  // 08
+    Struct_1402343b0_record* form;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402343b0_entry) == 0x10, "Struct_1402343b0_entry layout");
 }
@@ -799,7 +799,7 @@ namespace {
 // Struct_140236bb0_headObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140236bb0_headObj {
     unsigned char _pad_0[0x19D];
-    char unk19D;  // 19D
+    char animationType;  // 19D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140236bb0_headObj) == 0x19E, "Struct_140236bb0_headObj layout");
 }
@@ -807,7 +807,7 @@ namespace {
 // Struct_140236bb0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140236bb0_unk00 {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140236bb0_unk00) == 0x1B, "Struct_140236bb0_unk00 layout");
 }
@@ -823,16 +823,16 @@ namespace {
 // Struct_140236bb0_newLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140236bb0_newLink {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140236bb0_newLink) == 0x10, "Struct_140236bb0_newLink layout");
 }
 namespace {
 // Struct_140236bb0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140236bb0_head {
-    long long unk00;                    // 00
+    long long object;                    // 00  src: GUESS (low) (field of InventoryEntryData)
     long long link;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long countDelta;                    // 10  src: GUESS (low) (field of InventoryEntryData)
 };
 static_assert(sizeof(Struct_140236bb0_head) == 0x18, "Struct_140236bb0_head layout");
 }
@@ -2143,8 +2143,8 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
     if (entryCount) {
         do {
             Struct_1402343b0_entry* entry = (Struct_1402343b0_entry*)entries[idx];  // src: GUESS (medium)
-            Struct_1402343b0_record* record = entry->unk08;  // src: GUESS (medium)
-            if (record && record->unk14 == id) {
+            Struct_1402343b0_record* record = entry->form;  // src: GUESS (medium)
+            if (record && record->formID == id) {
                 void** listNode = (void**)this->entryList;  // src: GUESS (medium) head of this list
                 char keepSearching = 1;  // src: GUESS (medium)
                 Struct_1402343b0_match* match;  // src: GUESS (medium)
@@ -2155,14 +2155,14 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
                         if (listNode[0] && **(char***)listNode == (char*)record)
                             keepSearching = 0;
                         else
-                            listNode = (void**)((Struct_1402343b0_nextPtr*)listNode)->unk08;  // src: GUESS (low)
+                            listNode = (void**)((Struct_1402343b0_nextPtr*)listNode)->next;  // src: GUESS (low)
                         if (!listNode) break;
                     }
                     match = (Struct_1402343b0_match*)(listNode ? (char*)listNode[0] : nullptr);
                 }
-                if (entry->unk00 < 0) return true;
-                weightSum += entry->unk00;
-                if (match) weightSum += match->unk10;
+                if (entry->count < 0) return true;
+                weightSum += entry->count;
+                if (match) weightSum += match->countDelta;
                 if (weightSum > 0) return true;
             }
         } while (++idx < entryCount);
@@ -2171,16 +2171,16 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
     if (listNode) {
         do {
             void** nextPtr = listNode + 1;  // src: GUESS (medium)
-            if (!((Struct_1402343b0_nextPtr*)listNode)->unk08 && !listNode[0]) break;
-            Struct_1402343b0_chain* chain = (Struct_1402343b0_chain*)((Struct_1402343b0_listNode*)listNode[0])->unk08;  // src: GUESS (medium) secondary chain
+            if (!((Struct_1402343b0_nextPtr*)listNode)->next && !listNode[0]) break;
+            Struct_1402343b0_chain* chain = (Struct_1402343b0_chain*)((Struct_1402343b0_listNode*)listNode[0])->extraLists;  // src: GUESS (medium) secondary chain
             if (chain) {
-                while (chain->unk00) {
+                while (chain->extraList) {
                     int dummy;  // src: GUESS (low) unused out parameter
                     Handle handle;  // src: GUESS (medium)
-                    void* resolved = ((unsigned int* (*)(void* p, void* out))ExtraDataList_GetContainerReferenceHandle)(chain->unk00, &dummy);  // src: GUESS (medium)
+                    void* resolved = ((unsigned int* (*)(void* p, void* out))ExtraDataList_GetContainerReferenceHandle)(chain->extraList, &dummy);  // src: GUESS (medium)
                     ((bool (*)(void* a, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(resolved, &handle.p);
-                    if (handle.p && ((Struct_1402343b0_p*)handle.p)->unk14 == id) return true;
-                    chain = chain->unk08;
+                    if (handle.p && ((Struct_1402343b0_p*)handle.p)->formID == id) return true;
+                    chain = chain->next;
                     if (!chain) break;
                 }
             }
@@ -2392,7 +2392,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
             }
         }
         if (anyHit) {
-            if ((int)head->unk10 < 0)
+            if ((int)head->countDelta < 0)
                 ItemChange_SetWorn((long long*)head, 0, 0, 1, (long long)outer, tlsTag);  // src: GUESS (low)
         }
 
@@ -2403,18 +2403,18 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                 if (entry == 0) break;
                 if (found) goto insert;
                 if (((char (*)(long long, int, unsigned char))ExtraDataList_IsWorn)((long long)entry, 0, forwardFlag) != '\0') {
-                    Struct_140236bb0_headObj* headObj = (Struct_140236bb0_headObj*)head->unk00;  // src: GUESS (low)
+                    Struct_140236bb0_headObj* headObj = (Struct_140236bb0_headObj*)head->object;  // src: GUESS (low)
                     char objType = ((TESForm*)headObj)->formType;  // src: GUESS (medium)
                     if (objType == '\x1f') {
                         if (exactFlag != '\0') found = true;
                     } else if (objType == ')') {
                         if (exactFlag == '\0') {
                             if (selector == 0x20) {
-                                if (((unsigned char)(headObj->unk19D - 7) & 0xfd) != 0) found = true;
+                                if (((unsigned char)(headObj->animationType - 7) & 0xfd) != 0) found = true;
                             } else if ((unsigned int)(selector - 0x20) < 9) {
-                                found = (weaponToBipedObject[headObj->unk19D] == selector);  // dword element (was a byte: unequip never matched the hand -> stale +0x260 entry)
+                                found = (weaponToBipedObject[headObj->animationType] == selector);  // dword element (was a byte: unequip never matched the hand -> stale +0x260 entry)
                             } else if (selector == -1 && strictFlag == '\0' &&
-                                       ((unsigned char)(headObj->unk19D - 7) & 0xfd) == 0) {
+                                       ((unsigned char)(headObj->animationType - 7) & 0xfd) == 0) {
                                 found = true;
                             }
                         }
@@ -2434,7 +2434,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
 
             if (found) {
             insert:
-                if (strictFlag == '\0' || ((Struct_140236bb0_unk00*)head->unk00)->unk1A == '\x1a') {
+                if (strictFlag == '\0' || ((Struct_140236bb0_unk00*)head->object)->formType == '\x1a') {
                     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     InventoryEntryData* record = (InventoryEntryData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
                     entry = 0;
@@ -2444,7 +2444,7 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                         record->countDelta = 0;
                         entry = (Struct_140236bb0_entry*)record;
                     }
-                    *(long long*)entry = head->unk00;
+                    *(long long*)entry = head->object;
                     head = (Struct_140236bb0_head*)(long long)((InventoryEntryData*)entry)->extraLists;
                     if (head == 0) {
                         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -2458,19 +2458,19 @@ long long* InventoryChanges::GetWornItem(int selector /* src: GUESS (medium) */,
                         *(long long*)&((InventoryEntryData*)entry)->extraLists = (long long)head;
                     }
                     if (prev != 0) {
-                        if (head->unk00 != 0) {
+                        if (head->object != 0) {
                             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                             long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
                             Struct_140236bb0_newLink* newLink = 0;  // src: GUESS (low)
                             if (newNode != 0) {
-                                *newNode = head->unk00;
+                                *newNode = head->object;
                                 *(long long*)&((clib::BSSimpleList<ExtraDataList*>*)newNode)->next = 0;
                                 newLink = (Struct_140236bb0_newLink*)newNode;
                             }
-                            newLink->unk08 = head->link;
+                            newLink->next = head->link;
                             head->link = (long long)newLink;
                         }
-                        head->unk00 = (long long)prev;
+                        head->object = (long long)prev;
                     }
                     short shortVal = ((short (*)(long long*))ExtraDataList_GetCount_648f0)((long long*)prev);  // src: GUESS (low)
                     entry->shortVal = shortVal;

@@ -19,7 +19,7 @@ struct Struct_141555750_record {
     unsigned char _pad_21[0x7];
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
-    void* unk38;                        // 38
+    void* entries;                        // 38  src: GUESS (medium)
     unsigned int unk40;                 // 40
     unsigned char _pad_44[0x4];
 };
@@ -44,7 +44,7 @@ extern "C" void* sub_141555750(Struct_141555750_record* self /* src: GUESS (high
         do {
             u64 qword = *(const unsigned long long*)((const char*)src + off);  // src: GUESS (medium)
             off += 8;
-            *(unsigned long long*)((char*)record->unk38 + off - 8) = qword;
+            *(unsigned long long*)((char*)record->entries + off - 8) = qword;
             --remaining;
         } while (remaining);
     }
@@ -53,7 +53,7 @@ extern "C" void* sub_141555750(Struct_141555750_record* self /* src: GUESS (high
         u64 zeroCount = (unsigned char)(0x10 - count);  // src: GUESS (medium)
         do {
             dstOff += 8;
-            *(unsigned long long*)((char*)record->unk38 + dstOff - 8) = 0;
+            *(unsigned long long*)((char*)record->entries + dstOff - 8) = 0;
             --zeroCount;
         } while (zeroCount);
     }

@@ -169,7 +169,7 @@ namespace {
 struct Struct_1410568d0_ref {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x130];         // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410568d0_ref) == 0x158, "Struct_1410568d0_ref layout");
 }
@@ -196,13 +196,13 @@ namespace {
 // Struct_141058b40_referenced: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141058b40_referenced {
     unsigned char _pad_0[0x170];
-    float unk170;  // 170
+    float rowX;  // 170  src: GUESS (low)
     unsigned char _pad_174[0xC];
-    float unk180;  // 180
+    float rowY;  // 180  src: GUESS (low)
     unsigned char _pad_184[0xC];
-    float unk190;  // 190
+    float rowZ;  // 190  src: GUESS (low)
     unsigned char _pad_194[0xC];
-    float unk1A0;  // 1A0
+    float translation;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058b40_referenced) == 0x1A4, "Struct_141058b40_referenced layout");
 }
@@ -340,13 +340,13 @@ namespace {
 // Struct_141058b40_outTransform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141058b40_outTransform {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x4];  // +10
-    unsigned int unk14;  // 14
+    unsigned char rowY[0x4];  // +10  src: GUESS (low)
+    unsigned int rotYy;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // +20
-    unsigned int unk28;  // 28
+    unsigned char rowZ[0x8];  // +20  src: GUESS (low)
+    unsigned int rotZz;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];  // 30
+    unsigned char translation[0x8];  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141058b40_outTransform) == 0x38, "Struct_141058b40_outTransform layout");
 }
@@ -401,9 +401,9 @@ static_assert(sizeof(Struct_141058280_target) == 0x100, "Struct_141058280_target
 namespace {
 // Struct_1410568d0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410568d0_record {
-    int unk00;  // 00
+    int collisionFilterInfo;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xCC];
-    float unkD0;  // D0
+    float mass;  // D0  src: GUESS (low)
     unsigned char _pad_D4[0x8];
     int unkDC;  // DC
     unsigned char _pad_E0[0x8];
@@ -411,7 +411,7 @@ struct Struct_1410568d0_record {
     unsigned char _pad_EC[0x4];
     float unkF0;  // F0
     unsigned char _pad_F4[0x8];
-    char unkFC;  // FC
+    char motionType;  // FC  src: GUESS (low)
     unsigned char _pad_FD[0x3];
 };
 static_assert(sizeof(Struct_1410568d0_record) == 0x100, "Struct_1410568d0_record layout");
@@ -855,7 +855,7 @@ void* bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
     }
     if (kFloat_100 < record->unkF0)
         *(int*)&record->unkF0 = 0x42c80000;
-    if (record->unkD0 == 0.0f) {
+    if (record->mass == 0.0f) {
         hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (low)
         hkpMotion* target = 0;  // src: GUESS (low) [retyped target -> hkpMotion: GUESS (confidence: medium), read off the code]
         int skip = 0;  // src: GUESS (low) early-out flag
@@ -864,16 +864,16 @@ void* bhkRigidBody::LoadBinary_1410568d0(NiStream* stream) {
         if (!target) {
             Struct_1410568d0_ref* ref = (Struct_1410568d0_ref*)this->referencedObject;  // src: GUESS (low)
             if (ref)
-                target = (hkpMotion*)&ref->unk150;
+                target = (hkpMotion*)&ref->motion;
         }
         if (target && bhkRigidBody_GetInverseMass(target) != 0.0f)
             skip = 1;
         if (!skip) {
-            int formType = record->unk00 & 0x7f;  // src: GUESS (medium) low 7 bits of record type word
+            int formType = record->collisionFilterInfo & 0x7f;  // src: GUESS (medium) low 7 bits of record type word
             if (formType != 2 && formType != 0x1c)
-                record->unkFC = 5;
+                record->motionType = 5;
             if (formType == 0xe || formType == 0x1d)
-                record->unkFC = 4;
+                record->motionType = 4;
         }
     }
     NiStream_ReadMultipleLinkIDs(stream);
@@ -1426,21 +1426,21 @@ char* bhkRigidBody::GetTransform(char* outTransform /* src: GUESS (high) */) {
     bhkRigidBody* self = this;
     Struct_141058b40_referenced* referenced = (Struct_141058b40_referenced*)self->referencedObject;  // src: GUESS (medium) hkReferencedObject payload; matrix sits at +0x170
     if (referenced) {
-        _mm_storeu_ps((float*)outTransform, _mm_loadu_ps(&referenced->unk170));
-        _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->unk10[0], _mm_loadu_ps(&referenced->unk180));
-        _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->unk20[0], _mm_loadu_ps(&referenced->unk190));
-        _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->unk30[0], _mm_loadu_ps(&referenced->unk1A0));
+        _mm_storeu_ps((float*)outTransform, _mm_loadu_ps(&referenced->rowX));
+        _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->rowY[0], _mm_loadu_ps(&referenced->rowY));
+        _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->rowZ[0], _mm_loadu_ps(&referenced->rowZ));
+        _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->translation[0], _mm_loadu_ps(&referenced->translation));
         return outTransform;  // src: GUESS (low)
     }
     // no referenced object: write identity rotation, zero translation
     __m128 zero = _mm_setzero_ps();  // src: GUESS (high)
     _mm_storeu_ps((float*)outTransform, zero);
-    _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->unk10[0], zero);
-    _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->unk20[0], zero);
+    _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->rowY[0], zero);
+    _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->rowZ[0], zero);
     *(unsigned*)outTransform = 0x3f800000;
-    ((Struct_141058b40_outTransform*)outTransform)->unk14 = 0x3f800000;
-    ((Struct_141058b40_outTransform*)outTransform)->unk28 = 0x3f800000;
-    _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->unk30[0], zero);
+    ((Struct_141058b40_outTransform*)outTransform)->rotYy = 0x3f800000;
+    ((Struct_141058b40_outTransform*)outTransform)->rotZz = 0x3f800000;
+    _mm_storeu_ps((float*)&((Struct_141058b40_outTransform*)outTransform)->translation[0], zero);
     return outTransform;  // src: GUESS (low)
 }
 

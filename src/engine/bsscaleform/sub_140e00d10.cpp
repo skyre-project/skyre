@@ -12,9 +12,9 @@ namespace {
 // Struct_140e00d10_base: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140e00d10_base {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char* unk20;  // 20
+    char* paragraphFormat;  // 20  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140e00d10_old: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e00d10_old {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e00d10_old) == 0x10, "Struct_140e00d10_old layout");
 }
@@ -46,8 +46,8 @@ struct Opaque_140e00d10_ctx;
 namespace {
 // Struct_140e00d10_nt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e00d10_nt {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e00d10_nt) == 0x10, "Struct_140e00d10_nt layout");
 }
@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_140e00d10_nt) == 0x10, "Struct_140e00d10_nt layout")
 namespace {
 // Struct_140e00d10_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e00d10_tbl {
-    Struct_140e00d10_nt* unk00;  // 00
+    Struct_140e00d10_nt* hashTable;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e00d10_tbl) == 0x8, "Struct_140e00d10_tbl layout");
 }
@@ -101,8 +101,8 @@ extern "C" long long sub_140e00d10(Struct_140e00d10_tbl* tbl /* src: GUESS (medi
         }
         int flags = 0x144;  // src: GUESS (low) allocation flags
         Struct_140e00d10_nt* nt = (Struct_140e00d10_nt*)((void* (*)(Heap*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)GMemory_pGlobalHeap)->AllocAutoHeap_E)(GMemory_pGlobalHeap, ctx, 0x18 * n + 0x10, &flags);  // src: GUESS (medium) new bucket array; class: GUESS (confidence: medium) (read, not recorded)
-        nt->unk00 = 0;
-        nt->unk08 = n - 1;
+        nt->entryCount = 0;
+        nt->sizeMask = n - 1;
         if (n) {
             u64 off = 0;  // src: GUESS (medium) byte offset into slots
             do {
@@ -111,42 +111,42 @@ extern "C" long long sub_140e00d10(Struct_140e00d10_tbl* tbl /* src: GUESS (medi
                 --n;
             } while (n);
         }
-        Struct_140e00d10_old* old = (Struct_140e00d10_old*)tbl->unk00;  // src: GUESS (medium) old bucket array
+        Struct_140e00d10_old* old = (Struct_140e00d10_old*)tbl->hashTable;  // src: GUESS (medium) old bucket array
         if (old) {
             u64 off = 0;  // src: GUESS (medium) byte offset into slots
-            u64 cnt = old->unk08 + 1;  // src: GUESS (medium) old slot count
+            u64 cnt = old->sizeMask + 1;  // src: GUESS (medium) old slot count
             do {
-                char* base = (char*)tbl->unk00;  // src: GUESS (medium) current old array
-                if (((Struct_140e00d10_base*)((char*)base + off))->unk10 != (u64)-2) {
+                char* base = (char*)tbl->hashTable;  // src: GUESS (medium) current old array
+                if (((Struct_140e00d10_base*)((char*)base + off))->nextInChain != (u64)-2) {
                     u64 h = GFxTextFormatPtrWrapper_HashFunctor_operator(&flags, off + base + 0x20);  // src: GUESS (low) hash
                     BSTScatterTable_Insert_fd3c0(&nt, ctx, off + base + 0x20, h);
-                    dropStr(((Struct_140e00d10_base*)((char*)base + off))->unk20);
-                    ((Struct_140e00d10_base*)((char*)base + off))->unk10 = -2;
+                    dropStr(((Struct_140e00d10_base*)((char*)base + off))->paragraphFormat);
+                    ((Struct_140e00d10_base*)((char*)base + off))->nextInChain = -2;
                 }
                 off += 0x18;
                 --cnt;
             } while (cnt);
-            heapFree(tbl->unk00);
+            heapFree(tbl->hashTable);
         }
-        tbl->unk00 = nt;
+        tbl->hashTable = nt;
         return (long long)nt;
     }
 
-    Struct_140e00d10_old* old = (Struct_140e00d10_old*)tbl->unk00;  // src: GUESS (medium) current bucket array
+    Struct_140e00d10_old* old = (Struct_140e00d10_old*)tbl->hashTable;  // src: GUESS (medium) current bucket array
     if (old) {
         u64 off = 0;  // src: GUESS (medium) byte offset into slots
-        u64 cnt = old->unk08 + 1;  // src: GUESS (medium) slot count
+        u64 cnt = old->sizeMask + 1;  // src: GUESS (medium) slot count
         do {
-            char* base = (char*)tbl->unk00;  // src: GUESS (medium) current array
-            if (((Struct_140e00d10_base*)((char*)base + off))->unk10 != (u64)-2) {
-                dropStr(((Struct_140e00d10_base*)((char*)base + off))->unk20);
-                ((Struct_140e00d10_base*)((char*)base + off))->unk10 = -2;
+            char* base = (char*)tbl->hashTable;  // src: GUESS (medium) current array
+            if (((Struct_140e00d10_base*)((char*)base + off))->nextInChain != (u64)-2) {
+                dropStr(((Struct_140e00d10_base*)((char*)base + off))->paragraphFormat);
+                ((Struct_140e00d10_base*)((char*)base + off))->nextInChain = -2;
             }
             off += 0x18;
             --cnt;
         } while (cnt);
-        heapFree(tbl->unk00);
-        tbl->unk00 = 0;
+        heapFree(tbl->hashTable);
+        tbl->hashTable = 0;
     }
     return (long long)old;
 }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140e62250_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e62250_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,9 +19,9 @@ namespace {
 // Struct_140e62250_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e62250_ent {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char unk20;                         // 20
+    char key;                         // 20  src: GUESS (medium)
     char unk21;                         // 21
     char unk22;                         // 22
     char unk23;                         // 23
@@ -29,7 +29,7 @@ struct Struct_140e62250_ent {
     char unk25;                         // 25
     char unk26;                         // 26
     char unk27;                         // 27
-    long long unk28;                    // 28
+    long long heapInfo;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e62250_ent) == 0x30, "Struct_140e62250_ent layout");
 }
@@ -72,17 +72,17 @@ extern "C" void* sub_140e62250(Struct_140e5b0c0* self /* src: GUESS (medium) */,
 
     void* r8 = 0;
     if (self->unk00) {
-        unsigned long long remaining = ((Struct_140e62250_unk00*)self->unk00)->unk08 + 1;
+        unsigned long long remaining = ((Struct_140e62250_unk00*)self->unk00)->sizeMask + 1;
         do {
             Struct_140e62250_ent* ent = (Struct_140e62250_ent*)((char*)self->unk00 + offset);
-            if (ent->unk10 != -2) {
-                unsigned long long h = (unsigned long long)(unsigned char)ent->unk20 + 0x5D02F409D62AEE81ULL * (unsigned char)ent->unk26 + 0x9B302C28162C613FULL * (unsigned char)ent->unk25 + 0xFC5D1543EC5F01ULL * (unsigned char)ent->unk24 + 0x1003FULL * ((unsigned char)ent->unk21 + 0x1003FULL * ((unsigned char)ent->unk22 + 0x1003FULL * (unsigned char)ent->unk23)) - 0x283C1B695CEE4E41ULL * (unsigned char)ent->unk27 - 0x514D9AFBC3E934FBULL;
-                r8 = &ent->unk20;
-                GHashSetBase_GHashNode_unsigned_int64_GPtr_GFxAmpHeapInfo_Add((long long*)&object, heapOwner, &ent->unk20, h);
-                long long unk28 = ent->unk28;
+            if (ent->nextInChain != -2) {
+                unsigned long long h = (unsigned long long)(unsigned char)ent->key + 0x5D02F409D62AEE81ULL * (unsigned char)ent->unk26 + 0x9B302C28162C613FULL * (unsigned char)ent->unk25 + 0xFC5D1543EC5F01ULL * (unsigned char)ent->unk24 + 0x1003FULL * ((unsigned char)ent->unk21 + 0x1003FULL * ((unsigned char)ent->unk22 + 0x1003FULL * (unsigned char)ent->unk23)) - 0x283C1B695CEE4E41ULL * (unsigned char)ent->unk27 - 0x514D9AFBC3E934FBULL;
+                r8 = &ent->key;
+                GHashSetBase_GHashNode_unsigned_int64_GPtr_GFxAmpHeapInfo_Add((long long*)&object, heapOwner, &ent->key, h);
+                long long unk28 = ent->heapInfo;
                 if (unk28)
                     RefCountImpl_Release((void*)unk28);
-                ent->unk10 = -2;
+                ent->nextInChain = -2;
             }
             offset += 0x20;
             --remaining;

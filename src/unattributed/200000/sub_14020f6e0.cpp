@@ -11,8 +11,8 @@
 namespace {
 // Struct_14020f6e0_node_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14020f6e0_node_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int keyHigh;                 // 00  src: GUESS (medium)
+    unsigned int keyLow;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];          // 08
 };
 static_assert(sizeof(Struct_14020f6e0_node_el) == 0xC, "Struct_14020f6e0_node_el layout");
@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_14020f6e0_node_el) == 0xC, "Struct_14020f6e0_node_el
 namespace {
 // Struct_14020f6e0_path_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020f6e0_path_el {
-    char* unk00;                        // 00
-    long long unk08;                    // 08
+    char* node;                        // 00  src: GUESS (medium)
+    long long cachedNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020f6e0_path_el) == 0x10, "Struct_14020f6e0_path_el layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_14020f6e0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020f6e0_node {
     unsigned char _pad_0[0x3FC];
-    int unk3FC;  // 3FC
+    int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020f6e0_node) == 0x400, "Struct_14020f6e0_node layout");
 }
@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_14020f6e0_inner_node) == 0x400, "Struct_14020f6e0_in
 namespace {
 // Struct_14020f6e0_path: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020f6e0_path {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long node;                    // 00  src: GUESS (medium)
+    long long cachedNode;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x40];
     unsigned int level;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -61,7 +61,7 @@ namespace {
 // Struct_14020f6e0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020f6e0_slot {
     unsigned char _pad_0[0x1F0];
-    long long unk1F0;  // 1F0
+    long long child;  // 1F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020f6e0_slot) == 0x1F8, "Struct_14020f6e0_slot layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_14020f6e0_path_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14020f6e0_path_a {
     unsigned char _pad_0[0x40];
-    unsigned int unk40[1];  // 40
+    unsigned int indices[1];  // 40  src: GUESS (medium)
 };
 }
 
@@ -79,15 +79,15 @@ extern "C" bool sub_14020f6e0(DirTreeNode* tree /* src: GUESS (high) (tree heade
     long long root = (long long)tree->data;  // src: GUESS (medium) (root node pointer)
     bool found = false;  // src: GUESS (high) (set when the final leaf entry equals *key)
     unsigned level = 0;  // src: GUESS (high) (loop counter, also depth on exit)
-    if (path->unk00 != root) {
-        path->unk00 = root;
-        path->unk08 = tree->unk10;
+    if (path->node != root) {
+        path->node = root;
+        path->cachedNode = tree->unk10;
     }
     do {
         unsigned long long level_idx = level;  // src: GUESS (high) (copy of level used for path offsets)
-        char* node = ((Struct_14020f6e0_path_el*)path)[(unsigned long long)level].unk00;  // src: GUESS (medium) (node at current level)
+        char* node = ((Struct_14020f6e0_path_el*)path)[(unsigned long long)level].node;  // src: GUESS (medium) (node at current level)
         Struct_14020f6e0_inner_node* inner_node = (Struct_14020f6e0_inner_node*)node;  // src: GUESS (medium) (node, nulled when it is a leaf)
-        int raw_count = ((Struct_14020f6e0_node*)node)->unk3FC;  // src: GUESS (high) (sign bit marks a leaf)
+        int raw_count = ((Struct_14020f6e0_node*)node)->entryCount;  // src: GUESS (high) (sign bit marks a leaf)
         if (raw_count < 0) inner_node = 0;
         if (inner_node) {
             unsigned idx = inner_node->index;  // src: GUESS (medium) (child index chosen in inner node)
@@ -106,12 +106,12 @@ extern "C" bool sub_14020f6e0(DirTreeNode* tree /* src: GUESS (high) (tree heade
                 } while (lo < idx);
             }
             ++level;
-            *(unsigned*)&((Struct_14020f6e0_path_a*)path)->unk40[level_idx] = idx;
+            *(unsigned*)&((Struct_14020f6e0_path_a*)path)->indices[level_idx] = idx;
             Struct_14020f6e0_slot* slot = (Struct_14020f6e0_slot*)(&((unsigned long long*)inner_node)[idx]);  // src: GUESS (medium) (key slot for chosen index)
-            long long child = slot->unk1F0;  // src: GUESS (medium) (child node pointer)
-            if (((Struct_14020f6e0_path_el*)path)[(unsigned long long)level].unk08 != child) {
-                *(long long*)&((Struct_14020f6e0_path_el*)path)[(unsigned long long)level].unk00 = child;
-                ((Struct_14020f6e0_path_el*)path)[(unsigned long long)level].unk08 = slot->unk1F0;
+            long long child = slot->child;  // src: GUESS (medium) (child node pointer)
+            if (((Struct_14020f6e0_path_el*)path)[(unsigned long long)level].cachedNode != child) {
+                *(long long*)&((Struct_14020f6e0_path_el*)path)[(unsigned long long)level].node = child;
+                ((Struct_14020f6e0_path_el*)path)[(unsigned long long)level].cachedNode = slot->child;
             }
         } else {
             unsigned count = (unsigned)raw_count & 0x7fffffffu;  // src: GUESS (high) (leaf entry count, bit31 masked)
@@ -121,15 +121,15 @@ extern "C" bool sub_14020f6e0(DirTreeNode* tree /* src: GUESS (high) (tree heade
                 unsigned long long key_val = *key;  // src: GUESS (high) (search key value)
                 do {
                     unsigned mid = (hi + lo) >> 1;  // src: GUESS (medium) (probe position)
-                    unsigned long long entry = ((Struct_14020f6e0_node_el*)node)[mid].unk04 | ((unsigned long long)((Struct_14020f6e0_node_el*)node)[mid].unk00 << 32);  // src: GUESS (medium) (12-byte leaf entry key)
+                    unsigned long long entry = ((Struct_14020f6e0_node_el*)node)[mid].keyLow | ((unsigned long long)((Struct_14020f6e0_node_el*)node)[mid].keyHigh << 32);  // src: GUESS (medium) (12-byte leaf entry key)
                     unsigned next_hi = mid;  // src: GUESS (low) (next upper bound)
                     if (key_val > entry) next_hi = hi;
                     hi = next_hi;
                     if (key_val > entry) lo = mid + 1;
                 } while (lo < hi);
             }
-            *(unsigned*)&((Struct_14020f6e0_path_a*)path)->unk40[level] = hi;
-            found = hi < count && (((unsigned long long)((Struct_14020f6e0_node_el*)node)[hi].unk00 << 32) | ((Struct_14020f6e0_node_el*)node)[hi].unk04) == *key;
+            *(unsigned*)&((Struct_14020f6e0_path_a*)path)->indices[level] = hi;
+            found = hi < count && (((unsigned long long)((Struct_14020f6e0_node_el*)node)[hi].keyHigh << 32) | ((Struct_14020f6e0_node_el*)node)[hi].keyLow) == *key;
             ++level;
         }
     } while (level < tree->count);

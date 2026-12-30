@@ -54,9 +54,9 @@ namespace {
 // Struct_14026f340_activatorRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026f340_activatorRef {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int actorStateBits;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x2C];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (medium)
     unsigned char _pad_100[0x830];
     unsigned int unk930;  // 930
     unsigned char _pad_934[0x4];
@@ -68,8 +68,8 @@ namespace {
 // Struct_14026f340_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14026f340_obj {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x28];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char animationEvent[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char targetEvent[0x28];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int unk58;                 // 58
 };
 static_assert(sizeof(Struct_14026f340_obj) == 0x5C, "Struct_14026f340_obj layout");
@@ -587,7 +587,7 @@ char TESFurniture::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRe
     if (!activatorRef || (char*)activatorRef != (char*)TESObjectREFR_pPlayerRefr)
         return 0;
 
-    if (((Struct_14026f340_activatorRef*)activatorRef)->unkC8 & 0x3C000) {
+    if (((Struct_14026f340_activatorRef*)activatorRef)->actorStateBits & 0x3C000) {
         ((Struct_14026f340_activatorRef*)activatorRef)->unk930 = 0;
         ((Actor*)activatorRef)->InitiateGetUpPackage();
     notify:
@@ -606,7 +606,7 @@ char TESFurniture::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRe
             }
             if (!Actor_IsMidAction(activatorRef)) {
                 char buf[8];  // src: GUESS (low)
-                Opaque_14026f340_activatorData* activatorData = (Opaque_14026f340_activatorData*)((Struct_14026f340_activatorRef*)activatorRef)->unkF8;  // src: GUESS (low)
+                Opaque_14026f340_activatorData* activatorData = (Opaque_14026f340_activatorData*)((Struct_14026f340_activatorRef*)activatorRef)->currentProcess;  // src: GUESS (low)
                 Opaque_14026f340_queryResult* queryResult = (Opaque_14026f340_queryResult*)targetRef->GetHandle((unsigned*)buf);  // src: GUESS (low)
                 AIProcess_SetFurniture(activatorData, activatorRef, queryResult);
                 UIUtils_ShowCraftingMenu(targetRef);
@@ -643,17 +643,17 @@ char TESFurniture::Activate(TESObjectREFR* targetRef, TESObjectREFR* activatorRe
     BGSKeyword* actionForm = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x37);  // src: GUESS (low)
     long long obj[12];  // src: GUESS (medium)
     ActionInput_ctor(obj, 2, targetRef, actionForm, 0);
-    ActionOutput_ctor(((Struct_14026f340_obj*)obj)->unk28);
+    ActionOutput_ctor(((Struct_14026f340_obj*)obj)->animationEvent);
     obj[0] = (long long)BGSActionData_vftable;
     ((Struct_14026f340_obj*)obj)->unk58 = 0;
     TESIdleManager_GetIdleToPlay_b9040(TESIdleManager_pInstance, obj);
-    if (BSFixedString_length(((Struct_14026f340_obj*)obj)->unk28)) {
+    if (BSFixedString_length(((Struct_14026f340_obj*)obj)->animationEvent)) {
         IAnimationGraphManagerHolder* h = (IAnimationGraphManagerHolder*)&(((Struct_VATS_target*)targetRef)->unk38);  // src: GUESS (low)
-        h->NotifyAnimationGraph(((Struct_14026f340_obj*)obj)->unk28);
+        h->NotifyAnimationGraph(((Struct_14026f340_obj*)obj)->animationEvent);
     }
     obj[0] = (long long)BGSActionData_vftable;
-    BSFixedString_Release((clib::BSFixedString*)((Struct_14026f340_obj*)obj)->unk30);
-    BSFixedString_Release((clib::BSFixedString*)((Struct_14026f340_obj*)obj)->unk28);
+    BSFixedString_Release((clib::BSFixedString*)((Struct_14026f340_obj*)obj)->targetEvent);
+    BSFixedString_Release((clib::BSFixedString*)((Struct_14026f340_obj*)obj)->animationEvent);
     ActionInput_dtor_f3900(obj);
     return 1;
 }

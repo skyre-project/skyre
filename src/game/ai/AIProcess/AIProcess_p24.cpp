@@ -67,7 +67,7 @@ namespace {
 // Struct_1406f72c0_MID: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f72c0_MID {
     unsigned char _pad_0[0x88];
-    char* deadDetectList;  // 88  src: GUESS (low) (field of MiddleHighProcessData)
+    char* deadDetectHandles;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x5C];
     unsigned int bleedoutAttacker;  // EC  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_F0[0x98];
@@ -75,7 +75,7 @@ struct Struct_1406f72c0_MID {
     unsigned char _pad_190[0x10];
     char* activeEffects;  // 1A0  src: GUESS (low) (field of MiddleHighProcessData)
     unsigned char _pad_1A8[0x10];
-    char* subGraphHandles;  // 1B8  src: GUESS (low) (field of MiddleHighProcessData)
+    char* subGraphSlots;  // 1B8  src: GUESS (medium)
     unsigned char _pad_1C0[0x8];
     unsigned int subGraphCount;  // 1C8  src: GUESS (medium)
     unsigned char _pad_1CC[0x1C];
@@ -346,7 +346,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
     unsigned nHandles = arraySize((char*)&((MiddleHighProcessData*)(MID))->deadDetectList);
     BGSSaveGameBuffer_SaveVariableSizedValue((char*)buf, nHandles, nullptr, nullptr);
     for (unsigned long long off = 0, n = nHandles; n; off += 4, --n)
-        writeRefr((char*)buf, *(unsigned*)(off + ((Struct_1406f72c0_MID*)MID)->deadDetectList));
+        writeRefr((char*)buf, *(unsigned*)(off + ((Struct_1406f72c0_MID*)MID)->deadDetectHandles));
 
     ActorPackage_SaveGame(MID + 0x58, (char*)buf);
     ActiveEffect_SaveActiveEffectList((char*)buf, ((Struct_1406f72c0_MID*)MID)->activeEffects);
@@ -536,7 +536,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
                 dropRefObject((char**)&((Struct_1406f72c0_MID*)MID)->weaponAnimationCallback);
             }
             W((char*)buf, HIGH + 0x455, 1);
-            if ((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->subGraphHandles))->subGraphHandle) {
+            if ((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->subGraphSlots))->subGraphHandle) {
                 W((char*)buf, &kTrue, 1);
                 BGSSaveGameBuffer_SaveString((char*)buf, ((Struct_1406f72c0_unk430*)((*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor)))->animEvent, 0);
                 W((char*)buf, (*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor) + 0x48, 4);
@@ -544,7 +544,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
                 W((char*)buf, &kFalse, 1);
                 dropRefObject((char**)&(*(char**)&((HighProcessData*)HIGH)->animationSetCallbackFunctor));
             }
-            if (((Struct_1406f72c0_MID*)MID)->instantInteractionCallback && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->subGraphHandles))->interactionHandle) {
+            if (((Struct_1406f72c0_MID*)MID)->instantInteractionCallback && ((Struct_1406f72c0_unk1B8*)(((Struct_1406f72c0_MID*)MID)->subGraphSlots))->interactionHandle) {
                 W((char*)buf, &kTrue, 1);
                 BGSSaveGameBuffer_SaveString((char*)buf, ((Struct_1406f72c0_unk230*)(((Struct_1406f72c0_MID*)MID)->instantInteractionCallback))->animEvent, 0);
             } else {
@@ -555,7 +555,7 @@ void AIProcess::SaveGame(BGSSaveGameBuffer* buf) {
             BSTArrayBase_ctor(tmp.base);
             for (unsigned k = 3; k < ((Struct_1406f72c0_MID*)MID)->subGraphCount; ++k) {
                 unsigned long long off = (unsigned long long)k << 5;
-                char* slots = ((Struct_1406f72c0_MID*)MID)->subGraphHandles;
+                char* slots = ((Struct_1406f72c0_MID*)MID)->subGraphSlots;
                 BGSAnimationSystemUtils_SaveAnimationSet((char*)buf, *(char**)(off + slots), slots + 8 + off, 1);
             }
             W((char*)buf, HIGH + 0x3f8, 2);

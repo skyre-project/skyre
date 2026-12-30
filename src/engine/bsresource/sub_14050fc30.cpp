@@ -8,7 +8,7 @@ namespace {
 // Struct_14050fc30_slots: the fields this code uses; src: SHAPE (class not known)
 struct Struct_14050fc30_slots {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x18];  // 60
+    unsigned char queueSlots[0x18];  // 60  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_14050fc30_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14050fc30_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 }
 
@@ -40,9 +40,9 @@ namespace {
 // Struct_14050fc30_poppedEntry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14050fc30_poppedEntry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int directoryHash;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10
+    unsigned char name[0x8];  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050fc30_poppedEntry) == 0x18, "Struct_14050fc30_poppedEntry layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_14050fc30_request {
     unsigned char _pad_0[0x10];
     long long poppedEntry;                    // 10  src: GUESS (low)
-    unsigned char unk18[0x8];           // 18
+    unsigned char next[0x8];           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050fc30_request) == 0x20, "Struct_14050fc30_request layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_14050fc30_pool_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050fc30_pool_2 {
     unsigned char _pad_0[0x6168];
-    unsigned char unk6168[0x8];  // 6168  src: SHAPE (embedded object: address only)
+    unsigned char freeRing[0x8];  // 6168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050fc30_pool_2) == 0x6170, "Struct_14050fc30_pool_2 layout");
 }
@@ -70,8 +70,8 @@ namespace {
 // Struct_14050fc30_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050fc30_pool {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8048];       // 120  src: SHAPE (embedded object: address only)
-    unsigned char unk8168[0x8];         // 8168  src: SHAPE (embedded object: address only)
+    unsigned char queueCursor[0x8048];       // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char freeCount[0x8];         // 8168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050fc30_pool) == 0x8170, "Struct_14050fc30_pool layout");
 }
@@ -101,8 +101,8 @@ struct Opaque_14050fc30_next;
 namespace {
 // Struct_14050fc30_keyData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050fc30_keyData {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long fileKey;           // 00  src: GUESS (medium)
+    unsigned int directoryHash;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14050fc30_keyData) == 0x10, "Struct_14050fc30_keyData layout");
@@ -188,7 +188,7 @@ extern "C" unsigned int sub_14050fc30(
             acquired = false;
             unsigned int spin1 = 0;
 
-            volatile long* countPtr = reinterpret_cast<volatile long*>((char*)&pool->unk8168);
+            volatile long* countPtr = reinterpret_cast<volatile long*>((char*)&pool->freeCount);
             long curCount = *countPtr;
             long prevCount;
             unsigned int nextIdx;
@@ -211,7 +211,7 @@ extern "C" unsigned int sub_14050fc30(
             }
 
             if (prevCount != 0) {
-                volatile int64_t* entrySlot = &((volatile int64_t*)((Struct_14050fc30_pool_2*)pool)->unk6168)[nextIdx];
+                volatile int64_t* entrySlot = &((volatile int64_t*)((Struct_14050fc30_pool_2*)pool)->freeRing)[nextIdx];
                 int64_t curEntry = *entrySlot;
                 Struct_14050fc30_poppedEntry* poppedEntry;
                 while (true) {
@@ -232,9 +232,9 @@ extern "C" unsigned int sub_14050fc30(
                 acquired = true;
                 _mm_mfence();
                 request->poppedEntry = (int64_t)poppedEntry;
-                *reinterpret_cast<uint64_t*>(poppedEntry) = keyData->unk00;
-                poppedEntry->unk08 = keyData->unk08;
-                BSFixedString_ctor_b1040((void**)poppedEntry->unk10,
+                *reinterpret_cast<uint64_t*>(poppedEntry) = keyData->fileKey;
+                poppedEntry->directoryHash = keyData->directoryHash;
+                BSFixedString_ctor_b1040((void**)poppedEntry->name,
                                          &strGuard.data);
             }
         }
@@ -243,7 +243,7 @@ extern "C" unsigned int sub_14050fc30(
             break;
         }
 
-        volatile long* idxPtr = reinterpret_cast<volatile long*>((char*)&pool->unk120);
+        volatile long* idxPtr = reinterpret_cast<volatile long*>((char*)&pool->queueCursor);
         _m_prefetchw(idxPtr);
         long curIdx;
         do {
@@ -251,7 +251,7 @@ extern "C" unsigned int sub_14050fc30(
         } while (_InterlockedCompareExchange(idxPtr, (curIdx + 1) & 7, curIdx) != curIdx);
 
         QueueSlot* slot = reinterpret_cast<QueueSlot*>(
-            (QueueSlot*)&((unsigned char(*)[0x18])((Struct_14050fc30_slots*)pool)->unk60)[static_cast<size_t>(static_cast<unsigned int>(curIdx))]);
+            (QueueSlot*)&((unsigned char(*)[0x18])((Struct_14050fc30_slots*)pool)->queueSlots)[static_cast<size_t>(static_cast<unsigned int>(curIdx))]);
 
         Opaque_14050fc30_listHead* listHead = nullptr;
         Struct_14050fc30_listTail* listTail = nullptr;
@@ -269,8 +269,8 @@ extern "C" unsigned int sub_14050fc30(
             void* node = listHead;
             if (node != nullptr) {
                 do {
-                    Opaque_14050fc30_next* next = (Opaque_14050fc30_next*)((Struct_14050fc30_a1*)node)->unk18;
-                    ((Struct_14050fc30_a1*)node)->unk18 = nullptr;
+                    Opaque_14050fc30_next* next = (Opaque_14050fc30_next*)((Struct_14050fc30_a1*)node)->next;
+                    ((Struct_14050fc30_a1*)node)->next = nullptr;
                     sub_14050ee90(pool, node);
                     node = next;
                 } while (node != nullptr);
@@ -278,14 +278,14 @@ extern "C" unsigned int sub_14050fc30(
         }
     }
 
-    unsigned int targetIdx = (*(unsigned int*)&pool->unk120 + slotDelta) & 7;
+    unsigned int targetIdx = (*(unsigned int*)&pool->queueCursor + slotDelta) & 7;
     QueueSlot* targetSlot = reinterpret_cast<QueueSlot*>(
-        (QueueSlot*)&((unsigned char(*)[0x18])((Struct_14050fc30_slots*)pool)->unk60)[static_cast<size_t>(targetIdx)]);
+        (QueueSlot*)&((unsigned char(*)[0x18])((Struct_14050fc30_slots*)pool)->queueSlots)[static_cast<size_t>(targetIdx)]);
 
     if (request != nullptr) {
         LockSlot(&targetSlot->lock);
         *targetSlot->tail = request;
-        targetSlot->tail = (void**)request->unk18;
+        targetSlot->tail = (void**)request->next;
         UnlockSlot(&targetSlot->lock);
     }
 

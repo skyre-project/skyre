@@ -26,7 +26,7 @@ namespace {
 // Struct_1410935d0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410935d0_refObj {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* shapeCollection;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410935d0_refObj) == 0x38, "Struct_1410935d0_refObj layout");
 }
@@ -39,8 +39,8 @@ struct Struct_1410935d0_obj {
     unsigned char _pad_14[0xC];
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float minHeight;                        // 28  src: GUESS (low)
+    float maxHeight;                        // 2C  src: GUESS (low)
     unsigned char _pad_30[0x10];
     unsigned long long unk40;  // 40
 };
@@ -311,12 +311,12 @@ bhkSerializable* bhkTriSampledHeightFieldBvTreeShape::GetOrCreateSerializable(bo
             bhkBvTreeShape_CopyCinfo(this, obj);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
             if (refObj) {
-                Opaque_1410935d0_shapeData* shapeData = (Opaque_1410935d0_shapeData*)((Struct_1410935d0_refObj*)refObj)->unk30;  // src: GUESS (low)
+                Opaque_1410935d0_shapeData* shapeData = (Opaque_1410935d0_shapeData*)((Struct_1410935d0_refObj*)refObj)->shapeCollection;  // src: GUESS (low)
                 if (shapeData) {
                     Struct_1410935d0_info* info = (Struct_1410935d0_info*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)shapeData);  // src: GUESS (low)
                     if (info) {
-                        ((Struct_1410935d0_obj*)obj)->unk2C = info->unk28 + info->unk68;
-                        ((Struct_1410935d0_obj*)obj)->unk28 = info->unk28 - info->unk68;
+                        ((Struct_1410935d0_obj*)obj)->maxHeight = info->unk28 + info->unk68;
+                        ((Struct_1410935d0_obj*)obj)->minHeight = info->unk28 - info->unk68;
                         _mm_storeu_ps(&((Struct_1410935d0_obj*)obj)->unk10, _mm_loadu_ps(&info->unk30));
                         ((Struct_1410935d0_obj*)obj)->unk20 = info->unk20;
                         ((Struct_1410935d0_obj*)obj)->unk24 = info->unk24;

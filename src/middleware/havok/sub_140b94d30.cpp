@@ -6,11 +6,11 @@ namespace {
 // Struct_140b94d30_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b94d30_a1_2 {
     unsigned char _pad_0[0x22];
-    short unk22;  // 22
+    short cellX;  // 22  src: GUESS (medium)
     unsigned char _pad_24[0x2];
-    short unk26;  // 26
+    short cellY;  // 26  src: GUESS (medium)
     unsigned char _pad_28[0x2];
-    short unk2A;  // 2A
+    short cellZ;  // 2A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b94d30_a1_2) == 0x2C, "Struct_140b94d30_a1_2 layout");
 }
@@ -20,10 +20,10 @@ namespace {
 struct Struct_140b94d30_a1 {
     long long queryTag;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int scaledX;                          // 20  src: GUESS (low)
+    int scaledY;                          // 24  src: GUESS (low)
+    int scaledZ;                          // 28  src: GUESS (low)
+    int scaledRadius;                          // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b94d30_a1) == 0x30, "Struct_140b94d30_a1 layout");
 }
@@ -32,11 +32,11 @@ namespace {
 // Struct_140b94d30_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b94d30_a2 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    long long unk20;                    // 20
+    float offsetX;                        // 10  src: GUESS (medium)
+    float offsetY;                        // 14  src: GUESS (medium)
+    float offsetZ;                        // 18  src: GUESS (medium)
+    float scale;                        // 1C  src: GUESS (medium)
+    long long moppData;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b94d30_a2) == 0x28, "Struct_140b94d30_a2 layout");
 }
@@ -49,21 +49,21 @@ extern "C" __int64 sub_140b94d30(Struct_140b94d30_a1* object /* src: GUESS (low)
         __int64 z1;
         __int64 c;
     } f;
-    __int64 unk20 = moppCode->unk20;
+    __int64 unk20 = moppCode->moppData;
     object->queryTag = queryTag;
-    float t = posIn[0] - moppCode->unk10;
+    float t = posIn[0] - moppCode->offsetX;
     f.c = 0x10;
-    object->unk20 = (int)(t * moppCode->unk1C) - 1;
-    object->unk24 = (int)((posIn[1] - moppCode->unk14) * moppCode->unk1C) - 1;
-    object->unk28 = (int)((posIn[2] - moppCode->unk18) * moppCode->unk1C) - 1;
-    float scaledRadius = posIn[3] * moppCode->unk1C;
-    f.v[0] = ((Struct_140b94d30_a1_2*)object)->unk22;
-    f.v[1] = ((Struct_140b94d30_a1_2*)object)->unk26;
-    f.v[2] = ((Struct_140b94d30_a1_2*)object)->unk2A;
+    object->scaledX = (int)(t * moppCode->scale) - 1;
+    object->scaledY = (int)((posIn[1] - moppCode->offsetY) * moppCode->scale) - 1;
+    object->scaledZ = (int)((posIn[2] - moppCode->offsetZ) * moppCode->scale) - 1;
+    float scaledRadius = posIn[3] * moppCode->scale;
+    f.v[0] = ((Struct_140b94d30_a1_2*)object)->cellX;
+    f.v[1] = ((Struct_140b94d30_a1_2*)object)->cellY;
+    f.v[2] = ((Struct_140b94d30_a1_2*)object)->cellZ;
     f.z0 = 0;
     f.z1 = 0;
     int unk2C = (int)scaledRadius + 2;
-    object->unk2C = unk2C;
+    object->scaledRadius = unk2C;
     f.v[3] = (unk2C >> 0x10) + 1;
     return hkpMoppSphereVirtualMachine_querySphereOnTree(object, &f, (void*)unk20, queryTag);
 }

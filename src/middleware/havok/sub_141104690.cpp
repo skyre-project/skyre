@@ -10,15 +10,15 @@ struct Struct_141104690_a1 {
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* references;                        // 20  src: GUESS (low)
+    int referenceCount;                          // 28  src: GUESS (low)
+    int referenceCapacity;                          // 2C  src: GUESS (low)
+    void* entries;                        // 30  src: GUESS (low)
+    int entryCount;                          // 38  src: GUESS (low)
     int capacity;                          // 3C  src: GUESS (low)
-    void* unk40;                        // 40
-    unsigned char unk48[0x18];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    void* ownedReference;                        // 40  src: GUESS (low)
+    unsigned char primaryMap[0x18];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondaryMap[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141104690_a1) == 0x68, "Struct_141104690_a1 layout");
 }
@@ -35,21 +35,21 @@ extern "C" char DAT_1420bce08[];
 extern "C" void** sub_141104690(Struct_141104690_a1* self /* src: GUESS (high) */) {
     self->unk00 = hkbBehaviorClient_vftable;
     self->unk10 = hkbBehaviorClient_vftable_10;
-    hkCachedHashMap_dtor_b55b0((char*)&self->unk60);
-    hkCachedHashMap_dtor_b55b0((char*)&self->unk48);
-    RefObj* p = (RefObj*)self->unk40;
+    hkCachedHashMap_dtor_b55b0((char*)&self->secondaryMap);
+    hkCachedHashMap_dtor_b55b0((char*)&self->primaryMap);
+    RefObj* p = (RefObj*)self->ownedReference;
     if (p)
         hkReferencedObject_RemoveReference(p);
-    self->unk40 = 0;
+    self->ownedReference = 0;
     int cap = self->capacity;
-    self->unk38 = 0;
+    self->entryCount = 0;
     if (cap >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk30, 8 * (cap & 0x3fffffff));
-    self->unk30 = 0;
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->entries, 8 * (cap & 0x3fffffff));
+    self->entries = 0;
     self->capacity = 0x80000000;
 
-    char* arr = (char*)self->unk20;
-    long long i = self->unk28 - 1;
+    char* arr = (char*)self->references;
+    long long i = self->referenceCount - 1;
     for (; i >= 0;) {
         RefObj* v = ((RefObj**)arr)[i];
         if (v)
@@ -57,12 +57,12 @@ extern "C" void** sub_141104690(Struct_141104690_a1* self /* src: GUESS (high) *
         ((uint64_t*)arr)[i] = 0;
         i--;
     }
-    int cap2 = self->unk2C;
-    self->unk28 = 0;
+    int cap2 = self->referenceCapacity;
+    self->referenceCount = 0;
     if (cap2 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk20, 8 * (cap2 & 0x3fffffff));
-    self->unk20 = 0;
-    self->unk2C = 0x80000000;
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->references, 8 * (cap2 & 0x3fffffff));
+    self->references = 0;
+    self->referenceCapacity = 0x80000000;
     self->unk10 = hkRemoteObjectClientSideListener_vftable;
     self->unk00 = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

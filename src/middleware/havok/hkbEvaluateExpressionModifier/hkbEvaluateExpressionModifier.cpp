@@ -20,7 +20,7 @@ namespace {
 // Struct_140b08130_ctx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b08130_ctx {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140b08130_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b08130_data {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int variableIndex;  // 08  src: GUESS (medium)
 };
 }
 
@@ -52,9 +52,9 @@ namespace {
 // Struct_140b08130_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b08130_map {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long idTable;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idHashMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b08130_map) == 0x28, "Struct_140b08130_map layout");
 }
@@ -62,8 +62,8 @@ static_assert(sizeof(Struct_140b08130_map) == 0x28, "Struct_140b08130_map layout
 namespace {
 // Struct_140b08130_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b08130_ptr {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -73,8 +73,8 @@ static_assert(sizeof(Struct_140b08130_ptr) == 0x18, "Struct_140b08130_ptr layout
 namespace {
 // Struct_140b08130_ptrEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b08130_ptrEnd {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -84,8 +84,8 @@ static_assert(sizeof(Struct_140b08130_ptrEnd) == 0x18, "Struct_140b08130_ptrEnd 
 namespace {
 // Struct_140b083f0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b083f0_c {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -95,8 +95,8 @@ static_assert(sizeof(Struct_140b083f0_c) == 0x18, "Struct_140b083f0_c layout");
 namespace {
 // Struct_140b083f0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b083f0_c2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -120,7 +120,7 @@ struct Struct_140b08130_tls {
     unsigned char _pad_0[0x8];
     unsigned long long ptrEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b08130_tls) == 0x20, "Struct_140b08130_tls layout");
 }
@@ -129,9 +129,9 @@ namespace {
 // Struct_140b083f0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b083f0_v2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b083f0_v2) == 0x20, "Struct_140b083f0_v2 layout");
 }
@@ -310,15 +310,15 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
 
     Struct_140b08130_tls* tls = (Struct_140b08130_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b08130_ptr* ptr = (Struct_140b08130_ptr*)tls->ptrEnd;
-    if ((uint64_t)ptr < tls->unk18) {
-        *(const char**)&ptr->unk00 = "TthkbEvaluateExpressionModifier::update";
-        ptr->unk08 = (uint32_t)__rdtsc();
+    if ((uint64_t)ptr < tls->timerEnd) {
+        *(const char**)&ptr->label = "TthkbEvaluateExpressionModifier::update";
+        ptr->timeStamp = (uint32_t)__rdtsc();
         tls->ptrEnd = (uint64_t)&ptr->unk10;
     }
 
     RingBuf* queue = (RingBuf*)ctx[3];
     if (!queue)
-        queue = *(RingBuf**)&((Struct_140b08130_ctx*)ctx[0])->unk80;
+        queue = *(RingBuf**)&((Struct_140b08130_ctx*)ctx[0])->eventQueue;
 
     int i = 0;
     if (*(int*)&this->expressions->expressionsData.size > 0) {
@@ -327,7 +327,7 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
             float val = 0.0f;
             if (hkbCompiledExpressionSet_evaluateExpression(this->compiledExpressionSet, ctx, i, &val)) {
                 hkbExpressionDataArray* curList = this->expressions;
-                int varIdx = ((Struct_140b08130_data*)((char*)curList->expressionsData.data + offset))->unk08;
+                int varIdx = ((Struct_140b08130_data*)((char*)curList->expressionsData.data + offset))->variableIndex;
                 if (varIdx != -1)
                     hkbEvaluateExpressionModifier_AssignResult(varIdx, ctx, val);
 
@@ -359,10 +359,10 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
                         if (map) {
                             if (queue->isDirect) {
                                 if ((int)evId >= 0)
-                                    evId = ((int*)map->unk10)[evId];
+                                    evId = ((int*)map->idTable)[evId];
                             } else {
                                 if ((int)evId >= 0)
-                                    evId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&map->unk20, (int)evId + 1, ~0ULL);
+                                    evId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&map->idHashMap, (int)evId + 1, ~0ULL);
                             }
                         }
                         int cap = queue->capacity;
@@ -388,9 +388,9 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
 
     Struct_140b08130_tls* tlsEnd = (Struct_140b08130_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b08130_ptrEnd* ptrEnd = (Struct_140b08130_ptrEnd*)tlsEnd->ptrEnd;
-    if ((uint64_t)ptrEnd < tlsEnd->unk18) {
-        ptrEnd->unk00 = str_Et;
-        ptrEnd->unk08 = (uint32_t)__rdtsc();
+    if ((uint64_t)ptrEnd < tlsEnd->timerEnd) {
+        ptrEnd->label = str_Et;
+        ptrEnd->timeStamp = (uint32_t)__rdtsc();
         tlsEnd->ptrEnd = (uint64_t)&ptrEnd->unk10;
     }
 }
@@ -401,12 +401,12 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
 unsigned long long hkbEvaluateExpressionModifier::activate() {
     SKD_FN(140b083f0);
     Struct_140b083f0_v2* value = (Struct_140b083f0_v2*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
-    Struct_140b083f0_c* c = (Struct_140b083f0_c*)value->unk08;
-    if ((unsigned long long)c < value->unk18) {
-        c->unk00 = str_TthkbEvaluateExpressionModifierActivate;
+    Struct_140b083f0_c* c = (Struct_140b083f0_c*)value->timerCursor;
+    if ((unsigned long long)c < value->timerEnd) {
+        c->label = str_TthkbEvaluateExpressionModifierActivate;
         unsigned long long t = __rdtsc();
-        c->unk08 = (unsigned int)t;
-        value->unk08 = (unsigned long long)&c->unk10;
+        c->timeStamp = (unsigned int)t;
+        value->timerCursor = (unsigned long long)&c->unk10;
     }
     hkbExpressionDataArray* p = this->expressions;
     if (p) {
@@ -422,12 +422,12 @@ unsigned long long hkbEvaluateExpressionModifier::activate() {
     }
     Struct_140b083f0_v2* traceState = (Struct_140b083f0_v2*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
     unsigned long long ret = (unsigned long long)traceState;
-    Struct_140b083f0_c2* c2 = (Struct_140b083f0_c2*)traceState->unk08;
-    if ((unsigned long long)c2 < traceState->unk18) {
-        c2->unk00 = str_Et;
+    Struct_140b083f0_c2* c2 = (Struct_140b083f0_c2*)traceState->timerCursor;
+    if ((unsigned long long)c2 < traceState->timerEnd) {
+        c2->label = str_Et;
         unsigned long long t2 = __rdtsc();
-        c2->unk08 = (unsigned int)t2;
-        traceState->unk08 = (unsigned long long)&c2->unk10;
+        c2->timeStamp = (unsigned int)t2;
+        traceState->timerCursor = (unsigned long long)&c2->unk10;
         ret = t2;
     }
     return ret;

@@ -36,7 +36,7 @@ namespace {
 // Struct_14038aca0_prevObj: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14038aca0_prevObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -122,8 +122,8 @@ namespace {
 // Struct_14038aca0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038aca0_child {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x60];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
+    unsigned char preloadable[0x60];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char explosionPreloadable[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038aca0_child) == 0x88, "Struct_14038aca0_child layout");
 }
@@ -131,8 +131,8 @@ namespace {
 // Struct_14038aca0_request_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038aca0_request_2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* queuedFile;                        // 10  src: GUESS (low)
+    unsigned int priority;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14038aca0_request_2) == 0x20, "Struct_14038aca0_request_2 layout");
@@ -141,11 +141,11 @@ namespace {
 // Struct_14038aca0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038aca0_obj {
     void* unk00;                        // 00
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk38;                        // 38
     unsigned char _pad_40[0x18];
-    unsigned char unk58[0x28];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
+    unsigned char queuedCapacity[0x28];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char queuedCount[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14038aca0_obj) == 0x88, "Struct_14038aca0_obj layout");
 }
@@ -353,12 +353,12 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_14038aca0_obj* obj = (Struct_14038aca0_obj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88ULL, 0, false);  // src: GUESS (medium)
             if (obj) {
-                char* flagsSlot = (char*)&obj->unk58;  // src: GUESS (low)
-                ((void* (*)(char*, unsigned, void*)) & BSQueuedResourceCollectionBase_ctor_c8380)((char*)obj, (((Struct_14038aca0_request_2*)request)->unk18), (((Struct_14038aca0_request_2*)request)->unk10));
+                char* flagsSlot = (char*)&obj->queuedCapacity;  // src: GUESS (low)
+                ((void* (*)(char*, unsigned, void*)) & BSQueuedResourceCollectionBase_ctor_c8380)((char*)obj, (((Struct_14038aca0_request_2*)request)->priority), (((Struct_14038aca0_request_2*)request)->queuedFile));
                 obj->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
                 obj->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
                 *(unsigned*)(flagsSlot) = 0x80000000u;
-                BSTArrayBase_ctor((char*)&obj->unk80);
+                BSTArrayBase_ctor((char*)&obj->queuedCount);
                 obj->unk00 = TESModelDB_TESQueuedHandles_vftable;
                 obj->unk38 = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
             } else {
@@ -367,9 +367,9 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
             char* prevObj = (char*)request->queuedHandles;  // src: GUESS (medium)
             if ((char*)obj != prevObj) {
                 if (obj)
-                    _InterlockedIncrement((volatile long*)&obj->unk08);
+                    _InterlockedIncrement((volatile long*)&obj->refCount);
                 request->queuedHandles = obj;
-                if (prevObj && _InterlockedExchangeAdd((volatile long*)&((Struct_14038aca0_prevObj*)prevObj)->unk08[0], -1) == 1)
+                if (prevObj && _InterlockedExchangeAdd((volatile long*)&((Struct_14038aca0_prevObj*)prevObj)->refCount[0], -1) == 1)
                     ((PolymorphicObject*)prevObj)->DeletingDtor(1);
             }
         }
@@ -378,32 +378,32 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
     Struct_14038aca0_child* child;  // src: GUESS (medium)
     child = (Struct_14038aca0_child*)self->explosionGenericDebris;
     if (child) {
-        char* handler = (char*)&child->unk20;  // src: GUESS (low)
+        char* handler = (char*)&child->preloadable;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->explosion;
     if (child) {
-        char* handler = (char*)&child->unk80;  // src: GUESS (low)
+        char* handler = (char*)&child->explosionPreloadable;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->dismemberGenericDebris;
     if (child) {
-        char* handler = (char*)&child->unk20;  // src: GUESS (low)
+        char* handler = (char*)&child->preloadable;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->dismemberExplosion;
     if (child) {
-        char* handler = (char*)&child->unk80;  // src: GUESS (low)
+        char* handler = (char*)&child->explosionPreloadable;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->dismemberImpactDataSet;
     if (child) {
-        char* handler = (char*)&child->unk20;  // src: GUESS (low)
+        char* handler = (char*)&child->preloadable;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     child = (Struct_14038aca0_child*)self->explosionImpactDataSet;
     if (child) {
-        char* handler = (char*)&child->unk20;  // src: GUESS (low)
+        char* handler = (char*)&child->preloadable;  // src: GUESS (low)
         result = ((long long (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)handler)->QueueModelsImpl)(handler, request, flags, queueFileRef);
     }
     return result;

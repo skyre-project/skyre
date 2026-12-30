@@ -17,7 +17,7 @@ struct Struct_141298720_record {
     int unk70;                          // 70  // src: GUESS (low)
     unsigned int _pad_74;
     long long firstTimeSeconds;         // 78  // src: GUESS (medium)
-    BSTArray<void> unk80;               // 80  // src: GUESS (low)
+    BSTArray<void> items;               // 80  // src: GUESS (low); name src: GUESS (low)
     BSString unk98;                     // 98  // src: GUESS (low)
     unsigned char _pad_A8[8];
 };
@@ -67,8 +67,8 @@ extern "C" Struct_141298720_record* sub_141298720(Struct_141298720_record* self 
     EmptyString(&self->unk38);
     EmptyString(&self->secondTimeText);
     EmptyString(&self->firstTimeText);
-    BSTArrayHeapAllocator_ctor(&self->unk80);
-    BSTArrayBase_ctor(&self->unk80.size);
+    BSTArrayHeapAllocator_ctor(&self->items);
+    BSTArrayBase_ctor(&self->items.size);
     EmptyString(&self->unk98);
     BSPlatform_ContentId_assign(&self->content, content);
     ContentRecord_Clear(self);

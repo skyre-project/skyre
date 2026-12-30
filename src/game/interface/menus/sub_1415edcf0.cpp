@@ -18,7 +18,7 @@ namespace {
 // Struct_1415edcf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415edcf0_self {
     unsigned char _pad_0[0x48];
-    Struct_1415edcf0_subObj* unk48;  // 48
+    Struct_1415edcf0_subObj* offlineLoadOrder;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415edcf0_self) == 0x50, "Struct_1415edcf0_self layout");
 }
@@ -37,9 +37,9 @@ namespace {
 struct Struct_1415edcf0_subObj {
     Struct_1415edcf0_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    Struct_1415edcf0_subObj_unk58* unk58;  // 58
+    Struct_1415edcf0_subObj_unk58* bottomBar;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    void* unk68;                        // 68
+    void* loadOrderBox;                        // 68  src: GUESS (low) (field of OfflineLoadOrder)
     int unk70;                          // 70
     unsigned char _pad_74[0x4];
 };
@@ -51,15 +51,15 @@ extern "C" void LoadOrderBox_ResetSelection(LoadOrderBox* s);  // 141603c60
 
 // sub_1415edcf0: init chain on a1->+0x48 sub-object, then tail-jump via vtable +0xB0 on a1->+0x58->+0x70.
 extern "C" long long sub_1415edcf0(Struct_1415edcf0_self* self /* src: GUESS (medium) */) {
-    MenuList_ShowNoContentPlaceholder((OfflineLoadOrder*)self->unk48);  // MenuList::ShowNoContentPlaceholder
-    Struct_1415edcf0_subObj* subObj = self->unk48;  // src: GUESS (medium) sub-object at +0x48
-    LoadOrderBox* payload = (LoadOrderBox*)subObj->unk68;  // src: GUESS (low) value passed to sub_141603c60
+    MenuList_ShowNoContentPlaceholder((OfflineLoadOrder*)self->offlineLoadOrder);  // MenuList::ShowNoContentPlaceholder
+    Struct_1415edcf0_subObj* subObj = self->offlineLoadOrder;  // src: GUESS (medium) sub-object at +0x48
+    LoadOrderBox* payload = (LoadOrderBox*)subObj->loadOrderBox;  // src: GUESS (low) value passed to sub_141603c60
     subObj->unk70 = 0;
     LoadOrderBox_ResetSelection(payload);
     (*(void (**)(void*))(subObj->unk00)->unk88)(subObj);
-    UI_bottomBar_HideButton(subObj->unk58, (void*)2);
-    UI_bottomBar_HideButton(subObj->unk58, nullptr);
-    UI_bottomBar_HideButton(subObj->unk58, (void*)3);
-    char* tailObj = subObj->unk58->unk70;  // src: GUESS (medium) object for the tail call
+    UI_bottomBar_HideButton(subObj->bottomBar, (void*)2);
+    UI_bottomBar_HideButton(subObj->bottomBar, nullptr);
+    UI_bottomBar_HideButton(subObj->bottomBar, (void*)3);
+    char* tailObj = subObj->bottomBar->unk70;  // src: GUESS (medium) object for the tail call
     return (*(long long (**)(void*))(*(char**)tailObj + 0xB0))(tailObj);
 }

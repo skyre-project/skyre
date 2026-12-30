@@ -16,7 +16,7 @@ namespace {
 // Struct_140c1e4b0_work_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c1e4b0_work_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char rowSolutions[0x8];  // 10  src: GUESS (low)
 };
 }
 
@@ -66,18 +66,18 @@ namespace {
 // Struct_140c1e4b0_motors: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140c1e4b0_motors {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float targetVelocityX;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    float unk20;  // 20
+    float targetVelocityY;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x10];
-    float unk34;  // 34
+    float targetVelocityZ;  // 34  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c1e4b0_motors_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c1e4b0_motors_el {
-    unsigned char unk00;                // 00
+    unsigned char rowStates;                // 00  src: GUESS (medium)
     unsigned char _pad_1[0x3F];         // 01
 };
 }
@@ -117,11 +117,11 @@ namespace {
 // Struct_140c1e4b0_sc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c1e4b0_sc {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short linkCount;  // 04  src: GUESS (medium)
     unsigned char _pad_6[0x12];
     float unk18;                        // 18
     float unk1C;                        // 1C
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char linearRows[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c1e4b0_sc) == 0x28, "Struct_140c1e4b0_sc layout");
 }
@@ -130,7 +130,7 @@ namespace {
 // Struct_140c1e4b0_st: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c1e4b0_st {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float rhsFactor;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c1e4b0_st) == 0x8, "Struct_140c1e4b0_st layout");
 }
@@ -171,19 +171,19 @@ extern "C" __m128i* sub_140c54d80(int numDone, int numConstraints, char* motorsS
 extern "C" void sub_140c55660(int link, int row, ChainCtx* ctx, char* work);
 
 extern "C" void sub_140c1e4b0(__m128* info, Struct_140c1e4b0_st* st, __int64 accums, Struct_140c1e4b0_sc* sc, float* results) {
-    unsigned n = sc->unk04;
+    unsigned n = sc->linkCount;
     ChainCtx ctx;
     ctx.f0c = sc->unk18;
     ctx.f10 = sc->unk1C;
     ctx.info = info;
-    ctx.linRows = (char*)&sc->unk20;
+    ctx.linRows = (char*)&sc->linearRows;
     ctx.accums = accums;
     ctx.count = n;
     ctx.offsets = (char*)&((Struct_140c1e4b0_unk40_el_2*)(((Struct_140c1e4b0_sc_2*)sc)->unk40))[(__int64)n];
-    ctx.angRows = (char*)&((Struct_140c1e4b0_unk20_el*)(&sc->unk20))[(__int64)n];
-    ctx.blocks = (char*)&((Struct_140c1e4b0_unk20_el_b*)(&sc->unk20))[(__int64)n];
+    ctx.angRows = (char*)&((Struct_140c1e4b0_unk20_el*)(&sc->linearRows))[(__int64)n];
+    ctx.blocks = (char*)&((Struct_140c1e4b0_unk20_el_b*)(&sc->linearRows))[(__int64)n];
     ctx.motors = (char*)&((Struct_140c1e4b0_unk44_el*)(((Struct_140c1e4b0_sc_2*)sc)->unk44))[(__int64)n];
-    ctx.temps = (char*)&((Struct_140c1e4b0_unk20_el_c*)(&sc->unk20))[(__int64)n];
+    ctx.temps = (char*)&((Struct_140c1e4b0_unk20_el_c*)(&sc->linearRows))[(__int64)n];
     ctx.work = (char*)&((Struct_140c1e4b0_unk40_el*)(((Struct_140c1e4b0_sc_2*)sc)->unk40))[(__int64)n];
 
     if ((int)n > 0) {
@@ -192,11 +192,11 @@ extern "C" void sub_140c1e4b0(__m128* info, Struct_140c1e4b0_st* st, __int64 acc
         float* rhs = (float*)(ctx.angRows + 0x3c);
         do {
             ++i;
-            rhs[-8] = ((Struct_140c1e4b0_motors*)((char*)ctx.motors + mo))->unk0C * st->unk04 + rhs[-8];
-            rhs[0] = ((Struct_140c1e4b0_motors*)((char*)ctx.motors + mo))->unk20 * st->unk04 + rhs[0];
-            float t = ((Struct_140c1e4b0_motors*)((char*)ctx.motors + mo))->unk34;
+            rhs[-8] = ((Struct_140c1e4b0_motors*)((char*)ctx.motors + mo))->targetVelocityX * st->rhsFactor + rhs[-8];
+            rhs[0] = ((Struct_140c1e4b0_motors*)((char*)ctx.motors + mo))->targetVelocityY * st->rhsFactor + rhs[0];
+            float t = ((Struct_140c1e4b0_motors*)((char*)ctx.motors + mo))->targetVelocityZ;
             mo += 0x40;
-            rhs[8] = t * st->unk04 + rhs[8];
+            rhs[8] = t * st->rhsFactor + rhs[8];
             rhs += 0x18;
         } while (i < ctx.count);
     }
@@ -206,11 +206,11 @@ extern "C" void sub_140c1e4b0(__m128* info, Struct_140c1e4b0_st* st, __int64 acc
     for (int link = 0; link < ctx.count; ++link) {
         for (int row = 0; row < 3; ++row) {
             unsigned char state =
-                (unsigned char)(((Struct_140c1e4b0_motors_el*)ctx.motors)[(__int64)link].unk00 >>
+                (unsigned char)(((Struct_140c1e4b0_motors_el*)ctx.motors)[(__int64)link].rowStates >>
                                 (unsigned char)(row * 2)) &
                 3;
             if (state == 2)
-                *&((int*)((Struct_140c1e4b0_work_h*)ctx.work)->unk10)[((__int64)link * 8 + row)] = 0;
+                *&((int*)((Struct_140c1e4b0_work_h*)ctx.work)->rowSolutions)[((__int64)link * 8 + row)] = 0;
             else if (state != 0)
                 sub_140c55610(link, row, ctx.motors, ctx.work);
         }

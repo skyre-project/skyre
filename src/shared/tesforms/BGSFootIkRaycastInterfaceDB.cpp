@@ -17,7 +17,7 @@ namespace {
 // Struct_14054ac90_arrPtr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14054ac90_arrPtr_el {
     unsigned char _pad_0[0x2E];
-    signed char unk2E;                  // 2E
+    signed char isFree;                  // 2E  src: GUESS (medium)
     unsigned char _pad_2F[0x9];         // 2F
 };
 }
@@ -26,14 +26,14 @@ namespace {
 // Struct_14054ac90_base: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_14054ac90_base {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
     unsigned char unk2C;                // 2C
-    unsigned char unk2D;                // 2D
+    unsigned char isInUse;                // 2D  src: GUESS (low)
 };
 }
 
@@ -50,7 +50,7 @@ struct Struct_14054abe0_cachedRaycastData {
 namespace {
 // Struct_14054ac90_cachedRaycastData_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054ac90_cachedRaycastData_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char raycastInterface[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x30];
 };
 static_assert(sizeof(Struct_14054ac90_cachedRaycastData_el) == 0x38, "Struct_14054ac90_cachedRaycastData_el layout");
@@ -60,7 +60,7 @@ namespace {
 // Struct_14054ac90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054ac90_this {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char tableBody[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054ac90_this) == 0x20, "Struct_14054ac90_this layout");
 }
@@ -225,7 +225,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
     SpinLockGuard guard(&g_TESObjectREFR_ForwardToAnimationManagerLocked_data);
     char* result = nullptr;
     uint64_t pairVal = 0;
-    char* tablePtr = (char*)((Struct_14054ac90_this*)this)->unk18;
+    char* tablePtr = (char*)((Struct_14054ac90_this*)this)->tableBody;
     uint64_t key = apCharacterC;
     unsigned hash = 0;
     BSCRC32_CRC_8Bytes(&hash, key);
@@ -249,7 +249,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
                         void** arrPtr = (void**)&this->cachedRaycasts;
                         if (count) {
                             while (!found) {
-                                char flag = *(char*)&((Struct_14054ac90_arrPtr_el*)(*arrPtr))[(uint64_t)idx].unk2E;
+                                char flag = *(char*)&((Struct_14054ac90_arrPtr_el*)(*arrPtr))[(uint64_t)idx].isFree;
                                 found = (flag != 0);
                                 uint32_t tmp = idx;
                                 if (!flag)
@@ -269,9 +269,9 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
                         }
                         char* base = (char*)*arrPtr;
                         uint64_t off = (uint64_t)chosen * 0x38;
-                        *(uint16_t*)&((Struct_14054ac90_base*)((char*)base + off))->unk2D = 1;
+                        *(uint16_t*)&((Struct_14054ac90_base*)((char*)base + off))->isInUse = 1;
                         ((Struct_14054ac90_base*)((char*)base + off))->unk2C = 1;
-                        ((Struct_14054ac90_base*)((char*)base + off))->unk08 = BSUntypedPointerHandle_16_10_hNull;
+                        ((Struct_14054ac90_base*)((char*)base + off))->handle = BSUntypedPointerHandle_16_10_hNull;
                         ((Struct_14054ac90_base*)((char*)base + off))->unk10 = 0;
                         ((Struct_14054ac90_base*)((char*)base + off))->unk18 = 0;
                         ((Struct_14054ac90_base*)((char*)base + off))->unk20 = 0;
@@ -283,7 +283,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
                         BSScatterTable_Insert_4bf10(tablePtr, &apCharacterC, &pairVal, &dummy);
                         result = (char*)*arrPtr + off;
                     } else {
-                        result = (char*)((Struct_14054ac90_cachedRaycastData_el*)this->cachedRaycasts.items)[(int64_t)(int32_t)valHi].unk00;
+                        result = (char*)((Struct_14054ac90_cachedRaycastData_el*)this->cachedRaycasts.items)[(int64_t)(int32_t)valHi].raycastInterface;
                     }
                     break;
                 }
@@ -300,7 +300,7 @@ char* BGSFootIkRaycastInterfaceDB::RequestImpl(uint64_t apCharacterC /* name src
 BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14054c250);
     sub_14054c0c0(&this->cachedRaycasts);  // src: GUESS (low)
-    sub_14054c160(((Struct_14054ac90_this*)this)->unk18);  // src: GUESS (low)
+    sub_14054c160(((Struct_14054ac90_this*)this)->tableBody);  // src: GUESS (low)
     BGSFootIkRaycastInterfaceDB_pInstance = 0;
     (*(void**)this) = BSIFootIkRaycastInterfaceDB_vftable;
     if (flags & 1)

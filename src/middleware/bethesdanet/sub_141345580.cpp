@@ -16,8 +16,8 @@ namespace {
 // Struct_141345580_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141345580_o {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char chars;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141345580_o) == 0x18, "Struct_141345580_o layout");
@@ -30,8 +30,8 @@ struct Struct_141345580_s {
     unsigned char _pad_4[0x4];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned char chars;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141345580_s) == 0x28, "Struct_141345580_s layout");
@@ -44,13 +44,13 @@ extern "C" void* sub_141345580(void* dest /* src: GUESS (medium) */, Struct_1413
         d->unk00 = s->unk00;
         d->unk08 = s->unk08;
         Struct_141345580_o* o = (Struct_141345580_o*)&d->unk10;
-        o->unk08 = 0;
-        o->unk10 = 0;
-        FixedString_Append_47460(o, &s->unk20, s->unk18);
+        o->length = 0;
+        o->chars = 0;
+        FixedString_Append_47460(o, &s->chars, s->length);
     } catch (...) {
         throw;
     }
-    s->unk18 = 0;
-    s->unk20 = 0;
+    s->length = 0;
+    s->chars = 0;
     return dest;
 }

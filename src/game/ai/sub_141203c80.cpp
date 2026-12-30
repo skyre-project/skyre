@@ -7,7 +7,7 @@ namespace {
 // Struct_141203c80_refPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141203c80_refPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141203c80_refPtr) == 0x10, "Struct_141203c80_refPtr layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_141203c80_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141203c80_srcBytes {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* heldRef;                        // 30  src: GUESS (medium)
     unsigned int unk38;                 // 38
     unsigned int unk3C;                 // 3C
     unsigned int unk40;                 // 40
@@ -33,11 +33,11 @@ extern "C" void* BSPathingLocation_ctor_b6600(void*, const void*);
 extern "C" Struct_1411b6600* sub_141203c80(Struct_1411b6600* dst /* src: GUESS (medium) */, Struct_141203c80_srcBytes* arNode /* name src: FO4_PDB */) {
     Struct_141203c80_srcBytes* srcBytes = arNode;  // src: GUESS (medium)
     BSPathingLocation_ctor_b6600(dst, arNode);  // src: GUESS (low)
-    dst->unk30 = (MovementMessageActivateDoor*)srcBytes->unk30;
-    Opaque_141203c80_refPtr* refPtr = (Opaque_141203c80_refPtr*)srcBytes->unk30;  // src: GUESS (medium)
+    dst->unk30 = (MovementMessageActivateDoor*)srcBytes->heldRef;
+    Opaque_141203c80_refPtr* refPtr = (Opaque_141203c80_refPtr*)srcBytes->heldRef;  // src: GUESS (medium)
     // +0x30 is a shared pointer; bump its refcount at +8.
     if (refPtr)
-        _InterlockedIncrement((volatile long*)((Struct_141203c80_refPtr*)refPtr)->unk08);
+        _InterlockedIncrement((volatile long*)((Struct_141203c80_refPtr*)refPtr)->refCount);
     dst->unk38 = srcBytes->unk38;
     dst->unk3C = srcBytes->unk3C;
     dst->unk40 = srcBytes->unk40;

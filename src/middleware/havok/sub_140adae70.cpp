@@ -7,8 +7,8 @@
 namespace {
 // Struct_140adae70_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140adae70_v16 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140adae70_v16) == 0x18, "Struct_140adae70_v16 layout
 namespace {
 // Struct_140adae70_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140adae70_v8 {
-    char* unk00;                        // 00
+    char* label;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -30,9 +30,9 @@ namespace {
 // Struct_140adae70_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140adae70_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140adae70_Value) == 0x20, "Struct_140adae70_Value layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_140adae70_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140adae70_a3 {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long ragdollDriver;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x20];
-    long long unk58;  // 58
+    long long behaviorGraph;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x20];
     long long eventQueue;  // 80  src: GUESS (low)
 };
@@ -56,7 +56,7 @@ struct Struct_140adae70_v15 {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140adae70_v15) == 0x20, "Struct_140adae70_v15 layout");
 }
@@ -72,14 +72,14 @@ extern "C" void hkbWorld_notifyListenersOfEvents(void* a, void* b, void* c, bool
 // TthkbWorld::updateCharacter profiling wrapper: TLS-buffered timing around update calls.
 extern "C" void* sub_140adae70(float deltaTime, long long context, Struct_140adae70_a3* character, char* world) {
     Struct_140adae70_Value* Value = (Struct_140adae70_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140adae70_v8* unk08 = (Struct_140adae70_v8*)Value->unk08;
-    if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_TthkbWorldUpdateCharacter;
+    Struct_140adae70_v8* unk08 = (Struct_140adae70_v8*)Value->timerCursor;
+    if ((unsigned long long)unk08 < Value->timerEnd) {
+        unk08->label = str_TthkbWorldUpdateCharacter;
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        Value->timerCursor = (unsigned long long)&unk08->unk10;
     }
-    char* unk58 = (char*)character->unk58;
+    char* unk58 = (char*)character->behaviorGraph;
     char* eventQueue = (char*)character->eventQueue;
     if (world)
         hkbWorld_notifyListenersOfEvents(world, character, eventQueue, false);
@@ -89,16 +89,16 @@ extern "C" void* sub_140adae70(float deltaTime, long long context, Struct_140ada
         hkbWorld_notifyListenersOfEvents(world, character, eventQueue, true);
     }
     hkbBehaviorGraph_handleEvents((long long)unk58, context, (long long*)eventQueue);
-    char* unk30 = (char*)character->unk30;
+    char* unk30 = (char*)character->ragdollDriver;
     if (unk30)
         hkbRagdollDriver_preGenerate(unk30);
     Struct_140adae70_v15* monitorStream = (Struct_140adae70_v15*)TlsGetValue(hkMonitorStream_m_instance);
     void* result = monitorStream;
     Struct_140adae70_v16* monitorEntry = (Struct_140adae70_v16*)monitorStream->monitorEntry;
-    if ((unsigned long long)monitorEntry < monitorStream->unk18) {
-        monitorEntry->unk00 = str_Et;
+    if ((unsigned long long)monitorEntry < monitorStream->timerEnd) {
+        monitorEntry->label = str_Et;
         result = (void*)__rdtsc();
-        monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
+        monitorEntry->timeStamp = (unsigned int)(unsigned long long)result;
         monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;

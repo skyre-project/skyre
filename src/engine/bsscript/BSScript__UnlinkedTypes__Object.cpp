@@ -16,7 +16,7 @@ namespace {
 // Struct_1414db610_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414db610_this {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* functionDebugInfo;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414db610_this) == 0x40, "Struct_1414db610_this layout");
 }
@@ -28,10 +28,10 @@ struct Struct_1414db610_record {
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    unsigned char innerArray[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* entries;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int entryCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1414db610_record) == 0x40, "Struct_1414db610_record layout");
@@ -160,16 +160,16 @@ void BSScript__UnlinkedTypes__Object::Dtor() {
     BSScrapHashMap_Clear_dc520((char*)SCATTER_BODY(&this->userFlagMap));
     unsigned count = this->functionDebugInfoCount;  // src: GUESS (medium) (element count of debug-function array)
     if (count) {
-        char** cur = (char**)((Struct_1414db610_this*)this)->unk38;  // src: GUESS (medium) (array base pointer)
+        char** cur = (char**)((Struct_1414db610_this*)this)->functionDebugInfo;  // src: GUESS (medium) (array base pointer)
         char** endPtr = cur + count;  // src: GUESS (medium) (one past last element)
         for (; cur != endPtr; ++cur) {
             Struct_1414db610_record* record = (Struct_1414db610_record*)*cur;  // src: GUESS (medium) (debug-function record, 0x40 bytes)
             if (record) {
-                if (record->unk28) {
-                    BSScrapArrayAllocator_Deallocate(&record->unk20);
-                    record->unk38 = 0;
+                if (record->entries) {
+                    BSScrapArrayAllocator_Deallocate(&record->innerArray);
+                    record->entryCount = 0;
                 }
-                BSTArrayBase_dtor_e0ca0(&record->unk38);
+                BSTArrayBase_dtor_e0ca0(&record->entryCount);
                 BSFixedString_Release(&record->unk18);
                 BSFixedString_Release(&record->unk10);
                 BSFixedString_Release(&record->unk08);
@@ -177,12 +177,12 @@ void BSScript__UnlinkedTypes__Object::Dtor() {
             }
         }
     }
-    if (((Struct_1414db610_this*)this)->unk38) {
+    if (((Struct_1414db610_this*)this)->functionDebugInfo) {
         BSScrapArrayAllocator_Deallocate(&this->functionDebugInfoList);
         this->functionDebugInfoCount = 0;
     }
     _ReadWriteBarrier();
-    if (((Struct_1414db610_this*)this)->unk38) {
+    if (((Struct_1414db610_this*)this)->functionDebugInfo) {
         BSScrapArrayAllocator_Deallocate(&this->functionDebugInfoList);
         this->functionDebugInfoCount = 0;
     }

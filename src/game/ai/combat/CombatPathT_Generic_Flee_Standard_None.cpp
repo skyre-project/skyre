@@ -56,7 +56,7 @@ namespace {
 // Struct_1408a4710_newCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a4710_newCopy {
     void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk118;                // 118
     unsigned int unk11C;                // 11C
     unsigned int unk120;                // 120
@@ -290,7 +290,7 @@ void* CombatPathT_Generic_Flee_Standard_None::DetachRequest() {
     if ((char*)newCopy == prev)
         return this->request;
     if (newCopy)
-        _InterlockedIncrement((volatile long*)&newCopy->unk08);
+        _InterlockedIncrement((volatile long*)&newCopy->refCount);
     this->request = newCopy;
     if (!prev)
         return newCopy;  // src: GUESS (low)

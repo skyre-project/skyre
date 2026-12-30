@@ -19,15 +19,15 @@ struct Struct_140e137d0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    void* unk38;                        // 38
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* threadFunction;                        // 20  src: GUESS (medium)
+    void* userHandle;                        // 28  src: GUESS (medium)
+    unsigned int threadFlags;                 // 30  src: GUESS (medium)
+    unsigned int suspendCount;                 // 34  src: GUESS (medium)
+    void* stackSize;                        // 38  src: GUESS (medium)
+    unsigned int processor;                 // 40  src: GUESS (medium)
+    unsigned int priority;                 // 44  src: GUESS (medium)
+    void* threadHandle;                        // 48  src: GUESS (medium)
+    unsigned int exitCode;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140e137d0_self) == 0x58, "Struct_140e137d0_self layout");
@@ -36,12 +36,12 @@ static_assert(sizeof(Struct_140e137d0_self) == 0x58, "Struct_140e137d0_self layo
 namespace {
 // Struct_140e137d0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e137d0_src {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    void* threadFunction;                        // 00  src: GUESS (medium)
+    void* userHandle;                        // 08  src: GUESS (medium)
+    void* stackSize;                        // 10  src: GUESS (medium)
+    unsigned int processor;                 // 18  src: GUESS (medium)
+    unsigned int initialState;                 // 1C  src: GUESS (medium)
+    unsigned int priority;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e137d0_src) == 0x28, "Struct_140e137d0_src layout");
@@ -55,16 +55,16 @@ extern "C" void* sub_140e137d0(GThread* thread, Struct_140e137d0_src* source /* 
     GWaitable_ctor((void**)thread, 1);
     self->unk00 = GThread_vftable;
     self->unk18 = GThread_vftable_GAcquireInterface;
-    self->unk30 = 0;
-    self->unk48 = 0;
-    self->unk50 = 0;
-    self->unk34 = 0;
-    self->unk38 = src->unk10;
-    self->unk40 = src->unk18;
-    self->unk44 = src->unk20;
-    self->unk20 = src->unk00;
-    self->unk28 = src->unk08;
-    if (src->unk1C)
+    self->threadFlags = 0;
+    self->threadHandle = 0;
+    self->exitCode = 0;
+    self->suspendCount = 0;
+    self->stackSize = src->stackSize;
+    self->processor = src->processor;
+    self->priority = src->priority;
+    self->threadFunction = src->threadFunction;
+    self->userHandle = src->userHandle;
+    if (src->initialState)
         (*(void (**)(void*))((Struct_140e137d0_unk00*)self->unk00)->unk28)(thread);
     return thread;
 }

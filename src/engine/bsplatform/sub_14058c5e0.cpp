@@ -13,7 +13,7 @@ namespace {
 // Struct_14058c5e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058c5e0_self {
     unsigned char _pad_0[0x259];
-    unsigned char unk259;  // 259
+    unsigned char isBundle;  // 259  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058c5e0_self) == 0x25A, "Struct_14058c5e0_self layout");
 }
@@ -22,16 +22,16 @@ struct MemoryManager;
 namespace {
 // Struct_14058c5e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058c5e0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    void* left;                        // 00  src: GUESS (medium)
+    void* parent;                        // 08  src: GUESS (medium)
+    void* right;                        // 10  src: GUESS (medium)
+    unsigned short nodeFlags;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
-    unsigned char unk20;  // 20
+    unsigned char name;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0xF];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    void* unk40;                        // 40
+    unsigned long long nameLength;           // 30  src: GUESS (medium)
+    unsigned long long nameCapacity;           // 38  src: GUESS (medium)
+    void* content;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058c5e0_node) == 0x48, "Struct_14058c5e0_node layout");
 }
@@ -136,7 +136,7 @@ extern "C" void* sub_14058c5e0(Struct_14058c5e0_self* self /* src: GUESS (medium
         MarketplaceContent_UpdateFromUserContent(result, self);
     } else {
         IAllocatorFunctor functor;
-        if (self->unk259 != 0) {
+        if (self->isBundle != 0) {
             MarketplaceBundleContent* mem = (MarketplaceBundleContent*)(Obj100::operator new(sizeof(Obj100)));  // src: GUESS (medium) (raw storage for new node)
             if (mem)
                 result = mem->Construct_14058d1c0(self);
@@ -159,20 +159,20 @@ extern "C" void* sub_14058c5e0(Struct_14058c5e0_self* self /* src: GUESS (medium
             if (insertKey.s2.s.data)
                 s = insertKey.s2.s.data;
             Struct_14058c5e0_node* node = (Struct_14058c5e0_node*)MemoryManager_AllocAligned_0ec50(0x48);  // src: GUESS (medium) (0x48-byte tree node)
-            node->unk00 = g_pNode;
-            node->unk08 = g_pNode;
-            node->unk10 = g_pNode;
-            node->unk18 = 0;
-            node->unk30 = 0;
-            node->unk38 = 0xF;
-            node->unk20 = 0;
+            node->left = g_pNode;
+            node->parent = g_pNode;
+            node->right = g_pNode;
+            node->nodeFlags = 0;
+            node->nameLength = 0;
+            node->nameCapacity = 0xF;
+            node->name = 0;
             unsigned long long len = -1;  // src: GUESS (medium) (strlen of key)
             do {
                 ++len;
             } while (s[len] != 0);
-            std_string_assign_0d1b0((long long*)&node->unk20, s, len);
-            node->unk40 = result;
-            crt_Tree_Insert_nohint(&g_pNode, &functor, false, &node->unk20, node);
+            std_string_assign_0d1b0((long long*)&node->name, s, len);
+            node->content = result;
+            crt_Tree_Insert_nohint(&g_pNode, &functor, false, &node->name, node);
         }
     }
     return result;

@@ -24,7 +24,7 @@ namespace {
 // Struct_1404696e0_arContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404696e0_arContext {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* package;  // 10  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_1404696e0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404696e0_rec {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1404696e0_rec) == 0x10, "Struct_1404696e0_rec layout");
@@ -75,7 +75,7 @@ namespace {
 // Struct_140469c20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140469c20_unk00 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* package;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140469c20_unk00) == 0x18, "Struct_140469c20_unk00 layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140469c20_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140469c20_rec {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140469c20_rec) == 0x10, "Struct_140469c20_rec layout");
@@ -201,10 +201,10 @@ void BGSProcedureFlee::Process(char** arContext /* name src: FO4_PDB */) {
     Actor* state = (Actor*)*(char**)*arContext;  // src: GUESS (low)
     u64 child = (u64)state->currentProcess;  // src: GUESS (low)
     if (child) {
-        Struct_1404696e0_rec* rec = (Struct_1404696e0_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 9, ((Struct_1404696e0_arContext*)(*arContext))->unk10);  // src: GUESS (low)
+        Struct_1404696e0_rec* rec = (Struct_1404696e0_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 9, ((Struct_1404696e0_arContext*)(*arContext))->package);  // src: GUESS (low)
         u64 flag;  // src: GUESS (low)
         if (rec) {
-            flag = rec->unk08;
+            flag = rec->flags;
             flag = (unsigned char)((flag >> 1) & 1);
         } else {
             flag = 1;
@@ -235,10 +235,10 @@ void BGSProcedureFlee::Process(char** arContext /* name src: FO4_PDB */) {
                         newChild->Init(targetRef);
                         if (slots->unk10) {
                         LABEL_15:
-                            Struct_1404696e0_rec* rec2 = (Struct_1404696e0_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6, ((Struct_1404696e0_arContext*)(*arContext))->unk10);  // src: GUESS (low)
+                            Struct_1404696e0_rec* rec2 = (Struct_1404696e0_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6, ((Struct_1404696e0_arContext*)(*arContext))->package);  // src: GUESS (low)
                             unsigned char flag2;  // src: GUESS (low)
                             if (rec2) {
-                                flag2 = rec2->unk08;
+                                flag2 = rec2->flags;
                                 flag2 = (flag2 >> 1) & 1;
                             } else {
                                 flag2 = 0;
@@ -335,17 +335,17 @@ void* BGSProcedureFlee::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium)
                 ret = holder->unk10;
                 if (!ret) return ret;
             }
-            Struct_140469c20_rec* rec = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->unk10);  // src: GUESS (low)
+            Struct_140469c20_rec* rec = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->package);  // src: GUESS (low)
             if (rec) {
-                bool flag = (rec->unk08 >> 1) & 1;  // src: GUESS (low)
+                bool flag = (rec->flags >> 1) & 1;  // src: GUESS (low)
                 return ((void* (*)(char* self, Struct_1404696e0* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->unk10, ctx, flag);
             }
             return ((void* (*)(char* self, Struct_1404696e0* a2, bool flag))BGSProcedureTravelExecState_Process)((char*)holder->unk10, ctx, false);
         } else if ((flags & 0x3C000) == 0) {
-            Struct_140469c20_rec* rec2 = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->unk10);  // src: GUESS (low)
+            Struct_140469c20_rec* rec2 = (Struct_140469c20_rec*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 6u, ((Struct_140469c20_unk00*)ctx->params)->package);  // src: GUESS (low)
             bool flag = false;  // src: GUESS (low)
             if (rec2) {
-                flag = (rec2->unk08 >> 1) & 1;
+                flag = (rec2->flags >> 1) & 1;
             }
             return BGSProcedureFleeExecState_ProcessHigh(holder, (void**)ctx, flag);
         }

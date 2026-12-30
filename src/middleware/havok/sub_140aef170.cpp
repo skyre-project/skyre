@@ -10,9 +10,9 @@ namespace {
 // Struct_140aef170_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aef170_p {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timeStamp;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* splitName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aef170_p) == 0x18, "Struct_140aef170_p layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_140aef170_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aef170_r {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aef170_r) == 0x20, "Struct_140aef170_r layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_140aef170_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aef170_v {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aef170_v) == 0x20, "Struct_140aef170_v layout");
 }
@@ -50,7 +50,7 @@ __forceinline void Mark(const char* s) {
     unsigned long long p = v[1];
     if (p < v[3]) {
         *(const char**)p = s;
-        ((Struct_140aef170_p*)p)->unk08 = __rdtsc();
+        ((Struct_140aef170_p*)p)->timeStamp = __rdtsc();
         v[1] = p + 0x10;
     }
 }
@@ -60,12 +60,12 @@ struct Opaque_140aef170_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140aef170(void* context, char* modifier, float timestep, Opaque_140aef170_a4* syncVariableSetup) {
     {
         Struct_140aef170_v* v = (Struct_140aef170_v*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140aef170_p* p = (Struct_140aef170_p*)v->unk08;
-        if ((unsigned long long)p < v->unk18) {
+        Struct_140aef170_p* p = (Struct_140aef170_p*)v->timerCursor;
+        if ((unsigned long long)p < v->timerEnd) {
             *(const char**)p = "LtSingleModifierUpdate";
-            p->unk10 = "StCopyVariablestoMembers";
-            p->unk08 = __rdtsc();
-            v->unk08 = (unsigned long long)p + 0x18;
+            p->splitName = "StCopyVariablestoMembers";
+            p->timeStamp = __rdtsc();
+            v->timerCursor = (unsigned long long)p + 0x18;
         }
     }
     bool wasEnabled = modifier[0x48] != 0;
@@ -89,14 +89,14 @@ extern "C" void* sub_140aef170(void* context, char* modifier, float timestep, Op
     }
     {
         Struct_140aef170_r* r = (Struct_140aef170_r*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140aef170_p* p = (Struct_140aef170_p*)r->unk08;
+        Struct_140aef170_p* p = (Struct_140aef170_p*)r->timerCursor;
         void* result = r;
-        if ((unsigned long long)p < r->unk18) {
+        if ((unsigned long long)p < r->timerEnd) {
             *(const char**)p = "lt";
             unsigned long long t = __rdtsc();
             result = (void*)t;
-            p->unk08 = t;
-            r->unk08 = (unsigned long long)&p->unk10;
+            p->timeStamp = t;
+            r->timerCursor = (unsigned long long)&p->splitName;
         }
         return result;
     }

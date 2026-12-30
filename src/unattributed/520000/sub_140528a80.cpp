@@ -28,7 +28,7 @@ namespace {
 // Struct_140528a80_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140528a80_root {
     unsigned char _pad_0[0x128];
-    Struct_140528a80_child* unk128;  // 128
+    Struct_140528a80_child* child;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140528a80_root) == 0x130, "Struct_140528a80_root layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140528a80_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140528a80_src {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float posZ;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140528a80_src) == 0x10, "Struct_140528a80_src layout");
@@ -48,7 +48,7 @@ namespace {
 struct Struct_140528a80_child {
     Struct_140528a80_unk00_2* unk00;  // 00
     unsigned char _pad_8[0xA4];
-    float unkAC;  // AC
+    float height;  // AC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140528a80_child) == 0xB0, "Struct_140528a80_child layout");
 }
@@ -60,9 +60,9 @@ namespace {
 // Struct_140528a80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140528a80_self {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int posZ;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
-    Struct_140528a80_sub* unk28;  // 28
+    Struct_140528a80_sub* node;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140528a80_self) == 0x30, "Struct_140528a80_self layout");
 }
@@ -72,9 +72,9 @@ namespace {
 struct Struct_140528a80_sub {
     Struct_140528a80_unk00* unk00;  // 00
     unsigned char _pad_8[0x64];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float posX;                        // 6C  src: GUESS (medium)
+    float posY;                        // 70  src: GUESS (medium)
+    float posZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140528a80_sub) == 0x78, "Struct_140528a80_sub layout");
 }
@@ -84,22 +84,22 @@ extern "C" char DAT_143204080[];
 
 // Copies src->[8] into self->[0x18] and into the sub-object at self->[0x28] (+0x74), then notifies it via sub_140ee0930 (NiAVObject::Update).
 extern "C" void sub_140528a80(Struct_140528a80_self* self /* src: GUESS (medium) */, Struct_140528a80_src* src /* src: GUESS (medium) */) {
-    self->unk18 = *(int*)&src->unk08;
-    Struct_140528a80_sub* sub = self->unk28;  // src: GUESS (medium)
+    self->posZ = *(int*)&src->posZ;
+    Struct_140528a80_sub* sub = self->node;  // src: GUESS (medium)
     if (sub) {
         // Volatile self-stores force the sub-object's cached fields to be written back.
-        *(volatile float*)&sub->unk6C = sub->unk6C;
-        *(volatile float*)&sub->unk70 = sub->unk70;
-        sub->unk74 = src->unk08;
+        *(volatile float*)&sub->posX = sub->posX;
+        *(volatile float*)&sub->posY = sub->posY;
+        sub->posZ = src->posZ;
         Struct_140528a80_root* root = (Struct_140528a80_root*)(*(void* (**)(void*))(sub->unk00)->unk38)(sub);  // src: GUESS (low)
         if (root) {
-            Struct_140528a80_child* child = root->unk128;  // src: GUESS (low)
+            Struct_140528a80_child* child = root->child;  // src: GUESS (low)
             if (child) {
                 // Only the child matching the expected type id gets the new value.
                 if ((*(void* (**)(void*))(child->unk00)->unk10)(child) == (void*)g_SetShaderPropertyValueRecursive_data)
-                    child->unkAC = src->unk08;
+                    child->height = src->posZ;
             }
         }
-        NiAVObject_Update((NiAVObject*)self->unk28, (NiUpdateData*)g_TESObjectREFR_SetZPositionAndUpdate_pNiUpdateData);
+        NiAVObject_Update((NiAVObject*)self->node, (NiUpdateData*)g_TESObjectREFR_SetZPositionAndUpdate_pNiUpdateData);
     }
 }

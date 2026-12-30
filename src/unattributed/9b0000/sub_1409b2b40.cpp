@@ -22,8 +22,8 @@ namespace {
 // Struct_1409b2b40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2b40_table {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned char outerMap[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int lock;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2b40_table) == 0x34, "Struct_1409b2b40_table layout");
 }
@@ -32,8 +32,8 @@ namespace {
 // Struct_1409b2b40_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b2b40_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char innerMap[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char insertMap[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b2b40_p) == 0x18, "Struct_1409b2b40_p layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1409b2b40_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b2b40_p_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char leafMap[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2b40_p_2) == 0x18, "Struct_1409b2b40_p_2 layout");
 }
@@ -50,9 +50,9 @@ static_assert(sizeof(Struct_1409b2b40_p_2) == 0x18, "Struct_1409b2b40_p_2 layout
 namespace {
 // Struct_1409b2b40_old1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2b40_old1 {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2b40_old1) == 0x18, "Struct_1409b2b40_old1 layout");
 }
@@ -60,9 +60,9 @@ static_assert(sizeof(Struct_1409b2b40_old1) == 0x18, "Struct_1409b2b40_old1 layo
 namespace {
 // Struct_1409b2b40_old2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2b40_old2 {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2b40_old2) == 0x18, "Struct_1409b2b40_old2 layout");
 }
@@ -251,7 +251,7 @@ extern "C" void sub_1409b2b40(
     *tlsSlot = 0x18;
 
     {
-        SpinLockGuard lockGuard((unsigned*)&table->unk30);  // src: GUESS (medium) guards the map at +0x30
+        SpinLockGuard lockGuard((unsigned*)&table->lock);  // src: GUESS (medium) guards the map at +0x30
         Ptr1 levelOneRef;
         unsigned key1 = keyA;  // src: GUESS (medium) first-level key
 
@@ -265,13 +265,13 @@ extern "C" void sub_1409b2b40(
             }
 
             volatile Struct_1409b2b40_old1* old1 = (Struct_1409b2b40_old1*)levelOneRef.p;  // src: GUESS (medium) previous first-level entry
-            if ((volatile long*)freshNodeA != &old1->unk00) {
+            if ((volatile long*)freshNodeA != &old1->refCount) {
                 if (freshNodeA) {
                     _InterlockedIncrement(&freshNodeA->refCount);
                 }
                 levelOneRef.p = (volatile long*)freshNodeA;
-                if (old1 && _InterlockedExchangeAdd(&old1->unk00, -1) == 1) {
-                    ReleaseEntryArray_b7200((char*)&old1->unk10);
+                if (old1 && _InterlockedExchangeAdd(&old1->refCount, -1) == 1) {
+                    ReleaseEntryArray_b7200((char*)&old1->entryTable);
                     operator_delete_sized((void*)old1, 0x38);
                 }
             }
@@ -281,25 +281,25 @@ extern "C" void sub_1409b2b40(
             }
 
             u64 dummy1;  // src: GUESS (low) out-param, value unused
-            BSTHashMap_Insert_b6a90((char*)&table->unk08, &key1, &levelOneRef.p, &dummy1);
+            BSTHashMap_Insert_b6a90((char*)&table->outerMap, &key1, &levelOneRef.p, &dummy1);
             *tlsSlot = oldTag2;
         }
 
         Ptr2 levelTwoRef;
-        if (!BSTHashMap_Lookup_b7930((char*)((Struct_1409b2b40_p*)levelOneRef.p)->unk08, &keyB, (volatile signed __int32**)&levelTwoRef.p) || !levelTwoRef.p) {
+        if (!BSTHashMap_Lookup_b7930((char*)((Struct_1409b2b40_p*)levelOneRef.p)->innerMap, &keyB, (volatile signed __int32**)&levelTwoRef.p) || !levelTwoRef.p) {
             SubNode2* freshNodeB = new SubNode2();  // src: GUESS (medium) new second-level node
             if (freshNodeB) {
                 _InterlockedIncrement(&freshNodeB->refCount);
             }
 
             volatile Struct_1409b2b40_old2* old2 = (Struct_1409b2b40_old2*)levelTwoRef.p;  // src: GUESS (medium) previous second-level entry
-            if ((volatile long*)freshNodeB != &old2->unk00) {
+            if ((volatile long*)freshNodeB != &old2->refCount) {
                 if (freshNodeB) {
                     _InterlockedIncrement(&freshNodeB->refCount);
                 }
                 levelTwoRef.p = (volatile long*)freshNodeB;
-                if (old2 && _InterlockedExchangeAdd(&old2->unk00, -1) == 1) {
-                    ClearSharedEntryArray((char*)&old2->unk10);
+                if (old2 && _InterlockedExchangeAdd(&old2->refCount, -1) == 1) {
+                    ClearSharedEntryArray((char*)&old2->entryTable);
                     operator_delete_sized((void*)old2, 0x38);
                 }
             }
@@ -309,13 +309,13 @@ extern "C" void sub_1409b2b40(
             }
 
             u64 dummy2;  // src: GUESS (low) out-param, value unused
-            BSTHashMap_Insert_b6c80((char*)((Struct_1409b2b40_p*)levelOneRef.p)->unk10, &keyB, &levelTwoRef.p, &dummy2);
+            BSTHashMap_Insert_b6c80((char*)((Struct_1409b2b40_p*)levelOneRef.p)->insertMap, &keyB, &levelTwoRef.p, &dummy2);
         }
 
         LeafNode* leaf = new LeafNode(srcA, srcB);  // src: GUESS (medium) new leaf entry
         Ptr3 leafRef(leaf);
         u64 dummy3;  // src: GUESS (low) out-param, value unused
-        BSScatterTable_Insert_b64f0((char*)((Struct_1409b2b40_p_2*)levelTwoRef.p)->unk10, &keyC, (volatile long**)&leafRef.p, &dummy3);
+        BSScatterTable_Insert_b64f0((char*)((Struct_1409b2b40_p_2*)levelTwoRef.p)->leafMap, &keyC, (volatile long**)&leafRef.p, &dummy3);
     }
 
     *tlsSlot = oldTag1;

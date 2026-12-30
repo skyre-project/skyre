@@ -63,7 +63,7 @@ namespace {
 // Struct_1406e2c00_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406e2c00_other {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* modifiers;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406e2c00_other) == 0x10, "Struct_1406e2c00_other layout");
 }
@@ -237,10 +237,10 @@ void ActorValueStorage::CopyFourByteArray(void* other__p) {
       copied = 4 * quadCount;
       do {
         offset += 0x10;
-        *(unsigned int*)(offset + (char*)self->unk08 - 0x10) = *(unsigned int*)(offset + (char*)other->unk08 - 0x10);
-        *(unsigned int*)((char*)self->unk08 + offset - 0xC) = *(unsigned int*)((char*)other->unk08 + offset - 0xC);
-        *(unsigned int*)(offset + (char*)self->unk08 - 8) = *(unsigned int*)(offset + (char*)other->unk08 - 8);
-        *(unsigned int*)(offset + (char*)self->unk08 - 4) = *(unsigned int*)(offset + (char*)other->unk08 - 4);
+        *(unsigned int*)(offset + (char*)self->unk08 - 0x10) = *(unsigned int*)(offset + (char*)other->modifiers - 0x10);
+        *(unsigned int*)((char*)self->unk08 + offset - 0xC) = *(unsigned int*)((char*)other->modifiers + offset - 0xC);
+        *(unsigned int*)(offset + (char*)self->unk08 - 8) = *(unsigned int*)(offset + (char*)other->modifiers - 8);
+        *(unsigned int*)(offset + (char*)self->unk08 - 4) = *(unsigned int*)(offset + (char*)other->modifiers - 4);
         --loopLeft;
       } while (loopLeft);
     }
@@ -250,7 +250,7 @@ void ActorValueStorage::CopyFourByteArray(void* other__p) {
       unsigned long long byteOffset = 4 * copiedIdx;  // src: GUESS (medium)
       do {
         byteOffset += 4;
-        *(unsigned int*)(byteOffset + (char*)self->unk08 - 4) = *(unsigned int*)(byteOffset + (char*)other->unk08 - 4);
+        *(unsigned int*)(byteOffset + (char*)self->unk08 - 4) = *(unsigned int*)(byteOffset + (char*)other->modifiers - 4);
         --remaining;
       } while (remaining);
     }

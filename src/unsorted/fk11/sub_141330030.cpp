@@ -6,7 +6,7 @@
 namespace {
 // Struct_141330030_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141330030_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char userContent[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x2A0];
 };
 static_assert(sizeof(Struct_141330030_data_el) == 0x2A8, "Struct_141330030_data_el layout");
@@ -16,9 +16,9 @@ namespace {
 // Struct_141330030_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141330030_cur {
     unsigned char _pad_0[0xD60];
-    unsigned long long unkD60;  // D60
+    unsigned long long platformsInline;  // D60  src: GUESS (low)
     unsigned char _pad_D68[0x4A00];
-    unsigned char unk5768[0x8];  // 5768  src: SHAPE (embedded object: address only)
+    unsigned char nextItem[0x8];  // 5768  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141330030_cur) == 0x5770, "Struct_141330030_cur layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_141330030_pEntry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141330030_pEntry {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int configNumber;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x7F8];
 };
 static_assert(sizeof(Struct_141330030_pEntry) == 0x800, "Struct_141330030_pEntry layout");
@@ -70,8 +70,8 @@ namespace {
 // Struct_141330030_listPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141330030_listPtr {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* itemsBegin;                        // 28  src: GUESS (medium)
+    void* itemsEnd;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141330030_listPtr) == 0x38, "Struct_141330030_listPtr layout");
 }
@@ -79,11 +79,11 @@ static_assert(sizeof(Struct_141330030_listPtr) == 0x38, "Struct_141330030_listPt
 namespace {
 // Struct_141330030_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141330030_a2 {
-    unsigned long long unk00;           // 00
+    unsigned long long requestKey;           // 00  src: GUESS (medium)
     unsigned long long listPtr;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long deleter;           // 10  src: GUESS (medium)
+    unsigned long long error;           // 18  src: GUESS (medium)
+    unsigned char logContext[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141330030_a2) == 0x28, "Struct_141330030_a2 layout");
 }
@@ -192,21 +192,21 @@ struct RawItem {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* response /* src: GUESS (low) */) {
-    ((void(__fastcall*)(uint64_t, uint64_t, void*))BSPlatform_LogOperationResult_Stripped)(response->unk00, response->unk18, &response->unk20);
-    Opaque_141330030_reqBase* reqBase = (Opaque_141330030_reqBase*)BSPlatform_BSAsyncRequestMap_Find(response->unk00);
+    ((void(__fastcall*)(uint64_t, uint64_t, void*))BSPlatform_LogOperationResult_Stripped)(response->requestKey, response->error, &response->logContext);
+    Opaque_141330030_reqBase* reqBase = (Opaque_141330030_reqBase*)BSPlatform_BSAsyncRequestMap_Find(response->requestKey);
     if (reqBase) {
         Struct_141330030_req* req = (Struct_141330030_req*)RTDynamicCast_a97da(reqBase, 0, desc_14217baf8, desc_14217be20, 0);
         if (req) {
-            unsigned int res = BSPlatform_GetBNetResultFromError((const void*)response->unk18);
+            unsigned int res = BSPlatform_GetBNetResultFromError((const void*)response->error);
             unsigned int resArg = res;
             {
                 UserContentArray arr;
                 Struct_141330030_listPtr* listPtr = (Struct_141330030_listPtr*)response->listPtr;
                 if (!res && listPtr) {
-                    RawItem* cur = (RawItem*)listPtr->unk28;
-                    RawItem* end = cur + ((RawItem*)listPtr->unk30 - cur);
+                    RawItem* cur = (RawItem*)listPtr->itemsBegin;
+                    RawItem* end = cur + ((RawItem*)listPtr->itemsEnd - cur);
                     if (cur != end) {
-                        uint64_t* pField = &((Struct_141330030_cur*)cur)->unkD60;
+                        uint64_t* pField = &((Struct_141330030_cur*)cur)->platformsInline;
                         do {
                             size_t len = pField[2];
                             uint64_t* strPtr = (uint64_t*)pField[-1];
@@ -229,7 +229,7 @@ extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* resp
                                 if ((uint64_t*)subCur != subEnd) {
                                     Struct_141330030_pEntry* pEntry = (Struct_141330030_pEntry*)&subCur->unk720;
                                     for (;;) {
-                                        unsigned int id = pEntry->unk04;
+                                        unsigned int id = pEntry->configNumber;
                                         if (id == bnet_GetConfigNumber_90fc0() && *(char*)pEntry != 0) {
                                             TempUserContent temp((char*)cur);
                                             unsigned int idx;
@@ -237,7 +237,7 @@ extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* resp
                                                 AllocFunctorScope func(&arr.data);
                                                 idx = BSTArrayBase_AddUninitialized(&arr.size, &func.f, arr.cap, 0x2A8u);
                                             }
-                                            BSPlatform_BSUserContent_ctor_84ba0(((Struct_141330030_data_el*)arr.data)[(uint64_t)idx].unk00, &temp.uc);
+                                            BSPlatform_BSUserContent_ctor_84ba0(((Struct_141330030_data_el*)arr.data)[(uint64_t)idx].userContent, &temp.uc);
                                             break;
                                         }
                                         ++pEntry;
@@ -247,24 +247,24 @@ extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* resp
                                     }
                                 }
                             }
-                            cur = (RawItem*)((Struct_141330030_cur*)cur)->unk5768;
+                            cur = (RawItem*)((Struct_141330030_cur*)cur)->nextItem;
                             pField = &((Struct_141330030_pField*)pField)->unk5768;
-                        } while (cur != (RawItem*)listPtr->unk28 + ((RawItem*)listPtr->unk30 - (RawItem*)listPtr->unk28));
+                        } while (cur != (RawItem*)listPtr->itemsBegin + ((RawItem*)listPtr->itemsEnd - (RawItem*)listPtr->itemsBegin));
                         res = resArg;
                     }
                 }
                 void* callable = req->callable;
                 if (callable) {
-                    uint64_t keyArg = response->unk00;
+                    uint64_t keyArg = response->requestKey;
                     resArg = res;
                     (*(void(__fastcall**)(void*, unsigned int*, uint64_t*, UserContentArray*))(*(uint64_t*)callable + 0x10))(
                         callable, &resArg, &keyArg, &arr);
                 }
             }
         }
-        BSPlatform_BSAsyncRequestMap_Remove(response->unk00);
+        BSPlatform_BSAsyncRequestMap_Remove(response->requestKey);
     }
-    void(__fastcall * deleter)(uint64_t) = (void(__fastcall*)(uint64_t))response->unk10;
+    void(__fastcall * deleter)(uint64_t) = (void(__fastcall*)(uint64_t))response->deleter;
     if (deleter) {
         deleter(response->listPtr);
     }

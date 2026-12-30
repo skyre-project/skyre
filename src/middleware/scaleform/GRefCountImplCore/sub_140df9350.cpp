@@ -35,13 +35,13 @@ namespace {
 // Struct_140df9350_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df9350_a2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int resourceId;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* resolvedHandle;                        // 18  src: GUESS (low)
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int rectLeft;                 // 20  src: GUESS (low)
+    unsigned int rectTop;                 // 24  src: GUESS (low)
+    unsigned int rectRight;                 // 28  src: GUESS (low)
+    unsigned int rectBottom;                 // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9350_a2) == 0x30, "Struct_140df9350_a2 layout");
 }
@@ -52,10 +52,10 @@ namespace {
 struct Struct_140df9350_v19 {
     void* __vftable;  // 00
     unsigned char _pad_8[0x30];
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
+    unsigned int rectLeft;                 // 38  src: GUESS (low)
+    unsigned int rectTop;                 // 3C  src: GUESS (low)
+    unsigned int rectRight;                 // 40  src: GUESS (low)
+    unsigned int rectBottom;                 // 44  src: GUESS (low)
     unsigned int unk48;                 // 48
     unsigned char _pad_4C[0x4];
 };
@@ -70,7 +70,7 @@ struct Struct_140df9350_v9 {
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
     unsigned char _pad_18[0x28];
-    unsigned char unk40;  // 40
+    unsigned char isFrozen;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0x7];
     void* loadTaskData;  // 48  src: GUESS (low)
 };
@@ -105,7 +105,7 @@ extern "C" char sub_140df9350(void* a1, Struct_140df9350_a2* resourceEntry /* sr
     (void)a4;
     void** resolvedHandle = (void**)resourceEntry->resolvedHandle;
     if (!resolvedHandle) {
-        unsigned int id = resourceEntry->unk10;
+        unsigned int id = resourceEntry->resourceId;
         ResBindData bind;
         bind.type = 0;
         bind.ptr = nullptr;
@@ -174,7 +174,7 @@ extern "C" char sub_140df9350(void* a1, Struct_140df9350_a2* resourceEntry /* sr
         char* imageTexture = (char*)resolvedHandle[3];
         char* imageSource;
         if (imageTexture) {
-            imageSource = (*(char* (**)(char*, char*, void*))(*(char**)imageTexture + 0x20))(imageTexture, (char*)&resourceEntry->unk20, heap);
+            imageSource = (*(char* (**)(char*, char*, void*))(*(char**)imageTexture + 0x20))(imageTexture, (char*)&resourceEntry->rectLeft, heap);
         } else {
             imageSource = nullptr;
         }
@@ -184,14 +184,14 @@ extern "C" char sub_140df9350(void* a1, Struct_140df9350_a2* resourceEntry /* sr
             GRefCountNTSImpl_Release(imageSource);
         }
         imageRecord->__vftable = vtbl_141a3c288;
-        uint32_t r3 = resourceEntry->unk2C;
-        uint32_t r2 = resourceEntry->unk28;
-        uint32_t r1 = resourceEntry->unk24;
-        uint32_t r0 = resourceEntry->unk20;
-        imageRecord->unk38 = r0;
-        imageRecord->unk3C = r1;
-        imageRecord->unk40 = r2;
-        imageRecord->unk44 = r3;
+        uint32_t r3 = resourceEntry->rectBottom;
+        uint32_t r2 = resourceEntry->rectRight;
+        uint32_t r1 = resourceEntry->rectTop;
+        uint32_t r0 = resourceEntry->rectLeft;
+        imageRecord->rectLeft = r0;
+        imageRecord->rectTop = r1;
+        imageRecord->rectRight = r2;
+        imageRecord->rectBottom = r3;
         imageRecord->unk48 = 0;
     } else {
         imageRecord = nullptr;

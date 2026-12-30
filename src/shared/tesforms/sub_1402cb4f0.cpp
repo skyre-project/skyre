@@ -18,9 +18,9 @@ struct Struct_1402cb4f0_owner {
     unsigned char _pad_0[0x128];
     void* ownerObj;  // 128  src: GUESS (low)
     unsigned char _pad_130[0x30];
-    void* unk160;  // 160
+    void* groups;  // 160  src: GUESS (low)
     unsigned char _pad_168[0x8];
-    unsigned int unk170;  // 170
+    unsigned int groupCount;  // 170  src: GUESS (medium)
     unsigned char _pad_174[0x4];
 };
 static_assert(sizeof(Struct_1402cb4f0_owner) == 0x178, "Struct_1402cb4f0_owner layout");
@@ -30,14 +30,14 @@ namespace {
 // Struct_1402cb4f0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cb4f0_record {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* shape;                        // 10  src: GUESS (low)
+    void* groupIndices;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int groupIndexCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* fadeLevels;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int fadeLevelCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1402cb4f0_record) == 0x48, "Struct_1402cb4f0_record layout");
@@ -65,20 +65,20 @@ extern "C" void sub_1402cb4f0(TESObjectCELL* holder /* src: GUESS (low) */) {
         Struct_1402cb4f0_record* record = (Struct_1402cb4f0_record*)((char**)table->data)[(size_t)i];  // src: GUESS (medium)
         if (!record)
             continue;
-        Struct_1402cb4f0_owner* owner = (Struct_1402cb4f0_owner*)record->unk10;  // src: GUESS (medium)
+        Struct_1402cb4f0_owner* owner = (Struct_1402cb4f0_owner*)record->shape;  // src: GUESS (medium)
         if (!owner)
             continue;
         BSGrassShaderProperty* ownerObj = (BSGrassShaderProperty*)owner->ownerObj;  // src: GUESS (medium)
-        if (!ownerObj || record->unk28 == 0)
+        if (!ownerObj || record->groupIndexCount == 0)
             continue;
-        for (unsigned int j = 0; j < (unsigned int)record->unk28; j++) {  // src: GUESS (low)
-            unsigned int idx = ((unsigned int*)record->unk18)[(size_t)j];  // src: GUESS (medium)
-            if (idx < owner->unk170 && ((void**)owner->unk160)[(size_t)idx]) {
+        for (unsigned int j = 0; j < (unsigned int)record->groupIndexCount; j++) {  // src: GUESS (low)
+            unsigned int idx = ((unsigned int*)record->groupIndices)[(size_t)j];  // src: GUESS (medium)
+            if (idx < owner->groupCount && ((void**)owner->groups)[(size_t)idx]) {
                 unsigned int zeroVal = 0;  // src: GUESS (medium)
-                if (j < record->unk40)
-                    ((unsigned int*)record->unk30)[(size_t)j] = 0;
+                if (j < record->fadeLevelCount)
+                    ((unsigned int*)record->fadeLevels)[(size_t)j] = 0;
                 else
-                    BSTArray_float_AppendCopies(&record->unk30, &zeroVal, j - record->unk40 + 1);  // retail 0x1402cb5f2: r8d = j - size + 1
+                    BSTArray_float_AppendCopies(&record->fadeLevels, &zeroVal, j - record->fadeLevelCount + 1);  // retail 0x1402cb5f2: r8d = j - size + 1
                 ownerObj->GrowFadeAlphas(idx + 1);
                 *(unsigned int*)((char*)ownerObj->fadeAlphas.data + (size_t)idx * 4) = 0;
             }

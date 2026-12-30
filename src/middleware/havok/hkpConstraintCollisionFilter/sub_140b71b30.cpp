@@ -7,9 +7,9 @@ namespace {
 // Struct_140b71b30_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b71b30_v4 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* shape;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b71b30_v4) == 0x28, "Struct_140b71b30_v4 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b71b30_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b71b30_v5 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* shape;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b71b30_v5) == 0x28, "Struct_140b71b30_v5 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140b71b30_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b71b30_v6 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* collidableFilter;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b71b30_v6) == 0x18, "Struct_140b71b30_v6 layout");
 }
@@ -36,10 +36,10 @@ namespace {
 // Struct_140b71b30_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b71b30_a2 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* constraintData;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* entityA;                        // 28  src: GUESS (medium)
+    void* entityB;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b71b30_a2) == 0x38, "Struct_140b71b30_a2 layout");
 }
@@ -48,13 +48,13 @@ namespace {
 // Struct_140b71b30_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b71b30_v7 {
     unsigned char _pad_0[0xF0];
-    int unkF0;                          // F0
-    int unkF4;                          // F4
-    int unkF8;                          // F8
+    int pendingOperationCount;                          // F0  src: GUESS (medium)
+    int pendingBodyCount;                          // F4  src: GUESS (medium)
+    int criticalLockCount;                          // F8  src: GUESS (medium)
     unsigned char _pad_FC[0x4];
-    char unk100;  // 100
+    char isExecutionBlocked;  // 100  src: GUESS (medium)
     unsigned char _pad_101[0xF];
-    int unk110;  // 110
+    int operationQueueCount;  // 110  src: GUESS (medium)
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_140b71b30_v7) == 0x118, "Struct_140b71b30_v7 layout");
@@ -68,35 +68,35 @@ extern "C" void hkpWorld_reenableCollisionBetweenEntityPair(char* a, char* b, ch
 extern "C" void sub_140b71b30(char* self, Struct_140b71b30_a2* constraint) {
     if (!constraint)
         return;
-    char* obj = (char*)constraint->unk18;
+    char* obj = (char*)constraint->constraintData;
     unsigned r0 = (*(unsigned (**)(void*))(*(char**)obj + 0x58))(obj);
     if (r0 == 0xb)
         return;
-    Struct_140b71b30_v4* entityA = (Struct_140b71b30_v4*)constraint->unk28;
-    if (!entityA->unk20)
+    Struct_140b71b30_v4* entityA = (Struct_140b71b30_v4*)constraint->entityA;
+    if (!entityA->shape)
         return;
-    Struct_140b71b30_v5* entityB = (Struct_140b71b30_v5*)constraint->unk30;
-    if (!entityB->unk20)
+    Struct_140b71b30_v5* entityB = (Struct_140b71b30_v5*)constraint->entityB;
+    if (!entityB->shape)
         return;
     if (hkpPairCollisionFilter_enableCollisionsBetween(self - 0x60, (char*)entityA, (char*)entityB) > 0)
         return;
     Struct_140b71b30_v6* childFilter = (Struct_140b71b30_v6*)*(char**)(self - 8);
     if (childFilter) {
         char enabledStorage;
-        char* res = (*(char* (**)(void*, void*, void*, void*))(childFilter->unk10 + 8))(&childFilter->unk10, &enabledStorage, &entityA->unk20, &entityB->unk20);
+        char* res = (*(char* (**)(void*, void*, void*, void*))(childFilter->collidableFilter + 8))(&childFilter->collidableFilter, &enabledStorage, &entityA->shape, &entityB->shape);
         if (!*res)
             return;
     }
-    Struct_140b71b30_v7* unk10 = (Struct_140b71b30_v7*)entityA->unk10;
+    Struct_140b71b30_v7* unk10 = (Struct_140b71b30_v7*)entityA->world;
     if (!unk10)
         return;
-    ++unk10->unkF8;
+    ++unk10->criticalLockCount;
     hkpWorld_reenableCollisionBetweenEntityPair((char*)unk10, (char*)entityA, (char*)entityB);
-    if (--unk10->unkF8 == 0 && !unk10->unk100) {
-        if (unk10->unkF0)
+    if (--unk10->criticalLockCount == 0 && !unk10->isExecutionBlocked) {
+        if (unk10->pendingOperationCount)
             hkpWorld_executePendingOperations((char*)unk10);
-        if (unk10->unk110 == 1) {
-            if (unk10->unkF4)
+        if (unk10->operationQueueCount == 1) {
+            if (unk10->pendingBodyCount)
                 hkpWorld_executePendingBodyOperations((char*)unk10);
         }
     }

@@ -8,12 +8,12 @@ namespace {
 // Struct_140c80210_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c80210_obj_2 {
     unsigned char _pad_0[0x3020];
-    unsigned char unk3020[0x10];        // 3020  src: SHAPE (embedded object: address only)
-    float unk3030;                      // 3030
+    unsigned char toiNormal[0x10];        // 3020  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float toiTime;                      // 3030  src: GUESS (low)
     unsigned char _pad_3034[0xC];
-    unsigned short unk3040;             // 3040
-    unsigned short unk3042;             // 3042
-    unsigned short unk3044;             // 3044
+    unsigned short firstVertex;             // 3040  src: GUESS (low)
+    unsigned short secondVertex;             // 3042  src: GUESS (low)
+    unsigned short thirdVertex;             // 3044  src: GUESS (low)
     unsigned char _pad_3046[0x2];
 };
 static_assert(sizeof(Struct_140c80210_obj_2) == 0x3048, "Struct_140c80210_obj_2 layout");
@@ -45,7 +45,7 @@ extern "C" char DAT_1418ea790[];
 extern "C" char sub_140c80210(long long a1, long long bodyB /* src: GUESS (medium) */, long long bodyA /* src: GUESS (medium) */, long long collisionInput /* src: GUESS (medium) */, hkpProcessCollisionOutput* collisionOutput /* src: GUESS (medium) */) {
     Struct_140c80210_obj_2* obj = (Struct_140c80210_obj_2*)collisionOutput;
     __m128* oldEnd = *(__m128**)obj;
-    float v6 = obj->unk3030;
+    float v6 = obj->toiTime;
     unsigned char al = hkpShapeCollectionAgent_processCollision(a1, bodyA, bodyB, collisionInput, collisionOutput);
     if ((char*)oldEnd < *(char**)obj) {
         __m128* cursor = oldEnd + 1;
@@ -55,27 +55,27 @@ extern "C" char sub_140c80210(long long a1, long long bodyB /* src: GUESS (mediu
             cursor += 3;
         } while ((char*)cursor - 0x10 < *(char**)obj);
     }
-    if (v6 != obj->unk3030) {
-        *(__m128*)obj->unk3020 = _mm_xor_ps(*(__m128*)obj->unk3020, *(__m128*)kMask_SSS0);
+    if (v6 != obj->toiTime) {
+        *(__m128*)obj->toiNormal = _mm_xor_ps(*(__m128*)obj->toiNormal, *(__m128*)kMask_SSS0);
         unsigned char c = ((char*)obj)[0x304a];
         unsigned char d = ((char*)obj)[0x3048];
         unsigned char lo = c & 0xf;
         unsigned char cn = (c >> 4) | (lo << 4);
         unsigned char b = ((char*)obj)[0x3049];
-        unsigned short r8 = obj->unk3040;
+        unsigned short r8 = obj->firstVertex;
         long long idx = (int)d + ((int)b - 1);
         ((char*)obj)[0x304a] = cn;
         ((char*)obj)[0x3049] = d;
         ((char*)obj)[0x3048] = b;
-        unsigned short w = ((unsigned short*)(&obj->unk3040))[idx];
-        obj->unk3040 = w;
-        ((unsigned short*)(&obj->unk3040))[idx] = r8;
+        unsigned short w = ((unsigned short*)(&obj->firstVertex))[idx];
+        obj->firstVertex = w;
+        ((unsigned short*)(&obj->firstVertex))[idx] = r8;
         al = (unsigned char)((char*)obj)[0x3048] & (unsigned char)((char*)obj)[0x3049];
         if (al == 2) {
-            unsigned short t = obj->unk3044;
-            unsigned short u = obj->unk3042;
-            obj->unk3042 = t;
-            obj->unk3044 = u;
+            unsigned short t = obj->thirdVertex;
+            unsigned short u = obj->secondVertex;
+            obj->secondVertex = t;
+            obj->thirdVertex = u;
             al = t;
         }
     }

@@ -87,7 +87,7 @@ namespace {
 // Struct_1414d8f30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d8f30_owner {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* writeCursor;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d8f30_owner) == 0x30, "Struct_1414d8f30_owner layout");
 }
@@ -95,16 +95,16 @@ namespace {
 // Struct_1414d8f30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d8f30_self {
     void* pool;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
-    bool unk0C;                         // 0C
+    unsigned int opcode;                 // 08  src: GUESS (medium)
+    bool isVarargCall;                         // 0C  src: GUESS (low)
     unsigned char _pad_D[0x3];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* streamOffset;                        // 18  src: GUESS (medium)
     bool unk20;                         // 20
     unsigned char _pad_21[0x7];
-    unsigned char unk28[0x10];          // 28
-    unsigned char unk38[0x1];           // 38 only its address is used: extent unknown
+    unsigned char argumentArray[0x10];          // 28  src: GUESS (low)
+    unsigned char argumentCount[0x1];           // 38 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414d8f30_self) == 0x40, "Struct_1414d8f30_self layout");
 }
@@ -224,16 +224,16 @@ char* BSScript__UnlinkedTypes__InstructionBuilder::InstructionBuilder(void* owne
     Struct_1414d8f30_self* self = (Struct_1414d8f30_self*)this;
     Struct_1414d8f30_owner* owner /* src: GUESS (low) */ = (Struct_1414d8f30_owner*)owner__p;
     self->pool = owner;
-    self->unk08 = id;
-    self->unk0C = allowMatch && id == 0x17;
+    self->opcode = id;
+    self->isVarargCall = allowMatch && id == 0x17;
     self->unk10 = 0;
-    self->unk18 = 0;
+    self->streamOffset = 0;
     self->unk20 = true;
-    BSTArrayHeapAllocator_ctor(&self->unk28);
-    BSTArrayBase_ctor(&self->unk38);
+    BSTArrayHeapAllocator_ctor(&self->argumentArray);
+    BSTArrayBase_ctor(&self->argumentCount);
     Struct_1414d8f30_owner* pool = (Struct_1414d8f30_owner*)self->pool;  // src: GUESS (low)
     // bump the owner's pool counter by one 12-byte slot, and link this record to the previous head
-    self->unk18 = pool->unk28;
-    *(unsigned long long*)&pool->unk28 += 12;
+    self->streamOffset = pool->writeCursor;
+    *(unsigned long long*)&pool->writeCursor += 12;
     return (char*)self;
 }

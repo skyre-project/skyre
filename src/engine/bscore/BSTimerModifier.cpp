@@ -10,7 +10,7 @@ namespace {
 // Struct_140bbbd30_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140bbbd30_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* eventQueue;  // 18  src: GUESS (medium)
 };
 }
 
@@ -18,15 +18,15 @@ namespace {
 // Struct_140bbbd30_ctx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bbbd30_ctx {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140bbbd30_buf: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bbbd30_buf {
-    unsigned char unk00[0x10];          // 00
-    char* unk10;                        // 10
+    unsigned char eventRecord[0x10];          // 00  src: GUESS (medium)
+    char* sender;                        // 10  src: GUESS (medium)
 };
 }
 struct BSTimerModifier;
@@ -35,9 +35,9 @@ namespace {
 // Struct_140bbbd30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbbd30_owner {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* eventIdArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventIdMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbbd30_owner) == 0x28, "Struct_140bbbd30_owner layout");
 }
@@ -61,10 +61,10 @@ struct Struct_140bbbd30_ring {
     long long buffer;                    // 00  src: GUESS (low)
     int capacity;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    long long unk18;                    // 18
-    char unk20;                         // 20
+    int writeIndex;                          // 10  src: GUESS (medium)
+    int count;                          // 14  src: GUESS (medium)
+    long long eventMapper;                    // 18  src: GUESS (low)
+    char isArrayLookup;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140bbbd30_ring) == 0x28, "Struct_140bbbd30_ring layout");
@@ -161,35 +161,35 @@ void BSTimerModifier::Update(void** ctx /* src: GUESS (low) */, float dt /* src:
         return;
     }
     if (this->alarmEventId != -1) {
-        Struct_140bbbd30_ring* ring = (Struct_140bbbd30_ring*)((Struct_140bbbd30_a1*)ctx)->unk18;  // src: GUESS (medium)
+        Struct_140bbbd30_ring* ring = (Struct_140bbbd30_ring*)((Struct_140bbbd30_a1*)ctx)->eventQueue;  // src: GUESS (medium)
         if (!ring)
-            ring = (Struct_140bbbd30_ring*)*(long long**)&((Struct_140bbbd30_ctx*)(*ctx))->unk80;
-        Struct_140bbbd30_owner* owner = (Struct_140bbbd30_owner*)ring->unk18;  // src: GUESS (low)
+            ring = (Struct_140bbbd30_ring*)*(long long**)&((Struct_140bbbd30_ctx*)(*ctx))->eventQueue;
+        Struct_140bbbd30_owner* owner = (Struct_140bbbd30_owner*)ring->eventMapper;  // src: GUESS (low)
         int slot = this->alarmEventId;  // src: GUESS (low)
         Ent rec;  // src: GUESS (medium)
         rec.q = (long long)this->alarmEventPayload;
         if (owner) {
-            if (ring->unk20) {
+            if (ring->isArrayLookup) {
                 if (slot >= 0)
-                    slot = ((int*)owner->unk10)[(long long)slot];
+                    slot = ((int*)owner->eventIdArray)[(long long)slot];
             } else if (slot >= 0) {
-                slot = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&owner->unk20, (long long)slot + 1, 0xFFFFFFFFFFFFFFFFull);
+                slot = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&owner->eventIdMap, (long long)slot + 1, 0xFFFFFFFFFFFFFFFFull);
             }
         }
         int capacity = ring->capacity;  // src: GUESS (medium)
         rec.idx = slot;
-        if (ring->unk14 >= capacity) {
+        if (ring->count >= capacity) {
             int want = capacity ? 2 * capacity : 8;
             hkbEventQueue_Reserve(ring, want);
         }
-        if (ring->unk10 == ring->capacity)
-            ring->unk10 = 0;
-        long long slotOff = 3LL * ring->unk10;  // src: GUESS (low)
+        if (ring->writeIndex == ring->capacity)
+            ring->writeIndex = 0;
+        long long slotOff = 3LL * ring->writeIndex;  // src: GUESS (low)
         char* buf = (char*)ring->buffer;  // src: GUESS (medium)
-        *(Ent*)&((Struct_140bbbd30_buf*)(&((unsigned long long*)buf)[slotOff]))->unk00[0] = rec;
-        ((Struct_140bbbd30_buf*)(&((unsigned long long*)buf)[slotOff]))->unk10 = (char*)this;
-        ++ring->unk10;
-        ++ring->unk14;
+        *(Ent*)&((Struct_140bbbd30_buf*)(&((unsigned long long*)buf)[slotOff]))->eventRecord[0] = rec;
+        ((Struct_140bbbd30_buf*)(&((unsigned long long*)buf)[slotOff]))->sender = (char*)this;
+        ++ring->writeIndex;
+        ++ring->count;
     }
     if (this->resetAlarm)
         newTime = newTime - this->alarmTimeSeconds;

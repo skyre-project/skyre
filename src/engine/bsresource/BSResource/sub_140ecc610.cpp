@@ -27,12 +27,12 @@ namespace {
 // Struct_140ecc610_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecc610_self {
     long long innerStream;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    unsigned int unk30;                 // 30
+    long long windowStart;                    // 08  src: GUESS (medium)
+    long long windowEnd;                    // 10  src: GUESS (medium)
+    long long filePosition;                    // 18  src: GUESS (medium)
+    long long capacity;                    // 20  src: GUESS (medium)
+    long long buffer;                    // 28  src: GUESS (medium)
+    unsigned int flags;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140ecc610_self) == 0x38, "Struct_140ecc610_self layout");
@@ -43,7 +43,7 @@ extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" unsigned int BSResource_MappedWindow_Lookup(void*, void*, void*, unsigned long long);  // 140ecbf70
 extern "C" int sub_140ecc610(Struct_140ecc610_self* self, void* dstBuf /* src: GUESS (medium) destination buffer */, Opaque_140ecc610_arg* arg /* src: GUESS (low) */, u64 byteCount /* src: GUESS (medium) requested byte count */, s64* outRead /* src: GUESS (high) out byte count */) {
-    if ((int)self->unk20 == 0) {
+    if ((int)self->capacity == 0) {
         *outRead = 0;
         return 0;
     }
@@ -60,27 +60,27 @@ extern "C" int sub_140ecc610(Struct_140ecc610_self* self, void* dstBuf /* src: G
         for (;;) {
             for (;;) {
                 if (status != 0 || step == 0 || byteCount == 0) {
-                    self->unk30 = self->unk30 & 0xfffffffe;
+                    self->flags = self->flags & 0xfffffffe;
                     *outRead = copiedTotal;
                     return status;  // src: GUESS (low)
                 }
                 if ((int)remaining != 0) break;
-                unsigned bufSize = *(unsigned int*)&self->unk20;  // src: GUESS (medium) buffer size
+                unsigned bufSize = *(unsigned int*)&self->capacity;  // src: GUESS (medium) buffer size
                 remaining = 0;
                 refillBytes = 0;
                 unsigned chunk = ((unsigned)byteCount + 0xfffu) & 0xfffff000u;  // src: GUESS (medium) 4K-aligned request
                 if (chunk != 0 && chunk < bufSize) bufSize = chunk;
                 BSResource__Stream* innerStream = (BSResource__Stream*)self->innerStream;  // src: GUESS (medium) underlying stream
-                srcCursor = (void*)self->unk28;
+                srcCursor = (void*)self->buffer;
                 if ((*(unsigned char*)&innerStream->flags & 1) == 0) {
                     status = ((int (*)(void*, void*, unsigned int, unsigned long long*))(*(const BSResource__Stream_vtbl**)innerStream)->DoRead)(innerStream, srcCursor, bufSize, &refillBytes);
-                    srcCursor = (void*)self->unk28;
+                    srcCursor = (void*)self->buffer;
                     remaining = refillBytes & 0xffffffffull;
                     if (refillBytes != 0) {
-                        self->unk08 = self->unk18;
-                        long long newCursor = self->unk18 + (long long)refillBytes;  // src: GUESS (medium) new cursor
-                        self->unk18 = newCursor;
-                        self->unk10 = newCursor;
+                        self->windowStart = self->filePosition;
+                        long long newCursor = self->filePosition + (long long)refillBytes;  // src: GUESS (medium) new cursor
+                        self->filePosition = newCursor;
+                        self->windowEnd = newCursor;
                     }
                 } else {
                     status = 8;

@@ -42,7 +42,7 @@ namespace {
 // Struct_140d92310_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d92310_record {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
+    int scale;                          // 20  src: GUESS (low)
     unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d92310_record) == 0x28, "Struct_140d92310_record layout");
@@ -60,8 +60,8 @@ namespace {
 // Struct_140d92310_fontDef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d92310_fontDef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned short unk30;               // 30
+    unsigned char fontBinding[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short fontId;               // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d92310_fontDef) == 0x32, "Struct_140d92310_fontDef layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140d92310_fontFlagsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d92310_fontFlagsObj {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d92310_fontFlagsObj) == 0x20, "Struct_140d92310_fontFlagsObj layout");
 }
@@ -79,13 +79,13 @@ namespace {
 // Struct_140d92310_fontDef2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d92310_fontDef2 {
     unsigned char _pad_0[0x30];
-    unsigned short unk30;  // 30
+    unsigned short fontId;  // 30  src: GUESS (medium)
     unsigned char _pad_32[0x1E];
     float rectValA;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x1C];
-    unsigned short unk70;  // 70
+    unsigned short definitionFlags;  // 70  src: GUESS (medium)
     unsigned char _pad_72[0x2];
-    int unk74;  // 74
+    int alignment;  // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d92310_fontDef2) == 0x78, "Struct_140d92310_fontDef2 layout");
 }
@@ -131,8 +131,8 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
     GFxTextFormat_InitByDefaultValues(effectRec);
     GFxTextParagraphFormat_InitByDefaultValues(paramRec);
     Struct_140d92310_fontDef* fontDef = (Struct_140d92310_fontDef*)textField->unk110;  // src: GUESS (medium)
-    if (fontDef->unk30) {
-        GFxResourceBinding_GetResourceData((long long)textField->unk120, &resource, (long long)&fontDef->unk20);
+    if (fontDef->fontId) {
+        GFxResourceBinding_GetResourceData((long long)textField->unk120, &resource, (long long)&fontDef->fontBinding);
         if (resource) {
             if (((*(VFn0*)((char*)*resource + 0x10))(resource) & 0xFF00) == 0x200) {
                 Struct_140d4fb80* fontRes = (Struct_140d4fb80*)resource;  // src: GUESS (medium)
@@ -143,7 +143,7 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                 GFxTextFormat_SetFontName(effectRec, fontHandle, -1ll);
                 if (*(char*)&((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk70 >= 0) {
                     Struct_140d92310_fontFlagsObj* fontFlagsObj = (Struct_140d92310_fontFlagsObj*)fontRes->unk18;  // src: GUESS (low)
-                    GFxTextFormat_SetEnabled(effectRec, (fontFlagsObj->unk1C & 2) != 0);
+                    GFxTextFormat_SetEnabled(effectRec, (fontFlagsObj->fontFlags & 2) != 0);
                     GFxTextFormat_SetItalic(effectRec, *(unsigned char*)&((Struct_140d4fb80_unk18*)fontRes->unk18)->unk1C & 1);
                     if ((((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk71 & 1) == 0 &&
                         (*(unsigned*)&((Struct_140d4fb80_unk18*)fontRes->unk18)->unk1C & 0x40) == 0) {
@@ -238,7 +238,7 @@ LABEL_21:
         paramRec[0xD] |= 1;
     }
     Struct_140d92310_fontDef2* fontDef2 = (Struct_140d92310_fontDef2*)textField->unk110;  // src: GUESS (medium)
-    if ((fontDef2->unk70 & 0x200) != 0) {
+    if ((fontDef2->definitionFlags & 0x200) != 0) {
         float rectValA = fontDef2->rectValA;  // src: GUESS (low)
         paramRec[0xD] |= 0x10;
         unsigned short flagsWord = paramRec[0xD] | 0x20;  // src: GUESS (low)

@@ -64,7 +64,7 @@ static_assert(offsetof(Struct_1412c0980_query, kind) == 0x10, "kind offset");
 // search parameters built per provider; src: SHAPE (unk<offset>)
 struct Struct_1412c0980_params {
     uint64_t unk00;                     // 00
-    int64_t unk08;                      // 08
+    int64_t pageSize;                      // 08  src: GUESS (low)
     int64_t unk10;                      // 10
     uint32_t unk18;                     // 18
     uint32_t _pad_1c;
@@ -75,8 +75,8 @@ struct Struct_1412c0980_params {
     void* unk38;                        // 38
     uint32_t unk40;                     // 40
     uint32_t _pad_44;
-    unsigned char unk48[0x10];          // 48  BSTArrayHeapAllocator
-    unsigned char unk58[0x8];           // 58  BSTArrayBase
+    unsigned char categories[0x10];          // 48  BSTArrayHeapAllocator  src: GUESS (medium)
+    unsigned char categoryCount[0x8];           // 58  BSTArrayBase  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c0980_params) == 0x60, "Struct_1412c0980_params layout");
 
@@ -131,15 +131,15 @@ extern "C" void* sub_1412c0980(Struct_1412c0980_service* self /* src: GUESS (med
         void* provider = self->providers[i];
         Struct_1412c0980_params params;
         params.unk00 = 1;
-        params.unk08 = kInt32_100_copy2;
+        params.pageSize = kInt32_100_copy2;
         params.unk10 = -1;
         params.unk18 = 0xFFFFFFFFu;
         params.unk28 = nullptr;
         params.unk30 = 0;
         params.unk38 = nullptr;
         params.unk40 = 0;
-        BSTArrayHeapAllocator_ctor(params.unk48);
-        BSTArrayBase_ctor(params.unk58);
+        BSTArrayHeapAllocator_ctor(params.categories);
+        BSTArrayBase_ctor(params.categoryCount);
         if (BSPlatform_BNet_FillCategorySearch(self, query, &params)) {
             char* refCount = out->refCount;
             if (refCount) {
@@ -163,7 +163,7 @@ extern "C" void* sub_1412c0980(Struct_1412c0980_service* self /* src: GUESS (med
                 target->requests[index] = request;
             target->request = request;
         }
-        BSTArray_BSString_dtor(params.unk48);
+        BSTArray_BSString_dtor(params.categories);
         FreeBlockAndNull(&params.unk38);
         FreeBlockAndNull(&params.unk28);
     }

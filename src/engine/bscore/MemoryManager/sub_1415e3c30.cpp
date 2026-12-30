@@ -6,12 +6,12 @@
 namespace {
 // Struct_1415e3c30_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3c30_found {
-    char* unk00;  // 00
+    char* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* right;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;           // 20
-    long long unk28;                    // 28
+    unsigned long long key;           // 20  src: GUESS (medium)
+    long long entry;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e3c30_found) == 0x30, "Struct_1415e3c30_found layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1415e3c30_treeCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3c30_treeCur {
     unsigned char _pad_0[0x19];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e3c30_treeCur) == 0x1A, "Struct_1415e3c30_treeCur layout");
 }
@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_1415e3c30_treeHead) == 0x10, "Struct_1415e3c30_treeH
 namespace {
 // Struct_1415e3c30_scan: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3c30_scan {
-    int unk00;  // 00
+    int recordType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x24];
-    long long unk28;                    // 28
-    void* unk30;                        // 30
+    long long textureSlot;                    // 28  src: GUESS (medium)
+    void* next;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e3c30_scan) == 0x38, "Struct_1415e3c30_scan layout");
 }
@@ -49,10 +49,10 @@ namespace {
 // Struct_1415e3c30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3c30_entry {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    long long textureSlot;                    // 10  src: GUESS (medium)
+    int state;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    long long unk20;  // 20
+    long long lastUseStamp;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e3c30_entry) == 0x28, "Struct_1415e3c30_entry layout");
 }
@@ -70,37 +70,37 @@ extern "C" UIImageTextureSlot* sub_1415e3c30(unsigned long long key) {
         Struct_1415e3c30_scan* scan = (Struct_1415e3c30_scan*)g_pListNode_2;  // src: GUESS (medium)
         while (true) {
             if (scan == 0) return nullptr;
-            if (scan->unk00 == 0x18) break;
-            scan = (Struct_1415e3c30_scan*)scan->unk30;
+            if (scan->recordType == 0x18) break;
+            scan = (Struct_1415e3c30_scan*)scan->next;
         }
-        return (UIImageTextureSlot*)(scan->unk28);
+        return (UIImageTextureSlot*)(scan->textureSlot);
     }
     Struct_1415e3c30_treeHead* treeHead = (Struct_1415e3c30_treeHead*)*g_pTreeNode;  // src: GUESS (medium)
     char* lowerBound = (char*)treeHead;  // src: GUESS (medium)
     Struct_1415e3c30_treeCur* treeCur = (Struct_1415e3c30_treeCur*)treeHead->treeCur;  // src: GUESS (medium)
     Struct_1415e3c30_found* found;  // src: GUESS (medium)
     // descend the RB-tree until a leaf (is-nil flag at +0x19) is reached
-    if (treeCur->unk19 == 0) {
+    if (treeCur->isNil == 0) {
         do {
             found = (Struct_1415e3c30_found*)treeCur;
-            if (found->unk20 < key) {
-                treeCur = (Struct_1415e3c30_treeCur*)found->unk10;
+            if (found->key < key) {
+                treeCur = (Struct_1415e3c30_treeCur*)found->right;
                 found = (Struct_1415e3c30_found*)lowerBound;
             } else {
-                treeCur = (Struct_1415e3c30_treeCur*)found->unk00;
+                treeCur = (Struct_1415e3c30_treeCur*)found->left;
             }
             lowerBound = (char*)found;
-        } while (treeCur->unk19 == 0);
-        if ((char*)found != (char*)treeHead && found->unk20 <= key) goto L_found;
+        } while (treeCur->isNil == 0);
+        if ((char*)found != (char*)treeHead && found->key <= key) goto L_found;
     }
     found = (Struct_1415e3c30_found*)treeHead;
 L_found:
     if ((char*)found != (char*)treeHead) {
-        Struct_1415e3c30_entry* entry = (Struct_1415e3c30_entry*)found->unk28;  // src: GUESS (medium)
-        if (entry->unk18 == 2) {
-            entry->unk20 = g_InitStaticBuffer200_ptr;
+        Struct_1415e3c30_entry* entry = (Struct_1415e3c30_entry*)found->entry;  // src: GUESS (medium)
+        if (entry->state == 2) {
+            entry->lastUseStamp = g_InitStaticBuffer200_ptr;
             g_InitStaticBuffer200_ptr = g_InitStaticBuffer200_ptr + 1;
-            if (entry->unk10 != 0) return (UIImageTextureSlot*)(entry->unk10);
+            if (entry->textureSlot != 0) return (UIImageTextureSlot*)(entry->textureSlot);
         }
     }
     // miss: fall back to the hash-table default bucket

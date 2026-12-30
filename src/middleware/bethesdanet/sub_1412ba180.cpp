@@ -7,8 +7,8 @@ namespace {
 // Struct_1412ba180_fr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412ba180_fr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* callable;                        // 08  src: GUESS (medium)
+    void* destroyFn;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ba180_fr) == 0x18, "Struct_1412ba180_fr layout");
 }
@@ -41,7 +41,7 @@ struct Struct_1412ba180_lam {
     long long unk498;                   // 498
     unsigned char unk4A0;               // 4A0
     unsigned char _pad_4A1[0x3F];
-    void* unk4E0;  // 4E0
+    void* allocation;  // 4E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ba180_lam) == 0x4E8, "Struct_1412ba180_lam layout");
 }
@@ -90,8 +90,8 @@ extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low
         requestCount = sub_1412e28b0();
 
         lam->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_8;
-        ((Struct_1412ba180_fr*)fr)->unk08 = lam;
-        ((Struct_1412ba180_fr*)fr)->unk10 = (void*)DestroyObject_bd590;
+        ((Struct_1412ba180_fr*)fr)->callable = lam;
+        ((Struct_1412ba180_fr*)fr)->destroyFn = (void*)DestroyObject_bd590;
         lam->unk60 = -1;
         lam->unk70 = 0;
         lam->unk78 = -1;
@@ -106,9 +106,9 @@ extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low
         void** ctxSlot = ((void** (*)())sub_1412b71c0)();
         ((void (*)(void*, void*, void*, void*))bnet_Mods_StartStatsRequest_290e0)(out, *ctxSlot, requestTexts, fr);
 
-        if (((Struct_1412ba180_fr*)fr)->unk10)
-            ((void (*)(void*))((Struct_1412ba180_fr*)fr)->unk10)(((Struct_1412ba180_fr*)fr)->unk08);
-        ((Struct_1412ba180_fr*)fr)->unk08 = nullptr;
+        if (((Struct_1412ba180_fr*)fr)->destroyFn)
+            ((void (*)(void*))((Struct_1412ba180_fr*)fr)->destroyFn)(((Struct_1412ba180_fr*)fr)->callable);
+        ((Struct_1412ba180_fr*)fr)->callable = nullptr;
 
         long long rbx = out[1];
         resultId = rbx;
@@ -116,7 +116,7 @@ extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
-            lam->unk4E0 = p;
+            lam->allocation = p;
             void** r9;
             if (p)
                 r9 = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, out, (void**)src);

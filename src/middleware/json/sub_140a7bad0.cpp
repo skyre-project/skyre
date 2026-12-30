@@ -8,12 +8,12 @@
 namespace {
 // Struct_140a7bad0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7bad0_other {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long payload;                    // 00  src: GUESS (medium)
+    unsigned int typeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
+    long long comments;                    // 10  src: GUESS (medium)
     long long sibling;                    // 18  src: GUESS (medium)
-    long long unk20;                    // 20
+    long long limitOffset;                    // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a7bad0_other) == 0x28, "Struct_140a7bad0_other layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140a7bad0_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7bad0_raw {
     long long count;                    // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char comments[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7bad0_raw) == 0x10, "Struct_140a7bad0_raw layout");
 }
@@ -67,12 +67,12 @@ struct CommentInfo {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (medium) */, Struct_140a7bad0_other* other /* name src: FO4_PDB */) {
-    *(unsigned char*)&valueOut->valueType = *(unsigned char*)&other->unk08;
+    *(unsigned char*)&valueOut->valueType = *(unsigned char*)&other->typeAndFlags;
     unsigned int flagsWord = valueOut->valueType & 0xFFFFFEFFu;
     valueOut->valueType = flagsWord;
     valueOut->child = 0;
     valueOut->sibling = other->sibling;
-    valueOut->parent = other->unk20;
+    valueOut->parent = other->limitOffset;
 
     switch ((char)flagsWord) {
     case 0:
@@ -80,13 +80,13 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (m
     case 2:
     case 3:
     case 5:
-        *(long long*)&valueOut->unk00 = other->unk00;
+        *(long long*)&valueOut->unk00 = other->payload;
         break;
     case 4: {
-        char* s = (char*)other->unk00;
-        if (s && ((other->unk08 >> 8) & 1) != 0) {
+        char* s = (char*)other->payload;
+        if (s && ((other->typeAndFlags >> 8) & 1) != 0) {
             unsigned long long len;
-            if (((other->unk08 >> 8) & 1) != 0) {
+            if (((other->typeAndFlags >> 8) & 1) != 0) {
                 len = *(unsigned int*)s;
                 s += 4;
             } else {
@@ -106,7 +106,7 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (m
     case 6:
     case 7: {
         void* dummy;
-        valueOut->unk00 = new MapNode(other->unk00, &dummy);
+        valueOut->unk00 = new MapNode(other->payload, &dummy);
         break;
     }
     default:
@@ -114,13 +114,13 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (m
         break;
     }
 
-    if (other->unk10 != 0) {
+    if (other->comments != 0) {
         Struct_140a7bad0_raw* raw = (Struct_140a7bad0_raw*)MemoryManager_Allocate_0ba30(0x20);
         __int64 cnt = 3;
         void* arr;
         if (raw) {
             raw->count = cnt;
-            arr = &raw->unk08;
+            arr = &raw->comments;
             EHVectorConstructorIterator(arr, 8, 3, (void(__cdecl*)(void*)) & sub_140a7b150, (void(__cdecl*)(void*)) & sub_140a7c680);
         } else {
             arr = nullptr;
@@ -129,7 +129,7 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (m
         __int64 off = 0;
         __int64 idx = 0;
         do {
-            const char* src = *(const char**)(idx + other->unk10);
+            const char* src = *(const char**)(idx + other->comments);
             if (src) {
                 unsigned long long len = 0xFFFFFFFFFFFFFFFFULL;
                 do {

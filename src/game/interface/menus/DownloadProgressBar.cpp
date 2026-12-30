@@ -29,7 +29,7 @@ namespace {
 // Struct_1415c39c0_ctrl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c39c0_ctrl {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c39c0_ctrl) == 0x18, "Struct_1415c39c0_ctrl layout");
 }
@@ -50,7 +50,7 @@ struct Struct_1415c39c0_ctlA2 {
     void* unk00;  // 00
     unsigned char _pad_8[0xC];
     float pivotX;                        // 14  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int pivotY;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415c39c0_ctlA2) == 0x20, "Struct_1415c39c0_ctlA2 layout");
@@ -60,7 +60,7 @@ namespace {
 // Struct_1415c39c0_slotA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c39c0_slotA {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
+    float positionX;                        // 08  src: GUESS (low)
     float pyB;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c39c0_slotA) == 0x10, "Struct_1415c39c0_slotA layout");
@@ -138,7 +138,7 @@ void DownloadProgressBar::Init() {
     float px = zero, py = zero, pz = zero;  // src: GUESS (low)
     if (slotA) {
         pz = slotA->pyB;
-        py = slotA->unk08;
+        py = slotA->positionX;
     }
     vec.z = 0;
     vec.x = py;
@@ -151,7 +151,7 @@ void DownloadProgressBar::Init() {
     float pyB = zero;  // src: GUESS (low)
     if (slotB) {
         pyB = slotB->pyB;
-        px = slotB->unk08;
+        px = slotB->positionX;
     }
     vec.z = 0;
     vec.x = px;
@@ -180,7 +180,7 @@ void DownloadProgressBar::Init() {
     if (ctlA2->unk00 == (void*)vtbl_141b59880) {
         *(u64*)((Struct_1415c39c0_ctlA2_2*)ctlA2)->unk0C = 0;
         ctlA2->pivotX = pivotX;
-        ctlA2->unk18 = 0x428C0000;
+        ctlA2->pivotY = 0x428C0000;
     } else
         ((VF40*)ctlA2->unk00)[8](ctlA2, &vec);
 
@@ -207,7 +207,7 @@ void DownloadProgressBar::Init() {
     phase = 2;
     SP sp;
     Ctrl* ctrl = new Ctrl(&cookie, &impl, &phase);  // src: GUESS (medium)
-    sp.p = ((Struct_1415c39c0_ctrl*)ctrl)->unk10;
+    sp.p = ((Struct_1415c39c0_ctrl*)ctrl)->callback;
     sp.ctl = ctrl;
     if (implRef) {
         (*(void (***)(void*, bool))implRef)[4](implRef, implRef != (void**)&impl);

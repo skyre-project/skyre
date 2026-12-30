@@ -7,10 +7,10 @@
 namespace {
 // Struct_14110b9d0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110b9d0_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110b9d0_cur) == 0x18, "Struct_14110b9d0_cur layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14110b9d0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110b9d0_q {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char splitInput[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110b9d0_q) == 0x90, "Struct_14110b9d0_q layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_14110b9d0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110b9d0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110b9d0_tls) == 0x20, "Struct_14110b9d0_tls layout");
 }
@@ -44,24 +44,24 @@ extern "C" long long hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int)
 struct Opaque_14110b9d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_14110b9d0(long long a1, Opaque_14110b9d0_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* jobIn /* src: GUESS (medium) */) {
     Struct_14110b9d0_tls* tls = (Struct_14110b9d0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b9d0_cur* cur = (Struct_14110b9d0_cur*)tls->unk08;
-    if ((unsigned long long)cur < tls->unk18) {
-        cur->unk00 = str_TtSplitIsle;
+    Struct_14110b9d0_cur* cur = (Struct_14110b9d0_cur*)tls->streamCursor;
+    if ((unsigned long long)cur < tls->streamEnd) {
+        cur->timerName = str_TtSplitIsle;
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        tls->unk08 = (unsigned long long)&cur->unk10;
+        cur->timeStamp = t;
+        tls->streamCursor = (unsigned long long)&cur->nextCommand;
     }
     Struct_14110b9d0_q* q = (Struct_14110b9d0_q*)jobIn->unk20;
-    char* r = (char*)&q->unk88;
+    char* r = (char*)&q->splitInput;
     void* p = jobIn->unk18;
     hkCpuSplitSimulationIslandJobImpl(p, r);
     tls = (Struct_14110b9d0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    cur = (Struct_14110b9d0_cur*)tls->unk08;
-    if ((unsigned long long)cur < tls->unk18) {
-        cur->unk00 = str_Et;
+    cur = (Struct_14110b9d0_cur*)tls->streamCursor;
+    if ((unsigned long long)cur < tls->streamEnd) {
+        cur->timerName = str_Et;
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        tls->unk08 = (unsigned long long)&cur->unk10;
+        cur->timeStamp = t;
+        tls->streamCursor = (unsigned long long)&cur->nextCommand;
     }
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);
 }

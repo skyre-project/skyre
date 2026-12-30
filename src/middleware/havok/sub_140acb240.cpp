@@ -8,8 +8,8 @@
 namespace {
 // Struct_140acb240_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acb240_v3 {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int seed;                 // 00  src: GUESS (medium)
+    unsigned int state;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140acb240_v3) == 0x8, "Struct_140acb240_v3 layout");
 }
@@ -74,8 +74,8 @@ extern "C" char* sub_140acb240(hkbBehaviorGraph* graph /* src: GUESS (high) */) 
     hkMemoryAllocator* obj = value->heap;
     Struct_140acb240_v3* seedBlock = (Struct_140acb240_v3*)obj->blockAlloc(8);
     if (seedBlock) {
-        seedBlock->unk00 = 0x529;
-        seedBlock->unk04 = 0x529;
+        seedBlock->seed = 0x529;
+        seedBlock->state = 0x529;
         *(void**)&graph->pseudoRandomGenerator = seedBlock;
     } else {
         *(unsigned long long*)(void**)&graph->pseudoRandomGenerator = 0;

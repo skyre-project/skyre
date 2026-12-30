@@ -9,7 +9,7 @@ namespace {
 // Struct_141368f70_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141368f70_a3 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char hasLanguage[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141368f70_a3) == 0x160, "Struct_141368f70_a3 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141368f70_cb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141368f70_cb {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141368f70_cb) == 0xC, "Struct_141368f70_cb layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_141368f70_cb2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141368f70_cb2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141368f70_cb2) == 0xC, "Struct_141368f70_cb2 layout");
 }
@@ -36,8 +36,8 @@ namespace {
 // Struct_141368f70_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141368f70_v13 {
     char* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141368f70_v13) == 0x10, "Struct_141368f70_v13 layout");
 }
@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_141368f70_v13) == 0x10, "Struct_141368f70_v13 layout
 namespace {
 // Struct_141368f70_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141368f70_v8 {
-    long long unk00;  // 00
+    long long begin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141368f70_v8) == 0x28, "Struct_141368f70_v8 layout");
 }
@@ -74,9 +74,9 @@ extern "C" void** sub_141368f70(void** self, SP* object /* src: GUESS (low) */, 
     SP copy;
     SP sessionToken;
     Struct_141368f70_v8* contentSearchAddress = (Struct_141368f70_v8*)bnet_BuildContentSearchAddress(urlBuffer, filter);
-    void* p = (void*)contentSearchAddress->unk00;
-    if (((long long*)contentSearchAddress)[2] == contentSearchAddress->unk00)
-        p = &contentSearchAddress->unk20;
+    void* p = (void*)contentSearchAddress->begin;
+    if (((long long*)contentSearchAddress)[2] == contentSearchAddress->begin)
+        p = &contentSearchAddress->inlineBuffer;
     bnet_Mods_ListContentRequest_Base_ctor(self, 10, p, 0, contentType, false, false);
     if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -91,18 +91,18 @@ extern "C" void** sub_141368f70(void** self, SP* object /* src: GUESS (low) */, 
     sessionToken.cb = 0;
     Struct_141368f70_cb* cb = (Struct_141368f70_cb*)object->cb;
     if (cb) {
-        _InterlockedIncrement((volatile long*)&cb->unk08);
+        _InterlockedIncrement((volatile long*)&cb->refCount);
         cb = (Struct_141368f70_cb*)object->cb;
     }
     sessionToken.p = object->p;
     sessionToken.cb = (char*)cb;
     bnet_Request_AddSessionToken((Client*)self, sessionToken, true);
-    if (*(char*)&filter->unk158) {
+    if (*(char*)&filter->hasLanguage) {
         copy.p = 0;
         copy.cb = 0;
         Struct_141368f70_cb2* cb2 = (Struct_141368f70_cb2*)object->cb;
         if (cb2) {
-            _InterlockedIncrement((volatile long*)&cb2->unk08);
+            _InterlockedIncrement((volatile long*)&cb2->refCount);
             cb2 = (Struct_141368f70_cb2*)object->cb;
         }
         copy.p = object->p;
@@ -111,9 +111,9 @@ extern "C" void** sub_141368f70(void** self, SP* object /* src: GUESS (low) */, 
     }
     Struct_141368f70_v13* urlStorage = (Struct_141368f70_v13*)object->cb;
     if (urlStorage) {
-        if (_InterlockedExchangeAdd((volatile long*)&urlStorage->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&urlStorage->refCount, -1) == 1) {
             (*(void (**)(void*))(urlStorage->unk00))(urlStorage);
-            if (_InterlockedExchangeAdd((volatile long*)&urlStorage->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&urlStorage->weakCount, -1) == 1)
                 (*(void (**)(void*))((urlStorage->unk00) + 8))(urlStorage);
         }
     }

@@ -14,8 +14,8 @@ namespace {
 // Struct_141072d10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141072d10_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x31C];         // 20  src: SHAPE (embedded object: address only)
-    float unk33C;                       // 33C
+    unsigned char worldFromModel[0x31C];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float feedbackGain;                       // 33C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141072d10_a1) == 0x340, "Struct_141072d10_a1 layout");
 }
@@ -24,9 +24,9 @@ namespace {
 // Struct_141072d10_unk358: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141072d10_unk358 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    char* unk30;                        // 30
+    void* toAnimationMapper;                        // 20  src: GUESS (low)
+    void* toRagdollMapper;                        // 28  src: GUESS (low)
+    char* keyframedBones;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141072d10_unk358) == 0x38, "Struct_141072d10_unk358 layout");
 }
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_141072d10_unk358) == 0x38, "Struct_141072d10_unk358 
 namespace {
 // Struct_141072d10_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141072d10_v31 {
-    void* unk00;  // 00
+    void* transforms;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141072d10_v31) == 0x8, "Struct_141072d10_v31 layout");
 }
@@ -43,11 +43,11 @@ namespace {
 // Struct_141072d10_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141072d10_v4 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long parentIndices;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
     int numTransforms;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    unsigned long long unk38;  // 38
+    unsigned long long referencePose;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141072d10_v4) == 0x40, "Struct_141072d10_v4 layout");
 }
@@ -176,13 +176,13 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
     int64_t dt = BSPrecisionTimer_GetTimer() - (int64_t)ragdollController->feedbackStartTime;
     float f_dt = (float)dt * BSPrecisionTimer_fFrequencyMSRecip;
     float target = (f_dt > (fFeedbackTimeMS_RagdollAnim - fFeedbackOnOffGainTimeMS_RagdollAnim)) ? 0.0f : kFloat_1_copy10;
-    float cur = ((Struct_141072d10_a1*)ragdollController)->unk33C;
+    float cur = ((Struct_141072d10_a1*)ragdollController)->feedbackGain;
     float next_val = (target - cur) * fFeedbackOnOffGain_RagdollAnim + cur;
-    ((Struct_141072d10_a1*)ragdollController)->unk33C = next_val;
+    ((Struct_141072d10_a1*)ragdollController)->feedbackGain = next_val;
     if (next_val > kFloat_1_copy10) {
-        *(uint32_t*)&((Struct_141072d10_a1*)ragdollController)->unk33C = 0x3f800000;
+        *(uint32_t*)&((Struct_141072d10_a1*)ragdollController)->feedbackGain = 0x3f800000;
     } else if (next_val < 0.0f) {
-        *(uint32_t*)&((Struct_141072d10_a1*)ragdollController)->unk33C = 0;
+        *(uint32_t*)&((Struct_141072d10_a1*)ragdollController)->feedbackGain = 0;
     }
 
     Struct_141072d10_v4* skeleton = (Struct_141072d10_v4*)(*(char**)&ragdollController->ragdollInstance->unk40);
@@ -193,17 +193,17 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
         LockGuard lock(((char*)ragdollController));
         LifoBuf buf2(numTransforms);
         hkaRagdollInstance_getApproxCurrentPoseWorldSpace((char*)ragdollController->ragdollInstance, buf2.p);
-        hkaSkeletonUtils_transformWorldPoseToLocalPose(numTransforms, skeleton->unk18, ((Struct_141072d10_a1*)ragdollController)->unk20, buf2.p, buf1.p);
+        hkaSkeletonUtils_transformWorldPoseToLocalPose(numTransforms, skeleton->parentIndices, ((Struct_141072d10_a1*)ragdollController)->worldFromModel, buf2.p, buf1.p);
     }
 
     LifoBuf buf3(numTransforms);
     LifoBuf buf4(numTransforms);
 
-    hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, skeleton->unk18, skeleton->unk38, (__int64)buf4.p);
-    int64_t unk38 = skeleton->unk38;
+    hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, skeleton->parentIndices, skeleton->referencePose, (__int64)buf4.p);
+    int64_t unk38 = skeleton->referencePose;
     Struct_141072d10_v31* syncedPose = (Struct_141072d10_v31*)hkaPose_getSyncedPoseModelSpace((void*)ragdollController->animationPose);
-    hkaSkeletonMapper_mapPose_ecaa0(((Struct_141072d10_unk358*)ragdollController->shareData)->unk20, (int64_t)syncedPose->unk00, unk38, buf4.p, 2);
-    hkaSkeletonUtils_transformModelPoseToLocalPose(numTransforms, skeleton->unk18, (__int64)buf4.p, (__int64)buf3.p);
+    hkaSkeletonMapper_mapPose_ecaa0(((Struct_141072d10_unk358*)ragdollController->shareData)->toAnimationMapper, (int64_t)syncedPose->transforms, unk38, buf4.p, 2);
+    hkaSkeletonUtils_transformModelPoseToLocalPose(numTransforms, skeleton->parentIndices, (__int64)buf4.p, (__int64)buf3.p);
 
     int unk18 = ragdollController->ragdollInstance->unk18;
     int index = 0;
@@ -218,7 +218,7 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
         __m128 three_ss = _mm_set_ss(kFloat_3_copy2);
 
         do {
-            Struct_141072d10* unk30 = (Struct_141072d10*)((Struct_141072d10_unk358*)ragdollController->shareData)->unk30;
+            Struct_141072d10* unk30 = (Struct_141072d10*)((Struct_141072d10_unk358*)ragdollController->shareData)->keyframedBones;
             uint32_t copy = 0xFFFFFFFF;
             uint32_t unk50 = unk30->unk50;
             uint32_t innerIndex = 0;
@@ -279,7 +279,7 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
                     __m128 normScaleA = _mm_andnot_ps(isZeroA, invSqrtA);
                     *(__m128*)((char*)cursor + off_27_24 - 0x10) = _mm_mul_ps(tangentMixA, _mm_shuffle_ps(normScaleA, normScaleA, 0));
 
-                    __m128 w2_raw = _mm_set_ss(((Struct_141072d10_a1*)ragdollController)->unk33C);
+                    __m128 w2_raw = _mm_set_ss(((Struct_141072d10_a1*)ragdollController)->feedbackGain);
                     __m128 weightSplatB = _mm_shuffle_ps(w2_raw, w2_raw, 0);
                     __m128 weightVecB = _mm_shuffle_ps(weightSplatB, weightSplatB, 0);
                     __m128 inv_v61 = _mm_sub_ps(kVec4_1_copy2, weightVecB);
@@ -328,9 +328,9 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
         } while (index < unk18);
     }
 
-    hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, skeleton->unk18, (__int64)buf3.p, (__int64)buf4.p);
+    hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, skeleton->parentIndices, (__int64)buf3.p, (__int64)buf4.p);
     int64_t poseRaw = *(int64_t*)hkaPose_accessSyncedPoseModelSpace((void*)ragdollController->animationPose);
     Struct_141072d10_v31* localPose = (Struct_141072d10_v31*)hkaPose_getSyncedPoseLocalSpace((void*)ragdollController->animationPose);
-    hkaSkeletonMapper_mapPose_ecaa0(((Struct_141072d10_unk358*)ragdollController->shareData)->unk28, (int64_t)buf4.p, (int64_t)localPose->unk00, (void*)poseRaw, 2);
+    hkaSkeletonMapper_mapPose_ecaa0(((Struct_141072d10_unk358*)ragdollController->shareData)->toRagdollMapper, (int64_t)buf4.p, (int64_t)localPose->transforms, (void*)poseRaw, 2);
     hkaPose_accessUnsyncedPoseModelSpace((void*)ragdollController->animationPose);
 }

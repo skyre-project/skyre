@@ -81,7 +81,7 @@ namespace {
 // Struct_1408b42d0_args: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408b42d0_args {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int castState;  // 30  src: GUESS (low)
 };
 }
 
@@ -89,7 +89,7 @@ namespace {
 // Struct_1408b42d0_unk158: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1408b42d0_unk158 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* combatController;  // 20  src: GUESS (medium)
 };
 }
 
@@ -197,7 +197,7 @@ static_assert(sizeof(Struct_1408b42d0_unk00) == 0x160, "Struct_1408b42d0_unk00 l
 namespace {
 // Struct_1408b42d0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b42d0_tlsSlot {
-    Struct_1408b42d0_unk00* unk00;  // 00
+    Struct_1408b42d0_unk00* combatThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b42d0_tlsSlot) == 0x8, "Struct_1408b42d0_tlsSlot layout");
 }
@@ -205,11 +205,11 @@ namespace {
 // Struct_1408b42d0_hostCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b42d0_hostCtx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b42d0_hostCtx) == 0xD8, "Struct_1408b42d0_hostCtx layout");
 }
@@ -819,11 +819,11 @@ bool CombatBehaviorContextMagic::CastSpell(bool checkCondition /* src: GUESS (me
     SKD_FN(1408b42d0);
     CombatBehaviorTreeNodeObjectBase* args /* src: GUESS (medium) */ = (CombatBehaviorTreeNodeObjectBase*)this;
     // bail out if the first object has its flag word set
-    if (((Struct_1408b42d0_args*)(((void**)args)[0]))->unk30 != 0)
+    if (((Struct_1408b42d0_args*)(((void**)args)[0]))->castState != 0)
         return false;
 
     Struct_1408b42d0_tlsSlot* tlsSlot = (Struct_1408b42d0_tlsSlot*)&tls_6a0;  // src: GUESS (medium)
-    Struct_1408b42d0_hostCtx* tlsCtx = (Struct_1408b42d0_hostCtx*)((Struct_1408b42d0_unk158*)((tlsSlot->unk00)->unk158))->unk20;  // src: GUESS (low)
+    Struct_1408b42d0_hostCtx* tlsCtx = (Struct_1408b42d0_hostCtx*)((Struct_1408b42d0_unk158*)((tlsSlot->combatThread)->unk158))->combatController;  // src: GUESS (low)
 
     HandleOrPtr targetHP;  // src: GUESS (medium)
     ((CombatMagicCaster*)args->parent)->GetMagicTarget((char*)&targetHP, (char*)tlsCtx);
@@ -832,13 +832,13 @@ bool CombatBehaviorContextMagic::CastSpell(bool checkCondition /* src: GUESS (me
     bool result;  // src: GUESS (medium)
 
     if (checkCondition) {
-        Struct_1408b42d0_hostCtx* casterData = (Struct_1408b42d0_hostCtx*)*(char**)&((Struct_1408b42d0_unk158*)((tlsSlot->unk00)->unk158))->unk20;  // src: GUESS (low)
+        Struct_1408b42d0_hostCtx* casterData = (Struct_1408b42d0_hostCtx*)*(char**)&((Struct_1408b42d0_unk158*)((tlsSlot->combatThread)->unk158))->combatController;  // src: GUESS (low)
         HandleOrPtr casterHP;  // src: GUESS (medium)
-        if (casterData->unkC8 != 0) {
-            casterHP.ptr = casterData->unkD0;
+        if (casterData->cacheCount != 0) {
+            casterHP.ptr = casterData->cachedAttacker;
             casterHP.handle = 0;
         } else {
-            casterHP.handle = casterData->unk28;
+            casterHP.handle = casterData->attackerHandle;
             casterHP.ptr = nullptr;
         }
         RefGuard casterRef(casterHP);  // src: GUESS (medium)
@@ -849,7 +849,7 @@ bool CombatBehaviorContextMagic::CastSpell(bool checkCondition /* src: GUESS (me
 
     if (result) {
         if ((unsigned)((MagicItem*)args->name.data)->GetCastingType() == 2) {
-            Struct_1408b42d0_hostCtx* hostCtx = (Struct_1408b42d0_hostCtx*)((Struct_1408b42d0_unk158*)((tlsSlot->unk00)->unk158))->unk20;  // src: GUESS (low)
+            Struct_1408b42d0_hostCtx* hostCtx = (Struct_1408b42d0_hostCtx*)((Struct_1408b42d0_unk158*)((tlsSlot->combatThread)->unk158))->combatController;  // src: GUESS (low)
             ((CombatMagicCaster*)args->parent)->NotifyStartCast((CombatController*)hostCtx);  // class: GUESS (confidence: medium) (read, not recorded)
             if (args->children)
                 CombatProjectileAimController_UpdateAimPoint((CombatProjectileAimController*)args->children);

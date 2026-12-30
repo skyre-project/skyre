@@ -153,28 +153,28 @@ namespace {
 // Struct_140481120_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140481120_objectReference {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char idleCollection[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140481120_anchor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140481120_anchor {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140481120_execState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140481120_execState {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    unsigned char candidateList[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* sandboxLocation;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     unsigned int flags;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x30];
-    unsigned char unk6C[0x41];          // 6C  src: SHAPE (embedded object: address only)
-    char unkAD;                         // AD
-    char unkAE;                         // AE
+    unsigned char centerHandle[0x41];          // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char hasSeat;                         // AD  src: GUESS (low)
+    char hasBed;                         // AE  src: GUESS (medium)
     unsigned char _pad_AF[0x1];
 };
 }
@@ -492,12 +492,12 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
     if (!execState || !candidate->data.objectReference)
         return 0;
 
-    RefGuard_140481120 guard1((unsigned*)&execState->unk6C);  // src: GUESS (low)
+    RefGuard_140481120 guard1((unsigned*)&execState->centerHandle);  // src: GUESS (low)
     Struct_140481120_anchor* anchor;  // src: GUESS (low) (position block whose float at +8 is compared to self z)
     if (guard1.p) {
         anchor = (Struct_140481120_anchor*)(guard1.p + 0x54);
     } else {
-        IAIWorldLocation* fallbackObj = (IAIWorldLocation*)execState->unk28;  // src: GUESS (low)
+        IAIWorldLocation* fallbackObj = (IAIWorldLocation*)execState->sandboxLocation;  // src: GUESS (low)
         if (!fallbackObj)
             return 0;
         anchor = (Struct_140481120_anchor*)fallbackObj->GetLocationCoord();
@@ -510,12 +510,12 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
     if ((self_->formFlags & 0x4820) == 0) {
         if (!candidate->IsChild() || Actor_CanChildUseObject((Actor*)candidate, self_)) {
             if (!self_->GetIgnoredBySandbox()) {
-                IAIWorldLocation* stateObj = (IAIWorldLocation*)execState->unk28;  // src: GUESS (low)
+                IAIWorldLocation* stateObj = (IAIWorldLocation*)execState->sandboxLocation;  // src: GUESS (low)
                 bool ok = false;
                 if (stateObj && !((IAIWorldLocation*)stateObj)->IsSpherical()) {
                     ok = true;
                 } else {
-                    float diff = self_->data.location.z - anchor->unk08;
+                    float diff = self_->data.location.z - anchor->z;
                     if (diff <= fSandboxCylinderTop && diff >= fSandboxCylinderBottom)
                         ok = true;
                 }
@@ -535,8 +535,8 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                                             e.type = 1;
                                             e.unk = 1;
                                             SetFlagOnRef(&e.h);
-                                            FindOrAppendKeyedElement((char*)&execState->unk10, &e);
-                                            execState->unkAE = 1;
+                                            FindOrAppendKeyedElement((char*)&execState->candidateList, &e);
+                                            execState->hasBed = 1;
                                         }
                                     } else if (TESFurniture_IsSpecial(baseObj)) {
                                         if (TestBit(execState->flags, 6)) {
@@ -545,7 +545,7 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                                             e.type = 6;
                                             e.unk = 1;
                                             SetFlagOnRef(&e.h);
-                                            FindOrAppendKeyedElement((char*)&execState->unk10, &e);
+                                            FindOrAppendKeyedElement((char*)&execState->candidateList, &e);
                                         }
                                     } else {
                                         unsigned flags = execState->flags;
@@ -555,8 +555,8 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                                             e.type = 0;
                                             e.unk = 1;
                                             SetFlagOnRef(&e.h);
-                                            FindOrAppendKeyedElement((char*)&execState->unk10, &e);
-                                            execState->unkAD = 1;
+                                            FindOrAppendKeyedElement((char*)&execState->candidateList, &e);
+                                            execState->hasSeat = 1;
                                             flags = *(unsigned char*)&execState->flags;
                                         }
                                         if (flags & 1) {
@@ -565,8 +565,8 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                                             e.type = 3;
                                             e.unk = 1;
                                             SetFlagOnRef(&e.h);
-                                            FindOrAppendKeyedElement((char*)&execState->unk10, &e);
-                                            execState->unkAD = 1;
+                                            FindOrAppendKeyedElement((char*)&execState->candidateList, &e);
+                                            execState->hasSeat = 1;
                                         }
                                     }
                                 }
@@ -575,13 +575,13 @@ char BGSProcedureSandboxExecState::EvaluateReferenceforUse(TESObjectREFR* self, 
                     } else if (baseFormType == 0x2f) {
                         if (TestBit(execState->flags, 3)) {
                             if (self_->IsAnOwner((long long*)candidate, 1, 0)) {
-                                if (BGSIdleCollection_HasIdleForActor((char*)((Struct_140481120_objectReference*)self_->data.objectReference)->unk58, candidate, self_)) {
+                                if (BGSIdleCollection_HasIdleForActor((char*)((Struct_140481120_objectReference*)self_->data.objectReference)->idleCollection, candidate, self_)) {
                                     Entry e;
                                     e.h = handle;
                                     e.type = 5;
                                     e.unk = 1;
                                     SetFlagOnRef(&e.h);
-                                    FindOrAppendKeyedElement((char*)&execState->unk10, &e);
+                                    FindOrAppendKeyedElement((char*)&execState->candidateList, &e);
                                 }
                             }
                         }

@@ -10,7 +10,7 @@ struct Struct_1413a5df0_v3;
 namespace {
 // Struct_1413a5df0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a5df0_a1 {
-    Struct_1413a5df0_v3* unk00;  // 00
+    Struct_1413a5df0_v3* task;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413a5df0_a1) == 0x8, "Struct_1413a5df0_a1 layout");
 }
@@ -19,10 +19,10 @@ namespace {
 // Struct_1413a5df0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a5df0_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* accountInfo;                        // 08  src: GUESS (medium)
+    void* deleter;                        // 10  src: GUESS (medium)
+    unsigned long long error;           // 18  src: GUESS (medium)
+    unsigned char response[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a5df0_a2) == 0x28, "Struct_1413a5df0_a2 layout");
 }
@@ -31,11 +31,11 @@ namespace {
 // Struct_1413a5df0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a5df0_v3 {
     unsigned char _pad_0[0x148];
-    float unk148;                       // 148
-    float unk14C;                       // 14C
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk158[0x30];         // 158  src: SHAPE (embedded object: address only)
-    void* unk188;                       // 188
+    float progress;                       // 148  src: GUESS (medium)
+    float progressStep;                       // 14C  src: GUESS (medium)
+    unsigned char lock[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char session[0x30];         // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* results;                       // 188  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a5df0_v3) == 0x190, "Struct_1413a5df0_v3 layout");
 }
@@ -97,22 +97,22 @@ __forceinline SharedPtr GetShared(char* self) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1413a5df0(Struct_1413a5df0_a1* owner /* src: GUESS (low) */, Struct_1413a5df0_a2* object /* src: GUESS (low) */) {
-    Struct_1413a5df0_v3* unk00 = owner->unk00;
+    Struct_1413a5df0_v3* unk00 = owner->task;
     {
-        LockGuard lock((char*)&unk00->unk150);
+        LockGuard lock((char*)&unk00->lock);
         {
-            SharedPtr sp1 = GetShared((char*)&unk00->unk158);
+            SharedPtr sp1 = GetShared((char*)&unk00->session);
         }
-        bnet_SetStepResult(unk00->unk188, 3, object->unk18, &object->unk20);
-        if (object->unk18 == 0) {
-            SharedPtr secondShared = GetShared((char*)&unk00->unk158);
-            bnet_Session_SetAccountInfo_Locked(secondShared.ptr, &object->unk08);
+        bnet_SetStepResult(unk00->results, 3, object->error, &object->response);
+        if (object->error == 0) {
+            SharedPtr secondShared = GetShared((char*)&unk00->session);
+            bnet_Session_SetAccountInfo_Locked(secondShared.ptr, &object->accountInfo);
         }
-        unk00->unk148 = unk00->unk14C + unk00->unk148;
+        unk00->progress = unk00->progressStep + unk00->progress;
     }
-    void (*fn)(void*) = (void (*)(void*))object->unk10;
+    void (*fn)(void*) = (void (*)(void*))object->deleter;
     if (fn) {
-        fn(object->unk08);
+        fn(object->accountInfo);
     }
-    object->unk08 = nullptr;
+    object->accountInfo = nullptr;
 }

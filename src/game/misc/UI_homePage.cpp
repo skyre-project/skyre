@@ -14,8 +14,8 @@ namespace {
 // Struct_1415fd270_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fd270_elem {
     unsigned char _pad_0[0xA0];
-    long long unkA0;                    // A0
-    long long unkA8;                    // A8
+    long long childBegin;                    // A0  src: GUESS (medium)
+    long long childEnd;                    // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fd270_elem) == 0xB0, "Struct_1415fd270_elem layout");
 }
@@ -37,12 +37,12 @@ struct Struct_1415fd800_listEntry {
     unsigned char _pad_0[0x78];
     int pageIndex;                          // 78  src: GUESS (low)
     int index;                          // 7C  src: GUESS (low)
-    int unk80;                          // 80
+    int selectedIndex;                          // 80  src: GUESS (medium)
     unsigned char _pad_84[0x16];
-    unsigned char unk9A;  // 9A
+    unsigned char needsUpdate;  // 9A  src: GUESS (low)
     unsigned char _pad_9B[0x5];
-    void* unkA0;                        // A0
-    void* unkA8;                        // A8
+    void* childBegin;                        // A0  src: GUESS (medium)
+    void* childEnd;                        // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fd800_listEntry) == 0xB0, "Struct_1415fd800_listEntry layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1415fd800_unk60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415fd800_unk60 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* detailsPage;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fd800_unk60) == 0x38, "Struct_1415fd800_unk60 layout");
 }
@@ -125,12 +125,12 @@ namespace {
 struct Struct_1415fd270_child {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x34];
-    int unk50;  // 50
+    int buttonID;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1415fd270_child) == 0x58, "Struct_1415fd270_child layout");
@@ -255,7 +255,7 @@ namespace {
 struct Struct_1415fd800_listEntry2 {
     Struct_1415fd800_vtbl2* unk00;  // 00
     unsigned char _pad_8[0xB0];
-    Struct_1415fd800_listEntry2_unkB8* unkB8;  // B8
+    Struct_1415fd800_listEntry2_unkB8* pageData;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fd800_listEntry2) == 0xC0, "Struct_1415fd800_listEntry2 layout");
 }
@@ -265,7 +265,7 @@ namespace {
 struct Struct_1415fd800_s {
     Struct_1415fd800_s* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fd800_s) == 0x20, "Struct_1415fd800_s layout");
 }
@@ -423,12 +423,12 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
         if (((char*)child)[8]) {
             if (((char*)child)[9]) {
                 if (((char*)child)[0xA]) {
-                    if (point[0] <= child->unk14 && point[0] >= child->unk0C) {
+                    if (point[0] <= child->right && point[0] >= child->left) {
                         float pointY = point[1];  // src: GUESS (medium)
-                        if (pointY <= child->unk18 && pointY >= child->unk10) {
+                        if (pointY <= child->bottom && pointY >= child->top) {
                             UI_Button3_SetHighlighted((char*)this->unkB0, 1);
                             hit->data = child;
-                            hit->pad14 = child->unk50;
+                            hit->pad14 = child->buttonID;
                             this->unkB8 = 1;
                             return 1;
                         }
@@ -465,7 +465,7 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
             if (!((int)this->scrollingLists.size > 0)) goto done_pass;
             for (;;) {
                 Struct_1415fd270_elem* elem = (Struct_1415fd270_elem*)((char**)this->scrollingLists.data)[idx];  // src: GUESS (low)
-                int n = (elem->unkA8 - elem->unkA0) >> 3;  // src: GUESS (low)
+                int n = (elem->childEnd - elem->childBegin) >> 3;  // src: GUESS (low)
                 if (n > 0) {
                     bool skip;
                     if (pass) {
@@ -550,10 +550,10 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
         void*(__fastcall * fnE0)(char*) = *(void*(__fastcall**)(char*))vtbl->unkE0;  // src: GUESS (medium)
         Struct_1415cad60* item = nullptr;  // src: GUESS (medium)
         if (vtbl == (void*)vtbl_141b5b570) {
-            char** begin = (char**)listEntry->unkA0;  // src: GUESS (medium)
-            char** end = (char**)listEntry->unkA8;  // src: GUESS (medium)
+            char** begin = (char**)listEntry->childBegin;  // src: GUESS (medium)
+            char** end = (char**)listEntry->childEnd;  // src: GUESS (medium)
             if (end - begin) {
-                char* elem = begin[listEntry->unk80];  // src: GUESS (medium)
+                char* elem = begin[listEntry->selectedIndex];  // src: GUESS (medium)
                 item = (Struct_1415cad60*)(*(void*(__fastcall**)(char*))(*(char**)elem + 0x88))(elem);
             }
         } else {
@@ -561,7 +561,7 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
         }
 
         if (item) {
-            UI_detailsPage_SetItem(((Struct_1415fd800_unk60*)this->unk60)->unk30, item);
+            UI_detailsPage_SetItem(((Struct_1415fd800_unk60*)this->unk60)->detailsPage, item);
             UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 1, 0, 0);
         } else {
             Struct_1415fd800_listEntry2* listEntry2 = (Struct_1415fd800_listEntry2*)((char**)this->scrollingLists.data)[this->unk68];  // src: GUESS (medium)
@@ -569,8 +569,8 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
             void*(__fastcall * stringGetter)(char*) = *(void*(__fastcall**)(char*))vtbl2->unk88;  // src: GUESS (medium)
             void* strPtr;  // src: GUESS (medium)
             if (vtbl2 == (void*)vtbl_141b5b570) {
-                Struct_1415fd800_s* s = (Struct_1415fd800_s*)&listEntry2->unkB8->unk58;  // src: GUESS (medium)
-                if (s->unk18 >= 0x10) {
+                Struct_1415fd800_s* s = (Struct_1415fd800_s*)&listEntry2->pageData->unk58;  // src: GUESS (medium)
+                if (s->capacity >= 0x10) {
                     s = s->next;
                 }
                 strPtr = s;
@@ -616,7 +616,7 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
                 --pageIndex;
                 listEntry->pageIndex = pageIndex;
             }
-            listEntry->unk9A = 1;
+            listEntry->needsUpdate = 1;
             listEntry->index = prevIndex;
             (*(void(__fastcall**)(char*, int32_t))vtbl->unkB8)((char*)listEntry, pageIndex + prevIndex);
         } else {

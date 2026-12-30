@@ -10,7 +10,7 @@ namespace {
 // Struct_140c2de50_unk28_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140c2de50_unk28_el {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int isIgnored;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140c2de50_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c2de50_unk68 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char planes[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2de50_unk68) == 0x50, "Struct_140c2de50_unk68 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140c2de50_p68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2de50_p68 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char maxVelocity[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c2de50_p68) == 0x28, "Struct_140c2de50_p68 layout");
 }
@@ -63,7 +63,7 @@ struct Struct_140c2de50_a1 {
     int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
     Struct_140c2de50_a1_unk68* limits;   // 68  src: GUESS (low)
-    Struct_140c2de50_a1_unk70* unk70;   // 70
+    Struct_140c2de50_a1_unk70* simplexOutput;   // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2de50_a1) == 0x78, "Struct_140c2de50_a1 layout");
 }
@@ -146,7 +146,7 @@ extern "C" void sub_140c2de50(
         __m128 solution = _mm_mul_ps(_mm_add_ps(_mm_add_ps(termA, termB), termC), inverseDeterminant);
 
         Struct_140c2de50_p68* limits = (Struct_140c2de50_p68*)object->limits;
-        __m128 limit = *(__m128*)&limits->unk20;
+        __m128 limit = *(__m128*)&limits->maxVelocity;
         __m128 abs_v38 = _mm_and_ps(solution, kMask_AllA_copy2);
         if ((_mm_movemask_ps(_mm_cmplt_ps(limit, abs_v38)) & 7) == 0) {
             *solutionOut = solution;
@@ -162,9 +162,9 @@ fallback:
         planeC = (__m128*)object->planeC;
     }
 
-    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeA - *(intptr_t*)((Struct_140c2de50_unk68*)object->limits)->unk48) >> 6)].unk0C = 1;
-    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeB - *(intptr_t*)((Struct_140c2de50_unk68*)object->limits)->unk48) >> 6)].unk0C = 1;
-    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeC - *(intptr_t*)((Struct_140c2de50_unk68*)object->limits)->unk48) >> 6)].unk0C = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->simplexOutput->unk28)[(((intptr_t)planeA - *(intptr_t*)((Struct_140c2de50_unk68*)object->limits)->planes) >> 6)].isIgnored = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->simplexOutput->unk28)[(((intptr_t)planeB - *(intptr_t*)((Struct_140c2de50_unk68*)object->limits)->planes) >> 6)].isIgnored = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->simplexOutput->unk28)[(((intptr_t)planeC - *(intptr_t*)((Struct_140c2de50_unk68*)object->limits)->planes) >> 6)].isIgnored = 1;
 
     int32_t count = object->count;
     hkSimplexSolverSolve2d(object, planeA, planeB, velocityIn, solutionOut);

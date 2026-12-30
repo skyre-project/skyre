@@ -9,7 +9,7 @@ namespace {
 // Struct_140aecf00_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aecf00_b_2 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int scale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aecf00_b_2) == 0x24, "Struct_140aecf00_b_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140aecf00_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aecf00_a {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int scale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aecf00_a) == 0x24, "Struct_140aecf00_a layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140aecf00_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aecf00_b {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int scale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aecf00_b) == 0x24, "Struct_140aecf00_b layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140aecf00_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aecf00_o {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int scale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aecf00_o) == 0x24, "Struct_140aecf00_o layout");
 }
@@ -87,22 +87,22 @@ extern "C" void sub_140aecf00(char* aTracks, BitField* aBits, char* bTracks, Bit
                 ((unsigned long long*)o)[1] = ((unsigned long long*)b)[1];
                 ((unsigned long long*)o)[2] = ((unsigned long long*)b)[2];
                 ((unsigned long long*)o)[3] = ((unsigned long long*)b)[3];
-                unsigned x1 = ((unsigned*)&((Struct_140aecf00_b_2*)b)->unk20)[1], x2 = ((unsigned*)&((Struct_140aecf00_b_2*)b)->unk20)[2], x3 = ((unsigned*)&((Struct_140aecf00_b_2*)b)->unk20)[3];
-                o->unk20 = b->unk20;
-                ((unsigned*)&((Struct_140aecf00_b_2*)o)->unk20)[1] = x1;
-                ((unsigned*)&((Struct_140aecf00_b_2*)o)->unk20)[2] = x2;
-                ((unsigned*)&((Struct_140aecf00_b_2*)o)->unk20)[3] = x3;
+                unsigned x1 = ((unsigned*)&((Struct_140aecf00_b_2*)b)->scale)[1], x2 = ((unsigned*)&((Struct_140aecf00_b_2*)b)->scale)[2], x3 = ((unsigned*)&((Struct_140aecf00_b_2*)b)->scale)[3];
+                o->scale = b->scale;
+                ((unsigned*)&((Struct_140aecf00_b_2*)o)->scale)[1] = x1;
+                ((unsigned*)&((Struct_140aecf00_b_2*)o)->scale)[2] = x2;
+                ((unsigned*)&((Struct_140aecf00_b_2*)o)->scale)[3] = x3;
                 outBits->data[w] = outBits->data[w] | bit;
             } else if (sel == 2) {
                 ((unsigned long long*)o)[0] = ((unsigned long long*)a)[0];
                 ((unsigned long long*)o)[1] = ((unsigned long long*)a)[1];
                 ((unsigned long long*)o)[2] = ((unsigned long long*)a)[2];
                 ((unsigned long long*)o)[3] = ((unsigned long long*)a)[3];
-                unsigned x1 = ((unsigned*)&((Struct_140aecf00_b_2*)a)->unk20)[1], x2 = ((unsigned*)&((Struct_140aecf00_b_2*)a)->unk20)[2], x3 = ((unsigned*)&((Struct_140aecf00_b_2*)a)->unk20)[3];
-                o->unk20 = a->unk20;
-                ((unsigned*)&((Struct_140aecf00_b_2*)o)->unk20)[1] = x1;
-                ((unsigned*)&((Struct_140aecf00_b_2*)o)->unk20)[2] = x2;
-                ((unsigned*)&((Struct_140aecf00_b_2*)o)->unk20)[3] = x3;
+                unsigned x1 = ((unsigned*)&((Struct_140aecf00_b_2*)a)->scale)[1], x2 = ((unsigned*)&((Struct_140aecf00_b_2*)a)->scale)[2], x3 = ((unsigned*)&((Struct_140aecf00_b_2*)a)->scale)[3];
+                o->scale = a->scale;
+                ((unsigned*)&((Struct_140aecf00_b_2*)o)->scale)[1] = x1;
+                ((unsigned*)&((Struct_140aecf00_b_2*)o)->scale)[2] = x2;
+                ((unsigned*)&((Struct_140aecf00_b_2*)o)->scale)[3] = x3;
                 outBits->data[w] = outBits->data[w] | bit;
             } else if (sel == 3) {
                 __m128 tv;

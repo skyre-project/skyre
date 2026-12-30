@@ -147,7 +147,7 @@ namespace {
 // Struct_1406cd850_evtMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_evtMgr {
     unsigned char _pad_0[0x5D8];
-    unsigned char hitEventSource[0x8];  // 5D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unk5D8[0x8];  // 5D8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406cd850_evtMgr) == 0x5E0, "Struct_1406cd850_evtMgr layout");
 }
@@ -784,7 +784,7 @@ char* Actor::ObjectHit() {
                 evt.projFormID = 0;
                 evt.flags &= 0xF0;
 
-                BSTEventSource_Event_SendEvent_d1330((Source*)&evtMgr->hitEventSource, &evt);
+                BSTEventSource_Event_SendEvent_d1330((Source*)&evtMgr->unk5D8, &evt);
 
                 ReleaseRef3FF(evt.aggressor);
                 ReleaseRef3FF(evt.target);

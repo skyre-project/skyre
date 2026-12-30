@@ -140,8 +140,8 @@ namespace {
 // Struct_1403b4d50_newNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b4d50_newNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char femaleTitle[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char insignia[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b4d50_newNode) == 0x18, "Struct_1403b4d50_newNode layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_1403b4d50_appendLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b4d50_appendLink {
     long long linkNode;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b4d50_appendLink) == 0x10, "Struct_1403b4d50_appendLink layout");
 }
@@ -618,8 +618,8 @@ unsigned int TESFaction::AddRankData() {
     Opaque_1403b4d50_newNode* newNode = (Opaque_1403b4d50_newNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) (0x20 record)
     if (newNode) {
         BGSLocalizedString_ctor(newNode);
-        BGSLocalizedString_ctor(((Struct_1403b4d50_newNode*)newNode)->unk08);
-        TESTexture_ctor((TESTexture*)((Struct_1403b4d50_newNode*)newNode)->unk10);
+        BGSLocalizedString_ctor(((Struct_1403b4d50_newNode*)newNode)->femaleTitle);
+        TESTexture_ctor((TESTexture*)((Struct_1403b4d50_newNode*)newNode)->insignia);
     } else {
         newNode = 0;
     }
@@ -631,12 +631,12 @@ unsigned int TESFaction::AddRankData() {
     if (owner == (long long)0xFFFFFFFFFFFFFF20ULL)
         goto LABEL_21;
     do {
-        next = cur->unk08;
+        next = cur->next;
         if (!next && !cur->linkNode)
             break;
         ++linkCount;
         prevLink = cur;
-        cur = (Struct_1403b4d50_appendLink*)cur->unk08;
+        cur = (Struct_1403b4d50_appendLink*)cur->next;
     } while (next);
     if (!prevLink) {
     LABEL_21:
@@ -652,14 +652,14 @@ unsigned int TESFaction::AddRankData() {
                 } else {
                     linkResult = 0;
                 }
-                linkResult[1] = listHead->unk08;
-                listHead->unk08 = (long long)linkResult;
+                linkResult[1] = listHead->next;
+                listHead->next = (long long)linkResult;
             }
             listHead->linkNode = (long long)newNode;
         }
     } else if (newNode) {
         Struct_1403b4d50_appendLink* walker;  // src: GUESS (medium) (walks to chain tail)
-        for (walker = (Struct_1403b4d50_appendLink*)prevLink->unk08; walker; walker = (Struct_1403b4d50_appendLink*)walker->unk08)
+        for (walker = (Struct_1403b4d50_appendLink*)prevLink->next; walker; walker = (Struct_1403b4d50_appendLink*)walker->next)
             prevLink = walker;
         if (prevLink->linkNode) {
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -668,9 +668,9 @@ unsigned int TESFaction::AddRankData() {
             if (appendLink) {
                 *appendLink = (long long)newNode;
                 appendLink[1] = 0;
-                prevLink->unk08 = (long long)appendLink;
+                prevLink->next = (long long)appendLink;
             } else {
-                prevLink->unk08 = 0;
+                prevLink->next = 0;
             }
         } else {
             prevLink->linkNode = (long long)newNode;

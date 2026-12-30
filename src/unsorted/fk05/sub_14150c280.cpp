@@ -16,7 +16,7 @@ namespace {
 // Struct_14150c280_v29: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150c280_v29 {
     unsigned char _pad_0[0x138];
-    unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
+    unsigned char portalList[0x8];  // 138  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14150c280_v29) == 0x140, "Struct_14150c280_v29 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_14150c280_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150c280_item {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* sharedNode;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150c280_item) == 0x130, "Struct_14150c280_item layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_14150c280_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150c280_node {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150c280_node) == 0xF8, "Struct_14150c280_node layout");
 }
@@ -54,7 +54,7 @@ struct Struct_14150c280_elem {
     unsigned char _pad_0[0x138];
     void* listNode;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x8];
-    unsigned int unk148;  // 148
+    unsigned int portalCount;  // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_14150c280_elem) == 0x150, "Struct_14150c280_elem layout");
@@ -64,7 +64,7 @@ namespace {
 // Struct_14150c280_root70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150c280_root70 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150c280_root70) == 0xF8, "Struct_14150c280_root70 layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_14150c280_root70_end: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150c280_root70_end {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150c280_root70_end) == 0xF8, "Struct_14150c280_root70_end layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_14150c280_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150c280_v30 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150c280_v30) == 0x14, "Struct_14150c280_v30 layout");
 }
@@ -164,7 +164,7 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
 
         Struct_14150c280_root70* root70 = (Struct_14150c280_root70*)*(char**)((char*)shadowNode->portalGraph + 0x70);
         if (root70)
-            root70->unkF4 |= 1u;
+            root70->flags |= 1u;
 
         BSPortalGraphEntry* portalEntry = cullProcess->portalGraphEntry;
         if ((!portalEntry || !portalEntry->visibleUnboundSpace) && ((((*(unsigned int*)&cullProcess->cullMode) - 1) & 0xFFFFFFFD) != 0)) {
@@ -178,16 +178,16 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
                 Struct_14150c280_elem* elem = (Struct_14150c280_elem*)*iter++;
                 if (elem) {
                     (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)elem + 0x1A0))(elem, cullProcess, 0xFFFFFFFFu);
-                    if (elem->unk148) {
+                    if (elem->portalCount) {
                         void** listNode = (void**)elem->listNode;
                         while (listNode) {
                             Struct_14150c280_item* item = (Struct_14150c280_item*)listNode[2];
                             listNode = (void**)*listNode;
-                            if (item && cullProcess->AddShared((BSPortalSharedNode*)*(unsigned long long*)&item->unk128)) {
+                            if (item && cullProcess->AddShared((BSPortalSharedNode*)*(unsigned long long*)&item->sharedNode)) {
                                 char* res = shadowNode->BuildSharedCompoundFrustum(cullProcess, (BSPortal*)item);
                                 if (res)
-                                    cullProcess->portalGraphEntry->AddVisibilityToMap((BSMultiBoundRoom*)item->unk128, res);
-                                void* obj128 = item->unk128;
+                                    cullProcess->portalGraphEntry->AddVisibilityToMap((BSMultiBoundRoom*)item->sharedNode, res);
+                                void* obj128 = item->sharedNode;
                                 (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)obj128 + 0x1A0))(obj128, cullProcess, 0xFFFFFFFFu);
                             }
                         }
@@ -214,14 +214,14 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
                     if (iter == end)
                         break;
                     Struct_14150c280_v29* roomEntry = (Struct_14150c280_v29*)*iter++;
-                    Struct_14150c280_v30* roomList = (Struct_14150c280_v30*)(roomEntry ? (char*)&roomEntry->unk138 : ((char*)shadowNode->portalGraph + 0x28));
-                    if (roomList->unk10) {
+                    Struct_14150c280_v30* roomList = (Struct_14150c280_v30*)(roomEntry ? (char*)&roomEntry->portalList : ((char*)shadowNode->portalGraph + 0x28));
+                    if (roomList->count) {
                         void** listNode = *(void***)roomList;
                         while (listNode) {
                             Struct_14150c280_item* item = (Struct_14150c280_item*)listNode[2];
                             listNode = (void**)*listNode;
-                            if (item && cullProcess->AddShared((BSPortalSharedNode*)*(unsigned long long*)&item->unk128)) {
-                                void* obj128 = item->unk128;
+                            if (item && cullProcess->AddShared((BSPortalSharedNode*)*(unsigned long long*)&item->sharedNode)) {
+                                void* obj128 = item->sharedNode;
                                 (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)obj128 + 0x1A0))(obj128, cullProcess, 0xFFFFFFFFu);
                             }
                         }
@@ -235,7 +235,7 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
             do {
                 Struct_14150c280_node* node = (Struct_14150c280_node*)BSPortalGraph_GetAlwaysRenderAt((char*)shadowNode->portalGraph, (char*)(uintptr_t)idx);
                 if (node && !savedFlags[idx]) {
-                    node->unkF4 &= ~1u;
+                    node->flags &= ~1u;
                     NiAVObject_Cull((NiAVObject*)node, cullProcess, 0xFFFFFFFFu);
                 }
                 ++idx;
@@ -244,7 +244,7 @@ extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */
 
         Struct_14150c280_root70_end* root70_end = (Struct_14150c280_root70_end*)*(char**)((char*)shadowNode->portalGraph + 0x70);
         if (root70_end)
-            root70_end->unkF4 &= ~1u;
+            root70_end->flags &= ~1u;
         heap->Deallocate((u64)savedFlags);
     } else {
         shadowNode->NiNode::OnVisible((NiCullingProcess*)cullProcess, cullFlags);

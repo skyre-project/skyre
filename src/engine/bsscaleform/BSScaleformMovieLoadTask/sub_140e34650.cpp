@@ -6,7 +6,7 @@ namespace {
 // Struct_140e34650_dstBytes_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e34650_dstBytes_2 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long style;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e34650_dstBytes_2) == 0x28, "Struct_140e34650_dstBytes_2 layout");
 }
@@ -14,12 +14,12 @@ static_assert(sizeof(Struct_140e34650_dstBytes_2) == 0x28, "Struct_140e34650_dst
 namespace {
 // Struct_140e34650_dstBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e34650_dstBytes {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long nextInChain;           // 00  src: GUESS (low)
+    unsigned int styleType;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long styleName;           // 10  src: GUESS (medium)
+    unsigned long long hashValue;           // 18  src: GUESS (low)
+    unsigned long long style;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e34650_dstBytes) == 0x28, "Struct_140e34650_dstBytes layout");
 }
@@ -29,10 +29,10 @@ extern "C" void* sub_140e34650(Struct_140e34650_dstBytes* dst /* src: GUESS (med
     Struct_140e34a20* dstBytes = (Struct_140e34a20*)dst;  // src: GUESS (low)
     Struct_140e34650_dstBytes* srcBytes = src;  // src: GUESS (low)
     // 0x28-byte object; the 0x10 sub-object needs its own assign call, not a plain copy
-    dstBytes->unk00 = srcBytes->unk00;
-    dstBytes->unk08 = srcBytes->unk08;
-    GStringLH_CopyConstructHelper(&dstBytes->unk10, &srcBytes->unk10);
-    dstBytes->unk18 = srcBytes->unk18;
-    (((Struct_140e34650_dstBytes_2*)dstBytes)->unk20) = srcBytes->unk20;
+    dstBytes->unk00 = srcBytes->nextInChain;
+    dstBytes->unk08 = srcBytes->styleType;
+    GStringLH_CopyConstructHelper(&dstBytes->unk10, &srcBytes->styleName);
+    dstBytes->unk18 = srcBytes->hashValue;
+    (((Struct_140e34650_dstBytes_2*)dstBytes)->style) = srcBytes->style;
     return dst;  // src: GUESS (low)
 }

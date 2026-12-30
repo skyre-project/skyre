@@ -56,7 +56,7 @@ namespace {
 // Struct_1411c1820_nav: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c1820_nav {
     unsigned char _pad_0[0x40];
-    long long extraEdgeInfo;  // 40  src: GUESS (low) (field of BSNavmesh)
+    long long extraEdgeInfo;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     unsigned int extraEdgeInfoCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];

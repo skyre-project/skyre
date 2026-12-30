@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1408e6ab0_src_unk00) == 0x40, "Struct_1408e6ab0_src_
 namespace {
 // Struct_1408e6ab0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e6ab0_src {
-    Struct_1408e6ab0_src_unk00* unk00;  // 00
+    Struct_1408e6ab0_src_unk00* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -68,9 +68,9 @@ extern "C" char sub_1408e6ab0(Struct_1408e6ab0_src* src /* src: GUESS (medium) *
     if (dst->size >= count) {
         unsigned i = 0;  // src: GUESS (medium)
         if (count) {
-            Struct_1408e6ab0_srcRec* srcRec = (Struct_1408e6ab0_srcRec*)src->unk00;  // src: GUESS (medium)
-            char* srcEnd = (char*)src->unk00 + ((unsigned long long)count << 6);  // src: GUESS (medium)
-            if ((char*)src->unk00 != srcEnd) {
+            Struct_1408e6ab0_srcRec* srcRec = (Struct_1408e6ab0_srcRec*)src->entries;  // src: GUESS (medium)
+            char* srcEnd = (char*)src->entries + ((unsigned long long)count << 6);  // src: GUESS (medium)
+            if ((char*)src->entries != srcEnd) {
                 do {
                     Struct_1408e6ab0_dstRec2* dstRec = (Struct_1408e6ab0_dstRec2*)(*(char**)dst + ((unsigned long long)i++ << 6));  // src: GUESS (medium)
                     BSPathingLocation_assign(dstRec, srcRec);
@@ -96,10 +96,10 @@ extern "C" char sub_1408e6ab0(Struct_1408e6ab0_src* src /* src: GUESS (medium) *
     unsigned srcCount = src->count;  // src: GUESS (medium)
     if (!srcCount)
         return 1;
-    char* srcEnd2 = (char*)src->unk00 + ((unsigned long long)srcCount << 6);  // src: GUESS (medium)
-    if ((char*)src->unk00 == srcEnd2)
+    char* srcEnd2 = (char*)src->entries + ((unsigned long long)srcCount << 6);  // src: GUESS (medium)
+    if ((char*)src->entries == srcEnd2)
         return 1;
-    char* srcFields = (char*)&src->unk00->unk38;  // src: GUESS (medium)
+    char* srcFields = (char*)&src->entries->unk38;  // src: GUESS (medium)
     for (;;) {
         Struct_1408e6ab0_dstRec2* dstRec2;  // src: GUESS (medium)
         if (j < dstSize) {

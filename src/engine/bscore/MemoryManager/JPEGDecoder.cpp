@@ -12,8 +12,8 @@ namespace {
 // Struct_1405a3110_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405a3110_vtable {
     unsigned char _pad_0[0xB8];
-    char* unkB8;                        // B8
-    unsigned long long unkC0;           // C0
+    char* cursor;                        // B8  src: GUESS (medium)
+    unsigned long long bufferEnd;           // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a3110_vtable) == 0xC8, "Struct_1405a3110_vtable layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_1405a3110_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405a3110_state {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int canRefill;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x84];
-    void* unkB8;  // B8
+    void* cursor;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a3110_state) == 0xC0, "Struct_1405a3110_state layout");
 }
@@ -100,28 +100,28 @@ char JPEGDecoder::stbi__get_marker() {
         return cached;  // src: GUESS (low)
     }
     state = (Struct_1405a3110_state*)this->context;
-    cursor = ((Struct_1405a3110_vtable*)this->context)->unkB8;
-    if ((unsigned long long)cursor >= ((Struct_1405a3110_vtable*)this->context)->unkC0) {
-        if (!state->unk30)
+    cursor = ((Struct_1405a3110_vtable*)this->context)->cursor;
+    if ((unsigned long long)cursor >= ((Struct_1405a3110_vtable*)this->context)->bufferEnd) {
+        if (!state->canRefill)
             return 0xFF;
         stbi_refill_buffer_a7260(this->context);
-        cursor = (char*)state->unkB8;
+        cursor = (char*)state->cursor;
     }
     byte = *cursor;
-    state->unkB8 = cursor + 1;
+    state->cursor = cursor + 1;
     if (byte == (char)0xFF) {
         // An escaped 0xFF: skip any run of further 0xFF bytes and return the first non-0xFF byte.
         while (1) {
             state2 = (Struct_1405a3110_state*)this->context;
-            cursor2 = ((Struct_1405a3110_vtable*)this->context)->unkB8;
-            if ((unsigned long long)cursor2 >= ((Struct_1405a3110_vtable*)this->context)->unkC0) {
-                if (!state2->unk30)
+            cursor2 = ((Struct_1405a3110_vtable*)this->context)->cursor;
+            if ((unsigned long long)cursor2 >= ((Struct_1405a3110_vtable*)this->context)->bufferEnd) {
+                if (!state2->canRefill)
                     return 0;
                 stbi_refill_buffer_a7260(this->context);
-                cursor2 = (char*)state2->unkB8;
+                cursor2 = (char*)state2->cursor;
             }
             nextByte = *cursor2;
-            state2->unkB8 = cursor2 + 1;
+            state2->cursor = cursor2 + 1;
             if (nextByte != (char)0xFF)
                 return nextByte;  // src: GUESS (low)
         }

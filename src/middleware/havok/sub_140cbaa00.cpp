@@ -15,7 +15,7 @@ namespace {
 // Struct_140cbaa00_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cbaa00_v9_2 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacityAndFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cbaa00_v9_2) == 0x10, "Struct_140cbaa00_v9_2 layout");
 }
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140cbaa00_v9_2) == 0x10, "Struct_140cbaa00_v9_2 layo
 namespace {
 // Struct_140cbaa00_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cbaa00_v9 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long memberClass;                    // 00  src: GUESS (medium)
+    long long elements;                    // 08  src: GUESS (medium)
+    int elementCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cbaa00_v9) == 0x18, "Struct_140cbaa00_v9 layout");
@@ -108,7 +108,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* nativeCtx /* src: GUESS (low) */,
                         sub_140c5b540(hkDataObject_getClass(dataObject, h2), idx, &pr);
                         hkDataClass_dtor(h2);
                     }
-                    if (v8->unk18 == 0x16) ((Struct_140cbaa00_v9_2*)nativeSlot)->unk0C = 0x80000000;
+                    if (v8->unk18 == 0x16) ((Struct_140cbaa00_v9_2*)nativeSlot)->capacityAndFlags = 0x80000000;
                     if (idx > -1 && pr.q)
                         process = true;
                     else if (kind == 0x19 && (v8->unk1C & 0x400) == 0)
@@ -241,31 +241,31 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* nativeCtx /* src: GUESS (low) */,
                         hkDataObject_Value_asArray(holder, hh);
                         char* e0 = hkDataArray_at(hh, buf, 0);
                         char* r = hkDataArray_Value_asObject(e0, h2);
-                        nativeSlot->unk00 = hkDataObjectToNative_getMemberClassAndCheck((char*)nativeCtx, (char*)v8, r);
+                        nativeSlot->memberClass = hkDataObjectToNative_getMemberClassAndCheck((char*)nativeCtx, (char*)v8, r);
                         hkRefPtr_Release(h2);
-                        nativeSlot->unk10 = hkDataArray_getSize(hh);
-                        int esize = hkClass_getObjectSize((char*)nativeSlot->unk00);
-                        int total = esize * nativeSlot->unk10;
+                        nativeSlot->elementCount = hkDataArray_getSize(hh);
+                        int esize = hkClass_getObjectSize((char*)nativeSlot->memberClass);
+                        int total = esize * nativeSlot->elementCount;
                         hkMemoryRouter* blk = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                         hkMemoryAllocator* heap = blk->heap;
                         int sz = total;
                         void* p = heap->bufAlloc(&sz);
-                        *(void**)&nativeSlot->unk08 = p;
+                        *(void**)&nativeSlot->elements = p;
                         hkString_memSet(p, 0, sz);
-                        hkDataObjectToNative_CopyInfoOut_addAlloc(pending, nativeSlot->unk08, esize * nativeSlot->unk10);
+                        hkDataObjectToNative_CopyInfoOut_addAlloc(pending, nativeSlot->elements, esize * nativeSlot->elementCount);
                         int i = 0;
-                        if (nativeSlot->unk10 > 0) {
+                        if (nativeSlot->elementCount > 0) {
                             int off = 0;
                             do {
                                 if (setResult) break;
-                                char* dst = (char*)(long long)off + nativeSlot->unk08;
+                                char* dst = (char*)(long long)off + nativeSlot->elements;
                                 char* e = hkDataArray_at(hh, buf, i);
                                 char* rr = hkDataArray_Value_asObject(e, h2);
                                 setResult = sub_140cbaa00(nativeCtx, dst, rr, pending);
                                 hkRefPtr_Release(h2);
                                 ++i;
                                 off += esize;
-                            } while (i < nativeSlot->unk10);
+                            } while (i < nativeSlot->elementCount);
                         }
                         hkDataArray_dtor(hh);
                         break;

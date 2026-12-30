@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_140e680f0_p) == 0x40, "Struct_140e680f0_p layout");
 namespace {
 // Struct_140e680f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e680f0_a1 {
-    long long unk00;                    // 00
+    long long elements;                    // 00  src: GUESS (medium)
     long long size;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long capacity;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e680f0_a1) == 0x18, "Struct_140e680f0_a1 layout");
 }
@@ -35,18 +35,18 @@ extern "C" void sub_140e680f0(Struct_140e680f0_a1* self /* src: GUESS (medium) *
     unsigned long long unk08 = self->size;
     Struct_140e680f0_a1* object = self;
     if (size >= unk08) {
-        if (size >= (unsigned long long)self->unk10) {
+        if (size >= (unsigned long long)self->capacity) {
             GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve((long long*)self, (long long*)object, size + (size >> 2));
         }
     } else {
-        GConstructorMov_GFxMesh_DestructArray((void*)(self->unk00 + (long long)(size << 6)), unk08 - size);
-        if (size < ((unsigned long long)object->unk10 >> 1)) {
+        GConstructorMov_GFxMesh_DestructArray((void*)(self->elements + (long long)(size << 6)), unk08 - size);
+        if (size < ((unsigned long long)object->capacity >> 1)) {
             GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve((long long*)self, (long long*)object, size);
         }
     }
     object->size = size;
     if (size > unk08) {
-        Struct_140e680f0_p* p = &((Struct_140e680f0_p*)object->unk00)[unk08];
+        Struct_140e680f0_p* p = &((Struct_140e680f0_p*)object->elements)[unk08];
         unsigned long long n = size - unk08;
         do {
             p->unk18 = 0;

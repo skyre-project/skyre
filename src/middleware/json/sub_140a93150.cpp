@@ -13,13 +13,13 @@ namespace {
 // Struct_140a93150_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a93150_self {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* outputStream;                        // 18  src: GUESS (medium)
+    void* indentString;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     unsigned long long length;           // 30  src: GUESS (low)
-    unsigned long long unk38;           // 38
+    unsigned long long indentCapacity;           // 38  src: GUESS (medium)
     unsigned char _pad_40[0x28];
-    unsigned char unk68;  // 68
+    unsigned char styleFlags;  // 68  src: GUESS (medium)
     unsigned char _pad_69[0x7];
 };
 static_assert(sizeof(Struct_140a93150_self) == 0x70, "Struct_140a93150_self layout");
@@ -52,12 +52,12 @@ extern "C" void sub_140a93150(Struct_140a93150_self* writer /* src: GUESS (high)
     Struct_140a93150_self* self = writer;
     Struct_140a873a0* comments = node->unk10;
     if (comments && comments->unk00) {
-        if ((self->unk68 & 2) == 0) {
-            void* stream = std_write_78a60(self->unk18, 0xA);
+        if ((self->styleFlags & 2) == 0) {
+            void* stream = std_write_78a60(self->outputStream, 0xA);
             unsigned long long length = self->length;
-            void* d = &self->unk20;
-            if (self->unk38 >= 0x10)
-                d = self->unk20;
+            void* d = &self->indentString;
+            if (self->indentCapacity >= 0x10)
+                d = self->indentString;
             std_Insert_string(stream, d, length);
             comments = node->unk10;
         }
@@ -80,19 +80,19 @@ extern "C" void sub_140a93150(Struct_140a93150_self* writer /* src: GUESS (high)
         for (;;) {
             unsigned char* end = ((s.cap >= 0x10) ? (unsigned char*)s.u.p : (unsigned char*)s.u.sso) + s.size;
             if (it == end) break;
-            std_write_78a60(self->unk18, *it);
+            std_write_78a60(self->outputStream, *it);
             if (*it == 0xA) {
                 unsigned char* end2 = ((s.cap >= 0x10) ? (unsigned char*)s.u.p : (unsigned char*)s.u.sso) + s.size;
                 if (it != end2 && it[1] == 0x2F) {
-                    void* d = &self->unk20;
-                    if (self->unk38 >= 0x10)
-                        d = self->unk20;
-                    std_Insert_string(self->unk18, d, self->length);
+                    void* d = &self->indentString;
+                    if (self->indentCapacity >= 0x10)
+                        d = self->indentString;
+                    std_Insert_string(self->outputStream, d, self->length);
                 }
             }
             ++it;
         }
-        self->unk68 &= 0xFD;
+        self->styleFlags &= 0xFD;
         if (s.cap >= 0x10) {
             char* orig = s.u.p;
             unsigned long long base = (unsigned long long)orig;

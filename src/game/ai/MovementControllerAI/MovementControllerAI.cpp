@@ -79,7 +79,7 @@ struct Struct_1412130d0_g_tls_index {
 namespace {
 // Struct_141213180_base2_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141213180_base2_el {
-    unsigned char unk00;                // 00
+    unsigned char isActive;                // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];          // 01
 };
 }
@@ -126,7 +126,7 @@ struct Struct_141215690_cursor2 {
 namespace {
 // Struct_141214580_obj_el: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_141214580_obj_el {
-    unsigned long long unk00;  // 00
+    unsigned long long taggedEntry;  // 00  src: GUESS (low)
 };
 }
 
@@ -134,7 +134,7 @@ namespace {
 // Struct_141214580_b1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141214580_b1 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int bufferSize;  // 18  src: GUESS (medium)
 };
 }
 
@@ -142,14 +142,14 @@ namespace {
 // Struct_141214580_b2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141214580_b2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long buffer;  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141214580_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141214580_base_el {
-    char* unk00;                        // 00
+    char* typeName;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -922,7 +922,7 @@ void MovementControllerAI::UpdateSmallDelta(float speed /* src: GUESS (low) */, 
                 char* base = (cap >= 0) ? (char*)this->arbiterStorage : ((char*)&this->arbiterStorage);  // src: GUESS (low) -- entry array
                 unsigned long long ent = ((unsigned long long*)base)[i] & ~1ULL;  // src: GUESS (medium) -- entry pointer
                 char* base2 = (cap >= 0) ? (char*)this->arbiterStorage : ((char*)&this->arbiterStorage);  // src: GUESS (low) -- flag array
-                if (((Struct_141213180_base2_el*)base2)[i].unk00 & 1)
+                if (((Struct_141213180_base2_el*)base2)[i].isActive & 1)
                     ((MovementArbiter*)ent)->UpdateSmallDelta(query.b);
                 ++i;
             } while (i < this->arbitersSize);
@@ -1625,14 +1625,14 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
         for (unsigned int i = 0; i < arr7.base.size; ++i) {
             unsigned int idx = sub_141217010((char*)&((unsigned long long*)arr7.alloc.data)[i]);
             uintptr_t base = get_arr18((uintptr_t)this);
-            uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[idx].unk00 & ~1ULL;
+            uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[idx].taggedEntry & ~1ULL;
             ((void (*)(unsigned long long, unsigned long long))(*(const MovementArbiter_vtbl**)obj)->RegisterWithController)(obj, (uintptr_t)this);
         }
 
         for (unsigned int i = 0; i < arr8.base.size; ++i) {
             unsigned int idx = sub_141217010((char*)&((unsigned long long*)arr8.alloc.data)[i]);
             uintptr_t base = get_arr38((uintptr_t)this);
-            uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[idx].unk00 & ~1ULL;
+            uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[idx].taggedEntry & ~1ULL;
             ((MovementAgent*)obj)->RegisterWithController((void*)this);
         }
 
@@ -1765,8 +1765,8 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
             Pair_141214580* p = (Pair_141214580*)(&((unsigned long long*)arr9.alloc.data)[i]);
             uintptr_t off = 0x20ULL * p->b;
             uintptr_t bufferBase = get_a2_8((uintptr_t)other);
-            uint32_t sz = ((Struct_141214580_b1*)((char*)descriptionBase + off))->unk18;
-            uint64_t buf = ((Struct_141214580_b2*)((char*)bufferBase + off))->unk10;
+            uint32_t sz = ((Struct_141214580_b1*)((char*)descriptionBase + off))->bufferSize;
+            uint64_t buf = ((Struct_141214580_b2*)((char*)bufferBase + off))->buffer;
             StreamRead stream;
             stream.vtbl = vtbl_141ac4320;
             stream.buf1 = buf;
@@ -1782,8 +1782,8 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
             Pair_141214580* p = (Pair_141214580*)(&((unsigned long long*)arr10.alloc.data)[i]);
             uintptr_t off = 0x20ULL * p->b;
             uintptr_t bufferBase = get_a2_118((uintptr_t)other);
-            uint32_t sz = ((Struct_141214580_b1*)((char*)descriptionBase + off))->unk18;
-            uint64_t buf = ((Struct_141214580_b2*)((char*)bufferBase + off))->unk10;
+            uint32_t sz = ((Struct_141214580_b1*)((char*)descriptionBase + off))->bufferSize;
+            uint64_t buf = ((Struct_141214580_b2*)((char*)bufferBase + off))->buffer;
             StreamRead stream;
             stream.vtbl = vtbl_141ac4320;
             stream.buf1 = buf;
@@ -1817,7 +1817,7 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
         for (unsigned int i = 0; i < this->arbitersSize; ++i) {
             strcat_s(dest1, 0x104u, "\t");
             uintptr_t base = get_arr18((uintptr_t)this);
-            uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[i].unk00 & ~1ULL;
+            uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[i].taggedEntry & ~1ULL;
             const char** s = (const char**)((const char***)((MovementArbiter*)obj)->GetArbiterType());  // class: GUESS (confidence: medium) (read, not recorded)
             strcat_s(dest1, 0x104u, *s);
             strcat_s(dest1, 0x104u, "\n");
@@ -1825,7 +1825,7 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
         for (unsigned int i = 0; i < this->agentsSize; ++i) {
             strcat_s(dest1, 0x104u, "\t");
             uintptr_t base = get_arr38((uintptr_t)this);
-            uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[i].unk00 & ~1ULL;
+            uintptr_t obj = *(uintptr_t*)&((Struct_141214580_obj_el*)base)[i].taggedEntry & ~1ULL;
             const char** s = (const char**)((const char***)((MovementAgent*)obj)->GetAgentType());  // class: GUESS (confidence: medium) (read, not recorded)
             strcat_s(dest1, 0x104u, *s);
             strcat_s(dest1, 0x104u, "\n");
@@ -1835,13 +1835,13 @@ unsigned int MovementControllerAI::ActivateSet(Struct_141214580* other /* src: G
         for (unsigned int i = 0; i < other->unk108; ++i) {
             strcat_s(dest2, 0x104u, "\t");
             uintptr_t base = get_a2_8((uintptr_t)other);
-            strcat_s(dest2, 0x104u, ((Struct_141214580_base_el*)base)[i].unk00);
+            strcat_s(dest2, 0x104u, ((Struct_141214580_base_el*)base)[i].typeName);
             strcat_s(dest2, 0x104u, "\n");
         }
         for (unsigned int i = 0; i < other->unk518; ++i) {
             strcat_s(dest2, 0x104u, "\t");
             uintptr_t base = get_a2_118((uintptr_t)other);
-            strcat_s(dest2, 0x104u, ((Struct_141214580_base_el*)base)[i].unk00);
+            strcat_s(dest2, 0x104u, ((Struct_141214580_base_el*)base)[i].typeName);
             strcat_s(dest2, 0x104u, "\n");
         }
     }

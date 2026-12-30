@@ -73,10 +73,10 @@ namespace {
 // Struct_141550d20_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141550d20_rec {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0xB8];          // 90  src: SHAPE (embedded object: address only)
-    int unk148;                         // 148
+    unsigned char effect[0xB8];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int vsConstantCount;                         // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int psConstantCount;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141550d20_rec) == 0x164, "Struct_141550d20_rec layout");
 }
@@ -85,10 +85,10 @@ namespace {
 // Struct_141550d20_rec2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141550d20_rec2 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0xB8];          // 90  src: SHAPE (embedded object: address only)
-    int unk148;                         // 148
+    unsigned char effect[0xB8];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int vsConstantCount;                         // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int psConstantCount;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141550d20_rec2) == 0x164, "Struct_141550d20_rec2 layout");
 }
@@ -97,10 +97,10 @@ namespace {
 // Struct_141550d20_rec3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141550d20_rec3 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0xB8];          // 90  src: SHAPE (embedded object: address only)
-    int unk148;                         // 148
+    unsigned char effect[0xB8];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int vsConstantCount;                         // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int psConstantCount;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141550d20_rec3) == 0x164, "Struct_141550d20_rec3 layout");
 }
@@ -109,10 +109,10 @@ namespace {
 // Struct_141550d20_rec4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141550d20_rec4 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0xB8];          // 90  src: SHAPE (embedded object: address only)
-    int unk148;                         // 148
+    unsigned char effect[0xB8];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int vsConstantCount;                         // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int psConstantCount;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141550d20_rec4) == 0x164, "Struct_141550d20_rec4 layout");
 }
@@ -507,9 +507,9 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     s64 srcEntry = Entry((Struct_1415504c0_Entry_a2*)manager, 58);  // src: GUESS (medium)
     Struct_141550d20_rec* rec = (Struct_141550d20_rec*)(srcEntry - 0x90);  // src: GUESS (medium)
     if (!srcEntry) rec = 0;
-    target->AllocateConstantGroups(rec->unk148 - 1, rec->unk160);
+    target->AllocateConstantGroups(rec->vsConstantCount - 1, rec->psConstantCount);
     ImageSpaceShaderParam_SetPixelConstant_2b1b0(target, 2, g_ImageSpaceEffectHDR_Setup_data, 0x40);
-    long long texEntry = (long long)&rec->unk90;  // src: GUESS (medium)
+    long long texEntry = (long long)&rec->effect;  // src: GUESS (medium)
     if (!rec) texEntry = 0;
     this->SetEffect(0, texEntry, target, 2);
     Struct_14153d860* slot;  // src: GUESS (medium)
@@ -540,7 +540,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     s64 srcEntry2 = Entry((Struct_1415504c0_Entry_a2*)manager, 45);  // src: GUESS (medium)
     Struct_141550d20_rec2* rec2 = (Struct_141550d20_rec2*)(srcEntry2 - 0x90);  // src: GUESS (medium)
     if (!srcEntry2) rec2 = 0;
-    target2->AllocateConstantGroups(rec2->unk148 - 1, rec2->unk160);
+    target2->AllocateConstantGroups(rec2->vsConstantCount - 1, rec2->psConstantCount);
     if (this->effectParams.freeIdx > 2u) {
         Struct_14153d860* arr2 = (Struct_14153d860*)*(long long*)&this->effectParams.data;  // src: GUESS (medium)
         if (target2) {
@@ -554,7 +554,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     }
     ((Struct_14153d860*)this->effectParams.data)->unk10 = target2;
     this->AddEffectInput(2, 1, 2, 4, 5, 0, 1, 0, 0);
-    long long texEntry2 = (long long)&rec2->unk90;  // src: GUESS (medium)
+    long long texEntry2 = (long long)&rec2->effect;  // src: GUESS (medium)
     if (!rec2) texEntry2 = 0;
     ImageSpaceEffect_SetEffect(this, 2, texEntry2, target2, 0);
 
@@ -562,7 +562,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     s64 srcEntry3 = Entry((Struct_1415504c0_Entry_a2*)manager, 46);  // src: GUESS (medium)
     Struct_141550d20_rec3* rec3 = (Struct_141550d20_rec3*)(srcEntry3 - 0x90);  // src: GUESS (medium)
     if (!srcEntry3) rec3 = 0;
-    target3->AllocateConstantGroups(rec3->unk148 - 1, rec3->unk160);
+    target3->AllocateConstantGroups(rec3->vsConstantCount - 1, rec3->psConstantCount);
     Struct_14153d860* slots3;  // src: GUESS (medium)
     if (this->effectParams.freeIdx > 3u) {
         slots3 = (Struct_14153d860*)*(long long*)&this->effectParams.data;
@@ -578,7 +578,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     }
     slots3->unk18 = target3;
     this->AddEffectInput(3, 1, 2, 4, 5, 3, 1, 0, 0);
-    long long texEntry3 = (long long)&rec3->unk90;  // src: GUESS (medium)
+    long long texEntry3 = (long long)&rec3->effect;  // src: GUESS (medium)
     if (!rec3) texEntry3 = 0;
     this->SetEffect(3, texEntry3, target3, 0);
 
@@ -586,7 +586,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     s64 srcEntry4 = Entry((Struct_1415504c0_Entry_a2*)manager, 47);  // src: GUESS (medium)
     Struct_141550d20_rec4* rec4 = (Struct_141550d20_rec4*)(srcEntry4 - 0x90);  // src: GUESS (medium)
     if (!srcEntry4) rec4 = 0;
-    target4->AllocateConstantGroups(rec4->unk148 - 1, rec4->unk160);
+    target4->AllocateConstantGroups(rec4->vsConstantCount - 1, rec4->psConstantCount);
     Struct_14153d860* slots4;  // src: GUESS (medium)
     if (this->effectParams.freeIdx > 4u) {
         slots4 = (Struct_14153d860*)*(long long*)&this->effectParams.data;
@@ -602,7 +602,7 @@ void ImageSpaceEffectDepthOfField::Setup(ImageSpaceManager* a2__p, ImageSpaceEff
     }
     slots4->unk20 = target4;
     this->AddEffectInput_141554550(4, 1, 2, 4, 5, 6, 3, 1, 0, 0, 0);
-    long long texEntry4 = (long long)&rec4->unk90;  // src: GUESS (medium)
+    long long texEntry4 = (long long)&rec4->effect;  // src: GUESS (medium)
     if (!rec4) texEntry4 = 0;
     return (void)(ImageSpaceEffect_SetEffect(this, 4, texEntry4, target4, 0));
 }

@@ -7,9 +7,9 @@ namespace {
 // Struct_1412e0f20_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412e0f20_a1_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char items[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char indexLock[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e0f20_a1_2) == 0x58, "Struct_1412e0f20_a1_2 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_1412e0f20_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412e0f20_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int shardIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x34];
-    long long unk40;  // 40
+    long long itemsEnd;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e0f20_a1) == 0x48, "Struct_1412e0f20_a1 layout");
 }
@@ -29,8 +29,8 @@ namespace {
 // Struct_1412e0f20_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e0f20_c {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long end;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e0f20_c) == 0x18, "Struct_1412e0f20_c layout");
 }
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_1412e0f20_c) == 0x18, "Struct_1412e0f20_c layout");
 namespace {
 // Struct_1412e0f20_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e0f20_v7 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long item;                    // 00  src: GUESS (low)
+    long long control;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412e0f20_v7) == 0x10, "Struct_1412e0f20_v7 layout");
 }
@@ -54,24 +54,24 @@ __forceinline void Leave(void* p) { ((void (*)(void*))bnet_CriticalSection_Unloc
 }
 
 extern "C" void sub_1412e0f20(Struct_1412e0f20_a1* self /* src: GUESS (medium) */, __int64* item /* src: GUESS (medium) */) {
-    char* unk10 = (char*)((Struct_1412e0f20_a1_2*)self)->unk10;
+    char* unk10 = (char*)((Struct_1412e0f20_a1_2*)self)->lock;
     Enter(unk10);
-    char* unk50 = (char*)((Struct_1412e0f20_a1_2*)self)->unk50;
+    char* unk50 = (char*)((Struct_1412e0f20_a1_2*)self)->indexLock;
     Enter(unk50);
-    self = (Struct_1412e0f20_a1*)((char*)self + ((__int64)self->unk08 << 6));
-    Enter(((Struct_1412e0f20_a1_2*)self)->unk10);
-    Struct_1412e0f20_c* c = (Struct_1412e0f20_c*)((Struct_1412e0f20_a1_2*)self)->unk38;
-    Struct_1412e0f20_v7* object = (Struct_1412e0f20_v7*)self->unk40;
-    if (c->unk10 == (__int64)object) {
+    self = (Struct_1412e0f20_a1*)((char*)self + ((__int64)self->shardIndex << 6));
+    Enter(((Struct_1412e0f20_a1_2*)self)->lock);
+    Struct_1412e0f20_c* c = (Struct_1412e0f20_c*)((Struct_1412e0f20_a1_2*)self)->items;
+    Struct_1412e0f20_v7* object = (Struct_1412e0f20_v7*)self->itemsEnd;
+    if (c->capacityEnd == (__int64)object) {
         std_vector_Emplace_reallocate_dbc10(c, object, item);
     } else {
-        object->unk00 = item[0];
-        object->unk08 = item[1];
+        object->item = item[0];
+        object->control = item[1];
         item[0] = 0;
         item[1] = 0;
-        c->unk08 += 0x10;
+        c->end += 0x10;
     }
-    Leave(((Struct_1412e0f20_a1_2*)self)->unk10);
+    Leave(((Struct_1412e0f20_a1_2*)self)->lock);
     Leave(unk50);
     Leave(unk10);
 }

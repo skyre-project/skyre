@@ -12,10 +12,10 @@ namespace {
 // Struct_140f6f670_records: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140f6f670_records {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float w;                        // 04  src: GUESS (medium)
+    float x;                        // 08  src: GUESS (medium)
+    float y;                        // 0C  src: GUESS (medium)
+    float z;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -52,10 +52,10 @@ namespace {
 // Struct_140f6f670_recNext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6f670_recNext {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float w;                        // 04  src: GUESS (medium)
+    float x;                        // 08  src: GUESS (medium)
+    float y;                        // 0C  src: GUESS (medium)
+    float z;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140f6f670_recNext) == 0x18, "Struct_140f6f670_recNext layout");
@@ -138,14 +138,14 @@ void NiRotKey::FillDerivedVals(char* records /* src: GUESS (high) */, unsigned c
             next = cur + 1;
             unsigned offCur = cur * strideInt;  // src: GUESS (medium)
             Struct_140f6f670_recNext* recNext = (Struct_140f6f670_recNext*)(records + (unsigned)(next * strideInt));  // src: GUESS (medium)
-            float dot = recNext->unk08 * ((Struct_140f6f670_records*)((char*)records + offCur))->unk08  // src: GUESS (low)
-                        + recNext->unk04 * ((Struct_140f6f670_records*)((char*)records + offCur))->unk04;  // src: GUESS (medium)
-            dot = dot + recNext->unk0C * ((Struct_140f6f670_records*)((char*)records + offCur))->unk0C;
-            dot = dot + recNext->unk10 * ((Struct_140f6f670_records*)((char*)records + offCur))->unk10;
+            float dot = recNext->x * ((Struct_140f6f670_records*)((char*)records + offCur))->x  // src: GUESS (low)
+                        + recNext->w * ((Struct_140f6f670_records*)((char*)records + offCur))->w;  // src: GUESS (medium)
+            dot = dot + recNext->y * ((Struct_140f6f670_records*)((char*)records + offCur))->y;
+            dot = dot + recNext->z * ((Struct_140f6f670_records*)((char*)records + offCur))->z;
             if (dot < 0.0f) {
                 __m128 tmp;  // src: GUESS (low)
-                __m128 r = _mm_loadu_ps(NiQuaternion_Conjugate(&recNext->unk04, &tmp));  // src: GUESS (low)
-                _mm_storeu_ps(&recNext->unk04, r);
+                __m128 r = _mm_loadu_ps(NiQuaternion_Conjugate(&recNext->w, &tmp));  // src: GUESS (low)
+                _mm_storeu_ps(&recNext->w, r);
             }
             cur = next;
         } while (next < last);

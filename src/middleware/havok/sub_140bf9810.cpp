@@ -19,7 +19,7 @@ namespace {
 // Struct_140bf9810_cs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf9810_cs {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* finishDispatch;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9810_cs) == 0x40, "Struct_140bf9810_cs layout");
 }
@@ -27,10 +27,10 @@ static_assert(sizeof(Struct_140bf9810_cs) == 0x40, "Struct_140bf9810_cs layout")
 namespace {
 // Struct_140bf9810_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf9810_v15 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9810_v15) == 0x18, "Struct_140bf9810_v15 layout");
 }
@@ -38,10 +38,10 @@ static_assert(sizeof(Struct_140bf9810_v15) == 0x18, "Struct_140bf9810_v15 layout
 namespace {
 // Struct_140bf9810_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf9810_v8 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9810_v8) == 0x18, "Struct_140bf9810_v8 layout");
 }
@@ -52,7 +52,7 @@ struct Struct_140bf9810_Value {
     unsigned char _pad_0[0x8];
     unsigned long long queueData;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9810_Value) == 0x20, "Struct_140bf9810_Value layout");
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_140bf9810_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf9810_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9810_result) == 0x20, "Struct_140bf9810_result layout");
 }
@@ -86,14 +86,14 @@ extern "C" unsigned long long* sub_140bf9810(LPCRITICAL_SECTION cs, hkJobQueue__
     char dynamicDataStorage[688];
     Struct_140bf9810_Value* Value = (Struct_140bf9810_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bf9810_v8* queueData = (Struct_140bf9810_v8*)Value->queueData;
-    if ((unsigned long long)queueData < Value->unk18) {
-        queueData->unk00 = str_TtfinishJob;
+    if ((unsigned long long)queueData < Value->streamEnd) {
+        queueData->timerName = str_TtfinishJob;
         unsigned long long t = __rdtsc();
-        queueData->unk08 = t;
-        Value->queueData = (unsigned long long)&queueData->unk10;
+        queueData->timeStamp = t;
+        Value->queueData = (unsigned long long)&queueData->nextCommand;
     }
     char* lockedQueue = (char*)hkJobQueue_lockQueue(cs, dynamicDataStorage);
-    if (!((unsigned int (*)(void*, void*, void*, int*))(((Struct_140bf9810_cs*)cs)->unk38))(cs, lockedQueue, oldJob, jobStatus)) {
+    if (!((unsigned int (*)(void*, void*, void*, int*))(((Struct_140bf9810_cs*)cs)->finishDispatch))(cs, lockedQueue, oldJob, jobStatus)) {
         unsigned int queueIndex = hkJobQueue_getQueueIndexForJob(cs, job);
         if (jobStatus[0])
             hkQueue_hkJobQueue_JobQueueEntry_enqueue((char*)ARRAY_ELEMENT(Struct_140bf9810_v10_el, lockedQueue, ((int)queueIndex + 2 * ((int)queueIndex + 4))), job);
@@ -106,12 +106,12 @@ extern "C" unsigned long long* sub_140bf9810(LPCRITICAL_SECTION cs, hkJobQueue__
     ((void (*)(void*, void*))hkJobQueue_unlockQueue)(cs, lockedQueue);
     Struct_140bf9810_result* result = (Struct_140bf9810_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bf9810_result* savedResult = result;
-    Struct_140bf9810_v15* unk08 = (Struct_140bf9810_v15*)result->unk08;
-    if ((unsigned long long)unk08 < result->unk18) {
-        unk08->unk00 = str_Et;
+    Struct_140bf9810_v15* unk08 = (Struct_140bf9810_v15*)result->streamCursor;
+    if ((unsigned long long)unk08 < result->streamEnd) {
+        unk08->timerName = str_Et;
         unsigned long long t = __rdtsc();
-        unk08->unk08 = t;
-        savedResult->unk08 = (unsigned long long)&unk08->unk10;
+        unk08->timeStamp = t;
+        savedResult->streamCursor = (unsigned long long)&unk08->nextCommand;
     }
     return (unsigned long long*)result;
 }

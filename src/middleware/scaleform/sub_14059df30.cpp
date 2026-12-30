@@ -7,7 +7,7 @@
 namespace {
 // Struct_14059df30_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059df30_e {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     char unk10;  // 10
@@ -22,10 +22,10 @@ static_assert(sizeof(Struct_14059df30_e) == 0x20, "Struct_14059df30_e layout");
 namespace {
 // Struct_14059df30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059df30_self {
-    Struct_14059df30_e* unk00;          // 00
-    unsigned int unk08;                 // 08
+    Struct_14059df30_e* entries;          // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14059df30_self) == 0x18, "Struct_14059df30_self layout");
@@ -70,10 +70,10 @@ extern "C" unsigned sub_14059df30(Struct_14059df30_self* arrayOwner /* src: GUES
     ArrFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = self;
-    unsigned idx = BSTArrayBase_AddUninitialized(&self->unk10, (IAllocatorFunctor*)&f, self->unk08, 0x20);
+    unsigned idx = BSTArrayBase_AddUninitialized(&self->count, (IAllocatorFunctor*)&f, self->capacity, 0x20);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-    Struct_14059df30_e* e = &self->unk00[(size_t)idx];
-    e->unk00 = 0;
+    Struct_14059df30_e* e = &self->entries[(size_t)idx];
+    e->name = 0;
     e->unk08 = 0;
     const char* fallbackName = str_Empty_19;
     if (src->fallbackName)

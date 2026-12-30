@@ -36,7 +36,7 @@ namespace {
 // Struct_1411f1030_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411f1030_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -44,14 +44,14 @@ namespace {
 // Struct_1411f12b0_payload: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411f12b0_payload {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1411f1030_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f1030_elem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f1030_elem) == 0xC, "Struct_1411f1030_elem layout");
 }
@@ -59,10 +59,10 @@ namespace {
 // Struct_1411f1030_dstSecond: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f1030_dstSecond {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f1030_dstSecond) == 0x20, "Struct_1411f1030_dstSecond layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_1411f1580_listB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f1580_listB {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f1580_listB) == 0x14, "Struct_1411f1580_listB layout");
 }
@@ -133,11 +133,11 @@ namespace {
 // Struct_1411f1580_scrap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f1580_scrap {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* navmeshInfos;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int navmeshInfoCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
-    char* unk28;  // 28
+    char* infoHolders;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f1580_scrap) == 0x30, "Struct_1411f1580_scrap layout");
 }
@@ -184,7 +184,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(Struct_14036d610* self /* sr
             u64 left = n;  // src: GUESS (medium) -- elements left to release
             do {
                 Struct_1411f1030_elem* elem = (Struct_1411f1030_elem*)*elems;  // src: GUESS (medium) -- element being released
-                if (elem && _InterlockedExchangeAdd((volatile long*)&elem->unk08, -1) == 1) ((PolymorphicObject*)elem)->DeletingDtor(1);
+                if (elem && _InterlockedExchangeAdd((volatile long*)&elem->refCount, -1) == 1) ((PolymorphicObject*)elem)->DeletingDtor(1);
                 ++elems;
                 --left;
             } while (left);
@@ -213,7 +213,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(Struct_14036d610* self /* sr
     Functor secondFunctor;  // src: GUESS (medium) -- functor for second array reserve
     secondFunctor.vt = vtbl_1417efb40;
     secondFunctor.arr = dstSecond;
-    BSTArrayBase_SetAllocSize(&dstSecond->unk18, &secondFunctor, dstSecond->unk10, self->unk38, 8);
+    BSTArrayBase_SetAllocSize(&dstSecond->count, &secondFunctor, dstSecond->capacity, self->unk38, 8);
     unsigned srcCount = self->unk38;  // src: GUESS (medium) -- object count of source second array
     unsigned i = srcCount - 1;  // src: GUESS (medium) -- back-to-front index
     if (srcCount) {
@@ -228,11 +228,11 @@ bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(Struct_14036d610* self /* sr
             Functor f;  // src: GUESS (medium) -- functor for slot grow
             f.vt = vtbl_1417efb40;
             f.arr = dstSecond;
-            unsigned slot2 = BSTArrayBase_AddUninitialized(&dstSecond->unk18, &f, dstSecond->unk10, 8);  // src: GUESS (medium) -- destination slot
+            unsigned slot2 = BSTArrayBase_AddUninitialized(&dstSecond->count, &f, dstSecond->capacity, 8);  // src: GUESS (medium) -- destination slot
             f.vt = vtbl_1417e1408;
             if (slot2 != 0xFFFFFFFFu) {
-                ((char**)dstSecond->unk08)[slot2] = res.p;
-                if (res.p) _InterlockedIncrement((volatile long*)&((Struct_1411f1030_p*)res.p)->unk08[0]);
+                ((char**)dstSecond->entries)[slot2] = res.p;
+                if (res.p) _InterlockedIncrement((volatile long*)&((Struct_1411f1030_p*)res.p)->refCount[0]);
             }
             if (--i == 0xFFFFFFFFu) return ok;
         }
@@ -243,7 +243,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(Struct_14036d610* self /* sr
 namespace {
 // Struct_1411f12b0_pathNodes_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1411f12b0_pathNodes_a {
-    unsigned long long unk00[1];  // 00
+    unsigned long long navmeshInfos[1];  // 00  src: GUESS (medium)
 };
 }
 
@@ -285,7 +285,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src:
                     ((unsigned long long*)out->unk28)[slot] = *(unsigned long long*)(srcPayloads + byteOff);
                     char* payload = *(char**)(srcPayloads + byteOff);  // src: GUESS (medium) ref-counted payload
                     if (payload)
-                        _InterlockedIncrement((volatile long*)&((Struct_1411f12b0_payload*)payload)->unk08[0]);
+                        _InterlockedIncrement((volatile long*)&((Struct_1411f12b0_payload*)payload)->refCount[0]);
                 }
                 byteOff += 8;
                 --remaining;
@@ -307,7 +307,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src:
                     ((unsigned long long*)out->unk28)[slot] = *(unsigned long long*)(pathPayloads + tailOff);
                     char* payload = *(char**)(pathPayloads + tailOff);  // src: GUESS (medium) ref-counted payload
                     if (payload)
-                        _InterlockedIncrement((volatile long*)&((Struct_1411f12b0_payload*)payload)->unk08[0]);
+                        _InterlockedIncrement((volatile long*)&((Struct_1411f12b0_payload*)payload)->refCount[0]);
                 }
                 tailOff += 8;
                 --tailRemain;
@@ -317,7 +317,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src:
         }
         unsigned slot = reserve((char*)out);  // src: GUESS (low)
         if (slot != 0xFFFFFFFFu)
-            ((unsigned long long*)out->unk08)[slot] = ((Struct_1411f12b0_pathNodes_a*)pathNodes)->unk00[lastIdx];
+            ((unsigned long long*)out->unk08)[slot] = ((Struct_1411f12b0_pathNodes_a*)pathNodes)->navmeshInfos[lastIdx];
     }
     BSScrapNavmeshInfoPath_dtor(&path);
     return built;  // src: GUESS (low)
@@ -336,11 +336,11 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
     bool ok = BSPrecomputedNavmeshInfoPathUtils_ReversePath(srcList, scrap);
     if (ok) {
         u64 bPrefix = 0;  // src: GUESS (medium)
-        unsigned bCount = ((Struct_1411f1580_listB*)listB)->unk10;  // src: GUESS (medium)
+        unsigned bCount = ((Struct_1411f1580_listB*)listB)->count;  // src: GUESS (medium)
         unsigned bKeepEnd = bCount;  // src: GUESS (low)
         unsigned aTail = listA->unk18;  // src: GUESS (medium)
         u64 scrapIdx = 0;  // src: GUESS (medium)
-        unsigned scrapCount = ((Struct_1411f1580_scrap*)scrap)->unk18;  // src: GUESS (medium)
+        unsigned scrapCount = ((Struct_1411f1580_scrap*)scrap)->navmeshInfoCount;  // src: GUESS (medium)
         unsigned bEnd = bCount;  // src: GUESS (medium)
         if (bCount) {
             do {
@@ -356,10 +356,10 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
         if (bEnd > overlapStart) {
             unsigned bIdx;  // src: GUESS (medium)
             do {
-                if ((unsigned)scrapIdx >= ((Struct_1411f1580_scrap*)scrap)->unk18)
+                if ((unsigned)scrapIdx >= ((Struct_1411f1580_scrap*)scrap)->navmeshInfoCount)
                     break;
                 bIdx = bEnd - 1;
-                if (((u64*)*listB)[bIdx] != ((u64*)((Struct_1411f1580_scrap*)scrap)->unk08)[scrapIdx])
+                if (((u64*)*listB)[bIdx] != ((u64*)((Struct_1411f1580_scrap*)scrap)->navmeshInfos)[scrapIdx])
                     break;
                 --bEnd;
                 scrapIdx = (unsigned)(scrapIdx + 1);
@@ -401,11 +401,11 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
         if (scrapEnd < scrapLast) {
             u64 off = 8ull * scrapEnd;  // src: GUESS (low)
             for (u64 left = scrapLast - scrapEnd; left; --left, off += 8) {  // src: GUESS (low)
-                char* src1 = ((Struct_1411f1580_scrap*)scrap)->unk08;  // src: GUESS (low)
+                char* src1 = ((Struct_1411f1580_scrap*)scrap)->navmeshInfos;  // src: GUESS (low)
                 unsigned s = slot((char*)out);  // src: GUESS (low)
                 if (s != 0xFFFFFFFFu)
                     ((u64*)*(char**)&out->unk08)[s] = *(u64*)(src1 + off);
-                char* src2 = ((Struct_1411f1580_scrap*)scrap)->unk28;  // src: GUESS (low)
+                char* src2 = ((Struct_1411f1580_scrap*)scrap)->infoHolders;  // src: GUESS (low)
                 s = slot((char*)out + offsetof(Struct_14036d610, unk20));
                 if (s != 0xFFFFFFFFu) {
                     ((u64*)*(char**)&out->unk28)[s] = *(u64*)(src2 + off);
@@ -414,7 +414,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
             }
             scrapLast = scrapCount - 1;
         }
-        Opaque_1411f1580_last* last = (Opaque_1411f1580_last*)((Struct_1411f1580_scrap*)scrap)->unk08;  // src: GUESS (medium)
+        Opaque_1411f1580_last* last = (Opaque_1411f1580_last*)((Struct_1411f1580_scrap*)scrap)->navmeshInfos;  // src: GUESS (medium)
         unsigned s = slot((char*)out);  // src: GUESS (low)
         if (s != 0xFFFFFFFFu)
             ((u64*)*(char**)&out->unk08)[s] = ((u64*)last)[scrapLast];

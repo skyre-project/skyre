@@ -27,7 +27,7 @@ namespace {
 // Struct_140dd0340_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd0340_unkF0 {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* pHeap;  // 520  src: GUESS (low) (field of GASGlobalContext)
 };
 static_assert(sizeof(Struct_140dd0340_unkF0) == 0x528, "Struct_140dd0340_unkF0 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140dd0340_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd0340_ctx2 {
     unsigned char _pad_0[0xF0];
-    Struct_140dd0340_ctx2_unkF0* unkF0;  // F0
+    Struct_140dd0340_ctx2_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
 };
 static_assert(sizeof(Struct_140dd0340_ctx2) == 0xF8, "Struct_140dd0340_ctx2 layout");
 }
@@ -81,25 +81,25 @@ namespace {
 // Struct_140dd0340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd0340_a1 {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float matrixA;                        // 08  src: GUESS (medium)
+    float matrixC;                        // 0C  src: GUESS (medium)
+    float matrixTx;                        // 10  src: GUESS (medium)
+    float matrixB;                        // 14  src: GUESS (medium)
+    float matrixD;                        // 18  src: GUESS (medium)
+    float matrixTy;                        // 1C  src: GUESS (medium)
+    float rectLeft;                        // 20  src: GUESS (medium)
+    float rectTop;                        // 24  src: GUESS (medium)
+    float rectRight;                        // 28  src: GUESS (medium)
+    float rectBottom;                        // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     void* fontSrc;                        // 38  src: GUESS (low)
-    unsigned long long unk40;           // 40
+    unsigned long long indexInRun;           // 40  src: GUESS (medium)
     float heightVal;                        // 48  src: GUESS (low)
     int colorInt;                          // 4C  src: GUESS (low)
     unsigned char sel;                // 50  src: GUESS (low)
     unsigned char _pad_51[0x7];
     Struct_140dd0340_a1_unk58* context;   // 58  src: GUESS (low)
-    void* unk60;                        // 60
+    void* resultArray;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd0340_a1) == 0x68, "Struct_140dd0340_a1 layout");
 }
@@ -164,7 +164,7 @@ __forceinline void SetMemberCStr(char* obj, char* ctx, const char* name, GASValu
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) */) {
     GASEnvironment* ctx = (GASEnvironment*)runState->context;
-    void* heap = ((Struct_140dd0340_unkF0*)(*(int64_t*)&ctx->StringContext_pContext))->unk520;
+    void* heap = ((Struct_140dd0340_unkF0*)(*(int64_t*)&ctx->StringContext_pContext))->pHeap;
     typedef void** (*AllocFn)(void*, size_t, unsigned);
     void** mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x68, 0);
     GASObject* obj = (GASObject*)(mem ? (char*)GASObject_ctor_10f50(mem, ctx) : nullptr);
@@ -173,7 +173,7 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
     GASValue val2;
     char flagsSlot;
 
-    val1.u.i32 = runState->unk40;
+    val1.u.i32 = runState->indexInRun;
     val1.type = 4;
     SetMemberBuiltin((char*)obj, (char*)runState->context, "indexInRun", 10, &val1, &flagsSlot);
 
@@ -209,7 +209,7 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
     (*(SetFnRaw*)((Struct_140dd0340_unk20*)obj->objectInterfaceVtable)->unk18)(
         (char*)&obj->objectInterfaceVtable,
         (char*)ctx2,
-        (char*)&ctx2->unkF0->unk408,
+        (char*)&ctx2->StringContext_pContext->unk408,
         &val1,
         &flagsSlot);
 
@@ -221,52 +221,52 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
 
     float scale = kFloat_20;
 
-    double ma = runState->unk08 / scale;
+    double ma = runState->matrixA / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = ma;
     val1.type = 3;
     SetMemberCStr((char*)obj, (char*)runState->context, "matrix_a", &val1, &flagsSlot);
 
-    double mb = runState->unk14 / scale;
+    double mb = runState->matrixB / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = mb;
     val1.type = 3;
     SetMemberCStr((char*)obj, (char*)runState->context, "matrix_b", &val1, &flagsSlot);
 
-    double mc = runState->unk0C / scale;
+    double mc = runState->matrixC / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = mc;
     val1.type = 3;
     SetMemberCStr((char*)obj, (char*)runState->context, "matrix_c", &val1, &flagsSlot);
 
-    double md = runState->unk18 / scale;
+    double md = runState->matrixD / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = md;
     val1.type = 3;
     SetMemberCStr((char*)obj, (char*)runState->context, "matrix_d", &val1, &flagsSlot);
 
-    double mtx = runState->unk10 / scale;
+    double mtx = runState->matrixTx / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = mtx;
     val1.type = 3;
     SetMemberCStr((char*)obj, (char*)runState->context, "matrix_tx", &val1, &flagsSlot);
 
-    double mty = runState->unk1C / scale;
+    double mty = runState->matrixTy / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = mty;
     val1.type = 3;
     SetMemberCStr((char*)obj, (char*)runState->context, "matrix_ty", &val1, &flagsSlot);
 
-    float c0x_raw = runState->unk20;
-    float c0y_raw = runState->unk2C;
-    float c1x_raw = runState->unk28;
-    float c2y_raw = runState->unk24;
+    float c0x_raw = runState->rectLeft;
+    float c0y_raw = runState->rectBottom;
+    float c1x_raw = runState->rectRight;
+    float c2y_raw = runState->rectTop;
 
     float c0x_f = c0x_raw / scale;
     double c0x_d = c0x_f;
@@ -323,7 +323,7 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
     SetMemberCStr((char*)obj, (char*)runState->context, "corner3y", &val1, &flagsSlot);
 
     unsigned char* elementSlot = GASValue_ctor_0bb00(&val2.type, (char*)obj);
-    GASArrayObject_PushBack_6cd40((char*)runState->unk60, (char*)elementSlot);
+    GASArrayObject_PushBack_6cd40((char*)runState->resultArray, (char*)elementSlot);
     GASValue_dtor((char*)&val2);
     GASValue_dtor((char*)&val1);
 

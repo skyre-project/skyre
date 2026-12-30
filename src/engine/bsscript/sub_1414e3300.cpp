@@ -7,12 +7,12 @@ namespace {
 // Struct_1414e3300_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e3300_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int capacity;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
+    unsigned int lastFree;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* scrapHeap;                        // 18  src: GUESS (medium)
+    char* entries;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e3300_self) == 0x28, "Struct_1414e3300_self layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_1414e3300_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e3300_elem {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* function;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e3300_elem) == 0x18, "Struct_1414e3300_elem layout");
 }
@@ -34,16 +34,16 @@ extern "C" void EmptyFunction_e4160(void* p, void* q);  // 1414e4160
 #define EHCALL(x) try { x; } catch (...) { throw; }
 
 extern "C" void sub_1414e3300(char* self /* src: GUESS (high) */) {
-    char* elem = ((Struct_1414e3300_self*)self)->unk20;  // src: GUESS (medium) first array element
+    char* elem = ((Struct_1414e3300_self*)self)->entries;  // src: GUESS (medium) first array element
     if (elem) {
-        unsigned remaining = ((Struct_1414e3300_self*)self)->unk04;  // src: GUESS (medium) element count
+        unsigned remaining = ((Struct_1414e3300_self*)self)->capacity;  // src: GUESS (medium) element count
         if (remaining) {
             do {
                 --remaining;
-                if (((Struct_1414e3300_elem*)elem)->unk10) {
-                    EHCALL(EmptyFunction_e4160(elem, (char*)&((Struct_1414e3300_elem*)elem)->unk08));
-                    ((Struct_1414e3300_elem*)elem)->unk10 = 0;
-                    BSScript__Internal__NativeFunctionStub* sharedRef = (BSScript__Internal__NativeFunctionStub*)((Struct_1414e3300_elem*)elem)->unk08;  // src: GUESS (medium) refcounted sub-object [retyped sharedRef -> BSScript__Internal__NativeFunctionStub: GUESS (confidence: medium), read off the code]
+                if (((Struct_1414e3300_elem*)elem)->next) {
+                    EHCALL(EmptyFunction_e4160(elem, (char*)&((Struct_1414e3300_elem*)elem)->function));
+                    ((Struct_1414e3300_elem*)elem)->next = 0;
+                    BSScript__Internal__NativeFunctionStub* sharedRef = (BSScript__Internal__NativeFunctionStub*)((Struct_1414e3300_elem*)elem)->function;  // src: GUESS (medium) refcounted sub-object [retyped sharedRef -> BSScript__Internal__NativeFunctionStub: GUESS (confidence: medium), read off the code]
                     if (sharedRef) {
                         // Last reference: drop it through the object's vtable slot 0.
                         if (_InterlockedExchangeAdd((volatile long*)&sharedRef->_refCount, -1) == 1)
@@ -53,14 +53,14 @@ extern "C" void sub_1414e3300(char* self /* src: GUESS (high) */) {
                 }
                 elem += 0x18;
             } while (remaining);
-            elem = ((Struct_1414e3300_self*)self)->unk20;
+            elem = ((Struct_1414e3300_self*)self)->entries;
         }
-        EHCALL(ScrapHeap_Deallocate(((Struct_1414e3300_self*)self)->unk18, (u64)elem));
-        *(u64*)&((Struct_1414e3300_self*)self)->unk04 = 0;
-        ((Struct_1414e3300_self*)self)->unk20 = 0;
-        ((Struct_1414e3300_self*)self)->unk0C = 0;
+        EHCALL(ScrapHeap_Deallocate(((Struct_1414e3300_self*)self)->scrapHeap, (u64)elem));
+        *(u64*)&((Struct_1414e3300_self*)self)->capacity = 0;
+        ((Struct_1414e3300_self*)self)->entries = 0;
+        ((Struct_1414e3300_self*)self)->lastFree = 0;
     } else {
-        *(u64*)&((Struct_1414e3300_self*)self)->unk04 = 0;
-        ((Struct_1414e3300_self*)self)->unk0C = 0;
+        *(u64*)&((Struct_1414e3300_self*)self)->capacity = 0;
+        ((Struct_1414e3300_self*)self)->lastFree = 0;
     }
 }

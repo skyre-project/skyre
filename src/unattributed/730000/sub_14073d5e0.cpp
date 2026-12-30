@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_14073d5e0_refA_unk00) == 0x78, "Struct_14073d5e0_ref
 namespace {
 // Struct_14073d5e0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073d5e0_refA {
-    Struct_14073d5e0_refA_unk00* unk00;  // 00
+    Struct_14073d5e0_refA_unk00* actor;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073d5e0_refA) == 0x8, "Struct_14073d5e0_refA layout");
 }
@@ -171,24 +171,24 @@ extern "C" unsigned int sub_14073d5e0(MountInteraction* mountInteraction /* src:
                                       Struct_14073d5e0_refA* refA /* src: GUESS (low) */,
                                       Struct_14073d5e0_refA* refB /* src: GUESS (low) */) {
     unsigned int resultCode = 2;  // src: GUESS (medium)
-    if (refA->unk00 && refB->unk00) {
-        char* refBNode = (*(char* (**)(char*))(*(void***)refB->unk00 + 0x70))((char*)refB->unk00);  // src: GUESS (medium)
-        NiAVObject* refANode = (NiAVObject*)((*(char* (**)(char*))(*(void***)refA->unk00 + 0x70))((char*)refA->unk00));  // src: GUESS (medium)
+    if (refA->actor && refB->actor) {
+        char* refBNode = (*(char* (**)(char*))(*(void***)refB->actor + 0x70))((char*)refB->actor);  // src: GUESS (medium)
+        NiAVObject* refANode = (NiAVObject*)((*(char* (**)(char*))(*(void***)refA->actor + 0x70))((char*)refA->actor));  // src: GUESS (medium)
         if (!refBNode || !refANode)
             return 1;
 
         unsigned int tmpHandle = 0;
-        unsigned int refBLayer = *((unsigned short*)Actor_GetCollisionFilter((char*)refB->unk00, &tmpHandle) + 1);  // src: GUESS (low)
+        unsigned int refBLayer = *((unsigned short*)Actor_GetCollisionFilter((char*)refB->actor, &tmpHandle) + 1);  // src: GUESS (low)
 
         {
             SmartPtr sp((RefObj*)mountInteraction);
-            ExtraDataList_SetInteraction((char*)&refB->unk00->unk70, (long long*)&sp.p);
+            ExtraDataList_SetInteraction((char*)&refB->actor->unk70, (long long*)&sp.p);
         }
 
         if (refBLayer)
             bhkUtilFunctions::SetLayerAndGroup(refANode, 0x21, refBLayer);
 
-        long long graphVar = Actor_GetNodeFromBodyPart((char*)refB->unk00, 5u);  // src: GUESS (medium)
+        long long graphVar = Actor_GetNodeFromBodyPart((char*)refB->actor, 5u);  // src: GUESS (medium)
         if (!graphVar) {
             FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (high)
             char* copyVarObj = (*(char* (**)(char*, char*))(*(void***)refBNode + 0x2a))(refBNode, (char*)fixedStrings + 0x2a0);  // src: GUESS (low)
@@ -199,19 +199,19 @@ extern "C" unsigned int sub_14073d5e0(MountInteraction* mountInteraction /* src:
                 return resultCode;  // src: GUESS (low)
         }
 
-        if (TESObjectREFRSync_Add((char*)refA->unk00, (char*)refB->unk00, graphVar, (long long)NiTransform_IDENTITY, 0)) {  // graphVar is a pointer: passed whole (was cast to int)
+        if (TESObjectREFRSync_Add((char*)refA->actor, (char*)refB->actor, graphVar, (long long)NiTransform_IDENTITY, 0)) {  // graphVar is a pointer: passed whole (was cast to int)
             resultCode = 0;
             SmartPtr refBObject;
             SmartPtr refAObject;
-            char* refBSubobject = (char*)&refB->unk00->unk38;
+            char* refBSubobject = (char*)&refB->actor->unk38;
             if ((*(unsigned char (**)(char*, RefObj**))(*(void***)refBSubobject + 2))(refBSubobject, &refBObject.p)) {
-                char* refASubobject = (char*)&refA->unk00->unk38;
+                char* refASubobject = (char*)&refA->actor->unk38;
                 if ((*(unsigned char (**)(char*, RefObj**))(*(void***)refASubobject + 2))(refASubobject, &refAObject.p)) {
-                    IntChannel* firstChannel = new IntChannel(((char*)refB->unk00));
+                    IntChannel* firstChannel = new IntChannel(((char*)refB->actor));
                     ChannelArray* arr = (ChannelArray*)&mountInteraction->copyOnMountChannelA;
                     PushChannel(arr, firstChannel);
 
-                    FloatChannel* secondChannel = new FloatChannel(((char*)refB->unk00));
+                    FloatChannel* secondChannel = new FloatChannel(((char*)refB->actor));
                     PushChannel(arr, secondChannel);
 
                     sub_140bc0e70((char*)refBObject.p, &refAObject.p, (char*)&mountInteraction->copyOnMountChannelA);

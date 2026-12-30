@@ -10,7 +10,7 @@ namespace {
 // Struct_140bccea0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bccea0_unk00 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140bccea0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bccea0_a1 {
     unsigned char _pad_0[0x243];
-    unsigned char unk243[0x5];  // 243  src: SHAPE (embedded object: address only)
+    unsigned char isIgnoringEvents[0x5];  // 243  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bccea0_a1) == 0x248, "Struct_140bccea0_a1 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140bccea0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bccea0_v18 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bccea0_v18) == 0x10, "Struct_140bccea0_v18 layout");
 }
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140bccea0_v18) == 0x10, "Struct_140bccea0_v18 layout
 namespace {
 // Struct_140bccea0_unk08_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bccea0_unk08_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char tag[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140bccea0_unk08_el) == 0x10, "Struct_140bccea0_unk08_el layout");
@@ -52,7 +52,7 @@ namespace {
 // Struct_140bccea0_v6_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bccea0_v6_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char head[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bccea0_v6_2) == 0x10, "Struct_140bccea0_v6_2 layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140bccea0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bccea0_src {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bccea0_src) == 0x10, "Struct_140bccea0_src layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140bccea0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bccea0_obj {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long text;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bccea0_obj) == 0x18, "Struct_140bccea0_obj layout");
 }
@@ -79,9 +79,9 @@ namespace {
 // Struct_140bccea0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bccea0_v7 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idTable;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idHashMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bccea0_v7) == 0x28, "Struct_140bccea0_v7 layout");
 }
@@ -109,10 +109,10 @@ namespace {
 // Struct_140bccea0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bccea0_a3 {
     unsigned char _pad_0[0x8];
-    Struct_140bccea0_a3_unk08* unk08;   // 08
-    unsigned int unk10;                 // 10
+    Struct_140bccea0_a3_unk08* events;   // 08  src: GUESS (medium)
+    unsigned int eventCapacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int eventCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bccea0_a3) == 0x20, "Struct_140bccea0_a3 layout");
@@ -122,7 +122,7 @@ namespace {
 // Struct_140bccea0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bccea0_v6 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int eventCount;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bccea0_v6) == 0x18, "Struct_140bccea0_v6 layout");
 }
@@ -181,18 +181,18 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
     BShkbAnimationGraph* const self_ = (BShkbAnimationGraph*)self;
     Struct_140bccea0_v6* queue = (Struct_140bccea0_v6*)(long long)context->unk18;
     if (!queue) {
-        queue = (Struct_140bccea0_v6*)((Struct_140bccea0_unk00*)context->unk00)->unk80;
+        queue = (Struct_140bccea0_v6*)((Struct_140bccea0_unk00*)context->unk00)->eventQueue;
         if (!queue)
             return;
     }
-    if (*(char*)&self->unk243) {
-        *(long long*)((Struct_140bccea0_v6_2*)queue)->unk0C = 0;
-        queue->unk14 = 0;
+    if (*(char*)&self->isIgnoringEvents) {
+        *(long long*)((Struct_140bccea0_v6_2*)queue)->head = 0;
+        queue->eventCount = 0;
         return;
     }
     Queue q;
     unsigned short innerIndex = 0;
-    int unk14 = queue->unk14;
+    int unk14 = queue->eventCount;
     if (unk14) {
         do {
             if (innerIndex >= 5u)
@@ -202,11 +202,11 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
                 hkbEventQueue_enqueueAll(&q, queue, 0);
             hkbBehaviorGraph_handleEvents(*(long long*)&self_->behaviorGraph, (long long)context, (long long*)queue);
             ++innerIndex;
-            unk14 = queue->unk14;
+            unk14 = queue->eventCount;
         } while (unk14);
         if (unk14) {
-            *(long long*)((Struct_140bccea0_v6_2*)queue)->unk0C = 0;
-            queue->unk14 = 0;
+            *(long long*)((Struct_140bccea0_v6_2*)queue)->head = 0;
+            queue->eventCount = 0;
         }
     }
     if (eventQueue)
@@ -226,7 +226,7 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
                 Struct_140bccea0_src* src = (Struct_140bccea0_src*)&((Struct_140bccea0_data_el*)q.data)[head++];
                 eventRecord.idx = ((int*)src)[0];
                 eventRecord.pad = ((int*)src)[1];
-                eventRecord.obj = src->unk08;
+                eventRecord.obj = src->payload;
             }
             if (head == (int)q.cap)
                 head = 0;
@@ -238,14 +238,14 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
                 if (q.flag) {
                     index = eventRecord.idx;
                     if (eventRecord.idx >= 0) {
-                        index = (unsigned)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&ptr->unk20, eventRecord.idx + 1, -1);
+                        index = (unsigned)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&ptr->idHashMap, eventRecord.idx + 1, -1);
                         count = q.count;
                         head = q.head;
                     }
                 } else {
                     index = eventRecord.idx;
                     if (eventRecord.idx >= 0)
-                        index = ((unsigned*)ptr->unk10)[eventRecord.idx];
+                        index = ((unsigned*)ptr->idTable)[eventRecord.idx];
                 }
             } else {
                 index = eventRecord.idx;
@@ -253,7 +253,7 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
             if (index < self_->projectDBData->eventNames.size) {
                 const char* eventName;
                 if (eventRecord.obj)
-                    eventName = (const char*)(((Struct_140bccea0_obj*)eventRecord.obj)->unk10 & 0xfffffffffffffffeull);
+                    eventName = (const char*)(((Struct_140bccea0_obj*)eventRecord.obj)->text & 0xfffffffffffffffeull);
                 else
                     eventName = str_Empty_19;
                 FStr s(eventName);
@@ -263,12 +263,12 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
                 void* fn[2];
                 fn[0] = vtbl_1417efb40;
                 fn[1] = eventQueue;
-                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&eventQueue->unk18, (IAllocatorFunctor*)fn, eventQueue->unk10, 0x10);
+                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&eventQueue->eventCount, (IAllocatorFunctor*)fn, eventQueue->eventCapacity, 0x10);
                 fn[0] = vtbl_1417e1408;
                 if (slotIndex != 0xffffffffu) {
-                    Struct_140bccea0_v18* unk00 = (Struct_140bccea0_v18*)((Struct_140bccea0_unk08_el*)eventQueue->unk08)[slotIndex].unk00;
+                    Struct_140bccea0_v18* unk00 = (Struct_140bccea0_v18*)((Struct_140bccea0_unk08_el*)eventQueue->events)[slotIndex].tag;
                     BSFixedString_ctor_b1040((void**)unk00, &((void**)data)[index]);
-                    BSFixedString_ctor_b1040((void**)&unk00->unk08, (void* const*)&s.p);
+                    BSFixedString_ctor_b1040((void**)&unk00->payload, (void* const*)&s.p);
                 }
                 count = q.count;
                 head = q.head;

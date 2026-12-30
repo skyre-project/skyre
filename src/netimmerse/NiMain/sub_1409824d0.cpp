@@ -19,7 +19,7 @@ namespace {
 // Struct_1409824d0_star: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409824d0_star {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409824d0_star) == 0xC, "Struct_1409824d0_star layout");
 }
@@ -27,10 +27,10 @@ static_assert(sizeof(Struct_1409824d0_star) == 0xC, "Struct_1409824d0_star layou
 namespace {
 // Struct_1409824d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409824d0_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* storage;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char itemCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409824d0_arr) == 0x18, "Struct_1409824d0_arr layout");
 }
@@ -40,11 +40,11 @@ namespace {
 struct Struct_1409824d0_ln {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int refCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     char* line;                        // 20  src: GUESS (low)
-    char* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    char* starNode;                        // 28  src: GUESS (medium)
+    unsigned int childIndex;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1409824d0_ln) == 0x38, "Struct_1409824d0_ln layout");
@@ -59,10 +59,10 @@ namespace {
 // Struct_1409824d0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409824d0_b {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x20];          // 30  src: SHAPE (embedded object: address only)
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    unsigned char statNodes[0x20];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* parentNode;                        // 50  src: GUESS (medium)
+    void* starModel;                        // 58  src: GUESS (medium)
+    void* lineModel;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409824d0_b) == 0x68, "Struct_1409824d0_b layout");
 }
@@ -123,12 +123,12 @@ inline void releaseNi(char* p) {
 extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (medium) (constellation builder, a1) */, BGSSkillPerkTreeNode* rec /* src: GUESS (medium) (perk-grid record) */) {
     if (!rec || !(*(uint64_t*)&rec->perk))
         return 1;
-    Struct_1409824d0_star* star = (Struct_1409824d0_star*)instance((char*)b->unk58);
+    Struct_1409824d0_star* star = (Struct_1409824d0_star*)instance((char*)b->starModel);
     if (star)
-        _InterlockedIncrement((volatile long*)&star->unk08);
+        _InterlockedIncrement((volatile long*)&star->refCount);
 
     char* mem = mmAlloc(0x68);
-    StatsNode* node0 = (StatsNode*)(mem ? StatsNode_ctor(mem, U((char*)b, 0x48), 0, U((char*)rec, 8), (char*)star, (char*)b->unk50) : nullptr);
+    StatsNode* node0 = (StatsNode*)(mem ? StatsNode_ctor(mem, U((char*)b, 0x48), 0, U((char*)rec, 8), (char*)star, (char*)b->parentNode) : nullptr);
     const float half = kFloat_0p5_copy3;
     float gy = (float)U((char*)rec, 0x50) + F((char*)rec, 0x64);
     float px = ((float)U((char*)b, 0x80) * half - ((float)U((char*)rec, 0x4c) + F((char*)rec, 0x60))) * fStatsStarXIncrement;
@@ -138,7 +138,7 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
     o->local.translate.x = px;
     o->local.translate.y = py;
     o->local.translate.z = pz;
-    BSTArrayBase_AppendAddRef(&b->unk30, node0);
+    BSTArrayBase_AppendAddRef(&b->statNodes, node0);
 
     mem = mmAlloc(0x128);
     char* ni = mem ? NiNode_Ctor(mem, 0) : nullptr;
@@ -148,9 +148,9 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
     secondNode->local.translate.x = px + F((char*)b, 0x68);
     secondNode->local.translate.y = py + F((char*)b, 0x6c);
     secondNode->local.translate.z = pz + F((char*)b, 0x70);
-    BSIntrusiveRefCounted* parent = (BSIntrusiveRefCounted*)b->unk50;
+    BSIntrusiveRefCounted* parent = (BSIntrusiveRefCounted*)b->parentNode;
     ((VAttach)vfn(parent, 0x1a8))((char*)parent, secondNode, true);
-    BSTArrayBase_AppendAddRef(&b->unk30, node1);
+    BSTArrayBase_AppendAddRef(&b->statNodes, node1);
 
     for (unsigned i = 0; i < U((char*)rec, 0x20); ++i) {
         char* c = ((char**)((*(uint64_t*)&rec->children.data)))[i];
@@ -158,7 +158,7 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
         float qx = ((float)U((char*)b, 0x80) * half - ((float)U(c, 0x4c) + F(c, 0x60))) * fStatsStarXIncrement;
         float qy = cy * fStatsStarYIncrement;
         float qz = fStatsStarZInitialOffset - cy * fStatsStarZIncrement;
-        NiAVObject* line = (NiAVObject*)instance((char*)b->unk60);
+        NiAVObject* line = (NiAVObject*)instance((char*)b->lineModel);
         if (line) {
             _InterlockedIncrement((volatile long*)&line->_refCount);
             float dz = qz - pz;
@@ -202,31 +202,31 @@ extern "C" unsigned int sub_1409824d0(Struct_1409824d0_b* b /* src: GUESS (mediu
             if (ln) {
                 Opaque_1409824d0_proj* proj = (Opaque_1409824d0_proj*)g_pszInterfaceINTPerkLine01Nif;
                 SimpleAnimationGraphManagerHolder_ctor((char*)ln);
-                ln->unk18 = 0;
+                ln->refCount = 0;
                 ln->unk00 = vtbl_1419801c0;
                 ln->line = (char*)line;
                 _InterlockedIncrement((volatile long*)&line->_refCount);
-                ln->unk28 = (char*)node0;
-                ln->unk30 = i;
+                ln->starNode = (char*)node0;
+                ln->childIndex = i;
                 SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager((char*)ln, proj, line, 3);
             } else {
                 ln = nullptr;
             }
             if (ln)
-                _InterlockedIncrement((volatile long*)&ln->unk18);
+                _InterlockedIncrement((volatile long*)&ln->refCount);
             Struct_1409824d0_arr* arr = (Struct_1409824d0_arr*)&node0->linkLines;
             void* f[2];
             f[0] = vtbl_1417e16e8;
             f[1] = arr;
-            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, f, arr->unk08, 8);
+            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->itemCount, f, arr->capacity, 8);
             if (idx != 0xffffffffu) {
-                ((char**)arr->unk00)[idx] = (char*)ln;
+                ((char**)arr->storage)[idx] = (char*)ln;
                 if (ln)
-                    _InterlockedIncrement((volatile long*)&ln->unk18);
+                    _InterlockedIncrement((volatile long*)&ln->refCount);
             }
             NiNode* g = node0->node3D;
             ((VAttach)vfn(g, 0x1a8))((char*)g, line, true);
-            if (ln && _InterlockedExchangeAdd((volatile long*)&ln->unk18, -1) == 1)
+            if (ln && _InterlockedExchangeAdd((volatile long*)&ln->refCount, -1) == 1)
                 ((VDtor)vfn(ln, 0))((char*)ln, 1);
         }
         releaseNi((char*)line);

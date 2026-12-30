@@ -43,7 +43,7 @@ namespace {
 // Struct_140879330_storage: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140879330_storage {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float timerDuration;  // 04  src: GUESS (medium)
 };
 }
 
@@ -51,7 +51,7 @@ namespace {
 // Struct_140879330_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140879330_base {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* sharedRef;  // 30  src: GUESS (low)
 };
 }
 
@@ -77,7 +77,7 @@ namespace {
 // Struct_140879330_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140879330_unk20 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* blackboard;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140879330_unk20) == 0x20, "Struct_140879330_unk20 layout");
 }
@@ -361,7 +361,7 @@ static_assert(sizeof(Struct_1408d8880_stackBytes) == 0x130, "Struct_1408d8880_st
 namespace {
 // Struct_140879330_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140879330_node {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     unsigned int offset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -373,10 +373,10 @@ namespace {
 // Struct_140879330_slotMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140879330_slotMap {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char keyMap[0x4];           // 08  src: GUESS (medium)
+    unsigned int mapCapacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     long long buckets;                    // 28  src: GUESS (low)
     void* storage;                        // 30  src: GUESS (low)
@@ -388,11 +388,11 @@ namespace {
 // Struct_140879330_tlsState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140879330_tlsState {
     unsigned char _pad_0[0x138];
-    long long unk138;                   // 138
-    long long unk140;                   // 140
-    unsigned int unk148;                // 148
+    long long currentNode;                   // 138  src: GUESS (medium)
+    long long previousNode;                   // 140  src: GUESS (low)
+    unsigned int status;                // 148  src: GUESS (medium)
     unsigned char _pad_14C[0xC];
-    Struct_140879330_unk158* unk158;  // 158
+    Struct_140879330_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140879330_tlsState) == 0x160, "Struct_140879330_tlsState layout");
 }
@@ -788,9 +788,9 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcq
         __m128i saved = _mm_loadu_si128((__m128i*)(base + top));  // src: GUESS (medium) (record copied before reuse)
         stack->stack.size = top;
         Struct_140879330_tlsState* tlsState = (Struct_140879330_tlsState*)*(char**)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium) (per-thread state from TLS slot)
-        if (tlsState->unk140 != tlsState->unk138) {
-            float alpha = (tlsState->unk148 == 1) ? fCombatAcquireWeaponSearchFailedDelay : fCombatAcquireWeaponSearchSuccessDelay;  // src: GUESS (low) (selected by mode flag)
-            Struct_140879330_slotMap* slotMap = (Struct_140879330_slotMap*)((Struct_140879330_unk20*)tlsState->unk158->unk20)->unk18;  // src: GUESS (medium) (hash map of slots)
+        if (tlsState->previousNode != tlsState->currentNode) {
+            float alpha = (tlsState->status == 1) ? fCombatAcquireWeaponSearchFailedDelay : fCombatAcquireWeaponSearchSuccessDelay;  // src: GUESS (low) (selected by mode flag)
+            Struct_140879330_slotMap* slotMap = (Struct_140879330_slotMap*)((Struct_140879330_unk20*)tlsState->behaviorController->unk20)->blackboard;  // src: GUESS (medium) (hash map of slots)
             float baseWeight = AITimer_fTimer;  // src: GUESS (low) (default value written to slot)
             unsigned hash;  // src: GUESS (medium) (hash of key)
             BSCRC32_CRC_8Bytes(&hash, (unsigned long long)g_CombatBlackboardKey_AITimer);
@@ -799,15 +799,15 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcq
             bool found = false;  // src: GUESS (high) (lookup hit flag)
             long long buckets = slotMap->buckets;  // src: GUESS (medium) (bucket array)
             if (buckets) {
-                node = &((Struct_140879330_node*)buckets)[(unsigned long long)(hash & (slotMap->unk0C - 1))];
+                node = &((Struct_140879330_node*)buckets)[(unsigned long long)(hash & (slotMap->mapCapacity - 1))];
                 while (node->next != nullptr) {
-                    if ((char*)node->unk00 == g_CombatBlackboardKey_AITimer) {
+                    if ((char*)node->key == g_CombatBlackboardKey_AITimer) {
                         offset = node->offset;
                         found = true;
                         break;
                     }
                     node = (Struct_140879330_node*)node->next;
-                    if ((long long)node == slotMap->unk18) break;
+                    if ((long long)node == slotMap->sentinel) break;
                 }
             }
             if (!found) {
@@ -820,16 +820,16 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcq
                 unsigned insertIdx = offset;  // src: GUESS (low) (index passed to insert)
                 void* insertKey[2];  // src: GUESS (medium) (key pair for BSTHashMap::Insert)
                 insertKey[0] = g_CombatBlackboardKey_AITimer;
-                BSTHashMap_Insert_644c0(&slotMap->unk08, insertKey, &insertIdx);
+                BSTHashMap_Insert_644c0(&slotMap->keyMap, insertKey, &insertIdx);
             }
             char* storage = (char*)slotMap->storage;  // src: GUESS (medium) (slot value storage)
             *(float*)(storage + offset) = baseWeight;
-            ((Struct_140879330_storage*)((char*)storage + offset))->unk04 = alpha;
+            ((Struct_140879330_storage*)((char*)storage + offset))->timerDuration = alpha;
             top = stack->stack.size;
             base = stack->stack.buffer;
         }
         long long ret = (unsigned)(top - 0x38);  // src: GUESS (medium) (return value / refcount result)
-        volatile long* obj = *(volatile long**)&((Struct_140879330_base*)((char*)base + (unsigned)(top - 0x38)))->unk30;  // src: GUESS (medium) (refcounted object in record)
+        volatile long* obj = *(volatile long**)&((Struct_140879330_base*)((char*)base + (unsigned)(top - 0x38)))->sharedRef;  // src: GUESS (medium) (refcounted object in record)
         if (obj) {
             long newRc = _InterlockedExchangeAdd(obj + 2, -1);  // src: GUESS (medium) (refcount after decrement)
             ret = newRc;

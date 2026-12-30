@@ -194,17 +194,17 @@ namespace {
 // Struct_140f7fe50_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7fe50_dest {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short lookFlags;  // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    unsigned long long unk20;           // 20
-    unsigned char unk28[0x8];           // 28
+    unsigned long long lookAtTarget;           // 20  src: GUESS (medium)
+    unsigned char lookAtName[0x8];           // 28  src: GUESS (medium)
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
     float unk3C;                        // 3C
     unsigned char _pad_40[0xC];
     unsigned int unk4C;                 // 4C
-    unsigned char unk50[0x1];           // 50 only its address is used: extent unknown
+    unsigned char partInterpolators[0x1];           // 50 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7fe50_dest) == 0x58, "Struct_140f7fe50_dest layout");
 }
@@ -660,14 +660,14 @@ void NiLookAtInterpolator::CopyMembers(void* pkDest__p, __int64 kCloning /* name
 
     // Copy the flags word, then rewrite bit 0 and bits 1-2 from the source (the store order is kept as-is).
     uint16_t flags = ((Struct_140f7fe50_self*)this)->flags;  // src: GUESS (medium)
-    pkDest->unk18 = flags;
+    pkDest->lookFlags = flags;
     uint16_t flagsAdjusted = (flags & 1) ? (flags | 1) : (flags & 0xFFFE);  // src: GUESS (low)
-    pkDest->unk18 = flagsAdjusted;
-    pkDest->unk18 = flagsAdjusted ^ ((((Struct_140f7fe50_self*)this)->flags ^ flagsAdjusted) & 6);
+    pkDest->lookFlags = flagsAdjusted;
+    pkDest->lookFlags = flagsAdjusted ^ ((((Struct_140f7fe50_self*)this)->flags ^ flagsAdjusted) & 6);
 
-    pkDest->unk20 = ((Struct_140f7fe50_self*)this)->pkLookAt;
+    pkDest->lookAtTarget = ((Struct_140f7fe50_self*)this)->pkLookAt;
     // Name field copy (BSFixedString assignment) from the default string.
-    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&pkDest->unk28, &(*(char**)&g_EmptyFS));
+    ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&pkDest->lookAtName, &(*(char**)&g_EmptyFS));
 
     pkDest->unk30 = ((Struct_140f7fe50_self*)this)->unk30;
     pkDest->unk34 = ((Struct_140f7fe50_self*)this)->unk34;
@@ -676,7 +676,7 @@ void NiLookAtInterpolator::CopyMembers(void* pkDest__p, __int64 kCloning /* name
     pkDest->unk4C = ((Struct_140f7fe50_self*)this)->transformValueScale;
 
     // Three pointer slots starting at +0x50: each is cloned from the source and swapped in with refcounting.
-    void*** dstPtr = (void***)&pkDest->unk50;  // src: GUESS (medium)
+    void*** dstPtr = (void***)&pkDest->partInterpolators;  // src: GUESS (medium)
     ptrdiff_t diff = (char*)((Struct_140f7fe50_self*)this) - (char*)pkDest;  // src: GUESS (medium)
     size_t count = 3;  // src: GUESS (high) (loop runs over the three slots)
     do {

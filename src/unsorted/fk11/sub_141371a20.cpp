@@ -10,8 +10,8 @@
 namespace {
 // Struct_141371a20_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141371a20_r {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141371a20_r) == 0x10, "Struct_141371a20_r layout");
 }
@@ -30,15 +30,15 @@ namespace {
 // Struct_141371a20_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141371a20_dst {
     unsigned char _pad_0[0x90];
-    int unk90;                          // 90
-    int unk94;                          // 94
-    unsigned char unk98[0x8];           // 98
-    unsigned long long unkA0;           // A0
-    char unkA8;                         // A8
+    int status;                          // 90  src: GUESS (medium)
+    int code;                          // 94  src: GUESS (medium)
+    unsigned char message[0x8];           // 98  src: GUESS (medium)
+    unsigned long long messageLength;           // A0  src: GUESS (medium)
+    char messageText;                         // A8  src: GUESS (medium)
     unsigned char _pad_A9[0x1FF];
-    unsigned char unk2A8[0x8];          // 2A8
-    unsigned long long unk2B0;          // 2B0
-    char unk2B8;                        // 2B8
+    unsigned char details[0x8];          // 2A8  src: GUESS (low)
+    unsigned long long detailsLength;          // 2B0  src: GUESS (low)
+    char detailsText;                        // 2B8  src: GUESS (low)
     unsigned char _pad_2B9[0x7];
 };
 static_assert(sizeof(Struct_141371a20_dst) == 0x2C0, "Struct_141371a20_dst layout");
@@ -107,8 +107,8 @@ extern "C" __int64 sub_141371a20(uint64_t* client /* src: GUESS (medium) */, Htt
     Struct_141371a20_r* r = (Struct_141371a20_r*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedStr512 accum;
-    const char* p = (const char*)r->unk00;
-    const char* end = p + r->unk08;
+    const char* p = (const char*)r->text;
+    const char* end = p + r->length;
     bool esc = false;
 
     while (p != end) {
@@ -142,18 +142,18 @@ extern "C" __int64 sub_141371a20(uint64_t* client /* src: GUESS (medium) */, Htt
     {
         PairObj tmp(reply->status, reply->code, accum.buf, accum.len);
         Struct_141371a20_dst* dst = (Struct_141371a20_dst*)client[0x4605];
-        dst->unk90 = tmp.a;
-        dst->unk94 = tmp.b;
+        dst->status = tmp.a;
+        dst->code = tmp.b;
 
-        dst->unkA0 = 0;
-        dst->unkA8 = 0;
-        FixedString_Append_8baf0(&dst->unk98, tmp.s1.buf, tmp.s1.len);
+        dst->messageLength = 0;
+        dst->messageText = 0;
+        FixedString_Append_8baf0(&dst->message, tmp.s1.buf, tmp.s1.len);
         tmp.s1.len = 0;
         tmp.s1.buf[0] = 0;
 
-        dst->unk2B0 = 0;
-        dst->unk2B8 = 0;
-        FixedString_Append_8baf0(&dst->unk2A8, tmp.s2.buf, tmp.s2.len);
+        dst->detailsLength = 0;
+        dst->detailsText = 0;
+        FixedString_Append_8baf0(&dst->details, tmp.s2.buf, tmp.s2.len);
     }
 
     Struct_141371a20_vtbl* vtbl = (Struct_141371a20_vtbl*)*client;

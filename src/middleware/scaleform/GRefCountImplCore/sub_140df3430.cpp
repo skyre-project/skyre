@@ -27,7 +27,7 @@ struct Struct_140df3430_v10 {
     unsigned char _pad_C[0x4];
     unsigned int SType;  // 10  src: GUESS (low) (field of GFxLog)
     unsigned char _pad_14[0x4];
-    void* __vftable_GFxLogBase;  // 18  src: GUESS (low) (field of GFxLog)
+    void* unk18;  // 18
 };
 static_assert(sizeof(Struct_140df3430_v10) == 0x20, "Struct_140df3430_v10 layout");
 }
@@ -135,7 +135,7 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
                 parseControlMemory->RefCount = 1;
                 parseControlMemory->SType = 4;
                 parseControlMemory->unk00 = GFxLog_vftable;
-                parseControlMemory->__vftable_GFxLogBase = GFxLog_vftable_18;
+                parseControlMemory->unk18 = GFxLog_vftable_18;
             } else {
                 parseControl = 0;
             }

@@ -7,10 +7,10 @@
 namespace {
 // Struct_140d61eb0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d61eb0_v7 {
-    char* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    char* text;                        // 00  src: GUESS (medium)
+    unsigned long long lowercaseNode;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    unsigned int unk14;  // 14
+    unsigned int hashFlags;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61eb0_v7) == 0x18, "Struct_140d61eb0_v7 layout");
 }
@@ -60,12 +60,12 @@ namespace {
 // Struct_140d61eb0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d61eb0_v11 {
     unsigned char _pad_0[0x198];
-    void* unk198;                       // 198
-    void* unk1A0;                       // 1A0
+    void* thisName;                       // 198  src: GUESS (medium)
+    void* parentName;                       // 1A0  src: GUESS (medium)
     unsigned char _pad_1A8[0x50];
     Struct_140d61eb0_v11_unk1F8* unk1F8;  // 1F8
     unsigned char _pad_200[0x10];
-    Struct_140d61eb0_v11_unk210* unk210;  // 210
+    Struct_140d61eb0_v11_unk210* rootName;  // 210  src: GUESS (low)
     Struct_140d61eb0_v11_unk218* unk218;  // 218
 };
 static_assert(sizeof(Struct_140d61eb0_v11) == 0x220, "Struct_140d61eb0_v11 layout");
@@ -81,32 +81,32 @@ extern "C" GFxASCharacter* sub_140d61eb0(GFxSprite* self, void** name, unsigned 
     unsigned version = GFxCharacter_GetVersion(self);
     Struct_140d61eb0_v7* nameNode = (Struct_140d61eb0_v7*)*name;
     unsigned char caseSensitive = version > 6;
-    if ((nameNode->unk14 >> 31) != 0) {
+    if ((nameNode->hashFlags >> 31) != 0) {
         if (caseSensitive) {
             Struct_140d61eb0_v11* unk258 = (Struct_140d61eb0_v11*)base->ASEnvironment_StringContext_pContext;
-            if ((char*)unk258->unk198 == (char*)nameNode) return (GFxASCharacter*)self;
+            if ((char*)unk258->thisName == (char*)nameNode) return (GFxASCharacter*)self;
             if ((char*)unk258->unk1F8 == (char*)nameNode) return (GFxASCharacter*)self;
-            if ((char*)unk258->unk1A0 == (char*)nameNode || (char*)unk258->unk218 == (char*)nameNode)
+            if ((char*)unk258->parentName == (char*)nameNode || (char*)unk258->unk218 == (char*)nameNode)
                 return (GFxASCharacter*)base->pParent;
-            if ((char*)unk258->unk210 == (char*)nameNode)
+            if ((char*)unk258->rootName == (char*)nameNode)
                 return (GFxASCharacter*)(((unsigned long long (*)(void*, int))self->vtbl->vf1A)(self, 0));
             goto LABEL_19;
         }
-        if (nameNode->unk08 == 0) {
+        if (nameNode->lowercaseNode == 0) {
             GASString_ResolveLowercase_Impl((unsigned long long*)nameNode);
             nameNode = (Struct_140d61eb0_v7*)*name;
         }
         Struct_140d61eb0_v11* globalContext = (Struct_140d61eb0_v11*)base->ASEnvironment_StringContext_pContext;
-        if ((char*)globalContext->unk198 == (char*)nameNode) return (GFxASCharacter*)self;
-        unsigned long long unk08 = nameNode->unk08;
+        if ((char*)globalContext->thisName == (char*)nameNode) return (GFxASCharacter*)self;
+        unsigned long long unk08 = nameNode->lowercaseNode;
         if (globalContext->unk1F8->unk08 == unk08) return (GFxASCharacter*)self;
-        if ((char*)globalContext->unk1A0 == (char*)nameNode || globalContext->unk218->unk08 == unk08)
+        if ((char*)globalContext->parentName == (char*)nameNode || globalContext->unk218->unk08 == unk08)
             return (GFxASCharacter*)base->pParent;
-        if (globalContext->unk210->unk08 == unk08)
+        if (globalContext->rootName->unk08 == unk08)
             return (GFxASCharacter*)(((unsigned long long (*)(void*, int))self->vtbl->vf1A)(self, 0));
     }
 LABEL_19: {
-    char* unk00 = nameNode->unk00;
+    char* unk00 = nameNode->text;
     if (*unk00 != 0x5F) return GFxDisplayList_GetCharacterByName(&(*(unsigned char(*)[304])(&base->DisplayList_DisplayObjectArray)), &*(char**)&base->ASEnvironment_StringContext_pContext, name);
     if (!first_call) return GFxDisplayList_GetCharacterByName(&(*(unsigned char(*)[304])(&base->DisplayList_DisplayObjectArray)), &*(char**)&base->ASEnvironment_StringContext_pContext, name);
     char* ptail = nullptr;

@@ -6,9 +6,9 @@ namespace {
 // Struct_141433d70_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141433d70_a {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char accountInfo[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long errorCode;           // 18  src: GUESS (medium)
+    unsigned char errorResponse[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141433d70_a) == 0x28, "Struct_141433d70_a layout");
 }
@@ -17,11 +17,11 @@ namespace {
 // Struct_141433d70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141433d70_self {
     unsigned char _pad_0[0x148];
-    float unk148;                       // 148
-    float unk14C;                       // 14C
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk158[0x30];         // 158  src: SHAPE (embedded object: address only)
-    char* unk188;                       // 188
+    float progress;                       // 148  src: GUESS (medium)
+    float progressStep;                       // 14C  src: GUESS (medium)
+    unsigned char lock[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sessionHolder[0x30];         // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* stepResults;                       // 188  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141433d70_self) == 0x190, "Struct_141433d70_self layout");
 }
@@ -52,20 +52,20 @@ struct LockGuard {
 }
 
 extern "C" void sub_141433d70(Struct_141433d70_self* self /* src: GUESS (medium) */, Struct_141433d70_a* a) {
-    LockGuard g((char*)&self->unk150);
+    LockGuard g((char*)&self->lock);
     void* o[2];
-    std_shared_ptr_shared_ptr_FromAt18(&self->unk158, o);
+    std_shared_ptr_shared_ptr_FromAt18(&self->sessionHolder, o);
     char* firstBlock = (char*)o[1];
     if (firstBlock)
         RefRelease(firstBlock);
-    bnet_SetStepResult(self->unk188, 3, a->unk18, (char*)&a->unk20);
-    if (!a->unk18) {
+    bnet_SetStepResult(self->stepResults, 3, a->errorCode, (char*)&a->errorResponse);
+    if (!a->errorCode) {
         void* o2[2];
-        void** result = (void**)std_shared_ptr_shared_ptr_FromAt18(&self->unk158, o2);
-        bnet_Session_SetAccountInfo_Locked(*result, (void**)&a->unk08);
+        void** result = (void**)std_shared_ptr_shared_ptr_FromAt18(&self->sessionHolder, o2);
+        bnet_Session_SetAccountInfo_Locked(*result, (void**)&a->accountInfo);
         char* secondBlock = (char*)o2[1];
         if (secondBlock)
             RefRelease(secondBlock);
     }
-    self->unk148 = self->unk14C + self->unk148;
+    self->progress = self->progressStep + self->progress;
 }

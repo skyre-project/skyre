@@ -18,10 +18,10 @@ struct Struct_Arr_data_el {
 namespace {
 // Struct_14123ea50_data_el: the fields this code uses; src: SHAPE (8 accesses, class not known)
 struct Struct_14123ea50_data_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float startX;                        // 00  src: GUESS (medium)
+    float startY;                        // 04  src: GUESS (medium)
+    float endX;                        // 08  src: GUESS (medium)
+    float endY;                        // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];         // 10
 };
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14123ea50_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123ea50_data {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float startY;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123ea50_data) == 0x8, "Struct_14123ea50_data layout");
 }
@@ -54,10 +54,10 @@ static_assert(sizeof(Struct_14123ea50_data) == 0x8, "Struct_14123ea50_data layou
 namespace {
 // Struct_14123ea50_el: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123ea50_el {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navMesh;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edgeIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14123ea50_el) == 0x18, "Struct_14123ea50_el layout");
@@ -67,9 +67,9 @@ namespace {
 // Struct_14123ea50_path: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123ea50_path {
     unsigned char _pad_0[0x8];
-    Struct_14123ea50_unk08_el* unk08;  // 08
+    Struct_14123ea50_unk08_el* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14123ea50_path) == 0x20, "Struct_14123ea50_path layout");
@@ -178,14 +178,14 @@ __forceinline bool Before(int c1, float x1, int c2, float x2) {
 extern "C" bool sub_14123ea50(Struct_14123ea50_path* path /* src: GUESS (high) */, float* corner /* src: GUESS (high) */,
                               float* outDir /* src: GUESS (high) */) {
     Arr cones;  // src: GUESS (medium)
-    InitArr(&cones, path->unk18);
+    InitArr(&cones, path->count);
     float portalSeg[6];  // src: GUESS (medium)
     for (int k = 0; k < 6; ++k)
         portalSeg[k] = 0.0f;
 
-    for (u32 i = 0; i < (u32)path->unk18; ++i) {
-        Struct_14123ea50_el* el = (Struct_14123ea50_el*)(path->unk08)[(u64)i].unk00;
-        if (!BSNavmesh_GetEdgeVertices_df7f0((char*)el->unk00, el->unk08, el->unk10, &portalSeg[0], &portalSeg[3]))
+    for (u32 i = 0; i < (u32)path->count; ++i) {
+        Struct_14123ea50_el* el = (Struct_14123ea50_el*)(path->entries)[(u64)i].unk00;
+        if (!BSNavmesh_GetEdgeVertices_df7f0((char*)el->navMesh, el->triangleIndex, el->edgeIndex, &portalSeg[0], &portalSeg[3]))
             continue;
         if ((portalSeg[3] - corner[0]) * (portalSeg[4] - portalSeg[1]) - (portalSeg[3] - portalSeg[0]) * (portalSeg[4] - corner[1]) <= 0.0f)
             continue;
@@ -307,19 +307,19 @@ extern "C" bool sub_14123ea50(Struct_14123ea50_path* path /* src: GUESS (high) *
         if (cones.size != 1) {
             do {
                 u32 nextIdx = k + 1;
-                float a = ((Struct_14123ea50_data_el*)cones.data)[(u64)nextIdx].unk00;
-                float b = ((Struct_14123ea50_data_el*)cones.data)[(u64)nextIdx].unk04;
-                float c = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].unk08;
-                float d = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].unk0C;
+                float a = ((Struct_14123ea50_data_el*)cones.data)[(u64)nextIdx].startX;
+                float b = ((Struct_14123ea50_data_el*)cones.data)[(u64)nextIdx].startY;
+                float c = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].endX;
+                float d = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].endY;
                 PushRec(&gaps, c, d, a, b);
                 k = nextIdx;
             } while (k < cones.size - 1);
         }
         {
             float a = *(float*)(cones.data);
-            float b = ((Struct_14123ea50_data*)cones.data)->unk04;
-            float c = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].unk08;
-            float d = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].unk0C;
+            float b = ((Struct_14123ea50_data*)cones.data)->startY;
+            float c = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].endX;
+            float d = ((Struct_14123ea50_data_el*)cones.data)[(u64)k].endY;
             PushRec(&gaps, c, d, a, b);
         }
 

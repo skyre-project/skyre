@@ -7,8 +7,8 @@
 namespace {
 // Struct_140deb6d0_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140deb6d0_buckets_el {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char slot[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char entry[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140deb6d0_buckets_el) == 0x20, "Struct_140deb6d0_buckets_el layout");
@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140deb6d0_buckets_el) == 0x20, "Struct_140deb6d0_buc
 namespace {
 // Struct_140deb6d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140deb6d0_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 00  src: GUESS (medium)
+    unsigned long long homeIndex;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140deb6d0_entry) == 0x18, "Struct_140deb6d0_entry layout");
 }
@@ -41,18 +41,18 @@ extern "C" long long sub_140deb6d0(Struct_140de8280* table /* src: GUESS (medium
         return GHashSet_Add_e6a70(table, table, args, hash);
     unsigned long long bucket = hash & buckets->unk08;  // src: GUESS (medium)
     unsigned long long node = bucket;  // src: GUESS (low)
-    Struct_140deb6d0_entry* entry = (Struct_140deb6d0_entry*)((Struct_140deb6d0_buckets_el*)buckets)[bucket].unk10;  // src: GUESS (medium)
-    if (entry->unk00 == 0xFFFFFFFFFFFFFFFEULL || entry->unk08 != bucket)
+    Struct_140deb6d0_entry* entry = (Struct_140deb6d0_entry*)((Struct_140deb6d0_buckets_el*)buckets)[bucket].entry;  // src: GUESS (medium)
+    if (entry->next == 0xFFFFFFFFFFFFFFFEULL || entry->homeIndex != bucket)
         return GHashSet_Add_e6a70(table, table, args, hash);
-    while (entry->unk08 != bucket || entry->unk10 != *(unsigned long long*)key) {
-        node = entry->unk00;
+    while (entry->homeIndex != bucket || entry->key != *(unsigned long long*)key) {
+        node = entry->next;
         if (node == 0xFFFFFFFFFFFFFFFFULL)
             return GHashSet_Add_e6a70(table, table, args, hash);
-        entry = (Struct_140deb6d0_entry*)((Struct_140deb6d0_buckets_el*)buckets)[node].unk10;
+        entry = (Struct_140deb6d0_entry*)((Struct_140deb6d0_buckets_el*)buckets)[node].entry;
     }
     if ((long long)node < 0)
         return GHashSet_Add_e6a70(table, table, args, hash);
-    Struct_140de6a70* slot = (Struct_140de6a70*)((Struct_140deb6d0_buckets_el*)buckets)[node + 1].unk00;  // src: GUESS (medium)
+    Struct_140de6a70* slot = (Struct_140de6a70*)((Struct_140deb6d0_buckets_el*)buckets)[node + 1].slot;  // src: GUESS (medium)
     slot->unk00 = *(unsigned long long*)key;
     if (*out)
         RefCountImpl_AddRef((void*)(*out));

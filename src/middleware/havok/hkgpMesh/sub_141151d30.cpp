@@ -8,7 +8,7 @@ namespace {
 // Struct_141151d30_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141151d30_a2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* triangle;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141151d30_a2) == 0x28, "Struct_141151d30_a2 layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_141151d30_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141151d30_v2 {
     unsigned char _pad_0[0x10];
-    Struct_141151d30_v2_unk10* unk10;   // 10
-    Struct_141151d30_v2_unk18* unk18;   // 18
-    Struct_141151d30_v2_unk20* unk20;   // 20
+    Struct_141151d30_v2_unk10* vertexA;   // 10  src: GUESS (low)
+    Struct_141151d30_v2_unk18* vertexB;   // 18  src: GUESS (low)
+    Struct_141151d30_v2_unk20* vertexC;   // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141151d30_v2) == 0x28, "Struct_141151d30_v2 layout");
 }
@@ -54,12 +54,12 @@ static_assert(sizeof(Struct_141151d30_v2) == 0x28, "Struct_141151d30_v2 layout")
 extern "C" float hkGeometryProcessing_squaredDistanceFromPointToTriangle(void* out, void* a, void* b, void* c, void* o1, void* o2);  // 141121ec0
 
 extern "C" float sub_141151d30(hkgpMesh__NearestFeaturePolicy* s, Struct_141151d30_a2* query /* src: GUESS (medium) */) {
-    Struct_141151d30_v2* unk20 = (Struct_141151d30_v2*)query->unk20;
+    Struct_141151d30_v2* unk20 = (Struct_141151d30_v2*)query->triangle;
     __m128 normalOut, baryOut;
     float distanceSquared = hkGeometryProcessing_squaredDistanceFromPointToTriangle(&s->unk10,
-                                                                                    &unk20->unk10->unk20,
-                                                                                    &unk20->unk18->unk20,
-                                                                                    &unk20->unk20->unk20,
+                                                                                    &unk20->vertexA->unk20,
+                                                                                    &unk20->vertexB->unk20,
+                                                                                    &unk20->vertexC->unk20,
                                                                                     &normalOut, &baryOut);
     if (distanceSquared < s->unk20) {
         s->unk20 = distanceSquared;

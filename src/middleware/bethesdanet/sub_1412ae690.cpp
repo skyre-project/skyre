@@ -8,7 +8,7 @@ namespace {
 // Struct_1412ae690_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae690_r14 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ae690_r14) == 0x18, "Struct_1412ae690_r14 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412ae690_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae690_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* callable;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
     long long unk78;  // 78
     unsigned char _pad_80[0x1D90];
@@ -30,8 +30,8 @@ namespace {
 // Struct_1412ae690_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae690_rdi {
     void* unk00;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    long long unk78;                    // 78
+    unsigned char callable[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long params;                    // 78  src: GUESS (medium)
     unsigned char _pad_80[0x1D90];
     long long unk1E10;                  // 1E10
     unsigned char unk1E18;              // 1E18
@@ -62,8 +62,8 @@ struct UniqueFunc {
 extern "C" void** sub_1412ae690(Struct_1412ae690_a1* source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412ae690_rdi* rdi = (Struct_1412ae690_rdi*)g_bnet_ModDetails_dtor_pItem(0x1E20);
     rdi->unk00 = vtbl_141ad8218;
-    Struct_1412ae690_r14* r14 = (Struct_1412ae690_r14*)&rdi->unk08;
-    void* rcx = source->unk08;
+    Struct_1412ae690_r14* r14 = (Struct_1412ae690_r14*)&rdi->callable;
+    void* rcx = source->callable;
     UniqueFunc tmp1;
     UniqueFunc tmp2;
     unsigned int flags = 0;
@@ -72,7 +72,7 @@ extern "C" void** sub_1412ae690(Struct_1412ae690_a1* source /* src: GUESS (mediu
     if (rcx) {
         typedef UniqueFunc* (*CloneFn)(void*, UniqueFunc*, char*, int);
         CloneFn fn = *(CloneFn*)(*(char**)rcx + 0x10);
-        chosen = fn(rcx, &tmp2, (char*)&r14->unk10, 0x60);
+        chosen = fn(rcx, &tmp2, (char*)&r14->inlineStorage, 0x60);
         flags = 4;
         ownedPtr = chosen->ptr;
     } else {
@@ -96,9 +96,9 @@ extern "C" void** sub_1412ae690(Struct_1412ae690_a1* source /* src: GUESS (mediu
     }
     tmp1.del = nullptr;
     tmp2.del = nullptr;
-    bnet_CallbackParams_ctor(&rdi->unk78, nullptr, nullptr, nullptr);
+    bnet_CallbackParams_ctor(&rdi->params, nullptr, nullptr, nullptr);
     rdi->unk1E18 = 0;
-    rdi->unk78 = source->unk78;
+    rdi->params = source->unk78;
     rdi->unk1E10 = source->unk1E10;
     rdi->unk00 = vtbl_141ad8238;
     out[0] = rdi;

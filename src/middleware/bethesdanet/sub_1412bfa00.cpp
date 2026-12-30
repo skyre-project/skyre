@@ -22,7 +22,7 @@ namespace {
 // Struct_1412bfa00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfa00_v10 {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long lastRequestId;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bfa00_v10) == 0x50, "Struct_1412bfa00_v10 layout");
 }
@@ -30,10 +30,10 @@ static_assert(sizeof(Struct_1412bfa00_v10) == 0x50, "Struct_1412bfa00_v10 layout
 namespace {
 // Struct_1412bfa00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfa00_a1 {
-    Struct_1412bfa00_unk00* unk00;      // 00
-    char* unk08;                        // 08
+    Struct_1412bfa00_unk00* service;      // 00  src: GUESS (medium)
+    char* providers;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int providerCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412bfa00_a1) == 0x20, "Struct_1412bfa00_a1 layout");
@@ -55,7 +55,7 @@ namespace {
 // Struct_1412bfa00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfa00_a3 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bfa00_a3) == 0x40, "Struct_1412bfa00_a3 layout");
 }
@@ -64,9 +64,9 @@ namespace {
 // Struct_1412bfa00_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfa00_v12 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bfa00_v12) == 0x18, "Struct_1412bfa00_v12 layout");
 }
@@ -104,14 +104,14 @@ struct Request {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GUESS (medium) */, Struct_1412bfa00_a2* object /* src: GUESS (low) */, Struct_1412bfa00_a3* onResult /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     unsigned long long unk48 = 0xFFFFFFFFFFFFFFFFull;
-    if (self->unk00 && self->unk00->unk0A) {
+    if (self->service && self->service->unk0A) {
         alignas(8) unsigned char v32_ff[0x40];  // frame_fix: retail frame object onDone (onDone,v33), class 25
         typedef char v32_ff_t[56];
         v32_ff_t& onDone = *reinterpret_cast<v32_ff_t*>(v32_ff + 0x0);
         typedef long long v33_ff_t;
         v33_ff_t& copy = *reinterpret_cast<v33_ff_t*>(v32_ff + 0x38);
         copy = 0;
-        char* fn = onResult->unk38;
+        char* fn = onResult->impl;
         if (fn)
             copy = (**(long long (***)(char*, char*))fn)(fn, onDone);
         long long ctx[2];
@@ -119,11 +119,11 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
         unsigned index = 0;
         Struct_1412bfa00_v10* contextState = (Struct_1412bfa00_v10*)ctx[0];
         long long block = ctx[1];
-        if (self->unk18) {
+        if (self->providerCount) {
             Struct_1412bfa00_v12* results = (Struct_1412bfa00_v12*)(ctx[0] + 0x50);
             long long* contextLock = (long long*)(ctx[0] + 0x48);
             do {
-                char* provider = *(char**)(self->unk08 + 8ull * index);
+                char* provider = *(char**)(self->providers + 8ull * index);
                 if (block) {
                     _InterlockedIncrement((volatile long*)(block + 8));
                     block = ctx[1];
@@ -157,14 +157,14 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
                 BSString_Set_0d710(&valueText, p2, 0);
                 long long requestId = (*(long long (**)(char*, void*, void*, unsigned int))(*(char**)provider + 0x48))(provider, contentPair, &l, flag);
                 AllocFunctor f(((char*)results));
-                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&results->unk10, &f, results->unk08, 8u);
+                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&results->count, &f, results->capacity, 8u);
                 if (slotIndex != 0xFFFFFFFFu)
                     *(long long*)(*(char**)results + 8ull * slotIndex) = requestId;
                 *contextLock = requestId;
                 ++index;
-            } while (index < self->unk18);
+            } while (index < self->providerCount);
         }
-        unk48 = contextState->unk48;
+        unk48 = contextState->lastRequestId;
         if (block) {
             if (_InterlockedExchangeAdd((volatile long*)(block + 8), -1) == 1) {
                 long long contextBlock = ctx[1];
@@ -175,10 +175,10 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
         }
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = onResult->unk38;
+    char* unk38 = onResult->impl;
     if (unk38) {
         (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)onResult);
-        onResult->unk38 = 0;
+        onResult->impl = 0;
     }
     return unk48;
 }

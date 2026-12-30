@@ -10,9 +10,9 @@
 namespace {
 // Struct_1408ce460_dstData: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1408ce460_dstData {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (low)
+    unsigned int y;                 // 04  src: GUESS (low)
+    unsigned int z;                 // 08  src: GUESS (low)
 };
 }
 namespace {
@@ -27,7 +27,7 @@ namespace {
 // Struct_1408ce460_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce460_refHolder {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ce460_refHolder) == 0x84, "Struct_1408ce460_refHolder layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1408ce460_srcRefHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce460_srcRefHolder {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int refCount;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ce460_srcRefHolder) == 0x74, "Struct_1408ce460_srcRefHolder layout");
 }
@@ -43,8 +43,8 @@ namespace {
 // Struct_1408ce460_srcElem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ce460_srcElem {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int y;                 // 04  src: GUESS (low)
+    unsigned int z;                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ce460_srcElem) == 0xC, "Struct_1408ce460_srcElem layout");
 }
@@ -72,7 +72,7 @@ Struct_1408ce460* VCombatPathDestinationNone::Construct_1408ce460(Struct_1408ce4
     self->unk08 = src->unk08;
     Struct_1408ce460_refHolder* refHolder = (Struct_1408ce460_refHolder*)*(char**)&src->unk08;  // src: GUESS (medium) refcounted object at +0x08
     if (refHolder)
-        _InterlockedIncrement((volatile long*)&refHolder->unk80);
+        _InterlockedIncrement((volatile long*)&refHolder->refCount);
     clib::BSTArray<void>* dstArray = (clib::BSTArray<void>*)&self->unk10;  // src: GUESS (medium) inline array sub-object at +0x10
     BSTArrayHeapAllocator_ctor(dstArray);
     BSTArrayBase_ctor(&dstArray->size);
@@ -96,9 +96,9 @@ Struct_1408ce460* VCombatPathDestinationNone::Construct_1408ce460(Struct_1408ce4
                 if (slot != 0xFFFFFFFF) {
                     char* dstData = (*(char**)&dstArray->data);  // src: GUESS (medium) record storage
                     unsigned long long index3 = (unsigned long long)slot * 3;  // src: GUESS (low) slot * 12 bytes
-                    ((Struct_1408ce460_dstData*)(&((unsigned int*)dstData)[index3]))->unk00 = *(unsigned*)srcElem;
-                    ((Struct_1408ce460_dstData*)(&((unsigned int*)dstData)[index3]))->unk04 = srcElem->unk04;
-                    ((Struct_1408ce460_dstData*)(&((unsigned int*)dstData)[index3]))->unk08 = srcElem->unk08;
+                    ((Struct_1408ce460_dstData*)(&((unsigned int*)dstData)[index3]))->x = *(unsigned*)srcElem;
+                    ((Struct_1408ce460_dstData*)(&((unsigned int*)dstData)[index3]))->y = srcElem->y;
+                    ((Struct_1408ce460_dstData*)(&((unsigned int*)dstData)[index3]))->z = srcElem->z;
                 }
             }
         }
@@ -109,6 +109,6 @@ Struct_1408ce460* VCombatPathDestinationNone::Construct_1408ce460(Struct_1408ce4
     self->unk38 = src->unk38;
     Struct_1408ce460_srcRefHolder* srcRefHolder = (Struct_1408ce460_srcRefHolder*)*(char**)&src->unk38;  // src: GUESS (medium) refcounted object at +0x38
     if (srcRefHolder)
-        _InterlockedIncrement((volatile long*)&srcRefHolder->unk70);
+        _InterlockedIncrement((volatile long*)&srcRefHolder->refCount);
     return self;  // src: GUESS (low)
 }

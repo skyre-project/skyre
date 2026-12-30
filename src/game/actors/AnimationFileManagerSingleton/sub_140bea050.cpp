@@ -60,7 +60,7 @@ namespace {
 // field names: those of AnimationFileManagerSingleton at the same offsets
 struct Struct_140bea050_self {
     unsigned char _pad_0[0x8];
-    Struct_140bea050_unk08_el* __vftable_BSTSingletonSDM_;  // 08  src: GUESS (low) (field of AnimationFileManagerSingleton)
+    Struct_140bea050_unk08_el* unk08;  // 08
     unsigned char _pad_10[0x8];
     unsigned int pendingCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
@@ -148,7 +148,7 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
             do {
                 void* logName = g_AnimationFileManagerSingleton_ProcessPendingLoadRequests_data;  // src: GUESS (low)
                 if (self->useUpdateName) logName = g_AnimationFileManager_UpdateKeyedRecord_data;
-                int rc = sub_140bc5420((self->__vftable_BSTSingletonSDM_)[self->pendingCount - 1].unk00, &item, 0, logName);
+                int rc = sub_140bc5420((self->unk08)[self->pendingCount - 1].unk00, &item, 0, logName);
                 unsigned idx = 0xFFFFFFFFu;
                 if (!rc) {
                     HeapAllocFunctor allocator((char*)&self->currentAnimation);  // src: GUESS (medium)

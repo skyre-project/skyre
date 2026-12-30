@@ -43,8 +43,8 @@ struct Struct_1402682f0_src {
     long long unk00;                    // 00
     long long unk08;                    // 08
     long long unk10;                    // 10
-    long long unk18;                    // 18
-    char unk20;                         // 20
+    long long otherKeysA;                    // 18  src: GUESS (low) (field of ActorLockData)
+    char otherKeyCount;                         // 20  src: GUESS (low) (field of ActorLockData)
     char unk21;                         // 21
     char unk22;                         // 22
     char unk23;                         // 23
@@ -72,7 +72,7 @@ long long* ActorLockData::sub_1402682f0(void* src__p) {
     dst->unk00 = src->unk00;
     dst->unk08 = src->unk08;
     dst->unk10 = src->unk10;
-    if ((char)dst->otherKeyCount != src->unk20) {
+    if ((char)dst->otherKeyCount != src->otherKeyCount) {
         // the old list goes back to the memory manager; a new list is taken for this object's own count
         delete[] dst->otherKeysA;
         if (dst->otherKeyCount) {
@@ -83,7 +83,7 @@ long long* ActorLockData::sub_1402682f0(void* src__p) {
     }
     if (dst->otherKeyCount != 0) {
         unsigned long long copyBytes = (unsigned long long)dst->otherKeyCount << 2;  // src: GUESS (medium) (count * 4 bytes)
-        crt_memcpy_s_0c240((void*)dst->otherKeysA, copyBytes, (void*)src->unk18, copyBytes);
+        crt_memcpy_s_0c240((void*)dst->otherKeysA, copyBytes, (void*)src->otherKeysA, copyBytes);
     }
     dst->unk21 = src->unk21;
     dst->unk22 = src->unk22;

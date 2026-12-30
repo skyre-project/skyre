@@ -89,7 +89,7 @@ namespace {
 // Struct_14155ca00_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14155ca00_data {
     unsigned char _pad_0[0x40];
-    Struct_14155ca00_lightFrame* unk40;  // 40
+    Struct_14155ca00_lightFrame* lightFrame;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14155ca00_data) == 0x48, "Struct_14155ca00_data layout");
 }
@@ -98,7 +98,7 @@ namespace {
 // Struct_14155ca00_unk1A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14155ca00_unk1A0 {
     unsigned char _pad_0[0x174];
-    float unk174;  // 174
+    float budgets;  // 174  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14155ca00_unk1A0) == 0x178, "Struct_14155ca00_unk1A0 layout");
 }
@@ -107,10 +107,10 @@ namespace {
 // Struct_14155d110_unk1A8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14155d110_unk1A8 {
     unsigned char _pad_0[0x12C];
-    char unk12C;                        // 12C
-    char unk12D;                        // 12D
+    char drawDecals;                        // 12C  src: GUESS (low) (field of BSShaderAccumulator)
+    char drawBlendedDecals;                        // 12D  src: GUESS (low) (field of BSShaderAccumulator)
     unsigned char _pad_12E[0x22];
-    int unk150;  // 150
+    int renderMode;  // 150  src: GUESS (low) (field of BSShaderAccumulator)
 };
 static_assert(sizeof(Struct_14155d110_unk1A8) == 0x154, "Struct_14155d110_unk1A8 layout");
 }
@@ -178,7 +178,7 @@ namespace {
 // Struct_14155d110_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155d110_obj {
     unsigned char _pad_0[0x148];
-    long long unk148;  // 148
+    long long activeShadowSceneNode;  // 148  src: GUESS (low) (field of BSShaderAccumulator)
 };
 static_assert(sizeof(Struct_14155d110_obj) == 0x150, "Struct_14155d110_obj layout");
 }
@@ -189,13 +189,13 @@ namespace {
 // Struct_14155ca00_camera: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14155ca00_camera {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float rotation;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x20];
     float posX;                        // 6C  src: GUESS (low)
     float posY;                        // 70  src: GUESS (low)
     float posZ;                        // 74  src: GUESS (low)
     unsigned char _pad_78[0xD8];
-    unsigned unk150;  // 150
+    unsigned viewFrustum;  // 150  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155ca00_camera) == 0x154, "Struct_14155ca00_camera layout");
 }
@@ -203,11 +203,11 @@ namespace {
 // Struct_14155ca00_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14155ca00_slot {
     unsigned char _pad_0[0x1A0];
-    void* unk1A0;  // 1A0
+    void* camera;  // 1A0  src: GUESS (medium)
     unsigned char _pad_1A8[0x88];
     unsigned int unk230;                // 230
-    unsigned int unk234;                // 234
-    unsigned int unk238;                // 238
+    unsigned int resolutionWidth;                // 234  src: GUESS (low)
+    unsigned int resolutionHeight;                // 238  src: GUESS (low)
     unsigned int unk23C;                // 23C
 };
 static_assert(sizeof(Struct_14155ca00_slot) == 0x240, "Struct_14155ca00_slot layout");
@@ -312,9 +312,9 @@ namespace {
 // Struct_14155d110_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14155d110_slot {
     unsigned char _pad_0[0x1A8];
-    void* unk1A8;  // 1A8
+    void* accumulator;  // 1A8  src: GUESS (medium)
     unsigned char _pad_1B0[0x99];
-    char unk249;  // 249
+    char isEnabled;  // 249  src: GUESS (low)
     unsigned char _pad_24A[0x6];
 };
 static_assert(sizeof(Struct_14155d110_slot) == 0x250, "Struct_14155d110_slot layout");
@@ -409,7 +409,7 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
     slotBudget[0] = 0.0f;
     slotBudget[3] = 0.0f;
     do {
-        Struct_14155ca00_lightFrame* lightFrame = ((Struct_14155ca00_data*)this->shadowMapDataList.data)->unk40;  // src: GUESS (low)
+        Struct_14155ca00_lightFrame* lightFrame = ((Struct_14155ca00_data*)this->shadowMapDataList.data)->lightFrame;  // src: GUESS (low)
         float frameXx = lightFrame->frameXx;  // src: GUESS (low)
         float frameYx = lightFrame->frameYx;  // src: GUESS (low)
         float frameZx = lightFrame->frameZx;  // src: GUESS (low)
@@ -417,23 +417,23 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
         float frameYy = lightFrame->frameYy;  // src: GUESS (low)
         float frameZy = lightFrame->frameZy;  // src: GUESS (low)
         Struct_14155ca00_slot* slot = (Struct_14155ca00_slot*)&((Struct_14155ca00_this_el*)this)[slotIndex];  // src: GUESS (high)
-        if (slot->unk1A0 == nullptr) {
+        if (slot->camera == nullptr) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             NiCamera* camMem = (NiCamera*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, false);  // src: GUESS (medium)
             NiCamera* newCam = (NiCamera*)(camMem ? (char*)camMem->Construct() : 0);  // src: GUESS (medium)
-            NiRefObject* oldCam = (NiRefObject*)slot->unk1A0;  // src: GUESS (medium)
+            NiRefObject* oldCam = (NiRefObject*)slot->camera;  // src: GUESS (medium)
             if (((char*)oldCam) != (char*)newCam) {
                 if (newCam)
                     _InterlockedIncrement((volatile long*)&*(int*)&newCam->_refCount);
-                slot->unk1A0 = newCam;
+                slot->camera = newCam;
                 if (oldCam && _InterlockedExchangeAdd((volatile long*)&oldCam->_refCount, -1) == 1)
                     oldCam->DeleteThis();
             }
         }
-        Struct_14155ca00_camera* camera = (Struct_14155ca00_camera*)slot->unk1A0;  // src: GUESS (medium)
+        Struct_14155ca00_camera* camera = (Struct_14155ca00_camera*)slot->camera;  // src: GUESS (medium)
         float frustum[7];  // src: GUESS (medium)
-        const unsigned* srcFrustum = &camera->unk150;  // src: GUESS (medium)
+        const unsigned* srcFrustum = &camera->viewFrustum;  // src: GUESS (medium)
         unsigned* dstFrustum = (unsigned*)frustum;  // src: GUESS (medium)
         for (int k = 0; k < 7; ++k)
             dstFrustum[k] = srcFrustum[k];
@@ -448,8 +448,8 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
         float cross3 = frameZy * frameYx - frameYy * frameZx;  // src: GUESS (low)
         float cross2 = frameZx * frameXy - frameXx * frameZy;  // src: GUESS (low)
         float cross1 = frameYy * frameXx - frameXy * frameYx;  // src: GUESS (low)
-        camera = (Struct_14155ca00_camera*)slot->unk1A0;
-        float* rot = &camera->unk48;  // src: GUESS (medium)
+        camera = (Struct_14155ca00_camera*)slot->camera;
+        float* rot = &camera->rotation;  // src: GUESS (medium)
         rot[0] = frameXx;
         rot[1] = frameXy;
         rot[2] = cross3;
@@ -466,7 +466,7 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
         frustum[1] = scale;
         frustum[3] = -scale;
         frustum[2] = scale;
-        NiCamera_SetViewFrustum((char*)slot->unk1A0, (const char*)frustum);
+        NiCamera_SetViewFrustum((char*)slot->camera, (const char*)frustum);
         entry = ((Struct_g_pElem_el*)g_pElem)[slotIndex].unk08;
         float dxT = ((NiAVObject*)entry)->world.translate.x - ((NiAVObject*)target)->world.translate.x;  // src: GUESS (low)
         float dyT = ((NiAVObject*)entry)->world.translate.y - ((NiAVObject*)target)->world.translate.y;  // src: GUESS (low)
@@ -482,9 +482,9 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
         unsigned budget = limit;  // src: GUESS (low)
         slot->unk230 = 0;
         if (maxBudget < budget) budget = maxBudget;
-        slot->unk234 = budget;
+        slot->resolutionWidth = budget;
         slot->unk23C = 0;
-        slot->unk238 = budget;
+        slot->resolutionHeight = budget;
         float ratio = scaledBudget / (float)(long long)maxBudget;  // src: GUESS (low)
         if (ratio > 1.0f) {
             ((unsigned*)slotBudget)[1] = 0x3F800000;
@@ -493,13 +493,13 @@ void BSShadowLight::UpdateShadowMapCameras(float* target /* src: GUESS (low) */)
             slotBudget[1] = ratio;
             slotBudget[2] = ratio;
         }
-        float* camBudget = &((Struct_14155ca00_unk1A0*)slot->unk1A0)->unk174;  // src: GUESS (medium)
+        float* camBudget = &((Struct_14155ca00_unk1A0*)slot->camera)->budgets;  // src: GUESS (medium)
         camBudget[0] = slotBudget[0];
         camBudget[1] = slotBudget[1];
         camBudget[2] = slotBudget[2];
         camBudget[3] = slotBudget[3];
         u64 zeroArg = 0;  // src: GUESS (low)
-        NiAVObject_Update(slot->unk1A0, &zeroArg);
+        NiAVObject_Update(slot->camera, &zeroArg);
         ++slotIndex;
     } while (slotIndex < g_ProcessPendingHandleQueue_BSTArrayBase);
 }
@@ -564,29 +564,29 @@ void BSShadowLight::UpdateShadowSlots() {
     for (unsigned int i = 0; i < g_ProcessPendingHandleQueue_BSTArrayBase; ++i)  // src: GUESS (high)
     {
         Struct_14155d110_slot* slot = (Struct_14155d110_slot*)&((Struct_14155d110_this_el*)this)[(size_t)i];  // src: GUESS (medium)
-        slot->unk249 = 1;
-        Struct_14155d110_obj* obj = (Struct_14155d110_obj*)slot->unk1A8;  // src: GUESS (low)
+        slot->isEnabled = 1;
+        Struct_14155d110_obj* obj = (Struct_14155d110_obj*)slot->accumulator;  // src: GUESS (low)
         if (!obj) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             volatile int* created = (volatile int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, 0);  // src: GUESS (medium)
             if (created)
                 created = (volatile int*)BSShaderAccumulator_ctor((void**)created, 0x63, 0, 0);
-            NiRefObject* prev = (NiRefObject*)slot->unk1A8;  // src: GUESS (medium)
+            NiRefObject* prev = (NiRefObject*)slot->accumulator;  // src: GUESS (medium)
             if ((volatile int*)prev != created) {
                 if (created)
                     _InterlockedIncrement((volatile long*)&((NiAlphaAccumulator*)created)->_refCount);
-                *(volatile int**)&slot->unk1A8 = created;
+                *(volatile int**)&slot->accumulator = created;
                 if (prev && _InterlockedExchangeAdd((volatile long*)&prev->_refCount, -1) == 1)
                     prev->DeleteThis();
             }
-            ((Struct_14155d110_unk1A8*)slot->unk1A8)->unk150 = 0xE;
-            ((Struct_14155d110_unk1A8*)slot->unk1A8)->unk12C = 0;
-            ((Struct_14155d110_unk1A8*)slot->unk1A8)->unk12D = 1;
-            obj = (Struct_14155d110_obj*)slot->unk1A8;
+            ((Struct_14155d110_unk1A8*)slot->accumulator)->renderMode = 0xE;
+            ((Struct_14155d110_unk1A8*)slot->accumulator)->drawDecals = 0;
+            ((Struct_14155d110_unk1A8*)slot->accumulator)->drawBlendedDecals = 1;
+            obj = (Struct_14155d110_obj*)slot->accumulator;
         }
-        obj->unk148 = (*(long long*)&g_pMainShadowSceneNode);
-        BSShaderAccumulator* current = (BSShaderAccumulator*)slot->unk1A8;  // src: GUESS (medium)
+        obj->activeShadowSceneNode = (*(long long*)&g_pMainShadowSceneNode);
+        BSShaderAccumulator* current = (BSShaderAccumulator*)slot->accumulator;  // src: GUESS (medium)
         if (current)
             BSShaderAccumulator_AccumulateSceneGraph(current, *(void**)&((Struct_g_pElem_el*)g_pElem)[(size_t)i].unk08, 0);
     }

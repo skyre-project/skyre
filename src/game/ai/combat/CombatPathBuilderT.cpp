@@ -39,18 +39,18 @@ namespace {
 struct Struct_140894920_flank {
     void* unk00;  // 00
     unsigned char _pad_8[0x160];
-    char* unk168;  // 168
+    char* request;  // 168  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_170[0x70];
-    unsigned int unk1E0;  // 1E0
+    unsigned int state;  // 1E0  src: GUESS (low) (field of CombatNavmeshSearchT)
     unsigned char _pad_1E4[0x4];
-    unsigned char unk1E8[0x10];         // 1E8  src: SHAPE (embedded object: address only)
+    unsigned char goalPolicy[0x10];         // 1E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk1F8;          // 1F8
     unsigned int unk200;                // 200
     unsigned char _pad_204[0x4];
     unsigned long long unk208;          // 208
     unsigned long long unk210;          // 210
     unsigned long long unk218;          // 218
-    unsigned long long unk220;          // 220
+    unsigned long long searchPolicy;          // 220  src: GUESS (medium)
     unsigned short unk228;              // 228
     unsigned char _pad_22A[0x1];
     unsigned char unk22B;  // 22B
@@ -59,7 +59,7 @@ struct Struct_140894920_flank {
     unsigned long long unk238;          // 238
     unsigned char _pad_240[0x14];
     unsigned int unk254;                // 254
-    void* unk258;                       // 258
+    void* sentinel;                       // 258  src: GUESS (medium)
     unsigned char _pad_260[0x8];
     unsigned long long unk268;  // 268
 };
@@ -98,22 +98,22 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderStandard_CombatPathingGo
         flank->unk208 = 0;
         flank->unk210 = 0;
         flank->unk218 = 0;
-        flank->unk220 = 0;
+        flank->searchPolicy = 0;
         flank->unk228 = 0;
         flank->unk22B = 0;
         flank->unk230 = 0;
         flank->unk238 = 0;
         *(unsigned long long*)((Struct_140894920_flank_2*)flank)->unk24C = 0;
         flank->unk254 = 0;
-        flank->unk258 = g_BSTDerivedCreator_CreateImpl_93470_data;
+        flank->sentinel = g_BSTDerivedCreator_CreateImpl_93470_data;
         flank->unk268 = 0;
         flank->unk00 = CombatNavmeshSearchT_CombatPathingGoalPolicyFlank_CombatPathingSearchPolicyFlank_vftable;
-        char* owner = flank->unk168;  // src: GUESS (low)
+        char* owner = flank->request;  // src: GUESS (low)
         // virtual slot 0x38 decides whether the flank is rejected (state 2)
         if (!((CombatPathingRequest*)owner)->SetupSearch((CombatNavmeshSearch*)flank))
-            flank->unk1E0 = 2;
-        CombatPathingGoalPolicyFindTargetLocation_Setup(&flank->unk1E8, flank);  // src: GUESS (low)
-        CombatPathingSearchPolicyFlank_Setup((CombatNavmeshSearchState*)&flank->unk220, flank);  // src: GUESS (low)
+            flank->state = 2;
+        CombatPathingGoalPolicyFindTargetLocation_Setup(&flank->goalPolicy, flank);  // src: GUESS (low)
+        CombatPathingSearchPolicyFlank_Setup((CombatNavmeshSearchState*)&flank->searchPolicy, flank);  // src: GUESS (low)
         return flank;  // src: GUESS (low)
     }
     return flank;  // src: GUESS (low)

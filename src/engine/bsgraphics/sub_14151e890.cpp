@@ -8,9 +8,9 @@ struct Opaque_14151e890_node;
 namespace {
 // Struct_14151e890_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14151e890_newNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 00  src: GUESS (medium)
+    unsigned long long prev;           // 08  src: GUESS (medium)
+    unsigned long long item;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14151e890_newNode) == 0x18, "Struct_14151e890_newNode layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_14151e890_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14151e890_list {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* head;                        // 18  src: GUESS (medium)
+    void* tail;                        // 20  src: GUESS (medium)
+    int itemCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14151e890_list) == 0x30, "Struct_14151e890_list layout");
@@ -42,18 +42,18 @@ extern "C" unsigned int sub_14151e890(Struct_14151e890_list* list /* src: GUESS 
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     newNode = (Struct_14151e890_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
     if (newNode)
-        newNode->unk08 = 0;
+        newNode->prev = 0;
     else
         newNode = 0;
-    newNode->unk10 = (unsigned long long)node;
-    newNode->unk00 = 0;
-    newNode->unk08 = (unsigned long long)list->unk20;
-    tail = (Struct_14151e890_newNode*)list->unk20;
+    newNode->item = (unsigned long long)node;
+    newNode->next = 0;
+    newNode->prev = (unsigned long long)list->tail;
+    tail = (Struct_14151e890_newNode*)list->tail;
     if (tail)
-        tail->unk00 = (unsigned long long)newNode;
+        tail->next = (unsigned long long)newNode;
     else
-        list->unk18 = newNode;
-    ++list->unk28;
-    list->unk20 = newNode;
+        list->head = newNode;
+    ++list->itemCount;
+    list->tail = newNode;
     return 1;
 }

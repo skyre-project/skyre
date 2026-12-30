@@ -68,9 +68,9 @@ namespace {
 // Struct_140d5e240_v104: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5e240_v104 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5e240_v104) == 0x1C, "Struct_140d5e240_v104 layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_140d5e240_v41: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5e240_v41 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5e240_v41) == 0x38, "Struct_140d5e240_v41 layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140d5e240_v38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5e240_v38 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* targetPathNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d5e240_v38) == 0x20, "Struct_140d5e240_v38 layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_140d5e240_v106: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5e240_v106 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5e240_v106) == 0x14, "Struct_140d5e240_v106 layout");
 }
@@ -106,8 +106,8 @@ namespace {
 // Struct_140d5e240_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5e240_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned long long unk50;           // 50
+    unsigned char listSentinel[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long firstElement;           // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5e240_a2) == 0x58, "Struct_140d5e240_a2 layout");
 }
@@ -119,9 +119,9 @@ struct Struct_140d5e240_v40 {
     unsigned char _pad_8[0x20];
     unsigned int currentFrame;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;  // 30
+    unsigned long long parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x5E];
-    unsigned short unk96;  // 96
+    unsigned short characterFlags;  // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5e240_v40) == 0x98, "Struct_140d5e240_v40 layout");
 }
@@ -131,11 +131,11 @@ namespace {
 struct Struct_140d5e240_v6 {
     unsigned char _pad_0[0x8];
     char* next;                        // 08  src: GUESS (medium)
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int createFrame;                 // 10  src: GUESS (medium)
+    int depth;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x48];
-    unsigned char unk60;                // 60
-    unsigned char unk61;                // 61
+    unsigned char elementType;                // 60  src: GUESS (medium)
+    unsigned char elementFlags;                // 61  src: GUESS (medium)
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_140d5e240_v6) == 0x68, "Struct_140d5e240_v6 layout");
@@ -295,18 +295,18 @@ __forceinline u64 LookupName(char* a1, PO* main) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
-    u64* sentinel = (u64*)&psnapshot->unk48;
-    if ((u64)psnapshot->unk50 == (u64)sentinel)
+    u64* sentinel = (u64*)&psnapshot->listSentinel;
+    if ((u64)psnapshot->firstElement == (u64)sentinel)
         return sentinel;
 
-    Struct_140d5e240_v6* unk50 = (Struct_140d5e240_v6*)psnapshot->unk50;
+    Struct_140d5e240_v6* unk50 = (Struct_140d5e240_v6*)psnapshot->firstElement;
     for (;;) {
         PO main;
-        unsigned kind = (u8)unk50->unk60;
+        unsigned kind = (u8)unk50->elementType;
         switch (kind) {
         case 3: {
             int id = 0x40000;
-            GFxDisplayList_RemoveDisplayObject((unsigned long long*)&self->DisplayList_DisplayObjectArray, unk50->unk14, &id);
+            GFxDisplayList_RemoveDisplayObject((unsigned long long*)&self->DisplayList_DisplayObjectArray, unk50->depth, &id);
             *(u32*)&self->pRoot->Flags |= 0x400;
             break;
         }
@@ -328,20 +328,20 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
                 rid = main.d58;
                 Struct_140d5e240_v40* ch = (Struct_140d5e240_v40*)((char* (*)(long long, char*, int*, long long))(*(char***)createInfo[0])[0x48 / 8])(
                     createInfo[0], (char*)self, &rid, createInfo[1]);
-                if (((Struct_140d5e240_v104*)nameNode)->unk18)
+                if (((Struct_140d5e240_v104*)nameNode)->length)
                     ((void (*)(char*, u64*))((char**)ch->unk00)[0x50 / 8])((char*)ch, &nameNode);
-                u64 unk30 = ch->unk30;
+                u64 unk30 = ch->parent;
                 while (unk30) {
                     u64 r = ((u64(*)(u64))(*(char***)unk30)[0x98 / 8])(unk30);
                     if (r) {
-                        ch->unk96 |= 1;
+                        ch->characterFlags |= 1;
                         ((void (*)(char*))((char**)ch->unk00)[0xa0 / 8])((char*)ch);
                         break;
                     }
-                    unk30 = ((Struct_140d5e240_v41*)unk30)->unk30;
+                    unk30 = ((Struct_140d5e240_v41*)unk30)->parent;
                 }
                 GFxDisplayList_ReplaceDisplayObject(&self->DisplayList_DisplayObjectArray, &main, ch);
-                if (((Struct_140d5e240_v104*)nameNode)->unk18 && *(char*)&ch->unk96 < 0) {
+                if (((Struct_140d5e240_v104*)nameNode)->length && *(char*)&ch->characterFlags < 0) {
                     long long movieRoot = ((long long (*)(char*))(*(char***)self)[0xa8 / 8])((char*)self);
                     GFxMovieRoot_ResolveStickyVariables(movieRoot, (long long*)ch);
                 }
@@ -354,9 +354,9 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
                 if (!characterHandle)
                     characterHandle = (u64)GFxASCharacter_CreateCharacterHandle((char*)self);
                 GFxLogBase_GFxCharacter_LogError((char*)&self->unk18, "%s, Sprite::ReplaceDisplayObject(): unknown cid = %d\n",
-                                                 *(const char**)((Struct_140d5e240_v38*)characterHandle)->unk18, characterId);
+                                                 *(const char**)((Struct_140d5e240_v38*)characterHandle)->targetPathNode, characterId);
             }
-            if ((((Struct_140d5e240_v104*)nameNode)->unk10)-- == 1)
+            if ((((Struct_140d5e240_v104*)nameNode)->refCount)-- == 1)
                 GASStringNode_ReleaseNode((void*)nameNode);
             HeapFree((void*)main.s0);
             break;
@@ -364,8 +364,8 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
         case 0: {
             BuildInfo((char*)unk50, &main);
             u64 placedName = LookupName((char*)self, &main);
-            GFxSprite_AddDisplayObject(self, &main, &placedName, main.f60, 0, unk50->unk10, ((u8)unk50->unk61 & 2) | 4, 0, 0);
-            if ((((Struct_140d5e240_v106*)placedName)->unk10)-- == 1)
+            GFxSprite_AddDisplayObject(self, &main, &placedName, main.f60, 0, unk50->createFrame, ((u8)unk50->elementFlags & 2) | 4, 0, 0);
+            if ((((Struct_140d5e240_v106*)placedName)->refCount)-- == 1)
                 GASStringNode_ReleaseNode((void*)placedName);
             HeapFree((void*)main.s0);
             break;

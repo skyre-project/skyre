@@ -8,8 +8,8 @@ namespace {
 // Struct_141415180_fixedString: a bnet::FixedString<2000> (heap pointer or inline text); src: SHAPE (as this function moves it)
 struct Struct_141415180_fixedString {
     char* heap;                         // 00  // src: GUESS (confidence: medium) (freed with the bnet free hook)
-    char* unk08;                        // 08
-    char* unk10;                        // 10  // equal to heap when the text is inline
+    char* end;                        // 08  src: GUESS (medium)
+    char* textOwner;                        // 10  // equal to heap when the text is inline  src: GUESS (low)
     unsigned long long length;          // 18  // src: GUESS (confidence: medium)
     char text[2000];                    // 20  // src: GUESS (confidence: medium)
 };
@@ -144,10 +144,10 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
 
     Struct_141415180_fixedString token;
     token.heap = nullptr;
-    token.unk10 = nullptr;
+    token.textOwner = nullptr;
     token.length = 0;
     token.text[0] = 0;
-    token.unk08 = nullptr;
+    token.end = nullptr;
     long long error;
     ConvertSessionUpgradeResult(platform, &token, &error, &message);
 
@@ -164,8 +164,8 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
     Struct_141415180_fixedString* dst = &result->token;
     dst->length = 0;
     dst->text[0] = 0;
-    dst->unk08 = dst->heap;
-    if (token.unk10 == token.heap) {
+    dst->end = dst->heap;
+    if (token.textOwner == token.heap) {
         FixedString_Append_a91c0(dst, token.text, token.length);
     } else {
         if (dst != &token) {
@@ -173,20 +173,20 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
                 if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                     g_bnet_ModDetails_dtor_ptr(dst->heap);
                 dst->heap = nullptr;
-                dst->unk08 = nullptr;
-                dst->unk10 = nullptr;
+                dst->end = nullptr;
+                dst->textOwner = nullptr;
             }
             dst->heap = token.heap;
-            dst->unk08 = token.unk08;
-            dst->unk10 = token.unk10;
+            dst->end = token.end;
+            dst->textOwner = token.textOwner;
             token.heap = nullptr;
-            token.unk10 = nullptr;
+            token.textOwner = nullptr;
         }
         dst->length = token.length;
     }
     token.length = 0;
     token.text[0] = 0;
-    token.unk08 = token.heap;
+    token.end = token.heap;
     result->hasToken = 1;
 
     self->result->code = code;

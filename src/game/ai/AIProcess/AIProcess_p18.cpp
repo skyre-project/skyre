@@ -52,13 +52,13 @@ namespace {
 // Struct_140715c20_listItems: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140715c20_listItems {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x4];
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float radius;                        // 18  src: GUESS (medium)
+    float secondRadius;                        // 1C  src: GUESS (low)
     unsigned int unk20;                 // 20
 };
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140715c20_newTarget: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140715c20_newTarget {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -75,7 +75,7 @@ namespace {
 // Struct_1406ec020_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ec020_obj {
     unsigned char _pad_0[0x22];
-    unsigned char unk22;  // 22
+    unsigned char procedureBits;  // 22  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ec020_obj) == 0x23, "Struct_1406ec020_obj layout");
 }
@@ -84,9 +84,9 @@ namespace {
 // Struct_1406ec020_h1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ec020_h1 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x6];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x1];
 };
 static_assert(sizeof(Struct_1406ec020_h1) == 0x1C, "Struct_1406ec020_h1 layout");
@@ -96,9 +96,9 @@ namespace {
 // Struct_1406ec020_r12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ec020_r12 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    float unk50;  // 50
+    float angleZ;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1406ec020_r12) == 0x58, "Struct_1406ec020_r12 layout");
@@ -107,7 +107,7 @@ struct Pathing;
 namespace {
 // Struct_1406ec020_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ec020_head {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ec020_head) == 0x10, "Struct_1406ec020_head layout");
@@ -352,7 +352,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
     TESPackage* obj = this->currentPackage.package;
     TESPackage* held = obj;
     if (obj) _InterlockedIncrement((volatile long*)&obj->refCount);
-    if (!obj || (int)obj->procedureType == -1 || (((Struct_1406ec020_obj*)obj)->unk22 & 1)) goto tailEnd;
+    if (!obj || (int)obj->procedureType == -1 || (((Struct_1406ec020_obj*)obj)->procedureBits & 1)) goto tailEnd;
 
     AIProcess_ResetTarget(this, actor);
     locRef = (Struct_1406ec020_r12*)obj->packLoc;
@@ -385,11 +385,11 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
                 }
                 if ((int)actor->Actor::GetProcessLevel() != 2) break;
                 if (!((unsigned char (*)(void*, void*, long long, float, unsigned char))(*(const TESPackage_vtbl**)obj)->IsActorAtLocation)(obj, actor, 0, negOne, 0)) break;  // class: GUESS (confidence: medium) (read, not recorded)
-                if ((locRef && locRef->unk40 == pXMarkerHeading) ||
+                if ((locRef && locRef->baseForm == pXMarkerHeading) ||
                     (obj->packLoc && PackageLocation_GetLocType((char*)obj->packLoc) == 3)) {
                     float v;
                     if (locRef)
-                        v = locRef->unk50;
+                        v = locRef->angleZ;
                     else
                         v = ((float* (*)(void*, void*))(*(const Actor_vtbl**)actor)->GetStartingAngle)(actor, buf + 0xc)[2];  // class: GUESS (confidence: medium) (read, not recorded)
                     actor->SetHeading(v);
@@ -414,8 +414,8 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
                     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (char**)&targetRef);
                     if (!targetRef) goto doE9b70_1;
                 }
-                if ((targetRef->unk10 >> 5) & 1) goto doE9b70_1;
-                if (!(((Struct_1406ec020_obj*)obj)->unk22 & 1)) {
+                if ((targetRef->formFlags >> 5) & 1) goto doE9b70_1;
+                if (!(((Struct_1406ec020_obj*)obj)->procedureBits & 1)) {
                     unsigned char t = obj->packData.packType;
                     if (t == 0x1c) goto doE9b70_1;
                     if (t == 1) {
@@ -472,7 +472,7 @@ void AIProcess::UpdateMiddleLow(Actor* actor) {
             case 0x2e: AIProcess_ProcessGuard(this, actor); break;
             case 0x30: {
                 if (!targetRef) break;
-                char* p = (targetRef->unk1A == 0x3e) ? (char*)targetRef : 0;
+                char* p = (targetRef->formType == 0x3e) ? (char*)targetRef : 0;
                 if (!p) break;
                 if (TESPackage_GetPackageSecondLocation((char*)obj)) {
                     if (!obj->IsActorAtSecondLocation((Actor*)p, actor, false, negOne, true)) break;
@@ -525,22 +525,22 @@ postSwitch:
                 // singly-linked list at +0x60: {item, next-node}; free every item and unlink its node
                 Struct_1406ec020_head* head = (Struct_1406ec020_head*)&this->objects;
                 for (;;) {
-                    if (head->next == 0 && head->unk00 == 0) break;
-                    long long item = head->unk00;
+                    if (head->next == 0 && head->item == 0) break;
+                    long long item = head->item;
                     if (item == 0) continue;
                     operator_delete_sized((void*)item, 0x28);
                     AIPackageListNode* nxt = (AIPackageListNode*)this->objects.next;
-                    if (nxt == 0 && head->unk00 == 0) continue;
+                    if (nxt == 0 && head->item == 0) continue;
                     Struct_1406ec020_head* prev = head;
                     Struct_1406ec020_head* node = head;
                     while (node) {
-                        if (node->unk00 == item) {
+                        if (node->item == item) {
                             if (node == head) {
                                 if (nxt == 0) {
-                                    head->unk00 = 0;
+                                    head->item = 0;
                                 } else {
                                     *(long long*)&this->objects.next = (long long)nxt->next;
-                                    head->unk00 = (long long)nxt->item;
+                                    head->item = (long long)nxt->item;
                                     nxt->next = 0;
                                     ClearIntrusiveListNodes(nxt, 0, 0);
                                     operator_delete_sized(nxt, 0x10);
@@ -797,12 +797,12 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
         char* listItems = (char*)pathList->unk00;  // src: GUESS (low)
         size_t elemOff = (size_t)newIdx * 0x24;  // src: GUESS (low)
         *(float*)(listItems + elemOff + 0x00) = tgtX;
-        ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->unk04 = tgtY;
-        ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->unk08 = tgtZ;
+        ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->y = tgtY;
+        ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->z = tgtZ;
         *(uint64_t*)&((Struct_140715c20_listItems*)((char*)listItems + elemOff))->unk0C = 0;
         ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->unk14 = 0;
-        ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->unk18 = stepDist;
-        ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->unk1C = stepDist;
+        ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->radius = stepDist;
+        ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->secondRadius = stepDist;
         ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->unk20 = 0;
 
         PathingRequestFlee* pathState = this->high->request;  // src: GUESS (medium)
@@ -828,7 +828,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
         char* newTarget = moveRef.p;  // src: GUESS (medium)
         if (newTarget != (char*)oldTarget) {
             if (newTarget) {
-                _InterlockedIncrement((volatile long*)&((Struct_140715c20_newTarget*)newTarget)->unk08[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_140715c20_newTarget*)newTarget)->refCount[0]);
             }
             *(char**)&pathState3->defaultParameters = newTarget;
             if (oldTarget && _InterlockedExchangeAdd((volatile long*)&oldTarget->_refCount, -1) == 1) {

@@ -9,8 +9,8 @@ namespace {
 // Struct_14148cb20_freeNode_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14148cb20_freeNode_3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char simpleValue[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char payloadTail[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148cb20_freeNode_3) == 0x18, "Struct_14148cb20_freeNode_3 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14148cb20_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cb20_cand {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cb20_cand) == 0x28, "Struct_14148cb20_cand layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14148cb20_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cb20_walk {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cb20_walk) == 0x28, "Struct_14148cb20_walk layout");
 }
@@ -58,10 +58,10 @@ struct Struct_14148cb20_freeNode;
 namespace {
 // Struct_14148cb20_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cb20_freeNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long simpleValue;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    Struct_14148cb20_freeNode* unk20;  // 20
+    Struct_14148cb20_freeNode* next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cb20_freeNode) == 0x28, "Struct_14148cb20_freeNode layout");
 }
@@ -73,10 +73,10 @@ struct Struct_14148cb20_bucket;
 namespace {
 // Struct_14148cb20_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cb20_bucket {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    Struct_14148cb20_bucket* unk20;     // 20
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned char simpleValue[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char payloadTail[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    Struct_14148cb20_bucket* next;     // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148cb20_bucket) == 0x28, "Struct_14148cb20_bucket layout");
 }
@@ -117,15 +117,15 @@ retry:
     }
     mask = map->capacity - 1;
     bucket = (Struct_14148cb20_bucket*)&((Struct_1408dda00_srcEntries_el*)buckets)[((unsigned)hash & (unsigned)mask)];
-    if (bucket->unk20) {
+    if (bucket->next) {
         // occupied bucket: walk the chain, overwrite on an existing key
         node = (Struct_14148cb20_freeNode*)bucket;
         do {
-            if (node->unk00 == *key) {
-                BSScript_BoundScript_SimpleValue_assign(&node->unk08, value);
+            if (node->key == *key) {
+                BSScript_BoundScript_SimpleValue_assign(&node->simpleValue, value);
                 return 1;
             }
-            node = node->unk20;
+            node = node->next;
         } while ((char*)node != (char*)map->sentinel);
         freeNode = 0;
         freeCount = map->free;
@@ -139,38 +139,38 @@ retry:
             freeIdx = (unsigned)mask & (freeIdx - 1);
             map->good = freeIdx;
             cand = (Struct_14148cb20_cand*)&((Struct_1408dda00_srcEntries_el*)buckets)[freeIdx];
-            if (cand->unk20)
+            if (cand->next)
                 cand = (Struct_14148cb20_cand*)freeNode;
             freeNode = (Struct_14148cb20_freeNode_2*)cand;
         } while (!cand);
         map->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes((unsigned*)&hash2, bucket->unk00);
+        BSCRC32_CRC_8Bytes((unsigned*)&hash2, bucket->key);
         homeBucket = (Struct_14148cb20_homeBucket*)&((Struct_1408dda00_srcEntries_el*)buckets)[((unsigned)hash2 & (unsigned)(map->capacity - 1))];
         if ((char*)bucket == (char*)homeBucket) {
-            nextSaved = (char*)bucket->unk20;
+            nextSaved = (char*)bucket->next;
             BSFixedString_ctor_b1040((void**)freeNode, (void* const*)key);
-            BSScript_BoundScript_SimpleValue_ctor(((Struct_14148cb20_freeNode_3*)freeNode)->unk08, value);
+            BSScript_BoundScript_SimpleValue_ctor(((Struct_14148cb20_freeNode_3*)freeNode)->simpleValue, value);
             freeNode->next = nextSaved;
-            *(char**)&bucket->unk20 = (char*)freeNode;
+            *(char**)&bucket->next = (char*)freeNode;
         } else {
             // displaced node belongs elsewhere: move it to the free node and take its slot
-            for (walk = (Struct_14148cb20_walk*)homeBucket->freeNode; (char*)walk != (char*)bucket; walk = (Struct_14148cb20_walk*)walk->unk20)
+            for (walk = (Struct_14148cb20_walk*)homeBucket->freeNode; (char*)walk != (char*)bucket; walk = (Struct_14148cb20_walk*)walk->next)
                 homeBucket = (Struct_14148cb20_homeBucket*)walk;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            _mm_storeu_si128((__m128i*)((Struct_14148cb20_freeNode_3*)freeNode)->unk10, _mm_loadu_si128((__m128i*)&bucket->unk10));
-            freeNode->next = (char*)bucket->unk20;
+            _mm_storeu_si128((__m128i*)((Struct_14148cb20_freeNode_3*)freeNode)->payloadTail, _mm_loadu_si128((__m128i*)&bucket->payloadTail));
+            freeNode->next = (char*)bucket->next;
             homeBucket->freeNode = (char*)freeNode;
             headSaved = (char*)map->sentinel;
             BSFixedString_ctor_b1040((void**)bucket, (void* const*)key);
-            BSScript_BoundScript_SimpleValue_ctor(&bucket->unk08, value);
-            *(char**)&bucket->unk20 = headSaved;
+            BSScript_BoundScript_SimpleValue_ctor(&bucket->simpleValue, value);
+            *(char**)&bucket->next = headSaved;
         }
     } else {
         // empty home bucket: store the entry directly
         headSaved2 = (char*)map->sentinel;
         BSFixedString_ctor_b1040((void**)bucket, (void* const*)key);
-        BSScript_BoundScript_SimpleValue_ctor(&bucket->unk08, value);
-        *(char**)&bucket->unk20 = headSaved2;
+        BSScript_BoundScript_SimpleValue_ctor(&bucket->simpleValue, value);
+        *(char**)&bucket->next = headSaved2;
         --*(int*)&map->free;
     }
     return 1;

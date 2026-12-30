@@ -9,7 +9,7 @@ namespace {
 // Struct_140b9cb80_overlappingTriggerVolume: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b9cb80_overlappingTriggerVolume {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* triggerBody;  // 48  src: GUESS (medium)
 };
 }
 
@@ -18,8 +18,8 @@ namespace {
 struct Struct_140b9cb80_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* entityListenerVtable;                        // 10  src: GUESS (medium)
+    void* phantomListenerVtable;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9cb80_a1) == 0x20, "Struct_140b9cb80_a1 layout");
 }
@@ -49,12 +49,12 @@ extern "C" void** sub_140b9cb80(Struct_140b9cb80_a1* self) {
 
     self->unk00 = hkpCharacterProxy_vftable;
     index = 0;
-    self->unk10 = hkpCharacterProxy_vftable_10;
-    self->unk18 = hkpCharacterProxy_vftable_18;
+    self->entityListenerVtable = hkpCharacterProxy_vftable_10;
+    self->phantomListenerVtable = hkpCharacterProxy_vftable_18;
     if (self_->bodies.size > 0) {
         long long bodyOffset = 0;
         do {
-            hkpEntity_removeEntityListener(*(char**)(bodyOffset + (char*)self_->bodies.data), &self->unk10);
+            hkpEntity_removeEntityListener(*(char**)(bodyOffset + (char*)self_->bodies.data), &self->entityListenerVtable);
             ++index;
             bodyOffset += 8;
         } while (index < self_->bodies.size);
@@ -64,7 +64,7 @@ extern "C" void** sub_140b9cb80(Struct_140b9cb80_a1* self) {
     if (self_->phantoms.size > 0) {
         long long phantomOffset = 0;
         do {
-            hkpPhantom_removePhantomListener(*(char**)(phantomOffset + (char*)self_->phantoms.data), &self->unk18);
+            hkpPhantom_removePhantomListener(*(char**)(phantomOffset + (char*)self_->phantoms.data), &self->phantomListenerVtable);
             ++innerIndex;
             phantomOffset += 8;
         } while (innerIndex < self_->phantoms.size);
@@ -73,7 +73,7 @@ extern "C" void** sub_140b9cb80(Struct_140b9cb80_a1* self) {
     volumeIndex = 0;
     self_->phantoms.size = 0;
     for (; volumeIndex < size; ++volumeIndex)
-        hkpEntity_removeEntityListener(((Struct_140b9cb80_overlappingTriggerVolume*)(((char**)self_->overlappingTriggerVolumes.data)[volumeIndex]))->unk48, &self->unk10);
+        hkpEntity_removeEntityListener(((Struct_140b9cb80_overlappingTriggerVolume*)(((char**)self_->overlappingTriggerVolumes.data)[volumeIndex]))->triggerBody, &self->entityListenerVtable);
 
     hkpWorldObject_removeProperty((char*)self_->shapePhantom, &tmp, 0x1300);
     hkReferencedObject_RemoveReference((RefObj*)self_->shapePhantom);
@@ -113,8 +113,8 @@ extern "C" void** sub_140b9cb80(Struct_140b9cb80_a1* self) {
     self_->manifold.data = 0;
     self_->manifold.capacityAndFlags = 0x80000000;
 
-    self->unk18 = hkpPhantomListener_vftable;
-    self->unk10 = hkpEntityListener_vftable;
+    self->phantomListenerVtable = hkpPhantomListener_vftable;
+    self->entityListenerVtable = hkpEntityListener_vftable;
     self->unk00 = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

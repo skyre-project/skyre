@@ -10,7 +10,7 @@ namespace {
 // Struct_1401b3120_prev: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401b3120_prev {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1401b3120_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b3120_result {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b3120_result) == 0xC, "Struct_1401b3120_result layout");
 }
@@ -39,11 +39,11 @@ namespace {
 struct Struct_1401b3120_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    void* unk38;  // 38
+    void* notifyVtable;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x18];
-    unsigned int unk58;  // 58
+    unsigned int handlesCapacity;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x24];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char handles[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401b3120_obj) == 0x88, "Struct_1401b3120_obj layout");
 }
@@ -89,11 +89,11 @@ extern "C" char* sub_1401b3120(BSAutoQueuedResourceCollection* self /* src: GUES
         ((void* (*)(char*, unsigned, unsigned long long))BSQueuedResourceCollectionBase_ctor_c8380)(
             (char*)obj, (((Struct_1401b3120_self_2*)self)->unk18), (((Struct_1401b3120_self_2*)self)->unk10));
         obj->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
-        obj->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
-        obj->unk58 = 0x80000000;
-        BSTArrayBase_ctor(&obj->unk80);
+        obj->notifyVtable = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
+        obj->handlesCapacity = 0x80000000;
+        BSTArrayBase_ctor(&obj->handles);
         obj->unk00 = TESModelDB_TESQueuedHandles_vftable;
-        obj->unk38 = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
+        obj->notifyVtable = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
         result = (Struct_1401b3120_result*)obj;
     } else {
         result = 0;
@@ -102,10 +102,10 @@ extern "C" char* sub_1401b3120(BSAutoQueuedResourceCollection* self /* src: GUES
     char* prev = (char*)self->queuedHandles;  // src: GUESS (medium)
     if ((char*)result != prev) {
         if (result)
-            _InterlockedIncrement((volatile long*)&result->unk08);
+            _InterlockedIncrement((volatile long*)&result->refCount);
         self->queuedHandles = result;
         if (prev) {
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401b3120_prev*)prev)->unk08[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_1401b3120_prev*)prev)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)prev)->DeletingDtor(1);
         }
     }

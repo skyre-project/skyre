@@ -25,7 +25,7 @@ namespace {
 // Struct_14073cd00_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073cd00_target_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073cd00_target_2) == 0x30, "Struct_14073cd00_target_2 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_14073cd00_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073cd00_refA {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073cd00_refA) == 0xC, "Struct_14073cd00_refA layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_14073cd00_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073cd00_v12 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073cd00_v12) == 0xC, "Struct_14073cd00_v12 layout");
 }
@@ -109,9 +109,9 @@ namespace {
 // Struct_14073cd00_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073cd00_target {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* refBase;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    char* unk38;  // 38
+    char* graphHolder;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0xB8];
     char* graph;  // F8  src: GUESS (low)
 };
@@ -158,9 +158,9 @@ namespace {
 // Struct_14073cd00_mountNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073cd00_mountNode {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    char* unk38;                        // 38
+    unsigned char refBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refCount[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* graphHolder;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073cd00_mountNode) == 0x40, "Struct_14073cd00_mountNode layout");
 }
@@ -181,7 +181,7 @@ struct Opaque_14073d930_animData;
 namespace {
 // Struct_14073cd00_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073cd00_v13 {
-    void* unk00;  // 00
+    void* controller;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14073cd00_v13) == 0x8, "Struct_14073cd00_v13 layout");
 }
@@ -211,7 +211,7 @@ static_assert(sizeof(Struct_14073d300_obj) == 0xD0, "Struct_14073d300_obj layout
 namespace {
 // Struct_14073cd00_listSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14073cd00_listSlot {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -476,18 +476,18 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
     if (targetPtr && this->GetTargetAsActor((void**)&mountNode)) {
         refB = 0;
         refA = 0;
-        if ((*(bool (**)(void*, char**))(mountNode->unk38 + 0x10))(&mountNode->unk38, (char**)&refB)) {
-            if ((*(bool (**)(void*, char**))(target->unk38 + 0x10))(&target->unk38, (char**)&refA)) {
+        if ((*(bool (**)(void*, char**))(mountNode->graphHolder + 0x10))(&mountNode->graphHolder, (char**)&refB)) {
+            if ((*(bool (**)(void*, char**))(target->graphHolder + 0x10))(&target->graphHolder, (char**)&refA)) {
                 listSlot = (Struct_14073cd00_listSlot*)&this->copyOnMountChannelA;
                 BSAnimationGraphManager_RemoveDependentManager(refB, &refA, &this->copyOnMountChannelA);
-                cursor = (char*)listSlot->unk00;
-                if (listSlot->unk00) {
+                cursor = (char*)listSlot->entries;
+                if (listSlot->entries) {
                     count = listSlot->count;
                     if (count) {
                         remaining = count;
                         do {
                             Struct_14073cd00_v12* heldObj = (Struct_14073cd00_v12*)*(char**)cursor;  // src: GUESS (confidence: low)
-                            if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->unk08, -1) == 1)
+                            if (heldObj && _InterlockedExchangeAdd((volatile long*)&heldObj->refCount, -1) == 1)
                                 ((PolymorphicObject*)heldObj)->DeletingDtor(1);
                             cursor += 8;
                             --remaining;
@@ -501,7 +501,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
         postStepRan = ((TESActionData*)callback)->Process();  // src: GUESS (confidence: medium) (read off the code: vcall TESActionData)
         {
             Struct_14073cd00_v13* movementController = (Struct_14073cd00_v13*)Actor_QMovementControllerNPC((char*)mountNode);  // src: GUESS (confidence: medium)
-            (*(void (**)(char*))(*(char**)movementController->unk00 + 0x60))((char*)movementController->unk00);
+            (*(void (**)(char*))(*(char**)movementController->controller + 0x60))((char*)movementController->controller);
         }
         Actor_SetLooking((long long)target, Actor_GetAngleX((char*)mountNode), 0, 0);
         if (keepAnims || !postStepRan) {
@@ -514,10 +514,10 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
         }
     sub_140EB0F90_dummy:;
         BSFixedString_ctor_b0f90(varNameStr, "bWantMountedWeaponAnims");
-        IAnimationGraphManagerHolder_SetGraphVariableBool(&target->unk38, varNameStr, 0);
+        IAnimationGraphManagerHolder_SetGraphVariableBool(&target->graphHolder, varNameStr, 0);
         BSFixedString_Release((clib::BSFixedString*)varNameStr);
         BSFixedString_ctor_b0f90(varNameInt, "iWantMountedWeaponAnims");
-        IAnimationGraphManagerHolder_SetGraphVariableInt(&target->unk38, varNameInt, 0);
+        IAnimationGraphManagerHolder_SetGraphVariableInt(&target->graphHolder, varNameInt, 0);
         BSFixedString_Release((clib::BSFixedString*)varNameInt);
         {
             AIProcess* graph2v = (AIProcess*)(target->graph);  // src: GUESS (low)
@@ -525,7 +525,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
                 sub_140701cf0(graph2v, (Actor*)target);  // src: GUESS (low)
         }
         if (refA) {
-            if (_InterlockedExchangeAdd((volatile long*)&refA->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&refA->refCount, -1) == 1)
                 ((PolymorphicObject*)refA)->DeletingDtor(1);
             target = (Struct_14073cd00_target*)targetPtr;
         }
@@ -536,13 +536,13 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
         }
     }
     if (mountNode) {
-        base = (NiRefObject*)&mountNode->unk20;
-        if ((_InterlockedDecrement((volatile long*)&mountNode->unk28) & 0x3FF) == 0)
+        base = (NiRefObject*)&mountNode->refBase;
+        if ((_InterlockedDecrement((volatile long*)&mountNode->refCount) & 0x3FF) == 0)
             base->DeleteThis();
         target = (Struct_14073cd00_target*)targetPtr;
     }
-    if (target && (_InterlockedDecrement((volatile long*)((Struct_14073cd00_target_2*)target)->unk28) & 0x3FF) == 0)
-        ((NiRefObject*)&target->unk20)->DeleteThis();
+    if (target && (_InterlockedDecrement((volatile long*)((Struct_14073cd00_target_2*)target)->refCount) & 0x3FF) == 0)
+        ((NiRefObject*)&target->refBase)->DeleteThis();
     return (unsigned int)(bool)(postStepRan != 0);
 }
 

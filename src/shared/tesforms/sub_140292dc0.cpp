@@ -15,7 +15,7 @@ namespace {
 // Struct_140292dc0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140292dc0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140292dc0_entry) == 0x18, "Struct_140292dc0_entry layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140292dc0_srcTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140292dc0_srcTable {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     void* entries;  // 28  src: GUESS (low)
 };
@@ -44,7 +44,7 @@ struct Struct_140292dc0_dstTable {
     unsigned char _pad_10[0x4];
     unsigned int unk14;  // 14
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* scrapHeap;                        // 20  src: GUESS (medium)
     void* entries;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140292dc0_dstTable) == 0x30, "Struct_140292dc0_dstTable layout");
@@ -64,13 +64,13 @@ extern "C" void sub_140292dc0(Struct_140292dc0_srcTable* srcTable /* src: GUESS 
         Struct_140292dc0_entry* entry = (Struct_140292dc0_entry*)dstEntries;  // src: GUESS (medium)
         while (count != 0) {
             --count;
-            if (entry->unk10 != nullptr) {
+            if (entry->next != nullptr) {
                 EmptyFunction_94280(entry, ((Struct_140292dc0_entry_2*)entry)->unk04);
-                entry->unk10 = nullptr;
+                entry->next = nullptr;
             }
             ++entry;
         }
-        ScrapHeap_Deallocate((ScrapHeap*)dstTable->unk20, dstTable->entries);
+        ScrapHeap_Deallocate((ScrapHeap*)dstTable->scrapHeap, dstTable->entries);
         dstTable->entries = nullptr;
     }
     *(u64*)&dstTable->count = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_140292dc0_dstTable)
@@ -80,15 +80,15 @@ extern "C" void sub_140292dc0(Struct_140292dc0_srcTable* srcTable /* src: GUESS 
     char* srcEntries = (char*)srcTable->entries;  // src: GUESS (medium)
     if (!srcEntries)
         return;
-    char* srcEnd = srcEntries + (size_t)srcTable->unk0C * 0x18;  // src: GUESS (medium)
+    char* srcEnd = srcEntries + (size_t)srcTable->capacity * 0x18;  // src: GUESS (medium)
     Struct_140292dc0_entry* entry = (Struct_140292dc0_entry*)srcEntries;  // src: GUESS (medium)
-    while ((char*)entry < srcEnd && entry->unk10 == nullptr)
+    while ((char*)entry < srcEnd && entry->next == nullptr)
         ++entry;
     u64 tmp = 0;  // src: GUESS (low)
     while ((char*)entry != srcEnd) {
         HashMap_InsertOrAssign_935f0(&dstTable->unk08, entry, ((Struct_140292dc0_entry_2*)entry)->unk04, &tmp);
         do {
             ++entry;
-        } while ((char*)entry < srcEnd && entry->unk10 == nullptr);
+        } while ((char*)entry < srcEnd && entry->next == nullptr);
     }
 }

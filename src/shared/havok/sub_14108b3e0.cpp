@@ -11,7 +11,7 @@ namespace {
 // Struct_14108b3e0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14108b3e0_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108b3e0_refObj) == 0x10, "Struct_14108b3e0_refObj layout");
 }
@@ -29,11 +29,11 @@ namespace {
 // Struct_14108b3e0_arrObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108b3e0_arrObj {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
-    unsigned int unkB8;                 // B8
+    unsigned char stripsDataArray[0x10];          // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int arrayCapacity;                 // B8  src: GUESS (medium)
     unsigned int insertIndex;                 // BC  src: GUESS (low)
     unsigned char _pad_C0[0x4];
-    unsigned int unkC4;  // C4
+    unsigned int growBy;  // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108b3e0_arrObj) == 0xC8, "Struct_14108b3e0_arrObj layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_14108b3e0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108b3e0_tlsBlock {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int memoryContext;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_14108b3e0_tlsBlock) == 0x770, "Struct_14108b3e0_tlsBlock layout");
@@ -109,13 +109,13 @@ extern "C" bhkNiTriStripsShape* bhkNiTriStripsShape_ctor(bhkNiTriStripsShape* se
 extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS (medium) */, volatile Struct_14108b3e0_refObj* refObj /* src: GUESS (medium) */, int count /* src: GUESS (low) */) {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
     Struct_14108b3e0_tlsBlock* tlsBlock = (Struct_14108b3e0_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)tlsSlot * 8);  // src: GUESS (medium)
-    unsigned savedScratch = tlsBlock->unk768;  // src: GUESS (medium)
-    tlsBlock->unk768 = 0x35;
+    unsigned savedScratch = tlsBlock->memoryContext;  // src: GUESS (medium)
+    tlsBlock->memoryContext = 0x35;
     {
         RefGuard g;  // src: GUESS (low)
         g.r.p = 0;
         if (refObj) {
-            _InterlockedIncrement((volatile long*)refObj->unk08);
+            _InterlockedIncrement((volatile long*)refObj->refCount);
             g.r.p = (volatile int*)refObj;
         }
         g.r.n = count;
@@ -123,13 +123,13 @@ extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS 
         if (arrObj) {
             Struct_14108b3e0_arrObj* arrObj2 = self->arrObj;  // src: GUESS (medium)
             if (arrObj2) {
-                unsigned prevScratch = tlsBlock->unk768;  // src: GUESS (medium)
-                tlsBlock->unk768 = 0x35;
+                unsigned prevScratch = tlsBlock->memoryContext;  // src: GUESS (medium)
+                tlsBlock->memoryContext = 0x35;
                 unsigned insertIdx = arrObj2->insertIndex;  // src: GUESS (medium)
-                if (insertIdx >= arrObj2->unkB8)
-                    NiTLargeObjectArray_SetSize((char*)&arrObj2->unkA8, insertIdx + arrObj2->unkC4);
-                NiTLargeObjectArray_SetAt(&arrObj2->unkA8, insertIdx, &g.r);
-                tlsBlock->unk768 = prevScratch;
+                if (insertIdx >= arrObj2->arrayCapacity)
+                    NiTLargeObjectArray_SetSize((char*)&arrObj2->stripsDataArray, insertIdx + arrObj2->growBy);
+                NiTLargeObjectArray_SetAt(&arrObj2->stripsDataArray, insertIdx, &g.r);
+                tlsBlock->memoryContext = prevScratch;
             }
         } else {
             Arr a;  // src: GUESS (low)
@@ -162,6 +162,6 @@ extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS 
             }
         }
     }
-    tlsBlock->unk768 = savedScratch;
+    tlsBlock->memoryContext = savedScratch;
     return savedScratch;  // src: GUESS (low)
 }

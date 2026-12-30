@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140de0cc0_obj_2) == 0x8C, "Struct_140de0cc0_obj_2 la
 namespace {
 // Struct_140de0cc0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de0cc0_obj {
-    void* __vftable;  // 00  src: GUESS (low) (field of GASBitmapFilterObject)
+    void* unk00;  // 00
     unsigned char _pad_8[0x8];
     unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
@@ -136,7 +136,7 @@ extern "C" void sub_140de0cc0(GASFnCall* fnCall /* src: GUESS (low) */) {
         obj = (Struct_140de0cc0_obj*)mem;
         if (mem) {
             GASBitmapFilterObject_ctor(mem, (char*)fnCall->Env, 2, 2);
-            obj->__vftable = vtbl_141a3a248;
+            obj->unk00 = vtbl_141a3a248;
             obj->objectInterface = vtbl_141a3a290;
         } else {
             obj = nullptr;

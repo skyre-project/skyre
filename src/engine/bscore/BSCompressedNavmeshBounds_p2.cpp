@@ -11,10 +11,10 @@
 namespace {
 // Struct_1411ed090_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ed090_src {
-    unsigned int boundingBoxMin;                 // 00  src: GUESS (low) (field of BSCompressedNavmeshBounds)
+    unsigned int minX;                 // 00  src: GUESS (medium)
     unsigned int minY;                 // 04  src: GUESS (medium)
     unsigned int minZ;                 // 08  src: GUESS (medium)
-    unsigned int max;                 // 0C  src: GUESS (low) (field of BSCompressedNavmeshBounds)
+    unsigned int maxX;                 // 0C  src: GUESS (medium)
     unsigned int maxY;                 // 10  src: GUESS (medium)
     unsigned int maxZ;                 // 14  src: GUESS (medium)
     void* triangles;                        // 18  src: GUESS (low) (field of BSCompressedNavmeshBounds)
@@ -52,10 +52,10 @@ void BSCompressedNavmeshBounds::CopyTo(void* dstRec__p) {
     SKD_FN(1411ed090);
     Struct_1411ed090_src* src = (Struct_1411ed090_src*)this;      // src: GUESS (medium)
     Struct_1411ed090_src* dst = (Struct_1411ed090_src*)dstRec__p;  // src: GUESS (medium)
-    dst->boundingBoxMin = src->boundingBoxMin;
+    dst->minX = src->minX;
     dst->minY = src->minY;
     dst->minZ = src->minZ;
-    dst->max = src->max;
+    dst->maxX = src->maxX;
     dst->maxY = src->maxY;
     dst->maxZ = src->maxZ;
     dst->numTriangles = src->numTriangles;

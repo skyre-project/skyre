@@ -54,19 +54,19 @@ namespace {
 // Struct_1410df200_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410df200_p {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int memSizeAndFlags;                          // 08  src: GUESS (low) (field of bhkCharacterRigidBodyCinfo)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
     unsigned long long unk18;           // 18
-    float unk20;                        // 20
+    float position;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    float unk30;  // 30
+    float rotation;  // 30  src: GUESS (low)
     unsigned char _pad_34[0xC];
     unsigned long long unk40;           // 40
     int unk48;                          // 48
     int unk4C;                          // 4C
-    float unk50;                        // 50
+    float upVector;                        // 50  src: GUESS (low)
     unsigned char _pad_54[0xC];
     int unk60;                          // 60
     int unk64;                          // 64
@@ -242,19 +242,19 @@ long long bhkCharacterRigidBody::CreateCinfo(bool* out /* src: GUESS (medium) */
         u64* block = heap->Allocate(0x80, 0x10);  // src: GUESS (medium)
         if (block) {
             Struct_1410df200_p* p = (Struct_1410df200_p*)block;  // src: GUESS (low)
-            p->unk08 = 0x1FFFF;
+            p->memSizeAndFlags = 0x1FFFF;
             p->unk00 = hkpCharacterRigidBodyCinfo_vftable;
             p->unk40 = 0x42C80000ULL;
             p->unk64 = 0x447A0000;
             p->unk60 = 0x3F860A92;
             p->unk68 = 0x3F000000;
-            _mm_storeu_ps(&p->unk50, *(const __m128*)kVec4_0_1_0_0);
+            _mm_storeu_ps(&p->upVector, *(const __m128*)kVec4_0_1_0_0);
             p->unk48 = 0x41A00000;
             p->unk4C = 0xBDCCCCCD;
             p->unk6C = 0x41200000;
             p->unk10 = 0;
-            _mm_storeu_ps(&p->unk20, _mm_setzero_ps());
-            _mm_storeu_ps(&p->unk30, *(const __m128*)kVec4_0_0_0_1_copy2);
+            _mm_storeu_ps(&p->position, _mm_setzero_ps());
+            _mm_storeu_ps(&p->rotation, *(const __m128*)kVec4_0_0_0_1_copy2);
             p->unk70 = 0x3DCCCCCDULL;
             p->unk78 = 0xA0FF0000;
             p->unk18 = 0;

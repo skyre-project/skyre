@@ -18,7 +18,7 @@ namespace {
 // Struct_1401ef9e0_castNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ef9e0_castNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESReactionForm)
 };
 static_assert(sizeof(Struct_1401ef9e0_castNode) == 0x10, "Struct_1401ef9e0_castNode layout");
 }
@@ -45,8 +45,8 @@ static_assert(sizeof(Struct_1401f05e0_reader) == 0x44, "Struct_1401f05e0_reader 
 namespace {
 // Struct_1401ef9e0_srcLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ef9e0_srcLink {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* reaction;                        // 00  src: GUESS (medium)
+    char* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ef9e0_srcLink) == 0x10, "Struct_1401ef9e0_srcLink layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_1401ef9e0_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ef9e0_tail {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ef9e0_tail) == 0x10, "Struct_1401ef9e0_tail layout");
 }
@@ -69,9 +69,9 @@ struct Struct_1401ef9e0_walk;
 namespace {
 // Struct_1401ef9e0_newNodeSaved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ef9e0_newNodeSaved {
-    long long unk00;                    // 00
+    long long faction;                    // 00  src: GUESS (medium)
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int fightReaction;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ef9e0_newNodeSaved) == 0x10, "Struct_1401ef9e0_newNodeSaved layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1401ef9e0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ef9e0_walk {
     unsigned char _pad_0[0x8];
-    Struct_1401ef9e0_walk* unk08;  // 08
+    Struct_1401ef9e0_walk* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ef9e0_walk) == 0x10, "Struct_1401ef9e0_walk layout");
 }
@@ -96,7 +96,7 @@ static_assert(sizeof(Struct_1401efca0_node) == 0x8, "Struct_1401efca0_node layou
 namespace {
 // Struct_1401ef9e0_last: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ef9e0_last {
-    void* unk00;                        // 00
+    void* reaction;                        // 00  src: GUESS (medium)
     void* linkNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ef9e0_last) == 0x10, "Struct_1401ef9e0_last layout");
@@ -105,8 +105,8 @@ static_assert(sizeof(Struct_1401ef9e0_last) == 0x10, "Struct_1401ef9e0_last layo
 namespace {
 // Struct_1401ef9e0_linkNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ef9e0_linkNode {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* reaction;                        // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ef9e0_linkNode) == 0x10, "Struct_1401ef9e0_linkNode layout");
 }
@@ -321,7 +321,7 @@ namespace {
 // Struct_1401f0780_listNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f0780_listNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESReactionForm)
 };
 static_assert(sizeof(Struct_1401f0780_listNode) == 0x10, "Struct_1401f0780_listNode layout");
 }
@@ -332,8 +332,8 @@ struct Opaque_1401f0780_listNode;
 namespace {
 // Struct_1401f0780_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f0780_cursor {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* reaction;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f0780_cursor) == 0x10, "Struct_1401f0780_cursor layout");
 }
@@ -376,37 +376,37 @@ TESReactionForm* TESReactionForm::CopyComponent_1401ef9e0(BaseFormComponent* rhs
     if (ret) {
         ret = (char*)this->ClearReactionList();
         tail = (Struct_1401ef9e0_tail*)&this->reactions;
-        Struct_1401ef9e0_srcLink* srcLink = (Struct_1401ef9e0_srcLink*)&castNode->unk08;  // src: GUESS (medium)
+        Struct_1401ef9e0_srcLink* srcLink = (Struct_1401ef9e0_srcLink*)&castNode->reactions;  // src: GUESS (medium)
         while (srcLink) {
-            Struct_1401ef9e0_newNodeSaved* srcData = (Struct_1401ef9e0_newNodeSaved*)srcLink->unk00;  // src: GUESS (medium)
+            Struct_1401ef9e0_newNodeSaved* srcData = (Struct_1401ef9e0_newNodeSaved*)srcLink->reaction;  // src: GUESS (medium)
             if (!srcData)
                 break;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_1401ef9e0_newNodeSaved* newNode = (Struct_1401ef9e0_newNodeSaved*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
             Struct_1401ef9e0_newNodeSaved* newNodeSaved = newNode;  // src: GUESS (medium)
-            newNode->unk00 = srcData->unk00;
+            newNode->faction = srcData->faction;
             newNode->unk08 = srcData->unk08;
-            newNode->unk0C = srcData->unk0C;
+            newNode->fightReaction = srcData->fightReaction;
             Struct_1401ef9e0_last* last = (Struct_1401ef9e0_last*)tail;  // src: GUESS (medium)
-            for (Struct_1401ef9e0_walk* walk = (Struct_1401ef9e0_walk*)tail->unk08; walk; walk = walk->unk08)
+            for (Struct_1401ef9e0_walk* walk = (Struct_1401ef9e0_walk*)tail->next; walk; walk = walk->next)
                 last = (Struct_1401ef9e0_last*)walk;
-            if (last->unk00) {
+            if (last->reaction) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 Struct_1401ef9e0_linkNode* linkNode = (Struct_1401ef9e0_linkNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                 if (linkNode) {
-                    linkNode->unk00 = newNodeSaved;
-                    linkNode->unk08 = 0;
+                    linkNode->reaction = newNodeSaved;
+                    linkNode->next = 0;
                     last->linkNode = linkNode;
                 } else {
                     last->linkNode = 0;
                 }
             } else {
-                last->unk00 = newNode;
+                last->reaction = newNode;
             }
-            ret = tail->unk08;
-            srcLink = (Struct_1401ef9e0_srcLink*)srcLink->unk08;
+            ret = tail->next;
+            srcLink = (Struct_1401ef9e0_srcLink*)srcLink->next;
             if (!ret)
                 ret = (char*)tail;
             tail = (Struct_1401ef9e0_tail*)ret;
@@ -484,7 +484,7 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         Struct_1401ef9e0_last* newNode = (Struct_1401ef9e0_last*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
                         if (newNode) {
-                            newNode->unk00 = this->reactions.item;
+                            newNode->reaction = this->reactions.item;
                             newNode->linkNode = 0;
                         } else {
                             newNode = nullptr;
@@ -686,24 +686,24 @@ void* TESReactionForm::RemoveReactionItem(void* key__p) {
     Opaque_1401f0780_listNode* listNode /* src: GUESS (medium) */ = (Opaque_1401f0780_listNode*)this;
     Opaque_1401f0780_key* key /* src: GUESS (medium) */ = (Opaque_1401f0780_key*)key__p;
     TagScope_1401f0780 guard(0x65);
-    Struct_1401f0780_cursor* cursor = (Struct_1401f0780_cursor*)((Struct_1401f0780_listNode*)listNode)->unk08;  // src: GUESS (medium)
+    Struct_1401f0780_cursor* cursor = (Struct_1401f0780_cursor*)((Struct_1401f0780_listNode*)listNode)->reactions;  // src: GUESS (medium)
     if (listNode != (void*)-8) {
         // walk the intrusive list until the link whose key matches
-        while (cursor->unk00 != key) {
-            cursor = (Struct_1401f0780_cursor*)cursor->unk08;
+        while (cursor->reaction != key) {
+            cursor = (Struct_1401f0780_cursor*)cursor->next;
             if (!cursor)
                 goto done;
         }
-        Struct_1401f0780_cursor* node = (Struct_1401f0780_cursor*)cursor->unk08;  // src: GUESS (medium)
+        Struct_1401f0780_cursor* node = (Struct_1401f0780_cursor*)cursor->next;  // src: GUESS (medium)
         if (node) {
             // unlink node, then release it
-            cursor->unk08 = node->unk08;
-            cursor->unk00 = node->unk00;
-            node->unk08 = 0;
+            cursor->next = node->next;
+            cursor->reaction = node->reaction;
+            node->next = 0;
             ((void* (*)(void** list, void* (*release)(void*, long long), Opaque_1401f0920_ctx* flags))BSSimpleList_GROUP_REACTION_ptr64_RemoveAll)((void**)node, 0, 0);
             cursor = (Struct_1401f0780_cursor*)((void* (*)(void*, int))operator_delete_sized)(node, 0x10);
         } else {
-            cursor->unk00 = 0;
+            cursor->reaction = 0;
         }
     }
 done:

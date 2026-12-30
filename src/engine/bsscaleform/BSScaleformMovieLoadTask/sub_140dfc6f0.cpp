@@ -13,7 +13,7 @@ namespace {
 // Struct_140dfc6f0_newTable: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dfc6f0_newTable {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char nextInChain[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -21,8 +21,8 @@ namespace {
 // Struct_140dfc6f0_oldTable: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140dfc6f0_oldTable {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    char* unk20;                        // 20
+    unsigned char nextInChain[0x10];          // 10  src: GUESS (medium)
+    char* fontHandle;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140dfc6f0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dfc6f0_unk18 {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfc6f0_unk18) == 0x20, "Struct_140dfc6f0_unk18 layout");
 }
@@ -61,9 +61,9 @@ struct Struct_140dfc6f0_obj {
     unsigned char _pad_0[0x10];
     unsigned int flagsA;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long fontName;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    Struct_140dfc6f0_obj_unk30* unk30;  // 30
+    Struct_140dfc6f0_obj_unk30* fontResource;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dfc6f0_obj) == 0x38, "Struct_140dfc6f0_obj layout");
 }
@@ -101,7 +101,7 @@ extern "C" void sub_140dfc6f0(u64** table /* src: GUESS (high) */, Opaque_140dfc
     newTable[1] = capacity - 1;  // slot mask
     i64 offset = 0;  // src: GUESS (low)
     for (i64 remaining = capacity; remaining != 0; --remaining) {  // src: GUESS (low) slot-clear counter
-        *(i64*)&((Struct_140dfc6f0_newTable*)((char*)newTable + offset))->unk10[0] = -2;
+        *(i64*)&((Struct_140dfc6f0_newTable*)((char*)newTable + offset))->nextInChain[0] = -2;
         offset += 0x18;
     }
     if (*table != 0) {
@@ -109,19 +109,19 @@ extern "C" void sub_140dfc6f0(u64** table /* src: GUESS (high) */, Opaque_140dfc
         i64 oldOff = 0;  // src: GUESS (low)
         do {
             u64* oldTable = *table;  // src: GUESS (low)
-            if (*(i64*)&((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->unk10[0] != -2) {
-                Struct_140dfc6f0_obj* obj = (Struct_140dfc6f0_obj*)((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->unk20;  // src: GUESS (low)
-                u64* sp = (u64*)((u64)obj->unk18 & ~3ull);  // src: GUESS (medium) name holder
+            if (*(i64*)&((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->nextInChain[0] != -2) {
+                Struct_140dfc6f0_obj* obj = (Struct_140dfc6f0_obj*)((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->fontHandle;  // src: GUESS (low)
+                u64* sp = (u64*)((u64)obj->fontName & ~3ull);  // src: GUESS (medium) name holder
                 const char* name;  // src: GUESS (medium) key string
                 if ((*sp & 0x7fffffffffffffffull) == 0) {
-                    Struct_140dfc6f0_own* own = (Struct_140dfc6f0_own*)obj->unk30->unk18;  // src: GUESS (low) name owner vtable holder
+                    Struct_140dfc6f0_own* own = (Struct_140dfc6f0_own*)obj->fontResource->unk18;  // src: GUESS (low) name owner vtable holder
                     name = ((const char* (*)(void*))(*(const FontFace_vtbl**)own)->GetName)(own);  // class: GUESS (confidence: low) (placeholder: class not known)
                 } else {
                     name = (const char*)sp + 0xc;
                 }
                 i64 len = -1;  // src: GUESS (medium) string length
                 unsigned flagsA = obj->flagsA;  // src: GUESS (low) key flags
-                unsigned flagsB = ((Struct_140dfc6f0_unk18*)obj->unk30->unk18)->unk1C;  // src: GUESS (low) key flags
+                unsigned flagsB = ((Struct_140dfc6f0_unk18*)obj->fontResource->unk18)->fontFlags;  // src: GUESS (low) key flags
                 do { ++len; } while (name[len] != 0);
                 u64 hash = GString_BernsteinHashFunctionCIS(name, len, 0x1505);  // src: GUESS (medium) djb2 hash
                 Scaleform_HashSetBase_CheckExpand(&newTable, allocCtx);  // src: GUESS (low)
@@ -132,7 +132,7 @@ extern "C" void sub_140dfc6f0(u64** table /* src: GUESS (high) */, Opaque_140dfc
                 char* oldVal;  // src: GUESS (medium) object pointer carried over
                 if (nxt == -2) {
                     e->next = -1;
-                    oldVal = ((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->unk20;
+                    oldVal = ((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->fontHandle;
                 } else {
                     u64 j = idx;  // src: GUESS (medium) free slot probe
                     do {
@@ -143,7 +143,7 @@ extern "C" void sub_140dfc6f0(u64** table /* src: GUESS (high) */, Opaque_140dfc
                         fe->next = nxt;
                         fe->home = e->home;
                         fe->val = e->val;
-                        oldVal = ((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->unk20;
+                        oldVal = ((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->fontHandle;
                         e->next = j;
                     } else {
                         i64 k = e->home * 3 + 2;  // src: GUESS (low) chain link index
@@ -156,13 +156,13 @@ extern "C" void sub_140dfc6f0(u64** table /* src: GUESS (high) */, Opaque_140dfc
                         fe->home = e->home;
                         fe->val = e->val;
                         newTable[k] = j;
-                        oldVal = ((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->unk20;
+                        oldVal = ((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->fontHandle;
                         e->next = -1;
                     }
                 }
                 e->val = oldVal;
                 e->home = idx;
-                *(i64*)&((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->unk10[0] = -2;
+                *(i64*)&((Struct_140dfc6f0_oldTable*)((char*)oldTable + oldOff))->nextInChain[0] = -2;
             }
             oldOff += 0x18;
             slotsLeft -= 1;

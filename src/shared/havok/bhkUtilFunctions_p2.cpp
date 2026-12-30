@@ -25,7 +25,7 @@ namespace {
 // Struct_141052e20_v27: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141052e20_v27 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
@@ -77,7 +77,7 @@ namespace {
 struct Struct_141052e20_ext {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1410527f0_v17* unk10;        // 10
+    Struct_1410527f0_v17* constraintInstance;        // 10  src: GUESS (medium)
     Struct_141052e20_v15* extraDataEntry;        // 18  src: GUESS (low)
 };
 }
@@ -214,7 +214,7 @@ void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
                     not_kind:
                         Struct_141052e20_ext* ext = (Struct_141052e20_ext*)(isKind ? item : nullptr);  // src: GUESS (medium)
                         if (ext) {
-                            Struct_1410527f0_v17* unk10 = ext->unk10;
+                            Struct_1410527f0_v17* unk10 = ext->constraintInstance;
                             void* unk18;
                             if (unk10) {
                                 unk18 = unk10->unk18;
@@ -248,20 +248,20 @@ void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
                                     newSlot->unk00 = items[i];
                                     Opaque_141052e20_v27* unk00 = (Opaque_141052e20_v27*)items[i];
                                     if (unk00) {
-                                        _InterlockedIncrement((volatile long*)((Struct_141052e20_v27*)unk00)->unk08);
+                                        _InterlockedIncrement((volatile long*)((Struct_141052e20_v27*)unk00)->refCount);
                                         newSlot->unk00 = unk00;
                                     }
                                 }
                             } else if (typeOffset == 5) {
                             label_23:
-                                Struct_1410527f0_v17* instance = ext->unk10;
+                                Struct_1410527f0_v17* instance = ext->constraintInstance;
                                 if (!instance->constraintOwner) {
                                     Struct_1410527f0_v25* ragdollObject = (Struct_1410527f0_v25*)(*(uintptr_t (**)(void*))((uintptr_t)ext->unk00 + 0x1A0))(ext);
                                     void* ragdollBody = ragdollObject ? ragdollObject->physicsBody : nullptr;
                                     Struct_1410527f0_v44* ragdollWorld = (Struct_1410527f0_v44*)(*(uintptr_t (**)(void*))(*(uintptr_t*)ragdollBody + 0x138))(ragdollBody);
                                     Opaque_141052e20_v29* ragdollInstance = (Opaque_141052e20_v29*)(ragdollWorld ? ragdollWorld->unk430 : nullptr);
                                     (*(void (**)(void*, void*))((uintptr_t)ext->unk00 + 0x148))(ext, ragdollInstance);
-                                    instance = ext->unk10;
+                                    instance = ext->constraintInstance;
                                 }
                                 Opaque_141052e20_v30* constraintOwner = (Opaque_141052e20_v30*)instance->constraintOwner;
                                 if (constraintOwner) {

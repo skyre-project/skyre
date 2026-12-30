@@ -11,8 +11,8 @@ namespace {
 // Struct_1413540a0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413540a0_v14 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413540a0_v14) == 0x10, "Struct_1413540a0_v14 layout");
 }
@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_1413540a0_v14) == 0x10, "Struct_1413540a0_v14 layout
 namespace {
 // Struct_1413540a0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413540a0_a3 {
-    char* unk00;  // 00
+    char* bundleId;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* product;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413540a0_a3) == 0x18, "Struct_1413540a0_a3 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1413540a0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413540a0_r {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413540a0_r) == 0xC, "Struct_1413540a0_r layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1413540a0_r2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413540a0_r2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413540a0_r2) == 0xC, "Struct_1413540a0_r2 layout");
 }
@@ -48,11 +48,11 @@ static_assert(sizeof(Struct_1413540a0_r2) == 0xC, "Struct_1413540a0_r2 layout");
 namespace {
 // Struct_1413540a0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413540a0_v8 {
-    void* unk00;  // 00
+    void* begin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacityEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413540a0_v8) == 0x28, "Struct_1413540a0_v8 layout");
 }
@@ -83,18 +83,18 @@ extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) 
     *st = 0;
     Struct_1413540a0_v8* url = (Struct_1413540a0_v8*)bnet_Url_ctor(element, "/ugcmods/v2/bundle/");  // retail 0x1413540f7: rdx = str 0x141af3d78
     *st = 1;
-    bnet_Url_AppendPath(element, object->unk00);
+    bnet_Url_AppendPath(element, object->bundleId);
     if (((char*)object)[9]) {
         const char* draftText = "false";
         if (((char*)object)[8])
             draftText = "true";
         bnet_Url_AppendParameter(element, "draft", (void*)draftText);
     }
-    if (!bnet_IsNullOrEmpty(object->unk10))
-        bnet_Url_AppendParameter(element, "product", object->unk10);
-    void* unk00 = url->unk00;
-    if (url->unk10 == unk00)
-        unk00 = &url->unk20;
+    if (!bnet_IsNullOrEmpty(object->product))
+        bnet_Url_AppendParameter(element, "product", object->product);
+    void* unk00 = url->begin;
+    if (url->capacityEnd == unk00)
+        unk00 = &url->inlineBuffer;
     sub_141353b50(self, 10, unk00, 0, (void*)contentType, false, false);
     if (frame[16]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -111,7 +111,7 @@ extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) 
     sessionToken.rc = 0;
     Struct_1413540a0_r* r = (Struct_1413540a0_r*)session[1];
     if (r) {
-        _InterlockedIncrement((volatile long*)&r->unk08);
+        _InterlockedIncrement((volatile long*)&r->refCount);
         r = (Struct_1413540a0_r*)session[1];
     }
     sessionToken.p = session[0];
@@ -124,7 +124,7 @@ extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) 
         copy.rc = 0;
         Struct_1413540a0_r2* r2 = (Struct_1413540a0_r2*)session[1];
         if (r2) {
-            _InterlockedIncrement((volatile long*)&r2->unk08);
+            _InterlockedIncrement((volatile long*)&r2->refCount);
             r2 = (Struct_1413540a0_r2*)session[1];
         }
         copy.p = session[0];
@@ -134,9 +134,9 @@ extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) 
 
     Struct_1413540a0_v14* controlBlock = (Struct_1413540a0_v14*)session[1];
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
             (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))(controlBlock->unk00 + 8))(controlBlock);
         }
     }

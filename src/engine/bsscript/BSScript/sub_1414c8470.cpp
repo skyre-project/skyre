@@ -10,9 +10,9 @@
 namespace {
 // Struct_1414c8470_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c8470_obj {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char typeName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c8470_obj) == 0x10, "Struct_1414c8470_obj layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1414c8470_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c8470_raw {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c8470_raw) == 0x10, "Struct_1414c8470_raw layout");
 }
@@ -34,11 +34,11 @@ namespace {
 struct Struct_1414c8470_ctx {
     unsigned long long stream;           // 00  src: GUESS (low)
     unsigned long long listener;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long handlePolicy;           // 10  src: GUESS (medium)
+    unsigned long long virtualMachine;           // 18  src: GUESS (medium)
     unsigned long long log;           // 20  src: GUESS (low)
-    unsigned long long unk28;           // 28
-    unsigned char unk30;                // 30
+    unsigned long long handle;           // 28  src: GUESS (medium)
+    unsigned char writeOk;                // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_1414c8470_ctx) == 0x38, "Struct_1414c8470_ctx layout");
@@ -107,37 +107,37 @@ extern "C" unsigned int sub_1414c8470(Struct_1414c8470_ctx* ctx /* src: GUESS (l
     uint64_t handle = 0;
 
     if ((*packedRef & ~1ULL) != 0) {
-        BSScript__IVMSaveLoadInterface* vm = (BSScript__IVMSaveLoadInterface*)ctx->unk18;  // src: GUESS (low) [retyped vm -> BSScript__IVMSaveLoadInterface: GUESS (confidence: medium), read off the code]
+        BSScript__IVMSaveLoadInterface* vm = (BSScript__IVMSaveLoadInterface*)ctx->virtualMachine;  // src: GUESS (low) [retyped vm -> BSScript__IVMSaveLoadInterface: GUESS (confidence: medium), read off the code]
         handle = vm->Unk_08((BSScript__Object*)(*packedRef & ~1ULL));  // retail 0x1414c84 4d: rdx = *a2 & -2 (and rdx,-2)
         flag = *(uint8_t*)packedRef & 1;
 
         ScriptRef ref;
         Struct_1414c8470_raw* raw = (Struct_1414c8470_raw*)(*packedRef & ~1ULL);
-        volatile Struct_1414c8470_obj* obj = (Struct_1414c8470_obj*)raw->unk08;
+        volatile Struct_1414c8470_obj* obj = (Struct_1414c8470_obj*)raw->typeInfo;
         if (obj) {
-            _InterlockedIncrement(&obj->unk00);
-            ref.ptr = &obj->unk00;
-            BSFixedString_assign_b11e0((char**)&scriptName.data, (char**)&obj->unk08);
+            _InterlockedIncrement(&obj->refCount);
+            ref.ptr = &obj->refCount;
+            BSFixedString_assign_b11e0((char**)&scriptName.data, (char**)&obj->typeName);
         }
     }
 
     // Object handle is only valid while the stored state flag is set.
-    bool stateOk = (ctx->unk30 != 0) && (BSStorage_Write_unsigned_int64((void*)ctx->stream, handle) == 0);  // src: GUESS (low)
-    ctx->unk30 = stateOk;
+    bool stateOk = (ctx->writeOk != 0) && (BSStorage_Write_unsigned_int64((void*)ctx->stream, handle) == 0);  // src: GUESS (low)
+    ctx->writeOk = stateOk;
 
     bool registerOk = false;  // src: GUESS (low)
     if (stateOk) {
-        BSScript__IVMSaveLoadInterface* vm = (BSScript__IVMSaveLoadInterface*)ctx->unk18;  // src: GUESS (low)
+        BSScript__IVMSaveLoadInterface* vm = (BSScript__IVMSaveLoadInterface*)ctx->virtualMachine;  // src: GUESS (low)
         Opaque_1414c8470_mgr* mgr = (Opaque_1414c8470_mgr*)((void* (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)vm)->GetWritableStringTable)(vm);
         if (BSScript_Internal_WritableStringTable_WriteStringCI(mgr, (void*)ctx->stream, &scriptName.data)) {
             registerOk = true;
         }
     }
-    ctx->unk30 = registerOk;
+    ctx->writeOk = registerOk;
 
     void* listener = (void*)ctx->listener;  // src: GUESS (low)
-    bool listenerOk = registerOk && ((BSScript__IHandleReaderWriter*)listener)->WriteHandle((BSStorage*)ctx->stream, ctx->unk28);  // src: GUESS (low)
-    ctx->unk30 = listenerOk;
+    bool listenerOk = registerOk && ((BSScript__IHandleReaderWriter*)listener)->WriteHandle((BSStorage*)ctx->stream, ctx->handle);  // src: GUESS (low)
+    ctx->writeOk = listenerOk;
 
     uint8_t written = 0;  // src: GUESS (low)
     if (listenerOk) {
@@ -157,13 +157,13 @@ extern "C" unsigned int sub_1414c8470(Struct_1414c8470_ctx* ctx /* src: GUESS (l
             }
         }
     }
-    ctx->unk30 = written;
+    ctx->writeOk = written;
 
     if (!written) {
         TagScope tag(0x14);
         FixedStr targetName;
-        void* owner = (void*)ctx->unk10;  // src: GUESS (low)
-        (*(void (**)(void*, uint64_t, void**))(*(uintptr_t*)owner + 0x58))(owner, ctx->unk28, &targetName.data);
+        void* owner = (void*)ctx->handlePolicy;  // src: GUESS (low)
+        (*(void (**)(void*, uint64_t, void**))(*(uintptr_t*)owner + 0x58))(owner, ctx->handle, &targetName.data);
         char buffer[1024];
         crt_sprintf_s_18990(
             buffer,
@@ -175,5 +175,5 @@ extern "C" unsigned int sub_1414c8470(Struct_1414c8470_ctx* ctx /* src: GUESS (l
         (*(void (**)(void*, char*, uint64_t))(*(uintptr_t*)log + 0x18))(log, buffer, 2);
     }
 
-    return ctx->unk30 != 0;
+    return ctx->writeOk != 0;
 }

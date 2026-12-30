@@ -17,7 +17,7 @@ namespace {
 // Struct_140383480_unk08: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140383480_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140383480_freeSlot: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140383480_freeSlot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -33,14 +33,14 @@ namespace {
 // Struct_140383480_walk: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_140383480_walk {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140383480_mainSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383480_mainSlot {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383480_mainSlot) == 0x10, "Struct_140383480_mainSlot layout");
@@ -60,9 +60,9 @@ extern "C" unsigned char sub_140383480(clib::BSTScatterTableBody* tbl /* src: GU
         }
         unsigned bucketMask = tbl->capacity - 1;  // src: GUESS (medium) (capacity - 1)
         unsigned long long* mainSlot = (unsigned long long*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, entries, (unsigned long long)(hash & bucketMask));  // src: GUESS (medium) (home slot of key)
-        if (*(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->unk08) {
+        if (*(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->next) {
             Struct_140383480_mainSlot* probe = (Struct_140383480_mainSlot*)mainSlot;  // src: GUESS (medium) (chain walker)
-            while (probe->unk00 != *key) {
+            while (probe->key != *key) {
                 probe = (Struct_140383480_mainSlot*)probe->next;
                 if ((unsigned long long*)probe == (unsigned long long*)tbl->sentinel) {
                     unsigned freeCount = tbl->free;  // src: GUESS (medium) (free slot count)
@@ -78,7 +78,7 @@ extern "C" unsigned char sub_140383480(clib::BSTScatterTableBody* tbl /* src: GU
                             unsigned long long* candidate = (unsigned long long*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, entries, (unsigned long long)idx);  // src: GUESS (medium) (candidate entry)
                             cursor = idx;
                             tbl->good = cursor;
-                            if (*(unsigned long long*)&((Struct_140383480_freeSlot*)candidate)->unk08) candidate = freeSlot;
+                            if (*(unsigned long long*)&((Struct_140383480_freeSlot*)candidate)->next) candidate = freeSlot;
                             freeSlot = candidate;
                         } while (!freeSlot);
                     }
@@ -87,22 +87,22 @@ extern "C" unsigned char sub_140383480(clib::BSTScatterTableBody* tbl /* src: GU
                     BSCRC32_CRC_8Bytes(&homeHash, *mainSlot);
                     unsigned long long* homeSlot = (unsigned long long*)ARRAY_ELEMENT(Struct_TES_interiorCell_el_2, entries, (unsigned long long)(homeHash & (tbl->capacity - 1)));  // src: GUESS (medium) (occupant's home slot)
                     if (mainSlot == homeSlot) {
-                        unsigned long long savedNext = *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->unk08;  // src: GUESS (medium) (next of main slot)
+                        unsigned long long savedNext = *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->next;  // src: GUESS (medium) (next of main slot)
                         BSFixedString_ctor_b1040(freeSlot, key);
-                        *(unsigned long long*)&((Struct_140383480_freeSlot*)freeSlot)->unk08 = savedNext;
-                        *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->unk08 = (unsigned long long)freeSlot;
+                        *(unsigned long long*)&((Struct_140383480_freeSlot*)freeSlot)->next = savedNext;
+                        *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->next = (unsigned long long)freeSlot;
                     } else {
-                        unsigned long long* walk = (unsigned long long*)*(unsigned long long*)&((Struct_140383480_walk*)homeSlot)->unk08;  // src: GUESS (medium) (chain walker to predecessor)
+                        unsigned long long* walk = (unsigned long long*)*(unsigned long long*)&((Struct_140383480_walk*)homeSlot)->next;  // src: GUESS (medium) (chain walker to predecessor)
                         while (walk != mainSlot) {
                             homeSlot = walk;
-                            walk = (unsigned long long*)*(unsigned long long*)&((Struct_140383480_walk*)walk)->unk08;
+                            walk = (unsigned long long*)*(unsigned long long*)&((Struct_140383480_walk*)walk)->next;
                         }
                         freeSlot[0] = mainSlot[0];
-                        *(unsigned long long*)&((Struct_140383480_freeSlot*)freeSlot)->unk08 = *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->unk08;
-                        *(unsigned long long*)&((Struct_140383480_walk*)homeSlot)->unk08 = (unsigned long long)freeSlot;
+                        *(unsigned long long*)&((Struct_140383480_freeSlot*)freeSlot)->next = *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->next;
+                        *(unsigned long long*)&((Struct_140383480_walk*)homeSlot)->next = (unsigned long long)freeSlot;
                         unsigned long long sentinel = (unsigned long long)tbl->sentinel;  // src: GUESS (medium) (sentinel value)
                         BSFixedString_ctor_b1040(mainSlot, key);
-                        *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->unk08 = sentinel;
+                        *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->next = sentinel;
                     }
                     return 1;
                 }
@@ -110,7 +110,7 @@ extern "C" unsigned char sub_140383480(clib::BSTScatterTableBody* tbl /* src: GU
         } else {
             unsigned long long sentinel = (unsigned long long)tbl->sentinel;  // src: GUESS (medium) (sentinel value)
             BSFixedString_ctor_b1040(mainSlot, key);
-            *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->unk08 = sentinel;
+            *(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->next = sentinel;
             --tbl->free;
         }
         return 1;

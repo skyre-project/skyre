@@ -8,16 +8,16 @@ namespace {
 struct Struct_141470580_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (low)
     unsigned char _pad_20[0xC0];
-    void* unkE0;  // E0
+    void* queueJobVtable;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
-    unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
-    void* unk120;                       // 120
+    unsigned char taskLists[0x30];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* observable;                       // 120  src: GUESS (medium)
     unsigned char _pad_128[0x20];
-    unsigned char unk148[0x28];         // 148  src: SHAPE (embedded object: address only)
-    void* unk170;                       // 170
-    unsigned char unk178[0x8];          // 178  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x28];         // 148  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* callback;                       // 170  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];          // 178  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141470580_self) == 0x180, "Struct_141470580_self layout");
 }
@@ -37,18 +37,18 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void sub_141470580(Struct_141470580_self* self) {
     try {
         *(void**)self = DAT_141b1e0f0;
-        self->unk18 = DAT_141b1e140;
-        self->unk120 = DAT_141b1e150;
-        bnet_Subscription_Detach((char*)&self->unk120);
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk178);
+        self->jobCollectionVtable = DAT_141b1e140;
+        self->observable = DAT_141b1e150;
+        bnet_Subscription_Detach((char*)&self->observable);
+        void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (fn)
-            fn(self->unk170);
-        self->unk170 = nullptr;
-        bnet_Operation_dtor_03f90((void**)&self->unk148);
-        self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
-        bnet_Subscription_Detach((char*)&self->unk120);
-        CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-        self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
+            fn(self->callback);
+        self->callback = nullptr;
+        bnet_Operation_dtor_03f90((void**)&self->operation);
+        self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+        bnet_Subscription_Detach((char*)&self->observable);
+        CRT_EHVectorDestructorIterator(&self->taskLists, 0x18, 2, std_vector_dtor_0a340);
+        self->queueJobVtable = bnet_IProducerConsumerQueue_Job_vftable;
     } catch (...) {
         throw;
     }

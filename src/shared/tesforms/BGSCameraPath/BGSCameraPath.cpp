@@ -55,7 +55,7 @@ namespace {
 // Struct_140316200_childNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140316200_childNode {
     void* next;                        // 00  src: GUESS (medium)
-    long long unk08;                    // 08
+    long long key;                    // 08  src: GUESS (medium)
     long long childHead;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140316200_childNode) == 0x18, "Struct_140316200_childNode layout");
@@ -66,7 +66,7 @@ namespace {
 struct Struct_140316200_copyMap {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140316200_copyMap) == 0x18, "Struct_140316200_copyMap layout");
 }
@@ -75,8 +75,8 @@ namespace {
 // Struct_140316200_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140316200_node {
     void* next;                        // 00  src: GUESS (medium)
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long key;                    // 08  src: GUESS (medium)
+    void* mappedForm;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140316200_node) == 0x18, "Struct_140316200_node layout");
 }
@@ -379,13 +379,13 @@ TESForm* BGSCameraPath::CreateDuplicateForm(bool createEditorID__p /* src: GUESS
     char* newParent;  // src: GUESS (medium)
     Struct_140316200_node* node;  // src: GUESS (low)
     unsigned int bucket = ((unsigned int (*)(void*, long long))((void**)copyMap->unk00)[1])(copyMap, parentKey);  // src: GUESS (low)
-    node = (Struct_140316200_node*)((char**)copyMap->unk10)[(long long)bucket];
+    node = (Struct_140316200_node*)((char**)copyMap->buckets)[(long long)bucket];
     if (!node) goto L6a;
-    while (!((unsigned char (*)(void*, long long, long long))((void**)copyMap->unk00)[2])(copyMap, parentKey, node->unk08)) {
+    while (!((unsigned char (*)(void*, long long, long long))((void**)copyMap->unk00)[2])(copyMap, parentKey, node->key)) {
         node = (Struct_140316200_node*)node->next;
         if (!node) goto L6a;
     }
-    newParent = (char*)node->unk10;
+    newParent = (char*)node->mappedForm;
     if (!newParent) goto L6a_fin;
     goto L6a_store;
 L6a:
@@ -397,9 +397,9 @@ L6a_store:
     long long childKey = (long long)this->prevPath;  // src: GUESS (medium)
     Struct_140316200_childNode* childNode;  // src: GUESS (medium)
     bucket = ((unsigned int (*)(void*, long long))((void**)copyMap->unk00)[1])(copyMap, childKey);
-    childNode = (Struct_140316200_childNode*)((char**)copyMap->unk10)[(long long)bucket];
+    childNode = (Struct_140316200_childNode*)((char**)copyMap->buckets)[(long long)bucket];
     if (!childNode) goto L12a;
-    while (!((unsigned char (*)(void*, long long, long long))((void**)copyMap->unk00)[2])(copyMap, childKey, childNode->unk08)) {
+    while (!((unsigned char (*)(void*, long long, long long))((void**)copyMap->unk00)[2])(copyMap, childKey, childNode->key)) {
         childNode = (Struct_140316200_childNode*)childNode->next;
         if (!childNode) goto L12a;
     }

@@ -378,7 +378,7 @@ namespace {
 // Struct_14072ef10_P: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14072ef10_P {
     unsigned char _pad_0[0x68];
-    long long unk68;  // 68
+    long long nextObject;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072ef10_P) == 0x70, "Struct_14072ef10_P layout");
 }
@@ -388,14 +388,14 @@ namespace {
 struct Struct_14072ef10_ownerList {
     unsigned char _pad_0[0x58];
     unsigned char runOncePackage[0x8];  // 58  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (MiddleHighProcessData::RunOncePackage)
-    long long unk60;                    // 60
+    long long runOncePackageForm;                    // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14072ef10_ownerList) == 0x68, "Struct_14072ef10_ownerList layout");
 }
 namespace {
 // Struct_14072ef10_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072ef10_head {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072ef10_head) == 0x10, "Struct_14072ef10_head layout");
@@ -943,7 +943,7 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
     if (modeBits != 0 && modeBits != 0xc000 && modeBits != 0x1c000)
         return false;
     Struct_14072ef10_ownerList* ownerList = (Struct_14072ef10_ownerList*)(long long)((AIProcess*)P)->middleHigh;  // src: GUESS (medium) (P+0x08 owner object)
-    if (ownerList != 0 && ownerList->unk60 != 0) {
+    if (ownerList != 0 && ownerList->runOncePackageForm != 0) {
         ActorPackage_Clear(&ownerList->runOncePackage, obj);
         AIProcess_SetupNewPackage((AIProcess*)P);
     }
@@ -967,22 +967,22 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
         AIProcess_SetTargetActivated(P, 0);
         Struct_14072ef10_head* head = (Struct_14072ef10_head*)((long long*)P + 0xc);  // src: GUESS (low) (list head at P+0x60)
         // Drain the pending list at P+0x60.
-        while (P->unk68 != 0 || head->unk00 != 0) {
-            long long v = head->unk00;  // src: GUESS (low) (current list entry)
+        while (P->nextObject != 0 || head->item != 0) {
+            long long v = head->item;  // src: GUESS (low) (current list entry)
             if (v != 0) {
                 operator_delete_sized((void*)v, 0x28);
                 Struct_14072ef10* nextEntry = (Struct_14072ef10*)(long long)((AIProcess*)P)->objects.next;  // src: GUESS (low) (next node)
-                if (nextEntry != 0 || head->unk00 != 0) {
+                if (nextEntry != 0 || head->item != 0) {
                     Struct_14072ef10_head* prev = head;  // src: GUESS (low) (previous node while unlinking)
                     Struct_14072ef10_head* cur = head;  // src: GUESS (low) (node being compared)
                     while (cur != 0) {
-                        if (cur->unk00 == v) {
+                        if (cur->item == v) {
                             if (cur == head) {
                                 if (nextEntry == 0) {
-                                    head->unk00 = 0;
+                                    head->item = 0;
                                 } else {
-                                    P->unk68 = nextEntry->unk08;
-                                    head->unk00 = nextEntry->unk00;
+                                    P->nextObject = nextEntry->unk08;
+                                    head->item = nextEntry->unk00;
                                     nextEntry->unk08 = 0;
                                     BSSimpleList_delete_35990(nextEntry, 1);
                                 }

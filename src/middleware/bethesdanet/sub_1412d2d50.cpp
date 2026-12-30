@@ -9,9 +9,9 @@ namespace {
 // Struct_1412d2d50_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d2d50_v4 {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -46,7 +46,7 @@ struct Slot {
 extern "C" long long* sub_1412d2d50(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_1412d2d50_v4* newCallback = (Struct_1412d2d50_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
-    void** slot8 = (void**)&newCallback->unk08;
+    void** slot8 = (void**)&newCallback->callable;
     char* callable = (char*)source[1];
     Slot s10;
     Slot s12;
@@ -55,7 +55,7 @@ extern "C" long long* sub_1412d2d50(long long* source /* src: GUESS (medium) */,
     long long unk08;
     if (callable) {
         slot = (Slot*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)callable + 0x10))(
-            callable, &s12, &newCallback->unk18, 0x60, 0);
+            callable, &s12, &newCallback->inlineStorage, 0x60, 0);
         cleanupFlags = 4;
         unk08 = slot->a;
     } else {
@@ -64,8 +64,8 @@ extern "C" long long* sub_1412d2d50(long long* source /* src: GUESS (medium) */,
         cleanupFlags = 8;
         unk08 = 0;
     }
-    newCallback->unk08 = unk08;
-    newCallback->unk10 = ((long long*)slot)[1];
+    newCallback->callable = unk08;
+    newCallback->destroyFn = ((long long*)slot)[1];
     ((long long*)slot)[0] = 0;
     ((long long*)slot)[1] = 0;
     if ((cleanupFlags & 8) != 0) {

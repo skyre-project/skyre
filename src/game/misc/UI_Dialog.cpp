@@ -17,15 +17,15 @@ namespace {
 // Struct_141607330_button: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141607330_button {
     Struct_141607330_unk00* unk00;      // 00
-    char unk08;                         // 08
-    char unk09;                         // 09
+    char isVisible;                         // 08  src: GUESS (low)
+    char isEnabled;                         // 09  src: GUESS (low)
     unsigned char _pad_A[0x2];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    float top;                        // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x34];
-    int unk50;  // 50
+    int buttonID;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_141607330_button) == 0x58, "Struct_141607330_button layout");
@@ -53,10 +53,10 @@ char UI_Dialog::FindButtonAtPoint(float* point /* src: GUESS (medium) */, Struct
         pt[1] = dy;
         button = (Struct_141607330_button*)*(char**)(buttons + offset);
         if ((char*)button->unk00 == UI_button2_vftable) {
-            if (!button->unk08 || !button->unk09 || dx > button->unk14 || dx < button->unk0C || dy > button->unk18 || dy < button->unk10)
+            if (!button->isVisible || !button->isEnabled || dx > button->right || dx < button->left || dy > button->bottom || dy < button->top)
                 goto LABEL_12;
             out->unk00 = button;
-            out->unk14 = button->unk50;
+            out->unk14 = button->buttonID;
             goto LABEL_11;
         }
         if ((*(unsigned char (**)(void*, float*, void*))(button->unk00)->unk20)(button, pt, out))

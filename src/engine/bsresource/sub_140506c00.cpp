@@ -22,13 +22,13 @@ namespace {
 // Struct_140506c00_blockList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506c00_blockList {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char headBlock[0x8];           // 08  src: GUESS (medium)
     void* headSlot;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* tailBlock;                        // 18  src: GUESS (medium)
     void* nextList;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* readCursor;                        // 30  src: GUESS (medium)
+    int popCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140506c00_blockList) == 0x40, "Struct_140506c00_blockList layout");
@@ -37,28 +37,28 @@ extern "C" void ScrapHeapAllocator_Dtor();  // 140ce3f60
 extern "C" void DeallocateFromScrapHeap(void* allocator /* src: GUESS (medium) */, void* block /* src: GUESS (medium) */);  // 140ce3f90: free(block) through the allocator *allocator
 
 extern "C" void sub_140506c00(Struct_140506c00_blockList* blockList /* src: GUESS (medium) */) {
-    void** headSlot = (void**)&blockList->unk08;  // src: GUESS (medium) pointer to the list head link
+    void** headSlot = (void**)&blockList->headBlock;  // src: GUESS (medium) pointer to the list head link
     Struct_140506c00_nextBlock* nextBlock;  // src: GUESS (medium)
-    if (blockList->unk38) {
+    if (blockList->popCount) {
         do {
-            *(unsigned long long*)&blockList->unk30 += 8;
+            *(unsigned long long*)&blockList->readCursor += 8;
             Struct_140506c00_linkEnd* linkEnd = (Struct_140506c00_linkEnd*)((char*)*headSlot + 0x400);  // src: GUESS (medium) end of the 0x400-byte link
-            if ((unsigned long long)blockList->unk30 < (unsigned long long)linkEnd) {
+            if ((unsigned long long)blockList->readCursor < (unsigned long long)linkEnd) {
                 nextBlock = (Struct_140506c00_nextBlock*)*headSlot;
             } else {
                 nextBlock = (Struct_140506c00_nextBlock*)linkEnd->nextBlock;
-                if ((char*)*headSlot == (char*)blockList->unk18) {
+                if ((char*)*headSlot == (char*)blockList->tailBlock) {
                     blockList->unk28 = 0;
-                    *(unsigned long long*)&blockList->unk30 = 0;
+                    *(unsigned long long*)&blockList->readCursor = 0;
                     blockList->headSlot = headSlot;
-                    blockList->unk18 = nullptr;
+                    blockList->tailBlock = nullptr;
                 } else {
-                    blockList->unk30 = nextBlock;
+                    blockList->readCursor = nextBlock;
                 }
                 DeallocateFromScrapHeap(blockList, *headSlot);
                 *headSlot = nextBlock;
             }
-        } while ((blockList->unk38)-- != 1);
+        } while ((blockList->popCount)-- != 1);
     } else {
         nextBlock = (Struct_140506c00_nextBlock*)*headSlot;
     }
@@ -66,13 +66,13 @@ extern "C" void sub_140506c00(Struct_140506c00_blockList* blockList /* src: GUES
         char* followBlock;  // src: GUESS (medium)
         do {
             followBlock = nextBlock->followBlock;
-            if ((char*)nextBlock == (char*)blockList->unk18) {
+            if ((char*)nextBlock == (char*)blockList->tailBlock) {
                 blockList->unk28 = 0;
-                *(unsigned long long*)&blockList->unk30 = 0;
+                *(unsigned long long*)&blockList->readCursor = 0;
                 blockList->headSlot = headSlot;
-                blockList->unk18 = nullptr;
+                blockList->tailBlock = nullptr;
             } else {
-                blockList->unk30 = followBlock;
+                blockList->readCursor = followBlock;
             }
             DeallocateFromScrapHeap(blockList, nextBlock);
             *headSlot = followBlock;
@@ -80,9 +80,9 @@ extern "C" void sub_140506c00(Struct_140506c00_blockList* blockList /* src: GUES
         } while (followBlock);
     }
     blockList->headSlot = headSlot;
-    blockList->unk18 = nullptr;
+    blockList->tailBlock = nullptr;
     blockList->unk28 = 0;
-    blockList->unk30 = nullptr;
+    blockList->readCursor = nullptr;
     if (blockList->nextList) {
         char* nextList;  // src: GUESS (medium)
         do {

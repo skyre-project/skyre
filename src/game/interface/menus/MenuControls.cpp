@@ -20,7 +20,7 @@ namespace {
 // Struct_14095ed10_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14095ed10_subobj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char handlerCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14095ed10_subobj) == 0x18, "Struct_14095ed10_subobj layout");
 }
@@ -38,12 +38,12 @@ namespace {
 // Struct_14095ed10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14095ed10_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* menuEventSink;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];  // +10
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x40];          // 40  src: SHAPE (embedded object: address only)
-    unsigned int unk80;                 // 80
+    unsigned char handlers[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MenuControls)
+    unsigned char regBuffer[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of MenuControls)
+    unsigned char extraHandlerCount[0x40];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int isProcessing;                 // 80  src: GUESS (low) (field of MenuControls)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14095ed10_self) == 0x88, "Struct_14095ed10_self layout");
@@ -106,12 +106,12 @@ MenuControls* MenuControls::Construct() {
         unsigned long long selfBits = (unsigned long long)&self->unk10[0];  // src: GUESS (low) address held as an integer for the null check
         g_pMenuControls = selfBits ? (void*)(selfBits - 0x10) : 0;
         self->unk00 = MenuControls_vftable;
-        self->unk08 = MenuControls_vftable_BSTEventSink;
-        Struct_14095ed10_subobj* subobj = (Struct_14095ed10_subobj*)&self->unk18;  // src: GUESS (low) first embedded sub-object at +0x18
+        self->menuEventSink = MenuControls_vftable_BSTEventSink;
+        Struct_14095ed10_subobj* subobj = (Struct_14095ed10_subobj*)&self->handlers;  // src: GUESS (low) first embedded sub-object at +0x18
         BSTArrayHeapAllocator_ctor((char*)subobj);
-        BSTArrayBase_ctor((char*)&subobj->unk10);
-        BSTArrayHeapAllocator_ctor((char*)&self->unk30);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)&self->unk40);  // src: GUESS (low)
+        BSTArrayBase_ctor((char*)&subobj->handlerCount);
+        BSTArrayHeapAllocator_ctor((char*)&self->regBuffer);  // src: GUESS (low)
+        BSTArrayBase_ctor((char*)&self->extraHandlerCount);  // src: GUESS (low)
         this->clickHandler = nullptr;
         this->directionHandler = nullptr;
         this->consoleOpenHandler = nullptr;
@@ -119,9 +119,9 @@ MenuControls* MenuControls::Construct() {
         this->menuOpenHandler = nullptr;
         this->favoritesHandler = nullptr;
         this->screenshotHandler = nullptr;
-        self->unk80 = 0;
+        self->isProcessing = 0;
         BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, self);  // src: GUESS (low)
-        BSTEventSource_RegisterSink(((Struct_14095ed10_DAT_14219e5c0*)UI_pInstance)->unk60, &self->unk08);  // src: GUESS (low)
+        BSTEventSource_RegisterSink(((Struct_14095ed10_DAT_14219e5c0*)UI_pInstance)->unk60, &self->menuEventSink);  // src: GUESS (low)
         MenuControls_CreateInputHandlers(self);  // src: GUESS (low)
         return (MenuControls*)self;  // src: GUESS (low)
     } catch (...) {

@@ -20,11 +20,11 @@ struct Struct_141532240_base {
     float unk28;                        // 28
     float unk2C;                        // 2C
     unsigned char _pad_30[0x10];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
+    void* repartitionTable;                        // 40  src: GUESS (low)
+    void* inverseTable;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x28];
-    void* unk78;                        // 78
-    void* unk80;                        // 80
+    void* repartitionTexture;                        // 78  src: GUESS (medium)
+    void* inverseRepartitionTexture;                        // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141532240_base) == 0x88, "Struct_141532240_base layout");
 }

@@ -8,8 +8,8 @@ namespace {
 // Struct_141452340_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141452340_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long entriesEnd;           // 08  src: GUESS (medium)
+    unsigned long long capacityEnd;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141452340_a1) == 0x18, "Struct_141452340_a1 layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_141452340_v1) == 0x28, "Struct_141452340_v1 layout")
 extern "C" __int64 std_vector_Emplace_reallocate_50700(unsigned long long* self, __int64 place);  // 141450700
 
 extern "C" __int64 sub_141452340(Struct_141452340_a1* object /* src: GUESS (low) */) {
-    Struct_141452340_v1* unk08 = (Struct_141452340_v1*)object->unk08;
-    if ((__int64)object->unk10 == (__int64)unk08)
+    Struct_141452340_v1* unk08 = (Struct_141452340_v1*)object->entriesEnd;
+    if ((__int64)object->capacityEnd == (__int64)unk08)
         return std_vector_Emplace_reallocate_50700((unsigned long long*)object, (__int64)unk08);
 
     memset((void*)((__int64)unk08 + 0x21), 0, 0x4F);
@@ -44,6 +44,6 @@ extern "C" __int64 sub_141452340(Struct_141452340_a1* object /* src: GUESS (low)
     _ReadWriteBarrier();
     __int64 result = unk08->unk00;
     unk08->unk08 = result;
-    object->unk08 += 0x70;
+    object->entriesEnd += 0x70;
     return result;
 }

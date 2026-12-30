@@ -28,43 +28,43 @@ static_assert(sizeof(Struct_140e0a460_task) == 0x1DC, "Struct_140e0a460_task lay
 // Struct_140e0a460_source: the load settings record this function reads (unk<offset>); src: SHAPE (a view, class not known)
 struct Struct_140e0a460_source {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;                // 10  // src: SHAPE
-    unsigned char unk11;                // 11  // src: SHAPE
-    unsigned char unk12;                // 12  // src: SHAPE
-    unsigned char unk13;                // 13  // src: SHAPE
-    unsigned char unk14;                // 14  // src: SHAPE
-    unsigned char unk15;                // 15  // src: SHAPE
-    unsigned char unk16;                // 16  // src: SHAPE
+    unsigned char blurX;                // 10  // src: SHAPE; name src: GUESS (medium)
+    unsigned char blurY;                // 11  // src: SHAPE; name src: GUESS (medium)
+    unsigned char blurStrength;                // 12  // src: SHAPE; name src: GUESS (medium)
+    unsigned char shadowFlags;                // 13  // src: SHAPE; name src: GUESS (medium)
+    unsigned char shadowBlurX;                // 14  // src: SHAPE; name src: GUESS (medium)
+    unsigned char shadowBlurY;                // 15  // src: SHAPE; name src: GUESS (medium)
+    unsigned char shadowStrength;                // 16  // src: SHAPE; name src: GUESS (medium)
     unsigned char unk17;                // 17  // src: SHAPE
-    unsigned char unk18;                // 18  // src: SHAPE
+    unsigned char glowSize;                // 18  // src: SHAPE; name src: GUESS (medium)
     unsigned char _pad_19[0x1];
     unsigned short unk1A;               // 1A  // src: SHAPE
     unsigned short unk1C;               // 1C  // src: SHAPE
-    unsigned short unk1E;               // 1E  // src: SHAPE
-    unsigned short unk20;               // 20  // src: SHAPE
+    unsigned short shadowOffsetX;               // 1E  // src: SHAPE; name src: GUESS (medium)
+    unsigned short shadowOffsetY;               // 20  // src: SHAPE; name src: GUESS (medium)
     unsigned char _pad_22[0x2];
-    unsigned int unk24;                 // 24  // src: SHAPE
-    unsigned int unk28;                 // 28  // src: SHAPE
+    unsigned int shadowColor;                 // 24  // src: SHAPE; name src: GUESS (medium)
+    unsigned int glowColor;                 // 28  // src: SHAPE; name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0a460_source) == 0x2C, "Struct_140e0a460_source layout");
 }
 
 extern "C" unsigned long long sub_140e0a460(Struct_140e0a460_task* task /* src: GUESS (high) */, const Struct_140e0a460_source* source /* src: GUESS (high) */) {
-    task->Filter_BlurX = source->unk10;
-    task->Filter_BlurY = source->unk11;
-    task->Filter_BlurStrength = source->unk12;
-    task->Filter_ShadowFlags = source->unk13;
-    task->Filter_ShadowBlurX = source->unk14;
-    task->Filter_ShadowBlurY = source->unk15;
-    task->Filter_ShadowStrength = source->unk16;
+    task->Filter_BlurX = source->blurX;
+    task->Filter_BlurY = source->blurY;
+    task->Filter_BlurStrength = source->blurStrength;
+    task->Filter_ShadowFlags = source->shadowFlags;
+    task->Filter_ShadowBlurX = source->shadowBlurX;
+    task->Filter_ShadowBlurY = source->shadowBlurY;
+    task->Filter_ShadowStrength = source->shadowStrength;
     task->unk1C7 = source->unk17;
-    task->Filter_GlowSize = source->unk18;
+    task->Filter_GlowSize = source->glowSize;
     task->unk1CA = source->unk1A;
     task->unk1CC = source->unk1C;
-    task->Filter_ShadowOffsetX = source->unk1E;
-    task->Filter_ShadowOffsetY = source->unk20;
-    task->Filter_ShadowColor = source->unk24;
-    const unsigned int last = source->unk28;
+    task->Filter_ShadowOffsetX = source->shadowOffsetX;
+    task->Filter_ShadowOffsetY = source->shadowOffsetY;
+    task->Filter_ShadowColor = source->shadowColor;
+    const unsigned int last = source->glowColor;
     task->Filter_GlowColor = last;
     return last;
 }

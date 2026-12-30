@@ -8,7 +8,7 @@ namespace {
 // Struct_140e77db0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e77db0_self_2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int vertexFormats;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e77db0_self_2) == 0x30, "Struct_140e77db0_self_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140e77db0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e77db0_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -25,7 +25,7 @@ struct Struct_140e77db0_self {
     int unk20;                          // 20
     int rendererFlags;                          // 24  src: GUESS (low)
     unsigned long long unk28;           // 28
-    int unk30;                          // 30
+    int renderCapBits;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140e77db0_self) == 0x38, "Struct_140e77db0_self layout");
@@ -42,12 +42,12 @@ extern "C" void* sub_140e77db0(Struct_140e77db0_self* rendererState /* src: GUES
     *(void* volatile*)&self->unk00 = (void*)GRefCountImplCore_vftable;
     self->unk00 = DAT_141a3fed0;
     self->unk10 = 1;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->prenderer = 0;
     self->unk20 = 0x3F800000;
     self->rendererFlags = rendererFlags;
     self->unk28 = 0x3F99999AULL;
-    self->unk30 = 0;
+    self->renderCapBits = 0;
     if (prenderer)
         RefCountImpl_AddRef(prenderer);
     void* old = self->prenderer;
@@ -56,10 +56,10 @@ extern "C" void* sub_140e77db0(Struct_140e77db0_self* rendererState /* src: GUES
     self->prenderer = prenderer;
     if (prenderer) {
         (*(void (**)(void*, unsigned int*))(*(char**)prenderer + 8))(prenderer, renderCaps);
-        ((Struct_140e77db0_self_2*)self)->unk2C = renderCaps[0];
-        self->unk30 = renderCaps[1];
+        ((Struct_140e77db0_self_2*)self)->vertexFormats = renderCaps[0];
+        self->renderCapBits = renderCaps[1];
     } else {
-        *(unsigned long long*)&((Struct_140e77db0_self_2*)self)->unk2C = 0;
+        *(unsigned long long*)&((Struct_140e77db0_self_2*)self)->vertexFormats = 0;
     }
     return rendererState;
 }

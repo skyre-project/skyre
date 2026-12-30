@@ -8,10 +8,10 @@
 namespace {
 // Struct_140537540_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140537540_bucket {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedValue;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    Struct_140537540_bucket* unk10;  // 10
+    Struct_140537540_bucket* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140537540_bucket) == 0x18, "Struct_140537540_bucket layout");
 }
@@ -32,9 +32,9 @@ struct BSCRC32Hash_140537540 {
 
 // SetEntry_140537540: fills a slot with its key, value and chain link.
 void SetEntry_140537540(Struct_140537540_bucket* slot, const unsigned long long& key, const unsigned int& value, Struct_140537540_bucket* next) {
-    slot->unk00 = key;
-    slot->unk08 = value;
-    slot->unk10 = next;
+    slot->key = key;
+    slot->mappedValue = value;
+    slot->next = next;
 }
 
 // GetNewEntry_140537540: walks back from the last free index to an empty slot; null when none is left.
@@ -46,7 +46,7 @@ Struct_140537540_bucket* GetNewEntry_140537540(clib::BSTScatterTableBody* self, 
         do {
             self->good = (self->good - 1) & mask;
             Struct_140537540_bucket* candidate = &table[self->good];
-            if (candidate->unk10 == 0)
+            if (candidate->next == 0)
                 result = candidate;
         } while (result == 0);
         self->free = available - 1;
@@ -65,7 +65,7 @@ extern "C" bool sub_140537540(Opaque_140537540_map* map /* src: GUESS (medium) *
         Struct_140537540_bucket* table = (Struct_140537540_bucket*)self->entries;
         if (table != 0) {
             Struct_140537540_bucket* bucket = &table[hash & ((unsigned int)self->capacity - 1)];
-            if (bucket->unk10 == 0) {
+            if (bucket->next == 0) {
                 SetEntry_140537540(bucket, key, value, (Struct_140537540_bucket*)self->sentinel);
                 --self->free;
                 return true;
@@ -73,27 +73,27 @@ extern "C" bool sub_140537540(Opaque_140537540_map* map /* src: GUESS (medium) *
 
             Struct_140537540_bucket* cursor = bucket;
             do {
-                if (cursor->unk00 == key) {
-                    cursor->unk08 = value;
+                if (cursor->key == key) {
+                    cursor->mappedValue = value;
                     return true;
                 }
-                cursor = cursor->unk10;
+                cursor = cursor->next;
             } while (cursor != (Struct_140537540_bucket*)self->sentinel);
 
             Struct_140537540_bucket* freeSlot = GetNewEntry_140537540(self, table);
             if (freeSlot != 0) {
-                BSCRC32Hash_140537540 bucketHash(bucket->unk00);
+                BSCRC32Hash_140537540 bucketHash(bucket->key);
                 const unsigned int existingHash = bucketHash.hashValue;
                 Struct_140537540_bucket* home = &table[existingHash & ((unsigned int)self->capacity - 1)];
                 if (bucket == home) {
-                    SetEntry_140537540(freeSlot, key, value, bucket->unk10);
-                    bucket->unk10 = freeSlot;
+                    SetEntry_140537540(freeSlot, key, value, bucket->next);
+                    bucket->next = freeSlot;
                 } else {
                     Struct_140537540_bucket* prev = home;
-                    while (prev->unk10 != bucket)
-                        prev = prev->unk10;
+                    while (prev->next != bucket)
+                        prev = prev->next;
                     *freeSlot = *bucket;
-                    prev->unk10 = freeSlot;
+                    prev->next = freeSlot;
                     SetEntry_140537540(bucket, key, value, (Struct_140537540_bucket*)self->sentinel);
                 }
                 return true;

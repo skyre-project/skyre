@@ -3,10 +3,10 @@
 namespace {
 // Struct_141334f00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141334f00_self {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long begin;                    // 00  src: GUESS (medium)
+    long long end;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
+    long long length;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141334f00_self) == 0x20, "Struct_141334f00_self layout");
 }
@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_141334f00_self) == 0x20, "Struct_141334f00_self layo
 namespace {
 // Struct_141334f00_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141334f00_src {
-    long long unk00;  // 00
+    long long begin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned char inlineBuffer[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141334f00_src) == 0x28, "Struct_141334f00_src layout");
 }
@@ -35,16 +35,16 @@ extern "C" void* sub_141334f00(Struct_141334f00_self* self, Struct_141334f00_src
     ((char*)self)[0x60] = ((char*)src)[0x60];
     if (((char*)src)[0x60]) {
         SelfGuard g = {(char*)self};
-        self->unk00 = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
-        self->unk18 = 0;
+        self->begin = 0;
+        self->end = 0;
+        self->capacityEnd = 0;
+        self->length = 0;
         ((char*)self)[0x20] = 0;
-        *(volatile long long*)&self->unk08 = *(volatile long long*)&self->unk00;
-        long long unk00 = src->unk00;
-        if (src->unk10 == src->unk00)
-            unk00 = (long long)&src->unk20;
-        FixedString_Append_70a00((long long*)self, unk00, src->unk18);
+        *(volatile long long*)&self->end = *(volatile long long*)&self->begin;
+        long long unk00 = src->begin;
+        if (src->capacityEnd == src->begin)
+            unk00 = (long long)&src->inlineBuffer;
+        FixedString_Append_70a00((long long*)self, unk00, src->length);
     }
     return self;
 }

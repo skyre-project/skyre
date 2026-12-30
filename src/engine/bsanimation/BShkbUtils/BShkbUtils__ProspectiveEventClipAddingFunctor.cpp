@@ -19,7 +19,7 @@ namespace {
 // Struct_140be3ac0_stateIndex: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140be3ac0_stateIndex {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* generator;  // 58  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140be3ac0_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140be3ac0_d {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short stateId;  // 02  src: GUESS (medium)
 };
 }
 
@@ -35,9 +35,9 @@ namespace {
 // Struct_140be3ac0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be3ac0_unk10 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* eventIds;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int eventCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140be3ac0_unk10) == 0x20, "Struct_140be3ac0_unk10 layout");
@@ -47,9 +47,9 @@ namespace {
 // Struct_140be3ac0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be3ac0_node {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned int weight;                 // 04  src: GUESS (low)
+    unsigned short depth;               // 08  src: GUESS (medium)
+    unsigned short stateId;               // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be3ac0_node) == 0xC, "Struct_140be3ac0_node layout");
 }
@@ -81,9 +81,9 @@ namespace {
 // Struct_140be3ac0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be3ac0_entry {
     void* stateMachine;                        // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int stateId;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* parentOverride;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be3ac0_entry) == 0x18, "Struct_140be3ac0_entry layout");
 }
@@ -103,10 +103,10 @@ static_assert(sizeof(Struct_140be3d20_holder) == 0x20, "Struct_140be3d20_holder 
 namespace {
 // Struct_140be3ac0_cand: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be3ac0_cand {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* stateMachine;                        // 00  src: GUESS (medium)
+    unsigned short stateId;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    void* unk10;  // 10
+    void* parentOverride;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be3ac0_cand) == 0x18, "Struct_140be3ac0_cand layout");
 }
@@ -158,7 +158,7 @@ extern "C" char DAT_141a08db8[];
 unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(char* cursor /* src: GUESS (low) */, char* query /* src: GUESS (low) */, char* node /* src: GUESS (low) */, char* leafSink /* src: GUESS (low) */) {
     SKD_FN(140be3ac0);
     unsigned char anyHit = 0;  // src: GUESS (medium) accumulated "found a hit" result
-    if (this->hasReachedTargetDepth || this->currentDepth >= ((Struct_140be3ac0_unk10*)this->targetPath)->unk18)
+    if (this->hasReachedTargetDepth || this->currentDepth >= ((Struct_140be3ac0_unk10*)this->targetPath)->eventCount)
         return (unsigned int)(unsigned char)(anyHit);
     Scrap candidates;  // src: GUESS (medium) BSScrapArray of pending candidates
     candidates.alloc = 0;
@@ -170,23 +170,23 @@ unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(cha
     f.arr = &candidates;
     BSTArrayBase_InitialReserve(&candidates.size, &f, 5, 0x18);
     f.vtbl = vtbl_1417e1408;
-    unsigned maxDepth = ((Struct_140be3ac0_node*)node)->unk08 ? (unsigned)((Struct_140be3ac0_node*)node)->unk0A : 0xffffffffu;  // src: GUESS (low)
-    if (hkbStateMachine_CollectActiveTransitionTargets(cursor, query, maxDepth, ((unsigned*)((Struct_140be3ac0_unk10*)this->targetPath)->unk08)[this->currentDepth], &candidates)) {
-        ((Struct_140be3ac0_node*)node)->unk04 = 0x3f800000;
+    unsigned maxDepth = ((Struct_140be3ac0_node*)node)->depth ? (unsigned)((Struct_140be3ac0_node*)node)->stateId : 0xffffffffu;  // src: GUESS (low)
+    if (hkbStateMachine_CollectActiveTransitionTargets(cursor, query, maxDepth, ((unsigned*)((Struct_140be3ac0_unk10*)this->targetPath)->eventIds)[this->currentDepth], &candidates)) {
+        ((Struct_140be3ac0_node*)node)->weight = 0x3f800000;
         unsigned newDepth = ++this->currentDepth;  // src: GUESS (low) depth after descending
         unsigned count = candidates.size;  // src: GUESS (medium) candidate count
         if (count) {
             unsigned long long i = 0;  // src: GUESS (medium) outer loop index
             do {
                 Struct_140be3ac0_entry* entry = (Struct_140be3ac0_entry*)&((Struct_140be3ac0_data_el*)candidates.data)[i];  // src: GUESS (medium) current 0x18-byte candidate
-                if (this->currentDepth == ((Struct_140be3ac0_unk10*)this->targetPath)->unk18) {
+                if (this->currentDepth == ((Struct_140be3ac0_unk10*)this->targetPath)->eventCount) {
                     this->hasReachedTargetDepth = 1;
                     hkbStateMachine* stateMachine = (hkbStateMachine*)(entry->stateMachine);  // src: GUESS (medium)
                     if (stateMachine) {
-                        int stateIndex = hkbStateMachine_getStateIndex(stateMachine, entry->unk08);  // src: GUESS (low)
-                        hkbGenerator* leafTarget = (hkbGenerator*)(((Struct_140be3ac0_stateIndex*)(*(char**)&((char**)stateMachine->states.data)[stateIndex]))->unk58);  // src: GUESS (low)
+                        int stateIndex = hkbStateMachine_getStateIndex(stateMachine, entry->stateId);  // src: GUESS (low)
+                        hkbGenerator* leafTarget = (hkbGenerator*)(((Struct_140be3ac0_stateIndex*)(*(char**)&((char**)stateMachine->states.data)[stateIndex]))->generator);  // src: GUESS (low)
                         if (leafTarget) {
-                            sub_140be1f70(leafSink, leafTarget, entry->unk10);
+                            sub_140be1f70(leafSink, leafTarget, entry->parentOverride);
                             anyHit = 1;
                         }
                         count = candidates.size;
@@ -194,20 +194,20 @@ unsigned int BShkbUtils__ProspectiveEventClipAddingFunctor::VisitNodeTargets(cha
                 } else {
                     Key key;  // src: GUESS (medium) per-node key built from node header
                     key.q = *(unsigned long long*)node;
-                    key.d = *(unsigned*)&((Struct_140be3ac0_node*)node)->unk08;
+                    key.d = *(unsigned*)&((Struct_140be3ac0_node*)node)->depth;
                     *(unsigned short*)&key.d += 1;
                     unsigned long long j = 0;  // src: GUESS (medium) inner loop index
                     if (count) {
                         do {
                             Struct_140be3ac0_cand* cand = (Struct_140be3ac0_cand*)&((Struct_140be3ac0_data_el*)candidates.data)[j];  // src: GUESS (medium) inner candidate
-                            if (cand->unk00) {
+                            if (cand->stateMachine) {
                                 char* savedParent = (char*)((Struct_140be3ac0*)cursor)->unk08;  // src: GUESS (low) [retyped cursor -> Struct_140be3ac0: GUESS (confidence: low), read off the code]
                                 char* newParent = savedParent;  // src: GUESS (low)
-                                if (cand->unk10)
-                                    newParent = (char*)cand->unk10;
+                                if (cand->parentOverride)
+                                    newParent = (char*)cand->parentOverride;
                                 ((Struct_140be3ac0*)cursor)->unk08 = newParent;
-                                ((Struct_140be3ac0_d*)(&key.d))->unk02 = cand->unk08;
-                                char childHit = ((char (*)(char*, char*, void*, void*, void*))(*(const BShkbUtils__ProspectiveEventClipAddingFunctor_vtbl**)this)->operator___6)((char*)this, cursor, cand->unk00, &key, leafSink);  // src: GUESS (low)
+                                ((Struct_140be3ac0_d*)(&key.d))->stateId = cand->stateId;
+                                char childHit = ((char (*)(char*, char*, void*, void*, void*))(*(const BShkbUtils__ProspectiveEventClipAddingFunctor_vtbl**)this)->operator___6)((char*)this, cursor, cand->stateMachine, &key, leafSink);  // src: GUESS (low)
                                 if (childHit || anyHit)
                                     anyHit = 1;
                                 ((Struct_140be3ac0*)cursor)->unk08 = savedParent;

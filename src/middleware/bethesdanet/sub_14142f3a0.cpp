@@ -8,24 +8,24 @@ namespace {
 // Struct_14142f3a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14142f3a0_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x60];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unkA8[0x120];         // A8  src: SHAPE (embedded object: address only)
-    unsigned char unk1C8[0x48];         // 1C8  src: SHAPE (embedded object: address only)
-    unsigned char unk210[0x60];         // 210  src: SHAPE (embedded object: address only)
-    unsigned char unk270[0x60];         // 270  src: SHAPE (embedded object: address only)
-    unsigned char unk2D0[0x120];        // 2D0  src: SHAPE (embedded object: address only)
-    unsigned int unk3F0;                // 3F0
-    unsigned int unk3F4;                // 3F4
-    unsigned int unk3F8;                // 3F8
+    unsigned char serviceUsername[0x60];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char serviceEmail[0x120];         // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char accountId[0x48];         // 1C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char username[0x60];         // 210  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char loginUsername[0x60];         // 270  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char emailAddress[0x120];        // 2D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int accountState;                // 3F0  src: GUESS (medium)
+    unsigned int accountType;                // 3F4  src: GUESS (medium)
+    unsigned int country;                // 3F8  src: GUESS (medium)
     unsigned char _pad_3FC[0x4];
-    unsigned char unk400[0x8];          // 400  src: SHAPE (embedded object: address only)
-    unsigned char unk408[0x8];          // 408  src: SHAPE (embedded object: address only)
-    unsigned char unk410[0x1];          // 410  src: SHAPE (embedded object: address only)
-    unsigned char unk411[0x1];          // 411  src: SHAPE (embedded object: address only)
-    unsigned char unk412[0x1];          // 412  src: SHAPE (embedded object: address only)
-    unsigned char unk413[0x1];          // 413  src: SHAPE (embedded object: address only)
-    unsigned char unk414[0x4];          // 414  src: SHAPE (embedded object: address only)
-    unsigned int unk418;                // 418
+    unsigned char createdTime[0x8];          // 400  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char updatedTime[0x8];          // 408  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isMissingLegalDocuments[0x1];          // 410  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isMfaEnabled[0x1];          // 411  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasGeneratedUsername[0x1];          // 412  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isVerified[0x1];          // 413  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isLimited[0x4];          // 414  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int ageGroup;                // 418  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14142f3a0_a2) == 0x41C, "Struct_14142f3a0_a2 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_14142f3a0_auth_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14142f3a0_auth_node {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long memberCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14142f3a0_auth_node) == 0x38, "Struct_14142f3a0_auth_node layout");
 }
@@ -114,24 +114,24 @@ extern "C" void sub_14142f3a0(char* root /* src: GUESS (medium) */, Struct_14142
     fn_stricmp call_stricmp = (fn_stricmp)(void*)&bnet_StrICmp;
 
     if (call_e6bd0(root, "authentications", &auth_node) == 0 &&
-        auth_node->unk30 > 0 &&
+        auth_node->memberCount > 0 &&
         call_e6bd0(auth_node, "bethesda", &beth_node) == 0) {
         Ctx beth_ctx = {"ConvertInfoResult", beth_node, error, buf};
         if (!(char)bnet_Json_ReadString_Required((unsigned long long*)&beth_ctx, (unsigned long long)"service_account_id", (unsigned long long)info, 0, 0))
             return;
-        if (!ReadJsonString_ee900((const char**)&beth_ctx, "service_username", &info->unk48, false, false))
+        if (!ReadJsonString_ee900((const char**)&beth_ctx, "service_username", &info->serviceUsername, false, false))
             return;
-        if (!ReadJsonString_2cb70((const char**)&beth_ctx, "service_email", &info->unkA8, 0, 0))
+        if (!ReadJsonString_2cb70((const char**)&beth_ctx, "service_email", &info->serviceEmail, 0, 0))
             return;
     }
 
-    if (!(char)bnet_Json_ReadString_Required((unsigned long long*)&ctx1, (unsigned long long)"id", (unsigned long long)&info->unk1C8, 0, 0))
+    if (!(char)bnet_Json_ReadString_Required((unsigned long long*)&ctx1, (unsigned long long)"id", (unsigned long long)&info->accountId, 0, 0))
         return;
-    if (!ReadJsonString_ee900((const char**)&ctx1, "username", &info->unk210, false, false))
+    if (!ReadJsonString_ee900((const char**)&ctx1, "username", &info->username, false, false))
         return;
-    if (!ReadJsonString_ee900((const char**)&ctx1, "login_username", &info->unk270, false, false))
+    if (!ReadJsonString_ee900((const char**)&ctx1, "login_username", &info->loginUsername, false, false))
         return;
-    if (!ReadJsonString_2cb70((const char**)&ctx1, "email_address", &info->unk2D0, 0, 0))
+    if (!ReadJsonString_2cb70((const char**)&ctx1, "email_address", &info->emailAddress, 0, 0))
         return;
 
     {
@@ -141,7 +141,7 @@ extern "C" void sub_14142f3a0(char* root /* src: GUESS (medium) */, Struct_14142
             FixedText512_Format(buf, "ConvertInfoResult: \"country\" not found");
             return;
         }
-        info->unk3F8 = bnet_ParseCountry(s_country.c_str());
+        info->country = bnet_ParseCountry(s_country.c_str());
     }
 
     {
@@ -162,16 +162,16 @@ extern "C" void sub_14142f3a0(char* root /* src: GUESS (medium) */, Struct_14142
         } else {
             state_val = (call_stricmp(str, "LINKED_ANONYMOUS") != 0) + 3;
         }
-        info->unk3F0 = state_val;
+        info->accountState = state_val;
     }
 
-    if (!ReadJsonBool((void**)&ctx2, "mfa_enabled", (char*)&info->unk411, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "mfa_enabled", (char*)&info->isMfaEnabled, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&ctx2, "generated_username", (char*)&info->unk412, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "generated_username", (char*)&info->hasGeneratedUsername, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&ctx2, "verified", (char*)&info->unk413, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "verified", (char*)&info->isVerified, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&ctx2, "limited", (char*)&info->unk414, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "limited", (char*)&info->isLimited, 0, 0))
         return;
 
     char* status_node = nullptr;
@@ -189,7 +189,7 @@ extern "C" void sub_14142f3a0(char* root /* src: GUESS (medium) */, Struct_14142
         return;
     }
 
-    if (!ReadJsonBool((void**)&ctx2, "status.missing_legal_documents", (char*)&info->unk410, 0, 0))
+    if (!ReadJsonBool((void**)&ctx2, "status.missing_legal_documents", (char*)&info->isMissingLegalDocuments, 0, 0))
         return;
 
     {
@@ -214,12 +214,12 @@ extern "C" void sub_14142f3a0(char* root /* src: GUESS (medium) */, Struct_14142
         } else {
             type_val = (call_stricmp(str, "limited") != 0) + 1;
         }
-        info->unk3F4 = type_val;
+        info->accountType = type_val;
     }
 
-    if (!ReadJsonDate((void**)&ctx3, "created", (unsigned long long*)&info->unk400, false))
+    if (!ReadJsonDate((void**)&ctx3, "created", (unsigned long long*)&info->createdTime, false))
         return;
-    if (!ReadJsonDate((void**)&ctx3, "updated", (unsigned long long*)&info->unk408, false))
+    if (!ReadJsonDate((void**)&ctx3, "updated", (unsigned long long*)&info->updatedTime, false))
         return;
 
     {
@@ -229,6 +229,6 @@ extern "C" void sub_14142f3a0(char* root /* src: GUESS (medium) */, Struct_14142
             FixedText512_Format(buf, "ConvertInfoResult: \"age_group\" not found");
             return;
         }
-        info->unk418 = bnet_ParseAgeGroup(s_age.c_str());
+        info->ageGroup = bnet_ParseAgeGroup(s_age.c_str());
     }
 }

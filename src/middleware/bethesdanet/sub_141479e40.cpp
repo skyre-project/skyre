@@ -9,16 +9,16 @@ namespace {
 struct Struct_141479e40_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x28];
     void* buffer;                        // 48  src: GUESS (low)
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* bufferEnd;                        // 50  src: GUESS (medium)
+    void* bufferCapacity;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x90];
-    unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
+    unsigned char ownerDeleter[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* callbackOwner;                        // F8  src: GUESS (low)
-    void* unk100;                       // 100
-    unsigned char unk108[0x8];          // 108  src: SHAPE (embedded object: address only)
+    void* callback;                       // 100  src: GUESS (medium)
+    unsigned char callbackDeleter[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141479e40_self) == 0x110, "Struct_141479e40_self layout");
 }
@@ -34,25 +34,25 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_141479e40(Struct_141479e40_self* self, char flags) {
     *(void**)self = DAT_141b1f340;
-    self->unk18 = DAT_141b1f378;
-    bnet_Subscription_Detach((char*)&self->unk18);
-    void (*function)(void*) = *(void (**)(void*))(&self->unk108);
+    self->observable = DAT_141b1f378;
+    bnet_Subscription_Detach((char*)&self->observable);
+    void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (function)
-        function(self->unk100);
-    self->unk100 = nullptr;
+        function(self->callback);
+    self->callback = nullptr;
     void* callbackOwner = self->callbackOwner;
     if (callbackOwner)
-        (*(void (**)(void*))(&self->unkF0))(callbackOwner);
+        (*(void (**)(void*))(&self->ownerDeleter))(callbackOwner);
     void* buffer = self->buffer;
     if (buffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
         self->buffer = nullptr;
-        self->unk50 = nullptr;
-        self->unk58 = nullptr;
+        self->bufferEnd = nullptr;
+        self->bufferCapacity = nullptr;
     }
-    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk18);
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
     *(void**)self = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x118);

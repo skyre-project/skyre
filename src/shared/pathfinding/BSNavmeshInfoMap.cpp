@@ -25,8 +25,8 @@ namespace {
 // Struct_1411ef920_worklist: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
 struct Struct_1411ef920_worklist {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long prev;           // 08  src: GUESS (medium)
+    unsigned long long navmeshInfo;           // 10  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_1411ef920_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411ef920_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long prev;  // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_141ac02e0[];
@@ -44,7 +44,7 @@ namespace {
 // Struct_1411ef920_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ef920_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ef920_obj) == 0xC, "Struct_1411ef920_obj layout");
 }
@@ -198,10 +198,10 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(void* seed__p, void* visito
 
     while (worklist && (u64*)*worklist != worklist) {
         u64* entry = (u64*)*worklist;  // src: GUESS (medium) (unlinked list node)
-        Struct_1404c4160* record = (Struct_1404c4160*)((Struct_1411ef920_worklist*)entry)->unk10;  // src: GUESS (medium) (cell record payload)
-        *(u64*)((Struct_1411ef920_worklist*)entry)->unk08 = *entry;
-        ((Struct_1411ef920_entry*)(*entry))->unk08 = ((Struct_1411ef920_worklist*)entry)->unk08;
-        ((Struct_1411ef920_worklist*)entry)->unk08 = 0;
+        Struct_1404c4160* record = (Struct_1404c4160*)((Struct_1411ef920_worklist*)entry)->navmeshInfo;  // src: GUESS (medium) (cell record payload)
+        *(u64*)((Struct_1411ef920_worklist*)entry)->prev = *entry;
+        ((Struct_1411ef920_entry*)(*entry))->prev = ((Struct_1411ef920_worklist*)entry)->prev;
+        ((Struct_1411ef920_worklist*)entry)->prev = 0;
         *entry = 0;
         ScrapHeap_Deallocate(scrapHeap(), (u64)entry);
 
@@ -225,7 +225,7 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(void* seed__p, void* visito
             for (;;) {
                 Struct_1411ef920_obj* obj = (Struct_1411ef920_obj*)((char**)record->unk10)[objIdx];  // src: GUESS (medium) (ref-counted object)
                 if (obj)
-                    _InterlockedIncrement((volatile long*)&obj->unk08);
+                    _InterlockedIncrement((volatile long*)&obj->refCount);
                 bool matched = false;  // src: GUESS (medium) (pairwise test hit)
                 unsigned short j = 0;  // src: GUESS (medium) (inner pairwise index)
                 if (objIdx) {
@@ -234,7 +234,7 @@ void BSNavmeshInfoMap::TraverseConnectedNavmeshInfos(void* seed__p, void* visito
                             break;
                         char* tmpObj = (char*)obj;  // src: GUESS (medium) (copy passed by address)
                         if (obj)
-                            _InterlockedIncrement((volatile long*)&obj->unk08);
+                            _InterlockedIncrement((volatile long*)&obj->refCount);
                         char* other = ((char**)record->unk10)[j];  // src: GUESS (medium) (earlier object)
                         unsigned char cmpRes =  // src: GUESS (low)
                             ((BSPathingDoor*)other)->IsEqual(&tmpObj);

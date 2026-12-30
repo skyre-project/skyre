@@ -18,9 +18,9 @@ namespace {
 // Struct_140d83840_entries: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d83840_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    long long unk28;  // 28
+    long long exportName;  // 28  src: GUESS (low)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d83840_table_ref: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d83840_table_ref {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -36,11 +36,11 @@ namespace {
 // Struct_140d83840_old_table: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140d83840_old_table {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int resourceId;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    long long unk28;  // 28
+    long long exportName;  // 28  src: GUESS (low)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_140d83840_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d83840_table {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d83840_table) == 0x10, "Struct_140d83840_table layout");
 }
@@ -85,13 +85,13 @@ extern "C" long long sub_140d83840(long long* table_ref /* src: GUESS (medium) *
     if (!min_count) {
         Struct_140d83840_table* table = (Struct_140d83840_table*)*table_ref;  // src: GUESS (high)
         if (table) {
-            long long remaining = table->unk08 + 1;  // src: GUESS (medium)
+            long long remaining = table->sizeMask + 1;  // src: GUESS (medium)
             long long byte_off = 0;  // src: GUESS (high)
             do {
                 char* entries = (char*)*table_ref;  // src: GUESS (medium)
-                if (((Struct_140d83840_entries*)((char*)entries + byte_off))->unk10 != -2) {
-                    ReleaseValue(((Struct_140d83840_entries*)((char*)entries + byte_off))->unk28);
-                    ((Struct_140d83840_entries*)((char*)entries + byte_off))->unk10 = -2;
+                if (((Struct_140d83840_entries*)((char*)entries + byte_off))->nextInChain != -2) {
+                    ReleaseValue(((Struct_140d83840_entries*)((char*)entries + byte_off))->exportName);
+                    ((Struct_140d83840_entries*)((char*)entries + byte_off))->nextInChain = -2;
                 }
                 byte_off += 0x20;
                 --remaining;
@@ -122,10 +122,10 @@ extern "C" long long sub_140d83840(long long* table_ref /* src: GUESS (medium) *
     }
     if (*table_ref) {
         long long byte_off = 0;
-        long long remaining = ((Struct_140d83840_table_ref*)(*table_ref))->unk08 + 1;  // src: GUESS (medium)
+        long long remaining = ((Struct_140d83840_table_ref*)(*table_ref))->sizeMask + 1;  // src: GUESS (medium)
         do {
             char* old_table = (char*)*table_ref;  // src: GUESS (medium)
-            if (((Struct_140d83840_old_table*)((char*)old_table + byte_off))->unk10 != -2) {
+            if (((Struct_140d83840_old_table*)((char*)old_table + byte_off))->nextInChain != -2) {
                 unsigned long long hash = (unsigned long long)old_table[byte_off + 0x23] & 0xFF;  // src: GUESS (medium)
                 hash = hash * 0x1003F + (unsigned char)old_table[byte_off + 0x22];
                 hash = hash * 0x1003F + (unsigned char)old_table[byte_off + 0x21];
@@ -138,7 +138,7 @@ extern "C" long long sub_140d83840(long long* table_ref /* src: GUESS (medium) *
                 s64 dslot = base[4 * slot + 2];  // src: GUESS (medium)
                 if (dslot == -2) {
                     base[4 * slot + 2] = -1;
-                    *(unsigned*)&base[4 * slot + 4] = ((Struct_140d83840_old_table*)((char*)old_table + byte_off))->unk20;
+                    *(unsigned*)&base[4 * slot + 4] = ((Struct_140d83840_old_table*)((char*)old_table + byte_off))->resourceId;
                     GStringLH_CopyConstructHelper((char*)&base[4 * slot] + 0x28, old_table + byte_off + 0x28);
                 } else {
                     unsigned long long free_slot = slot;  // src: GUESS (medium)
@@ -151,7 +151,7 @@ extern "C" long long sub_140d83840(long long* table_ref /* src: GUESS (medium) *
                         base[4 * free_slot + 3] = base[4 * slot + 3];
                         *(unsigned*)&base[4 * free_slot + 4] = base[4 * slot + 4];
                         GStringLH_CopyConstructHelper((char*)&base[4 * free_slot] + 0x28, (char*)&base[4 * slot] + 0x28);
-                        *(unsigned*)&base[4 * slot + 4] = ((Struct_140d83840_old_table*)((char*)old_table + byte_off))->unk20;
+                        *(unsigned*)&base[4 * slot + 4] = ((Struct_140d83840_old_table*)((char*)old_table + byte_off))->resourceId;
                         GString_assign_fd1f0((char*)&base[4 * slot] + 0x28, old_table + byte_off + 0x28);
                         base[4 * slot + 2] = free_slot;
                     } else {
@@ -163,14 +163,14 @@ extern "C" long long sub_140d83840(long long* table_ref /* src: GUESS (medium) *
                         *(unsigned*)&base[4 * free_slot + 4] = base[4 * slot + 4];
                         GStringLH_CopyConstructHelper((char*)&base[4 * free_slot] + 0x28, (char*)&base[4 * slot] + 0x28);
                         *prev_link = free_slot;
-                        *(unsigned*)&base[4 * slot + 4] = ((Struct_140d83840_old_table*)((char*)old_table + byte_off))->unk20;
+                        *(unsigned*)&base[4 * slot + 4] = ((Struct_140d83840_old_table*)((char*)old_table + byte_off))->resourceId;
                         GString_assign_fd1f0((char*)&base[4 * slot] + 0x28, old_table + byte_off + 0x28);
                         base[4 * slot + 2] = -1;
                     }
                 }
                 base[4 * slot + 3] = slot;
-                ReleaseValue(((Struct_140d83840_old_table*)((char*)old_table + byte_off))->unk28);
-                ((Struct_140d83840_old_table*)((char*)old_table + byte_off))->unk10 = -2;
+                ReleaseValue(((Struct_140d83840_old_table*)((char*)old_table + byte_off))->exportName);
+                ((Struct_140d83840_old_table*)((char*)old_table + byte_off))->nextInChain = -2;
             }
             byte_off += 0x20;
             --remaining;

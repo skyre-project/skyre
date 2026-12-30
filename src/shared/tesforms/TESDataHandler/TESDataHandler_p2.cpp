@@ -772,13 +772,13 @@ namespace {
 // Struct_1401c3690_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401c3690_ret {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* defaultForm;  // 30  src: GUESS (low)
 };
 }
 namespace {
 // Struct_1401c3690_dataHandler_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c3690_dataHandler_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char formList[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1401c3690_dataHandler_el) == 0x18, "Struct_1401c3690_dataHandler_el layout");
@@ -787,7 +787,7 @@ namespace {
 // Struct_1401c3690_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c3690_e {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c3690_e) == 0x38, "Struct_1401c3690_e layout");
 }
@@ -795,9 +795,9 @@ namespace {
 // Struct_1401c3690_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c3690_b {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned long long scrapBuffer;           // 08  src: GUESS (medium)
+    void* scrapHeap;                        // 10  src: GUESS (medium)
+    unsigned int bufferSize;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned long long unk20;  // 20
 };
@@ -807,10 +807,10 @@ namespace {
 // Struct_1401c3690_dataHandler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c3690_dataHandler {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x10];         // 160  src: SHAPE (embedded object: address only)
+    unsigned char races[0x10];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int size;                // 170  src: GUESS (low)
     unsigned char _pad_174[0xB9C];
-    char* unkD10;  // D10
+    char* interiorCells;  // D10  src: GUESS (medium)
     unsigned char _pad_D18[0x2];
     unsigned short entryCount;  // D1A  src: GUESS (low)
     unsigned char _pad_D1C[0x4];
@@ -824,9 +824,9 @@ namespace {
 // Struct_1401c3690_h: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c3690_h {
     unsigned char _pad_0[0x100];
-    void* unk100;  // 100
+    void* defaultForm;  // 100  src: GUESS (low)
     unsigned char _pad_108[0xAD4];
-    char unkBDC;  // BDC
+    char isFormSet;  // BDC  src: GUESS (medium)
     unsigned char _pad_BDD[0x3];
 };
 static_assert(sizeof(Struct_1401c3690_h) == 0xBE0, "Struct_1401c3690_h layout");
@@ -929,11 +929,11 @@ namespace {
 // Struct_14031edf0_bucketEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14031edf0_bucketEntry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    long long unk28;  // 28
+    long long entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031edf0_bucketEntry) == 0x30, "Struct_14031edf0_bucketEntry layout");
 }
@@ -941,7 +941,7 @@ namespace {
 // Struct_14031edf0_chainNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14031edf0_chainNode {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long parentType;  // 20  src: GUESS (low) (field of BGSMaterialType)
 };
 static_assert(sizeof(Struct_14031edf0_chainNode) == 0x28, "Struct_14031edf0_chainNode layout");
 }
@@ -949,11 +949,11 @@ namespace {
 // Struct_14031edf0_ctxHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14031edf0_ctxHead {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    long long unk28;  // 28
+    long long entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031edf0_ctxHead) == 0x30, "Struct_14031edf0_ctxHead layout");
 }
@@ -963,7 +963,7 @@ struct Opaque_14031edf0_matchWalk;
 namespace {
 // Struct_14031edf0_bucketWalk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14031edf0_bucketWalk {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long next;  // 10  src: GUESS (medium)
 };
@@ -973,7 +973,7 @@ namespace {
 // Struct_14031edf0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14031edf0_slot {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -983,7 +983,7 @@ static_assert(sizeof(Struct_14031edf0_slot) == 0x28, "Struct_14031edf0_slot layo
 namespace {
 // Struct_14031edf0_matchEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14031edf0_matchEntry {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long matchValue;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
@@ -1038,8 +1038,8 @@ namespace {
 // Struct_1403dc300_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403dc300_state {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
-    void* unk98;                        // 98
+    unsigned char searchData[0x18];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* resumeForm;                        // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dc300_state) == 0xA0, "Struct_1403dc300_state layout");
 }
@@ -1047,7 +1047,7 @@ namespace {
 // Struct_1403dc300_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dc300_bucket {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* forms;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -1057,8 +1057,8 @@ static_assert(sizeof(Struct_1403dc300_bucket) == 0x28, "Struct_1403dc300_bucket 
 namespace {
 // Struct_1403dc300_timer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dc300_timer {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long startTime;                    // 00  src: GUESS (medium)
+    long long timeBudget;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dc300_timer) == 0x10, "Struct_1403dc300_timer layout");
 }
@@ -1066,8 +1066,8 @@ namespace {
 // Struct_1403dc300_ctxSlots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dc300_ctxSlots {
     Struct_1403dc300_state* state;      // 00  src: GUESS (low)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* firstParameter;                        // 08  src: GUESS (low)
+    void* secondParameter;                        // 10  src: GUESS (low)
     Struct_1403dc300_timer* timer;      // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403dc300_ctxSlots) == 0x20, "Struct_1403dc300_ctxSlots layout");
@@ -1217,7 +1217,7 @@ namespace {
 // Struct_1406b83b0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b83b0_candidate {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int actorFlags;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b83b0_candidate) == 0x3C, "Struct_1406b83b0_candidate layout");
 }
@@ -1225,9 +1225,9 @@ namespace {
 // Struct_1406b83b0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b83b0_bucket {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* forms;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int formCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1406b83b0_bucket) == 0x28, "Struct_1406b83b0_bucket layout");
@@ -1235,9 +1235,9 @@ static_assert(sizeof(Struct_1406b83b0_bucket) == 0x28, "Struct_1406b83b0_bucket 
 namespace {
 // Struct_1406b83b0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b83b0_cur {
-    long long unk00;                    // 00
+    long long witnessBase;                    // 00  src: GUESS (low)
     long long uniqueActor;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long crimeFaction;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b83b0_cur) == 0x18, "Struct_1406b83b0_cur layout");
 }
@@ -1247,7 +1247,7 @@ namespace {
 // Struct_14094c5d0_scrapArr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094c5d0_scrapArr_2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094c5d0_scrapArr_2) == 0x1C, "Struct_14094c5d0_scrapArr_2 layout");
 }
@@ -1255,8 +1255,8 @@ namespace {
 // Struct_14094c5d0_scrapArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094c5d0_scrapArr {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14094c5d0_scrapArr) == 0x18, "Struct_14094c5d0_scrapArr layout");
@@ -1265,7 +1265,7 @@ namespace {
 // Struct_14094c5d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094c5d0_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x14];
     char* entryData;  // 28  src: GUESS (low)
 };
@@ -1274,10 +1274,10 @@ static_assert(sizeof(Struct_14094c5d0_entry) == 0x30, "Struct_14094c5d0_entry la
 namespace {
 // Struct_14094c5d0_heapArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14094c5d0_heapArr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094c5d0_heapArr) == 0x18, "Struct_14094c5d0_heapArr layout");
 }
@@ -1285,9 +1285,9 @@ namespace {
 // Struct_14094c5d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14094c5d0_rec {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* forms;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int formCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14094c5d0_rec) == 0x28, "Struct_14094c5d0_rec layout");
@@ -1296,10 +1296,10 @@ namespace {
 // Struct_14094c5d0_sink: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14094c5d0_sink {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* totalCount;                        // 08  src: GUESS (medium)
     void* scrapArr;                        // 10  src: GUESS (low)
     void* heapArr;                        // 18  src: GUESS (low)
-    unsigned int unk20;                 // 20
+    unsigned int listedCount;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14094c5d0_sink) == 0x28, "Struct_14094c5d0_sink layout");
@@ -2906,24 +2906,24 @@ void TESDataHandler::InitAllForms() {
         Calendar_pInstance = Calendar_ctor(g_Calendar);
     if (GetGlobal_b2630()) {
         Struct_1401c3690_h* h = (Struct_1401c3690_h*)BGSDefaultObjectManager_func();  // src: GUESS (low)
-        void* v = h->unkBDC ? h->unk100 : 0;  // src: GUESS (low)
-        ((Struct_1401c3690_ret*)(GetGlobal_b2630()))->unk30 = v;
+        void* v = h->isFormSet ? h->defaultForm : 0;  // src: GUESS (low)
+        ((Struct_1401c3690_ret*)(GetGlobal_b2630()))->defaultForm = v;
     }
     pIOManager->LoadQueuedPriority(5);
 
     for (unsigned char i = 0; i < 0x8A; ++i) {  // src: GUESS (medium) form-type index
         if (i != 0x13 && i != 0x47 && i != 0x5B)
-            ForEach((char*)((Struct_1401c3690_dataHandler_el*)dataHandler)[i].unk00, offsetof(Struct_1401c3690_list, array.data), offsetof(Struct_1401c3690_list, array.size), [](void* o) { CallVirt98(o); });
+            ForEach((char*)((Struct_1401c3690_dataHandler_el*)dataHandler)[i].formList, offsetof(Struct_1401c3690_list, array.data), offsetof(Struct_1401c3690_list, array.size), [](void* o) { CallVirt98(o); });
     }
     for (unsigned j = 0; j < 0xA4; ++j)  // src: GUESS (medium) form-type singleton index
         CallVirt98(ActorValueList_GetActorValueInfo(j));
 
     ForEach((char*)dataHandler, offsetof(TESDataHandler, formArrays[43].data), offsetof(TESDataHandler, formArrays[43].size), [](void* e /* src: GUESS (medium) */) {
-        char* sub = e ? (char*)((Struct_1401c3690_e*)e)->unk30 : 0;  // src: GUESS (low)
+        char* sub = e ? (char*)((Struct_1401c3690_e*)e)->actorBaseData : 0;  // src: GUESS (low)
         ((TESActorBaseData*)sub)->CopyFromTemplateForms(nullptr);
         TESNPC_ClearTintLayers(e);
     });
-    ForEach((char*)&dataHandler->unk160, 0, 0x10, [](void* e /* src: GUESS (medium) */) { TESRace_PreloadDecapitateArmor(e); });
+    ForEach((char*)&dataHandler->races, 0, 0x10, [](void* e /* src: GUESS (medium) */) { TESRace_PreloadDecapitateArmor(e); });
 
     if (g_tes->GetNavMeshInfoMap())
         CallVirt98(g_tes->GetNavMeshInfoMap());
@@ -2942,17 +2942,17 @@ void TESDataHandler::InitAllForms() {
     if (entryCount) {
         unsigned long long i = 0;  // src: GUESS (medium) loop index
         do {
-            Opaque_1401c3690_e* e = (Opaque_1401c3690_e*)((char**)dataHandler->unkD10)[i];  // src: GUESS (medium)
+            Opaque_1401c3690_e* e = (Opaque_1401c3690_e*)((char**)dataHandler->interiorCells)[i];  // src: GUESS (medium)
             if (e)
                 TESObjectCELL_InitItem((char*)e, buf.b);
             ++i;
         } while (i < entryCount);
     }
-    if (((Struct_1401c3690_b*)buf.b)->unk08) {
-        ScrapHeap_Deallocate(((Struct_1401c3690_b*)buf.b)->unk10, ((Struct_1401c3690_b*)buf.b)->unk08);
-        ((Struct_1401c3690_b*)buf.b)->unk08 = 0;
-        ((Struct_1401c3690_b*)buf.b)->unk10 = nullptr;
-        ((Struct_1401c3690_b*)buf.b)->unk18 = 0;
+    if (((Struct_1401c3690_b*)buf.b)->scrapBuffer) {
+        ScrapHeap_Deallocate(((Struct_1401c3690_b*)buf.b)->scrapHeap, ((Struct_1401c3690_b*)buf.b)->scrapBuffer);
+        ((Struct_1401c3690_b*)buf.b)->scrapBuffer = 0;
+        ((Struct_1401c3690_b*)buf.b)->scrapHeap = nullptr;
+        ((Struct_1401c3690_b*)buf.b)->bufferSize = 0;
     }
     ((Struct_1401c3690_b*)buf.b)->unk20 = 0;
 
@@ -2962,7 +2962,7 @@ void TESDataHandler::InitAllForms() {
     TESFaction_CheckFactionReactions();
     unsigned sz = dataHandler->size;  // src: GUESS (medium) list size
     if (sz > 1)
-        QuickSortPointerArray_c5400((char*)&dataHandler->unk160, SortRaceArray, 0, sz - 1);
+        QuickSortPointerArray_c5400((char*)&dataHandler->races, SortRaceArray, 0, sz - 1);
     pLastLoadedCell = 0;
     BGSLoadGameBuffer_dtor(buf.b);
 }
@@ -3028,14 +3028,14 @@ long long TESDataHandler::ForEachMatch(unsigned char slotIndex /* src: GUESS (me
     char flag;  // src: GUESS (low)
     long long keyTmp, valTmp;  // src: GUESS (low)
     if (slot->count)
-        cursor = (long long*)slot->unk10;
+        cursor = (long long*)slot->entries;
     else
         cursor = 0;
 LABEL_4:
     // Visit each entry in the slot list; keys with a chain are checked against the context hash table.
     for (;;) {
         unsigned long long count = slot->count;  // src: GUESS (medium)
-        endPtr = (unsigned)count ? (long long)slot->unk10 + 8 * count : 0;
+        endPtr = (unsigned)count ? (long long)slot->entries + 8 * count : 0;
         if (cursor == (long long*)endPtr)
             return endPtr;  // src: GUESS (low)
         node = *cursor;
@@ -3044,11 +3044,11 @@ LABEL_4:
         if (chainNode) {
             ctxHead = (Struct_14031edf0_ctxHead*)*ctx;
             BSCRC32_CRC_8Bytes(&hashA, node);
-            bucketArr = ctxHead->unk28;
-            if (bucketArr && (bucketWalk = &((Struct_14031edf0_bucketWalk*)bucketArr)[(hashA & (unsigned long long)(ctxHead->unk0C - 1))], bucketWalk->next)) {
-                while (bucketWalk->unk00 != node) {
+            bucketArr = ctxHead->entries;
+            if (bucketArr && (bucketWalk = &((Struct_14031edf0_bucketWalk*)bucketArr)[(hashA & (unsigned long long)(ctxHead->capacity - 1))], bucketWalk->next)) {
+                while (bucketWalk->key != node) {
                     bucketWalk = (Struct_14031edf0_bucketWalk*)bucketWalk->next;
-                    if ((long long*)bucketWalk == (long long*)ctxHead->unk18)
+                    if ((long long*)bucketWalk == (long long*)ctxHead->sentinel)
                         goto LABEL_13;
                 }
             } else {
@@ -3056,22 +3056,22 @@ LABEL_4:
                 for (;;) {
                     bucketEntry = *ctx;
                     BSCRC32_CRC_8Bytes(&hashB, chainNode);
-                    ctxHead = (Struct_14031edf0_ctxHead*)((Struct_14031edf0_bucketEntry*)bucketEntry)->unk28;
+                    ctxHead = (Struct_14031edf0_ctxHead*)((Struct_14031edf0_bucketEntry*)bucketEntry)->entries;
                     if (ctxHead) {
-                        matchEntry = &((Struct_14031edf0_matchEntry*)ctxHead)[(hashB & (unsigned long long)(((Struct_14031edf0_bucketEntry*)bucketEntry)->unk0C - 1))];
+                        matchEntry = &((Struct_14031edf0_matchEntry*)ctxHead)[(hashB & (unsigned long long)(((Struct_14031edf0_bucketEntry*)bucketEntry)->capacity - 1))];
                         if (matchEntry->next)
                             break;
                     }
                 LABEL_17:
-                    chainNode = ((Struct_14031edf0_chainNode*)chainNode)->unk20;
+                    chainNode = ((Struct_14031edf0_chainNode*)chainNode)->parentType;
                     if (!chainNode) {
                         ++cursor;
                         goto LABEL_4;
                     }
                 }
-                while (matchEntry->unk00 != chainNode) {
+                while (matchEntry->key != chainNode) {
                     matchEntry = (Struct_14031edf0_matchEntry*)matchEntry->next;
-                    if ((long long*)matchEntry == (long long*)((Struct_14031edf0_bucketEntry*)bucketEntry)->unk18)
+                    if ((long long*)matchEntry == (long long*)((Struct_14031edf0_bucketEntry*)bucketEntry)->sentinel)
                         goto LABEL_17;
                 }
                 matchValue = matchEntry->matchValue;
@@ -3086,7 +3086,7 @@ LABEL_4:
                             if (matchHead == chainNode)
                                 break;
                             BSTScatterTable_Insert_1ef90((void*)(*ctx + 8), &nodeKey, &valTmp, &flag);
-                            matchHead = ((Struct_14031edf0_chainNode*)nodeNext)->unk20;
+                            matchHead = ((Struct_14031edf0_chainNode*)nodeNext)->parentType;
                             nodeKey = matchHead;
                             nodeNext = matchHead;
                         } while (matchHead);
@@ -3124,28 +3124,28 @@ void TESDataHandler::TESDataHandler_ProcessFormBucketWithTimeBudget(unsigned cha
     Struct_1403dc300_ctxSlots* ctxSlots /* src: GUESS (medium) */ = (Struct_1403dc300_ctxSlots*)ctxSlots__p;
     Struct_1403dc300_bucket* bucket = (Struct_1403dc300_bucket*)&((Struct_g_TESDataHandler_el*)bucketArray)[(size_t)bucketIndex];  // src: GUESS (medium)
     unsigned int count = bucket->count;  // src: GUESS (medium)
-    char** it = count ? (char**)bucket->unk10 : nullptr;  // src: GUESS (medium)
+    char** it = count ? (char**)bucket->forms : nullptr;  // src: GUESS (medium)
 
     for (;;) {
-        char** end = count ? ((char**)bucket->unk10 + count) : nullptr;  // src: GUESS (medium)
+        char** end = count ? ((char**)bucket->forms + count) : nullptr;  // src: GUESS (medium)
         if (it == end)
             return;
 
         TESForm* item = (TESForm*)(*it);  // src: GUESS (medium)
         int cont = 1;  // src: GUESS (medium)
         Struct_1403dc300_state* state = ctxSlots->state;  // src: GUESS (medium)
-        char* resumeItem = (char*)state->unk98;  // src: GUESS (medium)
+        char* resumeItem = (char*)state->resumeForm;  // src: GUESS (medium)
         if (resumeItem) {
             // Resume point saved by an earlier interrupted pass: clear it once reached.
             if (resumeItem == (char*)item)
-                state->unk98 = nullptr;
+                state->resumeForm = nullptr;
         } else if ((item->formFlags & 0x20) == 0) {
-            ContextData ctx(((char*)&state->unk80), (char*)ctxSlots->unk08, (char*)ctxSlots->unk10, (char*)item);  // src: GUESS (medium)
+            ContextData ctx(((char*)&state->searchData), (char*)ctxSlots->firstParameter, (char*)ctxSlots->secondParameter, (char*)item);  // src: GUESS (medium)
             FindUnloadedUniqueNPCRefsForAliasVisitor_call((BGSLocation*)item, &ctx);
             Struct_1403dc300_timer* timer = ctxSlots->timer;  // src: GUESS (medium)
             // Time budget exceeded: remember this item and stop the pass.
-            if (timer && BSPrecisionTimer_GetTimer() - timer->unk00 > timer->unk08) {
-                ctxSlots->state->unk98 = item;  // src: GUESS (confidence: low) (read off the code: member Struct_1403dc300_state)
+            if (timer && BSPrecisionTimer_GetTimer() - timer->startTime > timer->timeBudget) {
+                ctxSlots->state->resumeForm = item;  // src: GUESS (confidence: low) (read off the code: member Struct_1403dc300_state)
                 cont = 0;
             }
         }
@@ -3155,7 +3155,7 @@ void TESDataHandler::TESDataHandler_ProcessFormBucketWithTimeBudget(unsigned cha
             count = bucket->count;
         } else {
             count = bucket->count;
-            it = count ? ((char**)bucket->unk10 + count) : nullptr;
+            it = count ? ((char**)bucket->forms + count) : nullptr;
         }
     }
 }
@@ -3254,30 +3254,30 @@ void TESDataHandler::FindCrimeWitness(unsigned char idx, void* cur__p) {
     long long* end;  // src: GUESS (medium) one past the last pointer
     Struct_1406b83b0_candidate* candidate;  // src: GUESS (medium) object with type '+' and flag bit5
     long long* uniqueActor;  // src: GUESS (medium) result of sub_1403bf0f0(candidate)
-    if (count != 0) cursor = (long long*)bucket->unk10;
+    if (count != 0) cursor = (long long*)bucket->forms;
     do {
         for (;;) {
             end = nullPtr;
-            if ((int)remaining != 0) end = (long long*)((long long)bucket->unk10 + remaining * 8);
+            if ((int)remaining != 0) end = (long long*)((long long)bucket->forms + remaining * 8);
             if (cursor == end) return;
             candidate = (Struct_1406b83b0_candidate*)nullPtr;
             if (*(char*)(*cursor + 0x1a) == '+') candidate = (Struct_1406b83b0_candidate*)*cursor;
-            if (candidate != 0 && ((candidate->unk38 >> 5) & 1) != 0) break;
+            if (candidate != 0 && ((candidate->actorFlags >> 5) & 1) != 0) break;
         next:
-            remaining = bucket->unk20;
+            remaining = bucket->formCount;
             cursor = cursor + 1;
         }
-        if (cur->unk00 == 0 && sub_1401ddf00((TESActorBaseData*)((long long*)candidate + 6), (TESFaction*)cur->unk10) != 0) cur->unk00 = (long long)candidate;
+        if (cur->witnessBase == 0 && sub_1401ddf00((TESActorBaseData*)((long long*)candidate + 6), (TESFaction*)cur->crimeFaction) != 0) cur->witnessBase = (long long)candidate;
         uniqueActor = (long long*)TESNPC_GetUniqueActor(candidate);
         cur->uniqueActor = (long long)uniqueActor;
-        if (uniqueActor == 0 || ((Actor*)uniqueActor)->IsInFaction((TESFaction*)cur->unk10) == 0) {
+        if (uniqueActor == 0 || ((Actor*)uniqueActor)->IsInFaction((TESFaction*)cur->crimeFaction) == 0) {
             cur->uniqueActor = 0;
             goto next;
         }
-        cur->unk00 = (long long)candidate;
-        remaining = bucket->unk20;
+        cur->witnessBase = (long long)candidate;
+        remaining = bucket->formCount;
         cursor = nullPtr;
-        if (bucket->unk20 != 0) cursor = (long long*)((long long)bucket->unk10 + remaining * 8);
+        if (bucket->formCount != 0) cursor = (long long*)((long long)bucket->forms + remaining * 8);
     } while (true);
 }
 
@@ -3289,17 +3289,17 @@ void TESDataHandler::CollectLiveRecords(unsigned char index /* src: GUESS (mediu
     char* recs /* src: GUESS (medium) */ = (char*)this;
     Struct_14094c5d0_sink* sink /* src: GUESS (medium) */ = (Struct_14094c5d0_sink*)sink__p;
     Struct_14094c5d0_rec* rec = (Struct_14094c5d0_rec*)&((Struct_g_TESDataHandler_el*)recs)[(unsigned long long)index];  // src: GUESS (medium) record slot
-    char** it = rec->unk20 ? (char**)rec->unk10 : 0;  // src: GUESS (medium) cursor
+    char** it = rec->formCount ? (char**)rec->forms : 0;  // src: GUESS (medium) cursor
     for (;;) {
-        unsigned n = rec->unk20;  // src: GUESS (medium) entry count
-        char** end = n ? (char**)(&((unsigned long long*)rec->unk10)[n]) : 0;  // src: GUESS (medium) end cursor
+        unsigned n = rec->formCount;  // src: GUESS (medium) entry count
+        char** end = n ? (char**)(&((unsigned long long*)rec->forms)[n]) : 0;  // src: GUESS (medium) end cursor
         if (it == end)
             break;
         Struct_14094c5d0_entry* entry = (Struct_14094c5d0_entry*)*it;  // src: GUESS (medium) current record
         bool live;  // src: GUESS (high)
         Main* gameMain = appMain;  // src: GUESS (medium) global Main instance
         if (*(char*)&gameMain->resetGame)
-            live = ((entry->unk10 >> 10) & 1) != 0;
+            live = ((entry->formFlags >> 10) & 1) != 0;
         else
             live = TESLoadScreen_CanDisplay((char*)entry) != 0;
         if (live) {
@@ -3310,34 +3310,34 @@ void TESDataHandler::CollectLiveRecords(unsigned char index /* src: GUESS (mediu
                     Functor functor;  // src: GUESS (medium) allocator functor
                     functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     functor.owner = scrapArr;
-                    unsigned scrapIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_14094c5d0_scrapArr_2*)scrapArr)->unk18, &functor, scrapArr->unk10, 8);  // src: GUESS (medium) slot index
+                    unsigned scrapIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_14094c5d0_scrapArr_2*)scrapArr)->count, &functor, scrapArr->capacity, 8);  // src: GUESS (medium) slot index
                     *(void* volatile*)&functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (scrapIdx != 0xFFFFFFFFu)
-                        ((char**)scrapArr->unk08)[scrapIdx] = (char*)entry;
+                        ((char**)scrapArr->entries)[scrapIdx] = (char*)entry;
                 }
             } else {
-                ++*(unsigned int*)sink->unk08;
+                ++*(unsigned int*)sink->totalCount;
                 char* entryData = entry->entryData;  // src: GUESS (low)
                 if (entryData && *(void**)entryData) {
                     Struct_14094c5d0_scrapArr* scrapArr = (Struct_14094c5d0_scrapArr*)sink->scrapArr;  // src: GUESS (medium) scrap array
                     Functor functor;  // src: GUESS (medium) allocator functor
                     functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     functor.owner = scrapArr;
-                    unsigned scrapIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_14094c5d0_scrapArr_2*)scrapArr)->unk18, &functor, scrapArr->unk10, 8);  // src: GUESS (medium) slot index
+                    unsigned scrapIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_14094c5d0_scrapArr_2*)scrapArr)->count, &functor, scrapArr->capacity, 8);  // src: GUESS (medium) slot index
                     *(void* volatile*)&functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (scrapIdx != 0xFFFFFFFFu)
-                        ((char**)scrapArr->unk08)[scrapIdx] = (char*)entry;
-                    ++sink->unk20;
+                        ((char**)scrapArr->entries)[scrapIdx] = (char*)entry;
+                    ++sink->listedCount;
                 }
             }
             Struct_14094c5d0_heapArr* heapArr = (Struct_14094c5d0_heapArr*)sink->heapArr;  // src: GUESS (medium) heap array
             Functor heapFunctor;  // src: GUESS (medium) allocator functor
             heapFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             heapFunctor.owner = heapArr;
-            unsigned heapIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&heapArr->unk10, &heapFunctor, heapArr->unk08, 8);  // src: GUESS (medium) slot index
+            unsigned heapIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&heapArr->count, &heapFunctor, heapArr->capacity, 8);  // src: GUESS (medium) slot index
             heapFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
             if (heapIdx != 0xFFFFFFFFu)
-                ((char**)heapArr->unk00)[heapIdx] = (char*)entry;
+                ((char**)heapArr->entries)[heapIdx] = (char*)entry;
         }
         ++it;
     }

@@ -6,12 +6,12 @@ namespace {
 // Struct_140b11720_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b11720_e {
     unsigned char _pad_0[0x60];
-    float unk60;                        // 60
-    float unk64;                        // 64
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float currentWeight;                        // 60  src: GUESS (low)
+    float targetWeight;                        // 64  src: GUESS (low)
+    float currentAuxWeight;                        // 68  src: GUESS (low)
+    float targetAuxWeight;                        // 6C  src: GUESS (low)
+    float fadeInDuration;                        // 70  src: GUESS (medium)
+    float fadeOutDuration;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b11720_e) == 0x78, "Struct_140b11720_e layout");
 }
@@ -23,43 +23,43 @@ extern "C" void sub_140b11720(hkbHandIkModifier* self, void* unusedArg /* src: G
         do {
             char* base = (char*)self->internalHandData.data;
             Struct_140b11720_e* e = (Struct_140b11720_e*)(base + offset);
-            float unk64 = e->unk64;
-            float unk60 = e->unk60;
-            float unk74 = e->unk74;
-            float unk70 = e->unk70;
+            float unk64 = e->targetWeight;
+            float unk60 = e->currentWeight;
+            float unk74 = e->fadeOutDuration;
+            float unk70 = e->fadeInDuration;
             float d0 = unk64 - unk60;
             if (d0 <= 0.0f) {
                 if (d0 < 0.0f) {
                     if (unk74 == 0.0f)
-                        e->unk60 = unk64;
+                        e->currentWeight = unk64;
                     else {
                         float t = unk60 - (timestep / unk74);
-                        e->unk60 = (t > unk64) ? t : unk64;
+                        e->currentWeight = (t > unk64) ? t : unk64;
                     }
                 }
             } else if (unk70 == 0.0f) {
-                e->unk60 = unk64;
+                e->currentWeight = unk64;
             } else {
                 float t = (timestep / unk70) + unk60;
-                e->unk60 = (t < unk64) ? t : unk64;
+                e->currentWeight = (t < unk64) ? t : unk64;
             }
-            float unk6C = e->unk6C;
-            float unk68 = e->unk68;
+            float unk6C = e->targetAuxWeight;
+            float unk68 = e->currentAuxWeight;
             float d1 = unk6C - unk68;
             if (d1 <= 0.0f) {
                 if (d1 < 0.0f) {
                     if (unk74 == 0.0f)
-                        e->unk68 = unk6C;
+                        e->currentAuxWeight = unk6C;
                     else {
                         float t = unk68 - (timestep / unk74);
-                        e->unk68 = (t > unk6C) ? t : unk6C;
+                        e->currentAuxWeight = (t > unk6C) ? t : unk6C;
                     }
                 }
             } else if (unk70 == 0.0f) {
-                e->unk68 = unk6C;
+                e->currentAuxWeight = unk6C;
             } else {
                 float t = (timestep / unk70) + unk68;
-                e->unk68 = (t < unk6C) ? t : unk6C;
+                e->currentAuxWeight = (t < unk6C) ? t : unk6C;
             }
             offset += 0x80;
         } while (--size);

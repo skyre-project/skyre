@@ -18,8 +18,8 @@ namespace {
 // Struct_14020e570_home: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020e570_home {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    long long unk10;                    // 10
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e570_home) == 0x18, "Struct_14020e570_home layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14020e570_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020e570_candidate {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e570_candidate) == 0x18, "Struct_14020e570_candidate layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14020e570_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020e570_walk {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e570_walk) == 0x18, "Struct_14020e570_walk layout");
 }
@@ -58,8 +58,8 @@ struct Struct_14020e570_freeSlot;
 namespace {
 // Struct_14020e570_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020e570_freeSlot {
-    long long unk00;                    // 00
-    unsigned long long unk08;           // 08
+    long long key;                    // 00  src: GUESS (medium)
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
     Struct_14020e570_freeSlot* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e570_freeSlot) == 0x18, "Struct_14020e570_freeSlot layout");
@@ -84,11 +84,11 @@ extern "C" char sub_14020e570(clib::BSTScatterTableBody* map /* src: GUESS (high
     }
     mask = map->capacity - 1;
     Struct_14020e570_home* home = (Struct_14020e570_home*)&((Struct_Holder_cap_el*)buckets)[((unsigned)hash & (unsigned)mask)];  // src: GUESS (medium)
-    if (home->unk10) {
+    if (home->next) {
         Struct_14020e570_freeSlot* node = (Struct_14020e570_freeSlot*)home;  // src: GUESS (medium)
         do {
-            if (node->unk00 == (long long)key->data) {
-                node->unk08 = *value;
+            if (node->key == (long long)key->data) {
+                node->mappedValue = *value;
                 return 1;
             }
             node = node->next;
@@ -102,7 +102,7 @@ extern "C" char sub_14020e570(clib::BSTScatterTableBody* map /* src: GUESS (high
             cursor = (unsigned)mask & (cursor - 1);
             map->good = cursor;
             candidate = (Struct_14020e570_candidate*)&((Struct_Holder_cap_el*)buckets)[cursor];
-            if (candidate->unk10) candidate = (Struct_14020e570_candidate*)freeSlot;
+            if (candidate->next) candidate = (Struct_14020e570_candidate*)freeSlot;
             freeSlot = (Struct_14020e570_home*)candidate;
         } while (!candidate);
         map->free = freeCount - 1;
@@ -110,27 +110,27 @@ extern "C" char sub_14020e570(clib::BSTScatterTableBody* map /* src: GUESS (high
         BSCRC32_CRC_8Bytes(keyHashBuf, *(long long*)home);
         Struct_14020e570_occupantHome* occupantHome = (Struct_14020e570_occupantHome*)&((Struct_Holder_cap_el*)buckets)[(keyHashBuf[0] & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
         if ((char*)home == (char*)occupantHome) {
-            long long nextLink = home->unk10;  // src: GUESS (medium)
+            long long nextLink = home->next;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeSlot, key);
-            freeSlot->unk08 = *value;
-            freeSlot->unk10 = nextLink;
-            home->unk10 = (long long)freeSlot;
+            freeSlot->mappedValue = *value;
+            freeSlot->next = nextLink;
+            home->next = (long long)freeSlot;
         } else {
-            for (Struct_14020e570_walk* walk = (Struct_14020e570_walk*)occupantHome->freeSlot; (char*)walk != (char*)home; walk = (Struct_14020e570_walk*)walk->unk10) occupantHome = (Struct_14020e570_occupantHome*)walk;  // src: GUESS (medium)
+            for (Struct_14020e570_walk* walk = (Struct_14020e570_walk*)occupantHome->freeSlot; (char*)walk != (char*)home; walk = (Struct_14020e570_walk*)walk->next) occupantHome = (Struct_14020e570_occupantHome*)walk;  // src: GUESS (medium)
             ((long long*)freeSlot)[0] = ((long long*)home)[0];
-            freeSlot->unk08 = home->unk08;
-            freeSlot->unk10 = home->unk10;
+            freeSlot->mappedValue = home->mappedValue;
+            freeSlot->next = home->next;
             *(long long*)&occupantHome->freeSlot = (long long)freeSlot;
             long long headNext = (long long)map->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(home, key);
-            home->unk08 = *value;
-            home->unk10 = headNext;
+            home->mappedValue = *value;
+            home->next = headNext;
         }
     } else {
         long long headNext = (long long)map->sentinel;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(home, key);
-        home->unk08 = *value;
-        home->unk10 = headNext;
+        home->mappedValue = *value;
+        home->next = headNext;
         --*(int*)&map->free;
     }
     return 1;

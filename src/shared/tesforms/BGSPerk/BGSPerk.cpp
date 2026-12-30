@@ -26,7 +26,7 @@ namespace {
 // Struct_140396cc0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140396cc0_e {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short rankPriority;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
     void* unk10;                        // 10
     unsigned short unk18;               // 18
@@ -302,14 +302,14 @@ bool BGSPerk::Load(TESFile* mod) {
                     e->unk00 = vtbl_1418571b0;
                     e->unk18 = 0;
                     e->unk10 = 0;
-                    e->unk08 = 0;
+                    e->rankPriority = 0;
                 }
             } else if (hdr[0] == 1) {
                 e = (Struct_140396cc0_e*)mmAlloc(0x18);
                 if (e) {
                     e->unk00 = vtbl_141857218;
                     e->unk10 = 0;
-                    e->unk08 = 0;
+                    e->rankPriority = 0;
                 }
             } else {
                 if (hdr[0] != 2)
@@ -322,14 +322,14 @@ bool BGSPerk::Load(TESFile* mod) {
                     e->unk28 = 0;
                     *(unsigned short*)&e->unk10 = 0;
                     ((Struct_140396cc0_e_2*)e)->unk12 = 0;
-                    e->unk08 = 0;
+                    e->rankPriority = 0;
                 }
             }
             if (!e)
                 return 0;
             ((VF2)((const BGSPerkEntry_vtbl*)(vt((char*)e)))->SetParent)((char*)e, (char*)this);  // class: GUESS (confidence: medium) (read, not recorded)
-            *(char*)&e->unk08 = hdr[1];
-            ((char*)&e->unk08)[1] = hdr[2];
+            *(char*)&e->rankPriority = hdr[1];
+            ((char*)&e->rankPriority)[1] = hdr[2];
             if (!((VF2b)((const BGSPerkEntry_vtbl*)(vt((char*)e)))->Load)((char*)e, (char*)mod))  // class: GUESS (confidence: medium) (read, not recorded)
                 return 0;
             // skip when the entry is already in the array

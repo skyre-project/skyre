@@ -15,17 +15,17 @@ namespace {
 // Struct_1404286e0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404286e0_ptr {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* loadedResource;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404286e0_ptr) == 0x30, "Struct_1404286e0_ptr layout");
 }
 namespace {
 // Struct_1404286e0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404286e0_oldRef {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char fanFile[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404286e0_oldRef) == 0x18, "Struct_1404286e0_oldRef layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1404286e0_entryData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404286e0_entryData {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404286e0_entryData) == 0x10, "Struct_1404286e0_entryData layout");
 }
@@ -138,7 +138,7 @@ unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** refSlot /* sr
             status = 1;
             Struct_1404286e0_entryData* entryData = (Struct_1404286e0_entryData*)entry.ptr;  // src: GUESS (medium)
             if (entryData) {
-                unsigned int state = *(volatile unsigned int*)&entryData->unk0C & 0x70000000u;  // src: GUESS (medium)
+                unsigned int state = *(volatile unsigned int*)&entryData->stateFlags & 0x70000000u;  // src: GUESS (medium)
                 unsigned int spinCount = 0;  // src: GUESS (medium)
                 int retries = 8;  // src: GUESS (medium)
                 char** tlsSlot = (char**)__readgsqword(0x58) + _tls_index;
@@ -157,7 +157,7 @@ unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** refSlot /* sr
                     }
                     if (!retries) {
                         sub_14042d600(manager2 + 0xD0, entry.ptr);
-                        state = *(volatile unsigned int*)&entryData->unk0C & 0x70000000u;
+                        state = *(volatile unsigned int*)&entryData->stateFlags & 0x70000000u;
                         continue;
                     }
                     if (BSResource_IEntryDB_bPrimaryLoadingThreadActive) {
@@ -170,11 +170,11 @@ unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** refSlot /* sr
                                 Sleep(0);
                             }
                         }
-                        state = *(volatile unsigned int*)&entryData->unk0C & 0x70000000u;
+                        state = *(volatile unsigned int*)&entryData->stateFlags & 0x70000000u;
                     } else {
                         BSQueuedResourceCollection_ProcessDeferredJobs((long long*)manager2, 0);
                         --retries;
-                        state = *(volatile unsigned int*)&entryData->unk0C & 0x70000000u;
+                        state = *(volatile unsigned int*)&entryData->stateFlags & 0x70000000u;
                     }
                 }
             }
@@ -192,21 +192,21 @@ unsigned int BSFaceGenDB__FG::Demand(char* Source, volatile long** refSlot /* sr
     if (status) {
         if (oldRef) {
             *refSlot = nullptr;
-            if (oldRef && _InterlockedExchangeAdd(&oldRef->unk00, -1) == 1) {
-                FanFgFileDataS_dtor((char*)&oldRef->unk10);
-                BSFixedString_Release((char*)&oldRef->unk08);
+            if (oldRef && _InterlockedExchangeAdd(&oldRef->refCount, -1) == 1) {
+                FanFgFileDataS_dtor((char*)&oldRef->fanFile);
+                BSFixedString_Release((char*)&oldRef->fileName);
                 operator_delete_sized((void*)oldRef, 0xC8u);
             }
         }
     } else {
-        volatile long* newRef = *(volatile long**)&((Struct_1404286e0_ptr*)entry.ptr)->unk28;  // src: GUESS (medium)
-        if (newRef != &oldRef->unk00) {
+        volatile long* newRef = *(volatile long**)&((Struct_1404286e0_ptr*)entry.ptr)->loadedResource;  // src: GUESS (medium)
+        if (newRef != &oldRef->refCount) {
             if (newRef)
                 _InterlockedIncrement(newRef);
             *refSlot = newRef;
-            if (oldRef && _InterlockedExchangeAdd(&oldRef->unk00, -1) == 1) {
-                FanFgFileDataS_dtor((char*)&oldRef->unk10);
-                BSFixedString_Release((char*)&oldRef->unk08);
+            if (oldRef && _InterlockedExchangeAdd(&oldRef->refCount, -1) == 1) {
+                FanFgFileDataS_dtor((char*)&oldRef->fanFile);
+                BSFixedString_Release((char*)&oldRef->fileName);
                 operator_delete_sized((void*)oldRef, 0xC8u);
             }
         }

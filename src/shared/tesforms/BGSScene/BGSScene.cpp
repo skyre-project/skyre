@@ -83,7 +83,7 @@ namespace {
 // Struct_1403a8540_refPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a8540_refPtr {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a8540_refPtr) == 0x1B, "Struct_1403a8540_refPtr layout");
 }
@@ -170,9 +170,9 @@ namespace {
 struct Struct_1403a8540_actorA {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0xF0];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
     unsigned char _pad_100[0x180];
-    unsigned int unk280;  // 280
+    unsigned int sceneLock;  // 280  src: GUESS (medium)
     unsigned char _pad_284[0x4];
 };
 static_assert(sizeof(Struct_1403a8540_actorA) == 0x288, "Struct_1403a8540_actorA layout");
@@ -1536,7 +1536,7 @@ void BGSScene::UpdateRandomScene() {
             RefGuard refGuard(handle);  // src: GUESS (medium)
             if (refGuard.refPtr) {
                 // Only actors with type 0x3E qualify for the scene.
-                Struct_1403a8540_actorA* actor = (Struct_1403a8540_actorA*)((((Struct_1403a8540_refPtr*)refGuard.refPtr)->unk1A == 0x3E) ? refGuard.refPtr : nullptr);  // src: GUESS (medium)
+                Struct_1403a8540_actorA* actor = (Struct_1403a8540_actorA*)((((Struct_1403a8540_refPtr*)refGuard.refPtr)->formType == 0x3E) ? refGuard.refPtr : nullptr);  // src: GUESS (medium)
                 if (actor) {
                     if (!actorA) {
                         actorA = actor;
@@ -1567,16 +1567,16 @@ void BGSScene::UpdateRandomScene() {
     if (!((TESObjectREFR*)actorA)->GetCurrentScene() &&
         !((TESObjectREFR*)actorB)->GetCurrentScene()) {
         // Lock both actors via their flag at +0x280 before starting the scene.
-        bool lockedActorA = _InterlockedCompareExchange((volatile long*)&actorA->unk280, 1, 0) == 0;  // src: GUESS (medium)
+        bool lockedActorA = _InterlockedCompareExchange((volatile long*)&actorA->sceneLock, 1, 0) == 0;  // src: GUESS (medium)
         if (!lockedActorA)
             return;
         _mm_mfence();
 
         bool lockedActorB = (actorA == actorB);  // src: GUESS (medium)
         if (actorA != actorB) {
-            lockedActorB = _InterlockedCompareExchange((volatile long*)&actorB->unk280, 1, 0) == 0;
+            lockedActorB = _InterlockedCompareExchange((volatile long*)&actorB->sceneLock, 1, 0) == 0;
             if (!lockedActorB) {
-                actorA->unk280 = 0;
+                actorA->sceneLock = 0;
                 _mm_mfence();
                 return;
             }
@@ -1584,12 +1584,12 @@ void BGSScene::UpdateRandomScene() {
         }
 
         if (lockedActorB) {
-            AIProcess* actorAi = (AIProcess*)actorA->unkF8;
-            if (actorAi && actorB->unkF8 && actorAi->ComputeCanInitiateDialogueWithNPC((Actor*)actorB, (Actor*)actorA, 0)) {
-                Opaque_1403a8540_aiCheck* aiCheck = (Opaque_1403a8540_aiCheck*)actorA->unkF8;  // src: GUESS (medium)
+            AIProcess* actorAi = (AIProcess*)actorA->currentProcess;
+            if (actorAi && actorB->currentProcess && actorAi->ComputeCanInitiateDialogueWithNPC((Actor*)actorB, (Actor*)actorA, 0)) {
+                Opaque_1403a8540_aiCheck* aiCheck = (Opaque_1403a8540_aiCheck*)actorA->currentProcess;  // src: GUESS (medium)
                 if (aiCheck && sub_1406f7280((char*)aiCheck)) {
                     ((Actor*)actorA)->InitiateDialogue((Actor*)actorB, nullptr, nullptr);
-                } else if (actorB->unkF8) {
+                } else if (actorB->currentProcess) {
                     ((Actor*)actorB)->InitiateDialogue((Actor*)actorA, nullptr, nullptr);
                 }
                 this->aiWalkAwayTimerForConversation = fAIWalkAwayTimerForConversation;
@@ -1602,12 +1602,12 @@ void BGSScene::UpdateRandomScene() {
             }
 
             if (actorA != actorB) {
-                actorB->unk280 = 0;
+                actorB->sceneLock = 0;
                 _mm_mfence();
             }
         }
 
-        actorA->unk280 = 0;
+        actorA->sceneLock = 0;
         _mm_mfence();
         return;
     }

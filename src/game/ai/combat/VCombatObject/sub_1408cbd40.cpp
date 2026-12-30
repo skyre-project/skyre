@@ -14,7 +14,7 @@ namespace {
 // Struct_1408cbd40_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408cbd40_p {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0xC];
@@ -30,7 +30,7 @@ namespace {
 // Struct_1408cbd40_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408cbd40_req {
     unsigned long long unk00;           // 00
-    unsigned char unk08[0x40];          // 08
+    unsigned char pathingRequest[0x40];          // 08  src: GUESS (medium)
     unsigned long long unk48;           // 48
     unsigned short unk50;               // 50
     unsigned char _pad_52[0x1];
@@ -59,7 +59,7 @@ extern "C" CombatPath* sub_1408cbd40() {
     if (!p)
         return nullptr;
     p->unk00 = vtbl_1417fffb8;
-    p->unk08 = 0;
+    p->refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     p->unk00 = vtbl_1419547a0;
     p->unk10 = 0;
@@ -68,7 +68,7 @@ extern "C" CombatPath* sub_1408cbd40() {
     p->unk30 = 0;
     Struct_1408cbd40_req* req = (Struct_1408cbd40_req*)&p->unk38;
     req->unk00 = 0;
-    CombatPathingRequestGeneric_ctor(&req->unk08);
+    CombatPathingRequestGeneric_ctor(&req->pathingRequest);
     req->unk48 = 0;
     req->unk50 = 0;
     req->unk53 = 0;

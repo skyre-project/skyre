@@ -560,9 +560,9 @@ namespace {
 // Struct_14021cc90_childHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021cc90_childHolder {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14021cc90_childHolder) == 0x128, "Struct_14021cc90_childHolder layout");
@@ -572,7 +572,7 @@ namespace {
 struct Struct_14021cc90_matchNode {
     Struct_14021cc90_unk00_2* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned long long unk38;  // 38
+    unsigned long long flags;  // 38  src: GUESS (low) (field of BSLightingShaderProperty)
 };
 static_assert(sizeof(Struct_14021cc90_matchNode) == 0x40, "Struct_14021cc90_matchNode layout");
 }
@@ -1143,15 +1143,15 @@ unsigned int BipedAnim::ScanChildrenForMatchFlag() {
             isMatchType = false;
         if (!isMatchType)
             matchNode = 0;
-        if (!matchNode || (((matchNode->unk38) & 0x400) == 0 && ((matchNode->unk38) & 0x200000) == 0))
+        if (!matchNode || (((matchNode->flags) & 0x400) == 0 && ((matchNode->flags) & 0x200000) == 0))
             matchNode = 0;
     }
     Struct_14021cc90_childHolder* childHolder = (Struct_14021cc90_childHolder*)(*(long long (**)(char*))(node->unk00)->unk18)((char*)node);  // src: GUESS (low)
     unsigned int flags = matchNode != 0 ? 2u : 0u;  // src: GUESS (medium)
-    if (childHolder && childHolder->unk122) {
+    if (childHolder && childHolder->childCount) {
         do {
-            flags |= sub_14021cc90(((Struct_14021cc90_node**)childHolder->unk118)[childIndex++]);  // src: GUESS (low) [retyped childHolder->unk118 -> Struct_14021cc90_node: GUESS (confidence: low), read off the code]
-        } while (childIndex < childHolder->unk122);
+            flags |= sub_14021cc90(((Struct_14021cc90_node**)childHolder->children)[childIndex++]);  // src: GUESS (low) [retyped childHolder->children -> Struct_14021cc90_node: GUESS (confidence: low), read off the code]
+        } while (childIndex < childHolder->childCount);
     }
     return flags;  // src: GUESS (low)
 }

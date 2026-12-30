@@ -36,14 +36,14 @@ namespace {
 // Struct_1410de750_cinfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410de750_cinfo {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int memSizeAndFlags;                          // 08  src: GUESS (low) (field of bhkCharacterProxyCinfo)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned long long unk30;           // 30
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char upVector[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk50;           // 50
     unsigned long long unk58;           // 58
     unsigned int unk60;                 // 60
@@ -361,12 +361,12 @@ long long bhkCharacterProxy::CreateCinfo(bool* outIsNull /* src: GUESS (medium) 
         Struct_1410de750_cinfo* cinfo = (Struct_1410de750_cinfo*)allocated;  // src: GUESS (medium)
         if (cinfo) {
             // Initialise the 0x90-byte cinfo with its default values.
-            cinfo->unk08 = 0x1ffff;
+            cinfo->memSizeAndFlags = 0x1ffff;
             _mm_storeu_si128((__m128i*)&cinfo->unk10, _mm_setzero_si128());
             _mm_storeu_si128((__m128i*)&cinfo->unk20, _mm_setzero_si128());
             cinfo->unk30 = 0x3f800000ULL;
             cinfo->unk38 = 0x3dcccccdu;
-            _mm_storeu_si128((__m128i*)&cinfo->unk40, *(__m128i*)kVec4_0_1_0_0);
+            _mm_storeu_si128((__m128i*)&cinfo->upVector, *(__m128i*)kVec4_0_1_0_0);
             cinfo->unk50 = 0;
             cinfo->unk58 = 0;
             cinfo->unk60 = 0x3d4ccccdu;

@@ -109,7 +109,7 @@ namespace {
 // Struct_1404792c0_unk00: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1404792c0_unk00 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long package;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404792c0_unk00) == 0x18, "Struct_1404792c0_unk00 layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_14047ae70_oldNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047ae70_oldNode {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047ae70_oldNode) == 0xC, "Struct_14047ae70_oldNode layout");
 }
@@ -145,7 +145,7 @@ namespace {
 // Struct_14047ae70_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14047ae70_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047ae70_p) == 0x14, "Struct_14047ae70_p layout");
 }
@@ -165,7 +165,7 @@ struct Struct_14047ae70_node {
     unsigned char _pad_0[0x48];
     float rot;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x8];
-    float unk54;  // 54
+    float angleTolerance;  // 54  src: GUESS (medium)
     unsigned char _pad_58[0x2B];
     unsigned char flags;  // 83  src: GUESS (low)
 };
@@ -176,7 +176,7 @@ namespace {
 // Struct_14047ae70_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14047ae70_p_2 {
     unsigned char _pad_0[0x50];
-    float unk50;  // 50
+    float angleZ;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047ae70_p_2) == 0x54, "Struct_14047ae70_p_2 layout");
 }
@@ -195,7 +195,7 @@ namespace {
 // Struct_14047ae70_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047ae70_node2 {
     unsigned char _pad_0[0xC0];
-    float unkC0;  // C0
+    float flightRadius;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047ae70_node2) == 0xC4, "Struct_14047ae70_node2 layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_1404792c0_found2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404792c0_found2 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int patrolValue;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404792c0_found2) == 0x18, "Struct_1404792c0_found2 layout");
@@ -226,7 +226,7 @@ namespace {
 // Struct_1404792c0_hA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404792c0_hA {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1404792c0_hA) == 0x10, "Struct_1404792c0_hA layout");
@@ -257,9 +257,9 @@ static_assert(sizeof(Struct_140479550_ent_unk08) == 0xC, "Struct_140479550_ent_u
 namespace {
 // Struct_140479550_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140479550_ent {
-    unsigned int unk00;  // 00
+    unsigned int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_140479550_ent_unk08* unk08;  // 08
+    Struct_140479550_ent_unk08* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140479550_ent) == 0x10, "Struct_140479550_ent layout");
 }
@@ -268,8 +268,8 @@ namespace {
 // Struct_1404792c0_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404792c0_info {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long owner;                    // 08  src: GUESS (low)
+    long long package;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404792c0_info) == 0x18, "Struct_1404792c0_info layout");
 }
@@ -278,9 +278,9 @@ namespace {
 // Struct_1404792c0_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404792c0_state {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int patrolValue;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long patrolData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404792c0_state) == 0x18, "Struct_1404792c0_state layout");
 }
@@ -301,13 +301,13 @@ namespace {
 // Struct_140479550_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140479550_v4 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* patrolData;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    unsigned char unk28[0x18];          // 28
+    void* sitSleepState;                        // 20  src: GUESS (medium)
+    unsigned char sitSleepData[0x18];          // 28  src: GUESS (low)
     void* targetHolder;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0xA];
-    unsigned char unk52;  // 52
+    unsigned char isFlying;  // 52  src: GUESS (medium)
     unsigned char _pad_53[0x5];
 };
 static_assert(sizeof(Struct_140479550_v4) == 0x58, "Struct_140479550_v4 layout");
@@ -963,14 +963,14 @@ long long BGSProcedurePatrol::InitExecState(Struct_1404792c0* ctx /* src: GUESS 
     SKD_FN(1404792c0);
     TESObjectREFR* srcObj = (TESObjectREFR*)(*(long long*)ctx->unk00);  // src: GUESS (low)
     Struct_1404792c0_state* state = (Struct_1404792c0_state*)ctx->unk08;  // src: GUESS (medium)
-    long long ret = PatrolActorPackageData_QHasPatrolPoints((char*)state->unk10);  // src: GUESS (medium)
+    long long ret = PatrolActorPackageData_QHasPatrolPoints((char*)state->patrolData);  // src: GUESS (medium)
     if (!(char)ret) {
         Struct_1404792c0_info* info = (Struct_1404792c0_info*)ctx->unk00;  // src: GUESS (medium)
         long long args[2];  // src: GUESS (medium)
         args[0] = (long long)srcObj;
-        args[1] = info->unk08;
+        args[1] = info->owner;
         char* base = (char*)&this->parameters;  // src: GUESS (medium)
-        char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(base, 0, (Struct_14044bcd0*)info->unk10);  // src: GUESS (medium)
+        char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(base, 0, (Struct_14044bcd0*)info->package);  // src: GUESS (medium)
         IAITarget* entry = (IAITarget*)(found ? found - 8 : 0);  // src: GUESS (medium)
         int flags;  // src: GUESS (medium)
         entry->GetObjectA(&flags, args);
@@ -980,21 +980,21 @@ long long BGSProcedurePatrol::InitExecState(Struct_1404792c0* ctx /* src: GUESS 
         RefRel g = {(char*)refTemp};  // src: GUESS (medium)
         bool ok = false;  // src: GUESS (medium)
         if (refTemp) {
-            Struct_1404792c0_hA* hA = (Struct_1404792c0_hA*)BGSProcedureBase_ParameterArray_GetParam(base, 2u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->unk00)->unk10);  // src: GUESS (low)
-            bool flagA = hA ? ((hA->unk08) & 2) != 0 : false;  // src: GUESS (low)
-            Struct_1404792c0_hA* hB = (Struct_1404792c0_hA*)BGSProcedureBase_ParameterArray_GetParam(base, 3u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->unk00)->unk10);  // src: GUESS (low)
-            bool flagB = hB ? ((hB->unk08) & 2) != 0 : false;  // src: GUESS (low)
+            Struct_1404792c0_hA* hA = (Struct_1404792c0_hA*)BGSProcedureBase_ParameterArray_GetParam(base, 2u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->unk00)->package);  // src: GUESS (low)
+            bool flagA = hA ? ((hA->flags) & 2) != 0 : false;  // src: GUESS (low)
+            Struct_1404792c0_hA* hB = (Struct_1404792c0_hA*)BGSProcedureBase_ParameterArray_GetParam(base, 3u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->unk00)->package);  // src: GUESS (low)
+            bool flagB = hB ? ((hB->flags) & 2) != 0 : false;  // src: GUESS (low)
             int flagsArg = flags;  // src: GUESS (low)
-            PatrolActorPackageData_Init((char*)state->unk10, srcObj, &flagsArg, flagA, flagB, 0);
-            ok = PatrolActorPackageData_QHasPatrolPoints((char*)state->unk10);
+            PatrolActorPackageData_Init((char*)state->patrolData, srcObj, &flagsArg, flagA, flagB, 0);
+            ok = PatrolActorPackageData_QHasPatrolPoints((char*)state->patrolData);
         }
         if (ok) {
-            Struct_1404792c0_found2* found2 = (Struct_1404792c0_found2*)BGSProcedureBase_ParameterArray_GetParam(base, 1u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->unk00)->unk10);  // src: GUESS (medium)
+            Struct_1404792c0_found2* found2 = (Struct_1404792c0_found2*)BGSProcedureBase_ParameterArray_GetParam(base, 1u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)ctx->unk00)->package);  // src: GUESS (medium)
             if (found2) {
-                state->unk08 = found2->unk10;
+                state->patrolValue = found2->patrolValue;
                 ret = (long long)found2;
             } else {
-                state->unk08 = 0;
+                state->patrolValue = 0;
                 ret = 0;
             }
         } else {
@@ -1047,15 +1047,15 @@ unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* context /*
     unsigned patrolRefHandle;  // sub_1407bc520 stores a dword handle
     unsigned furnitureHandle;  // sub_140725300 stores a dword handle
     TESObjectREFR* patrolRef = 0;
-    if (!PatrolActorPackageData_QHasPatrolPoints((char*)patrolState->unk10)) {
+    if (!PatrolActorPackageData_QHasPatrolPoints((char*)patrolState->patrolData)) {
         ((void (*)(char*, long long**))(*(const BGSProcedurePatrol_vtbl**)this)->InitExecState)((char*)this, (long long**)context);
     }
-    char* mountInput = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 4u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)context->unk00)->unk10);
+    char* mountInput = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 4u, (Struct_14044bcd0*)((Struct_1404792c0_unk00*)context->unk00)->package);
     if (mountInput && (mountInput[8] & 2) && Actor_CanUseMount(patrolActor)) {
         Actor_FindHorsetoRideOnLoad(patrolActor);
     }
-    patrolState->unk52 = 0;
-    unsigned int* refHandleSlot = ((PatrolActorPackageData*)patrolState->unk10)->GetCurrentReference(&patrolRefHandle);
+    patrolState->isFlying = 0;
+    unsigned int* refHandleSlot = ((PatrolActorPackageData*)patrolState->patrolData)->GetCurrentReference(&patrolRefHandle);
     unsigned char r = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(refHandleSlot, (char**)&patrolRef);
     TESObjectREFR* patrolTarget = patrolRef;
     g.p = (char*)patrolTarget;
@@ -1067,12 +1067,12 @@ unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* context /*
                        unsigned* occupiedSlot = AIProcess_GetOccupiedFurniture(patrolProcess, &furnitureHandle);
                        unsigned idx = *occupiedSlot & 0xFFFFF;
                        Struct_140479550_ent* ent = &((Struct_140479550_ent*)BSPointerHandleManager_5_HandleEntries)[(unsigned long long)idx];
-                       if (!(ent->unk00 & 0x4000000)) return false;
-                       if ((ent->unk00 & 0x3F00000) != (*occupiedSlot & 0x3F00000)) return false;
-                       return (ent->unk08->unk08 >> 0xB) == idx;
+                       if (!(ent->handleBits & 0x4000000)) return false;
+                       if ((ent->handleBits & 0x3F00000) != (*occupiedSlot & 0x3F00000)) return false;
+                       return (ent->refObject->unk08 >> 0xB) == idx;
                    })();
         if ((patrolTarget->formFlags & 0x2000) != 0 || (flyingInCell && !occupiesSpot)) {
-            patrolState->unk52 = 1;
+            patrolState->isFlying = 1;
             patrolActor->StartFlight(2);
         } else {
             r = TESObjectREFR_IsFurniture_ffa40((char*)patrolTarget);
@@ -1082,20 +1082,20 @@ unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* context /*
                     unsigned int markerIndex = TESObjectREFR_SetFirstFreeMarkerReserved_ff890(patrolTarget, patrolActor, true);
                     r = markerIndex;
                     if (markerIndex != 0xFFFFFFFFu) {
-                        BGSProcedureTreeExecStateFactory_DestroySafe(patrolState->unk20);  // retail [rsi+0x20]: a qword, not the byte patrolState[4]
+                        BGSProcedureTreeExecStateFactory_DestroySafe(patrolState->sitSleepState);  // retail [rsi+0x20]: a qword, not the byte patrolState[4]
                         TESFurniture* furniture = (TESFurniture*)(*(long long*)&patrolTarget->data.objectReference);
                         Opaque_140479550_v19* procTable = (Opaque_140479550_v19*)BGSProcedureTreeExecStateFactory_QInstance();
                         BSTDerivedCreator* stateCreator = (BSTDerivedCreator*)BSTScatterTable_Lookup_5d070((char*)procTable, (unsigned long long*)BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);
                         long long newState = 0;
                         if (stateCreator)
                             newState = (long long)stateCreator->CreateImpl();
-                        *(long long*)&patrolState->unk20 = newState;
+                        *(long long*)&patrolState->sitSleepState = newState;
                         Opaque_140479550_v21* targetHolder = (Opaque_140479550_v21*)patrolState->targetHolder;
                         PackageTarget_SetTargType((unsigned char*)targetHolder, 0);
                         PackageTarget_SetTargReference((char*)targetHolder, patrolTarget);
                         bool canSleep = TESFurniture_CanSleepOn(furniture);
-                        char* stateBuf = (char*)&patrolState->unk28;
-                        BGSProcedureSitSleepExecState* sitSleepState = (BGSProcedureSitSleepExecState*)patrolState->unk20;
+                        char* stateBuf = (char*)&patrolState->sitSleepData;
+                        BGSProcedureSitSleepExecState* sitSleepState = (BGSProcedureSitSleepExecState*)patrolState->sitSleepState;
                         if (canSleep)
                             sitSleepState->InitSleep((unsigned long long)stateBuf);
                         else
@@ -1216,7 +1216,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
                 Struct_1404792c0_hA* res = (Struct_1404792c0_hA*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters.data, 2, (Struct_14044bcd0*)(*pkgData)[2]);
                 bool bBit = false;
                 if (res) {
-                    bBit = ((res->unk08 >> 1) & 1) != 0;
+                    bBit = ((res->flags >> 1) & 1) != 0;
                 }
                 if (PatrolActorPackageData_SetNextReferenceForPatrol((long long)state->unk10, bBit, true)) {
                     this->StartTravelToRef((Struct_1404797c0*)pkgData, flag, false);
@@ -1266,7 +1266,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle2, &outRef2);
     ref2.p = outRef2;
 
-    bool flagSet = ref2.p && ((((Struct_14047ae70_p*)ref2.p)->unk10 >> 13) & 1) != 0;  // src: GUESS (low)
+    bool flagSet = ref2.p && ((((Struct_14047ae70_p*)ref2.p)->formFlags >> 13) & 1) != 0;  // src: GUESS (low)
 
     if (!PlayerCharacter_IsSleepingorResting(g_pPlayer) && !BGSProcedureBase_MountOrDismountHorse(ctx, flag)) {
         TagScope tag(0x4E);
@@ -1286,7 +1286,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
             if (effectNode)
                 _InterlockedIncrement((volatile long*)&effectNode->_refCount);
             *nodeSlot = effectNode;
-            if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->unk08, -1) == 1) {
+            if (oldNode && _InterlockedExchangeAdd((volatile long*)&oldNode->refCount, -1) == 1) {
                 ((PolymorphicObject*)oldNode)->DeletingDtor(1);
             }
             scale = kFloat_Max;
@@ -1309,7 +1309,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
 
         if (flagSet) {
             Struct_14047ae70_node2* node2 = (Struct_14047ae70_node2*)*nodeSlot;  // src: GUESS (low)
-            node2->unkC0 = actor->GetFlightRadius();
+            node2->flightRadius = actor->GetFlightRadius();
         }
 
         TESObjectREFR* refr = (TESObjectREFR*)ref1.p;  // src: GUESS (medium)
@@ -1319,15 +1319,15 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
             float rot = refr->data.angle.z;  // src: GUESS (low)
             Struct_14047ae70_node* node = (Struct_14047ae70_node*)*nodeSlot;  // src: GUESS (low)
             uint8_t newFlags = (node->flags & 0xF7) | 4;  // src: GUESS (low)
-            node->unk54 = mult * kFloat_0p01745329;
+            node->angleTolerance = mult * kFloat_0p01745329;
             node->rot = rot;
             node->flags = newFlags;
         } else if ((char*)cell == (char*)pXMarkerHeading) {
             float mult = fHeadingMarkerAngleTolerance;  // src: GUESS (low)
-            float rot = ((Struct_14047ae70_p_2*)ref1.p)->unk50;  // src: GUESS (low)
+            float rot = ((Struct_14047ae70_p_2*)ref1.p)->angleZ;  // src: GUESS (low)
             Struct_14047ae70_node* node = (Struct_14047ae70_node*)*nodeSlot;  // src: GUESS (low)
             uint8_t newFlags = (node->flags & 0xF7) | 4;  // src: GUESS (low)
-            node->unk54 = mult * kFloat_0p01745329;
+            node->angleTolerance = mult * kFloat_0p01745329;
             node->rot = rot;
             node->flags = newFlags;
         }

@@ -10,7 +10,7 @@ namespace {
 // Struct_1414804e0_v10_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414804e0_v10_3 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char socket[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414804e0_v10_3) == 0x1A8, "Struct_1414804e0_v10_3 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1414804e0_v10_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414804e0_v10_2 {
     unsigned char _pad_0[0x1250];
-    unsigned char unk1250;  // 1250
+    unsigned char isClosed;  // 1250  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414804e0_v10_2) == 0x1251, "Struct_1414804e0_v10_2 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_1414804e0_v11_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414804e0_v11_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x188];         // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk1A0[0x20];         // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char dispatcher[0x188];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char socket[0x20];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk1C0[0x18];         // 1C0  src: SHAPE (embedded object: address only)
     unsigned char unk1D8[0x30];         // 1D8  src: SHAPE (embedded object: address only)
     unsigned char unk208[0x8];          // 208  src: SHAPE (embedded object: address only)
@@ -41,7 +41,7 @@ namespace {
 // Struct_1414804e0_raw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414804e0_raw {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414804e0_raw) == 0x128, "Struct_1414804e0_raw layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_1414804e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414804e0_p {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* errorDetail;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x10];
-    void* unk90;  // 90
+    void* errorCode;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414804e0_p) == 0x98, "Struct_1414804e0_p layout");
 }
@@ -85,7 +85,7 @@ struct Opaque_1414804e0_v12;
 namespace {
 // Struct_1414804e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414804e0_a1 {
-    Struct_1414804e0_v10* unk00;  // 00
+    Struct_1414804e0_v10* channel;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414804e0_a1) == 0x8, "Struct_1414804e0_a1 layout");
 }
@@ -171,13 +171,13 @@ struct TaskObj {
 extern "C" void** sub_1414804e0(Struct_1414804e0_a1* captures /* src: GUESS (low) */, void** result /* src: GUESS (low) */, __m128i* input /* src: GUESS (low) */, Opaque_1414804e0_a4* queue /* src: GUESS (low) */, void* owner /* src: GUESS (low) */, Opaque_1414804e0_a6* extra /* src: GUESS (low) */) {
     int state = 0;
     (void)state;
-    Struct_1414804e0_v10_2* channel = (Struct_1414804e0_v10_2*)captures->unk00;
-    if (channel && !channel->unk1250 && !bnet_SocketHolder_IsClosed(((Struct_1414804e0_v10_3*)channel)->unk1A0)) {
-        Struct_1414804e0_v11* channelState = (Struct_1414804e0_v11*)captures->unk00;
+    Struct_1414804e0_v10_2* channel = (Struct_1414804e0_v10_2*)captures->channel;
+    if (channel && !channel->isClosed && !bnet_SocketHolder_IsClosed(((Struct_1414804e0_v10_3*)channel)->socket)) {
+        Struct_1414804e0_v11* channelState = (Struct_1414804e0_v11*)captures->channel;
         int flag = channelState->unk1268;
         Opaque_1414804e0_v12* channelArg = (Opaque_1414804e0_v12*)channelState->channel;
         TaskObj* raw = new (flag) TaskObj(
-            (char*)((Struct_1414804e0_v11_2*)channelState)->unk1A0,
+            (char*)((Struct_1414804e0_v11_2*)channelState)->socket,
             (void*)channelArg,
             (char*)((Struct_1414804e0_v11_2*)channelState)->unk1C0,
             (char*)((Struct_1414804e0_v11_2*)channelState)->unk1D8,
@@ -187,19 +187,19 @@ extern "C" void** sub_1414804e0(Struct_1414804e0_a1* captures /* src: GUESS (low
             owner,
             (void**)extra);
         OpDelPtr up(raw, &bnet_DeleteObject_7e2c0);
-        Op* op = raw ? (Op*)((Struct_1414804e0_raw*)raw)->unk120 : nullptr;
+        Op* op = raw ? (Op*)((Struct_1414804e0_raw*)raw)->operation : nullptr;
         bnet_AsyncOperationProxy_ctor_ed4b0(result, op);
         state = 2;
         OpDelPtr arg((OpDelPtr&&)up);
-        void* disp = ((Struct_1414804e0_v11_2*)channelState)->unk18;
+        void* disp = ((Struct_1414804e0_v11_2*)channelState)->dispatcher;
         (**(void (***)(void*, OpDelPtr*))disp)(disp, &arg);
     } else {
         void* err = (void*)0x2000000000013ULL;
         Proxy prx(err);
         DelPtr msg;
         (*(void (**)(void*, DelPtr*))(*(char**)owner + 0x18))(owner, &msg);
-        ((Struct_1414804e0_p*)msg.p)->unk78 = prx.p1;
-        ((Struct_1414804e0_p*)msg.p)->unk90 = err;
+        ((Struct_1414804e0_p*)msg.p)->errorDetail = prx.p1;
+        ((Struct_1414804e0_p*)msg.p)->errorCode = err;
         {
             DelPtr tmp((DelPtr&&)msg);
             bnet_JobQueueSet_Push_dd9e0((char**)queue, (long long*)&tmp);

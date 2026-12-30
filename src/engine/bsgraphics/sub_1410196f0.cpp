@@ -14,8 +14,8 @@ namespace {
 // Struct_1410196f0_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410196f0_t {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int y;                          // 04  src: GUESS (low) (field of NiPoint3)
+    int z;                          // 08  src: GUESS (low) (field of NiPoint3)
 };
 static_assert(sizeof(Struct_1410196f0_t) == 0xC, "Struct_1410196f0_t layout");
 }
@@ -99,22 +99,22 @@ extern "C" void sub_1410196f0(unsigned triangleCount /* src: GUESS (high) */,
             float* b = B + 3 * k;  // src: GUESS (medium) (output binormal)
             float nx = ((const float*)n)[0];  // src: GUESS (medium) (normal x)
             ((float*)t)[0] = nx;
-            t->unk04 = n->unk04;
-            t->unk08 = n->unk08;
-            float d = -(((c[1] * *(const float*)&n->unk04) + (((const float*)n)[0] * c[0])) + (c[2] * *(const float*)&n->unk08));  // src: GUESS (low) (projection of tangent onto normal)
+            t->y = n->y;
+            t->z = n->z;
+            float d = -(((c[1] * *(const float*)&n->y) + (((const float*)n)[0] * c[0])) + (c[2] * *(const float*)&n->z));  // src: GUESS (low) (projection of tangent onto normal)
             float tx = nx * d;  // src: GUESS (medium) (Gram-Schmidt tangent x)
-            float tz = d * *(float*)&t->unk08;  // src: GUESS (medium) (Gram-Schmidt tangent z)
-            float ty = d * *(float*)&t->unk04;  // src: GUESS (medium) (Gram-Schmidt tangent y)
-            *(float*)&t->unk08 = tz;
+            float tz = d * *(float*)&t->z;  // src: GUESS (medium) (Gram-Schmidt tangent z)
+            float ty = d * *(float*)&t->y;  // src: GUESS (medium) (Gram-Schmidt tangent y)
+            *(float*)&t->z = tz;
             ((float*)t)[0] = tx;
-            *(float*)&t->unk04 = ty;
+            *(float*)&t->y = ty;
             tx = tx + c[0];
             ((float*)t)[0] = tx;
-            ty = c[1] + *(float*)&t->unk04;
-            *(float*)&t->unk04 = ty;
-            tz = c[2] + *(float*)&t->unk08;
-            *(float*)&t->unk08 = tz;
-            float ny = *(const float*)&n->unk04, nz = *(const float*)&n->unk08;  // src: GUESS (medium) (normal y and z)
+            ty = c[1] + *(float*)&t->y;
+            *(float*)&t->y = ty;
+            tz = c[2] + *(float*)&t->z;
+            *(float*)&t->z = tz;
+            float ny = *(const float*)&n->y, nz = *(const float*)&n->z;  // src: GUESS (medium) (normal y and z)
             float m = ty * nz;  // src: GUESS (low) (cross product term)
             float crossY = (nz * tx) - (tz * ((const float*)n)[0]);  // src: GUESS (low) (cross product component)
             float crossZ = (ty * ((const float*)n)[0]) - (ny * tx);  // src: GUESS (low) (cross product component)

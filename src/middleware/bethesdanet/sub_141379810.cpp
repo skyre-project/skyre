@@ -7,7 +7,7 @@ namespace {
 // Struct_141379810_unk23028: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141379810_unk23028 {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long error;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141379810_unk23028) == 0x98, "Struct_141379810_unk23028 layout");
 }
@@ -39,8 +39,8 @@ namespace {
 // Struct_141379810_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141379810_v9 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long length;           // 08  src: GUESS (medium)
+    unsigned char chars[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141379810_v9) == 0x18, "Struct_141379810_v9 layout");
 }
@@ -96,9 +96,9 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
     statusPair[1] = unk10;
     messageLength = 0;
     messageCapacity = 0;
-    FixedString_Append_8baf0(messageText, &escapedMessage->unk10, escapedMessage->unk08);
-    escapedMessage->unk08 = 0;
-    *(char*)&escapedMessage->unk10 = 0;
+    FixedString_Append_8baf0(messageText, &escapedMessage->chars, escapedMessage->length);
+    escapedMessage->length = 0;
+    *(char*)&escapedMessage->chars = 0;
     escapedLength = 0;
     escapedFirstChar = 0;
     bnet_HttpResponseInfo_ctor(self->unk23028 + 0x98, statusPair);
@@ -125,7 +125,7 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
             (*(void (**)(void*, char*))(*(char**)self + 0x30))(self, errorText);
             (*(void (**)(void*, long long*, long long))(*(char**)self + 0x20))(self, out, resultPair[0]);
         } else {
-            ((Struct_141379810_unk23028*)self->unk23028)->unk90 = 0;
+            ((Struct_141379810_unk23028*)self->unk23028)->error = 0;
             bnet_Callback_SetAnswer_763c0(self->unk23028, &self->unk23040);
             long long unk23028 = (long long)self->unk23028;
             self->unk23028 = 0;

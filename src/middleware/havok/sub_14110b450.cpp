@@ -8,8 +8,8 @@ namespace {
 // Struct_14110b450_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110b450_a3 {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    void* motions;                        // 30  src: GUESS (low)
+    unsigned long long motionCount;           // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110b450_a3) == 0x40, "Struct_14110b450_a3 layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_14110b450_a3) == 0x40, "Struct_14110b450_a3 layout")
 namespace {
 // Struct_14110b450_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110b450_c2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110b450_c2) == 0x18, "Struct_14110b450_c2 layout");
 }
@@ -28,11 +28,11 @@ static_assert(sizeof(Struct_14110b450_c2) == 0x18, "Struct_14110b450_c2 layout")
 namespace {
 // Struct_14110b450_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110b450_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* subTimerName;                        // 10  src: GUESS (medium)
+    unsigned char nextCommand[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110b450_cur) == 0x20, "Struct_14110b450_cur layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_14110b450_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110b450_v {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110b450_v) == 0x20, "Struct_14110b450_v layout");
 }
@@ -52,9 +52,9 @@ namespace {
 // Struct_14110b450_w: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110b450_w {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14110b450_w) == 0x20, "Struct_14110b450_w layout");
 }
@@ -69,22 +69,22 @@ extern "C" __int64 hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int); 
 struct Opaque_14110b450_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" __int64 sub_14110b450(char** solverCtx /* src: GUESS (medium) */, Opaque_14110b450_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_14110b450_a3* jobIn /* src: GUESS (medium) */) {
     Struct_14110b450_v* v = (Struct_14110b450_v*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b450_cur* cur = (Struct_14110b450_cur*)v->unk08;
-    if ((unsigned long long)cur < v->unk18) {
-        cur->unk00 = str_LtIntegrate;
-        cur->unk10 = str_StAppGrav;
+    Struct_14110b450_cur* cur = (Struct_14110b450_cur*)v->streamCursor;
+    if ((unsigned long long)cur < v->streamEnd) {
+        cur->timerName = str_LtIntegrate;
+        cur->subTimerName = str_StAppGrav;
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        v->unk08 = (unsigned long long)&cur->unk18;
+        cur->timeStamp = t;
+        v->streamCursor = (unsigned long long)&cur->nextCommand;
     }
-    hkSolveApplyGravityByTheSteps(*solverCtx + 0x2C0, jobIn->unk30, jobIn->unk38);
+    hkSolveApplyGravityByTheSteps(*solverCtx + 0x2C0, jobIn->motions, jobIn->motionCount);
     Struct_14110b450_w* w = (Struct_14110b450_w*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b450_c2* c2 = (Struct_14110b450_c2*)w->unk08;
-    if ((unsigned long long)c2 < w->unk18) {
-        c2->unk00 = str_lt;
+    Struct_14110b450_c2* c2 = (Struct_14110b450_c2*)w->streamCursor;
+    if ((unsigned long long)c2 < w->streamEnd) {
+        c2->timerName = str_lt;
         unsigned long long t2 = __rdtsc();
-        c2->unk08 = t2;
-        w->unk08 = (unsigned long long)&c2->unk10;
+        c2->timeStamp = t2;
+        w->streamCursor = (unsigned long long)&c2->nextCommand;
     }
     return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);
 }

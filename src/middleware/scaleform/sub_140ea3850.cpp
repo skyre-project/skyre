@@ -7,7 +7,7 @@ namespace {
 // Struct_140ea3850_dev: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea3850_dev {
     unsigned char _pad_0[0x2350];
-    unsigned char unk2350[0x8];  // 2350  src: SHAPE (embedded object: address only)
+    unsigned char reportBuffers[0x8];  // 2350  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea3850_dev) == 0x2358, "Struct_140ea3850_dev layout");
 }
@@ -44,7 +44,7 @@ extern "C" int sub_140ea3850(unsigned int deviceId /* src: GUESS (medium) */, co
     bool is_new;
 
     if (!cur) {
-        pkt = (Struct_140ea3850_pkt*)((Struct_140ea3850_dev*)dev)->unk2350;
+        pkt = (Struct_140ea3850_pkt*)((Struct_140ea3850_dev*)dev)->reportBuffers;
         dev->unk2390 = pkt;
         pkt->unk00 = 0;
         pkt->unk08 = 0;
@@ -54,7 +54,7 @@ extern "C" int sub_140ea3850(unsigned int deviceId /* src: GUESS (medium) */, co
     } else {
         pkt = (Struct_140ea3850_pkt*)dev->unk2398;
         if (!pkt) {
-            size_t off = (cur == (unsigned char*)((Struct_140ea3850_dev*)dev)->unk2350) ? 0x2370 : 0x2350;
+            size_t off = (cur == (unsigned char*)((Struct_140ea3850_dev*)dev)->reportBuffers) ? 0x2370 : 0x2350;
             pkt = (Struct_140ea3850_pkt*)((unsigned char*)dev + off);
             dev->unk2398 = pkt;
         }

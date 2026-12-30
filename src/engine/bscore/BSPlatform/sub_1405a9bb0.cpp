@@ -10,7 +10,7 @@ namespace {
 // Struct_1405a9bb0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405a9bb0_obj {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char contentRecord[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a9bb0_obj) == 0x40, "Struct_1405a9bb0_obj layout");
 }
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1405a9bb0_holder_unk00) == 0x30, "Struct_1405a9bb0_h
 namespace {
 // Struct_1405a9bb0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405a9bb0_holder {
-    Struct_1405a9bb0_holder_unk00* unk00;  // 00
-    void* unk08;                           // 08
+    Struct_1405a9bb0_holder_unk00* response;  // 00  src: GUESS (medium)
+    void* controlBlock;                           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a9bb0_holder) == 0x10, "Struct_1405a9bb0_holder layout");
 }
@@ -68,19 +68,19 @@ struct StrTmp {
 
 extern "C" char sub_1405a9bb0(Struct_1405a9bb0_holder* ctx /* src: GUESS (low) */) {
     Struct_1405a9bb0_holder* holder = ctx;  // src: GUESS (medium) pair of {object ptr, refcounted holder}
-    if (BSPlatform_IsErrorResult(holder->unk00->unk18)) {
-        releaseHolder((RefObj*)holder->unk08);
+    if (BSPlatform_IsErrorResult(holder->response->unk18)) {
+        releaseHolder((RefObj*)holder->controlBlock);
         return 0;
     }
-    Struct_1405a9bb0_obj* obj = (Struct_1405a9bb0_obj*)holder->unk00;  // src: GUESS (medium) object whose +0x38 gets the formatted text
-    MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&obj->unk38);
+    Struct_1405a9bb0_obj* obj = (Struct_1405a9bb0_obj*)holder->response;  // src: GUESS (medium) object whose +0x38 gets the formatted text
+    MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&obj->contentRecord);
     const char* fmt = str_Empty_19;  // src: GUESS (medium) format string, default when +0x28 is null
-    if (holder->unk00->unk28)
-        fmt = holder->unk00->unk28;
+    if (holder->response->unk28)
+        fmt = holder->response->unk28;
     {
         StrTmp s(fmt);  // src: GUESS (low) temporary string buffer
-        NamedEntry_SetBundleContents(&s.d[0], &obj->unk38);
+        NamedEntry_SetBundleContents(&s.d[0], &obj->contentRecord);
     }
-    releaseHolder((RefObj*)holder->unk08);
+    releaseHolder((RefObj*)holder->controlBlock);
     return 1;
 }

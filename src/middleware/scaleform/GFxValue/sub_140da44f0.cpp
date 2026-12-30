@@ -15,10 +15,10 @@ namespace {
 // Struct_140da44f0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da44f0_result {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long next;                    // 08  src: GUESS (medium)
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da44f0_result) == 0x20, "Struct_140da44f0_result layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140da44f0_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da44f0_b {
     unsigned char _pad_0[0x58];
-    Struct_140da44f0_b_unk58* unk58;  // 58
+    Struct_140da44f0_b_unk58* lastNode;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da44f0_b) == 0x60, "Struct_140da44f0_b layout");
 }
@@ -66,14 +66,14 @@ extern "C" long long sub_140da44f0(long long* objectBase /* src: GUESS (medium) 
         for (unsigned long long i = 0; i < nodeCount; ++i) {
             result = (Struct_140da44f0_result*)((long long*)(*(char**)(self->unkC0)))[i];
             if (result) {
-                unsigned v = --result->unk10;
+                unsigned v = --result->refCount;
                 if (!(v & 0x8000000)) {
-                    result->unk18 = b->unk58->unk08->unk18;
-                    result->unk08 = (long long)b->unk58->unk08;
-                    b->unk58->unk08->unk18 = (long long)result;
-                    *(long long*)&b->unk58->unk08 = (long long)result;
-                    *(long long*)&b->unk58 = (long long)result;
-                    result->unk10 |= 0x8000000u;
+                    result->prev = b->lastNode->unk08->unk18;
+                    result->next = (long long)b->lastNode->unk08;
+                    b->lastNode->unk08->unk18 = (long long)result;
+                    *(long long*)&b->lastNode->unk08 = (long long)result;
+                    *(long long*)&b->lastNode = (long long)result;
+                    result->refCount |= 0x8000000u;
                 }
             }
         }

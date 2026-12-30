@@ -13,7 +13,7 @@
 namespace {
 // Struct_140b47110_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b47110_cur {
-    char* unk00;                        // 00
+    char* label;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140b47110_cur) == 0x18, "Struct_140b47110_cur layout
 namespace {
 // Struct_140b47110_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b47110_curEnd {
-    char* unk00;                        // 00
+    char* label;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -36,9 +36,9 @@ namespace {
 // Struct_140b47110_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b47110_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b47110_tls) == 0x20, "Struct_140b47110_tls layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_140b47110_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b47110_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b47110_tlsEnd) == 0x20, "Struct_140b47110_tlsEnd layout");
 }
@@ -97,12 +97,12 @@ extern "C" void* sub_140b47110(
     float a5,
     hkpRayHitCollector* a6) {
     Struct_140b47110_tls* tls = (Struct_140b47110_tls*)TlsGetValue(*(DWORD*)hkMonitorStream_m_instance);
-    Struct_140b47110_cur* cur = (Struct_140b47110_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtrcHeightFild";
+    Struct_140b47110_cur* cur = (Struct_140b47110_cur*)tls->timerCursor;
+    if ((uint64_t)cur < tls->timerEnd) {
+        cur->label = "TtrcHeightFild";
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->timerCursor = (uint64_t)&cur->unk10;
     }
 
     __m128 scale = a1[4];
@@ -663,12 +663,12 @@ extern "C" void* sub_140b47110(
 
 DONE:
     Struct_140b47110_tlsEnd* tlsEnd = (Struct_140b47110_tlsEnd*)TlsGetValue(*(DWORD*)hkMonitorStream_m_instance);
-    Struct_140b47110_curEnd* curEnd = (Struct_140b47110_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
+    Struct_140b47110_curEnd* curEnd = (Struct_140b47110_curEnd*)tlsEnd->timerCursor;
+    if ((uint64_t)curEnd < tlsEnd->timerEnd) {
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        curEnd->unk00 = str_Et;
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+        curEnd->label = str_Et;
+        tlsEnd->timerCursor = (uint64_t)&curEnd->unk10;
         return &curEnd->unk10;
     }
     return tlsEnd;

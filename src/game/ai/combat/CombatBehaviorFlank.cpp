@@ -34,7 +34,7 @@ namespace {
 // Struct_140897870_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140897870_ret {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char currentContext[0x8];  // 128  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140897870_unk30: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140897870_unk30 {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C;  // 2C
+    unsigned char flags;  // 2C  src: GUESS (medium)
 };
 }
 namespace {
@@ -268,7 +268,7 @@ namespace {
 // Struct_140897870_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140897870_unk00 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* request;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140897870_unk00) == 0x38, "Struct_140897870_unk00 layout");
 }
@@ -288,7 +288,7 @@ namespace {
 // Struct_140897870_ownerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140897870_ownerObj {
     unsigned char _pad_0[0x14];
-    int unk14;                          // 14
+    int pathState;                          // 14  src: GUESS (medium)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -299,7 +299,7 @@ namespace {
 struct Struct_140897870_state {
     long long ownerObj;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    Struct_140897870_unk10* unk10;         // 10
+    Struct_140897870_unk10* targetLocationSearch;         // 10  src: GUESS (medium)
     long long targetLocationSearchResult;  // 18  // src: FO4_PDB (confidence: medium) (CombatBehaviorFlank::spTargetLocationSearchResult)
 };
 static_assert(sizeof(Struct_140897870_state) == 0x20, "Struct_140897870_state layout");
@@ -387,9 +387,9 @@ char CombatBehaviorFlank::Update() {
     {
         Struct_140897870_ownerObj* ownerObj = (Struct_140897870_ownerObj*)state->ownerObj;  // src: GUESS (medium)
         if (ownerObj->unk18 == 1 &&
-            ((ownerObj->unk14 - 1) & 0xFFFFFFFD) != 0 &&
+            ((ownerObj->pathState - 1) & 0xFFFFFFFD) != 0 &&
             CombatTargetLocationSearchResult_GetResult((void*)state->targetLocationSearchResult, &ref.p)) {
-            Ptr2 slot = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->unk128[0];  // src: GUESS (medium)
+            Ptr2 slot = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->currentContext[0];  // src: GUESS (medium)
             volatile long** slotPtr = slot.base ? (volatile long**)(*(char**)slot.base + slot.off) : 0;  // src: GUESS (medium)
             NiRefObject* oldRef = (NiRefObject*)*slotPtr;  // src: GUESS (medium) previous ref in slot
             if ((volatile long*)oldRef != ref.p) {
@@ -404,17 +404,17 @@ char CombatBehaviorFlank::Update() {
     }
 
     // retail +0xcc rcx = [rbx], eax = [rcx + 0x14]: the fields are the owner's (one dereference), as above
-    if ((unsigned int)(((Struct_140897870_ownerObj*)state->ownerObj)->unk14 - 1) <= 2 &&
-        (((Struct_140897870_unk30*)(((Struct_140897870_unk00*)state->ownerObj)->unk30))->unk2C & 1) != 0) {  // src: GUESS (confidence: low) (read off the code: member Struct_140897870_ownerObj)
-        Ptr2 slot2 = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->unk128[0];  // src: GUESS (medium)
+    if ((unsigned int)(((Struct_140897870_ownerObj*)state->ownerObj)->pathState - 1) <= 2 &&
+        (((Struct_140897870_unk30*)(((Struct_140897870_unk00*)state->ownerObj)->request))->flags & 1) != 0) {  // src: GUESS (confidence: low) (read off the code: member Struct_140897870_ownerObj)
+        Ptr2 slot2 = *(Ptr2*)&((Struct_140897870_ret*)(tlsObj(tlsIdx)))->currentContext[0];  // src: GUESS (medium)
         if (slot2.base)
             slotObj = (Opaque_140897870_slotObj*)(*slot2.base + slot2.off);
-        if (CombatBehaviorContextFlankingMovement_CheckShouldStop(slotObj, state->unk10->unk60))
+        if (CombatBehaviorContextFlankingMovement_CheckShouldStop(slotObj, state->targetLocationSearch->unk60))
             CombatPath_Stop((CombatPath*)(state == 0 ? 0 : (long long*)state->ownerObj));
     }
 
     {
-        int stateKind = ((Struct_140897870_ownerObj*)state->ownerObj)->unk14;  // src: GUESS (medium) dispatch key
+        int stateKind = ((Struct_140897870_ownerObj*)state->ownerObj)->pathState;  // src: GUESS (medium) dispatch key
         if (stateKind == 5) {
             Opaque_140897870_combatObj* combatObj = (Opaque_140897870_combatObj*)tlsObj(tlsIdx);  // src: GUESS (medium)
             CombatBehaviorThread_SetStatus(combatObj, (char*)1);

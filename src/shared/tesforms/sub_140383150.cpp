@@ -15,7 +15,7 @@ namespace {
 // Struct_140383150_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383150_first {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char autoSaveNumber[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383150_first) == 0x10, "Struct_140383150_first layout");
 }
@@ -24,10 +24,10 @@ namespace {
 // Struct_140383150_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140383150_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int autoSaveCapacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x18];
-    unsigned char unk2C[0x8];           // 2C  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
+    unsigned char autoSaveEntries[0x8];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char quickSaveName[0x4];           // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_38[0x10];
 };
 static_assert(sizeof(Struct_140383150_entry) == 0x48, "Struct_140383150_entry layout");
@@ -37,8 +37,8 @@ namespace {
 // Struct_140383150_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140383150_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    char* fileName;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140383150_cur) == 0x18, "Struct_140383150_cur layout");
 }
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140383150_cur) == 0x18, "Struct_140383150_cur layout
 namespace {
 // Struct_140383150_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140383150_table {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -81,11 +81,11 @@ extern "C" __int64 sub_140383150(Struct_140383150_table* table /* src: GUESS (me
     unsigned int count = table->count;  // src: GUESS (medium)
     if (!count)
         return 1;
-    Struct_140383150_first* first = (Struct_140383150_first*)table->unk00;  // src: GUESS (medium)
+    Struct_140383150_first* first = (Struct_140383150_first*)table->entries;  // src: GUESS (medium)
     char* entriesEnd = (char*)((Struct_140383150_first_el*)first)[count].unk00;  // src: GUESS (medium)
     if ((char*)first == entriesEnd)
         return 1;
-    Struct_140383150_entry* entry = (Struct_140383150_entry*)&first->unk0C;  // src: GUESS (medium)
+    Struct_140383150_entry* entry = (Struct_140383150_entry*)&first->autoSaveNumber;  // src: GUESS (medium)
     do {
         {
             const char* saveName = nullptr;  // src: GUESS (medium)
@@ -96,32 +96,32 @@ extern "C" __int64 sub_140383150(Struct_140383150_table* table /* src: GUESS (me
                 flagLabel = str_Modded;
             ConsoleLog_PrintLine(g_pConsoleLog, str_XSS, *(unsigned long long*)((char*)entry - 0xC), saveName, flagLabel);
             ConsoleLog_PrintLine(g_pConsoleLog, str_CurrentSaveGameNumberUCurrentAutoSaveNumberU, *(unsigned int*)((char*)entry - 4), *(unsigned int*)entry);
-            ConsoleLog_PrintLine(g_pConsoleLog, str_QuicksaveFileNameS, *(const char**)entry->unk34);
+            ConsoleLog_PrintLine(g_pConsoleLog, str_QuicksaveFileNameS, *(const char**)entry->quickSaveName);
             Struct_140383150_cur* cur = 0;  // src: GUESS (low)
             unsigned long long limit = 0;  // src: GUESS (low)
-            unsigned long long listHead = *(unsigned long long*)entry->unk2C;  // src: GUESS (medium)
+            unsigned long long listHead = *(unsigned long long*)entry->autoSaveEntries;  // src: GUESS (medium)
             unsigned long long listStop;  // src: GUESS (low)
             if (listHead) {
-                limit = listHead + 0x18ull * entry->unk10;
+                limit = listHead + 0x18ull * entry->autoSaveCapacity;
                 unsigned char found = 0;  // src: GUESS (low)
-                cur = (Struct_140383150_cur*)*(unsigned long long*)entry->unk2C;
+                cur = (Struct_140383150_cur*)*(unsigned long long*)entry->autoSaveEntries;
                 do {
                     if ((unsigned long long)cur >= limit)
                         break;
-                    if (cur->unk10)
+                    if (cur->next)
                         found = 1;
                     else
                         ++cur;
                 } while (!found);
-                listStop = listHead + 0x18ull * entry->unk10;
+                listStop = listHead + 0x18ull * entry->autoSaveCapacity;
             } else {
                 listStop = 0;
             }
             while ((unsigned long long)cur != listStop) {
-                ConsoleLog_PrintLine(g_pConsoleLog, str_AutosaveUS, *(unsigned int*)cur, (const char*)cur->unk08);
+                ConsoleLog_PrintLine(g_pConsoleLog, str_AutosaveUS, *(unsigned int*)cur, (const char*)cur->fileName);
                 do
                     ++cur;
-                while ((unsigned long long)cur < limit && !cur->unk10);
+                while ((unsigned long long)cur < limit && !cur->next);
             }
         }
         ++entry;

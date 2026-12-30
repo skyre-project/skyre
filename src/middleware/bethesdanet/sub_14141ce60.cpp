@@ -9,7 +9,7 @@ namespace {
 // Struct_14141ce60_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141ce60_v4 {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char inlineText;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141ce60_v4) == 0x21, "Struct_14141ce60_v4 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14141ce60_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141ce60_v5 {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char inlineText;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141ce60_v5) == 0x21, "Struct_14141ce60_v5 layout");
 }
@@ -31,7 +31,7 @@ struct Struct_14141ce60_a1 {
     unsigned long long unk10;           // 10
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x6];
-    unsigned char unk20[0x70];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char text[0x70];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk90;           // 90
     unsigned char unk98[0x220];         // 98  src: SHAPE (embedded object: address only)
     unsigned long long unk2B8;          // 2B8
@@ -47,7 +47,7 @@ struct Struct_14141ce60_a2 {
     unsigned long long unk10;           // 10
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x6];
-    unsigned char unk20[0x70];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char text[0x70];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk90;           // 90
     unsigned char unk98[0x220];         // 98  src: SHAPE (embedded object: address only)
     unsigned long long unk2B8;          // 2B8
@@ -65,13 +65,13 @@ extern "C" void* sub_14141ce60(void* self, Struct_14141ce60_a2* sourceMessage) {
         callbackParams->unk08 = sourceMessage->unk08;
         callbackParams->unk10 = sourceMessage->unk10;
         callbackParams->unk18 = sourceMessage->unk18;
-        Struct_14141ce60_v4* unk20 = (Struct_14141ce60_v4*)&callbackParams->unk20;
-        Struct_14141ce60_v5* sourceText = (Struct_14141ce60_v5*)&sourceMessage->unk20;
+        Struct_14141ce60_v4* unk20 = (Struct_14141ce60_v4*)&callbackParams->text;
+        Struct_14141ce60_v5* sourceText = (Struct_14141ce60_v5*)&sourceMessage->text;
         ((long long*)unk20)[0] = 0;
         ((long long*)unk20)[1] = 0;
         ((long long*)unk20)[2] = 0;
         ((long long*)unk20)[3] = 0;
-        unk20->unk20 = 0;
+        unk20->inlineText = 0;
         _ReadWriteBarrier();
         ((long long*)unk20)[1] = ((long long*)unk20)[0];
         if (((long long*)sourceText)[2] != ((long long*)sourceText)[0]) {
@@ -85,10 +85,10 @@ extern "C" void* sub_14141ce60(void* self, Struct_14141ce60_a2* sourceMessage) {
             }
             ((long long*)unk20)[3] = ((long long*)sourceText)[3];
         } else {
-            FixedString_Append_71060((long long*)unk20, &sourceText->unk20, ((long long*)sourceText)[3]);
+            FixedString_Append_71060((long long*)unk20, &sourceText->inlineText, ((long long*)sourceText)[3]);
         }
         ((long long*)sourceText)[3] = 0;
-        sourceText->unk20 = 0;
+        sourceText->inlineText = 0;
         ((long long*)sourceText)[1] = ((long long*)sourceText)[0];
         callbackParams->unk90 = sourceMessage->unk90;
         FixedString_FixedString_Move_86720(&callbackParams->unk98, &sourceMessage->unk98);

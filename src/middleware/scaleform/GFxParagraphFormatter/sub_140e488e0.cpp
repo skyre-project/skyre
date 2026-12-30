@@ -6,7 +6,7 @@ namespace {
 // Struct_140e488e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e488e0_unk00 {
     unsigned char _pad_0[0x1C6];
-    unsigned char unk1C6;  // 1C6
+    unsigned char paragraphFlags;  // 1C6  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e488e0_unk00) == 0x1C7, "Struct_140e488e0_unk00 layout");
 }
@@ -15,8 +15,8 @@ namespace {
 // Struct_140e488e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e488e0_self {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x288];         // F8  src: SHAPE (embedded object: address only)
-    unsigned char unk380[0x8];          // 380  src: SHAPE (embedded object: address only)
+    unsigned char glyphInserter[0x288];         // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char savedState[0x8];          // 380  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e488e0_self) == 0x388, "Struct_140e488e0_self layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140e488e0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e488e0_unk08 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long startIndex;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e488e0_unk08) == 0x40, "Struct_140e488e0_unk08 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140e488e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e488e0_unk20 {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;  // 06
+    unsigned short glyphFlags;  // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e488e0_unk20) == 0x8, "Struct_140e488e0_unk20 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140e488e0_chunkEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e488e0_chunkEntry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long charIndex;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e488e0_chunkEntry) == 0x10, "Struct_140e488e0_chunkEntry layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140e488e0_chunkTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e488e0_chunkTable {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long entryCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e488e0_chunkTable) == 0x10, "Struct_140e488e0_chunkTable layout");
 }
@@ -74,7 +74,7 @@ struct Loc {
 extern "C" bool sub_140e488e0(GFxParagraphFormatter* self) {
     int cursorState = self->unk4A0;  // src: GUESS (medium)
     if (cursorState == 1) {
-        if (!(((Struct_140e488e0_unk00*)self->unk00)->unk1C6 & 8)) return false;
+        if (!(((Struct_140e488e0_unk00*)self->unk00)->paragraphFlags & 8)) return false;
         if (self->unk6F0 != 0) return false;
         int chunkSum = self->unk6E8 + self->unk6E4 + self->unkEC + self->unkE8;  // src: GUESS (low)
         if (!((float)chunkSum > self->unk490 - (float)self->unkF0)) return false;
@@ -86,14 +86,14 @@ extern "C" bool sub_140e488e0(GFxParagraphFormatter* self) {
     bool rebuilt = false;  // src: GUESS (medium)
     self->unk6E8 = 0;
     Struct_140e488e0_chunkTable* chunkTable = (Struct_140e488e0_chunkTable*)self->unk420;  // src: GUESS (medium)
-    if (chunkTable && self->unk428 < chunkTable->unk08) {
+    if (chunkTable && self->unk428 < chunkTable->entryCount) {
         Loc savedPos;  // src: GUESS (low)
         savedPos.a = self->unk458;
         savedPos.b = self->unk460;
         savedPos.c = self->unk468;
         savedPos.d = self->unk46C;
         savedPos.e = self->unk470;
-        GFxTextLineBuffer_GlyphInserter_ResetTo(((Struct_140e488e0_self*)self)->unkF8, &savedPos);
+        GFxTextLineBuffer_GlyphInserter_ResetTo(((Struct_140e488e0_self*)self)->glyphInserter, &savedPos);
         ScaleformTextBlock_assign(&self->unk20, &self->unk380);
         self->unk6F0 = 0;
         rebuilt = true;
@@ -103,10 +103,10 @@ extern "C" bool sub_140e488e0(GFxParagraphFormatter* self) {
     void* scratchRef = Scaleform_Render_Text_GFxLineCursor_ctor(scratch);  // src: GUESS (low)
     GFxTextFormattingState_assign(&self->unk380, scratchRef);
     GFxLineCursor_dtor(scratch);
-    unsigned long long sizeField = ((Struct_140e488e0_unk08*)self->unk08)->unk38;  // src: GUESS (low)
+    unsigned long long sizeField = ((Struct_140e488e0_unk08*)self->unk08)->startIndex;  // src: GUESS (low)
     Struct_140e488e0_chunkEntry* chunkEntry = (Struct_140e488e0_chunkEntry*)GFxLineCursor_times(&self->unk20);  // src: GUESS (low)
-    unsigned newHeader = (unsigned)sizeField + (unsigned)chunkEntry->unk08;  // src: GUESS (low)
-    if (self->unk20) ((Struct_140e488e0_unk20*)self->unk20)->unk06 |= 8;
+    unsigned newHeader = (unsigned)sizeField + (unsigned)chunkEntry->charIndex;  // src: GUESS (low)
+    if (self->unk20) ((Struct_140e488e0_unk20*)self->unk20)->glyphFlags |= 8;
     Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(self);
     self->unk20 = 0;
     self->unk88 = 0;

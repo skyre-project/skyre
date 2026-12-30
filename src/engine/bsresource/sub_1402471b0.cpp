@@ -9,7 +9,7 @@ namespace {
 // Struct_1402471b0_freeNext: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1402471b0_freeNext {
     unsigned char _pad_0[0x400];
-    unsigned long long unk400;  // 400
+    unsigned long long next;  // 400  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1402471b0_chunk: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1402471b0_chunk {
     unsigned char _pad_0[0x400];
-    unsigned long long unk400;  // 400
+    unsigned long long next;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402471b0_chunk) == 0x408, "Struct_1402471b0_chunk layout");
 }
@@ -76,7 +76,7 @@ extern "C" void sub_1402471b0(Table* t) {
                         q.freelist = (u64*)q.freelist[0x80];
                     else
                         chunk = (u64*)AllocateFromScrapHeap(&q, 0x408);  // src: GUESS (low)
-                    ((Struct_1402471b0_chunk*)chunk)->unk400 = 0;
+                    ((Struct_1402471b0_chunk*)chunk)->next = 0;
                     *q.link = chunk;
                     q.link = (u64**)(chunk + 0x80);
                     q.tail = chunk;
@@ -98,14 +98,14 @@ extern "C" void sub_1402471b0(Table* t) {
             u64* iterChunk;  // src: GUESS (low) chunk owning iter
             if (readPos == (u64)q.wr) {
                 iter = q.wr;
-                if (chunkTail && q.wr >= (u64*)chunkTail + 0x80 && chunkTail->unk400) iter = (u64*)chunkTail->unk400;
+                if (chunkTail && q.wr >= (u64*)chunkTail + 0x80 && chunkTail->next) iter = (u64*)chunkTail->next;
                 iterChunk = 0;
             } else {
                 iter = 0;
                 iterChunk = q.head;
                 if (q.head) iter = (u64*)readPos;
             }
-            if (chunkTail && q.wr >= (u64*)chunkTail + 0x80 && chunkTail->unk400) writeEnd = (u64*)chunkTail->unk400;
+            if (chunkTail && q.wr >= (u64*)chunkTail + 0x80 && chunkTail->next) writeEnd = (u64*)chunkTail->next;
             memset(t->arr, 0, 8ull * t->size);
             while (iter != writeEnd) {
                 unsigned* entry = (unsigned*)*iter;  // src: GUESS (medium) staged entry, key at offset 0
@@ -138,14 +138,14 @@ extern "C" void sub_1402471b0(Table* t) {
         readPos += 8;
         q.rd = readPos;
         if (readPos >= (u64)((u64*)chunkHead + 0x80)) {
-            u64* nextChunk = (u64*)chunkHead->unk400;  // src: GUESS (medium) chunk after the one being freed
+            u64* nextChunk = (u64*)chunkHead->next;  // src: GUESS (medium) chunk after the one being freed
             if ((u64*)chunkHead == (u64*)chunkTail) {
                 q.wr = 0;
                 q.rd = 0;
                 q.link = &q.head;
                 q.tail = 0;
             } else {
-                q.rd = chunkHead->unk400;
+                q.rd = chunkHead->next;
             }
             DeallocateFromScrapHeap(&q, chunkHead);
             chunkHead = (Struct_1402471b0_chunk*)nextChunk;
@@ -156,14 +156,14 @@ extern "C" void sub_1402471b0(Table* t) {
     }
     if (chunkHead) {
         for (;;) {
-            u64* nextChunk = (u64*)chunkHead->unk400;  // src: GUESS (medium) chunk after the one being freed
+            u64* nextChunk = (u64*)chunkHead->next;  // src: GUESS (medium) chunk after the one being freed
             if ((u64*)chunkHead == (u64*)chunkTail) {
                 q.wr = 0;
                 q.rd = 0;
                 q.link = &q.head;
                 q.tail = 0;
             } else {
-                q.rd = chunkHead->unk400;
+                q.rd = chunkHead->next;
             }
             DeallocateFromScrapHeap(&q, chunkHead);
             chunkHead = (Struct_1402471b0_chunk*)nextChunk;
@@ -180,7 +180,7 @@ extern "C" void sub_1402471b0(Table* t) {
     if (q.freelist) {
         u64* freeNext;  // src: GUESS (medium) next free chunk
         do {
-            freeNext = (u64*)((Struct_1402471b0_freeNext*)freeCur)->unk400;
+            freeNext = (u64*)((Struct_1402471b0_freeNext*)freeCur)->next;
             DeallocateFromScrapHeap(&q, freeCur);
             freeCur = freeNext;
             q.freelist = freeNext;

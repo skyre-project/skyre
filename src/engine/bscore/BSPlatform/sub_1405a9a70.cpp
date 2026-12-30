@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_1405a9a70_ctx_unk00) == 0x50, "Struct_1405a9a70_ctx_
 namespace {
 // Struct_1405a9a70_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405a9a70_ctx {
-    Struct_1405a9a70_ctx_unk00* unk00;  // 00
-    void* unk08;                        // 08
+    Struct_1405a9a70_ctx_unk00* response;  // 00  src: GUESS (medium)
+    void* controlBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a9a70_ctx) == 0x10, "Struct_1405a9a70_ctx layout");
 }
@@ -56,22 +56,22 @@ struct RelGuard {
 }
 
 extern "C" char sub_1405a9a70(Struct_1405a9a70_ctx* ctx /* src: GUESS (low) */) {
-    if (BSPlatform_IsErrorResult(ctx->unk00->unk18)) {
-        { RelGuard g{(volatile long*)ctx->unk08}; }  // src: GUESS (low)
+    if (BSPlatform_IsErrorResult(ctx->response->unk18)) {
+        { RelGuard g{(volatile long*)ctx->controlBlock}; }  // src: GUESS (low)
         return 0;
     }
-    for (unsigned int i = 0; i < ctx->unk00->unk48; ++i) {  // src: GUESS (high)
-        MarketplaceContentRecord* elem = (MarketplaceContentRecord*)(ctx->unk00->unk38 + 0x2a8 * i);  // src: GUESS (medium)
+    for (unsigned int i = 0; i < ctx->response->unk48; ++i) {  // src: GUESS (high)
+        MarketplaceContentRecord* elem = (MarketplaceContentRecord*)(ctx->response->unk38 + 0x2a8 * i);  // src: GUESS (medium)
         MarketplaceContent_AddOrUpdate(elem);  // ResolveMarketplaceContent
         const char* name = str_Empty_19;  // src: GUESS (medium)
         if (elem->unkE8)
             name = (const char*)elem->unkE8;
         Opaque_1405a9a70_record* record = (Opaque_1405a9a70_record*)BNETRequester_StartRequest_f4ee0(g_pRequester, 0xd6, name, 0);  // src: GUESS (low)
         const char* path = str_Empty_19;  // src: GUESS (medium)
-        if (ctx->unk00->unk08)
-            path = (const char*)ctx->unk00->unk08;
+        if (ctx->response->unk08)
+            path = (const char*)ctx->response->unk08;
         BNETRequester_SetRequestText(g_pRequester, (long long)record, path);
     }
-    { RelGuard g{(volatile long*)ctx->unk08}; }  // src: GUESS (low)
+    { RelGuard g{(volatile long*)ctx->controlBlock}; }  // src: GUESS (low)
     return 1;
 }

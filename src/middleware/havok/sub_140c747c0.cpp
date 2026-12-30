@@ -7,7 +7,7 @@
 namespace {
 // Struct_140c747c0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c747c0_d {
-    void* unk00;                        // 00
+    void* memberName;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -150,7 +150,7 @@ extern "C" int sub_140c747c0(void** handler /* src: GUESS (medium) */, ModList* 
                 (*(void (**)(void*, RefHandle*, void*, unsigned int, void*, unsigned int, void*))((char*)*handler + 0x78))(
                     handler,
                     &hTarget,
-                    d->unk00,
+                    d->memberName,
                     d->unk08,
                     d->unk10,
                     d->unk18,
@@ -159,17 +159,17 @@ extern "C" int sub_140c747c0(void** handler /* src: GUESS (medium) */, ModList* 
             }
             case 2: {
                 Struct_140c747c0_d* d = (Struct_140c747c0_d*)op->data;
-                (*(void (**)(void*, RefHandle*, void*))((char*)*handler + 0x90))(handler, &hTarget, d->unk00);
+                (*(void (**)(void*, RefHandle*, void*))((char*)*handler + 0x90))(handler, &hTarget, d->memberName);
                 break;
             }
             case 3: {
                 Struct_140c747c0_d* d = (Struct_140c747c0_d*)op->data;
-                (*(void (**)(void*, RefHandle*, void*, void*))((char*)*handler + 0x88))(handler, &hTarget, d->unk00, ((void**)d)[1]);
+                (*(void (**)(void*, RefHandle*, void*, void*))((char*)*handler + 0x88))(handler, &hTarget, d->memberName, ((void**)d)[1]);
                 break;
             }
             case 4: {
                 Struct_140c747c0_d* d = (Struct_140c747c0_d*)op->data;
-                (*(void (**)(void*, RefHandle*, void*, void*))((char*)*handler + 0x80))(handler, &hTarget, d->unk00, ((void**)d)[1]);
+                (*(void (**)(void*, RefHandle*, void*, void*))((char*)*handler + 0x80))(handler, &hTarget, d->memberName, ((void**)d)[1]);
                 break;
             }
             case 5: {

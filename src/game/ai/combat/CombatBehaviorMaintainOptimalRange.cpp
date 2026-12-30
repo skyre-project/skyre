@@ -28,7 +28,7 @@ namespace {
 // Struct_1408c45b0_tgtRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c45b0_tgtRef {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
+    float tgtX;                        // 54  src: GUESS (medium)
     float tgtY;                        // 58  src: GUESS (low)
     float tgtZ;                        // 5C  src: GUESS (low)
 };
@@ -38,7 +38,7 @@ namespace {
 // Struct_1408c45b0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c45b0_m {
     unsigned char _pad_0[0x158];
-    Struct_1408c45b0_unk158* unk158;  // 158
+    Struct_1408c45b0_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c45b0_m) == 0x160, "Struct_1408c45b0_m layout");
 }
@@ -47,8 +47,8 @@ namespace {
 // field names: those of CombatBehaviorMaintainOptimalRange at the same offsets
 struct Struct_1408c45b0_outRef {
     void* path;                        // 00
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
+    float timerStartTime;                        // 08  src: GUESS (medium)
+    unsigned int timerDuration;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c45b0_outRef) == 0x10, "Struct_1408c45b0_outRef layout");
 }
@@ -56,13 +56,13 @@ namespace {
 // Struct_1408c45b0_ctx1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c45b0_ctx1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* combatState;                        // 08  src: GUESS (low)
+    void* inventory;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    unsigned int unk28;                 // 28
+    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
     unsigned int tgtHandle;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* ref;                        // D0  src: GUESS (low)
     Struct_1408c45b0_tgtRef* tgtRef;     // D8  src: GUESS (low)
@@ -126,15 +126,15 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     Struct_1408c45b0_outRef* outRef /* src: GUESS (medium) */ = (Struct_1408c45b0_outRef*)this;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_1408c45b0_m* mgr = (Struct_1408c45b0_m*)tlsBase->unk6A0;  // src: GUESS (medium)
-    Struct_1408c45b0_ctx1* ctx1 = (mgr->unk158)->unk20;  // src: GUESS (medium)
+    Struct_1408c45b0_ctx1* ctx1 = (mgr->behaviorController)->unk20;  // src: GUESS (medium)
 
     Actor* srcRef;  // src: GUESS (medium)
     unsigned int srcHandle;  // src: GUESS (medium)
-    if (ctx1->unkC8 != 0) {
+    if (ctx1->cacheCount != 0) {
         srcRef = (Actor*)ctx1->ref;
         srcHandle = 0;
     } else {
-        srcHandle = ctx1->unk28;
+        srcHandle = ctx1->attackerHandle;
         srcRef = nullptr;
     }
 
@@ -150,10 +150,10 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     }
     srcGuard.ptr = (char*)srcRef;
 
-    Struct_1408c45b0_ctx1* ctx2 = (mgr->unk158)->unk20;
+    Struct_1408c45b0_ctx1* ctx2 = (mgr->behaviorController)->unk20;
     Struct_1408c45b0_tgtRef* tgtRef;  // src: GUESS (medium)
     unsigned int tgtHandle;  // src: GUESS (medium)
-    if (ctx2->unkC8 != 0) {
+    if (ctx2->cacheCount != 0) {
         tgtRef = ctx2->tgtRef;
         tgtHandle = 0;
     } else {
@@ -173,13 +173,13 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     }
     tgtGuard.ptr = (char*)tgtRef;
 
-    CombatController* ctx = (CombatController*)(mgr->unk158)->unk20;  // src: GUESS (medium)
+    CombatController* ctx = (CombatController*)(mgr->behaviorController)->unk20;  // src: GUESS (medium)
 
     float tgtZ = tgtRef->tgtZ;  // src: GUESS (medium)
     float dz = srcRef->data.location.z - tgtZ;
     float tgtY = tgtRef->tgtY;  // src: GUESS (medium)
     float dy = srcRef->data.location.y - tgtY;
-    float dx = srcRef->data.location.x - tgtRef->unk54;
+    float dx = srcRef->data.location.x - tgtRef->tgtX;
 
     float distSq = (dx * dx + dy * dy) + dz * dz;
     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
@@ -205,7 +205,7 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     }
 
     float pos[4];  // src: GUESS (medium)
-    pos[0] = nx * step + tgtRef->unk54;
+    pos[0] = nx * step + tgtRef->tgtX;
     pos[1] = tgtY + ny * step;
     pos[2] = tgtZ + nz * step;
 
@@ -234,8 +234,8 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
                 }
             }
             CombatPath_Start((long long*)outRef->path);  // CombatPath::Start
-            outRef->unk08 = AITimer_fTimer;
-            outRef->unk0C = 0x3F000000;
+            outRef->timerStartTime = AITimer_fTimer;
+            outRef->timerDuration = 0x3F000000;
         }
     }
 

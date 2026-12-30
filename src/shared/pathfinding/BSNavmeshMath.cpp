@@ -61,13 +61,13 @@ namespace {
 struct Struct_1411fc480_out {
     int type;  // 00  // src: FO4_PDB (confidence: high) (BSNavmeshMath::CSIResults::eType)
     unsigned char _pad_4[0x4];
-    float unk08;                        // 08
+    float entryX;                        // 08  src: GUESS (medium)
     float rootE;                        // 0C  src: GUESS (low)
-    float unk10;                        // 10
+    float entryParam;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
+    float exitX;                        // 18  src: GUESS (medium)
     float rootG;                        // 1C  src: GUESS (low)
-    float unk20;                        // 20
+    float exitParam;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1411fc480_out) == 0x28, "Struct_1411fc480_out layout");
@@ -89,8 +89,8 @@ namespace {
 struct Struct_1411fc8b0_out {
     int count;                          // 00  src: GUESS (low)
     int signA;                          // 04  src: GUESS (low)
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float firstPointX;                        // 08  src: GUESS (medium)
+    float firstPointY;                        // 0C  src: GUESS (medium)
     int unk10;                          // 10
     int unk14;                          // 14
 };
@@ -967,28 +967,28 @@ char BSNavmeshMath::CircleLineIntersection(float* circle /* src: GUESS (low) */,
                     rootG = rootD;
                     rootH = rootF;
                 }
-                out->unk08 = rootC;
+                out->entryX = rootC;
                 out->rootE = rootE;
-                out->unk18 = rootH;
+                out->exitX = rootH;
                 out->rootG = rootG;
-                out->unk10 = (out->unk08 - base) * invPivot;
-                out->unk20 = (out->unk18 - base) * invPivot;
+                out->entryParam = (out->entryX - base) * invPivot;
+                out->exitParam = (out->exitX - base) * invPivot;
             } else {
                 out->type = 3;
                 t = -(ck * invA);
-                out->unk08 = t;
+                out->entryX = t;
                 out->rootE = invA * c;
-                out->unk10 = (t - base) * invPivot;
+                out->entryParam = (t - base) * invPivot;
             }
         }
         if (swapped) {
             // swap the two x/y result pairs back to the caller's axis order
             int bitsA = *(int*)&out->rootE;
-            out->rootE = out->unk08;
-            *(int*)&out->unk08 = bitsA;
+            out->rootE = out->entryX;
+            *(int*)&out->entryX = bitsA;
             int bitsB = *(int*)&out->rootG;
-            out->rootG = out->unk18;
-            *(int*)&out->unk18 = bitsB;
+            out->rootG = out->exitX;
+            *(int*)&out->exitX = bitsB;
         }
     }
     return result;
@@ -1064,11 +1064,11 @@ namespace {
 // Struct_1411fc8b0_out_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1411fc8b0_out_a {
     unsigned char _pad_0[0x4];
-    int unk04[1];                       // 04
-    float unk08[1];                     // 08
-    float unk0C[1];                     // 0C
-    float unk10[1];                     // 10
-    float unk14[1];                     // 14
+    int directions[1];                       // 04  src: GUESS (low)
+    float firstPointX[1];                     // 08  src: GUESS (medium)
+    float firstPointY[1];                     // 0C  src: GUESS (medium)
+    float secondPointX[1];                     // 10  src: GUESS (medium)
+    float secondPointY[1];                     // 14  src: GUESS (medium)
 };
 }
 
@@ -1151,10 +1151,10 @@ L6:
             }
             out->signA = signA;
             count = 1;
-            out->unk08 = outXA / centerDistSq;
-            out->unk0C = outYA / centerDistSq;
-            out->unk10 = *(int*)&out->unk08;
-            out->unk14 = *(int*)&out->unk0C;
+            out->firstPointX = outXA / centerDistSq;
+            out->firstPointY = outYA / centerDistSq;
+            out->unk10 = *(int*)&out->firstPointX;
+            out->unk14 = *(int*)&out->firstPointY;
         }
         radiusSum = scaledRB + scaledRA;
         radiusSumSq = radiusSum * radiusSum;
@@ -1175,13 +1175,13 @@ L6:
                 outXB = dyChordB + dxSum;
             }
             signB = signFlagA;
-            ((Struct_1411fc8b0_out_a*)out)->unk04[recordIndex] = signB;
+            ((Struct_1411fc8b0_out_a*)out)->directions[recordIndex] = signB;
             count++;
             normY = outYB * invD2;
-            ((Struct_1411fc8b0_out_a*)out)->unk08[recordIndex] = invD2 * outXB;
-            ((Struct_1411fc8b0_out_a*)out)->unk0C[recordIndex] = normY;
-            ((Struct_1411fc8b0_out_a*)out)->unk10[recordIndex] = -((Struct_1411fc8b0_out_a*)out)->unk08[recordIndex];
-            ((Struct_1411fc8b0_out_a*)out)->unk14[recordIndex] = -normY;
+            ((Struct_1411fc8b0_out_a*)out)->firstPointX[recordIndex] = invD2 * outXB;
+            ((Struct_1411fc8b0_out_a*)out)->firstPointY[recordIndex] = normY;
+            ((Struct_1411fc8b0_out_a*)out)->secondPointX[recordIndex] = -((Struct_1411fc8b0_out_a*)out)->firstPointX[recordIndex];
+            ((Struct_1411fc8b0_out_a*)out)->secondPointY[recordIndex] = -normY;
         }
         result = count;
     }

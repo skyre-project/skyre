@@ -5,7 +5,7 @@ namespace {
 // Struct_140fe44f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe44f0_obj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int state;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe44f0_obj) == 0x14, "Struct_140fe44f0_obj layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140fe44f0_srcObj) == 0x14, "Struct_140fe44f0_srcObj 
 namespace {
 // Struct_140fe44f0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe44f0_src {
-    void* unk00;  // 00
+    void* handle;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe44f0_src) == 0x8, "Struct_140fe44f0_src layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_140fe44f0_src) == 0x8, "Struct_140fe44f0_src layout"
 namespace {
 // Struct_140fe44f0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe44f0_dst {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* handle;                        // 00  src: GUESS (medium)
+    char isLocked;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
     void* unk10;  // 10
 };
@@ -51,9 +51,9 @@ struct Rel {
 // Copies a ref-counted handle from *src into *dst, bumping the refcount and then trying to lock the object.
 extern "C" void** sub_140fe44f0(Struct_140fe44f0_dst* dst /* src: GUESS (medium) */, Struct_140fe44f0_src* src /* src: GUESS (medium) */, char flag /* src: GUESS (low) */) {
     Rel rel = {(void**)dst};  // src: GUESS (low)
-    void* value = src->unk00;  // src: GUESS (medium)
-    dst->unk00 = value;
-    Struct_140fe44f0_srcObj* srcObj = (Struct_140fe44f0_srcObj*)src->unk00;  // src: GUESS (medium)
+    void* value = src->handle;  // src: GUESS (medium)
+    dst->handle = value;
+    Struct_140fe44f0_srcObj* srcObj = (Struct_140fe44f0_srcObj*)src->handle;  // src: GUESS (medium)
     if (srcObj) {
         long expected = srcObj->expected;  // src: GUESS (medium)
         long prev;  // src: GUESS (medium)
@@ -62,18 +62,18 @@ extern "C" void** sub_140fe44f0(Struct_140fe44f0_dst* dst /* src: GUESS (medium)
             expected = _InterlockedCompareExchange((long*)&srcObj->expected, expected + 0x1000, expected);
         } while (expected != prev);
     }
-    Struct_140fe44f0_obj* obj = (Struct_140fe44f0_obj*)dst->unk00;  // src: GUESS (medium)
+    Struct_140fe44f0_obj* obj = (Struct_140fe44f0_obj*)dst->handle;  // src: GUESS (medium)
     char result;  // src: GUESS (medium)
     if (!obj)
         goto L10;
-    if ((*(unsigned char*)&obj->unk10 & 1) != flag)
+    if ((*(unsigned char*)&obj->state & 1) != flag)
         goto L10;
-    _m_prefetchw(&obj->unk10);
+    _m_prefetchw(&obj->state);
     {
         long bits;  // src: GUESS (medium)
         do {
-            bits = obj->unk10;
-        } while (bits != _InterlockedCompareExchange((long*)&obj->unk10, bits | 0xA, bits));
+            bits = obj->state;
+        } while (bits != _InterlockedCompareExchange((long*)&obj->state, bits | 0xA, bits));
     }
     if (!(*(int (**)(void*))(*(char**)obj + 8))(obj))
         result = 1;
@@ -81,7 +81,7 @@ extern "C" void** sub_140fe44f0(Struct_140fe44f0_dst* dst /* src: GUESS (medium)
     L10:
         result = 0;
     }
-    dst->unk08 = result;
+    dst->isLocked = result;
     dst->unk10 = 0;
     return (void**)dst;  // src: GUESS (low)
 }

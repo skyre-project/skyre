@@ -24,7 +24,7 @@ namespace {
 // Struct_1408abcf0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408abcf0_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* treeState;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408abcf0_unk6A0) == 0x160, "Struct_1408abcf0_unk6A0 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1408abcf0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408abcf0_actor {
     unsigned char _pad_0[0x158];
-    Struct_1408abcf0_unk158* unk158;  // 158
+    Struct_1408abcf0_unk158* treeState;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408abcf0_actor) == 0x160, "Struct_1408abcf0_actor layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1408abcf0_scrapMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408abcf0_scrapMgr {
     unsigned char _pad_0[0x1C8];
-    unsigned char unk1C8[0x4];          // 1C8  src: SHAPE (embedded object: address only)
+    unsigned char references[0x4];          // 1C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int unk1CC;                // 1CC
     unsigned int unk1D0;                // 1D0
     unsigned char _pad_1D4[0x4];
@@ -66,13 +66,13 @@ namespace {
 // Struct_1408abcf0_ctx2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408abcf0_ctx2 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int selfHandle;                 // 28  src: GUESS (low)
+    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int hasDirectTarget;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* directSelf;                        // D0  src: GUESS (low)
+    void* directTarget;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408abcf0_ctx2) == 0xE0, "Struct_1408abcf0_ctx2 layout");
 }
@@ -80,10 +80,10 @@ static_assert(sizeof(Struct_1408abcf0_ctx2) == 0xE0, "Struct_1408abcf0_ctx2 layo
 namespace {
 // Struct_1408abcf0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408abcf0_result {
-    unsigned long long unk00;  // 00
+    unsigned long long path;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    float unk18;                        // 18
-    unsigned int unk1C;                 // 1C
+    float startTime;                        // 18  src: GUESS (low)
+    unsigned int duration;                 // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408abcf0_result) == 0x20, "Struct_1408abcf0_result layout");
 }
@@ -172,15 +172,15 @@ struct AllocObj {
 extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (medium) out-handle written on success */) {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread block
     Struct_1408abcf0_actor* threadCtx = (Struct_1408abcf0_actor*)tlsBlock->unk6A0;  // src: GUESS (medium) thread context
-    Struct_1408abcf0_ctx2* scrapCtx = (threadCtx->unk158)->unk20;  // src: GUESS (low) search context
+    Struct_1408abcf0_ctx2* scrapCtx = (threadCtx->treeState)->unk20;  // src: GUESS (low) search context
 
     char* ref1Ptr;  // src: GUESS (medium) first reference pointer
     unsigned ref1Handle;  // src: GUESS (medium) first reference handle
-    if (scrapCtx->unkC8) {
-        ref1Ptr = (char*)scrapCtx->unkD0;
+    if (scrapCtx->hasDirectTarget) {
+        ref1Ptr = (char*)scrapCtx->directSelf;
         ref1Handle = 0;
     } else {
-        ref1Handle = scrapCtx->unk28;
+        ref1Handle = scrapCtx->selfHandle;
         ref1Ptr = nullptr;
     }
     HandlePair handlePair1;  // src: GUESS (low) handle/pointer pair
@@ -194,14 +194,14 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
     }
     guard1.copy = ref1Ptr;
 
-    Struct_1408abcf0_ctx2* ctx2 = (threadCtx->unk158)->unk20;
+    Struct_1408abcf0_ctx2* ctx2 = (threadCtx->treeState)->unk20;
     Actor* ref2Ptr;  // src: GUESS (medium) second reference pointer [retyped ref2Ptr -> Actor: GUESS (confidence: medium), read off the code]
     unsigned ref2Handle;  // src: GUESS (medium) second reference handle
-    if (ctx2->unkC8) {
-        ref2Ptr = (Actor*)ctx2->unkD8;
+    if (ctx2->hasDirectTarget) {
+        ref2Ptr = (Actor*)ctx2->directTarget;
         ref2Handle = 0;
     } else {
-        ref2Handle = ctx2->unk2C;
+        ref2Handle = ctx2->targetHandle;
         ref2Ptr = nullptr;
     }
     HandlePair handlePair2;  // src: GUESS (low) handle/pointer pair
@@ -215,9 +215,9 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
     guard2.copy = (char*)ref2Ptr;
 
     Struct_1408abcf0_scrapMgr* scrapMgr = (Struct_1408abcf0_scrapMgr*)pLoadedReferenceCollection;  // src: GUESS (medium) scrap manager global
-    char* scrapList = (char*)&scrapMgr->unk1C8;  // src: GUESS (medium) list inside manager
+    char* scrapList = (char*)&scrapMgr->references;  // src: GUESS (medium) list inside manager
     if (scrapMgr->unk1CC != scrapMgr->unk1D0) {
-        Struct_1408abcf0_searchCtx* searchCtx = (Struct_1408abcf0_searchCtx*)*(char**)(*(char**)(((Struct_1408abcf0_unk6A0*)tlsBlock->unk6A0)->unk158 + 0x20) + 0x10);  // src: GUESS (low) holds max distance at +0x19c
+        Struct_1408abcf0_searchCtx* searchCtx = (Struct_1408abcf0_searchCtx*)*(char**)(*(char**)(((Struct_1408abcf0_unk6A0*)tlsBlock->unk6A0)->treeState + 0x20) + 0x10);  // src: GUESS (low) holds max distance at +0x19c
         ScrapArray scrapArr;  // src: GUESS (medium) candidate array
         Opaque_1408abcf0_arrRef* arrRef = (Opaque_1408abcf0_arrRef*)&scrapArr;  // src: GUESS (low) out-param for fill
         sub_1408aedf0(scrapList, (void**)&arrRef);
@@ -261,11 +261,11 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
                         if (node && Actor_HasLineOfSight(nullptr, ref2Ptr, (float*)(node + 0xa0), &ref2Ptr->data.location.x, 0xffffffff)) {
                             volatile long* res = (volatile long*)CombatPathUtilities_CreateLandingPath_ed8d0(ref1Ptr, scrapData[idx], 0, 3);  // src: GUESS (low) ref-counted result
                             BSTSmartPointer_CombatPath_Set((volatile long**)result, res);
-                            CombatPath_Start((long long*)result->unk00);
+                            CombatPath_Start((long long*)result->path);
                             AllocObj* aobj = new AllocObj(ref1Ptr);  // src: GUESS (low) wrapper object
                             BSTSmartPointer_CombatDisableActionController_assign((volatile signed __int32**)((uintptr_t*)result + 1), (volatile signed __int32*)aobj);
-                            result->unk18 = AITimer_fTimer;
-                            result->unk1C = 0x3f800000;
+                            result->startTime = AITimer_fTimer;
+                            result->duration = 0x3f800000;
                             break;
                         }
                         Actor_ClearFurnitureReservation(ref1Ptr);
@@ -276,7 +276,7 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
         }
     }
 
-    if (!result->unk00) {
+    if (!result->path) {
         Struct_1408abcf0_actor* actor = (Struct_1408abcf0_actor*)tlsBlock->unk6A0;  // src: GUESS (low) fallback owner
         CombatBehaviorThread_SetStatus((char*)actor, true);
         CombatBehaviorThread_Ascend((char*)actor);

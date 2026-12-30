@@ -14,7 +14,7 @@ namespace {
 // Struct_140eded80_readPtr: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140eded80_readPtr {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float x;  // 04  src: GUESS (medium)
 };
 }
 
@@ -22,10 +22,10 @@ namespace {
 // Struct_140eded80_readPtr_b: the fields this code uses; src: SHAPE (11 accesses, class not known)
 struct Struct_140eded80_readPtr_b {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float z;                        // 04  src: GUESS (medium)
+    float nextX;                        // 08  src: GUESS (medium)
+    float nextY;                        // 0C  src: GUESS (medium)
+    float nextZ;                        // 10  src: GUESS (medium)
     float unk14;                        // 14
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -444,12 +444,12 @@ void NiMatrix3::TransformVertices(const float* m /* src: GUESS (high) */, const 
         done = 4 * blocks;
         do {
             // four points per iteration, written through the dst-src delta
-            ((Struct_140eded80_readPtr*)((char*)readPtr + diff))[-1].unk04 = ((m[0] * readPtr[-1] + t[0]) + readPtr[0] * m[1]) + m[2] * readPtr[1];
+            ((Struct_140eded80_readPtr*)((char*)readPtr + diff))[-1].x = ((m[0] * readPtr[-1] + t[0]) + readPtr[0] * m[1]) + m[2] * readPtr[1];
             *(float*)((char*)readPtr + diff + 0) = ((m[3] * readPtr[-1] + t[1]) + readPtr[0] * m[4]) + m[5] * readPtr[1];
-            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->unk04 = ((m[6] * readPtr[-1] + t[2]) + readPtr[0] * m[7]) + m[8] * readPtr[1];
-            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->unk08 = ((m[0] * readPtr[2] + t[0]) + readPtr[3] * m[1]) + m[2] * readPtr[4];
-            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->unk0C = ((m[3] * readPtr[2] + t[1]) + readPtr[3] * m[4]) + m[5] * readPtr[4];
-            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->unk10 = ((m[6] * readPtr[2] + t[2]) + readPtr[3] * m[7]) + m[8] * readPtr[4];
+            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->z = ((m[6] * readPtr[-1] + t[2]) + readPtr[0] * m[7]) + m[8] * readPtr[1];
+            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->nextX = ((m[0] * readPtr[2] + t[0]) + readPtr[3] * m[1]) + m[2] * readPtr[4];
+            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->nextY = ((m[3] * readPtr[2] + t[1]) + readPtr[3] * m[4]) + m[5] * readPtr[4];
+            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->nextZ = ((m[6] * readPtr[2] + t[2]) + readPtr[3] * m[7]) + m[8] * readPtr[4];
             ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->unk14 = ((m[0] * readPtr[5] + t[0]) + readPtr[6] * m[1]) + m[2] * readPtr[7];
             ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->unk18 = ((m[3] * readPtr[5] + t[1]) + readPtr[6] * m[4]) + m[5] * readPtr[7];
             ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->unk1C = ((m[6] * readPtr[5] + t[2]) + readPtr[6] * m[7]) + m[8] * readPtr[7];
@@ -466,9 +466,9 @@ void NiMatrix3::TransformVertices(const float* m /* src: GUESS (high) */, const 
         s64 left = n - done;  // src: GUESS (medium) points remaining in the scalar tail
         do {
             // scalar tail: one point per iteration
-            ((Struct_140eded80_readPtr*)((char*)readPtr + diff))[-1].unk04 = ((m[0] * readPtr[-1] + t[0]) + readPtr[0] * m[1]) + m[2] * readPtr[1];
+            ((Struct_140eded80_readPtr*)((char*)readPtr + diff))[-1].x = ((m[0] * readPtr[-1] + t[0]) + readPtr[0] * m[1]) + m[2] * readPtr[1];
             *(float*)((char*)readPtr + diff + 0) = ((m[3] * readPtr[-1] + t[1]) + readPtr[0] * m[4]) + m[5] * readPtr[1];
-            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->unk04 = ((m[6] * readPtr[-1] + t[2]) + readPtr[0] * m[7]) + m[8] * readPtr[1];
+            ((Struct_140eded80_readPtr_b*)((char*)readPtr + diff))->z = ((m[6] * readPtr[-1] + t[2]) + readPtr[0] * m[7]) + m[8] * readPtr[1];
             readPtr += 3;
             --left;
         } while (left);

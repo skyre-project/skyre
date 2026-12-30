@@ -8,7 +8,7 @@ namespace {
 // Struct_1405710a0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405710a0_a1_3 {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* images;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405710a0_a1_3) == 0xE8, "Struct_1405710a0_a1_3 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1405710a0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405710a0_a1_2 {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char imageLoader[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405710a0_a1_2) == 0x168, "Struct_1405710a0_a1_2 layout");
 }
@@ -40,10 +40,10 @@ struct Opaque_1405710a0_found;
 namespace {
 // Struct_1405710a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405710a0_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int type;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* displayObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405710a0_a2) == 0x18, "Struct_1405710a0_a2 layout");
 }
@@ -136,20 +136,20 @@ struct SharedGuard {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1405710a0(Struct_1405710a0_a1_2* gfxHost /* src: GUESS (low) */, Struct_1405710a0_a2* movieCtx /* src: GUESS (low) */, Opaque_1405710a0_a3* clipBase /* src: GUESS (low) */) {
     GFxVal texName;
-    if (GFxValue_ObjectInterface_GetMember(movieCtx->unk00, movieCtx->unk10, "imageTextureName", &texName, (movieCtx->unk08 & 0x8F) == 8)) {
+    if (GFxValue_ObjectInterface_GetMember(movieCtx->objectInterface, movieCtx->displayObject, "imageTextureName", &texName, (movieCtx->type & 0x8F) == 8)) {
         const char* name = texName.GetString();
-        Opaque_1405710a0_found* found = (Opaque_1405710a0_found*)ImageLoader_FindSlotByName(gfxHost->unk160, name);
+        Opaque_1405710a0_found* found = (Opaque_1405710a0_found*)ImageLoader_FindSlotByName(gfxHost->imageLoader, name);
         if (found) {
             sub_140576420(found);
             GFxVal stateVal(2.0);
-            GFxValue_ObjectInterface_SetMember(movieCtx->unk00, movieCtx->unk10, "imageLoadState", &stateVal, (movieCtx->unk08 & 0x8F) == 8);
+            GFxValue_ObjectInterface_SetMember(movieCtx->objectInterface, movieCtx->displayObject, "imageLoadState", &stateVal, (movieCtx->type & 0x8F) == 8);
             return;
         }
     }
 
     GFxVal idxVal;
-    if (GFxValue_ObjectInterface_GetMember(movieCtx->unk00, movieCtx->unk10, "imageIndex", &idxVal, (movieCtx->unk08 & 0x8F) == 8)) {
-        SharedPair* arr = (SharedPair*)(((Struct_1405710a0_a1_3*)gfxHost)->unkE0);
+    if (GFxValue_ObjectInterface_GetMember(movieCtx->objectInterface, movieCtx->displayObject, "imageIndex", &idxVal, (movieCtx->type & 0x8F) == 8)) {
+        SharedPair* arr = (SharedPair*)(((Struct_1405710a0_a1_3*)gfxHost)->images);
         unsigned int idx = idxVal.num;
         RefBlock* ref1 = arr[idx].ref;
         if (ref1) {
@@ -170,7 +170,7 @@ extern "C" void sub_1405710a0(Struct_1405710a0_a1_2* gfxHost /* src: GUESS (low)
 
         SharedGuard slotGuardB;
         const char* texNameFirst = texName.GetString();
-        sub_140576f50(gfxHost->unk160, &slotGuardB.p, (const char*)clipBase, texNameFirst, loadSize, &fn, gfxHost);
+        sub_140576f50(gfxHost->imageLoader, &slotGuardB.p, (const char*)clipBase, texNameFirst, loadSize, &fn, gfxHost);
 
         SharedPair copyPair = {nullptr, nullptr};
         if (slotGuardB.p.ref) {
@@ -182,6 +182,6 @@ extern "C" void sub_1405710a0(Struct_1405710a0_a1_2* gfxHost /* src: GUESS (low)
         BNETRequester_StartRequest_f6070((void*)g_pRequester, 0x6C, clipBase, (void*)texNameSecond, ptr1, &copyPair, loadSize);
 
         GFxVal stateVal(1.0);
-        GFxValue_ObjectInterface_SetMember(movieCtx->unk00, movieCtx->unk10, "imageLoadState", &stateVal, (movieCtx->unk08 & 0x8F) == 8);
+        GFxValue_ObjectInterface_SetMember(movieCtx->objectInterface, movieCtx->displayObject, "imageLoadState", &stateVal, (movieCtx->type & 0x8F) == 8);
     }
 }

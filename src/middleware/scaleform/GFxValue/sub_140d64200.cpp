@@ -10,7 +10,7 @@ namespace {
 // Struct_140d64200_state2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d64200_state2 {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char screenToWorld[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d64200_state2) == 0x118, "Struct_140d64200_state2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d64200_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d64200_state {
     unsigned char _pad_0[0x120];
-    long long unk120;                   // 120
+    long long perspectiveMatrix;                   // 120  src: GUESS (medium)
     long long persp;                   // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d64200_state) == 0x130, "Struct_140d64200_state layout");
@@ -50,12 +50,12 @@ namespace {
 struct Struct_140d64200_child {
     Struct_140d64200_unk00* __vftable;  // 00
     unsigned char _pad_8[0x50];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
-    float unk64;                        // 64
-    float unk68;                        // 68
-    float unk6C;                        // 6C
+    float scaleX;                        // 58  src: GUESS (medium)
+    float shearX;                        // 5C  src: GUESS (medium)
+    float translateX;                        // 60  src: GUESS (medium)
+    float shearY;                        // 64  src: GUESS (medium)
+    float scaleY;                        // 68  src: GUESS (medium)
+    float translateY;                        // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x24];
     unsigned short ClipDepth;  // 94
     unsigned char _pad_96[0x2];
@@ -167,7 +167,7 @@ extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* 
                 long long persp = GFxCharacter_GetView3D((char*)child, 0);
                 if (m3d != 0) {
                     Struct_140d64200_state* state = (Struct_140d64200_state*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
-                    state->unk120 = m3d;
+                    state->perspectiveMatrix = m3d;
                 }
                 if (persp != 0) {
                     Struct_140d64200_state* state = (Struct_140d64200_state*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
@@ -182,14 +182,14 @@ extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* 
                 Struct_140d64200_state1* state1 = (Struct_140d64200_state1*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
                 state1->cxform = cxform;
                 Struct_140d64200_state2* state2 = (Struct_140d64200_state2*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
-                GScreenToWorld_GetWorldPoint(&state2->unk110, pt);
+                GScreenToWorld_GetWorldPoint(&state2->screenToWorld, pt);
             } else {
-                childMat[0] = child->unk58;
-                childMat[1] = child->unk5C;
-                childMat[2] = child->unk60;
-                childMat[3] = child->unk64;
-                childMat[4] = child->unk68;
-                childMat[5] = child->unk6C;
+                childMat[0] = child->scaleX;
+                childMat[1] = child->shearX;
+                childMat[2] = child->translateX;
+                childMat[3] = child->shearY;
+                childMat[4] = child->scaleY;
+                childMat[5] = child->translateY;
                 GMatrix2D_TransformByInverse(childMat, rectBuf, point);
                 pt[0] = rectBuf[0];
                 pt[1] = rectBuf[1];

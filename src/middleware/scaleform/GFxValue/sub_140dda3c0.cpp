@@ -27,7 +27,7 @@ namespace {
 // Struct_140dda3c0_rec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dda3c0_rec_2 {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C[0x4];  // 2C  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x4];  // 2C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dda3c0_rec_2) == 0x30, "Struct_140dda3c0_rec_2 layout");
 }
@@ -36,13 +36,13 @@ namespace {
 // Struct_140dda3c0_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140dda3c0_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
+    unsigned int mode;                 // 08  src: GUESS (medium)
+    unsigned int blurX;                 // 0C  src: GUESS (low)
+    unsigned int blurY;                 // 10  src: GUESS (low)
+    unsigned char passes[0x8];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk1C;                 // 1C
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int strength;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x70];
 };
 static_assert(sizeof(Struct_140dda3c0_rec) == 0x9C, "Struct_140dda3c0_rec layout");
@@ -147,13 +147,13 @@ extern "C" char sub_140dda3c0(GFxButtonRecord* buttonRecord /* src: GUESS (mediu
         char arr[4 * 0x9c];
         Struct_140dda3c0_rec* rec = (Struct_140dda3c0_rec*)arr;
         for (int i = 0; i < 4; i++) {
-            rec->unk08 = 0;
-            rec->unk0C = 0x40a00000;
-            rec->unk10 = 0x40a00000;
-            *(unsigned long long*)rec->unk14 = 1;
+            rec->mode = 0;
+            rec->blurX = 0x40a00000;
+            rec->blurY = 0x40a00000;
+            *(unsigned long long*)rec->passes = 1;
             rec->unk1C = 0;
-            rec->unk28 = 0x3f800000;
-            GRenderer_Cxform_ctor((char*)((Struct_140dda3c0_rec_2*)rec)->unk2C);
+            rec->strength = 0x3f800000;
+            GRenderer_Cxform_ctor((char*)((Struct_140dda3c0_rec_2*)rec)->colorTransform);
             ++rec;
         }
         unsigned n = ReadFilterList(s, arr, 4);

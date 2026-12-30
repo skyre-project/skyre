@@ -7,9 +7,9 @@ namespace {
 // Struct_1412aad30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aad30_self {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    unsigned char destroyFn[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -58,15 +58,15 @@ extern "C" void* sub_1412aad30(long long* source /* src: GUESS (medium) */) {
         Slot* slot;
         long long callable = source[1];
         if (callable) {
-            slot = (Slot*)(*(void* (**)(void*, Slot*, void*, int))(*(char**)callable + 0x10))((void*)callable, &g.s1, &self->unk18, 0x60);
+            slot = (Slot*)(*(void* (**)(void*, Slot*, void*, int))(*(char**)callable + 0x10))((void*)callable, &g.s1, &self->inlineStorage, 0x60);
             g.v5 = 1;
         } else {
             g.s0.d = 0;
             slot = &g.s0;
             g.v5 = 2;
         }
-        self->unk08 = slot->a;
-        *(SlotDeleter*)&self->unk10 = slot->d;
+        self->callable = slot->a;
+        *(SlotDeleter*)&self->destroyFn = slot->d;
         slot->a = 0;
         slot->d = 0;
     }

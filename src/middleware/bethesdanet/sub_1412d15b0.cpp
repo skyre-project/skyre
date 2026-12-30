@@ -9,7 +9,7 @@ namespace {
 // Struct_1412d15b0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412d15b0_v4 {
     unsigned char _pad_0[0x20];
-    char unk20;                         // 20
+    char inlineBuffer;                         // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412d15b0_v4) == 0x21, "Struct_1412d15b0_v4 layout");
 }
@@ -42,7 +42,7 @@ extern "C" char* sub_1412d15b0(char* self, char* object /* src: GUESS (low) */)
     entry[1] = 0;
     entry[2] = 0;
     entry[3] = 0;
-    ((Struct_1412d15b0_v4*)entry)->unk20 = 0;
+    ((Struct_1412d15b0_v4*)entry)->inlineBuffer = 0;
     _ReadWriteBarrier();
     entry[1] = entry[0];
     if (sourceText[2] != sourceText[0]) {
@@ -59,7 +59,7 @@ extern "C" char* sub_1412d15b0(char* self, char* object /* src: GUESS (low) */)
       CALL(FixedString_2047_Append(entry, (char*)(sourceText + 4), sourceText[3]));
     }
     sourceText[3] = 0;
-    ((Struct_1412d15b0_v4*)sourceText)->unk20 = 0;
+    ((Struct_1412d15b0_v4*)sourceText)->inlineBuffer = 0;
     sourceText[1] = sourceText[0];
     ((Struct_1412d15b0_a1*)self)->unk828 = ((Struct_1412d15b0_a1*)object)->unk828;
     ((Struct_1412d15b0_a1*)self)->unk830 = ((Struct_1412d15b0_a1*)object)->unk830;

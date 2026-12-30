@@ -11,7 +11,7 @@ namespace {
 // Struct_140243f50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140243f50_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140243f50_a2) == 0x10, "Struct_140243f50_a2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140243f50_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140243f50_ptr {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char rowCount[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140243f50_ptr) == 0x8, "Struct_140243f50_ptr layout");
 }
@@ -107,7 +107,7 @@ extern "C" bool sub_140243f50(Struct_140243f50* matrix /* src: GUESS (low) */, S
     *ptr = 2;
     char* cur = ptr + 5;
     if (cur <= end) {
-        *(unsigned int*)((Struct_140243f50_ptr*)ptr)->unk01 = matrix->unk00;
+        *(unsigned int*)((Struct_140243f50_ptr*)ptr)->rowCount = matrix->unk00;
         Struct_140243f50_next* next = (Struct_140243f50_next*)(cur + 4);
         if ((char*)next <= end) {
             *(unsigned int*)cur = matrix->unk04;
@@ -157,7 +157,7 @@ extern "C" bool sub_140243f50(Struct_140243f50* matrix /* src: GUESS (low) */, S
                             bufSize = hdr.uncompressedSize;
                         }
                     }
-                    char* stream = (char*)&outStream->unk08;
+                    char* stream = (char*)&outStream->stream;
                     BSIOStreamTraits_Write(stream, &hdr, 0xC);
                     ok = (unsigned int)BSIOStreamTraits_Write(stream, ptr, bufSize) == bufSize;
                 }

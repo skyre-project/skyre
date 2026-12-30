@@ -8,8 +8,8 @@ struct Struct_1405047f0_src {
     long long unk00;                    // 00
     int unk08;                          // 08
     int unk0C;                          // 0C
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* primaryRef;                        // 10  src: GUESS (low)
+    void* secondaryRef;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405047f0_src) == 0x20, "Struct_1405047f0_src layout");
 }
@@ -20,19 +20,19 @@ extern "C" char* sub_1405047f0(Struct_1405047f0_src* dst /* src: GUESS (medium) 
     dst->unk08 = src->unk08;
     dst->unk0C = src->unk0C;
     // Move the +0x10 pointer across and release the old one, unless both already match.
-    char* srcPtr10 = (char*)src->unk10;  // src: GUESS (medium)
-    NiRefObject* dstPtr10 = (NiRefObject*)dst->unk10;  // src: GUESS (medium)
+    char* srcPtr10 = (char*)src->primaryRef;  // src: GUESS (medium)
+    NiRefObject* dstPtr10 = (NiRefObject*)dst->primaryRef;  // src: GUESS (medium)
     if (srcPtr10 != (char*)dstPtr10) {
-        src->unk10 = 0;
-        dst->unk10 = srcPtr10;
+        src->primaryRef = 0;
+        dst->primaryRef = srcPtr10;
         ReleasePooledNodeRef(dstPtr10);
     }
     // Same move-and-release for the +0x18 pointer.
-    char* srcPtr18 = (char*)src->unk18;  // src: GUESS (medium)
-    NiRefObject* dstPtr18 = (NiRefObject*)dst->unk18;  // src: GUESS (medium)
+    char* srcPtr18 = (char*)src->secondaryRef;  // src: GUESS (medium)
+    NiRefObject* dstPtr18 = (NiRefObject*)dst->secondaryRef;  // src: GUESS (medium)
     if (srcPtr18 != (char*)dstPtr18) {
-        src->unk18 = 0;
-        dst->unk18 = srcPtr18;
+        src->secondaryRef = 0;
+        dst->secondaryRef = srcPtr18;
         ReleasePooledNodeRef(dstPtr18);
     }
     return (char*)dst;  // src: GUESS (low)

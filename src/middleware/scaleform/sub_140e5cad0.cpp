@@ -15,7 +15,7 @@ struct Struct_140e5cad0_a1 {
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    void* strings;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
     unsigned int unk58;                 // 58
     unsigned int unk5C;                 // 5C
@@ -64,11 +64,11 @@ extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium
     RDV(stream, &unk68, 4);
     size = *(unsigned int*)&unk68;
     remaining = size;
-    GArray_GString_Resize(&self->unk40, size);
+    GArray_GString_Resize(&self->strings, size);
     if (size) {
         offset = 0;
         do {
-            char* unk40 = (char*)self->unk40;
+            char* unk40 = (char*)self->strings;
             *(unsigned int*)&unk68 = 0;
             imageInfo = unk40 + offset;
             RDV(stream, &unk68, 4);

@@ -38,8 +38,8 @@ namespace {
 // Struct_1409eb380_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409eb380_entry_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* item;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eb380_entry_2) == 0x18, "Struct_1409eb380_entry_2 layout");
 }
@@ -48,8 +48,8 @@ namespace {
 // Struct_1409eb380_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eb380_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* item;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eb380_entry) == 0x18, "Struct_1409eb380_entry layout");
 }
@@ -70,9 +70,9 @@ namespace {
 // Struct_1409eb380_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eb380_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int goodIndex;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* storage;  // 20  src: GUESS (low)
 };
@@ -89,14 +89,14 @@ extern "C" __int64 sub_1409eb380(Struct_1409eb380_self* self /* src: GUESS (medi
     __int64 callResult;  // src: GUESS (low)
     Struct_1409eb380_entry_2* entry = (Struct_1409eb380_entry_2*)self->storage;  // src: GUESS (medium)
     if (entry) {
-        int count = self->unk04;  // src: GUESS (medium)
+        int count = self->capacity;  // src: GUESS (medium)
         if (count) {
             do {
                 --count;
-                if (entry->unk10) {
-                    callResult = destroyEntry((__int64)entry, (__int64)&entry->unk08);
-                    Struct_1409eb380_refCounted* refCounted = (Struct_1409eb380_refCounted*)entry->unk08;  // src: GUESS (medium)
-                    entry->unk10 = 0;
+                if (entry->next) {
+                    callResult = destroyEntry((__int64)entry, (__int64)&entry->item);
+                    Struct_1409eb380_refCounted* refCounted = (Struct_1409eb380_refCounted*)entry->item;  // src: GUESS (medium)
+                    entry->next = 0;
                     if (refCounted) {
                         if (_InterlockedExchangeAdd((volatile long*)refCounted, -1) == 1) {
                             Struct_1409eb380_innerA* innerA = (Struct_1409eb380_innerA*)refCounted->innerA;  // src: GUESS (low)
@@ -123,22 +123,22 @@ extern "C" __int64 sub_1409eb380(Struct_1409eb380_self* self /* src: GUESS (medi
                 }
                 ++entry;
             } while (count);
-            count = self->unk04;
+            count = self->capacity;
         }
         if (freeStorage) {
             Struct_1409eb380_entry* storage = (Struct_1409eb380_entry*)self->storage;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(storage, false);
-            self->unk04 = 0;
+            self->capacity = 0;
             count = 0;
             self->storage = 0;
         }
-        self->unk08 = count;
-        self->unk0C = count;
+        self->freeCount = count;
+        self->goodIndex = count;
     } else {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->goodIndex = 0;
     }
     return callResult;  // src: GUESS (low)
 }

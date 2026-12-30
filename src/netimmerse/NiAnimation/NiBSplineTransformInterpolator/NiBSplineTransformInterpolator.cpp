@@ -112,11 +112,11 @@ struct Opaque_140f7b820_unusedArg;
 namespace {
 // Struct_140f7b820_outTransform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7b820_outTransform {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x10];          // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk1C;                 // 1C
+    unsigned int translateX;                 // 00  src: GUESS (low)
+    unsigned int translateY;                 // 04  src: GUESS (low)
+    unsigned int translateZ;                 // 08  src: GUESS (low)
+    unsigned char rotation[0x10];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int scale;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7b820_outTransform) == 0x20, "Struct_140f7b820_outTransform layout");
 }
@@ -298,11 +298,11 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
     float quat[4];  // src: GUESS (medium) quaternion scratch
 
     if (animTime == this->lastTime) {
-        outTransform->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
-        outTransform->unk04 = *(uint32_t*)&this->transformValueTranslate.y;
-        outTransform->unk08 = *(uint32_t*)&this->transformValueTranslate.z;
-        _mm_storeu_ps((float*)&outTransform->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
-        outTransform->unk1C = *(uint32_t*)&this->transformValueScale;
+        outTransform->translateX = *(uint32_t*)&this->transformValueTranslate.x;
+        outTransform->translateY = *(uint32_t*)&this->transformValueTranslate.y;
+        outTransform->translateZ = *(uint32_t*)&this->transformValueTranslate.z;
+        _mm_storeu_ps((float*)&outTransform->rotation, _mm_loadu_ps(&this->transformValueRotateW));
+        outTransform->scale = *(uint32_t*)&this->transformValueScale;
         float sentinel = kFloat_NegMax;  // src: GUESS (medium) "unset" marker value
         if (this->transformValueScale != sentinel ||
             this->transformValueRotateX != sentinel ||
@@ -359,11 +359,11 @@ unsigned int NiBSplineTransformInterpolator::Update1(float animTime /* src: GUES
         this->transformValueScale = buf[0];
     }
 
-    outTransform->unk00 = *(uint32_t*)&this->transformValueTranslate.x;
-    outTransform->unk04 = *(uint32_t*)&this->transformValueTranslate.y;
-    outTransform->unk08 = *(uint32_t*)&this->transformValueTranslate.z;
-    _mm_storeu_ps((float*)&outTransform->unk0C, _mm_loadu_ps(&this->transformValueRotateW));
-    outTransform->unk1C = *(uint32_t*)&this->transformValueScale;
+    outTransform->translateX = *(uint32_t*)&this->transformValueTranslate.x;
+    outTransform->translateY = *(uint32_t*)&this->transformValueTranslate.y;
+    outTransform->translateZ = *(uint32_t*)&this->transformValueTranslate.z;
+    _mm_storeu_ps((float*)&outTransform->rotation, _mm_loadu_ps(&this->transformValueRotateW));
+    outTransform->scale = *(uint32_t*)&this->transformValueScale;
 
     float sentinel = kFloat_NegMax;  // src: GUESS (medium) "unset" marker value
     if (this->transformValueScale == sentinel &&

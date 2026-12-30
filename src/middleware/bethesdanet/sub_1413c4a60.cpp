@@ -18,8 +18,8 @@ static_assert(offsetof(Struct_1413c4a60_fixedString, buf) == 0x10, "buf");
 
 // error record: two codes and two strings; src: SHAPE (unk<offset>)
 struct Struct_1413c4a60_error {
-    int unk00;                             // 00  // src: GUESS (confidence: medium) (response +0C code)
-    int unk04;                             // 04  // src: GUESS (confidence: medium) (response +10 code)
+    int status;                             // 00  // src: GUESS (confidence: medium) (response +0C code); name src: GUESS (medium)
+    int errorCode;                             // 04  // src: GUESS (confidence: medium) (response +10 code); name src: GUESS (medium)
     Struct_1413c4a60_fixedString message;  // 08  // src: GUESS (confidence: medium) (the unescaped error text)
     Struct_1413c4a60_fixedString unk218;   // 218
 };
@@ -121,8 +121,8 @@ extern "C" void sub_1413c4a60(Struct_1413c4a60_self* self /* src: GUESS (high) *
     }
 
     Struct_1413c4a60_error error;
-    error.unk00 = response->status;
-    error.unk04 = response->code;
+    error.status = response->status;
+    error.errorCode = response->code;
     error.message.length = 0;
     error.message.buf[0] = 0;
     FixedString_Append_8baf0(&error.message, message.buf, message.length);
@@ -130,8 +130,8 @@ extern "C" void sub_1413c4a60(Struct_1413c4a60_self* self /* src: GUESS (high) *
     error.unk218.buf[0] = 0;
 
     Struct_1413c4a60_target* target = self->unk23028;
-    target->lastError.unk00 = error.unk00;
-    target->lastError.unk04 = error.unk04;
+    target->lastError.status = error.status;
+    target->lastError.errorCode = error.errorCode;
     AssignString(&target->lastError.message, &error.message);
     error.message.length = 0;
     error.message.buf[0] = 0;

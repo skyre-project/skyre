@@ -15,7 +15,7 @@ namespace {
 // Struct_140ef3980_newHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef3980_newHolder {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef3980_newHolder) == 0x18, "Struct_140ef3980_newHolder layout");
 }
@@ -27,8 +27,8 @@ struct Struct_140ef3980_node {
     double unk10;                       // 10
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    unsigned char fileName[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* rendererTexture;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef3980_node) == 0x48, "Struct_140ef3980_node layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140ef3980_oldHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef3980_oldHolder {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef3980_oldHolder) == 0x18, "Struct_140ef3980_oldHolder layout");
 }
@@ -89,23 +89,23 @@ extern "C" NiSourceTexture* sub_140ef3980(void** holder /* src: GUESS (medium) *
     ((NiSourceTexture*)node)->flags |= (char)(flagBit3 << 3);
     Struct_140ef3980_newHolder* newHolder = (Struct_140ef3980_newHolder*)*holder;  // src: GUESS (medium)
     if (newHolder) {
-        Struct_140ef3980_oldHolder* oldHolder = (Struct_140ef3980_oldHolder*)node->unk40;  // src: GUESS (medium)
+        Struct_140ef3980_oldHolder* oldHolder = (Struct_140ef3980_oldHolder*)node->rendererTexture;  // src: GUESS (medium)
         if ((char*)newHolder != (char*)oldHolder) {
-            long observed = *(volatile long*)&newHolder->unk10;  // src: GUESS (low)
+            long observed = *(volatile long*)&newHolder->refCount;  // src: GUESS (low)
             long expected;  // src: GUESS (low)
             do {
                 expected = observed;
-                observed = _InterlockedCompareExchange((volatile long*)&newHolder->unk10, expected + 0x1000, expected);
+                observed = _InterlockedCompareExchange((volatile long*)&newHolder->refCount, expected + 0x1000, expected);
             } while (observed != expected);
-            node->unk40 = (char*)newHolder;
+            node->rendererTexture = (char*)newHolder;
             if (oldHolder) {
-                long oldRef = *(volatile long*)&oldHolder->unk10;  // src: GUESS (low)
+                long oldRef = *(volatile long*)&oldHolder->refCount;  // src: GUESS (low)
                 long newRef;  // src: GUESS (low)
                 long expectedOld;  // src: GUESS (low)
                 do {
                     expectedOld = oldRef;
                     newRef = expectedOld - 0x1000;
-                    oldRef = _InterlockedCompareExchange((volatile long*)&oldHolder->unk10, newRef, expectedOld);
+                    oldRef = _InterlockedCompareExchange((volatile long*)&oldHolder->refCount, newRef, expectedOld);
                 } while (oldRef != expectedOld);
                 if ((newRef & 0xfffff000) == 0) ((PolymorphicObject*)oldHolder)->DeletingDtor(1);
             }
@@ -129,7 +129,7 @@ extern "C" NiSourceTexture* sub_140ef3980(void** holder /* src: GUESS (medium) *
         } else {
             ((NiSourceTexture*)node)->flags &= ~0x20;
         }
-        BSFixedString_assign_b11e0(&node->unk20, &nameStr);  // src: GUESS (low)
+        BSFixedString_assign_b11e0(&node->fileName, &nameStr);  // src: GUESS (low)
     } else if (flagBit5) {
         ((NiSourceTexture*)node)->flags &= ~0x20;
         ((NiSourceTexture*)node)->flags |= (char)(flagBit5 << 5);

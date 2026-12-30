@@ -8,7 +8,7 @@ namespace {
 // Struct_14112c460_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14112c460_unk20 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int codeSize;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112c460_unk20) == 0x18, "Struct_14112c460_unk20 layout");
 }
@@ -17,11 +17,11 @@ namespace {
 // Struct_14112c460_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14112c460_rec {
     unsigned char _pad_0[0x3C];
-    unsigned char unk3C;  // 3C
+    unsigned char isAssembled;  // 3C  src: GUESS (medium)
     unsigned char _pad_3D[0x7];
-    unsigned int unk44;  // 44
+    unsigned int chunkIndex;  // 44  src: GUESS (medium)
     unsigned char _pad_48[0x18];
-    int unk60;  // 60
+    int codePosition;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14112c460_rec) == 0x68, "Struct_14112c460_rec layout");
@@ -31,9 +31,9 @@ namespace {
 // Struct_14112c460_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14112c460_v6 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    void* jumpEntries;                        // 20  src: GUESS (medium)
+    int jumpCount;                          // 28  src: GUESS (medium)
+    int jumpCapacityAndFlags;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112c460_v6) == 0x30, "Struct_14112c460_v6 layout");
 }
@@ -47,18 +47,18 @@ extern "C" char DAT_1420bce08[];
 extern "C" unsigned int sub_14112c460(hkpMoppDefaultAssembler* assembler /* src: GUESS (medium) */, Struct_14112c460_rec* node /* src: GUESS (low) */) {
     hkpMoppDefaultAssembler* self = assembler;
     Struct_14112c460_rec* rec = node;
-    int unk14 = ((Struct_14112c460_unk20*)self->unk20)->unk14;
-    hkpMoppDefaultAssembler_addJumpChunk(assembler, rec->unk44);
-    int posAfter = ((Struct_14112c460_unk20*)self->unk20)->unk14;
-    rec->unk60 = posAfter;
-    rec->unk3C = 1;
+    int unk14 = ((Struct_14112c460_unk20*)self->unk20)->codeSize;
+    hkpMoppDefaultAssembler_addJumpChunk(assembler, rec->chunkIndex);
+    int posAfter = ((Struct_14112c460_unk20*)self->unk20)->codeSize;
+    rec->codePosition = posAfter;
+    rec->isAssembled = 1;
     Struct_14112c460_v6* unk20 = (Struct_14112c460_v6*)self->unk20;
-    if (unk20->unk28 == (unk20->unk2C & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk20->unk20, 8);
-    long long unk28 = unk20->unk28;
-    int* nodeAddress = (int*)(&((unsigned long long*)unk20->unk20)[unk28]);
-    unk20->unk28 = (int)unk28 + 1;
-    nodeAddress[1] = rec->unk44;
+    if (unk20->jumpCount == (unk20->jumpCapacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&unk20->jumpEntries, 8);
+    long long unk28 = unk20->jumpCount;
+    int* nodeAddress = (int*)(&((unsigned long long*)unk20->jumpEntries)[unk28]);
+    unk20->jumpCount = (int)unk28 + 1;
+    nodeAddress[1] = rec->chunkIndex;
     nodeAddress[0] = posAfter;
     EmptyFunction_2b210();
     return posAfter - unk14;

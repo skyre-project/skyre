@@ -8,7 +8,7 @@ namespace {
 // Struct_140bbd0a0_gt_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bbd0a0_gt_el_b {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long annotations;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];         // 10
 };
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_140bbd0a0_gt_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bbd0a0_gt_el {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long annotations;                    // 08  src: GUESS (medium)
+    unsigned int annotationCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];         // 14
 };
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140bbd0a0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bbd0a0_d {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long payload;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbd0a0_d) == 0x18, "Struct_140bbd0a0_d layout");
 }
@@ -44,9 +44,9 @@ static_assert(sizeof(Struct_140bbd0a0_d) == 0x18, "Struct_140bbd0a0_d layout");
 namespace {
 // Struct_140bbd0a0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbd0a0_rec {
-    unsigned int unk00;  // 00
+    unsigned int time;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long text;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbd0a0_rec) == 0x10, "Struct_140bbd0a0_rec layout");
 }
@@ -55,8 +55,8 @@ namespace {
 // Struct_140bbd0a0_grp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bbd0a0_grp {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* tracks;                        // 28  src: GUESS (medium)
+    unsigned int trackCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140bbd0a0_grp) == 0x38, "Struct_140bbd0a0_grp layout");
@@ -69,8 +69,8 @@ struct Struct_140bbd0a0_self {
     unsigned char _pad_0[0x10];
     Struct_140bbd0a0_unk10* originalSkeletonName;      // 10
     long long animation;                    // 18
-    int unk20;                          // 20
-    unsigned int unk24;                 // 24
+    int triggerCount;                          // 20  src: GUESS (medium)
+    unsigned int triggerCapacity;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bbd0a0_self) == 0x28, "Struct_140bbd0a0_self layout");
 }
@@ -100,16 +100,16 @@ extern "C" void sub_140bbd0a0(Struct_140bbd0a0_self* self, const char* name, Opa
         int plen = hkString_strLen(name);
         unsigned g = 0;
         Struct_140bbd0a0_grp* grp = (Struct_140bbd0a0_grp*)*(char**)&self->originalSkeletonName->unk18;
-        unsigned gn = grp->unk30;
+        unsigned gn = grp->trackCount;
         if (gn != 0) {
             do {
                 unsigned e = 0;
-                char* gt = (char*)grp->unk28;
-                unsigned en = *(unsigned*)&((Struct_140bbd0a0_gt_el*)gt)[(long long)(int)g].unk10;
+                char* gt = (char*)grp->tracks;
+                unsigned en = *(unsigned*)&((Struct_140bbd0a0_gt_el*)gt)[(long long)(int)g].annotationCount;
                 if (en != 0) {
                     do {
-                        Struct_140bbd0a0_rec* rec = &((Struct_140bbd0a0_rec*)(((Struct_140bbd0a0_gt_el_b*)gt)[(long long)(int)g].unk08))[(long long)(int)e];
-                        unsigned long long nm = rec->unk08 & 0xfffffffffffffffeULL;
+                        Struct_140bbd0a0_rec* rec = &((Struct_140bbd0a0_rec*)(((Struct_140bbd0a0_gt_el_b*)gt)[(long long)(int)g].annotations))[(long long)(int)e];
+                        unsigned long long nm = rec->text & 0xfffffffffffffffeULL;
                         int nl = hkString_strLen((const char*)nm);
                         if (plen < nl && hkString_strNcmp(name, (const char*)nm, plen) == 0) nm = nm + (long long)plen;
                         SmallBuf sb;
@@ -119,7 +119,7 @@ extern "C" void sub_140bbd0a0(Struct_140bbd0a0_self* self, const char* name, Opa
                         sb.n = 1;
                         int id = sub_140bbc570(tbl, (const char*)nm, &sb);
                         if (id != -1) {
-                            unsigned v = rec->unk00;
+                            unsigned v = rec->time;
                             hkbStringEventPayload* pl;
                             if (sb.n - 1 < 1) {
                                 pl = 0;
@@ -133,17 +133,17 @@ extern "C" void sub_140bbd0a0(Struct_140bbd0a0_self* self, const char* name, Opa
                                 pl->AddReference();
                                 hkReferencedObject_RemoveReference(pl);
                             }
-                            if ((unsigned int)self->unk20 == (self->unk24 & 0x3fffffff)) hkArrayUtil_reserveMore(vtbl_1420bce08, &self->animation, 0x18);
-                            Struct_140bbd0a0_d* d = &((Struct_140bbd0a0_d*)self->animation)[(long long)self->unk20];
+                            if ((unsigned int)self->triggerCount == (self->triggerCapacity & 0x3fffffff)) hkArrayUtil_reserveMore(vtbl_1420bce08, &self->animation, 0x18);
+                            Struct_140bbd0a0_d* d = &((Struct_140bbd0a0_d*)self->animation)[(long long)self->triggerCount];
                             if (d != 0) {
                                 *(unsigned*)d = v;
                                 ((unsigned*)d)[2] = id;
-                                d->unk10 = 0;
+                                d->payload = 0;
                                 if (pl != 0) pl->AddReference();
-                                if (d->unk10 != 0) hkReferencedObject_RemoveReference((void*)d->unk10);
-                                *(unsigned long long**)&d->unk10 = (unsigned long long*)pl;
+                                if (d->payload != 0) hkReferencedObject_RemoveReference((void*)d->payload);
+                                *(unsigned long long**)&d->payload = (unsigned long long*)pl;
                             }
-                            self->unk20 += 1;
+                            self->triggerCount += 1;
                             if (pl != 0) hkReferencedObject_RemoveReference(pl);
                         }
                         sb.n = 0;

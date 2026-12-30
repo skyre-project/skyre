@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1403836a0_stream_unk00) == 0x8, "Struct_1403836a0_st
 namespace {
 // Struct_1403836a0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403836a0_stream {
-    Struct_1403836a0_stream_unk00* unk00;  // 00
+    Struct_1403836a0_stream_unk00* baseTable;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403836a0_stream) == 0x8, "Struct_1403836a0_stream layout");
 }
@@ -37,15 +37,15 @@ char* std__basic_ostream__sentry::sentry(void* stream__p) {
     std__basic_ostream__sentry* sentry /* src: GUESS (medium) */ = this;
     Struct_1403836a0_stream* stream /* src: GUESS (medium) */ = (Struct_1403836a0_stream*)stream__p;
     sentry->stream = stream;
-    if (((void* (*)(void*))import_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)((char*)stream + stream->unk00->unk04)) {
+    if (((void* (*)(void*))import_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)((char*)stream + stream->baseTable->unk04)) {
         char* streamRef = (char*)sentry->stream;  // src: GUESS (medium) stream stored in sentry
         void* tied = ((void* (*)(void*))import_rdbuf_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_streambuf_DU_char_traits_D_std_2_XZ)(streamRef + *(int*)(*(char**)streamRef + 4));  // src: GUESS (medium) tie() of stored stream
         (*(void (**)(void*))(*(char**)tied + 8))(tied);  // flush tied stream
     }
-    if (((bool (*)(void*))import_good_ios_base_std_QEBA_NXZ)((char*)stream + stream->unk00->unk04) && ((void* (*)(void*))import_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ)((char*)stream + stream->unk00->unk04) && ((void* (*)(void*))import_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ)((char*)stream + stream->unk00->unk04) != (void*)stream) {
-        Opaque_1403836a0_buf* buf = (Opaque_1403836a0_buf*)((void* (*)(void*))import_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ)((char*)stream + stream->unk00->unk04);  // src: GUESS (medium) rdbuf()
+    if (((bool (*)(void*))import_good_ios_base_std_QEBA_NXZ)((char*)stream + stream->baseTable->unk04) && ((void* (*)(void*))import_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ)((char*)stream + stream->baseTable->unk04) && ((void* (*)(void*))import_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ)((char*)stream + stream->baseTable->unk04) != (void*)stream) {
+        Opaque_1403836a0_buf* buf = (Opaque_1403836a0_buf*)((void* (*)(void*))import_tie_basic_ios_DU_char_traits_D_std_std_QEBAPEAV_basic_ostream_DU_char_traits_D_std_2_XZ)((char*)stream + stream->baseTable->unk04);  // src: GUESS (medium) rdbuf()
         ((void (*)(void*))import_flush_basic_ostream_DU_char_traits_D_std_std_QEAAAEAV12_XZ)(buf);  // sync rdbuf
     }
-    sentry->isGood = ((bool (*)(void*))import_good_ios_base_std_QEBA_NXZ)((char*)stream + stream->unk00->unk04);  // cache good()
+    sentry->isGood = ((bool (*)(void*))import_good_ios_base_std_QEBA_NXZ)((char*)stream + stream->baseTable->unk04);  // cache good()
     return (char*)sentry;  // src: GUESS (low)
 }

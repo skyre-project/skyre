@@ -9,7 +9,7 @@ namespace {
 // Struct_140b4b0c0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b4b0c0_unk10 {
     unsigned char _pad_0[0x124];
-    unsigned int unk124;  // 124
+    unsigned int lockCount;  // 124  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b4b0c0_unk10) == 0x128, "Struct_140b4b0c0_unk10 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b4b0c0_unk130: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b4b0c0_unk130 {
     unsigned char _pad_0[0x31];
-    unsigned char unk31;  // 31
+    unsigned char activationFlags;  // 31  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b4b0c0_unk130) == 0x32, "Struct_140b4b0c0_unk130 layout");
 }
@@ -27,11 +27,11 @@ namespace {
 // Struct_140b4b0c0_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b4b0c0_a {
     unsigned char _pad_0[0x31];
-    unsigned char unk31;                // 31
-    unsigned char unk32;                // 32
+    unsigned char activationFlags;                // 31  src: GUESS (low)
+    unsigned char activeState;                // 32  src: GUESS (low)
     unsigned char _pad_33[0x2D];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140b4b0c0_a) == 0x70, "Struct_140b4b0c0_a layout");
@@ -51,15 +51,15 @@ extern "C" void hkpWorldOperationUtil_updateIslandActiveState(void*, void*);  //
 extern "C" void hkpWorldOperationUtil_markIslandInactive(void*, hkpSimulationIsland*);  // 140b61da0
 extern "C" void sub_140b4b0c0(Struct_140b4b0c0* self) {
     Struct_140b4b0c0_a* a = (Struct_140b4b0c0_a*)self->unk130;
-    if (a != 0 && ((a->unk32 >> 2) & 3) != 0) {
+    if (a != 0 && ((a->activeState >> 2) & 3) != 0) {
         int i = 0;
-        if ((a->unk31 & 0xc) != 0 || (a->unk31 & 3) != 0) {
-            unsigned saved = ((Struct_140b4b0c0_unk10*)self->unk10)->unk124;
-            ((Struct_140b4b0c0_unk10*)self->unk10)->unk124 = 0;
-            ((Struct_140b4b0c0_unk130*)self->unk130)->unk31 &= 0xf3;
-            ((Struct_140b4b0c0_unk130*)self->unk130)->unk31 = (((Struct_140b4b0c0_unk130*)self->unk130)->unk31 & 0xfd) | 1;
+        if ((a->activationFlags & 0xc) != 0 || (a->activationFlags & 3) != 0) {
+            unsigned saved = ((Struct_140b4b0c0_unk10*)self->unk10)->lockCount;
+            ((Struct_140b4b0c0_unk10*)self->unk10)->lockCount = 0;
+            ((Struct_140b4b0c0_unk130*)self->unk130)->activationFlags &= 0xf3;
+            ((Struct_140b4b0c0_unk130*)self->unk130)->activationFlags = (((Struct_140b4b0c0_unk130*)self->unk130)->activationFlags & 0xfd) | 1;
             hkpWorldOperationUtil_updateIslandActiveState(self->unk10, self->unk130);
-            ((Struct_140b4b0c0_unk10*)self->unk10)->unk124 = saved;
+            ((Struct_140b4b0c0_unk10*)self->unk10)->lockCount = saved;
         }
         hkpSimulationIsland* b = (hkpSimulationIsland*)self->unk130;
         if (b->entities.unk08 > 0) {

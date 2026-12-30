@@ -44,8 +44,8 @@ struct Struct_1407adfc0_a1 {
 namespace {
 // Struct_1407ae280_pairs_el: the fields this code uses; src: SHAPE (11 accesses, class not known)
 struct Struct_1407ae280_pairs_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
@@ -1183,35 +1183,35 @@ float PlayerControls::GetLerpGraphValue(int useAltPairs /* src: GUESS (medium) *
             float lowPrev = p[-2];  // src: GUESS (medium)
             if (xval >= lowPrev) {
                 s64 prevIdx = k - 1;  // src: GUESS (medium)
-                float highPrev = ((Struct_1407ae280_pairs_el*)pairs)[prevIdx].unk00;  // src: GUESS (medium)
+                float highPrev = ((Struct_1407ae280_pairs_el*)pairs)[prevIdx].x;  // src: GUESS (medium)
                 if (xval <= highPrev) {
                     result = xval;
-                    result = (float)((float)((float)(xval - lowPrev) / (float)(highPrev - lowPrev)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[prevIdx].unk04 - p[-1])) + p[-1];
+                    result = (float)((float)((float)(xval - lowPrev) / (float)(highPrev - lowPrev)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[prevIdx].y - p[-1])) + p[-1];
                 }
             }
             if (xval >= *p) {
-                float highCur = ((Struct_1407ae280_pairs_el*)pairs)[k].unk00;  // src: GUESS (medium)
+                float highCur = ((Struct_1407ae280_pairs_el*)pairs)[k].x;  // src: GUESS (medium)
                 if (xval <= highCur) {
                     result = xval;
-                    result = (float)((float)((float)(xval - *p) / (float)(highCur - *p)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[k].unk04 - p[1])) + p[1];
+                    result = (float)((float)((float)(xval - *p) / (float)(highCur - *p)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[k].y - p[1])) + p[1];
                 }
             }
             float lowNext = p[2];  // src: GUESS (medium)
             if (xval >= lowNext) {
                 s64 nextIdx = k + 1;  // src: GUESS (medium)
-                float highNext = ((Struct_1407ae280_pairs_el*)pairs)[nextIdx].unk00;  // src: GUESS (medium)
+                float highNext = ((Struct_1407ae280_pairs_el*)pairs)[nextIdx].x;  // src: GUESS (medium)
                 if (xval <= highNext) {
                     result = xval;
-                    result = (float)((float)((float)(xval - lowNext) / (float)(highNext - lowNext)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[nextIdx].unk04 - p[3])) + p[3];
+                    result = (float)((float)((float)(xval - lowNext) / (float)(highNext - lowNext)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[nextIdx].y - p[3])) + p[3];
                 }
             }
             float lowFar = p[4];  // src: GUESS (medium)
             if (xval >= lowFar) {
                 s64 nextIdx2 = k + 2;  // src: GUESS (medium)
-                float highFar = ((Struct_1407ae280_pairs_el*)pairs)[nextIdx2].unk00;  // src: GUESS (medium)
+                float highFar = ((Struct_1407ae280_pairs_el*)pairs)[nextIdx2].x;  // src: GUESS (medium)
                 if (xval <= highFar) {
                     result = xval;
-                    result = (float)((float)((float)(xval - lowFar) / (float)(highFar - lowFar)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[nextIdx2].unk04 - p[5])) + p[5];
+                    result = (float)((float)((float)(xval - lowFar) / (float)(highFar - lowFar)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[nextIdx2].y - p[5])) + p[5];
                 }
             }
             p += 8;
@@ -1225,10 +1225,10 @@ float PlayerControls::GetLerpGraphValue(int useAltPairs /* src: GUESS (medium) *
         do {
             if (xval >= *tail) {
                 unsigned long long tailIdx = (unsigned)(idx + 1);  // src: GUESS (medium)
-                float tailHi = ((Struct_1407ae280_pairs_el*)pairs)[tailIdx].unk00;  // src: GUESS (medium)
+                float tailHi = ((Struct_1407ae280_pairs_el*)pairs)[tailIdx].x;  // src: GUESS (medium)
                 if (xval <= tailHi) {
                     result = xval;
-                    result = (float)((float)((float)(xval - *tail) / (float)(tailHi - *tail)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[tailIdx].unk04 - tail[1])) + tail[1];
+                    result = (float)((float)((float)(xval - *tail) / (float)(tailHi - *tail)) * (float)(((Struct_1407ae280_pairs_el*)pairs)[tailIdx].y - tail[1])) + tail[1];
                 }
             }
             tail += 2;

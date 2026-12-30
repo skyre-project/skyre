@@ -41,7 +41,7 @@ namespace {
 // Struct_14019ef60_unk80: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14019ef60_unk80 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* sunLight;  // 38  src: GUESS (low)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_14019ef60_apSky: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14019ef60_apSky {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* sun;  // 80  src: GUESS (low) (field of Sky)
 };
 static_assert(sizeof(Struct_14019ef60_apSky) == 0x88, "Struct_14019ef60_apSky layout");
 }
@@ -75,11 +75,11 @@ namespace {
 // Struct_14019ef60_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019ef60_base {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char firstArray[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondAllocator[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondArray[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char thirdAllocator[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char thirdArray[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019ef60_base) == 0x48, "Struct_14019ef60_base layout");
 }
@@ -314,11 +314,11 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     Struct_14019ef60_base* base = (Struct_14019ef60_base*)((Struct_14019ef60_self*)self)->unk08;
     g_pTES = base ? ((char*)self) : 0;
     BSTArrayHeapAllocator_ctor(base);
-    BSTArrayBase_ctor(&base->unk10);
-    BSTArrayHeapAllocator_ctor(&base->unk18);
-    BSTArrayBase_ctor(&base->unk28);
-    BSTArrayHeapAllocator_ctor(&base->unk30);
-    BSTArrayBase_ctor(&base->unk40);
+    BSTArrayBase_ctor(&base->firstArray);
+    BSTArrayHeapAllocator_ctor(&base->secondAllocator);
+    BSTArrayBase_ctor(&base->secondArray);
+    BSTArrayHeapAllocator_ctor(&base->thirdAllocator);
+    BSTArrayBase_ctor(&base->thirdArray);
     *(u64*)&self->lock.owningThread = 0;
     self->notifying = 0;
     *(void**)self = vtbl_1417f3ea0;
@@ -468,8 +468,8 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     *(void**)&self->objLODWaterRoot = apLODWaterRoot;
     *(char**)&self->sky = (char*)apSky;
     RefObj* rp = 0;
-    if (apSky != 0 && *(char**)&apSky->unk80 != 0) {
-        rp = *(RefObj**)&((Struct_14019ef60_unk80*)(*(char**)&apSky->unk80))->unk38;
+    if (apSky != 0 && *(char**)&apSky->sun != 0) {
+        rp = *(RefObj**)&((Struct_14019ef60_unk80*)(*(char**)&apSky->sun))->sunLight;
         if (rp) rcAcquire(rp);
     }
     *(RefObj**)&self->objLight = rp;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1412a0270_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412a0270_v4 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -60,7 +60,7 @@ extern "C" void** sub_1412a0270(void** out /* src: GUESS (medium) */, void** sou
     unsigned char cleanupFlags;
     void* unk08;
     if (callable) {
-        pair = (Pair*)(*(void* (**)(void*, Pair*, void*, unsigned int, int))(*(char**)callable + 0x10))(callable, &s2, ((Struct_1412a0270_v4*)newCallback)->unk18, 0x60, 0);
+        pair = (Pair*)(*(void* (**)(void*, Pair*, void*, unsigned int, int))(*(char**)callable + 0x10))(callable, &s2, ((Struct_1412a0270_v4*)newCallback)->inlineStorage, 0x60, 0);
         cleanupFlags = 2;
         unk08 = pair->a;
     } else {

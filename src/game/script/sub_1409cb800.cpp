@@ -10,7 +10,7 @@ namespace {
 // Struct_1409cb800_oldInterface: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cb800_oldInterface {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cb800_oldInterface) == 0x10, "Struct_1409cb800_oldInterface layout");
 }
@@ -29,7 +29,7 @@ namespace {
 struct Struct_1409cb800_s {
     Struct_1409cb800_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    char unk0C;  // 0C
+    char swapBytes;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_1409cb800_s) == 0x10, "Struct_1409cb800_s layout");
@@ -60,7 +60,7 @@ extern "C" char sub_1409cb800(Struct_1409cb800_self* selfRaw /* src: GUESS (medi
         if (debugInterface)
             _InterlockedIncrement((volatile long*)&debugInterface->_refCount);
         self->debugInterface = debugInterface;
-        if (oldInterface && _InterlockedExchangeAdd((volatile long*)((Struct_1409cb800_oldInterface*)oldInterface)->unk08, -1) == 1)
+        if (oldInterface && _InterlockedExchangeAdd((volatile long*)((Struct_1409cb800_oldInterface*)oldInterface)->refCount, -1) == 1)
             ((PolymorphicObject*)oldInterface)->DeletingDtor(1);
     }
     char flag = 0;  // src: GUESS (medium)
@@ -74,13 +74,13 @@ extern "C" char sub_1409cb800(Struct_1409cb800_self* selfRaw /* src: GUESS (medi
         return 0;
     self->unk04 = field4;
     // Stream flag at +0xC requests byte-swapped (big-endian) data.
-    if (s->unk0C)
+    if (s->swapBytes)
         self->unk04 = _byteswap_ulong((unsigned int)self->unk04);
     int field8 = 0;  // src: GUESS (low)
     if ((*(int (**)(void*, int, int*))(s->unk00)->unk20)(s, 4, &field8))
         return 0;
     self->unk08 = field8;
-    if (s->unk0C)
+    if (s->swapBytes)
         self->unk08 = _byteswap_ulong((unsigned int)self->unk08);
     return 1;
 }

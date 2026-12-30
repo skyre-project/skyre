@@ -15,9 +15,9 @@ namespace {
 // Struct_14043c9d0_tableBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043c9d0_tableBase {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char effect[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_98[0x80];
-    signed char unk118;  // 118
+    signed char isEnabled;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043c9d0_tableBase) == 0x119, "Struct_14043c9d0_tableBase layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_14043c9d0_tableBase) == 0x119, "Struct_14043c9d0_tab
 namespace {
 // Struct_14043c9d0_slot_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043c9d0_slot_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char texture[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_14043c9d0_slot_el) == 0x20, "Struct_14043c9d0_slot_el layout");
@@ -35,8 +35,8 @@ namespace {
 // Struct_14043c9d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043c9d0_slot {
     unsigned char _pad_0[0x200];
-    unsigned char unk200[0x80];         // 200  src: SHAPE (embedded object: address only)
-    char* unk280;                       // 280
+    unsigned char shaderParam[0x80];         // 200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* tintTexture;                       // 280  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043c9d0_slot) == 0x288, "Struct_14043c9d0_slot layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14043c9d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043c9d0_owner {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* rendererTexture;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043c9d0_owner) == 0x50, "Struct_14043c9d0_owner layout");
 }
@@ -155,28 +155,28 @@ extern "C" void sub_14043c9d0() {
             unsigned next;  // src: GUESS (low)
             do {
                 next = k + 1;
-                ImageSpaceEffect_SetEffectTexture(&tableBase->unk90, next, ((Struct_14043c9d0_slot_el*)slot)[k].unk00, 0);
+                ImageSpaceEffect_SetEffectTexture(&tableBase->effect, next, ((Struct_14043c9d0_slot_el*)slot)[k].texture, 0);
                 k = next;
             } while (next < 0x10);
-            char savedFlag = tableBase->unk118;  // src: GUESS (low)
-            tableBase->unk118 = 0;
-            ImageSpaceManager_RenderEffect_ee1c0(ImageSpaceManager_pInstance, 0x63, 0xF, (ImageSpaceEffectParam*)&slot->unk200);
-            tableBase->unk118 = savedFlag;
-            Struct_14043c9d0_owner* owner = (Struct_14043c9d0_owner*)slot->unk280;  // src: GUESS (low)
+            char savedFlag = tableBase->isEnabled;  // src: GUESS (low)
+            tableBase->isEnabled = 0;
+            ImageSpaceManager_RenderEffect_ee1c0(ImageSpaceManager_pInstance, 0x63, 0xF, (ImageSpaceEffectParam*)&slot->shaderParam);
+            tableBase->isEnabled = savedFlag;
+            Struct_14043c9d0_owner* owner = (Struct_14043c9d0_owner*)slot->tintTexture;  // src: GUESS (low)
             if (owner) {
-                char* inner = (char*)owner->unk48;  // src: GUESS (low)
+                char* inner = (char*)owner->rendererTexture;  // src: GUESS (low)
                 if (inner) {
                     BSRefCountedObject_DecRefAndFree(BSGraphics_gRenderer, inner);
-                    owner = (Struct_14043c9d0_owner*)slot->unk280;
+                    owner = (Struct_14043c9d0_owner*)slot->tintTexture;
                 }
-                owner->unk48 = sub_14100ef50(BSGraphics_gRenderer, 0xF, 0);
+                owner->rendererTexture = sub_14100ef50(BSGraphics_gRenderer, 0xF, 0);
             }
         }
         if (slot) {
-            NiRefObject* refObj = (NiRefObject*)slot->unk280;  // src: GUESS (low)
+            NiRefObject* refObj = (NiRefObject*)slot->tintTexture;  // src: GUESS (low)
             if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                 refObj->DeleteThis();
-            ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&slot->unk200);
+            ImageSpaceShaderParam_dtor_2aeb0((ImageSpaceShaderParam*)&slot->shaderParam);
             CRT_EHVectorDestructorIterator(slot, 0x20, 0x10, (void (*)(void*))ReleaseRefCountedSlot_54ed0);
             operator_delete_sized(slot, 0x288);
         }

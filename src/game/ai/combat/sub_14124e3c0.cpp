@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_14124e3c0_isOpen_e) == 0x1C, "Struct_14124e3c0_isOpe
 namespace {
 // Struct_14124e3c0_edgeArraySlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124e3c0_edgeArraySlot {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* edges;                        // 00  src: GUESS (medium)
+    unsigned int edgeCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char edgeCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124e3c0_edgeArraySlot) == 0x18, "Struct_14124e3c0_edgeArraySlot layout");
 }
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_14124e3c0_edgeArraySlot) == 0x18, "Struct_14124e3c0_
 namespace {
 // Struct_14124e3c0_edgeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124e3c0_edgeA {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* startVertex;                        // 00  src: GUESS (medium)
+    void* endVertex;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124e3c0_edgeA) == 0x10, "Struct_14124e3c0_edgeA layout");
 }
@@ -59,24 +59,24 @@ __forceinline bool isOpen(Struct_14124e3c0_isOpen_e* e /* src: GUESS (medium) */
 extern "C" void sub_14124e3c0(Struct_14124e3c0* self /* src: GUESS (medium) */) {
     Struct_14124e3c0_edgeArraySlot* edgeArraySlot = (Struct_14124e3c0_edgeArraySlot*)&self->unk28;  // src: GUESS (medium) (array holder at +0x28)
     for (unsigned i = 0; i < self->unk38; ++i) {  // src: GUESS (high) (loop index)
-        Struct_14124e3c0_edgeA* edgeA = (Struct_14124e3c0_edgeA*)((char**)edgeArraySlot->unk00)[i];  // src: GUESS (medium) (edge record)
+        Struct_14124e3c0_edgeA* edgeA = (Struct_14124e3c0_edgeA*)((char**)edgeArraySlot->edges)[i];  // src: GUESS (medium) (edge record)
         if (!isOpen((Struct_14124e3c0_isOpen_e*)edgeA))
             continue;
         for (unsigned j = i + 1; j < self->unk38; ++j) {  // src: GUESS (high) (loop index)
-            Struct_14124e3c0_edgeA* edgeB = (Struct_14124e3c0_edgeA*)((char**)edgeArraySlot->unk00)[j];  // src: GUESS (medium) (edge record)
+            Struct_14124e3c0_edgeA* edgeB = (Struct_14124e3c0_edgeA*)((char**)edgeArraySlot->edges)[j];  // src: GUESS (medium) (edge record)
             if (!isOpen((Struct_14124e3c0_isOpen_e*)edgeB))
                 continue;
-            char* endA = (char*)edgeA->unk00;  // src: GUESS (medium) (endpoint)
-            char* endB = (char*)edgeB->unk00;  // src: GUESS (medium) (endpoint)
+            char* endA = (char*)edgeA->startVertex;  // src: GUESS (medium) (endpoint)
+            char* endB = (char*)edgeB->startVertex;  // src: GUESS (medium) (endpoint)
             if (endA == endB) {
-                endA = (char*)edgeA->unk08;
-                endB = (char*)edgeB->unk08;
+                endA = (char*)edgeA->endVertex;
+                endB = (char*)edgeB->endVertex;
             } else {
-                char* edgeBNext = (char*)edgeB->unk08;  // src: GUESS (low)
+                char* edgeBNext = (char*)edgeB->endVertex;  // src: GUESS (low)
                 if (endA == edgeBNext) {
-                    endA = (char*)edgeA->unk08;
+                    endA = (char*)edgeA->endVertex;
                 } else {
-                    char* edgeANext = (char*)edgeA->unk08;  // src: GUESS (low)
+                    char* edgeANext = (char*)edgeA->endVertex;  // src: GUESS (low)
                     if (edgeANext == endB) {
                         endB = edgeBNext;
                     } else if (edgeANext != edgeBNext) {
@@ -88,10 +88,10 @@ extern "C" void sub_14124e3c0(Struct_14124e3c0* self /* src: GUESS (medium) */) 
                 continue;
             char* newEdge = BSNavmeshObstacleCutter_CreateEdge(self, endA, endB, 0);  // src: GUESS (medium)
             HeapFunctor heapFunctor = {vtbl_1417e16e8, (char*)edgeArraySlot};  // src: GUESS (medium)
-            unsigned idx = BSTArrayBase_AddUninitialized(&edgeArraySlot->unk10, &heapFunctor, edgeArraySlot->unk08, 8);  // src: GUESS (medium) (slot index returned by ReserveSlot)
+            unsigned idx = BSTArrayBase_AddUninitialized(&edgeArraySlot->edgeCount, &heapFunctor, edgeArraySlot->edgeCapacity, 8);  // src: GUESS (medium) (slot index returned by ReserveSlot)
             heapFunctor.vt = vtbl_1417e1408;
             if (idx != 0xffffffffu)
-                ((char**)edgeArraySlot->unk00)[idx] = newEdge;
+                ((char**)edgeArraySlot->edges)[idx] = newEdge;
         }
     }
 }

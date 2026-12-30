@@ -27,7 +27,7 @@ namespace {
 // Struct_1411298a0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411298a0_node {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char extents[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411298a0_node) == 0x18, "Struct_1411298a0_node layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1411298a0_plane: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411298a0_plane {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float penalty;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411298a0_plane) == 0x14, "Struct_1411298a0_plane layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1411298a0_chosenPlane: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411298a0_chosenPlane {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int axis;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411298a0_chosenPlane) == 0x18, "Struct_1411298a0_chosenPlane layout");
 }
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_1411298a0_chosenPlane) == 0x18, "Struct_1411298a0_ch
 namespace {
 // Struct_1411298a0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411298a0_a3 {
-    void* unk00;                        // 00
+    void* primitives;                        // 00  src: GUESS (medium)
     int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -108,7 +108,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
             parentNode->unk80 = node;
         else
             parentNode->unk88 = node;
-        _mm_storeu_ps((float*)((Struct_1411298a0_node*)node)->unk10, _mm_loadu_ps((const float*)((Struct_1411298a0_node*)parentNode)->unk10));
+        _mm_storeu_ps((float*)((Struct_1411298a0_node*)node)->extents, _mm_loadu_ps((const float*)((Struct_1411298a0_node*)parentNode)->extents));
         node->unk20 = parentNode->unk20;
     } else {
         splitter->unk58 = node;
@@ -124,17 +124,17 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
         intptr_t axis = axes[curIdx];
         float score = *((float*)ostream + curIdx);
         Struct_1411298a0_plane* plane = (Struct_1411298a0_plane*)&((Struct_1411298a0_a2_el*)splitter->unk68)[axis];
-        if (score + plane->unk10 > node->unk78)
+        if (score + plane->penalty > node->unk78)
             break;
 
         void* evaluator = splitter->unk50;
         char* nodeSlot = (char*)&((unsigned long long*)node)[axis + 2];
         (*(void(__fastcall**)(void*, char*, intptr_t, void*, int, char*, char*))(*(char**)evaluator + 0x30))(
-            evaluator, (char*)plane, axis, extents->unk00, extents->count, nodeSlot, nodeSlot + 4);
+            evaluator, (char*)plane, axis, extents->primitives, extents->count, nodeSlot, nodeSlot + 4);
 
         int count = extents->count;
         if (count > 1)
-            hkAlgorithm_quickSortRecursive_2a7b0(extents->unk00, 0, count - 1, flagZero);
+            hkAlgorithm_quickSortRecursive_2a7b0(extents->primitives, 0, count - 1, flagZero);
 
         lastPlane = (char*)plane;
         hkpMoppDefaultSplitter_findBestSplitPosition((char*)splitter, (char*)node, (char*)plane, (char*)extents, nodeSlot, recDepth);
@@ -156,9 +156,9 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
         intptr_t axis = axes[j];
         void* evaluator = splitter->unk50;
         char* plane = (char*)&((Struct_1411298a0_a2_el*)splitter->unk68)[axis];
-        char* nodeSlot = (char*)&((Struct_1411298a0_a4_el*)(((Struct_1411298a0_node*)node)->unk10))[axis];
+        char* nodeSlot = (char*)&((Struct_1411298a0_a4_el*)(((Struct_1411298a0_node*)node)->extents))[axis];
         (*(void(__fastcall**)(void*, char*, intptr_t, void*, int, char*, char*))(*(char**)evaluator + 0x38))(
-            evaluator, plane, axis, extents->unk00, extents->count, nodeSlot, nodeSlot + 4);
+            evaluator, plane, axis, extents->primitives, extents->count, nodeSlot, nodeSlot + 4);
     }
 
     i = 3;
@@ -167,16 +167,16 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
         intptr_t offset = 0x60;
         do {
             Struct_1411298a0_plane* plane = (Struct_1411298a0_plane*)((char*)splitter->unk68 + offset);
-            if (node->unk78 < plane->unk10)
+            if (node->unk78 < plane->penalty)
                 break;
 
             void* evaluator = splitter->unk50;
             (*(void(__fastcall**)(void*, char*, intptr_t, void*, int, char**, char*))(*(char**)evaluator + 0x30))(
-                evaluator, (char*)plane, (unsigned int)i, extents->unk00, extents->count, &v31_ptr, (char*)&v31_ptr + 4);
+                evaluator, (char*)plane, (unsigned int)i, extents->primitives, extents->count, &v31_ptr, (char*)&v31_ptr + 4);
 
             int count = extents->count;
             if (count > 1)
-                hkAlgorithm_quickSortRecursive_2a7b0(extents->unk00, 0, count - 1, flagThree);
+                hkAlgorithm_quickSortRecursive_2a7b0(extents->primitives, 0, count - 1, flagThree);
 
             lastPlane = (char*)plane;
             hkpMoppDefaultSplitter_findBestSplitPosition((char*)splitter, (char*)node, (char*)plane, (char*)extents, &v31_ptr, recDepth);
@@ -194,7 +194,7 @@ extern "C" Struct_1411297d0* sub_1411298a0(hkpMoppDefaultSplitter* splitter /* s
         if (lastPlane != (char*)chosenPlane) {
             void* evaluator = splitter->unk50;
             (*(void(__fastcall**)(void*, char*, uintptr_t, void*, int, char**, int*))(*(char**)evaluator + 0x30))(
-                evaluator, (char*)chosenPlane, chosenPlane->unk14, extents->unk00, extents->count, &lastPlane, &i);
+                evaluator, (char*)chosenPlane, chosenPlane->axis, extents->primitives, extents->count, &lastPlane, &i);
         }
     }
 

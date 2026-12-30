@@ -145,7 +145,7 @@ namespace {
 // Struct_141627120_info3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141627120_info3 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char author[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141627120_info3) == 0x48, "Struct_141627120_info3 layout");
 }
@@ -153,7 +153,7 @@ namespace {
 // Struct_141627120_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141627120_unk58 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char tags[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141627120_unk58) == 0x130, "Struct_141627120_unk58 layout");
 }
@@ -164,7 +164,7 @@ namespace {
 // Struct_141627120_tag: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141627120_tag {
     unsigned char _pad_0[0x58];
-    Struct_141627120_tagInner* unk58;  // 58
+    Struct_141627120_tagInner* label;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141627120_tag) == 0x60, "Struct_141627120_tag layout");
 }
@@ -182,9 +182,9 @@ namespace {
 // Struct_141627120_tagInner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141627120_tagInner {
     unsigned char _pad_0[0xA8];
-    float unkA8;  // A8
+    float fontSize;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x2C];
-    void* unkD8;  // D8
+    void* cachedText;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141627120_tagInner) == 0xE0, "Struct_141627120_tagInner layout");
 }
@@ -399,7 +399,7 @@ void UI_bannerEntry::PopulateItemDetails() {
             nameLen = 0x15;
             namePtr = "Bethesda Game Studios";
         } else {
-            const Str* auth = (const Str*)((Struct_141627120_info3*)info3)->unk40;  // src: GUESS (medium) author string
+            const Str* auth = (const Str*)((Struct_141627120_info3*)info3)->author;  // src: GUESS (medium) author string
             namePtr = (const char*)auth;
             if (auth->cap >= 0x10) {
                 namePtr = auth->ptr;
@@ -430,7 +430,7 @@ void UI_bannerEntry::PopulateItemDetails() {
     u64** vec150 = (u64**)((long long)this + 0x150);  // src: GUESS (medium) tag list vector
     vec150[1] = vec150[0];
 
-    AutoVec tags((Vec32*)((Struct_141627120_unk58*)self_->unk58)->unk128);  // src: GUESS (medium) tag string list
+    AutoVec tags((Vec32*)((Struct_141627120_unk58*)self_->unk58)->tags);  // src: GUESS (medium) tag string list
     s64 count = tags.last - tags.first;  // src: GUESS (medium) number of tags
     u64 tempSlot = count;  // src: GUESS (medium) scratch slot for emplace value
     int maxCount = 5;  // src: GUESS (high) displays at most 5 tags
@@ -446,14 +446,14 @@ void UI_bannerEntry::PopulateItemDetails() {
             Tag* tag = new Tag((void*)this);  // src: GUESS (medium) tag widget
             tempSlot = (u64)tag;
             UI_tag_SetRect((char*)tag, (const Vec4*)&blk);
-            Struct_141627120_tagInner* tagInner = ((Struct_141627120_tag*)tag)->unk58;  // src: GUESS (low) tag sub-object
-            if (tagInner->unkA8 != sixty) {
-                void* p = tagInner->unkD8;  // src: GUESS (medium)
+            Struct_141627120_tagInner* tagInner = ((Struct_141627120_tag*)tag)->label;  // src: GUESS (low) tag sub-object
+            if (tagInner->fontSize != sixty) {
+                void* p = tagInner->cachedText;  // src: GUESS (medium)
                 if (p) {
                     GRefCountNTSImpl_Release(p);
                 }
-                tagInner->unkD8 = nullptr;
-                tagInner->unkA8 = 60.0f;
+                tagInner->cachedText = nullptr;
+                tagInner->fontSize = 60.0f;
             }
             const Str* tagStr = (const Str*)((char*)tags.first + offset);  // src: GUESS (medium) current tag string
             const char* tagCStr = (const char*)tagStr;  // src: GUESS (medium) C string view of tag

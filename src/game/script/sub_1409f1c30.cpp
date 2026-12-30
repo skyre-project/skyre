@@ -10,7 +10,7 @@ namespace {
 // Struct_1409f1c30_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f1c30_refPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f1c30_refPtr) == 0xC, "Struct_1409f1c30_refPtr layout");
 }
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_1409f1c30_data_el) == 0x10, "Struct_1409f1c30_data_e
 namespace {
 // Struct_1409f1c30_newSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409f1c30_newSlot {
-    unsigned int unk00;                 // 00
+    unsigned int priority;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
-    Struct_1409f1c30_refPtr* unk08;     // 08
+    Struct_1409f1c30_refPtr* item;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f1c30_newSlot) == 0x10, "Struct_1409f1c30_newSlot layout");
 }
@@ -62,12 +62,12 @@ extern "C" bool sub_1409f1c30(clib::BSTArray<void>* heap /* src: GUESS (medium) 
     unsigned index = BSTArrayBase_AddUninitialized(&heap->size, &functor, heap->capacity, 0x10);  // src: GUESS (medium) new slot index, 0xFFFFFFFF on failure
     if (index != 0xFFFFFFFFu) {
         Struct_1409f1c30_newSlot* newSlot = &((Struct_1409f1c30_newSlot*)heap->data)[(unsigned long long)index];  // src: GUESS (medium)
-        newSlot->unk00 = elem->unk00;
+        newSlot->priority = elem->priority;
         newSlot->unk04 = elem->unk04;
-        newSlot->unk08 = elem->unk08;
-        Struct_1409f1c30_refPtr* refPtr = elem->unk08;  // src: GUESS (medium) intrusive refcounted object
+        newSlot->item = elem->item;
+        Struct_1409f1c30_refPtr* refPtr = elem->item;  // src: GUESS (medium) intrusive refcounted object
         if (refPtr)
-            _InterlockedIncrement((volatile long*)&refPtr->unk08);
+            _InterlockedIncrement((volatile long*)&refPtr->refCount);
     }
     bool grew = (index != 0xFFFFFFFFu);  // src: GUESS (high)
     if (grew) {

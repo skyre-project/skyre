@@ -31,7 +31,7 @@ namespace {
 // Struct_140155640_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140155640_p {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long baseEffect;  // 10  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140155640_p_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140155640_p_b {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long baseEffect;  // 10  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_140155640_p_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140155640_p_c {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long baseEffect;  // 10  src: GUESS (medium)
 };
 }
 
@@ -55,7 +55,7 @@ namespace {
 // Struct_140155640_p_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140155640_p_d {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long baseEffect;  // 10  src: GUESS (medium)
 };
 }
 
@@ -63,7 +63,7 @@ namespace {
 // Struct_140155640_x: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140155640_x {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long baseEffect;  // 10  src: GUESS (medium)
 };
 }
 
@@ -80,9 +80,9 @@ namespace {
 // Struct_140155640_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140155640_obj {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B;  // 6B
+    unsigned char flags;  // 6B  src: GUESS (low)
     unsigned char _pad_6C[0x44];
-    float unkB0;  // B0
+    float chargeTime;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140155640_obj) == 0xB4, "Struct_140155640_obj layout");
 }
@@ -358,27 +358,27 @@ float SpellItem::GetChargeTime() {
                 float f;
                 Struct_140155640_obj* obj;  // src: GUESS (medium) child object
 
-                obj = (Struct_140155640_obj*)((Struct_140155640_p*)(p[-2]))->unk10;
-                if ((obj->unk6B & 1) == 0) {
-                    f = obj->unkB0;
+                obj = (Struct_140155640_obj*)((Struct_140155640_p*)(p[-2]))->baseEffect;
+                if ((obj->flags & 1) == 0) {
+                    f = obj->chargeTime;
                     best = (best < f) ? f : best;
                 }
 
-                obj = (Struct_140155640_obj*)((Struct_140155640_p_b*)(p[-1]))->unk10;
-                if ((obj->unk6B & 1) == 0) {
-                    f = obj->unkB0;
+                obj = (Struct_140155640_obj*)((Struct_140155640_p_b*)(p[-1]))->baseEffect;
+                if ((obj->flags & 1) == 0) {
+                    f = obj->chargeTime;
                     best = (best < f) ? f : best;
                 }
 
-                obj = (Struct_140155640_obj*)((Struct_140155640_p_c*)p[0])->unk10;
-                if ((obj->unk6B & 1) == 0) {
-                    f = obj->unkB0;
+                obj = (Struct_140155640_obj*)((Struct_140155640_p_c*)p[0])->baseEffect;
+                if ((obj->flags & 1) == 0) {
+                    f = obj->chargeTime;
                     best = (best < f) ? f : best;
                 }
 
-                obj = (Struct_140155640_obj*)((Struct_140155640_p_d*)p[1])->unk10;
-                if ((obj->unk6B & 1) == 0) {
-                    f = obj->unkB0;
+                obj = (Struct_140155640_obj*)((Struct_140155640_p_d*)p[1])->baseEffect;
+                if ((obj->flags & 1) == 0) {
+                    f = obj->chargeTime;
                     best = (best < f) ? f : best;
                 }
 
@@ -391,8 +391,8 @@ float SpellItem::GetChargeTime() {
             unsigned rem = count - done;  // src: GUESS (low) remaining tail entries
             long long* p = (long long*)(&((unsigned long long*)base)[(unsigned long long)done]);  // src: GUESS (low) tail cursor
             do {
-                Struct_140155640_obj* obj = (Struct_140155640_obj*)((Struct_140155640_x*)(*p))->unk10;  // src: GUESS (medium) child object
-                if ((obj->unk6B & 1) == 0) {
+                Struct_140155640_obj* obj = (Struct_140155640_obj*)((Struct_140155640_x*)(*p))->baseEffect;  // src: GUESS (medium) child object
+                if ((obj->flags & 1) == 0) {
                     float f = ((EffectSetting*)obj)->data.spellmakingChargeTime;
                     best = (best < f) ? f : best;
                 }

@@ -143,8 +143,8 @@ struct Struct_1414c39f0_node {
     char nodeFlag;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
     Struct_1414c39f0_node_unk08* unk08;  // 08
-    void* unk10;                         // 10
-    Struct_1414c39f0_node* unk18;        // 18
+    void* query;                         // 10  src: GUESS (medium)
+    Struct_1414c39f0_node* next;        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c39f0_node) == 0x20, "Struct_1414c39f0_node layout");
 }
@@ -153,7 +153,7 @@ namespace {
 struct Struct_1414c39f0_out {
     void* stream;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
-    char unk10;                         // 10
+    char isSuccess;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1414c39f0_out) == 0x18, "Struct_1414c39f0_out layout");
@@ -404,7 +404,7 @@ unsigned int BSTCommonLLMessageQueue::SerializeLockedNodeList(void* outCtx__p) {
     _mm_mfence();
     node = (Struct_1414c39f0_node*)(*(char**)&this->head);
     if (node) {
-        status = out->unk10;
+        status = out->isSuccess;
         do {
             if (!status) goto LABEL_33;
             stream = (BSMemStorage*)out->stream;
@@ -440,7 +440,7 @@ unsigned int BSTCommonLLMessageQueue::SerializeLockedNodeList(void* outCtx__p) {
         LABEL_18:
             wroteByte = 0;
         LABEL_19:
-            child = (BSScript__Internal__IFuncCallQuery*)node->unk10;
+            child = (BSScript__Internal__IFuncCallQuery*)node->query;
             if (wroteByte) {
                 flagValue = child != 0;
                 if (stream->useStreamBuffer && stream->streamBuffer) {
@@ -465,12 +465,12 @@ unsigned int BSTCommonLLMessageQueue::SerializeLockedNodeList(void* outCtx__p) {
                 childOk = BSScript_Internal_IFuncCallQuery_WriteQuery(child, stream, extra);
             }
             if (!childOk) goto LABEL_33;
-            out->unk10 = 1;
+            out->isSuccess = 1;
             status = 1;
-            node = node->unk18;
+            node = node->next;
             continue;
         LABEL_33:
-            out->unk10 = 0;
+            out->isSuccess = 0;
             break;
         } while (node);
     }

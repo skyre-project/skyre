@@ -10,7 +10,7 @@ namespace {
 // Struct_140575240_e_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140575240_e_2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char nextElement[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140575240_e_2) == 0x48, "Struct_140575240_e_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140575240_dstArr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140575240_dstArr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140575240_dstArr) == 0x14, "Struct_140575240_dstArr layout");
 }
@@ -48,7 +48,7 @@ struct Opaque_140575240_blk;
 namespace {
 // Struct_140575240_srcArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140575240_srcArr {
-    void* unk00;  // 00
+    void* documents;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -77,13 +77,13 @@ struct ArrFunctor {
 }
 
 extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (high) */, Struct_140575240* dstArr /* src: GUESS (high) */) {
-    unsigned* dstCount = &((Struct_140575240_dstArr*)dstArr)->unk10;  // src: GUESS (medium)
+    unsigned* dstCount = &((Struct_140575240_dstArr*)dstArr)->count;  // src: GUESS (medium)
     unsigned srcCount = srcArr->count;  // src: GUESS (medium)
 
     if (*dstCount >= srcCount) {
         unsigned copied = 0;  // src: GUESS (medium)
         if (srcCount) {
-            char* src = (char*)srcArr->unk00;
+            char* src = (char*)srcArr->documents;
             char* end = src + ((unsigned long long)srcCount << 6);
             if (src != end) {
                 do {
@@ -145,7 +145,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
                 FreeBlockAndNull(e);
                 FreeBlockAndNull((char*)e - 0x10);
                 FreeBlockAndNull((char*)e - 0x20);
-                e = (Struct_140575240_e*)((Struct_140575240_e_2*)e)->unk40;
+                e = (Struct_140575240_e*)((Struct_140575240_e_2*)e)->nextElement;
             } while (--n);
             *dstCount = srcCount;
             return 1;
@@ -163,7 +163,7 @@ extern "C" char sub_140575240(Struct_140575240_srcArr* srcArr /* src: GUESS (hig
         unsigned i = 0;
         unsigned n = srcArr->count;
         if (n) {
-            char* src = (char*)srcArr->unk00;
+            char* src = (char*)srcArr->documents;
             char* end = src + ((unsigned long long)n << 6);
             if (src != end) {
                 do {

@@ -25,7 +25,7 @@ namespace {
 // Struct_14158eaf0_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14158eaf0_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158eaf0_refObj) == 0x10, "Struct_14158eaf0_refObj layout");
 }
@@ -40,10 +40,10 @@ namespace {
 // Struct_14158eaf0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158eaf0_table {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long entries;           // 08  src: GUESS (low)
+    unsigned long long slots;           // 10  src: GUESS (low)
+    unsigned long long indices;           // 18  src: GUESS (low)
+    unsigned long long refObject;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158eaf0_table) == 0x28, "Struct_14158eaf0_table layout");
 }
@@ -54,12 +54,12 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void* sub_14158eaf0(Struct_14158eaf0_table* table /* src: GUESS (medium) */, Opaque_14158eaf0_refObj* refObj /* src: GUESS (medium) */) {
     table->unk00 = 0;
-    table->unk08 = 0;
-    table->unk10 = 0;
-    table->unk18 = 0;
-    table->unk20 = (unsigned long long)refObj;
+    table->entries = 0;
+    table->slots = 0;
+    table->indices = 0;
+    table->refObject = (unsigned long long)refObj;
     if (refObj)
-        _InterlockedIncrement((volatile long*)((Struct_14158eaf0_refObj*)refObj)->unk08);  // refcount at +8
+        _InterlockedIncrement((volatile long*)((Struct_14158eaf0_refObj*)refObj)->refCount);  // refcount at +8
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14158eaf0_block1* block1 = (Struct_14158eaf0_block1*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xBFFF4ull, 0, false);  // src: GUESS (medium)
@@ -76,7 +76,7 @@ extern "C" void* sub_14158eaf0(Struct_14158eaf0_table* table /* src: GUESS (medi
     } else {
         block1 = 0;
     }
-    table->unk08 = (unsigned long long)block1;
+    table->entries = (unsigned long long)block1;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14158eaf0_block2* block2 = (Struct_14158eaf0_block2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xFFFF0ull, 0, false);  // src: GUESS (medium)
@@ -91,9 +91,9 @@ extern "C" void* sub_14158eaf0(Struct_14158eaf0_table* table /* src: GUESS (medi
     } else {
         block2 = 0;
     }
-    table->unk10 = (unsigned long long)block2;
+    table->slots = (unsigned long long)block2;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    table->unk18 = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x5FFFAull, 0, false);  // src: GUESS (low)
+    table->indices = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x5FFFAull, 0, false);  // src: GUESS (low)
     return table;  // src: GUESS (low)
 }

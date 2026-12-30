@@ -8,7 +8,7 @@ namespace {
 // Struct_140383a40_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140383a40_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long mappedValue;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140383a40_entry) == 0x10, "Struct_140383a40_entry layout");
 }
@@ -17,11 +17,11 @@ namespace {
 // Struct_140383a40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140383a40_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int freeIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383a40_self) == 0x28, "Struct_140383a40_self layout");
 }
@@ -33,30 +33,30 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140383a40(Struct_140383a40_self* self) {
     try {
-        Struct_140383a40_entry* entry = (Struct_140383a40_entry*)self->unk20;  // src: GUESS (medium) array base pointer
+        Struct_140383a40_entry* entry = (Struct_140383a40_entry*)self->entries;  // src: GUESS (medium) array base pointer
         if (entry) {
-            int remaining = self->unk04;  // src: GUESS (medium) element count
+            int remaining = self->capacity;  // src: GUESS (medium) element count
             if (remaining) {
                 do {
                     --remaining;
-                    if (entry->unk08) {
+                    if (entry->mappedValue) {
                         ((void (*)(char*, char*))EmptyFunction_84ee0)((char*)entry, (char*)entry);
-                        entry->unk08 = 0;
+                        entry->mappedValue = 0;
                         BSFixedString_Release(entry);
                     }
                     ++entry;
                 } while (remaining);
-                entry = (Struct_140383a40_entry*)self->unk20;
+                entry = (Struct_140383a40_entry*)self->entries;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-            *(long long*)&self->unk04 = 0;
-            self->unk20 = 0;
-            self->unk0C = 0;
+            *(long long*)&self->capacity = 0;
+            self->entries = 0;
+            self->freeIndex = 0;
         } else {
-            *(long long*)&self->unk04 = 0;
-            self->unk0C = 0;
+            *(long long*)&self->capacity = 0;
+            self->freeIndex = 0;
         }
     } catch (...) {
         throw;

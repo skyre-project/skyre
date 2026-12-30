@@ -12,7 +12,7 @@ namespace {
 // Struct_140511e10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140511e10_p {
     unsigned char _pad_0[0x28];
-    Struct_140511e10_owner* unk28;  // 28
+    Struct_140511e10_owner* terrainChunk;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511e10_p) == 0x30, "Struct_140511e10_p layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_140511e10_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140511e10_p_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x60];
     float unk78;  // 78
     unsigned char _pad_7C[0x4];
@@ -33,7 +33,7 @@ namespace {
 // Struct_140511e10_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511e10_entryPtr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511e10_entryPtr) == 0x10, "Struct_140511e10_entryPtr layout");
 }
@@ -43,9 +43,9 @@ struct Struct_140511e10_ctx;
 namespace {
 // Struct_140511e10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511e10_ctx {
-    void* unk00;                        // 00
-    unsigned char unk08[0x184];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18C;                // 18C
+    void* stream;                        // 00  src: GUESS (medium)
+    unsigned char lineBuffer[0x184];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int minRefCount;                // 18C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511e10_ctx) == 0x190, "Struct_140511e10_ctx layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140511e10_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511e10_owner {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* node;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140511e10_owner) == 0x20, "Struct_140511e10_owner layout");
 }
@@ -133,20 +133,20 @@ void BGSBtrDB__OutputModelInfoFunctor::sub_140511e10(void* ctxSlot__p) {
         do {
             Struct_140511e10_entryPtr* entryPtr = (Struct_140511e10_entryPtr*)((char**)table->entries)[entryIdx];  // src: GUESS (medium)
             if (entryPtr && (char*)entryPtr != g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry) {
-                unsigned int entryState = (entryPtr->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
+                unsigned int entryState = (entryPtr->flags & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
                 if ((entryState & 0xEFFFFFFFu) == 0) {
                     EntryPtr entryGuard(((char**)table->entries)[entryIdx]);  // src: GUESS (low)
                     Struct_140511e10_ctx* ctx = ctxSlot->context;  // src: GUESS (medium)
-                    Struct_140511e10_owner* owner = ((Struct_140511e10_p*)entryGuard.p)->unk28;  // src: GUESS (low)
-                    NodePtr nodeRef((char*)owner->unk18);  // src: GUESS (low)
-                    unsigned int refCount = ((Struct_140511e10_p_2*)nodeRef.p)->unk08;  // src: GUESS (medium)
-                    if (refCount > ctx->unk18C) {
-                        const char* nodeName = ((Struct_140511e10_p_2*)nodeRef.p)->unk10;  // src: GUESS (medium)
+                    Struct_140511e10_owner* owner = ((Struct_140511e10_p*)entryGuard.p)->terrainChunk;  // src: GUESS (low)
+                    NodePtr nodeRef((char*)owner->node);  // src: GUESS (low)
+                    unsigned int refCount = ((Struct_140511e10_p_2*)nodeRef.p)->refCount;  // src: GUESS (medium)
+                    if (refCount > ctx->minRefCount) {
+                        const char* nodeName = ((Struct_140511e10_p_2*)nodeRef.p)->name;  // src: GUESS (medium)
                         if (!nodeName)
                             nodeName = "unnamed node";
-                        crt_sprintf_s_18990((char*)&ctx->unk08, 0x184, "\t%4d\t%s\t%.02f\r\n", refCount, nodeName, ((Struct_140511e10_p_2*)nodeRef.p)->unk78);  // src: GUESS (low)
-                        if (ctx->unk00)
-                            NiBinaryStream_PutS(ctx->unk00, (char*)&ctx->unk08);
+                        crt_sprintf_s_18990((char*)&ctx->lineBuffer, 0x184, "\t%4d\t%s\t%.02f\r\n", refCount, nodeName, ((Struct_140511e10_p_2*)nodeRef.p)->unk78);  // src: GUESS (low)
+                        if (ctx->stream)
+                            NiBinaryStream_PutS(ctx->stream, (char*)&ctx->lineBuffer);
                     }
                 }
             }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1412a2870_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412a2870_v4 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -28,7 +28,7 @@ namespace {
 // Struct_1412a2870_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a2870_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* callable;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x68];
     void* unk78;  // 78
     unsigned char _pad_80[0x440];
@@ -61,14 +61,14 @@ struct Cleanup {
 extern "C" void** sub_1412a2870(Struct_1412a2870_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412a0270* newCallback = (Struct_1412a0270*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Wallet_PurchasePreviewResult_bnet_HttpResponseInfo_vftable;
-    void* unk08 = self->unk08;
+    void* unk08 = self->callable;
     Cb t1;
     Cb t2;
     unsigned edi;
     void** movedPair;
     void* copy;
     if (unk08) {
-        movedPair = (void**)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)unk08 + 0x10))(unk08, &t2, ((Struct_1412a2870_v4*)newCallback)->unk18, 0x60, 0);
+        movedPair = (void**)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)unk08 + 0x10))(unk08, &t2, ((Struct_1412a2870_v4*)newCallback)->inlineStorage, 0x60, 0);
         edi = 4;
         copy = *movedPair;
     } else {

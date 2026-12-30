@@ -8,9 +8,9 @@ namespace {
 struct Struct_141481ab0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    void* callback;                        // 28  src: GUESS (medium)
+    unsigned char callbackDeleter[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* observable;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0xC0];
     unsigned char unk108[0x1028];       // 108  src: SHAPE (embedded object: address only)
     unsigned char unk1130[0x1020];      // 1130  src: SHAPE (embedded object: address only)
@@ -30,18 +30,18 @@ extern "C" char DAT_141afd3e0[];
 extern "C" void* sub_141481ab0(Struct_141481ab0_self* self) {
     try {
         self->unk00 = DAT_141b20a88;
-        self->unk40 = DAT_141b20ac8;
-        bnet_Subscription_Detach((char*)&self->unk40);
+        self->observable = DAT_141b20ac8;
+        bnet_Subscription_Detach((char*)&self->observable);
         self->unk2150 = 0;
         bnet_Buffer_Close_61830((char*)&self->unk1130);
         bnet_Buffer_Close_61830((char*)&self->unk108);
-        self->unk40 = bnet_impl_Observable_AsyncOperation_vftable;
-        bnet_Subscription_Detach((char*)&self->unk40);
+        self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+        bnet_Subscription_Detach((char*)&self->observable);
         self->unk00 = bnet_BaseCallbackJob_SecureSocket_vftable;
-        void (*f)(void*) = *(void (**)(void*))(&self->unk30);
+        void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (f)
-            f(self->unk28);
-        self->unk28 = 0;
+            f(self->callback);
+        self->callback = 0;
         self->unk00 = bnet_Job_vftable;
         return bnet_Job_vftable;
     } catch (...) {

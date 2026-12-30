@@ -35,7 +35,7 @@ namespace {
 // Struct_140dc35e0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc35e0_v4 {
     unsigned char _pad_0[0xF0];
-    Struct_140dc35e0_unkF0* unkF0;  // F0
+    Struct_140dc35e0_unkF0* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
 };
 static_assert(sizeof(Struct_140dc35e0_v4) == 0xF8, "Struct_140dc35e0_v4 layout");
 }
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140dc35e0_a1) == 0x40, "Struct_140dc35e0_a1 layout")
 namespace {
 // Struct_140dc35e0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc35e0_v10 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* focusedCharacter;  // 08  src: GUESS (low)
 };
@@ -67,7 +67,7 @@ namespace {
 // Struct_140dc35e0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc35e0_v11 {
     Struct_140dc35e0_unk00* unk00;      // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140dc35e0_v11) == 0x10, "Struct_140dc35e0_v11 layout");
@@ -93,7 +93,7 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
     if (unk30) {
         char* movieBase = (char*)unk30;
         unsigned int controllerIndex = 0;
-        if (unk30->unkF0->unk558 == 1 && fnCall->NArgs >= 1) {
+        if (unk30->StringContext_pContext->unk558 == 1 && fnCall->NArgs >= 1) {
             char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
             unsigned int indexValue = ((unsigned int (*)(char*, char*))GASValue_ToUInt32)(argumentSlot, (char*)unk30);
             movieBase = fnCall->Env;
@@ -106,8 +106,8 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
         if (focusedProxy) {
             Struct_140dc35e0_v11* focusedCharacter = (Struct_140dc35e0_v11*)focusedProxy->focusedCharacter;
             if (focusedCharacter) {
-                ++focusedCharacter->unk08;
-                ++focusedCharacter->unk08;
+                ++focusedCharacter->refCount;
+                ++focusedCharacter->refCount;
                 GRefCountNTSImpl_Release((char*)focusedCharacter);
                 if ((*(unsigned int (**)(void*))(focusedCharacter->unk00)->unk160)(focusedCharacter) == 4) {
                     long long x = (*(long long (**)(void*))(focusedCharacter->unk00)->unk2F8)(focusedCharacter);
@@ -115,7 +115,7 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
                 }
                 return GRefCountNTSImpl_Release((char*)focusedCharacter);
             } else {
-                if ((focusedProxy->unk00)-- == 1) {
+                if ((focusedProxy->refCount)-- == 1) {
                     GMemoryHeap* o = GMemory_pGlobalHeap;
                     result = ((long long (*)(void*, void*))o->vtbl->Free)(o, focusedProxy);
                 }

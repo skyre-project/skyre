@@ -10,9 +10,9 @@ struct Struct_141055d90_self {
     unsigned long long unk08;           // 08
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned long long arrayStorage;           // 18  src: GUESS (low)
+    unsigned int arrayCount;                 // 20  src: GUESS (low)
+    unsigned int arrayCapacity;                 // 24  src: GUESS (low)
     unsigned char unk28;                // 28
     unsigned char _pad_29[0x1];
     unsigned short unk2A;  // 2A
@@ -40,9 +40,9 @@ __int64 bhkRigidBodyCinfo::Construct_141055d90() {
     SKD_FN(141055d90);
     Struct_141055d90_self* self /* src: GUESS (high) */ = (Struct_141055d90_self*)this;
     // Zero the header and bookkeeping fields first.
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk24 = 0x80000000u;
+    self->arrayStorage = 0;
+    self->arrayCount = 0;
+    self->arrayCapacity = 0x80000000u;
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 1;

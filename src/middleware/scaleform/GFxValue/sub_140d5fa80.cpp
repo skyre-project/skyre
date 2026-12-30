@@ -40,7 +40,7 @@ namespace {
 // Struct_140d5fa80_records_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d5fa80_records_el {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int color;  // 04  src: GUESS (medium)
 };
 }
 
@@ -57,9 +57,9 @@ namespace {
 // Struct_140d5fa80_colorsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5fa80_colorsObj {
     unsigned char _pad_0[0x20];
-    Struct_140d5fa80_unk20* unk20;  // 20
+    Struct_140d5fa80_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    long long unk70;                    // 70
+    long long elements;                    // 70  src: GUESS (medium)
     int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
@@ -81,10 +81,10 @@ namespace {
 // Struct_140d5fa80_alphasObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5fa80_alphasObj {
     unsigned char _pad_0[0x20];
-    Struct_140d5fa80_unk20* unk20;  // 20
+    Struct_140d5fa80_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    long long unk70;                    // 70
-    int unk78;                          // 78
+    long long elements;                    // 70  src: GUESS (medium)
+    int elementCount;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d5fa80_alphasObj) == 0x80, "Struct_140d5fa80_alphasObj layout");
@@ -144,13 +144,13 @@ extern "C" void sub_140d5fa80(GASFnCall* call /* src: GUESS (low) */, char* fill
         Struct_140d5fa80_colorsObj* colorsObj = (Struct_140d5fa80_colorsObj*)GASValue_ToObject(GASFnCall_Arg(call, 1), (long long*)call->Env);
         if (colorsObj) {
             typedef unsigned int(__fastcall * GetTypeFn)(long long);
-            if ((*(GetTypeFn*)(colorsObj->unk20)->unk10)((long long)&colorsObj->unk20) == 7 && call->NArgs > 2) {
+            if ((*(GetTypeFn*)(colorsObj->objectInterface)->unk10)((long long)&colorsObj->objectInterface) == 7 && call->NArgs > 2) {
                 Struct_140d5fa80_alphasObj* alphasObj = (Struct_140d5fa80_alphasObj*)GASValue_ToObject(GASFnCall_Arg(call, 2), (long long*)call->Env);
-                if (alphasObj && (*(GetTypeFn*)(alphasObj->unk20)->unk10)((long long)&alphasObj->unk20) == 7 && call->NArgs > 3) {
+                if (alphasObj && (*(GetTypeFn*)(alphasObj->objectInterface)->unk10)((long long)&alphasObj->objectInterface) == 7 && call->NArgs > 3) {
                     Struct_140d5fa80_alphasObj* ratiosObj = (Struct_140d5fa80_alphasObj*)GASValue_ToObject(GASFnCall_Arg(call, 3), (long long*)call->Env);
-                    if (ratiosObj && (*(GetTypeFn*)(ratiosObj->unk20)->unk10)((long long)&ratiosObj->unk20) == 7 && call->NArgs > 4) {
+                    if (ratiosObj && (*(GetTypeFn*)(ratiosObj->objectInterface)->unk10)((long long)&ratiosObj->objectInterface) == 7 && call->NArgs > 4) {
                         int count = colorsObj->count;
-                        if (count > 0 && count == alphasObj->unk78 && count == ratiosObj->unk78) {
+                        if (count > 0 && count == alphasObj->elementCount && count == ratiosObj->elementCount) {
                             float mat[6];
                             float tmpMat[6];
                             GFxMatrix2D_SetIdentity((unsigned long long*)mat);
@@ -285,13 +285,13 @@ extern "C" void sub_140d5fa80(GASFnCall* call /* src: GUESS (low) */, char* fill
                                         unsigned int i = 0;
                                         size_t off = 0;
                                         do {
-                                            unsigned int col = (unsigned int)GASValue_ToUInt32(*(char**)(colorsObj->unk70 + off), (char*)call->Env) | 0xFF000000u;
-                                            float alpha = GASValue_ToNumber(*(Val**)(alphasObj->unk70 + off), (char*)call->Env);
+                                            unsigned int col = (unsigned int)GASValue_ToUInt32(*(char**)(colorsObj->elements + off), (char*)call->Env) | 0xFF000000u;
+                                            float alpha = GASValue_ToNumber(*(Val**)(alphasObj->elements + off), (char*)call->Env);
                                             float alphaScaled = (alpha * 255.0f) / 100.0f;
                                             if (alphaScaled > 255.0f) alphaScaled = 255.0f;
                                             if (alphaScaled < 0.0f) alphaScaled = 0.0f;
 
-                                            float ratio = GASValue_ToNumber(*(Val**)(ratiosObj->unk70 + off), (char*)call->Env);
+                                            float ratio = GASValue_ToNumber(*(Val**)(ratiosObj->elements + off), (char*)call->Env);
                                             if (ratio > 255.0f) ratio = 255.0f;
                                             if (ratio < 0.0f) ratio = 0.0f;
 
@@ -299,7 +299,7 @@ extern "C" void sub_140d5fa80(GASFnCall* call /* src: GUESS (low) */, char* fill
                                             off += 8;
                                             size_t idx = i++;
                                             records[idx * 8] = (char)(int)ratio;
-                                            ((Struct_140d5fa80_records_el*)records)[idx].unk04 = (col & 0xFFFFFFu) | ((unsigned int)(int64_t)alphaScaled << 24);
+                                            ((Struct_140d5fa80_records_el*)records)[idx].color = (col & 0xFFFFFFu) | ((unsigned int)(int64_t)alphaScaled << 24);
                                         } while ((int)i < colorsObj->count);
                                     }
                                     GFxFillStyle_SetGradientFill(fillStyle, gradType, gradData, (unsigned int*)mat);

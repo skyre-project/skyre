@@ -19,11 +19,11 @@ namespace {
 // Struct_140d54c00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d54c00_a1 {
     unsigned char _pad_0[0xC4];
-    int unkC4;  // C4
+    int viewAlignment;  // C4  src: GUESS (medium)
     unsigned char _pad_C8[0x24];
-    float unkEC;  // EC
+    float viewportShearY;  // EC  src: GUESS (low)
     unsigned char _pad_F0[0x4];
-    float unkF4;  // F4
+    float viewportShearX;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d54c00_a1) == 0xF8, "Struct_140d54c00_a1 layout");
 }
@@ -32,10 +32,10 @@ namespace {
 // Struct_140d54c00_st: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d54c00_st {
     unsigned char _pad_0[0x58];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
-    float unk64;                        // 64
+    float frameLeft;                        // 58  src: GUESS (medium)
+    float frameTop;                        // 5C  src: GUESS (medium)
+    float frameRight;                        // 60  src: GUESS (medium)
+    float frameBottom;                        // 64  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d54c00_st) == 0x68, "Struct_140d54c00_st layout");
 }
@@ -73,15 +73,15 @@ extern "C" long long sub_140d54c00(GFxMovieRoot* self) {
         int scaleMode = *(int*)&self->ViewScaleMode;
         Struct_140d54c00_st* st = (Struct_140d54c00_st*)unk38->pDataDef->pData;
         float viewWidth = (float)(self->Viewport_Left + self->Viewport_Width) * 20.0f - (float)self->Viewport_Left * 20.0f;
-        float frameWidth = st->unk60 - st->unk58;
-        float frameHeight = st->unk64 - st->unk5C;
+        float frameWidth = st->frameRight - st->frameLeft;
+        float frameHeight = st->frameBottom - st->frameTop;
         float viewHeight = (float)(self->Viewport_Top + self->Viewport_Height) * 20.0f - (float)self->Viewport_Top * 20.0f;
         switch (scaleMode) {
         case 0: {
             float unkA0 = self->Viewport_Scale;
             float scaledWidth = viewWidth * self->Viewport_AspectRatio * unkA0;
             float scaledHeight = unkA0 * viewHeight;
-            switch (((Struct_140d54c00_a1*)self)->unkC4) {
+            switch (((Struct_140d54c00_a1*)self)->viewAlignment) {
             case 0:
                 self->VisibleFrameRect = 20 * (int)((frameWidth * 0.5f - scaledWidth * 0.5f) / 20.0f);
                 {
@@ -226,18 +226,18 @@ LABEL_43:
         *(float*)&self->unkF0 = -self->VisibleFrameRect;
         self->unkFC = visibleFrameRectTop;
         self->ViewportMatrix_M_ = 0x3F800000;
-        *(unsigned*)&((Struct_140d54c00_a1*)self)->unkF4 = 0;
+        *(unsigned*)&((Struct_140d54c00_a1*)self)->viewportShearX = 0;
         *(unsigned int*)&self->unkF8 = 0x3F800000;
         float viewportScaleY = (float)self->Viewport_Height / (self->VisibleFrameRect_Bottom - self->VisibleFrameRect_Top);
         float viewportScaleX = (float)self->Viewport_Width / (self->VisibleFrameRect_Right - self->VisibleFrameRect);
         self->unkF8 = viewportScaleY * self->unkF8;
         *(float*)&self->ViewportMatrix_M_ = viewportScaleX;
-        float unkEC = viewportScaleX * ((Struct_140d54c00_a1*)self)->unkEC;
+        float unkEC = viewportScaleX * ((Struct_140d54c00_a1*)self)->viewportShearY;
         float scaledShearX = viewportScaleX * *(float*)&self->unkF0;
-        ((Struct_140d54c00_a1*)self)->unkEC = unkEC;
-        float unkF4 = viewportScaleY * ((Struct_140d54c00_a1*)self)->unkF4;
+        ((Struct_140d54c00_a1*)self)->viewportShearY = unkEC;
+        float unkF4 = viewportScaleY * ((Struct_140d54c00_a1*)self)->viewportShearX;
         float product = viewportScaleY * self->unkFC;
-        ((Struct_140d54c00_a1*)self)->unkF4 = unkF4;
+        ((Struct_140d54c00_a1*)self)->viewportShearX = unkF4;
         *(float*)&self->unkF0 = scaledShearX;
         self->unkFC = product;
         float sum = (float)self->Viewport_Left + scaledShearX;

@@ -21,7 +21,7 @@ namespace {
 // Struct_140b0de50_x50: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140b0de50_x50 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* footIkInfo;  // 40  src: GUESS (medium)
 };
 }
 
@@ -29,17 +29,17 @@ namespace {
 // Struct_140b0de50_x40: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140b0de50_x40 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30
-    unsigned char unk40[0x10];          // 40
-    unsigned char unk50[0x8];           // 50
+    unsigned char localNormalAxis[0x10];          // 30  src: GUESS (medium)
+    unsigned char localForwardAxis[0x10];          // 40  src: GUESS (medium)
+    unsigned char localUpAxis[0x8];           // 50  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b0de50_hit: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b0de50_hit {
-    char unk00;                         // 00
-    char unk01;                         // 01
+    char isPositiveHit;                         // 00  src: GUESS (medium)
+    char isNegativeHit;                         // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140b0de50_hit) == 0x8, "Struct_140b0de50_hit layout");
@@ -143,7 +143,7 @@ extern "C" void sub_140b0de50(hkbFootIkModifier* modifier /* src: GUESS (medium)
     const __m128 zero = _mm_setzero_ps();
     __m128* rotp = worldFromModel + 1;  // worldFromModel rotation
     // +0x45: world up = normalize(rotate(rotation, context up axis +0x50))
-    __m128 up = nrm(rot(*rotp, *(__m128*)&((Struct_140b0de50_x40*)(((Struct_140b0de50_x50*)(*(char**)((long long)*context + 0x50)))->unk40))->unk50[0]), zero);
+    __m128 up = nrm(rot(*rotp, *(__m128*)&((Struct_140b0de50_x40*)(((Struct_140b0de50_x50*)(*(char**)((long long)*context + 0x50)))->footIkInfo))->localUpAxis[0]), zero);
 
     int count = modifier->internalLegData.size;
     int bufSize = ((count << 4) + 0x7f) & 0xffffff80;  // [rbp+0xc0]
@@ -167,7 +167,7 @@ extern "C" void sub_140b0de50(hkbFootIkModifier* modifier /* src: GUESS (medium)
         __m128 side0 = nrm(_mm_sub_ps(_mm_mul_ps(SH(*upAxis, 0xc9), upD2), _mm_mul_ps(SH(*upAxis, 0xd2), upC9)), zero);  // [rsp+0x70]
         __m128 fwdSlot;  // [rsp+0x50]: fwd, later `side`
         if (!sub_140b0f310((long long)modifier, pts, count, &side0, upAxis, &fwdSlot))
-            fwdSlot = rot(*rotp, *(__m128*)&((Struct_140b0de50_x40*)(((Struct_140b0de50_x50*)(*(char**)((long long)*context + 0x50)))->unk40))->unk40[0]);
+            fwdSlot = rot(*rotp, *(__m128*)&((Struct_140b0de50_x40*)(((Struct_140b0de50_x50*)(*(char**)((long long)*context + 0x50)))->footIkInfo))->localForwardAxis[0]);
         __m128 fwd = fwdSlot;  // xmm7
 
         __m128 P = *hkbContext_getWorldUpWS((long long*)context);
@@ -225,18 +225,18 @@ extern "C" void sub_140b0de50(hkbFootIkModifier* modifier /* src: GUESS (medium)
                     ++o;
                 }
                 bool resolved = false;
-                if (!hit->unk00 && !hit->unk01) {
+                if (!hit->isPositiveHit && !hit->isNegativeHit) {
                     side = up;  // +0x81b: movaps xmm6, xmm9
                     resolved = true;
                 }
                 if (!resolved) {
                     __m128 a, b;
-                    if (hit->unk00 && !hit->unk01) {  // +0x840
+                    if (hit->isPositiveHit && !hit->isNegativeHit) {  // +0x840
                         a = hp[0];
                         b = *worldFromModel;
                     } else {  // +0x82b
                         b = hp[1];
-                        a = hit->unk00 ? hp[0] : *worldFromModel;
+                        a = hit->isPositiveHit ? hp[0] : *worldFromModel;
                     }
                     float cc = modifier->sidewaysAlignFraction;
                     __m128 D = nrm(_mm_sub_ps(a, b), zero);  // [rbp-0x70]
@@ -271,12 +271,12 @@ extern "C" void sub_140b0de50(hkbFootIkModifier* modifier /* src: GUESS (medium)
             if (x >= kFloat_0p001)  // comiss; jae -> cross product
                 *outAxis = _mm_sub_ps(_mm_mul_ps(SH(side, 0xc9), SH(fwd, 0xd2)), _mm_mul_ps(SH(side, 0xd2), SH(fwd, 0xc9)));
             else
-                *outAxis = rot(*rotp, *(__m128*)&((Struct_140b0de50_x40*)(((Struct_140b0de50_x50*)(*(char**)((long long)*context + 0x50)))->unk40))->unk30[0]);
+                *outAxis = rot(*rotp, *(__m128*)&((Struct_140b0de50_x40*)(((Struct_140b0de50_x50*)(*(char**)((long long)*context + 0x50)))->footIkInfo))->localNormalAxis[0]);
             *outAxis = nrm(*outAxis, zero);
         }
     } else {
         if (!sub_140b0ec40((long long)modifier, pts, count, upAxis, outAxis))
-            *outAxis = rot(*rotp, *(__m128*)&((Struct_140b0de50_x40*)(((Struct_140b0de50_x50*)(*(char**)((long long)*context + 0x50)))->unk40))->unk30[0]);
+            *outAxis = rot(*rotp, *(__m128*)&((Struct_140b0de50_x40*)(((Struct_140b0de50_x50*)(*(char**)((long long)*context + 0x50)))->footIkInfo))->localNormalAxis[0]);
     }
 
     // +0xd1f: give the point buffer back

@@ -10,7 +10,7 @@ namespace {
 // Struct_140999330_v17: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140999330_v17 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int targetKey;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
     unsigned int unk18;  // 18
 };
@@ -20,7 +20,7 @@ namespace {
 // Struct_140999330_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140999330_data_el {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
+    unsigned int replacementIndex;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x14];        // 24
 };
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140999330_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140999330_unk08 {
     unsigned char _pad_0[0xDF];
-    unsigned char unkDF;  // DF
+    unsigned char questType;  // DF  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140999330_unk08) == 0xE0, "Struct_140999330_unk08 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140999330_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140999330_v11 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long owningQuest;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140999330_v11) == 0x10, "Struct_140999330_v11 layout");
 }
@@ -175,8 +175,8 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
         u.arr.size = sz;
 
         Struct_140999330_v11* ptr = data->ptr;
-        unsigned long long unk08 = ptr->unk08;
-        if (unk08 && data->state == 1 && (g_BGSQuestObjective_SetState_flag || ((Struct_140999330_unk08*)ptr->unk08)->unkDF != 6)) {
+        unsigned long long unk08 = ptr->owningQuest;
+        if (unk08 && data->state == 1 && (g_BGSQuestObjective_SetState_flag || ((Struct_140999330_unk08*)ptr->owningQuest)->questType != 6)) {
             TempBuf objectiveText;
             objectiveText.ptr = nullptr;
             objectiveText.len = 0;
@@ -229,7 +229,7 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
             uint64_t position = (uint64_t)count * 0x38;
             do {
                 char* objectData = object->data;
-                uint32_t searchedKey = *(uint32_t*)&((Struct_140999330_v17*)((char*)objectData + position))->unk08;
+                uint32_t searchedKey = *(uint32_t*)&((Struct_140999330_v17*)((char*)objectData + position))->targetKey;
                 uint32_t bucketIndex = (*(uint32_t (**)(ScrapMap*, uint32_t))((Struct_140999330_vftable*)u.map.vftable)->unk08)(&u.map, searchedKey);
                 ScrapNode* next = u.map.buckets[bucketIndex];
                 if (next) {
@@ -238,11 +238,11 @@ extern "C" void sub_140999330(TargetList* object /* src: GUESS (low) */, InputAr
                         if (!next)
                             goto LABEL_32;
                     }
-                    *(uint32_t*)&((Struct_140999330_data_el*)object->data)[next->val].unk20 = count;
+                    *(uint32_t*)&((Struct_140999330_data_el*)object->data)[next->val].replacementIndex = count;
                     *(uint32_t*)&((Struct_140999330_v17*)((char*)objectData + position))->unk18 = 4;
                 }
             LABEL_32:
-                uint32_t insertedKey = *(uint32_t*)&((Struct_140999330_v17*)((char*)objectData + position))->unk08;
+                uint32_t insertedKey = *(uint32_t*)&((Struct_140999330_v17*)((char*)objectData + position))->targetKey;
                 uint64_t insertBucket = (*(uint32_t (**)(ScrapMap*, uint32_t))((Struct_140999330_vftable*)u.map.vftable)->unk08)(&u.map, insertedKey);
                 ScrapNode* reloadedNext = u.map.buckets[insertBucket];
                 if (reloadedNext) {

@@ -100,7 +100,7 @@ namespace {
 // Struct_141076280_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141076280_this {
     unsigned char _pad_0[0x371];
-    unsigned char unk371;               // 371
+    unsigned char isInitialized;               // 371  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141076280_this) == 0x372, "Struct_141076280_this layout");
 }
@@ -178,9 +178,9 @@ namespace {
 // Struct_141076280_sdCheck: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141076280_sdCheck {
     unsigned char _pad_0[0x18];
-    Struct_141076280_sdCheck_unk18* unk18; // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    Struct_141076280_sdCheck_unk18* skeleton; // 18  src: GUESS (low)
+    void* boneMapper;                        // 20  src: GUESS (low)
+    void* reverseMapper;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141076280_sdCheck) == 0x30, "Struct_141076280_sdCheck layout");
 }
@@ -233,15 +233,15 @@ namespace {
 struct Struct_141076280_sd3 {
     unsigned char _pad_0[0x20];
     void* warnMapper;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
+    void* reverseMapper;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141076280_sd3) == 0x30, "Struct_141076280_sd3 layout");
 }
 namespace {
 // Struct_141076280_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141076280_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* mappedValue;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141076280_entry) == 0x18, "Struct_141076280_entry layout");
@@ -415,21 +415,21 @@ namespace {
 // Struct_14106fcc0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14106fcc0_unk20 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char simpleMappings[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106fcc0_unk20) == 0x28, "Struct_14106fcc0_unk20 layout");
 }
 namespace {
 // Struct_14106fcc0_pName1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106fcc0_pName1 {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106fcc0_pName1) == 0x8, "Struct_14106fcc0_pName1 layout");
 }
 namespace {
 // Struct_14106fcc0_boneNames: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106fcc0_boneNames {
-    void* unk00;                        // 00
+    void* names;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -440,7 +440,7 @@ namespace {
 // Struct_14106fcc0_extra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106fcc0_extra {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
+    float radius;                        // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106fcc0_extra) == 0x8, "Struct_14106fcc0_extra layout");
 }
@@ -448,7 +448,7 @@ namespace {
 // Struct_14106fcc0_sub20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106fcc0_sub20 {
     unsigned char _pad_0[0x28];
-    int unk28;                          // 28
+    int mappingCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14106fcc0_sub20) == 0x30, "Struct_14106fcc0_sub20 layout");
@@ -467,7 +467,7 @@ namespace {
 struct Struct_14106fcc0_u358 {
     unsigned char _pad_0[0x18];
     void* skel;                        // 18  src: GUESS (low)
-    Struct_14106fcc0_u358_unk20* unk20; // 20
+    Struct_14106fcc0_u358_unk20* boneMapper; // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106fcc0_u358) == 0x28, "Struct_14106fcc0_u358 layout");
 }
@@ -478,14 +478,14 @@ struct Struct_14106fcc0_self {
     unsigned char _pad_0[0x68];
     void* rootNode;                        // 68
     unsigned char _pad_70[0x260];
-    unsigned char unk2D0[0x18];         // 2D0
+    unsigned char footIkLegs[0x18];         // 2D0  src: GUESS (medium)
     float unk2E8;                       // 2E8
     unsigned char _pad_2EC[0x6C];
     Struct_14106fcc0_u358* shareData;                       // 358
     unsigned char _pad_360[0x11];
-    unsigned char unk371;               // 371
+    unsigned char isInitialized;               // 371  src: GUESS (medium)
     unsigned char _pad_372[0xE];
-    bool unk380;                        // 380
+    bool hasFootIk;                        // 380  src: GUESS (medium)
     unsigned char _pad_381[0x7];
 };
 static_assert(sizeof(Struct_14106fcc0_self) == 0x388, "Struct_14106fcc0_self layout");
@@ -684,7 +684,7 @@ static_assert(sizeof(Struct_1410723d0_unk00) == 0x60, "Struct_1410723d0_unk00 la
 namespace {
 // Struct_1410723d0_track: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410723d0_track {
-    void* unk00;                        // 00
+    void* boneTransforms;                        // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410723d0_track) == 0x8, "Struct_1410723d0_track layout");
 }
@@ -697,7 +697,7 @@ namespace {
 struct Struct_1410723d0_item {
     Struct_1410723d0_unk00* unk00;                        // 00
     unsigned char _pad_8[0xC8];
-    void* unkD0;                        // D0
+    void* motor;                        // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410723d0_item) == 0xD8, "Struct_1410723d0_item layout");
 }
@@ -705,7 +705,7 @@ namespace {
 // Struct_1410723d0_skel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410723d0_skel {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* parentIndices;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
     int boneCount;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
@@ -716,7 +716,7 @@ namespace {
 // Struct_1410723d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410723d0_list {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* constraints;                        // 20  src: GUESS (medium)
     int count;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -737,14 +737,14 @@ struct Struct_1410723d0_self {
     Struct_1410723d0_list* list;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x298];
     void* poseMatch;                       // 2F0  src: GUESS (low)
-    unsigned char unk2F8[0x8];          // 2F8
+    unsigned char poseName[0x8];          // 2F8  src: GUESS (low)
     void* anim;                       // 300  src: GUESS (low)
     unsigned char _pad_308[0x50];
-    Struct_1410723d0_self_unk358* unk358; // 358
+    Struct_1410723d0_self_unk358* shareData; // 358  src: GUESS (medium)
     unsigned char _pad_360[0x11];
-    char unk371;                        // 371
+    char isInitialized;                        // 371  src: GUESS (medium)
     unsigned char _pad_372[0x7];
-    char unk379;                        // 379
+    char isBoneMatched;                        // 379  src: GUESS (low)
     unsigned char _pad_37A[0x6];
 };
 static_assert(sizeof(Struct_1410723d0_self) == 0x380, "Struct_1410723d0_self layout");
@@ -1330,13 +1330,13 @@ unsigned int bhkRagdollController::Init(NiNode* ownerNode /* src: GUESS (medium)
         Struct_141076280_entry* entry = (Struct_141076280_entry*)(g_bhkRagdollController_ptr + 0x18ULL * (hash & (g_bhkRagdollController_Init_int - 1)));
         if (entry->next != nullptr) {
             void* sentinel = g_bhkRagdollController_Init_ptr;
-            while ((const char*)entry->unk00 != keyStr) {
+            while ((const char*)entry->key != keyStr) {
                 entry = (Struct_141076280_entry*)entry->next;
                 if (entry == sentinel)
                     goto not_found;
             }
             volatile long* oldObj = *shareDataPtr;
-            volatile long* newObj = (volatile long*)entry->unk08;
+            volatile long* newObj = (volatile long*)entry->mappedValue;
             if (oldObj != newObj) {
                 if (newObj)
                     _InterlockedIncrement(newObj + 2);
@@ -1523,7 +1523,7 @@ rtti_done:
                     flts[9] = fSnapMaxAngularVelocity_RagdollAnim;
                     flts[10] = fSnapMaxLinearDistance_RagdollAnim;
                     flts[11] = fSnapMaxAngularDistance_RagdollAnim;
-                    ((Struct_141076280_this*)this)->unk371 = 1;
+                    ((Struct_141076280_this*)this)->isInitialized = 1;
 
                     uint8_t hasArms = 1;
                     Struct_140bf2450* skel = (Struct_140bf2450*)*(char**)((char*)*shareDataPtr + 0x18);
@@ -1559,8 +1559,8 @@ rtti_done:
             sub_141073a30((char*)this);
 
             Struct_141076280_sdCheck* sdCheck = (Struct_141076280_sdCheck*)*shareDataPtr;
-            if (!sdCheck->unk20 && !sdCheck->unk28) {
-                *((uint8_t*)sdCheck->unk18->unk28 + 8) = 0;
+            if (!sdCheck->boneMapper && !sdCheck->reverseMapper) {
+                *((uint8_t*)sdCheck->skeleton->unk28 + 8) = 0;
                 *(*(uint8_t**)(*(char**)((char*)*shareDataPtr + 0x10) + 0x28) + 8) = 0;
 
                 char mapDataA[128];
@@ -1618,7 +1618,7 @@ rtti_done:
                 Struct_141076280_sd3* mapperHolder = (Struct_141076280_sd3*)*shareDataPtr;
                 if (mapperHolder) {
                     Opaque_141076280_m20* warnMapper = (Opaque_141076280_m20*)mapperHolder->warnMapper;
-                    if (warnMapper && mapperHolder->unk28) {
+                    if (warnMapper && mapperHolder->reverseMapper) {
                         Struct_14106df60* instanceRef = this->ragdollInstance;
                         if (instanceRef) {
                             if (CheckMapperForWarnings(warnMapper, instanceRef)) {
@@ -1721,7 +1721,7 @@ void bhkRagdollController::ResetConstraintMotors() {
 // sub_1410792c0: resolve six Bip01 arm bone indices from the skeleton; clear flag if any missing; zero state fields.
 unsigned char bhkRagdollController::InitGrabIK() {
     SKD_FN(1410792c0);
-  unsigned char armBonesValid = ((Struct_141076280_this*)this)->unk371;  // src: GUESS (medium)
+  unsigned char armBonesValid = ((Struct_141076280_this*)this)->isInitialized;  // src: GUESS (medium)
   if (armBonesValid) {
     Struct_1410792c0* skeletonHolder = (Struct_1410792c0*)*(char**)&this->shareData;  // src: GUESS (low)
     Struct_140bf2450* skeletonRoot = (Struct_140bf2450*)skeletonHolder->unk18;  // src: GUESS (low)
@@ -1798,7 +1798,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
     TagScope_14106fcc0 tag(0x36);
 
     uint32_t count = boneNames->count;
-    if (!count || !((Struct_14106fcc0_self*)this)->unk371) {
+    if (!count || !((Struct_14106fcc0_self*)this)->isInitialized) {
         return;
     }
 
@@ -1817,7 +1817,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
     info.f40 = xm;
     info.f50 = fOriginalGroundHeightMS_FootIK;
 
-    ArrData* arr = reinterpret_cast<ArrData*>((char*)&((Struct_14106fcc0_self*)this)->unk2D0);
+    ArrData* arr = reinterpret_cast<ArrData*>((char*)&((Struct_14106fcc0_self*)this)->footIkLegs);
     int cap = arr->capAndFlags & 0x3FFFFFFF;
     if (cap < static_cast<int>(count)) {
         int newCap = cap * 2;
@@ -1852,7 +1852,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
         float minWeight = kFloat_0p4;
         float maxWeight = kFloat_0p7;
         do {
-            const char* str = *reinterpret_cast<const char**>((char*)boneNames->unk00 + ptrOff);
+            const char* str = *reinterpret_cast<const char**>((char*)boneNames->names + ptrOff);
             NiNode* node1;
             {
                 FixedStrTemp tmp(str);
@@ -1876,18 +1876,18 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
             NiCollisionObject* collisionC = (NiCollisionObject*)(node3 ? reinterpret_cast<char*>(node3->FindCollisionObject()) : nullptr);
 
             Struct_14106fcc0_extra* extra = (Struct_14106fcc0_extra*)bhkRagdollController_GetCapsuleBoneShapeInfo((char*)((Struct_14106fcc0_self*)this), node3);
-            float val = extra ? extra->unk04 : 0.0f;
+            float val = extra ? extra->radius : 0.0f;
             info.f6C = val + minWeight;
             float val2 = val + maxWeight;
             info.f70 = val2;
             ((Struct_14106fcc0_self*)this)->unk2E8 = val2;
 
             Struct_14106fcc0_pName1* pName1 = (Struct_14106fcc0_pName1*)(collisionA ? reinterpret_cast<void**>((char*)&collisionA->sceneObject->name) : &g_EmptyFS);
-            void* name1 = pName1->unk00;
+            void* name1 = pName1->name;
             Struct_14106fcc0_pName1* pName2 = (Struct_14106fcc0_pName1*)(collisionB ? reinterpret_cast<void**>((char*)&collisionB->sceneObject->name) : &g_EmptyFS);
-            void* name2 = pName2->unk00;
+            void* name2 = pName2->name;
             Struct_14106fcc0_pName1* pName3 = (Struct_14106fcc0_pName1*)(collisionC ? reinterpret_cast<void**>((char*)&collisionC->sceneObject->name) : &g_EmptyFS);
-            void* name3 = pName3->unk00;
+            void* name3 = pName3->name;
 
             if (name2 && name3 && collisionA != collisionB && collisionA != collisionC && collisionC != collisionB) {
                 info.idx0 = ((int (*)(Struct_140bf2450* a1, void* a2, int (*a3)(void*, void*)))hkaSkeletonUtils_findBoneWithName)(skel, name1, nullptr);
@@ -1901,13 +1901,13 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
             }
 
             Struct_14106fcc0_u358* skelHolder = ((Struct_14106fcc0_self*)this)->shareData;
-            Struct_14106fcc0_sub20* sub20 = (Struct_14106fcc0_sub20*)skelHolder->unk20;
+            Struct_14106fcc0_sub20* sub20 = (Struct_14106fcc0_sub20*)skelHolder->boneMapper;
             if (sub20) {
                 int j = 0;
-                if (sub20->unk28 > 0) {
+                if (sub20->mappingCount > 0) {
                     s64 off40 = 0;
                     do {
-                        char* arr20 = *reinterpret_cast<char**>((char*)((Struct_14106fcc0_unk20*)skelHolder->unk20)->unk20);
+                        char* arr20 = *reinterpret_cast<char**>((char*)((Struct_14106fcc0_unk20*)skelHolder->boneMapper)->simpleMappings);
                         if (*reinterpret_cast<uint16_t*>(arr20 + off40) == info.idx2) {
                             *reinterpret_cast<uint16_t*>(arr->data + byteOff + 0xC0) =
                                 *reinterpret_cast<uint16_t*>(arr20 + off40 + 2);
@@ -1915,7 +1915,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
                         }
                         ++j;
                         off40 += 0x40;
-                    } while (j < *(int*)&skelHolder->unk20->unk28);
+                    } while (j < *(int*)&skelHolder->boneMapper->unk28);
                 }
             }
 
@@ -1934,7 +1934,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
             allValid = nonNull;
             if (k >= count) {
                 if (nonNull) {
-                    ((Struct_14106fcc0_self*)this)->unk380 = allValid;
+                    ((Struct_14106fcc0_self*)this)->hasFootIk = allValid;
                     return;
                 }
                 break;
@@ -1948,7 +1948,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
         }
         arr->size = 0;
     }
-    ((Struct_14106fcc0_self*)this)->unk380 = allValid;
+    ((Struct_14106fcc0_self*)this)->hasFootIk = allValid;
 }
 
 // sub_141071270  name: bhkRagdollController::ExtractBipedSetupData  // src: LE_MAP (?ExtractBipedSetupData@bhkRagdollController@@QAE_NAAUSetup@hkaFootPlacementIkSolver@@AAV?$BSTArray@PBDVBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 3.4)
@@ -2014,15 +2014,15 @@ void bhkRagdollController::InitPoseMatching(const char* name /* src: GUESS (low)
     SKD_FN(1410723d0);
     Struct_1410723d0_self* self /* src: GUESS (medium) */ = (Struct_1410723d0_self*)this;
     TagScope_1410723d0 tag(0x36);
-    if (!self->unk371)
+    if (!self->isInitialized)
         return;
 
     {
         FixedStr tmp(name);
-        BSFixedString_MoveAssign((char*)&self->unk2F8, (char*)&tmp);
+        BSFixedString_MoveAssign((char*)&self->poseName, (char*)&tmp);
     }
 
-    Struct_1410723d0_skel* skel = self->unk358->unk10;  // src: GUESS (medium) skeleton from node at +0x358
+    Struct_1410723d0_skel* skel = self->shareData->unk10;  // src: GUESS (medium) skeleton from node at +0x358
     if (boneNonAccum == -1)
         boneNonAccum = ((int (*)(char* a1, void* a2, int (*a3)(void*, void*)))hkaSkeletonUtils_findBoneWithName)((char*)skel, "Bip01 NonAccum", nullptr);
     if (boneHead == -1)
@@ -2044,7 +2044,7 @@ void bhkRagdollController::InitPoseMatching(const char* name /* src: GUESS (low)
             do {
                 if (!ok)
                     goto check_bones;
-                Struct_1410723d0_item* item = (Struct_1410723d0_item*)*(char**)(*(char**)((char*)list->unk20 + off) + 0x18);  // src: GUESS (low) bone entry
+                Struct_1410723d0_item* item = (Struct_1410723d0_item*)*(char**)(*(char**)((char*)list->constraints + off) + 0x18);  // src: GUESS (low) bone entry
                 typedef unsigned int(__fastcall* GetTypeFn)(char*);
                 if ((*(GetTypeFn*)(item->unk00)->unk58)((char*)item) == 0xD ||
                     (*(GetTypeFn*)(item->unk00)->unk58)((char*)item) == 0xC) {
@@ -2052,7 +2052,7 @@ void bhkRagdollController::InitPoseMatching(const char* name /* src: GUESS (low)
                 } else {
                     unsigned int t = (*(GetTypeFn*)(item->unk00)->unk58)((char*)item);
                     if (t == 2) {
-                        if (item->unkD0 == nullptr)
+                        if (item->motor == nullptr)
                             ok = false;
                     } else if (t == 7) {
                         if (!hkpRagdollConstraintData_getTwistMotor((char*)item) || !hkpRagdollConstraintData_getPlaneMotor((char*)item) || !hkpRagdollConstraintData_getConeMotor((char*)item))
@@ -2095,14 +2095,14 @@ check_bones:
             LifoBuf buf2(boneCount, bufBytes);
 
             if (boneCount > 0) {
-                Vec30* src = (Vec30*)track->unk00;
+                Vec30* src = (Vec30*)track->boneTransforms;
                 Vec30* dst = buf1.m_data;
                 for (int j = 0; j < boneCount; ++j) {
                     dst[j] = src[j];
                 }
             }
 
-            hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skel->unk18, (__int64)buf1.m_data, (__int64)buf2.m_data);
+            hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skel->parentIndices, (__int64)buf1.m_data, (__int64)buf2.m_data);
             hkaPoseMatchingUtility_addCandidatePose((char*)self->poseMatch, buf2.m_data, 0, 0.0f);
 
             buf2.Release(bufBytes);
@@ -2113,7 +2113,7 @@ check_bones:
         } while (trackIdx < anim->numPose);
     }
 
-    self->unk379 = anim->BoneMatch((Struct_140bf2450*)skel);
+    self->isBoneMatched = anim->BoneMatch((Struct_140bf2450*)skel);
 }
 
 // sub_141072b50  name: bhkRagdollController::IsPoweredRagdoll  // src: LE_MAP (?IsPoweredRagdoll@bhkRagdollController@@QAE_NXZ, best candidate within its source file (tools: small pool), confidence: medium: score 11.9, 2.8 above the next one)

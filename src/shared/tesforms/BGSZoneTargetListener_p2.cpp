@@ -18,9 +18,9 @@ namespace {
 struct Struct_1403f70e0_match {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int handle;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1403f70e0_match) == 0x28, "Struct_1403f70e0_match layout");
@@ -32,7 +32,7 @@ struct Struct_1403f70e0_node {
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* targetList;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f70e0_node) == 0x30, "Struct_1403f70e0_node layout");
 }
@@ -55,34 +55,34 @@ void BGSZoneTargetListener::RemoveTarget(unsigned* key /* src: GUESS (medium) */
             do {
                 next = (Struct_1403f70e0_node*)node->next;
                 if (*key) {
-                    head = (char*)node->unk28;
+                    head = (char*)node->targetList;
                     if (head) {
                         // find the sub-entry with the matching key
-                        match = (Struct_1403f70e0_match*)node->unk28;
-                        while (match->unk20 != *key) {
-                            match = (Struct_1403f70e0_match*)match->unk10;
+                        match = (Struct_1403f70e0_match*)node->targetList;
+                        while (match->handle != *key) {
+                            match = (Struct_1403f70e0_match*)match->next;
                             if (!match) goto L17;
                         }
                         // unlink match from the sub-list, then free it
                         if ((char*)match == head) {
-                            head = (char*)match->unk10;
+                            head = (char*)match->next;
                         } else {
-                            prev = (Struct_1403f70e0_match*)node->unk28;
+                            prev = (Struct_1403f70e0_match*)node->targetList;
                             while (1) {
-                                after = (Struct_1403f70e0_match*)prev->unk10;
+                                after = (Struct_1403f70e0_match*)prev->next;
                                 if (match == after) break;
-                                prev = (Struct_1403f70e0_match*)prev->unk10;
+                                prev = (Struct_1403f70e0_match*)prev->next;
                                 if (!after) goto L16;
                             }
-                            prev->unk10 = after->unk10;
+                            prev->next = after->next;
                         }
                     L16:
-                        node->unk28 = head;
+                        node->targetList = head;
                         ((PolymorphicObject*)match)->DeletingDtor(1);
                     }
                 L17:
                     // sub-list is empty: unlink node from the outer list, then free it
-                    if (!node->unk28) {
+                    if (!node->targetList) {
                         newHead = (char*)this->zones;
                         if ((char*)node == newHead) {
                             newHead = (char*)node->next;

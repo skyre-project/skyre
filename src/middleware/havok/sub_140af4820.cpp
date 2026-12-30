@@ -6,7 +6,7 @@ namespace {
 // Struct_140af4820_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140af4820_base {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34
+    int toStateId;  // 34  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140af4820_q: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140af4820_q {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34
+    int toStateId;  // 34  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140af4820_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af4820_unk50 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* transitions;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4820_unk50) == 0x18, "Struct_140af4820_unk50 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140af4820_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af4820_v24 {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int stateId;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4820_v24) == 0x6C, "Struct_140af4820_v24 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140af4820_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af4820_v6 {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int stateId;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4820_v6) == 0x6C, "Struct_140af4820_v6 layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140af4820_p50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af4820_p50 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int transitionCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4820_p50) == 0x1C, "Struct_140af4820_p50 layout");
 }
@@ -81,8 +81,8 @@ namespace {
 // Struct_140af4820_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af4820_v9 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* transitions;                        // 10  src: GUESS (medium)
+    int transitionCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140af4820_v9) == 0x20, "Struct_140af4820_v9 layout");
@@ -114,16 +114,16 @@ extern "C" void sub_140af4820(Struct_140af4820_a1* self /* src: GUESS (medium) *
 
     Struct_140af4820_v9* wildcards = (Struct_140af4820_v9*)self->wildcardTransitions;
     if (wildcards) {
-        long long n = wildcards->unk18;
+        long long n = wildcards->transitionCount;
         if (n > 0) {
             long long o = 0;
             do {
-                char* base = (char*)wildcards->unk10;
-                int v = ((Struct_140af4820_base*)((char*)base + o))->unk34;
+                char* base = (char*)wildcards->transitions;
+                int v = ((Struct_140af4820_base*)((char*)base + o))->toStateId;
                 if (v == oldId) {
-                    ((Struct_140af4820_base*)((char*)base + o))->unk34 = key;
+                    ((Struct_140af4820_base*)((char*)base + o))->toStateId = key;
                 } else if (v == key) {
-                    ((Struct_140af4820_base*)((char*)base + o))->unk34 = oldId;
+                    ((Struct_140af4820_base*)((char*)base + o))->toStateId = oldId;
                 }
                 o += 0x48;
                 --n;
@@ -135,17 +135,17 @@ extern "C" void sub_140af4820(Struct_140af4820_a1* self /* src: GUESS (medium) *
     for (long long i = 0; i < cnt; ++i) {
         Struct_140af4820_r10* r10 = (Struct_140af4820_r10*)((char**)self->states)[i];
         Struct_140af4820_p50* transList = (Struct_140af4820_p50*)r10->transList;
-        int c = transList ? transList->unk18 : 0;
+        int c = transList ? transList->transitionCount : 0;
         long long m = c;
         if (c > 0) {
             long long o = 0;
             do {
-                char* q = ((Struct_140af4820_unk50*)r10->transList)->unk10;
-                int v = ((Struct_140af4820_q*)((char*)q + o))->unk34;
+                char* q = ((Struct_140af4820_unk50*)r10->transList)->transitions;
+                int v = ((Struct_140af4820_q*)((char*)q + o))->toStateId;
                 if (v == oldId) {
-                    ((Struct_140af4820_q*)((char*)q + o))->unk34 = key;
+                    ((Struct_140af4820_q*)((char*)q + o))->toStateId = key;
                 } else if (v == key) {
-                    ((Struct_140af4820_q*)((char*)q + o))->unk34 = oldId;
+                    ((Struct_140af4820_q*)((char*)q + o))->toStateId = oldId;
                 }
                 o += 0x48;
                 --m;
@@ -155,10 +155,10 @@ extern "C" void sub_140af4820(Struct_140af4820_a1* self /* src: GUESS (medium) *
 
     long long o23 = 8LL * oldIdx;
     Struct_140af4820_v24* stateRec = (Struct_140af4820_v24*)*(char**)(o23 + (char*)self->states);
-    stateRec->unk68 = key;
+    stateRec->stateId = key;
     if (newIdx != -1) {
         partnerState = (Struct_140af4820_v6*)((char**)self->states)[newIdx];
-        partnerState->unk68 = oldId;
+        partnerState->stateId = oldId;
     }
     if ((!key || !oldId) && partnerState) {
         ((char**)self->states)[newIdx] = (char*)stateRec;

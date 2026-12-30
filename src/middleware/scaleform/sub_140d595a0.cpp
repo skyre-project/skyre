@@ -35,7 +35,7 @@ namespace {
 // Struct_140d595a0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d595a0_a2 {
     unsigned char _pad_0[0x58];
-    Struct_140d595a0_a2_unk58* unk58;  // 58
+    Struct_140d595a0_a2_unk58* lastNode;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d595a0_a2) == 0x60, "Struct_140d595a0_a2 layout");
 }
@@ -63,11 +63,11 @@ extern "C" long long sub_140d595a0(void* objHandle /* src: GUESS (medium) */, St
                 Struct_140d595a0* r = (Struct_140d595a0*)result;
                 --*(int*)&r->unk10;
                 if ((r->unk10 & 0x8000000u) == 0) {
-                    *(long long*)&r->unk18 = collectorRec->unk58->unk08->unk18;
-                    r->unk08 = collectorRec->unk58->unk08;
-                    collectorRec->unk58->unk08->unk18 = result;
-                    *(long long*)&collectorRec->unk58->unk08 = result;
-                    *(long long*)&collectorRec->unk58 = result;
+                    *(long long*)&r->unk18 = collectorRec->lastNode->unk08->unk18;
+                    r->unk08 = collectorRec->lastNode->unk08;
+                    collectorRec->lastNode->unk08->unk18 = result;
+                    *(long long*)&collectorRec->lastNode->unk08 = result;
+                    *(long long*)&collectorRec->lastNode = result;
                     r->unk10 |= 0x8000000u;
                 }
             }

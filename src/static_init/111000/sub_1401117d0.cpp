@@ -8,9 +8,9 @@ namespace {
 // Struct_1401117d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401117d0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401117d0_a1) == 0x18, "Struct_1401117d0_a1 layout");
 }
@@ -56,7 +56,7 @@ extern "C" unsigned sub_1401117d0(Struct_1401117d0_a1* object /* src: GUESS (low
     try {
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = object;
-        index = BSTArrayBase_AddUninitialized((unsigned*)&object->unk10, (IAllocatorFunctor*)allocFunctor, object->unk08, 0x28);
+        index = BSTArrayBase_AddUninitialized((unsigned*)&object->count, (IAllocatorFunctor*)allocFunctor, object->capacity, 0x28);
         allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         Struct_1401117d0_elem* elem = (Struct_1401117d0_elem*)((char*)*(void**)object + 0x28LL * index);
         elem->unk00 = 0;

@@ -9,15 +9,15 @@ struct Struct_140e138f0_p {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    int unk30;                          // 30
-    int unk34;                          // 34
-    void* unk38;                        // 38
+    void* threadFunction;                        // 20  src: GUESS (medium)
+    void* userHandle;                        // 28  src: GUESS (medium)
+    int threadFlags;                          // 30  src: GUESS (medium)
+    int suspendCount;                          // 34  src: GUESS (medium)
+    void* startContext;                        // 38  src: GUESS (medium)
     int unk40;                          // 40
-    int unk44;                          // 44
-    void* unk48;                        // 48
-    int unk50;                          // 50
+    int priority;                          // 44  src: GUESS (medium)
+    void* threadHandle;                        // 48  src: GUESS (medium)
+    int exitCode;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140e138f0_p) == 0x58, "Struct_140e138f0_p layout");
@@ -32,14 +32,14 @@ extern "C" void* sub_140e138f0(GThread* self, void* startContext /* src: GUESS (
     Struct_140e138f0_p* p = (Struct_140e138f0_p*)self;
     p->unk00 = GThread_vftable;
     p->unk18 = GThread_vftable_GAcquireInterface;
-    p->unk30 = 0;
-    p->unk48 = 0;
-    p->unk50 = 0;
-    p->unk34 = 0;
-    p->unk20 = 0;
-    p->unk28 = 0;
-    p->unk38 = unk38;
+    p->threadFlags = 0;
+    p->threadHandle = 0;
+    p->exitCode = 0;
+    p->suspendCount = 0;
+    p->threadFunction = 0;
+    p->userHandle = 0;
+    p->startContext = unk38;
     p->unk40 = a3;
-    p->unk44 = 3;
+    p->priority = 3;
     return self;
 }

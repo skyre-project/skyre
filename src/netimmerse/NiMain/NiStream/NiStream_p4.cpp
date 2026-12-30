@@ -288,9 +288,9 @@ namespace {
 // Struct_140ee7ab0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee7ab0_stream {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bytesWritten;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeProc;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee7ab0_stream) == 0x20, "Struct_140ee7ab0_stream layout");
 }
@@ -299,7 +299,7 @@ namespace {
 // field names: those of NiStream at the same offsets
 struct Struct_140ee7ab0_self {
     unsigned char _pad_0[0x280];
-    void* unk280;  // 280
+    void* fixedStrings;  // 280  src: GUESS (medium)
     unsigned char _pad_288[0x4];
     unsigned int count;  // 28C  src: GUESS (low)
     unsigned char _pad_290[0x10];
@@ -1094,13 +1094,13 @@ void NiStream::SaveFixedStringTable() {
     Struct_140ee7ab0_stream* stream = (Struct_140ee7ab0_stream*)self->oStr;  // src: GUESS (medium) stream object at +0x2A0
     unsigned count = self->count;  // src: GUESS (medium) element count at +0x28C
     unsigned elemSize = 4;  // src: GUESS (medium) size of the count field
-    stream->unk08 += (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->unk18))(
+    stream->bytesWritten += (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->writeProc))(
         (char*)stream, &count, 4, &elemSize, 1);
 
     uint16_t writeIndex = 0;  // src: GUESS (medium) index of the write loop
     u64 maxLen = 0;  // src: GUESS (medium) longest string length seen
     for (uint16_t scanIndex = 0; (unsigned)scanIndex < self->count; ++scanIndex) {  // src: GUESS (medium) loop index
-        char* const* strings = (char* const*)self->unk280;  // src: GUESS (medium) string array at +0x280
+        char* const* strings = (char* const*)self->fixedStrings;  // src: GUESS (medium) string array at +0x280
         uint64_t strLen = (unsigned)((long long (*)(void* self))BSFixedString_length)((void*)&strings[scanIndex]);  // src: GUESS (medium) length of current string
         if (strLen <= maxLen)
             strLen = maxLen;
@@ -1110,22 +1110,22 @@ void NiStream::SaveFixedStringTable() {
     unsigned maxLen32 = maxLen;  // src: GUESS (medium) max length written as 32-bit
     stream = (Struct_140ee7ab0_stream*)self->oStr;
     elemSize = 4;
-    stream->unk08 += (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->unk18))(
+    stream->bytesWritten += (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->writeProc))(
         (char*)stream, &maxLen32, 4, &elemSize, 1);
 
     if (self->count > (unsigned)writeIndex) {
         do {
-            char* const* item = &(((char* const*)self->unk280))[writeIndex];  // src: GUESS (medium) current string slot
+            char* const* item = &(((char* const*)self->fixedStrings))[writeIndex];  // src: GUESS (medium) current string slot
             elemSize = ((long long (*)(void* self))BSFixedString_length)((void*)item);
             char* strBytes = *item;  // src: GUESS (medium) string bytes
             stream = (Struct_140ee7ab0_stream*)self->oStr;
             count = 4;
-            int written = (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->unk18))(
+            int written = (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->writeProc))(
                 (char*)stream, &elemSize, 4, &count, 1);  // src: GUESS (medium) bytes written for length prefix
             count = 1;
-            stream->unk08 += written;
+            stream->bytesWritten += written;
             stream = (Struct_140ee7ab0_stream*)self->oStr;
-            stream->unk08 += (((int (*)(char*, char*, unsigned int, unsigned int*, int))stream->unk18))(
+            stream->bytesWritten += (((int (*)(char*, char*, unsigned int, unsigned int*, int))stream->writeProc))(
                 (char*)stream, strBytes, elemSize, &count, 1);
             ++writeIndex;
         } while ((unsigned)writeIndex < self->count);

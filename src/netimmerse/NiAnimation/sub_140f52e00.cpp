@@ -10,8 +10,8 @@ namespace {
 // Struct_140f52e00_home: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_140f52e00_home {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
+    unsigned long long nextInChain;           // 10  src: GUESS (medium)
 };
 }
 
@@ -19,8 +19,8 @@ namespace {
 // Struct_140f52e00_probe: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140f52e00_probe {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
+    unsigned long long nextInChain;           // 10  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140f52e00_candidate: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140f52e00_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 }
 
@@ -36,8 +36,8 @@ namespace {
 // Struct_140f52e00_freeSlot: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140f52e00_freeSlot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
+    unsigned long long nextInChain;           // 10  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140f52e00_prevEntry: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140f52e00_prevEntry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_140f52e00_scan: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140f52e00_scan {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 }
 
@@ -78,14 +78,14 @@ extern "C" char sub_140f52e00(clib::BSTScatterTableBody* table /* src: GUESS (me
     {
         unsigned mask = table->capacity - 1;  // src: GUESS (high)
         u64* home = entries + 3ull * (homeHash & mask);  // src: GUESS (medium)
-        if (((Struct_140f52e00_home*)home)->unk10) {
+        if (((Struct_140f52e00_home*)home)->nextInChain) {
             u64* probe = home;  // src: GUESS (medium)
             do {
                 if (*probe == *key) {
-                    ((Struct_140f52e00_probe*)probe)->unk08 = *val;
+                    ((Struct_140f52e00_probe*)probe)->mappedValue = *val;
                     return 1;
                 }
-                probe = (u64*)((Struct_140f52e00_probe*)probe)->unk10;
+                probe = (u64*)((Struct_140f52e00_probe*)probe)->nextInChain;
             } while (probe != (u64*)table->sentinel);
             unsigned freeCount = table->free;  // src: GUESS (high)
             u64* freeSlot = 0;  // src: GUESS (high)
@@ -95,7 +95,7 @@ extern "C" char sub_140f52e00(clib::BSTScatterTableBody* table /* src: GUESS (me
                 cursor = mask & (cursor - 1);
                 table->good = cursor;
                 u64* candidate = entries + 3ull * cursor;  // src: GUESS (medium)
-                if (((Struct_140f52e00_candidate*)candidate)->unk10) candidate = freeSlot;
+                if (((Struct_140f52e00_candidate*)candidate)->nextInChain) candidate = freeSlot;
                 freeSlot = candidate;
             } while (!freeSlot);
             table->free = freeCount - 1;
@@ -103,28 +103,28 @@ extern "C" char sub_140f52e00(clib::BSTScatterTableBody* table /* src: GUESS (me
             BSCRC32_CRC_8Bytes(&occHash, *home);
             u64* homeOfOcc = entries + 3ull * (occHash & (table->capacity - 1));  // src: GUESS (medium)
             if (home == homeOfOcc) {
-                u64 next = ((Struct_140f52e00_home*)home)->unk10;  // src: GUESS (medium)
+                u64 next = ((Struct_140f52e00_home*)home)->nextInChain;  // src: GUESS (medium)
                 BSFixedString_ctor_b1040(freeSlot, key);
-                ((Struct_140f52e00_freeSlot*)freeSlot)->unk08 = *val;
-                ((Struct_140f52e00_freeSlot*)freeSlot)->unk10 = next;
-                ((Struct_140f52e00_home*)home)->unk10 = (u64)freeSlot;
+                ((Struct_140f52e00_freeSlot*)freeSlot)->mappedValue = *val;
+                ((Struct_140f52e00_freeSlot*)freeSlot)->nextInChain = next;
+                ((Struct_140f52e00_home*)home)->nextInChain = (u64)freeSlot;
             } else {
                 u64* prevEntry = homeOfOcc;  // src: GUESS (medium)
-                for (u64* scan = (u64*)((Struct_140f52e00_prevEntry*)prevEntry)->unk10; scan != home; scan = (u64*)((Struct_140f52e00_scan*)scan)->unk10) prevEntry = scan;  // src: GUESS (medium)
+                for (u64* scan = (u64*)((Struct_140f52e00_prevEntry*)prevEntry)->nextInChain; scan != home; scan = (u64*)((Struct_140f52e00_scan*)scan)->nextInChain) prevEntry = scan;  // src: GUESS (medium)
                 freeSlot[0] = home[0];
-                ((Struct_140f52e00_freeSlot*)freeSlot)->unk08 = ((Struct_140f52e00_home*)home)->unk08;
-                ((Struct_140f52e00_freeSlot*)freeSlot)->unk10 = ((Struct_140f52e00_home*)home)->unk10;
-                ((Struct_140f52e00_prevEntry*)prevEntry)->unk10 = (u64)freeSlot;
+                ((Struct_140f52e00_freeSlot*)freeSlot)->mappedValue = ((Struct_140f52e00_home*)home)->mappedValue;
+                ((Struct_140f52e00_freeSlot*)freeSlot)->nextInChain = ((Struct_140f52e00_home*)home)->nextInChain;
+                ((Struct_140f52e00_prevEntry*)prevEntry)->nextInChain = (u64)freeSlot;
                 u64 sentinel = (u64)table->sentinel;  // src: GUESS (medium)
                 BSFixedString_ctor_b1040(home, key);
-                ((Struct_140f52e00_home*)home)->unk08 = *val;
-                ((Struct_140f52e00_home*)home)->unk10 = sentinel;
+                ((Struct_140f52e00_home*)home)->mappedValue = *val;
+                ((Struct_140f52e00_home*)home)->nextInChain = sentinel;
             }
         } else {
             u64 sentinel = (u64)table->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(home, key);
-            ((Struct_140f52e00_home*)home)->unk08 = *val;
-            ((Struct_140f52e00_home*)home)->unk10 = sentinel;
+            ((Struct_140f52e00_home*)home)->mappedValue = *val;
+            ((Struct_140f52e00_home*)home)->nextInChain = sentinel;
             --table->free;
         }
         return 1;

@@ -26,14 +26,14 @@ namespace {
 // Struct_1410ee650_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ee650_a3 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;                // 01
+    unsigned char isShrinkEnabled;                // 01  src: GUESS (medium)
     unsigned char unk02;                // 02
     unsigned char _pad_3[0x1];
-    float unk04;                        // 04
-    int unk08;                          // 08
+    float convexRadius;                        // 04  src: GUESS (medium)
+    int maxVertices;                          // 08  src: GUESS (medium)
     float unk0C;                        // 0C
     float unk10;                        // 10
-    float unk14;                        // 14
+    float bevelThreshold;                        // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ee650_a3) == 0x18, "Struct_1410ee650_a3 layout");
 }
@@ -401,7 +401,7 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* config /* src: GUESS (low)
     SKD_FN(1410ee650);
     ArrSrc* points = (ArrSrc*)a2__p;
     char res_out[16];
-    this->radius = ((Struct_1410ee650_a3*)config)->unk04;
+    this->radius = ((Struct_1410ee650_a3*)config)->convexRadius;
     *(unsigned int*)&this->memSizeAndFlags = 0x1FFFF;
     this->userData = 0;
     this->type = 6;
@@ -437,8 +437,8 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* config /* src: GUESS (low)
         hkOstream_dtor_aeed0(&os.vftable);
     }
 
-    if (((Struct_1410ee650_a3*)config)->unk08 > 3 && hkgpConvexHull_getDimensions((char*)builder) == 3) {
-        hkgpConvexHull_decimateVertices((char*)builder, res_out, *(unsigned int*)&((Struct_1410ee650_a3*)config)->unk08, 1);
+    if (((Struct_1410ee650_a3*)config)->maxVertices > 3 && hkgpConvexHull_getDimensions((char*)builder) == 3) {
+        hkgpConvexHull_decimateVertices((char*)builder, res_out, *(unsigned int*)&((Struct_1410ee650_a3*)config)->maxVertices, 1);
     }
 
     hkgpConvexHull_buildIndices((char*)builder, kFloat_0p99999, false);
@@ -451,7 +451,7 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* config /* src: GUESS (low)
 
     ArrData_1410ee650* planeEqs = (ArrData_1410ee650*)&this->planeEquations;
     hkgpConvexHull_fetchPlanes(builder, planeEqs);
-    hkgpConvexHull_fetchBevelPlanes((char*)builder, ((Struct_1410ee650_a3*)config)->unk14, planeEqs);
+    hkgpConvexHull_fetchBevelPlanes((char*)builder, ((Struct_1410ee650_a3*)config)->bevelThreshold, planeEqs);
 
     if (hkgpConvexHull_getDimensions((char*)builder) == 2) {
         __m128 projPlane = *(__m128*)hkgpConvexHull_getProjectionPlane((char*)builder);
@@ -480,7 +480,7 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* config /* src: GUESS (low)
 
     this->copyVertexData((char*)verts.data, 0x10, verts.size);
 
-    bool doShrink = (((Struct_1410ee650_a3*)config)->unk01 != 0) && (((Struct_1410ee650_a3*)config)->unk04 > 0.0f);
+    bool doShrink = (((Struct_1410ee650_a3*)config)->isShrinkEnabled != 0) && (((Struct_1410ee650_a3*)config)->convexRadius > 0.0f);
     if (*(unsigned char*)config != 0 || doShrink) {
         ArrData_1410ee650 arr1;
         arr1.data = nullptr;
@@ -527,7 +527,7 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* config /* src: GUESS (low)
         if (doShrink) {
             hkpConvexVerticesShape* shrunk = hkpShapeShrinker_shrinkConvexVerticesShape(
                 (char*)this,
-                ((Struct_1410ee650_a3*)config)->unk04,
+                ((Struct_1410ee650_a3*)config)->convexRadius,
                 ((Struct_1410ee650_a3*)config)->unk0C,
                 ((Struct_1410ee650_a3*)config)->unk10,
                 nullptr,

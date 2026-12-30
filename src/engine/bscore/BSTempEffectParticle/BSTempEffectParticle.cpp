@@ -376,7 +376,7 @@ namespace {
 // Struct_1404afc70_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404afc70_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* baseType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404afc70_cur) == 0x10, "Struct_1404afc70_cur layout");
 }
@@ -384,10 +384,10 @@ namespace {
 // Struct_1404afc70_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404afc70_table {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
-    short unk14;                        // 14
+    unsigned short endIndex;               // 12  src: GUESS (medium)
+    short liveCount;                        // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_1404afc70_table) == 0x18, "Struct_1404afc70_table layout");
@@ -397,7 +397,7 @@ namespace {
 struct Struct_1404afc70_inner {
     long long unk00;  // 00
     unsigned char _pad_8[0x28];
-    long long unk30;  // 30
+    long long gravityObj;  // 30  src: GUESS (low) (field of NiPSysGravityModifier)
 };
 static_assert(sizeof(Struct_1404afc70_inner) == 0x38, "Struct_1404afc70_inner layout");
 }
@@ -405,9 +405,9 @@ namespace {
 // Struct_1404afc70_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404afc70_children {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1404afc70_children) == 0x128, "Struct_1404afc70_children layout");
@@ -417,7 +417,7 @@ namespace {
 struct Struct_1404afc70_entry {
     void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404afc70_entry) == 0x18, "Struct_1404afc70_entry layout");
 }
@@ -426,7 +426,7 @@ namespace {
 struct Struct_1404afc70_owner {
     long long unk00;  // 00
     unsigned char _pad_8[0x160];
-    void* unk168;  // 168
+    void* modifierList;  // 168  src: GUESS (medium)
     unsigned char _pad_170[0x8];
     int childCount;  // 178  src: GUESS (low)
     unsigned char _pad_17C[0x4];
@@ -1024,7 +1024,7 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
     bool hasSentinel = false;  // src: GUESS (medium)
     {
         char* head = (char*)((NiObject*)node)->GetRTTI();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-        for (Struct_1404afc70_cur* cur = (Struct_1404afc70_cur*)head; cur != 0; cur = (Struct_1404afc70_cur*)cur->unk08) {  // src: GUESS (medium)
+        for (Struct_1404afc70_cur* cur = (Struct_1404afc70_cur*)head; cur != 0; cur = (Struct_1404afc70_cur*)cur->baseType) {  // src: GUESS (medium)
             if ((char*)cur == NiParticleSystem_ms_RTTI) {
                 hasSentinel = true;
                 break;
@@ -1036,7 +1036,7 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
     if (owner != 0 && owner->childCount != 0) {
         int childCount = owner->childCount;  // src: GUESS (medium)
         for (int idx = 0; idx < childCount; ++idx) {  // src: GUESS (medium)
-            Struct_1404afc70_entry* entry = (Struct_1404afc70_entry*)owner->unk168;  // src: GUESS (low)
+            Struct_1404afc70_entry* entry = (Struct_1404afc70_entry*)owner->modifierList;  // src: GUESS (low)
             bool inRange = true;  // src: GUESS (low)
             for (int k = 0; k < idx; ++k) {  // src: GUESS (medium)
                 if (entry == 0) {
@@ -1048,14 +1048,14 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
             if (!inRange || entry == 0)
                 continue;
 
-            long long* inner = (long long*)entry->unk10;  // src: GUESS (medium)
+            long long* inner = (long long*)entry->modifier;  // src: GUESS (medium)
             if (inner == 0)
                 continue;
 
             bool innerFound = false;  // src: GUESS (medium)
             {
                 char* head2 = (char*)((NiObject*)inner)->GetRTTI();  // src: GUESS (medium)
-                for (Struct_1404afc70_cur* cur = (Struct_1404afc70_cur*)head2; cur != 0; cur = (Struct_1404afc70_cur*)cur->unk08) {  // src: GUESS (medium)
+                for (Struct_1404afc70_cur* cur = (Struct_1404afc70_cur*)head2; cur != 0; cur = (Struct_1404afc70_cur*)cur->baseType) {  // src: GUESS (medium)
                     if ((char*)cur == NiPSysGravityModifier_ms_RTTI) {
                         innerFound = true;
                         break;
@@ -1067,10 +1067,10 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
                 continue;
 
             unsigned int outIdx = *outCount;  // src: GUESS (medium)
-            long long key = target->unk30;  // src: GUESS (medium)
+            long long key = target->gravityObj;  // src: GUESS (medium)
             bool dup = false;  // src: GUESS (medium)
             for (int j = (int)outIdx - 1; j >= 0; --j) {  // src: GUESS (medium)
-                if (((long long*)*(long long*)&((Struct_1404afc70_table*)table)->unk08)[j] == key) {
+                if (((long long*)*(long long*)&((Struct_1404afc70_table*)table)->entries)[j] == key) {
                     dup = true;
                     break;
                 }
@@ -1079,20 +1079,20 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
                 continue;
 
             long long* arr;  // src: GUESS (medium)
-            if (outIdx < ((Struct_1404afc70_table*)table)->unk12) {
-                arr = (long long*)((Struct_1404afc70_table*)table)->unk08;
+            if (outIdx < ((Struct_1404afc70_table*)table)->endIndex) {
+                arr = (long long*)((Struct_1404afc70_table*)table)->entries;
                 long long cur = arr[outIdx];  // src: GUESS (low)
                 if (key == 0) {
                     if (cur != 0)
-                        ((Struct_1404afc70_table*)table)->unk14 = ((Struct_1404afc70_table*)table)->unk14 - 1;
+                        ((Struct_1404afc70_table*)table)->liveCount = ((Struct_1404afc70_table*)table)->liveCount - 1;
                 } else if (cur == 0) {
-                    ((Struct_1404afc70_table*)table)->unk14 = ((Struct_1404afc70_table*)table)->unk14 + 1;
+                    ((Struct_1404afc70_table*)table)->liveCount = ((Struct_1404afc70_table*)table)->liveCount + 1;
                 }
             } else {
-                ((Struct_1404afc70_table*)table)->unk12 = (short)(outIdx + 1);
+                ((Struct_1404afc70_table*)table)->endIndex = (short)(outIdx + 1);
                 if (key != 0)
-                    ((Struct_1404afc70_table*)table)->unk14 = ((Struct_1404afc70_table*)table)->unk14 + 1;
-                arr = (long long*)((Struct_1404afc70_table*)table)->unk08;
+                    ((Struct_1404afc70_table*)table)->liveCount = ((Struct_1404afc70_table*)table)->liveCount + 1;
+                arr = (long long*)((Struct_1404afc70_table*)table)->entries;
             }
             arr[outIdx] = key;
             *outCount = *outCount + 1;
@@ -1101,10 +1101,10 @@ void BSTempEffectParticle::CollectUniqueParticleKeysRecursive(long long* node /*
 
     Struct_1404afc70_children* children = (Struct_1404afc70_children*)(long long)((NiObject*)node)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
     if (children != 0) {
-        unsigned short n = children->unk122;  // src: GUESS (medium)
+        unsigned short n = children->childCount;  // src: GUESS (medium)
         for (unsigned int i = 0; i < n; ++i)  // src: GUESS (high)
             sub_1404afc70(this,
-                          ((long long**)children->unk118)[(long long)i],
+                          ((long long**)children->children)[(long long)i],
                           table, outCount);
     }
 }

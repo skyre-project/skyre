@@ -15,7 +15,7 @@ namespace {
 struct Struct_140c44a00_p {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;  // +10
-    unsigned long long unk18;  // 18
+    unsigned long long nextEntryLink;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c44a00_p) == 0x20, "Struct_140c44a00_p layout");
 }
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140c44a00_p) == 0x20, "Struct_140c44a00_p layout");
 namespace {
 // Struct_140c44a00_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c44a00_e {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c44a00_e) == 0x18, "Struct_140c44a00_e layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140c44a00_fr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c44a00_fr {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c44a00_fr) == 0x18, "Struct_140c44a00_fr layout");
 }
@@ -42,9 +42,9 @@ static_assert(sizeof(Struct_140c44a00_fr) == 0x18, "Struct_140c44a00_fr layout")
 namespace {
 // Struct_140c44a00_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c44a00_slot {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c44a00_slot) == 0x18, "Struct_140c44a00_slot layout");
 }
@@ -71,10 +71,10 @@ extern "C" void sub_140c44a00(Struct_140c43430* t) {
     t->unk08 = ncap;
     t->unk0C = ncap;
     if (tbl != 0 && ncap != 0) {
-        Struct_140c44a00_p* p = (Struct_140c44a00_p*)&tbl->unk10;
+        Struct_140c44a00_p* p = (Struct_140c44a00_p*)&tbl->next;
         do {
             *(unsigned long long*)p = 0;
-            p = (Struct_140c44a00_p*)&p->unk18;
+            p = (Struct_140c44a00_p*)&p->nextEntryLink;
             nc = (unsigned)((int)nc - 1);
         } while ((unsigned)nc != 0);
     }
@@ -89,9 +89,9 @@ extern "C" void sub_140c44a00(Struct_140c43430* t) {
             if (base != 0) {
                 unsigned mask = t->unk04 - 1u;
                 Struct_140c44a00_slot* slot = (Struct_140c44a00_slot*)&((Struct_140c43430_unk20_el*)base)[(unsigned long long)(mask & h[0])];
-                if (slot->unk10 == 0) {
+                if (slot->next == 0) {
                     *(Ent*)slot = *(Ent*)e;
-                    slot->unk10 = (unsigned long long)t->unk10;
+                    slot->next = (unsigned long long)t->unk10;
                     t->unk08 = t->unk08 - 1;
                 } else {
                     Struct_140c44a00_fr* fr = 0;
@@ -102,13 +102,13 @@ extern "C" void sub_140c44a00(Struct_140c43430* t) {
                             idx = (idx - 1) & mask;
                             t->unk0C = idx;
                             fr = (Struct_140c44a00_fr*)&((Struct_140c43430_unk20_el*)base)[(unsigned long long)idx];
-                            if (fr->unk10 != 0) fr = prev;
+                            if (fr->next != 0) fr = prev;
                             prev = fr;
                         } while (fr == 0);
                         t->unk08 = t->unk08 - 1;
                     }
                     unsigned h2[2];
-                    BSCRC32_CRC_8Bytes(h2, slot->unk00);
+                    BSCRC32_CRC_8Bytes(h2, slot->key);
                     char* home = (char*)&((Struct_140c43430_unk20_el*)base)[(unsigned long long)((t->unk04 - 1u) & h2[0])];
                     if ((char*)slot == home) {
                         if (fr == 0) {
@@ -117,8 +117,8 @@ extern "C" void sub_140c44a00(Struct_140c43430* t) {
                         } else {
                             *(Ent*)fr = *(Ent*)e;
                         }
-                        fr->unk10 = slot->unk10;
-                        slot->unk10 = (unsigned long long)fr;
+                        fr->next = slot->next;
+                        slot->next = (unsigned long long)fr;
                     } else {
                         char* q = (char*)NEXTOF(home);
                         while (q != (char*)slot) {
@@ -133,7 +133,7 @@ extern "C" void sub_140c44a00(Struct_140c43430* t) {
                         }
                         NEXTOF(home) = (unsigned long long)fr;
                         *(Ent*)slot = *(Ent*)e;
-                        slot->unk10 = (unsigned long long)t->unk10;
+                        slot->next = (unsigned long long)t->unk10;
                     }
                 }
             }

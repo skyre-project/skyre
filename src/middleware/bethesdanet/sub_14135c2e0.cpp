@@ -11,8 +11,8 @@ namespace {
 struct Struct_14135c2e0_v10 {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135c2e0_v10) == 0x10, "Struct_14135c2e0_v10 layout");
 }
@@ -33,11 +33,11 @@ static_assert(sizeof(Struct_14135c2e0_a1) == 0x23040, "Struct_14135c2e0_a1 layou
 namespace {
 // Struct_14135c2e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135c2e0_a3 {
-    void* unk00;  // 00
+    void* begin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacityEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135c2e0_a3) == 0x28, "Struct_14135c2e0_a3 layout");
 }
@@ -45,11 +45,11 @@ static_assert(sizeof(Struct_14135c2e0_a3) == 0x28, "Struct_14135c2e0_a3 layout")
 namespace {
 // Struct_14135c2e0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135c2e0_v7 {
-    char* unk00;  // 00
+    char* begin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacityEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135c2e0_v7) == 0x28, "Struct_14135c2e0_v7 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_14135c2e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135c2e0_v9 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135c2e0_v9) == 0xC, "Struct_14135c2e0_v9 layout");
 }
@@ -90,11 +90,11 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src:
     st = 0;
     Struct_14135c2e0_v7* url = (Struct_14135c2e0_v7*)bnet_Url_ctor((char*)destination, "/ugcmods/v2/upload/");
     st = 1;
-    if (object->unk10 == object->unk00)
-        bnet_Url_AppendPath((char*)destination, (char*)&object->unk20);
-    char* s = url->unk00;
-    if (url->unk10 == (void*)s)
-        s = (char*)&url->unk20;
+    if (object->capacityEnd == object->begin)
+        bnet_Url_AppendPath((char*)destination, (char*)&object->inlineBuffer);
+    char* s = url->begin;
+    if (url->capacityEnd == (void*)s)
+        s = (char*)&url->inlineBuffer;
     bnet_Request_ctor_d39a0(self, 10, s, 0, 0, 0);
     self->unk00 = bnet_Mods_GetUploadStatusRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
@@ -120,7 +120,7 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src:
     sessionToken.c = 0;
     Struct_14135c2e0_v9* sessionBlock = (Struct_14135c2e0_v9*)session[1];
     if (sessionBlock) {
-        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+        _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
         sessionBlock = (Struct_14135c2e0_v9*)session[1];
     }
     sessionToken.p = session[0];
@@ -128,10 +128,10 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src:
     bnet_Request_AddSessionToken((Client*)self, sessionToken, false);
     volatile Struct_14135c2e0_v10* releasedBlock = (Struct_14135c2e0_v10*)session[1];
     if (releasedBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->refCount, -1) == 1) {
             void** vt = *(void***)releasedBlock;
             ((void (*)(void*))vt[0])((void*)releasedBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk0C, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1) {
                 void** vt2 = *(void***)releasedBlock;
                 ((void (*)(void*))vt2[1])((void*)releasedBlock);
             }

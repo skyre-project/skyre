@@ -10,7 +10,7 @@
 namespace {
 // Struct_14050d9c0_unk130_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14050d9c0_unk130_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char lock[0x8];  // 00  src: GUESS (medium)
 };
 }
 
@@ -18,9 +18,9 @@ namespace {
 // Struct_14050d9c0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050d9c0_base_2 {
     unsigned char _pad_0[0x130];
-    unsigned char unk130[0x8];          // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x8];          // 138  src: SHAPE (embedded object: address only)
-    unsigned char unk140[0x8];          // 140  src: SHAPE (embedded object: address only)
+    unsigned char locks[0x8];          // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char heads[0x8];          // 138  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char tails[0x8];          // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050d9c0_base_2) == 0x148, "Struct_14050d9c0_base_2 layout");
 }
@@ -30,9 +30,9 @@ namespace {
 struct Struct_14050d9c0_base {
     void* unk00;  // 00
     unsigned char _pad_8[0xC8];
-    unsigned char unkD0[0x120];         // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk1F0[0x48];         // 1F0  src: SHAPE (embedded object: address only)
-    unsigned char unk238[0x8];          // 238  src: SHAPE (embedded object: address only)
+    unsigned char loadQueue[0x120];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char loadQueueCursor[0x48];         // 1F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char requestPool[0x8];          // 238  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050d9c0_base) == 0x240, "Struct_14050d9c0_base layout");
 }
@@ -109,7 +109,7 @@ struct Opaque_140fcaaf0_payload;
 namespace {
 // Struct_14050d9c0_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050d9c0_tail {
-    Struct_140bc6b40_head* unk00;  // 00
+    Struct_140bc6b40_head* tail;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050d9c0_tail) == 0x8, "Struct_14050d9c0_tail layout");
 }
@@ -118,9 +118,9 @@ namespace {
 // Struct_14050d9c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050d9c0_node {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    unsigned int state;                 // 0C  src: GUESS (medium)
+    void* request;                        // 10  src: GUESS (medium)
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050d9c0_node) == 0x20, "Struct_14050d9c0_node layout");
 }
@@ -164,7 +164,7 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (lo
     SKD_FN(14050d9c0);
     Struct_14050d9c0_base* base = (Struct_14050d9c0_base*)this;  // src: GUESS (medium)
     base->unk00 = BSResource_EntryDB_BGSBttDB_DBTraits_vftable;
-    _m_prefetchw(&base->unk1F0);
+    _m_prefetchw(&base->loadQueueCursor);
     u64 bucket = 8;  // src: GUESS (medium) 8 buckets
     do {
         unsigned slot, expected;  // src: GUESS (medium) current bucket index
@@ -172,14 +172,14 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (lo
         do {
             slot = this->loadQueueCursor;
             expected = slot;
-        } while (expected != (unsigned)_InterlockedCompareExchange((long*)&base->unk1F0,
+        } while (expected != (unsigned)_InterlockedCompareExchange((long*)&base->loadQueueCursor,
                                                                    ((unsigned char)slot + 1) & 7,
                                                                    expected));
         u64 stride = 3ull * slot;  // src: GUESS (medium) 24-byte bucket record
         Struct_14050d9c0_node* node = 0;  // src: GUESS (medium)
-        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->unk130))[stride];  // src: GUESS (medium) per-bucket spinlock
-        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->unk138))[stride];  // src: GUESS (medium)
-        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->unk140))[stride];  // src: GUESS (medium)
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->locks))[stride];  // src: GUESS (medium) per-bucket spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->heads))[stride];  // src: GUESS (medium)
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->tails))[stride];  // src: GUESS (medium)
         for (;;) {
             // spin-acquire the bucket lock, then pop one node under it
             while (_InterlockedCompareExchange(lock, 1, 0))
@@ -189,11 +189,11 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (lo
             bool popped;  // src: GUESS (medium)
             if (front) {
                 node = front;
-                head->unk00 = front->unk18;
-                front->unk18 = 0;
+                head->unk00 = front->next;
+                front->next = 0;
                 popped = true;
                 if (!head->unk00)
-                    tail->unk00 = head;
+                    tail->tail = head;
             } else {
                 popped = false;
             }
@@ -202,15 +202,15 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (lo
             _mm_mfence();
             if (!popped)
                 break;
-            Opaque_14050d9c0_payload* payload = (Opaque_14050d9c0_payload*)node->unk10;  // src: GUESS (medium)
-            node->unk10 = 0;
-            BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
-            unsigned flags = node->unk0C;  // src: GUESS (medium)
+            Opaque_14050d9c0_payload* payload = (Opaque_14050d9c0_payload*)node->request;  // src: GUESS (medium)
+            node->request = 0;
+            BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest((unsigned long long)&base->requestPool, (unsigned long long)payload);  // src: GUESS (low)
+            unsigned flags = node->state;  // src: GUESS (medium)
             unsigned flagsOld;  // src: GUESS (medium)
             // CAS-update the node's flags word
             do {
                 flagsOld = flags;
-                flags = _InterlockedCompareExchange((long*)&node->unk0C,
+                flags = _InterlockedCompareExchange((long*)&node->state,
                                                     (flags & 0x7FFFFFF) | 0x50000000,
                                                     flagsOld);
             } while (flags != flagsOld);
@@ -219,7 +219,7 @@ void* EntryDB::DeletingDtor_14050d9c0(unsigned int deleteFlags /* src: GUESS (lo
     } while (bucket);
     BSResourceDeferredQueue_Flush(base, 1);  // src: GUESS (low)
     BSResource_EntryDB_BGSBttDB_DB_pInstance = 0;
-    DerivedObj_dtor(&base->unkD0);  // src: GUESS (low)
+    DerivedObj_dtor(&base->loadQueue);  // src: GUESS (low)
     BSResource_IEntryDB_dtor_cd4c0((void**)base);  // src: GUESS (low)
     if (deleteFlags & 1)
         operator_delete_sized(base, 0x8250);
@@ -295,9 +295,9 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
                                                                       expectedIdx));
         u64 bucketOffset = 3ull * bucketIdx;  // src: GUESS (medium) bucket index scaled by 3 (24-byte bucket stride)
         Struct_14050d9c0_node* node = 0;  // src: GUESS (medium) entry popped from the bucket list
-        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->unk130))[bucketOffset];  // src: GUESS (medium) per-bucket spinlock
-        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->unk138))[bucketOffset];  // src: GUESS (medium) list head
-        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->unk140))[bucketOffset];  // src: GUESS (medium) list tail
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->locks))[bucketOffset];  // src: GUESS (medium) per-bucket spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->heads))[bucketOffset];  // src: GUESS (medium) list head
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->tails))[bucketOffset];  // src: GUESS (medium) list tail
         for (;;) {
             while (_InterlockedCompareExchange(lock, 1, 0))
                 Sleep(0);
@@ -306,11 +306,11 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
             bool gotNode;  // src: GUESS (medium) whether an entry was popped
             if (front) {
                 node = front;
-                head->unk00 = front->unk18;
-                front->unk18 = 0;
+                head->unk00 = front->next;
+                front->next = 0;
                 gotNode = true;
                 if (!head->unk00)
-                    tail->unk00 = head;
+                    tail->tail = head;
             } else {
                 gotNode = false;
             }
@@ -318,14 +318,14 @@ void* EntryDB::DeletingDtor_140bc6b40(unsigned int runPostCleanup /* src: GUESS 
             _mm_mfence();
             if (!gotNode)
                 break;
-            Opaque_140bc6b40_payload* payload = (Opaque_140bc6b40_payload*)node->unk10;  // src: GUESS (medium) field handed to sub_140bc7860
-            node->unk10 = 0;
+            Opaque_140bc6b40_payload* payload = (Opaque_140bc6b40_payload*)node->request;  // src: GUESS (medium) field handed to sub_140bc7860
+            node->request = 0;
             BSResource_LockFreePool_Release((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
-            unsigned flagsOld = node->unk0C;  // src: GUESS (low) flags word of the node
+            unsigned flagsOld = node->state;  // src: GUESS (low) flags word of the node
             unsigned expectedFlags;  // src: GUESS (low) value read before the CAS
             do {
                 expectedFlags = flagsOld;
-                flagsOld = _InterlockedCompareExchange((long*)&node->unk0C,
+                flagsOld = _InterlockedCompareExchange((long*)&node->state,
                                                        (flagsOld & 0x7FFFFFF) | 0x50000000,
                                                        expectedFlags);
             } while (flagsOld != expectedFlags);
@@ -359,9 +359,9 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
                                                                    expected));
         u64 bucketOffset = 3ull * idx;  // src: GUESS (medium) 24-byte bucket stride
         Struct_14050d9c0_node* node = 0;  // src: GUESS (medium) node popped from the bucket list
-        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->unk130))[bucketOffset];  // src: GUESS (medium) spinlock
-        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->unk138))[bucketOffset];  // src: GUESS (medium) list head
-        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->unk140))[bucketOffset];  // src: GUESS (medium) list tail
+        long* lock = (long*)&((Struct_14050d9c0_unk130_el*)(((Struct_14050d9c0_base_2*)base)->locks))[bucketOffset];  // src: GUESS (medium) spinlock
+        Struct_140bc6b40_head* head = &((Struct_140bc6b40_head*)(((Struct_14050d9c0_base_2*)base)->heads))[bucketOffset];  // src: GUESS (medium) list head
+        Struct_14050d9c0_tail* tail = &((Struct_14050d9c0_tail*)(((Struct_14050d9c0_base_2*)base)->tails))[bucketOffset];  // src: GUESS (medium) list tail
         for (;;) {
             while (_InterlockedCompareExchange(lock, 1, 0))
                 Sleep(0);
@@ -370,11 +370,11 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
             bool gotItem;  // src: GUESS (high) true when an entry was popped
             if (item) {
                 node = item;
-                head->unk00 = item->unk18;
-                item->unk18 = 0;
+                head->unk00 = item->next;
+                item->next = 0;
                 gotItem = true;
                 if (!head->unk00)
-                    tail->unk00 = head;
+                    tail->tail = head;
             } else {
                 gotItem = false;
             }
@@ -382,15 +382,15 @@ void* EntryDB::DeletingDtor_140fcaaf0(unsigned int flags /* src: GUESS (medium) 
             _mm_mfence();
             if (!gotItem)
                 break;
-            Opaque_140fcaaf0_payload* payload = (Opaque_140fcaaf0_payload*)node->unk10;  // src: GUESS (medium) payload handed to pool
-            node->unk10 = 0;
+            Opaque_140fcaaf0_payload* payload = (Opaque_140fcaaf0_payload*)node->request;  // src: GUESS (medium) payload handed to pool
+            node->request = 0;
             // Hand the payload back to the pool at +0x238 (known as BSResource_ReturnPoolSlot).
             BSResource_EntryDB_FreeLoadRequest((unsigned long long)&base->unk238, (unsigned long long)payload);  // src: GUESS (low)
-            unsigned flagWord = node->unk0C;  // src: GUESS (medium) state word
+            unsigned flagWord = node->state;  // src: GUESS (medium) state word
             unsigned prevFlags;  // src: GUESS (medium) value seen before CAS
             do {
                 prevFlags = flagWord;
-                flagWord = _InterlockedCompareExchange((long*)&node->unk0C,
+                flagWord = _InterlockedCompareExchange((long*)&node->state,
                                                        (flagWord & 0x7FFFFFF) | 0x50000000,
                                                        prevFlags);
             } while (flagWord != prevFlags);

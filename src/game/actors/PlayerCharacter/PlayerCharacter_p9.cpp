@@ -98,13 +98,13 @@ namespace {
 // Struct_14074afa0_rec_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14074afa0_rec_b {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* quest;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14074afa0_objective: the fields this code uses; src: SHAPE (class not known)
 struct Struct_14074afa0_objective {
-    void* unk00;                        // 00
+    void* objective;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_14074afa0_objective) == 0x10, "Struct_14074afa0_objective layout");
@@ -488,7 +488,7 @@ namespace {
 // Struct_14074afa0_ents: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074afa0_ents {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074afa0_ents) == 0x10, "Struct_14074afa0_ents layout");
 }
@@ -496,11 +496,11 @@ namespace {
 // Struct_14074afa0_DAT_1420b7738: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074afa0_DAT_1420b7738 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int lastFree;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    char* unk20;  // 20
+    char* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074afa0_DAT_1420b7738) == 0x28, "Struct_14074afa0_DAT_1420b7738 layout");
 }
@@ -508,7 +508,7 @@ namespace {
 // Struct_14074afa0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14074afa0_e {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074afa0_e) == 0x10, "Struct_14074afa0_e layout");
 }
@@ -516,7 +516,7 @@ namespace {
 // Struct_14074afa0_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14074afa0_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int instanceID;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14074afa0_rec) == 0x10, "Struct_14074afa0_rec layout");
@@ -529,11 +529,11 @@ namespace {
 // Struct_14074afa0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074afa0_tbl {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int lastFree;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074afa0_tbl) == 0x28, "Struct_14074afa0_tbl layout");
 }
@@ -2281,16 +2281,16 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
         crt_Init_thread_header(&PlayerCharacter_RefreshQuestTargets_guard);
         if (PlayerCharacter_RefreshQuestTargets_guard == -1) {
             unsigned n = 0x100;
-            ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->unk04 = n;
-            ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->unk08 = n;
-            ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->unk0C = n;
+            ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->capacity = n;
+            ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->freeCount = n;
+            ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->lastFree = n;
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             Struct_14074afa0_ents* ents = (Struct_14074afa0_ents*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned long long)n << 4, 0, 0);
-            ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->unk20 = (char*)ents;
+            ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->entries = (char*)ents;
             if (ents) {
-                unsigned c = ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->unk04;
+                unsigned c = ((Struct_14074afa0_DAT_1420b7738*)g_PlayerCharacter_RefreshQuestTargets_data_2)->capacity;
                 if (c) {
-                    char* p = (char*)&ents->unk08;
+                    char* p = (char*)&ents->next;
                     do {
                         *(unsigned long long*)p = 0;
                         p += 0x10;
@@ -2316,27 +2316,27 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
     // clear the global set
     {
         Struct_14074afa0_tbl* tbl = (Struct_14074afa0_tbl*)g_PlayerCharacter_RefreshQuestTargets_data_2;
-        Struct_14074afa0_e* e = (Struct_14074afa0_e*)tbl->unk20;
+        Struct_14074afa0_e* e = (Struct_14074afa0_e*)tbl->entries;
         unsigned n;
         if (e) {
-            n = tbl->unk04;
+            n = tbl->capacity;
             if (n) {
                 do {
                     --n;
-                    if (e->unk08) {
+                    if (e->next) {
                         EmptyFunction_4fd80(e, e);
-                        e->unk08 = 0;
+                        e->next = 0;
                     }
                     ++e;
                 } while (n);
-                n = tbl->unk04;
+                n = tbl->capacity;
             }
         } else {
             n = 0;
-            tbl->unk04 = 0;
+            tbl->capacity = 0;
         }
-        tbl->unk08 = n;
-        tbl->unk0C = n;
+        tbl->freeCount = n;
+        tbl->lastFree = n;
     }
 
     // collect distinct values and fill the global set
@@ -2346,7 +2346,7 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
         unsigned cnt = this->objectives.size;
         char* end = cnt ? (char*)((Struct_14074afa0_objective*)this->objectives.data + cnt) : 0;
         if ((char*)rec == end) break;
-        Opaque_14074afa0_value* value = (Opaque_14074afa0_value*)((Struct_14074afa0_rec_b*)(*(char**)rec))->unk08;  // src: GUESS (medium) record payload pointer
+        Opaque_14074afa0_value* value = (Opaque_14074afa0_value*)((Struct_14074afa0_rec_b*)(*(char**)rec))->quest;  // src: GUESS (medium) record payload pointer
         if (value) {
             bool found = false;
             for (unsigned i = 0; i < keys.size; ++i) {
@@ -2363,7 +2363,7 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
                 if (idx != 0xFFFFFFFFu) keys.data[idx] = value;
             }
         }
-        unsigned long long recKey = *(unsigned long long*)rec | ((unsigned long long)rec->unk08 << 32);  // src: GUESS (medium) packed record key
+        unsigned long long recKey = *(unsigned long long*)rec | ((unsigned long long)rec->instanceID << 32);  // src: GUESS (medium) packed record key
         BSTScatterTable_Insert_4f8c0(g_PlayerCharacter_RefreshQuestTargets_data_2, &recKey);
         ++rec;
     }

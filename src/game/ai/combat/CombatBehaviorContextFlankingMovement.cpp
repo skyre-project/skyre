@@ -13,7 +13,7 @@ namespace {
 // Struct_140896e80_unk158: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140896e80_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 struct NiPoint3;
@@ -22,7 +22,7 @@ namespace {
 // Struct_140896e80_ref1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140896e80_ref1 {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float locationX;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140896e80_ref1) == 0x58, "Struct_140896e80_ref1 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140896e80_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140896e80_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140896e80_unk6A0) == 0x160, "Struct_140896e80_unk6A0 layout");
 }
@@ -38,13 +38,13 @@ namespace {
 // Struct_140896e80_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140896e80_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
+    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* cachedAttacker;                        // D0  src: GUESS (medium)
+    void* cachedTarget;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140896e80_ctx) == 0xE0, "Struct_140896e80_ctx layout");
 }
@@ -98,14 +98,14 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
     bool result = false;  // src: GUESS (high)
     if (controllerPath->targetLocation) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        Struct_140896e80_ctx* ctx = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->unk6A0)->unk158))->unk20;  // src: GUESS (medium)
+        Struct_140896e80_ctx* ctx = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->unk6A0)->behaviorController))->combatController;  // src: GUESS (medium)
 
         HandleEntry entry1;  // src: GUESS (medium)
-        if (ctx->unkC8) {
-            entry1.ptr = (char*)ctx->unkD0;
+        if (ctx->cacheCount) {
+            entry1.ptr = (char*)ctx->cachedAttacker;
             entry1.handle = 0;
         } else {
-            entry1.handle = ctx->unk28;
+            entry1.handle = ctx->attackerHandle;
             entry1.ptr = nullptr;
         }
 
@@ -119,13 +119,13 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
             guard1.ptr = (char*)ref1;
         }
 
-        Struct_140896e80_ctx* ctx2 = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->unk6A0)->unk158))->unk20;  // src: GUESS (medium)
+        Struct_140896e80_ctx* ctx2 = (Struct_140896e80_ctx*)((Struct_140896e80_unk158*)(((Struct_140896e80_unk6A0*)tlsBase->unk6A0)->behaviorController))->combatController;  // src: GUESS (medium)
         HandleEntry entry2;  // src: GUESS (medium)
-        if (ctx2->unkC8) {
-            entry2.ptr = (char*)ctx2->unkD8;
+        if (ctx2->cacheCount) {
+            entry2.ptr = (char*)ctx2->cachedTarget;
             entry2.handle = 0;
         } else {
-            entry2.handle = ctx2->unk2C;
+            entry2.handle = ctx2->targetHandle;
             entry2.ptr = nullptr;
         }
 
@@ -140,7 +140,7 @@ unsigned int CombatBehaviorContextFlankingMovement::CheckShouldStop(float range 
         }
 
         if (!((Actor*)ref2)->IsMoving() && CombatUtilities_CalculateDistanceSquared_6a730((const TESObjectREFR*)ref1, (const TESObjectREFR*)ref2) < range * range) {
-            if (CombatTargetLocation_CheckAngle(controllerPath->targetLocation, (const NiPoint3*)&((Actor*)ref2)->data.location.x, (const NiPoint3*)&ref1->unk54, 1.0f) ||
+            if (CombatTargetLocation_CheckAngle(controllerPath->targetLocation, (const NiPoint3*)&((Actor*)ref2)->data.location.x, (const NiPoint3*)&ref1->locationX, 1.0f) ||
                 CombatTargetMapUtilities_ReserveCurrentLocation((TESObjectREFR*)ref1, (TESObjectREFR*)ref2, controllerPath)) {
                 result = true;
             }

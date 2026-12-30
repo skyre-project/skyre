@@ -20,7 +20,7 @@ namespace {
 // Struct_141096630_block_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141096630_block_2 {
     unsigned char _pad_0[0x44];
-    int unk44;  // 44
+    int rotYy;  // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141096630_block_2) == 0x48, "Struct_141096630_block_2 layout");
 }
@@ -64,18 +64,18 @@ struct Struct_141096630_block {
     unsigned long long unk08;           // 08
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
-    unsigned long long unk18;           // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
+    unsigned long long arrayStorage;           // 18  src: GUESS (low)
+    int arrayCount;                          // 20  src: GUESS (low)
+    int arrayCapacity;                          // 24  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
+    unsigned long long rotXx;           // 30  src: GUESS (low)
+    unsigned long long rotXz;           // 38  src: GUESS (low)
+    unsigned long long rotYx;           // 40  src: GUESS (low)
+    unsigned long long rotYz;           // 48  src: GUESS (low)
+    unsigned long long rotZx;           // 50  src: GUESS (low)
+    unsigned long long rotZz;           // 58  src: GUESS (low)
+    unsigned long long translateX;           // 60  src: GUESS (low)
+    unsigned long long translateZ;           // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141096630_block) == 0x70, "Struct_141096630_block layout");
 }
@@ -217,23 +217,23 @@ long long bhkCachingShapePhantom::CreateCinfo(bool* isNull /* src: GUESS (medium
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         Struct_141096630_block* block = (Struct_141096630_block*)heap->Allocate(0x70, 0x10);  // src: GUESS (medium)
         if (block) {
-            block->unk18 = 0;
-            block->unk20 = 0;
-            block->unk24 = 0x80000000u;
+            block->arrayStorage = 0;
+            block->arrayCount = 0;
+            block->arrayCapacity = 0x80000000u;
             block->unk00 = 0;
             block->unk08 = 0;
             block->unk10 = 2;
-            block->unk30 = 0;
-            block->unk38 = 0;
-            block->unk40 = 0;
-            block->unk48 = 0;
-            block->unk50 = 0;
-            block->unk58 = 0;
-            *(int*)&block->unk30 = 0x3F800000;
-            ((Struct_141096630_block_2*)block)->unk44 = 0x3F800000;
-            *(int*)&block->unk58 = 0x3F800000;
-            block->unk60 = 0;
-            block->unk68 = 0;
+            block->rotXx = 0;
+            block->rotXz = 0;
+            block->rotYx = 0;
+            block->rotYz = 0;
+            block->rotZx = 0;
+            block->rotZz = 0;
+            *(int*)&block->rotXx = 0x3F800000;
+            ((Struct_141096630_block_2*)block)->rotYy = 0x3F800000;
+            *(int*)&block->rotZz = 0x3F800000;
+            block->translateX = 0;
+            block->translateZ = 0;
         } else {
             block = 0;
         }

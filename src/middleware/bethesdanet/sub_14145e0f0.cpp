@@ -7,7 +7,7 @@ namespace {
 // Struct_14145e0f0_dst_sbo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14145e0f0_dst_sbo {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineStore[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14145e0f0_dst_sbo) == 0x18, "Struct_14145e0f0_dst_sbo layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14145e0f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14145e0f0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     unsigned char _pad_80[0x8];
     long long unk88;                    // 88
@@ -32,7 +32,7 @@ namespace {
 // Struct_14145e0f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14145e0f0_v2 {
     void* unk00;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     unsigned char _pad_80[0x8];
     long long unk88;                    // 88
@@ -64,17 +64,17 @@ struct ScopedDeleter {
 extern "C" void* sub_14145e0f0(Struct_14145e0f0_a1* self /* src: GUESS (medium) */) {
     Struct_14145e0f0_v2* result = (Struct_14145e0f0_v2*)g_bnet_ModDetails_dtor_pItem(0x2C0);
     result->unk00 = vtbl_141b1ca60;
-    Struct_14145e0f0_dst_sbo* dst_sbo = (Struct_14145e0f0_dst_sbo*)&result->unk08;
+    Struct_14145e0f0_dst_sbo* dst_sbo = (Struct_14145e0f0_dst_sbo*)&result->callback;
     ((long long*)dst_sbo)[0] = 0;
     ((long long*)dst_sbo)[1] = 0;
-    long long* src_sbo = (long long*)&self->unk08;
+    long long* src_sbo = (long long*)&self->callback;
     if ((long long*)dst_sbo != src_sbo) {
         long long sourceCallable = src_sbo[0];
         if (sourceCallable && sourceCallable == (long long)(src_sbo + 2)) {
             {
                 ScopedDeleter tmp;
                 long long* callable = (*(long long* (**)(long long, ScopedDeleter*, char*, unsigned int))(*(long long*)sourceCallable + 0x18))(
-                    sourceCallable, &tmp, (char*)&dst_sbo->unk10, 0x60);
+                    sourceCallable, &tmp, (char*)&dst_sbo->inlineStore, 0x60);
                 bnet_OwnedPointer_assign_62870((long long*)dst_sbo, callable);
             }
             void (*function)(long long) = (void (*)(long long))src_sbo[1];

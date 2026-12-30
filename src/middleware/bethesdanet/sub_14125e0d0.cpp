@@ -7,7 +7,7 @@ namespace {
 // Struct_14125e0d0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125e0d0_base {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refControl[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14125e0d0_base) == 0x10, "Struct_14125e0d0_base layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_14125e0d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125e0d0_self {
     unsigned char _pad_0[0x228];
-    char* unk228;  // 228
+    char* entries;  // 228  src: GUESS (medium)
     unsigned char _pad_230[0x8];
-    unsigned int unk238;  // 238
+    unsigned int count;  // 238  src: GUESS (medium)
     unsigned char _pad_23C[0x4];
 };
 static_assert(sizeof(Struct_14125e0d0_self) == 0x240, "Struct_14125e0d0_self layout");
@@ -54,10 +54,10 @@ __forceinline void ReleaseRc(RcObj* r) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14125e0d0(Struct_14125e0d0_self* self, void** targetRec /* src: GUESS (medium) */) {
-    unsigned int n = self->unk238;
-    char* cur = n ? self->unk228 : 0;
+    unsigned int n = self->count;
+    char* cur = n ? self->entries : 0;
     for (;;) {
-        char* end = n ? self->unk228 + 0x10 * n : 0;
+        char* end = n ? self->entries + 0x10 * n : 0;
         if (cur == end)
             break;
         char* curText = str_Empty_19;
@@ -69,11 +69,11 @@ extern "C" void sub_14125e0d0(Struct_14125e0d0_self* self, void** targetRec /* s
         if (t)
             targetText = t;
         if (curText == targetText) {
-            Struct_14125e0d0_base* base = (Struct_14125e0d0_base*)self->unk228;
+            Struct_14125e0d0_base* base = (Struct_14125e0d0_base*)self->entries;
             long long idx = (cur - (char*)base) >> 4;
             if (n == 1) {
                 if (base) {
-                    RcObj** pp = (RcObj**)&base->unk08;
+                    RcObj** pp = (RcObj**)&base->refControl;
                     unsigned int k = 1;
                     do {
                         RcObj* r = *pp;
@@ -81,13 +81,13 @@ extern "C" void sub_14125e0d0(Struct_14125e0d0_self* self, void** targetRec /* s
                         pp = (RcObj**)((Struct_14125e0d0_pp*)pp)->unk10;
                         --k;
                     } while (k);
-                    self->unk238 = 0;
+                    self->count = 0;
                 }
             } else {
                 ReleaseRc(*(RcObj**)((char*)base + 0x10 * (unsigned int)idx + 8));
-                BSTArrayBase_MoveItems(&self->unk238, self->unk228, idx, (int)idx + 1,
-                                       (int)self->unk238 - (int)idx - 1, 0x10);
-                --*(int*)&self->unk238;
+                BSTArrayBase_MoveItems(&self->count, self->entries, idx, (int)idx + 1,
+                                       (int)self->count - (int)idx - 1, 0x10);
+                --*(int*)&self->count;
             }
             break;
         }

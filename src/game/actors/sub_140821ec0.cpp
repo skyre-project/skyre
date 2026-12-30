@@ -12,13 +12,13 @@ struct Struct_140821ec0_entry {
     int rate;                          // 04  src: GUESS (low)
     float next;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x80];
-    float unk8C;                        // 8C
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
-    float unk9C;                        // 9C
+    float lastLostTime;                        // 8C  src: GUESS (low)
+    float earliestTime;                        // 90  src: GUESS (low)
+    float latestTime;                        // 94  src: GUESS (low)
+    float lastAttackedTime;                        // 98  src: GUESS (medium)
+    float lastDetectedTime;                        // 9C  src: GUESS (medium)
     unsigned char _pad_A0[0x6];
-    unsigned char unkA6;  // A6
+    unsigned char stateBits;  // A6  src: GUESS (low)
     unsigned char _pad_A7[0x1];
 };
 static_assert(sizeof(Struct_140821ec0_entry) == 0xA8, "Struct_140821ec0_entry layout");
@@ -28,12 +28,12 @@ namespace {
 // Struct_140821ec0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140821ec0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xA4];
     float now;                        // C0  src: GUESS (low)
-    float unkC4;                        // C4
+    float updateDelay;                        // C4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140821ec0_self) == 0xC8, "Struct_140821ec0_self layout");
 }
@@ -54,12 +54,12 @@ extern "C" float DAT_1420a38f8;
 extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium) */) {
     float now = AITimer_fTimer;  // src: GUESS (medium) current time
     float dt = now - self->now;  // src: GUESS (medium) time since last update
-    if (dt <= self->unkC4)
+    if (dt <= self->updateDelay)
         return;
 
     float zero = 0.0f;  // src: GUESS (medium) zero constant
     float defDt = kFloat_0p1;  // src: GUESS (low) default interval
-    if (self->unkC4 == 0.0f)
+    if (self->updateDelay == 0.0f)
         dt = defDt;
 
     unsigned int count = self->count;  // src: GUESS (medium) number of entries
@@ -68,7 +68,7 @@ extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium)
         float sentinel = kFloat_NegMax;  // src: GUESS (low) sentinel value
         u64 rem = count;  // src: GUESS (high) remaining loop count
         do {
-            char* base = (char*)self->unk08;  // src: GUESS (medium) entry array
+            char* base = (char*)self->entries;  // src: GUESS (medium) entry array
             Struct_140821ec0_entry* entry = (Struct_140821ec0_entry*)(base + off);  // src: GUESS (medium) current entry
             int rate = entry->rate;  // src: GUESS (medium) rate
             if (rate >= 0 && entry->next > zero) {
@@ -78,16 +78,16 @@ extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium)
                 entry->next = (next > floorVal) ? next : floorVal;
                 now = AITimer_fTimer;
             } else {
-                if ((entry->unkA6 >> 1) & 1) {
+                if ((entry->stateBits >> 1) & 1) {
                     float cur = entry->next;  // src: GUESS (medium) current weight
                     if (cur < fCombatStealthPointMax) {
-                        float sinceLatest = now - entry->unk94;  // src: GUESS (low) time delta
-                        float sinceEarliest = now - entry->unk90;  // src: GUESS (low) time delta
+                        float sinceLatest = now - entry->latestTime;  // src: GUESS (low) time delta
+                        float sinceEarliest = now - entry->earliestTime;  // src: GUESS (low) time delta
                         float minD = (sinceLatest < sinceEarliest) ? sinceLatest : sinceEarliest;  // src: GUESS (low) smaller delta
-                        float thresh = (sentinel == entry->unk8C) ? fCombatStealthPointRegenAlertWaitTime : fCombatStealthPointRegenLostWaitTime;  // src: GUESS (low) threshold
+                        float thresh = (sentinel == entry->lastLostTime) ? fCombatStealthPointRegenAlertWaitTime : fCombatStealthPointRegenLostWaitTime;  // src: GUESS (low) threshold
                         if (minD > thresh &&
-                            (now - entry->unk98) > fCombatStealthPointRegenAttackedWaitTime &&
-                            (now - entry->unk9C) > fCombatStealthPointRegenDetectedEventWaitTime) {
+                            (now - entry->lastAttackedTime) > fCombatStealthPointRegenAttackedWaitTime &&
+                            (now - entry->lastDetectedTime) > fCombatStealthPointRegenDetectedEventWaitTime) {
                             float step = (float)(-rate) * fCombatStealthPointRegenMult;  // src: GUESS (low) recovery step
                             float maxStep = fCombatStealthPointRegenMin;  // src: GUESS (low) minimum step
                             if (step < maxStep)
@@ -107,5 +107,5 @@ extern "C" void sub_140821ec0(Struct_140821ec0_self* self /* src: GUESS (medium)
         } while (rem);
     }
     self->now = now;
-    *(uint32_t*)&self->unkC4 = 0x3DCCCCCDu;  // 0.1f as bits
+    *(uint32_t*)&self->updateDelay = 0x3DCCCCCDu;  // 0.1f as bits
 }

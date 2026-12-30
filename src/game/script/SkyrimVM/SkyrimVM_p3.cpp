@@ -1133,16 +1133,16 @@ namespace {
 // Struct_1409e3c30_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e3c30_entry_2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long key;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e3c30_entry_2) == 0x10, "Struct_1409e3c30_entry_2 layout");
 }
 namespace {
 // Struct_1409e3c30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e3c30_entry {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long key;                    // 08  src: GUESS (low)
     int unk10;                          // 10
     int unk14;                          // 14
 };
@@ -1154,7 +1154,7 @@ struct Struct_1409e3c30_self {
     unsigned char _pad_0[0x708];
     void* queuedLOSEventChecks;  // 708
     unsigned char _pad_710[0x8];
-    unsigned int unk718;  // 718
+    unsigned int count;  // 718  src: GUESS (medium)
     unsigned char _pad_71C[0x4];
 };
 static_assert(sizeof(Struct_1409e3c30_self) == 0x720, "Struct_1409e3c30_self layout");
@@ -1176,8 +1176,8 @@ static_assert(sizeof(Struct_1409e4ff0_unk00) == 0x30, "Struct_1409e4ff0_unk00 la
 namespace {
 // Struct_1409e4ff0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e4ff0_lock {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e4ff0_lock) == 0x8, "Struct_1409e4ff0_lock layout");
 }
@@ -1186,9 +1186,9 @@ namespace {
 struct Struct_1409e4ff0_serializer {
     unsigned char _pad_0[0x8908];
     unsigned char userLogMapLock[0x10];        // 8908  src: SHAPE (embedded object: address only)
-    unsigned char unk8918[0x4];         // 8918  src: SHAPE (embedded object: address only)
-    unsigned int unk891C;               // 891C
-    unsigned int unk8920;               // 8920
+    unsigned char stringTable[0x4];         // 8918  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int capacity;               // 891C  src: GUESS (medium)
+    unsigned int freeCount;               // 8920  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e4ff0_serializer) == 0x8924, "Struct_1409e4ff0_serializer layout");
 }
@@ -1196,7 +1196,7 @@ namespace {
 // Struct_1409e4ff0_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e4ff0_buffer {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writePos;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e4ff0_buffer) == 0x18, "Struct_1409e4ff0_buffer layout");
 }
@@ -2542,37 +2542,37 @@ unsigned char SkyrimVM::FindMatchingRef(long long key /* src: GUESS (low) */, in
     }
     for (idx = 0;; ++idx) {
         result = 0;
-        if (idx == self->unk718)
+        if (idx == self->count)
             break;
         volatile long** slots = (volatile long**)self->queuedLOSEventChecks;  // src: GUESS (medium) slot table
         volatile long* slotRef = slots[idx];  // src: GUESS (medium) candidate entry
         // swap the held entry for the candidate, adjusting refcounts on both
-        if (slotRef != &entry->unk00) {
-            volatile long* prevEntry = &entry->unk00;  // src: GUESS (medium) entry being released
+        if (slotRef != &entry->refCount) {
+            volatile long* prevEntry = &entry->refCount;  // src: GUESS (medium) entry being released
             entry = (Struct_1409e3c30_entry*)slots[idx];
             if (slotRef)
                 _InterlockedIncrement(slotRef);
             if (prevEntry && _InterlockedExchangeAdd(prevEntry, 0xFFFFFFFF) == 1)
                 rel_obj(prevEntry);
         }
-        if (((Struct_1409e3c30_entry_2*)entry)->unk08 == key &&
+        if (((Struct_1409e3c30_entry_2*)entry)->key == key &&
             *(int*)&entry->unk10 == matchA &&
             *(int*)&entry->unk14 == matchB) {
             result = 1;
             volatile long* curRef = *outRef;  // src: GUESS (medium) ref currently in *out
             // replace *out with the matched entry, taking a new ref and releasing the old one
-            if (&entry->unk00 != curRef) {
+            if (&entry->refCount != curRef) {
                 if (entry)
-                    _InterlockedIncrement(&entry->unk00);
-                *outRef = &entry->unk00;
+                    _InterlockedIncrement(&entry->refCount);
+                *outRef = &entry->refCount;
                 if (curRef && _InterlockedExchangeAdd(curRef, 0xFFFFFFFF) == 1)
                     rel_obj(curRef);
             }
             break;
         }
     }
-    if (entry && _InterlockedExchangeAdd(&entry->unk00, 0xFFFFFFFF) == 1)
-        rel_obj(&entry->unk00);
+    if (entry && _InterlockedExchangeAdd(&entry->refCount, 0xFFFFFFFF) == 1)
+        rel_obj(&entry->refCount);
     return result;
 }
 
@@ -2585,8 +2585,8 @@ bool SkyrimVM::WriteBlockSize(void* stream__p) {
     Struct_1409e4ff0_lock* lock = (Struct_1409e4ff0_lock*)&serializer->userLogMapLock;  // src: GUESS (medium)
     char* lockAcquire = (char*)&serializer->userLogMapLock;  // src: GUESS (medium)
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(lockAcquire, 0);
-    char* stringRecords = (char*)&serializer->unk8918;  // src: GUESS (low)
-    unsigned int blockSize = serializer->unk891C - serializer->unk8920;  // src: GUESS (medium)
+    char* stringRecords = (char*)&serializer->stringTable;  // src: GUESS (low)
+    unsigned int blockSize = serializer->capacity - serializer->freeCount;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x28..0x38 {flagRecord +0x0, streamRef +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v11[0x8 + 0x10];
     using slf_v11_t0 = unsigned char[8];
@@ -2610,8 +2610,8 @@ bool SkyrimVM::WriteBlockSize(void* stream__p) {
         if (writeResult)
             goto LABEL_9;
         Struct_1409e4ff0_buffer* buffer = stream->streamBuffer;  // src: GUESS (medium)
-        *(unsigned int*)buffer->unk10 = blockSize;
-        *(unsigned long long*)&buffer->unk10 += 4;
+        *(unsigned int*)buffer->writePos = blockSize;
+        *(unsigned long long*)&buffer->writePos += 4;
     } else {
         // fallback: stream's own write vcall
         writeResult = (*(int (**)(void*, unsigned long long, unsigned int*))(stream->unk00)->unk28)(stream, 4, &blockSize);
@@ -2627,14 +2627,14 @@ LABEL_9:
     }
     if (lock) {
         _mm_lfence();
-        if (lock->unk00 == (int)GetCurrentThreadId()) {
-            if (lock->unk04 == 1) {
-                lock->unk00 = 0;
+        if (lock->ownerThread == (int)GetCurrentThreadId()) {
+            if (lock->lockCount == 1) {
+                lock->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
                 return result;
             }
-            _InterlockedDecrement((volatile long*)&lock->unk04);
+            _InterlockedDecrement((volatile long*)&lock->lockCount);
         }
     }
     return result;

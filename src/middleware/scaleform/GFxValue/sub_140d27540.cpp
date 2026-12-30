@@ -33,7 +33,7 @@ namespace {
 // Struct_140d27540_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GASGlobalContext, field names from there)
 struct Struct_140d27540_a1 {
     unsigned char _pad_0[0x278];
-    unsigned char unk278[0x2D8];        // 278  src: SHAPE (embedded object: address only)
+    unsigned char prototypeName[0x2D8];        // 278  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pGlobal;                       // 550
 };
 static_assert(sizeof(Struct_140d27540_a1) == 0x558, "Struct_140d27540_a1 layout");
@@ -100,7 +100,7 @@ extern "C" GASObject* sub_140d27540(Struct_140d27540_a1* self, long long* enviro
         if (constructor) {
             constructor->unk10 = (constructor->unk10 + 1) & 0x8fffffff;
             if ((*(unsigned char (**)(char*, long long*, char*, unsigned char*))(constructor->unk20)->unk58)(
-                    (char*)&constructor->unk20, environment + 0x1E, (char*)&self->unk278, &flag)) {
+                    (char*)&constructor->unk20, environment + 0x1E, (char*)&self->prototypeName, &flag)) {
                 Struct_140d27540_v11* prototypeObject = (Struct_140d27540_v11*)GASValue_ToObject((char*)&flag, environment);
                 char* prototypePointer = (char*)prototypeObject;
                 if (prototypeObject)

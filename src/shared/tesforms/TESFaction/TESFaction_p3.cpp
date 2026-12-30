@@ -53,7 +53,7 @@ namespace {
 // Struct_1403b51a0_nextNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b51a0_nextNode {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b51a0_nextNode) == 0x18, "Struct_1403b51a0_nextNode layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1403b51a0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b51a0_table {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char goldMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b51a0_table) == 0x10, "Struct_1403b51a0_table layout");
 }
@@ -70,10 +70,10 @@ static_assert(sizeof(Struct_1403b51a0_table) == 0x10, "Struct_1403b51a0_table la
 namespace {
 // Struct_1403b51a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b51a0_cur {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int keyLow;                 // 00  src: GUESS (medium)
+    unsigned int keyHigh;                 // 04  src: GUESS (medium)
+    unsigned int goldValue;                 // 08  src: GUESS (medium)
+    unsigned int padding;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b51a0_cur) == 0x10, "Struct_1403b51a0_cur layout");
 }
@@ -105,11 +105,11 @@ namespace {
 // Struct_1403b51a0_created: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b51a0_created {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char capacityAndFree[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b51a0_created) == 0x30, "Struct_1403b51a0_created layout");
 }
@@ -267,8 +267,8 @@ extern "C" TESDataHandler* DAT_14219ded8;
 namespace {
 // Struct_1403b5830_after: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b5830_after {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long rankData;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b5830_after) == 0x10, "Struct_1403b5830_after layout");
 }
@@ -362,13 +362,13 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
                                 *errnoPtr = 0x16;
                                 _invalid_parameter_noinfo();
                             } else {
-                                cur->unk00 = ((unsigned int*)nextNode)[0];
-                                cur->unk04 = ((unsigned int*)nextNode)[1];
-                                cur->unk08 = ((unsigned int*)nextNode)[2];
-                                cur->unk0C = ((unsigned int*)nextNode)[3];
-                                ((long long*)cur)[2] = nextNode->unk10;
+                                cur->keyLow = ((unsigned int*)nextNode)[0];
+                                cur->keyHigh = ((unsigned int*)nextNode)[1];
+                                cur->goldValue = ((unsigned int*)nextNode)[2];
+                                cur->padding = ((unsigned int*)nextNode)[3];
+                                ((long long*)cur)[2] = nextNode->next;
                             }
-                            nextNode->unk10 = 0;
+                            nextNode->next = 0;
                         }
                         table->freeCount = (table->freeCount) + 1;
                         break;
@@ -381,7 +381,7 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
         table = this->crimeGoldMap;
         if ((int)table->capacity == (table->freeCount)) {
             if (table != nullptr) {
-                BSTHashMap_TESNPC_const_unsigned_int_dtor(((Struct_1403b51a0_table*)table)->unk08);
+                BSTHashMap_TESNPC_const_unsigned_int_dtor(((Struct_1403b51a0_table*)table)->goldMap);
                 operator_delete_sized(table, 0x30);
             }
             this->crimeGoldMap = nullptr;
@@ -393,16 +393,16 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
         Struct_1403b51a0_created* created = (Struct_1403b51a0_created*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
         Struct_1403b51a0_created* newTable = nullptr;  // src: GUESS (medium)
         if (created != nullptr) {
-            (*(unsigned long long*)&created->unk0C) = 0;
-            created->unk18 = g_TESFaction_data;
-            created->unk14 = 0;
-            created->unk28 = 0;
+            (*(unsigned long long*)&created->capacityAndFree) = 0;
+            created->sentinel = g_TESFaction_data;
+            created->lastFreeIndex = 0;
+            created->entries = 0;
             newTable = created;
         }
         *(void**)&this->crimeGoldMap = newTable;
         table = (FactionCrimeGoldRecord*)newTable;
     }
-    BSTHashMap_Insert_b5e30(((Struct_1403b51a0_table*)table)->unk08, &keyCopy, insertVal, nullptr);
+    BSTHashMap_Insert_b5e30(((Struct_1403b51a0_table*)table)->goldMap, &keyCopy, insertVal, nullptr);
 }
 
 // sub_1403b5360  name: TESFaction::ModCrimeGoldValue  // src: LE_MAP (?ModCrimeGoldValue@TESFaction@@QAEXPAVTESNPC@@H@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -418,10 +418,10 @@ void TESFaction::ModCrimeGoldValue(TESBoundObject* key, int delta) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_1403b51a0_created* newMap = (Struct_1403b51a0_created*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) freshly allocated map
         if (newMap) {
-            (*(unsigned long long*)&newMap->unk0C) = 0;
-            newMap->unk14 = 0;
-            newMap->unk18 = g_TESFaction_data;
-            newMap->unk28 = 0;
+            (*(unsigned long long*)&newMap->capacityAndFree) = 0;
+            newMap->lastFreeIndex = 0;
+            newMap->sentinel = g_TESFaction_data;
+            newMap->entries = 0;
             crimeMap = (FactionCrimeGoldRecord*)newMap;
         } else {
             crimeMap = 0;
@@ -775,37 +775,37 @@ __int64* TESFaction::RemoveRank(s64 key /* src: GUESS (high) */) {
                 link[0] = 0;
                 return link;  // src: GUESS (low)
             }
-            link[1] = node->unk08;
-            link[0] = node->unk00;
-            node->unk08 = 0;
+            link[1] = node->next;
+            link[0] = node->rankData;
+            node->next = 0;
             BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
             return ((__int64* (*)(void*, int))operator_delete_sized)(node, 16);
         }
         if (key) {
-            after = (Struct_1403b5830_after*)prev->unk08;
-            if (after || prev->unk00) {
+            after = (Struct_1403b5830_after*)prev->next;
+            if (after || prev->rankData) {
                 node = prev;
                 pred = (__int64*)prev;
-                while (node->unk00 != key) {
+                while (node->rankData != key) {
                     pred = (__int64*)node;
-                    node = (Struct_1403b5830_after*)node->unk08;
+                    node = (Struct_1403b5830_after*)node->next;
                     if (!node)
                         return link;  // src: GUESS (low)
                 }
                 if ((__int64*)node == (__int64*)prev) {
                     if (after) {
-                        prev->unk08 = after->unk08;
-                        prev->unk00 = after->unk00;
-                        after->unk08 = 0;
+                        prev->next = after->next;
+                        prev->rankData = after->rankData;
+                        after->next = 0;
                         BSSimpleList_RANK_DATA_RemoveAll(after, 0, 0);
                         return ((__int64* (*)(void*, int))operator_delete_sized)(after, 16);
                     } else {
-                        prev->unk00 = 0;
+                        prev->rankData = 0;
                     }
                     return link;  // src: GUESS (low)
                 }
-                pred[1] = node->unk08;
-                node->unk08 = 0;
+                pred[1] = node->next;
+                node->next = 0;
                 BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
                 return ((__int64* (*)(void*, int))operator_delete_sized)(node, 16);
             }

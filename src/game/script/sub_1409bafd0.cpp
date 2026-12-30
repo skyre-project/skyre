@@ -45,10 +45,10 @@ struct Struct_1409bafd0_node;
 namespace {
 // Struct_1409bafd0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bafd0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int item;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    Struct_1409bafd0_node* unk10;  // 10
+    Struct_1409bafd0_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bafd0_node) == 0x18, "Struct_1409bafd0_node layout");
 }
@@ -68,10 +68,10 @@ namespace {
 // Struct_1409bafd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409bafd0_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int capacity;                          // 04  src: GUESS (medium)
     int available;                          // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int goodIndex;                 // 0C  src: GUESS (medium)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* table;  // 20  src: GUESS (low)
 };
@@ -84,9 +84,9 @@ extern "C" void BSTScatterTable_Resize_bb620(void* self);  // 1409bb620: BSTScat
 namespace {
 // SetEntry_1409bafd0: fills a node and links it to next
 void SetEntry_1409bafd0(Struct_1409bafd0_node* slot, const unsigned long long& key, const unsigned int& value, Struct_1409bafd0_node* next) {
-    slot->unk00 = key;
-    slot->unk08 = value;
-    slot->unk10 = next;
+    slot->key = key;
+    slot->item = value;
+    slot->next = next;
 }
 
 // GetNewEntry_1409bafd0: the free cursor at map+0xC walks down the table to a node with no next; null when none is free
@@ -94,11 +94,11 @@ Struct_1409bafd0_node* GetNewEntry_1409bafd0(Struct_1409bafd0_self* map, Struct_
     Struct_1409bafd0_node* result = 0;
     const int available = map->available;
     if (available != 0) {
-        const unsigned int mask = map->unk04 - 1;
+        const unsigned int mask = map->capacity - 1;
         do {
-            map->unk0C = (map->unk0C - 1) & mask;
-            Struct_1409bafd0_node* candidate = &table[map->unk0C];
-            if (!candidate->unk10)
+            map->goodIndex = (map->goodIndex - 1) & mask;
+            Struct_1409bafd0_node* candidate = &table[map->goodIndex];
+            if (!candidate->next)
                 result = candidate;
         } while (!result);
         map->available = available - 1;
@@ -115,40 +115,40 @@ extern "C" bool sub_1409bafd0(Struct_1409bafd0_self* mapBase /* src: GUESS (medi
     for (;;) {
         Struct_1409bafd0_node* table = (Struct_1409bafd0_node*)mapBase->table;
         if (table) {
-            Struct_1409bafd0_node* bucket = &table[hash & (unsigned)(mapBase->unk04 - 1)];
-            if (!bucket->unk10) {
-                SetEntry_1409bafd0(bucket, key, value, (Struct_1409bafd0_node*)mapBase->unk10);
+            Struct_1409bafd0_node* bucket = &table[hash & (unsigned)(mapBase->capacity - 1)];
+            if (!bucket->next) {
+                SetEntry_1409bafd0(bucket, key, value, (Struct_1409bafd0_node*)mapBase->sentinel);
                 --mapBase->available;
                 return true;
             }
             // home slot is occupied: search the chain for an existing key first
             Struct_1409bafd0_node* cursor = bucket;
             do {
-                if (cursor->unk00 == key) {
-                    cursor->unk08 = value;
+                if (cursor->key == key) {
+                    cursor->item = value;
                     return true;
                 }
-                cursor = cursor->unk10;
-            } while (cursor != (Struct_1409bafd0_node*)mapBase->unk10);
+                cursor = cursor->next;
+            } while (cursor != (Struct_1409bafd0_node*)mapBase->sentinel);
 
             Struct_1409bafd0_node* freeSlot = GetNewEntry_1409bafd0(mapBase, table);
             if (freeSlot) {
                 unsigned bucketHash;
-                BSCRC32_CRC_8Bytes(&bucketHash, bucket->unk00);
+                BSCRC32_CRC_8Bytes(&bucketHash, bucket->key);
                 const unsigned int existingHash = bucketHash;
-                Struct_1409bafd0_node* home = &table[existingHash & (unsigned)(mapBase->unk04 - 1)];
+                Struct_1409bafd0_node* home = &table[existingHash & (unsigned)(mapBase->capacity - 1)];
                 if (bucket == home) {
                     // occupant belongs here: chain the new node in right after the home slot
-                    SetEntry_1409bafd0(freeSlot, key, value, bucket->unk10);
-                    bucket->unk10 = freeSlot;
+                    SetEntry_1409bafd0(freeSlot, key, value, bucket->next);
+                    bucket->next = freeSlot;
                 } else {
                     // occupant is foreign: move it to the free slot and take the home slot
                     Struct_1409bafd0_node* prev = home;
-                    while (prev->unk10 != bucket)
-                        prev = prev->unk10;
+                    while (prev->next != bucket)
+                        prev = prev->next;
                     *freeSlot = *bucket;
-                    prev->unk10 = freeSlot;
-                    SetEntry_1409bafd0(bucket, key, value, (Struct_1409bafd0_node*)mapBase->unk10);
+                    prev->next = freeSlot;
+                    SetEntry_1409bafd0(bucket, key, value, (Struct_1409bafd0_node*)mapBase->sentinel);
                 }
                 return true;
             }

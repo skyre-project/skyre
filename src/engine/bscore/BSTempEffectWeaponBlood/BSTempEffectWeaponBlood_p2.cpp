@@ -12,7 +12,7 @@ namespace {
 // Struct_1404b5b30_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404b5b30_unk00 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -41,14 +41,14 @@ namespace {
 // Struct_1404b5b30_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b5b30_v {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of BSTempEffectWeaponBlood)
 };
 static_assert(sizeof(Struct_1404b5b30_v) == 0xC, "Struct_1404b5b30_v layout");
 }
 namespace {
 // Struct_1404b5b30_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b5b30_unk20_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char key[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1404b5b30_unk20_el) == 0x18, "Struct_1404b5b30_unk20_el layout");
@@ -57,7 +57,7 @@ namespace {
 // Struct_1404b5b30_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b5b30_e {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSTempEffectWeaponBlood)
 };
 static_assert(sizeof(Struct_1404b5b30_e) == 0x10, "Struct_1404b5b30_e layout");
 }
@@ -68,8 +68,8 @@ struct Struct_1404b5b30_node;
 namespace {
 // Struct_1404b5b30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b5b30_node {
-    void* unk00;                        // 00
-    Struct_1404b5b30_v* unk08;          // 08
+    void* key;                        // 00  src: GUESS (medium)
+    Struct_1404b5b30_v* effect;          // 08  src: GUESS (medium)
     Struct_1404b5b30_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b5b30_node) == 0x18, "Struct_1404b5b30_node layout");
@@ -78,11 +78,11 @@ namespace {
 // Struct_1404b5b30_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b5b30_tbl {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b5b30_tbl) == 0x28, "Struct_1404b5b30_tbl layout");
 }
@@ -131,25 +131,25 @@ BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::GetEffectForWeapon(BSFadeNode*
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, self);
     Struct_1404b5b30_tbl* tbl = (Struct_1404b5b30_tbl*)g_BSTempEffectWeaponBlood_GetEffectForWeapon_data;  // src: GUESS (medium)
-    if (tbl->unk20 &&
-        ((Struct_1404b5b30_unk00*)(((Struct_1404b5b30_unk20_el*)tbl->unk20)[(hash & (tbl->unk04 - 1))].unk00))->unk10) {
-        Struct_1404b5b30_node* node = &((Struct_1404b5b30_node*)tbl->unk20)[(hash & (tbl->unk04 - 1))];  // src: GUESS (medium)
-        while (node->unk00 != (void*)self) {
+    if (tbl->entries &&
+        ((Struct_1404b5b30_unk00*)(((Struct_1404b5b30_unk20_el*)tbl->entries)[(hash & (tbl->capacity - 1))].key))->next) {
+        Struct_1404b5b30_node* node = &((Struct_1404b5b30_node*)tbl->entries)[(hash & (tbl->capacity - 1))];  // src: GUESS (medium)
+        while (node->key != (void*)self) {
             node = node->next;
-            if ((char*)node == (char*)tbl->unk10) goto miss;
+            if ((char*)node == (char*)tbl->sentinel) goto miss;
         }
         {
-            Struct_1404b5b30_v* v = node->unk08;  // src: GUESS (medium)
+            Struct_1404b5b30_v* v = node->effect;  // src: GUESS (medium)
             if (v) {
                 h.p = (char*)v;
-                _InterlockedIncrement((volatile long*)&v->unk08);
+                _InterlockedIncrement((volatile long*)&v->_refCount);
             }
         }
     } else {
     miss:
         Eff* e = new Eff((void*)self);  // src: GUESS (medium)
         if (e) {
-            _InterlockedIncrement((volatile long*)((Struct_1404b5b30_e*)e)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1404b5b30_e*)e)->_refCount);
             h.p = (char*)e;
         }
         char flag;  // src: GUESS (low) out-param for the insert; value unused here

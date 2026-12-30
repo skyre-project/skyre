@@ -52,12 +52,12 @@ namespace {
 // Struct_140642140_event: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140642140_event {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int attackerHandle;                 // 18  src: GUESS (medium)
+    unsigned int targetHandle;                 // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    char* unk30;  // 30
+    char* attackForm;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x48];
-    unsigned int unk80;  // 80
+    unsigned int flags;  // 80  src: GUESS (medium)
 };
 }
 
@@ -67,13 +67,13 @@ struct Struct_140642610_a1 {
     unsigned char _pad_0[0x8];
     long long location;                 // 08  // src: FO4_PDB (confidence: medium) (BGSImpactManager::ImpactSoundData::rLocation)
     long long objectToFollow;           // 10  // src: FO4_PDB (confidence: medium) (BGSImpactManager::ImpactSoundData::pObjectToFollow)
-    long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long firstHandle;                    // 18  src: GUESS (medium)
+    long long secondHandle;                    // 20  src: GUESS (medium)
     unsigned char playSound1;           // 28  // src: FO4_PDB (confidence: medium) (BGSImpactManager::ImpactSoundData::bPlaySound1)
     signed char playSound2;             // 29  // src: FO4_PDB (confidence: medium) (BGSImpactManager::ImpactSoundData::bPlaySound2)
-    unsigned char unk2A;                // 2A
+    unsigned char isSpatial;                // 2A  src: GUESS (low)
     unsigned char _pad_2B[0x5];
-    long long unk30;  // 30
+    long long handlePool;  // 30  src: GUESS (medium)
 };
 }
 
@@ -81,8 +81,8 @@ namespace {
 // Struct_140642610_desc: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140642610_desc {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
-    void* unk78;                        // 78
+    void* firstSound;                        // 70  src: GUESS (medium)
+    void* secondSound;                        // 78  src: GUESS (medium)
 };
 }
 
@@ -90,10 +90,10 @@ namespace {
 // Struct_140642140_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140642140_r {
     unsigned char _pad_0[0x138];
-    long long unk138;  // 138
+    long long impactMaterial;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x88];
     long long toData;                   // 1C8  src: GUESS (low)
-    long long unk1D0;                   // 1D0
+    long long blockMaterial;                   // 1D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140642140_r) == 0x1D8, "Struct_140642140_r layout");
 }
@@ -144,9 +144,9 @@ static_assert(sizeof(Struct_140641af0_v12) == 0x38, "Struct_140641af0_v12 layout
 namespace {
 // Struct_140642140_ev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140642140_ev {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float posX;                        // 00  src: GUESS (medium)
+    float posY;                        // 04  src: GUESS (medium)
+    float posZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x74];
     unsigned int flags;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
@@ -158,9 +158,9 @@ namespace {
 // Struct_140642140_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140642140_target {
     unsigned char _pad_0[0x130];
-    long long unk130;  // 130
+    long long bashDataSet;  // 130  src: GUESS (low)
     unsigned char _pad_138[0xC0];
-    long long unk1F8;  // 1F8
+    long long impactDataSet;  // 1F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642140_target) == 0x200, "Struct_140642140_target layout");
 }
@@ -503,10 +503,10 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(BGSFootstepEvent* event, BST
 // impact record and forwards a built request to sub_140642610. Returns 0.
 BSEventNotifyControl BGSImpactManager::ProcessEvent(void** event /* src: GUESS (high) */) {
     SKD_FN(140642140);
-    unsigned handleFrom = ((Struct_140642140_event*)(*event))->unk18;  // src: GUESS (medium)
+    unsigned handleFrom = ((Struct_140642140_event*)(*event))->attackerHandle;  // src: GUESS (medium)
     Actor* fromRef = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleFrom, (char**)&fromRef);
-    unsigned handleTo = ((Struct_140642140_event*)(*event))->unk1C;  // src: GUESS (medium)
+    unsigned handleTo = ((Struct_140642140_event*)(*event))->targetHandle;  // src: GUESS (medium)
     Actor* toRef = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleTo, (char**)&toRef);
     if (fromRef && toRef) {
@@ -524,14 +524,14 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(void** event /* src: GUESS (
             } else {
                 Struct_140642140_r* r = (Struct_140642140_r*)Actor_GetCurrentShield((char*)toRef);  // src: GUESS (medium)
                 if (r)
-                    fromKey = r->unk1D0;
+                    fromKey = r->blockMaterial;
                 else
                     fromKey = (long long)toRef->race->bloodImpactMaterial;  // src: GUESS (low)
             }
-            Struct_140642140_target* target = (Struct_140642140_target*)((Struct_140642140_event*)(*event))->unk30;  // src: GUESS (low)
+            Struct_140642140_target* target = (Struct_140642140_target*)((Struct_140642140_event*)(*event))->attackForm;  // src: GUESS (low)
             if (target) {
-                toData = target->unk1F8;
-            } else if (((Struct_140642140_event*)(*event))->unk80 & 0x4000) {
+                toData = target->impactDataSet;
+            } else if (((Struct_140642140_event*)(*event))->flags & 0x4000) {
                 Struct_140642140_r* r = (Struct_140642140_r*)Actor_GetCurrentShield((char*)fromRef);  // src: GUESS (medium)
                 if (r)
                     toData = r->toData;
@@ -542,26 +542,26 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(void** event /* src: GUESS (
             }
         } else if (flags & 0x4000) {
             Struct_140642140_r* r = (Struct_140642140_r*)Actor_GetCurrentWeapon((char*)toRef, 0);  // src: GUESS (medium)
-            if ((((Struct_140642140_event*)(*event))->unk80 & 0x8000) && r)
-                fromKey = r->unk138;
+            if ((((Struct_140642140_event*)(*event))->flags & 0x8000) && r)
+                fromKey = r->impactMaterial;
             else
                 fromKey = (long long)toRef->race->bloodImpactMaterial;  // src: GUESS (low)
             TESObjectARMO* shieldArmor = (TESObjectARMO*)Actor_GetCurrentShield((char*)fromRef);  // src: GUESS (medium)
             if (shieldArmor) {
                 toData = (long long)shieldArmor->blockBashImpactDataSet;
             } else {
-                Struct_140642140_target* targetAlt = (Struct_140642140_target*)((Struct_140642140_event*)(*event))->unk30;  // src: GUESS (low)
+                Struct_140642140_target* targetAlt = (Struct_140642140_target*)((Struct_140642140_event*)(*event))->attackForm;  // src: GUESS (low)
                 if (targetAlt)
-                    toData = targetAlt->unk130;
+                    toData = targetAlt->bashDataSet;
                 else
                     needCa140 = true;
             }
         } else {
             isSpecialFrom = ((long long)fromRef == TESObjectREFR_pPlayerRefr);
             fromKey = (long long)toRef->race->bloodImpactMaterial;
-            Struct_140642140_target* targetB = (Struct_140642140_target*)((Struct_140642140_event*)(*event))->unk30;  // src: GUESS (low)
+            Struct_140642140_target* targetB = (Struct_140642140_target*)((Struct_140642140_event*)(*event))->attackForm;  // src: GUESS (low)
             if (targetB && (long long)targetB != pUnarmed)
-                toData = targetB->unk1F8;
+                toData = targetB->impactDataSet;
             else
                 tail = true;
         }
@@ -579,9 +579,9 @@ BSEventNotifyControl BGSImpactManager::ProcessEvent(void** event /* src: GUESS (
                 bool cl = isSpecialFrom && rec->sound2 != nullptr;  // src: GUESS (low)
                 Struct_140642140_ev* e = (Struct_140642140_ev*)*event;  // src: GUESS (medium)
                 float pos[4];  // src: GUESS (medium)
-                pos[0] = e->unk00;
-                pos[1] = e->unk04;
-                pos[2] = e->unk08;
+                pos[0] = e->posX;
+                pos[1] = e->posY;
+                pos[2] = e->posZ;
                 Req req;  // src: GUESS (medium)
                 req.rec = (long long)rec;
                 req.vec = pos;
@@ -694,28 +694,28 @@ char BGSImpactManager::PlayImpactDataSounds(long long* desc /* src: GUESS (mediu
     } snd = {0xffffffffu, 0, 0};  // src: GUESS (medium)
     unsigned& sndId = snd.id;  // src: GUESS (high)
     unsigned* cursorA = &sndId;  // src: GUESS (medium)
-    if ((unsigned*)((Struct_140642610_a1*)desc)->unk18 != 0) cursorA = (unsigned*)((Struct_140642610_a1*)desc)->unk18;
+    if ((unsigned*)((Struct_140642610_a1*)desc)->firstHandle != 0) cursorA = (unsigned*)((Struct_140642610_a1*)desc)->firstHandle;
     unsigned* cursorB = &sndId;  // src: GUESS (medium)
-    if ((unsigned*)((Struct_140642610_a1*)desc)->unk20 != 0) cursorB = (unsigned*)((Struct_140642610_a1*)desc)->unk20;
+    if ((unsigned*)((Struct_140642610_a1*)desc)->secondHandle != 0) cursorB = (unsigned*)((Struct_140642610_a1*)desc)->secondHandle;
 
     char appliedA = 0;  // src: GUESS (medium)
-    if (((Struct_140642610_a1*)desc)->unk30 == 0) {
+    if (((Struct_140642610_a1*)desc)->handlePool == 0) {
         if ((char)*(long long*)&((Struct_140642610_a1*)desc)->playSound1 != 0) {
-            appliedA = PlayOneShot(cursorA, ((Struct_140642610_desc*)(*desc))->unk70, ((Struct_140642610_a1*)desc)->location, ((Struct_140642610_a1*)desc)->objectToFollow,  // src: GUESS (low)
-                                   ((Struct_140642610_a1*)desc)->unk2A);
+            appliedA = PlayOneShot(cursorA, ((Struct_140642610_desc*)(*desc))->firstSound, ((Struct_140642610_a1*)desc)->location, ((Struct_140642610_a1*)desc)->objectToFollow,  // src: GUESS (low)
+                                   ((Struct_140642610_a1*)desc)->isSpatial);
         }
         if (((Struct_140642610_a1*)desc)->playSound2 != 0) {
-            char appliedB = PlayOneShot(cursorB, ((Struct_140642610_desc*)(*desc))->unk78, ((Struct_140642610_a1*)desc)->location, ((Struct_140642610_a1*)desc)->objectToFollow,  // src: GUESS (medium)
-                                        ((Struct_140642610_a1*)desc)->unk2A);
+            char appliedB = PlayOneShot(cursorB, ((Struct_140642610_desc*)(*desc))->secondSound, ((Struct_140642610_a1*)desc)->location, ((Struct_140642610_a1*)desc)->objectToFollow,  // src: GUESS (medium)
+                                        ((Struct_140642610_a1*)desc)->isSpatial);
             if (appliedB == 0 && appliedA == 0) return 0;
             return 1;
         }
     } else {
         if ((char)*(long long*)&((Struct_140642610_a1*)desc)->playSound1 != 0) {
-            appliedA = BGSImpactManager_SoundHandlePool_PlayInstance(((Struct_140642610_a1*)desc)->unk30, ((Struct_140642610_desc*)(*desc))->unk70, ((Struct_140642610_a1*)desc)->location, ((Struct_140642610_a1*)desc)->objectToFollow);  // src: GUESS (low)
+            appliedA = BGSImpactManager_SoundHandlePool_PlayInstance(((Struct_140642610_a1*)desc)->handlePool, ((Struct_140642610_desc*)(*desc))->firstSound, ((Struct_140642610_a1*)desc)->location, ((Struct_140642610_a1*)desc)->objectToFollow);  // src: GUESS (low)
         }
         if (((Struct_140642610_a1*)desc)->playSound2 != 0) {
-            appliedA = BGSImpactManager_SoundHandlePool_PlayInstance(((Struct_140642610_a1*)desc)->unk30, ((Struct_140642610_desc*)(*desc))->unk78, ((Struct_140642610_a1*)desc)->location, ((Struct_140642610_a1*)desc)->objectToFollow);  // src: GUESS (low)
+            appliedA = BGSImpactManager_SoundHandlePool_PlayInstance(((Struct_140642610_a1*)desc)->handlePool, ((Struct_140642610_desc*)(*desc))->secondSound, ((Struct_140642610_a1*)desc)->location, ((Struct_140642610_a1*)desc)->objectToFollow);  // src: GUESS (low)
             return appliedA;  // src: GUESS (low)
         }
     }

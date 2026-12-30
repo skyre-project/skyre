@@ -20,12 +20,12 @@ static_assert(sizeof(Struct_14124e170_A) == 0x8, "Struct_14124e170_A layout");
 namespace {
 // Struct_14124e170_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124e170_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* startVertex;                        // 00  src: GUESS (low)
+    void* endVertex;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int triangleCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
-    void* unk28;  // 28
+    void* heldRef;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124e170_entry) == 0x30, "Struct_14124e170_entry layout");
 }
@@ -37,26 +37,26 @@ extern "C" long long sub_14124e170(Struct_14124b080* self /* src: GUESS (medium)
     unsigned int idx;  // src: GUESS (medium)
     for (idx = 0; idx < self->unk38; ++idx) {
         Struct_14124e170_entry* entry = (Struct_14124e170_entry*)((char**)*(char**)&self->unk28)[idx];  // src: GUESS (low)
-        Struct_14124e170_A* A = (Struct_14124e170_A*)entry->unk00;  // src: GUESS (low)
+        Struct_14124e170_A* A = (Struct_14124e170_A*)entry->startVertex;  // src: GUESS (low)
         unsigned char flagA = A->unk02;  // src: GUESS (low)
         Struct_14124e170_A* B = 0;  // src: GUESS (low)
         unsigned char flagB = 0;  // src: GUESS (low)
         if (!flagA && A->unk06) goto remove;
-        B = (Struct_14124e170_A*)entry->unk08;
+        B = (Struct_14124e170_A*)entry->endVertex;
         flagB = B->unk02;
         if (flagB == 0 && B->unk06) goto remove;
         if (flagA && flagB) {
-            if (entry->unk18 != 1) goto remove;
-        } else if (entry->unk18 != 1) {
+            if (entry->triangleCount != 1) goto remove;
+        } else if (entry->triangleCount != 1) {
             continue;
         }
         if ((!A->unk05 && !A->unk04) || (!B->unk05 && !B->unk04)) goto remove;
         continue;
     remove: {
         // release the held ref before compacting the array
-        NiRefObject* refObj = (NiRefObject*)entry->unk28;  // src: GUESS (low)
+        NiRefObject* refObj = (NiRefObject*)entry->heldRef;  // src: GUESS (low)
         if (refObj) {
-            entry->unk28 = 0;
+            entry->heldRef = 0;
             if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                 refObj->DeleteThis();
         }

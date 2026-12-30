@@ -440,7 +440,7 @@ namespace {
 // Struct_140876dd0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140876dd0_refObj {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int pathState;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140876dd0_refObj) == 0x18, "Struct_140876dd0_refObj layout");
 }
@@ -448,7 +448,7 @@ namespace {
 // Struct_140876dd0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140876dd0_slot {
     unsigned char _pad_0[0x6A0];
-    Struct_140876dd0_unk6A0* unk6A0;  // 6A0
+    Struct_140876dd0_unk6A0* combatThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140876dd0_slot) == 0x6A8, "Struct_140876dd0_slot layout");
 }
@@ -472,7 +472,7 @@ static_assert(sizeof(Struct_140876dd0_dest) == 0x38, "Struct_140876dd0_dest layo
 namespace {
 // Struct_140876dd0_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140876dd0_req {
-    long long unk00;  // 00
+    long long goals;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     Struct_140876dd0_refObj* ref;  // 18  src: GUESS (low)
 };
@@ -530,7 +530,7 @@ void CombatBehaviorFindWeapon::Update() {
     Struct_140876dd0_req* req /* src: GUESS (medium) */ = (Struct_140876dd0_req*)this;
     CombatPath_Update(req->ref);  // CombatBehaviorTreeNodeObjectBase::Update
     Struct_140876dd0_refObj* refObj = req->ref;  // src: GUESS (medium)
-    unsigned int kind = refObj->unk14;  // src: GUESS (medium)
+    unsigned int kind = refObj->pathState;  // src: GUESS (medium)
     unsigned int kindIdx = kind - 4;  // src: GUESS (low)
     if (kindIdx <= 1) {
         ModuleTlsBlock** tlsBlock = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
@@ -541,7 +541,7 @@ void CombatBehaviorFindWeapon::Update() {
             return;
         } else {
             Struct_140876dd0_slot* slot = (Struct_140876dd0_slot*)tlsBlock[g_tls_index];  // src: GUESS (low)
-            __m128i slotPair = _mm_loadu_si128((__m128i*)(slot->unk6A0)->unk128);  // src: GUESS (low)
+            __m128i slotPair = _mm_loadu_si128((__m128i*)(slot->combatThread)->unk128);  // src: GUESS (low)
             Struct_140876dd0_dest* dest;  // src: GUESS (low)
             if (_mm_cvtsi128_si64(slotPair))
                 dest = (Struct_140876dd0_dest*)(*(unsigned long long*)_mm_cvtsi128_si64(slotPair) +
@@ -551,12 +551,12 @@ void CombatBehaviorFindWeapon::Update() {
             unsigned int index = CombatPathUtilities_GetGoalIndex((CombatPathT*)req->ref);  // CombatController::GetMultiGoalPathingRequest
             unsigned long long recOffset = 0x38ULL * index;  // src: GUESS (medium)
             // copy the 0x38-byte record into the slot
-            dest->unk00 = *(unsigned int*)(recOffset + req->unk00);
-            dest->unk08 = *(unsigned long long*)(recOffset + req->unk00 + 8);
-            dest->unk10 = *(unsigned int*)(recOffset + req->unk00 + 0x10);
-            dest->unk18 = *(unsigned int*)(recOffset + req->unk00 + 0x18);
-            dest->unk20 = *(unsigned long long*)(recOffset + req->unk00 + 0x20);
-            dest->unk28 = *(unsigned int*)(recOffset + req->unk00 + 0x28);
+            dest->unk00 = *(unsigned int*)(recOffset + req->goals);
+            dest->unk08 = *(unsigned long long*)(recOffset + req->goals + 8);
+            dest->unk10 = *(unsigned int*)(recOffset + req->goals + 0x10);
+            dest->unk18 = *(unsigned int*)(recOffset + req->goals + 0x18);
+            dest->unk20 = *(unsigned long long*)(recOffset + req->goals + 0x20);
+            dest->unk28 = *(unsigned int*)(recOffset + req->goals + 0x28);
             // swap the refcounted ref held at +0x30
             NiRefObject* oldRef = (NiRefObject*)dest->ref;  // src: GUESS (medium)
             volatile long* newRef = (volatile long*)req->ref;  // src: GUESS (medium)
@@ -569,7 +569,7 @@ void CombatBehaviorFindWeapon::Update() {
                         oldRef->DeleteThis();
                 }
             }
-            ((void (*)(void* a))CombatBehaviorThread_Ascend)(slot->unk6A0);  // CombatBehaviorThread::Ascend
+            ((void (*)(void* a))CombatBehaviorThread_Ascend)(slot->combatThread);  // CombatBehaviorThread::Ascend
             return;
         }
     }

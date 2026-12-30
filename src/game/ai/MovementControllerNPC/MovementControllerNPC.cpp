@@ -1111,10 +1111,10 @@ namespace {
 // Struct_140798bf0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140798bf0_self {
     unsigned char _pad_0[0x40];
-    long long unk40;                    // 40
-    int unk48;                          // 48
+    long long entries;                    // 40  src: GUESS (medium)
+    int entryCapacity;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    int unk50;  // 50
+    int entryCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140798bf0_self) == 0x58, "Struct_140798bf0_self layout");
@@ -1122,10 +1122,10 @@ static_assert(sizeof(Struct_140798bf0_self) == 0x58, "Struct_140798bf0_self layo
 namespace {
 // Struct_140798bf0_swapTarget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140798bf0_swapTarget {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    int entryCapacity;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int entryCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140798bf0_swapTarget) == 0x18, "Struct_140798bf0_swapTarget layout");
@@ -2717,15 +2717,15 @@ void MovementControllerNPC::DoAnimationSetLoadedCallback(void* unusedArg /* src:
     // data, capacity and size of the BSTArray MovementControllerNPC::unk188
     (void)unusedArg;
     // Swap three fields of self with the matching fields of swapTarget.
-    int swapDword10 = swapTarget->unk10;  // src: GUESS (low)
-    swapTarget->unk10 = ((Struct_140798bf0_self*)self)->unk50;
-    ((Struct_140798bf0_self*)self)->unk50 = swapDword10;
-    int swapDword08 = swapTarget->unk08;  // src: GUESS (low)
-    swapTarget->unk08 = ((Struct_140798bf0_self*)self)->unk48;
-    ((Struct_140798bf0_self*)self)->unk48 = swapDword08;
-    long long swapQword00 = swapTarget->unk00;  // src: GUESS (low)
-    swapTarget->unk00 = ((Struct_140798bf0_self*)self)->unk40;
-    ((Struct_140798bf0_self*)self)->unk40 = swapQword00;
+    int swapDword10 = swapTarget->entryCount;  // src: GUESS (low)
+    swapTarget->entryCount = ((Struct_140798bf0_self*)self)->entryCount;
+    ((Struct_140798bf0_self*)self)->entryCount = swapDword10;
+    int swapDword08 = swapTarget->entryCapacity;  // src: GUESS (low)
+    swapTarget->entryCapacity = ((Struct_140798bf0_self*)self)->entryCapacity;
+    ((Struct_140798bf0_self*)self)->entryCapacity = swapDword08;
+    long long swapQword00 = swapTarget->entries;  // src: GUESS (low)
+    swapTarget->entries = ((Struct_140798bf0_self*)self)->entries;
+    ((Struct_140798bf0_self*)self)->entries = swapQword00;
     // Forward to the whole object; sub_140798c30 is MovementControllerNPC::PlayIdleInternal.
     MovementControllerNPC_PlayIdleInternal((char*)self - 0x148);
 }

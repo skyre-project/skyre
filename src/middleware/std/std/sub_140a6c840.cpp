@@ -7,7 +7,7 @@ namespace {
 // Struct_140a6c840_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a6c840_v12 {
     unsigned char _pad_0[0x48];
-    int unk48;  // 48
+    int contentId;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6c840_v12) == 0x4C, "Struct_140a6c840_v12 layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_140a6c840_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6c840_a1 {
     unsigned char _pad_0[0x8];
-    Struct_140a6c840_a1_unk08* unk08;   // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    Struct_140a6c840_a1_unk08* batch;   // 08  src: GUESS (low)
+    unsigned char contentKey[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6c840_a1) == 0x18, "Struct_140a6c840_a1 layout");
 }
@@ -37,9 +37,9 @@ namespace {
 // Struct_140a6c840_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6c840_v14 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* catalog;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x34];
-    int unk44;  // 44
+    int pendingCount;  // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6c840_v14) == 0x48, "Struct_140a6c840_v14 layout");
 }
@@ -67,25 +67,25 @@ extern "C" void sub_140a6c840(Struct_140a6c840_a1* self /* src: GUESS (medium) *
     Rec* recordCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)&recordBuf, src);
     if (!*flagArg) {
         char* unk10;
-        if (self->unk08->unk08) {
+        if (self->batch->unk08) {
             Rec* copy = BSPlatform_ContentId_ContentId_Copy((Rec*)&copyBuf, recordCopy);
-            unk10 = (char*)&self->unk10;
+            unk10 = (char*)&self->contentKey;
             Rec* recordKey = BSPlatform_ContentId_ContentId_Copy(&keyRec, (Rec*)unk10);
-            sub_140a6db30((void*)self->unk08->unk08, recordKey, copy);
+            sub_140a6db30((void*)self->batch->unk08, recordKey, copy);
         } else {
-            unk10 = (char*)&self->unk10;
+            unk10 = (char*)&self->contentKey;
         }
         Rec* keyCopy = BSPlatform_ContentId_ContentId_Copy(&keyRec, (Rec*)unk10);
-        Struct_140a6c840_v12* entry = (Struct_140a6c840_v12*)FindInstalledContent(self->unk08, keyCopy);
+        Struct_140a6c840_v12* entry = (Struct_140a6c840_v12*)FindInstalledContent(self->batch, keyCopy);
         if (entry) {
             Rec* valueCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)&copyBuf, recordCopy);
-            BSPlatform_ContentId_assign(&entry->unk48, (int*)valueCopy);
+            BSPlatform_ContentId_assign(&entry->contentId, (int*)valueCopy);
             BSPlatform_ContentId_dtor((char*)valueCopy);
         }
     }
-    --self->unk08->unk44;
-    Struct_140a6c840_v14* unk08 = (Struct_140a6c840_v14*)self->unk08;
-    if (unk08->unk44 <= 0)
-        ContentCatalog_Load_Thunk(unk08->unk08);
+    --self->batch->unk44;
+    Struct_140a6c840_v14* unk08 = (Struct_140a6c840_v14*)self->batch;
+    if (unk08->pendingCount <= 0)
+        ContentCatalog_Load_Thunk(unk08->catalog);
     BSPlatform_ContentId_dtor((char*)recordCopy);
 }

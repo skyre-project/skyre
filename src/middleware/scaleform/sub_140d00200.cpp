@@ -9,9 +9,9 @@ namespace {
 // Struct_140d00200_unk24A8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d00200_unk24A8 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* strings;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    unsigned int unk30;  // 30
+    unsigned int stringCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140d00200_unk24A8) == 0x38, "Struct_140d00200_unk24A8 layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_140d00200_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d00200_old {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d00200_old) == 0x14, "Struct_140d00200_old layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d00200_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d00200_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d00200_v16) == 0x18, "Struct_140d00200_v16 layout");
@@ -64,7 +64,7 @@ extern "C" __int64 sub_140d00200(GFxMovieRoot* self, void* pmethodName /* src: G
 L8:
     __int64 result = 0;
     if (ok) {
-        ((Struct_140d00200_unk24A8*)self->pRetValHolder)->unk30 = 0;
+        ((Struct_140d00200_unk24A8*)self->pRetValHolder)->stringCount = 0;
         Struct_140d3e830* retValHolder = (Struct_140d3e830*)self->pRetValHolder;
         unsigned long long unk30 = retValHolder->unk30;
         retValHolder->unk30 = unk30 + 1;
@@ -80,16 +80,16 @@ L8:
         long long resultText;
         GASValue_ToStringImpl(presult, &resultText, ctx, -1, 0);
         Struct_140d00200_v16* object = (Struct_140d00200_v16*)resultText;
-        char* unk10 = ((Struct_140d00200_unk24A8*)self->pRetValHolder)->unk10;
-        ++object->unk10;
+        char* unk10 = ((Struct_140d00200_unk24A8*)self->pRetValHolder)->strings;
+        ++object->refCount;
         char** slot = &((char**)unk10)[unk30];
         Struct_140d00200_old* old = (Struct_140d00200_old*)*slot;
-        if (--old->unk10 == 0)
+        if (--old->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)old);
         *slot = (char*)object;
-        if (--object->unk10 == 0)
+        if (--object->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)object);
-        char* base2 = ((Struct_140d00200_unk24A8*)self->pRetValHolder)->unk10;
+        char* base2 = ((Struct_140d00200_unk24A8*)self->pRetValHolder)->strings;
         result = *((long long**)base2)[unk30];
     }
     GASValue_dtor(presult);

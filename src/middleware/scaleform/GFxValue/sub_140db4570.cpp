@@ -9,7 +9,7 @@ namespace {
 // Struct_140db4570_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db4570_unk18 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db4570_unk18) == 0x10, "Struct_140db4570_unk18 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140db4570_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db4570_unk08 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db4570_unk08) == 0x20, "Struct_140db4570_unk08 layout");
 }
@@ -29,7 +29,7 @@ struct Struct_140db4570_self {
     unsigned char _pad_0[0x80];
     unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
-    long long unkB0;                    // B0
+    long long listeners;                    // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db4570_self) == 0xB8, "Struct_140db4570_self layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140db4570_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db4570_v4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long listenerCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db4570_v4) == 0x10, "Struct_140db4570_v4 layout");
 }
@@ -50,11 +50,11 @@ extern "C" void sub_140db4570(void* object /* src: GUESS (low) */, GRefCountColl
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk80, (long long)prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk98, (long long)prcc);
-    Struct_140db4570_v4* unkB0 = (Struct_140db4570_v4*)self->unkB0;
+    Struct_140db4570_v4* unkB0 = (Struct_140db4570_v4*)self->listeners;
     if (unkB0) {
-        unsigned long long unk08 = unkB0->unk08;
+        unsigned long long unk08 = unkB0->listenerCount;
         for (unsigned long long i = 0; i < unk08; ++i) {
-            Struct_140db43a0* listener = (Struct_140db43a0*)((char**)(*(char**)self->unkB0))[i];
+            Struct_140db43a0* listener = (Struct_140db43a0*)((char**)(*(char**)self->listeners))[i];
             if (listener) {
                 int newRefCount = ++*(int*)&listener->unk10;
                 if (newRefCount & 0x70000000) {
@@ -62,8 +62,8 @@ extern "C" void sub_140db4570(void* object /* src: GUESS (low) */, GRefCountColl
                     listener->unk10 = unk10;
                     unsigned char b = unk10 >> 27;
                     if (b & 1) {
-                        ((Struct_140db4570_unk18*)listener->unk18)->unk08 = listener->unk08;
-                        ((Struct_140db4570_unk08*)listener->unk08)->unk18 = listener->unk18;
+                        ((Struct_140db4570_unk18*)listener->unk18)->next = listener->unk08;
+                        ((Struct_140db4570_unk08*)listener->unk08)->prev = listener->unk18;
                         listener->unk18 = (void*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
                         listener->unk08 = (char*)prcc->pLastPtr->pNext;
                         *(void**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = listener;

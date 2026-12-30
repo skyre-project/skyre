@@ -21,7 +21,7 @@ namespace {
 // Struct_14059dd40_kept: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059dd40_kept {
     unsigned char _pad_0[0x8];
-    Struct_14059dd40_kept* unk08;  // 08
+    Struct_14059dd40_kept* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059dd40_kept) == 0x10, "Struct_14059dd40_kept layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14059dd40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059dd40_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059dd40_node) == 0x10, "Struct_14059dd40_node layout");
 }
@@ -38,11 +38,11 @@ static_assert(sizeof(Struct_14059dd40_node) == 0x10, "Struct_14059dd40_node layo
 namespace {
 // Struct_14059dd40_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059dd40_list {
-    Struct_14059dd40_unk00* unk00;  // 00
+    Struct_14059dd40_unk00* tracker;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     int keptCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* head;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059dd40_list) == 0x28, "Struct_14059dd40_list layout");
 }
@@ -67,16 +67,16 @@ extern "C" void sub_14059dd40(Struct_14059dd40_list* list /* src: GUESS (low) */
         int* tagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
         do {
             TagScope tag(tagSlot);  // src: GUESS (low)
-            unsigned int count = 2 * *(unsigned int*)list->unk00->unk28;  // src: GUESS (medium)
+            unsigned int count = 2 * *(unsigned int*)list->tracker->unk28;  // src: GUESS (medium)
             u64* buf;  // src: GUESS (medium)
             MemoryManager_AutoScrapBuffer_ctor(&buf, (unsigned long long)count * 8, 8);
             unsigned long long* snapshot = buf;  // src: GUESS (medium)
-            crt_memcpy(snapshot, list->unk00->unk20, (unsigned long long)count * 8);
+            crt_memcpy(snapshot, list->tracker->unk20, (unsigned long long)count * 8);
             Struct_14059dd40_kept* kept = 0;  // src: GUESS (medium)
             int keptCount = 0;  // src: GUESS (medium)
             // walk the list, detaching each node and keeping only those found in the snapshot
-            for (Struct_14059dd40_node* node = (Struct_14059dd40_node*)list->unk20; node; node = (Struct_14059dd40_node*)list->unk20) {  // src: GUESS (medium)
-                list->unk20 = node->unk08;
+            for (Struct_14059dd40_node* node = (Struct_14059dd40_node*)list->head; node; node = (Struct_14059dd40_node*)list->head) {  // src: GUESS (medium)
+                list->head = node->next;
                 unsigned int idx = 0;  // src: GUESS (medium)
                 if (count) {
                     unsigned long long* cursor = snapshot;  // src: GUESS (medium)
@@ -86,16 +86,16 @@ extern "C" void sub_14059dd40(Struct_14059dd40_list* list /* src: GUESS (low) */
                         if (idx >= count)
                             goto LABEL_8;
                     }
-                    node->unk08 = kept;
+                    node->next = kept;
                     kept = (Struct_14059dd40_kept*)node;
                     ++keptCount;
                 } else {
                 LABEL_8:
-                    node->unk08 = 0;
+                    node->next = 0;
                     operator_delete_sized(node, 0x10);
                 }
             }
-            list->unk20 = kept;
+            list->head = kept;
             list->keptCount = keptCount;
             MemoryManager_AutoScrapBuffer_dtor(&buf);
         } while (list->keptCount);

@@ -17,7 +17,7 @@ namespace {
 // Struct_140d11e50_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d11e50_a2 {
     unsigned char _pad_0[0x520];
-    char* unk520;  // 520
+    char* memoryHeap;  // 520  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d11e50_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d11e50_a4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d11e50_a4) == 0x28, "Struct_140d11e50_a4 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d11e50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d11e50_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* elements;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d11e50_a1) == 0x40, "Struct_140d11e50_a1 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140d11e50_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d11e50_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d11e50_obj) == 0x18, "Struct_140d11e50_obj layout");
@@ -75,11 +75,11 @@ __forceinline void Release(char* p) {
 
 extern "C" void sub_140d11e50(Struct_140d11e50_a1* owner /* src: GUESS (medium) */, char* environment /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, Struct_140d11e50_a4* sourceNode /* src: GUESS (medium) */) {
     unsigned long long n = (unsigned long long)(long long)index;
-    if (owner->unk38 == nullptr && sourceNode == 0) {
-        char* mgr = ((Struct_140d11e50_a2*)(*(char**)environment))->unk520;
+    if (owner->elements == nullptr && sourceNode == 0) {
+        char* mgr = ((Struct_140d11e50_a2*)(*(char**)environment))->memoryHeap;
         Struct_140d11e50* arr = (Struct_140d11e50*)(*(long long (**)(void*, long long, int))(*(char**)mgr + 0x50))(mgr, 0x18, 0);
         if (!arr) {
-            owner->unk38 = 0;
+            owner->elements = 0;
             return;
         }
         arr->unk08 = 0;
@@ -112,20 +112,20 @@ extern "C" void sub_140d11e50(Struct_140d11e50_a1* owner /* src: GUESS (medium) 
             if (extra)
                 memset((char*)&((Struct_140d11e50_unk00_el*)data)[oldSize], 0, 8 * extra);
         }
-        owner->unk38 = arr;
+        owner->elements = arr;
         return;
     }
 
     char tmp[56];
-    char* holder = (char*)&sourceNode->unk20;
+    char* holder = (char*)&sourceNode->objectInterface;
     tmp[0] = 0;
     if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)holder + 0x58))(holder, environment, *(char**)environment + 0x278, tmp)) {
         Struct_140d11e50_obj* obj = (Struct_140d11e50_obj*)GASValue_ToObject(tmp, 0);
         if (obj)
-            obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFF;
-        char** slot = (char**)(*(char**)owner->unk38) + n;
+            obj->refCount = (obj->refCount + 1) & 0x8FFFFFFF;
+        char** slot = (char**)(*(char**)owner->elements) + n;
         if (obj)
-            obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFF;
+            obj->refCount = (obj->refCount + 1) & 0x8FFFFFFF;
         Release(*slot);
         *slot = (char*)obj;
         Release((char*)obj);

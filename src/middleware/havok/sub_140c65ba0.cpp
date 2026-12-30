@@ -16,7 +16,7 @@ struct Struct_140c65ba0_v9 {
     void* unk00;                        // 00
     unsigned long long unk08;           // 08
     void* unk10;                        // 10
-    long long unk18;                    // 18
+    long long elements;                    // 18  src: GUESS (low)
     int unk20;                          // 20
     int unk24;                          // 24
     unsigned int typeCode;                 // 28  src: GUESS (low)
@@ -57,7 +57,7 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* s
     result->unk20 = unk20;
     result->unk24 = unk24;
     result->unk08 = 0xFFFF;
-    result->unk18 = unk18;
+    result->elements = unk18;
     result->typeCode = typeCode;
     result->itemClass = itemClass;
     result->tupleSize = tupleSize;

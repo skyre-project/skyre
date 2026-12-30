@@ -11,7 +11,7 @@
 namespace {
 // Struct_140e3b230_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3b230_v4 {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     void* unk10;                        // 10
@@ -24,13 +24,13 @@ static_assert(sizeof(Struct_140e3b230_v4) == 0x20, "Struct_140e3b230_v4 layout")
 namespace {
 // Struct_140e3b230_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3b230_v7 {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char fontList[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char url[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    unsigned int color;                 // 38  src: GUESS (medium)
     unsigned int unk3C;                 // 3C
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x1];
@@ -68,7 +68,7 @@ extern "C" GFxStyledText* sub_140e3b230(GFxStyledText* self) {
     void** v2vt = *(void***)allocator;
     Struct_140e3b230_v4* paragraphFormat = (Struct_140e3b230_v4*)((void* (*)(void*, unsigned, unsigned))v2vt[10])(allocator, 0x20, 0);
     if (paragraphFormat) {
-        paragraphFormat->unk00 = 1;
+        paragraphFormat->refCount = 1;
         paragraphFormat->unk08 = 0;
         paragraphFormat->unk10 = 0;
         paragraphFormat->unk18 = 0;
@@ -88,12 +88,12 @@ extern "C" GFxStyledText* sub_140e3b230(GFxStyledText* self) {
     Struct_140e3b230_v7* formatMemory = (Struct_140e3b230_v7*)((void* (*)(void*, unsigned, unsigned))v2vt[10])(allocator, 0x48, 0);
     Struct_140e3b230_v7* textFormat = formatMemory;
     if (formatMemory) {
-        formatMemory->unk00 = 1;
-        GFxValue_ctor_fcc30(&formatMemory->unk08, allocator);
-        GFxValue_ctor_fcc30(&formatMemory->unk18, allocator);
+        formatMemory->refCount = 1;
+        GFxValue_ctor_fcc30(&formatMemory->fontList, allocator);
+        GFxValue_ctor_fcc30(&formatMemory->url, allocator);
         formatMemory->unk28 = 0;
         formatMemory->unk30 = 0;
-        formatMemory->unk38 = 0xFF000000;
+        formatMemory->color = 0xFF000000;
         formatMemory->unk3C = 0;
         formatMemory->unk40 = 0;
         formatMemory->unk42 = 0;

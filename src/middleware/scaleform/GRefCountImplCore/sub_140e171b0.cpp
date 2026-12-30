@@ -17,19 +17,19 @@ static_assert(offsetof(Struct_140e171b0_buffer, pages) == 0x18, "pages");
 // Struct_140e171b0_font: the font object this function reads; src: SHAPE (unk<offset>)
 struct Struct_140e171b0_font {
     unsigned char _pad_0[0x28];
-    Struct_140e171b0_buffer unk28;  // 28  shape data
+    Struct_140e171b0_buffer shapeData;  // 28  shape data  src: GUESS (medium)
     unsigned char _pad_48[0x10];
-    Struct_140e171b0_buffer* unk58;     // 58  glyph table data
-    unsigned int unk60;                 // 60  glyph count
-    unsigned int unk64;                 // 64  glyph table start
+    Struct_140e171b0_buffer* glyphTableData;     // 58  glyph table data  src: GUESS (medium)
+    unsigned int glyphCount;                 // 60  glyph count  src: GUESS (medium)
+    unsigned int glyphTableStart;                 // 64  glyph table start  src: GUESS (medium)
     unsigned char _pad_68[0x24];
     int unitsPerEm;  // 8C  units per em  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e171b0_font) == 0x90, "Struct_140e171b0_font layout");
-static_assert(offsetof(Struct_140e171b0_font, unk28) == 0x28, "unk28");
-static_assert(offsetof(Struct_140e171b0_font, unk58) == 0x58, "unk58");
-static_assert(offsetof(Struct_140e171b0_font, unk60) == 0x60, "unk60");
-static_assert(offsetof(Struct_140e171b0_font, unk64) == 0x64, "unk64");
+static_assert(offsetof(Struct_140e171b0_font, shapeData) == 0x28, "unk28");
+static_assert(offsetof(Struct_140e171b0_font, glyphTableData) == 0x58, "unk58");
+static_assert(offsetof(Struct_140e171b0_font, glyphCount) == 0x60, "unk60");
+static_assert(offsetof(Struct_140e171b0_font, glyphTableStart) == 0x64, "unk64");
 static_assert(offsetof(Struct_140e171b0_font, unitsPerEm) == 0x8C, "unk8C");
 
 // Struct_140e171b0_reader: path stream reader on the stack; src: SHAPE (unk<offset>)
@@ -43,14 +43,14 @@ struct Struct_140e171b0_reader {
     int pathCount;                      // 1C  // src: GUESS (confidence: medium) (paths left)
     int edgeCount;                      // 20  // src: GUESS (confidence: medium) (edges left in the path)
     unsigned int edgePos;               // 24  // src: GUESS (confidence: medium)
-    unsigned char unk28;                // 28
+    unsigned char isJumpNeeded;                // 28  src: GUESS (low)
     unsigned char _pad_29[0xF];
 };
 static_assert(sizeof(Struct_140e171b0_reader) == 0x38, "Struct_140e171b0_reader layout");
 static_assert(offsetof(Struct_140e171b0_reader, x) == 0x14, "x");
 static_assert(offsetof(Struct_140e171b0_reader, pathCount) == 0x1C, "pathCount");
 static_assert(offsetof(Struct_140e171b0_reader, edgePos) == 0x24, "edgePos");
-static_assert(offsetof(Struct_140e171b0_reader, unk28) == 0x28, "unk28");
+static_assert(offsetof(Struct_140e171b0_reader, isJumpNeeded) == 0x28, "unk28");
 
 // Struct_140e171b0_edge: one decoded edge; src: SHAPE
 struct Struct_140e171b0_edge {
@@ -66,15 +66,15 @@ static_assert(sizeof(Struct_140e171b0_edge) == 0x14, "Struct_140e171b0_edge layo
 struct Struct_140e171b0_path {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20  heap block freed at the end
+    void* heapBlock;  // 20  heap block freed at the end  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    int unk38;  // 38  edge count
+    int edgeCount;  // 38  edge count  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     unsigned char unk40[0x8];
 };
 static_assert(sizeof(Struct_140e171b0_path) == 0x48, "Struct_140e171b0_path layout");
-static_assert(offsetof(Struct_140e171b0_path, unk20) == 0x20, "unk20");
-static_assert(offsetof(Struct_140e171b0_path, unk38) == 0x38, "unk38");
+static_assert(offsetof(Struct_140e171b0_path, heapBlock) == 0x20, "unk20");
+static_assert(offsetof(Struct_140e171b0_path, edgeCount) == 0x38, "unk38");
 
 // Struct_140e171b0_shape: the shape that is built; src: SHAPE (unk<offset>)
 struct Struct_140e171b0_shapeVtbl {
@@ -83,12 +83,12 @@ struct Struct_140e171b0_shapeVtbl {
 struct Struct_140e171b0_shape {
     Struct_140e171b0_shapeVtbl* vtbl;  // 00
     unsigned char _pad_8[0x38];
-    unsigned char unk40[0x18];          // 40
-    unsigned char unk58[0x18];          // 58
+    unsigned char paths[0x18];          // 40  src: GUESS (low)
+    unsigned char styles[0x18];          // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e171b0_shape) == 0x70, "Struct_140e171b0_shape layout");
-static_assert(offsetof(Struct_140e171b0_shape, unk40) == 0x40, "unk40");
-static_assert(offsetof(Struct_140e171b0_shape, unk58) == 0x58, "unk58");
+static_assert(offsetof(Struct_140e171b0_shape, paths) == 0x40, "unk40");
+static_assert(offsetof(Struct_140e171b0_shape, styles) == 0x58, "unk58");
 
 // Struct_140e171b0_heap: global memory heap; src: SHAPE (slots 0x60 free, 0x70 alloc with owner)
 struct Struct_140e171b0_heap;
@@ -142,12 +142,12 @@ __forceinline unsigned int ReadU32(Struct_140e171b0_buffer* buffer, unsigned int
 }  // namespace
 
 extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (high) */) {
-    if (index >= self->unk60)
+    if (index >= self->glyphCount)
         return nullptr;
 
     Struct_140e171b0_reader reader;
-    reader.buffer = &self->unk28;
-    GFxGlyphPathIterator_GArrayPagedLH_POD_ReadBounds(&reader, ReadU32(self->unk58, self->unk64 + index * 8 + 4));
+    reader.buffer = &self->shapeData;
+    GFxGlyphPathIterator_GArrayPagedLH_POD_ReadBounds(&reader, ReadU32(self->glyphTableData, self->glyphTableStart + index * 8 + 4));
 
     // path count: 7 bits, or 15 bits when the low bit is set
     unsigned int pos = reader.pos;
@@ -232,7 +232,7 @@ extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium
                     lastEdge = edgesLeft == 0;
                 }
                 if (lastEdge) {
-                    if (reader.unk28)
+                    if (reader.isJumpNeeded)
                         nextPos = edgePos;
                     reader.pos = nextPos;
                 }
@@ -246,10 +246,10 @@ extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium
             } while (edgesLeft);
         }
 
-        if (path.unk38) {
+        if (path.edgeCount) {
             GFxPathPacker_ClosePath(&path);
-            if (path.unk38)
-                GFxPathPacker_Pack(&path, shape->unk40, shape->unk58);
+            if (path.edgeCount)
+                GFxPathPacker_Pack(&path, shape->paths, shape->styles);
             anyPath = true;
         }
         reader.pathCount = remaining - 1;
@@ -262,6 +262,6 @@ extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium
         shape = nullptr;
     }
     heap = GMemory_pGlobalHeap;
-    heap->vtbl->free(heap, path.unk20);
+    heap->vtbl->free(heap, path.heapBlock);
     return shape;
 }

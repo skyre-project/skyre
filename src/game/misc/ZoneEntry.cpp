@@ -9,15 +9,15 @@ namespace {
 // Struct_1403f6d60_alloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f6d60_alloc {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int isHitProcessed;                 // 08  src: GUESS (low) (field of TargetEntry)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (low) (field of TargetEntry)
     long long entryData;                    // 18  src: GUESS (low)
-    int unk20;                          // 20
+    int targetHandle;                          // 20  src: GUESS (low) (field of TargetEntry)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned int unk50;                 // 50
+    unsigned char hitPosition[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TargetEntry)
+    unsigned char hitVelocity[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TargetEntry)
+    unsigned int materialAtHit;                 // 50  src: GUESS (low) (field of TargetEntry)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1403f6d60_alloc) == 0x58, "Struct_1403f6d60_alloc layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_1403f6d60_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f6d60_result {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int flags;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     char* targets;  // 10  src: GUESS (medium)
 };
@@ -48,9 +48,9 @@ namespace {
 // Struct_1403f6d60_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f6d60_found {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int targetHandle;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1403f6d60_found) == 0x28, "Struct_1403f6d60_found layout");
@@ -103,8 +103,8 @@ void* ZoneEntry::FindOrAddEntry(int* key /* src: GUESS (medium) */, long long en
     SKD_FN(1403f6d60);
     int keyValue = *key;  // src: GUESS (medium)
     Struct_1403f6d60_found* found = (Struct_1403f6d60_found*)this->targets;  // src: GUESS (medium) list head
-    for (; found; found = (Struct_1403f6d60_found*)found->unk10) {
-        if (found->unk20 == keyValue)
+    for (; found; found = (Struct_1403f6d60_found*)found->next) {
+        if (found->targetHandle == keyValue)
             break;
     }
     *isNew = (found == 0);
@@ -116,18 +116,18 @@ void* ZoneEntry::FindOrAddEntry(int* key /* src: GUESS (medium) */, long long en
     Struct_1403f6d60_alloc* alloc = (Struct_1403f6d60_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0x10, true);  // src: GUESS (medium)
     Struct_1403f6d60_result* result = (Struct_1403f6d60_result*)alloc;  // src: GUESS (medium)
     if (alloc) {
-        alloc->unk20 = *key;
+        alloc->targetHandle = *key;
         alloc->unk00 = TargetEntry_vftable;
         alloc->entryData = entryData;
-        alloc->unk08 = 0;
-        alloc->unk10 = 0;
-        _mm_storeu_ps((float*)&alloc->unk30, _mm_setzero_ps());
-        _mm_storeu_ps((float*)&alloc->unk40, _mm_setzero_ps());
-        alloc->unk50 = 0;
+        alloc->isHitProcessed = 0;
+        alloc->next = 0;
+        _mm_storeu_ps((float*)&alloc->hitPosition, _mm_setzero_ps());
+        _mm_storeu_ps((float*)&alloc->hitVelocity, _mm_setzero_ps());
+        alloc->materialAtHit = 0;
     } else {
         result = 0;
     }
-    result->unk08 |= flagBits;
+    result->flags |= flagBits;
     // push new entry onto the head of the list
     result->targets = (char*)this->targets;
     *(char**)&this->targets = (char*)result;

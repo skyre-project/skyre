@@ -22,7 +22,7 @@ namespace {
 // Struct_140b55940_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b55940_a1 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long world;  // 10  src: GUESS (medium)
 };
 }
 // Opaque_140b55940_r: an object the code only passes on; src: SHAPE (class not known)
@@ -32,11 +32,11 @@ namespace {
 struct Struct_140b55940_item {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* constraintData;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x48];
     int lastConstraintUID;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x14];
-    void* unk80;  // 80
+    void* action;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b55940_item) == 0x88, "Struct_140b55940_item layout");
 }
@@ -45,8 +45,8 @@ namespace {
 struct Struct_140b55940_s {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    void* unk30;                        // 30
-    short unk38;                        // 38
+    void* childConstraint;                        // 30  src: GUESS (medium)
+    short runtimeSize;                        // 38  src: GUESS (low)
     unsigned short unk3A;               // 3A
     unsigned char _pad_3C[0x4];
 };
@@ -68,20 +68,20 @@ namespace {
 // Struct_140b5a960_disp_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b5a960_disp_h {
     unsigned char _pad_0[0xAB8];
-    unsigned char unkAB8[0x8];  // AB8
+    unsigned char agentFuncs[0x8];  // AB8  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140b5a960_disp_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b5a960_disp_el {
-    unsigned char unk00[0x28];  // 00
+    unsigned char getPenetrations[0x28];  // 00  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140b5a960_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a960_data {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char broadPhaseHandle[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a960_data) == 0x10, "Struct_140b5a960_data layout");
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_140b5a960_bh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a960_bh {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char ownerOffset;  // 05  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a960_bh) == 0x6, "Struct_140b5a960_bh layout");
 }
@@ -105,9 +105,9 @@ namespace {
 // Struct_140b5a960_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a960_p {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timeStamp;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* splitName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a960_p) == 0x18, "Struct_140b5a960_p layout");
 }
@@ -115,7 +115,7 @@ namespace {
 // Struct_140b5a960_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a960_p2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timeStamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a960_p2) == 0xC, "Struct_140b5a960_p2 layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_140b5a960_p3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a960_p3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int timeStamp;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a960_p3) == 0xC, "Struct_140b5a960_p3 layout");
 }
@@ -140,7 +140,7 @@ namespace {
 struct Struct_140b5a960_a2 {
     Struct_140b5a960_a2_unk00* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a960_a2) == 0x18, "Struct_140b5a960_a2 layout");
 }
@@ -157,9 +157,9 @@ namespace {
 // Struct_140b5a960_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5a960_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b5a960_tls) == 0x20, "Struct_140b5a960_tls layout");
 }
@@ -197,14 +197,14 @@ void* hkpWorld::addConstraint(void* item__p) {
         hkpWorld_queueOperation(this, &rec);
         return 0;
     }
-    Struct_140b55940_s* owner = (Struct_140b55940_s*)(item->unk18);  // src: GUESS (medium) item's owner object
+    Struct_140b55940_s* owner = (Struct_140b55940_s*)(item->constraintData);  // src: GUESS (medium) item's owner object
     int ownerType = ((hkpConstraintData*)owner)->getType();  // src: GUESS (low) owner vtable slot 0x58 result
     if (ownerType == 0xc) {
-        Struct_140b55940_s* s = (Struct_140b55940_s*)item->unk18;  // src: GUESS (low) owner extents block
-        if (s->unk38 == 0) {
+        Struct_140b55940_s* s = (Struct_140b55940_s*)item->constraintData;  // src: GUESS (low) owner extents block
+        if (s->runtimeSize == 0) {
             unsigned short b[4];  // src: GUESS (low) extents read back from owner
-            ((void (*)(void*, int, void*))(*(const hkpConstraintData_vtbl**)s->unk30)->getRuntimeInfo)(s->unk30, 1, b);  // class: GUESS (confidence: medium) (read, not recorded)
-            s->unk38 = b[0];
+            ((void (*)(void*, int, void*))(*(const hkpConstraintData_vtbl**)s->childConstraint)->getRuntimeInfo)(s->childConstraint, 1, b);  // class: GUESS (confidence: medium) (read, not recorded)
+            s->runtimeSize = b[0];
             s->unk3A = b[2];
         }
     }
@@ -214,8 +214,8 @@ void* hkpWorld::addConstraint(void* item__p) {
     item->lastConstraintUID = this->lastConstraintUID;
     Opaque_140b55940_r* r = (Opaque_140b55940_r*)hkpWorldOperationUtil_addConstraintImmediately(this, item, 1);  // src: GUESS (low) result of the run step
     if (((hkpConstraintInstance*)item)->getType() == 1) {
-        if (((Struct_140b55940_a1*)item->unk80)->unk10 == 0) hkpWorld_addAction(this, item->unk80);
-        Struct_140b55940_s* p = (Struct_140b55940_s*)(item->unk18);  // src: GUESS (medium) owner, notified after run
+        if (((Struct_140b55940_a1*)item->action)->world == 0) hkpWorld_addAction(this, item->action);
+        Struct_140b55940_s* p = (Struct_140b55940_s*)(item->constraintData);  // src: GUESS (medium) owner, notified after run
         ((void (*)(void*))(*(const AddedConstraint_vtbl**)p)->Slot_13)(p);  // class: GUESS (confidence: low) (placeholder: class not known)
     }
     this->blockExecutingPendingOperations = false;
@@ -230,12 +230,12 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
     SKD_FN(140b5a960);
     Struct_140b5a960_a2* collidable = (Struct_140b5a960_a2*)a2__p;
     Struct_140b5a960_tls* tls = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b5a960_p* p = (Struct_140b5a960_p*)tls->unk08;
-    if ((uint64_t)p < tls->unk18) {
+    Struct_140b5a960_p* p = (Struct_140b5a960_p*)tls->timerCursor;
+    if ((uint64_t)p < tls->timerEnd) {
         *(const char**)p = str_LthkpWorldGetPenetrations;
-        p->unk10 = str_Stbroadphase;
-        p->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)p + 0x18;
+        p->splitName = str_Stbroadphase;
+        p->timeStamp = __rdtsc();
+        tls->timerCursor = (uint64_t)p + 0x18;
     }
 
     char aabb[32];
@@ -245,7 +245,7 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
 
     void* shape = collidable->shape;
     ((void(__fastcall*)(void*, void*, float, char*))(*(const hkpShape_vtbl**)shape)->getAabbImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
-        shape, collidable->unk10, clampedTol, aabb);
+        shape, collidable->motion, clampedTol, aabb);
 
     hkpBroadPhase* broadPhase = this->broadPhase;
     InplacePairs pairs;
@@ -259,20 +259,20 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
     intptr_t typeA = collidable->shape->unk18;
 
     Struct_140b5a960_tls* tls2 = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b5a960_p2* narrowTrace = (Struct_140b5a960_p2*)tls2->unk08;
-    if ((uint64_t)narrowTrace < tls2->unk18) {
+    Struct_140b5a960_p2* narrowTrace = (Struct_140b5a960_p2*)tls2->timerCursor;
+    if ((uint64_t)narrowTrace < tls2->timerEnd) {
         *(const char**)narrowTrace = str_Stnarrowphase;
-        narrowTrace->unk08 = __rdtsc();
-        tls2->unk08 = (uint64_t)narrowTrace + 0x10;
+        narrowTrace->timeStamp = __rdtsc();
+        tls2->timerCursor = (uint64_t)narrowTrace + 0x10;
     }
 
     int idx = pairs.size - 1;
     if (idx >= 0) {
-        char* cur = (char*)&data->unk08;
+        char* cur = (char*)&data->broadPhaseHandle;
         intptr_t row = typeA;
         do {
             Struct_140b5a960_bh* bh = (Struct_140b5a960_bh*)*(char**)cur;
-            void** other = (void**)((char*)bh + (intptr_t)(int8_t)bh->unk05);
+            void** other = (void**)((char*)bh + (intptr_t)(int8_t)bh->ownerOffset);
             if ((void**)collidable != other) {
                 char* filter = (char*)&static_cast<hkpCollidableCollidableFilter&>(*this->collisionFilter);
                 char filterResult;
@@ -284,7 +284,7 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
                         intptr_t typeB = otherShape->typeB;
                         char* disp = (char*)cdInput->dispatcher;
                         uint8_t agentIdx = ((uint8_t(*)[32])((Struct_agentTable*)disp)->unk2B0)[row][typeB];
-                        (*(void(__fastcall**)(void**, void**, char*, char*))((char*)&((Struct_140b5a960_disp_el*)((Struct_140b5a960_disp_h*)disp)->unkAB8)[(size_t)agentIdx]))(
+                        (*(void(__fastcall**)(void**, void**, char*, char*))((char*)&((Struct_140b5a960_disp_el*)((Struct_140b5a960_disp_h*)disp)->agentFuncs)[(size_t)agentIdx]))(
                             (void**)collidable, other, (char*)cdInput, (char*)collector);
                         if ((uint8_t)collector->earlyOut != 0)
                             break;
@@ -297,11 +297,11 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
     }
 
     Struct_140b5a960_tls* tls3 = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b5a960_p3* ltTrace = (Struct_140b5a960_p3*)tls3->unk08;
-    if ((uint64_t)ltTrace < tls3->unk18) {
+    Struct_140b5a960_p3* ltTrace = (Struct_140b5a960_p3*)tls3->timerCursor;
+    if ((uint64_t)ltTrace < tls3->timerEnd) {
         *(const char**)ltTrace = str_lt;
-        ltTrace->unk08 = __rdtsc();
-        tls3->unk08 = (uint64_t)ltTrace + 0x10;
+        ltTrace->timeStamp = __rdtsc();
+        tls3->timerCursor = (uint64_t)ltTrace + 0x10;
     }
 
     int cap = pairs.capacityAndFlags;

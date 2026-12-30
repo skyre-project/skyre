@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140d3e620_p60) == 0x30, "Struct_140d3e620_p60 layout
 namespace {
 // Struct_140d3e620_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3e620_self {
-    void* __vftable;                        // 00  src: GUESS (low) (field of GFxMoviePreloadTask)
+    void* unk00;                        // 00
     unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int taskId;                 // 10  src: GUESS (low)
@@ -71,11 +71,11 @@ extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRo
     Struct_140d3e620_self* self = (Struct_140d3e620_self*)moviePreloadTask;
     GFxLoadStates* loadStates = 0;
     self->taskId = 0x20001;
-    self->__vftable = GRefCountImplCore_vftable;
+    self->unk00 = GRefCountImplCore_vftable;
     self->refCount = 1;
-    self->__vftable = GFxTask_vftable;
+    self->unk00 = GFxTask_vftable;
     self->taskState = 0;
-    self->__vftable = DAT_141a2ad28;
+    self->unk00 = DAT_141a2ad28;
     self->loadStates = 0;
     GString_ctor_fc9d0((unsigned long long*)&self->basePath);
     GString_ctor_fc640(&self->Url, (unsigned long long*)url);

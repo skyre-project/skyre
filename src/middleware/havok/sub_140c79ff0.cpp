@@ -11,8 +11,8 @@ namespace {
 // Struct_140c79ff0_a2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c79ff0_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20
-    unsigned char unk30[0x8];           // 30
+    unsigned char convexRadius[0x10];          // 20  src: GUESS (medium)
+    unsigned char halfExtents[0x8];           // 30  src: GUESS (medium)
 };
 }
 
@@ -20,8 +20,8 @@ namespace {
 // Struct_140c79ff0_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c79ff0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20
-    unsigned char unk30[0x8];           // 30
+    unsigned char convexRadius[0x10];          // 20  src: GUESS (medium)
+    unsigned char halfExtents[0x8];           // 30  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140c79ff0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c79ff0_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79ff0_a3) == 0x14, "Struct_140c79ff0_a3 layout");
 }
@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_140c79ff0_a3) == 0x14, "Struct_140c79ff0_a3 layout")
 namespace {
 // Struct_140c79ff0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c79ff0_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79ff0_cur) == 0x18, "Struct_140c79ff0_cur layout");
 }
@@ -48,10 +48,10 @@ static_assert(sizeof(Struct_140c79ff0_cur) == 0x18, "Struct_140c79ff0_cur layout
 namespace {
 // Struct_140c79ff0_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c79ff0_cur2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79ff0_cur2) == 0x18, "Struct_140c79ff0_cur2 layout");
 }
@@ -60,9 +60,9 @@ namespace {
 // Struct_140c79ff0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c79ff0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79ff0_tls) == 0x20, "Struct_140c79ff0_tls layout");
 }
@@ -71,9 +71,9 @@ namespace {
 // Struct_140c79ff0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c79ff0_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79ff0_tls2) == 0x20, "Struct_140c79ff0_tls2 layout");
 }
@@ -119,23 +119,23 @@ static_assert(sizeof(BoxBoxCtx) == 0x150, "retail box-box context");
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c79ff0(__m128** boxA /* src: GUESS (medium) */, __m128** boxB /* src: GUESS (medium) */, Struct_140c79ff0_a3* settings /* src: GUESS (medium) */, hkpCdBodyPairCollector* pairCollector /* src: GUESS (medium) */) {
     Struct_140c79ff0_tls* tls = (Struct_140c79ff0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c79ff0_cur* cur = (Struct_140c79ff0_cur*)tls->unk08;
-    if ((unsigned long long)cur < tls->unk18) {
-        cur->unk00 = "TtBoxBox";
+    Struct_140c79ff0_cur* cur = (Struct_140c79ff0_cur*)tls->streamCursor;
+    if ((unsigned long long)cur < tls->streamEnd) {
+        cur->timerName = "TtBoxBox";
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        tls->unk08 = (unsigned long long)&cur->unk10;
+        cur->timeStamp = t;
+        tls->streamCursor = (unsigned long long)&cur->nextCommand;
     }
 
-    __m128 s2 = _mm_load_ss((float*)&((Struct_140c79ff0_a2*)(*boxB))->unk20[0]);
-    __m128 extentB = _mm_add_ps(_mm_shuffle_ps(s2, s2, 0), *(__m128*)&((Struct_140c79ff0_a2*)(*boxB))->unk30[0]);
-    __m128 s1 = _mm_load_ss((float*)&((Struct_140c79ff0_a1*)(*boxA))->unk20[0]);
-    __m128 extentA = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0), *(__m128*)&((Struct_140c79ff0_a1*)(*boxA))->unk30[0]);
+    __m128 s2 = _mm_load_ss((float*)&((Struct_140c79ff0_a2*)(*boxB))->convexRadius[0]);
+    __m128 extentB = _mm_add_ps(_mm_shuffle_ps(s2, s2, 0), *(__m128*)&((Struct_140c79ff0_a2*)(*boxB))->halfExtents[0]);
+    __m128 s1 = _mm_load_ss((float*)&((Struct_140c79ff0_a1*)(*boxA))->convexRadius[0]);
+    __m128 extentA = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0), *(__m128*)&((Struct_140c79ff0_a1*)(*boxA))->halfExtents[0]);
 
     __m128 out[4];
     hkTransform_setMulInverseMul_a4460(out, boxA[2], boxB[2]);
 
-    float fz = settings->unk10;
+    float fz = settings->tolerance;
     __m128 tolVec = _mm_set_ss(fz);
 
     BoxBoxCtx bb;
@@ -171,12 +171,12 @@ extern "C" void* sub_140c79ff0(__m128** boxA /* src: GUESS (medium) */, __m128**
         pairCollector->addCdBodyPair((hkpCdBody*)boxA, (hkpCdBody*)boxB);
 
     Struct_140c79ff0_tls2* tls2 = (Struct_140c79ff0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c79ff0_cur2* cur2 = (Struct_140c79ff0_cur2*)tls2->unk08;
-    if ((unsigned long long)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Et;
+    Struct_140c79ff0_cur2* cur2 = (Struct_140c79ff0_cur2*)tls2->streamCursor;
+    if ((unsigned long long)cur2 < tls2->streamEnd) {
+        cur2->timerName = str_Et;
         unsigned long long t2 = __rdtsc();
-        cur2->unk08 = t2;
-        tls2->unk08 = (unsigned long long)&cur2->unk10;
+        cur2->timeStamp = t2;
+        tls2->streamCursor = (unsigned long long)&cur2->nextCommand;
     }
     return tls2;
 }

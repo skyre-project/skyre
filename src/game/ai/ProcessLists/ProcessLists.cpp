@@ -103,7 +103,7 @@ namespace {
 // Struct_140784960_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140784960_node {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int refHandle;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140784960_node) == 0x3C, "Struct_140784960_node layout");
 }
@@ -207,8 +207,8 @@ static_assert(sizeof(Struct_140781c50_newNode) == 0x10, "Struct_140781c50_newNod
 namespace {
 // Struct_140784960_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140784960_head {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long muzzleFlash;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140784960_head) == 0x10, "Struct_140784960_head layout");
 }
@@ -1132,7 +1132,7 @@ namespace {
 // Struct_1407945f0_ctxObj_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407945f0_ctxObj_3 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int recordCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407945f0_ctxObj_3) == 0x1C, "Struct_1407945f0_ctxObj_3 layout");
 }
@@ -1148,8 +1148,8 @@ namespace {
 // Struct_1407945f0_ctxObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407945f0_ctxObj_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* records;                        // 08  src: GUESS (medium)
+    unsigned int recordCapacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407945f0_ctxObj_2) == 0x18, "Struct_1407945f0_ctxObj_2 layout");
@@ -1158,7 +1158,7 @@ namespace {
 // Struct_1407945f0_refPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407945f0_refPtr {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char movementState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407945f0_refPtr) == 0xC8, "Struct_1407945f0_refPtr layout");
 }
@@ -1176,8 +1176,8 @@ namespace {
 // Struct_1407945f0_ctxObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407945f0_ctxObj {
     unsigned char _pad_0[0x8];
-    Struct_1407945f0_unk08_el* unk08;   // 08
-    unsigned int unk10;                 // 10
+    Struct_1407945f0_unk08_el* records;   // 08  src: GUESS (medium)
+    unsigned int recordCapacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407945f0_ctxObj) == 0x18, "Struct_1407945f0_ctxObj layout");
@@ -1186,10 +1186,10 @@ namespace {
 // Struct_1407945f0_rec2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407945f0_rec2 {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0xC];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned int locationY;                 // 04  src: GUESS (low)
+    unsigned int locationZ;                 // 08  src: GUESS (low)
+    unsigned char direction[0xC];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char avoidancePriority[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int vtResult;                 // 20  src: GUESS (low)
     float valueA;                        // 24  src: GUESS (low)
     float valueB;                        // 28  src: GUESS (low)
@@ -1203,7 +1203,7 @@ struct Struct_1407945f0_rec {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int avoidancePriority;                 // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
 };
 static_assert(sizeof(Struct_1407945f0_rec) == 0x20, "Struct_1407945f0_rec layout");
@@ -1693,49 +1693,49 @@ long long ProcessLists::RemoveReferenceMuzzleFlash(TESObjectREFR* srcArg /* src:
     SKD_FN(140784960);
     long long result = (long long)srcArg;
     Struct_140784960_head* head = (Struct_140784960_head*)&this->referenceMuzzleFlashList;  // src: GUESS (medium)
-    if (this->referenceMuzzleFlashListNext || head->unk00) {
+    if (this->referenceMuzzleFlashListNext || head->muzzleFlash) {
         Struct_140784960_head* cur = head;  // src: GUESS (medium)
         char first = 1;  // src: GUESS (low)
         unsigned key;  // src: GUESS (medium)
         // key = handle of srcArg (TESObjectREFR::GetHandle), matched against node+0x38
         result = (long long)srcArg->GetHandle(&key);
         do {
-            Struct_140784960_node* node = (Struct_140784960_node*)cur->unk00;  // src: GUESS (medium)
-            if (!first) cur = (Struct_140784960_head*)cur->unk08;
-            if (!node || (result = node->unk38, (unsigned)result != key)) {
+            Struct_140784960_node* node = (Struct_140784960_node*)cur->muzzleFlash;  // src: GUESS (medium)
+            if (!first) cur = (Struct_140784960_head*)cur->next;
+            if (!node || (result = node->refHandle, (unsigned)result != key)) {
                 if (first) {
-                    cur = (Struct_140784960_head*)cur->unk08;
+                    cur = (Struct_140784960_head*)cur->next;
                     first = 0;
                 }
                 continue;
             }
             Struct_140784960_head* tail = (Struct_140784960_head*)this->referenceMuzzleFlashListNext;  // src: GUESS (medium)
-            if (tail || head->unk00) {
+            if (tail || head->muzzleFlash) {
                 Struct_140784960_head* walker = head;  // src: GUESS (medium)
                 Struct_140784960_head* prev = head;  // src: GUESS (medium)
-                while (walker->unk00 != (long long)node) {
+                while (walker->muzzleFlash != (long long)node) {
                     prev = walker;
-                    walker = (Struct_140784960_head*)walker->unk08;
+                    walker = (Struct_140784960_head*)walker->next;
                     if (!walker) goto LABEL_20;
                 }
                 if (walker != head) {
                     // unlink a non-head node
-                    prev->unk08 = walker->unk08;
-                    walker->unk08 = 0;
+                    prev->next = walker->next;
+                    walker->next = 0;
                     ClearLinkedList_8c200(walker, 0, 0);
                     ReleaseNode(walker, 0x10);
                     goto LABEL_20;
                 }
                 if (tail) {
                     // unlink the head node
-                    *(long long*)&this->referenceMuzzleFlashListNext = tail->unk08;
-                    head->unk00 = tail->unk00;
-                    tail->unk08 = 0;
+                    *(long long*)&this->referenceMuzzleFlashListNext = tail->next;
+                    head->muzzleFlash = tail->muzzleFlash;
+                    tail->next = 0;
                     ClearLinkedList_8c200(tail, 0, 0);
                     ReleaseNode(tail, 0x10);
                     goto LABEL_20;
                 }
-                head->unk00 = 0;
+                head->muzzleFlash = 0;
             }
         LABEL_20:
             // matched node: release its payload, then free the node itself
@@ -2557,34 +2557,34 @@ int ProcessLists::BuildHandleRecords(void* ctx__p) {
             ScrapFunctor allocFn;  // src: GUESS (medium)
             allocFn.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             allocFn.arr = (char*)ctxObj;
-            unsigned slot = ((unsigned (*)(unsigned* size /* src: GUESS (medium) */, IAllocatorFunctor_1407945f0* alloc /* src: GUESS (medium) */, unsigned cap /* src: GUESS (medium) */, unsigned arg /* src: GUESS (medium) */))BSTArrayBase_AddUninitialized)(&((Struct_1407945f0_ctxObj_3*)ctxObj)->unk18, (IAllocatorFunctor_1407945f0*)&allocFn,  // src: GUESS (low)
-                                                                                                                                                                                                                                                                  ctxObj->unk10, 0x2c);  // src: GUESS (medium)
+            unsigned slot = ((unsigned (*)(unsigned* size /* src: GUESS (medium) */, IAllocatorFunctor_1407945f0* alloc /* src: GUESS (medium) */, unsigned cap /* src: GUESS (medium) */, unsigned arg /* src: GUESS (medium) */))BSTArrayBase_AddUninitialized)(&((Struct_1407945f0_ctxObj_3*)ctxObj)->recordCount, (IAllocatorFunctor_1407945f0*)&allocFn,  // src: GUESS (low)
+                                                                                                                                                                                                                                                                  ctxObj->recordCapacity, 0x2c);  // src: GUESS (medium)
             allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
             size_t slotIndex = slot;  // src: GUESS (medium)
             if (slot != 0xFFFFFFFFu) {
-                Struct_1407945f0_rec* rec = (Struct_1407945f0_rec*)&((Struct_1407945f0_unk08_el_b*)ctxObj->unk08)[slotIndex];  // src: GUESS (medium)
+                Struct_1407945f0_rec* rec = (Struct_1407945f0_rec*)&((Struct_1407945f0_unk08_el_b*)ctxObj->records)[slotIndex];  // src: GUESS (medium)
                 rec->unk00 = 0;
                 rec->unk08 = 0;
                 rec->unk10 = 0;
-                rec->unk18 = 0xffffffffu;
+                rec->avoidancePriority = 0xffffffffu;
                 rec->unk1C = 0;
             }
-            IMovementState* node = (IMovementState*)((Struct_1407945f0_refPtr*)refPtr)->unkC0;  // src: GUESS (medium) sub-object with virtuals
+            IMovementState* node = (IMovementState*)((Struct_1407945f0_refPtr*)refPtr)->movementState;  // src: GUESS (medium) sub-object with virtuals
             unsigned vtResult = ((unsigned (*)(char*))(*(IMovementState_vtbl**)(node))->DoGetNumericID)((char*)node);  // src: GUESS (low)
             float valueA = ((float (*)(char*))(*(IMovementState_vtbl**)(node))->DoGetMovementRadius)((char*)node);  // src: GUESS (low)
             float valueB = node->DoGetMovementSpeed();  // src: GUESS (low)
             Struct_1407945f0_ctxObj* ctxObj2 = ctx->ctxObj;  // src: GUESS (medium) re-read after calls
-            Struct_1407945f0_rec2* rec2 = (Struct_1407945f0_rec2*)(ctxObj2->unk08)[slotIndex].unk00;  // src: GUESS (medium)
+            Struct_1407945f0_rec2* rec2 = (Struct_1407945f0_rec2*)(ctxObj2->records)[slotIndex].unk00;  // src: GUESS (medium)
             rec2->vtResult = vtResult;
             rec2->unk00 = *(unsigned int*)&refPtr->data.location.x;
-            rec2->unk04 = *(unsigned int*)&refPtr->data.location.y;
-            rec2->unk08 = *(unsigned int*)&refPtr->data.location.z;
+            rec2->locationY = *(unsigned int*)&refPtr->data.location.y;
+            rec2->locationZ = *(unsigned int*)&refPtr->data.location.z;
             rec2->valueA = valueA;
             rec2->valueB = valueB;
-            ((IMovementState*)node)->GetDirectionVector((long long)&rec2->unk0C, 0);
+            ((IMovementState*)node)->GetDirectionVector((long long)&rec2->direction, 0);
             MovementAvoidanceManager* singleton = (MovementAvoidanceManager*)IMovementAvoidanceManager_pInstance;  // src: GUESS (medium)
             result = ((char (*)(char*, unsigned, float, float, char*))(*(MovementAvoidanceManager_vtbl**)(singleton))->GetAvoidancePriority)(
-                (char*)singleton, vtResult, valueA, valueB, (char*)&rec2->unk18);
+                (char*)singleton, vtResult, valueA, valueB, (char*)&rec2->avoidancePriority);
         }
     }
     return result;

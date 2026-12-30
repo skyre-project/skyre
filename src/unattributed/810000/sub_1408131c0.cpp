@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1408131c0_out_2) == 0x50, "Struct_1408131c0_out_2 la
 namespace {
 // Struct_1408131c0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408131c0_out {
-    char unk00;  // 00
+    char coverStatus;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x2];
     char unk03;  // 03
     unsigned char _pad_4[0x4];
@@ -39,10 +39,10 @@ static_assert(sizeof(Struct_1408131c0_out) == 0x8, "Struct_1408131c0_out layout"
 namespace {
 // Struct_1408131c0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408131c0_rec {
-    unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
+    unsigned long long navmesh;           // 00  src: GUESS (low)
+    unsigned short triangleIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    unsigned short unk10;  // 10
+    unsigned short edgeIndex;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1408131c0_rec) == 0x18, "Struct_1408131c0_rec layout");
@@ -53,9 +53,9 @@ extern "C" void CombatCoverEdge_Init(void*, void*);  // 140813630
 extern "C" void* sub_1408131c0(Struct_1408131c0_out* self /* src: GUESS (medium) */, Struct_1408131c0_rec* record /* src: GUESS (medium) */) {
     Struct_1408131c0_out_2* out = (Struct_1408131c0_out_2*)self;  // src: GUESS (medium) (same object as self, byte-addressed)
     Struct_1408131c0_rec* rec = record;  // src: GUESS (medium) (byte-addressed view of record)
-    unsigned char status = BSNavmesh_GetCoverData(rec->unk00,  // src: GUESS (low)
-                                         rec->unk08,
-                                         rec->unk10,
+    unsigned char status = BSNavmesh_GetCoverData(rec->navmesh,  // src: GUESS (low)
+                                         rec->triangleIndex,
+                                         rec->edgeIndex,
                                          ((Struct_1408131c0_out_3*)out)->unk01,
                                          ((Struct_1408131c0_out_3*)out)->unk02);  // src: GUESS (medium) (callee result is a status code)
     ((char*)out)[0] = status;

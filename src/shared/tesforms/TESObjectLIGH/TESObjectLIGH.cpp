@@ -52,7 +52,7 @@ namespace {
 // Struct_140274090_cloneMap_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140274090_cloneMap_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140274090_cloneMap_2) == 0x8, "Struct_140274090_cloneMap_2 layout");
 }
@@ -125,10 +125,10 @@ namespace {
 // Struct_140274090_cloneMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140274090_cloneMap {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
+    int lastFreeIndex;                          // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140274090_cloneMap) == 0x28, "Struct_140274090_cloneMap layout");
 }
@@ -137,17 +137,17 @@ namespace {
 // Struct_140274090_processMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140274090_processMap {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
+    unsigned char capacityAndFree[0x8];           // 04  src: GUESS (low)
+    int lastFreeIndex;                          // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;                    // 20
-    int unk28;                          // 28
-    char unk2C;                         // 2C
+    long long entries;                    // 20  src: GUESS (medium)
+    int copyType;                          // 28  src: GUESS (medium)
+    char appendChar;                         // 2C  src: GUESS (medium)
     unsigned char _pad_2D[0x3];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
+    float scaleX;                        // 30  src: GUESS (medium)
+    float scaleY;                        // 34  src: GUESS (medium)
+    float scaleZ;                        // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140274090_processMap) == 0x40, "Struct_140274090_processMap layout");
@@ -368,10 +368,10 @@ namespace {
 // Struct_140275340_leaf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140275340_leaf {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    float unkF0;                        // F0
+    float centerX;                        // E4  src: GUESS (medium)
+    float centerY;                        // E8  src: GUESS (medium)
+    float centerZ;                        // EC  src: GUESS (medium)
+    float radius;                        // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140275340_leaf) == 0xF8, "Struct_140275340_leaf layout");
@@ -380,14 +380,14 @@ namespace {
 // Struct_140275340_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140275340_obj {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
-    float unkF0;                        // F0
+    float centerX;                        // E4  src: GUESS (medium)
+    float centerY;                        // E8  src: GUESS (medium)
+    float centerZ;                        // EC  src: GUESS (medium)
+    float radius;                        // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x24];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140275340_obj) == 0x128, "Struct_140275340_obj layout");
@@ -582,19 +582,19 @@ NiAVObject* TESObjectLIGH::Clone3D(TESObjectREFR* ref /* src: GUESS (medium) */)
         alignas(8) char cloningProcess[0x78];  // src: GUESS (high) NiCloningProcess: cloneMap +0, processMap +0x30, copyType +0x60, appendChar +0x64, scale +0x68
         Struct_140274090_cloneMap* cloneMap = (Struct_140274090_cloneMap*)(cloningProcess + 8);  // src: GUESS (medium) map seen by its destructor / sub_140edc750 (+8)
         Struct_140274090_processMap* processMap = (Struct_140274090_processMap*)(cloningProcess + 0x38);  // src: GUESS (medium) second map (+0x30 + 8)
-        *(long long*)((Struct_140274090_cloneMap_2*)cloneMap)->unk04 = 0;
-        cloneMap->unk0C = 0;
-        cloneMap->unk20 = 0;
-        (*(long long*)&processMap->unk04) = 0;
-        processMap->unk0C = 0;
-        processMap->unk20 = 0;
-        cloneMap->unk10 = g_TESBoundObject_Clone3D_77e20_data_2;
-        processMap->unk10 = g_TESBoundObject_Clone3D_77e20_data;
-        processMap->unk28 = g_TES_ctor_int_3;
-        processMap->unk2C = g_TESBoundObject_Clone3D_77e20_flag;
-        processMap->unk30 = scale;
-        processMap->unk34 = scale;
-        processMap->unk38 = scale;
+        *(long long*)((Struct_140274090_cloneMap_2*)cloneMap)->capacityAndFree = 0;
+        cloneMap->lastFreeIndex = 0;
+        cloneMap->entries = 0;
+        (*(long long*)&processMap->capacityAndFree) = 0;
+        processMap->lastFreeIndex = 0;
+        processMap->entries = 0;
+        cloneMap->sentinel = g_TESBoundObject_Clone3D_77e20_data_2;
+        processMap->sentinel = g_TESBoundObject_Clone3D_77e20_data;
+        processMap->copyType = g_TES_ctor_int_3;
+        processMap->appendChar = g_TESBoundObject_Clone3D_77e20_flag;
+        processMap->scaleX = scale;
+        processMap->scaleY = scale;
+        processMap->scaleZ = scale;
 
         if (BSFixedString_length((char* const*)&this->model)) {
             result = NiObject_Clone_dc920(obj3D, cloningProcess);
@@ -1010,18 +1010,18 @@ char TESObjectLIGH::GetLightDistance(NiAVObject* node /* src: FO4_PDB */ /* src:
         return 0;
     Struct_140275340_obj* obj = (Struct_140275340_obj*)node->AsNode();  // src: GUESS (medium) inner object from vtable slot 3
     if (obj) {
-        float dz = rLightPoint[2] - obj->unkEC;  // src: GUESS (low) offset delta
-        float dy = rLightPoint[1] - obj->unkE8;  // src: GUESS (low) offset delta
-        float dx = *rLightPoint - obj->unkE4;  // src: GUESS (low) offset delta
+        float dz = rLightPoint[2] - obj->centerZ;  // src: GUESS (low) offset delta
+        float dy = rLightPoint[1] - obj->centerY;  // src: GUESS (low) offset delta
+        float dx = *rLightPoint - obj->centerX;  // src: GUESS (low) offset delta
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)))  // src: GUESS (low)
-                     - obj->unkF0;  // src: GUESS (medium) distance minus bounding radius
+                     - obj->radius;  // src: GUESS (medium) distance minus bounding radius
         if (dist <= *rfRadius) {
-            int remaining = obj->unk122;  // src: GUESS (medium) child count
-            if (obj->unk122) {
-                size_t byteOffset = 8 * (size_t)obj->unk122;  // src: GUESS (low) byte offset into child array
+            int remaining = obj->childCount;  // src: GUESS (medium) child count
+            if (obj->childCount) {
+                size_t byteOffset = 8 * (size_t)obj->childCount;  // src: GUESS (low) byte offset into child array
                 do {
                     byteOffset -= 8;
-                    hit |= TESObjectLIGH_GetLightDistance((NiAVObject*)(*(void**)(byteOffset + (char*)obj->unk118)), rLightPoint, rfRadius);  // src: GUESS (low) recurse into child slot
+                    hit |= TESObjectLIGH_GetLightDistance((NiAVObject*)(*(void**)(byteOffset + (char*)obj->children)), rLightPoint, rfRadius);  // src: GUESS (low) recurse into child slot
                     --remaining;
                 } while (remaining);
             }
@@ -1029,11 +1029,11 @@ char TESObjectLIGH::GetLightDistance(NiAVObject* node /* src: FO4_PDB */ /* src:
     } else {
         Struct_140275340_leaf* leaf = (Struct_140275340_leaf*)node->AsGeometry();  // src: GUESS (medium) leaf object from vtable slot 7
         if (leaf) {
-            float dy = rLightPoint[1] - leaf->unkE8;  // src: GUESS (low) offset delta
-            float dx = *rLightPoint - leaf->unkE4;  // src: GUESS (low) offset delta
-            float dz = rLightPoint[2] - leaf->unkEC;  // src: GUESS (low) offset delta
+            float dy = rLightPoint[1] - leaf->centerY;  // src: GUESS (low) offset delta
+            float dx = *rLightPoint - leaf->centerX;  // src: GUESS (low) offset delta
+            float dz = rLightPoint[2] - leaf->centerZ;  // src: GUESS (low) offset delta
             float leafDist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss((dy * dy + dx * dx) + dz * dz)))  // src: GUESS (low)
-                             - leaf->unkF0;  // src: GUESS (medium) distance minus bounding radius
+                             - leaf->radius;  // src: GUESS (medium) distance minus bounding radius
             if (leafDist < *rfRadius) {
                 *rfRadius = leafDist;
                 return 1;

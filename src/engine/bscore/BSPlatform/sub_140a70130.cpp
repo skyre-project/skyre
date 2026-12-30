@@ -5,10 +5,10 @@
 namespace {
 // Struct_140a70130_dstSub_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140a70130_dstSub_b {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long name;           // 00  src: GUESS (medium)
+    unsigned int nameLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    unsigned int unk18;                 // 18
+    unsigned int fileNameCapacity;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];         // 1C
 };
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_140a70130_dstSub: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140a70130_dstSub {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    char unk18;                         // 18
+    void* modTime;                        // 08  src: GUESS (low)
+    void* context;                        // 10  src: GUESS (low)
+    char flags;                         // 18  src: GUESS (low)
     unsigned char _pad_19[0x67];
 };
 static_assert(sizeof(Struct_140a70130_dstSub) == 0x80, "Struct_140a70130_dstSub layout");
@@ -30,16 +30,16 @@ namespace {
 // Struct_140a70130_srcRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a70130_srcRec {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28
+    unsigned char versionRecord[0x18];          // 28  src: GUESS (low)
     void* name;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    void* unk50;  // 50
+    void* fileNames;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
     unsigned int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
-    void* unk68;                        // 68
-    void* unk70;                        // 70
-    char unk78;                         // 78
+    void* modTime;                        // 68  src: GUESS (low)
+    void* context;                        // 70  src: GUESS (low)
+    char flags;                         // 78  src: GUESS (low)
     unsigned char _pad_79[0x7];
 };
 static_assert(sizeof(Struct_140a70130_srcRec) == 0x80, "Struct_140a70130_srcRec layout");
@@ -65,14 +65,14 @@ extern "C" void sub_140a70130(u64* recArray /* src: GUESS (medium) */, unsigned 
     if (count) {
         Struct_140a70130_srcRec* srcRec = srcRecord;  // src: GUESS (high)
         char* dstRec = (char*)(*recArray + ((unsigned __int64)startIndex << 7));  // src: GUESS (medium)
-        const Rec* srcSub = (const Rec*)&srcRecord->unk28;  // src: GUESS (medium) [retyped srcSub -> Rec: GUESS (confidence: medium), read off the code]
+        const Rec* srcSub = (const Rec*)&srcRecord->versionRecord;  // src: GUESS (medium) [retyped srcSub -> Rec: GUESS (confidence: medium), read off the code]
         Struct_140a70130_dstSub* dstSub = (Struct_140a70130_dstSub*)(dstRec + 0x60);  // src: GUESS (medium)
         size_t remaining = count;  // src: GUESS (high)
         do {
             BSPlatform_ContentId_ContentId_Copy(dstRec, srcRec);
             Rec_ctor_e7ac0((char*)dstSub - 0x38, srcSub);
-            *(unsigned __int64*)&((Struct_140a70130_dstSub_b*)dstSub)[-1].unk00 = 0;
-            ((Struct_140a70130_dstSub_b*)dstSub)[-1].unk08 = 0;
+            *(unsigned __int64*)&((Struct_140a70130_dstSub_b*)dstSub)[-1].name = 0;
+            ((Struct_140a70130_dstSub_b*)dstSub)[-1].nameLength = 0;
             const char* nameStr = str_Empty_19;  // src: GUESS (medium)
             if (srcRec->name)
                 nameStr = (char*)srcRec->name;
@@ -87,26 +87,26 @@ extern "C" void sub_140a70130(u64* recArray /* src: GUESS (medium) */, unsigned 
             ctx[0] = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
             unsigned int srcCount = srcRec->count;  // src: GUESS (medium)
             if (srcCount) {
-                void** cur = (void**)srcRec->unk50;  // src: GUESS (medium)
+                void** cur = (void**)srcRec->fileNames;  // src: GUESS (medium)
                 void** end = cur + srcCount;  // src: GUESS (medium)
                 if (cur != end) {
                     do {
                         void** ctx2[2];  // src: GUESS (medium)
                         ctx2[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                         ctx2[1] = (void**)subField;
-                        unsigned int index = BSTArrayBase_AddUninitialized(dstSub, ctx2, ((Struct_140a70130_dstSub_b*)dstSub)[-1].unk18, 8);  // src: GUESS (medium)
+                        unsigned int index = BSTArrayBase_AddUninitialized(dstSub, ctx2, ((Struct_140a70130_dstSub_b*)dstSub)[-1].fileNameCapacity, 8);  // src: GUESS (medium)
                         ctx2[0] = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
                         if (index != 0xFFFFFFFF)
                             BSFixedString_ctor_b1040(*(void***)subField + index, cur);
                         cur++;
                     } while (cur != end);
                     srcRec = srcRecord;
-                    srcSub = (const Rec*)&srcRecord->unk28;
+                    srcSub = (const Rec*)&srcRecord->versionRecord;
                 }
             }
-            dstSub->unk08 = srcRec->unk68;
-            dstSub->unk10 = srcRec->unk70;
-            dstSub->unk18 = srcRec->unk78;
+            dstSub->modTime = srcRec->modTime;
+            dstSub->context = srcRec->context;
+            dstSub->flags = srcRec->flags;
             dstRec += 0x80;
             ++dstSub;
             --remaining;

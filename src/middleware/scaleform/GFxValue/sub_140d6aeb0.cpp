@@ -6,7 +6,7 @@ namespace {
 // Struct_140d6aeb0_unk20_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6aeb0_unk20_el {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char localFrame[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_20[0x18];
 };
 static_assert(sizeof(Struct_140d6aeb0_unk20_el) == 0x38, "Struct_140d6aeb0_unk20_el layout");
@@ -16,7 +16,7 @@ namespace {
 // Struct_140d6aeb0_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140d6aeb0_p {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char functionFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x2F];
 };
 static_assert(sizeof(Struct_140d6aeb0_p) == 0x38, "Struct_140d6aeb0_p layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d6aeb0_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6aeb0_c {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6aeb0_c) == 0x14, "Struct_140d6aeb0_c layout");
 }
@@ -38,9 +38,9 @@ struct Struct_140d6aeb0_a1 {
     long long unk08;                    // 08
     long long environment;                    // 10  src: GUESS (low)
     long long log;                    // 18  src: GUESS (low)
-    long long unk20;                    // 20
+    long long functors;                    // 20  src: GUESS (medium)
     long long size;                    // 28  src: GUESS (low)
-    long long unk30;                    // 30
+    long long capacity;                    // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6aeb0_a1) == 0x38, "Struct_140d6aeb0_a1 layout");
 }
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140d6aeb0_a1) == 0x38, "Struct_140d6aeb0_a1 layout")
 namespace {
 // Struct_140d6aeb0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6aeb0_a4 {
-    unsigned long long unk00;           // 00
+    unsigned long long flagsArray;           // 00  src: GUESS (medium)
     unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6aeb0_a4) == 0x10, "Struct_140d6aeb0_a4 layout");
@@ -58,12 +58,12 @@ namespace {
 // Struct_140d6aeb0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6aeb0_dst {
     long long arrayInterface;                    // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int sortFlags;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long function;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long environment;                    // 28  src: GUESS (medium)
+    long long log;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6aeb0_dst) == 0x38, "Struct_140d6aeb0_dst layout");
 }
@@ -97,20 +97,20 @@ extern "C" long long* sub_140d6aeb0(
     self->unk08 = a3;
     self->environment = environment;
     self->log = log;
-    self->unk20 = 0;
+    self->functors = 0;
     self->size = 0;
-    self->unk30 = 0;
+    self->capacity = 0;
 
     unsigned long long count = options->count;
     unsigned long long oldSize = self->size;
-    GArrayData_GASArraySortFunctor_Resize(&self->unk20, &self->unk20, count);
+    GArrayData_GASArraySortFunctor_Resize(&self->functors, &self->functors, count);
 
     if (count > oldSize) {
         unsigned long long diff = count - oldSize;
         if (diff != 0) {
-            Struct_140d6aeb0_p* p = (Struct_140d6aeb0_p*)((Struct_140d6aeb0_unk20_el*)self->unk20)[oldSize].unk18;
+            Struct_140d6aeb0_p* p = (Struct_140d6aeb0_p*)((Struct_140d6aeb0_unk20_el*)self->functors)[oldSize].localFrame;
             do {
-                p->unk08 = 0;
+                p->functionFlags = 0;
                 *(long long*)((char*)p - 8) = 0;
                 *(long long*)p = 0;
                 ++p;
@@ -123,8 +123,8 @@ extern "C" long long* sub_140d6aeb0(
     if ((unsigned long long)self->size > 0) {
         unsigned long long idx = 0;
         do {
-            Struct_140d6aeb0_dst* dst = &((Struct_140d6aeb0_dst*)self->unk20)[idx];
-            int val = ((int*)options->unk00)[idx];
+            Struct_140d6aeb0_dst* dst = &((Struct_140d6aeb0_dst*)self->functors)[idx];
+            int val = ((int*)options->flagsArray)[idx];
 
             TempItem tmp;
             tmp.f8 = val;
@@ -136,18 +136,18 @@ extern "C" long long* sub_140d6aeb0(
             tmp.f30 = log;
 
             dst->arrayInterface = arrayInterface;
-            dst->unk08 = tmp.f8;
-            GASFunctionRefBase_Assign(&dst->unk10, (long long*)&tmp.p10);
-            dst->unk28 = tmp.f28;
-            dst->unk30 = tmp.f30;
+            dst->sortFlags = tmp.f8;
+            GASFunctionRefBase_Assign(&dst->function, (long long*)&tmp.p10);
+            dst->environment = tmp.f28;
+            dst->log = tmp.f30;
 
             unsigned char fl = tmp.flags;
             if ((fl & 2) == 0) {
                 Struct_140d6aeb0_c* c = tmp.p10;
                 if (c) {
-                    int rc = c->unk10;
+                    int rc = c->refCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        c->unk10 = rc - 1;
+                        c->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)c);
                         fl = tmp.flags;
                     }
@@ -157,9 +157,9 @@ extern "C" long long* sub_140d6aeb0(
             if ((fl & 1) == 0) {
                 Struct_140d6aeb0_c* c = tmp.p18;
                 if (c) {
-                    int rc = c->unk10;
+                    int rc = c->refCount;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        c->unk10 = rc - 1;
+                        c->refCount = rc - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)c);
                     }
                 }

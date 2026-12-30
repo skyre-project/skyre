@@ -11,7 +11,7 @@ struct Struct_140c6ad80_a1_2 {
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x20];          // 38  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x2C];          // 58  src: SHAPE (embedded object: address only)
-    int unk84;                          // 84
+    int entryCapacityAndFlags;                          // 84  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6ad80_a1_2) == 0x88, "Struct_140c6ad80_a1_2 layout");
 }
@@ -40,13 +40,13 @@ extern "C" void** sub_140c6ad80(Struct_140c6b6c0* self) {
     int unk84;
     int unk74;
     Writer_dtor_6acb0((char*)&self->unk88);
-    unk84 = (((Struct_140c6ad80_a1_2*)self)->unk84);
+    unk84 = (((Struct_140c6ad80_a1_2*)self)->entryCapacityAndFlags);
     self->unk80 = 0;
     if (unk84 >= 0)
         ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerTempAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc, self->unk78,
                                                                                                                                           0x18u * (unsigned)(unk84 & 0x3FFFFFFF));
     self->unk78 = 0;
-    (((Struct_140c6ad80_a1_2*)self)->unk84) = 0x80000000u;
+    (((Struct_140c6ad80_a1_2*)self)->entryCapacityAndFlags) = 0x80000000u;
     unk74 = self->unk74;
     self->unk70 = 0;
     if (unk74 >= 0)

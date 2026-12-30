@@ -8,9 +8,9 @@ namespace {
 // Struct_1401118b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401118b0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401118b0_a1) == 0x18, "Struct_1401118b0_a1 layout");
 }
@@ -64,8 +64,8 @@ extern "C" unsigned sub_1401118b0(Struct_1401118b0_a1* stringArray /* src: GUESS
     try {
         f.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.owner = (char*)stringArray;
-        slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&stringArray->unk10, (IAllocatorFunctor*)&f,
-                           stringArray->unk08, 0x28);
+        slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&stringArray->count, (IAllocatorFunctor*)&f,
+                           stringArray->capacity, 0x28);
         f.vt = (void*)BSTArrayBase_IAllocatorFunctor_vftable;
         if (slotIndex != 0xFFFFFFFFu) {
             Struct_1401118b0_e* e = (Struct_1401118b0_e*)(*(char**)stringArray + (size_t)slotIndex * 5 * 8);

@@ -10,17 +10,17 @@ namespace {
 // Struct_140b0a110_eventRanges: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140b0a110_eventRanges {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int eventId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    signed char unk18;                  // 18
+    void* payload;                        // 10  src: GUESS (medium)
+    signed char eventMode;                  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b0a110_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b0a110_data_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char event[0x18];  // 00  src: GUESS (medium)
 };
 }
 
@@ -28,9 +28,9 @@ namespace {
 // Struct_140b0a110_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0a110_v14 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* eventIds;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventIdMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0a110_v14) == 0x28, "Struct_140b0a110_v14 layout");
 }
@@ -38,13 +38,13 @@ static_assert(sizeof(Struct_140b0a110_v14) == 0x28, "Struct_140b0a110_v14 layout
 namespace {
 // Struct_140b0a110_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b0a110_v12 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* events;                        // 00  src: GUESS (medium)
+    int capacity;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    void* unk18;                        // 18
-    unsigned char unk20;                // 20
+    int writeIndex;                          // 10  src: GUESS (medium)
+    int eventCount;                          // 14  src: GUESS (medium)
+    void* eventIdMap;                        // 18  src: GUESS (medium)
+    unsigned char isArrayMap;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140b0a110_v12) == 0x28, "Struct_140b0a110_v12 layout");
@@ -78,22 +78,22 @@ extern "C" hkbEventRangeDataArray* sub_140b0a110(hkbEventsFromRangeModifier* sel
             if (!(*(float*)(eventRanges + eventOffset) >= self->inputValue) || !aboveLowerBound || eventRaised) {
                 *(unsigned char*)((char*)self->wasActiveInPreviousFrame.data + innerIndex) = 0;
             } else {
-                char ch = *(char*)&((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->unk18;
+                char ch = *(char*)&((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->eventMode;
                 if ((ch == 1 || (!*(char*)((char*)self->wasActiveInPreviousFrame.data + innerIndex) && !ch)) &&
-                    ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->unk08 != -1) {
+                    ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->eventId != -1) {
                     Struct_140b0a110_v12* eventQueue = (Struct_140b0a110_v12*)context->eventQueue;
                     if (!eventQueue)
                         eventQueue = (Struct_140b0a110_v12*)*(char**)&context->character->eventQueue;
                     char* nodeClone = hkbBehaviorGraph_getNodeClone_ce660((char*)context->character->behaviorGraph, (char*)self);
-                    Struct_140b0a110_v14* unk18 = (Struct_140b0a110_v14*)eventQueue->unk18;
-                    int idx = ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->unk08;
-                    void* payload = ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->unk10;
+                    Struct_140b0a110_v14* unk18 = (Struct_140b0a110_v14*)eventQueue->eventIdMap;
+                    int idx = ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->eventId;
+                    void* payload = ((Struct_140b0a110_eventRanges*)((char*)eventRanges + eventOffset))->payload;
                     if (unk18) {
-                        if (eventQueue->unk20) {
+                        if (eventQueue->isArrayMap) {
                             if (idx >= 0)
-                                idx = ((int*)unk18->unk10)[(long long)idx];
+                                idx = ((int*)unk18->eventIds)[(long long)idx];
                         } else if (idx >= 0) {
-                            idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&unk18->unk20, (long long)idx + 1, -1LL);
+                            idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&unk18->eventIdMap, (long long)idx + 1, -1LL);
                         }
                     }
                     RbElem e;
@@ -101,8 +101,8 @@ extern "C" hkbEventRangeDataArray* sub_140b0a110(hkbEventsFromRangeModifier* sel
                     e.pad = 0;
                     e.p1 = payload;
                     e.p2 = nodeClone;
-                    int unk08 = eventQueue->unk08;
-                    if (eventQueue->unk14 >= unk08) {
+                    int unk08 = eventQueue->capacity;
+                    if (eventQueue->eventCount >= unk08) {
                         int want;
                         if (unk08)
                             want = 2 * unk08;
@@ -110,13 +110,13 @@ extern "C" hkbEventRangeDataArray* sub_140b0a110(hkbEventsFromRangeModifier* sel
                             want = 8;
                         hkbEventQueue_Reserve((RingBuf*)eventQueue, want);
                     }
-                    if (eventQueue->unk10 == eventQueue->unk08)
-                        eventQueue->unk10 = 0;
-                    long long slot = eventQueue->unk10;
-                    char* data = (char*)eventQueue->unk00;
-                    *(RbElem*)&((Struct_140b0a110_data_el*)data)[slot].unk00[0] = e;
-                    ++eventQueue->unk10;
-                    ++eventQueue->unk14;
+                    if (eventQueue->writeIndex == eventQueue->capacity)
+                        eventQueue->writeIndex = 0;
+                    long long slot = eventQueue->writeIndex;
+                    char* data = (char*)eventQueue->events;
+                    *(RbElem*)&((Struct_140b0a110_data_el*)data)[slot].event[0] = e;
+                    ++eventQueue->writeIndex;
+                    ++eventQueue->eventCount;
                 }
                 eventRaised = 1;
                 *(unsigned char*)((char*)self->wasActiveInPreviousFrame.data + innerIndex) = 1;

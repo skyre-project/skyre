@@ -34,7 +34,7 @@ namespace {
 // Struct_141051f10_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141051f10_item {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141051f10_item) == 0xF8, "Struct_141051f10_item layout");
 }
@@ -46,11 +46,11 @@ namespace {
 // Struct_141051f10_runtime: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141051f10_runtime {
     unsigned char _pad_0[0x18];
-    Struct_141051f10_target* unk18;  // 18
+    Struct_141051f10_target* firstController;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xF8];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141051f10_runtime) == 0x128, "Struct_141051f10_runtime layout");
@@ -61,9 +61,9 @@ namespace {
 struct Struct_141051f10_target {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* next;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    void* unk50;  // 50
+    void* targets;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141051f10_target) == 0x58, "Struct_141051f10_target layout");
 }
@@ -77,13 +77,13 @@ extern "C" void sub_141051f10(void* self /* src: GUESS (medium) */) {
         if (runtime) {
             unsigned short flagIndex = 0;  // src: GUESS (low)
             unsigned int i = 0;  // src: GUESS (medium)
-            if (runtime->unk122) {
+            if (runtime->childCount) {
                 do {
-                    sub_141055b50(((void**)runtime->unk118)[(size_t)i]);
+                    sub_141055b50(((void**)runtime->children)[(size_t)i]);
                     i++;
-                } while (i < runtime->unk122);
+                } while (i < runtime->childCount);
             }
-            Struct_141051f10_target* cur = runtime->unk18;  // src: GUESS (low)
+            Struct_141051f10_target* cur = runtime->firstController;  // src: GUESS (low)
             if (cur) {
                 Struct_141051f10_target* target;  // src: GUESS (medium)
                 for (;;) {
@@ -106,7 +106,7 @@ extern "C" void sub_141051f10(void* self /* src: GUESS (medium) */) {
                         target = cur;
                     if (target)
                         break;
-                    cur = (Struct_141051f10_target*)cur->unk40;
+                    cur = (Struct_141051f10_target*)cur->next;
                     if (!cur)
                         return;
                 }
@@ -114,9 +114,9 @@ extern "C" void sub_141051f10(void* self /* src: GUESS (medium) */) {
                 if (flagIndex < count) {
                     do {
                         size_t idx = flagIndex++;  // src: GUESS (medium)
-                        Struct_141051f10_item* item = (Struct_141051f10_item*)((char**)target->unk50)[idx];  // src: GUESS (medium)
+                        Struct_141051f10_item* item = (Struct_141051f10_item*)((char**)target->targets)[idx];  // src: GUESS (medium)
                         // clears flag 0x200 on each item
-                        item->unkF4 &= ~0x200u;
+                        item->flags &= ~0x200u;
                     } while (flagIndex < (*(unsigned short (**)(void*))((Struct_141051f10_unk00_2*)target->unk00)->unk178)(target));
                 }
             }

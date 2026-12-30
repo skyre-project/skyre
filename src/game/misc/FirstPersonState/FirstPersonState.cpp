@@ -223,21 +223,21 @@ namespace {
 // Struct_1408f5740_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408f5740_self {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;                 // 30
+    unsigned int lastPosition;                 // 30  src: GUESS (low) (field of FirstPersonState)
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
-    float unk3C;                        // 3C
+    float lastFrameSpringVelocity;                        // 3C  src: GUESS (low) (field of FirstPersonState)
     float unk40;                        // 40
     float unk44;                        // 44
     unsigned char _pad_48[0x20];
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned long long unk70;           // 70
-    unsigned long long unk78;           // 78
-    unsigned int unk80;                 // 80
+    unsigned int sittingRotation;                 // 68  src: GUESS (low) (field of FirstPersonState)
+    unsigned int currPitchOffsetMult;                 // 6C  src: GUESS (low) (field of FirstPersonState)
+    unsigned long long prevPitchOffsetMult;           // 70  src: GUESS (low) (field of FirstPersonState)
+    unsigned long long targetPitchOffset;           // 78  src: GUESS (low) (field of FirstPersonState)
+    unsigned int dampeningBlend;                 // 80  src: GUESS (low) (field of FirstPersonState)
     unsigned char _pad_84[0x4];
-    unsigned short unk88;               // 88
-    unsigned char unk8A;                // 8A
+    unsigned short cameraOverride;               // 88  src: GUESS (low) (field of FirstPersonState)
+    unsigned char isOffsettingPitch;                // 8A  src: GUESS (low) (field of FirstPersonState)
     unsigned char _pad_8B[0x5];
 };
 static_assert(sizeof(Struct_1408f5740_self) == 0x90, "Struct_1408f5740_self layout");
@@ -813,19 +813,19 @@ float FirstPersonState::GetCameraPitchFromNode() {
 void FirstPersonState::Revert_1408f5740() {
     SKD_FN(1408f5740);
     Struct_1408f5740_self* self = (Struct_1408f5740_self*)this;
-    self->unk6C = 0x3F800000u;
-    self->unk68 = 0;
-    self->unk78 = 0;
-    self->unk70 = 0x3F800000ull;
-    self->unk3C = NiPoint3_ZERO;
+    self->currPitchOffsetMult = 0x3F800000u;
+    self->sittingRotation = 0;
+    self->targetPitchOffset = 0;
+    self->prevPitchOffsetMult = 0x3F800000ull;
+    self->lastFrameSpringVelocity = NiPoint3_ZERO;
     self->unk40 = g_HighProcessData_ctor_float;
     self->unk44 = g_HighProcessData_ctor_float_2;
-    self->unk80 = 0x3F800000u;
-    self->unk30 = 0x7F7FFFFFu;
+    self->dampeningBlend = 0x3F800000u;
+    self->lastPosition = 0x7F7FFFFFu;
     self->unk34 = 0x7F7FFFFFu;
     self->unk38 = 0x7F7FFFFFu;
-    self->unk88 = 0;
-    self->unk8A = 1;
+    self->cameraOverride = 0;
+    self->isOffsettingPitch = 1;
 }
 
 // sub_1408f57c0  name: FirstPersonState::UpdateSittingRotation  // src: FO4_PDB (?UpdateSittingRotation@FirstPersonState@@IEAAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 12.3, 2.2 above the next one)

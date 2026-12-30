@@ -18,12 +18,12 @@ struct Struct_140b5dca0_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    long long unk10;  // +10
+    long long shape;  // +10  src: GUESS (low)
     long long unk18;  // +18
     unsigned char unk20;                // 20
     unsigned char unk21;                // 21
     unsigned short unk22;               // 22
-    unsigned char unk24;                // 24
+    unsigned char collidable;                // 24  src: GUESS (low)
     unsigned char _pad_25[0x43];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -38,7 +38,7 @@ namespace {
 // Struct_140b5dca0_subRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5dca0_subRec {
     unsigned int unk00;                 // 00
-    unsigned char unk04;                // 04
+    unsigned char objectType;                // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     unsigned int unk08;  // 08
 };
@@ -47,13 +47,13 @@ static_assert(sizeof(Struct_140b5dca0_subRec) == 0xC, "Struct_140b5dca0_subRec l
 extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* p);  // 140b3b520
 extern "C" void* sub_140b5dca0(Struct_140b5dca0_self* self /* src: GUESS (medium) (object written field by field) */, s64 vtbl /* src: GUESS (low) (stored at +0x00) */, long long b /* src: GUESS (low) (stored at +0x10) */, unsigned char d /* src: GUESS (low) (stored byte at +0x28) */) {
     *(long long*)self = vtbl;
-    Struct_140b5dca0_subRec* subRec = (Struct_140b5dca0_subRec*)&self->unk24;  // src: GUESS (medium) (sub-record base used for byte/dword fields)
-    self->unk10 = b;
+    Struct_140b5dca0_subRec* subRec = (Struct_140b5dca0_subRec*)&self->collidable;  // src: GUESS (medium) (sub-record base used for byte/dword fields)
+    self->shape = b;
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk08 = 0xffffffffu;
     subRec->unk00 = 0;
-    subRec->unk04 = d;
+    subRec->objectType = d;
     subRec->unk08 = 0;
     *(unsigned short*)((Struct_140b5dca0_subRec_2*)subRec)->unk05 = 0xff7f;
     hkpCollidable_BoundingVolumeData_ctor((long long*)self + 6);  // src: GUESS (low)

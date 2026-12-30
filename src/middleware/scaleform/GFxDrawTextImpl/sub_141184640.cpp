@@ -8,9 +8,9 @@ namespace {
 // Struct_141184640_recSlot: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141184640_recSlot {
     unsigned char _pad_0[0x60];
-    char* unk60;                        // 60
-    unsigned int unk68;                 // 68
-    unsigned char unk6C;                // 6C
+    char* vectorPointer;                        // 60  src: GUESS (medium)
+    unsigned int vectorCount;                 // 68  src: GUESS (medium)
+    unsigned char validFlags;                // 6C  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_141184640_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141184640_rec {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char vectorItems[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141184640_rec) == 0x10, "Struct_141184640_rec layout");
 }
@@ -27,13 +27,13 @@ namespace {
 // Struct_141184640_newRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141184640_newRec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int floatData;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x44];
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned int unk68;                 // 68
-    unsigned char unk6C;                // 6C
+    unsigned long long stringPointer;           // 50  src: GUESS (medium)
+    unsigned long long floatPointer;           // 58  src: GUESS (medium)
+    unsigned long long vectorPointer;           // 60  src: GUESS (medium)
+    unsigned int vectorCount;                 // 68  src: GUESS (medium)
+    unsigned char validFlags;                // 6C  src: GUESS (medium)
     unsigned char _pad_6D[0x3];
 };
 static_assert(sizeof(Struct_141184640_newRec) == 0x70, "Struct_141184640_newRec layout");
@@ -51,22 +51,22 @@ extern "C" __int64 sub_141184640(GFxDrawTextImpl* self, const void* data /* src:
         Struct_141184640_newRec* newRec = (Struct_141184640_newRec*)(*(void* (**)(void*, unsigned int, int))(*(char**)owner + 0x50))(owner, 0x70, 0);  // src: GUESS (low)
         if (newRec) {
             ((void (*)(void*))GString_ctor_fc9d0)(newRec);
-            newRec->unk08 = 0;
-            newRec->unk50 = 0;
-            newRec->unk58 = 0;
-            newRec->unk60 = 0;
-            newRec->unk68 = 0;
-            newRec->unk6C = 0;
+            newRec->floatData = 0;
+            newRec->stringPointer = 0;
+            newRec->floatPointer = 0;
+            newRec->vectorPointer = 0;
+            newRec->vectorCount = 0;
+            newRec->validFlags = 0;
         } else {
             newRec = 0;
         }
         GAutoPtr_GFxDrawTextImpl_UserRendererData_assign(recSlot, newRec);  // src: GUESS (low)
         rec = (Struct_141184640_rec*)*recSlot;
     }
-    memcpy(&rec->unk0C, data, dwordCount << 2);
-    ((Struct_141184640_recSlot*)(*recSlot))->unk6C |= 3;
-    ((Struct_141184640_recSlot*)(*recSlot))->unk60 = (char*)*recSlot + 0xC;
+    memcpy(&rec->vectorItems, data, dwordCount << 2);
+    ((Struct_141184640_recSlot*)(*recSlot))->validFlags |= 3;
+    ((Struct_141184640_recSlot*)(*recSlot))->vectorPointer = (char*)*recSlot + 0xC;
     __int64 recordPtr = (__int64)(*recSlot);  // src: GUESS (low)
-    ((Struct_141184640_recSlot*)(*recSlot))->unk68 = dwordCount;
+    ((Struct_141184640_recSlot*)(*recSlot))->vectorCount = dwordCount;
     return recordPtr;  // src: GUESS (low)
 }

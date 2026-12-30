@@ -5,10 +5,10 @@
 namespace {
 // Struct_14137fad0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137fad0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
+    void* count;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14137fad0_self) == 0x20, "Struct_14137fad0_self layout");
 }
@@ -20,23 +20,23 @@ extern "C" void* DAT_143356370;
 extern "C" void sub_14137fad0(void* p) {
     try {
         Struct_14137fad0_self* self = (Struct_14137fad0_self*)p;
-        void* v = self->unk00;
-        if (v != self->unk08)
-            self->unk08 = v;
-        self->unk18 = 0;
+        void* v = self->begin;
+        if (v != self->end)
+            self->end = v;
+        self->count = 0;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 void* f = g_bnet_ModDetails_dtor_ptr;
                 if (f)
                     ((void (*)(void*))f)(v);
             }
-            self->unk00 = 0;
-            self->unk08 = 0;
-            self->unk10 = 0;
+            self->begin = 0;
+            self->end = 0;
+            self->capacityEnd = 0;
         } else {
-            self->unk00 = 0;
-            self->unk08 = 0;
-            self->unk10 = 0;
+            self->begin = 0;
+            self->end = 0;
+            self->capacityEnd = 0;
         }
     } catch (...) {
         throw;

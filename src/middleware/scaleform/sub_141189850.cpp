@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_141189850_a1_2) == 0x70, "Struct_141189850_a1_2 layo
 namespace {
 // Struct_141189850_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141189850_a1 {
-    long long unk00;  // 00
+    long long device;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char unk10;  // 10
     unsigned char _pad_11[0x2F];
-    long long unk40;                    // 40
-    long long unk48;                    // 48
+    long long vertexBuffer;                    // 40  src: GUESS (medium)
+    long long indexBuffer;                    // 48  src: GUESS (medium)
     int bufferBytes;                          // 50  src: GUESS (low)
     unsigned int indexCount;                 // 54  src: GUESS (low)
     long long unk58;                    // 58
@@ -47,16 +47,16 @@ extern "C" char sub_141189850(Struct_141189850_a1* self /* src: GUESS (medium) *
 
     self->indexCount = 0x30000;
     self->bufferBytes = 0xC0000;
-    if (!self->unk40) {
+    if (!self->vertexBuffer) {
         desc[4] = 0;
         desc[5] = 0;
         desc[1] = 2;
         desc[2] = 1;
         desc[3] = 0x10000;
         for (;;) {
-            long long unk00 = self->unk00;
+            long long unk00 = self->device;
             desc[0] = bufferBytes;
-            if ((*(int (**)(long long, int*, unsigned long long, long long*))(*(char**)unk00 + 0x18))(unk00, desc, 0, &self->unk40) >= 0)
+            if ((*(int (**)(long long, int*, unsigned long long, long long*))(*(char**)unk00 + 0x18))(unk00, desc, 0, &self->vertexBuffer) >= 0)
                 break;
             unsigned unk50 = self->bufferBytes;
             if (unk50 <= 0x18000) {
@@ -67,7 +67,7 @@ extern "C" char sub_141189850(Struct_141189850_a1* self /* src: GUESS (medium) *
             self->bufferBytes = bufferBytes;
         }
     }
-    if (!self->unk48) {
+    if (!self->indexBuffer) {
         unsigned unk54 = self->indexCount;
         desc[4] = 0;
         desc[5] = 0;
@@ -75,16 +75,16 @@ extern "C" char sub_141189850(Struct_141189850_a1* self /* src: GUESS (medium) *
         desc[2] = 2;
         desc[3] = 0x10000;
         for (;;) {
-            long long unk00 = self->unk00;
+            long long unk00 = self->device;
             desc[0] = unk54;
-            if ((*(int (**)(long long, int*, unsigned long long, long long*))(*(char**)unk00 + 0x18))(unk00, desc, 0, &self->unk48) >= 0)
+            if ((*(int (**)(long long, int*, unsigned long long, long long*))(*(char**)unk00 + 0x18))(unk00, desc, 0, &self->indexBuffer) >= 0)
                 break;
             unsigned indexCount = self->indexCount;
             if (indexCount <= 0xC000) {
-                long long unk40 = self->unk40;
+                long long unk40 = self->vertexBuffer;
                 if (unk40)
                     (*(void (**)(long long))(*(char**)unk40 + 0x10))(unk40);
-                self->unk40 = 0;
+                self->vertexBuffer = 0;
                 ((long long*)self)[10] = 0;
                 goto done;
             }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d7c720_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d7c720_unk00_el {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x90];  // 0C
+    unsigned char blurX[0x90];  // 0C  src: GUESS (medium)
 };
 }
 
@@ -17,12 +17,12 @@ namespace {
 // Struct_140d7c720_140d7c720: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140d7c720_140d7c720 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned long long unk08;           // 08
+    unsigned int blurY;                 // 04  src: GUESS (low)
+    unsigned long long passes;           // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x8];
-    unsigned int unk1C;                 // 1C
-    unsigned char unk20[0x8];           // 20
+    unsigned int strength;                 // 1C  src: GUESS (medium)
+    unsigned char colorTransform[0x8];           // 20  src: GUESS (medium)
 };
 }
 
@@ -49,15 +49,15 @@ extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (me
     if (newSize > oldSize) {
         uint64_t count = newSize - oldSize;
         if (count != 0) {
-            char* p = (char*)&((Struct_140d7c720_unk00_el*)pheapAddr->unk00)[oldSize].unk0C[0];
+            char* p = (char*)&((Struct_140d7c720_unk00_el*)pheapAddr->unk00)[oldSize].blurX[0];
             do {
                 *reinterpret_cast<uint32_t*>(p - 0x4) = 0;
                 *reinterpret_cast<uint32_t*>(p + 0x0) = 0x40A00000;
-                *(uint32_t*)&((Struct_140d7c720_140d7c720*)p)->unk04 = 0x40A00000;
-                *(uint64_t*)&((Struct_140d7c720_140d7c720*)p)->unk08 = 1;
+                *(uint32_t*)&((Struct_140d7c720_140d7c720*)p)->blurY = 0x40A00000;
+                *(uint64_t*)&((Struct_140d7c720_140d7c720*)p)->passes = 1;
                 *(uint32_t*)&((Struct_140d7c720_140d7c720*)p)->unk10 = 0;
-                *(uint32_t*)&((Struct_140d7c720_140d7c720*)p)->unk1C = 0x3F800000;
-                GRenderer_Cxform_ctor((char*)&((Struct_140d7c720_140d7c720*)p)->unk20[0]);
+                *(uint32_t*)&((Struct_140d7c720_140d7c720*)p)->strength = 0x3F800000;
+                GRenderer_Cxform_ctor((char*)&((Struct_140d7c720_140d7c720*)p)->colorTransform[0]);
                 p += 0x9C;
                 --count;
             } while (count != 0);

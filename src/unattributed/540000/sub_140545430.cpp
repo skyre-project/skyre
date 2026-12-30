@@ -19,7 +19,7 @@ namespace {
 // Struct_140545430_elem: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140545430_elem {
     unsigned char _pad_0[0x8];
-    unsigned int* unk08;                // 08
+    unsigned int* childNames;                // 08  src: GUESS (medium)
     unsigned char unk10;                // 10
 };
 static_assert(sizeof(Struct_140545430_elem) == 0x18, "Struct_140545430_elem layout");
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140545430_elem) == 0x18, "Struct_140545430_elem layo
 namespace {
 // Struct_140545430_scrap_arr_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140545430_scrap_arr_data_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char fileId[0xC];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140545430_scrap_arr_data_el) == 0xC, "Struct_140545430_scrap_arr_data_el layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140545430_tables: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140545430_tables {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140545430_tables) == 0x10, "Struct_140545430_tables layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140545430_lastElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140545430_lastElem {
     unsigned int packed;                 // 00  src: GUESS (low)
-    unsigned int unk04;                 // 04
+    unsigned int fileIdHigh;                 // 04  src: GUESS (low)
     unsigned int extensionHash;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -198,7 +198,7 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
             fn.vftable = &vtbl_1417e1408;
 
             if (idx != 0xFFFFFFFFu) {
-                char** base = ((int)((unsigned int*)tables)[0] < 0) ? (char**)&tables->unk08 : (char**)tables->unk08;
+                char** base = ((int)((unsigned int*)tables)[0] < 0) ? (char**)&tables->entries : (char**)tables->entries;
                 char** elem = base + idx;
                 BSFixedString_ctor_b0f90(elem, s);
                 if (!s) {
@@ -219,7 +219,7 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
         fn.vftable = &vtbl_1417e1408;
 
         if (idx != 0xFFFFFFFFu) {
-            char** base = ((int)((unsigned int*)tables)[0] < 0) ? (char**)&tables->unk08 : (char**)tables->unk08;
+            char** base = ((int)((unsigned int*)tables)[0] < 0) ? (char**)&tables->entries : (char**)tables->entries;
             BSFixedString_ctor_b1040((void**)(base + idx), (void* const*)defStr);
         }
     }
@@ -312,7 +312,7 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
             if (subCount > 0) {
                 u64 remSub = (unsigned int)subCount;
                 do {
-                    if ((void*)((Struct_140545430_elem*)elem)->unk08 == nullptr) {
+                    if ((void*)((Struct_140545430_elem*)elem)->childNames == nullptr) {
                         if (MemoryManager_Instance_uiinitFence != 2) {
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         }
@@ -328,12 +328,12 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
                         } else {
                             newArr = nullptr;
                         }
-                        *(unsigned int**)&((Struct_140545430_elem*)elem)->unk08 = newArr;
+                        *(unsigned int**)&((Struct_140545430_elem*)elem)->childNames = newArr;
                     }
 
                     BSResourceNiBinaryStream_GetLine((char*)stream, buf, 0x200, 0xA);
                     const char* subStr = StripTrailingWhitespace(buf);
-                    Struct_140545430_tables* subArr = (Struct_140545430_tables*)*(unsigned int**)&((Struct_140545430_elem*)elem)->unk08;
+                    Struct_140545430_tables* subArr = (Struct_140545430_tables*)*(unsigned int**)&((Struct_140545430_elem*)elem)->childNames;
 
                     IAllocatorFunctor subFn;
                     subFn.vftable = &vtbl_141835d38;
@@ -342,7 +342,7 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
                     subFn.vftable = &vtbl_1417e1408;
 
                     if (subIdx != 0xFFFFFFFFu) {
-                        char** subBase = ((int)((unsigned int*)subArr)[0] < 0) ? (char**)&subArr->unk08 : (char**)subArr->unk08;
+                        char** subBase = ((int)((unsigned int*)subArr)[0] < 0) ? (char**)&subArr->entries : (char**)subArr->entries;
                         BSFixedString_ctor_b0f90(subBase + subIdx, subStr);
                     }
                     --remSub;
@@ -379,7 +379,7 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
                 outRec->extensionHash = extensionHash;
                 uint64_t packed = ((uint64_t)tmpRec[1] << 32) | tmpRec[0];
                 outRec->packed = packed;
-                outRec->unk04 = packed >> 32;
+                outRec->fileIdHigh = packed >> 32;
             }
 
             IAllocatorFunctor fn;
@@ -397,7 +397,7 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
             unsigned int curSize = scrap.arr.size;
             unsigned int prevIdx = curSize - 1;
             Struct_140545430_lastElem* lastElem = (Struct_140545430_lastElem*)&((Struct_140545430_scrap_arr_data_el*)scrap.arr.data)[prevIdx];
-            uint64_t low64 = ((uint64_t)lastElem->unk04 << 32) | lastElem->packed;
+            uint64_t low64 = ((uint64_t)lastElem->fileIdHigh << 32) | lastElem->packed;
             if (low64 == 0) {
                 if (lastElem->extensionHash == 0) {
                     curSize = prevIdx;

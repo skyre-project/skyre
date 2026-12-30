@@ -10,7 +10,7 @@ namespace {
 // Struct_1405f9bc0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f9bc0_dst {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9bc0_dst) == 0x50, "Struct_1405f9bc0_dst layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_1405f9bc0_rcObj {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9bc0_rcObj) == 0x10, "Struct_1405f9bc0_rcObj layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_1405f9bc0_rc {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f9bc0_rc) == 0xC, "Struct_1405f9bc0_rc layout");
 }
@@ -109,15 +109,15 @@ extern "C" void sub_1405f9bc0(Opaque_1405f9bc0_dst* dst /* src: GUESS (low) */, 
     copy.rc = 0;
     volatile Struct_1405f9bc0_rc* rc = (Struct_1405f9bc0_rc*)pairOut.rc;  // src: GUESS (medium)
     if (rc)
-        _InterlockedIncrement((volatile long*)&rc->unk08);
+        _InterlockedIncrement((volatile long*)&rc->refCount);
     copy = pairOut;
-    BNETRequester_QueueResponse(((Struct_1405f9bc0_dst*)dst)->unk48, &copy);
+    BNETRequester_QueueResponse(((Struct_1405f9bc0_dst*)dst)->responseQueue, &copy);
     // Drop the local pair's refs; the last strong ref destroys the object.
     if (rc) {
-        if (_InterlockedExchangeAdd((volatile long*)&rc->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&rc->refCount, -1) == 1) {
             Struct_1405f9bc0_rcObj* rcObj = (Struct_1405f9bc0_rcObj*)pairOut.rc;  // src: GUESS (medium)
             (*(void (**)(void*))(rcObj->unk00))(rcObj);
-            if (_InterlockedExchangeAdd((volatile long*)&rcObj->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&rcObj->weakCount, -1) == 1)
                 (*(void (**)(void*))(rcObj->unk00 + 8))(rcObj);
         }
     }

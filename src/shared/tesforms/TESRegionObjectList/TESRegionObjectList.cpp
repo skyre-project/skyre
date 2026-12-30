@@ -76,15 +76,15 @@ namespace {
 // Struct_140258c00_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140258c00_unk00_2 {
     unsigned char _pad_0[0x40];
-    TESRegionObjectList* unk40;  // 40
+    TESRegionObjectList* children;  // 40  src: GUESS (low) (field of TESRegionObject)
 };
 static_assert(sizeof(Struct_140258c00_unk00_2) == 0x48, "Struct_140258c00_unk00_2 layout");
 }
 namespace {
 // Struct_140258c00_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140258c00_cursor {
-    void* unk00;                        // 00
-    Struct_140258c00_cursor* unk08;     // 08
+    void* regionObject;                        // 00  src: GUESS (medium)
+    Struct_140258c00_cursor* next;     // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258c00_cursor) == 0x10, "Struct_140258c00_cursor layout");
 }
@@ -340,9 +340,9 @@ char TESRegionObjectList::IsInListTOL(TESRegionGrassObject* target /* src: GUESS
     Struct_140258c00_cursor* slot = (Struct_140258c00_cursor*)&list->item;  // src: GUESS (medium) list head at +8
     if (slot) {
         do {
-            if (slot->unk00 == target)
+            if (slot->regionObject == target)
                 return 1;
-            slot = slot->unk08;
+            slot = slot->next;
         } while (slot);
     }
     if (!skipFilter && !useFilter)
@@ -352,18 +352,18 @@ char TESRegionObjectList::IsInListTOL(TESRegionGrassObject* target /* src: GUESS
         cursor = nullptr;
     if (!cursor)
         return 0;
-    while (cursor->unk00) {
-        Struct_140258c00_cursor* node = (Struct_140258c00_cursor*)cursor->unk00;  // src: GUESS (medium) current list node
+    while (cursor->regionObject) {
+        Struct_140258c00_cursor* node = (Struct_140258c00_cursor*)cursor->regionObject;  // src: GUESS (medium) current list node
         // Filter: skipFilter bypasses the test; otherwise a virtual check on node, then a global-keyed lookup.
         if (skipFilter ||
             (useFilter &&
-             (*(void* (**)(void*))((Struct_140258c00_unk00*)node->unk00)->unk10)(node) &&
-             (node = (Struct_140258c00_cursor*)cursor->unk00) &&
-             RTDynamicCast_a97da(node->unk08, 0, TESForm_TypeDescriptor, TESLandTexture_TypeDescriptor, 0))) {
-            if (TESRegionObjectList_IsInListTOL(((Struct_140258c00_unk00_2*)cursor->unk00)->unk40, target, skipFilter, useFilter))  // src: GUESS (low)
+             (*(void* (**)(void*))((Struct_140258c00_unk00*)node->regionObject)->unk10)(node) &&
+             (node = (Struct_140258c00_cursor*)cursor->regionObject) &&
+             RTDynamicCast_a97da(node->next, 0, TESForm_TypeDescriptor, TESLandTexture_TypeDescriptor, 0))) {
+            if (TESRegionObjectList_IsInListTOL(((Struct_140258c00_unk00_2*)cursor->regionObject)->children, target, skipFilter, useFilter))  // src: GUESS (low)
                 return 1;
         }
-        cursor = cursor->unk08;
+        cursor = cursor->next;
         if (!cursor)
             return 0;
     }

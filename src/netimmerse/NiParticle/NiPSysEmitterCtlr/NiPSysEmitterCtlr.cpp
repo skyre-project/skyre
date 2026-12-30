@@ -31,7 +31,7 @@ namespace {
 // Struct_140f9aaf0_unk20_el_2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140f9aaf0_unk20_el_2 {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
+    float time;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];         // 1C
 };
 }
@@ -39,7 +39,7 @@ struct Struct_140f9aaf0_unk20_el_2 {
 namespace {
 // Struct_140f9aaf0_unk20_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140f9aaf0_unk20_el {
-    char* unk00;                        // 00
+    char* interpolator;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -62,11 +62,11 @@ namespace {
 // Struct_140f9aaf0_bl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9aaf0_bl {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;                // 1A
-    unsigned char unk1B;                // 1B
+    unsigned char interpCount;                // 1A  src: GUESS (medium)
+    unsigned char singleIndex;                // 1B  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    char* unk20;                        // 20
-    char* unk28;                        // 28
+    char* interpArray;                        // 20  src: GUESS (medium)
+    char* singleInterpolator;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9aaf0_bl) == 0x30, "Struct_140f9aaf0_bl layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140f9aaf0_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9aaf0_a {
     unsigned char _pad_0[0x20];
-    Struct_140f9aaf0_data* unk20;  // 20
+    Struct_140f9aaf0_data* keyData;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9aaf0_a) == 0x28, "Struct_140f9aaf0_a layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140f9aaf0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f9aaf0_target {
     unsigned char _pad_0[0x18C];
-    float unk18C;  // 18C
+    float lastUpdateTime;  // 18C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f9aaf0_target) == 0x190, "Struct_140f9aaf0_target layout");
 }
@@ -159,7 +159,7 @@ struct Opaque_140f9aa50_r;
 namespace {
 // Struct_140f9aaf0_keys: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9aaf0_keys {
-    float unk00;  // 00
+    float time;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140f9aaf0_keys) == 0x8, "Struct_140f9aaf0_keys layout");
@@ -516,7 +516,7 @@ void NiPSysEmitterCtlr::Update(float* time) {
                 if (s->interpCount == 1 && k == s->singleIdx)
                     srcT = s->singleTime;
                 else
-                    srcT = ((Struct_140f9aaf0_unk20_el_2*)s->interpArray)[(unsigned long long)k].unk18;
+                    srcT = ((Struct_140f9aaf0_unk20_el_2*)s->interpArray)[(unsigned long long)k].time;
             }
         }
     }
@@ -528,10 +528,10 @@ void NiPSysEmitterCtlr::Update(float* time) {
             if (bl) {
                 unsigned char k = NiBlendInterpolator_GetHighestWeightedIndex((char*)bl);
                 if (k != NOKEY) {
-                    if (bl->unk1A == 1 && k == bl->unk1B)
-                        a = bl->unk28;
+                    if (bl->interpCount == 1 && k == bl->singleIndex)
+                        a = bl->singleInterpolator;
                     else
-                        a = ((Struct_140f9aaf0_unk20_el*)bl->unk20)[(unsigned long long)k].unk00;
+                        a = ((Struct_140f9aaf0_unk20_el*)bl->interpArray)[(unsigned long long)k].interpolator;
                 }
             }
         }
@@ -550,7 +550,7 @@ void NiPSysEmitterCtlr::Update(float* time) {
                 if (s->interpCount == 1 && k == s->singleIdx)
                     dstT = s->singleTime;
                 else
-                    dstT = ((Struct_140f9aaf0_unk20_el_2*)s->interpArray)[(unsigned long long)k].unk18;
+                    dstT = ((Struct_140f9aaf0_unk20_el_2*)s->interpArray)[(unsigned long long)k].time;
             }
         }
     }
@@ -566,10 +566,10 @@ void NiPSysEmitterCtlr::Update(float* time) {
             if (bl) {
                 unsigned char k = NiBlendInterpolator_GetHighestWeightedIndex((char*)bl);
                 if (k != NOKEY) {
-                    if (bl->unk1A == 1 && k == bl->unk1B)
-                        b = bl->unk28;
+                    if (bl->interpCount == 1 && k == bl->singleIndex)
+                        b = bl->singleInterpolator;
                     else
-                        b = ((Struct_140f9aaf0_unk20_el*)bl->unk20)[(unsigned long long)k].unk00;
+                        b = ((Struct_140f9aaf0_unk20_el*)bl->interpArray)[(unsigned long long)k].interpolator;
                 }
             }
         }
@@ -588,7 +588,7 @@ void NiPSysEmitterCtlr::Update(float* time) {
         return;
     }
     *(char**)&this->lastBirthRateInterpolator = b;
-    Struct_140f9aaf0_data* data = ((Struct_140f9aaf0_a*)a)->unk20;  // src: GUESS (medium)
+    Struct_140f9aaf0_data* data = ((Struct_140f9aaf0_a*)a)->keyData;  // src: GUESS (medium)
     unsigned count;  // src: GUESS (medium)
     int type;  // src: GUESS (low)
     unsigned char stride;  // src: GUESS (medium)
@@ -614,7 +614,7 @@ haveKeys:
         ((NiInterpolator*)a)->Update6(0.0f, this->target, (void*)&active);
         if (!active) return;
         float prev = this->lastScaledTime;  // src: GUESS (medium)
-        float life = ((Struct_140f9aaf0_target*)this->target)->unk18C;  // src: GUESS (medium)
+        float life = ((Struct_140f9aaf0_target*)this->target)->lastUpdateTime;  // src: GUESS (medium)
         this->lastScaledTime = tgt;
         float rate;  // src: GUESS (medium)
         if (((Bool1f8)(*(const NiKeyBasedInterpolator_vtbl**)b)->GetChannelPosed)(b, 0)) {
@@ -626,7 +626,7 @@ haveKeys:
             if (!((NiInterpolator*)b)->Update5(0.0f, this->target, (void*)&rate)) return;
             this->EmitParticles(dt + life, tgt, prev, carryOver, tgt, rate);
         } else {
-            NiFloatData* bd = (NiFloatData*)((Struct_140f9aaf0_a*)b)->unk20;  // src: GUESS (medium)
+            NiFloatData* bd = (NiFloatData*)((Struct_140f9aaf0_a*)b)->keyData;  // src: GUESS (medium)
             unsigned bn = 0;  // src: GUESS (medium)
             unsigned char bs;  // src: GUESS (medium)
             Struct_140f61890* bk;  // src: GUESS (medium)
@@ -704,7 +704,7 @@ haveKeys:
                 t0k = prev;
                 spanEnd = keyT((char*)keys, count - 1, stride);
             } else {
-                t0k = keys->unk00;
+                t0k = keys->time;
                 if (!(te < tgt)) te = tgt;
                 spanEnd = tgt;
             }
@@ -720,7 +720,7 @@ haveKeys:
             }
         }
         ((NiInterpolator*)b)->Update5(x, this->target, (void*)&rate);
-        float dt = ((Struct_140f9aaf0_target*)this->target)->unk18C;  // src: GUESS (medium)
+        float dt = ((Struct_140f9aaf0_target*)this->target)->lastUpdateTime;  // src: GUESS (medium)
         if (wrapped) dt = dt + (this->hiKeyTime - this->loKeyTime);
         dt = dt + tgt;
         this->EmitParticles(dt - prev, spanEnd, t0k, ts, te, rate);

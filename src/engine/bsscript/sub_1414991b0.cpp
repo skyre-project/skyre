@@ -9,9 +9,9 @@ namespace {
 // Struct_1414991b0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414991b0_newNode {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    long long children;                    // 30  src: GUESS (medium)
+    unsigned char laterChildren[0x30];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int keyCount;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1414991b0_newNode) == 0x70, "Struct_1414991b0_newNode layout");
@@ -21,10 +21,10 @@ namespace {
 // Struct_1414991b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414991b0_node {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char upperKeys[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char tailKeys[0x30];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char upperChildren[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char tailChildren[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int count;                 // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414991b0_node) == 0x6C, "Struct_1414991b0_node layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_1414991b0_resultSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414991b0_resultSlot {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int addedCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414991b0_resultSlot) == 0x10, "Struct_1414991b0_resultSlot layout");
@@ -84,7 +84,7 @@ namespace {
 // Struct_1414991b0_node_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1414991b0_node_a {
     unsigned char _pad_0[0x30];
-    void* unk30[1];  // 30
+    void* children[1];  // 30  src: GUESS (medium)
 };
 }
 
@@ -114,14 +114,14 @@ extern "C" bool sub_1414991b0(
         } while (low < high);
 
         if (high < count && ((uint64_t*)node)[high] == target) {
-            resultSlot->unk08 = 0;
+            resultSlot->addedCount = 0;
             if (failOnDuplicate)
                 return false;
             return true;
         }
     }
 
-    Opaque_1414991b0_child* child = (Opaque_1414991b0_child*)*(char**)&((Struct_1414991b0_node_a*)node)->unk30[high];  // src: GUESS (medium)
+    Opaque_1414991b0_child* child = (Opaque_1414991b0_child*)*(char**)&((Struct_1414991b0_node_a*)node)->children[high];  // src: GUESS (medium)
     SplitEntry entry;  // src: GUESS (medium)
     bool childResult;  // src: GUESS (medium)
 
@@ -137,7 +137,7 @@ extern "C" bool sub_1414991b0(
     if (count < 6) {
         sub_141499be0((long long)node, high, count);
         BSFixedString_ctor_b1040((void**)(&((unsigned long long*)node)[high]), &entry.key);
-        *(char**)&((Struct_1414991b0_node_a*)node)->unk30[(high + 1)] = entry.child;
+        *(char**)&((Struct_1414991b0_node_a*)node)->children[(high + 1)] = entry.child;
         node->count = count + 1;
         *splitFlag = 0;
         return true;
@@ -148,9 +148,9 @@ extern "C" bool sub_1414991b0(
         sub_1414997e0(splitOut, (__int64)node, 2);
         sub_141499be0((long long)node, high, 2);
         BSFixedString_ctor_b1040((void**)(&((unsigned long long*)node)[high]), &entry.key);
-        *(char**)&((Struct_1414991b0_node_a*)node)->unk30[(high + 1)] = entry.child;
-        crt_memcpy_s_0c240(newNode, 0x18, &node->unk18, 0x18);
-        crt_memcpy_s_0c240(&newNode->unk38, 0x18, &node->unk50, 0x18);
+        *(char**)&((Struct_1414991b0_node_a*)node)->children[(high + 1)] = entry.child;
+        crt_memcpy_s_0c240(newNode, 0x18, &node->upperKeys, 0x18);
+        crt_memcpy_s_0c240(&newNode->laterChildren, 0x18, &node->upperChildren, 0x18);
     } else {
         unsigned int idx = high - 3;  // src: GUESS (medium)
         unsigned int copyIdx = 0;  // src: GUESS (medium)
@@ -163,11 +163,11 @@ extern "C" bool sub_1414991b0(
             unsigned int prev = idx - 1;  // src: GUESS (medium)
             if (prev) {
                 size_t bytes = (size_t)prev << 3;  // src: GUESS (medium)
-                crt_memcpy_s_0c240(newNode, bytes, &node->unk20, bytes);
-                crt_memcpy_s_0c240(&newNode->unk38, bytes, &node->unk58, bytes);
+                crt_memcpy_s_0c240(newNode, bytes, &node->tailKeys, bytes);
+                crt_memcpy_s_0c240(&newNode->laterChildren, bytes, &node->tailChildren, bytes);
             }
             BSFixedString_ctor_b1040((void**)(&((unsigned long long*)newNode)[prev]), &entry.key);
-            *(char**)&(&newNode->unk30)[idx] = entry.child;
+            *(char**)&(&newNode->children)[idx] = entry.child;
             copyIdx = idx;
             if (idx < 3) {
                 sub_141499b10(newNode, copyIdx, node, copyIdx + 3, 3 - copyIdx);
@@ -176,8 +176,8 @@ extern "C" bool sub_1414991b0(
     }
 
     node->count = 3;
-    newNode->unk68 = 3;
-    newNode->unk30 = splitOut->value;
+    newNode->keyCount = 3;
+    newNode->children = splitOut->value;
     splitOut->value = (__int64)newNode;
     return true;
 }

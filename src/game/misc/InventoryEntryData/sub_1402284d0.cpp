@@ -8,8 +8,8 @@
 namespace {
 // Struct_1402284d0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402284d0_cur {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402284d0_cur) == 0x10, "Struct_1402284d0_cur layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1402284d0_p1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402284d0_p1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* extraLists;  // 08  src: GUESS (low) (field of InventoryEntryData)
 };
 static_assert(sizeof(Struct_1402284d0_p1) == 0x10, "Struct_1402284d0_p1 layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
         return;
     }
     bool unmerged = true;  // cleared once a merge happens (src: GUESS (low))
-    InventoryExtraDataListNode* node = (InventoryExtraDataListNode*)listHolder->unk08;  // src: GUESS (low)
+    InventoryExtraDataListNode* node = (InventoryExtraDataListNode*)listHolder->extraLists;  // src: GUESS (low)
     BaseExtraList* valCopy = incomingExtra;  // passed by address to the insert call below (src: GUESS (low))
     if (node == nullptr) {
         if (MemoryManager_Instance_uiinitFence != 2) {
@@ -49,11 +49,11 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
         }
         InventoryExtraDataListNode* newNode = (InventoryExtraDataListNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
         if (newNode == nullptr) {
-            listHolder->unk08 = nullptr;
+            listHolder->extraLists = nullptr;
         } else {
             newNode->item = nullptr;
             newNode->next = nullptr;
-            listHolder->unk08 = newNode;
+            listHolder->extraLists = newNode;
         }
     } else {
         do {
@@ -69,7 +69,7 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
                 short sizeB = ExtraDataList_GetCount_648f0(incomingExtra);  // src: GUESS (low)
                 ExtraDataList_SetCount(item, (unsigned int)(unsigned short)(sizeA + sizeB));  // src: GUESS (low)
                 if (item->data == nullptr) {
-                    InventoryExtraDataListNode* head = (InventoryExtraDataListNode*)listHolder->unk08;
+                    InventoryExtraDataListNode* head = (InventoryExtraDataListNode*)listHolder->extraLists;
                     InventoryExtraDataListNode* headNext = head->next;  // src: GUESS (low)
                     Struct_1402284d0_cur* cur = (Struct_1402284d0_cur*)head;  // src: GUESS (low)
                     BaseExtraList* prev = (BaseExtraList*)head;  // src: GUESS (low)
@@ -77,14 +77,14 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
                         void** scan = (void**)head;  // src: GUESS (low)
                         void** scanItem = (void**)head->item;  // src: GUESS (low)
                         while (cur = (Struct_1402284d0_cur*)scan, scanItem != nullptr) {
-                            if (cur->unk00 == item) {
+                            if (cur->item == item) {
                                 break;
                             }
-                            scan = (void**)cur->unk08;
+                            scan = (void**)cur->next;
                             prev = (BaseExtraList*)cur;
                             scanItem = scan;
                         }
-                        if (cur != nullptr && cur->unk00 == item) {
+                        if (cur != nullptr && cur->item == item) {
                             if ((void**)cur == (void**)head) {
                                 if (headNext == nullptr) {
                                     head->item = nullptr;
@@ -95,15 +95,15 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
                                 headNext->next = nullptr;
                                 cur = (Struct_1402284d0_cur*)headNext;
                             } else {
-                                *(void**)&prev->data = cur->unk08;
-                                cur->unk08 = nullptr;
+                                *(void**)&prev->data = cur->next;
+                                cur->next = nullptr;
                             }
                             ExtraDataList_dtor_c6f30(cur, 1);  // src: GUESS (low)
                         }
                     } else {
-                        while (cur != nullptr && cur->unk00 != item) {
+                        while (cur != nullptr && cur->item != item) {
                             prev = (BaseExtraList*)cur;
-                            cur = (Struct_1402284d0_cur*)cur->unk08;
+                            cur = (Struct_1402284d0_cur*)cur->next;
                         }
                         if (cur != nullptr) {
                             if ((void**)cur == (void**)head) {
@@ -112,8 +112,8 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
                                 headNext->next = nullptr;
                                 cur = (Struct_1402284d0_cur*)headNext;
                             } else {
-                                *(void**)&prev->data = cur->unk08;
-                                cur->unk08 = nullptr;
+                                *(void**)&prev->data = cur->next;
+                                cur->next = nullptr;
                             }
                             ExtraDataList_dtor_c6f30(cur, 1);  // src: GUESS (low)
                         }
@@ -134,5 +134,5 @@ extern "C" void sub_1402284d0(Struct_1402284d0_p1* listHolder /* src: GUESS (low
             return;
         }
     }
-    BSSimpleList_AddTail(listHolder->unk08, &valCopy, 0, 0);  // src: GUESS (low)
+    BSSimpleList_AddTail(listHolder->extraLists, &valCopy, 0, 0);  // src: GUESS (low)
 }

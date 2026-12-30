@@ -10,13 +10,13 @@ namespace {
 // Struct_140e22ec0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e22ec0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char bounds[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* mesh;                        // 30  src: GUESS (low)
     unsigned char flags;                // 38  src: GUESS (low)
     unsigned char _pad_39[0x1F];
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
+    unsigned long long pathStart;           // 58  src: GUESS (low)
+    unsigned long long pathCount;           // 60  src: GUESS (medium)
+    unsigned long long pageOffset;           // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e22ec0_a1) == 0x70, "Struct_140e22ec0_a1 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140e22ec0_page: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e22ec0_page {
     unsigned long long next;           // 00  src: GUESS (low)
-    int unk08;                          // 08
+    int dataSize;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140e22ec0_page) == 0x10, "Struct_140e22ec0_page layout");
@@ -35,7 +35,7 @@ namespace {
 // Struct_140e22ec0_tess: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e22ec0_tess {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x68];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char compoundShape[0x68];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk78;                // 78
 };
 static_assert(sizeof(Struct_140e22ec0_tess) == 0x79, "Struct_140e22ec0_tess layout");
@@ -45,8 +45,8 @@ namespace {
 // Struct_140e22ec0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e22ec0_a3 {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    unsigned char unk24;                // 24
+    float curveError;                        // 20  src: GUESS (low)
+    unsigned char stateFlags;                // 24  src: GUESS (low)
     unsigned char _pad_25[0x7];
     unsigned int configFlags;  // 2C  src: GUESS (low)
 };
@@ -97,7 +97,7 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
         return;
 
     bool flag = true;
-    if ((config->unk24 & 0x10) != 0) {
+    if ((config->stateFlags & 0x10) != 0) {
         uint32_t configFlags = config->configFlags;
         if ((configFlags & 0x100) != 0 && (((configFlags >> 9) & 1) != 0 || (shape->flags & 1) == 0))
             flag = false;
@@ -114,13 +114,13 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
     info.tag = 0x83;
     info.obj = tess;
 
-    float tol = invScale * kFloat_0p75 * config->unk20;
+    float tol = invScale * kFloat_0p75 * config->curveError;
     GMemoryHeap* heap2 = GMemory_pGlobalHeap;
     char* mesh = (char*)heap2->vtbl->AllocAutoHeap_E(heap2, shape, 0xc8, &info);
     if (mesh)
         mesh = (char*)GFxMeshSet_ctor(mesh, invScale, tol, flag, 0);
 
-    char* tessInner = (char*)&tess->unk10;
+    char* tessInner = (char*)&tess->compoundShape;
     shape->mesh = mesh;
     GCompoundShape_ctor(tessInner);
     GCompoundShape_SetCurveTolerance(tessInner, tol);
@@ -128,16 +128,16 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
     tess->unk78 = (shape->flags >> 3) & 1;
     uint8_t flags = shape->flags;
     if ((flags & 0x10) != 0) {
-        ComputeQuantizationScale(shape->mesh, &shape->unk08, maxStrokeExtent);
+        ComputeQuantizationScale(shape->mesh, &shape->bounds, maxStrokeExtent);
         flags = shape->flags;
     }
 
-    uint64_t w0 = shape->unk58;
-    uint64_t w1 = shape->unk60;
-    uint8_t* p = (uint8_t*)shape->unk58;
+    uint64_t w0 = shape->pathStart;
+    uint64_t w1 = shape->pathCount;
+    uint8_t* p = (uint8_t*)shape->pathStart;
     uint32_t idx = 0;
-    uint64_t w2 = shape->unk68;
-    uint32_t cnt = *(uint32_t*)&shape->unk60;
+    uint64_t w2 = shape->pageOffset;
+    uint32_t cnt = *(uint32_t*)&shape->pathCount;
 
     PathIter it;
     it.owner = shape;
@@ -178,7 +178,7 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */,
                 ++idx;
                 Struct_140e22ec0_page* page = (Struct_140e22ec0_page*)(it.base - (uint16_t)it.off);
                 it.idx = idx;
-                if ((int64_t)((uint64_t)p - (uint64_t)page - 0xc) >= (int64_t)page->unk08) {
+                if ((int64_t)((uint64_t)p - (uint64_t)page - 0xc) >= (int64_t)page->dataSize) {
                     uint64_t next = page->next;
                     if (next != 0) {
                         p = (uint8_t*)(next + 0xc);

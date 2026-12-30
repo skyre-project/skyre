@@ -106,9 +106,9 @@ struct Struct_BShkbAnimationGraph_unk1C0_data_el {
 namespace {
 // Struct_140bca490_dataBase: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bca490_dataBase {
-    int unk00;  // 00
+    int sortKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08
+    unsigned char tagRecord[0x8];  // 08  src: GUESS (low)
 };
 }
 
@@ -266,7 +266,7 @@ struct Struct_140bc9aa0_self {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char sinks[0x58];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
-    unsigned char __vftable_BSTEventSource_[0x18];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BShkbAnimationGraph)
+    unsigned char unk68[0x18];          // 68  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x18];          // 80  src: SHAPE (embedded object: address only)
     unsigned char unk98[0x18];          // 98  src: SHAPE (embedded object: address only)
     unsigned long long unkB0;           // B0
@@ -317,7 +317,7 @@ namespace {
 // Struct_140bca490_curData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bca490_curData {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int firstTag;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bca490_curData) == 0x14, "Struct_140bca490_curData layout");
 }
@@ -326,7 +326,7 @@ namespace {
 // Struct_140bca490_notifyArg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bca490_notifyArg {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstTag[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bca490_notifyArg) == 0x18, "Struct_140bca490_notifyArg layout");
 }
@@ -496,7 +496,7 @@ static_assert(sizeof(Struct_140bd4f20_rbList) == 0x8, "Struct_140bd4f20_rbList l
 namespace {
 // Struct_140bca490_arrHdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bca490_arrHdr {
-    int unk00;  // 00
+    int capacityAndFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_140bca490_curData* notify;  // 08  src: GUESS (low)
 };
@@ -1288,7 +1288,7 @@ namespace {
 // Struct_140bd0690_mapPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd0690_mapPtr {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long mappedIds;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd0690_mapPtr) == 0x18, "Struct_140bd0690_mapPtr layout");
 }
@@ -1649,7 +1649,7 @@ BShkbAnimationGraph* BShkbAnimationGraph::Construct(TESObjectREFR* parent /* src
     new ((char*)&subobjs->unk30) Slot;
     subobjs->unk48 = 0;
     subobjs->unk50 = 0;
-    new ((char*)&self->__vftable_BSTEventSource_) Slot;
+    new ((char*)&self->unk68) Slot;
     new ((char*)&self->unk80) Slot;
     new ((char*)&self->unk98) Slot;
     self->unkB0 = 0;
@@ -1766,7 +1766,7 @@ long long BShkbAnimationGraph::InsertSortedRecord(int tag /* src: GUESS (medium)
         while (index == 0xFFFFFFFF) {
             mid = (unsigned)(lo + (((int)hi - lo) >> 1));
             data = (char*)&this->stateTags.data;
-            if (arrHdr->unk00 >= 0)
+            if (arrHdr->capacityAndFlags >= 0)
                 data = ((char*)this->stateTags.data);
             if (key < ((Struct_BShkbAnimationGraph_unk1C0_data_el*)data)[mid].unk00) {
                 lo = (int)mid + 1;
@@ -1794,30 +1794,30 @@ INSERT:
     allocArgs[1] = &this->stateTags;
     dataBase = (char*)&this->stateTags.data;
     dataPtr = (char*)&this->stateTags.data;
-    if (arrHdr->unk00 >= 0)
+    if (arrHdr->capacityAndFlags >= 0)
         dataPtr = *(char**)dataBase;
     if (BSTArrayBase_InsertUninitialized(&this->stateTagCount, allocArgs, dataPtr,
-                                         (unsigned int)arrHdr->unk00 & 0x7FFFFFFFu, index, 0x18)) {
-        if (arrHdr->unk00 >= 0)
+                                         (unsigned int)arrHdr->capacityAndFlags & 0x7FFFFFFFu, index, 0x18)) {
+        if (arrHdr->capacityAndFlags >= 0)
             dataBase = *(char**)dataBase;
         unsigned long long byteOff = 3ull * index;  // src: GUESS (low)
-        ((Struct_140bca490_dataBase*)(&((unsigned long long*)dataBase)[byteOff]))->unk00 = key;
-        _mm_storeu_si128((__m128i*)&((Struct_140bca490_dataBase*)(&((unsigned long long*)dataBase)[byteOff]))->unk08[0],
+        ((Struct_140bca490_dataBase*)(&((unsigned long long*)dataBase)[byteOff]))->sortKey = key;
+        _mm_storeu_si128((__m128i*)&((Struct_140bca490_dataBase*)(&((unsigned long long*)dataBase)[byteOff]))->tagRecord[0],
                          _mm_loadu_si128((__m128i*)&rec));
     }
 LABEL_26:
     if (this->stateTagCount == 1)
         goto LABEL_30;
     curData = (Struct_140bca490_curData*)&this->stateTags.data;
-    if (arrHdr->unk00 >= 0)
+    if (arrHdr->capacityAndFlags >= 0)
         curData = arrHdr->notify;
-    if (prevFirstTag != curData->unk10) {
+    if (prevFirstTag != curData->firstTag) {
     LABEL_30:
         notifyArg = 0;
         notifyArg = (Struct_140bca490_notifyArg*)&arrHdr->notify;
-        if (arrHdr->unk00 >= 0)
+        if (arrHdr->capacityAndFlags >= 0)
             notifyArg = (Struct_140bca490_notifyArg*)arrHdr->notify;
-        return BShkbAnimationGraph_SetVariableInt(this, g_striState, (char*)&notifyArg->unk10, hi);
+        return BShkbAnimationGraph_SetVariableInt(this, g_striState, (char*)&notifyArg->firstTag, hi);
     }
     return (long long)curData;
 }
@@ -3060,7 +3060,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS
                         mappedId = item.id;
                         if (mappedId < 0)
                             goto skip_item;
-                        mappedId = ((int32_t*)(((Struct_140bd0690_mapPtr*)q.mapPtr)->unk10))[mappedId];
+                        mappedId = ((int32_t*)(((Struct_140bd0690_mapPtr*)q.mapPtr)->mappedIds))[mappedId];
                     }
                 } else {
                     mappedId = item.id;

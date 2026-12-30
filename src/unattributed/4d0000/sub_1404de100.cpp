@@ -8,7 +8,7 @@ namespace {
 // Struct_1404de100_nv: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404de100_nv {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404de100_nv) == 0x10, "Struct_1404de100_nv layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1404de100_value_unk00) == 0x10, "Struct_1404de100_va
 namespace {
 // Struct_1404de100_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404de100_value {
-    Struct_1404de100_value_unk00* unk00;  // 00
+    Struct_1404de100_value_unk00* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404de100_value) == 0x8, "Struct_1404de100_value layout");
 }
@@ -75,12 +75,12 @@ extern "C" char sub_1404de100(clib::BSTScatterTableBody* map /* src: GUESS (medi
         cur = buckets + (hash & (unsigned)(map->capacity - 1));
         do {
             if (cur->key == *key) {
-                Opaque_1404de100_nv* nv = (Opaque_1404de100_nv*)value->unk00;  // src: GUESS (high) new value being stored
+                Opaque_1404de100_nv* nv = (Opaque_1404de100_nv*)value->refObject;  // src: GUESS (high) new value being stored
                 void* ov = cur->val;  // src: GUESS (high) old value being replaced
                 if (nv != ov) {
-                    if (nv) _InterlockedIncrement((volatile long*)((Struct_1404de100_nv*)nv)->unk08);
+                    if (nv) _InterlockedIncrement((volatile long*)((Struct_1404de100_nv*)nv)->refCount);
                     cur->val = nv;
-                    if (ov && _InterlockedExchangeAdd((volatile long*)((Struct_1404de100_nv*)ov)->unk08, -1) == 1)
+                    if (ov && _InterlockedExchangeAdd((volatile long*)((Struct_1404de100_nv*)ov)->refCount, -1) == 1)
                         ((PolymorphicObject*)ov)->DeletingDtor(1);
                 }
                 return 1;
@@ -105,8 +105,8 @@ extern "C" char sub_1404de100(clib::BSTScatterTableBody* map /* src: GUESS (medi
         if (slot == homeSlot) {
             nextOfSlot = slot->next;
             freeNode->key = *key;
-            freeNode->val = value->unk00;
-            if (value->unk00) _InterlockedIncrement((volatile long*)&value->unk00->unk08);
+            freeNode->val = value->refObject;
+            if (value->refObject) _InterlockedIncrement((volatile long*)&value->refObject->unk08);
             freeNode->next = nextOfSlot;
             slot->next = freeNode;
         } else {
@@ -116,15 +116,15 @@ extern "C" char sub_1404de100(clib::BSTScatterTableBody* map /* src: GUESS (medi
             homeSlot->next = freeNode;
             oldHead = (Node*)map->sentinel;
             slot->key = *key;
-            slot->val = value->unk00;
-            if (value->unk00) _InterlockedIncrement((volatile long*)&value->unk00->unk08);
+            slot->val = value->refObject;
+            if (value->refObject) _InterlockedIncrement((volatile long*)&value->refObject->unk08);
             slot->next = oldHead;
         }
     } else {
         oldHead = (Node*)map->sentinel;
         slot->key = *key;
-        slot->val = value->unk00;
-        if (value->unk00) _InterlockedIncrement((volatile long*)&value->unk00->unk08);
+        slot->val = value->refObject;
+        if (value->refObject) _InterlockedIncrement((volatile long*)&value->refObject->unk08);
         slot->next = oldHead;
         --*(int*)&map->free;
     }

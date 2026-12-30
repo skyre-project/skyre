@@ -89,7 +89,7 @@ namespace {
 // Struct_1402dec90_actor_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402dec90_actor_b {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int actorFlags;  // 38  src: GUESS (low)
 };
 }
 
@@ -97,7 +97,7 @@ namespace {
 // Struct_1402fd930_recs_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402fd930_recs_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x68];  // 10
+    unsigned char bipObject[0x68];  // 10  src: GUESS (low)
 };
 }
 
@@ -105,7 +105,7 @@ namespace {
 // Struct_1402dec90_abase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dec90_abase {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dec90_abase) == 0x38, "Struct_1402dec90_abase layout");
 }
@@ -123,9 +123,9 @@ namespace {
 // Struct_1402dec90_oc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dec90_oc {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
-    char* unk128;  // 128
+    char* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402dec90_oc) == 0x130, "Struct_1402dec90_oc layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_1402dec90_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402dec90_actor {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dec90_actor) == 0x48, "Struct_1402dec90_actor layout");
 }
@@ -151,13 +151,13 @@ static_assert(sizeof(Struct_1402e1430_this) == 0x14, "Struct_1402e1430_this layo
 namespace {
 // Struct_1402fd930_pkt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402fd930_pkt {
-    float unk00;  // 00
+    float deltaTime;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
+    unsigned int updateFlags;                 // 28  src: GUESS (low)
     unsigned short unk2C;               // 2C
     unsigned char _pad_2E[0x2];
 };
@@ -177,11 +177,11 @@ namespace {
 // Struct_1402fd930_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fd930_list {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short flags;  // 10  src: GUESS (medium)
     unsigned char _pad_12[0x3E];
-    void* unk50;  // 50
+    void* sequences;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2];
-    unsigned short unk5A;  // 5A
+    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1402fd930_list) == 0x60, "Struct_1402fd930_list layout");
@@ -219,7 +219,7 @@ namespace {
 // Struct_1402dec90_act: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dec90_act {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402dec90_act) == 0x18, "Struct_1402dec90_act layout");
@@ -1338,8 +1338,8 @@ void TESObjectREFR::InitItemImpl() {
             this->SetScale(1.0f);
         }
         Struct_1402dec90_oc* oc = (Struct_1402dec90_oc*)ownerCell(this);
-        if (oc && (oc->unk40 & 1) == 0) {
-            char* ws = oc->unk128;
+        if (oc && (oc->cellFlags & 1) == 0) {
+            char* ws = oc->worldSpace;
             if (ws)
                 TESWorldSpace_AddMultiBoundRef(ws, (char*)this);
         }
@@ -1371,13 +1371,13 @@ void TESObjectREFR::InitItemImpl() {
         Actor_CalculateGuard(actor);
         Actor_CalculateMount(actor);
         bool dl = false;
-        if (Actor_GetActorBase(actor) && ((((Struct_1402dec90_actor_b*)(Actor_GetActorBase(actor)))->unk38 >> 6) & 1))
+        if (Actor_GetActorBase(actor) && ((((Struct_1402dec90_actor_b*)(Actor_GetActorBase(actor)))->actorFlags >> 6) & 1))
             dl = true;
         Actor_SetNotShowOnStealthMeter(actor, dl);
-        Struct_1402dec90_abase* abase = (Struct_1402dec90_abase*)((Struct_1402dec90_actor*)actor)->unk40;
-        if (TESActorBaseData_IsLeveledBase((char*)&abase->unk30) && !TESObjectREFR_HasLeveledCreatureCalced((char*)this) &&
+        Struct_1402dec90_abase* abase = (Struct_1402dec90_abase*)((Struct_1402dec90_actor*)actor)->baseForm;
+        if (TESActorBaseData_IsLeveledBase((char*)&abase->actorBaseData) && !TESObjectREFR_HasLeveledCreatureCalced((char*)this) &&
             !BGSSaveLoadGame_IsFormUnloaded(pSaveLoadGame, this->formID))
-            TESActorBaseData_CalcTemplateForRef((char*)&abase->unk30, (char*)this, true);
+            TESActorBaseData_CalcTemplateForRef((char*)&abase->actorBaseData, (char*)this, true);
         if (actor == g_pPlayer) {
             char* p = g_pPlayer ? g_pPlayer + 0xb8 : 0;
             float v = GamePlayFormulas_GetMovementSpeedBase(p, 0.0f, 0, 0);
@@ -1403,7 +1403,7 @@ void TESObjectREFR::InitItemImpl() {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(this->GetEnableStateParent((int*)tmpD), &act);
     if (act) {
         char flag = TESObjectREFR_GetEnableStateInverse((char*)this);
-        unsigned dl = act->unk10 >> 0xb;
+        unsigned dl = act->formFlags >> 0xb;
         if (flag)
             dl = ~dl;
         this->SetDisabled((dl & 1) != 0);
@@ -1445,7 +1445,7 @@ void TESObjectREFR::InitItemImpl() {
     base = this->data.objectReference;
     if (base && ((base->formFlags & 0x40) || base->formType == 0x26)) {
         Struct_1402dec90_oc* oc = (Struct_1402dec90_oc*)ownerCell(this);
-        if (oc && (oc->unk40 & 1) == 0) {
+        if (oc && (oc->cellFlags & 1) == 0) {
             char* ws = (char*)((TESObjectCELL*)oc)->worldSpace;
             if (ws)
                 BGSTerrainManager_RegisterReferenceCell(TESWorldSpace_GetTerrainManager(ws), (char*)this);
@@ -1456,8 +1456,8 @@ void TESObjectREFR::InitItemImpl() {
         if (TESForm_GetFile((char*)this, -1)) {
             if (!TESFile_GetMaster(TESForm_GetFile((char*)this, -1))) {
                 Struct_1402dec90_oc* oc = (Struct_1402dec90_oc*)ownerCell(this);
-                if (oc && (oc->unk40 & 1) == 0) {
-                    char* ws = oc->unk128;
+                if (oc && (oc->cellFlags & 1) == 0) {
+                    char* ws = oc->worldSpace;
                     if (ws) {
                         sub_140290ae0((char*)&((TESWorldSpace*)ws)->largeRefData, this->formID);
                         BGSLargeRefData_AddOverlapDataForRef((char*)&((TESWorldSpace*)ws)->largeRefData, (char*)this);
@@ -1708,12 +1708,12 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
         NiTimeController* member = owner->controllers;  // src: GUESS (low) pending-entry holder
         if (member) {
             Struct_1402fd930_list* list = (Struct_1402fd930_list*)CallSlot<char*>(&NiTimeController_vtbl::AsNiControllerManager, member);  // src: GUESS (medium) pending-entry list; class: GUESS (confidence: medium) (read, not recorded)
-            if (list && ((*(unsigned char*)&list->unk10 >> 3) & 1)) {
+            if (list && ((*(unsigned char*)&list->flags >> 3) & 1)) {
                 int kept = 0;  // src: GUESS (high) count of entries kept
                 unsigned k = 0;  // src: GUESS (high) loop index
-                if (list->unk5A != 0) {
+                if (list->sequenceCount != 0) {
                     do {
-                        NiControllerSequence* entry = (NiControllerSequence*)(((char**)list->unk50)[k]);  // src: GUESS (medium) pending entry
+                        NiControllerSequence* entry = (NiControllerSequence*)(((char**)list->sequences)[k]);  // src: GUESS (medium) pending entry
                         if (entry && entry->state) {
                             if (BSAnimGroupSequence_PlaySounds(entry, this)) {
                                 TESObjectREFR_EndSequence(this, entry);
@@ -1725,11 +1725,11 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
                             }
                         }
                         ++k;
-                    } while (k < list->unk5A);
+                    } while (k < list->sequenceCount);
                     if (kept == 0)
-                        list->unk10 &= 0xfff7;
+                        list->flags &= 0xfff7;
                 } else {
-                    list->unk10 &= 0xfff7;
+                    list->flags &= 0xfff7;
                 }
             }
         }
@@ -1743,12 +1743,12 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
     core1_tlsAllocTag = 0x3a;
 
     unsigned char pkt[0x30];  // src: GUESS (medium) update packet
-    ((Struct_1402fd930_pkt*)pkt)->unk00 = dt;
+    ((Struct_1402fd930_pkt*)pkt)->deltaTime = dt;
     ((Struct_1402fd930_pkt*)pkt)->unk08 = 0;
     ((Struct_1402fd930_pkt*)pkt)->unk10 = 0;
     ((Struct_1402fd930_pkt*)pkt)->unk18 = 0;
     ((Struct_1402fd930_pkt*)pkt)->unk20 = 0;
-    ((Struct_1402fd930_pkt*)pkt)->unk28 = 0x1000000;
+    ((Struct_1402fd930_pkt*)pkt)->updateFlags = 0x1000000;
     ((Struct_1402fd930_pkt*)pkt)->unk2C = 1;
     pkt[0x2e] = 1;
     pkt[0x2a] = this->GetHasMandatoryAnimUpdate();
@@ -1767,7 +1767,7 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
         do {
             if (!res)
                 break;
-            res = UpdateAnimationBIPObjectVisitor_call(t, (char*)&((Struct_1402fd930_recs_el*)recs)[(unsigned long long)i].unk10[0]);
+            res = UpdateAnimationBIPObjectVisitor_call(t, (char*)&((Struct_1402fd930_recs_el*)recs)[(unsigned long long)i].bipObject[0]);
             ++i;
         } while (i < 0x2a);
     }

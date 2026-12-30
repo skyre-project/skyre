@@ -10,7 +10,7 @@ namespace {
 // Struct_1409a29d0_questEntry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409a29d0_questEntry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* quest;  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,14 +18,14 @@ namespace {
 // Struct_1409a29d0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a29d0_v6 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formId;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned char unk28[0x28];          // 28  src: SHAPE (embedded object: address only)
-    unsigned int unk50;                 // 50
+    unsigned char fullName[0x28];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int currentInstanceId;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x88];
-    unsigned char unkDC;  // DC
+    unsigned char questFlags;  // DC  src: GUESS (medium)
     unsigned char _pad_DD[0x2];
-    unsigned char unkDF;  // DF
+    unsigned char questType;  // DF  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a29d0_v6) == 0xE0, "Struct_1409a29d0_v6 layout");
 }
@@ -33,9 +33,9 @@ static_assert(sizeof(Struct_1409a29d0_v6) == 0xE0, "Struct_1409a29d0_v6 layout")
 namespace {
 // Struct_1409a29d0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a29d0_a3 {
-    void* unk00;  // 00
+    void* objectInterface;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* valueData;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a29d0_a3) == 0x18, "Struct_1409a29d0_a3 layout");
 }
@@ -116,7 +116,7 @@ __forceinline BSStr::BSStr(const char* src) : data(nullptr), size(0) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409a29d0(Struct_1409a16f0* questsTab /* src: GUESS (medium) */, uint32_t* questEntry /* src: GUESS (medium) */, Struct_1409a29d0_a3* entryList /* src: GUESS (medium) */) {
-    Struct_1409a29d0_v6* questData = (Struct_1409a29d0_v6*)((Struct_1409a29d0_questEntry*)(*(uint64_t*)questEntry))->unk08;
+    Struct_1409a29d0_v6* questData = (Struct_1409a29d0_v6*)((Struct_1409a29d0_questEntry*)(*(uint64_t*)questEntry))->quest;
     GFxVal entryObj;
     GFxVal scratchValue;
 
@@ -124,7 +124,7 @@ extern "C" void sub_1409a29d0(Struct_1409a16f0* questsTab /* src: GUESS (medium)
     (*(void(__fastcall**)(void*, GFxVal*, void*, void*, int))(*(uint64_t*)movie + 0x68))(
         movie, &entryObj, nullptr, nullptr, 0);
 
-    char* subObj = (char*)&questData->unk28;
+    char* subObj = (char*)&questData->fullName;
     const char* rawName = (*(const char*(__fastcall**)(char*))(*(uint64_t*)subObj + 0x28))(subObj);
 
     BSStr text(rawName);
@@ -134,23 +134,23 @@ extern "C" void sub_1409a29d0(Struct_1409a16f0* questsTab /* src: GUESS (medium)
     GFxMovieView_CreateString(questsTab->unk10, &scratchValue, (char*)textPtr);
     entryObj.SetMember("text", &scratchValue);
 
-    scratchValue.SetNumber(questData->unk14);
+    scratchValue.SetNumber(questData->formId);
     entryObj.SetMember("formID", &scratchValue);
 
     scratchValue.SetNumber((double)(int32_t)questEntry[2]);
     entryObj.SetMember("instance", &scratchValue);
 
-    bool isRunning = TESQuest_GetActive((char*)questData) && questData->unk50 == questEntry[2];
+    bool isRunning = TESQuest_GetActive((char*)questData) && questData->currentInstanceId == questEntry[2];
     scratchValue.SetBool(isRunning);
     entryObj.SetMember("active", &scratchValue);
 
-    double stateNumber = ((questData->unkDC & 2) != 0 || questData->unk50 != questEntry[2]) ? 1.0 : 0.0;
+    double stateNumber = ((questData->questFlags & 2) != 0 || questData->currentInstanceId != questEntry[2]) ? 1.0 : 0.0;
     scratchValue.SetNumber(stateNumber);
     entryObj.SetMember("completed", &scratchValue);
 
-    double unkDF = questData->unkDF;
+    double unkDF = questData->questType;
     scratchValue.SetNumber(unkDF);
     entryObj.SetMember("type", &scratchValue);
 
-    GFxValue_ObjectInterface_PushBack((void**)entryList->unk00, (char*)entryList->unk10, &entryObj);
+    GFxValue_ObjectInterface_PushBack((void**)entryList->objectInterface, (char*)entryList->valueData, &entryObj);
 }

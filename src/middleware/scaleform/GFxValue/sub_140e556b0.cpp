@@ -15,8 +15,8 @@ struct Struct_140e556b0_a1 {
     unsigned long long unk68;           // 68
     unsigned int unk70;                 // 70
     unsigned char _pad_74[0x4];
-    unsigned char unk78[0x10];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char styleString[0x10];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char prototypeBase[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e556b0_a1) == 0x90, "Struct_140e556b0_a1 layout");
 }
@@ -63,9 +63,9 @@ extern "C" void* sub_140e556b0(Struct_140e556b0_a1* self, void** stringContext /
     self->objectInterfaceVtable = DAT_141a3f598;
     self->unk68 = 0;
     self->unk70 = 2;
-    GStringLH_ctor_fd1b0(&self->unk78);
+    GStringLH_ctor_fd1b0(&self->styleString);
     GASObject_Set_proto(&self->objectInterfaceVtable, (long long*)stringContext, pprototype);
-    Struct_140e556b0_b* b = (Struct_140e556b0_b*)&self->unk88;
+    Struct_140e556b0_b* b = (Struct_140e556b0_b*)&self->prototypeBase;
     b->unk18 = 0;
     b->unk08 = 0;
     b->unk10 = 0;

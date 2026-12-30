@@ -21,11 +21,11 @@ namespace {
 // Struct_140cd32d0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd32d0_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int sourceID;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int listenerCapacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* listeners;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
     unsigned int listCount;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
@@ -43,11 +43,11 @@ namespace {
 // Struct_140cd32d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd32d0_entry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int listenerCapacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* buffer;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x18];
-    unsigned int unk38;  // 38
+    unsigned int listenerCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140cd32d0_entry) == 0x40, "Struct_140cd32d0_entry layout");
@@ -135,7 +135,7 @@ void BSXAudio2GameSound::UnregisterFromTable(unsigned char notifyListeners /* sr
             break;
 
         u64 resKey = ((unsigned long long)resIdHi << 32) | (unsigned long long)resIdLo;  // src: GUESS (low)
-        if (resKey == *(unsigned long long*)cur || (typeKey && cur->unk08 == typeKey))
+        if (resKey == *(unsigned long long*)cur || (typeKey && cur->sourceID == typeKey))
             found = true;
         else
             ++cur;
@@ -145,9 +145,9 @@ void BSXAudio2GameSound::UnregisterFromTable(unsigned char notifyListeners /* sr
         // walk the entry's listener array, notifying or clearing each one
         char** listIt;  // src: GUESS (medium)
         if (cur->listCount) {
-            listIt = (char**)&cur->unk18;
-            if (cur->unk10 >= 0)
-                listIt = (char**)cur->unk18;
+            listIt = (char**)&cur->listeners;
+            if (cur->listenerCapacity >= 0)
+                listIt = (char**)cur->listeners;
         } else {
             listIt = nullptr;
         }
@@ -156,9 +156,9 @@ void BSXAudio2GameSound::UnregisterFromTable(unsigned char notifyListeners /* sr
             unsigned int listCount = cur->listCount;  // src: GUESS (medium)
             char** listEnd;  // src: GUESS (medium)
             if (listCount) {
-                char** listBase = (char**)&cur->unk18;  // src: GUESS (medium)
-                if (cur->unk10 >= 0)
-                    listBase = (char**)cur->unk18;
+                char** listBase = (char**)&cur->listeners;  // src: GUESS (medium)
+                if (cur->listenerCapacity >= 0)
+                    listBase = (char**)cur->listeners;
                 listEnd = listBase + listCount;
             } else {
                 listEnd = nullptr;
@@ -189,13 +189,13 @@ void BSXAudio2GameSound::UnregisterFromTable(unsigned char notifyListeners /* sr
         {
             DtorGuard g;  // src: GUESS (low)
             char* buf = (char*)&entry->buffer;  // src: GUESS (low)
-            if (entry->unk10 >= 0)
+            if (entry->listenerCapacity >= 0)
                 buf = (char*)entry->buffer;
             if (buf) {
-                BSTSmallArrayHeapAllocatorCore_Deallocate(&entry->unk10);
-                entry->unk38 = 0;
+                BSTSmallArrayHeapAllocatorCore_Deallocate(&entry->listenerCapacity);
+                entry->listenerCount = 0;
             }
-            BSTArrayBase_dtor_e0ca0(&entry->unk38);
+            BSTArrayBase_dtor_e0ca0(&entry->listenerCount);
         }
 
         int srcIdx = (int)g_BSAudioManager_Shutdown_cae20_BSTArrayBase - moveCount;  // src: GUESS (medium)

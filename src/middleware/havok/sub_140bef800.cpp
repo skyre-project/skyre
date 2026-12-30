@@ -9,8 +9,8 @@ namespace {
 // Struct_140bef800_srcBase: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bef800_srcBase {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 
@@ -18,8 +18,8 @@ namespace {
 // Struct_140bef800_srcPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bef800_srcPtr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bef800_srcPtr) == 0x28, "Struct_140bef800_srcPtr layout");
 }
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_140bef800_srcPtr) == 0x28, "Struct_140bef800_srcPtr 
 namespace {
 // Struct_140bef800_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bef800_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_140bef800_cur) == 0x18, "Struct_140bef800_cur layout
 namespace {
 // Struct_140bef800_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bef800_curEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -50,9 +50,9 @@ namespace {
 // Struct_140bef800_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bef800_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bef800_tls) == 0x20, "Struct_140bef800_tls layout");
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_140bef800_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bef800_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bef800_tlsEnd) == 0x20, "Struct_140bef800_tlsEnd layout");
 }
@@ -97,11 +97,11 @@ struct BlendTask {
 
 extern "C" void sub_140bef800(const BlendTask* paramsIn /* name src: FO4_PDB */, hkaPoseEntry* accumulationPoseInOut /* name src: FO4_PDB */, float* accumulatedPerBoneWeightsInOut /* name src: FO4_PDB */) {
     Struct_140bef800_tls* tls = (Struct_140bef800_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bef800_cur* cur = (Struct_140bef800_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtBlendNormal";
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&cur->unk10;
+    Struct_140bef800_cur* cur = (Struct_140bef800_cur*)tls->timerCursor;
+    if ((uint64_t)cur < tls->timerEnd) {
+        cur->label = "TtBlendNormal";
+        cur->timeStamp = __rdtsc();
+        tls->timerCursor = (uint64_t)&cur->unk10;
     }
 
     int64_t count = paramsIn->m_numBonesM1;
@@ -123,9 +123,9 @@ extern "C" void sub_140bef800(const BlendTask* paramsIn /* name src: FO4_PDB */,
                     hkaPoseEntry* dst = &accumulationPoseInOut[dstIdx];
 
                     dst->m_translation = _mm_add_ps(_mm_mul_ps(w4, *(const __m128*)(srcBase + srcOff)), dst->m_translation);
-                    dst->m_scale = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_140bef800_srcBase*)((char*)srcBase + srcOff))->unk20[0], w4), dst->m_scale);
+                    dst->m_scale = _mm_add_ps(_mm_mul_ps(*(const __m128*)&((Struct_140bef800_srcBase*)((char*)srcBase + srcOff))->scale[0], w4), dst->m_scale);
 
-                    __m128 srcRot = *(const __m128*)&((Struct_140bef800_srcBase*)((char*)srcBase + srcOff))->unk10[0];
+                    __m128 srcRot = *(const __m128*)&((Struct_140bef800_srcBase*)((char*)srcBase + srcOff))->rotation[0];
                     __m128 prod = _mm_mul_ps(srcRot, dst->m_rotation);
                     __m128 sum1 = _mm_add_ps(_mm_shuffle_ps(prod, prod, 0x4E), prod);
                     __m128 sum2 = _mm_add_ps(_mm_shuffle_ps(sum1, sum1, 0xB1), sum1);
@@ -161,10 +161,10 @@ extern "C" void sub_140bef800(const BlendTask* paramsIn /* name src: FO4_PDB */,
             __m128 w4 = _mm_shuffle_ps(w, w, 0);
 
             dstRotPtr[-1] = _mm_add_ps(_mm_mul_ps(w4, *(const __m128*)srcPtr), dstRotPtr[-1]);
-            dstRotPtr[1] = _mm_add_ps(_mm_mul_ps(*(const __m128*)&srcPtr->unk20[0], w4), dstRotPtr[1]);
+            dstRotPtr[1] = _mm_add_ps(_mm_mul_ps(*(const __m128*)&srcPtr->scale[0], w4), dstRotPtr[1]);
 
             __m128 dstRot = *dstRotPtr;
-            __m128 srcRot = (*(const __m128*)&srcPtr->unk10);
+            __m128 srcRot = (*(const __m128*)&srcPtr->rotation);
             __m128 prod = _mm_mul_ps(dstRot, srcRot);
             __m128 sum1 = _mm_add_ps(_mm_shuffle_ps(prod, prod, 0x4E), prod);
             __m128 sum2 = _mm_add_ps(_mm_shuffle_ps(sum1, sum1, 0xB1), sum1);
@@ -191,10 +191,10 @@ extern "C" void sub_140bef800(const BlendTask* paramsIn /* name src: FO4_PDB */,
     }
 
     Struct_140bef800_tlsEnd* tlsEnd = (Struct_140bef800_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bef800_curEnd* curEnd = (Struct_140bef800_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
-        curEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    Struct_140bef800_curEnd* curEnd = (Struct_140bef800_curEnd*)tlsEnd->timerCursor;
+    if ((uint64_t)curEnd < tlsEnd->timerEnd) {
+        curEnd->label = str_Et;
+        curEnd->timeStamp = __rdtsc();
+        tlsEnd->timerCursor = (uint64_t)&curEnd->unk10;
     }
 }

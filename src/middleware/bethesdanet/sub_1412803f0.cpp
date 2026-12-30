@@ -10,9 +10,9 @@ namespace {
 // Struct_1412803f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412803f0_v2 {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -56,7 +56,7 @@ extern "C" __int64 sub_1412803f0(__int64* source /* src: GUESS (medium) */) {
     __int64 callable = source[1];
     if (callable) {
         CallHolderFn f = *(CallHolderFn*)(*(char**)callable + 0x10);
-        holder = f((void*)callable, &h10, &result->unk18, 0x60);
+        holder = f((void*)callable, &h10, &result->inlineStorage, 0x60);
         cleanupFlags = 1;
         value = holder->val;
     } else {
@@ -65,8 +65,8 @@ extern "C" __int64 sub_1412803f0(__int64* source /* src: GUESS (medium) */) {
         cleanupFlags = 2;
         value = 0;
     }
-    result->unk08 = value;
-    result->unk10 = ((__int64*)holder)[1];
+    result->callable = value;
+    result->destroyFn = ((__int64*)holder)[1];
     ((__int64*)holder)[0] = 0;
     ((__int64*)holder)[1] = 0;
     if ((cleanupFlags & 2) != 0) {

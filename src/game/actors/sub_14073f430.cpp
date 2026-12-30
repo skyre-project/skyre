@@ -36,7 +36,7 @@ namespace {
 // Struct_14073f430_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14073f430_owner {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long records;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073f430_owner) == 0x20, "Struct_14073f430_owner layout");
 }
@@ -44,8 +44,8 @@ static_assert(sizeof(Struct_14073f430_owner) == 0x20, "Struct_14073f430_owner la
 namespace {
 // Struct_14073f430_recArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14073f430_recArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -77,11 +77,11 @@ struct SFunc {  // retail BSTArrayAllocatorFunctor pair: {vtable, array}
 }
 
 extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (medium) */, clib::BSTArray<void>* src /* src: GUESS (medium) */) {
-    Struct_14073f430_recArray* recArray = (Struct_14073f430_recArray*)owner->unk18;  // src: GUESS (medium)
+    Struct_14073f430_recArray* recArray = (Struct_14073f430_recArray*)owner->records;  // src: GUESS (medium)
     if (recArray) {
         unsigned count = recArray->count;  // src: GUESS (medium)
         if (count) {
-            long long* cur = (long long*)recArray->unk00;  // src: GUESS (medium)
+            long long* cur = (long long*)recArray->entries;  // src: GUESS (medium)
             long long* end = cur + count;  // src: GUESS (medium)
             if (cur != end) {
                 do
@@ -89,13 +89,13 @@ extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (mediu
                 while (cur != end);
             }
         }
-        if (recArray->unk00) {
+        if (recArray->entries) {
             BSTArrayHeapAllocator_Deallocate(recArray);
             recArray->count = 0;
         }
     }
     if (src) {
-        if (!owner->unk18) {
+        if (!owner->records) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             long long newArray = (long long)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
@@ -105,7 +105,7 @@ extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (mediu
             } else {
                 newArray = 0;
             }
-            owner->unk18 = newArray;
+            owner->records = newArray;
         }
         for (unsigned i = 0; i < src->size; ++i) {  // src: GUESS (high)
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -121,17 +121,17 @@ extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (mediu
             Struct_14073f430_srcRec* srcRec = (Struct_14073f430_srcRec*)*(long long*)((long long)src->data + 8ull * i);  // src: GUESS (medium)
             _mm_storeu_si128((__m128i*)newRec, _mm_loadu_si128((const __m128i*)srcRec));  // clone the 0x18-byte record
             newRec->unk10 = srcRec->unk10;
-            Struct_14073f430_recArray* arr = (Struct_14073f430_recArray*)owner->unk18;  // src: GUESS (medium)
+            Struct_14073f430_recArray* arr = (Struct_14073f430_recArray*)owner->records;  // src: GUESS (medium)
             unsigned idx;  // src: GUESS (medium)
             {
                 SFunc functor((void*)arr);
-                idx = BSTArrayBase_AddUninitialized(&arr->count, &functor, arr->unk08, 8);
+                idx = BSTArrayBase_AddUninitialized(&arr->count, &functor, arr->capacity, 8);
             }
             if (idx != 0xFFFFFFFFu)
-                *(long long*)((long long)arr->unk00 + 8ull * idx) = (long long)newRec;
+                *(long long*)((long long)arr->entries + 8ull * idx) = (long long)newRec;
         }
     } else {
-        clib::BSTArray<void>* destroyArr = (clib::BSTArray<void>*)owner->unk18;  // src: GUESS (medium)
+        clib::BSTArray<void>* destroyArr = (clib::BSTArray<void>*)owner->records;  // src: GUESS (medium)
         if (destroyArr) {
             if ((*(Struct_14073f430_cur**)&destroyArr->data)) {
                 BSTArrayHeapAllocator_Deallocate(destroyArr);
@@ -140,7 +140,7 @@ extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (mediu
             BSTArrayBase_dtor_e0ca0(&destroyArr->size);
             BSTArrayHeapAllocator_dtor(destroyArr);
             operator_delete_sized((long long)destroyArr, 0x18);
-            owner->unk18 = 0;
+            owner->records = 0;
         }
     }
 }

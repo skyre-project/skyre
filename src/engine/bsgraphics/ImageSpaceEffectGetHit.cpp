@@ -35,11 +35,11 @@ namespace {
 // Struct_141582c10_pass: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141582c10_pass {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* vertexConstantGroup;                        // 30  src: GUESS (low) (field of ImageSpaceShaderParam)
+    int vertexConstantGroupSize;                          // 38  src: GUESS (low) (field of ImageSpaceShaderParam)
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* pixelConstantGroup;                        // 40  src: GUESS (low) (field of ImageSpaceShaderParam)
+    int pixelConstantGroupSize;                          // 48  src: GUESS (low) (field of ImageSpaceShaderParam)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_141582c10_pass) == 0x50, "Struct_141582c10_pass layout");
@@ -68,8 +68,8 @@ namespace {
 // Struct_141582c10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141582c10_entry {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0xB8];          // 90  src: SHAPE (embedded object: address only)
-    int unk148;                         // 148
+    unsigned char effect[0xB8];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int vsConstantCount;                         // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
     int countB;  // 160  src: GUESS (low)
 };
@@ -258,22 +258,22 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
     Struct_141582c10_entry* entry = (Struct_141582c10_entry*)(list - 0x90);  // src: GUESS (low)
     if (!list) entry = 0;
     int countB = entry->countB;  // src: GUESS (low)
-    int countA = entry->unk148 - 1;  // src: GUESS (low)
+    int countA = entry->vsConstantCount - 1;  // src: GUESS (low)
     {
         TagScope tag(0x21);  // src: GUESS (low) allocation tag for the index arrays
-        Opaque_141582c10_oldIdx0* oldIdx0 = (Opaque_141582c10_oldIdx0*)((Struct_141582c10_pass*)pass)->unk30;  // src: GUESS (medium)
+        Opaque_141582c10_oldIdx0* oldIdx0 = (Opaque_141582c10_oldIdx0*)((Struct_141582c10_pass*)pass)->vertexConstantGroup;  // src: GUESS (medium)
         MMFree(oldIdx0);
-        Opaque_141582c10_oldIdx1* oldIdx1 = (Opaque_141582c10_oldIdx1*)((Struct_141582c10_pass*)pass)->unk40;  // src: GUESS (medium)
+        Opaque_141582c10_oldIdx1* oldIdx1 = (Opaque_141582c10_oldIdx1*)((Struct_141582c10_pass*)pass)->pixelConstantGroup;  // src: GUESS (medium)
         MMFree(oldIdx1);
         if (countA > 0) {
             unsigned long long sz = Sat4(countA);  // src: GUESS (high)
-            ((Struct_141582c10_pass*)pass)->unk30 = MMAlloc(sz);
-            ((Struct_141582c10_pass*)pass)->unk38 = countA;
+            ((Struct_141582c10_pass*)pass)->vertexConstantGroup = MMAlloc(sz);
+            ((Struct_141582c10_pass*)pass)->vertexConstantGroupSize = countA;
         }
         if (countB > 0) {
             unsigned long long sz = Sat4(countB);  // src: GUESS (high)
-            ((Struct_141582c10_pass*)pass)->unk40 = MMAlloc(sz);
-            ((Struct_141582c10_pass*)pass)->unk48 = countB;
+            ((Struct_141582c10_pass*)pass)->pixelConstantGroup = MMAlloc(sz);
+            ((Struct_141582c10_pass*)pass)->pixelConstantGroupSize = countB;
         }
     }
     Struct_14153d860* paramData = (Struct_14153d860*)self->effectParams.data;  // src: GUESS (high)
@@ -285,7 +285,7 @@ void ImageSpaceEffectGetHit::Setup(ImageSpaceManager* mgr__p /* src: GUESS (medi
     }
     paramData->unk18 = pass;
     self->SetEffectInputs(3, 1, 2, 0, 0);
-    self->SetEffect(3, (__int64)(entry ? (void*)&entry->unk90 : (void*)0), (ImageSpaceShaderParam*)pass, 0);
+    self->SetEffect(3, (__int64)(entry ? (void*)&entry->effect : (void*)0), (ImageSpaceShaderParam*)pass, 0);
 }
 
 // sub_141582fc0  name: ImageSpaceEffectGetHit::BorrowTextures  // src: FNV_XBOX_PDB (vtable slot 0x4 of ImageSpaceEffectGetHit, by order between named slots)

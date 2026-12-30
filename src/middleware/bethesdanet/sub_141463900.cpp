@@ -9,8 +9,8 @@ namespace {
 // Struct_141463900_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141463900_v5 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141463900_v5) == 0x10, "Struct_141463900_v5 layout");
 }
@@ -20,14 +20,14 @@ namespace {
 struct Struct_141463900_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x28];
-    char* unk48;  // 48
+    char* controlBlock;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    void* unk58;                        // 58
-    unsigned char unk60[0x18];          // 60  src: SHAPE (embedded object: address only)
+    void* callback;                        // 58  src: GUESS (medium)
+    unsigned char callbackDeleter[0x18];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char frameBuffer[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141463900_a1) == 0x98, "Struct_141463900_a1 layout");
 }
@@ -44,24 +44,24 @@ extern "C" void bnet_Buffer_dtor_ac4f0(char* self);  // 1413ac4f0
 
 extern "C" char* sub_141463900(Struct_141463900_a1* self, char flags) {
     self->unk00 = DAT_141b1cc68;
-    self->unk18 = DAT_141b1cca0;
-    bnet_Subscription_Detach((char*)&self->unk18);
-    bnet_Buffer_dtor_ac4f0((char*)&self->unk90);
+    self->observable = DAT_141b1cca0;
+    bnet_Subscription_Detach((char*)&self->observable);
+    bnet_Buffer_dtor_ac4f0((char*)&self->frameBuffer);
     std_shared_ptr_dtor_84e80((void**)&self->unk78);
-    void (*function)(void*) = *(void (**)(void*))(&self->unk60);
+    void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (function)
-        function(self->unk58);
-    self->unk58 = 0;
-    Struct_141463900_v5* unk48 = (Struct_141463900_v5*)self->unk48;
+        function(self->callback);
+    self->callback = 0;
+    Struct_141463900_v5* unk48 = (Struct_141463900_v5*)self->controlBlock;
     if (unk48) {
-        if (_InterlockedExchangeAdd((volatile long*)&unk48->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&unk48->useCount, -1) == 1) {
             (*(void (**)(void*))(unk48->unk00))(unk48);
-            if (_InterlockedExchangeAdd((volatile long*)&unk48->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&unk48->weakCount, -1) == 1)
                 (*(void (**)(void*))(unk48->unk00 + 8))(unk48);
         }
     }
-    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk18);
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
     self->unk00 = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x498);

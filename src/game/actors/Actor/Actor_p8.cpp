@@ -473,7 +473,7 @@ namespace {
 // Struct_1406ca640_hub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ca640_hub {
     unsigned char _pad_0[0x5D8];
-    unsigned char hitEventSource[0x8];  // 5D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unk5D8[0x8];  // 5D8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406ca640_hub) == 0x5E0, "Struct_1406ca640_hub layout");
 }
@@ -1248,7 +1248,7 @@ void Actor::HitMe(float* arData /* name src: FO4_PDB */) {
         unsigned f = h->hitFlags;  // src: GUESS (low) (hit flag bits)
         unsigned char b = (unsigned char)(BIT(f, 11) | ((f & 3) ? 4 : 0) | ((f & 0xc000) ? 2 : 0));  // src: GUESS (low) (packed flags)
         ev.flags = (unsigned char)(b * 2) | BIT(f, 16) | (ev.flags & 0xf0);
-        BSTEventSource_Event_SendEvent_d1330(&hub->hitEventSource, &ev);
+        BSTEventSource_Event_SendEvent_d1330(&hub->unk5D8, &ev);
     }
     bool crit = false;  // src: GUESS (medium) (critical hit result)
     float dmg = h->dmg;  // src: GUESS (medium) (damage amount)

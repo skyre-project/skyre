@@ -7,7 +7,7 @@ namespace {
 // Struct_1409b4340_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4340_entry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char fragmentMap[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4340_entry) == 0x20, "Struct_1409b4340_entry layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1409b4340_entry) == 0x20, "Struct_1409b4340_entry la
 namespace {
 // Struct_1409b4340_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4340_refHolder {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_1409b4340_refHolder) == 0x18, "Struct_1409b4340_refH
 namespace {
 // Struct_1409b4340_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4340_lockPtr {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4340_lockPtr) == 0x8, "Struct_1409b4340_lockPtr layout");
 }
@@ -35,12 +35,12 @@ namespace {
 // Struct_1409b4340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b4340_a1 {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;  // 7C
+    unsigned int capacity;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;                        // 98  src: GUESS (low)
-    unsigned char unkA0[0x1];           // A0 only its address is used: extent unknown
+    unsigned char lock[0x1];           // A0 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4340_a1) == 0xA8, "Struct_1409b4340_a1 layout");
 }
@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_1409b4340_a1) == 0xA8, "Struct_1409b4340_a1 layout")
 namespace {
 // Struct_1409b4340_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b4340_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* fragmentHolder;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4340_node) == 0x18, "Struct_1409b4340_node layout");
@@ -80,7 +80,7 @@ extern "C" __int64 sub_1409b4340(Struct_1409b4340_a1* table /* src: GUESS (mediu
     using slf_v22_t2 = volatile signed __int32*;
     slf_v22_t2& entryRef = *reinterpret_cast<slf_v22_t2*>(slf_v22 + 0x0 + 0x10);  // src: GUESS (medium)
     static_assert(sizeof(slf_v22_t2) <= 0x8, "splitlocal_fix: entryRef overruns its retail slot");
-    lockSlot = (char*)&table->unkA0;
+    lockSlot = (char*)&table->lock;
     Struct_1409b4340_lockPtr* lockPtr = (Struct_1409b4340_lockPtr*)lockSlot;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)lockSlot, 0);
     volatile Struct_1409b4340_entry* entry = nullptr;  // src: GUESS (medium)
@@ -90,11 +90,11 @@ extern "C" __int64 sub_1409b4340(Struct_1409b4340_a1* table /* src: GUESS (mediu
     char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     bool hit = false;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1409b4340_node* node = &((Struct_1409b4340_node*)buckets)[(unsigned long long)(hash & (table->unk7C - 1))];  // src: GUESS (medium)
+        Struct_1409b4340_node* node = &((Struct_1409b4340_node*)buckets)[(unsigned long long)(hash & (table->capacity - 1))];  // src: GUESS (medium)
         bool i = (node->next == nullptr);
-        for (; !i; i = ((char*)node == (char*)table->unk88)) {
-            if (node->unk00 == key) {
-                volatile signed __int32* refCount = (volatile int*)node->unk08;  // src: GUESS (medium)
+        for (; !i; i = ((char*)node == (char*)table->sentinel)) {
+            if (node->key == key) {
+                volatile signed __int32* refCount = (volatile int*)node->fragmentHolder;  // src: GUESS (medium)
                 if (!refCount)
                     break;
                 entry = (Struct_1409b4340_entry*)refCount;
@@ -113,7 +113,7 @@ LABEL_9:
     foundRecord = 0;
     unsigned char found;  // src: GUESS (medium)
     char** firstSrc;  // src: GUESS (medium)
-    if (hit && (BSTHashMap_Lookup_b7600((char*)&entry->unk18, (unsigned*)&keyCopy, (volatile long**)&foundRecord), refHolder = (Struct_1409b4340_refHolder*)foundRecord, true) && foundRecord) {
+    if (hit && (BSTHashMap_Lookup_b7600((char*)&entry->fragmentMap, (unsigned*)&keyCopy, (volatile long**)&foundRecord), refHolder = (Struct_1409b4340_refHolder*)foundRecord, true) && foundRecord) {
         found = 1;
         firstSrc = (char**)(foundRecord + 8);
     } else {
@@ -140,13 +140,13 @@ LABEL_9:
     ReleaseRefCountedObject_b90e0((void*)entry);
     if (lockPtr) {
         _mm_lfence();
-        if (lockPtr->unk00 == GetCurrentThreadId()) {
-            if (lockPtr->unk04 == 1) {
-                lockPtr->unk00 = 0;
+        if (lockPtr->ownerThread == GetCurrentThreadId()) {
+            if (lockPtr->lockCount == 1) {
+                lockPtr->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockPtr->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockPtr->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockPtr->unk04);
+                _InterlockedDecrement((volatile long*)&lockPtr->lockCount);
             }
         }
     }

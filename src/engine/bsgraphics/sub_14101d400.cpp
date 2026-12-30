@@ -10,7 +10,7 @@ namespace {
 // Struct_14101d400_bounds: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14101d400_bounds {
     unsigned char _pad_0[0x18];
-    signed char unk18;  // 18
+    signed char isOrtho;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101d400_bounds) == 0x19, "Struct_14101d400_bounds layout");
 }
@@ -30,8 +30,8 @@ namespace {
 struct Struct_14101d400_projOut_2 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x1C];          // 04  src: SHAPE (embedded object: address only)
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float xOffset;                        // 20  src: GUESS (medium)
+    float yOffset;                        // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101d400_projOut_2) == 0x28, "Struct_14101d400_projOut_2 layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_14101d400_basisOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101d400_basisOut {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0xC];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char secondRow[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdRow[0xC];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     unsigned char unk30[0x4];  // 30  src: SHAPE (embedded object: address only)
 };
@@ -51,11 +51,11 @@ static_assert(sizeof(Struct_14101d400_basisOut) == 0x34, "Struct_14101d400_basis
 namespace {
 // Struct_14101d400_projOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101d400_projOut {
-    float unk00;  // 00
+    float xScale;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
-    float unk14;                        // 14
+    float yScale;                        // 14  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned long long unk20;           // 20
@@ -63,7 +63,7 @@ struct Struct_14101d400_projOut {
     int projZW;                          // 2C  src: GUESS (low)
     float negXCenter;                        // 30  src: GUESS (low)
     float yOffset;                        // 34  src: GUESS (low)
-    float unk38;                        // 38
+    float zOffset;                        // 38  src: GUESS (medium)
     int projWW;                          // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14101d400_projOut) == 0x40, "Struct_14101d400_projOut layout");
@@ -106,18 +106,18 @@ extern "C" void sub_14101d400(void* unused /* src: GUESS (high) */,
     int projZW = 0x3F800000;  // src: GUESS (low)
     float right = bounds[1];  // src: GUESS (medium)
     float bottom = bounds[3];  // src: GUESS (medium)
-    char flipDepth = ((Struct_14101d400_bounds*)bounds)->unk18;  // src: GUESS (medium)
+    char flipDepth = ((Struct_14101d400_bounds*)bounds)->isOrtho;  // src: GUESS (medium)
     float heightDiff = bounds[2] - bottom;  // src: GUESS (medium)
     float heightSum = bottom + bounds[2];  // src: GUESS (medium)
     float invWidth = one / (right - bounds[0]);  // src: GUESS (medium)
     float invDepth = one / (bounds[5] - bounds[4]);  // src: GUESS (medium)
     float xCenter = (bounds[0] + right) * invWidth;  // src: GUESS (medium)
 
-    projOut->unk00 = invWidth + invWidth;
+    projOut->xScale = invWidth + invWidth;
     projOut->unk10 = zero;
     *(unsigned long long*)((Struct_14101d400_projOut_2*)projOut)->unk04 = 0;
     float negXCenter = -xCenter;  // src: GUESS (medium)
-    projOut->unk14 = (1.0f / heightDiff) + (1.0f / heightDiff);
+    projOut->yScale = (1.0f / heightDiff) + (1.0f / heightDiff);
     projOut->unk18 = zero;
     float yOffset = -((1.0f / heightDiff) * heightSum);  // src: GUESS (medium)
     int projWW;  // src: GUESS (low)
@@ -131,14 +131,14 @@ extern "C" void sub_14101d400(void* unused /* src: GUESS (high) */,
         projOut->unk20 = 0;
         zOffset = invDepth * bounds[4];
     } else {
-        ((Struct_14101d400_projOut_2*)projOut)->unk24 = yOffset;
-        ((Struct_14101d400_projOut_2*)projOut)->unk20 = negXCenter;
+        ((Struct_14101d400_projOut_2*)projOut)->yOffset = yOffset;
+        ((Struct_14101d400_projOut_2*)projOut)->xOffset = negXCenter;
         projWW = 0;
         *(unsigned long long*)&projOut->negXCenter = 0;
         projOut->invDepth = invDepth * bounds[5];
         zOffset = (bounds[4] * bounds[5]) * invDepth;
     }
-    projOut->unk38 = -zOffset;
+    projOut->zOffset = -zOffset;
     projOut->unk0C = zero;
     projOut->unk1C = zero;
     projOut->projZW = projZW;
@@ -146,8 +146,8 @@ extern "C" void sub_14101d400(void* unused /* src: GUESS (high) */,
 
     Mat basis;  // src: GUESS (medium)
     basis.v[0] = _mm_loadu_ps((const float*)basisOut);
-    basis.v[1] = _mm_loadu_ps((const float*)&basisOut->unk10);
-    basis.v[2] = _mm_loadu_ps((const float*)&basisOut->unk20);
+    basis.v[1] = _mm_loadu_ps((const float*)&basisOut->secondRow);
+    basis.v[2] = _mm_loadu_ps((const float*)&basisOut->thirdRow);
     basis.v[3] = _mm_loadu_ps((const float*)&basisOut->unk30);
     Mat product = MatrixMultiply(basis, (const float*)projOut);  // src: GUESS (medium)
     _mm_store_ps((float*)resultOut, product.v[0]);

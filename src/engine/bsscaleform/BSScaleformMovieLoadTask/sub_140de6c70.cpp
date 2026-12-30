@@ -10,7 +10,7 @@ namespace {
 // Struct_140de6c70_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de6c70_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de6c70_base) == 0x10, "Struct_140de6c70_base layout");
 }
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140de6c70_base) == 0x10, "Struct_140de6c70_base layo
 namespace {
 // Struct_140de6c70_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de6c70_pair {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (low)
+    void* text;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de6c70_pair) == 0x10, "Struct_140de6c70_pair layout");
 }
@@ -49,13 +49,13 @@ insert:
     u64 next = entry[2];  // src: GUESS (medium)
     if (next == 0xFFFFFFFFFFFFFFFEULL) {
         entry[2] = 0xFFFFFFFFFFFFFFFFULL;
-        entry[4] = *(unsigned long long*)pair->unk00;
-        GString_ctor_fc640((GString*)(entry + 5), pair->unk08);
+        entry[4] = *(unsigned long long*)pair->key;
+        GString_ctor_fc640((GString*)(entry + 5), pair->text);
         entry[3] = idx;
     } else {
         unsigned long long freeIdx = idx;  // src: GUESS (medium)
         do {
-            freeIdx = (freeIdx + 1) & ((Struct_140de6c70_base*)base)->unk08;
+            freeIdx = (freeIdx + 1) & ((Struct_140de6c70_base*)base)->sizeMask;
         } while (*(unsigned long long*)(base + (freeIdx << 5) + 0x10) != 0xFFFFFFFFFFFFFFFEULL);
 
         unsigned long long naturalHash = entry[3];  // src: GUESS (medium)
@@ -65,8 +65,8 @@ insert:
             freeEntry[3] = entry[3];
             freeEntry[4] = entry[4];
             GString_ctor_fc640((GString*)(freeEntry + 5), entry + 5);
-            entry[4] = *(unsigned long long*)pair->unk00;
-            GString_assign_fd1f0(entry + 5, pair->unk08);
+            entry[4] = *(unsigned long long*)pair->key;
+            GString_assign_fd1f0(entry + 5, pair->text);
             entry[2] = freeIdx;
         } else {
             u64* prevNext = (u64*)(base + 0x10 + (naturalHash << 5));  // src: GUESS (medium)
@@ -78,8 +78,8 @@ insert:
             freeEntry[4] = entry[4];
             GString_ctor_fc640((GString*)(freeEntry + 5), entry + 5);
             *prevNext = freeIdx;
-            entry[4] = *(unsigned long long*)pair->unk00;
-            GString_assign_fd1f0(entry + 5, pair->unk08);
+            entry[4] = *(unsigned long long*)pair->key;
+            GString_assign_fd1f0(entry + 5, pair->text);
             entry[2] = 0xFFFFFFFFFFFFFFFFULL;
         }
         entry[3] = idx;

@@ -6,12 +6,12 @@
 namespace {
 // Struct_140a87870_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a87870_a2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* payload;                        // 00  src: GUESS (medium)
+    unsigned int typeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long comments;           // 10  src: GUESS (medium)
+    unsigned long long startOffset;           // 18  src: GUESS (low)
+    unsigned long long limitOffset;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a87870_a2) == 0x28, "Struct_140a87870_a2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140a87870_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a87870_node {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* keyString;                        // 20  src: GUESS (medium)
     unsigned int flags;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -43,11 +43,11 @@ extern "C" void* sub_140a87870(uint64_t* holder /* src: GUESS (medium) */, Struc
     uint32_t flags = node->flags;
     char* cstr;
     char* orig;
-    if ((flags & 3) != 0 && (orig = (char*)node->unk20) != nullptr) {
+    if ((flags & 3) != 0 && (orig = (char*)node->keyString) != nullptr) {
         cstr = Json_duplicateStringValue(orig, flags >> 2);
-        orig = (char*)node->unk20;
+        orig = (char*)node->keyString;
     } else {
-        cstr = (char*)node->unk20;
+        cstr = (char*)node->keyString;
         orig = cstr;
     }
 
@@ -60,28 +60,28 @@ extern "C" void* sub_140a87870(uint64_t* holder /* src: GUESS (medium) */, Struc
     }
     uint32_t combined = ((storage ^ flags2) & 3) ^ flags2;
 
-    result->unk10 = 0;
-    result->unk18 = 0;
-    result->unk20 = 0;
+    result->comments = 0;
+    result->startOffset = 0;
+    result->limitOffset = 0;
 
     if (cstr) {
         int32_t s = (int32_t)(combined << 30) >> 30;
-        *(uint8_t*)&result->unk08 = 4;
+        *(uint8_t*)&result->typeAndFlags = 4;
         if (s == 0) {
-            result->unk00 = cstr;
-            result->unk08 &= ~0x100u;
+            result->payload = cstr;
+            result->typeAndFlags &= ~0x100u;
             return result;
         }
-        result->unk08 |= 0x100u;
-        *(unsigned int**)&result->unk00 = Json_Value_duplicateAndPrefixStringValue(cstr, combined >> 2);
+        result->typeAndFlags |= 0x100u;
+        *(unsigned int**)&result->payload = Json_Value_duplicateAndPrefixStringValue(cstr, combined >> 2);
         if (s == 1) {
             free(cstr);
         }
         return result;
     } else {
-        *(uint8_t*)&result->unk08 = 2;
-        *(uint64_t*)&result->unk00 = combined;
-        result->unk08 &= ~0x100u;
+        *(uint8_t*)&result->typeAndFlags = 2;
+        *(uint64_t*)&result->payload = combined;
+        result->typeAndFlags &= ~0x100u;
         return result;
     }
 }

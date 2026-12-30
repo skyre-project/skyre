@@ -21,7 +21,7 @@ namespace {
 // Struct_141364560_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141364560_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141364560_c) == 0xC, "Struct_141364560_c layout");
 }
@@ -29,11 +29,11 @@ static_assert(sizeof(Struct_141364560_c) == 0xC, "Struct_141364560_c layout");
 namespace {
 // Struct_141364560_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141364560_v8 {
-    void* unk00;  // 00
+    void* begin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacityEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141364560_v8) == 0x28, "Struct_141364560_v8 layout");
 }
@@ -73,9 +73,9 @@ extern "C" void* sub_141364560(Struct_141364560_a1* self, void** sharedSession /
     url = (Struct_141364560_v8*)bnet_Url_ctor((char*)urlBuffer, str_ugcmodsV2Content_6);
     bnet_Url_AppendPath((char*)urlBuffer, (const char*)pathParts[0]);
     bnet_Url_AppendPath((char*)urlBuffer, str_mediaUpload);
-    unk00 = url->unk00;
-    if (url->unk10 == unk00)
-        unk00 = &url->unk20;
+    unk00 = url->begin;
+    if (url->capacityEnd == unk00)
+        unk00 = &url->inlineBuffer;
     bnet_Mods_MediaUploadRequest_Base_ctor(self, 0xA, unk00, 1, contentType, false, false);
     if (urlBuffer[0]) {
         f = (void (*)(void*))g_bnet_ModDetails_dtor_ptr;
@@ -92,7 +92,7 @@ extern "C" void* sub_141364560(Struct_141364560_a1* self, void** sharedSession /
     {
         Struct_141364560_c* c = (Struct_141364560_c*)sharedSession[1];
         if (c) {
-            _InterlockedIncrement((volatile long*)&c->unk08);
+            _InterlockedIncrement((volatile long*)&c->refCount);
             c = (Struct_141364560_c*)sharedSession[1];
         }
         copy[0] = sharedSession[0];

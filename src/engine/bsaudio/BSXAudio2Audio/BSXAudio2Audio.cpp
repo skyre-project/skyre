@@ -55,9 +55,9 @@ namespace {
 // Struct_140cd7bb0_DAT_1420cc368: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd7bb0_DAT_1420cc368 {
     float unk00;  // 00
-    int unk04;  // +04
-    int unk08;                          // 08
-    float unk0C;                        // 0C
+    int roomLevel;  // +04  src: GUESS (medium)
+    int roomHFLevel;                          // 08  src: GUESS (medium)
+    float roomRolloffFactor;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd7bb0_DAT_1420cc368) == 0x10, "Struct_140cd7bb0_DAT_1420cc368 layout");
 }
@@ -65,10 +65,10 @@ static_assert(sizeof(Struct_140cd7bb0_DAT_1420cc368) == 0x10, "Struct_140cd7bb0_
 namespace {
 // Struct_140cd7bb0_DAT_1420cc378: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd7bb0_DAT_1420cc378 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    int unk08;                          // 08
-    float unk0C;                        // 0C
+    float decayTime;                        // 00  src: GUESS (medium)
+    float decayHFRatio;                        // 04  src: GUESS (medium)
+    int reflectionLevel;                          // 08  src: GUESS (medium)
+    float reflectionDelay;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd7bb0_DAT_1420cc378) == 0x10, "Struct_140cd7bb0_DAT_1420cc378 layout");
 }
@@ -76,10 +76,10 @@ static_assert(sizeof(Struct_140cd7bb0_DAT_1420cc378) == 0x10, "Struct_140cd7bb0_
 namespace {
 // Struct_140cd7bb0_DAT_1420cc388: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd7bb0_DAT_1420cc388 {
-    int unk00;                          // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    int reverbLevel;                          // 00  src: GUESS (medium)
+    float reverbDelay;                        // 04  src: GUESS (medium)
+    float diffusion;                        // 08  src: GUESS (medium)
+    float density;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd7bb0_DAT_1420cc388) == 0x10, "Struct_140cd7bb0_DAT_1420cc388 layout");
 }
@@ -398,17 +398,17 @@ void BSXAudio2Audio::ApplyReverbType(BSIReverbType* reverbType /* src: GUESS (lo
     g_ReverbModCallback_OnProcessingPassEnd_int_2 = tickNow;
     ((Struct_140cd7bb0_DAT_1420cc368*)g_BSXAudio2Audio_float)->unk00 = 100.0f;
     g_ReverbModCallback_OnProcessingPassEnd_int = tickNow + tickLength;
-    ((Struct_140cd7bb0_DAT_1420cc368*)g_BSXAudio2Audio_float)->unk0C = 0.0f;  // RoomRolloffFactor (retail 0x1420cc374); it was written to +4 and overwritten
-    ((Struct_140cd7bb0_DAT_1420cc368*)g_BSXAudio2Audio_float)->unk04 = reverbType->vtbl->DoGetRoomLevel(reverbType);
-    ((Struct_140cd7bb0_DAT_1420cc368*)g_BSXAudio2Audio_float)->unk08 = reverbType->vtbl->DoGetRoomHFLevel(reverbType);
-    ((Struct_140cd7bb0_DAT_1420cc378*)g_BSXAudio2Audio_ApplyReverbType_float)->unk00 = reverbType->vtbl->DoGetDecayTime(reverbType);
-    ((Struct_140cd7bb0_DAT_1420cc378*)g_BSXAudio2Audio_ApplyReverbType_float)->unk04 = reverbType->vtbl->DoGetDecayHFRatio(reverbType);
-    ((Struct_140cd7bb0_DAT_1420cc378*)g_BSXAudio2Audio_ApplyReverbType_float)->unk08 = reverbType->vtbl->DoGetReflectionLevel(reverbType);
-    ((Struct_140cd7bb0_DAT_1420cc378*)g_BSXAudio2Audio_ApplyReverbType_float)->unk0C = reverbType->vtbl->DoGetReflectionDelay(reverbType);
-    ((Struct_140cd7bb0_DAT_1420cc388*)g_BSXAudio2Audio_ApplyReverbType_vector)->unk00 = reverbType->vtbl->DoGetReverbLevel(reverbType);
-    ((Struct_140cd7bb0_DAT_1420cc388*)g_BSXAudio2Audio_ApplyReverbType_vector)->unk04 = reverbType->vtbl->DoGetReverbDelay(reverbType);
-    ((Struct_140cd7bb0_DAT_1420cc388*)g_BSXAudio2Audio_ApplyReverbType_vector)->unk08 = reverbType->vtbl->DoGetDiffusion(reverbType);
-    ((Struct_140cd7bb0_DAT_1420cc388*)g_BSXAudio2Audio_ApplyReverbType_vector)->unk0C = reverbType->vtbl->DoGetDensity(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc368*)g_BSXAudio2Audio_float)->roomRolloffFactor = 0.0f;  // RoomRolloffFactor (retail 0x1420cc374); it was written to +4 and overwritten
+    ((Struct_140cd7bb0_DAT_1420cc368*)g_BSXAudio2Audio_float)->roomLevel = reverbType->vtbl->DoGetRoomLevel(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc368*)g_BSXAudio2Audio_float)->roomHFLevel = reverbType->vtbl->DoGetRoomHFLevel(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc378*)g_BSXAudio2Audio_ApplyReverbType_float)->decayTime = reverbType->vtbl->DoGetDecayTime(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc378*)g_BSXAudio2Audio_ApplyReverbType_float)->decayHFRatio = reverbType->vtbl->DoGetDecayHFRatio(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc378*)g_BSXAudio2Audio_ApplyReverbType_float)->reflectionLevel = reverbType->vtbl->DoGetReflectionLevel(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc378*)g_BSXAudio2Audio_ApplyReverbType_float)->reflectionDelay = reverbType->vtbl->DoGetReflectionDelay(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc388*)g_BSXAudio2Audio_ApplyReverbType_vector)->reverbLevel = reverbType->vtbl->DoGetReverbLevel(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc388*)g_BSXAudio2Audio_ApplyReverbType_vector)->reverbDelay = reverbType->vtbl->DoGetReverbDelay(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc388*)g_BSXAudio2Audio_ApplyReverbType_vector)->diffusion = reverbType->vtbl->DoGetDiffusion(reverbType);
+    ((Struct_140cd7bb0_DAT_1420cc388*)g_BSXAudio2Audio_ApplyReverbType_vector)->density = reverbType->vtbl->DoGetDensity(reverbType);
     g_BSXAudio2Audio_ApplyReverbType_float_2 = reverbType->vtbl->DoGetHFReference(reverbType);
 }
 

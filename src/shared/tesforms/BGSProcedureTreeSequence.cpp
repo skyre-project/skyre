@@ -25,7 +25,7 @@ namespace {
 // Struct_14048b360_arContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14048b360_arContext {
     unsigned char _pad_0[0x21];
-    signed char unk21;  // 21
+    signed char isReevaluating;  // 21  src: GUESS (low)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_14048b360_p1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14048b360_p1 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long package;  // 10  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_14048b360_arContext_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14048b360_arContext_b {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_14048b360_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048b360_actor {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14048b360_actor) == 0x100, "Struct_14048b360_actor layout");
 }
@@ -59,7 +59,7 @@ namespace {
 struct Struct_14048b360_state {
     unsigned long long params;          // 00  // src: FO4_PDB (confidence: medium) (BGSProcessContext::rParams)
     unsigned long long execState;       // 08  // src: FO4_PDB (confidence: medium) (BGSProcessContext::rExecState)
-    unsigned int unk10;                 // 10
+    unsigned int childIndex;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14048b360_state) == 0x18, "Struct_14048b360_state layout");
@@ -108,10 +108,10 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     Struct_14048b360_state* state = (Struct_14048b360_state*)arContext[1];  // src: GUESS (medium)
     BGSProcedureTreeProcedure* node = nullptr;  // src: GUESS (medium)
     u64 actor = **arContext;  // src: GUESS (medium)
-    PackageProcedureNodeState* pkgInfo = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048b360_actor*)actor)->unkF8);  // src: GUESS (low)
+    PackageProcedureNodeState* pkgInfo = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048b360_actor*)actor)->currentProcess);  // src: GUESS (low)
     u64 pkgSub = pkgInfo ? (u64)pkgInfo->package : 0;  // src: GUESS (low)
 
-    if ((u64)state->execState != 0 && ((Struct_14048b360_arContext*)(*arContext))->unk21 == 0) {
+    if ((u64)state->execState != 0 && ((Struct_14048b360_arContext*)(*arContext))->isReevaluating == 0) {
         uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeOneChildExecState_vtbl**)state)->QNodeIndex)((char*)state);  // src: GUESS (low)
         node = (BGSProcedureTreeProcedure*)((char**)this->children.data)[idx];
     } else {
@@ -122,7 +122,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
         ConditionCheckParams_InitFromForm((char*)&params, ((Struct_BGSProcedureTreeSequence_quest*)((Struct_BGSProcedureTreeSequence_context*)rootContext)->unk18)->unk08);
         u64* subjectContext = *arContext;  // src: GUESS (low)
         uint32_t rem = count;  // src: GUESS (low)
-        params.f[6] = ((Struct_14048b360_p1*)subjectContext)->unk10;
+        params.f[6] = ((Struct_14048b360_p1*)subjectContext)->package;
         params.f[4] = subjectContext[0];
         uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeOneChildExecState_vtbl**)state)->QNodeIndex)((char*)state);  // src: GUESS (low)
         if (count != 0) {
@@ -131,7 +131,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
                 if (cur->Validate(arContext)) {
                     if (TESCondition_IsTrue_a6e70(&cur->conditions[0], &params)) {
                         node = cur;
-                        state->unk10 = idx;
+                        state->childIndex = idx;
                         break;
                     }
                 }
@@ -154,12 +154,12 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
         BGSProcedureTreeOneChildExecState_SetChildState((char*)state, 0, arContext);
         if ((this->isRepeating & 1) == 0)
             BGSProcessContext_SetNodeFailed((char*)arContext);
-        state->unk10 = 0;
+        state->childIndex = 0;
         return;
     }
 
     u64 subState = state->execState;  // src: GUESS (low)
-    uint8_t flag21 = ((Struct_14048b360_arContext*)(*arContext))->unk21;  // src: GUESS (low)
+    uint8_t flag21 = ((Struct_14048b360_arContext*)(*arContext))->isReevaluating;  // src: GUESS (low)
     if (subState == 0) {
         u64 res = ((u64(*)(char*))(*(const IProcedureTreeItem_vtbl**)node)->CreateExecState)((char*)node);  // src: GUESS (low)
         BGSProcedureTreeOneChildExecState_SetChildState((char*)state, res, arContext);
@@ -177,7 +177,7 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
     stepArgs.unk12 = successCompletes;
     ((void (*)(char*, StepArgs*))(*(const IProcedureTreeItem_vtbl**)node)->Process)((char*)node, &stepArgs);
 
-    PackageProcedureNodeState* pkgInfoAfter = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048b360_arContext_b*)(**arContext))->unkF8);  // src: GUESS (low)
+    PackageProcedureNodeState* pkgInfoAfter = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048b360_arContext_b*)(**arContext))->currentProcess);  // src: GUESS (low)
     u64 pkgSubAfter = pkgInfoAfter ? (u64)pkgInfoAfter->package : 0;  // src: GUESS (low)
 
     if (pkgInfoAfter == pkgInfo && pkgSubAfter == pkgSub && (uint8_t)stepArgs.unk10 != 0) {
@@ -189,14 +189,14 @@ void BGSProcedureTreeSequence::Process(uint64_t** arContext /* name src: FO4_PDB
             nextIdx = 0;
         }
         if (cont) {
-            AIProcess_SetSandboxLocation(*(char**)&((Struct_14048b360_arContext_b*)(**arContext))->unkF8, nullptr);
+            AIProcess_SetSandboxLocation(*(char**)&((Struct_14048b360_arContext_b*)(**arContext))->currentProcess, nullptr);
             BGSProcedureTreeOneChildExecState_SetChildState((char*)state, 0, arContext);
-            state->unk10 = nextIdx;
+            state->childIndex = nextIdx;
         } else {
             BGSProcessContext_SetNodeSucceeded(arContext);
         }
         if (resetIdx) {
-            state->unk10 = 0;
+            state->childIndex = 0;
         }
     }
 }

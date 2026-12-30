@@ -16,8 +16,8 @@ namespace {
 // Struct_140cd1850_entryCur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd1850_entryCur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* sound;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd1850_entryCur) == 0x18, "Struct_140cd1850_entryCur layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140cd1850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd1850_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* entryArray;  // 20  src: GUESS (low)
 };
@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_140cd1850_self) == 0x28, "Struct_140cd1850_self layo
 namespace {
 // Struct_140cd1850_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd1850_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* soundState;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd1850_node) == 0x18, "Struct_140cd1850_node layout");
@@ -69,11 +69,11 @@ struct Struct_140cd1850_target {
     unsigned int identifier;                 // 00  src: GUESS (low)
     float scale;                        // 04  src: GUESS (low)
     unsigned int volumeBits;                 // 08  src: GUESS (low)
-    unsigned int unk0C;                 // 0C
+    unsigned int soundType;                 // 0C  src: GUESS (medium)
     unsigned int fieldC;                 // 10  src: GUESS (low)
     unsigned char unk14;                // 14
     unsigned char _pad_15[0x3];
-    unsigned int unk18;  // 18
+    unsigned int playbackPosition;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140cd1850_target) == 0x20, "Struct_140cd1850_target layout");
@@ -91,23 +91,23 @@ extern "C" long long sub_140cd1850(Struct_140cd1850_self* ownerHandle /* src: GU
     char* entryArray = (char*)self->entryArray;  // src: GUESS (low)
     if (entryArray) {
         entryCur = (Struct_140cd1850_entryCur*)entryArray;
-        entryBegin = (char*)ARRAY_ELEMENT(Struct_140cd1850_entryArray_el, entryArray, self->unk04);
+        entryBegin = (char*)ARRAY_ELEMENT(Struct_140cd1850_entryArray_el, entryArray, self->capacity);
         do {
             if ((char*)entryCur >= entryBegin)
                 break;
-            if (entryCur->unk10)
+            if (entryCur->next)
                 found = 1;
             else
                 ++entryCur;
         } while (!found);
-        entryEnd = (char*)ARRAY_ELEMENT(Struct_140cd1850_entryArray_el, entryArray, self->unk04);
+        entryEnd = (char*)ARRAY_ELEMENT(Struct_140cd1850_entryArray_el, entryArray, self->capacity);
         entryEndCopy = entryEnd;
     }
     if ((char*)entryCur == entryEnd)
         return 1;
     do {
         // record pointer stored at entry+8; skip records with flag 0x1000 set
-        BSGameSound* record = (BSGameSound*)entryCur->unk08;  // src: GUESS (medium)
+        BSGameSound* record = (BSGameSound*)entryCur->sound;  // src: GUESS (medium)
         if (!(record->flags & 0x1000)) {
             BSAudioManager* manager = (BSAudioManager*)tManagerInstanceS;  // src: GUESS (medium)
             unsigned hash;  // src: GUESS (medium)
@@ -116,23 +116,23 @@ extern "C" long long sub_140cd1850(Struct_140cd1850_self* ownerHandle /* src: GU
             if (buckets) {
                 Struct_140cd1850_node* node = ARRAY_ELEMENT(Struct_140cd1850_node, buckets, (hash & (manager->stateMap.capacity - 1)));  // src: GUESS (medium)
                 if (node->next) {
-                    while (node->unk00 != *(unsigned*)entryCur) {
+                    while (node->key != *(unsigned*)entryCur) {
                         node = (Struct_140cd1850_node*)node->next;
                         if ((char*)node == (char*)manager->stateMap.sentinel)
                             goto LABEL_17;
                     }
-                    Struct_140cd1850_target* target = (Struct_140cd1850_target*)node->unk08;  // src: GUESS (medium)
+                    Struct_140cd1850_target* target = (Struct_140cd1850_target*)node->soundState;  // src: GUESS (medium)
                     unsigned fieldC = record->durationMilliseconds;  // src: GUESS (low)
                     unsigned kind = record->soundType;  // src: GUESS (low)
                     unsigned volumeBits = *(unsigned int*)&record->volume;  // src: GUESS (low)
                     unsigned identifier = record->soundID;  // src: GUESS (low)
                     bool flag20 = (record->flags & 0x20) != 0;  // src: GUESS (medium)
                     float scale = (float)record->frequency * 0.01f;  // src: GUESS (medium)
-                    target->unk18 = record->GetCurrentPlaybackPosition();
+                    target->playbackPosition = record->GetCurrentPlaybackPosition();
                     target->scale = scale;
                     target->volumeBits = volumeBits;
                     target->identifier = identifier;
-                    target->unk0C = kind;
+                    target->soundType = kind;
                     target->fieldC = fieldC;
                     target->unk14 = flag20;
                 }
@@ -142,7 +142,7 @@ extern "C" long long sub_140cd1850(Struct_140cd1850_self* ownerHandle /* src: GU
         }
         do
             ++entryCur;
-        while ((char*)entryCur < entryBegin && !entryCur->unk10);
+        while ((char*)entryCur < entryBegin && !entryCur->next);
     } while ((char*)entryCur != entryEnd);
     return 1;
 }

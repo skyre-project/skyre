@@ -9,9 +9,9 @@ namespace {
 // Struct_1410687e0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410687e0_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* reference;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
-    long long unk38;  // 38
+    long long next;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410687e0_slot) == 0x40, "Struct_1410687e0_slot layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_1410687e0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410687e0_block {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* reference;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
-    long long unk38;  // 38
+    long long next;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410687e0_block) == 0x40, "Struct_1410687e0_block layout");
 }
@@ -31,11 +31,11 @@ namespace {
 // Struct_1410687e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410687e0_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int lastFreeIndex;                          // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410687e0_self) == 0x28, "Struct_1410687e0_self layout");
 }
@@ -44,16 +44,16 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1410687e0(Struct_1410687e0_self* self /* src: GUESS (low) */, void (*releaseFn)(void*, void*) /* src: GUESS (medium) */, bool freeBlock /* src: GUESS (medium) */) {
-    Struct_1410687e0_slot* slot = (Struct_1410687e0_slot*)self->unk20;  // src: GUESS (medium) slot array base
+    Struct_1410687e0_slot* slot = (Struct_1410687e0_slot*)self->entries;  // src: GUESS (medium) slot array base
     if (slot) {
-        int count = self->unk04;  // src: GUESS (medium) slot count
+        int count = self->capacity;  // src: GUESS (medium) slot count
         if (count) {
             do {
                 --count;
-                if (slot->unk38) {
-                    releaseFn(slot, &slot->unk08);
-                    slot->unk38 = 0;
-                    NiRefObject* handle = (NiRefObject*)*(volatile char**)&slot->unk08;  // src: GUESS (medium) refcounted handle
+                if (slot->next) {
+                    releaseFn(slot, &slot->reference);
+                    slot->next = 0;
+                    NiRefObject* handle = (NiRefObject*)*(volatile char**)&slot->reference;  // src: GUESS (medium) refcounted handle
                     if (handle) {
                         // Drop the refcount; the last reference destroys the object via its vtable.
                         if (_InterlockedExchangeAdd((volatile long*)&handle->_refCount, -1) == 1)
@@ -62,21 +62,21 @@ extern "C" void sub_1410687e0(Struct_1410687e0_self* self /* src: GUESS (low) */
                 }
                 ++slot;
             } while (count);
-            count = self->unk04;
+            count = self->capacity;
         }
         if (freeBlock) {
-            Struct_1410687e0_block* block = (Struct_1410687e0_block*)self->unk20;  // src: GUESS (medium) block to free
+            Struct_1410687e0_block* block = (Struct_1410687e0_block*)self->entries;  // src: GUESS (medium) block to free
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(block, false);
-            self->unk04 = 0;
-            self->unk20 = 0;
+            self->capacity = 0;
+            self->entries = 0;
             count = 0;
         }
-        self->unk08 = count;
-        self->unk0C = count;
+        self->freeCount = count;
+        self->lastFreeIndex = count;
     } else {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->lastFreeIndex = 0;
     }
 }

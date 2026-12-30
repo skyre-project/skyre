@@ -35,9 +35,9 @@ namespace {
 // Struct_14045c850_guidBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045c850_guidBytes {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned int guidMiddle;                 // 04  src: GUESS (low)
+    unsigned short guidShortLow;               // 08  src: GUESS (low)
+    unsigned short guidShortHigh;               // 0A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045c850_guidBytes) == 0xC, "Struct_14045c850_guidBytes layout");
 }
@@ -482,18 +482,18 @@ bool TESFile::ReadGUID(void* guid /* src: GUESS (medium) */) {
     if (this->isBigEndian && this->actualChunkSize < 0x10u) {
         Struct_14045c850_guidBytes* guidBytes = (Struct_14045c850_guidBytes*)guid;  // src: GUESS (medium)
         *(unsigned*)(guidBytes) = _byteswap_ulong(*(unsigned*)(guidBytes));
-        guidBytes->unk04 = _byteswap_ulong(guidBytes->unk04);
-        guidBytes->unk08 = _rotr16(guidBytes->unk08, 8);
-        guidBytes->unk0A = _rotr16(guidBytes->unk0A, 8);
+        guidBytes->guidMiddle = _byteswap_ulong(guidBytes->guidMiddle);
+        guidBytes->guidShortLow = _rotr16(guidBytes->guidShortLow, 8);
+        guidBytes->guidShortHigh = _rotr16(guidBytes->guidShortHigh, 8);
     }
     bool readOk = this->ReadData(guid, 0x10u);  // src: GUESS (high)
     // Big-endian files: swap the 16 bytes just read into native byte order.
     if (this->isBigEndian) {
         Struct_14045c850_guidBytes* guidBytes = (Struct_14045c850_guidBytes*)guid;  // src: GUESS (medium)
         *(unsigned*)(guidBytes) = _byteswap_ulong(*(unsigned*)(guidBytes));
-        guidBytes->unk04 = _byteswap_ulong(guidBytes->unk04);
-        guidBytes->unk08 = _rotr16(guidBytes->unk08, 8);
-        guidBytes->unk0A = _rotr16(guidBytes->unk0A, 8);
+        guidBytes->guidMiddle = _byteswap_ulong(guidBytes->guidMiddle);
+        guidBytes->guidShortLow = _rotr16(guidBytes->guidShortLow, 8);
+        guidBytes->guidShortHigh = _rotr16(guidBytes->guidShortHigh, 8);
     }
     return readOk;  // src: GUESS (low)
 }

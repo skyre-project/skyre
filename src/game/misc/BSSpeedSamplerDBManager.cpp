@@ -29,8 +29,8 @@ struct Struct_FindInt_data_el {
 namespace {
 // Struct_140bdd870_pts_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140bdd870_pts_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float outputSpeed;                        // 00  src: GUESS (medium)
+    float inputSpeed;                        // 04  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_140bdd870_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdd870_q {
     unsigned char _pad_0[0x1F0];
-    unsigned long long unk1F0;  // 1F0
+    unsigned long long databaseKey;  // 1F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdd870_q) == 0x1F8, "Struct_140bdd870_q layout");
 }
@@ -71,7 +71,7 @@ struct Struct_140bdd870_rec {
     unsigned char _pad_0[0x8];
     Struct_140bdd870_rec* pts;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bdd870_rec) == 0x20, "Struct_140bdd870_rec layout");
@@ -274,34 +274,34 @@ float BSSpeedSamplerDBManager::QuerySpeedImpl(void** objRef /* src: GUESS (mediu
     if (!v) return queryValue;
     Struct_140bdd870_q* q = v->unk30;  // src: GUESS (medium)
     if (!q) return queryValue;
-    if (!BSTHashMap_Lookup_ddec0(&this->speedSampleMap, &q->unk1F0, &h.p) || !bUseSpeedSampler_Animation) return queryValue;
+    if (!BSTHashMap_Lookup_ddec0(&this->speedSampleMap, &q->databaseKey, &h.p) || !bUseSpeedSampler_Animation) return queryValue;
 
     Struct_140bdd870_rec* tab = (Struct_140bdd870_rec*)h.p;  // src: GUESS (medium)
-    unsigned idx = FindInt((char*)tab->pts, tab->unk18, recKey);  // src: GUESS (medium)
-    if (idx == 0xFFFFFFFFu || idx >= tab->unk18) return queryValue;
+    unsigned idx = FindInt((char*)tab->pts, tab->entryCount, recKey);  // src: GUESS (medium)
+    if (idx == 0xFFFFFFFFu || idx >= tab->entryCount) return queryValue;
 
     Struct_140bdd870_rec* rec = &tab->pts[(unsigned long long)idx];  // src: GUESS (medium)
-    unsigned entryCount = rec->unk18;  // src: GUESS (medium)
+    unsigned entryCount = rec->entryCount;  // src: GUESS (medium)
     unsigned entryIndex = FindFloat<0x20, 0>((char*)rec->pts, entryCount, entKey);  // src: GUESS (medium)
     if (entryIndex == 0xFFFFFFFFu || entryIndex == entryCount) entryIndex = 0;
     if (entryIndex >= entryCount) return queryValue;
 
     Struct_140bdd870_rec* ent = &rec->pts[(unsigned long long)entryIndex];  // src: GUESS (medium)
-    unsigned pointCount = ent->unk18;  // src: GUESS (medium)
+    unsigned pointCount = ent->entryCount;  // src: GUESS (medium)
     char* pts = (char*)ent->pts;  // src: GUESS (medium)
     unsigned pointIndex = FindFloat<8, 4>(pts, pointCount, queryValue);  // src: GUESS (medium)
     if (pointIndex == 0xFFFFFFFFu) return queryValue;
-    if (pointIndex >= ent->unk18) return queryValue;
+    if (pointIndex >= ent->entryCount) return queryValue;
 
     pts = (char*)ent->pts;
-    float k = ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)pointIndex].unk04;  // src: GUESS (medium)
-    float kprev = pointIndex ? ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)(pointIndex - 1)].unk04 : 0.0f;  // src: GUESS (medium)
+    float k = ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)pointIndex].inputSpeed;  // src: GUESS (medium)
+    float kprev = pointIndex ? ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)(pointIndex - 1)].inputSpeed : 0.0f;  // src: GUESS (medium)
     float t = 1.0f;  // src: GUESS (medium)
     float d = k - kprev;  // src: GUESS (medium)
     float ad = d < 0 ? -d : d;  // src: GUESS (medium)
     if (ad > 1.1920928955078125e-07f) t = (k - queryValue) / d;
-    float vprev = pointIndex ? ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)(pointIndex - 1)].unk00 : 0.0f;  // src: GUESS (medium)
-    return (1.0f - t) * ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)pointIndex].unk00 + vprev * t;
+    float vprev = pointIndex ? ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)(pointIndex - 1)].outputSpeed : 0.0f;  // src: GUESS (medium)
+    return (1.0f - t) * ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)pointIndex].outputSpeed + vprev * t;
 }
 
 // sub_140bdde60  name: BSSpeedSamplerDBManager::~BSSpeedSamplerDBManager  // src: GUESS (confidence: medium) (resets vftable, tears down sub-object at +0x18, conditionally frees 0x48 bytes on flag&1)

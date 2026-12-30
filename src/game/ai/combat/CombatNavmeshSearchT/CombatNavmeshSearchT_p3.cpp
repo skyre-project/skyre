@@ -121,10 +121,10 @@ static_assert(sizeof(Struct_1408bf010_edgeRef) == 0x20, "Struct_1408bf010_edgeRe
 namespace {
 // Struct_1408ca490_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ca490_v26 {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmesh;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edgeIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1408ca490_v26) == 0x18, "Struct_1408ca490_v26 layout");
@@ -147,8 +147,8 @@ struct Struct_1408bf010_node;
 namespace {
 // Struct_1408ca490_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408ca490_entry {
-    unsigned long long unk00;           // 00
-    Struct_1408bf010_node* unk08;       // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    Struct_1408bf010_node* node;       // 08  src: GUESS (medium)
     Struct_1408ca490_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ca490_entry) == 0x18, "Struct_1408ca490_entry layout");
@@ -382,13 +382,13 @@ namespace {
 // Struct_1408e1f70_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e1f70_src {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08
-    long long unk28;                    // 28
-    unsigned short unk30;               // 30
+    unsigned char location[0x20];          // 08  src: GUESS (medium)
+    long long parentNavmesh;                    // 28  src: GUESS (medium)
+    unsigned short parentTriangle;               // 30  src: GUESS (medium)
     unsigned char _pad_32[0x6];
-    unsigned int unk38;  // 38
+    unsigned int parentEdge;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xC];
-    long long unk48;  // 48
+    long long parentNode;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e1f70_src) == 0x50, "Struct_1408e1f70_src layout");
 }
@@ -396,12 +396,12 @@ namespace {
 // Struct_1408e1f70_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e1f70_dst {
     unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
-    unsigned short unk30;               // 30
+    long long parentNavmesh;                    // 28  src: GUESS (medium)
+    unsigned short parentTriangle;               // 30  src: GUESS (medium)
     unsigned char _pad_32[0x6];
-    unsigned int unk38;  // 38
+    unsigned int parentEdge;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xC];
-    long long unk48;  // 48
+    long long parentNode;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e1f70_dst) == 0x50, "Struct_1408e1f70_dst layout");
 }
@@ -722,7 +722,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                                 if (foundIdx != 0xFFFFFFFF)
                                     goto skip_candidate;
                                 Struct_1408ca490_v26* filterEntry = &((Struct_1408ca490_v26*)blockedList->data)[filterIndex];
-                                bool match = (filterEntry->unk00 == e_mesh && filterEntry->unk08 == e_tri && filterEntry->unk10 == e_edge);
+                                bool match = (filterEntry->navmesh == e_mesh && filterEntry->triangleIndex == e_tri && filterEntry->edgeIndex == e_edge);
                                 foundIdx = match ? filterIndex : 0xFFFFFFFF;
                                 ++filterIndex;
                             } while (filterIndex < filterCount);
@@ -813,8 +813,8 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
                     if (entry->next != 0) {
                         uint64_t* sentinel = (uint64_t*)this->nodeMapSentinel;
                         while (true) {
-                            if (entry->unk00 == key) {
-                                node = entry->unk08;
+                            if (entry->key == key) {
+                                node = entry->node;
                                 if (node->totalCost > totalCost) {
                                     uint64_t* prev = (uint64_t*)node->prevLink;
                                     if (prev)
@@ -1094,13 +1094,13 @@ float* CombatNavmeshSearchT::UpdateOrAddNode(long long key, CombatNavSearchSourc
 char* CombatNavmeshSearchT::CopyFrom(void* src__p) {
     SKD_FN(1408e1f70);
     Struct_1408e1f70_src* src /* src: GUESS (medium) */ = (Struct_1408e1f70_src*)src__p;
-    BSTScrapArray_Push_e9760((NavmeshPathResult*)&this->waypointArray, &src->unk08);
+    BSTScrapArray_Push_e9760((NavmeshPathResult*)&this->waypointArray, &src->location);
     sub_1404f0a60(this);
     // retail: xorps xmm2,xmm2 (third argument = 0.0f)
-    Struct_1408e1f70_dst* dst = (Struct_1408e1f70_dst*)((char* (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)this)->AddStartNode)(this, &src->unk08, 0.0f);  // src: GUESS (medium)
-    dst->unk48 = src->unk48;
-    dst->unk28 = src->unk28;
-    dst->unk30 = src->unk30;
-    dst->unk38 = src->unk38;
+    Struct_1408e1f70_dst* dst = (Struct_1408e1f70_dst*)((char* (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)this)->AddStartNode)(this, &src->location, 0.0f);  // src: GUESS (medium)
+    dst->parentNode = src->parentNode;
+    dst->parentNavmesh = src->parentNavmesh;
+    dst->parentTriangle = src->parentTriangle;
+    dst->parentEdge = src->parentEdge;
     return (char*)dst;  // src: GUESS (low)
 }

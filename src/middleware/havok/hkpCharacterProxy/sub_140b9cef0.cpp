@@ -17,7 +17,7 @@ namespace {
 // Struct_140b9cef0_unk80: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b9cef0_unk80 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9cef0_unk80) == 0x18, "Struct_140b9cef0_unk80 layout");
 }
@@ -27,26 +27,26 @@ namespace {
 // field names: those of hkpCharacterProxy at the same offsets
 struct Struct_140b9cef0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char entityListenerVtable;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
-    unsigned char unk18;  // 18
+    unsigned char phantomListenerVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_19[0xF];
-    int unk28;  // 28
+    int contactCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     void* bodies;                        // 30
-    int unk38;                          // 38
+    int bodyCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    long long unk40;                    // 40
-    int unk48;                          // 48
+    long long phantoms;                    // 40  src: GUESS (medium)
+    int phantomCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x14];
-    unsigned char unk60;  // 60
+    unsigned char velocity;  // 60  src: GUESS (medium)
     unsigned char _pad_61[0xF];
     unsigned char unk70;  // 70
     unsigned char _pad_71[0xF];
     void* shapePhantom;                        // 80
     int dynamicFriction;                          // 88
     int staticFriction;                          // 8C
-    unsigned char unk90;                // 90
+    unsigned char upVector;                // 90  src: GUESS (medium)
     unsigned char _pad_91[0xF];
     int extraUpStaticFriction;                          // A0
     int extraDownStaticFriction;                          // A4
@@ -84,7 +84,7 @@ extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* val /* src: GUESS (medium) */
     if (oldShape)
         hkReferencedObject_RemoveReference((RefObj*)oldShape);
 
-    *(__m128*)&val->unk60 = *(__m128*)((unsigned char*)&cinfo->velocity);
+    *(__m128*)&val->velocity = *(__m128*)((unsigned char*)&cinfo->velocity);
     val->dynamicFriction = *(int*)&cinfo->dynamicFriction;
     val->staticFriction = *(int*)&cinfo->staticFriction;
     val->keepContactTolerance = *(int*)&cinfo->keepContactTolerance;
@@ -117,33 +117,33 @@ extern "C" void sub_140b9cef0(Struct_140b9cef0_a1* val /* src: GUESS (medium) */
     t1 = _mm_mul_ss(t1, _mm_sub_ss(c3, t2));
     __m128 invUpLen = _mm_andnot_ps(mask, t1);
     invUpLen = _mm_shuffle_ps(invUpLen, invUpLen, 0);
-    *(__m128*)&val->unk90 = _mm_mul_ps(invUpLen, upVec);
+    *(__m128*)&val->upVector = _mm_mul_ps(invUpLen, upVec);
 
-    if (((Struct_140b9cef0_unk80*)val->shapePhantom)->unk10)
+    if (((Struct_140b9cef0_unk80*)val->shapePhantom)->world)
         sub_140b9dda0((char*)val, (char*)((Struct_140b9cef0_a2_2*)cinfo)->unk10);
 
     *(__m128*)&val->unk70 = _mm_setzero_ps();
-    if (val->unk38 > 0) {
+    if (val->bodyCount > 0) {
         long long off = 0;
         int i = 0;
         do {
-            hkpEntity_removeEntityListener(*(char**)((char*)val->bodies + off), &val->unk10);
+            hkpEntity_removeEntityListener(*(char**)((char*)val->bodies + off), &val->entityListenerVtable);
             i++;
             off += 8;
-        } while (i < val->unk38);
+        } while (i < val->bodyCount);
     }
-    val->unk38 = 0;
-    if (val->unk48 > 0) {
+    val->bodyCount = 0;
+    if (val->phantomCount > 0) {
         long long off = 0;
         int i = 0;
         do {
-            hkpPhantom_removePhantomListener(*(char**)(off + val->unk40), &val->unk18);
+            hkpPhantom_removePhantomListener(*(char**)(off + val->phantoms), &val->phantomListenerVtable);
             i++;
             off += 8;
-        } while (i < val->unk48);
+        } while (i < val->phantomCount);
     }
-    val->unk48 = 0;
-    val->unk28 = 0;
+    val->phantomCount = 0;
+    val->contactCount = 0;
 
     hkpWorldObject* worldObj = (hkpWorldObject*)val->shapePhantom;
     if (worldObj->properties.size > 0) {

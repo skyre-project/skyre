@@ -6,15 +6,15 @@ namespace {
 // Struct_140df9dd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df9dd0_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* context;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
+    void* parentManager;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned int unk40;                 // 40
+    unsigned int scaleFactor;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x8];
     int unk4C;                          // 4C
     void* unk50;                        // 50
@@ -28,17 +28,17 @@ extern "C" void GFxFontManager_commonInit(void*);  // 140dfc5a0
 
 extern "C" void* sub_140df9dd0(Struct_140df9dd0_self* self, void* contextArg /* src: GUESS (medium) */, void* parentArg /* src: GUESS (medium) */) {
     self->unk00 = vtbl_1418ef390;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->unk00 = vtbl_141a3c438;
     self->unk10 = 0;
     self->unk30 = 0;
     GString_ctor_fc9d0(&self->unk38);
-    self->unk40 = 0x3F800000u;
+    self->scaleFactor = 0x3F800000u;
     self->unk4C = 0x10;
     self->unk50 = 0;
     self->unk18 = 0;
     self->context = contextArg;
-    self->unk28 = parentArg;
+    self->parentManager = parentArg;
     GFxFontManager_commonInit(self);
     return self;
 }

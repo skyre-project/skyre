@@ -92,7 +92,7 @@ namespace {
 // Struct_140fcca40_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcca40_entry {
     unsigned char _pad_0[0x2C];
-    int unk2C;  // 2C
+    int actionType;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fcca40_entry) == 0x30, "Struct_140fcca40_entry layout");
 }
@@ -100,18 +100,18 @@ namespace {
 // Struct_140fcca40_rect: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fcca40_rect {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char position[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char velocity[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fcca40_rect) == 0x28, "Struct_140fcca40_rect layout");
 }
 namespace {
 // Struct_140fcca40_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fcca40_chain {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    int unk10;                          // 10
+    unsigned int capacity;                 // 0C  src: GUESS (low)
+    int count;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fcca40_chain) == 0x18, "Struct_140fcca40_chain layout");
@@ -262,9 +262,9 @@ __int64 BSCurrent__ActionArray::Do(void* rect__p) {
     __m128 defaultVec = *(const __m128*)kVec4_Zero_copy3;  // src: GUESS (low)
     unsigned char anyHit = 0;  // src: GUESS (medium)
     __m128 boundMin = *(const __m128*)kVec4_Zero_copy3;  // src: GUESS (low)
-    __m128* entry = (__m128*)chain->unk00;  // src: GUESS (medium)
+    __m128* entry = (__m128*)chain->entries;  // src: GUESS (medium)
     __m128 boundMax = *(const __m128*)kVec4_Zero_copy3;  // src: GUESS (low)
-    int remaining = chain->unk10;  // src: GUESS (medium)
+    int remaining = chain->count;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x20..0x40 {minCorner +0x0, maxCorner +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x20];
     using slf_v17_t0 = __m128;
@@ -282,9 +282,9 @@ __int64 BSCurrent__ActionArray::Do(void* rect__p) {
                 break;
             anyHit |= sub_140fcbad0(entry, rect, &minCorner);
             // next entry = entry + table[entry->+0x2c] * 16, valid only if inside the chain
-            uintptr_t nextEntry = (uintptr_t)&entry[((int*)BSCurrent_Action_Size)[((Struct_140fcca40_entry*)entry)->unk2C]];  // src: GUESS (medium)
+            uintptr_t nextEntry = (uintptr_t)&entry[((int*)BSCurrent_Action_Size)[((Struct_140fcca40_entry*)entry)->actionType]];  // src: GUESS (medium)
             entry = nullptr;
-            if (nextEntry < (uintptr_t)chain->unk00 + 0x10ull * (unsigned long long)chain->unk0C)
+            if (nextEntry < (uintptr_t)chain->entries + 0x10ull * (unsigned long long)chain->capacity)
                 entry = (__m128*)nextEntry;
         } while (remaining);
         boundMax = maxCorner;
@@ -293,16 +293,16 @@ __int64 BSCurrent__ActionArray::Do(void* rect__p) {
     }
     s64 result = anyHit;
     if (anyHit) {
-        __m128 offsetVec = *(__m128*)rect->unk10;  // src: GUESS (medium)
+        __m128 offsetVec = *(__m128*)rect->position;  // src: GUESS (medium)
         __m128 eqMin = _mm_cmpeq_ps(defaultVec, boundMin);  // src: GUESS (low)
         __m128 scale = _mm_shuffle_ps(offsetVec, offsetVec, 0xFF);  // src: GUESS (low)
         __m128 eqMax = _mm_cmpeq_ps(defaultVec, boundMax);  // src: GUESS (low)
-        __m128 scaledSpan = _mm_mul_ps(_mm_sub_ps(boundMax, *(__m128*)rect->unk20), scale);  // src: GUESS (low)
-        *(__m128*)rect->unk10 = _mm_or_ps(_mm_andnot_ps(eqMin, _mm_mul_ps(_mm_sub_ps(boundMin, offsetVec), scale)), _mm_and_ps(defaultVec, eqMin));
-        *(__m128*)rect->unk20 = _mm_or_ps(_mm_andnot_ps(eqMax, scaledSpan), _mm_and_ps(*(const __m128*)kVec4_Zero_copy3, eqMax));
+        __m128 scaledSpan = _mm_mul_ps(_mm_sub_ps(boundMax, *(__m128*)rect->velocity), scale);  // src: GUESS (low)
+        *(__m128*)rect->position = _mm_or_ps(_mm_andnot_ps(eqMin, _mm_mul_ps(_mm_sub_ps(boundMin, offsetVec), scale)), _mm_and_ps(defaultVec, eqMin));
+        *(__m128*)rect->velocity = _mm_or_ps(_mm_andnot_ps(eqMax, scaledSpan), _mm_and_ps(*(const __m128*)kVec4_Zero_copy3, eqMax));
     } else {
-        *(__m128*)rect->unk10 = defaultVec;
-        *(__m128*)rect->unk20 = *(const __m128*)kVec4_Zero_copy3;
+        *(__m128*)rect->position = defaultVec;
+        *(__m128*)rect->velocity = *(const __m128*)kVec4_Zero_copy3;
     }
     return result;
 }

@@ -19,8 +19,8 @@ struct Opaque_1415e14c0_srcRec;
 namespace {
 // Struct_1415e14c0_recs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e14c0_recs {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long recordsStart;                    // 00  src: GUESS (medium)
+    long long recordsEnd;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e14c0_recs) == 0x10, "Struct_1415e14c0_recs layout");
 }
@@ -90,8 +90,8 @@ extern "C" void sub_1415e14c0(Struct_1415e14c0_recs* recs /* src: GUESS (medium)
         g_ShutdownGlobalRecordArray_BSTArrayBase = 0;
     }
     u64 created = 0;  // src: GUESS (medium)
-    long long srcBegin = recs->unk00;  // src: GUESS (medium)
-    if ((recs->unk08 - srcBegin) / 0x170) {
+    long long srcBegin = recs->recordsStart;  // src: GUESS (medium)
+    if ((recs->recordsEnd - srcBegin) / 0x170) {
         long long byteOff = 0;  // src: GUESS (high)
         do {
             Opaque_1415e14c0_srcRec* srcRec = (Opaque_1415e14c0_srcRec*)((char*)srcBegin + byteOff);  // src: GUESS (high)
@@ -101,16 +101,16 @@ extern "C" void sub_1415e14c0(Struct_1415e14c0_recs* recs /* src: GUESS (medium)
                 BSTArray_ConstructItems_23a20(0, slot, 0, (const char*)srcRec);
             ++created;
             byteOff += 0x170;
-            srcBegin = recs->unk00;
-        } while (created < (unsigned long long)((recs->unk08 - recs->unk00) / 0x170));
+            srcBegin = recs->recordsStart;
+        } while (created < (unsigned long long)((recs->recordsEnd - recs->recordsStart) / 0x170));
     }
     Vec170 copies;  // temporary copy of the sources // src: GUESS (medium)
     copies.first = copies.last = copies.end = 0;
     u64 copied = 0;  // src: GUESS (medium)
-    if ((recs->unk08 - recs->unk00) / 0x170) {
+    if ((recs->recordsEnd - recs->recordsStart) / 0x170) {
         long long byteOff = 0;  // src: GUESS (high)
         for (;;) {
-            Opaque_1415e14c0_srcPtr* srcPtr = (Opaque_1415e14c0_srcPtr*)((char*)recs->unk00 + byteOff);  // src: GUESS (high)
+            Opaque_1415e14c0_srcPtr* srcPtr = (Opaque_1415e14c0_srcPtr*)((char*)recs->recordsStart + byteOff);  // src: GUESS (high)
             if (copies.last == copies.end) {
                 vector_Emplace_reallocate_1de30(&copies, (MarketplaceContent*)copies.last, (MarketplaceContent*)srcPtr);
             } else {
@@ -119,7 +119,7 @@ extern "C" void sub_1415e14c0(Struct_1415e14c0_recs* recs /* src: GUESS (medium)
             }
             ++copied;
             byteOff += 0x170;
-            if (copied >= (unsigned long long)((recs->unk08 - recs->unk00) / 0x170)) break;
+            if (copied >= (unsigned long long)((recs->recordsEnd - recs->recordsStart) / 0x170)) break;
         }
     }
     VecP ptrList;  // pointer list passed to the callback // src: GUESS (medium)

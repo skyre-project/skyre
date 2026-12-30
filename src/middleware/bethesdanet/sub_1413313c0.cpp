@@ -9,9 +9,9 @@ namespace {
 // Struct_1413313c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413313c0_obj {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -59,7 +59,7 @@ extern "C" __int64* sub_1413313c0(__int64* out /* src: GUESS (medium) */, __int6
     obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
     callable = source[1];
     if (callable) {
-        pairTmp = ((ProduceFn)(*(void**)(*(char**)callable + 0x10)))((void*)callable, &tB, &obj->unk18, 0x60, 0);
+        pairTmp = ((ProduceFn)(*(void**)(*(char**)callable + 0x10)))((void*)callable, &tB, &obj->inlineStorage, 0x60, 0);
         cleanupFlags = 2;
         unk08 = pairTmp->a;
     } else {
@@ -68,8 +68,8 @@ extern "C" __int64* sub_1413313c0(__int64* out /* src: GUESS (medium) */, __int6
         cleanupFlags = 4;
         unk08 = 0;
     }
-    obj->unk08 = unk08;
-    obj->unk10 = pairTmp->b;
+    obj->callable = unk08;
+    obj->destroyFn = pairTmp->b;
     pairTmp->a = 0;
     pairTmp->b = 0;
     if ((cleanupFlags & 4) != 0) {

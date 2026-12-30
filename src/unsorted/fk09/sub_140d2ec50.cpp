@@ -24,12 +24,12 @@ namespace {
 // Struct_140d2ec50_env1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2ec50_env1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    void* stackTop;                        // 10  src: GUESS (medium)
+    unsigned long long stackPageStart;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* flagSlot;  // 28  src: GUESS (low)
     unsigned char _pad_30[0xB8];
-    void* unkE8;  // E8
+    void* target;  // E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2ec50_env1) == 0xF0, "Struct_140d2ec50_env1 layout");
 }
@@ -38,16 +38,16 @@ namespace {
 // Struct_140d2ec50_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2ec50_target {
     unsigned char _pad_0[0x24E0];
-    long long unk24E0;                  // 24E0
-    unsigned char unk24E8;              // 24E8
-    unsigned char unk24E9;              // 24E9
+    long long dragCharacter;                  // 24E0  src: GUESS (medium)
+    unsigned char isLockCenter;              // 24E8  src: GUESS (low)
+    unsigned char hasBounds;              // 24E9  src: GUESS (medium)
     unsigned char _pad_24EA[0x2];
-    float unk24EC;                      // 24EC
-    float unk24F0;                      // 24F0
-    float unk24F4;                      // 24F4
-    float unk24F8;                      // 24F8
-    float unk24FC;                      // 24FC
-    float unk2500;                      // 2500
+    float boundLeft;                      // 24EC  src: GUESS (medium)
+    float boundTop;                      // 24F0  src: GUESS (medium)
+    float boundRight;                      // 24F4  src: GUESS (medium)
+    float boundBottom;                      // 24F8  src: GUESS (medium)
+    float centerDeltaX;                      // 24FC  src: GUESS (low)
+    float centerDeltaY;                      // 2500  src: GUESS (low)
     unsigned char _pad_2504[0x4];
 };
 static_assert(sizeof(Struct_140d2ec50_target) == 0x2508, "Struct_140d2ec50_target layout");
@@ -102,9 +102,9 @@ extern "C" long long sub_140d2ec50(Struct_140d2ec50_a1* context /* src: GUESS (m
     data.f4 = 0.0f;
     data.f5 = 0.0f;
 
-    char* top = (char*)environment->unk10;
+    char* top = (char*)environment->stackTop;
     char* flagSlot = top - 0x20;
-    if ((uintptr_t)top <= (uintptr_t)environment->unk18) {
+    if ((uintptr_t)top <= (uintptr_t)environment->stackPageStart) {
         flagSlot = (char*)environment->flagSlot;
     }
 
@@ -142,10 +142,10 @@ extern "C" long long sub_140d2ec50(Struct_140d2ec50_a1* context /* src: GUESS (m
 
         int count = 4;
         do {
-            GASValue_dtor(env6->unk10);
-            *(char**)&env6->unk10 -= 0x20;
-            if ((uintptr_t)env6->unk10 < (uintptr_t)env6->unk18) {
-                GASPagedStack_GASValue_32_PopPage((GASPagedStack_GASValue_32*)&env6->unk10);
+            GASValue_dtor(env6->stackTop);
+            *(char**)&env6->stackTop -= 0x20;
+            if ((uintptr_t)env6->stackTop < (uintptr_t)env6->stackPageStart) {
+                GASPagedStack_GASValue_32_PopPage((GASPagedStack_GASValue_32*)&env6->stackTop);
             }
             --count;
         } while (count);
@@ -153,26 +153,26 @@ extern "C" long long sub_140d2ec50(Struct_140d2ec50_a1* context /* src: GUESS (m
 
     if (data.obj) {
         GFxMovieRoot_DragState_InitCenterDelta(&data, flag);
-        void* obj = context->environment->unkE8;
+        void* obj = context->environment->target;
         Struct_140d2ec50_target* target = (Struct_140d2ec50_target*)(*(char* (**)(void*))(*(char**)obj + 0xA8))(obj);
         if (target) {
-            target->unk24E0 = data.obj;
-            target->unk24E8 = data.b0;
-            target->unk24E9 = data.b1;
+            target->dragCharacter = data.obj;
+            target->isLockCenter = data.b0;
+            target->hasBounds = data.b1;
             float y = data.y;
             float x = data.x;
-            target->unk24EC = x;
-            target->unk24F0 = y;
+            target->boundLeft = x;
+            target->boundTop = y;
             float w = data.w;
             float h = data.h;
-            target->unk24F4 = w;
-            target->unk24F8 = h;
+            target->boundRight = w;
+            target->boundBottom = h;
             float f5 = data.f5;
             float f4 = data.f4;
-            target->unk24FC = f4;
-            target->unk2500 = f5;
+            target->centerDeltaX = f4;
+            target->centerDeltaY = f5;
         }
     }
 
-    return GASPagedStack_GASValue_32_Pop3((GASPagedStack_GASValue_32*)&context->environment->unk10);
+    return GASPagedStack_GASValue_32_Pop3((GASPagedStack_GASValue_32*)&context->environment->stackTop);
 }

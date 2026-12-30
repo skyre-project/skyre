@@ -11,7 +11,7 @@ namespace {
 struct Struct_1411fffb0_slot {
     unsigned char _pad_0[0x8];
     Struct_1411fffb0_slotRef* slotRef;    // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411fffb0_slot) == 0x18, "Struct_1411fffb0_slot layout");
 }
@@ -22,8 +22,8 @@ struct Opaque_1411fffb0_ptr;
 namespace {
 // Struct_1411fffb0_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411fffb0_dest {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmesh;                        // 00  src: GUESS (low)
+    unsigned short triangleIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411fffb0_dest) == 0x10, "Struct_1411fffb0_dest layout");
@@ -33,8 +33,8 @@ namespace {
 // Struct_1411fffb0_slotRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411fffb0_slotRef {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    void* navmesh;                        // 08  src: GUESS (low)
+    unsigned short triangleIndex;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1411fffb0_slotRef) == 0x18, "Struct_1411fffb0_slotRef layout");
@@ -44,8 +44,8 @@ namespace {
 // Struct_1411fffb0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411fffb0_table {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
+    unsigned int capacity;                 // 4C  src: GUESS (medium)
+    unsigned int freeCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x14];
     void* slots;  // 68  src: GUESS (low)
 };
@@ -66,7 +66,7 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsi
 
 extern "C" char sub_1411fffb0(Struct_1411fffb0_table* table /* src: GUESS (medium) */, clib::BSScrapArray<void>* list /* src: GUESS (medium) */) {
     unsigned capacity = list->capacity;  // src: GUESS (medium)
-    unsigned required = list->size + table->unk4C - table->unk50;  // src: GUESS (medium)
+    unsigned required = list->size + table->capacity - table->freeCount;  // src: GUESS (medium)
     if (required > capacity) {
         IAllocatorFunctor grow;  // src: GUESS (low)
         grow.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -77,12 +77,12 @@ extern "C" char sub_1411fffb0(Struct_1411fffb0_table* table /* src: GUESS (mediu
     char* slotEnd = 0;  // src: GUESS (medium)
     char* slots = (char*)table->slots;  // src: GUESS (medium)
     if (slots) {
-        slotEnd = slots + 0x18 * (size_t)table->unk4C;
+        slotEnd = slots + 0x18 * (size_t)table->capacity;
         bool found = false;  // src: GUESS (medium)
         slot = (Struct_1411fffb0_slot*)slots;
         do {
             if ((char*)slot >= slotEnd) break;
-            if (slot->unk10)
+            if (slot->next)
                 found = true;
             else
                 ++slot;
@@ -90,12 +90,12 @@ extern "C" char sub_1411fffb0(Struct_1411fffb0_table* table /* src: GUESS (mediu
     }
     for (;;) {
         char* slotsNow = (char*)table->slots;  // src: GUESS (medium)
-        char* end = slotsNow ? slotsNow + 0x18 * (size_t)table->unk4C : 0;  // src: GUESS (medium)
+        char* end = slotsNow ? slotsNow + 0x18 * (size_t)table->capacity : 0;  // src: GUESS (medium)
         if ((char*)slot == end) break;
         Struct_1411fffb0_slotRef* slotRef = 0;  // src: GUESS (medium)
         if (slot) slotRef = slot->slotRef;
-        Opaque_1411fffb0_ptr* ptr = (Opaque_1411fffb0_ptr*)slotRef->unk08;  // src: GUESS (medium)
-        unsigned short word = slotRef->unk10;  // src: GUESS (medium)
+        Opaque_1411fffb0_ptr* ptr = (Opaque_1411fffb0_ptr*)slotRef->navmesh;  // src: GUESS (medium)
+        unsigned short word = slotRef->triangleIndex;  // src: GUESS (medium)
         IAllocatorFunctor append;  // src: GUESS (low)
         append.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         append.owner = list;
@@ -103,12 +103,12 @@ extern "C" char sub_1411fffb0(Struct_1411fffb0_table* table /* src: GUESS (mediu
         append.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
         if (newIndex != 0xFFFFFFFFu) {
             Struct_1411fffb0_dest* dest = &((Struct_1411fffb0_dest*)list->data)[(size_t)newIndex];  // src: GUESS (medium)
-            dest->unk00 = ptr;
-            dest->unk08 = word;
+            dest->navmesh = ptr;
+            dest->triangleIndex = word;
         }
         do {
             ++slot;
-        } while ((char*)slot < slotEnd && slot->unk10 == 0);
+        } while ((char*)slot < slotEnd && slot->next == 0);
     }
     return 1;
 }

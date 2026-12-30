@@ -9,7 +9,7 @@ namespace {
 // Struct_14090df60_entryTable_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090df60_entryTable_el {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* command;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
 };
 static_assert(sizeof(Struct_14090df60_entryTable_el) == 0x30, "Struct_14090df60_entryTable_el layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_14090df60_entryTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090df60_entryTable {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int modifierFlags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090df60_entryTable) == 0x2C, "Struct_14090df60_entryTable layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_14090df60_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090df60_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_14090df60_DAT_14219e5c0) == 0x164, "Struct_14090df60_DAT_14219e5c0 layout");
 }
@@ -43,14 +43,14 @@ namespace {
 // Struct_14090df60_flaggedNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14090df60_flaggedNode {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int device;                          // 08  src: GUESS (medium)
+    int eventType;                          // 0C  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     int nodeType;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float buttonValue;                        // 28  src: GUESS (medium)
+    float heldSeconds;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090df60_flaggedNode) == 0x30, "Struct_14090df60_flaggedNode layout");
 }
@@ -79,7 +79,7 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
     unsigned int entryCount = g_ProcessCommand_0d680_BSTArrayBase;  // src: GUESS (medium)
     if (!entryCount)
         return BSEventNotifyControl::kContinue;
-    if (((Struct_14090df60_DAT_14219e5c0*)UI_pInstance)->unk160 > 0)
+    if (((Struct_14090df60_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0)
         return BSEventNotifyControl::kContinue;
     if (ControlMap_pInstance->byTextEntryCount > 0)
         return BSEventNotifyControl::kContinue;
@@ -89,9 +89,9 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
     // First pass: OR together a bit per matching node type over the live nodes.
     while (scanNode) {
         Struct_14090df60_flaggedNode* flaggedNode = 0;  // src: GUESS (medium)
-        if (!scanNode->unk0C)
+        if (!scanNode->eventType)
             flaggedNode = scanNode;
-        if (flaggedNode && flaggedNode->unk28 != 0.0f && flaggedNode->unk2C >= 0.0f && !flaggedNode->unk08) {
+        if (flaggedNode && flaggedNode->buttonValue != 0.0f && flaggedNode->heldSeconds >= 0.0f && !flaggedNode->device) {
             int nodeType = flaggedNode->nodeType;  // src: GUESS (medium)
             if (nodeType == g_Console_InitModifierKeyCodes_int || nodeType == g_Console_InitModifierKeyCodes_int_4) {
                 typeFlags |= 1;
@@ -109,24 +109,24 @@ BSEventNotifyControl ConsoleHotkeyManager::ProcessEvent(void* listHead__p) {
         // Second pass: for each eligible node, find the first table entry that matches and dispatch it.
         do {
             Struct_14090df60_flaggedNode* targetNode = 0;  // src: GUESS (medium)
-            if (!nodeHead->unk0C)
+            if (!nodeHead->eventType)
                 targetNode = nodeHead;
-            if (targetNode && targetNode->unk28 != 0.0f && targetNode->unk2C == 0.0f) {
+            if (targetNode && targetNode->buttonValue != 0.0f && targetNode->heldSeconds == 0.0f) {
                 unsigned int entryIndex = 0;  // src: GUESS (medium)
                 int matchIndex = -1;  // src: GUESS (medium)
                 if (entryCount) {
-                    int* entryPtr = &entryTable->unk28;  // src: GUESS (medium)
+                    int* entryPtr = &entryTable->modifierFlags;  // src: GUESS (medium)
                     do {
                         unsigned int prevIndex = entryIndex;  // src: GUESS (low)
                         if (matchIndex != -1)
                             break;
-                        bool matches = entryPtr[-1] == targetNode->nodeType && entryPtr[0] == typeFlags && entryPtr[-2] == targetNode->unk08;  // src: GUESS (medium)
+                        bool matches = entryPtr[-1] == targetNode->nodeType && entryPtr[0] == typeFlags && entryPtr[-2] == targetNode->device;  // src: GUESS (medium)
                         ++entryIndex;
                         entryPtr += 12;
                         matchIndex = matches ? (int)prevIndex : -1;
                     } while (entryIndex < entryCount);
                     if (matchIndex != -1) {
-                        char* handler = ((Struct_14090df60_entryTable_el*)entryTable)[(long long)matchIndex].unk10;  // src: GUESS (medium)
+                        char* handler = ((Struct_14090df60_entryTable_el*)entryTable)[(long long)matchIndex].command;  // src: GUESS (medium)
                         char* dispatchTarget = str_Empty_19;  // src: GUESS (medium)
                         if (handler)
                             dispatchTarget = handler;

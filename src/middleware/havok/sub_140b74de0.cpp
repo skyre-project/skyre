@@ -11,8 +11,8 @@ namespace {
 // Struct_140b74de0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b74de0_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char axis[0x30];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivot[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b74de0_a1) == 0x68, "Struct_140b74de0_a1 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140b74de0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b74de0_a3 {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b74de0_a3) == 0x178, "Struct_140b74de0_a3 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140b74de0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b74de0_v4 {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b74de0_v4) == 0x178, "Struct_140b74de0_v4 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140b74de0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b74de0_v11 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b74de0_v11) == 0xA, "Struct_140b74de0_v11 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140b74de0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b74de0_v8 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b74de0_v8) == 0xA, "Struct_140b74de0_v8 layout");
 }
@@ -90,20 +90,20 @@ extern "C" void* sub_140b74de0(Struct_140b74de0_a1* rackAndPinion /* src: GUESS 
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* obj = (char*)Value->heap;
         Struct_140b74de0_v11* hingeMemory = (Struct_140b74de0_v11*)((hkMemoryAllocator*)obj)->blockAlloc(0x110);
-        hingeMemory->unk08 = 0x110;
+        hingeMemory->memSizeAndFlags = 0x110;
         limitedHingeConstraintData = (char*)hkpLimitedHingeConstraintData_ctor(hingeMemory);
-        hkVector4_setTransformedPos_a71c0(&pivotWorld, &entityA->unk170, &rackAndPinion->unk60);
-        hkVector4_setRotatedDir(&dirWorld, &entityA->unk170, &rackAndPinion->unk30);
-        hkpLimitedHingeConstraintData_setInWorldSpace(limitedHingeConstraintData, &entityA->unk170, &entityB->unk170, &pivotWorld, &dirWorld);
+        hkVector4_setTransformedPos_a71c0(&pivotWorld, &entityA->transform, &rackAndPinion->pivot);
+        hkVector4_setRotatedDir(&dirWorld, &entityA->transform, &rackAndPinion->axis);
+        hkpLimitedHingeConstraintData_setInWorldSpace(limitedHingeConstraintData, &entityA->transform, &entityB->transform, &pivotWorld, &dirWorld);
     } else {
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* obj = (char*)memoryRouter->heap;
         Struct_140b74de0_v8* hingeBlock = (Struct_140b74de0_v8*)((hkMemoryAllocator*)obj)->blockAlloc(0xE0);
-        hingeBlock->unk08 = 0xE0;
+        hingeBlock->memSizeAndFlags = 0xE0;
         limitedHingeConstraintData = (char*)hkpHingeConstraintData_ctor((char*)hingeBlock);
-        hkVector4_setTransformedPos_a71c0(&pivot, &entityA->unk170, &rackAndPinion->unk60);
-        hkVector4_setRotatedDir(&axis, &entityA->unk170, &rackAndPinion->unk30);
-        hkpHingeConstraintData_setInWorldSpace(limitedHingeConstraintData, &entityA->unk170, &entityB->unk170, &pivot, &axis);
+        hkVector4_setTransformedPos_a71c0(&pivot, &entityA->transform, &rackAndPinion->pivot);
+        hkVector4_setRotatedDir(&axis, &entityA->transform, &rackAndPinion->axis);
+        hkpHingeConstraintData_setInWorldSpace(limitedHingeConstraintData, &entityA->transform, &entityB->transform, &pivot, &axis);
     }
     hkMemoryRouter* routerTls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj2 = routerTls->heap;

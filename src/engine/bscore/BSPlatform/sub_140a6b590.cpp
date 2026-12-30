@@ -11,7 +11,7 @@
 namespace {
 // Struct_140a6b590_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140a6b590_data_el {
-    unsigned char unk00[0x28];          // 00
+    unsigned char contentID[0x28];          // 00  src: GUESS (medium)
 };
 }
 
@@ -19,8 +19,8 @@ namespace {
 // Struct_140a6b590_impl: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a6b590_impl {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];  // 10
+    void* owner;                        // 08  src: GUESS (medium)
+    unsigned char contentID[0x8];  // 10  src: GUESS (medium)
 };
 }
 struct MemoryManager;
@@ -181,8 +181,8 @@ extern "C" void sub_140a6b590(Struct_140a67fa0* self /* src: GUESS (medium) */) 
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void** impl = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
             impl[0] = vtbl_1419b36d8;
-            ((Struct_140a6b590_impl*)impl)->unk08 = self;
-            CALL(BSPlatform_ContentId_ContentId_Copy((Rec*)&((Struct_140a6b590_impl*)impl)->unk10[0], (const Rec*)&t));
+            ((Struct_140a6b590_impl*)impl)->owner = self;
+            CALL(BSPlatform_ContentId_ContentId_Copy((Rec*)&((Struct_140a6b590_impl*)impl)->contentID[0], (const Rec*)&t));
             fn.impl = impl;
             CALL(BSPlatform_ContentId_dtor((char*)&t));
             R checkRec;

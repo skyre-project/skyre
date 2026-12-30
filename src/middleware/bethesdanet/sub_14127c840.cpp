@@ -10,7 +10,7 @@ namespace {
 // Struct_14127c840_rbp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14127c840_rbp {
     unsigned char _pad_0[0x4A8];
-    char* unk4A8;  // 4A8
+    char* contentId;  // 4A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127c840_rbp) == 0x4B0, "Struct_14127c840_rbp layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14127c840_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127c840_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127c840_a3) == 0x40, "Struct_14127c840_a3 layout");
 }
@@ -29,9 +29,9 @@ namespace {
 struct Struct_14127c840_p {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned long long unk48;  // 48
+    unsigned long long callbackStorage;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x30];
-    unsigned long long unk80;  // 80
+    unsigned long long callbackImpl;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127c840_p) == 0x88, "Struct_14127c840_p layout");
 }
@@ -71,7 +71,7 @@ extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) 
 
     if (g_pBSPlatform_BSBethesdaPlatform && g_pBSPlatform_BSBethesdaPlatform[0xa]) {
         char* rec = (char*)BSPlatform_ContentId_ContentId_Copy((Rec*)lookupRec, (const Rec*)object);
-        ((Struct_14127c840_rbp*)rbp)->unk4A8 = rec;
+        ((Struct_14127c840_rbp*)rbp)->contentId = rec;
         unsigned char isEmpty = BSPlatform_ContentId_IsEmpty(rec);
         BSPlatform_ContentId_dtor(rec);
         if (isEmpty) {
@@ -110,20 +110,20 @@ extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) 
                 if (p) {
                     BSAsyncRequestBase_ctor((void**)p, lookupRec);
                     p->unk00 = (unsigned long long)BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSContentId;
-                    unsigned long long* rdi = &p->unk48;
-                    p->unk80 = 0;
-                    void* obj = callbackHolder->unk38;
+                    unsigned long long* rdi = &p->callbackStorage;
+                    p->callbackImpl = 0;
+                    void* obj = callbackHolder->impl;
                     if (obj) {
                         if (obj != callbackHolder) {
-                            *(void**)&p->unk80 = obj;
-                            callbackHolder->unk38 = 0;
+                            *(void**)&p->callbackImpl = obj;
+                            callbackHolder->impl = 0;
                         } else {
-                            p->unk80 =
+                            p->callbackImpl =
                                 (*(unsigned long long (**)(void*, void*))(*(char**)obj + 8))(obj, rdi);
-                            void* o2 = callbackHolder->unk38;
+                            void* o2 = callbackHolder->impl;
                             if (o2) {
                                 (*(void (**)(void*, unsigned long long))(*(char**)o2 + 0x20))(o2, o2 != callbackHolder);
-                                callbackHolder->unk38 = 0;
+                                callbackHolder->impl = 0;
                             }
                         }
                     }
@@ -137,10 +137,10 @@ extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) 
         }
     }
     BSPlatform_ContentId_dtor(object);
-    void* obj = callbackHolder->unk38;
+    void* obj = callbackHolder->impl;
     if (obj) {
         (*(void (**)(void*, unsigned long long))(*(char**)obj + 0x20))(obj, obj != callbackHolder);
-        callbackHolder->unk38 = 0;
+        callbackHolder->impl = 0;
     }
 #undef RB
     return result;

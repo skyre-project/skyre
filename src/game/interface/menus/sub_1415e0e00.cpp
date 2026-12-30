@@ -5,19 +5,19 @@ struct GViewport;
 namespace {
 // Struct_1415e0e00_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e0e00_params {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int BufferWidth;                 // 00  src: GUESS (low) (field of GViewport)
+    unsigned int BufferHeight;                 // 04  src: GUESS (low) (field of GViewport)
+    unsigned int Left;                 // 08  src: GUESS (low) (field of GViewport)
+    unsigned int Top;                 // 0C  src: GUESS (low) (field of GViewport)
+    unsigned int Width;                 // 10  src: GUESS (low) (field of GViewport)
+    unsigned int Height;                 // 14  src: GUESS (low) (field of GViewport)
+    unsigned int ScissorLeft;                 // 18  src: GUESS (low) (field of GViewport)
+    unsigned int ScissorTop;                 // 1C  src: GUESS (low) (field of GViewport)
+    unsigned int ScissorWidth;                 // 20  src: GUESS (low) (field of GViewport)
+    unsigned int ScissorHeight;                 // 24  src: GUESS (low) (field of GViewport)
     float posX;                        // 28  src: GUESS (low)
     float posY;                        // 2C  src: GUESS (low)
-    unsigned int unk30;                 // 30
+    unsigned int Flags;                 // 30  src: GUESS (low) (field of GViewport)
 };
 static_assert(sizeof(Struct_1415e0e00_params) == 0x34, "Struct_1415e0e00_params layout");
 }
@@ -29,17 +29,17 @@ extern "C" long long sub_1415e0e00(Struct_1415e0e00_params* params /* src: GUESS
     float posX = params->posX;  // src: GUESS (low)
     float posY = params->posY;  // src: GUESS (low)
     unsigned int displayArgs[13];  // src: GUESS (medium) (local copy passed to BeginDisplay)
-    displayArgs[0] = params->unk00;
-    displayArgs[1] = params->unk04;
-    displayArgs[2] = params->unk08;
-    displayArgs[3] = params->unk0C;
-    displayArgs[4] = params->unk10;
-    displayArgs[5] = params->unk14;
-    displayArgs[6] = params->unk18;
-    displayArgs[7] = params->unk1C;
-    displayArgs[8] = params->unk20;
-    displayArgs[9] = params->unk24;
-    displayArgs[12] = params->unk30;
+    displayArgs[0] = params->BufferWidth;
+    displayArgs[1] = params->BufferHeight;
+    displayArgs[2] = params->Left;
+    displayArgs[3] = params->Top;
+    displayArgs[4] = params->Width;
+    displayArgs[5] = params->Height;
+    displayArgs[6] = params->ScissorLeft;
+    displayArgs[7] = params->ScissorTop;
+    displayArgs[8] = params->ScissorWidth;
+    displayArgs[9] = params->ScissorHeight;
+    displayArgs[12] = params->Flags;
     *(float*)&displayArgs[10] = posX;
     *(float*)&displayArgs[11] = posY;
     return GFxDrawTextManager_BeginDisplay(g_pGFxDrawTextManager, (GViewport*)displayArgs);

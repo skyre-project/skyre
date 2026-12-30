@@ -48,9 +48,9 @@ namespace {
 // Struct_1402205f0_text: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1402205f0_text {
     unsigned char _pad_0[0x7];
-    unsigned char unk07[0x9];           // 07
-    signed char unk10;                  // 10
-    unsigned char unk11[0x8];           // 11
+    unsigned char soundName[0x9];           // 07  src: GUESS (medium)
+    signed char separator;                  // 10  src: GUESS (low)
+    unsigned char nodeName[0x8];           // 11  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402205f0_text) == 0x19, "Struct_1402205f0_text layout");
 }
@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_1402205f0_entry) == 0x10, "Struct_1402205f0_entry la
 namespace {
 // Struct_1402205f0_soundHandle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402205f0_soundHandle {
-    unsigned int unk00;  // 00
+    unsigned int soundId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned int unk08;  // 08
 };
@@ -76,7 +76,7 @@ namespace {
 // Struct_1402205f0_rootNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402205f0_rootNode {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_1402205f0_rootNode) == 0xF8, "Struct_1402205f0_rootNode layout");
 }
@@ -84,9 +84,9 @@ namespace {
 // Struct_1402205f0_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402205f0_r {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_1402205f0_r) == 0xB0, "Struct_1402205f0_r layout");
@@ -146,7 +146,7 @@ namespace {
 // Struct_140220120_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140220120_resolved {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiControllerSequence)
 };
 static_assert(sizeof(Struct_140220120_resolved) == 0x10, "Struct_140220120_resolved layout");
 }
@@ -155,23 +155,23 @@ namespace {
 // Struct_140220120_initBlob: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140220120_initBlob {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    int unk14;                          // 14
-    void* unk18;                        // 18
+    unsigned char cloneMapCapacity[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int cloneMapGood;                          // 14  src: GUESS (low)
+    void* cloneMapSentinel;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    long long unk28;  // 28
+    long long cloneMapEntries;  // 28  src: GUESS (low)
     unsigned char _pad_30[0xC];
-    unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
-    int unk44;                          // 44
-    void* unk48;                        // 48
+    unsigned char processMapCapacity[0x8];           // 3C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int processMapGood;                          // 44  src: GUESS (low)
+    void* processMapSentinel;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    long long unk58;                    // 58
+    long long processMapEntries;                    // 58  src: GUESS (low)
     int unk60;                          // 60
     char unk64;                         // 64
     unsigned char _pad_65[0x3];
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
+    int scaleX;                          // 68  src: GUESS (low)
+    int scaleY;                          // 6C  src: GUESS (low)
+    int scaleZ;                          // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140220120_initBlob) == 0x78, "Struct_140220120_initBlob layout");
@@ -376,13 +376,13 @@ bool BSAnimGroupSequence::PlaySounds(NiControllerSequence* self, TESObjectREFR* 
                                     char* crPos = crt_strchr_a97e0((char*)text, 0xd);  // src: GUESS (medium)
                                     if (crPos)
                                         *crPos = 0;
-                                    if (text->unk10) {
-                                        const char* cursor = (char*)text->unk11;  // src: GUESS (low)
+                                    if (text->separator) {
+                                        const char* cursor = (char*)text->nodeName;  // src: GUESS (low)
                                         if (*cursor) {
                                             char ch;  // src: GUESS (low)
                                             do {
                                                 ch = *cursor;
-                                                nodeName[cursor - ((char*)text->unk11)] = ch;
+                                                nodeName[cursor - ((char*)text->nodeName)] = ch;
                                                 ++cursor;
                                             } while (ch);
                                         }
@@ -415,7 +415,7 @@ bool BSAnimGroupSequence::PlaySounds(NiControllerSequence* self, TESObjectREFR* 
                             char* crPos = crt_strchr_a97e0((char*)text, 0xd);  // src: GUESS (medium)
                             if (crPos)
                                 *crPos = 0;
-                            char* spacePos = crt_strchr_a97e0((char*)text->unk07, 0x20);  // src: GUESS (medium)
+                            char* spacePos = crt_strchr_a97e0((char*)text->soundName, 0x20);  // src: GUESS (medium)
                             if (spacePos) {
                                 const char* cursor = spacePos + 1;  // src: GUESS (low)
                                 char ch;  // src: GUESS (low)
@@ -426,12 +426,12 @@ bool BSAnimGroupSequence::PlaySounds(NiControllerSequence* self, TESObjectREFR* 
                                 } while (ch);
                                 *spacePos = 0;
                             }
-                            BGSSoundDescriptorForm* sound = BGSAudio_GetSoundDescriptor_59a70((char*)text->unk07);  // src: GUESS (medium)
+                            BGSSoundDescriptorForm* sound = BGSAudio_GetSoundDescriptor_59a70((char*)text->soundName);  // src: GUESS (medium)
                             if (crPos)
                                 *crPos = 0xd;
                             if (sound) {
                                 unsigned char soundHandle[0x10];  // src: GUESS (medium)
-                                ((Struct_1402205f0_soundHandle*)soundHandle)->unk00 = 0xffffffffu;
+                                ((Struct_1402205f0_soundHandle*)soundHandle)->soundId = 0xffffffffu;
                                 soundHandle[4] = 0;
                                 ((Struct_1402205f0_soundHandle*)soundHandle)->unk08 = 0;
                                 NiNode* node = 0;  // src: GUESS (confidence: medium) (read off the code: node -> NiNode)
@@ -456,16 +456,16 @@ bool BSAnimGroupSequence::PlaySounds(NiControllerSequence* self, TESObjectREFR* 
                                         if (node)
                                             node->flags |= 0x20000;
                                         Struct_1402205f0_rootNode* rootNode = (Struct_1402205f0_rootNode*)V380(refr);  // src: GUESS (medium)
-                                        rootNode->unkF4 |= 0x20000;
+                                        rootNode->flags |= 0x20000;
                                         if (node) {
                                             pos[0] = node->world.translate.x;
                                             pos[1] = node->world.translate.y;
                                             pos[2] = node->world.translate.z;
                                         } else {
                                             Struct_1402205f0_r* r = (Struct_1402205f0_r*)V380(refr);
-                                            pos[0] = r->unkA0;
-                                            pos[1] = r->unkA4;
-                                            pos[2] = r->unkA8;
+                                            pos[0] = r->worldX;
+                                            pos[1] = r->worldY;
+                                            pos[2] = r->worldZ;
                                         }
                                     }
                                     build = BGSAudio_SoundDistanceTest(sound, pos) != 0;
@@ -574,19 +574,19 @@ long long BSAnimGroupSequence::Create_140220120(char* srcName /* src: GUESS (low
         newSeq->accumRoot = src->accumRoot;
         ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(&newSeq->accumRootName, &src->accumRootName);  // src: GUESS (low)
         char initBlob[0x74];  // src: GUESS (medium) init parameter block for sub_140f59170
-        *(long long*)((Struct_140220120_initBlob*)initBlob)->unk0C = 0;
-        ((Struct_140220120_initBlob*)initBlob)->unk14 = 0;
-        ((Struct_140220120_initBlob*)initBlob)->unk18 = g_TESBoundObject_Clone3D_77e20_data_2;
-        ((Struct_140220120_initBlob*)initBlob)->unk28 = 0;
-        *(long long*)((Struct_140220120_initBlob*)initBlob)->unk3C = 0;
-        ((Struct_140220120_initBlob*)initBlob)->unk44 = 0;
-        ((Struct_140220120_initBlob*)initBlob)->unk48 = g_TESBoundObject_Clone3D_77e20_data;
-        ((Struct_140220120_initBlob*)initBlob)->unk58 = 0;
+        *(long long*)((Struct_140220120_initBlob*)initBlob)->cloneMapCapacity = 0;
+        ((Struct_140220120_initBlob*)initBlob)->cloneMapGood = 0;
+        ((Struct_140220120_initBlob*)initBlob)->cloneMapSentinel = g_TESBoundObject_Clone3D_77e20_data_2;
+        ((Struct_140220120_initBlob*)initBlob)->cloneMapEntries = 0;
+        *(long long*)((Struct_140220120_initBlob*)initBlob)->processMapCapacity = 0;
+        ((Struct_140220120_initBlob*)initBlob)->processMapGood = 0;
+        ((Struct_140220120_initBlob*)initBlob)->processMapSentinel = g_TESBoundObject_Clone3D_77e20_data;
+        ((Struct_140220120_initBlob*)initBlob)->processMapEntries = 0;
         ((Struct_140220120_initBlob*)initBlob)->unk60 = g_TES_ctor_int_3;
         ((Struct_140220120_initBlob*)initBlob)->unk64 = g_TESBoundObject_Clone3D_77e20_flag;
-        ((Struct_140220120_initBlob*)initBlob)->unk70 = 0x3F800000;
-        ((Struct_140220120_initBlob*)initBlob)->unk6C = 0x3F800000;
-        ((Struct_140220120_initBlob*)initBlob)->unk68 = 0x3F800000;
+        ((Struct_140220120_initBlob*)initBlob)->scaleZ = 0x3F800000;
+        ((Struct_140220120_initBlob*)initBlob)->scaleY = 0x3F800000;
+        ((Struct_140220120_initBlob*)initBlob)->scaleX = 0x3F800000;
         src->Destruct_140f59170(newSeq, initBlob);  // src: GUESS (low)
         ((void (*)(void* self))BSTArrayBase_ClearAndDeallocate)(initBlob + 0x38);
         ((void (*)(void* self))NiCloningProcess_TableType_NiObject_NiObject_dtor)(initBlob + 0x8);
@@ -606,7 +606,7 @@ long long BSAnimGroupSequence::Create_140220120(char* srcName /* src: GUESS (low
     }
     Struct_140220120_resolved* resolved = (Struct_140220120_resolved*)srcSeq;  // src: GUESS (medium) same object as srcSeq, released below
     if (resolved) {
-        if (_InterlockedExchangeAdd((volatile long*)&resolved->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&resolved->_refCount, -1) == 1)
             return ((long long (*)(char*))(*(const NiRefObject_vtbl**)resolved)->DeleteThis)((char*)resolved);
     }
     return ret;  // src: GUESS (low)

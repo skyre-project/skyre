@@ -15,7 +15,7 @@ namespace {
 // Struct_1407dc2e0_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407dc2e0_base_el {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
+    unsigned int targetHandle;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];         // 1C
 };
 }
@@ -24,13 +24,13 @@ namespace {
 // Struct_1407dc2e0_base: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_1407dc2e0_base {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    float positionY;                        // 04  src: GUESS (medium)
+    float positionZ;                        // 08  src: GUESS (medium)
+    unsigned int directionX;                 // 0C  src: GUESS (low)
+    float directionY;                        // 10  src: GUESS (medium)
+    float directionZ;                        // 14  src: GUESS (medium)
+    unsigned int targetHandle;                 // 18  src: GUESS (medium)
+    unsigned int lifeTime;                 // 1C  src: GUESS (low)
 };
 }
 
@@ -63,8 +63,8 @@ namespace {
 // Struct_1407dc2e0_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dc2e0_actor_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char graphHolder[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dc2e0_actor_2) == 0x40, "Struct_1407dc2e0_actor_2 layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_1407dc2e0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407dc2e0_actor {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dc2e0_actor) == 0xCC, "Struct_1407dc2e0_actor layout");
 }
@@ -80,14 +80,14 @@ namespace {
 // Struct_1407dc2e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dc2e0_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x34];
-    int unk40;  // 40
+    int capacityFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned int unk50;                 // 50
+    unsigned char graphs[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned int unkA0;  // A0
+    unsigned int lock;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dc2e0_obj) == 0xA4, "Struct_1407dc2e0_obj layout");
 }
@@ -150,11 +150,11 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
             while (true) {
                 if (found != 0xFFFFFFFF) break;
                 char* base = SlotBase((char*)this);
-                if (*(unsigned*)&((Struct_1407dc2e0_base_el*)base)[(unsigned long long)idx].unk18 == *handle) {
+                if (*(unsigned*)&((Struct_1407dc2e0_base_el*)base)[(unsigned long long)idx].targetHandle == *handle) {
                     found = idx;
                 } else {
                     base = SlotBase((char*)this);
-                    if (*(unsigned*)&((Struct_1407dc2e0_base_el*)base)[(unsigned long long)idx].unk18 == emptyKey) empty = idx;
+                    if (*(unsigned*)&((Struct_1407dc2e0_base_el*)base)[(unsigned long long)idx].targetHandle == emptyKey) empty = idx;
                 }
                 if (++idx >= count) break;
             }
@@ -164,9 +164,9 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                 BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, (char**)&actor);
                 Struct_1407dc2e0_obj* obj = 0;
                 if (actor) {
-                    if (!Actor_ShouldBeRagdolled(actor) && (actor->unkC8 & 0x3C000) == 0) {
+                    if (!Actor_ShouldBeRagdolled(actor) && (actor->stateFlags & 0x3C000) == 0) {
                         char flag = 0;
-                        IAnimationGraphManagerHolder* comp = (IAnimationGraphManagerHolder*)((Struct_1407dc2e0_actor_2*)actor)->unk38;
+                        IAnimationGraphManagerHolder* comp = (IAnimationGraphManagerHolder*)((Struct_1407dc2e0_actor_2*)actor)->graphHolder;
                         IAnimationGraphManagerHolder_HasRagdoll(comp, &flag);
                         if (flag) {
                             char ok = 0;
@@ -175,18 +175,18 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                                 unsigned oldTag = core1_tlsAllocTag;
                                 core1_tlsAllocTag = 0x3A;
                                 Opaque_1407dc2e0_guard* guard;
-                                BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&obj->unkA0);
+                                BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&obj->lock);
                                 int r = 1;
-                                for (unsigned i = 0; i < obj->unk50 && r == 1; ++i) {
-                                    char* arr = (char*)&obj->unk48;
-                                    if (obj->unk40 >= 0) arr = *(char**)arr;
+                                for (unsigned i = 0; i < obj->graphCount && r == 1; ++i) {
+                                    char* arr = (char*)&obj->graphs;
+                                    if (obj->capacityFlags >= 0) arr = *(char**)arr;
                                     r = RagdollSystemUtils_AddRagdollToWorldFunctor_operator(&ok, &((long long**)arr)[i]);
                                 }
                                 UnlockGuard(guard);
                                 core1_tlsAllocTag = oldTag;
                             }
                             if (obj) {
-                                if (_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                                if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                             }
                             TESObjectREFR_Get3D2((char*)actor)->UpdateRigidConstraints(1, 1, 0);
@@ -197,7 +197,7 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                 }
                 found = empty;
                 if (actor) {
-                    NiRefObject* rc = (NiRefObject*)((Struct_1407dc2e0_actor_2*)actor)->unk20;
+                    NiRefObject* rc = (NiRefObject*)((Struct_1407dc2e0_actor_2*)actor)->handleRefObject;
                     if ((_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) - 1 & 0x3FF) == 0)
                         rc->DeleteThis();
                 }
@@ -205,20 +205,20 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
         }
         char* base = SlotBase((char*)this);
         unsigned long long off = (unsigned long long)found << 5;
-        ((Struct_1407dc2e0_base*)((char*)base + off))->unk18 = *handle;
+        ((Struct_1407dc2e0_base*)((char*)base + off))->targetHandle = *handle;
         float slotX = ((float*)slotData)[1], f2 = ((float*)slotData)[2];
         base = SlotBase((char*)this);
         *(unsigned*)(base + off) = slotData[0];
-        ((Struct_1407dc2e0_base*)((char*)base + off))->unk04 = slotX;
-        ((Struct_1407dc2e0_base*)((char*)base + off))->unk08 = f2;
+        ((Struct_1407dc2e0_base*)((char*)base + off))->positionY = slotX;
+        ((Struct_1407dc2e0_base*)((char*)base + off))->positionZ = f2;
         slotX = ((float*)slotData)[4];
         f2 = ((float*)slotData)[5];
         base = SlotBase((char*)this);
-        ((Struct_1407dc2e0_base*)((char*)base + off))->unk0C = slotData[3];
-        ((Struct_1407dc2e0_base*)((char*)base + off))->unk10 = slotX;
-        ((Struct_1407dc2e0_base*)((char*)base + off))->unk14 = f2;
+        ((Struct_1407dc2e0_base*)((char*)base + off))->directionX = slotData[3];
+        ((Struct_1407dc2e0_base*)((char*)base + off))->directionY = slotX;
+        ((Struct_1407dc2e0_base*)((char*)base + off))->directionZ = f2;
         base = SlotBase((char*)this);
-        ((Struct_1407dc2e0_base*)((char*)base + off))->unk1C = 0xFFFFFFFF;
+        ((Struct_1407dc2e0_base*)((char*)base + off))->lifeTime = 0xFFFFFFFF;
     }
     return found != 0xFFFFFFFF;
 }

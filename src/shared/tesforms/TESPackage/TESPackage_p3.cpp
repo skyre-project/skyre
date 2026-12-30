@@ -61,7 +61,7 @@ namespace {
 // Struct_14049a190_target_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14049a190_target_v {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049a190_target_v) == 0x100, "Struct_14049a190_target_v layout");
 }
@@ -79,9 +79,9 @@ namespace {
 // Struct_14049a190_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049a190_target {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;  // 54
+    unsigned int posX;  // 54  src: GUESS (low)
     unsigned char _pad_58[0x4];
-    unsigned int unk5C;  // 5C
+    unsigned int posZ;  // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049a190_target) == 0x60, "Struct_14049a190_target layout");
 }
@@ -112,9 +112,9 @@ namespace {
 // Struct_14049a190_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049a190_cur {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;  // 54
+    unsigned int posX;  // 54  src: GUESS (low)
     unsigned char _pad_58[0x4];
-    unsigned int unk5C;  // 5C
+    unsigned int posZ;  // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049a190_cur) == 0x60, "Struct_14049a190_cur layout");
 }
@@ -123,8 +123,8 @@ namespace {
 // Struct_14049a190_locPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049a190_locPtr {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
+    unsigned int posX;                 // 54  src: GUESS (low)
+    unsigned int posY;                 // 58  src: GUESS (low)
     unsigned int outZ;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049a190_locPtr) == 0x60, "Struct_14049a190_locPtr layout");
@@ -134,7 +134,7 @@ namespace {
 // Struct_14049a190_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049a190_obj {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049a190_obj) == 0x2C, "Struct_14049a190_obj layout");
 }
@@ -178,11 +178,11 @@ namespace {
 // Struct_14049a190_local_res10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049a190_local_res10 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
-    unsigned char unk28[0x2C];  // +28
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    long long refObjectBase;  // 20  src: GUESS (medium)
+    unsigned char refCount[0x2C];  // +28  src: GUESS (medium)
+    unsigned int posX;                 // 54  src: GUESS (low)
+    unsigned int posY;                 // 58  src: GUESS (low)
+    unsigned int posZ;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049a190_local_res10) == 0x60, "Struct_14049a190_local_res10 layout");
 }
@@ -227,7 +227,7 @@ namespace {
 // Struct_14049a190_cur_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_14049a190_cur_b {
     unsigned char _pad_0[0x58];
-    long long unk58;  // 58
+    long long posY;  // 58  src: GUESS (low)
 };
 }
 struct TESDataHandler;
@@ -802,24 +802,24 @@ unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */,
     }
     case 4:
     case 5:
-        if (target != 0 && ((Struct_14049a190_target_v*)target)->unkF8 != 0 && (long long)((AIProcess*)((Struct_VATS_target*)target)->unkF8)->GetPackageThatIsRunning() == (long long)this) {  // retail: rcx = actor+0xf8
+        if (target != 0 && ((Struct_14049a190_target_v*)target)->currentProcess != 0 && (long long)((AIProcess*)((Struct_VATS_target*)target)->unkF8)->GetPackageThatIsRunning() == (long long)this) {  // retail: rcx = actor+0xf8
             char local_res8[8];
-            long long handleRaw = AIProcess_GetGenericLocation(((Struct_14049a190_target_v*)target)->unkF8, local_res8);
+            long long handleRaw = AIProcess_GetGenericLocation(((Struct_14049a190_target_v*)target)->currentProcess, local_res8);
             Struct_14049a190_local_res10* local_res10 = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handleRaw, (long long*)&local_res10);
             if (local_res10 == 0) {
-                outPos[0] = ((Struct_14049a190_target*)target)->unk54;
+                outPos[0] = ((Struct_14049a190_target*)target)->posX;
                 outPos[1] = (unsigned)(int)((Struct_VATS_target*)target)->unk58;
-                outPos[2] = ((Struct_14049a190_target*)target)->unk5C;
+                outPos[2] = ((Struct_14049a190_target*)target)->posZ;
             } else {
-                outPos[0] = local_res10->unk54;
-                outPos[1] = local_res10->unk58;
-                outPos[2] = local_res10->unk5C;
+                outPos[0] = local_res10->posX;
+                outPos[1] = local_res10->posY;
+                outPos[2] = local_res10->posZ;
             }
             if (local_res10 != 0) {
-                int old = _InterlockedExchangeAdd((long*)&local_res10->unk28[0], -1);
+                int old = _InterlockedExchangeAdd((long*)&local_res10->refCount[0], -1);
                 if (((unsigned)(old - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&local_res10->unk20)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
+                    ((NiRefObject*)&local_res10->refObjectBase)->DeleteThis();  // class: GUESS (confidence: high) (read, not recorded)
             }
         }
         break;
@@ -829,8 +829,8 @@ unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */,
         if (((long long (*)(long long*, int))TESObjectREFR_GetLinkedRef)(target, 0) == 0)
             return outPos;  // src: GUESS (low)
         locPtr = (Struct_14049a190_locPtr*)((long long (*)(long long*, int))TESObjectREFR_GetLinkedRef)(target, 0);
-        outPos[0] = locPtr->unk54;
-        outPos[1] = locPtr->unk58;
+        outPos[0] = locPtr->posX;
+        outPos[1] = locPtr->posY;
         outZ = locPtr->outZ;
         goto L_3fa;
     }
@@ -839,14 +839,14 @@ unsigned* TESPackage::GetLocationCoord(unsigned* outPos /* src: GUESS (high) */,
         Struct_14049a190_obj* obj = (Struct_14049a190_obj*)this->GetLocationReference((Actor*)target);
         Struct_14049a190_cur* cur = (Struct_14049a190_cur*)target;
         if (obj != 0) {
-            _InterlockedIncrement((long*)&obj->unk28);
+            _InterlockedIncrement((long*)&obj->refCount);
             cur = (Struct_14049a190_cur*)obj;
         }
-        outPos[0] = cur->unk54;
-        outPos[1] = (unsigned)(int)((Struct_14049a190_cur_b*)cur)->unk58;
-        outPos[2] = cur->unk5C;
+        outPos[0] = cur->posX;
+        outPos[1] = (unsigned)(int)((Struct_14049a190_cur_b*)cur)->posY;
+        outPos[2] = cur->posZ;
         if (obj != 0) {
-            int old = _InterlockedExchangeAdd((long*)&obj->unk28, -1);
+            int old = _InterlockedExchangeAdd((long*)&obj->refCount, -1);
             if (((unsigned)(old - 1) & 0x3ff) == 0)
                 ((Vf)(*(const BSHandleRefObject_vtbl**)(&static_cast<BSHandleRefObject&>(*(Character*)obj)))->DeleteThis)(&static_cast<BSHandleRefObject&>(*(Character*)obj));  // the part that counts the references; class: GUESS (confidence: medium) (read, not recorded)
         }

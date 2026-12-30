@@ -8,9 +8,9 @@ namespace {
 // Struct_14130ddf0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130ddf0_b {
     char* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -51,7 +51,7 @@ extern "C" long long* sub_14130ddf0(long long* source /* src: GUESS (medium) */,
     long long unk08;
     long long callable = source[1];
     if (callable) {
-        movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)callable + 0x10))((void*)callable, &t2, &b->unk18, 0x60, 0);
+        movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)callable + 0x10))((void*)callable, &t2, &b->inlineStorage, 0x60, 0);
         cleanupFlags = 4;
         unk08 = *movedPair;
     } else {
@@ -60,8 +60,8 @@ extern "C" long long* sub_14130ddf0(long long* source /* src: GUESS (medium) */,
         cleanupFlags = 8;
         unk08 = 0;
     }
-    b->unk08 = unk08;
-    b->unk10 = movedPair[1];
+    b->callable = unk08;
+    b->destroyFn = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     if (cleanupFlags & 8) {

@@ -8,24 +8,24 @@
 namespace {
 // Struct_140ba7640_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba7640_unk00_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char element[0x8];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140ba7640_nb_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba7640_nb_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char element[0x8];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140ba7640_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba7640_p {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    long long elements;                    // 00  src: GUESS (medium)
+    int capacity;                          // 08  src: GUESS (medium)
+    int head;                          // 0C  src: GUESS (medium)
+    int tail;                          // 10  src: GUESS (medium)
     int count;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba7640_p) == 0x18, "Struct_140ba7640_p layout");
@@ -44,7 +44,7 @@ inline Alloc* threadAlloc() { return *(Alloc**)((char*)TlsGetValue(hkMemoryRoute
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ba7640(Struct_140ba7640_p* self /* src: GUESS (medium) */, int newCap /* src: GUESS (medium) */) {
     Struct_140ba7640_p* p = self;
-    int cap = p->unk08;
+    int cap = p->capacity;
     int targetCap = newCap;
     if (cap < newCap) {
         int dbl = 2 * cap;
@@ -52,30 +52,30 @@ extern "C" void sub_140ba7640(Struct_140ba7640_p* self /* src: GUESS (medium) */
             targetCap = dbl;
         Alloc* al = threadAlloc();
         char* nb = (char*)(*(void* (*)(Alloc*, unsigned))al->vt[1])(al, 8 * targetCap);
-        if (self->unk00) {
+        if (self->elements) {
             int cnt = p->count;
             if (cnt) {
-                long long head = p->unk0C;
-                int tail = p->unk10;
-                char* src = (char*)&((Struct_140ba7640_unk00_el*)self->unk00)[head];
+                long long head = p->head;
+                int tail = p->tail;
+                char* src = (char*)&((Struct_140ba7640_unk00_el*)self->elements)[head];
                 if (tail <= (int)head) {
-                    int first = p->unk08 - (int)head;
+                    int first = p->capacity - (int)head;
                     hkString_memCpy(nb, src, 8 * first);
-                    hkString_memCpy((char*)&((Struct_140ba7640_nb_el*)nb)[first], (char*)self->unk00, 8 * tail);
+                    hkString_memCpy((char*)&((Struct_140ba7640_nb_el*)nb)[first], (char*)self->elements, 8 * tail);
                 } else {
                     hkString_memCpy(nb, src, 8 * cnt);
                 }
             }
-            p->unk10 = p->count;
-            p->unk0C = 0;
+            p->tail = p->count;
+            p->head = 0;
         }
-        int oldCap = p->unk08;
+        int oldCap = p->capacity;
         if (oldCap) {
-            char* old = (char*)self->unk00;
+            char* old = (char*)self->elements;
             Alloc* al2 = threadAlloc();
             (*(void (*)(Alloc*, char*, unsigned))al2->vt[2])(al2, old, 8 * oldCap);
         }
-        self->unk00 = (long long)nb;
-        p->unk08 = targetCap;
+        self->elements = (long long)nb;
+        p->capacity = targetCap;
     }
 }

@@ -379,7 +379,7 @@ namespace {
 // Struct_1405bcde0_unk10: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1405bcde0_unk10 {
     unsigned char _pad_0[0x140];
-    void* unk140;  // 140
+    void* perk;  // 140  src: GUESS (medium)
 };
 }
 namespace {
@@ -394,9 +394,9 @@ namespace {
 // Struct_1405bcde0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405bcde0_p {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bcde0_p) == 0x60, "Struct_1405bcde0_p layout");
 }
@@ -404,7 +404,7 @@ namespace {
 // Struct_1405bcde0_effect: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405bcde0_effect {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bcde0_effect) == 0x18, "Struct_1405bcde0_effect layout");
 }
@@ -412,9 +412,9 @@ namespace {
 // Struct_1405bcde0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405bcde0_t {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bcde0_t) == 0x60, "Struct_1405bcde0_t layout");
 }
@@ -426,7 +426,7 @@ namespace {
 // Struct_1405bcde0_mgef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405bcde0_mgef {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int effectFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405bcde0_mgef) == 0x18, "Struct_1405bcde0_mgef layout");
@@ -1217,9 +1217,9 @@ void ActiveEffect::UpdateEffect(float delta /* src: GUESS (high) */) {
             Struct_1405bcde0_t* t;  // src: GUESS (low) host actor
             if (self->host && (t = (Struct_1405bcde0_t*)((void* (*)(void*))MagicTarget_GetTargetAsActor)(self->host)) != nullptr && (range > 0 || (char*)t == caster.p)) {
                 float r = (float)range * fMagicUnitsPerFoot;  // src: GUESS (low) scaled range
-                float dz = ((Struct_1405bcde0_p*)caster.p)->unk5C - t->unk5C;  // src: GUESS (low) delta z
-                float dy = ((Struct_1405bcde0_p*)caster.p)->unk58 - t->unk58;  // src: GUESS (low) delta y
-                float dx = ((Struct_1405bcde0_p*)caster.p)->unk54 - t->unk54;  // src: GUESS (low) delta x
+                float dz = ((Struct_1405bcde0_p*)caster.p)->locationZ - t->locationZ;  // src: GUESS (low) delta z
+                float dy = ((Struct_1405bcde0_p*)caster.p)->locationY - t->locationY;  // src: GUESS (low) delta y
+                float dx = ((Struct_1405bcde0_p*)caster.p)->locationX - t->locationX;  // src: GUESS (low) delta x
                 keep = r * r >= dx * dx + dy * dy + dz * dz;
             }
         }
@@ -1248,8 +1248,8 @@ void ActiveEffect::UpdateEffect(float delta /* src: GUESS (high) */) {
                 deferred = false;
                 ActiveEffect_StartSound(self);
             }
-            if (targetRef && ((Struct_1405bcde0_unk10*)(((Struct_1405bcde0_effect*)self->effect)->unk10))->unk140)
-                CallSlot<void>(&Actor_vtbl::ApplyTemporaryPerk, targetRef, ((Struct_1405bcde0_unk10*)(((Struct_1405bcde0_effect*)self->effect)->unk10))->unk140);  // retail 0x1405bcdd: rdx = [[effect+0x10]+0x140] (tested non-null); class: GUESS (confidence: medium) (read, not recorded)
+            if (targetRef && ((Struct_1405bcde0_unk10*)(((Struct_1405bcde0_effect*)self->effect)->baseEffect))->perk)
+                CallSlot<void>(&Actor_vtbl::ApplyTemporaryPerk, targetRef, ((Struct_1405bcde0_unk10*)(((Struct_1405bcde0_effect*)self->effect)->baseEffect))->perk);  // retail 0x1405bcdd: rdx = [[effect+0x10]+0x140] (tested non-null); class: GUESS (confidence: medium) (read, not recorded)
             CallSlot<void>(&ActiveEffect_vtbl::Start, self);  // class: GUESS (confidence: medium) (read, not recorded)
             if (!(self->flags & 0x60000)) {
                 if (!(self->flags & 1) && !((mgefFlags(self) >> 27) & 1) && !CallSlot<bool>(&Actor_vtbl::GetMagicTarget, (char*)actor)) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1260,8 +1260,8 @@ void ActiveEffect::UpdateEffect(float delta /* src: GUESS (high) */) {
                 }
                 self->flags |= 0x10000;
             }
-            Struct_1405bcde0_mgef* mgef = (Struct_1405bcde0_mgef*)((Struct_1405bcde0_effect*)self->effect)->unk10;  // src: GUESS (medium) magic effect form
-            if (targetRef && mgef && ((mgef->unk10 >> 22) & 1)) {
+            Struct_1405bcde0_mgef* mgef = (Struct_1405bcde0_mgef*)((Struct_1405bcde0_effect*)self->effect)->baseEffect;  // src: GUESS (medium) magic effect form
+            if (targetRef && mgef && ((mgef->effectFlags >> 22) & 1)) {
                 unsigned short id = 0;  // src: GUESS (medium) unique visual id
                 if (self->host) {
                     CollectIds f;  // src: GUESS (medium) collected used ids
@@ -1345,7 +1345,7 @@ void ActiveEffect::UpdateEffect(float delta /* src: GUESS (high) */) {
             char* targetRef = nullptr;  // src: GUESS (medium) target reference for dispel
             if (self->host) {
                 targetRef = (char*)((void* (*)(void*))MagicTarget_GetTargetAsActor)(self->host);
-                if (targetRef && ((Struct_1405bcde0_unk10*)(((Struct_1405bcde0_effect*)self->effect)->unk10))->unk140)
+                if (targetRef && ((Struct_1405bcde0_unk10*)(((Struct_1405bcde0_effect*)self->effect)->baseEffect))->perk)
                     CallSlot<void>(&Actor_vtbl::RemoveTemporaryPerk, targetRef);  // class: GUESS (confidence: medium) (read, not recorded)
             }
             CallSlot<void>(&ActiveEffect_vtbl::Finish, self);  // class: GUESS (confidence: medium) (read, not recorded)

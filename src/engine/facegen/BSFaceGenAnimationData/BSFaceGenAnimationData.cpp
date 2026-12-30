@@ -73,7 +73,7 @@ namespace {
 // Struct_1404237c0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404237c0_blk {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1404237c0_blk) == 0x2A10, "Struct_1404237c0_blk layout");
@@ -384,7 +384,7 @@ char* BSFaceGenAnimationData::Construct() {
     SKD_FN(1404237c0);
     BSFaceGenAnimationData* self /* src: GUESS (high) */ = this;
     Struct_1404237c0_blk* blk = (Struct_1404237c0_blk*)*(char**)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium) (TLS static block)
-    if (BSFaceGenAnimationData_guard > blk->unk2A08)
+    if (BSFaceGenAnimationData_guard > blk->initEpoch)
         goto slow;
 back:
     new ((char*)self) FaceGen(g_strFAD);

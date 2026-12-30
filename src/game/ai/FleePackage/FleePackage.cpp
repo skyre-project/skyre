@@ -323,13 +323,13 @@ namespace {
 // Struct_1407ba090_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ba090_state {
     unsigned char _pad_0[0xF8];
-    unsigned int unkF8;                 // F8
-    unsigned int unkFC;                 // FC
-    unsigned int unk100;                // 100
+    unsigned int fleePointX;                 // F8  src: GUESS (low) (field of FleePackage)
+    unsigned int fleePointY;                 // FC  src: GUESS (low)
+    unsigned int fleePointZ;                // 100  src: GUESS (low)
     unsigned char _pad_104[0x4];
-    unsigned int unk108;  // 108
+    unsigned int teleportDoorHandle;  // 108  src: GUESS (low) (field of FleePackage)
     unsigned char _pad_10C[0x4];
-    unsigned char unk110;  // 110
+    unsigned char evaluatePoint;  // 110  src: GUESS (low) (field of FleePackage)
     unsigned char _pad_111[0x7];
 };
 static_assert(sizeof(Struct_1407ba090_state) == 0x118, "Struct_1407ba090_state layout");
@@ -338,9 +338,9 @@ namespace {
 // Struct_1407ba090_otherRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ba090_otherRef {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ba090_otherRef) == 0x60, "Struct_1407ba090_otherRef layout");
 }
@@ -868,7 +868,7 @@ void* FleePackage::CalculateFleePointExterior(clib::NiPoint3* outPos__p /* src: 
     *(unsigned long long*)&outPos->x = 0;
     *(unsigned*)&outPos->z = 0;
 
-    if (state->unk110 == 1) {
+    if (state->evaluatePoint == 1) {
         g_pcombatActor = otherRef;
         if (useSpatialSearch && TESObjectREFR_GetRefPersists((char*)refr)) {
             float r = kFloat_4000;
@@ -894,7 +894,7 @@ void* FleePackage::CalculateFleePointExterior(clib::NiPoint3* outPos__p /* src: 
             } else {
                 handle = (*(unsigned*)&BSUntypedPointerHandle_16_10_hNull);
             }
-            state->unk108 = handle;
+            state->teleportDoorHandle = handle;
 
             unsigned* pos = (unsigned*)TESObjectREFR_GetLinkedDoorTeleportPosition(g_spstaticTeleportDoor);
             *(unsigned*)&outPos->x = pos[0];
@@ -913,9 +913,9 @@ void* FleePackage::CalculateFleePointExterior(clib::NiPoint3* outPos__p /* src: 
             // Fallback: cast a ray from refr toward otherRef and clamp to the hit point
             NiPoint3 dir1;
             float scale1 = fFleeDistanceExterior;
-            dir1.x = refr->data.location.x - otherRef->unk54;
-            dir1.y = refr->data.location.y - otherRef->unk58;
-            dir1.z = refr->data.location.z - otherRef->unk5C;
+            dir1.x = refr->data.location.x - otherRef->locationX;
+            dir1.y = refr->data.location.y - otherRef->locationY;
+            dir1.z = refr->data.location.z - otherRef->locationZ;
             NiPoint3_Unitize(&dir1.x);
 
             float firstX = dir1.x * scale1 + refr->data.location.x;
@@ -937,9 +937,9 @@ void* FleePackage::CalculateFleePointExterior(clib::NiPoint3* outPos__p /* src: 
             if (dir1.x == outPos->x && dir1.y == outPos->y && dir1.z == outPos->z) {
                 NiPoint3 dir2;
                 float scale2 = fFleeDistanceExterior;
-                dir2.x = otherRef->unk54 - refr->data.location.x;
-                dir2.y = otherRef->unk58 - refr->data.location.y;
-                dir2.z = otherRef->unk5C - refr->data.location.z;
+                dir2.x = otherRef->locationX - refr->data.location.x;
+                dir2.y = otherRef->locationY - refr->data.location.y;
+                dir2.z = otherRef->locationZ - refr->data.location.z;
                 NiPoint3_Unitize(&dir2.x);
 
                 TESObjectCELL* cell2 = (TESObjectCELL*)(*(void**)&refr->parentCell);
@@ -966,9 +966,9 @@ void* FleePackage::CalculateFleePointExterior(clib::NiPoint3* outPos__p /* src: 
     }
 
     // Cache the computed position in the state block
-    state->unkF8 = *(unsigned*)&outPos->x;
-    state->unkFC = *(unsigned*)&outPos->y;
-    state->unk100 = *(unsigned*)&outPos->z;
+    state->fleePointX = *(unsigned*)&outPos->x;
+    state->fleePointY = *(unsigned*)&outPos->y;
+    state->fleePointZ = *(unsigned*)&outPos->z;
     return outPos;  // src: GUESS (low)
 }
 

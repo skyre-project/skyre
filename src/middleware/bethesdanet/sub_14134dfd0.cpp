@@ -6,8 +6,8 @@ namespace {
 // Struct_14134dfd0_e: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14134dfd0_e {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x30];
     void* unk48;                        // 48
     void* unk50;                        // 50
@@ -66,8 +66,8 @@ extern "C" void sub_14134dfd0(void** vectorHeader /* src: GUESS (medium) */) {
                 void* z = *(void**)e;
                 if (z) rel_hook(z);
                 *(void**)e = 0;
-                e->unk08 = 0;
-                e->unk10 = 0;
+                e->end = 0;
+                e->capacityEnd = 0;
             }
             ++e;
         } while ((char*)e != end);

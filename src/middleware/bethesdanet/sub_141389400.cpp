@@ -9,7 +9,7 @@ namespace {
 // Struct_141389400_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141389400_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141389400_c) == 0xC, "Struct_141389400_c layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_141389400_w: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141389400_w {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141389400_w) == 0x10, "Struct_141389400_w layout");
 }
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_141389400_w) == 0x10, "Struct_141389400_w layout");
 namespace {
 // Struct_141389400_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141389400_a2 {
-    void* unk00;                        // 00
-    char* unk08;                        // 08
+    void* session;                        // 00  src: GUESS (medium)
+    char* sessionControl;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141389400_a2) == 0x10, "Struct_141389400_a2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_141389400_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141389400_v8 {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141389400_v8) == 0x1A78, "Struct_141389400_v8 layout");
 }
@@ -74,28 +74,28 @@ extern "C" void* sub_141389400(void* out /* src: GUESS (medium) */, Struct_14138
     char* memory = (char*)g_bnet_ModDetails_dtor_pItem(0x23040);
     pair.p0 = 0;
     pair.p1 = 0;
-    Struct_141389400_c* c = (Struct_141389400_c*)object->unk08;
+    Struct_141389400_c* c = (Struct_141389400_c*)object->sessionControl;
     if (c) {
-        _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_141389400_c*)object->unk08;
+        _InterlockedIncrement((volatile long*)&c->useCount);
+        c = (Struct_141389400_c*)object->sessionControl;
     }
-    pair.p0 = object->unk00;
+    pair.p0 = object->session;
     pair.p1 = c;
     t.v11 = bnet_SessionResumeTokenRequest_ctor(memory, (void**)&pair, (void**)arguments);
     t.v12 = (void (*)(void*))bnet_DeleteObject_ede90;
     Struct_141389400_v8* globalContext = (Struct_141389400_v8*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->unk1A70, out, &t.v11);
+    bnet_Network_StartRequest(globalContext->network, out, &t.v11);
     if (t.v12)
         t.v12(t.v11);
     t.v11 = 0;
     if (g.del)
         g.del(g.obj);
     g.obj = 0;
-    Struct_141389400_w* w = (Struct_141389400_w*)object->unk08;
+    Struct_141389400_w* w = (Struct_141389400_w*)object->sessionControl;
     if (w) {
-        if (_InterlockedExchangeAdd((volatile long*)&w->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&w->useCount, -1) == 1) {
             (*(void (**)(void*))(w->unk00))(w);
-            if (_InterlockedExchangeAdd((volatile long*)&w->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&w->weakCount, -1) == 1)
                 (*(void (**)(void*))(w->unk00 + 8))(w);
         }
     }

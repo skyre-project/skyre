@@ -28,7 +28,7 @@ namespace {
 // Struct_141535650_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141535650_table_el {
     unsigned char _pad_0[0x68];
-    short unk68;                        // 68
+    short parentIndex;                        // 68  src: GUESS (medium)
     unsigned char _pad_6A[0x16];        // 6A
 };
 }
@@ -53,9 +53,9 @@ namespace {
 // Struct_141535650_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141535650_ptr {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0xF8];
-    char* unk130;  // 130
+    char* boneEntries;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141535650_ptr) == 0x138, "Struct_141535650_ptr layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_141535650_p0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141535650_p0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141535650_p0) == 0x10, "Struct_141535650_p0 layout");
 }
@@ -73,9 +73,9 @@ namespace {
 // Struct_141535650_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141535650_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141535650_arr) == 0x18, "Struct_141535650_arr layout");
 }
@@ -84,9 +84,9 @@ namespace {
 // Struct_141535650_partitionArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141535650_partitionArr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141535650_partitionArr) == 0x18, "Struct_141535650_partitionArr layout");
 }
@@ -403,7 +403,7 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
         unsigned allocIdx;  // src: GUESS (low)
         {
             AllocFunctorScope af(((char*)arr));
-            allocIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &af.f, arr->unk08, 0x20u);  // src: GUESS (low)
+            allocIdx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &af.f, arr->capacity, 0x20u);  // src: GUESS (low)
         }
         if (allocIdx != 0xFFFFFFFFu) {
             char* elem = (char*)&((Struct_141535650_arr_el*)(*(char**)arr))[(size_t)allocIdx];  // src: GUESS (low)
@@ -426,7 +426,7 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
         Struct_141535650_partitionArr* partitionArr = (Struct_141535650_partitionArr*)(elem + 8);  // src: GUESS (low)
         {
             NoResetFunctor rf(((char*)partitionArr));  // src: GUESS (low)
-            BSTArrayBase_SetAllocSize((unsigned*)&partitionArr->unk10, (void***)&rf, partitionArr->unk08, partitionCount, 0x20);  // src: GUESS (low)
+            BSTArrayBase_SetAllocSize((unsigned*)&partitionArr->count, (void***)&rf, partitionArr->capacity, partitionCount, 0x20);  // src: GUESS (low)
         }
 
         for (unsigned i = 0; i < partitionCount; ++i) {
@@ -439,11 +439,11 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
 
             if (skin->GetFlattenedBoneReference(i, &entry0) && entry0.ptr) {
                 if (entry0.idx >= 0) {
-                    char* table = ((Struct_141535650_ptr*)entry0.ptr)->unk130;  // src: GUESS (low)
-                    entry1.idx = *(int16_t*)&((Struct_141535650_table_el*)table)[(int64_t)entry0.idx].unk68;
+                    char* table = ((Struct_141535650_ptr*)entry0.ptr)->boneEntries;  // src: GUESS (low)
+                    entry1.idx = *(int16_t*)&((Struct_141535650_table_el*)table)[(int64_t)entry0.idx].parentIndex;
                     entry1.ptr = entry0.ptr;
                 } else {
-                    Opaque_141535650_p30* fallbackPtr = (Opaque_141535650_p30*)((Struct_141535650_ptr*)entry0.ptr)->unk30;  // src: GUESS (low)
+                    Opaque_141535650_p30* fallbackPtr = (Opaque_141535650_p30*)((Struct_141535650_ptr*)entry0.ptr)->parent;  // src: GUESS (low)
                     entry1.ptr = fallbackPtr;
                     if (!fallbackPtr)
                         continue;
@@ -453,18 +453,18 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
                 unsigned subIdx;
                 {
                     AllocFunctorScope partitionScope(((char*)partitionArr));  // src: GUESS (low)
-                    subIdx = BSTArrayBase_AddUninitialized((unsigned*)&partitionArr->unk10, &partitionScope.f, partitionArr->unk08, 0x20u);  // src: GUESS (low)
+                    subIdx = BSTArrayBase_AddUninitialized((unsigned*)&partitionArr->count, &partitionScope.f, partitionArr->capacity, 0x20u);  // src: GUESS (low)
                 }
                 if (subIdx != 0xFFFFFFFFu) {
                     Struct_141535650_dst* dst = (Struct_141535650_dst*)&((Struct_141535650_partitionArr_el*)(*(char**)partitionArr))[(size_t)subIdx];  // src: GUESS (low)
                     _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((const __m128i*)&entry1));
                     Opaque_141535650_p0* firstRef = (Opaque_141535650_p0*)dst->firstRef;
                     if (firstRef)
-                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)firstRef)->unk08);
+                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)firstRef)->refCount);
                     _mm_storeu_si128((__m128i*)&dst->secondRef, entryCopy);
                     Opaque_141535650_p1* secondRef = (Opaque_141535650_p1*)dst->secondRef;
                     if (secondRef)
-                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)secondRef)->unk08);
+                        _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)secondRef)->refCount);
                 }
             }
         }

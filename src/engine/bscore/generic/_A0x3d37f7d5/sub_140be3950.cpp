@@ -9,9 +9,9 @@
 namespace {
 // Struct_140be3950_recs: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140be3950_recs {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    short unk10;                        // 10
+    void* sink;                        // 00  src: GUESS (low)
+    void* context;                        // 08  src: GUESS (low)
+    short flags;                        // 10  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140be3950_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be3950_subObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be3950_subObj) == 0x18, "Struct_140be3950_subObj layout");
 }
@@ -53,10 +53,10 @@ namespace {
 // Struct_140be3950_scrapOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be3950_scrapOwner {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* records;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be3950_scrapOwner) == 0x20, "Struct_140be3950_scrapOwner layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140be3950_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be3950_state {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
+    void* transitions;                        // 50  src: GUESS (low) (field of hkbStateMachine__StateInfo)
     void* sinkPtr;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be3950_state) == 0x60, "Struct_140be3950_state layout");
@@ -94,7 +94,7 @@ extern "C" char sub_140be3950(_A0x3d37f7d5__CompileExpressionFunctor* unusedArg 
     Opaque_140be3950_auxPtr* auxPtr = (Opaque_140be3950_auxPtr*)visitor->auxPtr;  // src: GUESS (low) (stored in each record)
     f.vt = &vtbl_1417efb40;
     f.ctx = scrapOwner;
-    BSTArrayBase_SetAllocSize(&scrapOwner->unk18, &f, scrapOwner->unk10, count, 0x18);
+    BSTArrayBase_SetAllocSize(&scrapOwner->count, &f, scrapOwner->capacity, count, 0x18);
     s64 loopCount = count;  // src: GUESS (high) (copy of loop bound)
     char* wildcardSub = 0;  // src: GUESS (medium) (final sub-object to visit)
     if ((int)count > 0) {
@@ -102,22 +102,22 @@ extern "C" char sub_140be3950(_A0x3d37f7d5__CompileExpressionFunctor* unusedArg 
         do {
             Struct_140be3950_state* state = (Struct_140be3950_state*)((char**)stateMachine->states.data)[index];  // src: GUESS (medium) (StateInfo entry)
             Opaque_140be3950_sinkPtr* sinkPtr = (Opaque_140be3950_sinkPtr*)state->sinkPtr;  // src: GUESS (low) (record first pointer)
-            Struct_140be3950_subObj* subObj = (Struct_140be3950_subObj*)state->unk50;  // src: GUESS (medium) (sub-object to visit)
+            Struct_140be3950_subObj* subObj = (Struct_140be3950_subObj*)state->transitions;  // src: GUESS (medium) (sub-object to visit)
             if (subObj)
-                hkbBehaviorLinkingUtils_compileExpressionConditions(visitor, &subObj->unk10);
+                hkbBehaviorLinkingUtils_compileExpressionConditions(visitor, &subObj->conditions);
             if (sinkPtr) {
                 short flagWord = entry->flagWord;  // src: GUESS (low) (record word)
                 f.vt = &vtbl_1417efb40;
                 f.ctx = scrapOwner;
-                unsigned slot = BSTArrayBase_AddUninitialized(&scrapOwner->unk18, &f,  // src: GUESS (low)
-                                                              scrapOwner->unk10, 0x18);  // src: GUESS (medium) (reserved record slot)
+                unsigned slot = BSTArrayBase_AddUninitialized(&scrapOwner->count, &f,  // src: GUESS (low)
+                                                              scrapOwner->capacity, 0x18);  // src: GUESS (medium) (reserved record slot)
                 f.vt = &vtbl_1417e1408;
                 if (slot != 0xFFFFFFFFu) {
                     u64 recIndex = 3ULL * slot;  // src: GUESS (medium) (24-byte record offset)
-                    char* recs = (char*)scrapOwner->unk08;  // src: GUESS (medium) (record array base)
-                    ((Struct_140be3950_recs*)(&((unsigned long long*)recs)[recIndex]))->unk00 = sinkPtr;
-                    ((Struct_140be3950_recs*)(&((unsigned long long*)recs)[recIndex]))->unk08 = auxPtr;
-                    ((Struct_140be3950_recs*)(&((unsigned long long*)recs)[recIndex]))->unk10 = flagWord;
+                    char* recs = (char*)scrapOwner->records;  // src: GUESS (medium) (record array base)
+                    ((Struct_140be3950_recs*)(&((unsigned long long*)recs)[recIndex]))->sink = sinkPtr;
+                    ((Struct_140be3950_recs*)(&((unsigned long long*)recs)[recIndex]))->context = auxPtr;
+                    ((Struct_140be3950_recs*)(&((unsigned long long*)recs)[recIndex]))->flags = flagWord;
                 }
             }
             ++index;

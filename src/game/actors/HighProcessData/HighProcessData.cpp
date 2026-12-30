@@ -223,7 +223,7 @@ struct Struct_14071b5f0_self {
     unsigned short unk15C;              // 15C
     unsigned char _pad_15E[0x2];
     unsigned int headTrackTargetTimer;                // 160  src: GUESS (low) (field of HighProcessData)
-    float headTrackTargetOffset;                       // 164  src: GUESS (low) (field of HighProcessData)
+    float headTargetX;                       // 164  src: GUESS (medium)
     float headTargetY;                       // 168  src: GUESS (medium)
     float headTargetZ;                       // 16C  src: GUESS (medium)
     float headTrackHoldOffsetHoldTimer;                       // 170  src: GUESS (low) (field of HighProcessData)
@@ -851,7 +851,7 @@ void* HighProcessData::Construct() {
     ((Struct_14071b5f0_self*)self)->unk148 = 0;
     ((Struct_14071b5f0_self*)self)->unk150 = 0;
     ((Struct_14071b5f0_self*)self)->headTrackTargetTimer = 0xBF800000;
-    ((Struct_14071b5f0_self*)self)->headTrackTargetOffset = NiPoint3_ZERO;
+    ((Struct_14071b5f0_self*)self)->headTargetX = NiPoint3_ZERO;
     ((Struct_14071b5f0_self*)self)->headTargetY = g_HighProcessData_ctor_float;
     ((Struct_14071b5f0_self*)self)->headTargetZ = g_HighProcessData_ctor_float_2;
     ((Struct_14071b5f0_self*)self)->headTrackHoldOffsetHoldTimer = fAIHeadTrackStayInOffsetMax;

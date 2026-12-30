@@ -33,7 +33,7 @@ namespace {
 // Struct_140261140_DAT_1431df2d8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140261140_DAT_1431df2d8 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char model[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140261140_DAT_1431df2d8) == 0x48, "Struct_140261140_DAT_1431df2d8 layout");
 }
@@ -42,25 +42,25 @@ namespace {
 // Struct_140261140_blob: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140261140_blob {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];  // +08
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char cloneMap[0x4];  // +08  src: GUESS (medium)
+    unsigned char cloneMapSizes[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int cloneMapFreeIndex;                 // 14  src: GUESS (low)
+    void* cloneMapSentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long cloneMapEntries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x4];  // +38
-    unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
-    unsigned int unk44;                 // 44
-    void* unk48;                        // 48
+    unsigned char processMap[0x4];  // +38  src: GUESS (medium)
+    unsigned char processMapSizes[0x8];           // 3C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int processMapFreeIndex;                 // 44  src: GUESS (low)
+    void* processMapSentinel;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    unsigned long long unk58;           // 58
-    int unk60;                          // 60
-    char unk64;                         // 64
+    unsigned long long processMapEntries;           // 58  src: GUESS (medium)
+    int copyType;                          // 60  src: GUESS (low)
+    char appendChar;                         // 64  src: GUESS (low)
     unsigned char _pad_65[0x3];
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
+    unsigned int scaleX;                 // 68  src: GUESS (low)
+    unsigned int scaleY;                 // 6C  src: GUESS (low)
+    unsigned int scaleZ;                 // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140261140_blob) == 0x78, "Struct_140261140_blob layout");
@@ -471,7 +471,7 @@ void* BGSExplosion::Clone3D(TESObjectREFR* referenceObject /* src: GUESS (low) *
     NiRefObject* sploadedArt /* name src: FO4_PDB */ = nullptr;
     NiAVObject* clonedNode = nullptr;
     if (((static_cast<Explosion*>(referenceObject)->flags) >> 5) & 1) {
-        char* obj = (char*)((Struct_140261140_DAT_1431df2d8*)pWaterExplosion)->unk40;
+        char* obj = (char*)((Struct_140261140_DAT_1431df2d8*)pWaterExplosion)->model;
         Opaque_140261140_r* r = (Opaque_140261140_r*)(void*)((TESModel*)obj)->GetModel();  // class: GUESS (confidence: medium) (read, not recorded)
         int modelLookupArgs[3];
         modelLookupArgs[0] = 0;
@@ -481,22 +481,22 @@ void* BGSExplosion::Clone3D(TESObjectREFR* referenceObject /* src: GUESS (low) *
         NiRefObject* modelRef = sploadedArt;
         if (modelRef) {
             char blob[0x74];
-            *(unsigned long long*)((Struct_140261140_blob*)blob)->unk0C = 0;
-            ((Struct_140261140_blob*)blob)->unk14 = 0;
-            ((Struct_140261140_blob*)blob)->unk18 = g_TESBoundObject_Clone3D_77e20_data_2;
-            ((Struct_140261140_blob*)blob)->unk28 = 0;
-            *(unsigned long long*)((Struct_140261140_blob*)blob)->unk3C = 0;
-            ((Struct_140261140_blob*)blob)->unk44 = 0;
-            ((Struct_140261140_blob*)blob)->unk48 = g_TESBoundObject_Clone3D_77e20_data;
-            ((Struct_140261140_blob*)blob)->unk58 = 0;
-            ((Struct_140261140_blob*)blob)->unk60 = g_TES_ctor_int_3;
-            ((Struct_140261140_blob*)blob)->unk64 = g_TESBoundObject_Clone3D_77e20_flag;
-            ((Struct_140261140_blob*)blob)->unk70 = 0x3F800000;
-            ((Struct_140261140_blob*)blob)->unk6C = 0x3F800000;
-            ((Struct_140261140_blob*)blob)->unk68 = 0x3F800000;
+            *(unsigned long long*)((Struct_140261140_blob*)blob)->cloneMapSizes = 0;
+            ((Struct_140261140_blob*)blob)->cloneMapFreeIndex = 0;
+            ((Struct_140261140_blob*)blob)->cloneMapSentinel = g_TESBoundObject_Clone3D_77e20_data_2;
+            ((Struct_140261140_blob*)blob)->cloneMapEntries = 0;
+            *(unsigned long long*)((Struct_140261140_blob*)blob)->processMapSizes = 0;
+            ((Struct_140261140_blob*)blob)->processMapFreeIndex = 0;
+            ((Struct_140261140_blob*)blob)->processMapSentinel = g_TESBoundObject_Clone3D_77e20_data;
+            ((Struct_140261140_blob*)blob)->processMapEntries = 0;
+            ((Struct_140261140_blob*)blob)->copyType = g_TES_ctor_int_3;
+            ((Struct_140261140_blob*)blob)->appendChar = g_TESBoundObject_Clone3D_77e20_flag;
+            ((Struct_140261140_blob*)blob)->scaleZ = 0x3F800000;
+            ((Struct_140261140_blob*)blob)->scaleY = 0x3F800000;
+            ((Struct_140261140_blob*)blob)->scaleX = 0x3F800000;
             clonedNode = NiObject_Clone_dc920(sploadedArt, blob);
-            BSTArrayBase_ClearAndDeallocate((char*)&((Struct_140261140_blob*)blob)->unk38[0]);
-            NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&((Struct_140261140_blob*)blob)->unk08[0]);
+            BSTArrayBase_ClearAndDeallocate((char*)&((Struct_140261140_blob*)blob)->processMap[0]);
+            NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)&((Struct_140261140_blob*)blob)->cloneMap[0]);
             modelRef = sploadedArt;
         }
         if (modelRef) {

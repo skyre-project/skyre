@@ -8,10 +8,10 @@ namespace {
 // Struct_140a67fa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a67fa0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char firstBuffer[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char firstCount[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondBuffer[0x10];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondCount[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a67fa0_self) == 0x40, "Struct_140a67fa0_self layout");
 }
@@ -32,17 +32,17 @@ extern "C" void sub_140a67fa0(Struct_140a6aac0* obj /* src: GUESS (medium) */) {
     Struct_140a67fa0_self* self = (Struct_140a67fa0_self*)obj;
     BSPlatform_InitContentCatalog(obj);
     if (self_->unk28) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk28);
+        BSTArrayHeapAllocator_Deallocate(&self->secondBuffer);
         self_->unk38 = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk38);
-    BSTArrayHeapAllocator_dtor(&self->unk28);
+    BSTArrayBase_dtor_e0ca0(&self->secondCount);
+    BSTArrayHeapAllocator_dtor(&self->secondBuffer);
     if (self_->unk10) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk10);
+        BSTArrayHeapAllocator_Deallocate(&self->firstBuffer);
         self_->unk20 = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk20);
-    BSTArrayHeapAllocator_dtor(&self->unk10);
+    BSTArrayBase_dtor_e0ca0(&self->firstCount);
+    BSTArrayHeapAllocator_dtor(&self->firstBuffer);
     Struct_140a6caa0* child = (Struct_140a6caa0*)*(void**)&self_->unk08;  // src: GUESS (medium)
     if (child) {
         sub_140a6cb10(child);

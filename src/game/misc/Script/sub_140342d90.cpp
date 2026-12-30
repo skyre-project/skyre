@@ -12,7 +12,7 @@ namespace {
 // Struct_140342d90_item: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140342d90_item {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long form;  // 10  src: GUESS (low)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140342d90_item_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140342d90_item_b {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long form;  // 10  src: GUESS (low)
 };
 }
 
@@ -28,16 +28,16 @@ namespace {
 // Struct_140342d90_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140342d90_other {
     unsigned char _pad_0[0x10];
-    char* unk10;  // +10
-    unsigned short unk18;  // +18
+    char* editorID;  // +10  src: GUESS (medium)
+    unsigned short editorIDLength;  // +18  src: GUESS (medium)
     unsigned char _pad_1A[0x16];
-    char* unk30;  // +30
+    char* compiledData;  // +30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    int unk40;  // +40
-    unsigned int unk44;  // +44
+    int refObjectCount;  // +40  src: GUESS (medium)
+    unsigned int dataSize;  // +44  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char variables[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refObjects[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140342d90_other) == 0x68, "Struct_140342d90_other layout");
 }
@@ -63,23 +63,23 @@ extern "C" unsigned long long sub_140342d90(Script* self /* src: GUESS (medium) 
         const char* nm = self->GetFormEditorID();  // src: GUESS (medium)
         g_BGSBipedModelList_ResolveListFormRef_flag = 0;
         if (nm && strlen(nm) != 0) {
-            unsigned long long len = other->unk18;  // src: GUESS (medium)
-            if (len == 0xffff) len = strlen(other->unk10);
+            unsigned long long len = other->editorIDLength;  // src: GUESS (medium)
+            if (len == 0xffff) len = strlen(other->editorID);
             if ((int)len != 0) {
                 const char* otherEditorId = "";  // src: GUESS (low)
-                if (other->unk10) otherEditorId = other->unk10;
+                if (other->editorID) otherEditorId = other->editorID;
                 const char* editorId = self->GetFormEditorID();  // src: GUESS (low)
                 if (_stricmp(editorId, otherEditorId) != 0) return 1;
             }
         }
     }
     unsigned size = self->header.dataSize;  // src: GUESS (medium)
-    if (size == other->unk44 && self->header.refObjectCount == other->unk40) {
+    if (size == other->dataSize && self->header.refObjectCount == other->refObjectCount) {
         // Byte blob comparison.
         for (unsigned i = 0; i < size; ++i)  // src: GUESS (high)
-            if ((*(char**)&self->data)[i] != other->unk30[i]) return 1;
+            if ((*(char**)&self->data)[i] != other->compiledData[i]) return 1;
 
-        LNode* listA = (LNode*)&other->unk50;  // src: GUESS (medium)
+        LNode* listA = (LNode*)&other->variables;  // src: GUESS (medium)
         LNode* listB = (LNode*)&self->variables;  // src: GUESS (medium)
         int countA = CountSet(listA);  // src: GUESS (medium)
         int countB = CountSet(listB);  // src: GUESS (medium)
@@ -88,7 +88,7 @@ extern "C" unsigned long long sub_140342d90(Script* self /* src: GUESS (medium) 
                 if (listA->item && listB->item && sub_140387520(listA->item, listB->item)) return 1;
                 listA = listA->next;
             }
-            LNode* keysA = (LNode*)&other->unk60;  // src: GUESS (medium)
+            LNode* keysA = (LNode*)&other->refObjects;  // src: GUESS (medium)
             LNode* keysB = (LNode*)&self->refObjects;  // src: GUESS (medium)
             int countKA = CountSet(keysA);  // src: GUESS (medium)
             int countKB = CountSet(keysB);  // src: GUESS (medium)
@@ -96,7 +96,7 @@ extern "C" unsigned long long sub_140342d90(Script* self /* src: GUESS (medium) 
                 for (;;) {
                     if (!keysA || !keysB) return 0;
                     if (keysA->item && keysB->item &&
-                        ((Struct_140342d90_item*)keysA->item)->unk10 != ((Struct_140342d90_item_b*)keysB->item)->unk10)
+                        ((Struct_140342d90_item*)keysA->item)->form != ((Struct_140342d90_item_b*)keysB->item)->form)
                         break;
                     keysA = keysA->next;
                     keysB = keysB->next;

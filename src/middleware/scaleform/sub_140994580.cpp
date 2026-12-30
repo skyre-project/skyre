@@ -8,13 +8,13 @@ namespace {
 // Struct_140994580_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140994580_src {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double startX;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    double unk28;  // 28
+    double startY;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
-    double unk40;  // 40
+    double endX;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
-    double unk58;  // 58
+    double endY;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140994580_src) == 0x60, "Struct_140994580_src layout");
 }
@@ -23,10 +23,10 @@ namespace {
 // Struct_140994580_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140994580_v1 {
     unsigned char _pad_0[0x90];
-    int unk90;                          // 90
-    int unk94;                          // 94
-    int unk98;                          // 98
-    int unk9C;                          // 9C
+    int leftScreen;                          // 90  src: GUESS (low)
+    int topScreen;                          // 94  src: GUESS (low)
+    int rightScreen;                          // 98  src: GUESS (low)
+    int bottomScreen;                          // 9C  src: GUESS (low)
     unsigned char _pad_A0[0x303A8];
     char* unk30448;  // 30448
 };
@@ -49,17 +49,17 @@ extern "C" long long sub_140994580(FxDelegateArgs* self) {
     int o2[2];
     char* obj = handler->unk30448;
     Struct_140994580_src* src = (Struct_140994580_src*)self->_args;
-    inp[0] = *(const double*)&src->unk10;
-    inp[1] = *(const double*)&src->unk28;
+    inp[0] = *(const double*)&src->startX;
+    inp[1] = *(const double*)&src->startY;
     (*(long long (**)(void*, int*, float*, float*))(*(char**)obj + 0x200))(obj, o1, inp, rectValues);
     src = (Struct_140994580_src*)self->_args;
     obj = handler->unk30448;
-    inp[0] = *(const double*)&src->unk40;
-    inp[1] = *(const double*)&src->unk58;
+    inp[0] = *(const double*)&src->endX;
+    inp[1] = *(const double*)&src->endY;
     long long r = (*(long long (**)(void*, int*, float*, float*))(*(char**)obj + 0x200))(obj, o2, inp, rectValues);
-    handler->unk90 = o1[0];
-    handler->unk94 = o1[1];
-    handler->unk98 = o2[0];
-    handler->unk9C = o2[1];
+    handler->leftScreen = o1[0];
+    handler->topScreen = o1[1];
+    handler->rightScreen = o2[0];
+    handler->bottomScreen = o2[1];
     return r;
 }

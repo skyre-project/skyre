@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_1403eb8f0_dstField8) == 0x2C, "Struct_1403eb8f0_dstF
 namespace {
 // Struct_1403eb8f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403eb8f0_self {
-    Struct_1403eb8f0_unk00_el* unk00;   // 00
-    unsigned int unk08;                 // 08
+    Struct_1403eb8f0_unk00_el* entries;   // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403eb8f0_self) == 0x18, "Struct_1403eb8f0_self layout");
 }
@@ -73,9 +73,9 @@ extern "C" unsigned sub_1403eb8f0(Struct_1403eb8f0_self* owner /* src: GUESS (lo
     Struct_1403eb8f0_fn functor;  // src: GUESS (medium)
     functor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = owner;
-    unsigned idx = BSTArrayBase_AddUninitialized(&self->unk10, &functor, self->unk08, 0x38);  // src: GUESS (medium)
+    unsigned idx = BSTArrayBase_AddUninitialized(&self->count, &functor, self->capacity, 0x38);  // src: GUESS (medium)
     if (idx != 0xFFFFFFFFu) {
-        Struct_1403eb8f0_dst* dst = (Struct_1403eb8f0_dst*)(self->unk00)[(size_t)idx].unk00;  // src: GUESS (medium)
+        Struct_1403eb8f0_dst* dst = (Struct_1403eb8f0_dst*)(self->entries)[(size_t)idx].unk00;  // src: GUESS (medium)
         dst->unk00 = src->unk00;
         Struct_1403eb8f0_dstField8* dstField8 = (Struct_1403eb8f0_dstField8*)&dst->unk08;  // src: GUESS (low)
         unsigned* cursor = &dst->unk0C;  // src: GUESS (low)

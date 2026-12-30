@@ -16,7 +16,7 @@ namespace {
 // Struct_1407948d0_holder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407948d0_holder {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_1407948d0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407948d0_record {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char movementState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407948d0_record) == 0xC8, "Struct_1407948d0_record layout");
 }
@@ -56,10 +56,10 @@ namespace {
 // Struct_1407948d0_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407948d0_array {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407948d0_array) == 0x20, "Struct_1407948d0_array layout");
 }
@@ -67,11 +67,11 @@ static_assert(sizeof(Struct_1407948d0_array) == 0x20, "Struct_1407948d0_array la
 namespace {
 // Struct_1407948d0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407948d0_dst {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0xC];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned int locationX;                 // 00  src: GUESS (low)
+    unsigned int locationY;                 // 04  src: GUESS (low)
+    unsigned int locationZ;                 // 08  src: GUESS (low)
+    unsigned char direction[0xC];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char priority[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int entryId;                 // 20  src: GUESS (low)
     float floatA;                        // 24  src: GUESS (low)
     float floatB;                        // 28  src: GUESS (low)
@@ -86,7 +86,7 @@ struct Struct_1407948d0_entry {
     long long unk00;                    // 00
     long long unk08;                    // 08
     long long unk10;                    // 10
-    int unk18;                          // 18
+    int priority;                          // 18  src: GUESS (medium)
     int unk1C;                          // 1C
 };
 static_assert(sizeof(Struct_1407948d0_entry) == 0x20, "Struct_1407948d0_entry layout");
@@ -122,29 +122,29 @@ extern "C" char sub_1407948d0(s64* holder /* src: GUESS (medium) */, unsigned* h
         Functor functor;  // src: GUESS (medium) scrap-array growth functor
         functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.obj = (char*)array;
-        unsigned index = BSTArrayBase_AddUninitialized(&array->unk18, &functor, array->unk10, 0x2C);  // src: GUESS (medium) new entry index
+        unsigned index = BSTArrayBase_AddUninitialized(&array->entryCount, &functor, array->capacity, 0x2C);  // src: GUESS (medium) new entry index
         functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFF) {
-            Struct_1407948d0_entry* entry = (Struct_1407948d0_entry*)&((Struct_1407948d0_unk08_el*)array->unk08)[(unsigned long long)index];  // src: GUESS (medium) new entry
+            Struct_1407948d0_entry* entry = (Struct_1407948d0_entry*)&((Struct_1407948d0_unk08_el*)array->entries)[(unsigned long long)index];  // src: GUESS (medium) new entry
             entry->unk00 = 0;
             entry->unk08 = 0;
             entry->unk10 = 0;
-            entry->unk18 = -1;
+            entry->priority = -1;
             entry->unk1C = 0;
         }
-        IMovementState* subObj = (IMovementState*)((Struct_1407948d0_record*)record)->unkC0;  // src: GUESS (medium) sub-object with getters
+        IMovementState* subObj = (IMovementState*)((Struct_1407948d0_record*)record)->movementState;  // src: GUESS (medium) sub-object with getters
         unsigned entryId = ((unsigned (*)(void*))(*(IMovementState_vtbl**)(subObj))->DoGetNumericID)(subObj);  // src: GUESS (low) id from getter
         float floatA = ((float (*)(void*))(*(IMovementState_vtbl**)(subObj))->DoGetMovementRadius)(subObj);  // src: GUESS (low) first float getter
         float floatB = subObj->DoGetMovementSpeed();  // src: GUESS (low) second float getter
-        Struct_1407948d0_dst* dst = (Struct_1407948d0_dst*)&((Struct_1407948d0_holder_el*)(((Struct_1407948d0_holder*)(*holder))->unk08))[(unsigned long long)index];  // src: GUESS (medium) entry being filled
+        Struct_1407948d0_dst* dst = (Struct_1407948d0_dst*)&((Struct_1407948d0_holder_el*)(((Struct_1407948d0_holder*)(*holder))->entries))[(unsigned long long)index];  // src: GUESS (medium) entry being filled
         dst->entryId = entryId;
-        dst->unk00 = *(unsigned int*)&record->data.location.x;
-        dst->unk04 = *(unsigned int*)&record->data.location.y;
-        dst->unk08 = *(unsigned int*)&record->data.location.z;
+        dst->locationX = *(unsigned int*)&record->data.location.x;
+        dst->locationY = *(unsigned int*)&record->data.location.y;
+        dst->locationZ = *(unsigned int*)&record->data.location.z;
         dst->floatA = floatA;
         dst->floatB = floatB;
-        ((IMovementState*)subObj)->GetDirectionVector((long long)&dst->unk0C, 0);
-        ((IMovementAvoidanceManager*)IMovementAvoidanceManager_pInstance)->GetAvoidancePriority(entryId, floatA, floatB, &dst->unk18);
+        ((IMovementState*)subObj)->GetDirectionVector((long long)&dst->direction, 0);
+        ((IMovementAvoidanceManager*)IMovementAvoidanceManager_pInstance)->GetAvoidancePriority(entryId, floatA, floatB, &dst->priority);
     }
     return 1;
 }

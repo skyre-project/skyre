@@ -17,7 +17,7 @@
 namespace {
 // Struct_14090f1e0_history_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090f1e0_history_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char message[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_14090f1e0_history_el) == 0x20, "Struct_14090f1e0_history_el layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_14090f1e0_history: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090f1e0_history {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char messages[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
 };
 static_assert(sizeof(Struct_14090f1e0_history) == 0x10, "Struct_14090f1e0_history layout");
 }
@@ -36,10 +36,10 @@ namespace {
 // Struct_14090f1e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090f1e0_entry {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int messageType;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* category;                        // 10  src: GUESS (low)
-    char unk18;                         // 18
+    char isPooled;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_14090f1e0_entry) == 0x20, "Struct_14090f1e0_entry layout");
@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_14090f1e0_entry) == 0x20, "Struct_14090f1e0_entry la
 namespace {
 // Struct_14090f1e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14090f1e0_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* creator;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090f1e0_node) == 0x18, "Struct_14090f1e0_node layout");
@@ -140,8 +140,8 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
                 unsigned long long key = (uint64_t)logCtx->consoleData.data;  // src: GUESS (medium)
                 void* sentinel = MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry;  // src: GUESS (medium)
                 for (;;) {
-                    if (node->unk00 == key) {
-                        char* f = (char*)node->unk08;  // src: GUESS (low)
+                    if (node->key == key) {
+                        char* f = (char*)node->creator;  // src: GUESS (low)
                         if (f) category = ((char* (*)(char*, void*))(*(const IBSTCreator_vtbl**)f)->CreateImpl)(f, sentinel);
                         break;
                     }
@@ -157,11 +157,11 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
         if (count < 0x40) {
             Struct_14090f1e0_entry* entry = &((Struct_14090f1e0_entry*)history)[((unsigned long long)count + 0x1C)];  // src: GUESS (medium)
             BSFixedString_assign_b11e0((char**)entry, (char**)&ctx->console);
-            entry->unk08 = 0;
+            entry->messageType = 0;
             entry->category = category;
-            entry->unk18 = 1;
-            unsigned long long slot = (unsigned long long)((Struct_14090f1e0_history_el*)history)[((unsigned long long)((UIMessageQueue*)history)->poolUsed + 0x1C)].unk00;  // src: GUESS (low)
-            BSTCommonStaticMessageQueue* pushSink = (BSTCommonStaticMessageQueue*)&history->unk08;  // src: GUESS (low) [retyped pushSink -> BSTCommonStaticMessageQueue: GUESS (confidence: medium), read off the code]
+            entry->isPooled = 1;
+            unsigned long long slot = (unsigned long long)((Struct_14090f1e0_history_el*)history)[((unsigned long long)((UIMessageQueue*)history)->poolUsed + 0x1C)].message;  // src: GUESS (low)
+            BSTCommonStaticMessageQueue* pushSink = (BSTCommonStaticMessageQueue*)&history->messages;  // src: GUESS (low) [retyped pushSink -> BSTCommonStaticMessageQueue: GUESS (confidence: medium), read off the code]
             pushSink->Push(&slot);
             ++((UIMessageQueue*)history)->poolUsed;
         } else {
@@ -177,16 +177,16 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
                     }
                 }
                 BSFixedString_ctor_b1040((void**)entry, (void* const*)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
-                entry->unk08 = 0xE;
+                entry->messageType = 0xE;
                 entry->category = nullptr;
-                entry->unk18 = 1;
+                entry->isPooled = 1;
             }
             unsigned long long slot = (unsigned long long)entry;  // src: GUESS (low)
             BSFixedString_assign_b11e0((char**)entry, (char**)&ctx->console);
-            entry->unk08 = 0;
+            entry->messageType = 0;
             entry->category = category;
-            entry->unk18 = 0;
-            BSTCommonStaticMessageQueue* pushSink = (BSTCommonStaticMessageQueue*)&history->unk08;  // src: GUESS (low)
+            entry->isPooled = 0;
+            BSTCommonStaticMessageQueue* pushSink = (BSTCommonStaticMessageQueue*)&history->messages;  // src: GUESS (low)
             if (!pushSink->Push(&slot)) {
                 BSStringPool__Entry* stale = (BSStringPool__Entry*)slot;  // src: GUESS (low)
                 if (stale) {

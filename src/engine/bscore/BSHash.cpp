@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_140ec4350_ext) == 0x8, "Struct_140ec4350_ext layout"
 namespace {
 // Struct_140ec4350_hash: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec4350_hash {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char lastChar;                // 00  src: GUESS (medium)
+    unsigned char penultimateChar;                // 01  src: GUESS (medium)
     unsigned char count;                // 02  src: GUESS (low)
-    unsigned char unk03;                // 03
+    unsigned char firstChar;                // 03  src: GUESS (medium)
     unsigned int hash;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec4350_hash) == 0x8, "Struct_140ec4350_hash layout");
@@ -95,13 +95,13 @@ void BSHash::Create(unsigned char* name /* src: GUESS (high) */, void* ext__p, v
     const unsigned char* p;
     unsigned int hash;
     int c;
-    result->unk03 = (unsigned char)tolower(name[0]);  // first letter
+    result->firstChar = (unsigned char)tolower(name[0]);  // first letter
     result->hash = 0;                                // hash
     hash = 0;
-    if (!result->unk03) {
+    if (!result->firstChar) {
         result->count = 0;  // length
-        result->unk01 = 0;
-        result->unk00 = 0;  // last letter
+        result->penultimateChar = 0;
+        result->lastChar = 0;  // last letter
         return;
     }
     p = name + 1;
@@ -117,17 +117,17 @@ void BSHash::Create(unsigned char* name /* src: GUESS (high) */, void* ext__p, v
         }
         result->count = (unsigned char)count;
         result->hash = hash;
-        result->unk01 = (unsigned char)tolower(p[0]);
-        result->unk00 = (unsigned char)tolower(p[1]);
+        result->penultimateChar = (unsigned char)tolower(p[0]);
+        result->lastChar = (unsigned char)tolower(p[1]);
     } else {
         if (p[0]) {
-            result->unk00 = (unsigned char)tolower(p[0]);
+            result->lastChar = (unsigned char)tolower(p[0]);
             result->count = 2;
         } else {
             result->count = 1;
-            result->unk00 = result->unk03;
+            result->lastChar = result->firstChar;
         }
-        result->unk01 = 0;
+        result->penultimateChar = 0;
     }
     if (extension) {
         char lower[16];  // lowercased extension
@@ -147,9 +147,9 @@ void BSHash::Create(unsigned char* name /* src: GUESS (high) */, void* ext__p, v
         const unsigned int code = *(const unsigned int*)lower;
         for (unsigned int i = 0; i < 6; ++i) {
             if (*(const unsigned int*)((const char(*)[10])HashFileExtensionStrings)[i] == code) {
-                result->unk03 += (unsigned char)((i << 5) & 0x80);
-                result->unk00 += (unsigned char)((i << 6) & 0x80);
-                result->unk01 += (unsigned char)((i << 7) & 0x80);
+                result->firstChar += (unsigned char)((i << 5) & 0x80);
+                result->lastChar += (unsigned char)((i << 6) & 0x80);
+                result->penultimateChar += (unsigned char)((i << 7) & 0x80);
                 break;
             }
         }

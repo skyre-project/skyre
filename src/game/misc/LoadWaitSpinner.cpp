@@ -95,13 +95,13 @@ namespace {
 // Struct_1405b8d40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b8d40_self {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* systemEventSink;                        // 30  src: GUESS (medium)
+    void* profileEventSink;                        // 38  src: GUESS (medium)
+    void* saveLoadEventSink;                        // 40  src: GUESS (medium)
+    void* objectInterface;                        // 48  src: GUESS (medium)
+    unsigned int valueType;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
-    void* unk58;  // 58
+    void* valueHandle;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b8d40_self) == 0x60, "Struct_1405b8d40_self layout");
 }
@@ -327,25 +327,25 @@ void LoadWaitSpinner::Destruct_1405b8d40() {
     SKD_FN(1405b8d40);
     IMenu* self = (IMenu*)this;
     (*(void**)self) = LoadWaitSpinner_vftable;
-    ((Struct_1405b8d40_self*)self)->unk30 = LoadWaitSpinner_vftable_BSTEventSink;
-    ((Struct_1405b8d40_self*)self)->unk38 = LoadWaitSpinner_vftable_BSTEventSink_2;
-    ((Struct_1405b8d40_self*)self)->unk40 = LoadWaitSpinner_vftable_BSTEventSink_3;
+    ((Struct_1405b8d40_self*)self)->systemEventSink = LoadWaitSpinner_vftable_BSTEventSink;
+    ((Struct_1405b8d40_self*)self)->profileEventSink = LoadWaitSpinner_vftable_BSTEventSink_2;
+    ((Struct_1405b8d40_self*)self)->saveLoadEventSink = LoadWaitSpinner_vftable_BSTEventSink_3;
     // sub_1405b9a40 = MenuEventSource::RemoveTarget
-    ((void (*)(void* a, BSTEventSink* b))BSTEventSource_UnregisterSink_b9a40)(&(*(BGSSaveLoadManager**)&pSaveLoadManager)->sinks, (BSTEventSink*)&((Struct_1405b8d40_self*)self)->unk40);
+    ((void (*)(void* a, BSTEventSink* b))BSTEventSource_UnregisterSink_b9a40)(&(*(BGSSaveLoadManager**)&pSaveLoadManager)->sinks, (BSTEventSink*)&((Struct_1405b8d40_self*)self)->saveLoadEventSink);
     BSGamerProfile* manager = (BSGamerProfile*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (low) singleton returned by sub_140cfac80 (BSWin32GamerProfile::GetSingleton)
     // sub_1405b9bd0 = MenuManager::UnregisterMenuPointer
-    BSTEventSource_BSGamerProfileEvent_UnregisterSink(&manager->profileEventSource, &((Struct_1405b8d40_self*)self)->unk38);
+    BSTEventSource_BSGamerProfileEvent_UnregisterSink(&manager->profileEventSource, &((Struct_1405b8d40_self*)self)->profileEventSink);
     BSWin32SystemUtility* bsSystem = BSWin32SystemUtility_func();  // src: GUESS (medium) returns the Win32 system utility
     // sub_1401b5f10 = BSTEventSource::RemoveEventSink; +8 is the sink array of the system utility
-    ((void (*)(void* self, void* sink))BSTEventSource_RemoveEventSink_b5f10)(&bsSystem->sinks, &((Struct_1405b8d40_self*)self)->unk30);
+    ((void (*)(void* self, void* sink))BSTEventSource_RemoveEventSink_b5f10)(&bsSystem->sinks, &((Struct_1405b8d40_self*)self)->systemEventSink);
     // Flag bit 6 of the dword at +0x50 gates the release of the owned object at +0x48.
-    if (((((Struct_1405b8d40_self*)self)->unk50) >> 6) & 1) {
-        ((void (*)(void* unused, void* t, void* p))GFxValue_ObjectInterface_ObjectRelease)(((Struct_1405b8d40_self*)self)->unk48, &((Struct_1405b8d40_self*)self)->unk48, ((Struct_1405b8d40_self*)self)->unk58);
-        ((Struct_1405b8d40_self*)self)->unk48 = 0;
+    if (((((Struct_1405b8d40_self*)self)->valueType) >> 6) & 1) {
+        ((void (*)(void* unused, void* t, void* p))GFxValue_ObjectInterface_ObjectRelease)(((Struct_1405b8d40_self*)self)->objectInterface, &((Struct_1405b8d40_self*)self)->objectInterface, ((Struct_1405b8d40_self*)self)->valueHandle);
+        ((Struct_1405b8d40_self*)self)->objectInterface = 0;
     }
-    ((Struct_1405b8d40_self*)self)->unk40 = BSTEventSink_BGSSaveLoadManagerEvent_vftable;
-    ((Struct_1405b8d40_self*)self)->unk38 = BSTEventSink_BSGamerProfileEvent_vftable;
-    ((Struct_1405b8d40_self*)self)->unk30 = BSTEventSink_BSSystemEvent_vftable;
+    ((Struct_1405b8d40_self*)self)->saveLoadEventSink = BSTEventSink_BGSSaveLoadManagerEvent_vftable;
+    ((Struct_1405b8d40_self*)self)->profileEventSink = BSTEventSink_BSGamerProfileEvent_vftable;
+    ((Struct_1405b8d40_self*)self)->systemEventSink = BSTEventSink_BSSystemEvent_vftable;
     // sub_14116ed80 = IMenu::~IMenu (base dtor)
     self->Destruct();
 }

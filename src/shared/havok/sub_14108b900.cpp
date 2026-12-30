@@ -17,7 +17,7 @@ namespace {
 // Struct_14108b900_match2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108b900_match2 {
     unsigned char _pad_0[0x120];
-    void* unk120;  // 120
+    void* stripsData;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108b900_match2) == 0x128, "Struct_14108b900_match2 layout");
 }
@@ -52,7 +52,7 @@ struct Struct_14108b900_self {
     unsigned char _pad_8[0x8];
     void* name;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x108];
-    void* unk120;  // 120
+    void* stripsData;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108b900_self) == 0x128, "Struct_14108b900_self layout");
 }
@@ -60,9 +60,9 @@ static_assert(sizeof(Struct_14108b900_self) == 0x128, "Struct_14108b900_self lay
 namespace {
 // Struct_14108b900_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108b900_target {
-    void* unk00;                        // 00
+    void* shapeBuilder;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
-    unsigned char unk0C;                // 0C
+    unsigned char isFound;                // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
     void* targetName;  // 10  src: GUESS (low)
 };
@@ -73,7 +73,7 @@ namespace {
 // Struct_14108b900_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14108b900_parent {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -125,9 +125,9 @@ extern "C" long long sub_14108b900(Struct_14108b900_self* self /* src: GUESS (me
                 Struct_14108b900_match2* match2 = 0;  // src: GUESS (medium) self when second scan hit
                 if (found2) match2 = (Struct_14108b900_match2*)self;
                 if (!match2) goto LABEL_20;
-                sub_14108b3e0(target->unk00, match2->unk120, target->unk08);
+                sub_14108b3e0(target->shapeBuilder, match2->stripsData, target->unk08);
             }
-            target->unk0C = 1;
+            target->isFound = 1;
         }
     }
 LABEL_20: {
@@ -140,7 +140,7 @@ LABEL_20: {
             long long offset = 0;  // src: GUESS (medium) byte offset into child array
             // Recurse into each child of the parent until one reports a match.
             while (ret != 1) {
-                long long childResult = sub_14108b900((Struct_14108b900_self*)(*(char**)(offset + (char*)parentCopy->unk118)), target);  // src: GUESS (medium) recursive result
+                long long childResult = sub_14108b900((Struct_14108b900_self*)(*(char**)(offset + (char*)parentCopy->children)), target);  // src: GUESS (medium) recursive result
                 ++index;
                 offset += 8;
                 ret = childResult;

@@ -65,14 +65,14 @@ namespace {
 // Struct_1405d2080_eff: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d2080_eff {
     unsigned char _pad_0[0x34];
-    unsigned int unk34;  // 34
+    unsigned int caster;  // 34  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_38[0x8];
     Struct_1405d2080_magicItem* magicItem;  // 40  src: GUESS (low)
-    void* unk48;                        // 48
-    char* unk50;                        // 50
-    void* unk58;                        // 58
+    void* effect;                        // 48  src: GUESS (low) (field of ActiveEffect)
+    char* target;                        // 50  src: GUESS (low) (field of ActiveEffect)
+    void* source;                        // 58  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_60[0x1C];
-    unsigned int unk7C;  // 7C
+    unsigned int flags;  // 7C  src: GUESS (low) (field of ActiveEffect)
 };
 static_assert(sizeof(Struct_1405d2080_eff) == 0x80, "Struct_1405d2080_eff layout");
 }
@@ -82,11 +82,11 @@ namespace {
 struct Struct_1405d2080_other {
     unsigned char _pad_0[0x40];
     char* unk40;                        // 40
-    void* unk48;                        // 48
+    void* effect;                        // 48  src: GUESS (low) (field of ActiveEffect)
     unsigned char _pad_50[0x18];
     char* spell;  // 68  src: GUESS (low)
     unsigned char _pad_70[0xC];
-    unsigned int unk7C;  // 7C
+    unsigned int flags;  // 7C  src: GUESS (low) (field of ActiveEffect)
 };
 static_assert(sizeof(Struct_1405d2080_other) == 0x80, "Struct_1405d2080_other layout");
 }
@@ -891,28 +891,28 @@ void MagicTarget::UpdateTarget(float delta) {
             }
             Struct_1405d2080_eff* eff = (Struct_1405d2080_eff*)cursor->item;  // src: GUESS (medium) (active effect pointer)
             if (eff) {
-                unsigned int wasInactive = eff->unk7C >> 31;  // src: GUESS (medium) (flag bit 31 before update)
+                unsigned int wasInactive = eff->flags >> 31;  // src: GUESS (medium) (flag bit 31 before update)
                 if (ActiveEffect_ShouldUpdate((char*)eff)) {
                     ActiveEffect_UpdateEffect((Effect*)eff, delta);
                 }
-                if (!(unsigned char)wasInactive && (eff->unk7C & 0x40000u) != 0) {
+                if (!(unsigned char)wasInactive && (eff->flags & 0x40000u) != 0) {
                     Struct_1405d2080_magicItem* magicItem = eff->magicItem;  // src: GUESS (medium) (spell/magic item of effect)
-                    char* target = eff->unk50;  // src: GUESS (medium) (effect target)
-                    eff->unk7C |= 0x80000000u;
+                    char* target = eff->target;  // src: GUESS (medium) (effect target)
+                    eff->flags |= 0x80000000u;
 
                     PlayerCharacter* player = g_pPlayer;  // src: GUESS (medium) (player reference)
                     char* playerTarget = player ? ((char*)&static_cast<MagicTarget&>(*player)) : nullptr;  // src: GUESS (medium) (player's magic target)
                     if (target == playerTarget &&
                         (unsigned int)((MagicItem*)magicItem)->GetSpellType() == 7 &&
-                        !EffectItem_IsUsageMonitorEffect(eff->unk48)) {
+                        !EffectItem_IsUsageMonitorEffect(eff->effect)) {
                         ListNode* it = (ListNode*)((MagicTarget*)target)->GetActiveEffectList();  // src: GUESS (medium) (target effect list)
                         int count = 0;  // src: GUESS (medium) (matching sibling effects)
                         for (; it; it = it->next) {
                             Struct_1405d2080_other* other = (Struct_1405d2080_other*)it->item;  // src: GUESS (medium) (sibling effect)
                             if (other &&
                                 other->unk40 == (char*)magicItem &&
-                                (other->unk7C & 0x8000u) == 0 &&
-                                !EffectItem_IsUsageMonitorEffect(other->unk48) &&
+                                (other->flags & 0x8000u) == 0 &&
+                                !EffectItem_IsUsageMonitorEffect(other->effect) &&
                                 (char*)other != (char*)eff) {
                                 ++count;
                             }
@@ -961,7 +961,7 @@ void MagicTarget::UpdateTarget(float delta) {
                     }
                 }
 
-                if ((eff->unk7C >> 31) != 0) {
+                if ((eff->flags >> 31) != 0) {
                     if (cursor == effectHead) {
                         next = cursor;
                     }
@@ -990,12 +990,12 @@ void MagicTarget::UpdateTarget(float delta) {
             Struct_1405d2080_eff* eff = (Struct_1405d2080_eff*)node->item;
             node = nextNode;
             if (eff &&
-                (eff->unk7C & 0x40000u) == 0 &&
+                (eff->flags & 0x40000u) == 0 &&
                 (void*)eff->magicItem == spell &&
-                (handle == (BSUntypedPointerHandle_16_10_hNull) || eff->unk34 == handle)) {
+                (handle == (BSUntypedPointerHandle_16_10_hNull) || eff->caster == handle)) {
                 if (!source ||
-                    ((void*)source->source == eff->unk58 &&
-                     (keepGoing = EffectItem_Compare((Effect*)*(char**)&eff->unk48, source->effect), !keepGoing))) {
+                    ((void*)source->source == eff->source &&
+                     (keepGoing = EffectItem_Compare((Effect*)*(char**)&eff->effect, source->effect), !keepGoing))) {
                     if ((this->flags & 1u) != 0) {
                         unsigned int handleCopy = handle;  // src: GUESS (medium) (by-pointer copy of handle)
                         this->QueueSpellDispel(spell, &handleCopy, eff);
@@ -1056,7 +1056,7 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
                         break;
                     Struct_1405d2080_other* item = (Struct_1405d2080_other*)node->item;
                     node = next;
-                    if (item && item->unk48 == effSetting2) {
+                    if (item && item->effect == effSetting2) {
                         total += ActiveEffect_GetMagnitude((char*)item);
                         node = *nextPtr;
                     }
@@ -1124,8 +1124,8 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
                 break;
             Struct_1405d2080_other* item = (Struct_1405d2080_other*)node->item;
             node = next;
-            if (item && ((item->unk7C >> 18) & 1) == 0 &&
-                item->unk40 == spell && item->unk48 == effSetting) {
+            if (item && ((item->flags >> 18) & 1) == 0 &&
+                item->unk40 == spell && item->effect == effSetting) {
                 ((ActiveEffect*)item)->Dispel(1);
             }
         }

@@ -30,7 +30,7 @@ namespace {
 // Struct_140209020_buf: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140209020_buf {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char coordOut[0x8];  // 30  src: GUESS (low)
 };
 }
 
@@ -221,7 +221,7 @@ namespace {
 // Struct_1402085e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402085e0_p {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402085e0_p) == 0xC, "Struct_1402085e0_p layout");
 }
@@ -229,7 +229,7 @@ namespace {
 // Struct_1402085e0_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402085e0_val {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* modelEntry;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402085e0_val) == 0x10, "Struct_1402085e0_val layout");
 }
@@ -237,18 +237,18 @@ namespace {
 // Struct_1402085e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402085e0_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int freeCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* sentinel;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    unsigned char unk38[0x8];           // 38
-    long unk40;                         // 40
+    unsigned char cellLock[0x8];           // 38  src: GUESS (low)
+    long shapeLock;                         // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;  // 48
+    void* shapes;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
+    unsigned int shapeCount;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0xC];
-    void* unk68;  // 68
+    void* grassNode;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402085e0_self) == 0x70, "Struct_1402085e0_self layout");
 }
@@ -314,7 +314,7 @@ namespace {
 // Struct_140208cc0_replayChunk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140208cc0_replayChunk {
     unsigned char _pad_0[0x200];
-    unsigned char unk200[0x8];  // 200  src: SHAPE (embedded object: address only)
+    unsigned char nextChunk[0x8];  // 200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140208cc0_replayChunk) == 0x208, "Struct_140208cc0_replayChunk layout");
 }
@@ -322,7 +322,7 @@ namespace {
 // Struct_140208cc0_freeList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140208cc0_freeList {
     unsigned char _pad_0[0x200];
-    char* unk200;  // 200
+    char* next;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140208cc0_freeList) == 0x208, "Struct_140208cc0_freeList layout");
 }
@@ -330,8 +330,8 @@ namespace {
 // Struct_140208cc0_replayPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140208cc0_replayPtr {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int extension;                 // 04  src: GUESS (medium)
+    void* record;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140208cc0_replayPtr) == 0x10, "Struct_140208cc0_replayPtr layout");
 }
@@ -341,8 +341,8 @@ struct Struct_140208cc0_slot {
     int nameKey;                          // 00  src: GUESS (low)
     int extKey;                          // 04  src: GUESS (low)
     char* recPtr;                        // 08  src: GUESS (low)
-    unsigned char unk10[0x1F0];         // 10  src: SHAPE (embedded object: address only)
-    char* unk200;                       // 200
+    unsigned char entries[0x1F0];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* next;                       // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140208cc0_slot) == 0x208, "Struct_140208cc0_slot layout");
 }
@@ -394,11 +394,11 @@ namespace {
 // Struct_140209020_X: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140209020_X {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float positionSpacing;                        // 0C  src: GUESS (medium)
+    float heightVariance;                        // 10  src: GUESS (low)
+    float colorVariance;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0xA];
-    unsigned char unk22;  // 22
+    unsigned char isFittedToSlope;  // 22  src: GUESS (medium)
     unsigned char _pad_23[0x5];
 };
 static_assert(sizeof(Struct_140209020_X) == 0x28, "Struct_140209020_X layout");
@@ -406,19 +406,19 @@ static_assert(sizeof(Struct_140209020_X) == 0x28, "Struct_140209020_X layout");
 namespace {
 // Struct_140209020_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140209020_a2 {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int cellX;                          // 00  src: GUESS (medium)
+    int cellY;                          // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long land;                     // 10  // src: FO4_PDB (confidence: high) (CreateGrassParams::pLand)
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* origin;                        // 18  src: GUESS (medium)
+    void* grassForm;                        // 20  src: GUESS (medium)
     void* table;                        // 28  src: GUESS (low)
-    float unk30;                        // 30
+    float densityScale;                        // 30  src: GUESS (medium)
     float heightSpan;                        // 34  src: GUESS (low)
-    int unk38;                          // 38
+    int waterRule;                          // 38  src: GUESS (low)
     float heightMid;                        // 3C  src: GUESS (low)
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
+    unsigned int minSlope;                 // 40  src: GUESS (low)
+    unsigned int maxSlope;                 // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140209020_a2) == 0x48, "Struct_140209020_a2 layout");
 }
@@ -825,29 +825,29 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
     Struct_1402085e0_val* val;  // src: GUESS (medium) mapped value kept for the final free
     for (u32 i = 0; i < (u32)list->capacity; ++i) {  // src: GUESS (high) loop index over records
         GrassCellEntry* rec = (GrassCellEntry*)(((char**)list->data)[i]);  // src: GUESS (medium) current 0x48-byte record
-        Guard g((char*)&((Struct_1402085e0_self*)this)->unk38);  // src: GUESS (medium) guard over registry lock
+        Guard g((char*)&((Struct_1402085e0_self*)this)->cellLock);  // src: GUESS (medium) guard over registry lock
         if (Entry* e = Bucket((char*)this, rec->vtable)) {  // src: GUESS (medium) hash bucket hit
             while (e->key != (u64)rec->vtable) {
                 e = e->next;
-                if (e == (Entry*)((Struct_1402085e0_self*)this)->unk20) goto done;
+                if (e == (Entry*)((Struct_1402085e0_self*)this)->sentinel) goto done;
             }
             BSMultiStreamInstanceTriShape* obj = (BSMultiStreamInstanceTriShape*)*(char**)e->value;  // src: GUESS (medium) live object from map value
             if (!obj) goto done;
             for (u32 j = 0; j < (u32)rec->count; ++j) ((void (*)(char*, unsigned int))(*(const BSInstanceTriShape_vtbl**)((char*)obj))->RemoveGroup)((char*)obj, ((u32*)rec->owner)[j]);  // src: GUESS (medium) replay ids
             if (obj->activeGroupCount != 0) goto done;  // src: GUESS (medium) still referenced
             {
-                SimpleLock sl((volatile long*)&((Struct_1402085e0_self*)this)->unk40);  // src: GUESS (medium) registry spin lock
-                char* mgr = (char*)((Struct_1402085e0_self*)this)->unk68;  // src: GUESS (medium) manager detached from
+                SimpleLock sl((volatile long*)&((Struct_1402085e0_self*)this)->shapeLock);  // src: GUESS (medium) registry spin lock
+                char* mgr = (char*)((Struct_1402085e0_self*)this)->grassNode;  // src: GUESS (medium) manager detached from
                 ((void (*)(char*, char*))(*(const NiNode_vtbl**)mgr)->DetachChild2)(mgr, (char*)obj);
-                for (u32 k = 0; k < (u32)((Struct_1402085e0_self*)this)->unk58; ++k) {  // src: GUESS (high) scan of NiPointer array
-                    Struct_1402085e0_p* p = (Struct_1402085e0_p*)((char**)((Struct_1402085e0_self*)this)->unk48)[k];  // src: GUESS (medium) current NiPointer slot
+                for (u32 k = 0; k < (u32)((Struct_1402085e0_self*)this)->shapeCount; ++k) {  // src: GUESS (high) scan of NiPointer array
+                    Struct_1402085e0_p* p = (Struct_1402085e0_p*)((char**)((Struct_1402085e0_self*)this)->shapes)[k];  // src: GUESS (medium) current NiPointer slot
                     if ((char*)p == (char*)obj) {
-                        u32 rest = (u32)((Struct_1402085e0_self*)this)->unk58 - k - 1;  // src: GUESS (low) elements after k
+                        u32 rest = (u32)((Struct_1402085e0_self*)this)->shapeCount - k - 1;  // src: GUESS (low) elements after k
                         u32 cnt = 1;  // src: GUESS (low) elements to move
                         if (rest < cnt) cnt = rest;
-                        if (p && _InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1) ((void (*)(char*))(*(const NiRefObject_vtbl**)p)->DeleteThis)((char*)p);  // class: GUESS (confidence: high) (read, not recorded)
-                        BSTArrayBase_MoveItems(&((Struct_1402085e0_self*)this)->unk58, ((Struct_1402085e0_self*)this)->unk48, k, (u32)((Struct_1402085e0_self*)this)->unk58 - cnt, cnt, 8);
-                        --((Struct_1402085e0_self*)this)->unk58;
+                        if (p && _InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1) ((void (*)(char*))(*(const NiRefObject_vtbl**)p)->DeleteThis)((char*)p);  // class: GUESS (confidence: high) (read, not recorded)
+                        BSTArrayBase_MoveItems(&((Struct_1402085e0_self*)this)->shapeCount, ((Struct_1402085e0_self*)this)->shapes, k, (u32)((Struct_1402085e0_self*)this)->shapeCount - cnt, cnt, 8);
+                        --((Struct_1402085e0_self*)this)->shapeCount;
                         --k;
                     }
                 }
@@ -861,10 +861,10 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
                     if (b->key == key) {
                         val = (Struct_1402085e0_val*)b->value;
                         Entry* nx = b->next;  // src: GUESS (low) successor entry
-                        if (nx == (Entry*)((Struct_1402085e0_self*)this)->unk20) {
+                        if (nx == (Entry*)((Struct_1402085e0_self*)this)->sentinel) {
                             if (prev) prev->next = nx;
                             b->next = 0;
-                            ++((Struct_1402085e0_self*)this)->unk18;
+                            ++((Struct_1402085e0_self*)this)->freeCount;
                         } else {
                             b->next = 0;
                             if (nx) {
@@ -877,16 +877,16 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB
                                 _invalid_parameter_noinfo();
                             }
                             nx->next = 0;
-                            ++((Struct_1402085e0_self*)this)->unk18;
+                            ++((Struct_1402085e0_self*)this)->freeCount;
                         }
                         break;
                     }
                     prev = b;
                     b = b->next;
-                } while (b != (Entry*)((Struct_1402085e0_self*)this)->unk20);
+                } while (b != (Entry*)((Struct_1402085e0_self*)this)->sentinel);
             }
             if (val) {
-                BSModelDB_ReleaseEntry(val->unk08);
+                BSModelDB_ReleaseEntry(val->modelEntry);
                 operator_delete_sized(val, 0x10);
             }
         }
@@ -978,19 +978,19 @@ long long BGSGrassManager::CreateCellGrassDirectory() {
                 if (!l.cur || (slot = (Struct_140208cc0_slot*)l.write, l.write == l.cur + 0x200)) {
                     slot = (Struct_140208cc0_slot*)l.freeList;
                     if (l.freeList)
-                        l.freeList = ((Struct_140208cc0_freeList*)l.freeList)->unk200;
+                        l.freeList = ((Struct_140208cc0_freeList*)l.freeList)->next;
                     else
                         slot = (Struct_140208cc0_slot*)AllocateFromScrapHeap(l.pool, 0x208);
-                    slot->unk200 = 0;
+                    slot->next = 0;
                     *l.tail = (char*)slot;
-                    l.tail = &slot->unk200;
+                    l.tail = &slot->next;
                     l.cur = (char*)slot;
                     char* firstSlot = l.first;  // src: GUESS (confidence: low)
                     if (!l.first)
                         firstSlot = (char*)slot;
                     l.first = firstSlot;
                 }
-                l.write = (char*)&slot->unk10;
+                l.write = (char*)&slot->entries;
                 ++l.count;
                 slot->nameKey = nameKey;
                 slot->extKey = extKey;
@@ -1012,7 +1012,7 @@ long long BGSGrassManager::CreateCellGrassDirectory() {
     if (!l.cur)
         goto L26;
     if ((uintptr_t)l.write >= (uintptr_t)(l.cur + 0x200)) {
-        firstRec = ((Struct_140208cc0_freeList*)l.cur)->unk200;
+        firstRec = ((Struct_140208cc0_freeList*)l.cur)->next;
         headNull = firstRec == 0;
         goto L20;
     }
@@ -1021,16 +1021,16 @@ L20:
     if (!headNull)
         replayPtr = (Struct_140208cc0_replayPtr*)firstRec;
 L22:
-    if (l.cur && (uintptr_t)l.write >= (uintptr_t)(l.cur + 0x200) && ((Struct_140208cc0_freeList*)l.cur)->unk200)
-        lastWrite = ((Struct_140208cc0_freeList*)l.cur)->unk200;
+    if (l.cur && (uintptr_t)l.write >= (uintptr_t)(l.cur + 0x200) && ((Struct_140208cc0_freeList*)l.cur)->next)
+        lastWrite = ((Struct_140208cc0_freeList*)l.cur)->next;
 L26:
     while ((char*)replayPtr != lastWrite) {
         unsigned cc = CellGrassDir;  // src: GUESS (medium) captured constant for the replayed id
-        BSResource_FileID_ctor_d3d40(&searchId, *(unsigned*)replayPtr, replayPtr->unk04);
+        BSResource_FileID_ctor_d3d40(&searchId, *(unsigned*)replayPtr, replayPtr->extension);
         searchId.c = cc;
-        BSResource_ArchiveIndex_AddEntry(&scan, &searchId, replayPtr->unk08);
+        BSResource_ArchiveIndex_AddEntry(&scan, &searchId, replayPtr->record);
         ++replayPtr;
-        void** link = (void**)&replayChunk->unk200;  // src: GUESS (medium) next-chunk link
+        void** link = (void**)&replayChunk->nextChunk;  // src: GUESS (medium) next-chunk link
         if ((uintptr_t)replayPtr >= (uintptr_t)link) {
             replayChunk = (Struct_140208cc0_replayChunk*)*link;
             if ((*link))
@@ -1056,20 +1056,20 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
     Struct_140209020_a2* settings = (Struct_140209020_a2*)a2__p;
     unsigned saved = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x22;
-    Struct_140209020_X* X = (Struct_140209020_X*)settings->unk20;
+    Struct_140209020_X* X = (Struct_140209020_X*)settings->grassForm;
     float* table = (float*)settings->table;
     TESObjectLAND* ctx = (TESObjectLAND*)settings->land;
 
     float cnt = (float)(long long)manager->unk78;
     float extent = cnt + cnt;
-    unsigned stepCount = (unsigned)(long long)(extent / X->unk0C);
+    unsigned stepCount = (unsigned)(long long)(extent / X->positionSpacing);
     unsigned minSizeCount = (unsigned)(long long)(extent / (float)iMinGrassSize_Grass);
     unsigned N = (stepCount <= minSizeCount) ? stepCount : minSizeCount;
     float step = kFloat_1_copy10 / (float)(long long)N;
-    float lim82 = g_UpdateBranchAnimations_Impl_data[(int)((float)(long long)settings->unk40 * kFloat_1p422222) & 0x1ff];
-    float lim81 = g_UpdateBranchAnimations_Impl_data[(int)((float)(long long)settings->unk44 * kFloat_1p422222) & 0x1ff];
-    float originX = 12 * (settings->unk00 / 12);
-    float originY = 12 * (settings->unk04 / 12);
+    float lim82 = g_UpdateBranchAnimations_Impl_data[(int)((float)(long long)settings->minSlope * kFloat_1p422222) & 0x1ff];
+    float lim81 = g_UpdateBranchAnimations_Impl_data[(int)((float)(long long)settings->maxSlope * kFloat_1p422222) & 0x1ff];
+    float originX = 12 * (settings->cellX / 12);
+    float originY = 12 * (settings->cellY / 12);
     float jitterRange = (extent * step) * kFloat_0p5_copy3;
 
     unsigned outCount = 0;
@@ -1086,7 +1086,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
             float invFracX = kFloat_1_copy10 - fracX;
             unsigned column = 0;
             do {
-                float* base = (float*)settings->unk18;
+                float* base = (float*)settings->origin;
                 float px = gridOffset + base[0];
                 float t = colCoord * jitterRange;
                 t = t + t;
@@ -1098,7 +1098,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                 float cornerSample = table[idx], e1 = table[idx + 1], e3 = table[idx + 3], e4 = table[idx + 4];
                 float blendLow = (invFracX * cornerSample + e1 * fracX) * (kFloat_1_copy10 - fy);
                 float blendHigh = (invFracX * e3 + e4 * fracX) * fy;
-                long long threshold = ((blendLow + blendHigh) * kFloat_32768) * settings->unk30;
+                long long threshold = ((blendLow + blendHigh) * kFloat_32768) * settings->densityScale;
                 bool go = false;
                 if ((int)threshold != 0) {
                     Opaque_140209020_rng* rng = (Opaque_140209020_rng*)GetSharedRandomGenerator();
@@ -1127,7 +1127,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                         char buf[0x40];
                         char buf_room[0x50];
                     };  // stackobj: retail rsp0-0x138 next 0xf8 room 0xf8; sub_1402aeef0 touches 0x4e through it
-                    memset((char*)&((Struct_140209020_buf*)buf)->unk30[0], 0, 12);
+                    memset((char*)&((Struct_140209020_buf*)buf)->coordOut[0], 0, 12);
                     bool ok;
                     if ((unsigned char)ctx->GetCoordData((float*)buf, pos, 5)) {
                         ctx->GetLandData(buf, &h, vA, vB, vC);
@@ -1144,7 +1144,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                     if (ok) {
                         float heightMid = settings->heightMid;
                         float heightSpan = settings->heightSpan;
-                        int sw = settings->unk38;
+                        int sw = settings->waterRule;
                         if ((unsigned long long)(long long)sw > 5) {
                             reject = false;
                         } else {
@@ -1188,7 +1188,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                             shade = shade + vC[2] * kFloat_0p32;
                             unsigned rC = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffffu);
                             float f = (float)(long long)rC * kFloat_1p164153em10 - kFloat_0p25;
-                            float sv = X->unk14;
+                            float sv = X->colorVariance;
                             f = f * sv;
                             f = f + (kFloat_1_copy10 - sv);
                             shade = shade * f;
@@ -1207,7 +1207,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                             float s = fsqrt(kFloat_1_copy10 - cc * cc);
                             // M[0..8]: floats at rbp-0x50 .. -0x30 (row-major basis, third column = vA)
                             float M[9];
-                            if (X->unk22 == 0) {
+                            if (X->isFittedToSlope == 0) {
                                 M[0] = cc;
                                 M[1] = -s;
                                 M[2] = 0.0f;
@@ -1274,7 +1274,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                             put((char*)manager, outCount, M[8]);
                             put((char*)manager, outCount, M[6]);
                             unsigned rE = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffffu);
-                            float sc = ((float)(long long)rE * kFloat_4p656613em10 - kFloat_1_copy10) * X->unk10;
+                            float sc = ((float)(long long)rE * kFloat_4p656613em10 - kFloat_1_copy10) * X->heightVariance;
                             put((char*)manager, outCount, sc);
                             (((unsigned short*)manager->unk80))[outCount] = 0;
                             (((unsigned short*)manager->unk80))[outCount + 1] = 0;

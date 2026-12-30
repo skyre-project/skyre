@@ -14,9 +14,9 @@ namespace {
 // Struct_14132fc50_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14132fc50_o {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* impl;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x698];
-    void* unk6E0;  // 6E0
+    void* requestState;  // 6E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132fc50_o) == 0x6E8, "Struct_14132fc50_o layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_14132fc50_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132fc50_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132fc50_c) == 0xC, "Struct_14132fc50_c layout");
 }
@@ -34,10 +34,10 @@ namespace {
 // Struct_14132fc50_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132fc50_s {
     unsigned char _pad_0[0x68];
-    void* unk68;                        // 68
-    char unk70;                         // 70
+    void* requestedPage;                        // 68  src: GUESS (low)
+    char hasRequestedPage;                         // 70  src: GUESS (low)
     unsigned char _pad_71[0x677];
-    void* unk6E8;  // 6E8
+    void* pageIndex;  // 6E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132fc50_s) == 0x6F0, "Struct_14132fc50_s layout");
 }
@@ -57,27 +57,27 @@ extern "C" void* sub_14132fc50(void** self /* src: GUESS (medium) */, void** ent
     if (entry[3]) {
         int r = BSPlatform_GetBNetResultFromError(entry[3]);
         Struct_14132fc50_o* o = (Struct_14132fc50_o*)*self;
-        void* requestState = o->unk6E0;
+        void* requestState = o->requestState;
         int bnetStatus = r;
-        void* fn = o->unk40;
+        void* fn = o->impl;
         if (!fn) std_Xbad_function_call();
         (*(void (**)(void*, int*, void**, void*))(*(char**)fn + 0x10))(fn, &bnetStatus, &requestState, ((Struct_14132fc50_o_2*)o)->unk6C8);
     } else if (sub_14133cfc0(*self, entry[1])) {
         Struct_14132fc50_o* o = (Struct_14132fc50_o*)*self;
-        void* successState = o->unk6E0;
+        void* successState = o->requestState;
         int okStatus = 0;
-        void* fn = o->unk40;
+        void* fn = o->impl;
         if (!fn) std_Xbad_function_call();
         (*(void (**)(void*, int*, void**, void*))(*(char**)fn + 0x10))(fn, &okStatus, &successState, ((Struct_14132fc50_o_2*)o)->unk6C8);
     } else {
         ++*(unsigned long long*)((char*)*self + 0x6e8);
         Struct_14132fc50_s* s = (Struct_14132fc50_s*)*self;
-        if (s->unk70) {
-            void* p = bnet_Optional_Get_Checked(&s->unk68);
-            *(void**)p = s->unk6E8;
+        if (s->hasRequestedPage) {
+            void* p = bnet_Optional_Get_Checked(&s->requestedPage);
+            *(void**)p = s->pageIndex;
         } else {
-            s->unk68 = s->unk6E8;
-            s->unk70 = 1;
+            s->requestedPage = s->pageIndex;
+            s->hasRequestedPage = 1;
         }
         struct Pair {
             void* a;
@@ -86,7 +86,7 @@ extern "C" void* sub_14132fc50(void** self /* src: GUESS (medium) */, void** ent
         sessionPair.a = 0;
         sessionPair.b = 0;
         Struct_14132fc50_c* c = (Struct_14132fc50_c*)self[1];
-        if (c) _InterlockedIncrement((volatile long*)&c->unk08);
+        if (c) _InterlockedIncrement((volatile long*)&c->refCount);
         c = (Struct_14132fc50_c*)self[1];
         sessionPair.a = *self;
         sessionPair.b = c;

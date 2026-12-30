@@ -18,8 +18,8 @@ struct Struct_141587bc0_unk48 {
     unsigned char unk12C;               // 12C
     unsigned char unk12D;               // 12D
     unsigned char _pad_12E[0x1A];
-    unsigned long long unk148;          // 148
-    unsigned int unk150;                // 150
+    unsigned long long shadowSceneNode;          // 148  src: GUESS (medium)
+    unsigned int renderMode;                // 150  src: GUESS (medium)
 };
 }
 struct BSShaderAccumulator;
@@ -53,8 +53,8 @@ namespace {
 // Struct_141587bc0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141587bc0_data {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    char* unk48;                        // 48
+    void* shadowCamera;                        // 40  src: GUESS (medium)
+    char* accumulator;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x84];
     unsigned int unkD4;                 // D4
     unsigned int unkD8;                 // D8
@@ -80,12 +80,12 @@ namespace {
 struct Struct_141587bc0_shadowNode {
     unsigned char _pad_0[0x48];
     unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only)
-    float unk58;                        // 58
+    float rotationMiddle;                        // 58  src: GUESS (low)
     unsigned char _pad_5C[0xC];
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
+    unsigned int rotationLast;                 // 68  src: GUESS (low)
+    unsigned int posX;                 // 6C  src: GUESS (low)
+    unsigned int posY;                 // 70  src: GUESS (low)
+    unsigned int posZ;                 // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141587bc0_shadowNode) == 0x78, "Struct_141587bc0_shadowNode layout");
 }
@@ -148,14 +148,14 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
         if (*(uint8_t*)&this->dynamic != 0) {
             Struct_141587bc0_mapEntry* mapEntry = (Struct_141587bc0_mapEntry*)this->shadowMapDataList.data;  // src: GUESS (low)
             Struct_141587bc0_shadowNode* shadowNode = mapEntry->shadowNode;  // src: GUESS (medium)
-            shadowNode->unk6C = (*(uint32_t*)&lightData->world.translate.x);
-            shadowNode->unk70 = (*(uint32_t*)&lightData->world.translate.y);
-            shadowNode->unk74 = (*(uint32_t*)&lightData->world.translate.z);
+            shadowNode->posX = (*(uint32_t*)&lightData->world.translate.x);
+            shadowNode->posY = (*(uint32_t*)&lightData->world.translate.y);
+            shadowNode->posZ = (*(uint32_t*)&lightData->world.translate.z);
 
             NiLight* lightSrc = this->light;  // src: GUESS (low)
             _mm_storeu_ps((float*)&shadowNode->local, _mm_loadu_ps((const float*)&lightSrc->world));
-            _mm_storeu_ps(&shadowNode->unk58, _mm_loadu_ps(&lightSrc->world.rotate.entry[1][1]));
-            shadowNode->unk68 = *(uint32_t*)&lightSrc->world.rotate.entry[2][2];
+            _mm_storeu_ps(&shadowNode->rotationMiddle, _mm_loadu_ps(&lightSrc->world.rotate.entry[1][1]));
+            shadowNode->rotationLast = *(uint32_t*)&lightSrc->world.rotate.entry[2][2];
 
             FrustumData fd = *(const FrustumData*)((Struct_141587bc0_shadowNode_2*)shadowNode)->viewFrustum;
             float farDist = this->farDistance;  // src: GUESS (medium)
@@ -170,7 +170,7 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
             NiAVObject_Update((NiAVObject*)shadowNode, (NiUpdateData*)&updateArg);
         }
 
-        if (((Struct_141587bc0_data*)this->shadowMapDataList.data)->unk48 == nullptr) {
+        if (((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator == nullptr) {
             TagScope scope(0x1D);
             ShadowObj* newShadowObj = new ShadowObj(0x63);  // src: GUESS (high)
             Struct_141587bc0_mapEntry* mapEntry = (Struct_141587bc0_mapEntry*)this->shadowMapDataList.data;  // src: GUESS (low)
@@ -184,16 +184,16 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
                     ((NiRefObject*)oldShadowObj)->DeleteThis();
                 }
             }
-            ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->unk48))->unk150 = 0xD;
-            ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->unk48))->unk12C = 0;
-            ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->unk48))->unk12D = 1;
+            ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->renderMode = 0xD;
+            ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->unk12C = 0;
+            ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->unk12D = 1;
         }
 
-        ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->unk48))->unk148 = g_pMainShadowSceneNode;
+        ((Struct_141587bc0_unk48*)(((Struct_141587bc0_data*)this->shadowMapDataList.data)->accumulator))->shadowSceneNode = g_pMainShadowSceneNode;
         ((Struct_141587bc0_data*)this->shadowMapDataList.data)->unkD4 = g_BSShadowFrustumLight_UpdateCamerasI_short;
         ((Struct_141587bc0_data*)this->shadowMapDataList.data)->unkD8 = g_BSShadowFrustumLight_UpdateCamerasI_short;
 
-        bool cullVisible = this->FrustumFrustumIntersection((float*)viewCamera, (float*)((Struct_141587bc0_data*)this->shadowMapDataList.data)->unk40);  // src: GUESS (medium)
+        bool cullVisible = this->FrustumFrustumIntersection((float*)viewCamera, (float*)((Struct_141587bc0_data*)this->shadowMapDataList.data)->shadowCamera);  // src: GUESS (medium)
         cullResult = 0xFF;
         if (cullVisible) {
             cullResult = 0;

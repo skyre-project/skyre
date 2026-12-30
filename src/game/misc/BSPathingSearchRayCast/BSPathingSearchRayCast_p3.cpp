@@ -13,7 +13,7 @@ namespace {
 // Struct_141240a20_res_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141240a20_res_2 {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char shapeKeys[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141240a20_res_2) == 0x28, "Struct_141240a20_res_2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_141240a20_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141240a20_req {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float rayEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x7C];
     float unk90;  // 90
 };
@@ -33,9 +33,9 @@ namespace {
 // Struct_141240a20_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141240a20_res {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int earlyOutFraction;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x14];
-    unsigned int unk20;  // 20
+    unsigned int hitFraction;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x1C];
@@ -119,11 +119,11 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
 
     Struct_141240a20_res* res = (Struct_141240a20_res*)*(char**)&this->hitCollector;  // src: GUESS (medium)
     res->unk60 = 0;
-    res->unk20 = 0x3F800000;
-    *(uint64_t*)((Struct_141240a20_res_2*)res)->unk24 = ~0ULL;
+    res->hitFraction = 0x3F800000;
+    *(uint64_t*)((Struct_141240a20_res_2*)res)->shapeKeys = ~0ULL;
     res->unk50 = 0;
     res->unk30 = 0xFFFFFFFF;
-    res->unk08 = 0x3F800000;
+    res->earlyOutFraction = 0x3F800000;
 
     ++this->rayCastCount;
 
@@ -161,11 +161,11 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
 
     res = (Struct_141240a20_res*)*(char**)&this->hitCollector;
     res->unk60 = 0;
-    res->unk20 = 0x3F800000;
-    *(uint64_t*)((Struct_141240a20_res_2*)res)->unk24 = ~0ULL;
+    res->hitFraction = 0x3F800000;
+    *(uint64_t*)((Struct_141240a20_res_2*)res)->shapeKeys = ~0ULL;
     res->unk50 = 0;
     res->unk30 = 0xFFFFFFFF;
-    res->unk08 = 0x3F800000;
+    res->earlyOutFraction = 0x3F800000;
 
     __m128 vStart2 = PackVec4(liftedEndX * scale, liftedEndY * scale, liftedEndZ * scale, tmp);  // src: GUESS (low)
     req = (Struct_141240710*)*(char**)&this->pickData;
@@ -183,7 +183,7 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     }
 
     res = (Struct_141240a20_res*)*(char**)&this->hitCollector;
-    float frac = *(float*)&res->unk20;  // src: GUESS (low)
+    float frac = *(float*)&res->hitFraction;  // src: GUESS (low)
     hitPt[0] = (loweredEndX - liftedEndX) * frac + liftedEndX;
     hitPt[1] = (loweredEndY - liftedEndY) * frac + liftedEndY;
     hitPt[2] = (loweredEndZ - liftedEndZ) * frac + liftedEndZ;

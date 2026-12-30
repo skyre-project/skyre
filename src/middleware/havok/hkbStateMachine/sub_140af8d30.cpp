@@ -16,7 +16,7 @@ namespace {
 // Struct_140af8d30_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8d30_off {
     unsigned char _pad_0[0x70];
-    signed char unk70;  // 70
+    signed char isEnabled;  // 70  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140af8d30_v6: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8d30_v6 {
     unsigned char _pad_0[0x70];
-    signed char unk70;  // 70
+    signed char isEnabled;  // 70  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140af8d30_tbl_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8d30_tbl_2 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int stateId;  // 68  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140af8d30_140af8d30: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8d30_140af8d30 {
     unsigned char _pad_0[0x70];
-    signed char unk70;  // 70
+    signed char isEnabled;  // 70  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_140af8d30_tbl: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af8d30_tbl {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int stateId;  // 68  src: GUESS (medium)
 };
 }
 
@@ -56,7 +56,7 @@ namespace {
 // Struct_140af8d30_unkD8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af8d30_unkD8 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* variableValues;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af8d30_unkD8) == 0x18, "Struct_140af8d30_unkD8 layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140af8d30_x: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af8d30_x {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af8d30_x) == 0x60, "Struct_140af8d30_x layout");
 }
@@ -83,11 +83,11 @@ namespace {
 // Struct_140af8d30_xs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af8d30_xs {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long name;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x88];
-    void* unkC8;  // C8
+    void* variableIdMap;  // C8  src: GUESS (medium)
     unsigned char _pad_D0[0x8];
-    char* unkD8;  // D8
+    char* variableValueSet;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af8d30_xs) == 0xE0, "Struct_140af8d30_xs layout");
 }
@@ -171,7 +171,7 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx 
                 long long off = 0;
                 int* w = ids;
                 do {
-                    if (*(char*)&((Struct_140af8d30_off*)(*(char**)((char*)self_->states.data + off)))->unk70) {
+                    if (*(char*)&((Struct_140af8d30_off*)(*(char**)((char*)self_->states.data + off)))->isEnabled) {
                         ++n;
                         *w++ = j;
                     }
@@ -196,39 +196,39 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx 
             startStateId = self_->startStateID;
         } else {
             Struct_140af8d30_x* x = (Struct_140af8d30_x*)ctx->character;
-            Struct_140af8d30_xs* xs = (Struct_140af8d30_xs*)x->unk58;
+            Struct_140af8d30_xs* xs = (Struct_140af8d30_xs*)x->behaviorGraph;
             hkbBehaviorGraph* z = ctx->behavior;
-            int e = hkbSymbolIdMap_translateId(z->variableIDMap.unk00, xs->unkC8, self_->syncVariableIndex);
-            startStateId = ((unsigned int*)(((Struct_140af8d30_unkD8*)xs->unkD8)->unk10))[e];
+            int e = hkbSymbolIdMap_translateId(z->variableIDMap.unk00, xs->variableIdMap, self_->syncVariableIndex);
+            startStateId = ((unsigned int*)(((Struct_140af8d30_unkD8*)xs->variableValueSet)->variableValues))[e];
             if (hkbStateMachine_getStateIndex(self_, startStateId, 0) == -1)
                 startStateId = self_->startStateID;
         }
     }
 
     if (hkbStateMachine_getStateIndex(self_, startStateId, 0) == -1 ||
-        !*(char*)&((Struct_140af8d30_v6*)(((char**)self_->states.data)[hkbStateMachine_getStateIndex(self_, startStateId, 0)]))->unk70) {
+        !*(char*)&((Struct_140af8d30_v6*)(((char**)self_->states.data)[hkbStateMachine_getStateIndex(self_, startStateId, 0)]))->isEnabled) {
         StrBuf s;
         s.capFlags = 0x80000080;
         s.data = s.buf;
         s.size = 1;
         s.buf[0] = 0;
         Struct_140af8d30_x* x = (Struct_140af8d30_x*)ctx->character;
-        Struct_140af8d30_xs* xs = (Struct_140af8d30_xs*)x->unk58;
-        const char* name1 = xs ? (const char*)(xs->unk38 & ~1ULL) : "";
+        Struct_140af8d30_xs* xs = (Struct_140af8d30_xs*)x->behaviorGraph;
+        const char* name1 = xs ? (const char*)(xs->name & ~1ULL) : "";
         const char* name2 = (const char*)((unsigned long long)self_->name._data & ~1ULL);
         hkStringBuf_printf((char*)&s, "%s/%s: Start state selection failed.  Choosing an arbitrary state.", name1, name2);
         void* eh = hkSingleton_hkError_s_instance;  // hkError instance; retail +0x29c `mov rax,[rcx]; call [rax+0x18]` (2026-11-17: the vtable was dereferenced twice)
         ((hkError*)eh)->message(1, 0xA781B89Fu, s.data, "StateMachine\\hkbStateMachine.cpp", 0xB17);
         char* tbl = (char*)self_->states.data;
         int idx = 0;
-        startStateId = ((Struct_140af8d30_tbl_2*)(*(char**)tbl))->unk68;
+        startStateId = ((Struct_140af8d30_tbl_2*)(*(char**)tbl))->stateId;
         long long cnt = self_->states.size;
         if (cnt > 0) {
             long long k = 0;
             char* p = tbl;
             for (;;) {
-                if (*(char*)&((Struct_140af8d30_140af8d30*)(*(char**)p))->unk70) {
-                    startStateId = ((Struct_140af8d30_tbl*)(((char**)tbl)[idx]))->unk68;
+                if (*(char*)&((Struct_140af8d30_140af8d30*)(*(char**)p))->isEnabled) {
+                    startStateId = ((Struct_140af8d30_tbl*)(((char**)tbl)[idx]))->stateId;
                     break;
                 }
                 ++idx;

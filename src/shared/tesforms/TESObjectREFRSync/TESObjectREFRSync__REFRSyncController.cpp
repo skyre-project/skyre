@@ -34,9 +34,9 @@ namespace {
 // Struct_140305230_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140305230_dst_2 {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float rotationFirst;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0xC];
-    float unk58;  // 58
+    float rotationSecond;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140305230_dst_2) == 0x5C, "Struct_140305230_dst_2 layout");
 }
@@ -45,10 +45,10 @@ namespace {
 // Struct_140305230_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140305230_dst {
     unsigned char _pad_0[0x68];
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float rotationLast;                        // 68  src: GUESS (medium)
+    float posX;                        // 6C  src: GUESS (medium)
+    float posY;                        // 70  src: GUESS (medium)
+    float posZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140305230_dst) == 0x78, "Struct_140305230_dst layout");
 }
@@ -69,14 +69,14 @@ namespace {
 // Struct_140305230_n50: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140305230_n50 {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float worldRotationFirst;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0xC];
-    float unk8C;  // 8C
+    float worldRotationSecond;  // 8C  src: GUESS (medium)
     unsigned char _pad_90[0xC];
-    float unk9C;                        // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldRotationLast;                        // 9C  src: GUESS (medium)
+    float worldPosX;                        // A0  src: GUESS (medium)
+    float worldPosY;                        // A4  src: GUESS (medium)
+    float worldPosZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_140305230_n50) == 0xB0, "Struct_140305230_n50 layout");
@@ -226,14 +226,14 @@ void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
         } else {
             Struct_140305230_n50* fallbackNode = (Struct_140305230_n50*)this->sourceObject;  // src: GUESS (medium)
             if (fallbackNode) {
-                in.pos[0] = fallbackNode->unkA0;
-                in.pos[1] = fallbackNode->unkA4;
-                in.pos[2] = fallbackNode->unkA8;
-                __m128 packedLow = _mm_loadu_ps(&fallbackNode->unk7C);  // src: GUESS (low)
-                __m128 packedHigh = _mm_loadu_ps(&fallbackNode->unk8C);  // src: GUESS (low)
+                in.pos[0] = fallbackNode->worldPosX;
+                in.pos[1] = fallbackNode->worldPosY;
+                in.pos[2] = fallbackNode->worldPosZ;
+                __m128 packedLow = _mm_loadu_ps(&fallbackNode->worldRotationFirst);  // src: GUESS (low)
+                __m128 packedHigh = _mm_loadu_ps(&fallbackNode->worldRotationSecond);  // src: GUESS (low)
                 _mm_storeu_ps(&in.m[0], packedLow);
                 _mm_storeu_ps(&in.m[4], packedHigh);
-                in.m[8] = fallbackNode->unk9C;
+                in.m[8] = fallbackNode->worldRotationLast;
                 in.scale = 1.0f;
                 src = (Xf*)NiTransform_times((float*)&in, (float*)&outB, (float*)&this->extraTrans);
             } else {
@@ -252,12 +252,12 @@ void TESObjectREFRSync__REFRSyncController::ApplySyncedTransform() {
             T.scale = src->scale;
         }
         // Write the composed transform into the target object at +0x38 (pos at +0x6c, rot/scale at +0x48..+0x68).
-        dst->unk6C = T.pos[0];
-        dst->unk70 = T.pos[1];
-        dst->unk74 = T.pos[2];
-        _mm_storeu_ps(&((Struct_140305230_dst_2*)dst)->unk48, _mm_loadu_ps(&T.m[0]));
-        _mm_storeu_ps(&((Struct_140305230_dst_2*)dst)->unk58, _mm_loadu_ps(&T.m[4]));
-        dst->unk68 = T.m[8];
+        dst->posX = T.pos[0];
+        dst->posY = T.pos[1];
+        dst->posZ = T.pos[2];
+        _mm_storeu_ps(&((Struct_140305230_dst_2*)dst)->rotationFirst, _mm_loadu_ps(&T.m[0]));
+        _mm_storeu_ps(&((Struct_140305230_dst_2*)dst)->rotationSecond, _mm_loadu_ps(&T.m[4]));
+        dst->rotationLast = T.m[8];
         TESObjectREFR_SetLocationOnReference(ref, T.pos);
         float q[3];  // src: GUESS (low)
         q[0] = 0.0f;

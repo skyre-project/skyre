@@ -16,8 +16,8 @@ struct Struct_PUSHOP_unk18_el {
 namespace {
 // Struct_140ff8130_self_el: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140ff8130_self_el {
-    unsigned char unk00[0x60];          // 00
-    unsigned char unk60[0x10];          // 60
+    unsigned char planes[0x60];          // 00  src: GUESS (medium)
+    unsigned char activeMask[0x10];          // 60  src: GUESS (medium)
 };
 }
 
@@ -25,14 +25,14 @@ namespace {
 // Struct_140ff8130_corners_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ff8130_corners_v {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18
+    unsigned char thirdVertex[0x8];           // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ff8130_fr_planes_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ff8130_fr_planes_el {
-    unsigned char unk00[0x10];          // 00
+    unsigned char plane[0x10];          // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff8130_fr_planes_el) == 0x10, "Struct_140ff8130_fr_planes_el layout");
 }
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140ff8130_fr_planes_el) == 0x10, "Struct_140ff8130_f
 namespace {
 // Struct_140ff8130_functionOperators_data_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140ff8130_functionOperators_data_el {
-    int unk00;                          // 00
+    int opCode;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 static_assert(sizeof(Struct_140ff8130_functionOperators_data_el) == 0xC, "Struct_140ff8130_functionOperators_data_el layout");
@@ -61,8 +61,8 @@ namespace {
 // Struct_140ff8130_corners: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140ff8130_corners {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0xC];           // 0C
-    unsigned char unk18[0x8];           // 18
+    unsigned char secondVertex[0xC];           // 0C  src: GUESS (medium)
+    unsigned char thirdVertex[0x8];           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff8130_corners) == 0x20, "Struct_140ff8130_corners layout");
 }
@@ -106,14 +106,14 @@ extern "C" void sub_140ff8130(char* self, BSOcclusionPlane* o) {
     fr.m0 = 0x3f; fr.m1 = 0x3f;
     o->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&fr);
     BSOcclusionPlane_GetVertices(o, corners);
-    float* cornerPlane = (float*)NiPlane_ctor_f74f0(pl, corners, ((Struct_140ff8130_corners*)corners)->unk0C, ((Struct_140ff8130_corners_v*)corners)->unk18);
+    float* cornerPlane = (float*)NiPlane_ctor_f74f0(pl, corners, ((Struct_140ff8130_corners*)corners)->secondVertex, ((Struct_140ff8130_corners_v*)corners)->thirdVertex);
     (void)cornerPlane;
     char sideFirst = 2;
     float firstDistance = (pl[1] * pos[1] + pl[0] * pos[0] + pl[2] * pos[2]) - pl[3];
     if (0.0f <= firstDistance) sideFirst = 0.0f < firstDistance;
     n->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&fr);
     BSOcclusionPlane_GetVertices(n, corners);
-    float* q = (float*)NiPlane_ctor_f74f0(pq, corners, ((Struct_140ff8130_corners*)corners)->unk0C, ((Struct_140ff8130_corners*)corners)->unk18);
+    float* q = (float*)NiPlane_ctor_f74f0(pq, corners, ((Struct_140ff8130_corners*)corners)->secondVertex, ((Struct_140ff8130_corners*)corners)->thirdVertex);
     float normalX = q[0], frustum = q[1], occlusionPlane = q[2];
     float secondDistance = (frustum * pos[1] + normalX * pos[0] + occlusionPlane * pos[2]) - q[3];
     char sideSecond = 2;
@@ -142,7 +142,7 @@ extern "C" void sub_140ff8130(char* self, BSOcclusionPlane* o) {
         o->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 2)]);
         long long hasSecondLink = (o->linkedPlanes[1]);
         if (hasSecondLink == 0) bits = 8;
-        unsigned* flagWordA = (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 2)].unk60[0];
+        unsigned* flagWordA = (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 2)].activeMask[0];
         *flagWordA = *flagWordA & ~bits;
         long long secondOffset = 0x110;
         if (hasSecondLink != 0) secondOffset = 0x100;
@@ -150,24 +150,24 @@ extern "C" void sub_140ff8130(char* self, BSOcclusionPlane* o) {
         neighborPlane->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 1)]);
         neighborPlane->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 3)]);
         if (hasSecondLink == 0) bits2 = 0x10;
-        unsigned* flagWordB = (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 3)].unk60[0];
+        unsigned* flagWordB = (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 3)].activeMask[0];
         *flagWordB = *flagWordB & ~bits2;
         self_->freePlane = self_->freePlane + 4;
         return;
       }
       if (*(int*)&self_->functionOperators.size <= *(int*)&self_->freeOp + 2) BSTArray_SetSize_f99b0((char*)&((BSCompoundFrustum*)self)->functionOperators.data, self_->functionOperators.size + 10);
       if (*(int*)&self_->planes.size <= *(int*)&self_->freePlane + 1) BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(self_, self_->planes.size + 4);
-      ((Struct_140ff8130_functionOperators_data_el*)self_->functionOperators.data)[self_->freeOp].unk00 = 8;
+      ((Struct_140ff8130_functionOperators_data_el*)self_->functionOperators.data)[self_->freeOp].opCode = 8;
       self_->freeOp = self_->freeOp + 1;
-      ((Struct_140ff8130_functionOperators_data_el*)self_->functionOperators.data)[self_->freeOp].unk00 = self_->freePlane;
+      ((Struct_140ff8130_functionOperators_data_el*)self_->functionOperators.data)[self_->freeOp].opCode = self_->freePlane;
       goto L_tail;
     }
   }
   if (*(int*)&self_->functionOperators.size <= *(int*)&self_->freeOp + 2) BSTArray_SetSize_f99b0((char*)&((BSCompoundFrustum*)self)->functionOperators.data, self_->functionOperators.size + 10);
   if (*(int*)&self_->planes.size <= *(int*)&self_->freePlane + 1) BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(self_, self_->planes.size + 4);
-  ((Struct_140ff8130_functionOperators_data_el*)self_->functionOperators.data)[self_->freeOp].unk00 = 8;
+  ((Struct_140ff8130_functionOperators_data_el*)self_->functionOperators.data)[self_->freeOp].opCode = 8;
   self_->freeOp = self_->freeOp + 1;
-  ((Struct_140ff8130_functionOperators_data_el*)self_->functionOperators.data)[self_->freeOp].unk00 = self_->freePlane;
+  ((Struct_140ff8130_functionOperators_data_el*)self_->functionOperators.data)[self_->freeOp].opCode = self_->freePlane;
 L_tail:
   self_->freeOp = self_->freeOp + 1;
   o->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)&((BSCompoundFrustum*)self)->viewPosition.x, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)self_->freePlane]);

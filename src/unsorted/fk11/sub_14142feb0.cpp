@@ -8,8 +8,8 @@ namespace {
 // Struct_14142feb0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14142feb0_a4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    char text;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14142feb0_a4) == 0x18, "Struct_14142feb0_a4 layout");
@@ -19,15 +19,15 @@ namespace {
 // Struct_14142feb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14142feb0_a2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x48];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x60];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x60];          // F0  src: SHAPE (embedded object: address only)
-    unsigned long long unk150;          // 150
-    unsigned long long unk158;          // 158
-    unsigned long long unk160;          // 160
-    int unk168;                         // 168
-    int unk16C;                         // 16C
-    unsigned char unk170[0x8];          // 170  src: SHAPE (embedded object: address only)
+    unsigned char masterAccountId[0x48];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char userName[0x60];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char applicationId[0x60];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long expireTime;          // 150  src: GUESS (medium)
+    unsigned long long expiryTime;          // 158  src: GUESS (low)
+    unsigned long long refreshTime;          // 160  src: GUESS (medium)
+    int language;                         // 168  src: GUESS (medium)
+    int accountScope;                         // 16C  src: GUESS (medium)
+    unsigned char externalAccount[0x8];          // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14142feb0_a2) == 0x178, "Struct_14142feb0_a2 layout");
 }
@@ -110,21 +110,21 @@ extern "C" void sub_14142feb0(char* jsonObject /* src: GUESS (low) */, Struct_14
 
     if (!bnet_Json_ReadString_Required((char**)ctx1, "id", session, false, false))
         return;
-    if (!ReadJsonString_ee900(ctx1, "username", &session->unk90, false, false))
+    if (!ReadJsonString_ee900(ctx1, "username", &session->userName, false, false))
         return;
-    if (!ReadJsonString_ee900(ctx1, "application_id", &session->unkF0, false, false))
+    if (!ReadJsonString_ee900(ctx1, "application_id", &session->applicationId, false, false))
         return;
 
     JsonPair node = {0, 0};
     if (bnet_JsonNode_ReadStringView(jsonObject, "master_account_id", &node.a) == 0) {
-        UnescapeJsonText_bf730((char*)&node, (Buf*)&session->unk48, 0, 0);
+        UnescapeJsonText_bf730((char*)&node, (Buf*)&session->masterAccountId, 0, 0);
     }
 
     {
         BnetStr scopeStr;
         if (!ReadJsonString_ee180((void**)ctx1, "scope", &scopeStr, 0, 0))
             return;
-        session->unk16C = bnet_SessionType_AccountScopeStringToEnum(scopeStr.c_str());
+        session->accountScope = bnet_SessionType_AccountScopeStringToEnum(scopeStr.c_str());
     }
 
     {
@@ -133,9 +133,9 @@ extern "C" void sub_14142feb0(char* jsonObject /* src: GUESS (low) */, Struct_14
         node.b = 0;
         if (bnet_JsonNode_ReadStringView(jsonObject, "lang", &node.a) == 0) {
             UnescapeJsonText_eff90((char**)&node, (unsigned long long*)&langStr, nullptr, nullptr);
-            session->unk168 = bnet_ParseLanguage(langStr.c_str());
+            session->language = bnet_ParseLanguage(langStr.c_str());
         } else {
-            session->unk168 = 0x11;
+            session->language = 0x11;
         }
     }
 
@@ -143,19 +143,19 @@ extern "C" void sub_14142feb0(char* jsonObject /* src: GUESS (low) */, Struct_14
             (char**)ctx2,
             "external_account",
             (void (*)(long long, long long, const char*, const char*))bnet_Account_ConvertExternalAccountInfo,
-            (long long)&session->unk170))
+            (long long)&session->externalAccount))
         return;
 
-    if (!ReadJsonTimeFromNow((char**)ctx4, "time_to_expire", (long long*)&session->unk150, 0))
+    if (!ReadJsonTimeFromNow((char**)ctx4, "time_to_expire", (long long*)&session->expireTime, 0))
         return;
-    if (!ReadJsonTimeFromNow((char**)ctx4, "time_to_refresh", (long long*)&session->unk160, 0))
+    if (!ReadJsonTimeFromNow((char**)ctx4, "time_to_refresh", (long long*)&session->refreshTime, 0))
         return;
-    if (!ReadJsonTime((void**)ctx3, "exp", &session->unk158, 0, 0))
+    if (!ReadJsonTime((void**)ctx3, "exp", &session->expiryTime, 0, 0))
         return;
 
-    if ((int64_t)session->unk150 < (int64_t)session->unk160) {
-        errorBuf->unk08 = 0;
-        errorBuf->unk10 = 0;
+    if ((int64_t)session->expireTime < (int64_t)session->refreshTime) {
+        errorBuf->length = 0;
+        errorBuf->text = 0;
         const char* msg = "Expiration point was set before the refresh point";
         uint64_t len = bnet_StringLength(msg);
         FixedString_Append_8baf0((char*)errorBuf, msg, len);

@@ -124,8 +124,8 @@ namespace {
 // Struct_1403011f0_heldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403011f0_heldObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char refObjectBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403011f0_heldObj) == 0x2C, "Struct_1403011f0_heldObj layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1403011f0_holderSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403011f0_holderSub {
     unsigned char _pad_0[0x6E0];
-    unsigned char unk6E0[0x8];  // 6E0  src: SHAPE (embedded object: address only)
+    unsigned char lockEventSource[0x8];  // 6E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403011f0_holderSub) == 0x6E8, "Struct_1403011f0_holderSub layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_1403011f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403011f0_self {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1403011f0_self) == 0x78, "Struct_1403011f0_self layout");
 }
@@ -149,9 +149,9 @@ namespace {
 // Struct_1403011f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403011f0_obj {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    char* refObjectBase;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x48];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403011f0_obj) == 0x78, "Struct_1403011f0_obj layout");
 }
@@ -961,8 +961,8 @@ char TESObjectREFR::RemoveLock() {
 
     ptrSlots[1] = (char*)(intptr_t)-2;
     result = 0;
-    if (ExtraDataList_GetLock(((Struct_1403011f0_self*)self)->unk70)) {
-        ExtraDataList_RemoveLockPtr((char*)((Struct_1403011f0_self*)self)->unk70);
+    if (ExtraDataList_GetLock(((Struct_1403011f0_self*)self)->extraList)) {
+        ExtraDataList_RemoveLockPtr((char*)((Struct_1403011f0_self*)self)->extraList);
         self->AddChange(0x1000);
         handle = TESObjectREFR_GetHandle_f60c0((char*)self, &handleOut);
         heldObj = 0;
@@ -970,25 +970,25 @@ char TESObjectREFR::RemoveLock() {
         holder = (Opaque_1403011f0_holder*)ScriptEventSourceHolder::GetSingleton();
         ScriptEventSourceHolder_SendLockChangedEvent((char*)holder, (char**)&heldObj);
         if (heldObj) {
-            subobj = (char*)&heldObj->unk20;
-            if ((_InterlockedDecrement((volatile long*)&heldObj->unk28) & 0x3ff) == 0)
+            subobj = (char*)&heldObj->refObjectBase;
+            if ((_InterlockedDecrement((volatile long*)&heldObj->refCount) & 0x3ff) == 0)
                 ((NiRefObject*)subobj)->DeleteThis();
         }
     }
-    result = (long long)ExtraDataList_GetTeleport(((Struct_1403011f0_self*)self)->unk70);
+    result = (long long)ExtraDataList_GetTeleport(((Struct_1403011f0_self*)self)->extraList);
     if (result) {
         handleValue = *(unsigned*)result;
         heldRef = 0;
         result = ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(&handleValue, &heldRef);
         obj = (Struct_1403011f0_obj*)heldRef;
         if (obj) {
-            ExtraDataList_RemoveLockPtr((char*)&obj->unk70);
+            ExtraDataList_RemoveLockPtr((char*)&obj->extraList);
             (*(void (**)(void*, int))(*(char**)obj + 0x50))(obj, 0x1000);
             holderSub = (Struct_1403011f0_holderSub*)ScriptEventSourceHolder::GetSingleton();
-            _InterlockedIncrement((volatile long*)&obj->unk28);
+            _InterlockedIncrement((volatile long*)&obj->refCount);
             obj = (Struct_1403011f0_obj*)heldRef;
             ptrSlots[0] = heldRef;
-            sub_1402fb290((char*)&holderSub->unk6E0, ptrSlots);
+            sub_1402fb290((char*)&holderSub->lockEventSource, ptrSlots);
             result = (long long)ptrSlots[0];
             if (ptrSlots[0]) {
                 subobj = ptrSlots[0] + 0x20;
@@ -998,8 +998,8 @@ char TESObjectREFR::RemoveLock() {
                 obj = (Struct_1403011f0_obj*)heldRef;
             }
         }
-        if (obj && (_InterlockedDecrement((volatile long*)&obj->unk28) & 0x3ff) == 0)
-            result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&obj->unk20)->DeleteThis)(&obj->unk20);
+        if (obj && (_InterlockedDecrement((volatile long*)&obj->refCount) & 0x3ff) == 0)
+            result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&obj->refObjectBase)->DeleteThis)(&obj->refObjectBase);
     }
     return result;
 }

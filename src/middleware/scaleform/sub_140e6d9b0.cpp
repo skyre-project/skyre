@@ -9,11 +9,11 @@ namespace {
 // Struct_140e6d9b0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6d9b0_a1_2 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0xB91];         // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkC21[0x1E3];        // C21  src: SHAPE (embedded object: address only)
+    unsigned char rasterCache[0xB91];         // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char heightClassTable[0x1E3];        // C21  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unkE04[0x70];         // E04  src: SHAPE (embedded object: address only)
     unsigned char unkE74[0x3C];         // E74  src: SHAPE (embedded object: address only)
-    unsigned char unkEB0[0x8];          // EB0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];          // EB0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6d9b0_a1_2) == 0xEB8, "Struct_140e6d9b0_a1_2 layout");
 }
@@ -206,7 +206,7 @@ extern "C" char* sub_140e6d9b0(GFxFontCacheManagerImpl* self, long long heap /* 
     unsigned nb = ((*(unsigned int*)&self->FauxItalicAngle)) ^ 0x80000000u;
     float unkE9C = crt_tanf(*(float*)&nb);
     self->unkEA4 = crt_tanf(0.0f);
-    char* unkC21 = (char*)((Struct_140e6d9b0_a1_2*)self)->unkC21;
+    char* unkC21 = (char*)((Struct_140e6d9b0_a1_2*)self)->heightClassTable;
     self->unkE9C = unkE9C;
     self->ItalicMtx_M_ = 0x3F800000;
     unsigned offset = 0;

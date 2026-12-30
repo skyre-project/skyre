@@ -14,12 +14,12 @@ namespace {
 // Struct_140b18700_v23: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b18700_v23 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned short unk38;               // 38
+    unsigned long long frame;           // 20  src: GUESS (medium)
+    unsigned long long rigidBody;           // 28  src: GUESS (medium)
+    unsigned long long character;           // 30  src: GUESS (medium)
+    unsigned short animationBoneIndex;               // 38  src: GUESS (medium)
     unsigned char _pad_3A[0x6];
-    float unk40;  // 40
+    float distance;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140b18700_v23) == 0x48, "Struct_140b18700_v23 layout");
@@ -29,8 +29,8 @@ namespace {
 // Struct_140b18700_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b18700_v {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x140];        // 170  src: SHAPE (embedded object: address only)
-    void* unk2B0;                       // 2B0
+    unsigned char transform[0x140];        // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* localFrame;                       // 2B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b18700_v) == 0x2B8, "Struct_140b18700_v layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140b18700_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b18700_arr {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* rigidBodies;                        // 10  src: GUESS (medium)
     int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -90,12 +90,12 @@ extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* modifier /* 
                 cnt = arr->count;
                 long long off = 0;
                 do {
-                    Struct_140b18700_v* v = (Struct_140b18700_v*)*(char**)(off + (char*)arr->unk10);
-                    hkVector4_setTransformedInversePos(localPos, (const __m128*)&v->unk170, target);
-                    if (v->unk2B0) {
+                    Struct_140b18700_v* v = (Struct_140b18700_v*)*(char**)(off + (char*)arr->rigidBodies);
+                    hkVector4_setTransformedInversePos(localPos, (const __m128*)&v->transform, target);
+                    if (v->localFrame) {
                         hkbClosestLocalFrameCollector_setRigidBody(collector, (char*)v);
-                        (*(void (**)(void*, void*, float, void*))(*(char**)v->unk2B0 + 0x30))(
-                            v->unk2B0, localPos, f4, collector);
+                        (*(void (**)(void*, void*, float, void*))(*(char**)v->localFrame + 0x30))(
+                            v->localFrame, localPos, f4, collector);
                     }
                     ++i;
                     off += 8;
@@ -113,13 +113,13 @@ extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* modifier /* 
         sub_140b18940((char*)modifier, target, f4, (char*)r9->character, collector);
     }
 
-    result = ((Struct_140b18700_v23*)collector)->unk20;
+    result = ((Struct_140b18700_v23*)collector)->frame;
     if (result) {
-        float fv = ((Struct_140b18700_v23*)collector)->unk40;
-        *(unsigned long long*)&modifier->handle.frame = ((Struct_140b18700_v23*)collector)->unk20;
-        *(unsigned long long*)&modifier->handle.rigidBody = ((Struct_140b18700_v23*)collector)->unk28;
-        *(unsigned long long*)&modifier->handle.character = ((Struct_140b18700_v23*)collector)->unk30;
-        result = ((Struct_140b18700_v23*)collector)->unk38;
+        float fv = ((Struct_140b18700_v23*)collector)->distance;
+        *(unsigned long long*)&modifier->handle.frame = ((Struct_140b18700_v23*)collector)->frame;
+        *(unsigned long long*)&modifier->handle.rigidBody = ((Struct_140b18700_v23*)collector)->rigidBody;
+        *(unsigned long long*)&modifier->handle.character = ((Struct_140b18700_v23*)collector)->character;
+        result = ((Struct_140b18700_v23*)collector)->animationBoneIndex;
         modifier->handle.animationBoneIndex = (unsigned short)result;
         modifier->distanceOut = fv;
     }

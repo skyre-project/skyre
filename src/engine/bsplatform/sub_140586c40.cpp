@@ -22,9 +22,9 @@ namespace {
 struct Struct_140586c40_node {
     unsigned char _pad_0[0x8];
     Struct_140586c40_ancestor* ancestor;   // 08  src: GUESS (low)
-    Struct_140586c40_probe* unk10;      // 10
+    Struct_140586c40_probe* right;      // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    Struct_140586c40_unk40* unk40;  // 40
+    Struct_140586c40_unk40* entry;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140586c40_node) == 0x48, "Struct_140586c40_node layout");
 }
@@ -42,9 +42,9 @@ namespace {
 struct Struct_140586c40_ancestor {
     unsigned char _pad_0[0x8];
     Struct_140586c40_ancestor* next;   // 08  src: GUESS (medium)
-    void* unk10;                        // 10
+    void* right;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140586c40_ancestor) == 0x20, "Struct_140586c40_ancestor layout");
@@ -53,9 +53,9 @@ static_assert(sizeof(Struct_140586c40_ancestor) == 0x20, "Struct_140586c40_ances
 namespace {
 // Struct_140586c40_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140586c40_probe {
-    Struct_140586c40_probe* unk00;  // 00
+    Struct_140586c40_probe* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x11];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140586c40_probe) == 0x20, "Struct_140586c40_probe layout");
@@ -68,26 +68,26 @@ extern "C" void sub_140586c40(Opaque_140586c40_visitor* visitor /* src: GUESS (m
     char* head = (char*)g_pNode;  // src: GUESS (medium) sentinel node of the tree
     Struct_140586c40_node* node = (Struct_140586c40_node*)*(char**)head;  // src: GUESS (medium) current node, starts at leftmost
     while ((char*)node != head) {
-        if (node->unk40->unk8A) {
-            BSTArray_FindOrAppendKey(visitor, &node->unk40);
+        if (node->entry->unk8A) {
+            BSTArray_FindOrAppendKey(visitor, &node->entry);
             head = (char*)g_pNode;  // reload global after callback
         }
-        Struct_140586c40_probe* right = node->unk10;  // src: GUESS (high) right child link
-        if (right->unk19) {  // right child is the nil sentinel
+        Struct_140586c40_probe* right = node->right;  // src: GUESS (high) right child link
+        if (right->isNil) {  // right child is the nil sentinel
             Struct_140586c40_ancestor* ancestor = node->ancestor;  // src: GUESS (medium) parent link
-            while (!ancestor->unk19) {
-                if ((char*)node != (char*)ancestor->unk10)
+            while (!ancestor->isNil) {
+                if ((char*)node != (char*)ancestor->right)
                     break;
                 node = (Struct_140586c40_node*)ancestor;
                 ancestor = ancestor->next;
             }
             node = (Struct_140586c40_node*)ancestor;
         } else {
-            Struct_140586c40_probe* probe = right->unk00;  // src: GUESS (medium) descend to leftmost of right subtree
+            Struct_140586c40_probe* probe = right->left;  // src: GUESS (medium) descend to leftmost of right subtree
             node = (Struct_140586c40_node*)right;
-            while (!probe->unk19) {
+            while (!probe->isNil) {
                 node = (Struct_140586c40_node*)probe;
-                probe = probe->unk00;
+                probe = probe->left;
             }
         }
     }

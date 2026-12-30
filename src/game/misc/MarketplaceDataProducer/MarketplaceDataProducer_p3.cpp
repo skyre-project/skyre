@@ -28,7 +28,7 @@ namespace {
 // Struct_140593a00_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140593a00_entries {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140593a00_entries) == 0x18, "Struct_140593a00_entries layout");
@@ -66,10 +66,10 @@ namespace {
 // Struct_140593a00_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140593a00_obj {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;                 // 24
+    unsigned int versionNumber;                 // 24  src: GUESS (low)
     void* keyStr;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x1];  // 38 only its address is used: extent unknown
+    unsigned char userContent[0x1];  // 38 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140593a00_obj) == 0x40, "Struct_140593a00_obj layout");
 }
@@ -87,8 +87,8 @@ static_assert(sizeof(Struct_140593a00_refs_unk00) == 0x28, "Struct_140593a00_ref
 namespace {
 // Struct_140593a00_refs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140593a00_refs {
-    Struct_140593a00_refs_unk00* unk00;  // 00
-    void* unk08;                         // 08
+    Struct_140593a00_refs_unk00* request;  // 00  src: GUESS (low)
+    void* callbackRef;                         // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140593a00_refs) == 0x10, "Struct_140593a00_refs layout");
 }
@@ -191,7 +191,7 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
     SKD_FN(140593a00);
     Struct_140593a00_refs* refs /* src: GUESS (low) */ = (Struct_140593a00_refs*)refs__p;
     bool isKnownType;  // src: GUESS (medium)
-    switch (refs->unk00->unk18) {
+    switch (refs->request->unk18) {
     case 0:
     case 0x24:
     case 0x2B:
@@ -216,16 +216,16 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
         --count;
         this->unk30 = count;
     }
-    if (!refs->unk00->unk18) {
-        Struct_140593a00_obj* obj = (Struct_140593a00_obj*)refs->unk00;
-        BSPlatform__BSUserContent* subobj = (BSPlatform__BSUserContent*)&obj->unk38;  // src: GUESS (low)
+    if (!refs->request->unk18) {
+        Struct_140593a00_obj* obj = (Struct_140593a00_obj*)refs->request;
+        BSPlatform__BSUserContent* subobj = (BSPlatform__BSUserContent*)&obj->userContent;  // src: GUESS (low)
         char keyRec[24];  // src: GUESS (low)
         char otherRec[32];  // src: GUESS (low)
         BSPlatform_ContentVersion_ctor((Rec*)keyRec, 0, nullptr, nullptr);
         const char* keyStr = str_Empty_19;  // src: GUESS (low)
         if (obj->keyStr)
             keyStr = (const char*)obj->keyStr;
-        sub_140ce7d10((int*)keyRec, obj->unk24, (char*)keyStr);
+        sub_140ce7d10((int*)keyRec, obj->versionNumber, (char*)keyStr);
         Rec_ctor_e7ac0((Rec*)otherRec, (const Rec*)&subobj->version[0]);
         bool matched = IsVersionNewer(otherRec, keyRec);  // src: GUESS (medium)
         FreeBlockAndNull_Member08(otherRec);
@@ -236,7 +236,7 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
     }
     if (!count) {
         Struct_140593a00_entries* entries = (Struct_140593a00_entries*)&this->unk18.data;  // src: GUESS (medium)
-        BSPlatform_NotifyUserContentEvent(0x2Bu, (char*)entries, refs->unk00->unk24, true);
+        BSPlatform_NotifyUserContentEvent(0x2Bu, (char*)entries, refs->request->unk24, true);
         char* entry = (char*)this->unk18.data;  // src: GUESS (medium)
         if (entry) {
             unsigned int entryCount = this->unk18.size;  // src: GUESS (medium)
@@ -249,10 +249,10 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
                 } while (remaining);
             }
             BSTArrayHeapAllocator_Deallocate((void**)entries);
-            entries->unk10 = 0;
+            entries->count = 0;
         }
     }
-    NiRefObject* refObj = (NiRefObject*)refs->unk08;  // src: GUESS (medium)
+    NiRefObject* refObj = (NiRefObject*)refs->callbackRef;  // src: GUESS (medium)
     if (refObj) {
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1) {
             ((void (*)(void*))(*(const NiRefObject_vtbl**)refObj)->__vecDelDtor)(refObj);

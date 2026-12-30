@@ -12,8 +12,8 @@ namespace {
 // Struct_1405ef2f0_handle_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ef2f0_handle_3 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x48];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ef2f0_handle_3) == 0x78, "Struct_1405ef2f0_handle_3 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1405ef2f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ef2f0_owner {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int speakerHandle;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ef2f0_owner) == 0x6C, "Struct_1405ef2f0_owner layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1405ef2f0_handle_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ef2f0_handle_2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ef2f0_handle_2) == 0x28, "Struct_1405ef2f0_handle_2 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1405ef2f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ef2f0_entry {
     unsigned char _pad_0[0x11];
-    char unk11;  // 11
+    char needsRefresh;  // 11  src: GUESS (low)
     unsigned char _pad_12[0x26];
     void* topic;  // 38  src: GUESS (low)
 };
@@ -52,7 +52,7 @@ namespace {
 // Struct_1405ef2f0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ef2f0_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* head;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ef2f0_list) == 0x10, "Struct_1405ef2f0_list layout");
 }
@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_1405ef2f0_handle) == 0x28, "Struct_1405ef2f0_handle 
 namespace {
 // Struct_1405ef2f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ef2f0_node {
-    void* unk00;                        // 00
+    void* menuTopic;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ef2f0_node) == 0x10, "Struct_1405ef2f0_node layout");
@@ -93,16 +93,16 @@ typedef void* (*fn_1403ef390_t)(void*, void*, void*, void*);
 
 extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) */, Struct_1405ef2f0_list* list /* src: GUESS (medium) */) {
     Struct_1405ef2f0_handle* handleRaw = 0;  // src: GUESS (low)
-    char returnFlag = BSPointerHandleManagerInterface_GetSmartPointer(&owner->unk68, (char**)&handleRaw);  // src: GUESS (low)
+    char returnFlag = BSPointerHandleManagerInterface_GetSmartPointer(&owner->speakerHandle, (char**)&handleRaw);  // src: GUESS (low)
     Struct_1405ef2f0_handle_2* handle = (Struct_1405ef2f0_handle_2*)handleRaw;  // src: GUESS (low)
     if (list) {
         if (handleRaw) {
-            Struct_1405ef2f0_node* node = (Struct_1405ef2f0_node*)list->unk08;  // src: GUESS (medium)
+            Struct_1405ef2f0_node* node = (Struct_1405ef2f0_node*)list->head;  // src: GUESS (medium)
             while (node) {
-                if (!node->next && !node->unk00)
+                if (!node->next && !node->menuTopic)
                     break;
-                Struct_1405ef2f0_entry* entry = (Struct_1405ef2f0_entry*)node->unk00;  // src: GUESS (medium)
-                if (entry->unk11) {
+                Struct_1405ef2f0_entry* entry = (Struct_1405ef2f0_entry*)node->menuTopic;  // src: GUESS (medium)
+                if (entry->needsRefresh) {
                     TESTopic* topic = (TESTopic*)entry->topic;  // src: GUESS (low)
                     char flag = 0;  // src: GUESS (low)
                     TESTopicInfo* found = (TESTopicInfo*)(((fn_1403ef390_t)TESTopic_GetMatchingInfo_ef390)(topic, &flag, handle, g_pPlayer));  // src: GUESS (low)
@@ -117,9 +117,9 @@ extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) *
                             else
                                 rec = 0;
                             rec->currentResponse = &rec->responses;
-                            node->unk00 = rec;
-                            if (sub_140163c40(((Struct_1405ef2f0_handle_3*)handle)->unk70, handle) == (long long)entry) {
-                                sub_140163b50(((Struct_1405ef2f0_handle_3*)handle)->unk70, rec);
+                            node->menuTopic = rec;
+                            if (sub_140163c40(((Struct_1405ef2f0_handle_3*)handle)->extraList, handle) == (long long)entry) {
+                                sub_140163b50(((Struct_1405ef2f0_handle_3*)handle)->extraList, rec);
                                 (*(void (**)(void*, unsigned))(*(char**)handle + 0x50))(handle, 0x80000000u);
                             }
                             returnFlag = (char)(long long)MenuTopic_DeletingDtor((char*)entry, 1);  // src: GUESS (low)
@@ -131,11 +131,11 @@ extern "C" int sub_1405ef2f0(Struct_1405ef2f0_owner* owner /* src: GUESS (low) *
         }
     }
     if (handle) {
-        long oldRefCount = _InterlockedExchangeAdd((volatile long*)((Struct_1405ef2f0_handle_3*)handle)->unk28, -1);  // src: GUESS (medium)
+        long oldRefCount = _InterlockedExchangeAdd((volatile long*)((Struct_1405ef2f0_handle_3*)handle)->refCount, -1);  // src: GUESS (medium)
         long newRefCount = oldRefCount - 1;  // src: GUESS (low)
         returnFlag = newRefCount;
         if ((newRefCount & 0x3ff) == 0)
-            returnFlag = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&handle->unk20)->DeleteThis)(&handle->unk20);
+            returnFlag = ((long long (*)(void*))(*(const NiRefObject_vtbl**)&handle->handleRefObject)->DeleteThis)(&handle->handleRefObject);
     }
     return returnFlag;  // src: GUESS (low)
 }

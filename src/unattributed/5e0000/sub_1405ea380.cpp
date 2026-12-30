@@ -9,7 +9,7 @@ namespace {
 // Struct_1405ea380_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ea380_cur_2 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int soundHandle;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ea380_cur_2) == 0x8, "Struct_1405ea380_cur_2 layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1405ea380_cur_2) == 0x8, "Struct_1405ea380_cur_2 lay
 namespace {
 // Struct_1405ea380_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ea380_unk00_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char handle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1405ea380_unk00_el) == 0x18, "Struct_1405ea380_unk00_el layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_1405ea380_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ea380_cur {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long expireTime;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ea380_cur) == 0x18, "Struct_1405ea380_cur layout");
 }
@@ -48,8 +48,8 @@ namespace {
 // Struct_1405ea380_handleItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ea380_handleItem {
     unsigned char _pad_0[0x20];
-    Struct_1405ea380_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1405ea380_unk20* handleBase;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ea380_handleItem) == 0x30, "Struct_1405ea380_handleItem layout");
 }
@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_1405ea380_handleItem) == 0x30, "Struct_1405ea380_han
 namespace {
 // Struct_1405ea380_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ea380_container {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
@@ -75,39 +75,39 @@ extern "C" long long sub_1405ea380(Struct_1405ea380_container* container /* src:
     unsigned count = container->count;  // src: GUESS (medium)
     Struct_1405ea380_cur* cur = 0;  // src: GUESS (medium)
     if (count)
-        cur = (Struct_1405ea380_cur*)container->unk00;
+        cur = (Struct_1405ea380_cur*)container->entries;
     long long ret;  // src: GUESS (medium)
     for (;;) {
         unsigned flagsNext = prevFlag | 1;  // src: GUESS (low)
-        ret = count ? (long long)((Struct_1405ea380_unk00_el*)container->unk00)[count].unk00 : 0;
+        ret = count ? (long long)((Struct_1405ea380_unk00_el*)container->entries)[count].handle : 0;
         if ((char*)cur == (char*)ret)
             break;
         prevFlag = flagsNext & 0xFFFFFFFEu;
         handleItem = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(cur, &handleItem);
         Struct_1405ea380_handleItem* handleObj = handleItem;  // src: GUESS (medium)
-        bool expired = !handleObj || (!BSSoundHandle_IsValid(&((Struct_1405ea380_cur_2*)cur)->unk04) && (unsigned long long)GetTickCount() > cur->unk10);  // src: GUESS (medium)
-        if (handleObj && ((_InterlockedExchangeAdd((volatile long*)&handleObj->unk28, -1) - 1) & 0x3ff) == 0)
-            ((NiRefObject*)&handleObj->unk20)->DeleteThis();
+        bool expired = !handleObj || (!BSSoundHandle_IsValid(&((Struct_1405ea380_cur_2*)cur)->soundHandle) && (unsigned long long)GetTickCount() > cur->expireTime);  // src: GUESS (medium)
+        if (handleObj && ((_InterlockedExchangeAdd((volatile long*)&handleObj->refCount, -1) - 1) & 0x3ff) == 0)
+            ((NiRefObject*)&handleObj->handleBase)->DeleteThis();
         if (expired) {
             if (compactMode) {
-                long long idx = ((char*)cur - (char*)container->unk00) / 0x18;  // src: GUESS (medium)
+                long long idx = ((char*)cur - (char*)container->entries) / 0x18;  // src: GUESS (medium)
                 unsigned cnt = container->count;  // src: GUESS (medium)
                 unsigned rem = cnt - (unsigned)idx - 1;  // src: GUESS (low)
                 int n = 1;  // src: GUESS (low)
                 if (rem < 1)
                     n = rem;
                 u64 byteOffset = 0x18ULL * (unsigned)idx;  // src: GUESS (low)
-                BSTArrayBase_MoveItems(&container->count, container->unk00, idx, cnt - n, n, 0x18);
+                BSTArrayBase_MoveItems(&container->count, container->entries, idx, cnt - n, n, 0x18);
                 count = container->count - 1;
                 container->count = count;
                 if (count)
-                    cur = (Struct_1405ea380_cur*)((char*)container->unk00 + byteOffset);
+                    cur = (Struct_1405ea380_cur*)((char*)container->entries + byteOffset);
                 else
                     cur = 0;
             } else {
-                char* base = (char*)container->unk00;  // src: GUESS (medium)
-                long long diff = (char*)cur - (char*)container->unk00;  // src: GUESS (medium)
+                char* base = (char*)container->entries;  // src: GUESS (medium)
+                long long diff = (char*)cur - (char*)container->entries;  // src: GUESS (medium)
                 long long index = diff / 0x18;  // src: GUESS (medium)
                 count = container->count;
                 if (count == 1) {
@@ -120,7 +120,7 @@ extern "C" long long sub_1405ea380(Struct_1405ea380_container* container /* src:
                     count = --container->count;
                 }
                 if (count) {
-                    cur = (Struct_1405ea380_cur*)((Struct_1405ea380_unk00_el*)container->unk00)[(unsigned)index].unk00;
+                    cur = (Struct_1405ea380_cur*)((Struct_1405ea380_unk00_el*)container->entries)[(unsigned)index].handle;
                 } else {
                     count = 0;
                     cur = 0;

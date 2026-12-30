@@ -25,8 +25,8 @@ namespace {
 // Struct_140dacb80_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140dacb80_a2 {
     unsigned char _pad_0[0x100];
-    unsigned char unk100[0x400];        // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char builtinNames[0x400];        // 100  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char classRegistry[0x20];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pHeap;                       // 520
     unsigned char _pad_528[0x18];
     char* FlashDisplayPackage;  // 540
@@ -38,7 +38,7 @@ namespace {
 // Struct_140dacb80_obj540: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dacb80_obj540 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dacb80_obj540) == 0x28, "Struct_140dacb80_obj540 layout");
 }
@@ -209,17 +209,17 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* src /* src: GUESS (medi
     h = (h * 0x1003Full) + kb[1];
     h = (h * 0x1003Full) + kb[0];
 
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&environment->unk500, &environment->unk500, keyValues, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&environment->classRegistry, &environment->classRegistry, keyValues, h);
     ReleaseRef(protoRef);
 
     Struct_140dacb80_obj540* obj540 = (Struct_140dacb80_obj540*)environment->FlashDisplayPackage;
     *(unsigned char*)&keyCode = 0;
-    char* vt540 = obj540->unk20;
+    char* vt540 = obj540->objectInterface;
     unsigned char* res = GASValue_ctor_0baa0((unsigned char*)keyValues, src);
     (*(void(__fastcall**)(char*, EnvCtx*, char*, unsigned char*, int*))(vt540 + 0x50))(
         environment->FlashDisplayPackage + 0x20,
         &ctx,
-        (char*)&environment->unk100,
+        (char*)&environment->builtinNames,
         res,
         &keyCode);
     GASValue_dtor((char*)keyValues);

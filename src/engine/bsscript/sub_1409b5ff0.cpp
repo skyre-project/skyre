@@ -8,8 +8,8 @@ namespace {
 // Struct_1409b5ff0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b5ff0_self {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char entryMap[0x8];           // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entryTable[0x8];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b5ff0_self) == 0xF0, "Struct_1409b5ff0_self layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1409b5ff0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b5ff0_oldObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b5ff0_oldObj) == 0x18, "Struct_1409b5ff0_oldObj layout");
 }
@@ -36,11 +36,11 @@ static_assert(sizeof(Struct_1409b5ff0_oldObj) == 0x18, "Struct_1409b5ff0_oldObj 
 namespace {
 // Struct_1409b5ff0_newObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b5ff0_newObj {
-    long long unk00;                    // 00
+    long long refCount;                    // 00  src: GUESS (medium)
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long entries;                    // 10  src: GUESS (medium)
     long long unk18;                    // 18
-    void* unk20;                        // 20
+    void* sentinel;                        // 20  src: GUESS (medium)
     long long unk28;                    // 28
     long long unk30;                    // 30
 };
@@ -72,7 +72,7 @@ struct TagScope {
 extern "C" long long sub_1409b5ff0(Struct_1409b5ff0_self* self /* src: GUESS (medium) */, int key /* src: GUESS (low) */, volatile int** outRef /* src: GUESS (medium) */) {
     long long retVal;  // src: GUESS (medium)
     int keyCopy = key;  // src: GUESS (medium)
-    retVal = BSTHashMap_Lookup_b7790((char*)&self->unkE0, &keyCopy, outRef);  // src: GUESS (low)
+    retVal = BSTHashMap_Lookup_b7790((char*)&self->entryMap, &keyCopy, outRef);  // src: GUESS (low)
     if (!(char)retVal || !*outRef) {
         unsigned* tagSlot = (unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
         TagScope tag(tagSlot, 0x18);  // src: GUESS (low)
@@ -81,15 +81,15 @@ extern "C" long long sub_1409b5ff0(Struct_1409b5ff0_self* self /* src: GUESS (me
         Struct_1409b5ff0_newObj* newObj = (Struct_1409b5ff0_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)
         char* savedObj = (char*)newObj;  // src: GUESS (low)
         if (newObj) {
-            newObj->unk00 = 0;
+            newObj->refCount = 0;
             newObj->unk08 = 0;
-            newObj->unk10 = 0;
+            newObj->entries = 0;
             newObj->unk18 = 0;
             newObj->unk28 = 0;
             *(int*)newObj = 0;
             *(long long*)((Struct_1409b5ff0_newObj_2*)newObj)->unk14 = 0;
             ((Struct_1409b5ff0_newObj_2*)newObj)->unk1C = 0;
-            newObj->unk20 = g_InsertNestedMapEntry_data_2;
+            newObj->sentinel = g_InsertNestedMapEntry_data_2;
             newObj->unk30 = 0;
             _InterlockedIncrement((long*)newObj);
         } else {
@@ -101,17 +101,17 @@ extern "C" long long sub_1409b5ff0(Struct_1409b5ff0_self* self /* src: GUESS (me
                 _InterlockedIncrement((long*)newObj);
             *outRef = (volatile int*)newObj;
             if (oldObj && _InterlockedExchangeAdd((long*)oldObj, 0xFFFFFFFF) == 1) {
-                ClearSharedEntryArray((char*)&oldObj->unk10);
+                ClearSharedEntryArray((char*)&oldObj->entries);
                 operator_delete_sized((void*)oldObj, 0x38);
             }
         }
         if (newObj) {
             if (_InterlockedExchangeAdd((long*)newObj, 0xFFFFFFFF) == 1) {
-                ClearSharedEntryArray(&newObj->unk10);
+                ClearSharedEntryArray(&newObj->entries);
                 operator_delete_sized(newObj, 0x38);
             }
         }
-        BSTScatterTable_Insert_b68a0(&self->unkE8, &keyCopy, outRef, &savedObj);
+        BSTScatterTable_Insert_b68a0(&self->entryTable, &keyCopy, outRef, &savedObj);
         retVal = tag.old;
     }
     return retVal;  // src: GUESS (low)

@@ -15,7 +15,7 @@ namespace {
 // Struct_140d4b180_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d4b180_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4b180_obj) == 0x28, "Struct_140d4b180_obj layout");
 }
@@ -24,9 +24,9 @@ namespace {
 // Struct_140d4b180_ch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4b180_ch {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8C];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4b180_ch) == 0xA0, "Struct_140d4b180_ch layout");
 }
@@ -35,10 +35,10 @@ namespace {
 // Struct_140d4b180_env: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4b180_env {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long stackTop;                    // 10  src: GUESS (medium)
+    long long stackPageStart;                    // 18  src: GUESS (medium)
     unsigned char _pad_20[0x18];
-    int unk38;  // 38
+    int stackPageCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d4b180_env) == 0x40, "Struct_140d4b180_env layout");
@@ -97,17 +97,17 @@ extern "C" bool sub_140d4b180(GFxMovieRoot* self, void* methodName /* src: GUESS
         Struct_140d4b180_ch* ch = 0;
         if ((void*)value->ThisChar) {
             ch = (Struct_140d4b180_ch*)GFxCharacterHandle_ResolveCharacter((void*)value->ThisChar, self);
-            if (ch) ++ch->unk08;
+            if (ch) ++ch->refCount;
         }
         char* target;
         if (obj)
-            target = (char*)((Struct_140d4b180_obj*)obj)->unk20;
+            target = (char*)((Struct_140d4b180_obj*)obj)->objectInterface;
         else
-            target = ch ? (char*)&ch->unk98 : 0;
+            target = ch ? (char*)&ch->objectInterface : 0;
         Struct_140d4b180_env* env = (Struct_140d4b180_env*)((Env58*)(void*)self->pLevel0Movie)->GetEnv();
         Tmp tmp;
         GASValue_ctor_0baa0(&tmp, (char**)value + 2);
-        int top = (int)((env->unk10 - env->unk18) >> 5) + (env->unk38 * 0x20 - 0x20);
+        int top = (int)((env->stackTop - env->stackPageStart) >> 5) + (env->stackPageCount * 0x20 - 0x20);
         bool r = GAS_Invoke_26750(&tmp, outValue, target, (char*)env, argCount, top, methodName);
         GASValue_dtor(&tmp);
         if (ch) GRefCountNTSImpl_Release((char*)ch);

@@ -20,11 +20,11 @@ static_assert(sizeof(Struct_1413938b0_ctrl) == 0x10, "Struct_1413938b0_ctrl layo
 // Struct_1413938b0_system: the object the weak pointer refers to; src: SHAPE (unk<offset>)
 struct Struct_1413938b0_system {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;               // 18  // src: GUESS (confidence: medium) (receives the id found)
+    unsigned short systemId;               // 18  // src: GUESS (confidence: medium) (receives the id found); name src: GUESS (medium)
     unsigned short unk1A;               // 1A
     unsigned short third;               // 1C  src: GUESS (low)
 };
-static_assert(offsetof(Struct_1413938b0_system, unk18) == 0x18, "unk18");
+static_assert(offsetof(Struct_1413938b0_system, systemId) == 0x18, "unk18");
 static_assert(offsetof(Struct_1413938b0_system, third) == 0x1C, "unk1C");
 static_assert(sizeof(Struct_1413938b0_system) == 0x1E, "Struct_1413938b0_system layout");
 
@@ -80,9 +80,9 @@ static_assert(sizeof(Struct_1413938b0_lookup) == 0x8, "Struct_1413938b0_lookup l
 
 struct Struct_1413938b0_environment {
     unsigned char _pad_0[0xCCF0];
-    unsigned char unkCCF0;  // CCF0  // src: GUESS (confidence: low) (notification system table)
+    unsigned char systemNames;  // CCF0  // src: GUESS (confidence: low) (notification system table); name src: GUESS (medium)
 };
-static_assert(offsetof(Struct_1413938b0_environment, unkCCF0) == 0xCCF0, "unkCCF0");
+static_assert(offsetof(Struct_1413938b0_environment, systemNames) == 0xCCF0, "unkCCF0");
 
 struct Struct_1413938b0_engine {
     unsigned char _pad_0[0x1A70];
@@ -168,9 +168,9 @@ extern "C" void sub_1413938b0(Struct_1413938b0_request* request /* src: GUESS (m
     if (system) {
         Struct_1413938b0_environment* environment = bnet_GetGlobalContext()->unk1A70;
         Struct_1413938b0_lookup lookup;
-        Struct_1413938b0_lookup* found = bnet_SystemNames_GetId_Locked(&environment->unkCCF0, &lookup, RequestName(request));
+        Struct_1413938b0_lookup* found = bnet_SystemNames_GetId_Locked(&environment->systemNames, &lookup, RequestName(request));
         if (found->found && found->value != 0xFFFF) {
-            system->unk18 = found->value;
+            system->systemId = found->value;
             Struct_1413938b0_moved pending;
             pending.unk00 = request->pending.unk00;
             pending.unk08 = request->pending.unk08;
@@ -180,7 +180,7 @@ extern "C" void sub_1413938b0(Struct_1413938b0_request* request /* src: GUESS (m
             request->pending.unk18 = 0;
             unsigned short third = system->third;
             unsigned short second = system->unk1A;
-            unsigned short id = system->unk18;
+            unsigned short id = system->systemId;
             void* notifier = bnet_Session_GetNotifications(request->session);
             NotificationUser_RegisterHandler(notifier, id, second, third, request->unk68, &pending);
         } else {

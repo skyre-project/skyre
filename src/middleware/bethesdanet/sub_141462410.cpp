@@ -10,22 +10,22 @@ namespace {
 struct Struct_141462410_a {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC8];
-    void* unkE8;  // E8
+    void* jobQueue;  // E8  src: GUESS (medium)
     unsigned char _pad_F0[0x8];
-    unsigned char unkF8[0x80];          // F8  src: SHAPE (embedded object: address only)
-    void* unk178;                       // 178
+    unsigned char jobShards[0x80];          // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* webSocketInterface;                       // 178  src: GUESS (medium)
     unsigned char _pad_180[0x20];
-    unsigned char unk1A0[0x38];         // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk1D8[0x1028];       // 1D8  src: SHAPE (embedded object: address only)
-    unsigned char unk1200[0x1028];      // 1200  src: SHAPE (embedded object: address only)
-    unsigned char unk2228[0x20];        // 2228  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x38];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sendBuffer[0x1028];       // 1D8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char receiveBuffer[0x1028];      // 1200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sharedState[0x20];        // 2228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk2248;                      // 2248
     unsigned char unk2250[0x10];        // 2250  src: SHAPE (embedded object: address only)
     void* unk2260;                      // 2260
     unsigned char unk2268[0x20];        // 2268  src: SHAPE (embedded object: address only)
-    void* unk2288;                      // 2288
+    void* controlBlock;                      // 2288  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141462410_a) == 0x2290, "Struct_141462410_a layout");
 }
@@ -46,10 +46,10 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 
 extern "C" void sub_141462410(Struct_141462410_a* a) {
     a->unk00 = DAT_141b1cda0;
-    a->unk18 = DAT_141b1cdf0;
-    a->unk178 = DAT_141b1ce00;
-    bnet_Subscription_Cancel(&a->unk178);
-    volatile signed __int32* unk2288 = (volatile int*)a->unk2288;
+    a->jobCollectionVtable = DAT_141b1cdf0;
+    a->webSocketInterface = DAT_141b1ce00;
+    bnet_Subscription_Cancel(&a->webSocketInterface);
+    volatile signed __int32* unk2288 = (volatile int*)a->controlBlock;
     if (unk2288) {
         if (_InterlockedExchangeAdd((volatile long*)unk2288 + 2, -1) == 1) {
             (*(void (**)(volatile signed __int32*))(*(char**)unk2288 + 0))(unk2288);
@@ -65,13 +65,13 @@ extern "C" void sub_141462410(Struct_141462410_a* a) {
     if (release)
         release(a->unk2248);
     a->unk2248 = 0;
-    bnet_SharedStateHolder_Release(&a->unk2228);
-    bnet_Buffer_Close_61830(&a->unk1200);
-    bnet_Buffer_Close_61830(&a->unk1D8);
-    ((void (*)(void*))bnet_CriticalSection_dtor)(&a->unk1A0);
-    a->unk178 = bnet_WebSocketJob_Interface_vftable;
-    bnet_Subscription_Cancel(&a->unk178);
-    CRT_EHVectorDestructorIterator(&a->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    a->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
+    bnet_SharedStateHolder_Release(&a->sharedState);
+    bnet_Buffer_Close_61830(&a->receiveBuffer);
+    bnet_Buffer_Close_61830(&a->sendBuffer);
+    ((void (*)(void*))bnet_CriticalSection_dtor)(&a->criticalSection);
+    a->webSocketInterface = bnet_WebSocketJob_Interface_vftable;
+    bnet_Subscription_Cancel(&a->webSocketInterface);
+    CRT_EHVectorDestructorIterator(&a->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
+    a->jobQueue = bnet_IProducerConsumerQueue_Job_vftable;
     return bnet_TaskList_dtor((void**)a);
 }

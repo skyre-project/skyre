@@ -12,9 +12,9 @@ namespace {
 // Struct_140c4d2e0_ctx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c4d2e0_ctx_2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* trackData;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* floatOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c4d2e0_ctx_2) == 0x28, "Struct_140c4d2e0_ctx_2 layout");
 }
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_140c4d2e0_ctx_2) == 0x28, "Struct_140c4d2e0_ctx_2 la
 namespace {
 // Struct_140c4d2e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c4d2e0_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140c4d2e0_cur) == 0x18, "Struct_140c4d2e0_cur layout
 namespace {
 // Struct_140c4d2e0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c4d2e0_curEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -57,9 +57,9 @@ namespace {
 // Struct_140c4d2e0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c4d2e0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c4d2e0_tls) == 0x20, "Struct_140c4d2e0_tls layout");
 }
@@ -81,11 +81,11 @@ extern "C" void sub_140c4d2e0(
     float* floatOut /* src: GUESS (medium) */,
     hkaAnimation__DataChunk* chunk /* src: GUESS (medium) */) {
     Struct_140c4d2e0_tls* tls = (Struct_140c4d2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4d2e0_cur* cur = (Struct_140c4d2e0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = "TtSampleSplineChunk";
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&cur->unk10;
+    Struct_140c4d2e0_cur* cur = (Struct_140c4d2e0_cur*)tls->timerCursor;
+    if ((uint64_t)cur < tls->timerEnd) {
+        cur->label = "TtSampleSplineChunk";
+        cur->timeStamp = __rdtsc();
+        tls->timerCursor = (uint64_t)&cur->unk10;
     }
 
     hkaAnimation__DataChunk* ctx = chunk;
@@ -101,7 +101,7 @@ extern "C" void sub_140c4d2e0(
         maxChunk = chunkIdx;
 
     unsigned int localFrame = frame - span * maxChunk;
-    unsigned char* dataBase = (unsigned char*)(((Struct_140c4d2e0_ctx_2*)ctx)->unk10);
+    unsigned char* dataBase = (unsigned char*)(((Struct_140c4d2e0_ctx_2*)ctx)->trackData);
     unsigned char* pTracks = dataBase;
 
     chunk = (hkaAnimation__DataChunk*)(dataBase + spline->maskAndQuantizationSize);
@@ -123,9 +123,9 @@ extern "C" void sub_140c4d2e0(
         } while (count);
     }
 
-    unsigned int* floatOffsetPtr = (unsigned int*)(((Struct_140c4d2e0_ctx_2*)ctx)->unk20);
-    unsigned char* floatData = (unsigned char*)(((Struct_140c4d2e0_ctx_2*)ctx)->unk10) + *floatOffsetPtr;
-    unsigned char* floatTracks = (unsigned char*)(((Struct_140c4d2e0_ctx_2*)ctx)->unk10) + (int64_t)(spline->numberOfTransformTracks << 2);
+    unsigned int* floatOffsetPtr = (unsigned int*)(((Struct_140c4d2e0_ctx_2*)ctx)->floatOffset);
+    unsigned char* floatData = (unsigned char*)(((Struct_140c4d2e0_ctx_2*)ctx)->trackData) + *floatOffsetPtr;
+    unsigned char* floatTracks = (unsigned char*)(((Struct_140c4d2e0_ctx_2*)ctx)->trackData) + (int64_t)(spline->numberOfTransformTracks << 2);
     chunk = (hkaAnimation__DataChunk*)floatData;
 
     if (floatCount) {
@@ -140,10 +140,10 @@ extern "C" void sub_140c4d2e0(
     }
 
     Struct_140c4d2e0_tls* tlsEnd = (Struct_140c4d2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c4d2e0_curEnd* curEnd = (Struct_140c4d2e0_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
-        curEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    Struct_140c4d2e0_curEnd* curEnd = (Struct_140c4d2e0_curEnd*)tlsEnd->timerCursor;
+    if ((uint64_t)curEnd < tlsEnd->timerEnd) {
+        curEnd->label = str_Et;
+        curEnd->timeStamp = __rdtsc();
+        tlsEnd->timerCursor = (uint64_t)&curEnd->unk10;
     }
 }

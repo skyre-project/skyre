@@ -16,7 +16,7 @@ namespace {
 // Struct_1414c5120_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5120_candidate {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5120_candidate) == 0x18, "Struct_1414c5120_candidate layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1414c5120_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5120_it {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5120_it) == 0x18, "Struct_1414c5120_it layout");
 }
@@ -46,10 +46,10 @@ struct Struct_1414c5120_bucket;
 namespace {
 // Struct_1414c5120_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5120_bucket {
-    int unk00;  // 00
+    int stackId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* ref;                        // 08  src: GUESS (medium)
-    Struct_1414c5120_bucket* unk10;     // 10
+    Struct_1414c5120_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5120_bucket) == 0x18, "Struct_1414c5120_bucket layout");
 }
@@ -90,11 +90,11 @@ retry:
     }
     bucketMask = self->capacity - 1;
     bucket = (Struct_1414c5120_bucket*)&((Struct_Holder_cap_el*)buckets)[(size_t)((unsigned)bucketMask & hashOld)];
-    if (bucket->unk10) {
+    if (bucket->next) {
         // Bucket is occupied: look for the key in its chain first.
         node = bucket;
         do {
-            if (node->unk00 == *keyPtr) {
+            if (node->stackId == *keyPtr) {
                 // Key exists: swap in the new value and release the old one.
                 newRef = *valuePtr;
                 oldRef = (volatile long*)node->ref;
@@ -108,7 +108,7 @@ retry:
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
         // Key not found: take a free slot from the free-list scan.
         freeCount = self->free;
@@ -122,40 +122,40 @@ retry:
             freeIdx = (unsigned)bucketMask & (freeIdx - 1);
             self->good = freeIdx;
             candidate = (Struct_1414c5120_candidate*)&((Struct_Holder_cap_el*)buckets)[(size_t)freeIdx];
-            if (candidate->unk10) candidate = (Struct_1414c5120_candidate*)freeNode;
+            if (candidate->next) candidate = (Struct_1414c5120_candidate*)freeNode;
             freeNode = (Struct_1414c5120_bucket*)candidate;
         } while (!candidate);
         self->free = freeCount - 1;
-        BSCRC32_CRC_4Bytes(&hashIdx, (unsigned long long)(unsigned)bucket->unk00);
+        BSCRC32_CRC_4Bytes(&hashIdx, (unsigned long long)(unsigned)bucket->stackId);
         chainHead = (Struct_1414c5120_chainHead*)&((Struct_Holder_cap_el*)buckets)[(size_t)(hashIdx & (unsigned)(self->capacity - 1))];
         if ((char*)bucket == (char*)chainHead) {
             // Occupant belongs in its home bucket: new node goes into the free slot, linked after the head.
-            oldHead = (char*)bucket->unk10;
-            freeNode->unk00 = *keyPtr;
+            oldHead = (char*)bucket->next;
+            freeNode->stackId = *keyPtr;
             *(volatile long**)&freeNode->ref = *valuePtr;
             if (*valuePtr) _InterlockedIncrement(*valuePtr);
-            *(char**)&freeNode->unk10 = oldHead;
-            bucket->unk10 = freeNode;
+            *(char**)&freeNode->next = oldHead;
+            bucket->next = freeNode;
         } else {
             // Occupant is out of its home bucket: move it to the free slot and put the new key in its place.
-            for (it = (Struct_1414c5120_it*)chainHead->freeNode; (char*)it != (char*)bucket; it = (Struct_1414c5120_it*)it->unk10)
+            for (it = (Struct_1414c5120_it*)chainHead->freeNode; (char*)it != (char*)bucket; it = (Struct_1414c5120_it*)it->next)
                 chainHead = (Struct_1414c5120_chainHead*)it;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
-            freeNode->unk10 = bucket->unk10;
+            freeNode->next = bucket->next;
             chainHead->freeNode = (char*)freeNode;
             nextNode = (char*)self->sentinel;
-            bucket->unk00 = *keyPtr;
+            bucket->stackId = *keyPtr;
             *(volatile long**)&bucket->ref = *valuePtr;
             if (*valuePtr) _InterlockedIncrement(*valuePtr);
-            *(char**)&bucket->unk10 = nextNode;
+            *(char**)&bucket->next = nextNode;
         }
     } else {
         // Bucket is empty: store the new entry directly.
         newNext = (char*)self->sentinel;
-        bucket->unk00 = *keyPtr;
+        bucket->stackId = *keyPtr;
         *(volatile long**)&bucket->ref = *valuePtr;
         if (*valuePtr) _InterlockedIncrement(*valuePtr);
-        *(char**)&bucket->unk10 = newNext;
+        *(char**)&bucket->next = newNext;
         --*(int*)&self->free;
     }
     return 1;

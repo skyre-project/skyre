@@ -151,14 +151,14 @@ namespace {
 // Struct_1409ac6d0_cameraState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ac6d0_cameraState_2 {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char isClosing[0x8];  // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ac6d0_cameraState_2) == 0xE8, "Struct_1409ac6d0_cameraState_2 layout");
 }
 namespace {
 // Struct_1409ac6d0_slotPool_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ac6d0_slotPool_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char menuName[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_1409ac6d0_slotPool_el) == 0x20, "Struct_1409ac6d0_slotPool_el layout");
@@ -167,8 +167,8 @@ namespace {
 // Struct_1409ac6d0_cameraState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ac6d0_cameraState {
     unsigned char _pad_0[0xD8];
-    float unkD8;                        // D8
-    float unkDC;                        // DC
+    float cursorX;                        // D8  src: GUESS (low)
+    float cursorY;                        // DC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ac6d0_cameraState) == 0xE0, "Struct_1409ac6d0_cameraState layout");
 }
@@ -176,7 +176,7 @@ namespace {
 // Struct_1409ac6d0_slotPool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ac6d0_slotPool {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x370];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char messages[0x370];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
     unsigned int slotCount;                // 378  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ac6d0_slotPool) == 0x37C, "Struct_1409ac6d0_slotPool layout");
@@ -191,10 +191,10 @@ namespace {
 // Struct_1409ac6d0_pendingObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ac6d0_pendingObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int messageType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
-    char unk18;                         // 18
+    long long payload;                    // 10  src: GUESS (medium)
+    char isPooled;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409ac6d0_pendingObj) == 0x20, "Struct_1409ac6d0_pendingObj layout");
@@ -344,14 +344,14 @@ void JournalMenu::CloseMenu() {
     SKD_FN(1409ac6d0);
     FxDelegateArgs* self /* src: GUESS (medium) */ = (FxDelegateArgs*)this;
     Struct_1409ac6d0_cameraState* cameraState = (Struct_1409ac6d0_cameraState*)*(char**)&self->_handler;  // src: GUESS (medium)
-    if (cameraState && !*((char*)((Struct_1409ac6d0_cameraState_2*)cameraState)->unkE0)) {
+    if (cameraState && !*((char*)((Struct_1409ac6d0_cameraState_2*)cameraState)->isClosing)) {
         Struct_1409112b0* slotSource = (Struct_1409112b0*)*(char**)&self->_args;  // src: GUESS (low)
         if ((slotSource->unk20 & 0x8F) == 3 && (slotSource->unk38 & 0x8F) == 3) {
             double sourceY = slotSource->unk40;  // src: GUESS (low)
             g_Journal_QuestsTab_RequestQuestsData_int = (int)(long long)slotSource->unk28;
             g_Journal_QuestsTab_RequestQuestsData_int_2 = (int)(long long)sourceY;
         }
-        sub_14095f710((char*)g_pMenuControls, cameraState->unkD8, cameraState->unkDC);
+        sub_14095f710((char*)g_pMenuControls, cameraState->cursorX, cameraState->cursorY);
         InterfaceStrings* srcRoot = g_pInterfaceStrings;  // src: GUESS (low)
         Struct_1409ac6d0_slotPool* slotPool = (Struct_1409ac6d0_slotPool*)g_pUIMessageQueue;  // src: GUESS (medium)
         unsigned slotCount = slotPool->slotCount;  // src: GUESS (medium)
@@ -359,11 +359,11 @@ void JournalMenu::CloseMenu() {
             Struct_1409ac6d0_pendingObj* newSlot = &((Struct_1409ac6d0_pendingObj*)slotPool)[((unsigned long long)slotCount + 0x1C)];  // src: GUESS (medium)
             // BSFixedString::operator= on the new slot's name field
             BSFixedString_assign_b11e0((char**)newSlot, (char**)&*(void**)&srcRoot->journalMenu.data);
-            newSlot->unk08 = 3;
-            newSlot->unk10 = 0;
-            newSlot->unk18 = 1;
-            Opaque_1409ac6d0_slotRef* slotRef = (Opaque_1409ac6d0_slotRef*)((Struct_1409ac6d0_slotPool_el*)slotPool)[((unsigned long long)slotPool->slotCount + 0x1C)].unk00;  // src: GUESS (low)
-            ((BSTCommonStaticMessageQueue*)&slotPool->unk08)->Push(&slotRef);  // src: GUESS (confidence: medium) (read off the code: vcall BSTCommonStaticMessageQueue)
+            newSlot->messageType = 3;
+            newSlot->payload = 0;
+            newSlot->isPooled = 1;
+            Opaque_1409ac6d0_slotRef* slotRef = (Opaque_1409ac6d0_slotRef*)((Struct_1409ac6d0_slotPool_el*)slotPool)[((unsigned long long)slotPool->slotCount + 0x1C)].menuName;  // src: GUESS (low)
+            ((BSTCommonStaticMessageQueue*)&slotPool->messages)->Push(&slotRef);  // src: GUESS (confidence: medium) (read off the code: vcall BSTCommonStaticMessageQueue)
             ++*(int*)&slotPool->slotCount;
         } else {
             // Pool is full: fall back to a fresh allocation via MemoryManager
@@ -373,19 +373,19 @@ void JournalMenu::CloseMenu() {
             if (allocSlot) {
                 Opaque_1409ac6d0_initArg* initArg = (Opaque_1409ac6d0_initArg*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
                 BSFixedString_ctor_b1040((void**)allocSlot, (void* const*)initArg);
-                allocSlot->unk08 = 0xE;
-                allocSlot->unk10 = 0;
-                allocSlot->unk18 = 1;
+                allocSlot->messageType = 0xE;
+                allocSlot->payload = 0;
+                allocSlot->isPooled = 1;
             } else {
                 allocSlot = 0;
             }
             Struct_1409ac6d0_pendingObj* pendingSlot = allocSlot;  // src: GUESS (medium)
             // BSFixedString::operator= on the allocated slot
             BSFixedString_assign_b11e0((char**)allocSlot, (char**)&*(void**)&srcRoot->journalMenu.data);
-            allocSlot->unk08 = 3;
-            allocSlot->unk10 = 0;
-            allocSlot->unk18 = 0;
-            unsigned char handled = ((BSTCommonStaticMessageQueue*)&slotPool->unk08)->Push(&pendingSlot);  // src: GUESS (low)
+            allocSlot->messageType = 3;
+            allocSlot->payload = 0;
+            allocSlot->isPooled = 0;
+            unsigned char handled = ((BSTCommonStaticMessageQueue*)&slotPool->messages)->Push(&pendingSlot);  // src: GUESS (low)
             if (!handled) {
                 Struct_1409ac6d0_pendingObj* pendingObj = pendingSlot;  // src: GUESS (low)
                 if (pendingObj) {
@@ -395,7 +395,7 @@ void JournalMenu::CloseMenu() {
                 }
             }
         }
-        *((char*)((Struct_1409ac6d0_cameraState_2*)cameraState)->unkE0) = 1;
+        *((char*)((Struct_1409ac6d0_cameraState_2*)cameraState)->isClosing) = 1;
     }
 }
 

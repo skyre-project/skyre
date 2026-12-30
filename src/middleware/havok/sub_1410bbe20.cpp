@@ -12,15 +12,15 @@ namespace {
 // Struct_1410bbe20_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bbe20_v4 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x16];
     unsigned long long unk30;  // 30
     unsigned char _pad_38[0x4];
-    unsigned int unk3C;                 // 3C
-    unsigned short unk40;               // 40
+    unsigned int threshold;                 // 3C  src: GUESS (medium)
+    unsigned short removeOnBreak;               // 40  src: GUESS (low)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_1410bbe20_v4) == 0x48, "Struct_1410bbe20_v4 layout");
@@ -30,10 +30,10 @@ namespace {
 // Struct_1410bbe20_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bbe20_v8 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* childConstraint;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x4];
-    float unk3C;                        // 3C
-    unsigned char unk40;                // 40
+    float threshold;                        // 3C  src: GUESS (medium)
+    unsigned char removeOnBreak;                // 40  src: GUESS (low)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_1410bbe20_v8) == 0x48, "Struct_1410bbe20_v8 layout");
@@ -70,15 +70,15 @@ extern "C" void sub_1410bbe20(hkBreakableConstraintCinfo* self /* src: GUESS (me
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* alloc = tls->heap;
         breakableData = (Struct_1410bbe20_v4*)(char*)alloc->blockAlloc(0x48);
-        breakableData->unk08 = 0x1FFFF;
+        breakableData->memSizeAndFlags = 0x1FFFF;
         breakableData->unk10 = 0;
         breakableData->unk18 = 1;
         breakableData->unk30 = 0;
         breakableData->unk00 = vtbl_141a90058;
-        breakableData->unk3C = 0x41200000;
-        breakableData->unk40 = 0;
+        breakableData->threshold = 0x41200000;
+        breakableData->removeOnBreak = 0;
     }
-    char* unk30 = (char*)unk08->unk30;
+    char* unk30 = (char*)unk08->childConstraint;
     if (unk30) {
         RefObj* refObj = (RefObj*)bhkConstraintManager_Clone(unk30, cloneOpts);
         if (refObj) {
@@ -86,7 +86,7 @@ extern "C" void sub_1410bbe20(hkBreakableConstraintCinfo* self /* src: GUESS (me
             hkReferencedObject_RemoveReference(refObj);
         }
     }
-    *(float*)&breakableData->unk3C = unk08->unk3C;
-    *(uint8_t*)&breakableData->unk40 = unk08->unk40;
+    *(float*)&breakableData->threshold = unk08->threshold;
+    *(uint8_t*)&breakableData->removeOnBreak = unk08->removeOnBreak;
     reinterpret_cast<void(__fastcall*)(char*, char*, char*)>(&hkConstraintCinfo_CloneData)((char*)self, (char*)breakableData, cloneOpts);
 }

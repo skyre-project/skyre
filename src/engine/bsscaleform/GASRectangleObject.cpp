@@ -22,7 +22,7 @@ namespace {
 // Struct_140dac1e0_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dac1e0_str {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dac1e0_str) == 0x14, "Struct_140dac1e0_str layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140dac1e0_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dac1e0_env {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* StringManager;  // 4F8  src: GUESS (low) (field of GASGlobalContext)
 };
 static_assert(sizeof(Struct_140dac1e0_env) == 0x500, "Struct_140dac1e0_env layout");
 }
@@ -67,22 +67,22 @@ void** GASRectangleObject::GetProperties(GASEnvironment* ctx) {
     Struct_140dac1e0_env* env = (Struct_140dac1e0_env*)*psc;
     flags = 4;
     val[0] = 0xA;
-    str = (Struct_140dac1e0_str*)GASStringManager_CreateConstStringNode(env->unk4F8, "width", 5, 0);
-    ++str->unk10;
+    str = (Struct_140dac1e0_str*)GASStringManager_CreateConstStringNode(env->StringManager, "width", 5, 0);
+    ++str->refCount;
     ((void(__fastcall*)(void**, char**, unsigned long long**, char*, char*))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->unk20))->GASObjectInterface_0A)(  // class: GUESS (confidence: medium) (read, not recorded)
         self + 4, psc, (unsigned long long**)&str, val, &flags);
-    if ((str->unk10 += -1) == 0)
+    if ((str->refCount += -1) == 0)
         GASStringNode_ReleaseNode(str);
     GASValue_dtor(val);
 
     Struct_140dac1e0_env* env2 = (Struct_140dac1e0_env*)*psc;
     flags = 4;
     val[0] = 0xA;
-    str = (Struct_140dac1e0_str*)GASStringManager_CreateConstStringNode(env2->unk4F8, "height", 6, 0);
-    ++str->unk10;
+    str = (Struct_140dac1e0_str*)GASStringManager_CreateConstStringNode(env2->StringManager, "height", 6, 0);
+    ++str->refCount;
     ((void(__fastcall*)(void**, char**, unsigned long long**, char*, char*))((const GASObjectInterface_vtbl*)(((Struct_140dac1e0_a0*)self)->unk20))->GASObjectInterface_0A)(  // class: GUESS (confidence: medium) (read, not recorded)
         self + 4, psc, (unsigned long long**)&str, val, &flags);
-    if ((str->unk10 += -1) == 0)
+    if ((str->refCount += -1) == 0)
         GASStringNode_ReleaseNode(str);
     GASValue_dtor(val);
 

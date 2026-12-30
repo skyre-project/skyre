@@ -27,7 +27,7 @@ namespace {
 // Struct_1409cd360_nodeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd360_nodeData {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd360_nodeData) == 0x18, "Struct_1409cd360_nodeData layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1409cd360_nodeRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd360_nodeRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callbacks[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd360_nodeRef) == 0x10, "Struct_1409cd360_nodeRef layout");
 }
@@ -43,38 +43,38 @@ namespace {
 // Struct_1409cd360_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd360_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int lock;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char lookupMap[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char insertMap[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cd360_table) == 0x28, "Struct_1409cd360_table layout");
 }
 namespace {
 // Struct_1409cd360_prevGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd360_prevGuard {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char callbacks[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd360_prevGuard) == 0x10, "Struct_1409cd360_prevGuard layout");
 }
 namespace {
 // Struct_1409cd360_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd360_guard {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned char callbacks[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd360_guard) == 0x1C, "Struct_1409cd360_guard layout");
 }
 namespace {
 // Struct_1409cd360_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd360_node {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1409cd360_node) == 0x8, "Struct_1409cd360_node layout");
@@ -82,8 +82,8 @@ static_assert(sizeof(Struct_1409cd360_node) == 0x8, "Struct_1409cd360_node layou
 namespace {
 // Struct_1409cd360_tlsOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd360_tlsOwner {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd360_tlsOwner) == 0x8, "Struct_1409cd360_tlsOwner layout");
 }
@@ -151,8 +151,8 @@ namespace {
 // Struct_1409cd610_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cd610_self_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x14];          // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x14];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbackTable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd610_self_2) == 0x28, "Struct_1409cd610_self_2 layout");
 }
@@ -168,8 +168,8 @@ namespace {
 // Struct_1409cd610_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd610_self {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int capacity;                 // 24  src: GUESS (medium)
+    unsigned int freeCount;                 // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd610_self) == 0x2C, "Struct_1409cd610_self layout");
 }
@@ -180,7 +180,7 @@ namespace {
 // Struct_1409cd610_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cd610_buf {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writePos;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cd610_buf) == 0x18, "Struct_1409cd610_buf layout");
 }
@@ -189,10 +189,10 @@ namespace {
 struct Struct_1409cd610_s {
     Struct_1409cd610_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned char unk0C;  // 0C
+    unsigned char swapBytes;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
     Struct_1409cd610_buf* buffer;        // 10  src: GUESS (low)
-    unsigned char unk18;                // 18
+    unsigned char useStreamBuffer;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1409cd610_s) == 0x20, "Struct_1409cd610_s layout");
@@ -270,12 +270,12 @@ bool SkyrimScript__SoundCallbackMgr::WaitForSoundFinished(unsigned key /* src: G
     int savedTls = *tlsEntry;  // src: GUESS (low)
     *tlsEntry = 0x14;
     lockGuard = nullptr;
-    BSAutoLock_BSSpinLock_ctor(&lockGuard, &table->unk0C);
+    BSAutoLock_BSSpinLock_ctor(&lockGuard, &table->lock);
     volatile Struct_1409cd360_guard* guard = nullptr;  // src: GUESS (medium)
     void* allocArgs[2];  // src: GUESS (low)
     Struct_1409cd360_node* nodeOut = nullptr;  // src: GUESS (medium)
 
-    if (!(BSTHashMap_Lookup_ce370(&table->unk18, &keyCopy, &guard) && guard)) {
+    if (!(BSTHashMap_Lookup_ce370(&table->lookupMap, &keyCopy, &guard) && guard)) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         char* node = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
@@ -286,38 +286,38 @@ bool SkyrimScript__SoundCallbackMgr::WaitForSoundFinished(unsigned key /* src: G
             Struct_1409cd360_nodeData* nodeData = (Struct_1409cd360_nodeData*)(node + 8);  // src: GUESS (medium)
             allocArgs[0] = nodeData;
             BSTArrayHeapAllocator_ctor(nodeData);
-            BSTArrayBase_ctor(&nodeData->unk10);
+            BSTArrayBase_ctor(&nodeData->count);
         } else {
             nodeRef = nullptr;
         }
         if (nodeRef)
             _InterlockedIncrement((volatile long*)nodeRef);
-        volatile Struct_1409cd360_prevGuard* prevGuard = (Struct_1409cd360_prevGuard*)&guard->unk00;  // src: GUESS (medium)
-        if ((volatile long*)nodeRef != &guard->unk00) {
+        volatile Struct_1409cd360_prevGuard* prevGuard = (Struct_1409cd360_prevGuard*)&guard->refCount;  // src: GUESS (medium)
+        if ((volatile long*)nodeRef != &guard->refCount) {
             if (nodeRef)
                 _InterlockedIncrement((volatile long*)nodeRef);
             guard = (Struct_1409cd360_guard*)nodeRef;
-            if (prevGuard && _InterlockedExchangeAdd(&prevGuard->unk00, -1) == 1) {
-                ReleaseAllEntries((void**)&prevGuard->unk08);
+            if (prevGuard && _InterlockedExchangeAdd(&prevGuard->refCount, -1) == 1) {
+                ReleaseAllEntries((void**)&prevGuard->callbacks);
                 free_obj((void*)prevGuard, 0x20);
             }
         }
         if (nodeRef && _InterlockedExchangeAdd((volatile long*)nodeRef, -1) == 1) {
-            ReleaseAllEntries(&nodeRef->unk08);
+            ReleaseAllEntries(&nodeRef->callbacks);
             free_obj(nodeRef, 0x20);
         }
-        BSTHashMap_InsertOrUpdate_ce0d0(&table->unk20, &keyCopy, &guard, &nodeOut);
+        BSTHashMap_InsertOrUpdate_ce0d0(&table->insertMap, &keyCopy, &guard, &nodeOut);
     }
 
     if (guard) {
         result = true;
         if (owner)
             _InterlockedIncrement((volatile long*)&owner->_refCount);
-        char* listHead = (char*)&guard->unk08;  // src: GUESS (medium)
+        char* listHead = (char*)&guard->callbacks;  // src: GUESS (medium)
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = listHead;
-        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&guard->unk18, allocArgs,
-                                                      guard->unk10, 0x10);  // src: GUESS (medium)
+        unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&guard->count, allocArgs,
+                                                      guard->capacity, 0x10);  // src: GUESS (medium)
         char* bucket = *(char**)listHead;  // src: GUESS (medium)
         unsigned index2 = 2 * slot;  // src: GUESS (low)
         *(int*)(bucket + 8 * (unsigned long long)index2) = tag;
@@ -332,21 +332,21 @@ bool SkyrimScript__SoundCallbackMgr::WaitForSoundFinished(unsigned key /* src: G
         BSAudioManager_SetCompletionCallback(singleton, key2, (void*)sub_1409cdd70, key2);
     }
 
-    if (guard && _InterlockedExchangeAdd(&guard->unk00, -1) == 1) {
-        ReleaseAllEntries((void**)&guard->unk08);
+    if (guard && _InterlockedExchangeAdd(&guard->refCount, -1) == 1) {
+        ReleaseAllEntries((void**)&guard->callbacks);
         free_obj((void*)guard, 0x1e);
     }
 
     Struct_1409cd360_tlsOwner* tlsOwner = (Struct_1409cd360_tlsOwner*)lockGuard;  // src: GUESS (medium)
     if (tlsOwner) {
         _mm_lfence();
-        if (tlsOwner->unk00 == (int)GetCurrentThreadId()) {
-            if (tlsOwner->unk04 == 1) {
-                tlsOwner->unk00 = 0;
+        if (tlsOwner->ownerThread == (int)GetCurrentThreadId()) {
+            if (tlsOwner->lockCount == 1) {
+                tlsOwner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&tlsOwner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&tlsOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&tlsOwner->unk04);
+                _InterlockedDecrement((volatile long*)&tlsOwner->lockCount);
             }
         }
     }
@@ -456,21 +456,21 @@ long long SkyrimScript__SoundCallbackMgr::LoadGame(BSMemStorage* stream /* src: 
 bool SkyrimScript__SoundCallbackMgr::SaveGame(Stream* stream) {
     SKD_FN(1409cd610);
     Struct_1409cd610_self* self = (Struct_1409cd610_self*)this;
-    LockGuard guard((volatile unsigned long*)((Struct_1409cd610_self_2*)self)->unk0C);
+    LockGuard guard((volatile unsigned long*)((Struct_1409cd610_self_2*)self)->lock);
 
-    unsigned int count = self->unk24 - self->unk28;
+    unsigned int count = self->capacity - self->freeCount;
     Struct_1409cd610_s* s = (Struct_1409cd610_s*)stream;
-    if (s->unk0C) {
+    if (s->swapBytes) {
         count = _byteswap_ulong(count);
     }
 
     int err;
-    if (s->unk18 && s->buffer) {
+    if (s->useStreamBuffer && s->buffer) {
         err = BSStorage_PrepareStreamBuffer(stream, 4);
         if (!err) {
             Struct_1409cd610_buf* buf = s->buffer;
-            *(unsigned int*)buf->unk10 = count;
-            *(char**)&buf->unk10 += 4;
+            *(unsigned int*)buf->writePos = count;
+            *(char**)&buf->writePos += 4;
         }
     } else {
         typedef int (*WriteFn)(Stream*, unsigned long long, unsigned int*);
@@ -483,7 +483,7 @@ bool SkyrimScript__SoundCallbackMgr::SaveGame(Stream* stream) {
         SaveVisitor vis;
         vis.ok = 1;
         vis.stream = stream;
-        sub_1409cde70(((Struct_1409cd610_self_2*)self)->unk20, &vis);
+        sub_1409cde70(((Struct_1409cd610_self_2*)self)->callbackTable, &vis);
         res = vis.ok != 0;
     }
 

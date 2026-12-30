@@ -9,7 +9,7 @@ namespace {
 // Struct_140db7330_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140db7330_unk18 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140db7330_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140db7330_unk08 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long prev;  // 18  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140db7330_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db7330_v4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long listenerCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db7330_v4) == 0x10, "Struct_140db7330_v4 layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_140db7330(Struct_140db7330_a1* self, GRefCountCollector_323*
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)&self->unk88, (long long)prcc);
     Struct_140db7330_v4* listenerArray = (Struct_140db7330_v4*)((long long*)self)[0x14];
     if (listenerArray) {
-        unsigned long long unk08 = listenerArray->unk08;
+        unsigned long long unk08 = listenerArray->listenerCount;
         for (unsigned long long i = 0; i < unk08; ++i) {
             Struct_140db7160* listener = (Struct_140db7160*)((long long*)(*(long long*)((long long*)self)[0x14]))[i];
             if (listener) {
@@ -59,8 +59,8 @@ extern "C" void sub_140db7330(Struct_140db7330_a1* self, GRefCountCollector_323*
                     unsigned int unk10 = (unsigned int)newRefCount & 0x8fffffffu;
                     listener->unk10 = unk10;
                     if ((unk10 & 0x8000000u) != 0) {
-                        ((Struct_140db7330_unk18*)listener->unk18)->unk08 = (long long)listener->unk08;
-                        ((Struct_140db7330_unk08*)listener->unk08)->unk18 = (long long)listener->unk18;
+                        ((Struct_140db7330_unk18*)listener->unk18)->next = (long long)listener->unk08;
+                        ((Struct_140db7330_unk08*)listener->unk08)->prev = (long long)listener->unk18;
                         *(long long*)&listener->unk18 = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
                         *(long long*)&listener->unk08 = (long long)prcc->pLastPtr->pNext;
                         *(long long*)&((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev = (long long)listener;

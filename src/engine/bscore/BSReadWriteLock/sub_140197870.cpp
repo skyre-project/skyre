@@ -14,17 +14,17 @@ namespace {
 // Struct_140197870_queues_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140197870_queues_h {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8
+    unsigned char queues[0x8];  // 1F8  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140197870_queues_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140197870_queues_el {
-    unsigned int unk00;  // 00
+    unsigned int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
+    unsigned char head[0x8];           // 08  src: GUESS (medium)
+    unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140197870_queues: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140197870_queues {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x158];         // D0  src: SHAPE (embedded object: address only)
+    unsigned char doubleBufferedQueue[0x158];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int index;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140197870_queues) == 0x22C, "Struct_140197870_queues layout");
@@ -49,7 +49,7 @@ namespace {
 // Struct_140197870_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140197870_head {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140197870_head) == 0x20, "Struct_140197870_head layout");
 }
@@ -71,9 +71,9 @@ extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, c
     }
 
     if (drain == 0) {
-        DrainDoubleBufferedQueue(&queues->unkD0);
+        DrainDoubleBufferedQueue(&queues->doubleBufferedQueue);
     } else {
-        long long base = (long long)&queues->unkD0;  // src: GUESS (medium) context passed to command handler
+        long long base = (long long)&queues->doubleBufferedQueue;  // src: GUESS (medium) context passed to command handler
         s64 pass = 2;  // src: GUESS (medium) two buffers to drain
         do {
             unsigned idx;  // src: GUESS (medium) active buffer index
@@ -83,14 +83,14 @@ extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, c
                     break;
             }
             u64 u = idx;  // src: GUESS (low) widened buffer index
-            s64* slot = (s64*)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->unk1F8, u)->unk08[0];  // src: GUESS (medium) list head slot
+            s64* slot = (s64*)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->queues, u)->head[0];  // src: GUESS (medium) list head slot
             for (;;) {
-                int* lk = (int*)ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->unk1F8, u);  // src: GUESS (medium) queue spin lock
+                int* lk = (int*)ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->queues, u);  // src: GUESS (medium) queue spin lock
                 if (_InterlockedCompareExchange((long*)lk, 1, 0) != 0) {
                     do {
                         Sleep(0);
-                    } while (_InterlockedCompareExchange((long*)ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->unk1F8, u), 1, 0) != 0);
-                    slot = (s64*)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->unk1F8, u)->unk08[0];
+                    } while (_InterlockedCompareExchange((long*)ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->queues, u), 1, 0) != 0);
+                    slot = (s64*)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->queues, u)->head[0];
                 }
                 Struct_140197870_head* item = (Struct_140197870_head*)(*slot);  // src: GUESS (medium) popped command
                 bool have;  // src: GUESS (high) whether a command was popped
@@ -98,14 +98,14 @@ extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, c
                 if (item == 0) {
                     have = false;
                 } else {
-                    *slot = item->unk18;
-                    item->unk18 = 0;
+                    *slot = item->next;
+                    item->next = 0;
                     have = true;
                     head = item;
                     if (*slot == 0)
-                        *(long long**)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->unk1F8, u)->unk10[0] = slot;
+                        *(long long**)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->queues, u)->tail[0] = slot;
                 }
-                *(unsigned*)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->unk1F8, u)->unk00 = 0;
+                *(unsigned*)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->queues, u)->lock = 0;
                 if (!have) break;
                 BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(base, (long long)head, idx, userData);
             }

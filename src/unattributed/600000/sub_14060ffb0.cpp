@@ -9,7 +9,7 @@ namespace {
 // Struct_14060ffb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060ffb0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060ffb0_self) == 0x18, "Struct_14060ffb0_self layout");
 }
@@ -18,10 +18,10 @@ namespace {
 // Struct_14060ffb0_singleton: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060ffb0_singleton {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08
+    unsigned char entries[0x18];          // 08  src: GUESS (medium)
     void* poolBlock;                        // 20  src: GUESS (low)
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short textLength;               // 28  src: GUESS (medium)
+    unsigned short textCapacity;               // 2A  src: GUESS (medium)
     unsigned char _pad_2C[0x3C];
     unsigned long long unk68;           // 68
     unsigned int unk70;                 // 70
@@ -57,23 +57,23 @@ extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  //
 extern "C" char* sub_14060ffb0(Struct_14060ffb0_singleton* singleton /* src: GUESS (medium) */) {
     try {
         g_InitGlobalManager_ptr = (char*)singleton;
-        Struct_14060ffb0_self* self = (Struct_14060ffb0_self*)&singleton->unk08;  // src: GUESS (medium) sub-object at +0x8
+        Struct_14060ffb0_self* self = (Struct_14060ffb0_self*)&singleton->entries;  // src: GUESS (medium) sub-object at +0x8
         BSTArrayHeapAllocator_ctor(self);
-        BSTArrayBase_ctor(&self->unk10);
+        BSTArrayBase_ctor(&self->count);
         singleton->poolBlock = 0;
-        *(unsigned int*)&singleton->unk28 = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14060ffb0_singleton)
+        *(unsigned int*)&singleton->textLength = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14060ffb0_singleton)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         char* poolBlock = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);  // src: GUESS (medium) allocation from pool
         singleton->poolBlock = poolBlock;
-        singleton->unk2A = poolBlock != 0;
+        singleton->textCapacity = poolBlock != 0;
         if (poolBlock) {
             if (poolBlock != str_Empty_19)
                 crt_memcpy_s_0c240(poolBlock, 1, str_Empty_19, 0);
             *(char*)singleton->poolBlock = 0;
-            singleton->unk28 = 0;
+            singleton->textLength = 0;
         } else {
-            singleton->unk28 = 0;
+            singleton->textLength = 0;
         }
         singleton->unk68 = 0;
         singleton->unk70 = 0xBF800000u;

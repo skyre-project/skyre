@@ -841,9 +841,9 @@ namespace {
 // Struct_140659620_qbase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140659620_qbase_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];          // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk130[0x8];          // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x8];          // 138  src: SHAPE (embedded object: address only)
+    unsigned char queueLock[0x8];          // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char queueHead[0x8];          // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char queueTail[0x8];          // 138  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140659620_qbase_2) == 0x140, "Struct_140659620_qbase_2 layout");
 }
@@ -851,7 +851,7 @@ namespace {
 // Struct_140659620_qbase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140659620_qbase {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char activeQueueIndex[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140659620_qbase) == 0x160, "Struct_140659620_qbase layout");
 }
@@ -862,14 +862,14 @@ namespace {
 // Struct_140659620_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140659620_cur {
     unsigned char _pad_0[0x18];
-    Struct_140659620_cur* unk18;  // 18
+    Struct_140659620_cur* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140659620_cur) == 0x20, "Struct_140659620_cur layout");
 }
 namespace {
 // Struct_140659620_headPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140659620_headPtr {
-    Struct_140659620_cur* unk00;  // 00
+    Struct_140659620_cur* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140659620_headPtr) == 0x8, "Struct_140659620_headPtr layout");
 }
@@ -1059,7 +1059,7 @@ namespace {
 // Struct_14065b6c0_DAT_1432303b8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065b6c0_DAT_1432303b8 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char positionPlayerSink[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14065b6c0_DAT_1432303b8) == 0x70, "Struct_14065b6c0_DAT_1432303b8 layout");
 }
@@ -2149,19 +2149,19 @@ void Main::OnIdle_MemoryCleanup() {
         Struct_140659620_qbase* qbase = (Struct_140659620_qbase*)(BSResource_EntryDB_BSModelDB_D_pInstance + 0xD0);  // src: GUESS (low) (work queue base)
         uintptr_t pass = 2;  // src: GUESS (low) (drain pass counter)
         do {
-            _m_prefetchw(&qbase->unk158);
+            _m_prefetchw(&qbase->activeQueueIndex);
             unsigned int idx;  // src: GUESS (low) (queue slot index, 0 or 1)
             do {
-                idx = *(volatile unsigned int*)&qbase->unk158;
+                idx = *(volatile unsigned int*)&qbase->activeQueueIndex;
             } while (static_cast<long>(idx) != _InterlockedCompareExchange(
-                                                   reinterpret_cast<volatile long*>((char*)&qbase->unk158),
+                                                   reinterpret_cast<volatile long*>((char*)&qbase->activeQueueIndex),
                                                    (idx - 1) & 1,
                                                    idx));
 
             u32* node = nullptr;  // src: GUESS (medium) (popped queue entry)
             uintptr_t slotOff = static_cast<uintptr_t>(idx) * 0x18;  // src: GUESS (low) (per-slot stride)
-            Struct_140659620_headPtr* headPtr = (Struct_140659620_headPtr*)((char*)((Struct_140659620_qbase_2*)qbase)->unk130 + slotOff);  // src: GUESS (low) (list head)
-            volatile long* lockPtr = reinterpret_cast<volatile long*>((char*)((Struct_140659620_qbase_2*)qbase)->unk128 + slotOff);  // src: GUESS (low) (spin lock)
+            Struct_140659620_headPtr* headPtr = (Struct_140659620_headPtr*)((char*)((Struct_140659620_qbase_2*)qbase)->queueHead + slotOff);  // src: GUESS (low) (list head)
+            volatile long* lockPtr = reinterpret_cast<volatile long*>((char*)((Struct_140659620_qbase_2*)qbase)->queueLock + slotOff);  // src: GUESS (low) (spin lock)
 
             for (;;) {
                 if (_InterlockedCompareExchange(lockPtr, 1, 0) != 0) {
@@ -2170,15 +2170,15 @@ void Main::OnIdle_MemoryCleanup() {
                     } while (_InterlockedCompareExchange(lockPtr, 1, 0) != 0);
                 }
                 _mm_mfence();
-                Struct_140659620_cur* cur = headPtr->unk00;  // src: GUESS (low) (current list node)
+                Struct_140659620_cur* cur = headPtr->head;  // src: GUESS (low) (current list node)
                 bool popped;  // src: GUESS (medium) (whether a node was popped)
                 if (cur) {
                     node = reinterpret_cast<u32*>(cur);
-                    headPtr->unk00 = cur->unk18;
-                    cur->unk18 = nullptr;
+                    headPtr->head = cur->next;
+                    cur->next = nullptr;
                     popped = true;
-                    if (!headPtr->unk00) {
-                        *reinterpret_cast<char***>((char*)((Struct_140659620_qbase_2*)qbase)->unk138 + slotOff) = (char**)headPtr;
+                    if (!headPtr->head) {
+                        *reinterpret_cast<char***>((char*)((Struct_140659620_qbase_2*)qbase)->queueTail + slotOff) = (char**)headPtr;
                     }
                 } else {
                     popped = false;
@@ -2675,7 +2675,7 @@ void Main::PerformGameReset() {
         BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, (void*)(*(long long*)&g_pGarbageCollector));
         BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, appMain);
         BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, MenuTopicManager_pInstance ? ((char*)&MenuTopicManager_pInstance->unk08) : 0);
-        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_tes ? ((char*)((Struct_14065b6c0_DAT_1432303b8*)g_tes)->unk68) : 0);
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_tes ? ((char*)((Struct_14065b6c0_DAT_1432303b8*)g_tes)->positionPlayerSink) : 0);
         BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_PathManagerPositionPlayerAdapter);
         BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_CharacterCollisionMessagePlayerAdapter);
         BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_PlayerSleepWaitMovementControllerAdapter_5);

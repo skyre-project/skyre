@@ -52,7 +52,7 @@ namespace {
 // Struct_140412df0_w0_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140412df0_w0_h {
     unsigned char _pad_0[0x698];
-    unsigned char unk698[0x8];  // 698
+    unsigned char colorData[0x8];  // 698  src: GUESS (medium)
 };
 }
 
@@ -60,7 +60,7 @@ namespace {
 // Struct_140412df0_w1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140412df0_w1_h {
     unsigned char _pad_0[0x698];
-    unsigned char unk698[0x8];  // 698
+    unsigned char colorData[0x8];  // 698  src: GUESS (medium)
 };
 }
 
@@ -76,10 +76,10 @@ namespace {
 // Struct_140412df0_c: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140412df0_c {
     unsigned char _pad_0[0x304];
-    unsigned int unk304;  // 304
+    unsigned int colorRed;  // 304  src: GUESS (medium)
     unsigned char _pad_308[0x4];
-    unsigned int unk30C;                // 30C
-    unsigned char unk310[0x8];          // 310
+    unsigned int colorBlue;                // 30C  src: GUESS (medium)
+    unsigned char layerColor[0x8];          // 310  src: GUESS (medium)
 };
 }
 
@@ -87,7 +87,7 @@ namespace {
 // Struct_140412df0_x88: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140412df0_x88 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float alpha;  // 04  src: GUESS (medium)
 };
 }
 
@@ -95,7 +95,7 @@ namespace {
 // Struct_140412df0_x88_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140412df0_x88_b {
     unsigned char _pad_0[0x510];
-    unsigned short unk510;  // 510
+    unsigned short layerCount;  // 510  src: GUESS (medium)
 };
 }
 
@@ -110,13 +110,13 @@ namespace {
 // Struct_140410900_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140410900_stream {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    void* buffer;                        // 08  src: GUESS (medium)
+    unsigned char heap[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int bufferSize;                 // 14  src: GUESS (medium)
+    unsigned int capacity;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int dataSize;                 // 20  src: GUESS (medium)
+    unsigned int position;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140410900_stream) == 0x28, "Struct_140410900_stream layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_140412df0_clouds: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140412df0_clouds {
     unsigned char _pad_0[0x510];
-    unsigned short unk510;  // 510
+    unsigned short layerCount;  // 510  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140412df0_clouds) == 0x512, "Struct_140412df0_clouds layout");
 }
@@ -946,11 +946,11 @@ void Sky::PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */) {
     if (stateOp == 0) {
         BGSSaveGameBuffer_ctor(stream);
         self_->SaveGame((BGSSaveGameBuffer*)stream);
-        const Opaque_140410900_snapshot* snapshot = (Opaque_140410900_snapshot*)((Struct_140410900_stream*)stream)->unk08;  // src: GUESS (medium)
+        const Opaque_140410900_snapshot* snapshot = (Opaque_140410900_snapshot*)((Struct_140410900_stream*)stream)->buffer;  // src: GUESS (medium)
         void* oldCopy = Sky_PerformWeatherStateOp_holdBuffer;  // src: GUESS (medium)
         mm_free(oldCopy);
         Sky_PerformWeatherStateOp_holdBuffer = 0;
-        unsigned long long copySize = ((Struct_140410900_stream*)stream)->unk14;  // src: GUESS (medium)
+        unsigned long long copySize = ((Struct_140410900_stream*)stream)->bufferSize;  // src: GUESS (medium)
         Sky_PerformWeatherStateOp_uibufferSize = copySize;
         unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
         core1_tlsAllocTag = 0x5b;
@@ -968,27 +968,27 @@ void Sky::PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */) {
             *(void**)stream = vtbl_141869dc8;
             unsigned long long copySize = Sky_PerformWeatherStateOp_uibufferSize;  // src: GUESS (medium)
             void* dest;  // src: GUESS (medium)
-            if (((Struct_140410900_stream*)stream)->unk18 >= Sky_PerformWeatherStateOp_uibufferSize) {
-                dest = ((Struct_140410900_stream*)stream)->unk08;
+            if (((Struct_140410900_stream*)stream)->capacity >= Sky_PerformWeatherStateOp_uibufferSize) {
+                dest = ((Struct_140410900_stream*)stream)->buffer;
             } else {
-                if (((Struct_140410900_stream*)stream)->unk08) {
-                    ScrapHeap_Deallocate(*(void**)((Struct_140410900_stream*)stream)->unk10, (unsigned long long)((Struct_140410900_stream*)stream)->unk08);
-                    ((Struct_140410900_stream*)stream)->unk08 = 0;
-                    *(void**)((Struct_140410900_stream*)stream)->unk10 = 0;
+                if (((Struct_140410900_stream*)stream)->buffer) {
+                    ScrapHeap_Deallocate(*(void**)((Struct_140410900_stream*)stream)->heap, (unsigned long long)((Struct_140410900_stream*)stream)->buffer);
+                    ((Struct_140410900_stream*)stream)->buffer = 0;
+                    *(void**)((Struct_140410900_stream*)stream)->heap = 0;
                 }
-                ((Struct_140410900_stream*)stream)->unk18 = copySize;
+                ((Struct_140410900_stream*)stream)->capacity = copySize;
                 unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
                 core1_tlsAllocTag = 0x5b;
                 mm_ensure();
                 ScrapHeap* heapPtr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
-                *(void**)((Struct_140410900_stream*)stream)->unk10 = heapPtr;
+                *(void**)((Struct_140410900_stream*)stream)->heap = heapPtr;
                 dest = heapPtr->Allocate(copySize, 8);
-                ((Struct_140410900_stream*)stream)->unk08 = dest;
+                ((Struct_140410900_stream*)stream)->buffer = dest;
                 core1_tlsAllocTag = savedTlsTag;
             }
             crt_memcpy_s_0c240(dest, copySize, retained, copySize);
-            ((Struct_140410900_stream*)stream)->unk20 = copySize;
-            ((Struct_140410900_stream*)stream)->unk24 = 0;
+            ((Struct_140410900_stream*)stream)->dataSize = copySize;
+            ((Struct_140410900_stream*)stream)->position = 0;
             self_->LoadGame((BGSLoadGameBuffer*)stream);
             Opaque_140410900_newCopy* retainedOld = (Opaque_140410900_newCopy*)Sky_PerformWeatherStateOp_holdBuffer;  // src: GUESS (medium)
             mm_free(retainedOld);
@@ -1505,7 +1505,7 @@ uint32_t Sky::UpdateColors() {
         Struct_140412df0_clouds* clouds = (Struct_140412df0_clouds*)*(char**)&this->clouds;
         if (clouds) {
             int i = 0;
-            if (clouds->unk510) {
+            if (clouds->layerCount) {
                 Vec3 defCol = {0.1f, 0.1f, 0.1f};
                 intptr_t colOff = 0;
                 intptr_t alphaOff = 0x490;
@@ -1514,9 +1514,9 @@ uint32_t Sky::UpdateColors() {
                     alphaOff += 4;
                     ++i;
                     colOff += 0xC;
-                    *(Vec3*)&((Struct_140412df0_c*)((char*)c + colOff))->unk304 = defCol;
-                    *(float*)&((Struct_140412df0_x88*)((char*)(*(char**)&this->clouds) + alphaOff))[-1].unk04 = 1.0f;
-                } while (i < *(uint16_t*)&((Struct_140412df0_x88_b*)(*(char**)&this->clouds))->unk510);
+                    *(Vec3*)&((Struct_140412df0_c*)((char*)c + colOff))->colorRed = defCol;
+                    *(float*)&((Struct_140412df0_x88*)((char*)(*(char**)&this->clouds) + alphaOff))[-1].alpha = 1.0f;
+                } while (i < *(uint16_t*)&((Struct_140412df0_x88_b*)(*(char**)&this->clouds))->layerCount);
             }
         }
 
@@ -1600,7 +1600,7 @@ uint32_t Sky::UpdateColors() {
         Struct_140412df0_clouds* clouds = (Struct_140412df0_clouds*)*(char**)&this->clouds;
         if (clouds) {
             int i = 0;
-            if (clouds->unk510) {
+            if (clouds->layerCount) {
                 intptr_t colOff = 0;
                 intptr_t alphaOff = 0x490;
                 do {
@@ -1608,10 +1608,10 @@ uint32_t Sky::UpdateColors() {
                     alphaOff += 4;
                     colOff += 0xC;
                     ++i;
-                    *(uint64_t*)&((Struct_140412df0_c*)((char*)c + colOff))->unk304 = *(uint64_t*)&this->skyColor[12].red;
-                    *(uint32_t*)&((Struct_140412df0_c*)((char*)c + colOff))->unk30C = *(uint32_t*)&this->skyColor[12].blue;
-                    *(float*)&((Struct_140412df0_x88*)((char*)(*(char**)&this->clouds) + alphaOff))[-1].unk04 = 1.0f;
-                } while (i < *(uint16_t*)&((Struct_140412df0_x88_b*)(*(char**)&this->clouds))->unk510);
+                    *(uint64_t*)&((Struct_140412df0_c*)((char*)c + colOff))->colorRed = *(uint64_t*)&this->skyColor[12].red;
+                    *(uint32_t*)&((Struct_140412df0_c*)((char*)c + colOff))->colorBlue = *(uint32_t*)&this->skyColor[12].blue;
+                    *(float*)&((Struct_140412df0_x88*)((char*)(*(char**)&this->clouds) + alphaOff))[-1].alpha = 1.0f;
+                } while (i < *(uint16_t*)&((Struct_140412df0_x88_b*)(*(char**)&this->clouds))->layerCount);
             }
         }
 
@@ -1634,11 +1634,11 @@ uint32_t Sky::UpdateColors() {
             if (currentWeatherPtr) {
                 intptr_t colorIndexB = idx0;
                 curIdx0 = colorIndexB;
-                bp.c0 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w0_h*)currentWeatherPtr)->unk698, (off + colorIndexA));
-                bp.c1 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w0_h*)currentWeatherPtr)->unk698, (off + colorIndexB));
+                bp.c0 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w0_h*)currentWeatherPtr)->colorData, (off + colorIndexA));
+                bp.c1 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w0_h*)currentWeatherPtr)->colorData, (off + colorIndexB));
                 if (lastWeatherPtr) {
-                    bp.c2 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w1_h*)lastWeatherPtr)->unk698, (off + colorIndexA));
-                    bp.c3 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w1_h*)lastWeatherPtr)->unk698, (off + colorIndexB));
+                    bp.c2 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w1_h*)lastWeatherPtr)->colorData, (off + colorIndexA));
+                    bp.c3 = *ARRAY_ELEMENT(uint32_t, ((Struct_140412df0_w1_h*)lastWeatherPtr)->colorData, (off + colorIndexB));
                 } else {
                     bp.c2 = 0;
                     bp.c3 = 0;
@@ -1710,11 +1710,11 @@ uint32_t Sky::UpdateColors() {
                     this->SetColor(&outCol.x, (unsigned char*)&bp, pct);
                     char* c = *(char**)&this->clouds;
                     ++layer;
-                    *(Vec3*)&((Struct_140412df0_c*)((char*)c + colOff))->unk310[0] = outCol;
+                    *(Vec3*)&((Struct_140412df0_c*)((char*)c + colOff))->layerColor[0] = outCol;
                     colOff += 0xC;
                     *(float*)(*(char**)&this->clouds + alphaOff) = alpha;
                     alphaOff += 4;
-                    if (layer >= *(uint16_t*)&((Struct_140412df0_x88_b*)(*(char**)&this->clouds))->unk510)
+                    if (layer >= *(uint16_t*)&((Struct_140412df0_x88_b*)(*(char**)&this->clouds))->layerCount)
                         break;
                     curIdx0 = idx0;
                 }

@@ -9,8 +9,8 @@ namespace {
 // Struct_1414a72b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414a72b0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* function;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a72b0_entry) == 0x18, "Struct_1414a72b0_entry layout");
 }
@@ -19,12 +19,12 @@ namespace {
 // Struct_1414a72b0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414a72b0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (medium)
+    unsigned int lastFree;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* scrapHeap;                        // 20  src: GUESS (medium)
+    void* entries;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a72b0_table) == 0x30, "Struct_1414a72b0_table layout");
 }
@@ -50,34 +50,34 @@ struct Fn {  // UnlinkedTypes::Function (body 0xE8, allocated with an 8-byte all
 }
 // name: function/state table clear  // src: GUESS (confidence: medium) (dtor/free pattern in body)
 extern "C" void sub_1414a72b0(Struct_1414a72b0_table* table /* src: GUESS (medium) */, bool freeStorage /* src: GUESS (medium) */) {
-    Struct_1414a72b0_entry* entry = (Struct_1414a72b0_entry*)table->unk28;  // src: GUESS (high) (first entry of the scatter table)
+    Struct_1414a72b0_entry* entry = (Struct_1414a72b0_entry*)table->entries;  // src: GUESS (high) (first entry of the scatter table)
     if (entry) {
-        unsigned remaining = table->unk0C;  // src: GUESS (high) (loop counter over capacity)
+        unsigned remaining = table->capacity;  // src: GUESS (high) (loop counter over capacity)
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk10) {
-                    Fn* fn = (Fn*)entry->unk08;  // src: GUESS (medium) (Function stored in entry)
+                if (entry->next) {
+                    Fn* fn = (Fn*)entry->function;  // src: GUESS (medium) (Function stored in entry)
                     if (fn) {
                         delete fn;
                     }
-                    entry->unk10 = 0;
+                    entry->next = 0;
                     BSFixedString_Release(entry);
                 }
                 ++entry;
             } while (remaining);
-            remaining = table->unk0C;
+            remaining = table->capacity;
         }
         if (freeStorage) {
-            ScrapHeap_Deallocate(table->unk20, table->unk28);
-            table->unk0C = 0;
-            table->unk28 = 0;
+            ScrapHeap_Deallocate(table->scrapHeap, table->entries);
+            table->capacity = 0;
+            table->entries = 0;
             remaining = 0;
         }
-        table->unk10 = remaining;
-        table->unk14 = remaining;
+        table->freeCount = remaining;
+        table->lastFree = remaining;
     } else {
-        *(unsigned long long*)&table->unk0C = 0;
-        table->unk14 = 0;
+        *(unsigned long long*)&table->capacity = 0;
+        table->lastFree = 0;
     }
 }

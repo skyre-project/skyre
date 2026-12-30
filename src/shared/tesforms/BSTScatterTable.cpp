@@ -26,7 +26,7 @@ namespace {
 // Struct_140626c70_keys: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140626c70_keys {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char tableBody[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140626c70_keys) == 0x10, "Struct_140626c70_keys layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140626c70_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140626c70_buffer {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstNext[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140626c70_buffer) == 0x18, "Struct_140626c70_buffer layout");
 }
@@ -42,10 +42,10 @@ namespace {
 // Struct_140626c70_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140626c70_hdr {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 0C  src: GUESS (medium)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* buffer;  // 20  src: GUESS (low)
 };
@@ -58,7 +58,7 @@ namespace {
 struct Struct_140626c70_self {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryMap[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     long long unk40;                    // 40
 };
 static_assert(sizeof(Struct_140626c70_self) == 0x48, "Struct_140626c70_self layout");
@@ -172,8 +172,8 @@ void* BSTScatterTable::Construct_140626c70() {
     Struct_140626c70_self* self /* src: GUESS (medium) (table object being constructed, returned) */ = (Struct_140626c70_self*)this;
     Struct_140626c70_self* table = self;  // src: GUESS (medium) (table object base, was a1)
     table->unk00 = 0;
-    Struct_140626c70_keys* keys = (Struct_140626c70_keys*)&table->unk10;  // src: GUESS (low) (key area, was t)
-    Struct_140626c70_hdr* hdr = (Struct_140626c70_hdr*)&keys->unk08;  // src: GUESS (medium) (header holding count/capacity/alloc, was v1)
+    Struct_140626c70_keys* keys = (Struct_140626c70_keys*)&table->entryMap;  // src: GUESS (low) (key area, was t)
+    Struct_140626c70_hdr* hdr = (Struct_140626c70_hdr*)&keys->tableBody;  // src: GUESS (medium) (header holding count/capacity/alloc, was v1)
     table->unk08 = 0;
     unsigned rawCount = iAutoSaveCount_SaveGame;  // src: GUESS (medium) (requested size, was v3)
     unsigned capacity = 0;  // src: GUESS (medium) (power-of-two capacity, was v4)
@@ -193,10 +193,10 @@ void* BSTScatterTable::Construct_140626c70() {
     void* volatile sh;  // src: GUESS (low) (volatile sink for ordering, was sh)
     sh = keys;
     sh = hdr;
-    hdr->unk04 = capacity;
-    hdr->unk10 = g_BSTScatterTable_ctor_26c70_data;
-    hdr->unk08 = capacity;
-    hdr->unk0C = capacity;
+    hdr->capacity = capacity;
+    hdr->sentinel = g_BSTScatterTable_ctor_26c70_data;
+    hdr->freeCount = capacity;
+    hdr->lastFreeIndex = capacity;
     Opaque_140626c70_buffer* buffer;  // src: GUESS (medium) (slot array allocation, was v7)
     if (rawCount) {
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -208,9 +208,9 @@ void* BSTScatterTable::Construct_140626c70() {
     hdr->buffer = buffer;
     if (rawCount) {
         if (buffer) {
-            unsigned remaining = hdr->unk04;  // src: GUESS (medium) (slots left to clear)
+            unsigned remaining = hdr->capacity;  // src: GUESS (medium) (slots left to clear)
             if (remaining) {
-                char* entry = (char*)((Struct_140626c70_buffer*)buffer)->unk10;  // src: GUESS (medium) (key field of current slot, was q)
+                char* entry = (char*)((Struct_140626c70_buffer*)buffer)->firstNext;  // src: GUESS (medium) (key field of current slot, was q)
                 do {
                     *(long long*)entry = 0;
                     entry += 0x18;

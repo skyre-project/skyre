@@ -62,7 +62,7 @@ namespace {
 // Struct_14099d2d0_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099d2d0_outObj {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float locationX;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099d2d0_outObj) == 0x58, "Struct_14099d2d0_outObj layout");
 }
@@ -203,8 +203,8 @@ namespace {
 // Struct_14099e7f0_DAT_143210e38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099e7f0_DAT_143210e38 {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int cursorX;                          // 04  src: GUESS (medium)
+    int cursorY;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099e7f0_DAT_143210e38) == 0xC, "Struct_14099e7f0_DAT_143210e38 layout");
 }
@@ -308,9 +308,9 @@ static_assert(sizeof(Struct_14099f000_cacheObj) == 0x68, "Struct_14099f000_cache
 namespace {
 // Struct_14099d2d0_arr2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099d2d0_arr2 {
-    Struct_14099c180_v59* unk00;  // 00
+    Struct_14099c180_v59* markerValues;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int markerValueCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14099d2d0_arr2) == 0x18, "Struct_14099d2d0_arr2 layout");
@@ -321,10 +321,10 @@ static_assert(sizeof(Struct_14099d2d0_arr2) == 0x18, "Struct_14099d2d0_arr2 layo
 namespace {
 // Struct_14099d2d0_arr1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099d2d0_arr1 {
-    Struct_14099c180_data_el* unk00;    // 00
-    unsigned int unk08;                 // 08
+    Struct_14099c180_data_el* markers;    // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int markerCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14099d2d0_arr1) == 0x18, "Struct_14099d2d0_arr1 layout");
@@ -334,11 +334,11 @@ namespace {
 // Struct_14099e7f0_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099e7f0_alloc {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    void* menu;                        // 10  src: GUESS (medium)
+    int cursorX;                          // 18  src: GUESS (medium)
+    int cursorY;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14099e7f0_alloc) == 0x20, "Struct_14099e7f0_alloc layout");
 }
@@ -1705,9 +1705,9 @@ void MapMenu::Accept(FxDelegateHandler__CallbackProcessor* processor /* src: GUE
 void MapMenu::RefreshMapMarkers() {
     SKD_FN(14099d2d0);
     Struct_14099d2d0_arr1* arr1 = (Struct_14099d2d0_arr1*)&this->mapMarkers;
-    char* data1 = (char*)arr1->unk00;
+    char* data1 = (char*)arr1->markers;
     if (data1) {
-        unsigned count1 = arr1->unk10;
+        unsigned count1 = arr1->markerCount;
         if (count1) {
             uint64_t rem = count1;
             do {
@@ -1723,13 +1723,13 @@ void MapMenu::RefreshMapMarkers() {
             } while (rem);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arr1);
-        arr1->unk10 = 0;
+        arr1->markerCount = 0;
     }
 
     Struct_14099d2d0_arr2* arr2 = (Struct_14099d2d0_arr2*)&this->markerData;
-    Struct_14099c180_v59* data2 = arr2->unk00;
+    Struct_14099c180_v59* data2 = arr2->markerValues;
     if (data2) {
-        unsigned count2 = arr2->unk10;
+        unsigned count2 = arr2->markerValueCount;
         if (count2) {
             uint64_t rem = count2;
             do {
@@ -1742,7 +1742,7 @@ void MapMenu::RefreshMapMarkers() {
             } while (rem);
         }
         BSTArrayHeapAllocator_Deallocate((void**)arr2);
-        arr2->unk10 = 0;
+        arr2->markerValueCount = 0;
     }
 
     // reset cached map position and marker index to defaults
@@ -1773,10 +1773,10 @@ void MapMenu::RefreshMapMarkers() {
     unsigned idx;
     {
         FunctorScope fs(((char*)arr1));
-        idx = BSTArrayBase_AddUninitialized(&arr1->unk10, &fs.f, arr1->unk08, 0x38);
+        idx = BSTArrayBase_AddUninitialized(&arr1->markerCount, &fs.f, arr1->capacity, 0x38);
     }
     if (idx != 0xFFFFFFFF) {
-        Opaque_14099d2d0_elem* elem = (Opaque_14099d2d0_elem*)(arr1->unk00)[(uint64_t)idx].unk00;
+        Opaque_14099d2d0_elem* elem = (Opaque_14099d2d0_elem*)(arr1->markers)[(uint64_t)idx].unk00;
         unsigned tmp = intArg;
         MapMarker_ctor((char*)elem, &tmp, 2, 0, strArg);
     }
@@ -1789,7 +1789,7 @@ void MapMenu::RefreshMapMarkers() {
     ref.p = (char*)outObj;
 
     // fall back to the default position when no reference resolved
-    float* posSrc = outObj ? (float*)&outObj->unk54 : &NiPoint3_ZERO;
+    float* posSrc = outObj ? (float*)&outObj->locationX : &NiPoint3_ZERO;
     g_MapMenu_float = posSrc[0];
     g_MapMenu_float_2 = posSrc[1];
     g_MapMenu_float_3 = posSrc[2];
@@ -1813,8 +1813,8 @@ void MapMenu::RefreshMapMarkers() {
         unsigned total = this->mapMarkers.size;
         if (total) {
             do {
-                clib::MapMenuMarker* item = (clib::MapMenuMarker*)(arr1->unk00)[(uint64_t)i].unk00;
-                char* base = (char*)arr2->unk00;
+                clib::MapMenuMarker* item = (clib::MapMenuMarker*)(arr1->markers)[(uint64_t)i].unk00;
+                char* base = (char*)arr2->markerValues;
                 Struct_14020d100* displayName = (Struct_14020d100*)sub_14099a4d0((char*)item);
                 char* trimmedName = SkipIDTagPrefix((char**)displayName);
 
@@ -1827,7 +1827,7 @@ void MapMenu::RefreshMapMarkers() {
                 gfxValue->Type = 4;
                 (*(void**)&gfxValue->Value) = trimmedName;
 
-                char* base2 = (char*)arr2->unk00;
+                char* base2 = (char*)arr2->markerValues;
                 double dval = (double)(int)MapMenuMarker_GetFrame((char*)item);
                 GFxValue* levelSlot = (GFxValue*)(base2 + (uint64_t)(baseIdx + 1) * 0x18);
                 if ((levelSlot->Type >> 6) & 1) {
@@ -1845,7 +1845,7 @@ void MapMenu::RefreshMapMarkers() {
                     bval = false;
                 }
 
-                GFxValue* visibleSlot = &((GFxValue*)arr2->unk00)[(uint64_t)(baseIdx + 2)];
+                GFxValue* visibleSlot = &((GFxValue*)arr2->markerValues)[(uint64_t)(baseIdx + 2)];
                 if ((visibleSlot->Type >> 6) & 1) {
                     GFxValue_ObjectInterface_ObjectRelease(visibleSlot->pObjectInterface, (char*)visibleSlot, *(int**)&visibleSlot->Value);
                     visibleSlot->pObjectInterface = nullptr;
@@ -1859,7 +1859,7 @@ void MapMenu::RefreshMapMarkers() {
 
             if (total) {
                 void* view = this->uiMovie;
-                ((void (*)(void*, int, const char*, int, void*, unsigned int, unsigned int))(*(const GFxMovieView_vtbl**)view)->SetVariableArray)(view, 5, "WorldMap.MarkerData", 0, arr2->unk00, this->markerData.size, 0);
+                ((void (*)(void*, int, const char*, int, void*, unsigned int, unsigned int))(*(const GFxMovieView_vtbl**)view)->SetVariableArray)(view, 5, "WorldMap.MarkerData", 0, arr2->markerValues, this->markerData.size, 0);
                 total = this->mapMarkers.size;
             }
         }
@@ -1988,21 +1988,21 @@ void MapMenu::PlaceMarker() {
             Struct_14099e7f0_alloc* alloc = (Struct_14099e7f0_alloc*)MemoryManager_Allocate_0b9f0(0x20);  // src: GUESS (medium) refcounted object allocation
             Struct_14099e7f0_alloc* refObj;  // src: GUESS (medium) refcounted object handle
             if (alloc) {
-                alloc->unk08 = 0;
+                alloc->refCount = 0;
                 alloc->unk00 = PlacePlayerMarkerCallbackFunctor_vftable;
-                alloc->unk10 = this;
-                alloc->unk18 = ((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04;
-                alloc->unk1C = ((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk08;
+                alloc->menu = this;
+                alloc->cursorX = ((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX;
+                alloc->cursorY = ((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY;
                 refObj = alloc;
             } else {
                 refObj = 0;
             }
             if (refObj)
-                _InterlockedIncrement((volatile long*)&refObj->unk08);
+                _InterlockedIncrement((volatile long*)&refObj->refCount);
             MessageBoxMenu_Create_62940((const char**)&bstr, (char**)&refObj, 0, 0x19u, 4, entries);
             Struct_14099e7f0_alloc* obj = refObj;  // src: GUESS (medium) object released below
             int bitMask = 1;  // src: GUESS (medium) rotating mask over the three handlers
-            if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+            if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                 ((PolymorphicObject*)obj)->DeletingDtor(1);
             this->localMapMenu.unk303FE = 0;
             this->controlsReady = false;
@@ -2031,7 +2031,7 @@ void MapMenu::PlaceMarker() {
                 MemoryManager_Instance_cbuffer.Deallocate((void*)bstrData, 0);
             }
         } else {
-            this->PlacePlayerSetMarker(*(float*)&((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04, *(float*)&((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk08);
+            this->PlacePlayerSetMarker(*(float*)&((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX, *(float*)&((Struct_14099e7f0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY);
         }
     }
 }

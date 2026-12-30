@@ -21,9 +21,9 @@ namespace {
 // Struct_1416021f0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416021f0_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isVisible;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x67];
-    char* unk70;  // 70
+    char* content;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416021f0_b) == 0x78, "Struct_1416021f0_b layout");
 }
@@ -32,10 +32,10 @@ namespace {
 // Struct_1416021f0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416021f0_sub {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int leftMargin;                 // 0C  src: GUESS (low)
+    unsigned int topMargin;                 // 10  src: GUESS (low)
+    unsigned int rightMargin;                 // 14  src: GUESS (low)
+    unsigned int bottomMargin;                 // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416021f0_sub) == 0x1C, "Struct_1416021f0_sub layout");
 }
@@ -280,11 +280,11 @@ no_tex1:
     {
         Struct_1416021f0_b* b = (Struct_1416021f0_b*)this->unk98;  // src: GUESS (medium)
         *(__m128*)&r = xmmword_141b5c1f0;
-        Struct_1416021f0_sub* sub = (Struct_1416021f0_sub*)b->unk70;  // src: GUESS (medium)
+        Struct_1416021f0_sub* sub = (Struct_1416021f0_sub*)b->content;  // src: GUESS (medium)
         if (*(void***)sub == vtbl_141b59880) {
-            *(uint64_t*)&sub->unk0C = 0;
-            sub->unk14 = 0x430C0000;
-            sub->unk18 = 0x42480000;
+            *(uint64_t*)&sub->leftMargin = 0;
+            sub->rightMargin = 0x430C0000;
+            sub->bottomMargin = 0x42480000;
         } else {
             (*(void (**)(void*, Rect16*))(*(char**)sub + 0x40))(sub, &r);
         }
@@ -333,11 +333,11 @@ no_tex2:
     {
         *(__m128*)&r = xmmword_141b5c0e0;
         Struct_1416021f0_b* b = (Struct_1416021f0_b*)this->unkA8;  // src: GUESS (medium)
-        Struct_1416021f0_sub* sub = (Struct_1416021f0_sub*)b->unk70;  // src: GUESS (medium)
+        Struct_1416021f0_sub* sub = (Struct_1416021f0_sub*)b->content;  // src: GUESS (medium)
         if (*(void***)sub == vtbl_141b59880) {
-            sub->unk0C = 0;
-            sub->unk10 = 0x42480000;
-            *(uint64_t*)&sub->unk14 = 0x430C0000;
+            sub->leftMargin = 0;
+            sub->topMargin = 0x42480000;
+            *(uint64_t*)&sub->rightMargin = 0x430C0000;
         } else {
             (*(void (**)(void*, Rect16*))(*(char**)sub + 0x40))(sub, &r);
         }
@@ -353,7 +353,7 @@ no_tex2:
     {
         Struct_1416021f0_b* b = (Struct_1416021f0_b*)this->unkA8;  // src: GUESS (medium)
         if (*(void***)b == vtbl_141b59cc8) {
-            b->unk08 = 0;
+            b->isVisible = 0;
         } else {
             (*(void (**)(void*, bool))(*(char**)b + 0x28))(b, false);
         }

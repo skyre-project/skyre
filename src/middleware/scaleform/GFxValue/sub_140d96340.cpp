@@ -14,7 +14,7 @@ namespace {
 // Struct_140d96340_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96340_t {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96340_t) == 0x2518, "Struct_140d96340_t layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d96340_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96340_v10 {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96340_v10) == 0x2518, "Struct_140d96340_v10 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d96340_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d96340_o {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96340_o) == 0x14, "Struct_140d96340_o layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140d96340_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96340_v3 {
     unsigned char _pad_0[0xF0];
-    Struct_140d96340_unkF0* unkF0;  // F0
+    Struct_140d96340_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96340_v3) == 0xF8, "Struct_140d96340_v3 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140d96340_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96340_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d96340_v6) == 0x14, "Struct_140d96340_v6 layout");
 }
@@ -141,21 +141,21 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
     k.fn = (void*)GFxEditTextCharacter_TextDocumentListener_BroadcastMessage;
 
     Struct_140d96340_t* t = (Struct_140d96340_t*)GASEnvironment_GetMovieRoot((char*)environment);
-    if (!sub_140d47cb0((char*)&t->unk2510, 4, &k)) {
-        char* pool = environment->unkF0->unk4F8;
+    if (!sub_140d47cb0((char*)&t->actionQueue, 4, &k)) {
+        char* pool = environment->globalContext->unk4F8;
         A.data = 0;
         A.size = 0;
         A.cap = 0;
         Struct_140d96340_v6* constStringNode = (Struct_140d96340_v6*)GASStringManager_CreateConstStringNode(pool, "onScroller", 10, 0);
-        ++constStringNode->unk10;
+        ++constStringNode->refCount;
         var.type = 5;
         var.obj = constStringNode;
-        ++constStringNode->unk10;
+        ++constStringNode->refCount;
         GArrayDataBase_GASValue_ResizeNoConstruct(&A.data, (long long)&A.data, 1);
         long long size = A.size;
         GASValue_ctor_0b700((char*)(A.data - 0x20 + (size << 5)), (char*)&var);
         GASValue_dtor((char*)&var);
-        int* rc = &constStringNode->unk10;
+        int* rc = &constStringNode->refCount;
         if ((*rc)-- == 1)
             GASStringNode_ReleaseNode(constStringNode);
         GFxTaggedValueSlot* value = GASValue_ctor_0bc90(&ownerValue, (long long)owner);
@@ -163,7 +163,7 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
         GASValue_ctor_0b700((char*)((A.size << 5) + A.data - 0x20), (char*)value);
         GASValue_dtor((char*)&ownerValue);
         Struct_140d96340_v10* movieRoot = (Struct_140d96340_v10*)GASEnvironment_GetMovieRoot((char*)environment);
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->unk2510, 4);
+        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 4);
         actionEntry->unk08 = 4;
         ++owner[2];
         void* o = actionEntry->unk10;
@@ -183,9 +183,9 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
     if ((f & 2) == 0) {
         Struct_140d96340_o* o = k.s.a;
         if (o) {
-            int d = o->unk10;
+            int d = o->refCount;
             if ((d & 0x3FFFFFF) != 0) {
-                o->unk10 = d - 1;
+                o->refCount = d - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)o);
                 f = k.s.f;
             }
@@ -195,9 +195,9 @@ extern "C" char sub_140d96340(char* fieldBase /* src: GUESS (low) */) {
     if ((f & 1) == 0) {
         Struct_140d96340_o* o = k.s.b;
         if (o) {
-            int d = o->unk10;
+            int d = o->refCount;
             if ((d & 0x3FFFFFF) != 0) {
-                o->unk10 = d - 1;
+                o->refCount = d - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)o);
             }
         }

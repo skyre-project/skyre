@@ -15,11 +15,11 @@ namespace {
 // Struct_140b0d360_base: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140b0d360_base {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40
-    unsigned char unk50[0x40];          // 50
-    short unk90;                        // 90
-    short unk92;                        // 92
-    short unk94;                        // 94
+    unsigned char kneeAxis[0x10];          // 40  src: GUESS (low)
+    unsigned char footEnd[0x40];          // 50  src: GUESS (low)
+    short hipIndex;                        // 90  src: GUESS (medium)
+    short kneeIndex;                        // 92  src: GUESS (medium)
+    short ankleIndex;                        // 94  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140b0d360_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b0d360_data {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* solver;  // 10  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_140b0d360_v19_40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0d360_v19_40 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char localUpAxis[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b0d360_v19_40) == 0x38, "Struct_140b0d360_v19_40 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140b0d360_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0d360_v19 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0d360_v19) == 0x58, "Struct_140b0d360_v19 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140b0d360_v19_50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0d360_v19_50 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* footIkInfo;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0d360_v19_50) == 0x48, "Struct_140b0d360_v19_50 layout");
 }
@@ -121,17 +121,17 @@ extern "C" void sub_140b0d360(hkbFootIkModifier* self /* src: GUESS (medium) */,
         size_t off20 = 0;
         do {
             char* base = (char*)self->legs.data;
-            int16_t idxA = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk90;
+            int16_t idxA = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->hipIndex;
             cinfo.idx0 = idxA;
-            int16_t idxB = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk92;
+            int16_t idxB = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->kneeIndex;
             cinfo.idx1 = idxB;
-            int16_t idxC = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk94;
+            int16_t idxC = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->ankleIndex;
             cinfo.idx2 = idxC;
 
             if (idxA >= 0 && idxB >= 0 && idxC >= 0) {
                 cinfo.ptr0 = skeleton;
-                cinfo.vec10 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk40[0];
-                cinfo.vec20 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk50[0];
+                cinfo.vec10 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->kneeAxis[0];
+                cinfo.vec20 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->footEnd[0];
 
                 __m128* pVec = hkbContext_getWorldUpWS(context);
                 char* base2 = (char*)self->legs.data;
@@ -139,9 +139,9 @@ extern "C" void sub_140b0d360(hkbFootIkModifier* self /* src: GUESS (medium) */,
                 cinfo.vec30 = *pVec;
 
                 Struct_140b0d360_v19* charData = (Struct_140b0d360_v19*)*(char**)context;
-                Struct_140b0d360_v19_50* v19_50 = (Struct_140b0d360_v19_50*)charData->unk50;
-                Struct_140b0d360_v19_40* v19_40 = (Struct_140b0d360_v19_40*)v19_50->unk40;
-                cinfo.vec40 = *(__m128*)&v19_40->unk30;
+                Struct_140b0d360_v19_50* v19_50 = (Struct_140b0d360_v19_50*)charData->setup;
+                Struct_140b0d360_v19_40* v19_40 = (Struct_140b0d360_v19_40*)v19_50->footIkInfo;
+                cinfo.vec40 = *(__m128*)&v19_40->localUpAxis;
                 cinfo.f50 = f98;
 
                 __m128 vScale = _mm_set_ss(scale);
@@ -168,7 +168,7 @@ extern "C" void sub_140b0d360(hkbFootIkModifier* self /* src: GUESS (medium) */,
                 mem->memSizeAndFlags = 0xF0;
 
                 void* res = hkaFootPlacementIkSolver_ctor(mem, &cinfo);
-                ((Struct_140b0d360_data*)((char*)self->internalLegData.data + off20))->unk10 = res;
+                ((Struct_140b0d360_data*)((char*)self->internalLegData.data + off20))->solver = res;
                 *(__m128*)((char*)self->internalLegData.data + off20) = _mm_setzero_ps();
             }
             ++i;

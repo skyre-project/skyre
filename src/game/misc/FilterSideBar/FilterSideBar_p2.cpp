@@ -445,9 +445,9 @@ struct Struct_14161d150_unk60 {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x10];
-    Struct_14161d150_record* unk20;  // 20
+    Struct_14161d150_record* resultsPage;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    long long unk70;  // 70
+    long long currentPage;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161d150_unk60) == 0x78, "Struct_14161d150_unk60 layout");
 }
@@ -458,7 +458,7 @@ struct Struct_14161d150_record {
     unsigned char _pad_0[0x78];
     char* unk78;  // 78
     unsigned char _pad_80[0x28];
-    char* unkA8;  // A8
+    char* titleText;  // A8  src: GUESS (low)
     unsigned char _pad_B0[0x18];
     unsigned int idLow;                 // C8  src: GUESS (low)
     unsigned int idHigh;                 // CC  src: GUESS (low)
@@ -969,13 +969,13 @@ void* FilterSideBar::ApplySelectedSort() {
     Struct_14161d150_entry* entry = (Struct_14161d150_entry*)((char**)this->unk68)[(long long)this->unk9C];  // src: GUESS (low)
     unsigned idHigh = entry->idHigh;  // src: GUESS (low)
     unsigned idLow = entry->idLow;  // src: GUESS (low)
-    Struct_14161d150_record* record = ((Struct_14161d150_unk60*)this->unk60)->unk20;  // src: GUESS (medium)
+    Struct_14161d150_record* record = ((Struct_14161d150_unk60*)this->unk60)->resultsPage;  // src: GUESS (medium)
     record->idLow = idLow;
     record->idHigh = idHigh;
     if (((char*)record)[0x71]) {
         SortContentList(idLow, idHigh, record->unk78 + 0x20);
-        char* nameData = record->unkA8 + 0x58;  // src: GUESS (low)
-        if (((UI_Text3*)record->unkA8)->unk70 >= 0x10)
+        char* nameData = record->titleText + 0x58;  // src: GUESS (low)
+        if (((UI_Text3*)record->titleText)->unk70 >= 0x10)
             nameData = *(char**)nameData;
         SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, record->unk78 + 0x20);
     } else {
@@ -985,8 +985,8 @@ void* FilterSideBar::ApplySelectedSort() {
         tmp.c = 0;
         GetSortedSearchResults(idLow, idHigh, &tmp);
         ((char*)record)[0x71] = 0;
-        char* nameData = record->unkA8 + 0x58;  // src: GUESS (low)
-        if (((UI_Text3*)record->unkA8)->unk70 >= 0x10)
+        char* nameData = record->titleText + 0x58;  // src: GUESS (low)
+        if (((UI_Text3*)record->titleText)->unk70 >= 0x10)
             nameData = *(char**)nameData;
         SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, &tmp);
         long long buf = tmp.a;  // src: GUESS (low)
@@ -1002,7 +1002,7 @@ void* FilterSideBar::ApplySelectedSort() {
     }
     SearchResultsPage_UpdateSortLabel((SearchResultsPage*)record, record->idLow, record->idHigh);
     ((Struct_14161d150_unk60*)this->unk60)->unk08 -= 4;
-    ((Struct_14161d150_unk60*)this->unk60)->unk70 = (long long)((Struct_14161d150_unk60*)this->unk60)->unk20;
+    ((Struct_14161d150_unk60*)this->unk60)->currentPage = (long long)((Struct_14161d150_unk60*)this->unk60)->resultsPage;
     typedef void* (*fn_t)(unsigned, const char*);
     return ((fn_t)SendMarketplaceEvent_c1cc0)(3u, "UIMenuOK");
 }

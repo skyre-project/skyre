@@ -12,8 +12,8 @@ struct MarketplaceContentRecord;
 namespace {
 // Struct_14059a920_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059a920_args {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* response;                        // 00  src: GUESS (medium)
+    void* controlBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14059a920_args) == 0x10, "Struct_14059a920_args layout");
 }
@@ -35,11 +35,11 @@ namespace {
 // Struct_14059a920_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059a920_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int resultCode;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    void* unk38;  // 38
+    void* records;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int recordCount;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_14059a920_self) == 0x50, "Struct_14059a920_self layout");
@@ -87,14 +87,14 @@ __forceinline void ReleaseRef(RefObj* o /* src: GUESS (medium) */) {
 }
 
 extern "C" char sub_14059a920(Struct_14059a920_args* args /* src: GUESS (medium) */) {
-    Struct_14059a920_self* self = (Struct_14059a920_self*)args->unk00;
-    if (BSPlatform_IsErrorResult(self->unk18)) {
-        ReleaseRef((RefObj*)args->unk08);
+    Struct_14059a920_self* self = (Struct_14059a920_self*)args->response;
+    if (BSPlatform_IsErrorResult(self->resultCode)) {
+        ReleaseRef((RefObj*)args->controlBlock);
         return 0;
     }
-    if (!self->unk18) {
-        for (unsigned idx = 0; idx < self->unk48; ++idx) {  // src: GUESS (high) loop index over record count
-            MarketplaceContentRecord* rec = &((MarketplaceContentRecord*)self->unk38)[(size_t)idx];  // src: GUESS (medium) record stride 0x2A8
+    if (!self->resultCode) {
+        for (unsigned idx = 0; idx < self->recordCount; ++idx) {  // src: GUESS (high) loop index over record count
+            MarketplaceContentRecord* rec = &((MarketplaceContentRecord*)self->records)[(size_t)idx];  // src: GUESS (medium) record stride 0x2A8
             MarketplaceContent_AddOrUpdate(rec);
             Key key;  // src: GUESS (medium) key pair for lookup
             key.a = rec->unkD0;
@@ -142,6 +142,6 @@ extern "C" char sub_14059a920(Struct_14059a920_args* args /* src: GUESS (medium)
     } else {
         NotifyMissingContentFinished();
     }
-    ReleaseRef((RefObj*)args->unk08);
+    ReleaseRef((RefObj*)args->controlBlock);
     return 1;
 }

@@ -167,8 +167,8 @@ namespace {
 struct Struct_140fec380_lodMap {
     Struct_140fec380_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    int unk18;                          // 18
+    unsigned long long buckets;           // 10  src: GUESS (medium)
+    int entryCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140fec380_lodMap) == 0x20, "Struct_140fec380_lodMap layout");
@@ -177,8 +177,8 @@ namespace {
 // Struct_140fec380_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fec380_entry {
     void* next;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
-    char unk0C;                         // 0C
+    unsigned int lodLevel;                 // 08  src: GUESS (medium)
+    char isMarked;                         // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140fec380_entry) == 0x10, "Struct_140fec380_entry layout");
@@ -590,23 +590,23 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
                                     unsigned lodLevel = atoi((char*)valueTok);  // src: GUESS (medium)
                                     ((long long (*)(void* a, void* b, unsigned int c))BSTScatterTable_InsertOrUpdate_ed4c0)(boneLodTable, node, lodLevel);
                                     unsigned long long bucketOff = (unsigned long long)(unsigned)(*(unsigned (**)(char*, unsigned))(lodMap->unk00)->unk08)((char*)lodMap, lodLevel) * 8ull;  // src: GUESS (medium)
-                                    Struct_140fec380_entry* entry = (Struct_140fec380_entry*)*(char**)(bucketOff + lodMap->unk10);  // src: GUESS (medium)
+                                    Struct_140fec380_entry* entry = (Struct_140fec380_entry*)*(char**)(bucketOff + lodMap->buckets);  // src: GUESS (medium)
                                     bool found = false;  // src: GUESS (medium)
                                     while (entry) {
-                                        if ((*(unsigned char (**)(char*, unsigned, unsigned))(lodMap->unk00)->unk10)((char*)lodMap, lodLevel, entry->unk08)) {
+                                        if ((*(unsigned char (**)(char*, unsigned, unsigned))(lodMap->unk00)->unk10)((char*)lodMap, lodLevel, entry->lodLevel)) {
                                             found = true;
                                             break;
                                         }
                                         entry = (Struct_140fec380_entry*)entry->next;
                                     }
                                     if (found) {
-                                        entry->unk0C = 1;
+                                        entry->isMarked = 1;
                                     } else {
                                         char* newEntry = (*(char* (**)(char*))(lodMap->unk00)->unk28)((char*)lodMap);  // src: GUESS (medium)
                                         (*(void (**)(char*, char*, unsigned, bool))(lodMap->unk00)->unk18)((char*)lodMap, newEntry, lodLevel, true);
-                                        *(char**)newEntry = *(char**)(bucketOff + lodMap->unk10);
-                                        *(char**)(bucketOff + lodMap->unk10) = newEntry;
-                                        ++lodMap->unk18;
+                                        *(char**)newEntry = *(char**)(bucketOff + lodMap->buckets);
+                                        *(char**)(bucketOff + lodMap->buckets) = newEntry;
+                                        ++lodMap->entryCount;
                                     }
                                 }
                                 break;

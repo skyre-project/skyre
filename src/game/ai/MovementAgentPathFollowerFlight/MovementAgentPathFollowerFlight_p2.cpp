@@ -13,7 +13,7 @@
 namespace {
 // Struct_141228190_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141228190_self_b {
-    char* unk00;                        // 00
+    char* movementState;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -21,7 +21,7 @@ struct Struct_141228190_self_b {
 namespace {
 // Struct_141228190_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141228190_base_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char position[0x48];  // 00  src: GUESS (medium)
 };
 }
 
@@ -38,12 +38,12 @@ namespace {
 // Struct_141228190_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141228190_self {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
+    unsigned long long followState;           // 18  src: GUESS (low)
     void* solution;                        // 20  src: GUESS (low)
     void* pathRecord;                        // 28  src: GUESS (low)
-    float unk30;                        // 30
+    float pathLength;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4C];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141228190_self) == 0x88, "Struct_141228190_self layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_141228190_cur20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141228190_cur20 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* movementParameters;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141228190_cur20) == 0x100, "Struct_141228190_cur20 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_141228190_p28: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141228190_p28 {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* pathNodes;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
     unsigned int count;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
@@ -145,7 +145,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
     SKD_FN(141228190);
     Struct_141228190_self* self /* src: GUESS (high) */ = (Struct_141228190_self*)this;
     RefObj** src20 /* src: GUESS (medium) */ = (RefObj**)src20__p;
-    LockGuard guard((char*)&self->unk80);  // src: GUESS (medium)
+    LockGuard guard((char*)&self->lock);  // src: GUESS (medium)
 
     RefObj* new20 = *src20;  // src: GUESS (medium)
     RefObj* old20 = (RefObj*)self->solution;  // src: GUESS (medium)
@@ -173,18 +173,18 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
     }
 
     Struct_141228190_cur20* cur20 = (Struct_141228190_cur20*)self->solution;  // src: GUESS (medium)
-    if (cur20->unkF8 == nullptr) {
+    if (cur20->movementParameters == nullptr) {
         TempPtr tmp;  // src: GUESS (medium)
-        IMovementState* owner = (IMovementState*)((Struct_141228190_self_b*)self)[-1].unk00;  // src: GUESS (medium)
+        IMovementState* owner = (IMovementState*)((Struct_141228190_self_b*)self)[-1].movementState;  // src: GUESS (medium)
         ((void (*)(char*, RefObj**))(*(const IMovementState_vtbl**)owner)->DoMakeDefaultMovementParameters)((char*)owner, &tmp.p);
         Struct_141228190_cur20* target20 = (Struct_141228190_cur20*)self->solution;  // src: GUESS (medium)
-        RefObj* oldF8 = (RefObj*)target20->unkF8;  // src: GUESS (medium)
+        RefObj* oldF8 = (RefObj*)target20->movementParameters;  // src: GUESS (medium)
         RefObj* newF8 = tmp.p;  // src: GUESS (medium)
         if (newF8 != oldF8) {
             if (newF8) {
                 _InterlockedIncrement(&newF8->refCount);
             }
-            target20->unkF8 = newF8;
+            target20->movementParameters = newF8;
             if (oldF8 && _InterlockedExchangeAdd(&oldF8->refCount, -1) == 1) {
                 ((PolymorphicObject*)oldF8)->DeletingDtor(1);
             }
@@ -193,8 +193,8 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
 
     // reset path-follow state before recomputing the length
     *(uint64_t*)((Struct_141228190_self_2*)self)->unk34 = 0;
-    self->unk18 = 1;
-    *(uint32_t*)&self->unk30 = 0;
+    self->followState = 1;
+    *(uint32_t*)&self->pathLength = 0;
 
     float* solution = (float*)self->solution;  // src: GUESS (medium)
     if (solution) {
@@ -208,7 +208,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
                     if (!keepGoing) {
                         break;
                     }
-                    char* base = (char*)pathRecord->unk90;  // src: GUESS (medium)
+                    char* base = (char*)pathRecord->pathNodes;  // src: GUESS (medium)
                     float* prev = (float*)&((Struct_141228190_base_el*)base)[(uint64_t)i];  // src: GUESS (medium)
                     ++i;
                     float* curr = (float*)&((Struct_141228190_base_el*)base)[(uint64_t)i];  // src: GUESS (medium)
@@ -220,7 +220,7 @@ void MovementAgentPathFollowerFlight::SetNewPath(Opaque_141228190_src20__p* src2
                     float dx = prev[0] - cx;  // src: GUESS (medium)
                     float distSq = (dx * dx + dy * dy) + (dz * dz);  // src: GUESS (medium)
                     float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));  // src: GUESS (medium)
-                    self->unk30 = dist + self->unk30;
+                    self->pathLength = dist + self->pathLength;
 
                     bool match;  // src: GUESS (medium)
                     if (cx == solution[0x16] && cy == solution[0x17] && cz == solution[0x18]) {

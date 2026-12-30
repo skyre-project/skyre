@@ -8,7 +8,7 @@ namespace {
 // Struct_140ea3620_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea3620_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char linkKey[0x8];  // 08  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140ea3620_buf_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea3620_buf_b {
     unsigned char _pad_0[0x7];
-    unsigned char unk07[0x8];  // 07
+    unsigned char linkKey[0x8];  // 07  src: GUESS (low)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140ea3620_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea3620_p {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int deviceHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140ea3620_p) == 0x10, "Struct_140ea3620_p layout");
@@ -54,7 +54,7 @@ extern "C" int sub_140ea3620(void* deviceId /* src: GUESS (medium) */, const uns
     Struct_140ea3620_p* p = (Struct_140ea3620_p*)FindEntryById(deviceId, true);
     if (!p)
         return 0x80920007;
-    __m128i v = _mm_loadu_si128((const __m128i*)&((Struct_140ea3620_a1*)inputBytes)->unk08[0]);
+    __m128i v = _mm_loadu_si128((const __m128i*)&((Struct_140ea3620_a1*)inputBytes)->linkKey[0]);
     ((Struct_140ea3620_buf*)buf)->unk00 = 0;
     ((Struct_140ea3620_buf*)buf)->unk10 = 0;
     ((Struct_140ea3620_buf*)buf)->unk18 = 0;
@@ -69,8 +69,8 @@ extern "C" int sub_140ea3620(void* deviceId /* src: GUESS (medium) */, const uns
     buf[2] = inputBytes[4];
     buf[1] = inputBytes[5];
     buf[0] = 0x13;
-    _mm_storeu_si128((__m128i*)&((Struct_140ea3620_buf_b*)buf)->unk07[0], v);
-    int r = scePad_SetFeatureReport(p->unk08, buf, 0x17);
+    _mm_storeu_si128((__m128i*)&((Struct_140ea3620_buf_b*)buf)->linkKey[0], v);
+    int r = scePad_SetFeatureReport(p->deviceHandle, buf, 0x17);
     if (r)
         return 0x809200FF;
     return r;

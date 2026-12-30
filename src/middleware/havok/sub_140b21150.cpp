@@ -12,7 +12,7 @@ namespace {
 // Struct_140b21150_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b21150_a3 {
     float unk00;                        // 00
-    char unk04;                         // 04
+    char tokenType;                         // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_140b21150_a3) == 0x8, "Struct_140b21150_a3 layout");
@@ -69,19 +69,19 @@ extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* 
     SubStr[0] = *(char*)(tokenStart + (long long)expression->unk00);
     SubStr[1] = 0;
     if (SubStr[0] == 0x28) {
-        token->unk04 = 4;
+        token->tokenType = 4;
         ++*currIndex;
         return 1;
     }
     if (SubStr[0] == 0x29) {
-        token->unk04 = 5;
+        token->tokenType = 5;
         ++*currIndex;
         return 1;
     }
     if (hkString_strStr(hkbCompiledExpressionSet_OPERATORS, SubStr))
         return hkbCompiledExpressionSet_getNextOperatorToken(self, (const char**)expression, (char*)token, currIndex, previousToken);
     if (SubStr[0] == 0x2C) {
-        token->unk04 = 6;
+        token->tokenType = 6;
         ++*currIndex;
         return 1;
     }
@@ -125,13 +125,13 @@ extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* 
                     freeMem((char*)tok.p, tok.cap & 0x3FFFFFFF);
                 return 0;
             }
-            token->unk04 = 7;
+            token->tokenType = 7;
             token->unk00 = propertyId;
             goto done;
         }
         token->unk00 = variableId;
     }
-    token->unk04 = 3;
+    token->tokenType = 3;
 done:
     *currIndex += i;
     tok.len = 0;

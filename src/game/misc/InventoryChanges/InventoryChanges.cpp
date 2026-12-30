@@ -76,9 +76,9 @@ namespace {
 // Struct_14023c380_rec2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14023c380_rec2 {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x15];
-    unsigned char unk30[0x8];  // 30
+    unsigned char leveledList[0x8];  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023c380_rec2) == 0x38, "Struct_14023c380_rec2 layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_14023c380_rec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023c380_rec_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023c380_rec_2) == 0x38, "Struct_14023c380_rec_2 layout");
 }
@@ -134,7 +134,7 @@ namespace {
 // Struct_14023c380_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023c380_vt {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023c380_vt) == 0x28, "Struct_14023c380_vt layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_14023c380_entryList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023c380_entryList {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* extraHead;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14023c380_entryList) == 0x10, "Struct_14023c380_entryList layout");
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_14023c380_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14023c380_unk10 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float scale;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023c380_unk10) == 0x14, "Struct_14023c380_unk10 layout");
 }
@@ -212,7 +212,7 @@ namespace {
 // Struct_14023c380_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14023c380_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* entries;                        // 08  src: GUESS (medium)
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -1082,7 +1082,7 @@ long long* InventoryChanges::InitLeveledItems() {
     else
         rec = nullptr;
     if (rec) {
-        id = TESActorBaseData_func(((Struct_14023c380_rec_2*)rec)->unk30);
+        id = TESActorBaseData_func(((Struct_14023c380_rec_2*)rec)->actorData);
     } else if (obj) {
         id = obj->GetCalcLevel(1);
     }
@@ -1096,27 +1096,27 @@ long long* InventoryChanges::InitLeveledItems() {
         f.vt = rec->unk218;
         f.owner = this;
         f.id = id;
-        if (f.vt) InventoryChanges_ProcessEntryArray(((Struct_14023c380_vt*)f.vt)->unk20, &f);
+        if (f.vt) InventoryChanges_ProcessEntryArray(((Struct_14023c380_vt*)f.vt)->entries, &f);
         f.vt = rec->unk220;
-        if (f.vt) InventoryChanges_ProcessEntryArray(((Struct_14023c380_vt*)f.vt)->unk20, &f);
+        if (f.vt) InventoryChanges_ProcessEntryArray(((Struct_14023c380_vt*)f.vt)->entries, &f);
     }
     TESObjectREFR* owner = this->owner;  // src: GUESS (medium) owner reference
     Struct_14023c380_arr* arr = (Struct_14023c380_arr*)(owner ? (char*)owner->GetContainer() : nullptr);  // src: GUESS (medium) owner's entry array
     unsigned count = arr->count;  // src: GUESS (high) element count of entry array
-    long long* result = (long long*)arr->unk08;  // src: GUESS (high) first element of entry array
+    long long* result = (long long*)arr->entries;  // src: GUESS (high) first element of entry array
     unsigned outer = 0;  // src: GUESS (high) loop counter over entries
     if (count) {
         do {
             ContainerObject* entry = (ContainerObject*)*result;  // src: GUESS (medium) current entry
             Struct_14023c380_rec2* rec2 = (Struct_14023c380_rec2*)entry->object;  // src: GUESS (medium) entry's record
-            if (rec2 && rec2->unk1A == 0x35) {
+            if (rec2 && rec2->formType == 0x35) {
                 char found = 0;  // src: GUESS (medium) set when a chain element already has idx
                 InventoryChanges* n = (InventoryChanges*)*(void***)this;  // src: GUESS (low) chain list head
                 if (n) {
                     do {
                         InventoryChanges* nextp = (InventoryChanges*)&n->owner;  // src: GUESS (low) next chain link slot
                         if ((!n->owner && !n->entryList) || !n->entryList || found) break;
-                        for (InventoryChanges* e = (InventoryChanges*)*(void***)&((Struct_14023c380_entryList*)n->entryList)->unk08; e; e = (InventoryChanges*)e->owner) {  // src: GUESS (low) chain element
+                        for (InventoryChanges* e = (InventoryChanges*)*(void***)&((Struct_14023c380_entryList*)n->entryList)->extraHead; e; e = (InventoryChanges*)e->owner) {  // src: GUESS (low) chain element
                             if (!e->entryList) break;
                             if (ExtraDataList_GetExtraLevelItemFormID(e->entryList) == idx) found = 1;
                         }
@@ -1135,13 +1135,13 @@ long long* InventoryChanges::InitLeveledItems() {
                     BSTArrayBase_InitialReserve(&sa.size, &f, 0x10, 0x28);
                     f.vt = vtbl_1417e1408;
                     int v = entry->count;  // src: GUESS (medium) entry count value
-                    TESLeveledList_CalculateCurrentFormList(rec2->unk30, id, v < 0 ? -v : v, &sa, 0, 1);
+                    TESLeveledList_CalculateCurrentFormList(rec2->leveledList, id, v < 0 ? -v : v, &sa, 0, 1);
                     Struct_14023c380* sc = (Struct_14023c380*)entry->itemExtra;  // src: GUESS (medium) entry scale factor record
                     if (sc && sc->unk10 != 1.0f) {
                         unsigned k = 0;  // src: GUESS (medium) inner loop counter
                         if (sa.size) {
                             do {
-                                sub_140156170((sa.data)[outer].unk10, ((Struct_14023c380_unk10*)entry->itemExtra)->unk10);
+                                sub_140156170((sa.data)[outer].unk10, ((Struct_14023c380_unk10*)entry->itemExtra)->scale);
                                 ++k;
                             } while (k < sa.size);
                         }

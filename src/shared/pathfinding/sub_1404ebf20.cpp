@@ -5,12 +5,12 @@
 namespace {
 // Struct_1404ebf20_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ebf20_dst {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmesh;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int x;                 // 10  src: GUESS (medium)
+    unsigned int y;                 // 14  src: GUESS (medium)
+    unsigned int z;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404ebf20_dst) == 0x20, "Struct_1404ebf20_dst layout");
@@ -29,11 +29,11 @@ extern "C" unsigned sub_1404ebf20(clib::BSTArray<void>* arr /* src: GUESS (high)
     } catch (...) { throw; }
     if (index != 0xFFFFFFFFu) {
         Struct_1404ebf20_dst* dst = &((Struct_1404ebf20_dst*)(*(char**)&arr->data))[(unsigned long long)index];  // src: GUESS (medium) element slot in array data
-        dst->unk00 = rec->unk00;
-        dst->unk08 = rec->unk08;
-        dst->unk10 = rec->unk10;
-        dst->unk14 = rec->unk14;
-        dst->unk18 = rec->unk18;
+        dst->navmesh = rec->navmesh;
+        dst->triangleIndex = rec->triangleIndex;
+        dst->x = rec->x;
+        dst->y = rec->y;
+        dst->z = rec->z;
     }
     return index;  // src: GUESS (low)
 }

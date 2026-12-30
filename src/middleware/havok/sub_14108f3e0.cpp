@@ -12,15 +12,15 @@ namespace {
 // Struct_14108f3e0_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108f3e0_rdi {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x30];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x22];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkC2[0x1E];          // C2  src: SHAPE (embedded object: address only)
+    unsigned char transformA[0x30];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char transformB[0x30];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotB[0x22];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isMotorEnabled[0x1E];          // C2  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float unkE0;                        // E0
     unsigned char _pad_E4[0x4];
-    unsigned char unkE8[0x4];           // E8  src: SHAPE (embedded object: address only)
-    unsigned char unkEC[0x4];           // EC  src: SHAPE (embedded object: address only)
+    unsigned char minAngle[0x4];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char maxAngle[0x4];           // EC  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108f3e0_rdi) == 0xF0, "Struct_14108f3e0_rdi layout");
 }
@@ -49,21 +49,21 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS
     rdi = (Struct_14108f3e0_rdi*)cinfo->unk08;
 
     obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->unk30, 0x40, 0, 0);
+    r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->transformA, 0x40, 0, 0);
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->unk70, 0x40, 0, 0);
+    r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->transformB, 0x40, 0, 0);
     readBytes = 4;
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkE8, 4, &readBytes, 1);
+    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->minAngle, 4, &readBytes, 1);
     readBytes = 4;
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkEC, 4, &readBytes, 1);
+    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->maxAngle, 4, &readBytes, 1);
     readBytes = 4;
     *(int*)&obj->_absoluteCurrentPos += r;
 
@@ -71,8 +71,8 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS
     *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkE0, 4, &readBytes, 1);
 
     if (rsi->sourceIsLittleEndian != 1) {
-        SwapTransformBytes((char*)&rdi->unk30);
-        SwapTransformBytes((char*)&rdi->unk70);
+        SwapTransformBytes((char*)&rdi->transformA);
+        SwapTransformBytes((char*)&rdi->transformB);
     }
 
     if (rsi->header.version > 0x1d) {
@@ -81,7 +81,7 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS
         if (motor) {
             obj = rsi->iStr;
             readBytes = 1;
-            *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkC2, 1, &readBytes, 1);
+            *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->isMotorEnabled, 1, &readBytes, 1);
             hkReferencedObject_RemoveReference((RefObj*)motor);
         }
     }
@@ -90,8 +90,8 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS
         *(unsigned int*)&rdi->unkE0 = 0x3C23D70A;
 
     if (rsi->header.version < 0x2f) {
-        _mm_storeu_ps((float*)&rdi->unk60, _mm_mul_ps(_mm_loadu_ps((float*)&rdi->unk60), *(__m128*)kVec4_0p1));
-        _mm_storeu_ps((float*)&rdi->unkA0, _mm_mul_ps(*(__m128*)kVec4_0p1, _mm_loadu_ps((float*)&rdi->unkA0)));
+        _mm_storeu_ps((float*)&rdi->pivotA, _mm_mul_ps(_mm_loadu_ps((float*)&rdi->pivotA), *(__m128*)kVec4_0p1));
+        _mm_storeu_ps((float*)&rdi->pivotB, _mm_mul_ps(*(__m128*)kVec4_0p1, _mm_loadu_ps((float*)&rdi->pivotB)));
     }
 
     if (rsi->header.version < 0x36) {
@@ -100,6 +100,6 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS
             *(unsigned int*)&rdi->unkE0 = 0x3C23D70A;
     }
 
-    hkRotation_renormalize((char*)&rdi->unk30);
-    return hkRotation_renormalize((char*)&rdi->unk70);
+    hkRotation_renormalize((char*)&rdi->transformA);
+    return hkRotation_renormalize((char*)&rdi->transformB);
 }

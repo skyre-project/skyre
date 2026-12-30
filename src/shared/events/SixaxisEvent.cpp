@@ -35,7 +35,7 @@ struct Struct_1407b1380_this {
     int unk70;                          // 70
     unsigned char unk74[0x8];           // 74  src: SHAPE (embedded object: address only)
     int unk7C;                          // 7C
-    float unk80;                        // 80
+    float orientation;                        // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1407b1380_this) == 0x88, "Struct_1407b1380_this layout");
@@ -75,7 +75,7 @@ SixaxisEvent* SixaxisEvent::ctor() {
         _mm_store_sd((double*)((Struct_1407b1380_this*)this)->unk74, _mm_castps_pd(_mm_unpacklo_ps(zero, zero)));
         ((Struct_1407b1380_this*)this)->unk7C = 0;
         NiQuaternion_ctor_f8a30(&block, 0.0f, 0.0f, 0.0f, 0.0f);
-        _mm_storeu_ps(&((Struct_1407b1380_this*)this)->unk80, block);
+        _mm_storeu_ps(&((Struct_1407b1380_this*)this)->orientation, block);
     } catch (...) {
         throw;
     }

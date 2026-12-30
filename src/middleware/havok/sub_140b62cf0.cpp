@@ -9,32 +9,32 @@ namespace {
 // field names: those of hkpHingeConstraintData at the same offsets
 struct Struct_140b62cf0_a1 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long userData;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned char atoms[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned int diagonalXA;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0xC];
-    float unk40;                        // 40
-    unsigned int unk44;                 // 44
+    float columnYA;                        // 40  src: GUESS (low)
+    unsigned int diagonalYA;                 // 44  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    float unk50;  // 50
+    float columnZA;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    unsigned int unk58;  // 58
+    unsigned int diagonalZA;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
-    float unk60;  // 60
+    float translationA;  // 60  src: GUESS (low)
     unsigned char _pad_64[0xC];
-    unsigned int unk70;  // 70
+    unsigned int diagonalXB;  // 70  src: GUESS (low)
     unsigned char _pad_74[0xC];
-    float unk80;                        // 80
-    unsigned int unk84;                 // 84
+    float columnYB;                        // 80  src: GUESS (low)
+    unsigned int diagonalYB;                 // 84  src: GUESS (low)
     unsigned char _pad_88[0x8];
-    float unk90;  // 90
+    float columnZB;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
-    unsigned int unk98;  // 98
+    unsigned int diagonalZB;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
-    float unkA0;  // A0
+    float translationB;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x1E];
     unsigned char atoms_2dAng_freeRotationAxis;  // C2
     unsigned char _pad_C3[0x5];
@@ -46,24 +46,24 @@ extern "C" char DAT_1419f2c78[];
 extern "C" void hkpHingeConstraintData_Atoms_ctor(void* p);  // 140b63600
 
 extern "C" void* sub_140b62cf0(Struct_140b62cf0_a1* self /* src: GUESS (high) */) {
-    self->unk08 = 0x1FFFF;
+    self->memSizeAndFlags = 0x1FFFF;
     self->unk00 = hkpHingeConstraintData_vftable;
-    self->unk10 = 0;
+    self->userData = 0;
     hkpHingeConstraintData_Atoms_ctor(&self->atoms);
-    _mm_store_ps((float*)&self->unk30, _mm_setzero_ps());
-    _mm_store_ps(&self->unk40, _mm_setzero_ps());
-    _mm_store_ps(&self->unk50, _mm_setzero_ps());
-    self->unk30 = 0x3F800000;
-    self->unk44 = 0x3F800000;
-    self->unk58 = 0x3F800000;
-    _mm_store_ps(&self->unk60, _mm_setzero_ps());
-    _mm_store_ps((float*)&self->unk70, _mm_setzero_ps());
-    _mm_store_ps(&self->unk80, _mm_setzero_ps());
-    _mm_store_ps(&self->unk90, _mm_setzero_ps());
-    self->unk70 = 0x3F800000;
-    self->unk84 = 0x3F800000;
-    self->unk98 = 0x3F800000;
-    _mm_store_ps(&self->unkA0, _mm_setzero_ps());
+    _mm_store_ps((float*)&self->diagonalXA, _mm_setzero_ps());
+    _mm_store_ps(&self->columnYA, _mm_setzero_ps());
+    _mm_store_ps(&self->columnZA, _mm_setzero_ps());
+    self->diagonalXA = 0x3F800000;
+    self->diagonalYA = 0x3F800000;
+    self->diagonalZA = 0x3F800000;
+    _mm_store_ps(&self->translationA, _mm_setzero_ps());
+    _mm_store_ps((float*)&self->diagonalXB, _mm_setzero_ps());
+    _mm_store_ps(&self->columnYB, _mm_setzero_ps());
+    _mm_store_ps(&self->columnZB, _mm_setzero_ps());
+    self->diagonalXB = 0x3F800000;
+    self->diagonalYB = 0x3F800000;
+    self->diagonalZB = 0x3F800000;
+    _mm_store_ps(&self->translationB, _mm_setzero_ps());
     self->atoms_2dAng_freeRotationAxis = 0;
     return self;
 }

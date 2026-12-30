@@ -342,11 +342,11 @@ namespace {
 // Struct_14106b160_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106b160_src {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    unsigned char rotYy[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int rotZz;                          // 20  src: GUESS (medium)
+    int translateX;                          // 24  src: GUESS (low)
+    int translateY;                          // 28  src: GUESS (low)
+    int translateZ;                          // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106b160_src) == 0x30, "Struct_14106b160_src layout");
 }
@@ -354,12 +354,12 @@ namespace {
 // Struct_14106b160_xform: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14106b160_xform {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float rotYy;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    int unk20;                          // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    int rotZz;                          // 20  src: GUESS (medium)
+    float translateX;                        // 24  src: GUESS (medium)
+    float translateY;                        // 28  src: GUESS (medium)
+    float translateZ;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106b160_xform) == 0x30, "Struct_14106b160_xform layout");
 }
@@ -759,11 +759,11 @@ void bhkNiCollisionObject::SetTransform(void* xform__p) {
         }
         NiAVObject* dst = sceneObj;  // src: GUESS (low)
         _mm_storeu_ps((float*)&dst->local, _mm_loadu_ps((float*)src));
-        _mm_storeu_ps(&dst->local.rotate.entry[1][1], _mm_loadu_ps((float*)&src->unk10));
-        *(int*)&dst->local.rotate.entry[2][2] = src->unk20;
-        *(int*)&dst->local.translate.x = src->unk24;
-        *(int*)&dst->local.translate.y = src->unk28;
-        *(int*)&dst->local.translate.z = src->unk2C;
+        _mm_storeu_ps(&dst->local.rotate.entry[1][1], _mm_loadu_ps((float*)&src->rotYy));
+        *(int*)&dst->local.rotate.entry[2][2] = src->rotZz;
+        *(int*)&dst->local.translate.x = src->translateX;
+        *(int*)&dst->local.translate.y = src->translateY;
+        *(int*)&dst->local.translate.z = src->translateZ;
     }
     unsigned changeMask;  // src: GUESS (high) 1=moved, 2=rotated
     if (g_bhkNiCollisionObject_SetTransform_flag) {
@@ -782,18 +782,18 @@ void bhkNiCollisionObject::SetTransform(void* xform__p) {
             cachedRow += 3;
             newRow += 3;
         } while (rowIdx < 3);
-        if (fabsf(sceneObj->world.translate.x - xform->unk24) > 0.01f ||
-            fabsf(sceneObj->world.translate.y - xform->unk28) > 0.01f ||
-            fabsf(sceneObj->world.translate.z - xform->unk2C) > 0.01f)
+        if (fabsf(sceneObj->world.translate.x - xform->translateX) > 0.01f ||
+            fabsf(sceneObj->world.translate.y - xform->translateY) > 0.01f ||
+            fabsf(sceneObj->world.translate.z - xform->translateZ) > 0.01f)
             changeMask |= 1;
         if (!changeMask) return;
     }
     _mm_storeu_ps((float*)&sceneObj->world, _mm_loadu_ps((float*)xform));
-    _mm_storeu_ps(&sceneObj->world.rotate.entry[1][1], _mm_loadu_ps(&xform->unk10));
-    *(int*)&sceneObj->world.rotate.entry[2][2] = xform->unk20;
-    sceneObj->world.translate.x = xform->unk24;
-    sceneObj->world.translate.y = xform->unk28;
-    sceneObj->world.translate.z = xform->unk2C;
+    _mm_storeu_ps(&sceneObj->world.rotate.entry[1][1], _mm_loadu_ps(&xform->rotYy));
+    *(int*)&sceneObj->world.rotate.entry[2][2] = xform->rotZz;
+    sceneObj->world.translate.x = xform->translateX;
+    sceneObj->world.translate.y = xform->translateY;
+    sceneObj->world.translate.z = xform->translateZ;
     if (*(unsigned char*)&this->flags & 4) {
         if (g_TES_ctor_ptr) g_TES_ctor_ptr((char*)this, changeMask);
     }

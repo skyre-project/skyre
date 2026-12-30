@@ -319,7 +319,7 @@ namespace {
 // Struct_14089b040_unk160: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089b040_unk160 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int startLocation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b040_unk160) == 0x1C, "Struct_14089b040_unk160 layout");
 }
@@ -327,7 +327,7 @@ namespace {
 // Struct_14089b040_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089b040_v9_2 {
     unsigned char _pad_0[0x28];
-    float unk28;  // 28
+    float startDirectionX;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b040_v9_2) == 0x2C, "Struct_14089b040_v9_2 layout");
 }
@@ -343,7 +343,7 @@ namespace {
 // Struct_14089b040_navmeshPath: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089b040_navmeshPath {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int directionIndex;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b040_navmeshPath) == 0x5C, "Struct_14089b040_navmeshPath layout");
 }
@@ -351,7 +351,7 @@ namespace {
 // Struct_14089b040_sub168: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089b040_sub168 {
     unsigned char _pad_0[0x104];
-    unsigned char unk104;  // 104
+    unsigned char requestFlags;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b040_sub168) == 0x105, "Struct_14089b040_sub168 layout");
 }
@@ -359,23 +359,23 @@ namespace {
 // Struct_14089b040_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089b040_v9 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float startX;                        // 10  src: GUESS (medium)
+    float startY;                        // 14  src: GUESS (medium)
+    float startZ;                        // 18  src: GUESS (medium)
     float goalX;                        // 1C  src: GUESS (low)
     float goalY;                        // 20  src: GUESS (low)
     float goalZ;                        // 24  src: GUESS (low)
     unsigned char _pad_28[0x4];
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float startDirectionY;                        // 2C  src: GUESS (medium)
+    float startDirectionZ;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
     float angle;                        // 40  src: GUESS (low)
     float fCombatFlankingGoalAngleNear;                        // 44  src: GUESS (low)
-    unsigned int unk48;                 // 48
+    unsigned int currentAngle;                 // 48  src: GUESS (low)
     float length;                        // 4C  src: GUESS (medium)
     float minVal;                        // 50  src: GUESS (low)
-    float unk54;                        // 54
-    unsigned int unk58;                 // 58
+    float range;                        // 54  src: GUESS (medium)
+    unsigned int directionIndex;                 // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089b040_v9) == 0x5C, "Struct_14089b040_v9 layout");
 }
@@ -1175,7 +1175,7 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
     *(long long*)&buf.x = 0;
     buf.z = 0.0f;
 
-    BSPathingLocation_GetFastNavMeshTriLocation(&((Struct_14089b040_unk160*)navSearch->builder)->unk18, buf.pad);
+    BSPathingLocation_GetFastNavMeshTriLocation(&((Struct_14089b040_unk160*)navSearch->builder)->startLocation, buf.pad);
 
     CombatNavmeshSearchT* search = (CombatNavmeshSearchT*)flankState->owner;  // src: GUESS (confidence: low) (read off the code: search -> CombatNavmeshSearchT)
     char* vtblPtr = *(char**)search;
@@ -1185,10 +1185,10 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
     Struct_14089b040_v9* pathData = (Struct_14089b040_v9*)flankState->navmeshPath;
 
     Struct_14089b040_sub168* sub168 = (Struct_14089b040_sub168*)navSearch->request;
-    if ((sub168->unk104 & 1) == 0) {
-        pathData->unk10 = buf.x;
-        pathData->unk14 = buf.y;
-        pathData->unk18 = buf.z;
+    if ((sub168->requestFlags & 1) == 0) {
+        pathData->startX = buf.x;
+        pathData->startY = buf.y;
+        pathData->startZ = buf.z;
 
         float goalX = goalPolicy[4];
         pathData->goalX = goalX;
@@ -1197,9 +1197,9 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
         float goalZ = goalPolicy[6];
         pathData->goalZ = goalZ;
 
-        float dx = pathData->unk10 - goalX;
-        float dy = pathData->unk14 - goalY;
-        float dz = pathData->unk18 - goalZ;
+        float dx = pathData->startX - goalX;
+        float dy = pathData->startY - goalY;
+        float dz = pathData->startZ - goalZ;
 
         float lenSq = (dy * dy + dx * dx) + dz * dz;
         float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
@@ -1216,10 +1216,10 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
             dx = 0.0f;
         }
 
-        float* dir = &((Struct_14089b040_v9_2*)pathData)->unk28;
+        float* dir = &((Struct_14089b040_v9_2*)pathData)->startDirectionX;
         dir[0] = dx;
-        pathData->unk2C = dy;
-        pathData->unk30 = dz;
+        pathData->startDirectionY = dy;
+        pathData->startDirectionZ = dz;
         pathData->length = len;
 
         pathData->angle = NiPoint3_GetZAngleFromVector(dir);
@@ -1227,9 +1227,9 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
         unsigned int i = 0;
         float curLen = pathData->length;
         pathData->fCombatFlankingGoalAngleNear = fCombatFlankingGoalAngleNear;
-        pathData->unk48 = 0;
+        pathData->currentAngle = 0;
 
-        if (curLen > fCombatFlankingNearDistance + pathData->unk54) {
+        if (curLen > fCombatFlankingNearDistance + pathData->range) {
             float minVal = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(curLen), _mm_set_ss(pathData->minVal)));
             pathData->minVal = minVal;
             pathData->fCombatFlankingGoalAngleNear = MapRangeClamped(curLen, fCombatFlankingGoalAngleFarMinDistance, fCombatFlankingGoalAngleFarMaxDistance, fCombatFlankingGoalAngleFarMin, fCombatFlankingGoalAngleFarMax);
@@ -1240,9 +1240,9 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
         if (iCombatFlankingDirectionOffsetCount + 1 != 0) {
             int odd = 1;
             do {
-                ((Struct_14089b040_navmeshPath*)flankState->navmeshPath)->unk58 = i * 2;
+                ((Struct_14089b040_navmeshPath*)flankState->navmeshPath)->directionIndex = i * 2;
                 ((void (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)navSearch)->AddStartNode)(navSearch, &buf, 0.0f);
-                ((Struct_14089b040_navmeshPath*)flankState->navmeshPath)->unk58 = odd;
+                ((Struct_14089b040_navmeshPath*)flankState->navmeshPath)->directionIndex = odd;
                 ((void (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)navSearch)->AddStartNode)(navSearch, &buf, 0.0f);
                 ++i;
                 odd += 2;
@@ -1250,11 +1250,11 @@ void* CombatPathingSearchPolicyFlank::Setup(CombatNavmeshSearchT* navSearch /* s
         }
     } else {
         unsigned int i = 0;
-        unsigned int flag = pathData->unk58 & 1;
+        unsigned int flag = pathData->directionIndex & 1;
         if (iCombatFlankingDirectionOffsetCount + 1 != 0) {
             unsigned int step = flag;
             do {
-                ((Struct_14089b040_navmeshPath*)flankState->navmeshPath)->unk58 = step;
+                ((Struct_14089b040_navmeshPath*)flankState->navmeshPath)->directionIndex = step;
                 ((void (*)(void*, void*, float))(*(CombatNavmeshSearchT_vtbl**)navSearch)->AddStartNode)(navSearch, &buf, 0.0f);
                 ++i;
                 step += 2;

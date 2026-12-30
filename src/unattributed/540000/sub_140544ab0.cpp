@@ -32,7 +32,7 @@ struct Opaque_140544ab0_refData;
 namespace {
 // Struct_140544ab0_entryData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140544ab0_entryData {
-    long long unk00;  // 00
+    long long records;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int lookupFlag;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -44,9 +44,9 @@ namespace {
 // Struct_140544ab0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140544ab0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* bucketArr;  // 28  src: GUESS (low)
 };
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140544ab0_table) == 0x30, "Struct_140544ab0_table la
 namespace {
 // Struct_140544ab0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140544ab0_node {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long entryData;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
@@ -67,10 +67,10 @@ namespace {
 // Struct_140544ab0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140544ab0_ctx {
     long long table;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long tag;                    // 08  src: GUESS (low)
+    long long results;                    // 10  src: GUESS (medium)
     long long refData;                    // 18  src: GUESS (low)
-    char unk20;                         // 20
+    char isSuccess;                         // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140544ab0_ctx) == 0x28, "Struct_140544ab0_ctx layout");
@@ -130,17 +130,17 @@ extern "C" long long sub_140544ab0(Struct_140544ab0_ctx* ctx /* src: GUESS (medi
     BSFixedString_ctor_b1040(&fixedKey, (void* const*)keyBase);
     lookupFlag = 0;
     ownerData = (Opaque_140544ab0_ownerData*)*owner;
-    tag = ctx->unk08;
+    tag = ctx->tag;
     table = (Struct_140544ab0_table*)ctx->table;
     refData = (Opaque_140544ab0_refData*)ctx->refData;
     BSCRC32_CRC_8Bytes(&hashIdx, (unsigned long long)fixedKey);
     bucketArr = (char*)table->bucketArr;
     if (bucketArr) {
-        node = ARRAY_ELEMENT(Struct_140544ab0_node, bucketArr, (hashIdx & (unsigned)(table->unk0C - 1)));
+        node = ARRAY_ELEMENT(Struct_140544ab0_node, bucketArr, (hashIdx & (unsigned)(table->capacity - 1)));
         if (node->next) {
-            while (node->unk00 != (long long)fixedKey) {
+            while (node->key != (long long)fixedKey) {
                 node = (Struct_140544ab0_node*)node->next;
-                if ((long long*)node == (long long*)table->unk18)
+                if ((long long*)node == (long long*)table->sentinel)
                     goto LABEL_8;
             }
             entryData = (Struct_140544ab0_entryData*)node->entryData;
@@ -150,9 +150,9 @@ extern "C" long long sub_140544ab0(Struct_140544ab0_ctx* ctx /* src: GUESS (medi
                 argsB[1] = (void*)tag;
                 idx = find_record_match((long long*)entryData, (long long*)refData, 0, (long long*)argsB);
                 if (idx != 0xFFFFFFFF) {
-                    rec = (Struct_140544ab0_rec*)ARRAY_ELEMENT(Struct_140544ab0_unk00_el, entryData->unk00, idx);
+                    rec = (Struct_140544ab0_rec*)ARRAY_ELEMENT(Struct_140544ab0_unk00_el, entryData->records, idx);
                     if (rec) {
-                        found = sub_140544ec0((char*)&rec->unk30, (char*)ctx->unk10);
+                        found = sub_140544ec0((char*)&rec->unk30, (char*)ctx->results);
                         goto LABEL_23;
                     }
                 }
@@ -161,7 +161,7 @@ extern "C" long long sub_140544ab0(Struct_140544ab0_ctx* ctx /* src: GUESS (medi
     }
 LABEL_8:
     if ((unsigned)BSFixedString_length((char* const*)ctx->refData) && lookupFlag == 1) {
-        target = (Struct_140544ab0*)ctx->unk10;
+        target = (Struct_140544ab0*)ctx->results;
         count = g_ShutdownStaticData_BSTArrayBase_2;
         newCount = target->unk18 + count;
         cap = target->unk10;
@@ -199,8 +199,8 @@ LABEL_8:
         }
     }
 LABEL_23:
-    newFlag = (ctx->unk20 != 0) && found;
-    ctx->unk20 = newFlag;
+    newFlag = (ctx->isSuccess != 0) && found;
+    ctx->isSuccess = newFlag;
     BSFixedString_Release(&fixedKey);  // retail 0x140544cc7: rcx = &temp (built at 0x140544af3)
     return 1;
 }

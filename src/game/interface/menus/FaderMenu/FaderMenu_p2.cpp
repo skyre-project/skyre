@@ -65,7 +65,7 @@ struct ArrGuard {
 namespace {
 // Struct_14092c020_recordPool_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092c020_recordPool_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char menuName[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_14092c020_recordPool_el) == 0x20, "Struct_14092c020_recordPool_el layout");
@@ -74,10 +74,10 @@ namespace {
 // Struct_14092c020_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092c020_slot {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int messageType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
-    signed char unk18;                  // 18
+    long long payload;                    // 10  src: GUESS (medium)
+    signed char isPooled;                  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092c020_slot) == 0x20, "Struct_14092c020_slot layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_14092c020_recordPool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092c020_recordPool {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* messageQueue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092c020_recordPool) == 0x10, "Struct_14092c020_recordPool layout");
 }
@@ -194,13 +194,13 @@ void FaderMenu::FadeDone() {
         unsigned long long count = ((UIMessageQueue*)recordPool)->poolUsed;  // src: GUESS (medium)
         if (count < 0x40) {
             // Fast path: pool still has free inline record slots.
-            Struct_14092c020_slot* slot = (Struct_14092c020_slot*)((Struct_14092c020_recordPool_el*)recordPool)[count + 0x1c].unk00;  // src: GUESS (medium)
+            Struct_14092c020_slot* slot = (Struct_14092c020_slot*)((Struct_14092c020_recordPool_el*)recordPool)[count + 0x1c].menuName;  // src: GUESS (medium)
             BSFixedString_assign_b11e0((char**)slot, (char**)&cfgA->faderMenu);
-            slot->unk08 = 3;
-            slot->unk10 = 0;
-            slot->unk18 = 1;
-            char* slotPtr = (char*)((Struct_14092c020_recordPool_el*)recordPool)[((unsigned long long)((UIMessageQueue*)recordPool)->poolUsed + 0x1c)].unk00;  // src: GUESS (medium)
-            ((BSTMessageQueue*)&recordPool->unk08)->Push(&slotPtr);
+            slot->messageType = 3;
+            slot->payload = 0;
+            slot->isPooled = 1;
+            char* slotPtr = (char*)((Struct_14092c020_recordPool_el*)recordPool)[((unsigned long long)((UIMessageQueue*)recordPool)->poolUsed + 0x1c)].menuName;  // src: GUESS (medium)
+            ((BSTMessageQueue*)&recordPool->messageQueue)->Push(&slotPtr);
             ++((UIMessageQueue*)recordPool)->poolUsed;
         } else {
             // Slow path: allocate a fresh record and bind it under the init guard.
@@ -219,18 +219,18 @@ void FaderMenu::FadeDone() {
                     }
                 }
                 BSFixedString_ctor_b1040((void**)slot, (void* const*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
-                slot->unk08 = 0xe;
-                slot->unk10 = 0;
-                slot->unk18 = 1;
+                slot->messageType = 0xe;
+                slot->payload = 0;
+                slot->isPooled = 1;
             } else {
                 slot = 0;
             }
             char* slotTmp = (char*)slot;  // src: GUESS (medium)
             BSFixedString_assign_b11e0((char**)slot, (char**)&cfgA->faderMenu);
-            slot->unk08 = 3;
-            slot->unk10 = 0;
-            slot->unk18 = 0;
-            if (!((BSTMessageQueue*)&recordPool->unk08)->Push(&slotTmp)) {
+            slot->messageType = 3;
+            slot->payload = 0;
+            slot->isPooled = 0;
+            if (!((BSTMessageQueue*)&recordPool->messageQueue)->Push(&slotTmp)) {
                 // Insert failed: release the record we allocated.
                 slot = (Struct_14092c020_slot*)slotTmp;
                 if (slot) {

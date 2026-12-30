@@ -120,7 +120,7 @@ struct Struct_140704c70_self {
     unsigned char _pad_3C[0x1C];
     int numberItemsActivate;  // 58  // src: FO4_PDB (confidence: medium) (AIProcess::iNumberItemsActivate)
     unsigned char _pad_5C[0x4];
-    char* objects;                        // 60  src: GUESS (low) (field of AIProcess)
+    char* objectsHead;                        // 60  src: GUESS (low)
     char* objectsNext;                        // 68  src: GUESS (low)
     unsigned char _pad_70[0x10];
     char* acquireObject;  // 80  src: GUESS (low) (field of AIProcess)
@@ -1291,8 +1291,8 @@ L19f: {
             }
             ((Struct_140704c70_self*)self)->acquireObject = 0;
             ((Struct_140704c70_self*)self)->itemBeingUsed = 0;
-            while (((Struct_140704c70_self*)self)->objectsNext || ((Struct_140704c70_self*)self)->objects) {
-                char* q = ((Struct_140704c70_self*)self)->objects;  // rbp-0x28
+            while (((Struct_140704c70_self*)self)->objectsNext || ((Struct_140704c70_self*)self)->objectsHead) {
+                char* q = ((Struct_140704c70_self*)self)->objectsHead;  // rbp-0x28
                 if (q)
                     operator_delete_sized(q, 0x28);
                 HighProcessData_RemoveNodeByKey((char*)&((AIProcess*)self)->objects, &q, 0, 0);

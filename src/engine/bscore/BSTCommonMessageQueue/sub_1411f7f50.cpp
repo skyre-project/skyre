@@ -11,7 +11,7 @@ namespace {
 // Struct_1411f7f50_old: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1411f7f50_old {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_1411f7f50_tmp: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1411f7f50_tmp {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_1411f7f50_home: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1411f7f50_home {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -43,16 +43,16 @@ namespace {
 // Struct_1411f7f50_1411f7f50: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1411f7f50_1411f7f50 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411f7f50_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f7f50_b {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f7f50_b) == 0x18, "Struct_1411f7f50_b layout");
 }
@@ -99,7 +99,7 @@ extern "C" void sub_1411f7f50(clib::BSTScatterTableBody* hashMap /* src: GUESS (
     if (old != 0) {
         while (oldN != 0) {
             oldN = oldN + -1;
-            if (((Struct_1411f7f50_old*)cur)->unk10 != 0) {
+            if (((Struct_1411f7f50_old*)cur)->next != 0) {
                 unsigned hashOld[2];  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(hashOld, *cur);
                 long long base = (long long)hashMap->entries;  // src: GUESS (medium)
@@ -109,7 +109,7 @@ extern "C" void sub_1411f7f50(clib::BSTScatterTableBody* hashMap /* src: GUESS (
                     Struct_1411f7f50_b* b = (Struct_1411f7f50_b*)&((Struct_Holder_cap_el*)base)[idx];  // src: GUESS (medium)
                     if (((Struct_Holder_cap_el*)base)[idx].unk10 == 0) {
                         *(E24*)b = *(E24*)cur;
-                        b->unk10 = (long long)hashMap->sentinel;
+                        b->next = (long long)hashMap->sentinel;
                         *(int*)&hashMap->free = hashMap->free + -1;
                     } else {
                         // home bucket is taken: find a free slot scanning backwards
@@ -127,7 +127,7 @@ extern "C" void sub_1411f7f50(clib::BSTScatterTableBody* hashMap /* src: GUESS (
                             hashMap->free = hashMap->free + -1;
                         }
                         unsigned hashNew[2];  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(hashNew, b->unk00);
+                        BSCRC32_CRC_8Bytes(hashNew, b->key);
                         long long* home = (long long*)(base + (unsigned long long)(hashMap->capacity - 1U & hashNew[0]) * 0x18);  // src: GUESS (medium)
                         if ((long long*)b == home) {
                             // occupant belongs here: the new entry goes to the free slot, chained behind b
@@ -137,21 +137,21 @@ extern "C" void sub_1411f7f50(clib::BSTScatterTableBody* hashMap /* src: GUESS (
                             } else {
                                 *(E24*)freeSlot = *(E24*)cur;
                             }
-                            ((Struct_1411f7f50_tmp*)freeSlot)->unk10 = b->unk10;
-                            b->unk10 = (long long)freeSlot;
+                            ((Struct_1411f7f50_tmp*)freeSlot)->next = b->next;
+                            b->next = (long long)freeSlot;
                         } else {
                             // occupant is a squatter: move it to the free slot and take the bucket
                             long long* prev = home;  // src: GUESS (medium)
-                            for (long long* q = (long long*)((Struct_1411f7f50_home*)prev)->unk10; q != (long long*)b; q = (long long*)((Struct_1411f7f50_1411f7f50*)q)->unk10) prev = q;  // src: GUESS (medium)
+                            for (long long* q = (long long*)((Struct_1411f7f50_home*)prev)->next; q != (long long*)b; q = (long long*)((Struct_1411f7f50_1411f7f50*)q)->next) prev = q;  // src: GUESS (medium)
                             if (freeSlot == 0) {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             } else {
                                 *(E24*)freeSlot = *(E24*)b;
                             }
-                            ((Struct_1411f7f50_home*)prev)->unk10 = (long long)freeSlot;
+                            ((Struct_1411f7f50_home*)prev)->next = (long long)freeSlot;
                             *(E24*)b = *(E24*)cur;
-                            b->unk10 = (long long)hashMap->sentinel;
+                            b->next = (long long)hashMap->sentinel;
                         }
                     }
                 }

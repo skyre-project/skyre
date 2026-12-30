@@ -31,9 +31,9 @@ struct Struct_NiPSysData_particleInfo_el {
 namespace {
 // Struct_140fb8d60_dirBuf: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140fb8d60_dirBuf {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -41,10 +41,10 @@ namespace {
 // Struct_140fb8d60_buffers: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fb8d60_buffers {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* rotationAngles;                        // 50  src: GUESS (medium)
+    void* rotationAxes;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x38];
-    void* unk98;  // 98
+    void* rotationSpeeds;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb8d60_buffers) == 0xA0, "Struct_140fb8d60_buffers layout");
 }
@@ -294,7 +294,7 @@ bool NiPSysRotationModifier::Update(float time /* src: GUESS (medium) */, NiPSys
 // sub_140fb8d60: per-element random init (sin/cos direction or copied vector, random scalars, optional sign flip).
 void NiPSysRotationModifier::Initialize(void** buffers /* src: GUESS (low) */, unsigned short index /* src: GUESS (medium) */) {
     SKD_FN(140fb8d60);
-    char* dirBuf = (char*)*(void**)&((Struct_140fb8d60_buffers*)buffers)->unk58;  // src: GUESS (low)
+    char* dirBuf = (char*)*(void**)&((Struct_140fb8d60_buffers*)buffers)->rotationAxes;  // src: GUESS (low)
     if (dirBuf) {
         int elemOffset = 3 * index;  // src: GUESS (medium)
         if (this->randomInitialAxis) {
@@ -304,19 +304,19 @@ void NiPSysRotationModifier::Initialize(void** buffers /* src: GUESS (low) */, u
             float sinVal = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(t)));  // src: GUESS (medium)
             int tableIdx = (int)((float)rand() * kFloat_0p01562548) & 0x1ff;  // src: GUESS (medium)
             float scaledCos = g_UpdateBranchAnimations_Impl_data[tableIdx] * sinVal;  // src: GUESS (medium)
-            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk00 = sinVal * g_TESObjectLIGH_Update_data[tableIdx];
-            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk08 = cosVal;
-            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk04 = scaledCos;
+            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->x = sinVal * g_TESObjectLIGH_Update_data[tableIdx];
+            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->z = cosVal;
+            *(float*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->y = scaledCos;
         } else {
             // fixed direction: copy the three stored dwords
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk00 = *(int*)&this->initialAxis.x;
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk04 = *(int*)&this->initialAxis.y;
-            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->unk08 = *(int*)&this->initialAxis.z;
+            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->x = *(int*)&this->initialAxis.x;
+            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->y = *(int*)&this->initialAxis.y;
+            *(int*)&((Struct_140fb8d60_dirBuf*)(&((unsigned int*)dirBuf)[elemOffset]))->z = *(int*)&this->initialAxis.z;
         }
     }
-    if (((Struct_140fb8d60_buffers*)buffers)->unk50) {
+    if (((Struct_140fb8d60_buffers*)buffers)->rotationAngles) {
         // random scalar in [-1, 1) mapped through the stored base and scale
-        *ARRAY_ELEMENT(float, ((Struct_140fb8d60_buffers*)buffers)->unk50, index) =
+        *ARRAY_ELEMENT(float, ((Struct_140fb8d60_buffers*)buffers)->rotationAngles, index) =
             (float)((float)((float)rand() * kFloat_6p103702em5) - kFloat_1_copy10) * this->initialRotAngleVar +
             this->initialRotAngle;
         float scalar = (float)((float)((float)rand() * kFloat_6p103702em5) - kFloat_1_copy10) * this->initialRotSpeedVar +  // src: GUESS (medium)
@@ -326,7 +326,7 @@ void NiPSysRotationModifier::Initialize(void** buffers /* src: GUESS (low) */, u
             if ((float)((float)rand() * kFloat_3p051851em5) <= kFloat_0p5_copy3)
                 scalar = -scalar;
         }
-        *ARRAY_ELEMENT(float, ((Struct_140fb8d60_buffers*)buffers)->unk98, index) = scalar;
+        *ARRAY_ELEMENT(float, ((Struct_140fb8d60_buffers*)buffers)->rotationSpeeds, index) = scalar;
     }
 }
 

@@ -10,7 +10,7 @@
 namespace {
 // Struct_1409278f0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409278f0_data_el {
-    void* unk00;  // 00
+    void* ingredientEntry;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1409278f0_data_el) == 0x10, "Struct_1409278f0_data_el layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_1409278f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409278f0_this {
     unsigned char _pad_0[0x120];
-    char* unk120;  // 120
+    char* selectedIndices;  // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409278f0_this) == 0x128, "Struct_1409278f0_this layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_1409278f0_curEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409278f0_curEntry {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1409278f0_curEntry) == 0x70, "Struct_1409278f0_curEntry layout");
@@ -56,7 +56,7 @@ namespace {
 // Struct_1409278f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409278f0_entry {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1409278f0_entry) == 0x70, "Struct_1409278f0_entry layout");
@@ -223,17 +223,17 @@ void CraftingSubMenus__AlchemyMenu::UpdatePotion() {
         unsigned int i = 0;
         if (this->selectedIndexCount != 0) {
             do {
-                char* idxBase = (char*)&((Struct_1409278f0_this*)this)->unk120;
+                char* idxBase = (char*)&((Struct_1409278f0_this*)this)->selectedIndices;
                 if ((*(int*)&this->selectedIndexes) >= 0)
                     idxBase = *(char**)idxBase;
                 unsigned int idx = *(unsigned int*)(idxBase + i * 4);
-                Struct_1409278f0_entry* entry = (Struct_1409278f0_entry*)*(char**)((Struct_1409278f0_data_el*)this->ingredientEntries.data)[idx].unk00;
+                Struct_1409278f0_entry* entry = (Struct_1409278f0_entry*)*(char**)((Struct_1409278f0_data_el*)this->ingredientEntries.data)[idx].ingredientEntry;
                 unsigned int j = 0;
-                if (entry->unk68 != 0) {
+                if (entry->effectCount != 0) {
                     do {
-                        char* idxBase2 = (char*)&((Struct_1409278f0_this*)this)->unk120;
+                        char* idxBase2 = (char*)&((Struct_1409278f0_this*)this)->selectedIndices;
                         if ((*(int*)&this->selectedIndexes) >= 0)
-                            idxBase2 = ((Struct_1409278f0_this*)this)->unk120;
+                            idxBase2 = ((Struct_1409278f0_this*)this)->selectedIndices;
                         unsigned int curIdx = *(unsigned int*)(idxBase2 + i * 4);
                         unsigned int insPos = 0xFFFFFFFF;
                         if (arr1.size == 0) {
@@ -246,15 +246,15 @@ void CraftingSubMenus__AlchemyMenu::UpdatePotion() {
                                     int mid = low + ((high - low) >> 1);
                                     unsigned int maxCount = this->ingredientEntries.size;
                                     unsigned int midIdx = *(unsigned int*)(arr1.alloc.data + mid * 8ULL);
-                                    Struct_1409278f0_curEntry* midEntry = (Struct_1409278f0_curEntry*)((midIdx < maxCount) ? *(char**)((Struct_1409278f0_data_el*)this->ingredientEntries.data)[midIdx].unk00 : nullptr);
+                                    Struct_1409278f0_curEntry* midEntry = (Struct_1409278f0_curEntry*)((midIdx < maxCount) ? *(char**)((Struct_1409278f0_data_el*)this->ingredientEntries.data)[midIdx].ingredientEntry : nullptr);
                                     Opaque_1409278f0_midItem* midItem = nullptr;
                                     if (midEntry) {
                                         unsigned int midSub = *(unsigned int*)(arr1.alloc.data + mid * 8ULL + 4);
-                                        if (midSub < midEntry->unk68)
-                                            midItem = (Opaque_1409278f0_midItem*)((char**)midEntry->unk58)[midSub];
+                                        if (midSub < midEntry->effectCount)
+                                            midItem = (Opaque_1409278f0_midItem*)((char**)midEntry->effects)[midSub];
                                     }
-                                    Struct_1409278f0_curEntry* curEntry = (Struct_1409278f0_curEntry*)((curIdx < maxCount) ? *(char**)((Struct_1409278f0_data_el*)this->ingredientEntries.data)[curIdx].unk00 : nullptr);
-                                    Opaque_1409278f0_curItem* curItem = (Opaque_1409278f0_curItem*)((curEntry && j < curEntry->unk68) ? ((char**)curEntry->unk58)[j] : nullptr);
+                                    Struct_1409278f0_curEntry* curEntry = (Struct_1409278f0_curEntry*)((curIdx < maxCount) ? *(char**)((Struct_1409278f0_data_el*)this->ingredientEntries.data)[curIdx].ingredientEntry : nullptr);
+                                    Opaque_1409278f0_curItem* curItem = (Opaque_1409278f0_curItem*)((curEntry && j < curEntry->effectCount) ? ((char**)curEntry->effects)[j] : nullptr);
 
                                     float costA = EffectItem_GetCost((char*)curItem, nullptr);  // src: GUESS (confidence: medium)
                                     float costB = EffectItem_GetCost((char*)midItem, nullptr);  // src: GUESS (confidence: medium)
@@ -285,7 +285,7 @@ void CraftingSubMenus__AlchemyMenu::UpdatePotion() {
                             }
                         }
                         ++j;
-                    } while (j < entry->unk68);
+                    } while (j < entry->effectCount);
                 }
                 ++i;
             } while (i < this->selectedIndexCount);

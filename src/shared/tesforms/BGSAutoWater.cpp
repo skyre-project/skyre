@@ -37,7 +37,7 @@ struct Struct_1405210d0_AsNode {
 namespace {
 // Struct_140521a50_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140521a50_data_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char rect[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140521a50_box_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140521a50_box_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140521a50_box_2) == 0x10, "Struct_140521a50_box_2 layout");
 }
@@ -63,13 +63,13 @@ namespace {
 // Struct_140521a50_box: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140521a50_box {
     unsigned char _pad_0[0x1C];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float centerX;                        // 1C  src: GUESS (medium)
+    float centerY;                        // 20  src: GUESS (medium)
     float height;                        // 24  src: GUESS (low)
     unsigned char _pad_28[0x4];
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    unsigned int unk34;                 // 34
+    float halfWidth;                        // 2C  src: GUESS (medium)
+    float halfDepth;                        // 30  src: GUESS (medium)
+    unsigned int halfHeight;                 // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140521a50_box) == 0x38, "Struct_140521a50_box layout");
 }
@@ -157,14 +157,14 @@ namespace {
 // Struct_1405212f0_shader: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405212f0_shader {
     unsigned char _pad_0[0x88];
-    unsigned int unk88;  // 88
+    unsigned int flags;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
-    int unk90;                          // 90
-    int unk94;                          // 94
-    int unk98;                          // 98
-    int unk9C;                          // 9C
+    int cellX;                          // 90  src: GUESS (medium)
+    int cellY;                          // 94  src: GUESS (medium)
+    int flowOffsetX;                          // 98  src: GUESS (medium)
+    int flowOffsetY;                          // 9C  src: GUESS (medium)
     unsigned char _pad_A0[0x18];
-    unsigned char unkB8;  // B8
+    unsigned char isFlowMapLoaded;  // B8  src: GUESS (medium)
     unsigned char _pad_B9[0x3];
 };
 static_assert(sizeof(Struct_1405212f0_shader) == 0xBC, "Struct_1405212f0_shader layout");
@@ -173,19 +173,19 @@ namespace {
 // Struct_1405212f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405212f0_self {
     unsigned char _pad_0[0x1008];
-    unsigned char unk1008[0x8];  // 1008  src: SHAPE (embedded object: address only)
+    unsigned char flowMapQueue[0x8];  // 1008  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405212f0_self) == 0x1010, "Struct_1405212f0_self layout");
 }
 namespace {
 // Struct_1405212f0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405212f0_slot {
-    long long unk00;                    // 00
+    long long texture;                    // 00  src: GUESS (medium)
     int unk08;                          // 08
     int unk0C;                          // 0C
     long long unk10;                    // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int destX;                          // 18  src: GUESS (low)
+    int destY;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405212f0_slot) == 0x20, "Struct_1405212f0_slot layout");
 }
@@ -450,11 +450,11 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* cellObj /* src: GUESS (med
         if (box) {
             BSMultiBoundShape_ctor((char*)box);
             *(void**)box = vtbl_1418000e0;
-            box->unk1C = ox;
-            box->unk20 = oy;
+            box->centerX = ox;
+            box->centerY = oy;
             box->height = height;
-            box->unk2C = 2048.0f;
-            *(uint64_t*)&box->unk30 = 0x45000000;
+            box->halfWidth = 2048.0f;
+            *(uint64_t*)&box->halfDepth = 0x45000000;
         }
         sub_140522560((char*)&this->multiBounds, (char*)box);
     } else {
@@ -560,12 +560,12 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* cellObj /* src: GUESS (med
                 float cx = (r[0] + r[2]) * half;
                 BSMultiBoundShape_ctor((char*)box);
                 *(void**)box = vtbl_1418000e0;
-                box->unk1C = cx;
-                box->unk20 = cy;
+                box->centerX = cx;
+                box->centerY = cy;
                 box->height = height;
-                box->unk2C = hw;
-                box->unk30 = hh;
-                box->unk34 = 0;
+                box->halfWidth = hw;
+                box->halfDepth = hh;
+                box->halfHeight = 0;
             }
             BSMultiBoundShape* list = (BSMultiBoundShape*)&this->multiBounds;
             Functor f;
@@ -575,7 +575,7 @@ void BGSAutoWater::GenerateMultibounds(TESObjectCELL* cellObj /* src: GUESS (med
             f.vt = vtbl_1417e1408;
             if (idx != 0xFFFFFFFFu) {
                 (*(char***)list)[idx] = (char*)box;
-                if (box) _InterlockedIncrement((volatile long*)((Struct_140521a50_box_2*)box)->unk08);
+                if (box) _InterlockedIncrement((volatile long*)((Struct_140521a50_box_2*)box)->refCount);
             }
         }
 
@@ -607,7 +607,7 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
     bool isRigid = TESWaterForm_TestFlags_07060((char*)cellInfo);  // src: GUESS (low)
     BSShaderProperty* shader = geometry->shaderProperty;  // src: GUESS (medium) (BSShaderProperty, offsets unmapped)
 
-    if (!isValid || !shader || ((Struct_1405212f0_shader*)shader)->unkB8 != 0)
+    if (!isValid || !shader || ((Struct_1405212f0_shader*)shader)->isFlowMapLoaded != 0)
         return;
 
     int gridSize = uGridsToLoad_General;  // src: GUESS (high) (cell grid dimension)
@@ -664,11 +664,11 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
         slot = (Struct_1405212f0_slot*)BSTLockFreeQueue_Pop(this->flowMapSlotPool);
     }
 
-    NiRefObject* oldNode = (NiRefObject*)(slot->unk00);  // src: GUESS (low)
+    NiRefObject* oldNode = (NiRefObject*)(slot->texture);  // src: GUESS (low)
     s64 newNode = sp.p;  // src: GUESS (low)
     if (newNode != (long long)oldNode) {
         sp.p = 0;
-        slot->unk00 = newNode;
+        slot->texture = newNode;
         ReleasePooledNodeRef(oldNode);
     }
 
@@ -688,26 +688,26 @@ void BGSAutoWater::LoadCellFlowMap(TESObjectCELL* cellRef /* src: GUESS (low) */
     int dx = half - offX + coordX;  // src: GUESS (medium)
     int dy = half - offY + coordY;  // src: GUESS (medium)
 
-    ((Struct_1405212f0_shader*)shader)->unk90 = coordX;
-    ((Struct_1405212f0_shader*)shader)->unk94 = coordY;
+    ((Struct_1405212f0_shader*)shader)->cellX = coordX;
+    ((Struct_1405212f0_shader*)shader)->cellY = coordY;
 
     int remX = ((*(int*)&TESWaterSystem_pInstance->flowMapOffsetX) + dx + curGrid) % curGrid;  // src: GUESS (medium)
-    ((Struct_1405212f0_shader*)shader)->unk98 = remX;
+    ((Struct_1405212f0_shader*)shader)->flowOffsetX = remX;
 
     int remY = ((*(int*)&TESWaterSystem_pInstance->flowMapOffsetY) + dy + curGrid) % curGrid;  // src: GUESS (medium)
-    ((Struct_1405212f0_shader*)shader)->unk9C = remY;
+    ((Struct_1405212f0_shader*)shader)->flowOffsetY = remY;
 
-    slot->unk18 = remX << 6;
-    slot->unk1C = ((gridSize - ((Struct_1405212f0_shader*)shader)->unk9C) << 6) - 0x40;
+    slot->destX = remX << 6;
+    slot->destY = ((gridSize - ((Struct_1405212f0_shader*)shader)->flowOffsetY) << 6) - 0x40;
 
-    BSLockFreeQueue_Enqueue_22720(((Struct_1405212f0_self*)this)->unk1008, slot);
+    BSLockFreeQueue_Enqueue_22720(((Struct_1405212f0_self*)this)->flowMapQueue, slot);
 
-    unsigned int flags = ((Struct_1405212f0_shader*)shader)->unk88 | 0x8000u;  // src: GUESS (low)
-    ((Struct_1405212f0_shader*)shader)->unk88 = flags;
+    unsigned int flags = ((Struct_1405212f0_shader*)shader)->flags | 0x8000u;  // src: GUESS (low)
+    ((Struct_1405212f0_shader*)shader)->flags = flags;
     if (isRigid) {
-        ((Struct_1405212f0_shader*)shader)->unk88 = flags | 0x10000u;
+        ((Struct_1405212f0_shader*)shader)->flags = flags | 0x10000u;
     }
-    ((Struct_1405212f0_shader*)shader)->unkB8 = 1;
+    ((Struct_1405212f0_shader*)shader)->isFlowMapLoaded = 1;
 }
 
 // sub_140520cb0  name: BGSAutoWater::BGSAutoWater  // src: LE_MAP (??0BGSAutoWater@@QAE@XZ, matched by unique string "%s?Water?DefaultProceduralWater.NIF")

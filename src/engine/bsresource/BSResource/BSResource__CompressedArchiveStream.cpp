@@ -32,7 +32,7 @@ namespace {
 // Struct_140ec7380_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec7380_p {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;                 // 58
+    unsigned int flags;                 // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec7380_p) == 0x5C, "Struct_140ec7380_p layout");
 }
@@ -49,13 +49,13 @@ static_assert(sizeof(Struct_140ec7380_wc_unk00) == 0x11, "Struct_140ec7380_wc_un
 namespace {
 // Struct_140ec7380_wc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec7380_wc {
-    Struct_140ec7380_wc_unk00* unk00;   // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    Struct_140ec7380_wc_unk00* stream;   // 00  src: GUESS (medium)
+    unsigned long long windowStart;           // 08  src: GUESS (medium)
+    unsigned long long windowEnd;           // 10  src: GUESS (medium)
+    unsigned long long filePosition;           // 18  src: GUESS (medium)
     unsigned int capacity;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;           // 28
+    unsigned long long buffer;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec7380_wc) == 0x30, "Struct_140ec7380_wc layout");
 }
@@ -264,20 +264,20 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
             fetched = 0;
             if (want && want < cap)
                 cap = want;
-            src = wc->unk28;
-            if (wc->unk00->unk10 & 1) {
+            src = wc->buffer;
+            if (wc->stream->unk10 & 1) {
                 rc = 8;
                 err = 8;
             } else {
                 typedef unsigned (*ReadFn)(void*, unsigned long long, unsigned, unsigned long long*);
-                rc = ((unsigned int (*)(void *, unsigned long long, unsigned int, unsigned long long *))(*(const BSResource__Stream_vtbl**)wc->unk00)->DoRead)(wc->unk00, wc->unk28, cap, &fetched);  // class: GUESS (confidence: medium) (read, not recorded)
+                rc = ((unsigned int (*)(void *, unsigned long long, unsigned int, unsigned long long *))(*(const BSResource__Stream_vtbl**)wc->stream)->DoRead)(wc->stream, wc->buffer, cap, &fetched);  // class: GUESS (confidence: medium) (read, not recorded)
                 err = rc;
-                src = wc->unk28;
+                src = wc->buffer;
                 if (fetched) {
-                    unsigned long long base = wc->unk18;
-                    wc->unk08 = base;
-                    wc->unk18 = base + fetched;
-                    wc->unk10 = base + fetched;
+                    unsigned long long base = wc->filePosition;
+                    wc->windowStart = base;
+                    wc->filePosition = base + fetched;
+                    wc->windowEnd = base + fetched;
                 }
             }
             span = remain;
@@ -291,7 +291,7 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
         }
     } while (ok && res && remain);
 
-    ((Struct_140ec7380_p*)ref.p)->unk58 &= ~1u;
+    ((Struct_140ec7380_p*)ref.p)->flags &= ~1u;
     *lockp = 0;
     _mm_mfence();
 

@@ -153,7 +153,7 @@ struct Struct_1407f2310_launchRef {
     unsigned char _pad_0[0x10];
     unsigned int launchRefFlags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f2310_launchRef) == 0x78, "Struct_1407f2310_launchRef layout");
 }
@@ -164,7 +164,7 @@ struct Struct_1407f2310_v12 {
     unsigned char _pad_0[0x10];
     char* worldHolder;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f2310_v12) == 0x28, "Struct_1407f2310_v12 layout");
 }
@@ -227,12 +227,12 @@ namespace {
 // Struct_1407f2310_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f2310_v17 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48
-    unsigned char unk58[0x10];          // 58
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    unsigned char rotationUpper[0x10];          // 48  src: GUESS (medium)
+    unsigned char rotationLower[0x10];          // 58  src: GUESS (medium)
+    float rotationLast;                        // 68  src: GUESS (medium)
+    float positionX;                        // 6C  src: GUESS (medium)
+    float positionY;                        // 70  src: GUESS (medium)
+    float positionZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f2310_v17) == 0x78, "Struct_1407f2310_v17 layout");
 }
@@ -317,21 +317,21 @@ namespace {
 // Struct_1407f2c00_worldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f2c00_worldObj {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char world[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
 };
 }
 namespace {
 // Struct_1407f2c00_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f2c00_DAT_1431a5720 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* lastProjectile;  // 50  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1407f2c00_shapeInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f2c00_shapeInfo {
     unsigned char _pad_0[0x88];
-    float unk88;  // 88
+    float bounceMultiplier;  // 88  src: GUESS (low)
 };
 }
 // Opaque_1407f2c00_v43: an object the code only passes on; src: SHAPE (class not known)
@@ -339,12 +339,12 @@ struct Opaque_1407f2c00_v43;
 namespace {
 // Struct_1407f2c00_srcVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f2c00_srcVec {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    unsigned int positionX;                 // 00  src: GUESS (low)
+    unsigned int positionY;                 // 04  src: GUESS (low)
+    unsigned int positionZ;                 // 08  src: GUESS (low)
+    float normalX;                        // 0C  src: GUESS (medium)
+    float normalY;                        // 10  src: GUESS (medium)
+    float normalZ;                        // 14  src: GUESS (medium)
 };
 }
 struct Node1402fa190;
@@ -555,7 +555,7 @@ void MissileProjectile::UpdateImpl(float dt) {
                 unsigned launchRefFlags = launchRef->launchRefFlags;
                 if (launchRefFlags & 0x820) {
                     expire = true;
-                } else if ((launchRefFlags & 0x1000000) && ExtraDataList_GetObjectHealth(&launchRef->unk70) <= 0.0f) {
+                } else if ((launchRefFlags & 0x1000000) && ExtraDataList_GetObjectHealth(&launchRef->extraList) <= 0.0f) {
                     expire = true;
                 }
             }
@@ -570,7 +570,7 @@ void MissileProjectile::UpdateImpl(float dt) {
                     bhkWorld_LockForRead((char*)worldHolder->unk430);
                     havokObject = (Struct_1407f2310_v12*)launcher->hitHavokObject;
                 }
-                xformSrc = (NiAVObject*)TESHavokUtilities_FindCollidableObject((char*)&havokObject->unk20);
+                xformSrc = (NiAVObject*)TESHavokUtilities_FindCollidableObject((char*)&havokObject->collidable);
                 if (worldHolder) {
                     Opaque_1407f2310_v14* lockedWorld = (Opaque_1407f2310_v14*)worldHolder->unk430;
                     if (lockedWorld) bhkWorld_UnlockForRead((char*)lockedWorld);
@@ -580,13 +580,13 @@ void MissileProjectile::UpdateImpl(float dt) {
             if (xformSrc && nodeTransform) {
                 XformTmp t;
                 NiTransform_times((float*)&xformSrc->world, t.m, (float*)&((MissileProjectile*)self)->followOffset.rotate.entry[0][0]);
-                (*(__m128*)&nodeTransform->unk48) = *(__m128*)&t.m[0];
-                (*(__m128*)&nodeTransform->unk58) = *(__m128*)&t.m[4];
-                nodeTransform->unk68 = t.m[8];
+                (*(__m128*)&nodeTransform->rotationUpper) = *(__m128*)&t.m[0];
+                (*(__m128*)&nodeTransform->rotationLower) = *(__m128*)&t.m[4];
+                nodeTransform->rotationLast = t.m[8];
                 Projectile_SetProjectileOrientation(self, (char*)&t);
-                nodeTransform->unk6C = t.pos[0];
-                nodeTransform->unk70 = t.pos[1];
-                nodeTransform->unk74 = t.pos[2];
+                nodeTransform->positionX = t.pos[0];
+                nodeTransform->positionY = t.pos[1];
+                nodeTransform->positionZ = t.pos[2];
                 TESObjectREFR_SetLocationOnReference(self, t.pos);
             }
             ((Projectile*)self)->Sync3DWithReference(1, 0, 0);
@@ -887,7 +887,7 @@ bool MissileProjectile::ProcessBounce() {
     SKD_FN(1407f2c00);
     void* (*get380)(char*) = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
     if (get380((char*)((Projectile*)this)) && (((Projectile*)this)->impacts.next || ((Projectile*)this)->impacts.item)) {
-        if (((Struct_1407f2c00_DAT_1431a5720*)VATS_pInstance)->unk50 == (char*)((Projectile*)this)) {
+        if (((Struct_1407f2c00_DAT_1431a5720*)VATS_pInstance)->lastProjectile == (char*)((Projectile*)this)) {
             VATS_SetLastProjectile(VATS_pInstance, nullptr);
         }
         get380 = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -898,9 +898,9 @@ bool MissileProjectile::ProcessBounce() {
         if (collObj) {
             *(uint16_t*)&collObj->flags |= 0xCu;
             if (!((Projectile*)this)->inventoryEntryData) {
-                *(uint32_t*)&avObj->local.translate.x = srcVec->unk00;
-                *(uint32_t*)&avObj->local.translate.y = srcVec->unk04;
-                *(uint32_t*)&avObj->local.translate.z = srcVec->unk08;
+                *(uint32_t*)&avObj->local.translate.x = srcVec->positionX;
+                *(uint32_t*)&avObj->local.translate.y = srcVec->positionY;
+                *(uint32_t*)&avObj->local.translate.z = srcVec->positionZ;
                 Opaque_1407f2c00_v43* updateOutput = nullptr;
                 NiAVObject_Update(avObj, &updateOutput);
             }
@@ -927,11 +927,11 @@ bool MissileProjectile::ProcessBounce() {
             dir.z = -((Projectile*)this)->velocity.z;
 
             NiPoint3_Normalize_ece60(&dir.x);
-            NiPoint3_Normalize_ece60(&srcVec->unk0C);
+            NiPoint3_Normalize_ece60(&srcVec->normalX);
 
-            float nx = srcVec->unk0C;
-            float ny = srcVec->unk10;
-            float nz = srcVec->unk14;
+            float nx = srcVec->normalX;
+            float ny = srcVec->normalY;
+            float nz = srcVec->normalZ;
             float dx = dir.x;
             float dy = dir.y;
             float dz = dir.z;
@@ -948,7 +948,7 @@ bool MissileProjectile::ProcessBounce() {
             vel.y = ry;
             vel.z = rz;
 
-            float scale = fArrowBounceLinearSpeed * shapeInfo->unk88;
+            float scale = fArrowBounceLinearSpeed * shapeInfo->bounceMultiplier;
             vel.x = rx * scale;
             vel.y = ry * scale;
             vel.z = rz * scale;
@@ -962,11 +962,11 @@ bool MissileProjectile::ProcessBounce() {
             get380 = ((void* (*)(char*))(*(const MissileProjectile_vtbl**)((Projectile*)this))->Get3D2);  // class: GUESS (confidence: medium) (read, not recorded)
             Struct_1407f2c00_worldObj* worldObj = (Struct_1407f2c00_worldObj*)get380((char*)((Projectile*)this));  // src: GUESS (medium)
             float mat[9];
-            NiMatrix3_Inverse(&worldObj->unk7C, mat);
+            NiMatrix3_Inverse(&worldObj->world, mat);
 
-            float vx = srcVec->unk0C;
-            float vy = srcVec->unk10;
-            float vz = srcVec->unk14;
+            float vx = srcVec->normalX;
+            float vy = srcVec->normalY;
+            float vz = srcVec->normalZ;
 
             float tx = (vx * mat[0]) + (vy * mat[1]) + (vz * mat[2]);
             float ty = (vx * mat[3]) + (vy * mat[4]) + (vz * mat[5]);

@@ -13,7 +13,7 @@ namespace {
 // Struct_1411cc2b0_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411cc2b0_found {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cc2b0_found) == 0x10, "Struct_1411cc2b0_found layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1411cc2b0_found) == 0x10, "Struct_1411cc2b0_found la
 namespace {
 // Struct_1411cc2b0_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cc2b0_outRef {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cc2b0_outRef) == 0x8, "Struct_1411cc2b0_outRef layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1411cc2b0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cc2b0_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1411cc2b0_tlsBlock) == 0x2A10, "Struct_1411cc2b0_tlsBlock layout");
@@ -42,9 +42,9 @@ static_assert(sizeof(Struct_1411cc2b0_tlsBlock) == 0x2A10, "Struct_1411cc2b0_tls
 namespace {
 // Struct_1411cc2b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411cc2b0_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* creator;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cc2b0_entry) == 0x18, "Struct_1411cc2b0_entry layout");
@@ -76,7 +76,7 @@ extern "C" char sub_1411cc2b0(PathingStreamLoadGame* self /* src: GUESS (medium)
             ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (thread-local block)
             Struct_1411cc2b0_tlsBlock* tlsBlock = (Struct_1411cc2b0_tlsBlock*)tls[g_tls_index];  // src: GUESS (low) (per-thread data)
             // lazy one-time init of the static table, guarded by a once-flag
-            if (*(int*)ResolveHashedRefObject_guard > tlsBlock->unk2A08) {
+            if (*(int*)ResolveHashedRefObject_guard > tlsBlock->initEpoch) {
                 crt_Init_thread_header(ResolveHashedRefObject_guard);
                 if (*(int*)ResolveHashedRefObject_guard == -1) {
                     crt_memset(ResolveHashedRefObject_static_data_2, 0, 0x620);
@@ -94,38 +94,38 @@ extern "C" char sub_1411cc2b0(PathingStreamLoadGame* self /* src: GUESS (medium)
             unsigned long long index = bucketHash & (unsigned)(*(unsigned*)ResolveHashedRefObject_static_ptr - 1);  // src: GUESS (medium) (bucket index)
             Struct_1411cc2b0_entry* entry = (Struct_1411cc2b0_entry*)((char*)(*(char**)ResolveHashedRefObject_static_ptr_3) + 0x18 * index);  // src: GUESS (medium) (hash node)
             if (entry->next) {
-                while (entry->unk00 != hashKey) {
+                while (entry->key != hashKey) {
                     entry = (Struct_1411cc2b0_entry*)entry->next;
                     if ((char*)entry == *(char**)ResolveHashedRefObject_static_ptr_2)
                         goto LABEL_10;
                 }
                 {
-                    char* obj = (char*)entry->unk08;  // src: GUESS (medium) (refcounted value in node)
+                    char* obj = (char*)entry->creator;  // src: GUESS (medium) (refcounted value in node)
                     if (obj)
                         found = (Opaque_1411cc2b0_found*)(*(void* (**)(void*, void*))(*(char**)obj + 8))(obj, *(char**)ResolveHashedRefObject_static_ptr_2);
                 }
             }
         }
     LABEL_10: {
-        void* old = outRef->unk00;  // src: GUESS (medium) (previously held result)
+        void* old = outRef->ref;  // src: GUESS (medium) (previously held result)
         if (found != old) {
             // take a reference on the new object before dropping the old one
             if (found)
-                _InterlockedIncrement((volatile long*)((Struct_1411cc2b0_found*)found)->unk08);
-            outRef->unk00 = found;
+                _InterlockedIncrement((volatile long*)((Struct_1411cc2b0_found*)found)->refCount);
+            outRef->ref = found;
             if (old) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1411cc2b0_found*)old)->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_1411cc2b0_found*)old)->refCount, -1) == 1)
                     ((PolymorphicObject*)old)->DeletingDtor(1);
             }
         }
     }
-        ((IMovementParameters*)outRef->unk00)->Read(self);
+        ((IMovementParameters*)outRef->ref)->Read(self);
         return 1;
     } else {
-        Struct_1411cc2b0_found* old = (Struct_1411cc2b0_found*)outRef->unk00;  // src: GUESS (medium) (previously held result)
+        Struct_1411cc2b0_found* old = (Struct_1411cc2b0_found*)outRef->ref;  // src: GUESS (medium) (previously held result)
         if (old) {
-            outRef->unk00 = 0;
-            if (_InterlockedExchangeAdd((volatile long*)old->unk08, -1) == 1)
+            outRef->ref = 0;
+            if (_InterlockedExchangeAdd((volatile long*)old->refCount, -1) == 1)
                 ((PolymorphicObject*)old)->DeletingDtor(1);
         }
         return 1;

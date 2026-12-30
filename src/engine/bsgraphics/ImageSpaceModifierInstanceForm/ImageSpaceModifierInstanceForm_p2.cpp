@@ -12,7 +12,7 @@ namespace {
 // Struct_1402a3dd0_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402a3dd0_ret {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* form;  // 28  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_1402a3dd0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a3dd0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a3dd0_entry) == 0x10, "Struct_1402a3dd0_entry layout");
 }
@@ -31,8 +31,8 @@ struct Opaque_1402a3dd0_entry;
 namespace {
 // Struct_1402a3dd0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a3dd0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* instance;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a3dd0_node) == 0x10, "Struct_1402a3dd0_node layout");
 }
@@ -64,42 +64,42 @@ void ImageSpaceModifierInstanceForm::Stop() {
     node = (Struct_1402a3dd0_node*)&((TES*)(*(char**)g_tes))->activeImageSpaceModifiers.item;
     if (node == 0) return;
     do {
-        entry = (Opaque_1402a3dd0_entry*)node->unk00;
-        if (entry && vcall138(entry) && ((Struct_1402a3dd0_ret*)(vcall138(entry)))->unk28 == this) {
+        entry = (Opaque_1402a3dd0_entry*)node->instance;
+        if (entry && vcall138(entry) && ((Struct_1402a3dd0_ret*)(vcall138(entry)))->form == this) {
             // hold a ref on the entry while it is unlinked
-            _InterlockedIncrement((volatile long*)((Struct_1402a3dd0_entry*)entry)->unk08);
-            nextNode = (Struct_1402a3dd0_node*)node->unk08;
-            if (nextNode || node->unk00) {
+            _InterlockedIncrement((volatile long*)((Struct_1402a3dd0_entry*)entry)->refCount);
+            nextNode = (Struct_1402a3dd0_node*)node->next;
+            if (nextNode || node->instance) {
                 cur = node;
                 prev = node;
-                while (cur->unk00 != entry) {
+                while (cur->instance != entry) {
                     prev = cur;
-                    cur = (Struct_1402a3dd0_node*)cur->unk08;
+                    cur = (Struct_1402a3dd0_node*)cur->next;
                     if (!cur) goto label20;
                 }
                 if (cur == node) {
                     if (!nextNode) {
-                        obj = (Opaque_1402a3dd0_entry*)node->unk00;
+                        obj = (Opaque_1402a3dd0_entry*)node->instance;
                         if (obj) {
-                            node->unk00 = 0;
+                            node->instance = 0;
                             release_obj(obj);
                         }
                         goto label20;
                     }
-                    node->unk08 = nextNode->unk08;
+                    node->next = nextNode->next;
                     NiPointer_ImageSpaceModifierInstance_assign(node, nextNode);
-                    nextNode->unk08 = 0;
+                    nextNode->next = 0;
                     cur = nextNode;
                 } else {
-                    prev->unk08 = cur->unk08;
-                    cur->unk08 = 0;
+                    prev->next = cur->next;
+                    cur->next = 0;
                 }
                 BSSimpleList_delete_a5460(cur, 1);
             }
         label20:
             release_obj(entry);
         } else {
-            node = (Struct_1402a3dd0_node*)node->unk08;
+            node = (Struct_1402a3dd0_node*)node->next;
         }
     } while (node);
 }

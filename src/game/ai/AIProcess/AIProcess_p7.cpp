@@ -190,8 +190,8 @@ namespace {
 // Struct_1407170b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407170b0_p {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;                 // C8
-    unsigned int unkCC;                 // CC
+    unsigned int stateFlags;                 // C8  src: GUESS (medium)
+    unsigned int moveFlags;                 // CC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407170b0_p) == 0xD0, "Struct_1407170b0_p layout");
 }
@@ -199,7 +199,7 @@ namespace {
 // Struct_1407170b0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407170b0_p_2 {
     unsigned char _pad_0[0x13C];
-    float unk13C;  // 13C
+    float hoverDuration;  // 13C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407170b0_p_2) == 0x140, "Struct_1407170b0_p_2 layout");
 }
@@ -207,7 +207,7 @@ namespace {
 // Struct_1407170b0_rbx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407170b0_rbx {
     unsigned char _pad_0[0x60];
-    unsigned long long unk60;  // 60
+    unsigned long long parentCell;  // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407170b0_rbx) == 0x68, "Struct_1407170b0_rbx layout");
 }
@@ -215,17 +215,17 @@ namespace {
 // Struct_1407170b0_p_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407170b0_p_3 {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float heading;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x8];
     unsigned int unk54;  // 54
     unsigned char _pad_58[0x2B];
-    unsigned char unk83;  // 83
+    unsigned char optionBits;  // 83  src: GUESS (low)
     unsigned char _pad_84[0x7C];
-    unsigned int unk100;  // 100
+    unsigned int riderHandle;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x24];
-    unsigned int unk128;  // 128
+    unsigned int landingTargetHandle;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0xC];
-    int unk138;  // 138
+    int landingMode;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407170b0_p_3) == 0x13C, "Struct_1407170b0_p_3 layout");
 }
@@ -233,8 +233,8 @@ namespace {
 // Struct_1407170b0_p_4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407170b0_p_4 {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407170b0_p_4) == 0x5C, "Struct_1407170b0_p_4 layout");
 }
@@ -242,10 +242,10 @@ namespace {
 // Struct_1407170b0_p_5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407170b0_p_5 {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;  // 100
+    unsigned int riderHandle;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x34];
-    int unk138;                         // 138
-    unsigned int unk13C;                // 13C
+    int landingMode;                         // 138  src: GUESS (low)
+    unsigned int hoverDuration;                // 13C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407170b0_p_5) == 0x140, "Struct_1407170b0_p_5 layout");
 }
@@ -1258,9 +1258,9 @@ void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
     unsigned char hasProcedure = AIProcess_GetReadyForFurniture((char*)this);  // src: GUESS (low)
     RefPtr mountRef;  // src: GUESS (medium)
     bool hasMount = actor->GetMount(&mountRef.p);  // src: GUESS (high)
-    if (hasMount && (((Struct_1407170b0_p*)mountRef.p)->unkC8 & 0x1C0000u) != 0) {
+    if (hasMount && (((Struct_1407170b0_p*)mountRef.p)->stateFlags & 0x1C0000u) != 0) {
         if (Actor_IsInActiveCombat(mountRef.p)) {
-            ((Struct_1407170b0_p*)mountRef.p)->unkCC |= 0x200u;
+            ((Struct_1407170b0_p*)mountRef.p)->moveFlags |= 0x200u;
         } else {
             NiPtr ownerProc;  // src: GUESS (low)
             Actor_GetCurrentPathingRequest(mountRef.p, &ownerProc.p);
@@ -1277,24 +1277,24 @@ void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
                 int pathFlags = useSpecialTarget ? 3 : 0;  // src: GUESS (low)
                 if (ownerProc.p &&
                     (*(int (**)(void*))(*(char**)ownerProc.p + 8))(ownerProc.p) == PathingRequestFlyLand_GetClassType() &&
-                    ((Struct_1407170b0_p_2*)ownerProc.p)->unk13C > 0.0f) {
+                    ((Struct_1407170b0_p_2*)ownerProc.p)->hoverDuration > 0.0f) {
                     TESObjectREFR* targetRef = Actor_FindClosestLandingZone(mountRef.p, mountRef.p + 0x54, true, true);  // src: GUESS (medium)
                     if (targetRef) {
                         NiPtr pkgNode((char*)new structNiPkg());  // src: GUESS (low)
                         {
                             NiPtr lockRef(pkgNode.p);  // src: GUESS (low)
                             Struct_1407170b0_rbx* rbx = (Struct_1407170b0_rbx*)mountRef.p;
-                            unsigned long long rdi = rbx->unk60;  // the cell pointer, full 64 bits
+                            unsigned long long rdi = rbx->parentCell;  // the cell pointer, full 64 bits
                             TESForm* rax = ((TESObjectREFR*)rbx)->GetWorldSpace();
                             ((void (*)(void* a1, void* a2, void* a3, void* a4, void* a5, float a6, void* a7))Actor_BuildRequest_a6330)(rbx, &lockRef.p, &targetRef->data.location, (void*)rdi, rax, -1.0f, nullptr);  // src: GUESS (low)
                         }
                         unsigned int tmp1, tmp2;
-                        ((Struct_1407170b0_p_3*)pkgNode.p)->unk100 = *((TESObjectREFR*)mountRef.p)->GetHandle(&tmp1);
-                        ((Struct_1407170b0_p_3*)pkgNode.p)->unk128 = *targetRef->GetHandle(&tmp2);
-                        ((Struct_1407170b0_p_3*)pkgNode.p)->unk138 = pathFlags;
+                        ((Struct_1407170b0_p_3*)pkgNode.p)->riderHandle = *((TESObjectREFR*)mountRef.p)->GetHandle(&tmp1);
+                        ((Struct_1407170b0_p_3*)pkgNode.p)->landingTargetHandle = *targetRef->GetHandle(&tmp2);
+                        ((Struct_1407170b0_p_3*)pkgNode.p)->landingMode = pathFlags;
                         float heading = targetRef->data.angle.z;
-                        ((Struct_1407170b0_p_3*)pkgNode.p)->unk83 = (((Struct_1407170b0_p_3*)pkgNode.p)->unk83 & 0xF7u) | 4u;
-                        ((Struct_1407170b0_p_3*)pkgNode.p)->unk48 = heading;
+                        ((Struct_1407170b0_p_3*)pkgNode.p)->optionBits = (((Struct_1407170b0_p_3*)pkgNode.p)->optionBits & 0xF7u) | 4u;
+                        ((Struct_1407170b0_p_3*)pkgNode.p)->heading = heading;
                         ((Struct_1407170b0_p_3*)pkgNode.p)->unk54 = 0;
                         {
                             NiPtr pkgRef(pkgNode.p);  // src: GUESS (low)
@@ -1323,8 +1323,8 @@ void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
                                 RefPtr cachedRef;  // src: GUESS (low)
                                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&cachedHandle, &cachedRef.p);
                                 if (cachedRef.p &&
-                                    fabsf(loc.x - ((Struct_1407170b0_p_4*)cachedRef.p)->unk54) < 6144.0f &&
-                                    fabsf(loc.y - ((Struct_1407170b0_p_4*)cachedRef.p)->unk58) < 6144.0f) {
+                                    fabsf(loc.x - ((Struct_1407170b0_p_4*)cachedRef.p)->positionX) < 6144.0f &&
+                                    fabsf(loc.y - ((Struct_1407170b0_p_4*)cachedRef.p)->positionY) < 6144.0f) {
                                     BSPathingLocation_SetLocation((char*)&loc, cachedRef.p + 0x54);
                                     found = true;
                                 }
@@ -1349,14 +1349,14 @@ void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
                         {
                             NiPtr lockRef2(pkgNode2.p);  // src: GUESS (low)
                             Struct_1407170b0_rbx* rbx = (Struct_1407170b0_rbx*)mountRef.p;
-                            unsigned long long rdi = rbx->unk60;  // the cell pointer, full 64 bits
+                            unsigned long long rdi = rbx->parentCell;  // the cell pointer, full 64 bits
                             TESWorldSpace* rax = ((TESObjectREFR*)rbx)->GetWorldSpace();  // src: GUESS (confidence: medium) (read off the code: rax -> TESWorldSpace)
                             ((void (*)(void* a1, void* a2, void* a3, void* a4, void* a5, float a6, void* a7))Actor_BuildRequest_a6330)(rbx, &lockRef2.p, &loc, (void*)rdi, rax, -1.0f, nullptr);  // src: GUESS (low)
                         }
                         unsigned int outFlags;  // src: GUESS (low)
-                        ((Struct_1407170b0_p_5*)pkgNode2.p)->unk100 = *((TESObjectREFR*)mountRef.p)->GetHandle(&outFlags);
-                        ((Struct_1407170b0_p_5*)pkgNode2.p)->unk138 = pathFlags;
-                        ((Struct_1407170b0_p_5*)pkgNode2.p)->unk13C = 0x7F7FFFFFu;
+                        ((Struct_1407170b0_p_5*)pkgNode2.p)->riderHandle = *((TESObjectREFR*)mountRef.p)->GetHandle(&outFlags);
+                        ((Struct_1407170b0_p_5*)pkgNode2.p)->landingMode = pathFlags;
+                        ((Struct_1407170b0_p_5*)pkgNode2.p)->hoverDuration = 0x7F7FFFFFu;
                         {
                             NiPtr pkgRef2(pkgNode2.p);  // src: GUESS (low)
                             ((bool (*)(char* self, char** param_2))Actor_SetPathfindingGoal_a56b0)(mountRef.p, &pkgRef2.p);  // src: GUESS (low)
@@ -1369,7 +1369,7 @@ void AIProcess::UpdateMountPathPackage(Actor* actor /* src: GUESS (high) */) {
         Actor_Dismount(actor, 0);
         this->AddToProcedureIndexRunning(actor, 1);
         if (mountRef.p) {
-            ((Struct_1407170b0_p*)mountRef.p)->unkCC &= ~0x200u;
+            ((Struct_1407170b0_p*)mountRef.p)->moveFlags &= ~0x200u;
         }
     }
 }

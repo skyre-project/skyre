@@ -19,7 +19,7 @@ namespace {
 // Struct_140941ce0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140941ce0_DAT_143230778 {
     unsigned char _pad_0[0x1F8];
-    char* unk1F8;  // 1F8
+    char* skillData;  // 1F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140941ce0_DAT_143230778) == 0x200, "Struct_140941ce0_DAT_143230778 layout");
 }
@@ -51,10 +51,10 @@ extern "C" void* sub_140941ce0(Struct_140941ce0_p* comparator /* src: GUESS (hig
     p->unkB8 = 0;
     p->unkC0 = 0;
     p->unk1C8 = 0;
-    p->unk1D0 = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->unk1F8))->unk12C;
-    p->unk1D4 = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->unk1F8))->unk130;
-    p->unk1D8 = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->unk1F8))->unk150;
-    p->unk1DC = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->unk1F8))->unk138;
+    p->unk1D0 = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->skillData))->unk12C;
+    p->unk1D4 = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->skillData))->unk130;
+    p->unk1D8 = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->skillData))->unk150;
+    p->unk1DC = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->skillData))->unk138;
     crt_memset(&p->unkC8, 0, 0x100);
     return comparator;
 }

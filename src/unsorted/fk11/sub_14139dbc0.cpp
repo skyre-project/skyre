@@ -10,8 +10,8 @@ namespace {
 // Struct_14139dbc0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14139dbc0_dst_2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x210];         // A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char message[0x210];         // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char details[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14139dbc0_dst_2) == 0x2B8, "Struct_14139dbc0_dst_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14139dbc0_d1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139dbc0_d1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139dbc0_d1) == 0x10, "Struct_14139dbc0_d1 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14139dbc0_d2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139dbc0_d2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139dbc0_d2) == 0x10, "Struct_14139dbc0_d2 layout");
 }
@@ -47,8 +47,8 @@ namespace {
 // Struct_14139dbc0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139dbc0_dst {
     unsigned char _pad_0[0x98];
-    int unk98;                          // 98
-    int unk9C;                          // 9C
+    int status;                          // 98  src: GUESS (medium)
+    int code;                          // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139dbc0_dst) == 0xA0, "Struct_14139dbc0_dst layout");
 }
@@ -58,8 +58,8 @@ static_assert(sizeof(Struct_14139dbc0_dst) == 0xA0, "Struct_14139dbc0_dst layout
 namespace {
 // Struct_14139dbc0_pSpan: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14139dbc0_pSpan {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139dbc0_pSpan) == 0x10, "Struct_14139dbc0_pSpan layout");
 }
@@ -128,8 +128,8 @@ extern "C" __int64 sub_14139dbc0(Struct_14139dbc0_a1* client /* src: GUESS (medi
     accum.buf[0] = 0;
     u64 curLen = 0;
 
-    const char* cur = (const char*)pSpan->unk00;
-    const char* end = cur + pSpan->unk08;
+    const char* cur = (const char*)pSpan->text;
+    const char* end = cur + pSpan->length;
     bool esc = false;
 
     while (cur != end) {
@@ -180,18 +180,18 @@ extern "C" __int64 sub_14139dbc0(Struct_14139dbc0_a1* client /* src: GUESS (medi
         GuardRec tmp(v_c, v_10, accum.buf, curLen);
 
         Struct_14139dbc0_dst* dst = (Struct_14139dbc0_dst*)client->unk23028;
-        dst->unk98 = tmp.rec.f0;
-        dst->unk9C = tmp.rec.f4;
+        dst->status = tmp.rec.f0;
+        dst->code = tmp.rec.f4;
 
-        Struct_14139dbc0_d1* firstBuf = (Struct_14139dbc0_d1*)((Struct_14139dbc0_dst_2*)dst)->unkA0;
-        firstBuf->unk08 = 0;
+        Struct_14139dbc0_d1* firstBuf = (Struct_14139dbc0_d1*)((Struct_14139dbc0_dst_2*)dst)->message;
+        firstBuf->length = 0;
         ((char*)firstBuf)[0x10] = 0;
         FixedString_Append_8baf0((char*)firstBuf, tmp.rec.s1.buf, tmp.rec.s1.len);
         tmp.rec.s1.len = 0;
         tmp.rec.s1.buf[0] = 0;
 
-        Struct_14139dbc0_d2* secondBuf = (Struct_14139dbc0_d2*)((Struct_14139dbc0_dst_2*)dst)->unk2B0;
-        secondBuf->unk08 = 0;
+        Struct_14139dbc0_d2* secondBuf = (Struct_14139dbc0_d2*)((Struct_14139dbc0_dst_2*)dst)->details;
+        secondBuf->length = 0;
         ((char*)secondBuf)[0x10] = 0;
         FixedString_Append_8baf0((char*)secondBuf, tmp.rec.s2.buf, tmp.rec.s2.len);
     }

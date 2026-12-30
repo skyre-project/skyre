@@ -11,7 +11,7 @@ namespace {
 // Struct_1407a3560_freeSlot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3560_freeSlot {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* mappedValue;                        // 08  src: GUESS (medium)
     long long nxt;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407a3560_freeSlot) == 0x18, "Struct_1407a3560_freeSlot layout");
@@ -21,9 +21,9 @@ namespace {
 // Struct_1407a3560_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a3560_slot {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int keyHigh;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int mappedValueHigh;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407a3560_slot) == 0x10, "Struct_1407a3560_slot layout");
 }
@@ -80,16 +80,16 @@ extern "C" unsigned long long sub_1407a3560(Struct_1407a3560* self /* src: GUESS
                         long long nxt = slot[2];  // src: GUESS (medium) saved chain link
                         BSFixedString_ctor_b1040(freeSlot, key);
                         ret = (long long*)(*value);
-                        freeSlot->unk08 = ret;
+                        freeSlot->mappedValue = ret;
                         freeSlot->nxt = nxt;
                         slot[2] = (long long)freeSlot;
                     } else {
                         long long* pred;  // src: GUESS (medium) predecessor in displaced chain
                         for (pred = (long long*)squatterHome[2]; pred != slot; pred = (long long*)pred[2])
                             squatterHome = pred;
-                        unsigned savedHash = ((Struct_1407a3560_slot*)slot)->unk04;  // src: GUESS (low) saved key word
+                        unsigned savedHash = ((Struct_1407a3560_slot*)slot)->keyHigh;  // src: GUESS (low) saved key word
                         long long savedSlotValue = slot[1];  // src: GUESS (low) saved value
-                        unsigned savedProbe = ((Struct_1407a3560_slot*)slot)->unk0C;  // src: GUESS (low) saved key word
+                        unsigned savedProbe = ((Struct_1407a3560_slot*)slot)->mappedValueHigh;  // src: GUESS (low) saved key word
                         *(unsigned*)freeSlot = (int)*slot;
                         ((unsigned*)freeSlot)[1] = savedHash;
                         ((unsigned*)freeSlot)[2] = (int)savedSlotValue;

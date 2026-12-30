@@ -35,8 +35,8 @@ namespace {
 // Struct_14054b580_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054b580_ctx {
     unsigned long long table;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    Struct_14054b580_unk10* unk10;      // 10
+    unsigned long long entries;           // 08  src: GUESS (medium)
+    Struct_14054b580_unk10* graph;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054b580_ctx) == 0x18, "Struct_14054b580_ctx layout");
 }
@@ -45,13 +45,13 @@ namespace {
 // Struct_14054b580_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054b580_self {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int capacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* graphs;                        // 48  src: GUESS (medium)
     unsigned int count;                 // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned long unkA0;  // A0
+    unsigned long lock;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054b580_self) == 0xA8, "Struct_14054b580_self layout");
 }
@@ -126,13 +126,13 @@ struct ScatterTable {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14054b580(Struct_14054b580_self* self /* src: GUESS (high) */, Struct_14054b580_ctxPtr* ctxPtr /* src: GUESS (low) */) {
     TagScope tag(0x3A);
-    SpinLockGuard guard((volatile unsigned long*)&self->unkA0);
+    SpinLockGuard guard((volatile unsigned long*)&self->lock);
 
     unsigned count = self->count;
     for (unsigned i = 0; i < count; ++i) {
-        void** base = &self->unk48;
-        if (self->unk40 >= 0) {
-            base = (void**)self->unk48;
+        void** base = &self->graphs;
+        if (self->capacity >= 0) {
+            base = (void**)self->graphs;
         }
         Struct_14054b580_ctxPtr* slot = (Struct_14054b580_ctxPtr*)&base[i];  // src: GUESS (medium)
         if (slot->context) {
@@ -157,16 +157,16 @@ extern "C" void sub_14054b580(Struct_14054b580_self* self /* src: GUESS (high) *
                                     uint8_t hasLegCastResults = 0;  // src: GUESS (low)
 
                                     // Query three flags through the object's virtual getter (slot 0x90).
-                                    char* vobj = (char*)(ctx->unk10)->unk38;  // src: GUESS (medium)
+                                    char* vobj = (char*)(ctx->graph)->unk38;  // src: GUESS (medium)
                                     (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strbIsSynced, &isSynced);
 
-                                    vobj = (char*)(ctx->unk10)->unk38;
+                                    vobj = (char*)(ctx->graph)->unk38;
                                     (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strFootIKEnable, &isFootIkEnabled);
 
-                                    vobj = (char*)(ctx->unk10)->unk38;
+                                    vobj = (char*)(ctx->graph)->unk38;
                                     (*(void(__fastcall**)(void*, void*, uint8_t*))(*(char**)vobj + 0x90))(vobj, g_strbLegCastResults, &hasLegCastResults);
 
-                                    char* arr = *(char**)ctx->unk08;  // src: GUESS (medium)
+                                    char* arr = *(char**)ctx->entries;  // src: GUESS (medium)
                                     size_t off = (size_t)idx * 0x38;  // src: GUESS (medium)  // 0x38-byte records
                                     *(uint8_t*)(arr + off + 0x2F) = isSynced;
                                     *(uint8_t*)(arr + off + 0x30) = isFootIkEnabled;

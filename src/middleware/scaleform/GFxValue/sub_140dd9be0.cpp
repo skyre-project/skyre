@@ -23,9 +23,9 @@ namespace {
 // Struct_140dd9be0_s2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd9be0_s2 {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned int bufferPos;                 // 4C  src: GUESS (medium)
+    unsigned int bufferedSize;                 // 50  src: GUESS (medium)
+    unsigned int filePos;                 // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd9be0_s2) == 0x58, "Struct_140dd9be0_s2 layout");
 }
@@ -36,7 +36,7 @@ struct Struct_140dd9be0_a1 {
     unsigned char _pad_0[0x20];
     char unk20;  // 20
     unsigned char _pad_21[0x7];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char buttonRecords[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long count;           // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
     unsigned char ButtonActions_Data[0x8];           // 40  src: SHAPE (embedded object: address only)
@@ -143,7 +143,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
     if (tagType == 7) {
         InitRecord(&rec);
         if (GFxButtonRecord_Read(&rec, (char*)process, 7, 0)) {
-            SkyArr32* arr = (SkyArr32*)&buttonDef->unk28;
+            SkyArr32* arr = (SkyArr32*)&buttonDef->buttonRecords;
             do {
                 unsigned long long count = buttonDef->count;
                 unsigned int idx = 0;
@@ -202,7 +202,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
         Struct_140dd9be0_s2* s2 = (Struct_140dd9be0_s2*)(char*)process->pAltStream;
         if (!s2)
             s2 = (Struct_140dd9be0_s2*)&process->ProcessInfo_Stream___vftable;
-        unsigned int actionLength = s2->unk50 - s2->unk54 - s2->unk4C + tagEndPosition;
+        unsigned int actionLength = s2->bufferedSize - s2->filePos - s2->bufferPos + tagEndPosition;
         GFxButtonAction_Read(actArr->data - 0x20 + (actArr->size << 5), (char*)s2, 7, actionLength);
     } else if (tagType == 0x11) {
         SkipButtonSoundDef((char*)process);
@@ -215,7 +215,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
         int offsetPos = (int)(skipOffset - 2) + (stream->unk54 - stream->unk50 + (int)stream->unk4C);
         InitRecord(&rec);
         if (GFxButtonRecord_Read(&rec, (char*)process, 0x22, 0)) {
-            SkyArr32* arr = (SkyArr32*)&buttonDef->unk28;
+            SkyArr32* arr = (SkyArr32*)&buttonDef->buttonRecords;
             do {
                 unsigned long long count = buttonDef->count;
                 unsigned int idx = 0;

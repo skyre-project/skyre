@@ -6,9 +6,9 @@ namespace {
 // Struct_141492d30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492d30_node {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* parent;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int variableInfo;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141492d30_node) == 0x28, "Struct_141492d30_node layout");
@@ -46,11 +46,11 @@ static_assert(sizeof(Blk) == 0x20, "retail size");
 extern "C" void sub_141492d30(char* head /* src: GUESS (medium) */, Struct_141492d30_out* out /* src: GUESS (medium) */, unsigned bits /* src: GUESS (low) */) {
     unsigned count = 0;  // src: GUESS (medium) summed element count
     Struct_141492d30_node* node = (Struct_141492d30_node*)head;  // src: GUESS (high) chain cursor
-    for (; node; node = (Struct_141492d30_node*)node->unk10) {
-        bits = node->unk20 & 3;
-        if ((*(unsigned char*)&node->unk20 & 3) != 3)
+    for (; node; node = (Struct_141492d30_node*)node->parent) {
+        bits = node->variableInfo & 3;
+        if ((*(unsigned char*)&node->variableInfo & 3) != 3)
             break;
-        count = ((node->unk20 >> 8) & 0x3ff) + count;
+        count = ((node->variableInfo >> 8) & 0x3ff) + count;
     }
     Blk temp;  // src: GUESS (medium) scratch block
     BSScript_MemberArrayBuilderFunctor_ctor(&temp, count, bits, node);

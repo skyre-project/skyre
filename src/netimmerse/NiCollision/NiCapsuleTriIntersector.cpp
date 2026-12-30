@@ -13,8 +13,8 @@ namespace {
 // Struct_140f466d0_origin: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f466d0_origin {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f466d0_origin) == 0xC, "Struct_140f466d0_origin layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140f466d0_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f466d0_shape {
     unsigned char _pad_0[0x3C];
-    float unk3C;  // 3C
+    float radius;  // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f466d0_shape) == 0x40, "Struct_140f466d0_shape layout");
 }
@@ -76,25 +76,25 @@ NiCapsuleTriIntersector* NiCapsuleTriIntersector::Construct(char* shape /* src: 
     this->tri.unk1C = g_HighProcessData_ctor_float;
     this->tri.unk20 = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->tri.unk00 = *(unsigned*)origin;
-    *(unsigned int*)&this->tri.unk04 = ((Struct_140f466d0_origin*)origin)->unk04;
-    *(unsigned int*)&this->tri.unk08 = ((Struct_140f466d0_origin*)origin)->unk08;
+    *(unsigned int*)&this->tri.unk04 = ((Struct_140f466d0_origin*)origin)->y;
+    *(unsigned int*)&this->tri.unk08 = ((Struct_140f466d0_origin*)origin)->z;
     float pointAx /* src: GUESS (low) */ = *(float*)pointA;
     *(unsigned int*)&this->tri.unk0C = *(unsigned*)pointA;
-    *(unsigned int*)&this->tri.unk10 = ((Struct_140f466d0_origin*)pointA)->unk04;
-    *(unsigned int*)&this->tri.unk14 = ((Struct_140f466d0_origin*)pointA)->unk08;
+    *(unsigned int*)&this->tri.unk10 = ((Struct_140f466d0_origin*)pointA)->y;
+    *(unsigned int*)&this->tri.unk14 = ((Struct_140f466d0_origin*)pointA)->z;
     float savedZ /* src: GUESS (low) */ = this->tri.unk14;
     this->tri.unk0C = pointAx - *origin;
     this->tri.unk10 = this->tri.unk10 - origin[1];
     this->tri.unk14 = savedZ - origin[2];
     float pointBx /* src: GUESS (low) */ = *(float*)pointB;
     *(unsigned int*)&this->tri.unk18 = *(unsigned*)pointB;
-    *(unsigned int*)&this->tri.unk1C = ((Struct_140f466d0_origin*)pointB)->unk04;
-    *(unsigned int*)&this->tri.unk20 = ((Struct_140f466d0_origin*)pointB)->unk08;
+    *(unsigned int*)&this->tri.unk1C = ((Struct_140f466d0_origin*)pointB)->y;
+    *(unsigned int*)&this->tri.unk20 = ((Struct_140f466d0_origin*)pointB)->z;
     float savedZ2 /* src: GUESS (low) */ = this->tri.unk20;
     this->tri.unk18 = pointBx - *origin;
     this->tri.unk1C = this->tri.unk1C - origin[1];
     this->tri.unk20 = savedZ2 - origin[2];
-    float shapeExtent /* src: GUESS (low) */ = ((Struct_140f466d0_shape*)shape)->unk3C;
+    float shapeExtent /* src: GUESS (low) */ = ((Struct_140f466d0_shape*)shape)->radius;
     ((Struct_140f466d0_this*)this)->unk70 = 0x7F7FFFFFu;  // FLT_MAX sentinel
     ((Struct_140f466d0_this*)this)->unk74 = 0x7F7FFFFFu;  // FLT_MAX sentinel
     this->invRadiusSqr = kFloat_1_copy10 / (shapeExtent * shapeExtent);

@@ -17,8 +17,8 @@ namespace {
 // Struct_1409b46e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b46e0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* mappedRef;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b46e0_entry) == 0x18, "Struct_1409b46e0_entry layout");
 }
@@ -27,11 +27,11 @@ namespace {
 // Struct_1409b46e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b46e0_p {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;  // 54
+    unsigned int capacity;  // 54  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    char* unk60;  // 60
+    char* sentinel;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    char* unk70;  // 70
+    char* entries;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b46e0_p) == 0x78, "Struct_1409b46e0_p layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1409b46e0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b46e0_p_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* nameRecord;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b46e0_p_2) == 0x18, "Struct_1409b46e0_p_2 layout");
 }
@@ -114,11 +114,11 @@ extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
     bool found1 = false;
     if (table1) {
         Struct_1409b46e0_entry* entry = &((Struct_1409b46e0_entry*)table1)[(hash1 & (self->unk7C - 1))];
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             char* sentinel = (char*)self->unk88;
             do {
                 if (*(unsigned int*)entry == key1) {
-                    char* val = entry->unk08;
+                    char* val = entry->mappedRef;
                     if (val) {
                         _InterlockedIncrement((volatile long*)val);
                         char* old = primaryRef.p;
@@ -128,7 +128,7 @@ extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
                     }
                     break;
                 }
-                entry = (Struct_1409b46e0_entry*)*(char**)&entry->unk10;
+                entry = (Struct_1409b46e0_entry*)*(char**)&entry->next;
             } while ((char*)entry != sentinel);
         }
     }
@@ -139,20 +139,20 @@ extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
     if (found1) {
         unsigned int hash2;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash2, key2);
-        char* table2 = ((Struct_1409b46e0_p*)primaryRef.p)->unk70;
+        char* table2 = ((Struct_1409b46e0_p*)primaryRef.p)->entries;
         if (table2) {
-            Struct_1409b46e0_entry* entry = &((Struct_1409b46e0_entry*)table2)[(hash2 & (((Struct_1409b46e0_p*)primaryRef.p)->unk54 - 1))];
-            if (entry->unk10 != nullptr) {
-                char* sentinel = ((Struct_1409b46e0_p*)primaryRef.p)->unk60;
+            Struct_1409b46e0_entry* entry = &((Struct_1409b46e0_entry*)table2)[(hash2 & (((Struct_1409b46e0_p*)primaryRef.p)->capacity - 1))];
+            if (entry->next != nullptr) {
+                char* sentinel = ((Struct_1409b46e0_p*)primaryRef.p)->sentinel;
                 do {
                     if (*(unsigned int*)entry == key2) {
-                        char* val = entry->unk08;
+                        char* val = entry->mappedRef;
                         if (val) {
                             _InterlockedIncrement((volatile long*)val);
                             char* old = secondaryRef.p;
                             secondaryRef.p = val;
                             BSTSmartPointerIntrusiveRefCount_Release(old);
-                            Struct_1409b46e0_inner* inner = (Struct_1409b46e0_inner*)((Struct_1409b46e0_p_2*)secondaryRef.p)->unk10;
+                            Struct_1409b46e0_inner* inner = (Struct_1409b46e0_inner*)((Struct_1409b46e0_p_2*)secondaryRef.p)->nameRecord;
                             if (inner) {
                                 res = true;
                                 src1 = (char**)&inner->unk08;
@@ -161,7 +161,7 @@ extern "C" bool sub_1409b46e0(Struct_1409b4500* self /* src: GUESS (medium) */,
                         }
                         break;
                     }
-                    entry = (Struct_1409b46e0_entry*)*(char**)&entry->unk10;
+                    entry = (Struct_1409b46e0_entry*)*(char**)&entry->next;
                 } while ((char*)entry != sentinel);
             }
         }
@@ -173,7 +173,7 @@ copy_first:
 
     char** src2;
     if (res) {
-        src2 = (char**)(((Struct_1409b46e0_p_2*)secondaryRef.p)->unk10 + 0x10);
+        src2 = (char**)(((Struct_1409b46e0_p_2*)secondaryRef.p)->nameRecord + 0x10);
     } else {
         src2 = (char**)GetEmptyUserEvent();
     }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140ad4560_context: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad4560_context {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140ad4560_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad4560_x50 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* footIkInfo;  // 40  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140ad4560_qo: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad4560_qo {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char rotation[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -35,14 +35,14 @@ namespace {
 // Struct_140ad4560_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad4560_unk10 {
     unsigned char _pad_0[0x4C];
-    short unk4C;  // 4C
+    short boneIndex;  // 4C  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ad4560_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad4560_unk28_el {
-    unsigned char unk00;  // 00
+    unsigned char boneFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x3];
 };
 static_assert(sizeof(Struct_140ad4560_unk28_el) == 0x4, "Struct_140ad4560_unk28_el layout");
@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140ad4560_unk28_el) == 0x4, "Struct_140ad4560_unk28_
 namespace {
 // Struct_140ad4560_unk18_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad4560_unk18_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_140ad4560_unk18_el) == 0x30, "Struct_140ad4560_unk18_el layout");
@@ -61,7 +61,7 @@ namespace {
 // Struct_140ad4560_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad4560_r {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad4560_r) == 0x18, "Struct_140ad4560_r layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140ad4560_xf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad4560_xf {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad4560_xf) == 0x18, "Struct_140ad4560_xf layout");
 }
@@ -79,8 +79,8 @@ namespace {
 // Struct_140ad4560_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad4560_v9 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x58];          // 30  src: SHAPE (embedded object: address only)
-    char* unk88;                        // 88
+    unsigned char localUpAxis[0x58];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* legInfo;                        // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad4560_v9) == 0x90, "Struct_140ad4560_v9 layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_140ad4560_a6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad4560_a6 {
     unsigned char _pad_0[0x24];
-    float unk24;  // 24
+    float tiltGain;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad4560_a6) == 0x28, "Struct_140ad4560_a6 layout");
 }
@@ -134,14 +134,14 @@ inline __m128 normalize3(__m128 v) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ad4560(void* self, long long* context, Struct_140ad84b0** output, Struct_140aa0a10* pose, const __m128* upVector, Struct_140ad4560_a6* gains) {
     (void)self;
-    Struct_140ad4560_v9* footIkInfo = (Struct_140ad4560_v9*)((Struct_140ad4560_x50*)(((Struct_140ad4560_context*)(*context))->unk50))->unk40;
-    Struct_140ad2300* unk88 = (Struct_140ad2300*)footIkInfo->unk88;
+    Struct_140ad4560_v9* footIkInfo = (Struct_140ad4560_v9*)((Struct_140ad4560_x50*)(((Struct_140ad4560_context*)(*context))->setup))->footIkInfo;
+    Struct_140ad2300* unk88 = (Struct_140ad2300*)footIkInfo->legInfo;
     long long unk18 = unk88->unk18;
-    if (!(0.0f < gains->unk24))
+    if (!(0.0f < gains->tiltGain))
         return;
     Struct_140ad84b0* qo = *output;
-    __m128 footDir = *(const __m128*)&footIkInfo->unk30;
-    __m128 worldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->unk14))->unk10[0];
+    __m128 footDir = *(const __m128*)&footIkInfo->localUpAxis;
+    __m128 worldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->unk14))->rotation[0];
     // note: argument order of the first rotation is (v13 applied on footDir) with the plain cross a x b
     __m128 w13 = sh<0xff>(worldRotation);
     __m128 c1 = _mm_sub_ps(_mm_mul_ps(sh<0xc9>(worldRotation), sh<0xd2>(footDir)), _mm_mul_ps(sh<0xd2>(worldRotation), sh<0xc9>(footDir)));
@@ -159,17 +159,17 @@ extern "C" void sub_140ad4560(void* self, long long* context, Struct_140ad84b0**
     long long cnt = unk18;
     long long off = 0;
     for (; cnt > 0; --cnt, off += 0x60) {
-        int idx = ((Struct_140ad4560_unk10*)((char*)unk88->unk10 + off))->unk4C;
+        int idx = ((Struct_140ad4560_unk10*)((char*)unk88->unk10 + off))->boneIndex;
         Struct_140ad4560_xf* xf;
-        if (((Struct_140ad4560_unk28_el*)pose->unk28)[idx].unk00 & 2)
+        if (((Struct_140ad4560_unk28_el*)pose->unk28)[idx].boneFlags & 2)
             xf = (Struct_140ad4560_xf*)hkaPose_calculateBoneModelSpace(pose, idx);
         else
-            xf = (Struct_140ad4560_xf*)((Struct_140ad4560_unk18_el*)pose->unk18)[idx].unk00;
+            xf = (Struct_140ad4560_xf*)((Struct_140ad4560_unk18_el*)pose->unk18)[idx].transform;
         __m128 tiltValue = tiltRotation;
-        __m128 pelvisRotation = *(const __m128*)&xf->unk10;
+        __m128 pelvisRotation = *(const __m128*)&xf->rotation;
         __m128 pelvisScalar = sh<0xff>(pelvisRotation);
         qo = *output;
-        __m128 reloadedWorldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->unk14))->unk10[0];
+        __m128 reloadedWorldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->unk14))->rotation[0];
         __m128 worldScalar = sh<0xff>(reloadedWorldRotation);
         __m128 scaledPelvis = _mm_mul_ps(sh<0>(worldScalar), pelvisRotation);
         __m128 crossVector = _mm_sub_ps(_mm_mul_ps(sh<0xd2>(pelvisRotation), sh<0xc9>(reloadedWorldRotation)), _mm_mul_ps(sh<0xc9>(pelvisRotation), sh<0xd2>(reloadedWorldRotation)));
@@ -202,11 +202,11 @@ extern "C" void sub_140ad4560(void* self, long long* context, Struct_140ad84b0**
                 ang = acosf_a98fa(wabs);
             else
                 ang = (wabs > 0.0f) ? 0.0f : F(kFloat_3p141593);
-            ang = ang * F(kFloat_2_copy2) * gains->unk24;
+            ang = ang * F(kFloat_2_copy2) * gains->tiltGain;
             __m128 hipRotation;
             hkQuaternion_setAxisAngle((float*)&hipRotation, &axis, ang);
             Struct_140ad4560_r* r = (Struct_140ad4560_r*)hkaPose_accessBoneLocalSpace(pose, idx);
-            __m128 boneRotation = *(const __m128*)&r->unk10;
+            __m128 boneRotation = *(const __m128*)&r->rotation;
             __m128 hipScalar = sh<0xff>(hipRotation);
             __m128 boneScalar = sh<0xff>(boneRotation);
             __m128 rotationProducts = _mm_mul_ps(hipRotation, boneRotation);
@@ -215,7 +215,7 @@ extern "C" void sub_140ad4560(void* self, long long* context, Struct_140ad84b0**
                            _mm_mul_ps(sh<0>(boneScalar), hipRotation)),
                 _mm_mul_ps(sh<0>(hipScalar), boneRotation));
             __m128 newDot = _mm_set1_ps(sum3(rotationProducts));
-            *(__m128*)&r->unk10 = _mm_shuffle_ps(newVectorPart, _mm_unpackhi_ps(newVectorPart, _mm_sub_ps(rotationProducts, newDot)), 0xc4);
+            *(__m128*)&r->rotation = _mm_shuffle_ps(newVectorPart, _mm_unpackhi_ps(newVectorPart, _mm_sub_ps(rotationProducts, newDot)), 0xc4);
         }
     }
 }

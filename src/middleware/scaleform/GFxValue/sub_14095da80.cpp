@@ -11,9 +11,9 @@ namespace {
 // Struct_14095da80_box: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095da80_box {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    char* textData;                        // 10  src: GUESS (medium)
+    unsigned short textLength;               // 18  src: GUESS (medium)
+    unsigned short textCapacity;               // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14095da80_box) == 0x20, "Struct_14095da80_box layout");
@@ -23,10 +23,10 @@ namespace {
 // Struct_14095da80_DAT_143258218: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14095da80_DAT_143258218 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char buttonTexts[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int warningType;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0xC];
-    unsigned int unk48;  // 48
+    unsigned int menuDepth;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14095da80_DAT_143258218) == 0x4C, "Struct_14095da80_DAT_143258218 layout");
 }
@@ -84,22 +84,22 @@ extern "C" void sub_14095da80() {
     g_pMessageBoxData = box;
 
     unsigned int len = 0xF;
-    char* oldData = ((Struct_14095da80_box*)box)->unk10;
-    unsigned int cap = ((Struct_14095da80_box*)box)->unk1A;
+    char* oldData = ((Struct_14095da80_box*)box)->textData;
+    unsigned int cap = ((Struct_14095da80_box*)box)->textCapacity;
     char* curData = oldData;
     char* newData = oldData;
     unsigned long long allocSize = 0x10;
 
     if ((uint16_t)cap < 0x10u) {
         char* p = (char*)MMAlloc(allocSize);
-        ((Struct_14095da80_box*)box)->unk10 = p;
+        ((Struct_14095da80_box*)box)->textData = p;
         unsigned int newCap = p ? (unsigned int)allocSize : 0;
-        ((Struct_14095da80_box*)box)->unk1A = newCap;
+        ((Struct_14095da80_box*)box)->textCapacity = newCap;
         unsigned int effCap = allocSize;
         if (newCap < (unsigned int)allocSize)
             effCap = newCap;
         cap = newCap;
-        curData = ((Struct_14095da80_box*)box)->unk10;
+        curData = ((Struct_14095da80_box*)box)->textData;
         newData = curData;
         if (effCap <= 0xF)
             len = effCap - 1;
@@ -107,7 +107,7 @@ extern "C" void sub_14095da80() {
 
     if (curData) {
         if ((uint16_t)cap < 1u) {
-            ((Struct_14095da80_box*)box)->unk18 = 0;
+            ((Struct_14095da80_box*)box)->textLength = 0;
         } else {
             const char* src = "$LoadingNetwork";
             if (curData > src && curData <= src + len) {
@@ -115,20 +115,20 @@ extern "C" void sub_14095da80() {
             } else if (curData != src) {
                 crt_memcpy_s_0c240(curData, (uint16_t)cap, src, len);
             }
-            (((Struct_14095da80_box*)box)->unk10)[len] = 0;
+            (((Struct_14095da80_box*)box)->textData)[len] = 0;
             uint16_t finalLen = 0xFFFF;
             if (len <= 0xFFFF)
                 finalLen = len;
-            ((Struct_14095da80_box*)box)->unk18 = finalLen;
-            newData = ((Struct_14095da80_box*)box)->unk10;
+            ((Struct_14095da80_box*)box)->textLength = finalLen;
+            newData = ((Struct_14095da80_box*)box)->textData;
         }
         if (oldData != newData && oldData) {
             MMFree(oldData);
         }
     }
 
-    BSTArray_AppendStringSlot((long long*)((Struct_14095da80_DAT_143258218*)g_pMessageBoxData)->unk20, sCancel);
-    ((Struct_14095da80_DAT_143258218*)g_pMessageBoxData)->unk38 = 0x19;
+    BSTArray_AppendStringSlot((long long*)((Struct_14095da80_DAT_143258218*)g_pMessageBoxData)->buttonTexts, sCancel);
+    ((Struct_14095da80_DAT_143258218*)g_pMessageBoxData)->warningType = 0x19;
 
     Callback* cb = new Callback();
     Struct_14095d7f0* boxPtr = (Struct_14095d7f0*)g_pMessageBoxData;
@@ -143,6 +143,6 @@ extern "C" void sub_14095da80() {
         }
     }
 
-    ((Struct_14095da80_DAT_143258218*)g_pMessageBoxData)->unk48 = 0xA;
+    ((Struct_14095da80_DAT_143258218*)g_pMessageBoxData)->menuDepth = 0xA;
     MessageBoxMenu_QueueMessage((long long)g_pMessageBoxData);
 }

@@ -20,7 +20,7 @@ namespace {
 // Struct_1408aa950_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aa950_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa950_unk158) == 0x28, "Struct_1408aa950_unk158 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1408aa950_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aa950_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa950_unk6A0) == 0x160, "Struct_1408aa950_unk6A0 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1408aa950_newHandler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa950_newHandler {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa950_newHandler) == 0xC, "Struct_1408aa950_newHandler layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1408aa950_newPath: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa950_newPath {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa950_newPath) == 0xC, "Struct_1408aa950_newPath layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1408aa950_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408aa950_mgr {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa950_mgr) == 0x160, "Struct_1408aa950_mgr layout");
 }
@@ -69,9 +69,9 @@ namespace {
 // Struct_1408aa950_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa950_elem {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa950_elem) == 0x60, "Struct_1408aa950_elem layout");
 }
@@ -79,9 +79,9 @@ namespace {
 // Struct_1408aa950_subctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa950_subctx {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float optimalRange;  // 1A0  src: GUESS (low)
     unsigned char _pad_1A4[0x4];
-    float unk1A8;  // 1A8
+    float avoidRadius;  // 1A8  src: GUESS (low)
     unsigned char _pad_1AC[0x4];
 };
 static_assert(sizeof(Struct_1408aa950_subctx) == 0x1B0, "Struct_1408aa950_subctx layout");
@@ -92,7 +92,7 @@ struct Struct_1408aa950_ctx {
     unsigned char _pad_0[0x28];
     unsigned int actorHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* actor;  // D0  src: GUESS (low)
 };
@@ -104,9 +104,9 @@ struct Struct_1408aa950_ctx2 {
     unsigned char _pad_0[0x2C];
     unsigned int targetHandle;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0xC];
-    void* unkD8;  // D8
+    void* cachedTarget;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa950_ctx2) == 0xE0, "Struct_1408aa950_ctx2 layout");
 }
@@ -225,7 +225,7 @@ static_assert(sizeof(Struct_1408aae50_holder) == 0x28, "Struct_1408aae50_holder 
 // Struct_1408aae50_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aae50_manager {
     unsigned char _pad_0[0x158];
-    Struct_1408aae50_holder* unk158;  // 158
+    Struct_1408aae50_holder* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aae50_manager) == 0x160, "Struct_1408aae50_manager layout");
 }
@@ -233,7 +233,7 @@ namespace {
 // Struct_1408aae50_vres: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aae50_vres {
     unsigned char _pad_0[0x83];
-    unsigned char unk83;  // 83
+    unsigned char flags;  // 83  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1408aae50_vres) == 0x88, "Struct_1408aae50_vres layout");
@@ -243,7 +243,7 @@ namespace {
 struct Struct_1408aae50_settings {
     unsigned char _pad_0[0x19C];
     float dist;                       // 19C  src: GUESS (low)
-    float unk1A0;                       // 1A0
+    float optimalRange;                       // 1A0  src: GUESS (low)
     unsigned char _pad_1A4[0x4];
 };
 static_assert(sizeof(Struct_1408aae50_settings) == 0x1A8, "Struct_1408aae50_settings layout");
@@ -252,15 +252,15 @@ namespace {
 // Struct_1408aae50_refCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aae50_refCtx {
     unsigned char _pad_0[0x10];
-    Struct_1408aae50_settings* unk10;  // 10
+    Struct_1408aae50_settings* inventory;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (medium)
+    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* cachedAttacker;                        // D0  src: GUESS (medium)
+    void* cachedTarget;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aae50_refCtx) == 0xE0, "Struct_1408aae50_refCtx layout");
 }
@@ -326,12 +326,12 @@ void CombatBehaviorGroundAttack::Enter() {
 
     Struct_1408aa950_tls* tls = (Struct_1408aa950_tls*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408aa950_mgr* mgr = (Struct_1408aa950_mgr*)tls->mgr;
-    Struct_1408aa950_ctx* ctx = (Struct_1408aa950_ctx*)((Struct_1408aa950_unk158*)mgr->unk158)->unk20;
+    Struct_1408aa950_ctx* ctx = (Struct_1408aa950_ctx*)((Struct_1408aa950_unk158*)mgr->behaviorController)->combatController;
 
     // first query handle: actor ref (inline ptr when handle is 0)
     Actor* actor;  // src: GUESS (medium) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int actorHandle;  // src: GUESS (medium)
-    if (ctx->unkC8 != 0) {
+    if (ctx->cacheCount != 0) {
         actor = (Actor*)ctx->actor;
         actorHandle = 0;
     } else {
@@ -350,12 +350,12 @@ void CombatBehaviorGroundAttack::Enter() {
     }
     Actor* actorSaved = actor;  // src: GUESS (medium)
 
-    Struct_1408aa950_ctx2* ctx2 = (Struct_1408aa950_ctx2*)((Struct_1408aa950_unk158*)mgr->unk158)->unk20;
+    Struct_1408aa950_ctx2* ctx2 = (Struct_1408aa950_ctx2*)((Struct_1408aa950_unk158*)mgr->behaviorController)->combatController;
     // second query handle: target ref
     char* target;  // src: GUESS (medium)
     unsigned int targetHandle;  // src: GUESS (medium)
-    if (ctx2->unkC8 != 0) {
-        target = (char*)ctx2->unkD8;
+    if (ctx2->cacheCount != 0) {
+        target = (char*)ctx2->cachedTarget;
         targetHandle = 0;
     } else {
         targetHandle = ctx2->targetHandle;
@@ -376,9 +376,9 @@ void CombatBehaviorGroundAttack::Enter() {
     if (!actor->IsMountedBy(g_pPlayer) ||
         (pos[0] = NiPoint3_ZERO, pos[1] = g_HighProcessData_ctor_float, pos[2] = g_HighProcessData_ctor_float_2,
          PlayerCharacter_IsValidMountLandingSpot((char*)g_pPlayer, target, pos))) {
-        Struct_1408aa950_subctx* subctx = (Struct_1408aa950_subctx*)*(char**)(*(char**)(((Struct_1408aa950_unk6A0*)tls->mgr)->unk158 + 0x20) + 0x10);
-        float xmm6_val = subctx->unk1A0;
-        float xmm7_val = subctx->unk1A8;
+        Struct_1408aa950_subctx* subctx = (Struct_1408aa950_subctx*)*(char**)(*(char**)(((Struct_1408aa950_unk6A0*)tls->mgr)->behaviorController + 0x20) + 0x10);
+        float xmm6_val = subctx->optimalRange;
+        float xmm7_val = subctx->avoidRadius;
         float xmm8_val = actor->GetBoundRadius();
 
         float pt[6];  // sub_1402f0b70 writes a qword at +0x10
@@ -389,7 +389,7 @@ void CombatBehaviorGroundAttack::Enter() {
         NiRefObject* oldPath = (NiRefObject*)this->path;  // src: GUESS (medium)
         if (((char*)oldPath) != (char*)newPath) {
             if (newPath) {
-                _InterlockedIncrement((volatile long*)&newPath->unk08);
+                _InterlockedIncrement((volatile long*)&newPath->refCount);
                 actor = actorSaved;
                 target = targetSaved;
             }
@@ -440,9 +440,9 @@ void CombatBehaviorGroundAttack::Enter() {
                         Struct_1408aa950_elem* elem = (Struct_1408aa950_elem*)base4[i];
                         float r = Actor_GetBoundRadius(base3[i]);
                         ObstacleData obs2;
-                        obs2.x = elem->unk54;
-                        obs2.y = elem->unk58;
-                        obs2.z = elem->unk5C;
+                        obs2.x = elem->locationX;
+                        obs2.y = elem->locationY;
+                        obs2.z = elem->locationZ;
                         obs2.pad0C = 0;
                         obs2.pad14 = 0;
                         obs2.radius = r + xmm8_val;
@@ -462,7 +462,7 @@ void CombatBehaviorGroundAttack::Enter() {
         NiRefObject* oldHandler = (NiRefObject*)this->disableActionController;  // src: GUESS (medium)
         if (((char*)oldHandler) != (char*)newHandler) {
             if (newHandler) {
-                _InterlockedIncrement((volatile long*)&newHandler->unk08);
+                _InterlockedIncrement((volatile long*)&newHandler->refCount);
             }
             this->disableActionController = newHandler;
             if (oldHandler) {
@@ -483,15 +483,15 @@ void CombatBehaviorGroundAttack::Update() {
     CombatBehaviorGroundAttack* slot /* src: GUESS (low) */ = this;
     ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_1408aae50_manager* manager = (Struct_1408aae50_manager*)tlsData->unk6A0;  // src: GUESS (medium)
-    Struct_1408aae50_refCtx* refCtx = manager->unk158->unk20;  // src: GUESS (medium)
+    Struct_1408aae50_refCtx* refCtx = manager->behaviorController->unk20;  // src: GUESS (medium)
 
     unsigned int handle1;  // src: GUESS (medium)
     Actor* ptr1;  // src: GUESS (medium) (the acting actor: later passed to Actor functions)
-    if (refCtx->unkC8 != 0) {
-        ptr1 = (Actor*)refCtx->unkD0;
+    if (refCtx->cacheCount != 0) {
+        ptr1 = (Actor*)refCtx->cachedAttacker;
         handle1 = 0;
     } else {
-        handle1 = refCtx->unk28;
+        handle1 = refCtx->attackerHandle;
         ptr1 = nullptr;
     }
 
@@ -550,14 +550,14 @@ void CombatBehaviorGroundAttack::Update() {
             }
         } else {
             Struct_1408aae50_manager* manager2 = (Struct_1408aae50_manager*)tlsData->unk6A0;  // src: GUESS (medium)
-            Struct_1408aae50_refCtx* refCtx2 = manager2->unk158->unk20;  // src: GUESS (medium)
+            Struct_1408aae50_refCtx* refCtx2 = manager2->behaviorController->unk20;  // src: GUESS (medium)
             unsigned int handle2;  // src: GUESS (medium)
             TESObjectREFR* ptr2;  // src: GUESS (low) (the path target reference)
-            if (refCtx2->unkC8 != 0) {
-                ptr2 = (TESObjectREFR*)refCtx2->unkD8;
+            if (refCtx2->cacheCount != 0) {
+                ptr2 = (TESObjectREFR*)refCtx2->cachedTarget;
                 handle2 = 0;
             } else {
-                handle2 = refCtx2->unk2C;
+                handle2 = refCtx2->targetHandle;
                 ptr2 = nullptr;
             }
 
@@ -573,11 +573,11 @@ void CombatBehaviorGroundAttack::Update() {
             }
             guard2.ptr = (char*)ptr2;
 
-            Struct_1408aae50_settings* settings = manager2->unk158->unk20->unk10;  // src: GUESS (medium)
+            Struct_1408aae50_settings* settings = manager2->behaviorController->unk20->inventory;  // src: GUESS (medium)
             float dist = settings->dist;  // src: GUESS (medium)
             Actor* actor = (Actor*)guard1.ptr;  // src: GUESS (medium)
             if (CombatUtilities_CalculateDistanceSquared_6a730(actor, ptr2) >= dist * dist) {
-                float param3 = settings->unk1A0;  // src: GUESS (low)
+                float param3 = settings->optimalRange;  // src: GUESS (low)
                 CombatPathT* newObj = CombatPathUtilities_CreatePath_ecc80((char*)actor, (long long)ptr2, param3, 3);  // src: GUESS (medium)
                 CombatPathT* oldObj = (CombatPathT*)slot->path;  // src: GUESS (medium)
                 if (oldObj != newObj) {
@@ -591,7 +591,7 @@ void CombatBehaviorGroundAttack::Update() {
                 }
                 CombatPathT* curObj = (CombatPathT*)slot->path;  // src: GUESS (medium)
                 Struct_1408aae50_vres* vres = (Struct_1408aae50_vres*)((char* (*)(void*))(*(CombatPathT_vtbl**)curObj)->GetRequest)(curObj);  // src: GUESS (low)
-                vres->unk83 = (vres->unk83 & 0xFE) | 2;
+                vres->flags = (vres->flags & 0xFE) | 2;
                 CombatPath_Start((long long*)slot->path);
             }
         }

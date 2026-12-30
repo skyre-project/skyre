@@ -12,7 +12,7 @@ namespace {
 // Struct_140e61a80_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e61a80_i {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int markerNumber;  // 18  src: GUESS (low)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e61a80_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e61a80_unk20 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long instructionTime;  // 08  src: GUESS (medium)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140e61a80_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e61a80_a1_2 {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long markerCount;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e61a80_a1_2) == 0x50, "Struct_140e61a80_a1_2 layout");
 }
@@ -37,8 +37,8 @@ namespace {
 // Struct_140e61a80_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e61a80_v10 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    int unk18;                          // 18
+    char* bufferStats;                        // 10  src: GUESS (medium)
+    int bufferCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e61a80_v10) == 0x20, "Struct_140e61a80_v10 layout");
@@ -52,8 +52,8 @@ struct Struct_140e61a80_v12 {
     int unk14;                          // 14
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
-    char* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    char* instructionTimes;                        // 20  src: GUESS (medium)
+    unsigned long long instructionCount;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e61a80_v12) == 0x30, "Struct_140e61a80_v12 layout");
 }
@@ -130,40 +130,40 @@ extern "C" unsigned long long sub_140e61a80(GFxMovieStats* self, GFile* text, un
     }
 
     if (version >= 6) {
-        v.i = *(int*)&(((Struct_140e61a80_a1_2*)self)->unk48);
+        v.i = *(int*)&(((Struct_140e61a80_a1_2*)self)->markerCount);
         W((char*)text, &v, 4);
-        for (i = 0; i < (((Struct_140e61a80_a1_2*)self)->unk48); ++i) {
+        for (i = 0; i < (((Struct_140e61a80_a1_2*)self)->markerCount); ++i) {
             if (version >= 0xB)
                 writeString((char*)text, (unsigned long long*)(((char**)(*(void**)&self->Markers))[i] + 0x10));
-            v.i = ((Struct_140e61a80_i*)(((char**)(*(void**)&self->Markers))[i]))->unk18;
+            v.i = ((Struct_140e61a80_i*)(((char**)(*(void**)&self->Markers))[i]))->markerNumber;
             W((char*)text, &v, 4);
         }
     }
 
     instructionStats = (Struct_140e61a80_v10*)self->InstructionStats;
-    v.i = instructionStats->unk18;
+    v.i = instructionStats->bufferCount;
     W((char*)text, &v, 4);
-    for (j = 0; j < *(unsigned long long*)&instructionStats->unk18; ++j) {
-        functionStats = (Struct_140e61a80_v12*)((char**)instructionStats->unk10)[j];
+    for (j = 0; j < *(unsigned long long*)&instructionStats->bufferCount; ++j) {
+        functionStats = (Struct_140e61a80_v12*)((char**)instructionStats->bufferStats)[j];
         v.i = functionStats->unk10;
         W((char*)text, &v, 4);
         v.i = functionStats->unk14;
         W((char*)text, &v, 4);
         v.i = functionStats->unk18;
         W((char*)text, &v, 4);
-        v.i = *(int*)&functionStats->unk28;
+        v.i = *(int*)&functionStats->instructionCount;
         W((char*)text, &v, 4);
         k = 0;
-        if (functionStats->unk28) {
+        if (functionStats->instructionCount) {
             unsigned long long off = 0;
             do {
-                v.i = *(int*)(functionStats->unk20 + off);
+                v.i = *(int*)(functionStats->instructionTimes + off);
                 W((char*)text, &v, 4);
-                instructionTime = ((Struct_140e61a80_unk20*)((char*)functionStats->unk20 + off))->unk08;
+                instructionTime = ((Struct_140e61a80_unk20*)((char*)functionStats->instructionTimes + off))->instructionTime;
                 W((char*)text, &instructionTime, 8);
                 ++k;
                 off += 0x10;
-            } while (k < functionStats->unk28);
+            } while (k < functionStats->instructionCount);
         }
     }
 

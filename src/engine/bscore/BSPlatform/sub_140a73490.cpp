@@ -10,8 +10,8 @@ namespace {
 // Struct_140a73490_pairBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a73490_pairBase {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x80];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x8];          // 100  src: SHAPE (embedded object: address only)
+    unsigned char leftChild[0x80];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rightChild[0x8];          // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a73490_pairBase) == 0x108, "Struct_140a73490_pairBase layout");
 }
@@ -20,13 +20,13 @@ namespace {
 // Struct_140a73490_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a73490_dst {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int versionNumber;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x18];          // 50  src: SHAPE (embedded object: address only)
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
+    unsigned char versionText[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char name[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fileNames[0x18];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long modTime;           // 68  src: GUESS (low)
+    unsigned long long context;           // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a73490_dst) == 0x78, "Struct_140a73490_dst layout");
 }
@@ -35,15 +35,15 @@ namespace {
 // Struct_140a73490_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a73490_src {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int versionNumber;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;  // 30
+    unsigned long long versionText;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned long long unk40;  // 40
+    unsigned long long name;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned char unk50[0x18];          // 50  src: SHAPE (embedded object: address only)
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
+    unsigned char fileNames[0x18];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long modTime;           // 68  src: GUESS (low)
+    unsigned long long context;           // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a73490_src) == 0x78, "Struct_140a73490_src layout");
 }
@@ -191,8 +191,8 @@ extern "C" int64_t sub_140a73490(char* recs /* src: GUESS (medium) */,
             Struct_140a73490_pairBase* pairBase = (Struct_140a73490_pairBase*)(recs + (idx << 8));
             bool less;
             {
-                Elem right((char*)&pairBase->unk80);
-                Elem left((char*)&pairBase->unk100);
+                Elem right((char*)&pairBase->leftChild);
+                Elem left((char*)&pairBase->rightChild);
 
                 const char* rightExt = str_Empty_19;
                 for (uint32_t i = 0; i < right.m50.size; ++i) {
@@ -220,17 +220,17 @@ extern "C" int64_t sub_140a73490(char* recs /* src: GUESS (medium) */,
             Struct_140a73490_dst* dst = (Struct_140a73490_dst*)(recs + (hole << 7));
 
             BSPlatform_ContentId_assign(dst, src);
-            dst->unk28 = src->unk28;
+            dst->versionNumber = src->versionNumber;
 
-            const char* str30 = (const char* const)src->unk30;
-            BSString_Set_0d710(&dst->unk30, str30 ? str30 : str_Empty_19, 0);
+            const char* str30 = (const char* const)src->versionText;
+            BSString_Set_0d710(&dst->versionText, str30 ? str30 : str_Empty_19, 0);
 
-            const char* str40 = (const char* const)src->unk40;
-            BSString_Set_0d710(&dst->unk40, str40 ? str40 : str_Empty_19, 0);
+            const char* str40 = (const char* const)src->name;
+            BSString_Set_0d710(&dst->name, str40 ? str40 : str_Empty_19, 0);
 
-            BSTArray_BSFixedString_assign(&src->unk50, &dst->unk50);
-            dst->unk68 = src->unk68;
-            dst->unk70 = src->unk70;
+            BSTArray_BSFixedString_assign(&src->fileNames, &dst->fileNames);
+            dst->modTime = src->modTime;
+            dst->context = src->context;
 
             hole = idx;
         } while (idx < half);

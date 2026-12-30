@@ -7,13 +7,13 @@ namespace {
 struct Struct_1415ba5b0_zones {
     unsigned char unk00[8];             // 00  cleared each call
     unsigned char _pad_08[8];           // 08
-    unsigned char unk10[8];             // 10  bytes 0..3 are the four edge zone flags, cleared each call
+    unsigned char edgeZoneFlags[8];             // 10  bytes 0..3 are the four edge zone flags, cleared each call  src: GUESS (medium)
     unsigned char unk18;                // 18  cleared each call
     unsigned char unk19[8];             // 19  cleared each call (unaligned qword)
     unsigned char unk21;                // 21  cleared each call
-    unsigned char unk22;                // 22  the active flag as 0 or 1
+    unsigned char isActive;                // 22  the active flag as 0 or 1  src: GUESS (medium)
     unsigned char unk23[4];             // 23  cleared each call
-    unsigned char unk27;                // 27  the lock byte, read only here
+    unsigned char isLocked;                // 27  the lock byte, read only here  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ba5b0_zones) == 0x28, "Struct_1415ba5b0_zones layout");
 
@@ -35,10 +35,10 @@ extern "C" float DAT_141b5be1c;
 
 extern "C" void sub_1415ba5b0(float x /* src: GUESS (high) */, float y /* src: GUESS (high) */, bool active /* src: GUESS (high) */) {
     Struct_1415ba5b0_zones* zones = (Struct_1415ba5b0_zones*)&g_MenuControls_UpdateInputFlagsFromAction_float;
-    if (!zones->unk27 && active)
+    if (!zones->isLocked && active)
         return;
 
-    StoreZero64(zones->unk10);
+    StoreZero64(zones->edgeZoneFlags);
     StoreZero64(zones->unk19);
     zones->unk18 = 0;
     StoreZero32(zones->unk23);
@@ -49,13 +49,13 @@ extern "C" void sub_1415ba5b0(float x /* src: GUESS (high) */, float y /* src: G
     const float high = kFloat_0p7;
     // The tests are written as negations so that an unordered (NaN) compare takes the same branch as retail.
     if (!(x >= low)) {
-        zones->unk10[0] = 1;
+        zones->edgeZoneFlags[0] = 1;
     } else if (!(x <= high)) {
-        zones->unk10[1] = 1;
+        zones->edgeZoneFlags[1] = 1;
     } else if (!(y <= high)) {
-        zones->unk10[2] = 1;
+        zones->edgeZoneFlags[2] = 1;
     } else {
-        zones->unk10[3] = (!(y >= low)) ? 1 : 0;
+        zones->edgeZoneFlags[3] = (!(y >= low)) ? 1 : 0;
     }
-    zones->unk22 = active ? 1 : 0;
+    zones->isActive = active ? 1 : 0;
 }

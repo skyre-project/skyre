@@ -7,7 +7,7 @@ namespace {
 // Struct_1415552e0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415552e0_newPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415552e0_newPtr) == 0xC, "Struct_1415552e0_newPtr layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1415552e0_newPtr) == 0xC, "Struct_1415552e0_newPtr l
 namespace {
 // Struct_1415552e0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415552e0_s {
-    void* unk00;                        // 00
+    void* target;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
@@ -32,11 +32,11 @@ extern "C" Struct_141554f40* sub_1415552e0(Struct_141554f40* self /* src: GUESS 
     self->unk08 = s->unk08;
     self->unk0C = s->unk0C;
     NiRefObject* oldPtr = (NiRefObject*)*(char**)self;  // src: GUESS (medium)
-    Struct_1415552e0_newPtr* newPtr = (Struct_1415552e0_newPtr*)s->unk00;  // src: GUESS (medium)
+    Struct_1415552e0_newPtr* newPtr = (Struct_1415552e0_newPtr*)s->target;  // src: GUESS (medium)
     if (((char*)oldPtr) != (char*)newPtr) {
         // Take a reference on the new object before releasing the old one.
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->unk08);
+            _InterlockedIncrement((volatile long*)&newPtr->refCount);
         *(char**)self = (char*)newPtr;
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();

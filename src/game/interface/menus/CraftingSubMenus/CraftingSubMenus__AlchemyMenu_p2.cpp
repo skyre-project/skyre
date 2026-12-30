@@ -11,7 +11,7 @@ namespace {
 // Struct_1409257a0_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409257a0_unk10 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409257a0_unk10) == 0x18, "Struct_1409257a0_unk10 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_1409257a0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409257a0_obj {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0xCC];
     unsigned short mask;  // 138  src: GUESS (low)
     unsigned char _pad_13A[0x6];
@@ -32,7 +32,7 @@ namespace {
 // Struct_1409257a0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409257a0_elem {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409257a0_elem) == 0x18, "Struct_1409257a0_elem layout");
 }
@@ -196,13 +196,13 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
 
         Struct_1409257a0_obj* obj = (Struct_1409257a0_obj*)**(char***)it;
         uint32_t idx = 0;
-        uint32_t n = obj->unk68;
+        uint32_t n = obj->effectCount;
         if (n) {
             do {
                 int mask = obj->mask;
                 if (_bittest((const long*)&mask, idx)) {
-                    Struct_1409257a0_elem* elem = (Struct_1409257a0_elem*)((idx < n) ? *(char**)(obj->unk58 + idx * 8ULL) : nullptr);
-                    uint32_t key = ((Struct_1409257a0_unk10*)elem->unk10)->unk14;
+                    Struct_1409257a0_elem* elem = (Struct_1409257a0_elem*)((idx < n) ? *(char**)(obj->effects + idx * 8ULL) : nullptr);
+                    uint32_t key = ((Struct_1409257a0_unk10*)elem->baseEffect)->formId;
                     uint32_t found = 0xFFFFFFFF;
                     uint32_t i = 0;
                     CatEntry* arr = cats.data;
@@ -230,7 +230,7 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
                         arr = cats.data;
                     }
                     ++arr[found].count;
-                    n = obj->unk68;
+                    n = obj->effectCount;
                 }
                 ++idx;
             } while (idx < n);
@@ -254,15 +254,15 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
 
         Struct_1409257a0_obj* obj = (Struct_1409257a0_obj*)**(char***)entryCursor;
         uint32_t idx = 0;
-        uint32_t n = obj->unk68;
+        uint32_t n = obj->effectCount;
         if (n) {
             do {
                 if (shift >= 0x20)
                     break;
                 int mask = obj->mask;
                 if (_bittest((const long*)&mask, idx)) {
-                    Struct_1409257a0_elem* elem = (Struct_1409257a0_elem*)((idx < n) ? *(char**)(obj->unk58 + idx * 8ULL) : nullptr);
-                    uint32_t key = ((Struct_1409257a0_unk10*)elem->unk10)->unk14;
+                    Struct_1409257a0_elem* elem = (Struct_1409257a0_elem*)((idx < n) ? *(char**)(obj->effects + idx * 8ULL) : nullptr);
+                    uint32_t key = ((Struct_1409257a0_unk10*)elem->baseEffect)->formId;
                     uint32_t found = 0xFFFFFFFF;
                     uint32_t i = 0;
                     if (numCats) {
@@ -288,7 +288,7 @@ void CraftingSubMenus__AlchemyMenu::SetCategories() {
             next_elem:
                 ++idx;
                 shift += 8;
-                n = obj->unk68;
+                n = obj->effectCount;
             } while (idx < n);
             shift = 0;
         }

@@ -5,7 +5,7 @@ namespace {
 // Struct_1404e6c10_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e6c10_srcBytes {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18
+    unsigned char pathNodes[0x18];          // 18  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
@@ -22,7 +22,7 @@ extern "C" void* sub_1404e6c10(Struct_1404e6c10_srcBytes* dst /* src: GUESS (med
     Struct_1404e6c10_srcBytes* dstBytes = dst;  // src: GUESS (medium)
     Struct_1404e6c10_srcBytes* srcBytes = src;  // src: GUESS (medium)
     BSTArray_CopyTo_e7020(src, dst);  // src: GUESS (low)
-    BSTArray_PathQueryNode_Assign(&srcBytes->unk18, &dstBytes->unk18);
+    BSTArray_PathQueryNode_Assign(&srcBytes->pathNodes, &dstBytes->pathNodes);
     dstBytes->unk30 = srcBytes->unk30;
     dstBytes->unk34 = srcBytes->unk34;
     dstBytes->unk38 = srcBytes->unk38;

@@ -20,7 +20,7 @@ struct Struct_140e695f0_a1 {
     unsigned long long unk110;          // 110
     unsigned long long unk118;          // 118
     unsigned char _pad_120[0x10];
-    unsigned char unk130[0x3A0];        // 130  src: SHAPE (embedded object: address only)
+    unsigned char tessellator[0x3A0];        // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk4D0;          // 4D0
     unsigned long long unk4D8;          // 4D8
     unsigned char _pad_4E0[0x18];
@@ -30,8 +30,8 @@ struct Struct_140e695f0_a1 {
     unsigned long long unk518;          // 518
     unsigned long long unk520;          // 520
     unsigned char _pad_528[0x18];
-    unsigned char unk540[0x114];        // 540  src: SHAPE (embedded object: address only)
-    int unk654;                         // 654
+    unsigned char edgeAntiAlias[0x114];        // 540  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int vertexCount;                         // 654  src: GUESS (low)
     unsigned char _pad_658[0x8];
     Struct_140e695f0_a1_unk660* unk660;  // 660
 };
@@ -50,9 +50,9 @@ extern "C" unsigned long long sub_140e695f0(Struct_140e695f0_a1* self) {
     unsigned long long unk118 = self->unk118;
     unsigned long long unk4D8 = self->unk4D8;
     unsigned long long unk500 = self->unk500;
-    unsigned long long numBytes = GEdgeAA_GetNumBytes((char*)&self->unk540);
-    unsigned int vertexBytes = self->unk654 * self->unk660->unk04;
-    unsigned long long tessellatorBytes = GTessellator_GetNumBytes((char*)&self->unk130);
+    unsigned long long numBytes = GEdgeAA_GetNumBytes((char*)&self->edgeAntiAlias);
+    unsigned int vertexBytes = self->vertexCount * self->unk660->unk04;
+    unsigned long long tessellatorBytes = GTessellator_GetNumBytes((char*)&self->tessellator);
     unsigned long long strokerBytes = sub_140e62df0((char*)&self->unk80) + tessellatorBytes;
     unsigned long long r = sub_140e62df0((char*)&self->unk10);
     return r + strokerBytes + 8 * (unk500 + unk4D8 + unk520 + unk118 + 0x60 * (unk4D0 + unk110 + 4 * (unk518 + unk4F8))) + vertexBytes + numBytes;

@@ -7,7 +7,7 @@
 namespace {
 // Struct_1411b4de0_childSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b4de0_childSlot {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b4de0_childSlot) == 0x8, "Struct_1411b4de0_childSlot layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1411b4de0_childItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b4de0_childItem {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char priority;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_1411b4de0_childItem) == 0x10, "Struct_1411b4de0_childItem layout");
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1411b4de0_childItem) == 0x10, "Struct_1411b4de0_chil
 namespace {
 // Struct_1411b4de0_finalSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b4de0_finalSlot {
-    Struct_1411b4de0_childItem* unk00;  // 00
+    Struct_1411b4de0_childItem* element;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b4de0_finalSlot) == 0x8, "Struct_1411b4de0_finalSlot layout");
 }
@@ -42,7 +42,7 @@ namespace {
 struct Struct_1411b4de0_heap {
     void* elements;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411b4de0_heap) == 0x18, "Struct_1411b4de0_heap layout");
@@ -74,7 +74,7 @@ extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium)
     Struct_1411b4de0_finalSlot* finalSlot;  // src: GUESS (low) slot receiving moved item
     Struct_1411b4de0_finalSlot* slot;  // src: GUESS (low) slot at index
 
-    count = heap->unk10;
+    count = heap->count;
     removed = false;
     index = 0;
     if (count) {
@@ -86,25 +86,25 @@ extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium)
             if (target == **keyRef) {
                 lastIndex = count - 1;
                 if ((unsigned)index == lastIndex) {
-                    heap->unk10 = lastIndex;
+                    heap->count = lastIndex;
                     goto LABEL_28;
                 }
                 lastSlot = ARRAY_ELEMENT(Struct_1411b4de0_childSlot, elements, lastIndex);
                 hole = index;
-                *(void**)(elements + byteOffset) = lastSlot->unk00;
-                lastSlot->unk00 = target;
-                newCount = heap->unk10 - 1;
-                heap->unk10 = newCount;
+                *(void**)(elements + byteOffset) = lastSlot->element;
+                lastSlot->element = target;
+                newCount = heap->count - 1;
+                heap->count = newCount;
                 if ((unsigned)index < (newCount >> 1)) {
                     slot = (Struct_1411b4de0_finalSlot*)((char*)heap->elements + byteOffset);
                     if (slot) {
-                        movedItem = slot->unk00;
-                        movedKey = slot->unk00;
+                        movedItem = slot->element;
+                        movedKey = slot->element;
                     } else {
                         movedKey = 0;
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
-                        newCount = heap->unk10;
+                        newCount = heap->count;
                         movedItem = 0;
                     }
                     if ((unsigned)index < (newCount >> 1)) {
@@ -113,27 +113,27 @@ extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium)
                             if (child < newCount - 1) {
                                 leftChild = (Struct_1411b4de0_childItem*)((char**)heap->elements)[(size_t)child];
                                 rightChild = (Struct_1411b4de0_childItem*)((char**)heap->elements)[(size_t)(2 * hole + 2)];
-                                if (!leftChild || (rightChild && leftChild->unk0C > rightChild->unk0C))
+                                if (!leftChild || (rightChild && leftChild->priority > rightChild->priority))
                                     child = 2 * hole + 2;
                             }
                             childItem = (Struct_1411b4de0_childItem*)((char**)heap->elements)[(size_t)child];
                             childSlot = &((Struct_1411b4de0_childSlot*)heap->elements)[(size_t)child];
-                            if (!childItem || (movedKey && childItem->unk0C > movedKey->unk0C))
+                            if (!childItem || (movedKey && childItem->priority > movedKey->priority))
                                 goto LABEL_24;
                             holeSlot = &((Struct_1411b4de0_childSlot*)heap->elements)[(size_t)hole];
                             if (!holeSlot)
                                 goto LABEL_22;
                             if (!childSlot) {
-                                holeSlot->unk00 = 0;
+                                holeSlot->element = 0;
                                 goto LABEL_22;
                             }
-                            holeSlot->unk00 = childSlot->unk00;
+                            holeSlot->element = childSlot->element;
                             goto LABEL_23;
                         LABEL_22:
                             *_errno() = 0x16;
                             _invalid_parameter_noinfo();
                         LABEL_23:
-                            newCount = heap->unk10;
+                            newCount = heap->count;
                             hole = child;
                             if (child >= (newCount >> 1))
                                 goto LABEL_24;
@@ -142,7 +142,7 @@ extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium)
                         if (hole != (unsigned)index) {
                             finalSlot = &((Struct_1411b4de0_finalSlot*)heap->elements)[(size_t)hole];
                             if (finalSlot) {
-                                finalSlot->unk00 = movedItem;
+                                finalSlot->element = movedItem;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
@@ -152,7 +152,7 @@ extern "C" bool sub_1411b4de0(Struct_1411b4de0_heap* heap /* src: GUESS (medium)
                     }
                 }
             LABEL_28:
-                index = heap->unk10;
+                index = heap->count;
                 removed = true;
                 prevCount = index;
             }

@@ -13,7 +13,7 @@ namespace {
 // Struct_140983070_perk_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983070_perk_3 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983070_perk_3) == 0x60, "Struct_140983070_perk_3 layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_140983070_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983070_res {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* items;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140983070_res) == 0x28, "Struct_140983070_res layout");
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140983070_actorRef_unk00) == 0x50, "Struct_140983070
 namespace {
 // Struct_140983070_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140983070_actorRef {
-    Struct_140983070_actorRef_unk00* unk00;  // 00
+    Struct_140983070_actorRef_unk00* skillEntry;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140983070_actorRef) == 0x8, "Struct_140983070_actorRef layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140983070_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140983070_elem {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* perk;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983070_elem) == 0x48, "Struct_140983070_elem layout");
 }
@@ -86,7 +86,7 @@ namespace {
 struct Struct_140983070_target {
     unsigned char _pad_0[0x40];
     unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
+    unsigned int actorValue;                 // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140983070_target) == 0x48, "Struct_140983070_target layout");
 }
@@ -125,11 +125,11 @@ struct Visitor140983070 {
 }  // namespace
 
 extern "C" unsigned int sub_140983070(_A0xd9af04ff__pdateConstellationAnims* self /* src: GUESS (low) */, Struct_140983070_actorRef* actorRef /* src: GUESS (medium) */) {
-    Struct_140983070_target* target = (Struct_140983070_target*)actorRef->unk00;  // src: GUESS (medium)
+    Struct_140983070_target* target = (Struct_140983070_target*)actorRef->skillEntry;  // src: GUESS (medium)
     if (target->unk40 == 0) {
-        ActorValueInfo* avInfo = ActorValueList_GetActorValueInfo(target->unk44);  // src: GUESS (medium)
+        ActorValueInfo* avInfo = ActorValueList_GetActorValueInfo(target->actorValue);  // src: GUESS (medium)
         BGSSkillPerkTreeNode* perkTree = avInfo->perkTree;
-        int condValue = actorRef->unk00->unk48;  // src: GUESS (medium)
+        int condValue = actorRef->skillEntry->unk48;  // src: GUESS (medium)
 
         Visitor140983070 vis(condValue);
         unsigned int idx = 0;  // src: GUESS (medium)
@@ -142,7 +142,7 @@ extern "C" unsigned int sub_140983070(_A0xd9af04ff__pdateConstellationAnims* sel
             bool hasPerk = ((fn_69f920)&Actor_HasPerk)(g_pPlayer, (char*)perk);  // src: GUESS (high)
 
             if ((char*)self->selectedSkillInfo == (char*)avInfo) {
-                char* obj = (char*)actorRef->unk00;  // src: GUESS (medium)
+                char* obj = (char*)actorRef->skillEntry;  // src: GUESS (medium)
                 ((IAnimationGraphManagerHolder*)obj)->NotifyAnimationGraph((void*)g_strReset);  // class: GUESS (confidence: medium) (read, not recorded)
             }
 
@@ -153,37 +153,37 @@ extern "C" unsigned int sub_140983070(_A0xd9af04ff__pdateConstellationAnims* sel
                 int perkRank = perk->perkRank;  // src: GUESS (low)
                 typedef unsigned short (*fn_6797a0)(char*);
                 unsigned short rankLimit = ((fn_6797a0)&Actor_GetLevel)(g_pPlayer);  // src: GUESS (low)
-                if (perkRank >= (int)rankLimit || !TESCondition_IsTrue_a6e20(((Struct_140983070_perk_3*)perk)->unk58, g_pPlayer, nullptr)) {
+                if (perkRank >= (int)rankLimit || !TESCondition_IsTrue_a6e20(((Struct_140983070_perk_3*)perk)->conditions, g_pPlayer, nullptr)) {
                     goto label_loop;
                 }
                 eventTag = g_strUnlock;
             }
             {
-                char* obj = (char*)actorRef->unk00;  // src: GUESS (medium)
+                char* obj = (char*)actorRef->skillEntry;  // src: GUESS (medium)
                 ((IAnimationGraphManagerHolder*)obj)->NotifyAnimationGraph(eventTag);  // class: GUESS (confidence: medium) (read, not recorded)
             }
 
         label_loop:
-            if (((Struct_140983070_res*)vis.res)->unk20 > 0) {
+            if (((Struct_140983070_res*)vis.res)->count > 0) {
                 do {
-                    Struct_140983070_elem* elem = (Struct_140983070_elem*)((char**)(((Struct_140983070_res*)vis.res)->unk10))[(uintptr_t)idx];  // src: GUESS (medium)
+                    Struct_140983070_elem* elem = (Struct_140983070_elem*)((char**)(((Struct_140983070_res*)vis.res)->items))[(uintptr_t)idx];  // src: GUESS (medium)
                     void* eventArg;  // src: GUESS (low)
                     if ((char*)self->selectedSkillInfo == (char*)avInfo) {
                         eventArg = g_strReset;
                     } else {
-                        if (!hasPerk || !((fn_69f920)&Actor_HasPerk)(g_pPlayer, (char*)elem->unk40)) {
+                        if (!hasPerk || !((fn_69f920)&Actor_HasPerk)(g_pPlayer, (char*)elem->perk)) {
                             goto next_iter;
                         }
                         eventArg = g_strUnlock_2;
                     }
                     {
-                        char* entries = actorRef->unk00->unk28;  // src: GUESS (medium)
+                        char* entries = actorRef->skillEntry->unk28;  // src: GUESS (medium)
                         char* entry = ((char**)entries)[(uintptr_t)idx];  // src: GUESS (medium)
                         ((IAnimationGraphManagerHolder*)entry)->NotifyAnimationGraph(eventArg);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                 next_iter:
                     ++idx;
-                } while (idx < ((Struct_140983070_res*)vis.res)->unk20);
+                } while (idx < ((Struct_140983070_res*)vis.res)->count);
             }
         }
     }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140295ce0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140295ce0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140295ce0_entry) == 0x10, "Struct_140295ce0_entry layout");
 }
@@ -23,12 +23,12 @@ namespace {
 // Struct_140295ce0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140295ce0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned char entryArray[0x4];           // 08  src: GUESS (low)
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (low)
+    unsigned int freeIndex;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140295ce0_self) == 0x30, "Struct_140295ce0_self layout");
 }
@@ -37,27 +37,27 @@ extern "C" void BSTArray_ClearAndFree_97aa0(void* p);  // 140297aa0
 
 extern "C" void sub_140295ce0(Struct_140295ce0_self* owner /* src: GUESS (medium) */) {
     Struct_140295ce0_self* self = owner;
-    Struct_140295ce0_entry* entry = (Struct_140295ce0_entry*)self->unk28;  // src: GUESS (medium) first entry of the 16-byte array
+    Struct_140295ce0_entry* entry = (Struct_140295ce0_entry*)self->entries;  // src: GUESS (medium) first entry of the 16-byte array
     unsigned count;  // src: GUESS (medium) entries left to visit
     if (entry) {
-        count = self->unk0C;
+        count = self->capacity;
         if (count) {
             do {
                 --count;
                 // Only entries with a non-null slot at +8 own a resource to release.
-                if (entry->unk08) {
+                if (entry->next) {
                     EmptyFunction_97b70(entry, ((Struct_140295ce0_entry_2*)entry)->unk04);
-                    entry->unk08 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);
-            count = self->unk0C;
+            count = self->capacity;
         }
     } else {
-        self->unk0C = 0;
+        self->capacity = 0;
         count = 0;
     }
-    self->unk10 = count;
-    self->unk14 = count;
-    BSTArray_ClearAndFree_97aa0(&self->unk08);
+    self->freeCount = count;
+    self->freeIndex = count;
+    BSTArray_ClearAndFree_97aa0(&self->entryArray);
 }

@@ -37,12 +37,12 @@ namespace {
 // Struct_1404a7b10_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a7b10_ctx {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* targetRef;                        // 08  src: GUESS (medium)
+    char* quest;                        // 10  src: GUESS (medium)
+    char* storyEvent;                        // 18  src: GUESS (medium)
+    char* packageOwner;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    char* unk30;  // 30
+    char* packageDataList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a7b10_ctx) == 0x38, "Struct_1404a7b10_ctx layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1404a7b10_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404a7b10_v8 {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int combatTarget;  // 104  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a7b10_v8) == 0x108, "Struct_1404a7b10_v8 layout");
 }
@@ -69,9 +69,9 @@ namespace {
 // Struct_1404a7b10_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a7b10_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char isTargetRequired;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x1F];
-    unsigned long long unk40;  // 40
+    unsigned long long conditionFunction;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a7b10_entry) == 0x48, "Struct_1404a7b10_entry layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1404a7b10_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a7b10_q {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int eventID;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a7b10_q) == 0x8, "Struct_1404a7b10_q layout");
 }
@@ -160,7 +160,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
     double condResult = 0.0;  // src: GUESS (medium)
     TESObjectREFR* resolved = 0;  // src: GUESS (medium)
     TESObjectREFR* subject = (TESObjectREFR*)*(char**)ctx;  // subject  // src: GUESS (medium) [retyped subject -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-    char* target = ((Struct_1404a7b10_ctx*)ctx)->unk08;  // target  // src: GUESS (medium)
+    char* target = ((Struct_1404a7b10_ctx*)ctx)->targetRef;  // target  // src: GUESS (medium)
     *(char*)&((TESObjectREFR*)ctx)->_refCount = 0;
     switch (this->data.object) {
     case 1: {
@@ -181,7 +181,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
         if (actorRef) AddRef((char*)actorRef);
         subject = 0;
         if (actorRef) {
-            unsigned h = actorRef->unk104;
+            unsigned h = actorRef->combatTarget;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, (char**)&resolved);
             subject = resolved;
             Release((char*)actorRef);
@@ -195,7 +195,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
     case 5: {
         subject = 0;
         target = 0;
-        TESQuest* it = (TESQuest*)((Struct_1404a7b10_ctx*)ctx)->unk10;  // src: GUESS (confidence: medium) (read off the code: it -> TESQuest)
+        TESQuest* it = (TESQuest*)((Struct_1404a7b10_ctx*)ctx)->quest;  // src: GUESS (confidence: medium) (read off the code: it -> TESQuest)
         if (it) {
             unsigned tmp;
             it->GetAliasedRef(&tmp, this->data.dataID);
@@ -209,13 +209,13 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
         if (heldRef) AddRef(heldRef);
         subject = 0;
         target = 0;
-        Struct_14044bcd0* packageList = (Struct_14044bcd0*)(((Struct_1404a7b10_ctx*)ctx)->unk30);
+        Struct_14044bcd0* packageList = (Struct_14044bcd0*)(((Struct_1404a7b10_ctx*)ctx)->packageDataList);
         if (packageList && heldRef) {
             long long r = BGSPackageDataList_GetByUID((long long)packageList, (*(unsigned char*)&this->data.dataID));
             if (r) {
                 char* aiTarget = (char*)(r - 8);
                 if (aiTarget) {
-                    char* sel = ((Struct_1404a7b10_ctx*)ctx)->unk20;
+                    char* sel = ((Struct_1404a7b10_ctx*)ctx)->packageOwner;
                     if (sel) {
                         AddRef(sel);
                     } else {
@@ -225,7 +225,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
                     Release(sel);
                     char* args[2];  // src: GUESS (low)
                     args[0] = sel;
-                    args[1] = ((Struct_1404a7b10_ctx*)ctx)->unk10;
+                    args[1] = ((Struct_1404a7b10_ctx*)ctx)->quest;
                     unsigned tmp;
                     ((IAITarget*)aiTarget)->GetObjectA((void*)&tmp, (void*)args);
                     BSPointerHandleManagerInterface_GetSmartPointer(&tmp, (char**)&resolved);
@@ -239,9 +239,9 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
     case 7: {
         subject = 0;
         target = 0;
-        Struct_1404a7b10_q* q = (Struct_1404a7b10_q*)((Struct_1404a7b10_ctx*)ctx)->unk18;
+        Struct_1404a7b10_q* q = (Struct_1404a7b10_q*)((Struct_1404a7b10_ctx*)ctx)->storyEvent;
         if (q) {
-            unsigned key = q->unk04;
+            unsigned key = q->eventID;
             if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
                 crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
                 if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
@@ -253,7 +253,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
             unsigned idx = BGSStoryEventManager_FindEntryIndex(g_BGSStoryEventManager, key, this->data.dataID);
             if (idx != 0xffffffffu) {
                 unsigned tmp;
-                BGSStoryEvent_QRef(((Struct_1404a7b10_ctx*)ctx)->unk18, &tmp, idx);
+                BGSStoryEvent_QRef(((Struct_1404a7b10_ctx*)ctx)->storyEvent, &tmp, idx);
                 BSPointerHandleManagerInterface_GetSmartPointer(&tmp, (char**)&resolved);
                 subject = resolved;
             }
@@ -274,10 +274,10 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
     unsigned long long lhsVal = (unsigned long long)this->data.functionData.params[0];  // src: GUESS (low)
     unsigned long long rhsVal = (unsigned long long)this->data.functionData.params[1];  // src: GUESS (low)
     if ((flags >> 1) & 1) {
-        if (((Struct_1404a7b10_ctx*)ctx)->unk10) {
+        if (((Struct_1404a7b10_ctx*)ctx)->quest) {
             if (TESParameters_GetParamIsReference(condIdx, 0)) {
                 unsigned tmp;
-                ((TESQuest*)((Struct_1404a7b10_ctx*)ctx)->unk10)->GetAliasedRef(&tmp, lhsVal);
+                ((TESQuest*)((Struct_1404a7b10_ctx*)ctx)->quest)->GetAliasedRef(&tmp, lhsVal);
                 char* p = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer(&tmp, &p);
                 lhsVal = (unsigned long long)p;
@@ -285,7 +285,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
             }
             if (TESParameters_GetParamIsReference(condIdx, 1)) {
                 unsigned tmp;
-                ((TESQuest*)((Struct_1404a7b10_ctx*)ctx)->unk10)->GetAliasedRef(&tmp, rhsVal);
+                ((TESQuest*)((Struct_1404a7b10_ctx*)ctx)->quest)->GetAliasedRef(&tmp, rhsVal);
                 char* p = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer(&tmp, &p);
                 rhsVal = (unsigned long long)p;
@@ -297,7 +297,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
         unsigned char rhsIdx = rhsVal;  // src: GUESS (low)
         lhsVal = 0;
         rhsVal = 0;
-        Struct_14044bcd0* paramList = (Struct_14044bcd0*)(((Struct_1404a7b10_ctx*)ctx)->unk30);  // src: GUESS (low)
+        Struct_14044bcd0* paramList = (Struct_14044bcd0*)(((Struct_1404a7b10_ctx*)ctx)->packageDataList);  // src: GUESS (low)
         if (paramList) {
             if (TESParameters_GetParamIsReference(condIdx, 0)) {
                 long long o = BGSPackageDataList_GetByUID((long long)paramList, lhsIdx);
@@ -305,7 +305,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
                     char* it = (char*)(o - 8);
                     char* args[2];  // src: GUESS (low)
                     args[0] = *(char**)ctx;
-                    args[1] = ((Struct_1404a7b10_ctx*)ctx)->unk10;
+                    args[1] = ((Struct_1404a7b10_ctx*)ctx)->quest;
                     unsigned tmp;
                     ((IAITarget*)it)->GetObjectA((void*)&tmp, (void*)args);
                     char* p = 0;
@@ -323,7 +323,7 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
                     char* it = (char*)(o - 8);
                     char* args[2];  // src: GUESS (low)
                     args[0] = *(char**)ctx;
-                    args[1] = ((Struct_1404a7b10_ctx*)ctx)->unk10;
+                    args[1] = ((Struct_1404a7b10_ctx*)ctx)->quest;
                     unsigned tmp;
                     ((IAITarget*)it)->GetObjectA((void*)&tmp, (void*)args);
                     char* p = 0;
@@ -342,9 +342,9 @@ unsigned char TESConditionItem::IsTrue(char* ctx /* src: GUESS (medium) */) {
 
     typedef bool (*CondFn)(char*, unsigned long long, unsigned long long, double*);
     Struct_1404a7b10_entry* entry = (Struct_1404a7b10_entry*)&((Struct_scriptFunctions_el*)scriptFunctions)[(unsigned long long)*condIdx];
-    CondFn fn = (CondFn)entry->unk40;
+    CondFn fn = (CondFn)entry->conditionFunction;
     unsigned char result = 0;
-    if (fn && (!entry->unk20 || subject) && fn((char*)subject, lhsVal, rhsVal, &condResult)) {
+    if (fn && (!entry->isTargetRequired || subject) && fn((char*)subject, lhsVal, rhsVal, &condResult)) {
         float rhs;
         Struct_1404a7a30* src = (Struct_1404a7a30*)*(char**)&this->data;
         if (!src) {

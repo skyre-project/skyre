@@ -6,9 +6,9 @@ namespace {
 // Struct_1412a8920_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a8920_rbx {
     char* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     unsigned char _pad_80[0x8];
     long long unk88;                    // 88
@@ -46,7 +46,7 @@ extern "C" long long* sub_1412a8920(long long* out /* src: GUESS (medium) */, lo
     rbx->unk00 = bnet_detail_CallbackImpl_1_bool_bnet_HttpResponseInfo_vftable;
     if (source[1]) {
         void* r = (*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)source[1] + 0x10))(
-            (void*)source[1], &t12, &rbx->unk18, 0x60, 0);
+            (void*)source[1], &t12, &rbx->inlineStorage, 0x60, 0);
         movedPair = (long long*)r;
         cleanupFlags = 2;
         savedValue = *movedPair;
@@ -56,8 +56,8 @@ extern "C" long long* sub_1412a8920(long long* out /* src: GUESS (medium) */, lo
         cleanupFlags = 4;
         savedValue = 0;
     }
-    rbx->unk08 = savedValue;
-    rbx->unk10 = movedPair[1];
+    rbx->callable = savedValue;
+    rbx->destroyFn = movedPair[1];
     movedPair[0] = 0;
     movedPair[1] = 0;
     if (cleanupFlags & 4) {

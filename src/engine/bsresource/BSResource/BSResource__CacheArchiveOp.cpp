@@ -11,7 +11,7 @@ namespace {
 // Struct_140ecc310_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecc310_unk58 {
     unsigned char _pad_0[0x18];
-    Struct_140ecc310_cache* unk18;  // 18
+    Struct_140ecc310_cache* cache;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecc310_unk58) == 0x20, "Struct_140ecc310_unk58 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140ecc310_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecc310_newEntry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ecc310_newEntry) == 0x18, "Struct_140ecc310_newEntry layout");
@@ -42,12 +42,12 @@ namespace {
 // Struct_140ecc310_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecc310_cache {
     unsigned char _pad_0[0x4];
-    long unk04;                         // 04
-    Struct_140ecc310_newEntry* unk08;   // 08
+    long lock;                         // 04  src: GUESS (medium)
+    Struct_140ecc310_newEntry* currentEntry;   // 08  src: GUESS (medium)
     void* pendingEntry;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* cacheDrive;                        // 18  src: GUESS (low)
     long long unk20;                    // 20
-    void* unk28;                        // 28
+    void* activeEntry;                        // 28  src: GUESS (low)
     long long unk30;                    // 30
     long long unk38;                    // 38
     long long unk40;                    // 40
@@ -122,22 +122,22 @@ void BSResource__CacheArchiveOp::SetCachedEntry(char* stream /* src: GUESS (medi
             do oldFlags = entryObj->flags;
             while (oldFlags != _InterlockedCompareExchange((volatile long*)&entryObj->flags, oldFlags | 8, oldFlags));  // src: GUESS (low)
             if (!(*(unsigned int (**)(char*))(*(char**)entryObj + 8))((char*)entryObj)) {
-                Struct_140ecc310_cache* cache = ((Struct_140ecc310_unk58*)this->unk58)->unk18;  // src: GUESS (medium)
-                volatile long* volatile spinLock = &cache->unk04;  // src: GUESS (medium)
+                Struct_140ecc310_cache* cache = ((Struct_140ecc310_unk58*)this->unk58)->cache;  // src: GUESS (medium)
+                volatile long* volatile spinLock = &cache->lock;  // src: GUESS (medium)
                 while (_InterlockedCompareExchange(spinLock, 1, 0)) Sleep(0);
                 _mm_mfence();
-                Struct_140ecc310_newEntry* prevEntry = cache->unk08;  // src: GUESS (medium)
+                Struct_140ecc310_newEntry* prevEntry = cache->currentEntry;  // src: GUESS (medium)
                 Struct_140ecc310_newEntry* newEntry = (Struct_140ecc310_newEntry*)entry.p;  // src: GUESS (medium)
                 if (newEntry != prevEntry) {
                     if (newEntry) {
-                        long cur = newEntry->unk10;  // src: GUESS (low)
+                        long cur = newEntry->refCount;  // src: GUESS (low)
                         long prev;  // src: GUESS (low)
                         do {
                             prev = cur;
-                            cur = _InterlockedCompareExchange((volatile long*)&newEntry->unk10, cur + 0x1000, cur);
+                            cur = _InterlockedCompareExchange((volatile long*)&newEntry->refCount, cur + 0x1000, cur);
                         } while (cur != prev);
                     }
-                    cache->unk08 = newEntry;
+                    cache->currentEntry = newEntry;
                     if (prevEntry) decref((char*)prevEntry);
                 }
                 Opaque_140ecc310_pendingEntry* pendingEntry = (Opaque_140ecc310_pendingEntry*)cache->pendingEntry;  // src: GUESS (low)
@@ -145,9 +145,9 @@ void BSResource__CacheArchiveOp::SetCachedEntry(char* stream /* src: GUESS (medi
                     cache->pendingEntry = 0;
                     decref((char*)pendingEntry);
                 }
-                int cacheRank = (*(int (**)(char*))(*(char**)cache->unk18 + 0x50))((char*)cache->unk18);  // src: GUESS (low)
+                int cacheRank = (*(int (**)(char*))(*(char**)cache->cacheDrive + 0x50))((char*)cache->cacheDrive);  // src: GUESS (low)
                 long long savedField = cache->unk20;  // src: GUESS (low)
-                cache->unk28 = entry.p;
+                cache->activeEntry = entry.p;
                 cache->unk30 = 0;
                 cache->unk38 = 0;
                 cache->unk40 = 0;

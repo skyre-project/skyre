@@ -92,8 +92,8 @@ namespace {
 // Struct_1414c9ef0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c9ef0_this {
     unsigned char _pad_0[0x810];
-    unsigned int unk810;                // 810
-    unsigned int unk814;                // 814
+    unsigned int count;                // 810  src: GUESS (medium)
+    unsigned int head;                // 814  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c9ef0_this) == 0x818, "Struct_1414c9ef0_this layout");
 }
@@ -272,11 +272,11 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_1414c9ce0(char* out /* src
 // sub_1414c9ef0: push a {refcounted ptr, refcounted ptr} pair into a 0x80-entry ring buffer (count +0x810, head +0x814, entries at +0x10).
 unsigned int BSTCommonStaticMessageQueue::PushInternal(void** src /* src: GUESS (medium) */) {
     SKD_FN(1414c9ef0);
-    unsigned count = ((Struct_1414c9ef0_this*)this)->unk810;  // src: GUESS (high)
+    unsigned count = ((Struct_1414c9ef0_this*)this)->count;  // src: GUESS (high)
     bool hasRoom = count < 0x80;  // src: GUESS (high) ring capacity is 0x80
     if (!hasRoom)
         return 0;
-    unsigned long long slotIndex = (unsigned long long)((Struct_1414c9ef0_this*)this)->unk814 + 1;  // src: GUESS (medium)
+    unsigned long long slotIndex = (unsigned long long)((Struct_1414c9ef0_this*)this)->head + 1;  // src: GUESS (medium)
     Struct_1414c9ef0_slot* slot = &((Struct_1414c9ef0_slot*)this)[slotIndex];  // src: GUESS (medium)
     // AddRef both refcounted halves of the pair before storing them in the slot.
     slot->unk00 = src[0];
@@ -285,9 +285,9 @@ unsigned int BSTCommonStaticMessageQueue::PushInternal(void** src /* src: GUESS 
     slot->unk08 = ((Struct_1414c9ef0_a1*)src)->unk08;
     if (((Struct_1414c9ef0_a1*)src)->unk08)
         _InterlockedIncrement((volatile long*)&((Struct_1414c9ef0_src*)((Struct_1414c9ef0_a1*)src)->unk08)->unk08[0]);
-    unsigned newHead = (((Struct_1414c9ef0_this*)this)->unk814 + 1) & 0x7f;  // src: GUESS (high) wraps at 0x80
-    ((Struct_1414c9ef0_this*)this)->unk810 += 1;
-    ((Struct_1414c9ef0_this*)this)->unk814 = newHead;
+    unsigned newHead = (((Struct_1414c9ef0_this*)this)->head + 1) & 0x7f;  // src: GUESS (high) wraps at 0x80
+    ((Struct_1414c9ef0_this*)this)->count += 1;
+    ((Struct_1414c9ef0_this*)this)->head = newHead;
     return (unsigned int)(unsigned char)((char)hasRoom);
 }
 

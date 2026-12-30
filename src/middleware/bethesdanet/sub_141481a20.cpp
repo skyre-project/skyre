@@ -8,11 +8,11 @@ namespace {
 struct Struct_141481a20_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* observable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x48];
-    void* unk68;                        // 68
-    unsigned char unk70[0x18];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    void* callback;                        // 68  src: GUESS (medium)
+    unsigned char callbackDeleter[0x18];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sharedOwner[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141481a20_self) == 0x90, "Struct_141481a20_self layout");
 }
@@ -26,15 +26,15 @@ extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 
 extern "C" void* sub_141481a20(Struct_141481a20_self* self) {
     self->unk00 = DAT_141b20bd8;
-    self->unk18 = DAT_141b20c10;
-    bnet_Subscription_Detach((char*)&self->unk18);
-    std_shared_ptr_dtor_84e80((void**)&self->unk88);
-    void (*fn)(void*) = *(void (**)(void*))(&self->unk70);
+    self->observable = DAT_141b20c10;
+    bnet_Subscription_Detach((char*)&self->observable);
+    std_shared_ptr_dtor_84e80((void**)&self->sharedOwner);
+    void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fn)
-        fn(self->unk68);
-    self->unk68 = 0;
-    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&self->unk18);
+        fn(self->callback);
+    self->callback = 0;
+    self->observable = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->observable);
     self->unk00 = bnet_Job_vftable;
     return bnet_Job_vftable;
 }

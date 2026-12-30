@@ -5,7 +5,7 @@
 namespace {
 // Struct_1415e4130_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e4130_out {
-    void* unk00;                        // 00
+    void* enabler;                        // 00  src: GUESS (medium)
     void* refCountBlock;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e4130_out) == 0x10, "Struct_1415e4130_out layout");
@@ -15,12 +15,12 @@ namespace {
 // Struct_1415e4130_refCountBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e4130_refCountBlock {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x38];          // 18
-    void* unk50;                        // 50
+    unsigned char callbackStorage[0x38];          // 18  src: GUESS (medium)
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e4130_refCountBlock) == 0x58, "Struct_1415e4130_refCountBlock layout");
 }
@@ -38,19 +38,19 @@ extern "C" void** sub_1415e4130(Struct_1415e4130_out* out /* src: GUESS (high) *
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     refCountBlock = (Struct_1415e4130_refCountBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
     if (refCountBlock) {
-        refCountBlock->unk08 = 1;
-        refCountBlock->unk0C = 1;
+        refCountBlock->useCount = 1;
+        refCountBlock->weakCount = 1;
         refCountBlock->unk00 = std_Ref_count_obj_MarketplaceEvent_make_EventHandlerEnabler_vftable;
-        refCountBlock->unk50 = 0;
+        refCountBlock->callback = 0;
         refCountBlock->unk10 = 0;
-        char* oldCtrl = *(char* volatile*)&refCountBlock->unk50;  // src: GUESS (low) (pointer at +0x50 released below)
+        char* oldCtrl = *(char* volatile*)&refCountBlock->callback;  // src: GUESS (low) (pointer at +0x50 released below)
         if (oldCtrl) {
-            bool ownsHeapCtrl = oldCtrl != ((char*)&refCountBlock->unk18);  // src: GUESS (low) (compared to inline slot at +0x18)
+            bool ownsHeapCtrl = oldCtrl != ((char*)&refCountBlock->callbackStorage);  // src: GUESS (low) (compared to inline slot at +0x18)
             (*(void (**)(void*, bool))(*(char**)oldCtrl + 0x20))(oldCtrl, ownsHeapCtrl);
-            refCountBlock->unk50 = 0;
+            refCountBlock->callback = 0;
         }
     }
     out->refCountBlock = refCountBlock;
-    out->unk00 = &refCountBlock->unk10;
+    out->enabler = &refCountBlock->unk10;
     return (void**)out;  // src: GUESS (low)
 }

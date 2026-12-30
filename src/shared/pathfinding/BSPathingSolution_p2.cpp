@@ -270,18 +270,18 @@ static __forceinline char* Data(Struct_1411d7a50_Data_base* base /* src: GUESS (
 namespace {
 // Struct_1411d8b00_table_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411d8b00_table_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x3C];         // 0C
 };
 }
 namespace {
 // Struct_1411d8b00_endTable_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411d8b00_endTable_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x3C];         // 0C
 };
 }
@@ -289,8 +289,8 @@ namespace {
 // Struct_1411d8b00_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d8b00_out {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d8b00_out) == 0xC, "Struct_1411d8b00_out layout");
 }
@@ -566,9 +566,9 @@ bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParame
     unsigned uidx = index;  // src: GUESS (medium)
     if (index < 0) {
         char* table = (char*)self->unk90;  // src: GUESS (medium)
-        *(unsigned*)out = *(unsigned*)&ARRAY_ELEMENT(Struct_1411d8b00_table_el, table, lastIndex)->unk00;
-        out->unk04 = *(unsigned*)&((Struct_1411d8b00_table_el*)table)[lastIndex].unk04;
-        out->unk08 = *(unsigned*)&((Struct_1411d8b00_table_el*)table)[lastIndex].unk08;
+        *(unsigned*)out = *(unsigned*)&ARRAY_ELEMENT(Struct_1411d8b00_table_el, table, lastIndex)->x;
+        out->y = *(unsigned*)&((Struct_1411d8b00_table_el*)table)[lastIndex].y;
+        out->z = *(unsigned*)&((Struct_1411d8b00_table_el*)table)[lastIndex].z;
         return flag != 0;
     }
     if ((int)uidx < (int)lastIndex) {
@@ -586,9 +586,9 @@ bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParame
     }
     // Past the last sample: copy the final table entry and report exact end.
     char* endTable = (char*)self->unk90;  // src: GUESS (medium)
-    *(unsigned*)out = *(unsigned*)&((Struct_1411d8b00_endTable_el*)endTable)[lastIndex].unk00;
-    out->unk04 = *(unsigned*)&((Struct_1411d8b00_endTable_el*)endTable)[lastIndex].unk04;
-    out->unk08 = *(unsigned*)&((Struct_1411d8b00_endTable_el*)endTable)[lastIndex].unk08;
+    *(unsigned*)out = *(unsigned*)&((Struct_1411d8b00_endTable_el*)endTable)[lastIndex].x;
+    out->y = *(unsigned*)&((Struct_1411d8b00_endTable_el*)endTable)[lastIndex].y;
+    out->z = *(unsigned*)&((Struct_1411d8b00_endTable_el*)endTable)[lastIndex].z;
     return uidx == lastIndex && frac == 0.0f;  // src: GUESS (low)
 }
 

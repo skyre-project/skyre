@@ -10,7 +10,7 @@ namespace {
 // Struct_14130a840_ow: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130a840_ow {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14130a840_ow) == 0x10, "Struct_14130a840_ow layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_14130a840_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130a840_node {
     long long unk00;                    // 00
-    char* unk08;                        // 08
+    char* lock;                        // 08  src: GUESS (medium)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_14130a840_node) == 0x18, "Struct_14130a840_node layout");
@@ -30,8 +30,8 @@ namespace {
 // Struct_14130a840_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130a840_self {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* node;                        // 10  src: GUESS (medium)
+    char* owner;                        // 18  src: GUESS (medium)
     long long unk20;                    // 20
 };
 static_assert(sizeof(Struct_14130a840_self) == 0x28, "Struct_14130a840_self layout");
@@ -64,22 +64,22 @@ struct InnerLock {
 }
 
 extern "C" void sub_14130a840(Struct_14130a840_self* self) {
-    if (self->unk18) {
+    if (self->owner) {
         {
-            OuterLock outer(self->unk18);
-            Struct_14130a840_node* node = (Struct_14130a840_node*)self->unk10;
+            OuterLock outer(self->owner);
+            Struct_14130a840_node* node = (Struct_14130a840_node*)self->node;
             if (node) {
-                InnerLock inner(node->unk08);
+                InnerLock inner(node->lock);
                 node->unk10 = self->unk20;
                 node->unk00 = 0;
             }
         }
-        Struct_14130a840_ow* ow = (Struct_14130a840_ow*)self->unk18;
-        if (_InterlockedExchangeAdd((long*)&ow->unk08, -1) - 1 <= 0 && ow) {
+        Struct_14130a840_ow* ow = (Struct_14130a840_ow*)self->owner;
+        if (_InterlockedExchangeAdd((long*)&ow->refCount, -1) - 1 <= 0 && ow) {
             (*(void (**)(void*, int))(ow->unk00))(ow, 0);
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 g_bnet_ModDetails_dtor_ptr(ow);
         }
-        self->unk18 = 0;
+        self->owner = 0;
     }
 }

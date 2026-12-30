@@ -9,7 +9,7 @@ namespace {
 // Struct_1410f5730_i_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410f5730_i_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char vertices[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1410f5730_i: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f5730_i {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x30];  // +28
+    unsigned char edgeLinks[0x30];  // +28  src: GUESS (medium)
     int planeSlot;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f5730_i) == 0x5C, "Struct_1410f5730_i layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_1410f5730_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f5730_v11 {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int planeIndex;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f5730_v11) == 0x5C, "Struct_1410f5730_v11 layout");
 }
@@ -35,11 +35,11 @@ static_assert(sizeof(Struct_1410f5730_v11) == 0x5C, "Struct_1410f5730_v11 layout
 namespace {
 // Struct_1410f5730_j: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410f5730_j {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
+    int x;                          // 20  src: GUESS (medium)
+    int y;                          // 24  src: GUESS (medium)
+    int z;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1410f5730_j) == 0x30, "Struct_1410f5730_j layout");
@@ -48,11 +48,11 @@ static_assert(sizeof(Struct_1410f5730_j) == 0x30, "Struct_1410f5730_j layout");
 namespace {
 // Struct_1410f5730_vtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410f5730_vtx {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
+    int x;                          // 20  src: GUESS (medium)
+    int y;                          // 24  src: GUESS (medium)
+    int z;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1410f5730_vtx) == 0x30, "Struct_1410f5730_vtx layout");
@@ -97,11 +97,11 @@ extern "C" void sub_1410f5730(__m128* hull /* src: GUESS (low) */, float dotLimi
     if (hull[0x1B].m128_i32[2] == 3) {
         for (Struct_1410f5730_i* i = (Struct_1410f5730_i*)hull[4].m128_u64[0]; i; i = (Struct_1410f5730_i*)*(uintptr_t*)i) {
             int edgeIdx = 0;
-            uint64_t* edgePtr = (uint64_t*)&i->unk28[0];
+            uint64_t* edgePtr = (uint64_t*)&i->edgeLinks[0];
             do {
                 Struct_1410f5730_v11* neighborFace = (Struct_1410f5730_v11*)(*edgePtr & ~3ULL);
                 int vertIdx = 0;
-                uintptr_t planeBase = ((uintptr_t*)((Struct_1410f5730_i_h*)i)->unk10)[((9LL >> (2 * (uint8_t)edgeIdx)) & 3)];
+                uintptr_t planeBase = ((uintptr_t*)((Struct_1410f5730_i_h*)i)->vertices)[((9LL >> (2 * (uint8_t)edgeIdx)) & 3)];
                 intptr_t offsetDelta = edgePtr[-3] - planeBase;
                 int* vertRef = (int*)(planeBase + 0x20);
                 do {
@@ -118,10 +118,10 @@ extern "C" void sub_1410f5730(__m128* hull /* src: GUESS (low) */, float dotLimi
                 } while (vertIdx < 3);
 
                 intptr_t planeSlot = i->planeSlot;
-                if ((int)planeSlot != neighborFace->unk58) {
+                if ((int)planeSlot != neighborFace->planeIndex) {
                     const __m128* planes = (const __m128*)hull[6].m128_u64[0];
                     __m128 pA = planes[planeSlot];
-                    __m128 pB = planes[neighborFace->unk58];
+                    __m128 pB = planes[neighborFace->planeIndex];
                     __m128 prod = _mm_mul_ps(pA, pB);
                     volatile float dot;
                     dot = _mm_cvtss_f32(_mm_add_ss(
@@ -147,9 +147,9 @@ extern "C" void sub_1410f5730(__m128* hull /* src: GUESS (low) */, float dotLimi
                                 _mm_mul_ps(rsqrt, hkQuadRealHalf));
                             __m128 norm = _mm_mul_ps(sum, _mm_shuffle_ps(invLen, invLen, 0));
 
-                            __m128 vx = _mm_cvtepi32_ps(_mm_cvtsi32_si128(vtx->unk20));
-                            __m128 vy = _mm_cvtepi32_ps(_mm_cvtsi32_si128(vtx->unk24));
-                            __m128 vz = _mm_cvtepi32_ps(_mm_cvtsi32_si128(vtx->unk28));
+                            __m128 vx = _mm_cvtepi32_ps(_mm_cvtsi32_si128(vtx->x));
+                            __m128 vy = _mm_cvtepi32_ps(_mm_cvtsi32_si128(vtx->y));
+                            __m128 vz = _mm_cvtepi32_ps(_mm_cvtsi32_si128(vtx->z));
                             __m128 zero = _mm_setzero_ps();
                             __m128 pos = _mm_unpacklo_ps(_mm_unpacklo_ps(vx, vz), _mm_unpacklo_ps(vy, zero));
                             __m128 dvec = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(pos, scale), offset), norm);
@@ -162,10 +162,10 @@ extern "C" void sub_1410f5730(__m128* hull /* src: GUESS (low) */, float dotLimi
                             planeOut.m128_f32[3] = maxDot;
 
                             if (!noLoop) {
-                                for (Struct_1410f5730_j* j = (Struct_1410f5730_j*)vtx->unk00; j; j = (Struct_1410f5730_j*)j->unk00) {
-                                    __m128 jx = _mm_cvtepi32_ps(_mm_cvtsi32_si128(j->unk20));
-                                    __m128 jy = _mm_cvtepi32_ps(_mm_cvtsi32_si128(j->unk24));
-                                    __m128 jz = _mm_cvtepi32_ps(_mm_cvtsi32_si128(j->unk28));
+                                for (Struct_1410f5730_j* j = (Struct_1410f5730_j*)vtx->next; j; j = (Struct_1410f5730_j*)j->next) {
+                                    __m128 jx = _mm_cvtepi32_ps(_mm_cvtsi32_si128(j->x));
+                                    __m128 jy = _mm_cvtepi32_ps(_mm_cvtsi32_si128(j->y));
+                                    __m128 jz = _mm_cvtepi32_ps(_mm_cvtsi32_si128(j->z));
                                     __m128 jpos = _mm_unpacklo_ps(_mm_unpacklo_ps(jx, jz), _mm_unpacklo_ps(jy, zero));
                                     __m128 jdvec = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(jpos, scale), offset), planeOut);
                                     dot = _mm_cvtss_f32(_mm_add_ss(

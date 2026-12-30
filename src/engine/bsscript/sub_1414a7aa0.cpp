@@ -17,7 +17,7 @@ namespace {
 // Struct_1414a7aa0_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1414a7aa0_prev {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_1414a7aa0_it: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1414a7aa0_it {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_1414a7aa0_freeEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414a7aa0_freeEntry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mappedEntry;           // 08  src: GUESS (low)
     unsigned long long nextLink;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a7aa0_freeEntry) == 0x18, "Struct_1414a7aa0_freeEntry layout");
@@ -42,9 +42,9 @@ static_assert(sizeof(Struct_1414a7aa0_freeEntry) == 0x18, "Struct_1414a7aa0_free
 namespace {
 // Struct_1414a7aa0_probe: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414a7aa0_probe {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedEntry;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a7aa0_probe) == 0x18, "Struct_1414a7aa0_probe layout");
 }
@@ -62,14 +62,14 @@ retry:
     if (!entries) goto grow;
     bucketMask = tbl->capacity - 1;
     homeEntry = (Struct_1414a7aa0_probe*)&((Struct_Holder_cap_el*)entries)[(hash & bucketMask)];
-    if (homeEntry->unk10) {
+    if (homeEntry->next) {
         Struct_1414a7aa0_probe* probe = (Struct_1414a7aa0_probe*)&((Struct_Holder_cap_el*)entries)[(hash & (tbl->capacity - 1))];  // src: GUESS (medium) (chain walker)
         do {
-            if (probe->unk00 == *key) {
-                probe->unk08 = *val;
+            if (probe->key == *key) {
+                probe->mappedEntry = *val;
                 return 1;
             }
-            probe = (Struct_1414a7aa0_probe*)probe->unk10;
+            probe = (Struct_1414a7aa0_probe*)probe->next;
         } while ((unsigned long long*)probe != (unsigned long long*)tbl->sentinel);
         int freeCount = tbl->free;  // src: GUESS (medium) (free slot count)
         Struct_1414a7aa0_freeEntry* freeEntry = 0;  // src: GUESS (medium) (free slot found by scan)
@@ -86,30 +86,30 @@ retry:
         }
         if (!freeEntry) goto grow;
         unsigned homeHash;  // src: GUESS (medium) (hash of the occupant's key)
-        BSCRC32_CRC_8Bytes(&homeHash, homeEntry->unk00);
+        BSCRC32_CRC_8Bytes(&homeHash, homeEntry->key);
         unsigned long long* prev = (unsigned long long*)&((Struct_Holder_cap_el*)entries)[(homeHash & (tbl->capacity - 1))];  // src: GUESS (medium) (predecessor in chain)
         if ((unsigned long long*)homeEntry == prev) {
-            unsigned long long nextLink = homeEntry->unk10;  // src: GUESS (medium) (saved chain link)
+            unsigned long long nextLink = homeEntry->next;  // src: GUESS (medium) (saved chain link)
             BSFixedString_ctor_b1040(freeEntry, key);
-            freeEntry->unk08 = *val;
+            freeEntry->mappedEntry = *val;
             freeEntry->nextLink = nextLink;
-            homeEntry->unk10 = (unsigned long long)freeEntry;
+            homeEntry->next = (unsigned long long)freeEntry;
         } else {
-            for (unsigned long long* it = (unsigned long long*)((Struct_1414a7aa0_prev*)prev)->unk10; it != (unsigned long long*)homeEntry; it = (unsigned long long*)((Struct_1414a7aa0_it*)it)->unk10) prev = it;  // src: GUESS (medium) (walk to predecessor)
+            for (unsigned long long* it = (unsigned long long*)((Struct_1414a7aa0_prev*)prev)->next; it != (unsigned long long*)homeEntry; it = (unsigned long long*)((Struct_1414a7aa0_it*)it)->next) prev = it;  // src: GUESS (medium) (walk to predecessor)
             __m128i moved = _mm_loadu_si128((const __m128i*)homeEntry);  // src: GUESS (low) (copy of occupant)
             _mm_storeu_si128((__m128i*)freeEntry, moved);
-            freeEntry->nextLink = homeEntry->unk10;
-            ((Struct_1414a7aa0_prev*)prev)->unk10 = (unsigned long long)freeEntry;
+            freeEntry->nextLink = homeEntry->next;
+            ((Struct_1414a7aa0_prev*)prev)->next = (unsigned long long)freeEntry;
             unsigned long long nextLink = (unsigned long long)tbl->sentinel;  // src: GUESS (medium) (saved chain head)
             BSFixedString_ctor_b1040(homeEntry, key);
-            homeEntry->unk08 = *val;
-            homeEntry->unk10 = nextLink;
+            homeEntry->mappedEntry = *val;
+            homeEntry->next = nextLink;
         }
     } else {
         unsigned long long nextLink = (unsigned long long)tbl->sentinel;  // src: GUESS (medium) (saved chain head)
         BSFixedString_ctor_b1040(homeEntry, key);
-        homeEntry->unk08 = *val;
-        homeEntry->unk10 = nextLink;
+        homeEntry->mappedEntry = *val;
+        homeEntry->next = nextLink;
         --*(int*)&tbl->free;
     }
     return 1;

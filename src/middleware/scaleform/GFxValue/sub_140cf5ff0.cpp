@@ -26,11 +26,11 @@ namespace {
 // Struct_140cf5ff0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf5ff0_v4 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* activeQueue;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x30];
-    char* unk48;                        // 48
-    char* unk50;                        // 50
-    char* unk58;                        // 58
+    char* currentLoad;                        // 48  src: GUESS (low)
+    char* pendingLoad;                        // 50  src: GUESS (low)
+    char* character;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf5ff0_v4) == 0x60, "Struct_140cf5ff0_v4 layout");
 }
@@ -81,7 +81,7 @@ extern "C" void sub_140cf5ff0(GASUserDefinedFunctionObject* self, GASFnCall* fnC
             Ctx c;
             c.vt = GASFnCall_vftable;
             c.p1 = (char*)fnCall->Result;
-            c.p2 = thisPtr->unk58;
+            c.p2 = thisPtr->character;
             c.b = 0;
             c.p3 = 0;
             c.p4 = 0;
@@ -89,16 +89,16 @@ extern "C" void sub_140cf5ff0(GASUserDefinedFunctionObject* self, GASFnCall* fnC
             c.i0 = t38;
             c.i1 = t3c;
             GASUserDefinedFunctionObject_InvokeImpl((char*)self, (GASFnCall*)(&c));
-            char* unk50 = thisPtr->unk50;
+            char* unk50 = thisPtr->pendingLoad;
             if (unk50) {
                 addref(unk50);
-                release(thisPtr->unk48);
-                thisPtr->unk48 = thisPtr->unk50;
-                release(thisPtr->unk50);
-                thisPtr->unk50 = 0;
-                addref(thisPtr->unk48);
-                release(thisPtr->unk10);
-                thisPtr->unk10 = thisPtr->unk48;
+                release(thisPtr->currentLoad);
+                thisPtr->currentLoad = thisPtr->pendingLoad;
+                release(thisPtr->pendingLoad);
+                thisPtr->pendingLoad = 0;
+                addref(thisPtr->currentLoad);
+                release(thisPtr->activeQueue);
+                thisPtr->activeQueue = thisPtr->currentLoad;
             }
             GASFnCall_dtor((char*)&c);
         }

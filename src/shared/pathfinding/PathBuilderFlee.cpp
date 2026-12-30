@@ -18,11 +18,11 @@ namespace {
 // Struct_1404fa350_req: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1404fa350_req {
     unsigned char _pad_0[0x3B];
-    unsigned char unk3B;  // 3B
+    unsigned char hasInitialHeading;  // 3B  src: GUESS (low)
     unsigned char _pad_3C[0x46];
-    unsigned char unk82;  // 82
+    unsigned char flags;  // 82  src: GUESS (low)
     unsigned char _pad_83[0x3D];
-    float unkC0;  // C0
+    float actorRadius;  // C0  src: GUESS (medium)
 };
 }
 
@@ -30,9 +30,9 @@ namespace {
 // Struct_1404fa350_outPath: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404fa350_outPath {
     unsigned char _pad_0[0x90];
-    float* unk90;  // 90
+    float* nodes;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
-    unsigned int unkA0;  // A0
+    unsigned int nodeCount;  // A0  src: GUESS (medium)
 };
 }
 namespace {
@@ -57,13 +57,13 @@ namespace {
 // Struct_1404fa350_p1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404fa350_p1 {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float startX;                        // 10  src: GUESS (medium)
+    float startY;                        // 14  src: GUESS (medium)
+    float startZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x24];
-    float unk40;  // 40
+    float heading;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x7C];
-    float unkC0;  // C0
+    float actorRadius;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_1404fa350_p1) == 0xC8, "Struct_1404fa350_p1 layout");
@@ -307,7 +307,7 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
         return PathBuilderFlee_BuildFleePathNoNavMesh(req, outPath);
     }
 
-    if ((((Struct_1404fa350_req*)(*req))->unk82 & 2) == 0) {
+    if ((((Struct_1404fa350_req*)(*req))->flags & 2) == 0) {
         if (!BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)*req + 0x58)) {
             return PathBuilderFlee_BuildFleePathNoNavMesh(req, outPath);
         }
@@ -328,9 +328,9 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
 
     Struct_1404fa350_p1* requestState = (Struct_1404fa350_p1*)*req;
     float startPos[4];
-    startPos[0] = requestState->unk10;
-    startPos[1] = requestState->unk14;
-    startPos[2] = requestState->unk18;
+    startPos[0] = requestState->startX;
+    startPos[1] = requestState->startY;
+    startPos[2] = requestState->startZ;
 
     Scope4ecdf0 searchScope;
     AutoScrapArray arr1;
@@ -375,7 +375,7 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
         *(uint64_t*)&rayOut.x = 0;
         rayOut.z = 0.0f;
 
-        if (BSPathing_FindClosestOpenEdge(BSPathing_pInstance, endLocation.buf, ((Struct_1404fa350_req*)(*req))->unkC0, &rayOut)) {
+        if (BSPathing_FindClosestOpenEdge(BSPathing_pInstance, endLocation.buf, ((Struct_1404fa350_req*)(*req))->actorRadius, &rayOut)) {
             float dz = endPos[2] - rayOut.z;
             float dy = endPos[1] - rayOut.y;
             float dx = endPos[0] - rayOut.x;
@@ -393,7 +393,7 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
                 dirY = inv * dy;
                 dirZ = inv * dz;
             }
-            float radius = ((Struct_1404fa350_req*)(*req))->unkC0;
+            float radius = ((Struct_1404fa350_req*)(*req))->actorRadius;
             if (dist < radius) {
                 endPos[0] = dirX * radius + rayOut.x;
                 endPos[1] = rayOut.y + dirY * radius;
@@ -418,15 +418,15 @@ bool PathBuilderFlee::BuildFleePath(void** req /* src: GUESS (medium) */, char**
 
         res = BSPathing_RunWaterAndLedgeSplitPath(BSPathing_pInstance, *req, *outPath, smoothingScope.buf, startPos, endPos, &arr1, &arr2);
         if (res) {
-            if (((Struct_1404fa350_req*)(*req))->unk3B == 1 && ((Struct_1404fa350_outPath*)(*outPath))->unkA0 > 2u) {
-                float* nodes = ((Struct_1404fa350_outPath*)(*outPath))->unk90;
+            if (((Struct_1404fa350_req*)(*req))->hasInitialHeading == 1 && ((Struct_1404fa350_outPath*)(*outPath))->nodeCount > 2u) {
+                float* nodes = ((Struct_1404fa350_outPath*)(*outPath))->nodes;
                 float* node1 = nodes + 18;
                 if (nodes && node1) {
                     ScopeB6600 nodeScopeA(nodes);
                     ScopeB6600 nodeScopeB(node1);
                     float smoothPos[4];
                     Struct_1404fa350_p1* p = (Struct_1404fa350_p1*)*req;
-                    BSPathing_ComputeInitialTangentForActor(BSPathing_pInstance, smoothPos, p->unk40, nodeScopeA.buf, nodeScopeB.buf, p->unkC0);
+                    BSPathing_ComputeInitialTangentForActor(BSPathing_pInstance, smoothPos, p->heading, nodeScopeA.buf, nodeScopeB.buf, p->actorRadius);
                     nodes[14] = smoothPos[0];
                     nodes[15] = smoothPos[1];
                     nodes[16] = smoothPos[2];

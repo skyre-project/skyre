@@ -10,8 +10,8 @@ namespace {
 // Struct_1406b79c0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b79c0_ref {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b79c0_ref) == 0x30, "Struct_1406b79c0_ref layout");
 }
@@ -19,16 +19,16 @@ static_assert(sizeof(Struct_1406b79c0_ref) == 0x30, "Struct_1406b79c0_ref layout
 namespace {
 // Struct_1406b79c0_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406b79c0_query {
-    unsigned int unk00;  // 00
+    unsigned int formID;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x18];          // 08
-    float unk20;                        // 20
+    unsigned char location[0x18];          // 08  src: GUESS (medium)
+    float radius;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned char unk28[0x8];           // 28
+    unsigned char scrapAllocator[0x8];           // 28  src: GUESS (low)
     void* outArr;                        // 30  src: GUESS (low)
-    unsigned int unk38;                 // 38
+    unsigned int capacity;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    unsigned unk40;  // 40
+    unsigned count;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b79c0_query) == 0x48, "Struct_1406b79c0_query layout");
 }
@@ -56,21 +56,21 @@ extern "C" long long sub_1406b79c0(clib::BSTArray<void>* handleArray /* src: GUE
                 BSPointerHandleManagerInterface_GetSmartPointer_d03f0(begin, &rawRef);
                 Struct_1406b79c0_ref* ref = (Struct_1406b79c0_ref*)rawRef;  // src: GUESS (medium)
                 // filter on base form id (0 = any), then on squared distance to query origin
-                if (rawRef && (query->unk00 == 0 || *(unsigned*)&rawRef->editorLocCoord.x == query->unk00)) {
+                if (rawRef && (query->formID == 0 || *(unsigned*)&rawRef->editorLocCoord.x == query->formID)) {
                     unsigned pos[6];  // src: GUESS (low)
                     rawRef->GetWorldLocation(pos);
-                    float distSq = BGSWorldLocation_GetDistanceSquared(pos, &query->unk08);  // src: GUESS (medium)
-                    if (distSq < query->unk20 * query->unk20) {
+                    float distSq = BGSWorldLocation_GetDistanceSquared(pos, &query->location);  // src: GUESS (medium)
+                    if (distSq < query->radius * query->radius) {
                         IAllocatorFunctor alloc;  // src: GUESS (medium)
                         alloc.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-                        alloc.p = &query->unk28;
-                        unsigned idx = BSTArrayBase_AddUninitialized(&query->unk40, &alloc, query->unk38, 8);  // src: GUESS (medium)
+                        alloc.p = &query->scrapAllocator;
+                        unsigned idx = BSTArrayBase_AddUninitialized(&query->count, &alloc, query->capacity, 8);  // src: GUESS (medium)
                         alloc.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (idx != 0xFFFFFFFF) {
                             char** outArr = (char**)query->outArr;  // src: GUESS (medium)
                             outArr[idx] = (char*)ref;
                             // take a reference on the appended ref (refcount at +0x28)
-                            _InterlockedIncrement((volatile long*)&ref->unk28);
+                            _InterlockedIncrement((volatile long*)&ref->refCount);
                             ref = (Struct_1406b79c0_ref*)rawRef;
                             outArr[idx] = (char*)rawRef;
                         }
@@ -78,9 +78,9 @@ extern "C" long long sub_1406b79c0(clib::BSTArray<void>* handleArray /* src: GUE
                 }
                 if (ref) {
                     // drop the temporary reference; destroy when the count reaches zero
-                    long prevRefCount = _InterlockedExchangeAdd((volatile long*)&ref->unk28, -1);  // src: GUESS (medium)
+                    long prevRefCount = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);  // src: GUESS (medium)
                     if (((prevRefCount - 1) & 0x3FF) == 0)
-                        ((NiRefObject*)&ref->unk20)->DeleteThis();
+                        ((NiRefObject*)&ref->handleRefObject)->DeleteThis();
                 }
                 begin += 1;
             } while (begin != end);

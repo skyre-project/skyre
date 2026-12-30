@@ -103,7 +103,7 @@ static_assert(sizeof(Struct_140dd4cc0_a1) == 0x20, "Struct_140dd4cc0_a1 layout")
 namespace {
 // Struct_140dd4cc0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd4cc0_cur {
-    Struct_140dd4cc0_unk00* __vftable;  // 00  src: GUESS (low) (field of GFxASCharacter)
+    Struct_140dd4cc0_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
     Struct_140dd4cc0_cur* pParent;  // 30  src: GUESS (low) (field of GFxASCharacter)
     unsigned char _pad_38[0x60];
@@ -198,20 +198,20 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS
                 matchBuffer[0] = 0;
                 do {
                     unsigned int curFlags = flags | 1;
-                    Struct_140dd4cc0_v14* environment = (Struct_140dd4cc0_v14*)(*(int64_t(__fastcall**)(uint64_t*))(cur->__vftable)->unkE0)((uint64_t*)cur);
+                    Struct_140dd4cc0_v14* environment = (Struct_140dd4cc0_v14*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
                     Struct_140dd4cc0_strLang* strLang = (Struct_140dd4cc0_strLang*)GASStringManager_CreateConstStringNode(
                         ((Struct_140dd4cc0_unkF0*)environment->stringContext)->stringManager, "isLanguageBar", 0xD, 0);
                     ++strLang->RefCount;
-                    int64_t langContext = (*(int64_t(__fastcall**)(uint64_t*))(cur->__vftable)->unkE0)((uint64_t*)cur);
+                    int64_t langContext = (*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
                     bool matched = true;
                     Struct_140dd4cc0_strStatus* strStatus = nullptr;
                     if (!(*(uint8_t(__fastcall**)(uint64_t*, int64_t, unsigned long long**, char*))(cur->objectInterface)->unk58)((uint64_t*)&cur->objectInterface, langContext + 0xF0, (unsigned long long**)&strLang, matchBuffer)) {
                         curFlags |= 2;
-                        Struct_140dd4cc0_v16* statusEnv = (Struct_140dd4cc0_v16*)(*(int64_t(__fastcall**)(uint64_t*))(cur->__vftable)->unkE0)((uint64_t*)cur);
+                        Struct_140dd4cc0_v16* statusEnv = (Struct_140dd4cc0_v16*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
                         strStatus = (Struct_140dd4cc0_strStatus*)GASStringManager_CreateConstStringNode(
                             ((Struct_140dd4cc0_unkF0_2*)statusEnv->stringContext)->stringManager, "isStatusWindow", 0xE, 0);
                         ++strStatus->RefCount;
-                        int64_t statusCtx = (*(int64_t(__fastcall**)(uint64_t*))(cur->__vftable)->unkE0)((uint64_t*)cur);
+                        int64_t statusCtx = (*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
                         if (!(*(uint8_t(__fastcall**)(uint64_t*, int64_t, unsigned long long**, char*))(cur->objectInterface)->unk58)((uint64_t*)&cur->objectInterface, statusCtx + 0xF0, (unsigned long long**)&strStatus, matchBuffer)) {
                             matched = false;
                         }

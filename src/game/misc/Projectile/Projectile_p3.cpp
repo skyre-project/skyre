@@ -21,7 +21,7 @@ namespace {
 // Struct_1407fb3b0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fb3b0_newObj {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int refCount;  // 14  src: GUESS (low) (field of ActorCause)
 };
 static_assert(sizeof(Struct_1407fb3b0_newObj) == 0x18, "Struct_1407fb3b0_newObj layout");
 }
@@ -39,9 +39,9 @@ namespace {
 // Struct_1407fb3b0_impPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fb3b0_impPtr {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0xC];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    unsigned char normal[0xC];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hitRefHandle[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* material;                        // 28  src: GUESS (medium)
     unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk34[0xC];           // 34  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x4];           // 40  src: SHAPE (embedded object: address only)
@@ -254,7 +254,7 @@ void Projectile::LoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (high) */) {
     ActorCause* oldObj = this->actorCause;  // src: GUESS (medium) (previous actor cause)
     if (((char*)oldObj) != (char*)newObj) {
         if (newObj) {
-            _InterlockedIncrement((volatile long*)&newObj->unk14);
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
         }
         *(char**)&this->actorCause = (char*)newObj;
         if (oldObj) {
@@ -283,18 +283,18 @@ void Projectile::LoadGame(BGSLoadFormBuffer* buf__p /* src: GUESS (high) */) {
             ImpactData* imp = new ImpactData();  // src: GUESS (medium) (one impact record)
             Struct_1407fb3b0_impPtr* impPtr = (Struct_1407fb3b0_impPtr*)imp;  // src: GUESS (low)
             BGSLoadGameBuffer_LoadDataEndian(buf, impPtr, 0xC, 4);
-            BGSLoadGameBuffer_LoadDataEndian(buf, &impPtr->unk0C, 0xC, 4);
+            BGSLoadGameBuffer_LoadDataEndian(buf, &impPtr->normal, 0xC, 4);
 
             int matId = 0;  // src: GUESS (medium) (read as a form id before lookup)
             buf->ReadTag3(&matId);
             TESForm* matForm = TESForm_GetFormByNumericID(matId);  // src: GUESS (medium) (material form)
-            impPtr->unk28 = RTDynamicCast_a97da(matForm, 0, desc_1420db9f8, desc_1420e63d8, 0);
+            impPtr->material = RTDynamicCast_a97da(matForm, 0, desc_1420db9f8, desc_1420e63d8, 0);
 
             BGSLoadGameBuffer_LoadDataEndian(buf, &impPtr->unk30, 4, 4);
             BGSLoadGameBuffer_LoadDataEndian(buf, &impPtr->unk48, 1, 1);
             BGSLoadGameBuffer_LoadDataEndian(buf, &impPtr->unk44, 2, 2);
             BGSLoadGameBuffer_LoadDataEndian(buf, &impPtr->unk46, 2, 2);
-            buf->LoadFormID_14017a940((unsigned*)&impPtr->unk18);
+            buf->LoadFormID_14017a940((unsigned*)&impPtr->hitRefHandle);
             BGSLoadGameBuffer_LoadDataEndian(buf, &impPtr->unk34, 4, 4);
             BGSLoadGameBuffer_LoadDataEndian(buf, &impPtr->unk40, 4, 4);
             BGSLoadGameBuffer_LoadDataEndian(buf, &impPtr->unk49, 1, 1);

@@ -8,15 +8,15 @@ namespace {
 
 // Struct_14160ddd0_line: a line of the text as the parser keeps it; src: SHAPE (unk<offset>)
 struct Struct_14160ddd0_line {
-    int unk00;                          // 00  what it is (kLine_*)
-    float unk04;                        // 04  left
-    float unk08;                        // 08  top
-    float unk0C;                        // 0C  right
-    float unk10;                        // 10  bottom
+    int lineType;                          // 00  what it is (kLine_*)  src: GUESS (medium)
+    float left;                        // 04  left  src: GUESS (medium)
+    float top;                        // 08  top  src: GUESS (medium)
+    float right;                        // 0C  right  src: GUESS (medium)
+    float bottom;                        // 10  bottom  src: GUESS (medium)
     unsigned char _pad_14[0x10];
     int level;  // 24  the level of the heading, or the depth of the list item  src: GUESS (low)
     unsigned char _pad_28[0x18];
-    bool unk40;  // 40  inside a block where the underlines do not count
+    bool isInBlock;  // 40  inside a block where the underlines do not count  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160ddd0_line) == 0x44, "Struct_14160ddd0_line layout");
 
@@ -107,30 +107,30 @@ __forceinline bool IsUnderline(const msvc::String* text, unsigned int* level) {
 extern "C" void sub_14160ddd0(Struct_14160ddd0_line* line /* src: GUESS (high) */, msvc::String* text /* src: GUESS (high) */) {
     unsigned int level = 0;
     if (ParseHeadingPrefix(line, text, &level)) {
-        line->unk00 = kLine_Heading;
+        line->lineType = kLine_Heading;
         line->level = level;
         return;
     }
-    if (!line->unk40 && IsUnderline(text, &level)) {
-        line->unk00 = kLine_Underline;
+    if (!line->isInBlock && IsUnderline(text, &level)) {
+        line->lineType = kLine_Underline;
         line->level = level;
         return;
     }
     if (UI_MarkdownText_IsHorizontalRule(nullptr, text)) {
-        line->unk00 = kLine_Rule;
-        line->unk10 = line->unk08 + 30.0f;
+        line->lineType = kLine_Rule;
+        line->bottom = line->top + 30.0f;
         return;
     }
     if (sub_14160d160(line, text, &level)) {
-        line->unk00 = kLine_Bullet;
+        line->lineType = kLine_Bullet;
     } else if (UI_MarkdownText_AddNumberedItem(line, text, &level)) {
-        line->unk00 = kLine_Numbered;
+        line->lineType = kLine_Numbered;
     } else {
-        line->unk00 = kLine_Text;
+        line->lineType = kLine_Text;
         return;
     }
     // A list item: indented by its depth and narrower.
     line->level = level;
-    line->unk0C = ((line->unk0C - line->unk04) - (float)(level * 15)) + line->unk04 - 250.0f;
-    line->unk10 = line->unk08 + 180.0f;
+    line->right = ((line->right - line->left) - (float)(level * 15)) + line->left - 250.0f;
+    line->bottom = line->top + 180.0f;
 }

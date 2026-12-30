@@ -11,7 +11,7 @@ namespace {
 // Struct_14158f370_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158f370_owner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158f370_owner) == 0xC, "Struct_14158f370_owner layout");
 }
@@ -36,12 +36,12 @@ static_assert(sizeof(Struct_14158f370_table1) == 0x10, "Struct_14158f370_table1 
 namespace {
 // Struct_14158f370_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14158f370_self {
-    int unk00;  // 00
+    int vertexCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* positions;                        // 08  src: GUESS (low)
+    void* weights;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* owner;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158f370_self) == 0x28, "Struct_14158f370_self layout");
 }
@@ -51,13 +51,13 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" char* sub_14158f370(Struct_14158f370_self* self /* src: GUESS (high) */, Struct_14158f370_owner* owner /* src: GUESS (medium) */) {
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
+    self->vertexCount = 0;
+    self->positions = 0;
+    self->weights = 0;
     self->unk18 = 0;
-    self->unk20 = owner;
+    self->owner = owner;
     if (owner)
-        _InterlockedIncrement((volatile long*)&owner->unk08);
+        _InterlockedIncrement((volatile long*)&owner->refCount);
     // one-time init of the memory manager, guarded by DAT_14369ac98 == 2
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -75,7 +75,7 @@ extern "C" char* sub_14158f370(Struct_14158f370_self* self /* src: GUESS (high) 
     } else {
         table0 = 0;
     }
-    self->unk08 = table0;
+    self->positions = table0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14158f370_table1* table1 = (Struct_14158f370_table1*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xFFFF0u, 0, false);  // src: GUESS (medium)
@@ -92,7 +92,7 @@ extern "C" char* sub_14158f370(Struct_14158f370_self* self /* src: GUESS (high) 
     } else {
         table1 = 0;
     }
-    self->unk10 = table1;
+    self->weights = table1;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     self->unk18 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xFFFFu, 0, false);  // src: GUESS (low)

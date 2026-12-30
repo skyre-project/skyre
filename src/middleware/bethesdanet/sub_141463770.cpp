@@ -9,22 +9,22 @@ namespace {
 struct Struct_141463770_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x10];
-    char* unk18;  // 18
+    char* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC8];
-    char* unkE8;  // E8
+    char* jobQueue;  // E8  src: GUESS (medium)
     unsigned char _pad_F0[0x8];
-    unsigned char unkF8[0x80];          // F8  src: SHAPE (embedded object: address only)
-    char* unk178;                       // 178
+    unsigned char jobShards[0x80];          // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* webSocketInterface;                       // 178  src: GUESS (medium)
     unsigned char _pad_180[0x20];
-    unsigned char unk1A0[0x38];         // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk1D8[0x1028];       // 1D8  src: SHAPE (embedded object: address only)
-    unsigned char unk1200[0x1028];      // 1200  src: SHAPE (embedded object: address only)
-    unsigned char unk2228[0x20];        // 2228  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x38];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sendBuffer[0x1028];       // 1D8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char receiveBuffer[0x1028];      // 1200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sharedState[0x20];        // 2228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk2248;                      // 2248
     unsigned char unk2250[0x10];        // 2250  src: SHAPE (embedded object: address only)
     void* unk2260;                      // 2260
     unsigned char unk2268[0x20];        // 2268  src: SHAPE (embedded object: address only)
-    void* unk2288;                      // 2288
+    void* controlBlock;                      // 2288  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141463770_self) == 0x2290, "Struct_141463770_self layout");
 }
@@ -47,11 +47,11 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void* sub_141463770(void* a1, char flags) {
     Struct_141463770_self* self = (Struct_141463770_self*)a1;
     self->unk00 = DAT_141b1cda0;
-    self->unk18 = DAT_141b1cdf0;
-    self->unk178 = DAT_141b1ce00;
-    bnet_Subscription_Cancel(&self->unk178);
+    self->jobCollectionVtable = DAT_141b1cdf0;
+    self->webSocketInterface = DAT_141b1ce00;
+    bnet_Subscription_Cancel(&self->webSocketInterface);
 
-    volatile long* unk2288 = (volatile long*)self->unk2288;
+    volatile long* unk2288 = (volatile long*)self->controlBlock;
     if (unk2288) {
         if (_InterlockedExchangeAdd(unk2288 + 2, -1) == 1) {
             (*(void (**)(void*))(*(char**)unk2288))((void*)unk2288);
@@ -70,14 +70,14 @@ extern "C" void* sub_141463770(void* a1, char flags) {
         f2(self->unk2248);
     self->unk2248 = 0;
 
-    bnet_SharedStateHolder_Release((void**)&self->unk2228);
-    bnet_Buffer_Close_61830((void**)&self->unk1200);
-    bnet_Buffer_Close_61830((void**)&self->unk1D8);
-    DeleteCriticalSection((LPCRITICAL_SECTION) & *(unsigned char*)&self->unk1A0);
-    self->unk178 = bnet_WebSocketJob_Interface_vftable;
-    bnet_Subscription_Cancel(&self->unk178);
-    CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
+    bnet_SharedStateHolder_Release((void**)&self->sharedState);
+    bnet_Buffer_Close_61830((void**)&self->receiveBuffer);
+    bnet_Buffer_Close_61830((void**)&self->sendBuffer);
+    DeleteCriticalSection((LPCRITICAL_SECTION) & *(unsigned char*)&self->criticalSection);
+    self->webSocketInterface = bnet_WebSocketJob_Interface_vftable;
+    bnet_Subscription_Cancel(&self->webSocketInterface);
+    CRT_EHVectorDestructorIterator(&self->jobShards, 0x40, 2, bnet_JobShard_dtor_f9f20);
+    self->jobQueue = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if ((flags & 1) != 0)
         operator_delete_sized(a1, 0x2290);

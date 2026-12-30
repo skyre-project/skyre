@@ -21,14 +21,14 @@ namespace {
 // Struct_140c12e20_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c12e20_s {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    unsigned short constraintCount;               // 02  src: GUESS (low)
+    unsigned short bodyAIndex;               // 04  src: GUESS (medium)
+    unsigned short bodyBIndex;               // 06  src: GUESS (medium)
+    long long jumpOffset;                    // 08  src: GUESS (medium)
+    int useBodyB;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char _pad_18[0x28];
-    unsigned char unk40[0x8];  // 40
+    unsigned char nextSchema[0x8];  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c12e20_s) == 0x48, "Struct_140c12e20_s layout");
 }
@@ -317,8 +317,8 @@ extern "C" int sub_140c12e20(SolverInfo* info /* src: GUESS (medium) */, char* e
                     A = dummyA;
                     B = dummyB;
                 } else {
-                    A = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk04];
-                    B = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk06];
+                    A = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->bodyAIndex];
+                    B = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->bodyBIndex];
                     s += 0x20;
                 }
 
@@ -328,12 +328,12 @@ extern "C" int sub_140c12e20(SolverInfo* info /* src: GUESS (medium) */, char* e
                         goto pass_done;
                     case 1:
                     hdr:
-                        A = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk04];
-                        B = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk06];
+                        A = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->bodyAIndex];
+                        B = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->bodyBIndex];
                         s += 0x20;
                         continue;
                     case 2:
-                        s += ((Struct_140c12e20_s*)s)->unk08;
+                        s += ((Struct_140c12e20_s*)s)->jumpOffset;
                         continue;
                     case 3:
                         s += 0x10;
@@ -469,7 +469,7 @@ extern "C" int sub_140c12e20(SolverInfo* info /* src: GUESS (medium) */, char* e
                                 t[0] = L0(SP(acc0, 0x00));
                             }
                             t += g_hkpSolverResultsPerSchemaType[TYPE(s)];
-                            nx = TYPE((char*)&((Struct_140c12e20_s*)s)->unk40[0]);
+                            nx = TYPE((char*)&((Struct_140c12e20_s*)s)->nextSchema[0]);
                             s += 0x40;
                         } while (nx == 8);
                         continue;
@@ -503,7 +503,7 @@ extern "C" int sub_140c12e20(SolverInfo* info /* src: GUESS (medium) */, char* e
                             B[2] = _mm_add_ps(ab, B[2]);
                             t[0] = L0(SP(acc0, 0x00));
                             t += g_hkpSolverResultsPerSchemaType[TYPE(s)];
-                            nx = TYPE((char*)&((Struct_140c12e20_s*)s)->unk40[0]);
+                            nx = TYPE((char*)&((Struct_140c12e20_s*)s)->nextSchema[0]);
                             s += 0x40;
                         } while (nx == 9);
                         continue;
@@ -1360,7 +1360,7 @@ extern "C" int sub_140c12e20(SolverInfo* info /* src: GUESS (medium) */, char* e
                         // velocity offset on A or B (selected by the int at +0x10)
                         float fi = iter;
                         __m128* p = (__m128*)((uintptr_t)A ^
-                                              ((uintptr_t)(intptr_t)(-((Struct_140c12e20_s*)s)->unk10) & ((uintptr_t)A ^ (uintptr_t)B)));
+                                              ((uintptr_t)(intptr_t)(-((Struct_140c12e20_s*)s)->useBodyB) & ((uintptr_t)A ^ (uintptr_t)B)));
                         fi = fi * info->v30.m128_f32[0];
                         __m128 sum = _mm_add_ps(Q(0), p[1]);
                         __m128 off = _mm_mul_ps(SP(_mm_set_ss(fi), 0x00), Q(0));
@@ -1389,18 +1389,18 @@ extern "C" int sub_140c12e20(SolverInfo* info /* src: GUESS (medium) */, char* e
                     }
                     case 0x1E:
                         hkSolver_SolveBallSocketChain(info, &step, accums, s, t);
-                        t += ((Struct_140c12e20_s*)s)->unk02;
-                        s += *(uint32_t*)&((Struct_140c12e20_s*)s)->unk04;
+                        t += ((Struct_140c12e20_s*)s)->constraintCount;
+                        s += *(uint32_t*)&((Struct_140c12e20_s*)s)->bodyAIndex;
                         continue;
                     case 0x1F:
                         hkSolver_SolveChain3Rows(info, &step, accums, s, t);
-                        t += (int64_t)(int)(3 * ((Struct_140c12e20_s*)s)->unk02);
-                        s += *(uint32_t*)&((Struct_140c12e20_s*)s)->unk04;
+                        t += (int64_t)(int)(3 * ((Struct_140c12e20_s*)s)->constraintCount);
+                        s += *(uint32_t*)&((Struct_140c12e20_s*)s)->bodyAIndex;
                         continue;
                     case 0x20:
                         hkSolver_SolvePoweredChain6Rows(info, &step, accums, s, t);
-                        t += (int64_t)(int)(6 * ((Struct_140c12e20_s*)s)->unk04);
-                        s += *(uint32_t*)&((Struct_140c12e20_s*)s)->unk10;
+                        t += (int64_t)(int)(6 * ((Struct_140c12e20_s*)s)->bodyAIndex);
+                        s += *(uint32_t*)&((Struct_140c12e20_s*)s)->useBodyB;
                         continue;
                     default:
                         __debugbreak();

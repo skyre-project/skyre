@@ -21,7 +21,7 @@ namespace {
 // Struct_140d13b40_t_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d13b40_t_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13b40_t_2) == 0x18, "Struct_140d13b40_t_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d13b40_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d13b40_unk08 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashFlags;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13b40_unk08) == 0x18, "Struct_140d13b40_unk08 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d13b40_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13b40_t {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13b40_t) == 0x10, "Struct_140d13b40_t layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140d13b40_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13b40_v11 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashFlags;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13b40_v11) == 0x18, "Struct_140d13b40_v11 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140d13b40_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13b40_old {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13b40_old) == 0x14, "Struct_140d13b40_old layout");
 }
@@ -75,8 +75,8 @@ namespace {
 // Struct_140d13b40_k: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d13b40_k {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    unsigned int unk14;                 // 14
+    int refCount;                          // 10  src: GUESS (medium)
+    unsigned int hashFlags;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13b40_k) == 0x18, "Struct_140d13b40_k layout");
 }
@@ -85,9 +85,9 @@ namespace {
 // Struct_140d13b40_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d13b40_rec {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned char unk20[0x1];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk21;                // 21
+    void* keyNode;                        // 18  src: GUESS (medium)
+    unsigned char memberValue[0x1];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char memberFlags;                // 21  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_140d13b40_rec) == 0x28, "Struct_140d13b40_rec layout");
@@ -104,29 +104,29 @@ extern "C" long long sub_140d13b40(long long* pmemAddr /* src: GUESS (medium) */
     void* pair[2];
     pair[0] = keyHolder;
     pair[1] = src;
-    unsigned int h = k->unk14;
+    unsigned int h = k->hashFlags;
     if (!t) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
-    unsigned long long m = t->unk08;
+    unsigned long long m = t->sizeMask;
     unsigned long long idx = m & h;
-    Struct_140d13b40_e* e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->unk10))[idx];
-    if (e->chainIndex == -2 || ((m & ((Struct_140d13b40_unk08*)e->entryNode)->unk14) != idx))
+    Struct_140d13b40_e* e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->entries))[idx];
+    if (e->chainIndex == -2 || ((m & ((Struct_140d13b40_unk08*)e->entryNode)->hashFlags) != idx))
         return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
     long long chainIndex = idx;
     for (;;) {
         Struct_140d13b40_v11* entryNode = (Struct_140d13b40_v11*)e->entryNode;
-        if ((m & entryNode->unk14) == idx && (long long)entryNode == (long long)k) break;
+        if ((m & entryNode->hashFlags) == idx && (long long)entryNode == (long long)k) break;
         chainIndex = e->chainIndex;
         if (chainIndex == -1) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
-        e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->unk10))[chainIndex];
+        e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->entries))[chainIndex];
     }
     if (chainIndex < 0) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
-    ++*(unsigned int*)&k->unk10;
+    ++*(unsigned int*)&k->refCount;
     Struct_140d13b40_rec* rec = (Struct_140d13b40_rec*)((Struct_140d13b40_t_el*)t)[chainIndex].unk00;
-    Struct_140d13b40_old* old = (Struct_140d13b40_old*)rec->unk18;
-    if (--old->unk10 == 0) GASStringNode_ReleaseNode((Obj*)old);
-    rec->unk18 = k;
-    GASValue_assign((unsigned char*)&rec->unk20, src);
+    Struct_140d13b40_old* old = (Struct_140d13b40_old*)rec->keyNode;
+    if (--old->refCount == 0) GASStringNode_ReleaseNode((Obj*)old);
+    rec->keyNode = k;
+    GASValue_assign((unsigned char*)&rec->memberValue, src);
     long long result = src[1];
-    rec->unk21 = result;
+    rec->memberFlags = result;
     return result;
 }

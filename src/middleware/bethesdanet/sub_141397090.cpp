@@ -7,7 +7,7 @@ namespace {
 // Struct_141397090_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141397090_a1_2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char eventsEnd[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141397090_a1_2) == 0x48, "Struct_141397090_a1_2 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_141397090_res_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141397090_res_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char textOwner[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141397090_res_2) == 0x18, "Struct_141397090_res_2 layout");
 }
@@ -25,11 +25,11 @@ namespace {
 // Struct_141397090_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141397090_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char eventsBegin[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char eventsEnd[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineCount[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineEvents[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141397090_a1) == 0x60, "Struct_141397090_a1 layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_141397090_res: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141397090_res {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char textOwner[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char inlineText[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141397090_res) == 0x28, "Struct_141397090_res layout");
 }
@@ -94,21 +94,21 @@ struct SmallStr {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141397090(Struct_141397090_a1* user /* src: GUESS (medium) */, unsigned short systemId /* src: GUESS (low) */, unsigned short messageId /* src: GUESS (low) */, uint64_t* payload /* src: GUESS (low) */) {
-    SRWSharedGuard lockGuard((char*)&user->unk30);
+    SRWSharedGuard lockGuard((char*)&user->lock);
 
-    char* listBegin = *(char**)&user->unk38;
-    char* listEnd = *reinterpret_cast<char**>((char*)((Struct_141397090_a1_2*)user)->unk40);
-    uint64_t listBytes = 0x130ULL * *(uint64_t*)&user->unk50;
-    char* end1 = (listBegin == listEnd) ? ((char*)&user->unk58 + listBytes) : (listBegin + listBytes);
-    char* cur = (listBegin == listEnd) ? (char*)&user->unk58 : listBegin;
+    char* listBegin = *(char**)&user->eventsBegin;
+    char* listEnd = *reinterpret_cast<char**>((char*)((Struct_141397090_a1_2*)user)->eventsEnd);
+    uint64_t listBytes = 0x130ULL * *(uint64_t*)&user->inlineCount;
+    char* end1 = (listBegin == listEnd) ? ((char*)&user->inlineEvents + listBytes) : (listBegin + listBytes);
+    char* cur = (listBegin == listEnd) ? (char*)&user->inlineEvents : listBegin;
 
     for (; cur != end1; cur += 0x130) {
         if (*reinterpret_cast<uint16_t*>(cur) == systemId && *reinterpret_cast<uint16_t*>(cur + 4) == messageId)
             break;
     }
 
-    uint64_t countBytes = 0x130ULL * *(uint64_t*)&user->unk50;
-    char* end2 = (listBegin == listEnd) ? ((char*)&user->unk58 + countBytes) : (listBegin + countBytes);
+    uint64_t countBytes = 0x130ULL * *(uint64_t*)&user->inlineCount;
+    char* end2 = (listBegin == listEnd) ? ((char*)&user->inlineEvents + countBytes) : (listBegin + countBytes);
 
     if (cur != end2) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
@@ -129,8 +129,8 @@ extern "C" void sub_141397090(Struct_141397090_a1* user /* src: GUESS (medium) *
         SmallStr s;
         Struct_141397090_res* res = (Struct_141397090_res*)FixedString_FixedString_Format_8d960(&s, "Notification Event not found: SystemId %d MessageId %d", static_cast<unsigned int>(systemId), static_cast<unsigned int>(messageId));
         const char* msg = *reinterpret_cast<const char**>(res);
-        if (*reinterpret_cast<const char**>((char*)((Struct_141397090_res_2*)res)->unk10) == msg)
-            msg = (char*)&res->unk20;
+        if (*reinterpret_cast<const char**>((char*)((Struct_141397090_res_2*)res)->textOwner) == msg)
+            msg = (char*)&res->inlineText;
         bnet_NotificationUser_NotifyError((char*)user, kInternalNotificationSystem, 0xFFFF, 0x2000000000012ULL, msg);
     }
 }

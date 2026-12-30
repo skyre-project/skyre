@@ -9,8 +9,8 @@ namespace {
 // Struct_1414c4c30_slot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c4c30_slot_2 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* stack;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c4c30_slot_2) == 0x18, "Struct_1414c4c30_slot_2 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_1414c4c30_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c4c30_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* stack;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c4c30_slot) == 0x18, "Struct_1414c4c30_slot layout");
 }
@@ -29,9 +29,9 @@ namespace {
 // Struct_1414c4c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c4c30_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int lastFree;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* store;  // 20  src: GUESS (low)
 };
@@ -47,14 +47,14 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_1414c4c30(Struct_1414c4c30_self* self /* src: GUESS (medium) */, void (*releaseSlot /* src: GUESS (medium) */)(char*, char*), bool freeStore /* src: GUESS (medium) */) {
     Struct_1414c4c30_slot_2* slot = (Struct_1414c4c30_slot_2*)self->store;  // src: GUESS (medium)
     if (slot) {
-        int count = self->unk04;  // src: GUESS (medium)
+        int count = self->capacity;  // src: GUESS (medium)
         if (count) {
             do {
                 --count;
-                if (slot->unk10) {
-                    releaseSlot((char*)slot, (char*)&slot->unk08);
-                    volatile long* refcount = *(volatile long**)&slot->unk08;  // src: GUESS (medium)
-                    slot->unk10 = 0;
+                if (slot->next) {
+                    releaseSlot((char*)slot, (char*)&slot->stack);
+                    volatile long* refcount = *(volatile long**)&slot->stack;  // src: GUESS (medium)
+                    slot->next = 0;
                     if (refcount) {
                         // last reference drops: destroy and free the object
                         if (_InterlockedExchangeAdd(refcount, -1) == 1) {
@@ -65,21 +65,21 @@ extern "C" void sub_1414c4c30(Struct_1414c4c30_self* self /* src: GUESS (medium)
                 }
                 ++slot;
             } while (count);
-            count = self->unk04;
+            count = self->capacity;
         }
         if (freeStore) {
             Struct_1414c4c30_slot* store = (Struct_1414c4c30_slot*)self->store;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(store, 0);
-            self->unk04 = 0;
+            self->capacity = 0;
             count = 0;
             self->store = 0;
         }
-        self->unk08 = count;
-        self->unk0C = count;
+        self->freeCount = count;
+        self->lastFree = count;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(unsigned long long*)&self->capacity = 0;
+        self->lastFree = 0;
     }
 }

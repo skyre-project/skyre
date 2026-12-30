@@ -30,9 +30,9 @@ struct Struct_14032be90_arr_el {
 namespace {
 // Struct_14032c330_table: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14032c330_table {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int fileHash;                 // 00  src: GUESS (low)
+    unsigned int extension;                 // 04  src: GUESS (low)
+    unsigned int folderHash;                 // 08  src: GUESS (low)
 };
 }
 
@@ -57,16 +57,16 @@ static_assert(sizeof(Struct_14032c2d0_attenuation) == 0x10, "Struct_14032c2d0_at
 namespace {
 // Struct_14032c330_resolution: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14032c330_resolution {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int fileHash;                 // 00  src: GUESS (low)
+    unsigned int extension;                 // 04  src: GUESS (low)
+    unsigned int folderHash;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int alternateSoundFormID;                 // 10  src: GUESS (medium)
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    unsigned char unk30[0x1];           // 30 only its address is used: extent unknown
+    unsigned int flags;                 // 14  src: GUESS (medium)
+    void* characteristics;                        // 18  src: GUESS (medium)
+    void* outputModel;                        // 20  src: GUESS (medium)
+    void* category;                        // 28  src: GUESS (medium)
+    unsigned char parameters[0x1];           // 30 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032c330_resolution) == 0x38, "Struct_14032c330_resolution layout");
 }
@@ -434,24 +434,24 @@ bool BGSStandardSoundDef::DoResolve(void* resolution__p /* src: GUESS (high) */)
 
     char* table = (char*)this->soundFiles.data;
     size_t off = (size_t)idx * 3;
-    resolution->unk08 = ((Struct_14032c330_table*)(&((unsigned int*)table)[off]))->unk08;
-    uint64_t pair = ((uint64_t)((Struct_14032c330_table*)(&((unsigned int*)table)[off]))->unk04 << 32) | ((Struct_14032c330_table*)(&((unsigned int*)table)[off]))->unk00;
-    resolution->unk00 = pair;
-    resolution->unk04 = pair >> 32;
+    resolution->folderHash = ((Struct_14032c330_table*)(&((unsigned int*)table)[off]))->folderHash;
+    uint64_t pair = ((uint64_t)((Struct_14032c330_table*)(&((unsigned int*)table)[off]))->extension << 32) | ((Struct_14032c330_table*)(&((unsigned int*)table)[off]))->fileHash;
+    resolution->fileHash = pair;
+    resolution->extension = pair >> 32;
 
     BGSSoundOutput* outputModel = this->outputModel;
     unsigned flags = 2;
     if (outputModel && (outputModel->data.flags & 1) != 0) {
         flags = (outputModel->type == 0) ? 1u : 4u;
     }
-    resolution->unk14 = *(unsigned int*)&this->lengthCharacteristics.unk0 | flags;
-    resolution->unk18 = &this->soundCharacteristics;
+    resolution->flags = *(unsigned int*)&this->lengthCharacteristics.unk0 | flags;
+    resolution->characteristics = &this->soundCharacteristics;
 
     BGSSoundOutput* outputBase = this->outputModel;  // src: GUESS (low)
-    resolution->unk20 = outputBase ? (char*)&static_cast<BSISoundOutputModel&>(*outputBase) : nullptr;
+    resolution->outputModel = outputBase ? (char*)&static_cast<BSISoundOutputModel&>(*outputBase) : nullptr;
 
     BGSSoundCategory* categoryBase = this->category;  // src: GUESS (low)
-    resolution->unk28 = categoryBase ? (char*)&static_cast<BSISoundCategory&>(*categoryBase) : nullptr;
+    resolution->category = categoryBase ? (char*)&static_cast<BSISoundCategory&>(*categoryBase) : nullptr;
 
     unsigned lengthBits = *(unsigned int*)&this->lengthCharacteristics.unk0;  // src: GUESS (medium)
     unsigned char chance1 = (unsigned char)(lengthBits >> 24) & 0xF;  // src: GUESS (low)
@@ -460,7 +460,7 @@ bool BGSStandardSoundDef::DoResolve(void* resolution__p /* src: GUESS (high) */)
         uint16_t lo = GetGlobal_5a420();
         uint16_t hi = (uint16_t)(int)(clamp01(f) * 65535.0f);
         unsigned packed = (unsigned)lo | ((unsigned)hi << 16);
-        push_entry((char*)&resolution->unk30, packed);
+        push_entry((char*)&resolution->parameters, packed);
         lengthBits = *(unsigned int*)&this->lengthCharacteristics.unk0;
     }
 
@@ -470,7 +470,7 @@ bool BGSStandardSoundDef::DoResolve(void* resolution__p /* src: GUESS (high) */)
         uint16_t lo = GetGlobal_5a430();
         uint16_t hi = (uint16_t)(int)(clamp01(f) * 65535.0f);
         unsigned packed = (unsigned)lo | ((unsigned)hi << 16);
-        push_entry((char*)&resolution->unk30, packed);
+        push_entry((char*)&resolution->parameters, packed);
     }
 
     return true;

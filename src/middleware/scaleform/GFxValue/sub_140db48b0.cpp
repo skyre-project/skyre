@@ -24,7 +24,7 @@ struct Struct_140db48b0_a1 {
     long long pProto;  // 30
     unsigned char _pad_38[0x30];
     long long unk68;                    // 68
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char stringValue[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk78;                        // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -43,7 +43,7 @@ namespace {
 // Struct_140db48b0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db48b0_a3 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db48b0_a3) == 0x18, "Struct_140db48b0_a3 layout");
@@ -80,7 +80,7 @@ extern "C" char* sub_140db48b0(Struct_140db48b0_a1* self, long long* stringConte
     self->__vftable = GASNumberObject_vftable;
     self->unk68 = 0;
     self->objectInterfaceVtable = GASNumberObject_vftable_GASObjectInterface;
-    GStringLH_ctor_fd1b0((char*)&self->unk70);
+    GStringLH_ctor_fd1b0((char*)&self->stringValue);
     if (self->pProto == 0) {
         unk20 = (long long)self->objectInterfaceVtable;
         constructorName = *stringContext + 0x280;
@@ -90,12 +90,12 @@ extern "C" char* sub_140db48b0(Struct_140db48b0_a1* self, long long* stringConte
         GASValue_dtor((char*)buffer);
     }
     if (pprototype)
-        pprototype->unk10 = (pprototype->unk10 + 1) & 0x8FFFFFFF;
+        pprototype->refCount = (pprototype->refCount + 1) & 0x8FFFFFFF;
     unk30 = (Struct_140db48b0_a3*)self->pProto;
     if (unk30) {
-        unk10 = unk30->unk10;
+        unk10 = unk30->refCount;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            unk30->unk10 = unk10 - 1;
+            unk30->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
         }
     }

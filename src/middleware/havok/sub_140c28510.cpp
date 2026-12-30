@@ -28,7 +28,7 @@ namespace {
 // Struct_140c28510_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c28510_a2_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char scaling[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c28510_a2_2) == 0x38, "Struct_140c28510_a2_2 layout");
 }
@@ -43,11 +43,11 @@ struct Struct_140c28510_a2 {
     unsigned char _pad_29[0x17];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0x4];
-    Struct_140c28510_unk48_el* unk48;   // 48
-    int unk50;                          // 50
+    Struct_140c28510_unk48_el* subparts;   // 48  src: GUESS (medium)
+    int subpartCount;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
-    void* unk58;                        // 58
-    int unk60;                          // 60
+    void* weldingInfo;                        // 58  src: GUESS (medium)
+    int weldingInfoCount;                          // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     unsigned char weldingType;  // 68  src: GUESS (medium)
     unsigned char _pad_69[0x3];
@@ -71,24 +71,24 @@ extern "C" hkpStorageMeshShape* sub_140c28510(hkpStorageMeshShape* storageMeshSh
     storageMeshShape->storage.data = 0;
     storageMeshShape->storage.size = 0;
     storageMeshShape->storage.capacityAndFlags = 0x80000000u;
-    (*(__m128*)&storageMeshShape->scaling.x) = *(__m128*)((Struct_140c28510_a2_2*)savedSrc)->unk30;
+    (*(__m128*)&storageMeshShape->scaling.x) = *(__m128*)((Struct_140c28510_a2_2*)savedSrc)->scaling;
     *(void**)&storageMeshShape->userData = savedSrc->userData;
     *(unsigned char*)&storageMeshShape->disableWelding = savedSrc->disableWelding;
-    for (; index < savedSrc->unk50; ++index)
-        hkpStorageMeshShape_addSubpart(storageMeshShape, (savedSrc->unk48)[index].unk00);
+    for (; index < savedSrc->subpartCount; ++index)
+        hkpStorageMeshShape_addSubpart(storageMeshShape, (savedSrc->subparts)[index].unk00);
     int capacity = storageMeshShape->weldingInfo.capacityAndFlags & 0x3fffffff;
-    if (capacity < savedSrc->unk60) {
+    if (capacity < savedSrc->weldingInfoCount) {
         if (storageMeshShape->weldingInfo.capacityAndFlags >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(storageMeshShape->weldingInfo.data, 2 * capacity);
-        int byteCount = 2 * savedSrc->unk60;
+        int byteCount = 2 * savedSrc->weldingInfoCount;
         storageMeshShape->weldingInfo.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteCount);
         storageMeshShape->weldingInfo.capacityAndFlags = byteCount / 2;
     }
     short* cursor = (short*)storageMeshShape->weldingInfo.data;
-    long long unk60 = savedSrc->unk60;
+    long long unk60 = savedSrc->weldingInfoCount;
     storageMeshShape->weldingInfo.size = unk60;
     if ((int)unk60 > 0) {
-        long long sourceOffset = (long long)savedSrc->unk58 - (long long)cursor;
+        long long sourceOffset = (long long)savedSrc->weldingInfo - (long long)cursor;
         do {
             *cursor = *(short*)((char*)cursor + sourceOffset);
             ++cursor;

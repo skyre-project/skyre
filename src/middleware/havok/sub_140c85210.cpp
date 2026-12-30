@@ -16,7 +16,7 @@ namespace {
 // Struct_140c85210_shapeA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c85210_shapeA {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85210_shapeA) == 0x24, "Struct_140c85210_shapeA layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_140c85210_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c85210_a3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    float unk10;                        // 10
+    unsigned int enableWelding;                 // 08  src: GUESS (low)
+    unsigned int keepRejectedHits;                 // 0C  src: GUESS (low)
+    float tolerance;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85210_a3) == 0x14, "Struct_140c85210_a3 layout");
 }
@@ -35,10 +35,10 @@ static_assert(sizeof(Struct_140c85210_a3) == 0x14, "Struct_140c85210_a3 layout")
 namespace {
 // Struct_140c85210_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c85210_cur {
-    void* unk00;                        // 00
+    void* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85210_cur) == 0x18, "Struct_140c85210_cur layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_140c85210_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c85210_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85210_tls) == 0x20, "Struct_140c85210_tls layout");
 }
@@ -90,12 +90,12 @@ static_assert(offsetof(Frame, tri) == 0x100, "tri");
 
 extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* input /* src: GUESS (medium) */, hkpCdPointCollector* collector /* src: GUESS (medium) */) {
     Struct_140c85210_tls* tls = (Struct_140c85210_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c85210_cur* cur = (Struct_140c85210_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtCapsTriangle;
+    Struct_140c85210_cur* cur = (Struct_140c85210_cur*)tls->streamCursor;
+    if ((uint64_t)cur < tls->streamEnd) {
+        cur->timerName = str_TtCapsTriangle;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->streamCursor = (uint64_t)&cur->nextCommand;
     }
 
     Frame F;
@@ -134,17 +134,17 @@ extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* input /
     }
 
     int idx = 0;
-    hkCollideCapsuleUtilCapsVsTri(F.caps, ((Struct_140c85210_shapeA*)shapeA)->unk20, F.tri, ((Struct_140c85210_shapeA*)shapeB)->unk20, F.triExtra,
-                                  input->unk10, 0, (char*)F.contacts, F.features);
+    hkCollideCapsuleUtilCapsVsTri(F.caps, ((Struct_140c85210_shapeA*)shapeA)->radius, F.tri, ((Struct_140c85210_shapeA*)shapeB)->radius, F.triExtra,
+                                  input->tolerance, 0, (char*)F.contacts, F.features);
 
     float d0 = F.contacts[0].normDist.m128_f32[3];
     float d1 = F.contacts[1].normDist.m128_f32[3];
     if (d0 >= d1) {
-        if (d1 >= input->unk10)
+        if (d1 >= input->tolerance)
             goto done;
         idx = 1;
     } else {
-        if (d0 >= input->unk10)
+        if (d0 >= input->tolerance)
             goto done;
     }
 
@@ -153,12 +153,12 @@ extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* input /
         uint8_t feat = F.features[i * 8];
         localFlag = feat;
         __m128 nd = F.contacts[i].normDist;
-        if (input->unk08 != 0 && feat != 0) {
+        if (input->enableWelding != 0 && feat != 0) {
             F.weldNormal = nd;
             int res = (*(int (**)(void*, uint8_t*, uint8_t*, Contact*, void*, void*, void*, __m128*))(
                 *(char**)shapeB + 0x80))(shapeB, &F.features[i * 8 + 2], &localFlag, &F.contacts[i], a2[2], shapeA,
                                          a1[2], &F.weldNormal);
-            if (input->unk0C == 0 && res == 0)
+            if (input->keepRejectedHits == 0 && res == 0)
                 goto done;
             if (res == 1) {
                 __m128 n = F.weldNormal;
@@ -175,11 +175,11 @@ extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* input /
 
 done:
     tls = (Struct_140c85210_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    cur = (Struct_140c85210_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_Et;
+    cur = (Struct_140c85210_cur*)tls->streamCursor;
+    if ((uint64_t)cur < tls->streamEnd) {
+        cur->timerName = str_Et;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->streamCursor = (uint64_t)&cur->nextCommand;
     }
 }

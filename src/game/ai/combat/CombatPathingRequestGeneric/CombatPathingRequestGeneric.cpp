@@ -404,7 +404,7 @@ namespace {
 struct Struct_140890d50_newPtr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140890d50_newPtr) == 0xC, "Struct_140890d50_newPtr layout");
 }
@@ -774,7 +774,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindAttackLoc
     volatile Struct_140890d50_newPtr* newPtr = (Struct_140890d50_newPtr*)*(volatile signed __int32**)&((Struct_140890d50_this*)this)->unk118;  // src: GUESS (medium)
     if ((volatile signed __int32*)oldPtr != &newPtr->unk00) {
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->unk08);
+            _InterlockedIncrement((volatile long*)&newPtr->refCount);
         *(volatile signed __int32**)&((Struct_140890d50_dst*)dst)->unk118 = &newPtr->unk00;
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();

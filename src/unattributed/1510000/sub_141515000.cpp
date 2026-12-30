@@ -11,7 +11,7 @@ namespace {
 struct Struct_141515000_cur {
     Struct_141515000_cur* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char occluder[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141515000_cur) == 0x18, "Struct_141515000_cur layout");
 }
@@ -31,7 +31,7 @@ struct Struct_141515000_ctx {
     unsigned char _pad_0[0x18];
     char* ctxSub;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x1C];
-    unsigned char unk3C[0x4];  // 3C  src: SHAPE (embedded object: address only)
+    unsigned char frustum[0x4];  // 3C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141515000_ctx) == 0x40, "Struct_141515000_ctx layout");
 }
@@ -41,11 +41,11 @@ namespace {
 // field names: those of BSOcclusionBox at the same offsets
 struct Struct_141515000_entry {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int visibility;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0xC];
     unsigned char cachedPlanes[0x4];           // 50  src: SHAPE (embedded object: address only)
     unsigned char frustumPlanes[0x70];          // 54  src: SHAPE (embedded object: address only)
-    unsigned char unkC4[0x4];           // C4  src: SHAPE (embedded object: address only)
+    unsigned char extraPlanes[0x4];           // C4  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141515000_entry) == 0xC8, "Struct_141515000_entry layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_141515000_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141515000_state {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* shape;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141515000_state) == 0x20, "Struct_141515000_state layout");
 }
@@ -91,10 +91,10 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" X16* sub_141515000(X16* out /* src: GUESS (medium) */, Struct_141515000_ctx* ctx /* src: GUESS (low) */, Struct_141515000_state* state /* src: GUESS (medium) */) {
-    char* fr = (char*)&ctx->unk3C;  // src: GUESS (low)
-    BSMultiBoundShape* obj = (BSMultiBoundShape*)state->unk18;  // src: GUESS (medium)
+    char* fr = (char*)&ctx->frustum;  // src: GUESS (low)
+    BSMultiBoundShape* obj = (BSMultiBoundShape*)state->shape;  // src: GUESS (medium)
     unsigned char isVisible = obj->WithinFrustum(fr);  // src: GUESS (medium)
-    Struct_141515000_stateObj* stateObj = (Struct_141515000_stateObj*)state->unk18;  // src: GUESS (medium)
+    Struct_141515000_stateObj* stateObj = (Struct_141515000_stateObj*)state->shape;  // src: GUESS (medium)
     X16 res;
     if (stateObj->index != 0) {
         int idx = stateObj->index;
@@ -109,26 +109,26 @@ extern "C" X16* sub_141515000(X16* out /* src: GUESS (medium) */, Struct_1415150
         if (cur) {
             do {
                 if (!unresolved) break;
-                char** slot = (char**)&cur->unk10;
+                char** slot = (char**)&cur->occluder;
                 cur = cur->next;
                 Struct_141515000_entry* entry = (Struct_141515000_entry*)*slot;  // src: GUESS (low)
                 if (entry) {
                     unsigned char entryVisible = (*(unsigned char (**)(char*, long long, long long))(*(char**)entry + 0x128))((char*)entry, rdx, isVisible);  // src: GUESS (low)
-                    rdx = entry->unk40;
+                    rdx = entry->visibility;
                     if (entryVisible) {
                         bool planeVisible = (unsigned int)rdx != 2;
                         if ((unsigned int)rdx == 0) {
                             bool withinAdjusted = BSOcclusionPlane_WithinAdjustedFrustum((char*)entry, *(const Pt*)&ctxSub->world.translate.x);
                             planeVisible = BSOcclusionPlane_ViewerOnCorrectSide((char*)entry, (const Pt*)&ctxSub->world.translate.x) & withinAdjusted;
-                            entry->unk40 = (planeVisible ^ 1) + 1;
+                            entry->visibility = (planeVisible ^ 1) + 1;
                         }
                         if (planeVisible) {
                             BSOcclusionPlane_UpdateFrustumPlanes((char*)entry, (const Pt*)&ctxSub->world.translate.x);
-                            fr = (char*)&ctx->unk3C;
+                            fr = (char*)&ctx->frustum;
                             if ((*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->cachedPlanes))
                                 unresolved = 0;
                         } else {
-                            fr = (char*)&ctx->unk3C;
+                            fr = (char*)&ctx->frustum;
                         }
                     } else {
                         bool boxVisible = (unsigned int)rdx != 2;
@@ -136,15 +136,15 @@ extern "C" X16* sub_141515000(X16* out /* src: GUESS (medium) */, Struct_1415150
                             boxVisible = BSOcclusionBox_WithinFrustum((char*)entry, (char*)ctxSub, fr);
                             if (boxVisible)
                                 boxVisible = BSOcclusionBox_UpdateFrustumPlanes((char*)entry, (char*)ctxSub);
-                            entry->unk40 = (boxVisible ^ 1) + 1;
+                            entry->visibility = (boxVisible ^ 1) + 1;
                         }
-                        if (boxVisible && (*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->frustumPlanes) && (*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->unkC4))
+                        if (boxVisible && (*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->frustumPlanes) && (*(unsigned char (**)(char*, char*))(stateObj->unk00)->unk150)((char*)stateObj, (char*)&entry->extraPlanes))
                             unresolved = 0;
                     }
                 }
             } while (cur);
         }
-        Struct_141515000_stateObj* stateData = (Struct_141515000_stateObj*)state->unk18;  // src: GUESS (medium)
+        Struct_141515000_stateObj* stateData = (Struct_141515000_stateObj*)state->shape;  // src: GUESS (medium)
         if (isVisible) {
             if (unresolved) {
                 stateData->index = 1;

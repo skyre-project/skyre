@@ -7,9 +7,9 @@ namespace {
 // Struct_14116c880_element: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14116c880_element {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* refCountImpl;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116c880_element) == 0x20, "Struct_14116c880_element layout");
 }
@@ -21,11 +21,11 @@ namespace {
 // Struct_14116c880_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116c880_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int freeIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116c880_self) == 0x28, "Struct_14116c880_self layout");
 }
@@ -36,35 +36,35 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_14116c880(Struct_14116c880_self* self /* src: GUESS (low) */) {
-    Struct_14116c880_element* element = (Struct_14116c880_element*)self->unk20;  // src: GUESS (medium)
+    Struct_14116c880_element* element = (Struct_14116c880_element*)self->entries;  // src: GUESS (medium)
     if (element) {
-        int remaining = self->unk04;  // src: GUESS (medium)
+        int remaining = self->capacity;  // src: GUESS (medium)
         if (remaining) {
             do {
                 --remaining;
                 // Elements with a non-zero flag at +0x18 own a buffer and a fixed string to release.
-                if (element->unk18) {
-                    ((void (*)(char*, char*))EmptyFunction_6cf50)((char*)element, (char*)&element->unk08);
-                    element->unk18 = 0;
-                    Opaque_14116c880_ptr* ptr = (Opaque_14116c880_ptr*)element->unk08;  // src: GUESS (medium)
+                if (element->next) {
+                    ((void (*)(char*, char*))EmptyFunction_6cf50)((char*)element, (char*)&element->refCountImpl);
+                    element->next = 0;
+                    Opaque_14116c880_ptr* ptr = (Opaque_14116c880_ptr*)element->refCountImpl;  // src: GUESS (medium)
                     if (ptr)
                         RefCountImpl_Release(ptr);
                     BSFixedString_Release(element);
                 }
                 ++element;
             } while (remaining);
-            element = (Struct_14116c880_element*)self->unk20;
+            element = (Struct_14116c880_element*)self->entries;
         }
         // Make sure the MM singleton is initialised before freeing the array.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(element, false);
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
+        *(unsigned long long*)&self->capacity = 0;
+        self->entries = 0;
+        self->freeIndex = 0;
     } else {
         // Nothing to free; only reset the count and the related field.
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(unsigned long long*)&self->capacity = 0;
+        self->freeIndex = 0;
     }
 }

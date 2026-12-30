@@ -22,7 +22,7 @@ namespace {
 // Struct_140883b10_unk158_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140883b10_unk158_2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883b10_unk158_2) == 0x28, "Struct_140883b10_unk158_2 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140883b10_cur_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140883b10_cur_ctx {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883b10_cur_ctx) == 0x160, "Struct_140883b10_cur_ctx layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140883b10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883b10_ctx {
     unsigned char _pad_0[0x158];
-    Struct_140883b10_unk158* unk158;  // 158
+    Struct_140883b10_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883b10_ctx) == 0x160, "Struct_140883b10_ctx layout");
 }
@@ -69,10 +69,10 @@ struct Struct_140883b10_proc {
     unsigned int firstId;                 // 28  src: GUESS (low)
     unsigned int secondId;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    Actor* unkD8;     // D8
+    void* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
+    Actor* cachedTarget;     // D8  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_140883b10_proc) == 0xE0, "Struct_140883b10_proc layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_140883e30_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140883e30_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883e30_unk158) == 0x28, "Struct_140883e30_unk158 layout");
 }
@@ -132,7 +132,7 @@ namespace {
 // Struct_140883e30_thread_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140883e30_thread_ctx {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883e30_thread_ctx) == 0x160, "Struct_140883e30_thread_ctx layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_140883e30_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140883e30_unk20 {
     unsigned char _pad_0[0x10];
-    Struct_140883e30_sub* unk10;  // 10
+    Struct_140883e30_sub* inventory;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883e30_unk20) == 0x18, "Struct_140883e30_unk20 layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_140883e30_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883e30_sub {
     unsigned char _pad_0[0x19C];
-    float unk19C;  // 19C
+    float maxRange;  // 19C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140883e30_sub) == 0x1A0, "Struct_140883e30_sub layout");
 }
@@ -167,7 +167,7 @@ namespace {
 // Struct_140883e30_thread_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883e30_thread_ctx2 {
     unsigned char _pad_0[0x158];
-    Struct_140883e30_thread_ctx2_unk158* unk158;  // 158
+    Struct_140883e30_thread_ctx2_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883e30_thread_ctx2) == 0x160, "Struct_140883e30_thread_ctx2 layout");
 }
@@ -177,9 +177,9 @@ struct Struct_140883e30_handle_mgr {
     unsigned char _pad_0[0x28];
     unsigned int firstId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883e30_handle_mgr) == 0xD8, "Struct_140883e30_handle_mgr layout");
 }
@@ -189,9 +189,9 @@ struct Struct_140883e30_handle_mgr2 {
     unsigned char _pad_0[0x2C];
     unsigned int secondId;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0xC];
-    void* unkD8;  // D8
+    void* cachedTarget;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883e30_handle_mgr2) == 0xE0, "Struct_140883e30_handle_mgr2 layout");
 }
@@ -199,7 +199,7 @@ namespace {
 // Struct_140883e30_tls_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140883e30_tls_base {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* combatThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883e30_tls_base) == 0x6A8, "Struct_140883e30_tls_base layout");
 }
@@ -305,13 +305,13 @@ void CombatBehaviorFallback::Enter() {
     clib::BSTArray<void>* pathSlot = (clib::BSTArray<void>*)this;
     Struct_140883b10_tls_base* tls_base = (Struct_140883b10_tls_base*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_140883b10_ctx* ctx = (Struct_140883b10_ctx*)tls_base->context;
-    Struct_140883b10_proc* proc = (ctx->unk158)->unk20;
+    Struct_140883b10_proc* proc = (ctx->behaviorController)->unk20;
 
     HandlePair firstPair;
     Actor* actor1;
     unsigned firstId;
-    if (proc->unkC8 != 0) {
-        actor1 = (Actor*)proc->unkD0;
+    if (proc->cacheCount != 0) {
+        actor1 = (Actor*)proc->cachedAttacker;
         firstId = 0;
     } else {
         firstId = proc->firstId;
@@ -328,12 +328,12 @@ void CombatBehaviorFallback::Enter() {
     }
     firstGuard.ptr = (char*)actor1;
 
-    Struct_140883b10_proc* proc2 = (ctx->unk158)->unk20;
+    Struct_140883b10_proc* proc2 = (ctx->behaviorController)->unk20;
     HandlePair secondPair;
     Actor* actor2;
     unsigned secondId;
-    if (proc2->unkC8 != 0) {
-        actor2 = proc2->unkD8;
+    if (proc2->cacheCount != 0) {
+        actor2 = proc2->cachedTarget;
         secondId = 0;
     } else {
         secondId = proc2->secondId;
@@ -365,7 +365,7 @@ void CombatBehaviorFallback::Enter() {
 
         float dist = NiPoint3_Normalize_c2d40(diff);
         Struct_140883b10_cur_ctx* cur_ctx = (Struct_140883b10_cur_ctx*)tls_base->context;
-        CombatController* cur_proc = (CombatController*)((Struct_140883b10_unk158_2*)cur_ctx->unk158)->unk20;  // src: GUESS (confidence: low) (read off the code: cur_proc -> CombatController)
+        CombatController* cur_proc = (CombatController*)((Struct_140883b10_unk158_2*)cur_ctx->behaviorController)->combatController;  // src: GUESS (confidence: low) (read off the code: cur_proc -> CombatController)
         float base_range = ((CombatInventory*)cur_proc->inventory)->optimalMinRange;
         float extra_range = CombatAIFormulas_CalcFallbackDistance((char*)actor1);
         float rem = (extra_range + base_range) - dist;
@@ -439,11 +439,11 @@ void CombatBehaviorFallback::Update() {
         }
 
         Struct_140883e30_thread_ctx2* thread_ctx2 = (Struct_140883e30_thread_ctx2*)get_tls_6a0();  // src: GUESS (medium)
-        Struct_140883e30_handle_mgr* handle_mgr = (Struct_140883e30_handle_mgr*)thread_ctx2->unk158->unk20;  // src: GUESS (medium)
+        Struct_140883e30_handle_mgr* handle_mgr = (Struct_140883e30_handle_mgr*)thread_ctx2->behaviorController->unk20;  // src: GUESS (medium)
         char* ptr = nullptr;  // src: GUESS (low)
         unsigned int h = 0;  // src: GUESS (low)
-        if (handle_mgr->unkC8) {
-            ptr = (char*)handle_mgr->unkD0;
+        if (handle_mgr->cacheCount) {
+            ptr = (char*)handle_mgr->cachedAttacker;
         } else {
             h = handle_mgr->firstId;
         }
@@ -472,13 +472,13 @@ void CombatBehaviorFallback::Update() {
     TempBuffer buf;
     if ((uint8_t)CombatPath_GetPathDestination(self->path, buf.data)) {
         Struct_140883e30_tls_base* tls_base = (Struct_140883e30_tls_base*)((char**)__readgsqword(0x58))[(*(unsigned int*)&_tls_index)];
-        Struct_140883e30_thread_ctx* thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->unk6A0;  // src: GUESS (low)
-        Struct_140883e30_handle_mgr* handle_mgr1 = (Struct_140883e30_handle_mgr*)((Struct_140883e30_unk158*)thread_ctx->unk158)->unk20;  // src: GUESS (medium)
+        Struct_140883e30_thread_ctx* thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->combatThread;  // src: GUESS (low)
+        Struct_140883e30_handle_mgr* handle_mgr1 = (Struct_140883e30_handle_mgr*)((Struct_140883e30_unk158*)thread_ctx->behaviorController)->combatController;  // src: GUESS (medium)
 
         Character* ptr1 = nullptr;  // src: GUESS (low)
         unsigned int firstId = 0;  // src: GUESS (low)
-        if (handle_mgr1->unkC8) {
-            ptr1 = (Character*)handle_mgr1->unkD0;
+        if (handle_mgr1->cacheCount) {
+            ptr1 = (Character*)handle_mgr1->cachedAttacker;
         } else {
             firstId = handle_mgr1->firstId;
         }
@@ -491,15 +491,15 @@ void CombatBehaviorFallback::Update() {
         if (firstId) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &guard1.ref);
             ptr1 = (Character*)guard1.ref;
-            thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->unk6A0;
+            thread_ctx = (Struct_140883e30_thread_ctx*)tls_base->combatThread;
         }
         guard1.ptr = (char*)ptr1;
 
-        Struct_140883e30_handle_mgr2* handle_mgr2 = (Struct_140883e30_handle_mgr2*)((Struct_140883e30_unk158*)thread_ctx->unk158)->unk20;  // src: GUESS (medium)
+        Struct_140883e30_handle_mgr2* handle_mgr2 = (Struct_140883e30_handle_mgr2*)((Struct_140883e30_unk158*)thread_ctx->behaviorController)->combatController;  // src: GUESS (medium)
         TESObjectREFR* ptr2 = nullptr;  // src: GUESS (low) [retyped ptr2 -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         unsigned int secondId = 0;  // src: GUESS (low)
-        if (handle_mgr2->unkC8) {
-            ptr2 = (TESObjectREFR*)handle_mgr2->unkD8;
+        if (handle_mgr2->cacheCount) {
+            ptr2 = (TESObjectREFR*)handle_mgr2->cachedTarget;
         } else {
             secondId = handle_mgr2->secondId;
         }
@@ -521,9 +521,9 @@ void CombatBehaviorFallback::Update() {
 
         float r = ptr1->GetBoundRadius() * kFloat_1p5;  // src: GUESS (low) bound radius
         if ((dx * dx + dy * dy + dz * dz) > (r * r)) {
-            Struct_140883e30_thread_ctx2* thread_ctx3 = (Struct_140883e30_thread_ctx2*)tls_base->unk6A0;  // src: GUESS (medium)
-            Struct_140883e30_sub* sub = ((Struct_140883e30_unk20*)thread_ctx3->unk158->unk20)->unk10;  // src: GUESS (low)
-            float thresh = sub->unk19C + fCombatFallbackDistanceMax;  // src: GUESS (low)
+            Struct_140883e30_thread_ctx2* thread_ctx3 = (Struct_140883e30_thread_ctx2*)tls_base->combatThread;  // src: GUESS (medium)
+            Struct_140883e30_sub* sub = ((Struct_140883e30_unk20*)thread_ctx3->behaviorController->unk20)->inventory;  // src: GUESS (low)
+            float thresh = sub->maxRange + fCombatFallbackDistanceMax;  // src: GUESS (low)
             float dist = CombatUtilities_CalculateAnticipatedDistanceSquared((char*)ptr1, (char*)ptr2, fCombatAnticipateTime);  // src: GUESS (low)
             if (dist > (thresh * thresh) ||
                 CombatUtilities_IsActorMovingToward((float*)ptr1, &ptr2->data.location.x) ||

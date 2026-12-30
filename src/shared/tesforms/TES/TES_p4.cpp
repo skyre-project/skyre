@@ -64,11 +64,11 @@ namespace {
 // Struct_1401a4cc0_node6: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a4cc0_node6 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x20];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401a4cc0_node6) == 0x128, "Struct_1401a4cc0_node6 layout");
@@ -78,7 +78,7 @@ namespace {
 // Struct_1401a4cc0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a4cc0_child {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0xDC];
     unsigned int flags;  // F4  src: GUESS (medium)
 };
@@ -1030,12 +1030,12 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                         char** arr = ((char**)nodeContainer->children.data);
                         Struct_1401a4cc0_node6* node6 = (Struct_1401a4cc0_node6*)arr[6];
                         if (node6) {
-                            node6->unkF4 &= ~1u;
-                            for (unsigned int j = 0; j < node6->unk122; ++j) {
-                                Struct_1401a4cc0_child* child = (Struct_1401a4cc0_child*)((char**)node6->unk118)[j];
+                            node6->flags &= ~1u;
+                            for (unsigned int j = 0; j < node6->childCount; ++j) {
+                                Struct_1401a4cc0_child* child = (Struct_1401a4cc0_child*)((char**)node6->children)[j];
                                 if (child) {
                                     char** strPtr = BSFixedString_ctor_b0f90(tempStr, "Shared Portal Geometry");
-                                    char* name1 = child->unk10;
+                                    char* name1 = child->name;
                                     char* name2 = *strPtr;
                                     ReleaseFixedString(tempStr);
                                     if (name1 != name2) {
@@ -1101,12 +1101,12 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                         char** nodeArr = ((char**)nodeContainer->children.data);
                         Struct_1401a4cc0_node6* node6 = (Struct_1401a4cc0_node6*)nodeArr[6];
                         if (node6) {
-                            node6->unkF4 &= ~1u;
-                            for (unsigned int j = 0; j < node6->unk122; ++j) {
-                                Struct_1401a4cc0_child* child = (Struct_1401a4cc0_child*)((char**)node6->unk118)[j];
+                            node6->flags &= ~1u;
+                            for (unsigned int j = 0; j < node6->childCount; ++j) {
+                                Struct_1401a4cc0_child* child = (Struct_1401a4cc0_child*)((char**)node6->children)[j];
                                 if (child) {
                                     char** strPtr = BSFixedString_ctor_b0f90(tempStr, "Shared Portal Geometry");
-                                    char* name1 = child->unk10;
+                                    char* name1 = child->name;
                                     char* name2 = *strPtr;
                                     ReleaseFixedString(tempStr);
                                     if (name1 != name2) {
@@ -1172,12 +1172,12 @@ void TES::ShowCellNode(unsigned int category /* src: GUESS (medium) */, bool ena
                             char** nodeArr = ((char**)nodeContainer->children.data);
                             Struct_1401a4cc0_node6* node6 = (Struct_1401a4cc0_node6*)nodeArr[6];
                             if (node6) {
-                                node6->unkF4 &= ~1u;
-                                for (unsigned int j = 0; j < node6->unk122; ++j) {
-                                    Struct_1401a4cc0_child* child = (Struct_1401a4cc0_child*)((char**)node6->unk118)[j];
+                                node6->flags &= ~1u;
+                                for (unsigned int j = 0; j < node6->childCount; ++j) {
+                                    Struct_1401a4cc0_child* child = (Struct_1401a4cc0_child*)((char**)node6->children)[j];
                                     if (child) {
                                         char** strPtr = BSFixedString_ctor_b0f90(tempStr, "Shared Portal Geometry");
-                                        char* name1 = child->unk10;
+                                        char* name1 = child->name;
                                         char* name2 = *strPtr;
                                         ReleaseFixedString(tempStr);
                                         if (name1 != name2) {

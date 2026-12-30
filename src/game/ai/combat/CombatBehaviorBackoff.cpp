@@ -102,7 +102,7 @@ namespace {
 // Struct_140885810_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140885810_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885810_unk158) == 0x28, "Struct_140885810_unk158 layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_140885810_actor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140885810_actor2 {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float locationX;  // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885810_actor2) == 0x58, "Struct_140885810_actor2 layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_140885810_threadCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140885810_threadCtx {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885810_threadCtx) == 0x160, "Struct_140885810_threadCtx layout");
 }
@@ -128,9 +128,9 @@ struct Struct_140885810_innerCtx {
     unsigned char _pad_0[0x28];
     unsigned int actorId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885810_innerCtx) == 0xD8, "Struct_140885810_innerCtx layout");
 }
@@ -140,9 +140,9 @@ struct Struct_140885810_innerCtx2 {
     unsigned char _pad_0[0x2C];
     unsigned int otherId;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0xC];
-    void* unkD8;  // D8
+    void* cachedTarget;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885810_innerCtx2) == 0xE0, "Struct_140885810_innerCtx2 layout");
 }
@@ -159,8 +159,8 @@ namespace {
 // field names: those of CombatBehaviorBackoff at the same offsets
 struct Struct_140885810_self {
     Struct_140885810_self_unk00* path;  // 00
-    float unk08;                         // 08
-    float unk0C;                         // 0C
+    float checkStartTime;                         // 08  src: GUESS (medium)
+    float checkDuration;                         // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140885810_self) == 0x10, "Struct_140885810_self layout");
 }
@@ -347,14 +347,14 @@ void CombatBehaviorBackoff::Update() {
         CombatBehaviorThread_Ascend((char*)tls_6a0);
         return;
     }
-    if ((AITimer_fTimer - self->unk08) > self->unk0C) {
+    if ((AITimer_fTimer - self->checkStartTime) > self->checkDuration) {
         Struct_140885810_threadCtx* threadCtx = (Struct_140885810_threadCtx*)tls_6a0;  // src: GUESS (medium)
-        Struct_140885810_innerCtx* innerCtx = (Struct_140885810_innerCtx*)((Struct_140885810_unk158*)threadCtx->unk158)->unk20;  // src: GUESS (medium)
+        Struct_140885810_innerCtx* innerCtx = (Struct_140885810_innerCtx*)((Struct_140885810_unk158*)threadCtx->behaviorController)->combatController;  // src: GUESS (medium)
 
         TESObjectREFR* actor1;  // src: GUESS (medium) [retyped actor1 -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         unsigned actorId;  // src: GUESS (medium)
-        if (innerCtx->unkC8 != 0) {
-            actor1 = (TESObjectREFR*)innerCtx->unkD0;
+        if (innerCtx->cacheCount != 0) {
+            actor1 = (TESObjectREFR*)innerCtx->cachedAttacker;
             actorId = 0;
         } else {
             actorId = innerCtx->actorId;
@@ -375,11 +375,11 @@ void CombatBehaviorBackoff::Update() {
             ref1.ptr = (char*)actor1;
         }
 
-        Struct_140885810_innerCtx2* innerCtx2 = (Struct_140885810_innerCtx2*)((Struct_140885810_unk158*)threadCtx->unk158)->unk20;  // src: GUESS (medium)
+        Struct_140885810_innerCtx2* innerCtx2 = (Struct_140885810_innerCtx2*)((Struct_140885810_unk158*)threadCtx->behaviorController)->combatController;  // src: GUESS (medium)
         Struct_140885810_actor2* actor2;  // src: GUESS (medium)
         unsigned otherId;  // src: GUESS (medium)
-        if (innerCtx2->unkC8 != 0) {
-            actor2 = (Struct_140885810_actor2*)innerCtx2->unkD8;
+        if (innerCtx2->cacheCount != 0) {
+            actor2 = (Struct_140885810_actor2*)innerCtx2->cachedTarget;
             otherId = 0;
         } else {
             otherId = innerCtx2->otherId;
@@ -400,14 +400,14 @@ void CombatBehaviorBackoff::Update() {
         }
 
         // Distance check between the two cached actors; on success, notify and ascend.
-        if (CombatUtilities_IsActorMovingToward((float*)actor1, &actor2->unk54)) {
+        if (CombatUtilities_IsActorMovingToward((float*)actor1, &actor2->locationX)) {
             CombatPath_Stop((long long*)self->path);
             CombatBehaviorThread_Ascend((char*)tls_6a0);
         }
 
         // Re-arm the timer.
-        self->unk08 = AITimer_fTimer;
-        self->unk0C = 0.1f;
+        self->checkStartTime = AITimer_fTimer;
+        self->checkDuration = 0.1f;
     }
 }
 

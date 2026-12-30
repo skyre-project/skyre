@@ -24,8 +24,8 @@ struct Struct_1415ea1c0_tag {
     unsigned char _pad_8[0x18];
     unsigned long long style;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
+    unsigned long long childrenBegin;           // 38  src: GUESS (medium)
+    unsigned long long childrenEnd;           // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ea1c0_tag) == 0x48, "Struct_1415ea1c0_tag layout");
 }
@@ -133,12 +133,12 @@ extern "C" void sub_1415ea1c0(DescriptionBox* self) {
                 if ((void**)tag->unk00 == vtbl_141b5b998) {
                     tag->style = curStyle;
                     int j = 0;
-                    if (((int64_t)(tag->unk40 - tag->unk38) >> 3) != 0) {
+                    if (((int64_t)(tag->childrenEnd - tag->childrenBegin) >> 3) != 0) {
                         do {
-                            uint64_t* child = ((uint64_t**)tag->unk38)[j];
+                            uint64_t* child = ((uint64_t**)tag->childrenBegin)[j];
                             (*(VFunc50*)(*child + 0x50))(child, curStyle);
                             ++j;
-                        } while ((uint64_t)(int64_t)j < (uint64_t)((int64_t)(tag->unk40 - tag->unk38) >> 3));
+                        } while ((uint64_t)(int64_t)j < (uint64_t)((int64_t)(tag->childrenEnd - tag->childrenBegin) >> 3));
                     }
                 } else {
                     tagFn(tag, curStyle);
@@ -174,12 +174,12 @@ extern "C" void sub_1415ea1c0(DescriptionBox* self) {
                         if ((void*)elemFn == (void*)&sub_1415e7590) {
                             elem->style = stylePtr2;
                             int m = 0;
-                            if (((int64_t)(elem->unk40 - elem->unk38) >> 3) != 0) {
+                            if (((int64_t)(elem->childrenEnd - elem->childrenBegin) >> 3) != 0) {
                                 do {
-                                    uint64_t* child = ((uint64_t**)elem->unk38)[m];
+                                    uint64_t* child = ((uint64_t**)elem->childrenBegin)[m];
                                     (*(VFunc50*)(*child + 0x50))(child, stylePtr2);
                                     ++m;
-                                } while ((uint64_t)(int64_t)m < (uint64_t)((int64_t)(elem->unk40 - elem->unk38) >> 3));
+                                } while ((uint64_t)(int64_t)m < (uint64_t)((int64_t)(elem->childrenEnd - elem->childrenBegin) >> 3));
                             }
                         } else {
                             elemFn(elem, stylePtr2);

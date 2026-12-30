@@ -21,7 +21,7 @@
 namespace {
 // Struct_141538fa0_DAT_143333f58_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141538fa0_DAT_143333f58_el {
-    unsigned long long unk00;           // 00
+    unsigned long long texture;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x90];         // 08
 };
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_141538fa0_c220_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141538fa0_c220_c {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
-    int unk9C;                          // 9C
+    unsigned char world[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiCamera)
+    unsigned char rotationMiddle[0x10];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int rotationLast;                          // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141538fa0_c220_c) == 0xA0, "Struct_141538fa0_c220_c layout");
 }
@@ -52,9 +52,9 @@ namespace {
 // Struct_141538fa0_mainCam: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141538fa0_mainCam {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
-    int unk9C;                          // 9C
+    unsigned char world[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiCamera)
+    unsigned char rotationMiddle[0x10];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int rotationLast;                          // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141538fa0_mainCam) == 0xA0, "Struct_141538fa0_mainCam layout");
 }
@@ -64,9 +64,9 @@ namespace {
 // Struct_141538fa0_c220_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141538fa0_c220_d {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned int posX;                 // A0  src: GUESS (low)
+    unsigned int posY;                 // A4  src: GUESS (low)
+    unsigned int posZ;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_141538fa0_c220_d) == 0xB0, "Struct_141538fa0_c220_d layout");
@@ -397,11 +397,11 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
         float farPlane = mgr->GetFarDistance();
         projectionCam->SetPerspectiveFrustum(g_fCameraFOV + g_BSGraphics_UpdateCameraState_float_4, nearPlane, farPlane, g_BSGraphics_Renderer_Init_07b70_int_33, g_BSGraphics_Renderer_Init_07b70_int_34, false, false, lodRef);
 
-        __m128 savedRowA = _mm_loadu_ps((const float*)&mainCam->unk7C);
+        __m128 savedRowA = _mm_loadu_ps((const float*)&mainCam->world);
         cull.m70 = savedRowA;
-        __m128 savedRowB = _mm_loadu_ps((const float*)&mainCam->unk8C);
+        __m128 savedRowB = _mm_loadu_ps((const float*)&mainCam->rotationMiddle);
         cull.m80 = savedRowB;
-        int savedWord = mainCam->unk9C;
+        int savedWord = mainCam->rotationLast;
         cull.m90 = savedWord;
 
         float shiftedZ = g_BSShaderManager_RenderShadowAndFirstPersonPass_float_3 + g_BSGraphics_UpdateCameraState_float_5[2];
@@ -413,23 +413,23 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
         c220_b->world.translate.z = shiftedZ;
 
         Struct_141538fa0_c220_c* c220_c = (Struct_141538fa0_c220_c*)g_pNiCamera_2;
-        _mm_storeu_ps((float*)&c220_c->unk7C, savedRowA);
-        _mm_storeu_ps((float*)&c220_c->unk8C, savedRowB);
-        c220_c->unk9C = savedWord;
+        _mm_storeu_ps((float*)&c220_c->world, savedRowA);
+        _mm_storeu_ps((float*)&c220_c->rotationMiddle, savedRowB);
+        c220_c->rotationLast = savedWord;
 
         g_pBSFadeNode_2->AccumulateOffsetScale(g_BSGraphics_UpdateCameraState_float_5, g_BSGraphics_UpdateCameraState_float_8);
 
         Struct_141538fa0_c220_d* c220_d = (Struct_141538fa0_c220_d*)g_pNiCamera_2;
         ShadowSceneNode* d68b0_3 = g_pMainShadowSceneNode;
-        *(uint32_t*)&d68b0_3->cameraPos.x = c220_d->unkA0;
-        *(uint32_t*)&d68b0_3->cameraPos.y = c220_d->unkA4;
-        *(uint32_t*)&d68b0_3->cameraPos.z = c220_d->unkA8;
+        *(uint32_t*)&d68b0_3->cameraPos.x = c220_d->posX;
+        *(uint32_t*)&d68b0_3->cameraPos.y = c220_d->posY;
+        *(uint32_t*)&d68b0_3->cameraPos.z = c220_d->posZ;
 
         Struct_141538fa0_c220_d* c220_e = (Struct_141538fa0_c220_d*)g_pNiCamera_2;
         BSShaderAccumulator* eyeHolder = g_pBSShaderAccumulator_4;
-        *(uint32_t*)&eyeHolder->eyePosition.x = c220_e->unkA0;
-        *(uint32_t*)&eyeHolder->eyePosition.y = c220_e->unkA4;
-        *(uint32_t*)&eyeHolder->eyePosition.z = c220_e->unkA8;
+        *(uint32_t*)&eyeHolder->eyePosition.x = c220_e->posX;
+        *(uint32_t*)&eyeHolder->eyePosition.y = c220_e->posY;
+        *(uint32_t*)&eyeHolder->eyePosition.z = c220_e->posZ;
 
         ShadowSceneNode* d68b0_4 = g_pMainShadowSceneNode;
         d68b0_4->lightingOffset.x = g_BSGraphics_UpdateCameraState_float_5[0];
@@ -447,7 +447,7 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
 
     int idx = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);
     void* dev = BSGraphics_pContext;
-    ((void (*)(void*, unsigned long long, unsigned long long))(*(ID3D11DeviceContext_vtbl**)dev)->CopyResource)(dev, g_BSShaderAccumulator_RenderBatches_1ef40_ptr, *(uint64_t*)&((Struct_141538fa0_DAT_143333f58_el*)g_BSShaderManager_RenderShadowAndFirstPersonPass_data)[(int64_t)idx].unk00);
+    ((void (*)(void*, unsigned long long, unsigned long long))(*(ID3D11DeviceContext_vtbl**)dev)->CopyResource)(dev, g_BSShaderAccumulator_RenderBatches_1ef40_ptr, *(uint64_t*)&((Struct_141538fa0_DAT_143333f58_el*)g_BSShaderManager_RenderShadowAndFirstPersonPass_data)[(int64_t)idx].texture);
 
     uint32_t res = g_BSGraphics_RenderLocalMap_pStateCache;
     if (g_BSGraphics_Renderer_Init_07b70_int_2 != 1) {

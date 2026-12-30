@@ -15,7 +15,7 @@ namespace {
 // Struct_140d1dac0_v12_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1dac0_v12_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char firstValue[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1dac0_v12_2) == 0x28, "Struct_140d1dac0_v12_2 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d1dac0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1dac0_v12 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1dac0_v12) == 0x10, "Struct_140d1dac0_v12 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d1dac0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1dac0_v7 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1dac0_v7) == 0x14, "Struct_140d1dac0_v7 layout");
 }
@@ -42,9 +42,9 @@ namespace {
 // Struct_140d1dac0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1dac0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char variables[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1dac0_v9) == 0x28, "Struct_140d1dac0_v9 layout");
 }
@@ -53,9 +53,9 @@ namespace {
 // Struct_140d1dac0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1dac0_v11 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    unsigned int unk14;  // 14
+    unsigned int hashFlags;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1dac0_v11) == 0x18, "Struct_140d1dac0_v11 layout");
 }
@@ -74,42 +74,42 @@ extern "C" char sub_140d1dac0(GASEnvironment* object /* src: GUESS (low) */, uin
     unsigned int ret = unk188;
     Struct_140d1dac0_v7* localFrame = (Struct_140d1dac0_v7*)*(char**)(unk188 + unk190 * 8 - 8);
     if (localFrame) {
-        ret = (localFrame->unk10 + 1) & 0x8fffffffu;
-        localFrame->unk10 = ret;
+        ret = (localFrame->refCount + 1) & 0x8fffffffu;
+        localFrame->refCount = ret;
         Struct_140d1dac0_v9* heldFrame = (Struct_140d1dac0_v9*)*(char**)(unk188 + unk190 * 8 - 8);
         if (heldFrame) {
             long long entryIndex;
             if (object->StringContext_SWFVersion > 6) {
-                entryIndex = GHashSetBase_GASString_findIndex_LocalFrame(&heldFrame->unk20, nameRef);
+                entryIndex = GHashSetBase_GASString_findIndex_LocalFrame(&heldFrame->variables, nameRef);
             } else {
                 uint64_t* nameNode = (uint64_t*)*nameRef;
                 uint64_t* namePtr = nameRef;
                 if (!nameNode[1])
                     GASString_ResolveLowercase_Impl(nameNode);
-                entryIndex = GHashSetBase_GHashNode_GASString_GASValue_findIndex_NoCase(&heldFrame->unk20, &namePtr);
+                entryIndex = GHashSetBase_GHashNode_GASString_GASValue_findIndex_NoCase(&heldFrame->variables, &namePtr);
             }
             uint64_t key[2];
             if (entryIndex < 0) {
                 key[0] = 0;
                 key[1] = 0;
             } else {
-                key[0] = (uint64_t)&heldFrame->unk20;
+                key[0] = (uint64_t)&heldFrame->variables;
                 key[1] = entryIndex;
             }
             Struct_140d1dac0_v12* tableData;
             if (key[0] && (tableData = (Struct_140d1dac0_v12*)*(char**)key[0]) != 0 &&
-                (long long)key[1] <= tableData->unk08) {
-                GASValue_assign((unsigned char*)&((Struct_140d1dac0_unk20_el*)(((Struct_140d1dac0_v12_2*)tableData)->unk20))[key[1]],
+                (long long)key[1] <= tableData->sizeMask) {
+                GASValue_assign((unsigned char*)&((Struct_140d1dac0_unk20_el*)(((Struct_140d1dac0_v12_2*)tableData)->firstValue))[key[1]],
                                 (unsigned char*)src);
             } else {
                 Struct_140d1dac0_v11* keyNode = (Struct_140d1dac0_v11*)*nameRef;
                 key[0] = (uint64_t)nameRef;
                 key[1] = src;
-                GHashSetBase_GHashNode_GASString_GASValue_add(&heldFrame->unk20, &heldFrame->unk20, key, keyNode->unk14);
+                GHashSetBase_GHashNode_GASString_GASValue_add(&heldFrame->variables, &heldFrame->variables, key, keyNode->hashFlags);
             }
-            ret = heldFrame->unk10;
+            ret = heldFrame->refCount;
             if ((ret & 0x3ffffff) != 0) {
-                heldFrame->unk10 = ret - 1;
+                heldFrame->refCount = ret - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)heldFrame);
             }
         }

@@ -11,8 +11,8 @@ namespace {
 // Struct_140ec8080_DAT_14331b4c0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ec8080_DAT_14331b4c0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x1C];          // 10
-    int unk2C;                          // 2C
+    unsigned char tree[0x1C];          // 10  src: GUESS (medium)
+    int treeDepth;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8080_DAT_14331b4c0) == 0x30, "Struct_140ec8080_DAT_14331b4c0 layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140ec8080_resA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec8080_resA {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    unsigned char name[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* reference;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec8080_resA) == 0x28, "Struct_140ec8080_resA layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140ec8080_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec8080_block {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8080_block) == 0x400, "Struct_140ec8080_block layout");
 }
@@ -40,10 +40,10 @@ namespace {
 // Struct_140ec8080_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec8080_entry {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
+    int flags;                          // 0C  src: GUESS (medium)
     unsigned int flagsA;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* archiveStream;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec8080_entry) == 0x28, "Struct_140ec8080_entry layout");
 }
@@ -53,7 +53,7 @@ namespace {
 struct Struct_140ec8080_refCounted {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ec8080_refCounted) == 0x18, "Struct_140ec8080_refCounted layout");
@@ -67,7 +67,7 @@ namespace {
 // Struct_140ec8080_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec8080_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xA8];          // 08
+    unsigned char cursor[0xA8];          // 08  src: GUESS (medium)
     void* resA;                        // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec8080_self) == 0xB8, "Struct_140ec8080_self layout");
@@ -124,23 +124,23 @@ extern "C" void sub_140ec8080(Struct_140ec8080_self* self /* src: GUESS (medium)
                               void* nameStr /* src: GUESS (low) */,
                               unsigned char mode /* src: GUESS (low) */,
                               char flagB /* src: GUESS (low) */) {
-    BPlusTreeCursorState* cursorBase = (BPlusTreeCursorState*)&self->unk08;  // src: GUESS (medium) -- subobject at self+8, used as tree cursor
-    if (BSResource_BPlusTree_FindWithCursor(((Struct_140ec8080_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk10, cursorBase, key)) {
-        int entryCount = ((Struct_140ec8080_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk2C;  // src: GUESS (medium) -- count compared against cursor slot
+    BPlusTreeCursorState* cursorBase = (BPlusTreeCursorState*)&self->cursor;  // src: GUESS (medium) -- subobject at self+8, used as tree cursor
+    if (BSResource_BPlusTree_FindWithCursor(((Struct_140ec8080_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->tree, cursorBase, key)) {
+        int entryCount = ((Struct_140ec8080_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth;  // src: GUESS (medium) -- count compared against cursor slot
         if (cursorBase->entryIndex == entryCount) {
             unsigned lastIndex = entryCount - 1;  // src: GUESS (medium)
             Struct_140ec8080_block* block = (Struct_140ec8080_block*)(F_(char*, cursorBase, 0x10 * (unsigned long long)lastIndex));  // src: GUESS (low)
             unsigned slot = F_(unsigned, cursorBase, 4 * (unsigned long long)lastIndex + 0x80);  // src: GUESS (low)
-            if (slot < (block->unk3FC & 0x7fffffffu)) {
+            if (slot < (block->entryCount & 0x7fffffffu)) {
                 cursorBase->currentPage = F_(void*, block, 8 * (unsigned long long)slot);
                 Struct_140ec8080_entry* entry = (Struct_140ec8080_entry*)self->resA;  // src: GUESS (medium) -- current entry of the index
-                if (entry->unk0C < 0) {
-                    *(unsigned int*)&entry->unk0C = bits | (((unsigned)mode * 3u) << 30) | 0x80000000u;
+                if (entry->flags < 0) {
+                    *(unsigned int*)&entry->flags = bits | (((unsigned)mode * 3u) << 30) | 0x80000000u;
                     volatile long* newOwner = (volatile long*)*owner;  // src: GUESS (medium) -- refcounted owner being swapped in
-                    volatile long* oldOwner = *(volatile long**)&entry->unk20;  // src: GUESS (medium)
+                    volatile long* oldOwner = *(volatile long**)&entry->archiveStream;  // src: GUESS (medium)
                     if ((volatile long*)*owner != oldOwner) {
                         if (newOwner) _InterlockedIncrement(newOwner);
-                        *(volatile long**)&entry->unk20 = newOwner;
+                        *(volatile long**)&entry->archiveStream = newOwner;
                         if (oldOwner && _InterlockedExchangeAdd(oldOwner, -1) == 1) BSResource_ArchiveStream_dtor_ca520((char*)oldOwner, 1);
                     }
                     if (mode && flagB)
@@ -150,18 +150,18 @@ extern "C" void sub_140ec8080(Struct_140ec8080_self* self /* src: GUESS (medium)
                 } else {
                     TagScope tag(8);
                     Struct_140ec8080_resA* resA = (Struct_140ec8080_resA*)self->resA;  // src: GUESS (medium)
-                    Struct_140ec8080_refCounted* refCounted = (Struct_140ec8080_refCounted*)(resA->unk20);  // src: GUESS (low)
+                    Struct_140ec8080_refCounted* refCounted = (Struct_140ec8080_refCounted*)(resA->reference);  // src: GUESS (low)
                     if (refCounted) {
-                        int observed = refCounted->unk10;  // src: GUESS (low)
+                        int observed = refCounted->refCount;  // src: GUESS (low)
                         int prev, next;  // src: GUESS (low)
                         do {
                             prev = observed;
                             next = observed - 0x1000;
-                            observed = _InterlockedCompareExchange((volatile long*)&refCounted->unk10, next, observed);
+                            observed = _InterlockedCompareExchange((volatile long*)&refCounted->refCount, next, observed);
                         } while (observed != prev);
                         if ((next & 0xfffff000) == 0) ((PolymorphicObject*)refCounted)->DeletingDtor(1);
                     }
-                    BSFixedString_Release(&resA->unk18);
+                    BSFixedString_Release(&resA->name);
                     Rec* r = (Rec*)self->resA;  // src: GUESS (medium)
                     __assume(r != 0);
                     new (r) Rec(key, owner, flagsA, bits, nameStr, mode, flagB);
@@ -173,5 +173,5 @@ extern "C" void sub_140ec8080(Struct_140ec8080_self* self /* src: GUESS (medium)
     TagScope tag(8);
     Holder h;
     h.p = new Rec(key, owner, flagsA, bits, nameStr, mode, flagB);
-    BTree_InsertIntoBlockList(((Struct_140ec8080_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk10, cursorBase, &h, &self->resA, 0);
+    BTree_InsertIntoBlockList(((Struct_140ec8080_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->tree, cursorBase, &h, &self->resA, 0);
 }

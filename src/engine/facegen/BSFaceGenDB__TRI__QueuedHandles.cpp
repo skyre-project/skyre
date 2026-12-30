@@ -99,14 +99,14 @@ namespace {
 // Struct_14042bf50_unk1F8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14042bf50_unk1F8 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int defaultPriority;  // 30  src: GUESS (low)
 };
 }
 namespace {
 // Struct_14042bf50_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042bf50_mgr_2 {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char entryQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042bf50_mgr_2) == 0x200, "Struct_14042bf50_mgr_2 layout");
 }
@@ -114,33 +114,33 @@ namespace {
 // Struct_14042bf50_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042bf50_mgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x8];  // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char entryQueue[0x8];  // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042bf50_mgr) == 0x200, "Struct_14042bf50_mgr layout");
 }
 namespace {
 // Struct_14042bf50_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042bf50_slot {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042bf50_slot) == 0x8, "Struct_14042bf50_slot layout");
 }
 namespace {
 // Struct_14042bf50_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042bf50_arr {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned unk28;  // 28
+    unsigned count;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042bf50_arr) == 0x30, "Struct_14042bf50_arr layout");
 }
 namespace {
 // Struct_14042bf50_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042bf50_elem {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entry;                    // 00  src: GUESS (medium)
+    long long name;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042bf50_elem) == 0x10, "Struct_14042bf50_elem layout");
 }
@@ -267,23 +267,23 @@ void* BSFaceGenDB__TRI__QueuedHandles::sub_140434934(unsigned int deleteFlags /*
 void BSFaceGenDB__TRI__QueuedHandles::AddTRIEntry(void* slot__p, bool flag /* src: GUESS (high) */, void* name /* src: GUESS (high) */) {
     SKD_FN(14042bf50);
     Struct_14042bf50_slot* slot /* src: GUESS (high) */ = (Struct_14042bf50_slot*)slot__p;
-    long long entry = (long long)slot->unk00;
+    long long entry = (long long)slot->entry;
     if (!entry)
         return;
-    slot->unk00 = 0;
+    slot->entry = 0;
     char* nameCopy;  // src: GUESS (medium)
     BSFixedString_ctor_b1040(&nameCopy, name);
     Struct_14042bf50_arr* arr = (Struct_14042bf50_arr*)&this->triEntries[0];  // src: GUESS (medium)
     AllocFunctor f;  // src: GUESS (medium)
     f.vtbl = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
     f.array = (char*)arr;
-    unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk28, &f, arr->unk00 & 0x7FFFFFFFu, 0x10);  // src: GUESS (medium)
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacityFlags & 0x7FFFFFFFu, 0x10);  // src: GUESS (medium)
     f.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
-    char* data = ((int)arr->unk00 >= 0) ? (char*)arr->unk08 : (char*)&arr->unk08;  // src: GUESS (medium)
+    char* data = ((int)arr->capacityFlags >= 0) ? (char*)arr->entries : (char*)&arr->entries;  // src: GUESS (medium)
     Struct_14042bf50_elem* elem = &((Struct_14042bf50_elem*)data)[(unsigned long long)idx];  // src: GUESS (medium)
-    elem->unk00 = entry;
+    elem->entry = entry;
     entry = 0;  // retail 0x14042bff9: the local handle is moved into the element (nulled), so the release below is a no-op
-    BSFixedString_ctor_b1040(&elem->unk08, &nameCopy);
+    BSFixedString_ctor_b1040(&elem->name, &nameCopy);
     BSFixedString_Release(&nameCopy);
     // release the (moved-from) local reference -- releasing the entry here dropped the array's reference: the TRI
     // entry died while the array / BSFaceGenModel data still held it (stale releases into reused 0x30 blocks)
@@ -303,7 +303,7 @@ void BSFaceGenDB__TRI__QueuedHandles::AddTRIEntry(void* slot__p, bool flag /* sr
                 continue;
             }
             Struct_14042bf50_mgr* mgr = (Struct_14042bf50_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium)
-            BSResource_EntryQueue_Push_2ee60(&mgr->unk1F8, (char*)entry, ((Struct_14042bf50_unk1F8*)(((Struct_14042bf50_mgr_2*)mgr)->unk1F8))->unk30 + 1);
+            BSResource_EntryQueue_Push_2ee60(&mgr->entryQueue, (char*)entry, ((Struct_14042bf50_unk1F8*)(((Struct_14042bf50_mgr_2*)mgr)->entryQueue))->defaultPriority + 1);
             break;
         }
         long old = _InterlockedCompareExchange(rc, cur - 1, cur);  // src: GUESS (low)

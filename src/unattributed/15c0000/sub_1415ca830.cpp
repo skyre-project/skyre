@@ -13,15 +13,15 @@ namespace {
 // Struct_1415ca830_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ca830_child {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long nameCapacity;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xA8];
-    int unkC8;  // C8
+    int price;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    int unkD0;  // D0
+    int bundlePrice;  // D0  src: GUESS (low)
     unsigned char _pad_D4[0x7];
-    unsigned char unkDB;  // DB
+    unsigned char isOwned;  // DB  src: GUESS (medium)
     unsigned char _pad_DC[0xC];
-    unsigned char unkE8;  // E8
+    unsigned char isBundle;  // E8  src: GUESS (medium)
     unsigned char _pad_E9[0x7];
 };
 static_assert(sizeof(Struct_1415ca830_child) == 0xF0, "Struct_1415ca830_child layout");
@@ -31,7 +31,7 @@ namespace {
 // Struct_1415ca830_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ca830_unk68 {
     unsigned char _pad_0[0xD5];
-    unsigned char unkD5;  // D5
+    unsigned char hideLegal;  // D5  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ca830_unk68) == 0xD6, "Struct_1415ca830_unk68 layout");
 }
@@ -40,12 +40,12 @@ namespace {
 // Struct_1415ca830_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ca830_item {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned long long unk38;           // 38
+    unsigned char description[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long descriptionCapacity;           // 38  src: GUESS (medium)
     unsigned char _pad_40[0xA8];
-    unsigned char unkE8;  // E8
+    unsigned char isBundle;  // E8  src: GUESS (medium)
     unsigned char _pad_E9[0x3F];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char tags[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ca830_item) == 0x130, "Struct_1415ca830_item layout");
 }
@@ -115,8 +115,8 @@ struct EHGuard {
 extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
     EHGuard eh;
     Struct_1415ca830_item* item = (Struct_1415ca830_item*)self->unk68;  // src: GUESS (medium) item record at +0x68
-    const char* desc = (char*)&item->unk20;
-    if (item->unk38 >= 0x10) {
+    const char* desc = (char*)&item->description;
+    if (item->descriptionCapacity >= 0x10) {
         desc = *(const char**)desc;
     }
 
@@ -132,7 +132,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
     std_string_assign_0d1b0((long long*)&srcStr, desc, n);
 
     item = (Struct_1415ca830_item*)self->unk68;
-    if (item->unkE8 != 0) {
+    if (item->isBundle != 0) {
         std_string_append_14530((u64*)&srcStr, "\n\n", 2);
         const char* inc = (const char*)StringInternMap_GetOrInsert("IncludedCreations");
         size_t len = -1;
@@ -174,7 +174,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
                     if (child) {
                         std_string_append_14530((u64*)&srcStr, "\n* ", 3);
                         const char* cname = (char*)child;
-                        if (child->unk18 >= 0x10) {
+                        if (child->nameCapacity >= 0x10) {
                             cname = *(const char**)child;
                         }
                         size_t clen = -1;
@@ -186,16 +186,16 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
 
                         const char* tailStr;
                         size_t tailLen;
-                        if (child->unkDB != 0) {
+                        if (child->isOwned != 0) {
                             tailStr = (const char*)StringInternMap_GetOrInsert("Owned");
                             tailLen = -1;
                             do {
                                 ++tailLen;
                             } while (tailStr[tailLen] != 0);
                         } else {
-                            int price = (child->unkE8 != 0)
-                                            ? child->unkD0
-                                            : child->unkC8;
+                            int price = (child->isBundle != 0)
+                                            ? child->bundlePrice
+                                            : child->price;
                             total += price;
                             char buf[32];  // src: GUESS (medium) int-to-text scratch
                             crt_sprintf_s_18990(buf, 0x20, "%i", price);
@@ -269,7 +269,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
     }
 
     Vec32 tagsBuf;
-    char** tags = (char**)std_vector_T32_ctor(&tagsBuf, (Vec32*)&item->unk128, nullptr, nullptr);
+    char** tags = (char**)std_vector_T32_ctor(&tagsBuf, (Vec32*)&item->tags, nullptr, nullptr);
 
     Str argStr;
     argStr.size = 0;
@@ -296,7 +296,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
     }
     argStr.size = srcSize;
 
-    bool noLegal = ((Struct_1415ca830_unk68*)self->unk68)->unkD5 != 0;
+    bool noLegal = ((Struct_1415ca830_unk68*)self->unk68)->hideLegal != 0;
     bool reset = self->unk209 != 0;
     DescriptionBox_SetContent(((char*)self->unk100), &argStr, tags, reset, noLegal);
 

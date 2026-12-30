@@ -10,7 +10,7 @@
 namespace {
 // Struct_140407110_newEntries_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140407110_newEntries_el {
-    int unk00;  // 00
+    int formID;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140407110_newEntries_el) == 0x8, "Struct_140407110_newEntries_el layout");
@@ -32,8 +32,8 @@ namespace {
 // Struct_140407110_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407110_listNode {
     void* listNode;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* prev;                        // 08  src: GUESS (medium)
+    void* entry;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140407110_listNode) == 0x18, "Struct_140407110_listNode layout");
 }
@@ -44,10 +44,10 @@ struct Struct_140407110_keyFlagSet {
     Struct_140407110_newEntries_el* entries;  // 00  src: GUESS (medium)
     int count;                              // 08  src: GUESS (low)
     int capacity;                              // 0C  src: GUESS (medium)
-    Struct_140407110_unk10* unk10;          // 10
-    void* unk18;                            // 18
-    Struct_140407110_listNode* unk20;       // 20
-    int unk28;                              // 28
+    Struct_140407110_unk10* nodeAllocator;          // 10  src: GUESS (medium)
+    void* head;                            // 18  src: GUESS (medium)
+    Struct_140407110_listNode* tail;       // 20  src: GUESS (medium)
+    int listCount;                              // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140407110_keyFlagSet) == 0x30, "Struct_140407110_keyFlagSet layout");
@@ -58,8 +58,8 @@ static_assert(sizeof(Struct_140407110_keyFlagSet) == 0x30, "Struct_140407110_key
 namespace {
 // Struct_140407110_entry: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140407110_entry {
-    unsigned int unk00;                 // 00
-    char unk04;                         // 04
+    unsigned int formID;                 // 00  src: GUESS (medium)
+    char isActive;                         // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_140407110_entry) == 0x8, "Struct_140407110_entry layout");
@@ -123,23 +123,23 @@ LABEL_6:
     } else {
         newEntries = keyFlagSet->entries;
     }
-    newEntries[keyFlagSet->count].unk00 = formKey;
-    ((Struct_140407110_entry*)keyFlagSet->entries)[(int)(keyFlagSet->count)++].unk04 = 1;
+    newEntries[keyFlagSet->count].formID = formKey;
+    ((Struct_140407110_entry*)keyFlagSet->entries)[(int)(keyFlagSet->count)++].isActive = 1;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     node = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);
     node[1] = 1;
     *node = formKey;
-    listNode = (Struct_140407110_listNode*)((void*(__fastcall*)(void*))((const NiObject_vtbl*)keyFlagSet->unk10)->DeleteThis)(&keyFlagSet->unk10);  // class: GUESS (confidence: medium) (read, not recorded)
-    listNode->unk10 = node;
+    listNode = (Struct_140407110_listNode*)((void*(__fastcall*)(void*))((const NiObject_vtbl*)keyFlagSet->nodeAllocator)->DeleteThis)(&keyFlagSet->nodeAllocator);  // class: GUESS (confidence: medium) (read, not recorded)
+    listNode->entry = node;
     listNode->listNode = 0;
-    listNode->unk08 = keyFlagSet->unk20;
-    tail = keyFlagSet->unk20;
+    listNode->prev = keyFlagSet->tail;
+    tail = keyFlagSet->tail;
     if (tail)
         tail->listNode = listNode;
     else
-        keyFlagSet->unk18 = listNode;
-    keyFlagSet->unk20 = listNode;
-    ++keyFlagSet->unk28;
+        keyFlagSet->head = listNode;
+    keyFlagSet->tail = listNode;
+    ++keyFlagSet->listCount;
     return 0;
 }

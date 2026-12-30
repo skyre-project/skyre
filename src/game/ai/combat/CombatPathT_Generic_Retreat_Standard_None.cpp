@@ -71,7 +71,7 @@ namespace {
 // Struct_14088c950_copy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088c950_copy {
     void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk118;                         // 118
     int unk11C;                         // 11C
     int unk120;                         // 120
@@ -398,7 +398,7 @@ void* CombatPathT_Generic_Retreat_Standard_None::Clone() {
     if ((char*)copy == old)
         return this->request;
     if (copy)
-        _InterlockedIncrement((volatile long*)&copy->unk08);  // take a reference for the new holder
+        _InterlockedIncrement((volatile long*)&copy->refCount);  // take a reference for the new holder
     this->request = copy;
     if (!old)
         return copy;  // src: GUESS (low)

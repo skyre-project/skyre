@@ -11,7 +11,7 @@ namespace {
 // Struct_140da35a0_old_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140da35a0_old_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da35a0_old_2) == 0x14, "Struct_140da35a0_old_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140da35a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da35a0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char functionFlags[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da35a0_a1) == 0x18, "Struct_140da35a0_a1 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140da35a0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da35a0_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da35a0_v11) == 0x14, "Struct_140da35a0_v11 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140da35a0_old: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140da35a0_old {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140da35a0_old) == 0x18, "Struct_140da35a0_old layout");
@@ -125,7 +125,7 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* src /* src: GUESS (medi
         functionObject = nullptr;
     }
 
-    *(char*)&src->unk10 = 0;
+    *(char*)&src->functionFlags = 0;
     ((long long*)src)[0] = (long long)functionObject;
     ((long long*)src)[1] = 0;
 
@@ -143,13 +143,13 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* src /* src: GUESS (medi
             GASValue_dtor((char*)keyValues);
         }
         if (prototype) {
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFFu;
+            prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFFu;
         }
         Struct_140da35a0_old_2* old = (Struct_140da35a0_old_2*)pthis->pProto;
         if (old) {
-            unsigned int rc = old->unk10;
+            unsigned int rc = old->refCount;
             if ((rc & 0x3FFFFFFu) != 0) {
-                old->unk10 = rc - 1;
+                old->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)old);
             }
         }
@@ -188,9 +188,9 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* src /* src: GUESS (medi
 
     Struct_140da35a0_v11* heldObject = (Struct_140da35a0_v11*)flagsOrObject;
     if (heldObject) {
-        unsigned int rc = heldObject->unk10;
+        unsigned int rc = heldObject->refCount;
         if ((rc & 0x3FFFFFFu) != 0) {
-            heldObject->unk10 = rc - 1;
+            heldObject->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)heldObject);
         }
     }

@@ -71,7 +71,7 @@ namespace {
 // Struct_141511980_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141511980_v {
     unsigned char _pad_0[0x128];
-    Struct_141511980_sub* unk128;  // 128
+    Struct_141511980_sub* portalData;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141511980_v) == 0x130, "Struct_141511980_v layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_141511980_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141511980_sub {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* entries;  // 128  src: GUESS (medium)
     unsigned char _pad_130[0x8];
     int count;  // 138  src: GUESS (low)
     unsigned char _pad_13C[0x4];
@@ -128,11 +128,11 @@ namespace {
 // Struct_141511980_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141511980_e {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* linkedObjects;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x40];
-    void* unk180;  // 180
+    void* owners;  // 180  src: GUESS (medium)
     unsigned char _pad_188[0x8];
-    unsigned int unk190;  // 190
+    unsigned int ownerCount;  // 190  src: GUESS (medium)
     unsigned char _pad_194[0x4];
 };
 static_assert(sizeof(Struct_141511980_e) == 0x198, "Struct_141511980_e layout");
@@ -1038,23 +1038,23 @@ void ShadowSceneNode::SetPortalGraph(BSPortalGraph* ctx) {
                 for (char** it = Begin((char*)&this->portalGraph->rooms.data); it != End((char*)&this->portalGraph->rooms.data);) {
                     Struct_141511980_e* e = (Struct_141511980_e*)*it++;
                     if (!e) continue;
-                    for (u32 i = 0; i < (u32)e->unk190; ++i) RemoveValue(((char**)e->unk180)[i] + 0xd8, (char*)e);
-                    if (e->unk180) {
-                        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&e->unk180);
-                        e->unk190 = 0;
+                    for (u32 i = 0; i < (u32)e->ownerCount; ++i) RemoveValue(((char**)e->owners)[i] + 0xd8, (char*)e);
+                    if (e->owners) {
+                        BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&e->owners);
+                        e->ownerCount = 0;
                     }
-                    for (Node_141511980* n = (Node_141511980*)e->unk138; n;) {
+                    for (Node_141511980* n = (Node_141511980*)e->linkedObjects; n;) {
                         Struct_141511980_v* v = n->value;
                         n = n->next;
                         if (!v) continue;
-                        Struct_141511980_sub* sub = v->unk128;
+                        Struct_141511980_sub* sub = v->portalData;
                         int cnt = sub->count;
                         if (cnt > 0) {
-                            for (int k = 0; k < cnt; ++k) RemoveValue((*(char***)&v->unk128->unk128)[k] + 0xf0, (char*)v);
-                            sub = v->unk128;
+                            for (int k = 0; k < cnt; ++k) RemoveValue((*(char***)&v->portalData->entries)[k] + 0xf0, (char*)v);
+                            sub = v->portalData;
                         }
-                        if (sub->unk128) {
-                            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&sub->unk128);
+                        if (sub->entries) {
+                            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&sub->entries);
                             sub->count = 0;
                         }
                     }

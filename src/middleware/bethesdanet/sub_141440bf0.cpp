@@ -9,7 +9,7 @@ namespace {
 // Struct_141440bf0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141440bf0_p_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141440bf0_p_2) == 0x28, "Struct_141440bf0_p_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141440bf0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141440bf0_p {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long textOwner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141440bf0_p) == 0x18, "Struct_141440bf0_p layout");
 }
@@ -29,15 +29,15 @@ struct Struct_141440bf0_a2 {
     unsigned char _pad_0[0x8];
     char* externalId;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* externalIdOwner;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x40];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char inlineExternalId[0x40];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* currencyExternalId;                        // 68  src: GUESS (low)
     unsigned char _pad_70[0x8];
-    char* unk78;  // 78
+    char* currencyIdOwner;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
-    unsigned char unk88[0x40];          // 88  src: SHAPE (embedded object: address only)
-    unsigned long long unkC8;           // C8
+    unsigned char inlineCurrencyId[0x40];          // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long ltoViewerTime;           // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141440bf0_a2) == 0xD0, "Struct_141440bf0_a2 layout");
 }
@@ -78,34 +78,34 @@ extern "C" long long* sub_141440bf0(long long* object /* src: GUESS (low) */, St
         buf.d[1] = 0;
         Struct_141440bf0_p* p = (Struct_141440bf0_p*)FixedString_FixedString_Format_9deb0(&buf, "%u", platformNumber);
         char* unk20 = *(char**)p;
-        if (p->unk10 == *(unsigned long long*)p)
-            unk20 = (char*)((Struct_141440bf0_p_2*)p)->unk20;
+        if (p->textOwner == *(unsigned long long*)p)
+            unk20 = (char*)((Struct_141440bf0_p_2*)p)->inlineText;
         bnet_Url_AppendParameter(object, "catalog_id", unk20);
     } else {
         char* unk08 = options->externalId;
-        if (options->unk18 == unk08)
-            unk08 = (char*)options->unk28;
+        if (options->externalIdOwner == unk08)
+            unk08 = (char*)options->inlineExternalId;
         if (unk08 && strnlen(unk08, -1)) {
             char* externalId = options->externalId;
-            if (options->unk18 == externalId)
-                externalId = (char*)options->unk28;
+            if (options->externalIdOwner == externalId)
+                externalId = (char*)options->inlineExternalId;
             bnet_Url_AppendParameter(object, "catalog_external_id", externalId);
         }
     }
     char* unk68 = options->currencyExternalId;
-    if (options->unk78 == unk68)
-        unk68 = (char*)options->unk88;
+    if (options->currencyIdOwner == unk68)
+        unk68 = (char*)options->inlineCurrencyId;
     if (unk68 && strnlen(unk68, -1)) {
         char* currencyExternalId = options->currencyExternalId;
-        if (options->unk78 == currencyExternalId)
-            currencyExternalId = (char*)options->unk88;
+        if (options->currencyIdOwner == currencyExternalId)
+            currencyExternalId = (char*)options->inlineCurrencyId;
         bnet_Url_AppendParameter(object, "currency_external_id", currencyExternalId);
     }
-    unsigned long long unkC8 = options->unkC8;
+    unsigned long long unkC8 = options->ltoViewerTime;
     if (unkC8) {
         RawBuf b2;
         Struct_141440bf0_p* p = (Struct_141440bf0_p*)FixedString_ctor_55310((char*)&b2, "%ju", unkC8);
-        bnet_Url_AppendParameter(object, "lto_viewer_time", &p->unk10);
+        bnet_Url_AppendParameter(object, "lto_viewer_time", &p->textOwner);
     }
     return object;
 }

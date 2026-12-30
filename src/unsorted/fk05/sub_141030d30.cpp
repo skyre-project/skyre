@@ -7,14 +7,14 @@
 namespace {
 // Struct_141030d30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141030d30_a1 {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    void* width;                        // 00  src: GUESS (medium)
+    unsigned long long height;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int rowPitch;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int slicePitch;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // 28
+    unsigned long long pixels;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141030d30_a1) == 0x30, "Struct_141030d30_a1 layout");
 }
@@ -23,9 +23,9 @@ namespace {
 // Struct_141030d30_img: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141030d30_img {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int rowPitch;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int slicePitch;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* sPtr;  // 28  src: GUESS (low)
 };
@@ -39,9 +39,9 @@ namespace {
 // Struct_141030d30_a5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141030d30_a5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int format;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long rowPitch;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* dPtr;  // 28  src: GUESS (low)
 };
@@ -107,8 +107,8 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* imageDesc /* src: G
             hr = DirectX_ScratchImage_Initialize2D(
                 (char*)temp.q,
                 2,
-                imageDesc->unk00,
-                (void*)imageDesc->unk08,
+                imageDesc->width,
+                (void*)imageDesc->height,
                 (void*)1,
                 1ULL);
             if (hr >= 0) {
@@ -117,12 +117,12 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* imageDesc /* src: G
                     ComPtr bmp;
                     hr = (*(int(__fastcall**)(void*, unsigned int, unsigned int, void*, unsigned int, unsigned int, unsigned long long, void**))(*(char**)fac + 0xa0))(
                         fac,
-                        *(unsigned int*)&imageDesc->unk00,
-                        *(unsigned int*)&imageDesc->unk08,
+                        *(unsigned int*)&imageDesc->width,
+                        *(unsigned int*)&imageDesc->height,
                         sourceFormat,
-                        imageDesc->unk18,
-                        imageDesc->unk20,
-                        imageDesc->unk28,
+                        imageDesc->rowPitch,
+                        imageDesc->slicePitch,
+                        imageDesc->pixels,
                         &bmp.p);
                     if (hr >= 0) {
                         if ((fmtSrc & 0xF0000) != 0x10000) {
@@ -142,34 +142,34 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* imageDesc /* src: G
                             hr = (*(int(__fastcall**)(void*, void*, unsigned int, unsigned int, void*))(*(char**)conv.p + 0x38))(
                                 conv.p,
                                 nullptr,
-                                img->unk18,
-                                img->unk20,
+                                img->rowPitch,
+                                img->slicePitch,
                                 img->sPtr);
                             if (hr >= 0) {
                                 char* sPtr = (char*)img->sPtr;
                                 char* dPtr = (char*)destination->dPtr;
                                 if (sPtr && dPtr) {
                                     u64 y = 0;
-                                    if (imageDesc->unk08 > 0) {
+                                    if (imageDesc->height > 0) {
                                         for (;;) {
                                             DirectX_ConvertScanline(
                                                 (float(*)[4])sPtr,
-                                                (long long)imageDesc->unk00,
-                                                destination->unk10,
+                                                (long long)imageDesc->width,
+                                                destination->format,
                                                 2,
                                                 fmtSrc);
                                             if (!DirectX_StoreScanline(
                                                     dPtr,
-                                                    destination->unk18,
-                                                    destination->unk10,
+                                                    destination->rowPitch,
+                                                    destination->format,
                                                     sPtr,
-                                                    (unsigned long long)imageDesc->unk00)) {
+                                                    (unsigned long long)imageDesc->width)) {
                                                 hr = 0x80004005;
                                                 break;
                                             }
-                                            sPtr += *(unsigned long long*)&img->unk18;
-                                            dPtr += destination->unk18;
-                                            if (++y >= imageDesc->unk08) {
+                                            sPtr += *(unsigned long long*)&img->rowPitch;
+                                            dPtr += destination->rowPitch;
+                                            if (++y >= imageDesc->height) {
                                                 hr = 0;
                                                 break;
                                             }

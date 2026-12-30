@@ -13,8 +13,8 @@ struct Struct_140ea2820_node {
     unsigned char _pad_10[0x8];
     char* prev;                        // 18  src: GUESS (low)
     char* next;                        // 20  src: GUESS (low)
-    char* unk28;                        // 28
-    char* unk30;                        // 30
+    char* activePrev;                        // 28  src: GUESS (medium)
+    char* activeNext;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea2820_node) == 0x38, "Struct_140ea2820_node layout");
 }
@@ -61,8 +61,8 @@ extern "C" void sub_140ea2820(GFxGlyphSlotQueue* queue /* src: GUESS (medium) */
     Struct_140ea0ae0* list2 = (Struct_140ea0ae0*)&queue->ActiveSlots;
     ++queue->SlotQueueSize;
     char* list2Next = (char*)list2->unk30;
-    node->unk30 = list2Next;
-    node->unk28 = (char*)list2;
+    node->activeNext = list2Next;
+    node->activePrev = (char*)list2;
     *(char**)&list2->unk30->unk28 = (char*)node;
     *(char**)&list2->unk30 = (char*)node;
 }

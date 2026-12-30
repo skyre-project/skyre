@@ -14,7 +14,7 @@ namespace {
 // Struct_140b87160_rec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b87160_rec_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char surfaceVelocity[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87160_rec_2) == 0x38, "Struct_140b87160_rec_2 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140b87160_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87160_p {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char surfaceVelocity[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87160_p) == 0x38, "Struct_140b87160_p layout");
 }
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140b87160_p) == 0x38, "Struct_140b87160_p layout");
 namespace {
 // Struct_140b87160_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87160_v10 {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -42,8 +42,8 @@ static_assert(sizeof(Struct_140b87160_v10) == 0x18, "Struct_140b87160_v10 layout
 namespace {
 // Struct_140b87160_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87160_v17 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -54,9 +54,9 @@ namespace {
 // Struct_140b87160_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87160_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87160_Value) == 0x20, "Struct_140b87160_Value layout");
 }
@@ -64,9 +64,9 @@ static_assert(sizeof(Struct_140b87160_Value) == 0x20, "Struct_140b87160_Value la
 namespace {
 // Struct_140b87160_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87160_rec {
-    short unk00;  // 00
+    short atomType;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0xE];
-    short unk10;  // 10
+    short atomSize;  // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140b87160_rec) == 0x18, "Struct_140b87160_rec layout");
@@ -78,7 +78,7 @@ struct Struct_140b87160_v16 {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87160_v16) == 0x20, "Struct_140b87160_v16 layout");
 }
@@ -98,37 +98,37 @@ extern "C" void* sub_140b87160(hkpDynamicsContactMgr* manager, long long body, h
     if (result) {
         constraintOwner->checkAccessRw();
         Struct_140b87160_Value* Value = (Struct_140b87160_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b87160_v10* unk08 = (Struct_140b87160_v10*)Value->unk08;
-        if ((unsigned long long)unk08 < Value->unk18) {
-            unk08->unk00 = str_TtSetSurfVel;
+        Struct_140b87160_v10* unk08 = (Struct_140b87160_v10*)Value->timerCursor;
+        if ((unsigned long long)unk08 < Value->timerEnd) {
+            unk08->label = str_TtSetSurfVel;
             unsigned long long timeStamp = __rdtsc();
             unk08->timeStamp = timeStamp;
-            Value->unk08 = (unsigned long long)&unk08->unk10;
+            Value->timerCursor = (unsigned long long)&unk08->unk10;
         }
         __m128 velVec = *velWorld;
         if ((long long)instance->entities[0] == body)
             velVec = _mm_xor_ps(velVec, *(__m128*)kMask_AllS);
         Struct_140b87160_p* p = (Struct_140b87160_p*)hkpConstraintInstance_FindModifierAtom(instance, 0x1D);
         if (p) {
-            *(__m128*)&p->unk30 = velVec;
+            *(__m128*)&p->surfaceVelocity = velVec;
         } else {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mm = tls->heap;
             Struct_140b87160_rec* rec = (Struct_140b87160_rec*)mm->blockAlloc(0x40);
             if (rec) {
-                rec->unk00 = 0x1D;
-                rec->unk10 = 0x40;
+                rec->atomType = 0x1D;
+                rec->atomSize = 0x40;
             }
-            *(__m128*)((Struct_140b87160_rec_2*)rec)->unk30 = velVec;
+            *(__m128*)((Struct_140b87160_rec_2*)rec)->surfaceVelocity = velVec;
             hkpWorldConstraintUtil_addModifier(instance, (long long*)constraintOwner, (short*)rec);
         }
         result = TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b87160_v16* savedResult = (Struct_140b87160_v16*)result;
         Struct_140b87160_v17* monitorEntry = (Struct_140b87160_v17*)savedResult->monitorEntry;
-        if ((unsigned long long)monitorEntry < savedResult->unk18) {
-            monitorEntry->unk00 = str_Et;
+        if ((unsigned long long)monitorEntry < savedResult->timerEnd) {
+            monitorEntry->label = str_Et;
             result = (void*)__rdtsc();
-            monitorEntry->unk08 = (unsigned int)(unsigned long long)result;
+            monitorEntry->timeStamp = (unsigned int)(unsigned long long)result;
             savedResult->monitorEntry = (unsigned long long)&monitorEntry->unk10;
         }
     }

@@ -14,9 +14,9 @@
 namespace {
 // Struct_140d4c0a0_table_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d4c0a0_table_el {
-    unsigned int unk00;  // 00
+    unsigned int levelNumber;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* movieSprite;  // 08  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d4c0a0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4c0a0_v10 {
     unsigned char _pad_0[0xF0];
-    Struct_140d4c0a0_unkF0* unkF0;  // F0
+    Struct_140d4c0a0_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4c0a0_v10) == 0xF8, "Struct_140d4c0a0_v10 layout");
 }
@@ -42,12 +42,12 @@ namespace {
 // Struct_140d4c0a0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4c0a0_v18 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x5C];
-    double unk68;                       // 68
-    double unk70;                       // 70
+    double bytesLoadedCurrent;                       // 68  src: GUESS (medium)
+    double bytesLoadedTotal;                       // 70  src: GUESS (medium)
     unsigned char _pad_78[0x20];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4c0a0_v18) == 0xA0, "Struct_140d4c0a0_v18 layout");
 }
@@ -80,7 +80,7 @@ extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxL
         uint64_t raw = data->_dataDesc.unk00 & ~3ULL;
         unsigned long long len = *(uint64_t*)raw & 0x7FFFFFFFFFFFFFFFULL;
         char* strData = (char*)&((GString__DataDesc*)raw)->Data[0];
-        long long mgr = environment->unkF0->unk4F8;
+        long long mgr = environment->globalContext->unk4F8;
 
         Obj* stringNode = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, strData, len);
         double unk68 = fileLen;
@@ -103,7 +103,7 @@ extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxL
     if (id == 0xFFFFFFFF) {
         character = (Struct_140d4c0a0_v18*)GFxCharacterHandle_ResolveCharacter(pentry->unk20, self);
         if (character) {
-            ++character->unk08;
+            ++character->refCount;
         }
     } else {
         uint64_t count = self->MovieLevels_Size;
@@ -111,18 +111,18 @@ extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxL
         if (count) {
             uint64_t table = (uint64_t)self->MovieLevels;
             uint64_t cur = 0;
-            while (*(uint32_t*)&((Struct_140d4c0a0_table_el*)table)[cur].unk00 != id) {
+            while (*(uint32_t*)&((Struct_140d4c0a0_table_el*)table)[cur].levelNumber != id) {
                 ++idx;
                 cur = idx;
                 if (cur >= count) {
                     goto NOT_FOUND;
                 }
             }
-            character = (Struct_140d4c0a0_v18*)*(uint8_t**)&((Struct_140d4c0a0_table_el*)table)[cur].unk08;
+            character = (Struct_140d4c0a0_v18*)*(uint8_t**)&((Struct_140d4c0a0_table_el*)table)[cur].movieSprite;
             if (!character) {
                 goto CREATE_NEW;
             }
-            ++character->unk08;
+            ++character->refCount;
         }
     NOT_FOUND:
         if (!character) {
@@ -135,17 +135,17 @@ extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxL
     }
 
     if ((*(uint32_t (**)(void*))(*(uint64_t*)character + 0x160))(character) == 0x1B) {
-        double unk70 = character->unk70;
+        double unk70 = character->bytesLoadedTotal;
         double unk68 = fileLen;
         if (0.0 > unk70) {
             unk70 = 0.0;
         }
-        character->unk68 = unk68;
-        character->unk70 = unk70 + unk68;
+        character->bytesLoadedCurrent = unk68;
+        character->bytesLoadedTotal = unk70 + unk68;
     }
 
     void* obj58 = self->pLevel0Movie;
     char* levelEnvironment = ((char* (*)(GFxSprite*))((GFxSprite*)obj58)->vtbl->vf1C)((GFxSprite*)obj58);
-    GASLoadVarsProto_LoadVariables(levelEnvironment, &character->unk98, (unsigned long long*)data);
+    GASLoadVarsProto_LoadVariables(levelEnvironment, &character->objectInterface, (unsigned long long*)data);
     GRefCountNTSImpl_Release(character);
 }

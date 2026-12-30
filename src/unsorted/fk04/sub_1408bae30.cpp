@@ -8,7 +8,7 @@ namespace {
 // Struct_1408bae30_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bae30_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bae30_unk158) == 0x28, "Struct_1408bae30_unk158 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1408bae30_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bae30_resolved {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bae30_resolved) == 0xCC, "Struct_1408bae30_resolved layout");
 }
@@ -38,7 +38,7 @@ struct Opaque_1408bae30_v2;
 namespace {
 // Struct_1408bae30_tlsPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bae30_tlsPtr {
-    Struct_1408bae30_unk00* unk00;  // 00
+    Struct_1408bae30_unk00* thread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bae30_tlsPtr) == 0x8, "Struct_1408bae30_tlsPtr layout");
 }
@@ -47,11 +47,11 @@ namespace {
 // Struct_1408bae30_v1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408bae30_v1 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int selfHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int hasDirectSelf;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* directSelf;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bae30_v1) == 0xD8, "Struct_1408bae30_v1 layout");
 }
@@ -94,15 +94,15 @@ struct CmdPair {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1408bae30() {
     Struct_1408bae30_tlsPtr* tlsPtr = (Struct_1408bae30_tlsPtr*)&tls_slot_6a0;
-    Struct_1408bae30_v1* state = (Struct_1408bae30_v1*)((Struct_1408bae30_unk158*)tlsPtr->unk00->unk158)->unk20;
+    Struct_1408bae30_v1* state = (Struct_1408bae30_v1*)((Struct_1408bae30_unk158*)tlsPtr->thread->unk158)->context;
     Opaque_1408bae30_v2* target = nullptr;
 
     HandleAndPtr hp;
-    if (state->unkC8 != 0) {
-        hp.ptr = (char*)state->unkD0;
+    if (state->hasDirectSelf != 0) {
+        hp.ptr = (char*)state->directSelf;
         hp.handle = 0;
     } else {
-        hp.handle = state->unk28;
+        hp.handle = state->selfHandle;
         hp.ptr = nullptr;
     }
 
@@ -115,12 +115,12 @@ extern "C" void sub_1408bae30() {
     }
     guard.ptr = (char*)resolved;
 
-    if ((resolved->unkC8 & 0xB0000000u) == 0) {
-        CmdPair cmd = *(CmdPair*)(tlsPtr->unk00)->unk128;
+    if ((resolved->stateFlags & 0xB0000000u) == 0) {
+        CmdPair cmd = *(CmdPair*)(tlsPtr->thread)->unk128;
         if (cmd.base) {
             target = (Opaque_1408bae30_v2*)(*cmd.base + cmd.offset);
         }
         CombatBehaviorContextMelee_FinishedAttack(target);
-        CombatBehaviorThread_Ascend(tlsPtr->unk00);
+        CombatBehaviorThread_Ascend(tlsPtr->thread);
     }
 }

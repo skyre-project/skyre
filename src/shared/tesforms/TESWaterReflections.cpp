@@ -32,8 +32,8 @@ namespace {
 namespace {
 // Struct_1405282a0_this_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1405282a0_this_el {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
+    unsigned int sideIndex;                 // 00  src: GUESS (medium)
+    float renderTime;                        // 04  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_1405282a0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405282a0_unk20 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405282a0_unk20) == 0xF8, "Struct_1405282a0_unk20 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_1405282a0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405282a0_n {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of BSCubeMapCamera)
 };
 static_assert(sizeof(Struct_1405282a0_n) == 0xC, "Struct_1405282a0_n layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_1405282a0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405282a0_r {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405282a0_r) == 0xF8, "Struct_1405282a0_r layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1405282a0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405282a0_elem {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* geometry;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405282a0_elem) == 0x28, "Struct_1405282a0_elem layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_1405282a0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405282a0_inner {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405282a0_inner) == 0xF8, "Struct_1405282a0_inner layout");
 }
@@ -117,9 +117,9 @@ namespace {
 // Struct_1405282a0_v25: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405282a0_v25 {
     unsigned char _pad_0[0x44];
-    float unk44;                        // 44
-    float unk48;                        // 48
-    float unk4C;                        // 4C
+    float colorScaleRed;                        // 44  src: GUESS (low)
+    float colorScaleGreen;                        // 48  src: GUESS (low)
+    float colorScaleBlue;                        // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405282a0_v25) == 0x50, "Struct_1405282a0_v25 layout");
 }
@@ -328,7 +328,7 @@ char TESWaterReflections::Update() {
         if (playerChar->Get3D2()) {
             PlayerCharacter* g778_2 = g_pPlayer;
             Struct_1405282a0_r* r = (Struct_1405282a0_r*)g778_2->Get3D2();
-            r->unkF4 |= 1u;
+            r->flags |= 1u;
         }
 
         TESWaterSystem* g5e8 = TESWaterSystem_pInstance;
@@ -336,7 +336,7 @@ char TESWaterReflections::Update() {
         g5e8->waterVisible = 0;
         for (uint32_t i = 0; i < g5e8->waterObjects.size; ++i) {
             Struct_1405282a0_elem* elem = (Struct_1405282a0_elem*)((char**)(g5e8->waterObjects.data))[i];
-            ((Struct_1405282a0_unk20*)elem->unk20)->unkF4 |= 1u;
+            ((Struct_1405282a0_unk20*)elem->geometry)->flags |= 1u;
         }
 
         if (!self_->cubeMapCamera) {
@@ -344,7 +344,7 @@ char TESWaterReflections::Update() {
             BSCubeMapCamera* old = self_->cubeMapCamera;
             if (((char*)old) != (char*)n) {
                 if (n) {
-                    _InterlockedIncrement((volatile long*)&n->unk08);
+                    _InterlockedIncrement((volatile long*)&n->_refCount);
                 }
                 *(char**)&self_->cubeMapCamera = (char*)n;
                 if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1) {
@@ -420,11 +420,11 @@ char TESWaterReflections::Update() {
         if ((*(uint8_t*)&this->flags & 0x10) != 0) {
             float* rawFloats = (float*)g_tes->sky;
             Struct_1405282a0_v25* fogStruct = (Struct_1405282a0_v25*)*(char**)&g_pMainShadowSceneNode->fogProperty;
-            __m128 warmVec = _mm_set_ss(fogStruct->unk44 * ((Sky*)rawFloats)->skyColor[3].red);
+            __m128 warmVec = _mm_set_ss(fogStruct->colorScaleRed * ((Sky*)rawFloats)->skyColor[3].red);
             __m128 shiftVecA = _mm_shuffle_ps(warmVec, warmVec, 0xE1);
-            shiftVecA = _mm_move_ss(shiftVecA, _mm_set_ss(fogStruct->unk48 * ((Sky*)rawFloats)->skyColor[3].green));
+            shiftVecA = _mm_move_ss(shiftVecA, _mm_set_ss(fogStruct->colorScaleGreen * ((Sky*)rawFloats)->skyColor[3].green));
             __m128 shiftVecB = _mm_shuffle_ps(shiftVecA, shiftVecA, 0xC6);
-            shiftVecB = _mm_move_ss(shiftVecB, _mm_set_ss(fogStruct->unk4C * ((Sky*)rawFloats)->skyColor[3].blue));
+            shiftVecB = _mm_move_ss(shiftVecB, _mm_set_ss(fogStruct->colorScaleBlue * ((Sky*)rawFloats)->skyColor[3].blue));
             __m128 clearVec = _mm_shuffle_ps(shiftVecB, shiftVecB, 0x27);
             clearVec = _mm_move_ss(clearVec, _mm_set_ss(kFloat_1_copy10));
             _mm_storeu_ps((float*)&self_->cubeMapCamera->silhouetteColor, _mm_shuffle_ps(clearVec, clearVec, 0x39));
@@ -445,7 +445,7 @@ char TESWaterReflections::Update() {
                 idx = self_->currentCubeMapFace;
             }
 
-            uint32_t shift = *(uint32_t*)&ARRAY_ELEMENT(Struct_1405282a0_this_el, this->cubeMapSides, idx)->unk00;
+            uint32_t shift = *(uint32_t*)&ARRAY_ELEMENT(Struct_1405282a0_this_el, this->cubeMapSides, idx)->sideIndex;
             uint32_t mask = 1u << (shift & 0x1F);
             long long startTick = BSPrecisionTimer_GetTimer();
 
@@ -456,7 +456,7 @@ char TESWaterReflections::Update() {
             objPtr->RenderCubemap(mask, withDepth, flag33, skipSky);
 
             long long endTick = BSPrecisionTimer_GetTimer();
-            ARRAY_ELEMENT(Struct_1405282a0_this_el, this->cubeMapSides, idx)->unk04 = (float)(endTick - startTick) * BSPrecisionTimer_fFrequencyMSRecip;
+            ARRAY_ELEMENT(Struct_1405282a0_this_el, this->cubeMapSides, idx)->renderTime = (float)(endTick - startTick) * BSPrecisionTimer_fFrequencyMSRecip;
         }
 
         ++self_->currentCubeMapFace;
@@ -468,7 +468,7 @@ char TESWaterReflections::Update() {
             if (g778_4->Get3D2()) {
                 PlayerCharacter* g778_5 = g_pPlayer;
                 Struct_1405282a0_r* r = (Struct_1405282a0_r*)g778_5->Get3D2();
-                r->unkF4 &= ~1u;
+                r->flags &= ~1u;
             }
         }
 
@@ -476,11 +476,11 @@ char TESWaterReflections::Update() {
         *(uint8_t*)&g5e8_2->waterVisible = savedBA;
         for (uint32_t k = 0; k < g5e8_2->waterObjects.size; ++k) {
             Struct_1405282a0_elem* elem = (Struct_1405282a0_elem*)((char**)(*(char**)&g5e8_2->waterObjects.data))[k];
-            Struct_1405282a0_inner* inner = (Struct_1405282a0_inner*)elem->unk20;
+            Struct_1405282a0_inner* inner = (Struct_1405282a0_inner*)elem->geometry;
             if (savedBA) {
-                inner->unkF4 &= ~1u;
+                inner->flags &= ~1u;
             } else {
-                inner->unkF4 |= 1u;
+                inner->flags |= 1u;
             }
         }
 

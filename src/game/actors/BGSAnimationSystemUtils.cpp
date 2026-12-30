@@ -30,9 +30,9 @@ struct Struct_1407d9890_rec {
     char* unk00;                        // 00
     char* unk08;                        // 08
     unsigned char _pad_10[0x14];
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    int unk2C;                          // 2C
-    char* unk30;                        // 30
+    unsigned char entryCount[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int lockState;                          // 2C  src: GUESS (low)
+    char* loadTable;                        // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
     long long unk40;                    // 40
     long long unk48;                    // 48
@@ -151,9 +151,9 @@ void BGSAnimationSystemUtils::InitSDM() {
         Struct_1407d9890_rec* rec = (Struct_1407d9890_rec*)g_BSTObjectDictionary_BSFixedStringCI_HandlerCreationMissPolicy_NoInitializationPolicy;  // src: GUESS (low)
         rec->unk00 = BSTObjectDictionary_BSFixedStringCI_HandlerCreationMissPolicy_NoInitializationPolicy_vftable;
         rec->unk08 = BSTObjectDictionary_BSFixedStringCI_HandlerCreationMissPolicy_NoInitializationPolicy_vftable_NoInitializationP;
-        *(long long*)rec->unk24 = 0;
-        rec->unk2C = 0;
-        rec->unk30 = g_BSResponse_LoadTable_data;
+        *(long long*)rec->entryCount = 0;
+        rec->lockState = 0;
+        rec->loadTable = g_BSResponse_LoadTable_data;
         rec->unk40 = 0;
         rec->unk48 = 0;
         g_pBSTObjectDictionary_2 = (char*)rec;
@@ -166,9 +166,9 @@ void BGSAnimationSystemUtils::InitSDM() {
         g_pBSTObjectDictionary = (char*)rec;
         rec->unk00 = BSTObjectDictionary_BSFixedStringCI_ResponseDefinitionMissPolicy_PreloadResponsesIniti_vftable;
         rec->unk08 = BSTObjectDictionary_BSFixedStringCI_ResponseDefinitionMissPolicy_PreloadResponsesIniti_vftable_PreloadResponse;
-        *(long long*)rec->unk24 = 0;
-        rec->unk2C = 0;
-        rec->unk30 = g_BGSAnimationSystemUtils_InitSDM_data;
+        *(long long*)rec->entryCount = 0;
+        rec->lockState = 0;
+        rec->loadTable = g_BGSAnimationSystemUtils_InitSDM_data;
         rec->unk40 = 0;
         rec->unk48 = 0;
         sub_1407c7130((char*)&rec->unk08, (char*)((Struct_1407d9890_rec_2*)rec)->unk18);

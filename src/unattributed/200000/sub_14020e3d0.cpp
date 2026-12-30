@@ -17,9 +17,9 @@ namespace {
 // Struct_14020e3d0_homeNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020e3d0_homeNode {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int mappedValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e3d0_homeNode) == 0x18, "Struct_14020e3d0_homeNode layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14020e3d0_candidateNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020e3d0_candidateNode {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e3d0_candidateNode) == 0x18, "Struct_14020e3d0_candidateNode layout");
 }
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_14020e3d0_candidateNode) == 0x18, "Struct_14020e3d0_
 namespace {
 // Struct_14020e3d0_chainNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020e3d0_chainNode {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long key;                    // 00  src: GUESS (medium)
+    unsigned int mappedValue;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     char* next;  // 10  src: GUESS (medium)
 };
@@ -48,7 +48,7 @@ namespace {
 // Struct_14020e3d0_chainWalker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020e3d0_chainWalker {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e3d0_chainWalker) == 0x18, "Struct_14020e3d0_chainWalker layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_14020e3d0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020e3d0_freeSlot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int mappedValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long next;  // 10  src: GUESS (low)
 };
@@ -68,7 +68,7 @@ namespace {
 // Struct_14020e3d0_prevHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020e3d0_prevHome {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020e3d0_prevHome) == 0x18, "Struct_14020e3d0_prevHome layout");
 }
@@ -92,11 +92,11 @@ extern "C" char sub_14020e3d0(clib::BSTScatterTableBody* map /* src: GUESS (medi
     }
     bucketMask = map->capacity - 1;
     Struct_14020e3d0_homeNode* homeNode = (Struct_14020e3d0_homeNode*)&((Struct_Holder_cap_el*)bucketArray)[((unsigned)keyHash & (unsigned)bucketMask)];  // src: GUESS (medium)
-    if (homeNode->unk10) {
+    if (homeNode->next) {
         Struct_14020e3d0_chainNode* chainNode = (Struct_14020e3d0_chainNode*)homeNode;  // src: GUESS (medium)
         do {
-            if (chainNode->unk00 == (long long)key->data) {
-                chainNode->unk08 = *value;
+            if (chainNode->key == (long long)key->data) {
+                chainNode->mappedValue = *value;
                 return 1;
             }
             chainNode = (Struct_14020e3d0_chainNode*)chainNode->next;
@@ -110,7 +110,7 @@ extern "C" char sub_14020e3d0(clib::BSTScatterTableBody* map /* src: GUESS (medi
             freeCursor = (unsigned)bucketMask & (freeCursor - 1);
             map->good = freeCursor;
             candidateNode = (Struct_14020e3d0_candidateNode*)&((Struct_Holder_cap_el*)bucketArray)[freeCursor];
-            if (candidateNode->unk10) candidateNode = (Struct_14020e3d0_candidateNode*)freeSlot;
+            if (candidateNode->next) candidateNode = (Struct_14020e3d0_candidateNode*)freeSlot;
             freeSlot = (Struct_14020e3d0_freeSlot*)candidateNode;
         } while (!candidateNode);
         map->free = freeSlots - 1;
@@ -119,28 +119,28 @@ extern "C" char sub_14020e3d0(clib::BSTScatterTableBody* map /* src: GUESS (medi
         // Home bucket of the displaced occupant
         Struct_14020e3d0_prevHome* prevHome = (Struct_14020e3d0_prevHome*)&((Struct_Holder_cap_el*)bucketArray)[(homeHash[0] & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
         if ((char*)homeNode == (char*)prevHome) {
-            long long savedNext = homeNode->unk10;  // src: GUESS (medium)
+            long long savedNext = homeNode->next;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeSlot, key);
-            freeSlot->unk08 = *value;
+            freeSlot->mappedValue = *value;
             freeSlot->next = savedNext;
-            homeNode->unk10 = (long long)freeSlot;
+            homeNode->next = (long long)freeSlot;
         } else {
             // Occupant is out of its home bucket: unlink it from its chain and move it to the free slot
-            for (Struct_14020e3d0_chainWalker* chainWalker = (Struct_14020e3d0_chainWalker*)prevHome->unk10; (char*)chainWalker != (char*)homeNode; chainWalker = (Struct_14020e3d0_chainWalker*)chainWalker->unk10) prevHome = (Struct_14020e3d0_prevHome*)chainWalker;  // src: GUESS (medium)
+            for (Struct_14020e3d0_chainWalker* chainWalker = (Struct_14020e3d0_chainWalker*)prevHome->next; (char*)chainWalker != (char*)homeNode; chainWalker = (Struct_14020e3d0_chainWalker*)chainWalker->next) prevHome = (Struct_14020e3d0_prevHome*)chainWalker;  // src: GUESS (medium)
             ((long long*)freeSlot)[0] = ((long long*)homeNode)[0];
-            *(long long*)&freeSlot->unk08 = *(long long*)&homeNode->unk08;
-            freeSlot->next = homeNode->unk10;
-            *(long long*)&prevHome->unk10 = (long long)freeSlot;
+            *(long long*)&freeSlot->mappedValue = *(long long*)&homeNode->mappedValue;
+            freeSlot->next = homeNode->next;
+            *(long long*)&prevHome->next = (long long)freeSlot;
             long long endSentinel = (long long)map->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(homeNode, key);
-            homeNode->unk08 = *value;
-            homeNode->unk10 = endSentinel;
+            homeNode->mappedValue = *value;
+            homeNode->next = endSentinel;
         }
     } else {
         long long endSentinel = (long long)map->sentinel;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(homeNode, key);
-        homeNode->unk08 = *value;
-        homeNode->unk10 = endSentinel;
+        homeNode->mappedValue = *value;
+        homeNode->next = endSentinel;
         --*(int*)&map->free;
     }
     return 1;

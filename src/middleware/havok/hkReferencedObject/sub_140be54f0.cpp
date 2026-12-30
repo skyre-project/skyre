@@ -14,8 +14,8 @@ namespace {
 // Struct_140be54f0_tracksBase: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140be54f0_tracksBase {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    int unk10;                          // 10
+    char* annotations;                        // 08  src: GUESS (medium)
+    int annotationCount;                          // 10  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140be54f0_annotsBase: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140be54f0_annotsBase {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long text;  // 08  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_140be54f0_loaded: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be54f0_loaded {
     unsigned char _pad_0[0x18];
-    Struct_140be54f0_inner* unk18;  // 18
+    Struct_140be54f0_inner* animation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be54f0_loaded) == 0x20, "Struct_140be54f0_loaded layout");
 }
@@ -52,8 +52,8 @@ namespace {
 // Struct_140be54f0_clipObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be54f0_clipObj {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    char* binding;                        // 10  src: GUESS (medium)
+    unsigned char triggers[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be54f0_clipObj) == 0x20, "Struct_140be54f0_clipObj layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140be54f0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be54f0_inner {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int animationType;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be54f0_inner) == 0x14, "Struct_140be54f0_inner layout");
 }
@@ -335,10 +335,10 @@ extern "C" void sub_140be54f0(
 
         typedef char*(__fastcall * LoadFn)(void*, void*, uint64_t, void*);
         Struct_140be54f0_loaded* loaded = (Struct_140be54f0_loaded*)(*(LoadFn*)(*(char**)loader + 0x18))(loader, loadContext, strPtr, g_hkClass);
-        clipObj->unk10 = (char*)loaded;
+        clipObj->binding = (char*)loaded;
         if (loaded) {
-            Struct_140be54f0_inner* inner = loaded->unk18;
-            if (inner && inner->unk10 == 6) {
+            Struct_140be54f0_inner* inner = loaded->animation;
+            if (inner && inner->animationType == 6) {
                 hkaQuantizedAnimation_SetSkeleton((char*)inner, skeleton);
             }
         }
@@ -349,7 +349,7 @@ extern "C" void sub_140be54f0(
         ((char**)outArr->data)[outArr->size] = (char*)clipObj;
         outArr->size++;
 
-        Struct_140be54f0_obj10* obj10 = (Struct_140be54f0_obj10*)clipObj->unk10;
+        Struct_140be54f0_obj10* obj10 = (Struct_140be54f0_obj10*)clipObj->binding;
         if (!obj10) {
             continue;
         }
@@ -363,19 +363,19 @@ extern "C" void sub_140be54f0(
         int64_t trackOffset = 0;
         do {
             char* tracksBase = (char*)anim->unk28;
-            int64_t numAnnotations = *(int32_t*)&((Struct_140be54f0_tracksBase*)((char*)tracksBase + trackOffset))->unk10;
+            int64_t numAnnotations = *(int32_t*)&((Struct_140be54f0_tracksBase*)((char*)tracksBase + trackOffset))->annotationCount;
             if (numAnnotations > 0) {
                 int64_t annotOffset = 0;
                 do {
-                    char* annotsBase = ((Struct_140be54f0_tracksBase*)((char*)tracksBase + trackOffset))->unk08;
-                    const char* text = (const char*)(*(uint64_t*)&((Struct_140be54f0_annotsBase*)((char*)annotsBase + annotOffset))->unk08 & ~1ULL);
+                    char* annotsBase = ((Struct_140be54f0_tracksBase*)((char*)tracksBase + trackOffset))->annotations;
+                    const char* text = (const char*)(*(uint64_t*)&((Struct_140be54f0_annotsBase*)((char*)annotsBase + annotOffset))->text & ~1ULL);
                     BSFixedString eventName(text);
 
                     unsigned int eventId = LookupEvent(eventTable, eventName.data);
                     if (eventId != 0xFFFFFFFF) {
                         EventProp prop((int)eventId);
                         float t = *(float*)(annotsBase + annotOffset);
-                        ArrData* trigArr = (ArrData*)&clipObj->unk18;
+                        ArrData* trigArr = (ArrData*)&clipObj->triggers;
                         if (trigArr->size == (trigArr->capacityAndFlags & 0x3FFFFFFF)) {
                             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, trigArr, 0x18);
                         }
@@ -387,7 +387,7 @@ extern "C" void sub_140be54f0(
                     } else {
                         hkStringBuf buf1;
                         hkStringBuf buf2;
-                        const char* rawText = (const char*)(*(uint64_t*)&((Struct_140be54f0_annotsBase*)((char*)annotsBase + annotOffset))->unk08 & ~1ULL);
+                        const char* rawText = (const char*)(*(uint64_t*)&((Struct_140be54f0_annotsBase*)((char*)annotsBase + annotOffset))->text & ~1ULL);
                         if (hkbBehaviorLinkingUtils_SplitAnnotationToEventAndPayload((void*)rawText, (long long*)&buf1, &buf2)) {
                             BSFixedString parsedName(buf1.data);
                             unsigned int parsedId = LookupEvent(eventTable, parsedName.data);
@@ -399,7 +399,7 @@ extern "C" void sub_140be54f0(
                                 prop.id = tempProp.id;
                                 prop.payload.assign(tempProp.payload.ptr);
 
-                                ArrData* trigArr = (ArrData*)&clipObj->unk18;
+                                ArrData* trigArr = (ArrData*)&clipObj->triggers;
                                 if (trigArr->size == (trigArr->capacityAndFlags & 0x3FFFFFFF)) {
                                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, trigArr, 0x18);
                                 }

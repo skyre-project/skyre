@@ -97,7 +97,7 @@ namespace {
 // Struct_1408d3930_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3930_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char offsetMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3930_owner) == 0x10, "Struct_1408d3930_owner layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_1408d3930_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3930_p2 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* blackboard;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3930_p2) == 0x20, "Struct_1408d3930_p2 layout");
 }
@@ -121,8 +121,8 @@ namespace {
 // Struct_1408d3930_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3930_rec {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int state;                 // 14  src: GUESS (low) (field of CombatPath)
+    unsigned int lastState;                 // 18  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408d3930_rec) == 0x20, "Struct_1408d3930_rec layout");
@@ -130,7 +130,7 @@ static_assert(sizeof(Struct_1408d3930_rec) == 0x20, "Struct_1408d3930_rec layout
 namespace {
 // Struct_1408d3930_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d3930_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned int offset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -140,11 +140,11 @@ static_assert(sizeof(Struct_1408d3930_entry) == 0x18, "Struct_1408d3930_entry la
 namespace {
 // Struct_1408d3930_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d3930_state {
-    Struct_1408d3930_rec* unk00;           // 00
-    unsigned long long unk08;              // 08
+    Struct_1408d3930_rec* path;           // 00  src: GUESS (medium)
+    unsigned long long coverSearch;              // 08  src: GUESS (low)
     unsigned long long coverSearchResult;  // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorFindCover::spCoverSearchResult)
-    float unk18;                           // 18
-    float unk1C;                           // 1C
+    float checkStartTime;                           // 18  src: GUESS (medium)
+    float checkDuration;                           // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3930_state) == 0x20, "Struct_1408d3930_state layout");
 }
@@ -239,14 +239,14 @@ void CombatBehaviorFindCover::Enter() {
 void CombatBehaviorFindCover::Update() {
     SKD_FN(1408d3930);
     Struct_1408d3930_state* state /* src: GUESS (medium) */ = (Struct_1408d3930_state*)this;
-    CombatPath_Update((char*)state->unk00);
+    CombatPath_Update((char*)state->path);
 
     RefGuard guard;  // src: GUESS (medium)
 
-    if (state->unk08 != 0) {
-        Struct_1408d3930_rec* rec = state->unk00;  // src: GUESS (low)
-        if (rec->unk18 == 1) {
-            uint32_t status = rec->unk14;  // src: GUESS (low)
+    if (state->coverSearch != 0) {
+        Struct_1408d3930_rec* rec = state->path;  // src: GUESS (low)
+        if (rec->lastState == 1) {
+            uint32_t status = rec->state;  // src: GUESS (low)
             if (((status - 1) & 0xFFFFFFFD) != 0) {
                 if (CombatCoverSearchResult_GetResult((char*)state->coverSearchResult, (volatile long**)&guard.p)) {
                     RefObj_1408d3930* newRef = guard.p;  // src: GUESS (medium)
@@ -262,9 +262,9 @@ void CombatBehaviorFindCover::Update() {
                         }
                     }
 
-                    RefObj_1408d3930* ref1 = (RefObj_1408d3930*)state->unk08;  // src: GUESS (low)
+                    RefObj_1408d3930* ref1 = (RefObj_1408d3930*)state->coverSearch;  // src: GUESS (low)
                     if (ref1) {
-                        state->unk08 = 0;
+                        state->coverSearch = 0;
                         ReleaseRef(ref1);
                     }
 
@@ -274,11 +274,11 @@ void CombatBehaviorFindCover::Update() {
                         ReleaseRef(ref2);
                     }
 
-                    if (state->unk00->unk14 == 5) {  // src: GUESS (confidence: low) (read off the code: member Struct_1408d3930_rec*)
+                    if (state->path->state == 5) {  // src: GUESS (confidence: low) (read off the code: member Struct_1408d3930_rec*)
                         Struct_140882010* tls = (Struct_140882010*)tls_6a0;  // src: GUESS (medium)
                         Struct_1408d3930_p1* tlsRoot = (Struct_1408d3930_p1*)tls->unk158;  // src: GUESS (low)
                         Struct_1408d3930_p2* procRoot = tlsRoot->procRoot;  // src: GUESS (low)
-                        Struct_1408d3930* owner = (Struct_1408d3930*)procRoot->unk18;  // src: GUESS (medium)
+                        Struct_1408d3930* owner = (Struct_1408d3930*)procRoot->blackboard;  // src: GUESS (medium)
                         float threshold = AITimer_fTimer;  // src: GUESS (low)
                         unsigned long long key = (unsigned long long)g_CombatBlackboardKey_AITimeStamp_3;  // src: GUESS (medium)
 
@@ -293,7 +293,7 @@ void CombatBehaviorFindCover::Update() {
                             Struct_1408d3930_entry* entry = &((Struct_1408d3930_entry*)table)[(hash & mask)];  // src: GUESS (medium)
                             if (entry->next != nullptr) {
                                 while (true) {
-                                    if (entry->unk00 == key) {
+                                    if (entry->key == key) {
                                         offset = entry->offset;
                                         found24 = offset;
                                         goto found;
@@ -313,7 +313,7 @@ void CombatBehaviorFindCover::Update() {
                             *(uint32_t*)((char*)owner->unk30 + offset) = 0xFF7FFFFFu;
                             found24 = offset;
                             u64 k = key;  // src: GUESS (low)
-                            BSTHashMap_Insert_644c0(((Struct_1408d3930_owner*)owner)->unk08, &k, &found24);
+                            BSTHashMap_Insert_644c0(((Struct_1408d3930_owner*)owner)->offsetMap, &k, &found24);
                         }
 
                     found:
@@ -324,19 +324,19 @@ void CombatBehaviorFindCover::Update() {
         }
     }
 
-    uint32_t kind = state->unk00->unk14;  // src: GUESS (medium)
+    uint32_t kind = state->path->state;  // src: GUESS (medium)
     if (kind == 5) {
         Struct_140882010* thread = (Struct_140882010*)tls_6a0;  // src: GUESS (medium)
         ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)((char*)thread, (char*)1);
         ((void (*)(char* a))CombatBehaviorThread_Ascend)((char*)thread);
     } else if (kind - 1 <= 2) {
-        if (AITimer_fTimer - state->unk18 > state->unk1C) {
+        if (AITimer_fTimer - state->checkStartTime > state->checkDuration) {
             void* handle = (void*)sub_1408d7270();  // src: GUESS (low)
             if (!CombatBehaviorContextCover_CheckCoverLocation(handle)) {
                 CombatBehaviorAccessors_Fail(nullptr, nullptr);
             }
-            state->unk18 = AITimer_fTimer;
-            *(uint32_t*)&state->unk1C = 0x3E800000u;
+            state->checkStartTime = AITimer_fTimer;
+            *(uint32_t*)&state->checkDuration = 0x3E800000u;
         }
     } else {
         ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_6a0);

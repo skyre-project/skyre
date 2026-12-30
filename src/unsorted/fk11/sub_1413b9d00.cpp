@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_1413b9d00_a1) == 0x23030, "Struct_1413b9d00_a1 layou
 namespace {
 // Struct_1413b9d00_pView: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413b9d00_pView {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413b9d00_pView) == 0x10, "Struct_1413b9d00_pView layout");
 }
@@ -38,15 +38,15 @@ namespace {
 // Struct_1413b9d00_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413b9d00_dst {
     unsigned char _pad_0[0x98];
-    int unk98;                          // 98
-    int unk9C;                          // 9C
-    unsigned char unkA0[0x8];           // A0
-    unsigned long long unkA8;           // A8
-    char unkB0;                         // B0
+    int status;                          // 98  src: GUESS (medium)
+    int code;                          // 9C  src: GUESS (medium)
+    unsigned char message[0x8];           // A0  src: GUESS (medium)
+    unsigned long long messageLength;           // A8  src: GUESS (medium)
+    char messageText;                         // B0  src: GUESS (medium)
     unsigned char _pad_B1[0x1FF];
-    unsigned char unk2B0[0x8];          // 2B0
-    unsigned long long unk2B8;          // 2B8
-    char unk2C0;                        // 2C0
+    unsigned char details[0x8];          // 2B0  src: GUESS (low)
+    unsigned long long detailsLength;          // 2B8  src: GUESS (low)
+    char detailsText;                        // 2C0  src: GUESS (low)
     unsigned char _pad_2C1[0x7];
 };
 static_assert(sizeof(Struct_1413b9d00_dst) == 0x2C8, "Struct_1413b9d00_dst layout");
@@ -101,8 +101,8 @@ extern "C" __int64 sub_1413b9d00(Struct_1413b9d00_a1* client /* src: GUESS (medi
     Struct_1413b9d00_pView* pView = (Struct_1413b9d00_pView*)bnet_HttpResponse_GetErrorMessage(reply, view);
 
     FixedStr512 tmp;
-    const char* cur = (const char*)pView->unk00;
-    const char* end = cur + pView->unk08;
+    const char* cur = (const char*)pView->text;
+    const char* end = cur + pView->length;
     bool esc = false;
 
     while (cur != end) {
@@ -138,18 +138,18 @@ extern "C" __int64 sub_1413b9d00(Struct_1413b9d00_a1* client /* src: GUESS (medi
     EntryData entry(reply->status, reply->code, tmp);
 
     Struct_1413b9d00_dst* dst = (Struct_1413b9d00_dst*)client->unk23028;
-    dst->unk98 = entry.f0;
-    dst->unk9C = entry.f4;
+    dst->status = entry.f0;
+    dst->code = entry.f4;
 
-    dst->unkA8 = 0;
-    dst->unkB0 = 0;
-    FixedString_Append_8baf0(&dst->unkA0, entry.s1.buf, entry.s1.len);
+    dst->messageLength = 0;
+    dst->messageText = 0;
+    FixedString_Append_8baf0(&dst->message, entry.s1.buf, entry.s1.len);
     entry.s1.len = 0;
     entry.s1.buf[0] = 0;
 
-    dst->unk2B8 = 0;
-    dst->unk2C0 = 0;
-    FixedString_Append_8baf0(&dst->unk2B0, entry.s2.buf, entry.s2.len);
+    dst->detailsLength = 0;
+    dst->detailsText = 0;
+    FixedString_Append_8baf0(&dst->details, entry.s2.buf, entry.s2.len);
 
     Struct_1413b9d00_vtbl* vtbl = (Struct_1413b9d00_vtbl*)*(void***)client;
     __int64 r = ((__int64 (*)(void*, unsigned int, unsigned int))vtbl->unk28)(

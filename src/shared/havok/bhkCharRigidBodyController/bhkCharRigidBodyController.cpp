@@ -52,8 +52,8 @@ namespace {
 // Struct_14109a270_entPair: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14109a270_entPair {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* entityA;                        // 18  src: GUESS (medium)
+    char* entityB;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -68,7 +68,7 @@ struct Struct_14109a270_unk20 {
 namespace {
 // Struct_14109a270_data_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14109a270_data_el_2 {
-    unsigned char unk00[0x30];  // 00
+    unsigned char position[0x30];  // 00  src: GUESS (low)
 };
 }
 
@@ -88,7 +88,7 @@ struct Struct_14109a270_buf {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x3020];
-    unsigned int unk3030;  // 3030
+    unsigned int earlyOutDistance;  // 3030  src: GUESS (low)
     unsigned char _pad_3034[0x1C];
     unsigned long long unk3050;  // 3050
 };
@@ -140,8 +140,8 @@ namespace {
 // Struct_14109a270_contact: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109a270_contact {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
-    float unk1C;                        // 1C
+    unsigned char normal[0xC];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float distance;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109a270_contact) == 0x20, "Struct_14109a270_contact layout");
 }
@@ -150,9 +150,9 @@ namespace {
 // Struct_14109a270_entA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109a270_entA {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char ownerType;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109a270_entA) == 0x29, "Struct_14109a270_entA layout");
 }
@@ -161,7 +161,7 @@ namespace {
 // Struct_14109a270_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109a270_rec {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* mgr;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109a270_rec) == 0x28, "Struct_14109a270_rec layout");
@@ -195,7 +195,7 @@ namespace {
 // Struct_14109a270_candInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109a270_candInfo {
     unsigned char _pad_0[0x13];
-    unsigned char unk13;  // 13
+    unsigned char flags;  // 13  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14109a270_candInfo) == 0x18, "Struct_14109a270_candInfo layout");
@@ -912,11 +912,11 @@ long long bhkCharRigidBodyController::ProcessActualPoints(hkpWorld* world, hkpCh
 char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world /* src: GUESS (medium) */, char* ctrl /* src: GUESS (medium) */, char** entPair /* src: GUESS (medium) */, hkpSimpleConstraintContactMgr* mgr /* src: GUESS (medium) */, void* candidates__p) {
     SKD_FN(14109a270);
     HkArr* candidates /* src: GUESS (medium) */ = (HkArr*)candidates__p;
-    Struct_14109a270_entA* entA = (Struct_14109a270_entA*)((Struct_14109a270_entPair*)(*entPair))->unk18;  // src: GUESS (low)
-    char* entB = ((Struct_14109a270_entPair*)(*entPair))->unk20;  // src: GUESS (low)
+    Struct_14109a270_entA* entA = (Struct_14109a270_entA*)((Struct_14109a270_entPair*)(*entPair))->entityA;  // src: GUESS (low)
+    char* entB = ((Struct_14109a270_entPair*)(*entPair))->entityB;  // src: GUESS (low)
     char* ownerA;  // src: GUESS (low)
-    if (entA->unk28 == 1)
-        ownerA = (char*)entA + (long long)entA->unk20;
+    if (entA->ownerType == 1)
+        ownerA = (char*)entA + (long long)entA->ownerOffset;
     else
         ownerA = 0;
     // flip the normal test when the first entity is not the controller's own body
@@ -931,7 +931,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
             unsigned short idx = ((unsigned short*)idxData)[index];  // src: GUESS (medium)
             Struct_14109a270_candInfo* candInfo = (Struct_14109a270_candInfo*)((char* (*)(void*, unsigned int))(*(const hkpSimpleConstraintContactMgr_vtbl**)mgr)->getContactPointProperties)(mgr, idx);  // src: GUESS (medium)
             ret = (unsigned char)(unsigned long long)candInfo;
-            if (!(candInfo->unk13 & 8)) {
+            if (!(candInfo->flags & 8)) {
                 Struct_14109a270_contact* contact = (Struct_14109a270_contact*)((char* (*)(void*, unsigned int))(*(const hkpSimpleConstraintContactMgr_vtbl**)mgr)->getContactPoint)(mgr, idx);  // src: GUESS (medium)
                 hkpSimpleContactConstraintAtom* filterData = mgr->contactConstraintData.atom;  // src: GUESS (low)
                 char* owner = (char*)entA;  // src: GUESS (low)
@@ -958,7 +958,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
 
                 // dot of the contact normal with the controller direction, scaled by sign
                 __m128 normal = _mm_loadu_ps((const float*)&((hkpCharacterRigidBody*)ctrl)->up);  // src: GUESS (medium)
-                __m128 contactPos = _mm_loadu_ps((const float*)&contact->unk10);  // src: GUESS (medium)
+                __m128 contactPos = _mm_loadu_ps((const float*)&contact->normal);  // src: GUESS (medium)
                 __m128 prod = _mm_mul_ps(normal, contactPos);
                 float dot = _mm_cvtss_f32(_mm_shuffle_ps(prod, prod, 0xAA)) +
                             (_mm_cvtss_f32(_mm_shuffle_ps(prod, prod, 0x55)) + _mm_cvtss_f32(prod));
@@ -979,7 +979,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
                     float rr = _mm_cvtss_f32(r);
                     float res = (kFloat_0p5_copy3 * rr) * (kFloat_3_copy2 - (len2 * rr) * rr);
                     __m128 nv = _mm_andnot_ps(mask, _mm_set_ss(res));
-                    float f1c = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(contact->unk1C), _mm_setzero_ps()));
+                    float f1c = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(contact->distance), _mm_setzero_ps()));
                     __m128 vn = _mm_mul_ps(offset, _mm_shuffle_ps(nv, nv, 0));
                     _mm_store_ps(rec2, vn);
                     rec2[3] = f1c;
@@ -987,7 +987,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
                     // cast query buffer (retail: a 0x30a0-byte stack object, only three fields initialised)
                     __declspec(align(16)) char buf[0x30a0];  // src: GUESS (medium)
                     ((Struct_14109a270_buf*)buf)->unk08 = ((Struct_14109a270_unk20*)(((Struct_141099d00_ctrl*)ctrl)->unk20))->unk130;
-                    ((Struct_14109a270_buf*)buf)->unk3030 = 0x7f7fffeeu;
+                    ((Struct_14109a270_buf*)buf)->earlyOutDistance = 0x7f7fffeeu;
                     ((Struct_14109a270_buf*)buf)->unk3050 = 0;
 
                     unsigned short handle = mgr->addContactPointImpl((void*)entA, (void*)entB, (void*)world->collisionInput, (void*)buf, nullptr, (void*)cp);  // src: GUESS (low)
@@ -999,7 +999,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
                         Struct_14109a270_rec* rec = (Struct_14109a270_rec*)&((Struct_14109a270_data_el_2*)resArr->data)[(long long)resArr->size];  // src: GUESS (medium)
                         if (rec) {
                             *(__m128*)rec = _mm_load_ps(cp);
-                            (*(__m128*)&rec->unk10) = _mm_load_ps(rec2);
+                            (*(__m128*)&rec->normal) = _mm_load_ps(rec2);
                             rec->mgr = (char*)mgr;
                         }
                         resArr->size = resArr->size + 1;

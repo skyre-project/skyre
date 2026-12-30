@@ -11,18 +11,18 @@ namespace {
 // Struct_140b76270_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b76270_v6 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int linearVelocityXA;                 // 04  src: GUESS (low)
+    unsigned int linearVelocityYA;                 // 08  src: GUESS (low)
+    unsigned int linearVelocityZA;                 // 0C  src: GUESS (low)
+    unsigned int linearVelocityXB;                 // 10  src: GUESS (low)
+    unsigned int linearVelocityYB;                 // 14  src: GUESS (low)
+    unsigned int linearVelocityZB;                 // 18  src: GUESS (low)
+    unsigned int angularVelocityXA;                 // 1C  src: GUESS (low)
+    unsigned int angularVelocityYA;                 // 20  src: GUESS (low)
+    unsigned int angularVelocityZA;                 // 24  src: GUESS (low)
+    unsigned int angularVelocityXB;                 // 28  src: GUESS (low)
+    unsigned int angularVelocityYB;                 // 2C  src: GUESS (low)
+    unsigned int angularVelocityZB;                 // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b76270_v6) == 0x34, "Struct_140b76270_v6 layout");
 }
@@ -49,18 +49,18 @@ extern "C" void sub_140b76270(hkpBreakableConstraintData* breakData /* src: GUES
     if (*(char*)runtimeRec == 0) {
         uint32_t* bodyAwords = (uint32_t*)queryIn->bodyA;
         uint32_t* bodyBwords = (uint32_t*)queryIn->bodyB;
-        runtimeRec->unk04 = bodyAwords[4];
-        runtimeRec->unk08 = bodyAwords[5];
-        runtimeRec->unk0C = bodyAwords[6];
-        runtimeRec->unk10 = bodyBwords[4];
-        runtimeRec->unk14 = bodyBwords[5];
-        runtimeRec->unk18 = bodyBwords[6];
-        runtimeRec->unk1C = bodyAwords[8];
-        runtimeRec->unk20 = bodyAwords[9];
-        runtimeRec->unk24 = bodyAwords[10];
-        runtimeRec->unk28 = bodyBwords[8];
-        runtimeRec->unk2C = bodyBwords[9];
-        runtimeRec->unk30 = bodyBwords[10];
+        runtimeRec->linearVelocityXA = bodyAwords[4];
+        runtimeRec->linearVelocityYA = bodyAwords[5];
+        runtimeRec->linearVelocityZA = bodyAwords[6];
+        runtimeRec->linearVelocityXB = bodyBwords[4];
+        runtimeRec->linearVelocityYB = bodyBwords[5];
+        runtimeRec->linearVelocityZB = bodyBwords[6];
+        runtimeRec->angularVelocityXA = bodyAwords[8];
+        runtimeRec->angularVelocityYA = bodyAwords[9];
+        runtimeRec->angularVelocityZA = bodyAwords[10];
+        runtimeRec->angularVelocityXB = bodyBwords[8];
+        runtimeRec->angularVelocityYB = bodyBwords[9];
+        runtimeRec->angularVelocityZB = bodyBwords[10];
 
         VCallOut out;
         hkpConstraintData* obj = breakData->constraintData;

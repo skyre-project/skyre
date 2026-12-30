@@ -11,7 +11,7 @@ namespace {
 // Struct_1407ef110_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ef110_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ef110_self) == 0x8, "Struct_1407ef110_self layout");
 }
@@ -20,15 +20,15 @@ namespace {
 // Struct_1407ef110_ob: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ef110_ob {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float x;                        // 54  src: GUESS (medium)
+    float y;                        // 58  src: GUESS (medium)
+    float z;                        // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x48];
-    unsigned int unkA8;  // A8
+    unsigned int sourceId;  // A8  src: GUESS (low)
     unsigned char _pad_AC[0xC];
-    float unkB8;  // B8
+    float radius;  // B8  src: GUESS (medium)
     unsigned char _pad_BC[0x4];
-    void* unkC0;  // C0
+    void* owner;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ef110_ob) == 0xC8, "Struct_1407ef110_ob layout");
 }
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_1407ef110_ob) == 0xC8, "Struct_1407ef110_ob layout")
 namespace {
 // Struct_1407ef110_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ef110_query {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* request;                        // 00  src: GUESS (low)
+    char isTooClose;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1407ef110_query) == 0x10, "Struct_1407ef110_query layout");
@@ -46,11 +46,11 @@ static_assert(sizeof(Struct_1407ef110_query) == 0x10, "Struct_1407ef110_query la
 namespace {
 // Struct_1407ef110_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ef110_q {
-    void* unk00;  // 00
+    void* owner;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float x;                        // 10  src: GUESS (medium)
+    float y;                        // 14  src: GUESS (medium)
+    float z;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
     void* cell;  // 38  src: GUESS (low)
 };
@@ -93,7 +93,7 @@ struct Ref {
 };
 }
 extern "C" void sub_1407ef110(Struct_1407ed000* self, Struct_1407ef110_query* query /* src: GUESS (medium) */) {
-    LockGuard lk((char*)((Struct_1407ef110_self*)self)->unk04);
+    LockGuard lk((char*)((Struct_1407ef110_self*)self)->lock);
     unsigned count = self->unk20;  // src: GUESS (medium)
     if (count) {
         unsigned* it = ((unsigned int*)self->unk10);  // src: GUESS (medium)
@@ -104,17 +104,17 @@ extern "C" void sub_1407ef110(Struct_1407ed000* self, Struct_1407ef110_query* qu
             Ref o(&handle);
             Struct_1407ef110_ob* ob = (Struct_1407ef110_ob*)o.p;  // src: GUESS (medium)
             if (ob) {
-                Struct_1407ef110_q* q = (Struct_1407ef110_q*)(query->unk00);  // src: GUESS (low)
+                Struct_1407ef110_q* q = (Struct_1407ef110_q*)(query->request);  // src: GUESS (low)
                 unsigned* cell = (unsigned int*)q->cell;  // src: GUESS (low)
                 if (cell) {
-                    if (ob->unkA8 == *cell) {
-                        if (ob->unkC0 == q->unk00) {
-                            float r = ob->unkB8 * fBSUnitsPerFoot;  // src: GUESS (low)
-                            float dx = q->unk10 - ob->unk54;  // src: GUESS (low)
-                            float dy = q->unk14 - ob->unk58;  // src: GUESS (low)
-                            float dz = q->unk18 - ob->unk5C;  // src: GUESS (low)
+                    if (ob->sourceId == *cell) {
+                        if (ob->owner == q->owner) {
+                            float r = ob->radius * fBSUnitsPerFoot;  // src: GUESS (low)
+                            float dx = q->x - ob->x;  // src: GUESS (low)
+                            float dy = q->y - ob->y;  // src: GUESS (low)
+                            float dz = q->z - ob->z;  // src: GUESS (low)
                             if ((dx * dx + dy * dy) + dz * dz < (r * r) * fHazardSpacingMult) {
-                                query->unk08 = 1;
+                                query->isTooClose = 1;
                                 cont = 0;
                             }
                         }

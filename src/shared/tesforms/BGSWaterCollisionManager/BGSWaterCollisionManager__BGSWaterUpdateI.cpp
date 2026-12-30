@@ -100,7 +100,7 @@ namespace {
 // Struct_140525b10_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140525b10_record {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140525b10_record) == 0x20, "Struct_140525b10_record layout");
 }
@@ -112,7 +112,7 @@ namespace {
 // Struct_140525b10_qword_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140525b10_qword_143230778 {
     unsigned char _pad_0[0x68];
-    Struct_140525b10_globalSub* unk68;  // 68
+    Struct_140525b10_globalSub* waterState;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140525b10_qword_143230778) == 0x70, "Struct_140525b10_qword_143230778 layout");
 }
@@ -121,7 +121,7 @@ namespace {
 // Struct_140525b10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140525b10_node {
     unsigned char _pad_0[0x18];
-    Struct_140525b10_node* unk18;       // 18
+    Struct_140525b10_node* parent;       // 18  src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
@@ -147,7 +147,7 @@ namespace {
 // Struct_140525b10_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140525b10_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140525b10_slot) == 0x10, "Struct_140525b10_slot layout");
 }
@@ -234,8 +234,8 @@ namespace {
 // Struct_140525b10_globalSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140525b10_globalSub {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    int unk20;                          // 20
+    unsigned long long waterObject;           // 18  src: GUESS (low)
+    int waterHeight;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140525b10_globalSub) == 0x28, "Struct_140525b10_globalSub layout");
@@ -245,7 +245,7 @@ namespace {
 // Struct_140525b10_globals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140525b10_globals {
     unsigned char _pad_0[0x68];
-    Struct_140525b10_globalSub* unk68;  // 68
+    Struct_140525b10_globalSub* waterState;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140525b10_globals) == 0x70, "Struct_140525b10_globals layout");
 }
@@ -890,7 +890,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
         char* root = entry;  // src: GUESS (high) (topmost node of the +0x18 parent chain)
         unsigned char result = 0;  // src: GUESS (medium) (set once an entry was removed)
         if (entry) {
-            for (Struct_140525b10_node* node = (Struct_140525b10_node*)*(char**)&((hkpCdBody*)entry)->parent; node; node = node->unk18)
+            for (Struct_140525b10_node* node = (Struct_140525b10_node*)*(char**)&((hkpCdBody*)entry)->parent; node; node = node->parent)
                 root = (char*)node;
             unsigned slotIdx = 0xFFFFFFFF;  // src: GUESS (medium) (index of the record owning root)
             unsigned recCount = this->unk10.size;  // src: GUESS (medium) (record array count)
@@ -915,8 +915,8 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
                 }
                 Struct_140525b10_record* record = (Struct_140525b10_record*)((int**)(*(unsigned long long*)&this->unk10))[slotIdx];  // src: GUESS (medium) (owning record)
                 unsigned payloadIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-                void* shiftBase = record->unk18;  // src: GUESS (low) (base for the slot-erase move)
-                unsigned payloadCount = *(int*)&record->unk18;  // src: GUESS (medium) (count of payload slots)
+                void* shiftBase = record->entryCount;  // src: GUESS (low) (base for the slot-erase move)
+                unsigned payloadCount = *(int*)&record->entryCount;  // src: GUESS (medium) (count of payload slots)
                 unsigned long long scanPos = 0;  // src: GUESS (low)
                 int moveCount = 1;  // src: GUESS (low)
                 if (payloadCount) {
@@ -941,16 +941,16 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
                     if (*(int*)record >= 0)
                         slotArr2 = *(int**)payloadRoot;
                     Struct_140525b10_slot* slot = (Struct_140525b10_slot*)&slotArr2[4 * payloadIdx];  // src: GUESS (low)
-                    Opaque_140525b10_payload* payload = (Opaque_140525b10_payload*)slot->unk08;  // src: GUESS (medium) (owned payload to release)
+                    Opaque_140525b10_payload* payload = (Opaque_140525b10_payload*)slot->payload;  // src: GUESS (medium) (owned payload to release)
                     if (payload) {
                         hkReferencedObject_RemoveReference(payload);
-                        shiftBase = record->unk18;
+                        shiftBase = record->entryCount;
                     }
-                    slot->unk08 = 0;
+                    slot->payload = 0;
                     if (*(int*)record >= 0)
                         payloadRoot = *(int**)payloadRoot;
-                    BSTArrayBase_MoveItems(shiftBase, payloadRoot, payloadIdx, *(int*)&record->unk18 - moveCount, moveCount, 0x10);
-                    payloadCount = --*(int*)&record->unk18;
+                    BSTArrayBase_MoveItems(shiftBase, payloadRoot, payloadIdx, *(int*)&record->entryCount - moveCount, moveCount, 0x10);
+                    payloadCount = --*(int*)&record->entryCount;
                     moveCount = 1;
                 }
             L29:
@@ -959,10 +959,10 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
                     resetTiming = 1;
                     TESWaterSystem_SetUnderwaterVariables(qword_1421a05e8, 0, kFloat_Max);
                     Struct_140525b10_globals* globals = (Struct_140525b10_globals*)qword_143230778;  // src: GUESS (low)
-                    Struct_140525b10_globalSub* globalSub = ((Struct_140525b10_qword_143230778*)qword_143230778)->unk68;  // src: GUESS (low)
+                    Struct_140525b10_globalSub* globalSub = ((Struct_140525b10_qword_143230778*)qword_143230778)->waterState;  // src: GUESS (low)
                     if (globalSub) {
-                        globalSub->unk20 = 0xFF7FFFFF;
-                        globals->unk68->unk18 = 0;
+                        globalSub->waterHeight = 0xFF7FFFFF;
+                        globals->waterState->waterObject = 0;
                     }
                 } else {
                     resetTiming = 0;

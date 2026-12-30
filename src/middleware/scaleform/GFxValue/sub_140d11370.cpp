@@ -6,9 +6,9 @@ namespace {
 struct Struct_140d11370_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x18];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
-    char* unk68;                        // 68
+    char* prototypeBase;                        // 68  src: GUESS (medium)
     unsigned long long unk70;           // 70
     unsigned long long unk78;           // 78
     unsigned char unk80;                // 80
@@ -40,7 +40,7 @@ extern "C" void* sub_140d11370(GASObjectProto* objectProto, void* stringContext,
     self->unk90 = 0;
     self->unkA0 = 0;
     self->unk00 = DAT_141a28240;
-    self->unk20 = DAT_141a28288;
-    self->unk68 = DAT_141a28330;
+    self->objectInterface = DAT_141a28288;
+    self->prototypeBase = DAT_141a28330;
     return self;
 }

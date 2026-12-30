@@ -7,8 +7,8 @@ namespace {
 // Struct_140576bc0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140576bc0_refObj {
     unsigned long long unk00;           // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140576bc0_refObj) == 0x10, "Struct_140576bc0_refObj layout");
 }
@@ -26,10 +26,10 @@ namespace {
 // Struct_140576bc0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140576bc0_item {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    char* unk28;                        // 28
+    unsigned char pathString[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* refControl;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140576bc0_item) == 0x40, "Struct_140576bc0_item layout");
 }
@@ -39,8 +39,8 @@ namespace {
 struct Struct_140576bc0_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* items;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
@@ -71,13 +71,13 @@ struct LockGuard {
 }
 
 extern "C" void sub_140576bc0(Struct_140576bc0_a1* list /* src: GUESS (medium) */) {
-    LockGuard guard((char*)&list->unk18);
+    LockGuard guard((char*)&list->lock);
 
     uint32_t count = list->count;
     char** begin;
     char** end;
     if (count) {
-        begin = (char**)list->unk20;
+        begin = (char**)list->items;
         end = begin + count;
     } else {
         begin = nullptr;
@@ -89,30 +89,30 @@ extern "C" void sub_140576bc0(Struct_140576bc0_a1* list /* src: GUESS (medium) *
         void* ctx = sub_140576df0((int*)list);
         ModManager_LoadPNGIntoScaleformTexture((char*)item, (char*)ctx, (char*)list->unk10);
         if (item) {
-            Struct_140576bc0_fnBox* fnBox = (Struct_140576bc0_fnBox*)&item->unk38;
+            Struct_140576bc0_fnBox* fnBox = (Struct_140576bc0_fnBox*)&item->callback;
             void* fnTarget = fnBox->fnTarget;
             if (fnTarget) {
                 bool notInline = (fnTarget != (void*)fnBox);
                 (*(void (**)(void*, bool))(*(uint64_t*)fnTarget + 0x20))(fnTarget, notInline);
                 fnBox->fnTarget = nullptr;
             }
-            Struct_140576bc0_refObj* refObj = (Struct_140576bc0_refObj*)item->unk28;
+            Struct_140576bc0_refObj* refObj = (Struct_140576bc0_refObj*)item->refControl;
             if (refObj) {
-                if (_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&refObj->useCount, -1) == 1) {
                     (*(void (**)(void*))(refObj->unk00))(refObj);
-                    if (_InterlockedExchangeAdd((volatile long*)&refObj->unk0C, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&refObj->weakCount, -1) == 1) {
                         (*(void (**)(void*))(refObj->unk00 + 0x8))(refObj);
                     }
                 }
             }
-            FreeBlockAndNull((void**)&item->unk10);
+            FreeBlockAndNull((void**)&item->pathString);
             FreeBlockAndNull((void**)item);
             operator_delete_sized(item, 0x80);
         }
     }
 
-    if (list->unk20) {
-        BSTArrayHeapAllocator_Deallocate(&list->unk20);
+    if (list->items) {
+        BSTArrayHeapAllocator_Deallocate(&list->items);
         list->count = 0;
     }
 }

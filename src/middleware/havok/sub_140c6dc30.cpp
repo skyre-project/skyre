@@ -11,11 +11,11 @@ namespace {
 struct Struct_140c6dc30_self {
     unsigned char _pad_0[0xB8];
     void* cont;                        // B8  src: GUESS (low)
-    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
-    int unkE0;                          // E0
+    unsigned char objectList[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char strings[0x10];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int stringCount;                          // E0  src: GUESS (low)
     unsigned char _pad_E4[0x4];
-    unsigned char unkE8[0x18];          // E8  src: SHAPE (embedded object: address only)
+    unsigned char stringMap[0x18];          // E8  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk100;                       // 100
     int unk108;                         // 108
     int unk10C;                         // 10C
@@ -23,7 +23,7 @@ struct Struct_140c6dc30_self {
     void* unk128;                       // 128
     int unk130;                         // 130
     int unk134;                         // 134
-    void* unk138;                       // 138
+    void* zeroString;                       // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c6dc30_self) == 0x140, "Struct_140c6dc30_self layout");
 }
@@ -52,18 +52,18 @@ extern "C" void* sub_140c6dc30(Struct_140c6dc30_self* parser /* src: GUESS (medi
     hkXmlStreamParser_ctor((hkXmlStreamParser*)parser, sr);
     self->cont = cont;
 
-    ArrData* A = (ArrData*)&self->unkC0;
+    ArrData* A = (ArrData*)&self->objectList;
     A->cap = 0x80000000;
     A->data = 0;
     A->size = 0;
 
-    ArrData* B = (ArrData*)&self->unkD0;
+    ArrData* B = (ArrData*)&self->strings;
     B->data = 0;
     B->size = 0;
     B->cap = 0x80000000;
 
-    self->unkE0 = 0;
-    hkCachedHashMap_ctor_b5560((void**)&self->unkE8);
+    self->stringCount = 0;
+    hkCachedHashMap_ctor_b5560((void**)&self->stringMap);
 
     self->unk100 = 0;
     self->unk108 = 0;
@@ -86,11 +86,11 @@ extern "C" void* sub_140c6dc30(Struct_140c6dc30_self* parser /* src: GUESS (medi
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, B, 8);
     B->data[B->size++] = 0;
 
-    self->unkE0 = 2;
+    self->stringCount = 2;
 
     void* text[3];
     text[0] = str_0000;
     text[1] = str_0000 + (long long)hkString_strLen(str_0000);
-    self->unk138 = Reader_getString(parser, text);
+    self->zeroString = Reader_getString(parser, text);
     return parser;
 }

@@ -35,11 +35,11 @@ namespace {
 // Struct_1411955e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411955e0_a2 {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int Alignment;                 // 1C  src: GUESS (low) (field of GHeapSegment)
+    unsigned int UseCount;                 // 20  src: GUESS (low) (field of GHeapSegment)
     unsigned char _pad_24[0xC];
     unsigned long long size;           // 30  src: GUESS (medium)
-    void* unk38;                        // 38
+    void* pData;                        // 38  src: GUESS (low) (field of GHeapSegment)
 };
 static_assert(sizeof(Struct_1411955e0_a2) == 0x40, "Struct_1411955e0_a2 layout");
 }
@@ -55,8 +55,8 @@ extern "C" void GHeapAllocEngine_Free(void* self, void* segment, void* memory);
 void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUESS (medium) */, unsigned long long requestedSize /* src: GUESS (medium) */) {
     SKD_FN(1411955e0);
     Struct_1411955e0_a2* allocRecord = (Struct_1411955e0_a2*)a2__p;
-    unsigned int alignShift = allocRecord->unk1C;
-    if ((allocRecord->unk20 & 0x80000000u) != 0) {
+    unsigned int alignShift = allocRecord->Alignment;
+    if ((allocRecord->UseCount & 0x80000000u) != 0) {
         unsigned long long oldSize = allocRecord->size;
         void* pNew = GHeapAllocEngine_Alloc_93770(((Struct_141193720*)this), requestedSize, 1ULL << (unsigned char)alignShift);
         if (pNew) {
@@ -75,7 +75,7 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
     unsigned long long newSize = alignedSize - (alignedSize % pageSize);
 
     if (newSize == oldSize)
-        return allocRecord->unk38;
+        return allocRecord->pData;
 
     unsigned int shift;
     if (newSize < oldSize && (newSize * 2) < ((Struct_141193720*)this)->unk708) {
@@ -108,13 +108,13 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
             Struct_1411955e0_handler* sysAlloc = (Struct_1411955e0_handler*)((Struct_141193720*)this)->unk08;
             typedef bool(__fastcall * ReallocInPlaceFn)(void*, unsigned long long, unsigned long long, unsigned long long, unsigned long long);
             ReallocInPlaceFn fn = *(ReallocInPlaceFn*)((Struct_1411955e0_unk00_2*)sysAlloc->unk00)->unk30;
-            if (fn(sysAlloc, (unsigned long long)allocRecord->unk38, oldSize, newSize, align)) {
-                unsigned long long ptr = (unsigned long long)allocRecord->unk38;
+            if (fn(sysAlloc, (unsigned long long)allocRecord->pData, oldSize, newSize, align)) {
+                unsigned long long ptr = (unsigned long long)allocRecord->pData;
                 if (newSize > oldSize) {
                     if (!GHeapPageTable_RemapRange(Scaleform_HeapPT_GlobalPageTable, (const void*)ptr, newSize, oldSize)) {
                         Struct_1411955e0_handler* sysAlloc2 = (Struct_1411955e0_handler*)((Struct_141193720*)this)->unk08;
                         ReallocInPlaceFn revertFn = *(ReallocInPlaceFn*)((Struct_1411955e0_unk00_2*)sysAlloc2->unk00)->unk30;
-                        revertFn(sysAlloc2, (unsigned long long)allocRecord->unk38, newSize, oldSize, align);
+                        revertFn(sysAlloc2, (unsigned long long)allocRecord->pData, newSize, oldSize, align);
                         LeaveCriticalSection(cs);
                         return nullptr;
                     }
@@ -124,7 +124,7 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
                 ((Struct_141193720*)this)->unk718 += newSize - oldSize;
                 ((Struct_141193720*)this)->unk728 += newSize - oldSize;
                 allocRecord->size = newSize;
-                void* res = allocRecord->unk38;
+                void* res = allocRecord->pData;
                 LeaveCriticalSection(cs);
                 return res;
             }
@@ -133,7 +133,7 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
     }
 
 reload_shift:
-    shift = allocRecord->unk1C;
+    shift = allocRecord->Alignment;
 alloc_copy:
     void* pNew = GHeapAllocEngine_Alloc_93770(((Struct_141193720*)this), newSize, 1ULL << shift);
     if (pNew) {

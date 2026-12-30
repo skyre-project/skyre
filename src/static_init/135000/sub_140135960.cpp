@@ -6,13 +6,13 @@ namespace {
 // Struct_140135960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140135960_self {
     unsigned char _pad_0[0x98];
-    char* unk98;                        // 98
-    void* unkA0;                        // A0
-    unsigned long long unkA8;           // A8
+    char* itemsBegin;                        // 98  src: GUESS (medium)
+    void* itemsEnd;                        // A0  src: GUESS (medium)
+    unsigned long long itemsCapacityEnd;           // A8  src: GUESS (medium)
     unsigned char _pad_B0[0x30];
-    long long unkE0;                    // E0
+    long long entries;                    // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
-    unsigned int unkF0;                 // F0
+    unsigned int entryCount;                 // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140135960_self) == 0xF8, "Struct_140135960_self layout");
@@ -27,23 +27,23 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_para
 
 extern "C" void sub_140135960(Struct_140135960_self* self) {
     try {
-        if (self->unkE0) {
-            BSTArrayHeapAllocator_Deallocate((void**)&self->unkE0);
-            self->unkF0 = 0;
+        if (self->entries) {
+            BSTArrayHeapAllocator_Deallocate((void**)&self->entries);
+            self->entryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0((char*)&self->unkF0);
-        BSTArrayHeapAllocator_dtor((char*)&self->unkE0);
-        char* v = self->unk98;
+        BSTArrayBase_dtor_e0ca0((char*)&self->entryCount);
+        BSTArrayHeapAllocator_dtor((char*)&self->entries);
+        char* v = self->itemsBegin;
         if (v) {
-            if (((self->unkA8 - (uint64_t)v) & ~(uint64_t)3) >= 0x1000) {
+            if (((self->itemsCapacityEnd - (uint64_t)v) & ~(uint64_t)3) >= 0x1000) {
                 if ((uint64_t)((uintptr_t)v - *(uintptr_t*)(v - 8) - 8) > 0x1F)
                     _invalid_parameter_noinfo_noreturn();
                 v = *(char**)(v - 8);
             }
             ((void (*)(char*))operator_delete_sized)(v);
-            self->unk98 = 0;
-            self->unkA0 = 0;
-            *(void**)&self->unkA8 = 0;
+            self->itemsBegin = 0;
+            self->itemsEnd = 0;
+            *(void**)&self->itemsCapacityEnd = 0;
         }
         UI_element_dtor((long long*)self);
     } catch (...) {

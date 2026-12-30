@@ -60,7 +60,7 @@ namespace {
 // Struct_1408dfd20_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408dfd20_arr_2 {
     unsigned char _pad_0[0x78];
-    unsigned int unk78;  // 78
+    unsigned int nodeCount;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dfd20_arr_2) == 0x7C, "Struct_1408dfd20_arr_2 layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1408dfd20_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408dfd20_arr {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* nodes;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dfd20_arr) == 0x10, "Struct_1408dfd20_arr layout");
 }
@@ -1003,7 +1003,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                     {
                         AllocFunctor fn(((char*)arr));  // src: GUESS (medium)
                         unsigned cap = *(unsigned*)arr & 0x7FFFFFFFu;  // src: GUESS (medium)
-                        idx = BSTArrayBase_AddUninitialized(&((Struct_1408dfd20_arr_2*)arr)->unk78, (IAllocatorFunctor*)&fn, cap, 0x38);
+                        idx = BSTArrayBase_AddUninitialized(&((Struct_1408dfd20_arr_2*)arr)->nodeCount, (IAllocatorFunctor*)&fn, cap, 0x38);
                     }
                     if (idx != 0xFFFFFFFFu) {
                         SmartPtr spArg(spEdge);  // src: GUESS (medium)
@@ -1011,7 +1011,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                         pt[0] = entryX;
                         pt[1] = entryY;
                         pt[2] = entryZ;
-                        char* base = (*(int*)arr < 0) ? (char*)&arr->unk08 : arr->unk08;  // src: GUESS (medium)
+                        char* base = (*(int*)arr < 0) ? (char*)&arr->nodes : arr->nodes;  // src: GUESS (medium)
                         BSVirtualPathingNode_ctor_03890((char*)&((Struct_1404fae40_a0_el*)base)[(size_t)idx], node0, (unsigned int*)pt, &spArg);
                     }
                 }
@@ -1028,14 +1028,14 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                     {
                         AllocFunctor fn(((char*)arr));  // src: GUESS (medium)
                         unsigned cap = *(unsigned*)arr & 0x7FFFFFFFu;  // src: GUESS (medium)
-                        idx = BSTArrayBase_AddUninitialized(&((Struct_1408dfd20_arr_2*)arr)->unk78, (IAllocatorFunctor*)&fn, cap, 0x38);
+                        idx = BSTArrayBase_AddUninitialized(&((Struct_1408dfd20_arr_2*)arr)->nodeCount, (IAllocatorFunctor*)&fn, cap, 0x38);
                     }
                     if (idx != 0xFFFFFFFFu) {
                         float pt[4];  // src: GUESS (medium)
                         pt[0] = exitX;
                         pt[1] = exitY;
                         pt[2] = exitZ;
-                        char* base = (*(int*)arr < 0) ? (char*)&arr->unk08 : arr->unk08;  // src: GUESS (medium)
+                        char* base = (*(int*)arr < 0) ? (char*)&arr->nodes : arr->nodes;  // src: GUESS (medium)
                         BSVirtualPathingNode_ctor_03960((char*)&((Struct_1404fae40_a0_el*)base)[(size_t)idx], (unsigned*)pt, node1);
                     }
                 }
@@ -1047,10 +1047,10 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                 {
                     AllocFunctor fn(((char*)arr));  // src: GUESS (medium)
                     unsigned cap = *(unsigned*)arr & 0x7FFFFFFFu;  // src: GUESS (medium)
-                    idx = BSTArrayBase_AddUninitialized(&((Struct_1408dfd20_arr_2*)arr)->unk78, (IAllocatorFunctor*)&fn, cap, 0x38);
+                    idx = BSTArrayBase_AddUninitialized(&((Struct_1408dfd20_arr_2*)arr)->nodeCount, (IAllocatorFunctor*)&fn, cap, 0x38);
                 }
                 if (idx != 0xFFFFFFFFu) {
-                    char* base = (*(int*)arr < 0) ? (char*)&arr->unk08 : arr->unk08;  // src: GUESS (medium)
+                    char* base = (*(int*)arr < 0) ? (char*)&arr->nodes : arr->nodes;  // src: GUESS (medium)
                     BSVirtualPathingNode_ctor_03770((char*)&((Struct_1404fae40_a0_el*)base)[(size_t)idx], (unsigned int*)node);
                 }
             }

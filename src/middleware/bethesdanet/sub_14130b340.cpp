@@ -7,9 +7,9 @@ namespace {
 // Struct_14130b340_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130b340_self {
     char* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -55,7 +55,7 @@ extern "C" __int64* sub_14130b340(__int64* out /* src: GUESS (medium) */, __int6
     __int64 copied;
     if (callable) {
         VCall5 f = *(VCall5*)(*(char**)callable + 0x10);
-        r = f((void*)callable, &hi, &self->unk18, 0x60, 0);
+        r = f((void*)callable, &hi, &self->inlineStorage, 0x60, 0);
         flags = 2;
         copied = *r;
     } else {
@@ -64,8 +64,8 @@ extern "C" __int64* sub_14130b340(__int64* out /* src: GUESS (medium) */, __int6
         flags = 4;
         copied = 0;
     }
-    self->unk08 = copied;
-    self->unk10 = r[1];
+    self->callable = copied;
+    self->destroyFn = r[1];
     r[0] = 0;
     r[1] = 0;
     if (flags & 4) {

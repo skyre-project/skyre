@@ -133,7 +133,7 @@ struct Struct_140d4c8a0_self_2 {
     unsigned char unk9FC[0x30];         // 9FC  src: SHAPE (embedded object: address only)
     unsigned char unkA2C[0x30];         // A2C  src: SHAPE (embedded object: address only)
     unsigned char unkA5C[0x24];         // A5C  src: SHAPE (embedded object: address only)
-    unsigned char unkA80[0x8];          // A80  src: SHAPE (embedded object: address only)
+    unsigned char keyboardStates[0x8];          // A80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4c8a0_self_2) == 0xA88, "Struct_140d4c8a0_self_2 layout");
 }
@@ -488,7 +488,7 @@ long long GFxMovieRoot::GetStats(void* subArg__p, unsigned char subFlag /* src: 
 void GFxMovieRoot::OnMovieFocus(bool enable) {
     SKD_FN(140d4c8a0);
     if (!enable) {
-        char* p = (char*)((Struct_140d4c8a0_self_2*)this)->unkA80;
+        char* p = (char*)((Struct_140d4c8a0_self_2*)this)->keyboardStates;
         for (size_t i = 4; i != 0; --i) {
             GFxKeyboardState_ResetState(p);
             p += 0x688;

@@ -7,8 +7,8 @@ namespace {
 // Struct_1414ae380_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ae380_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* typeInfo;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ae380_entry) == 0x18, "Struct_1414ae380_entry layout");
 }
@@ -17,12 +17,12 @@ namespace {
 // Struct_1414ae380_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ae380_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* scrapHeap;                        // 18  src: GUESS (medium)
+    void* entries;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ae380_self) == 0x28, "Struct_1414ae380_self layout");
 }
@@ -37,16 +37,16 @@ extern "C" void EmptyFunction_aeac0(void*, void*);  // 1414aeac0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void sub_1414ae380(Struct_1414ae380_self* self /* src: GUESS (high) */) {
-    Struct_1414ae380_entry* entry = (Struct_1414ae380_entry*)self->unk20;  // src: GUESS (medium)
+    Struct_1414ae380_entry* entry = (Struct_1414ae380_entry*)self->entries;  // src: GUESS (medium)
     if (entry) {
-        unsigned remaining = self->unk04;  // src: GUESS (medium)
+        unsigned remaining = self->capacity;  // src: GUESS (medium)
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk10) {
-                    EmptyFunction_aeac0(entry, &entry->unk08);
-                    entry->unk10 = 0;
-                    volatile long* refCount = *(volatile long**)&entry->unk08;  // src: GUESS (medium)
+                if (entry->next) {
+                    EmptyFunction_aeac0(entry, &entry->typeInfo);
+                    entry->next = 0;
+                    volatile long* refCount = *(volatile long**)&entry->typeInfo;  // src: GUESS (medium)
                     if (refCount) {
                         // last reference releases the object, then its storage is freed
                         if (_InterlockedExchangeAdd(refCount, -1) == 1) {
@@ -58,15 +58,15 @@ extern "C" void sub_1414ae380(Struct_1414ae380_self* self /* src: GUESS (high) *
                 }
                 ++entry;
             } while (remaining);
-            entry = (Struct_1414ae380_entry*)self->unk20;
+            entry = (Struct_1414ae380_entry*)self->entries;
         }
         // ScrapHeap::Deallocate: frees the entry array back to its heap
-        ScrapHeap_Deallocate((ScrapHeap*)self->unk18, entry);
-        *(uint64_t*)&self->unk04 = 0;
-        self->unk20 = 0;
+        ScrapHeap_Deallocate((ScrapHeap*)self->scrapHeap, entry);
+        *(uint64_t*)&self->capacity = 0;
+        self->entries = 0;
         self->unk0C = 0;
     } else {
-        *(uint64_t*)&self->unk04 = 0;
+        *(uint64_t*)&self->capacity = 0;
         self->unk0C = 0;
     }
 }

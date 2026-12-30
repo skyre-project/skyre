@@ -28,8 +28,8 @@ struct Struct_140d890a0_formObj {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x40];
-    unsigned char unk68[0x48];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char textFormat[0x48];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char paragraphFormat[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d890a0_formObj) == 0xB8, "Struct_140d890a0_formObj layout");
 }
@@ -40,8 +40,8 @@ struct Struct_140d890a0_formObj2 {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x40];
-    unsigned char unk68[0x48];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char textFormat[0x48];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char paragraphFormat[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d890a0_formObj2) == 0xB8, "Struct_140d890a0_formObj2 layout");
 }
@@ -52,8 +52,8 @@ struct Struct_140d890a0_formObj3 {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x40];
-    unsigned char unk68[0x48];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char textFormat[0x48];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char paragraphFormat[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d890a0_formObj3) == 0xB8, "Struct_140d890a0_formObj3 layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140d890a0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d890a0_owner {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long textDocView;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x50];
     void* pending;  // 170  src: GUESS (low)
 };
@@ -100,8 +100,8 @@ extern "C" void sub_140d890a0(GASFnCall* self /* src: GUESS (high) */) {
     if (argCount == 1) {
         Struct_140d890a0_formObj* formObj = (Struct_140d890a0_formObj*)GASValue_ToObject(GASFnCall_Arg(self, 0), self->Env);  // src: GUESS (medium)
         if (formObj && ((ClassIdFn)(*(const GVClass_141a300e0_vtbl**)&formObj->unk20)->vf2)(&formObj->unk20) == 0x1e) {
-            GFxTextDocView_SetTextFormat((GFxTextDocView*)owner->unk118, &formObj->unk68, 0, -1);
-            GFxTextDocView_SetParagraphFormat((GFxTextDocView*)owner->unk118, &formObj->unkB0, 0, -1);
+            GFxTextDocView_SetTextFormat((GFxTextDocView*)owner->textDocView, &formObj->textFormat, 0, -1);
+            GFxTextDocView_SetParagraphFormat((GFxTextDocView*)owner->textDocView, &formObj->paragraphFormat, 0, -1);
             markDirty((char*)owner);
         }
     } else if (argCount == 2) {
@@ -111,8 +111,8 @@ extern "C" void sub_140d890a0(GASFnCall* self /* src: GUESS (high) */) {
             if (!(startArg < 0.0)) {
                 unsigned begin = (unsigned)(long long)startArg;  // src: GUESS (medium)
                 unsigned end = begin + 1;  // src: GUESS (medium)
-                GFxTextDocView_SetTextFormat((GFxTextDocView*)owner->unk118, &formObj2->unk68, begin, end);
-                GFxTextDocView_SetParagraphFormat((GFxTextDocView*)owner->unk118, &formObj2->unkB0, begin, end);
+                GFxTextDocView_SetTextFormat((GFxTextDocView*)owner->textDocView, &formObj2->textFormat, begin, end);
+                GFxTextDocView_SetParagraphFormat((GFxTextDocView*)owner->textDocView, &formObj2->paragraphFormat, begin, end);
                 markDirty((char*)owner);
             }
         }
@@ -126,8 +126,8 @@ extern "C" void sub_140d890a0(GASFnCall* self /* src: GUESS (high) */) {
             if (!(endClamped < startClamped)) {
                 unsigned s = (unsigned)(long long)startClamped;  // src: GUESS (medium)
                 unsigned e = (unsigned)(long long)endClamped;  // src: GUESS (medium)
-                GFxTextDocView_SetTextFormat((GFxTextDocView*)owner->unk118, &formObj3->unk68, s, e);
-                GFxTextDocView_SetParagraphFormat((GFxTextDocView*)owner->unk118, &formObj3->unkB0, s, e);
+                GFxTextDocView_SetTextFormat((GFxTextDocView*)owner->textDocView, &formObj3->textFormat, s, e);
+                GFxTextDocView_SetParagraphFormat((GFxTextDocView*)owner->textDocView, &formObj3->paragraphFormat, s, e);
                 markDirty((char*)owner);
             }
         }

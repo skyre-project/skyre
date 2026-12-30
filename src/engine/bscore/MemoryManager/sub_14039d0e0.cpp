@@ -9,14 +9,14 @@ namespace {
 struct Struct_14039d0e0_dstTable {
     char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;                        // 08
+    void* names;                        // 08  src: GUESS (medium)
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int entryCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14039d0e0_dstTable) == 0x38, "Struct_14039d0e0_dstTable layout");
@@ -27,13 +27,13 @@ namespace {
 struct Struct_14039d0e0_srcTable {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* names;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int entryCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14039d0e0_srcTable) == 0x38, "Struct_14039d0e0_srcTable layout");
@@ -55,33 +55,33 @@ extern "C" bool BSTArray_resize_9ee30(void* self, unsigned int n);  // 14039ee30
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14039d0e0(Struct_14039d0e0_dstTable* dstTable /* src: GUESS (medium) */, Struct_14039d0e0_srcTable* srcTable /* src: GUESS (medium) */) {
     unsigned long long recordIdx = 0;  // src: GUESS (low)
-    if (dstTable->unk20) {
-        BSTArrayHeapAllocator_Deallocate(&dstTable->unk20);
-        dstTable->unk30 = 0;
+    if (dstTable->entries) {
+        BSTArrayHeapAllocator_Deallocate(&dstTable->entries);
+        dstTable->entryCount = 0;
     }
     for (unsigned i = 0; i < dstTable->count; ++i) {  // src: GUESS (medium)
-        void* oldName = ((void**)dstTable->unk08)[i];  // src: GUESS (medium)
+        void* oldName = ((void**)dstTable->names)[i];  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldName, false);
     }
-    if (dstTable->unk08) {
-        BSTArrayHeapAllocator_Deallocate(&dstTable->unk08);
+    if (dstTable->names) {
+        BSTArrayHeapAllocator_Deallocate(&dstTable->names);
         dstTable->count = 0;
     }
-    BSTArray_resize_9ee30(&dstTable->unk20, srcTable->unk30);
+    BSTArray_resize_9ee30(&dstTable->entries, srcTable->entryCount);
     unsigned newCount = srcTable->count;  // src: GUESS (medium)
     unsigned oldCount = dstTable->count;  // src: GUESS (medium)
     unsigned cap = dstTable->capacity;  // src: GUESS (low)
     if (!newCount || newCount == oldCount || newCount <= cap ||
-        (cap ? sub_140ce0d50(&dstTable->unk08, newCount, oldCount, 0, 0, 8)
-             : BSTArrayHeapAllocator_Allocate(&dstTable->unk08, newCount, 8))) {
+        (cap ? sub_140ce0d50(&dstTable->names, newCount, oldCount, 0, 0, 8)
+             : BSTArrayHeapAllocator_Allocate(&dstTable->names, newCount, 8))) {
         dstTable->count = newCount;
     }
-    for (unsigned j = 0; j < srcTable->unk30; ++j) {  // src: GUESS (medium)
+    for (unsigned j = 0; j < srcTable->entryCount; ++j) {  // src: GUESS (medium)
         u64 off = 0x28ull * j;
-        char* src = (char*)srcTable->unk20;  // src: GUESS (medium)
-        char* dst = (char*)dstTable->unk20;  // src: GUESS (medium)
+        char* src = (char*)srcTable->entries;  // src: GUESS (medium)
+        char* dst = (char*)dstTable->entries;  // src: GUESS (medium)
         *(__m128i*)(dst + off) = *(__m128i*)(src + off);
         *(__m128i*)(dst + off + 0x10) = *(__m128i*)(src + off + 0x10);
         *(unsigned long long*)(dst + off + 0x20) = *(unsigned long long*)(src + off + 0x20);
@@ -89,7 +89,7 @@ extern "C" long long sub_14039d0e0(Struct_14039d0e0_dstTable* dstTable /* src: G
     if (srcTable->count) {
         do {
             unsigned long long byteOffset = 8 * recordIdx;  // src: GUESS (low)
-            char* s = *(char**)((char*)srcTable->unk08 + byteOffset);  // src: GUESS (medium)
+            char* s = *(char**)((char*)srcTable->names + byteOffset);  // src: GUESS (medium)
             u64 length = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (low)
             do
                 ++length;
@@ -98,7 +98,7 @@ extern "C" long long sub_14039d0e0(Struct_14039d0e0_dstTable* dstTable /* src: G
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             char* newName = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, length + 1, 0, false);  // src: GUESS (low)
             strcpy_s(newName, length + 1, s);
-            *(char**)((char*)dstTable->unk08 + byteOffset) = newName;
+            *(char**)((char*)dstTable->names + byteOffset) = newName;
             recordIdx = (unsigned)(recordIdx + 1);
         } while ((unsigned)recordIdx < srcTable->count);
     }

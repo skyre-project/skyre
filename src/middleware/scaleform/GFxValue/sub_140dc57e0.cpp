@@ -12,7 +12,7 @@ namespace {
 // Struct_140dc57e0_root: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dc57e0_root {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndex;  // 2B4C  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140dc57e0_log: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc57e0_log {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc57e0_log) == 0x20, "Struct_140dc57e0_log layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140dc57e0_focusObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc57e0_focusObj {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc57e0_focusObj) == 0xC, "Struct_140dc57e0_focusObj layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_140dc57e0_strNode {
     void* keyStr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc57e0_strNode) == 0x18, "Struct_140dc57e0_strNode layout");
@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_140dc57e0_strNode) == 0x18, "Struct_140dc57e0_strNod
 namespace {
 // Struct_140dc57e0_weakProxy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc57e0_weakProxy {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc57e0_weakProxy) == 0x10, "Struct_140dc57e0_weakProxy layout");
 }
@@ -123,22 +123,22 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
         char* v = GASFnCall_Arg(call, 1);
         focusObj = (Struct_140dc57e0_focusObj*)GASValue_ToASCharacter(v, (Struct_140d192f0*)call->Env);
         if (focusObj)
-            (focusObj->unk08)++;
+            (focusObj->refCount)++;
     } else {
         focusObj = nullptr;
-        uint64_t groupIdx = (uint64_t)*(uint8_t*)&((Struct_140dc57e0_root*)((char*)root + controllerIdx))->unk2B4C + 0x7B;
+        uint64_t groupIdx = (uint64_t)*(uint8_t*)&((Struct_140dc57e0_root*)((char*)root + controllerIdx))->focusGroupIndex + 0x7B;
         uint64_t off = groupIdx * 10;
         Struct_140dc57e0_weakProxy* weakProxy = (Struct_140dc57e0_weakProxy*)((char**)root)[off];
         if (weakProxy) {
-            long long* target = (long long*)weakProxy->unk08;
+            long long* target = (long long*)weakProxy->character;
             if (target) {
                 focusObj = (Struct_140dc57e0_focusObj*)target;
-                (focusObj->unk08)++;
-                (focusObj->unk08)++;
+                (focusObj->refCount)++;
+                (focusObj->refCount)++;
                 GRefCountNTSImpl_Release(focusObj);
-                (focusObj->unk08)++;
+                (focusObj->refCount)++;
             } else {
-                if (--(weakProxy->unk00) == 0) {
+                if (--(weakProxy->refCount) == 0) {
                     GMemoryHeap* heap = GMemory_pGlobalHeap;
                     heap->vtbl->Free(heap, weakProxy);
                 }
@@ -203,7 +203,7 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
         memset(fi.f14, 0, 16);
         GFxMovieRoot_InitFocusKeyInfo(root, &fi, &kd, includeFocusEnabled, nullptr);
         if (focusObj)
-            (focusObj->unk08)++;
+            (focusObj->refCount)++;
         if (fi.p8)
             GRefCountNTSImpl_Release(fi.p8);
         fi.p8 = (long long*)focusObj;
@@ -217,11 +217,11 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
         if (GASEnvironment_GetLog((char*)(Struct_140d192f0*)call->Env)) {
             const char* keyStr = (const char*)strNode->keyStr;
             Struct_140dc57e0_log* log = (Struct_140dc57e0_log*)GASEnvironment_GetLog((char*)(Struct_140d192f0*)call->Env);
-            GFxLogBase_GFxLog_LogWarning((__int64)&log->unk18, "moveFocus: invalid string id for key: '%s'\n", keyStr);
+            GFxLogBase_GFxLog_LogWarning((__int64)&log->logBase, "moveFocus: invalid string id for key: '%s'\n", keyStr);
         }
     }
 
-    if (--(strNode->unk10) == 0)
+    if (--(strNode->refCount) == 0)
         GASStringNode_ReleaseNode(strNode);
     if (focusObj)
         GRefCountNTSImpl_Release(focusObj);

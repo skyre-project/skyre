@@ -27,7 +27,7 @@ namespace {
 // Struct_140baf4f0_context: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140baf4f0_context {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* sourcePose;  // 88  src: GUESS (low)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140baf4f0_outRecord: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140baf4f0_outRecord {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int weight;  // 18  src: GUESS (low)
 };
 }
 
@@ -43,8 +43,8 @@ namespace {
 // Struct_140baf4f0_srcState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140baf4f0_srcState {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140baf4f0_srcState) == 0x28, "Struct_140baf4f0_srcState layout");
 }
@@ -53,9 +53,9 @@ namespace {
 // Struct_140baf650_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140baf650_unk00 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* sequenceData;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x20];
-    void* unk80;  // 80
+    void* eventQueue;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baf650_unk00) == 0x88, "Struct_140baf650_unk00 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140baf650_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140baf650_this {
     unsigned char _pad_0[0x6D];
-    unsigned char unk6D;  // 6D
+    unsigned char isLooping;  // 6D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baf650_this) == 0x6E, "Struct_140baf650_this layout");
 }
@@ -73,10 +73,10 @@ namespace {
 // Struct_140baf4f0_dstRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140baf4f0_dstRecord {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     short offset;                        // 14  src: GUESS (low)
     unsigned char _pad_16[0xA];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char scale[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140baf4f0_dstRecord) == 0x28, "Struct_140baf4f0_dstRecord layout");
 }
@@ -84,10 +84,10 @@ static_assert(sizeof(Struct_140baf4f0_dstRecord) == 0x28, "Struct_140baf4f0_dstR
 namespace {
 // Struct_140baf4f0_traceCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140baf4f0_traceCursor {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140baf4f0_traceCursor) == 0x18, "Struct_140baf4f0_traceCursor layout");
 }
@@ -95,10 +95,10 @@ static_assert(sizeof(Struct_140baf4f0_traceCursor) == 0x18, "Struct_140baf4f0_tr
 namespace {
 // Struct_140baf4f0_traceCursor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140baf4f0_traceCursor2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140baf4f0_traceCursor2) == 0x18, "Struct_140baf4f0_traceCursor2 layout");
 }
@@ -107,9 +107,9 @@ namespace {
 // Struct_140baf650_mapObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140baf650_mapObj {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baf650_mapObj) == 0x28, "Struct_140baf650_mapObj layout");
 }
@@ -117,10 +117,10 @@ static_assert(sizeof(Struct_140baf650_mapObj) == 0x28, "Struct_140baf650_mapObj 
 namespace {
 // Struct_140baf650_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140baf650_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140baf650_p) == 0x18, "Struct_140baf650_p layout");
 }
@@ -128,10 +128,10 @@ static_assert(sizeof(Struct_140baf650_p) == 0x18, "Struct_140baf650_p layout");
 namespace {
 // Struct_140baf650_pEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140baf650_pEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140baf650_pEnd) == 0x18, "Struct_140baf650_pEnd layout");
 }
@@ -163,7 +163,7 @@ struct Struct_140baf4f0_tlsValue {
     unsigned char _pad_0[0x8];
     void* traceCursor;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* traceEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baf4f0_tlsValue) == 0x20, "Struct_140baf4f0_tlsValue layout");
 }
@@ -174,7 +174,7 @@ struct Struct_140baf650_tls {
     unsigned char _pad_0[0x8];
     unsigned long long pEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long traceEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baf650_tls) == 0x20, "Struct_140baf650_tls layout");
 }
@@ -183,12 +183,12 @@ namespace {
 // Struct_140baf4f0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140baf4f0_rec {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (low)
     unsigned char _pad_8[0xC];
     short unk14;  // 14
     unsigned char _pad_16[0x1C];
     short baseIndex;                        // 32  src: GUESS (low)
-    short unk34;                        // 34
+    short elementsOffset;                        // 34  src: GUESS (low)
     unsigned char _pad_36[0x2];
 };
 static_assert(sizeof(Struct_140baf4f0_rec) == 0x38, "Struct_140baf4f0_rec layout");
@@ -337,36 +337,36 @@ void* BGSGamebryoSequenceGenerator::generate(void** context /* src: GUESS (low) 
     SKD_FN(140baf4f0);
     Struct_140baf4f0_tlsValue* tlsValue = (Struct_140baf4f0_tlsValue*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
     Struct_140baf4f0_traceCursor* traceCursor = (Struct_140baf4f0_traceCursor*)tlsValue->traceCursor;  // src: GUESS (medium)
-    if ((char*)traceCursor < (char*)tlsValue->unk18) {
-        traceCursor->unk00 = str_TtBGSGamebryoSequenceGeneratorGenerate;
-        traceCursor->unk08 = __rdtsc();
-        tlsValue->traceCursor = &traceCursor->unk10;
+    if ((char*)traceCursor < (char*)tlsValue->traceEnd) {
+        traceCursor->label = str_TtBGSGamebryoSequenceGeneratorGenerate;
+        traceCursor->timestamp = __rdtsc();
+        tlsValue->traceCursor = &traceCursor->next;
     }
-    Struct_140baf4f0_srcState* srcState = (Struct_140baf4f0_srcState*)((Struct_140baf4f0_context*)(*context))->unk88;  // src: GUESS (low)
+    Struct_140baf4f0_srcState* srcState = (Struct_140baf4f0_srcState*)((Struct_140baf4f0_context*)(*context))->sourcePose;  // src: GUESS (low)
     Struct_140baf4f0_dstRecord* dstRecord = (Struct_140baf4f0_dstRecord*)*outRecord;  // src: GUESS (medium)
     long long dstOffset = dstRecord->offset;  // src: GUESS (low)
     *(__m128i*)(dstOffset + (char*)dstRecord) = *(__m128i*)srcState;
-    *(__m128i*)(dstOffset + (char*)&dstRecord->unk10) = *(__m128i*)srcState->unk10;
-    *(__m128i*)(dstOffset + (char*)&dstRecord->unk20) = *(__m128i*)srcState->unk20;
-    ((Struct_140baf4f0_outRecord*)(*outRecord))->unk18 = 0x3F800000;  // float 1.0f
+    *(__m128i*)(dstOffset + (char*)&dstRecord->rotation) = *(__m128i*)srcState->rotation;
+    *(__m128i*)(dstOffset + (char*)&dstRecord->scale) = *(__m128i*)srcState->scale;
+    ((Struct_140baf4f0_outRecord*)(*outRecord))->weight = 0x3F800000;  // float 1.0f
     Struct_140baf4f0_rec* rec = (Struct_140baf4f0_rec*)*outRecord;  // src: GUESS (medium)
     int baseIndex;  // src: GUESS (low)
-    if (rec->unk04 <= 2)
+    if (rec->capacity <= 2)
         baseIndex = 0;
     else
         baseIndex = rec->baseIndex;
     int dwordCount = (baseIndex + 0x20) >> 5;  // src: GUESS (low)
     unsigned int countFlags = (unsigned int)dwordCount | 0x80000000u;  // src: GUESS (low) // top bit marks the call path below
     if (dwordCount > 0) {
-        char* zeroDst = (char*)&((unsigned char(*)[0x30])((char*)rec + rec->unk34))[baseIndex];  // src: GUESS (medium)
+        char* zeroDst = (char*)&((unsigned char(*)[0x30])((char*)rec + rec->elementsOffset))[baseIndex];  // src: GUESS (medium)
         __stosd((unsigned long*)zeroDst, 0, (size_t)(long long)dwordCount);
     }
     Struct_140baf4f0_tlsValue* tlsValue2 = (Struct_140baf4f0_tlsValue*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium)
     Struct_140baf4f0_traceCursor2* traceCursor2 = (Struct_140baf4f0_traceCursor2*)tlsValue2->traceCursor;  // src: GUESS (medium)
-    if ((char*)traceCursor2 < (char*)tlsValue2->unk18) {
-        traceCursor2->unk00 = str_Et;
-        traceCursor2->unk08 = __rdtsc();
-        tlsValue2->traceCursor = &traceCursor2->unk10;
+    if ((char*)traceCursor2 < (char*)tlsValue2->traceEnd) {
+        traceCursor2->label = str_Et;
+        traceCursor2->timestamp = __rdtsc();
+        tlsValue2->traceCursor = &traceCursor2->next;
     }
     if ((int)countFlags >= 0) {
         return ((void* (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, context, (countFlags & 0x3fffffffu) << 2);
@@ -380,14 +380,14 @@ void BGSGamebryoSequenceGenerator::update(Struct_140baf650* context /* src: GUES
     SKD_FN(140baf650);
     Struct_140baf650_tls* tls = (Struct_140baf650_tls*)TlsGetValue((hkMonitorStream_m_instance));
     Struct_140baf650_p* p = (Struct_140baf650_p*)tls->pEnd;
-    if ((uint64_t)p < tls->unk18) {
-        p->unk00 = str_TtBGSGamebryoSequenceGeneratorUpdate;
-        p->unk08 = __rdtsc();
-        tls->pEnd = (uint64_t)&p->unk10;
+    if ((uint64_t)p < tls->traceEnd) {
+        p->label = str_TtBGSGamebryoSequenceGeneratorUpdate;
+        p->timestamp = __rdtsc();
+        tls->pEnd = (uint64_t)&p->next;
     }
 
     this->time += timestep;
-    Opaque_140baf650_seqData* seqData = (Opaque_140baf650_seqData*)((Struct_140baf650_unk00*)context->unk00)->unk58;
+    Opaque_140baf650_seqData* seqData = (Opaque_140baf650_seqData*)((Struct_140baf650_unk00*)context->unk00)->sequenceData;
     if (seqData && *(uint8_t*)&this->delayedActivate) {
         void* mgr = IGamebryoSequenceGeneratorHolderSingleton_pInstance;
         if (mgr) {
@@ -405,10 +405,10 @@ void BGSGamebryoSequenceGenerator::update(Struct_140baf650* context /* src: GUES
         if (((CheckFn)(*(const BGSGamebryoSequenceGeneratorHolderSingleton_vtbl**)mgr)->UpdateSequenceImpl)(mgr, this, &duration)) {  // class: RECORDED (receiver seen in the original game)
             RingBuf* ring = (RingBuf*)context->unk18;
             if (!ring) {
-                ring = (RingBuf*)((Struct_140baf650_unk00*)context->unk00)->unk80;
+                ring = (RingBuf*)((Struct_140baf650_unk00*)context->unk00)->eventQueue;
             }
             if (ring) {
-                uint8_t loop = ((Struct_140baf650_this*)this)->unk6D;
+                uint8_t loop = ((Struct_140baf650_this*)this)->isLooping;
                 float curTime = this->time;
                 float prevTime;
                 if (loop) {
@@ -445,10 +445,10 @@ void BGSGamebryoSequenceGenerator::update(Struct_140baf650* context /* src: GUES
                             if (mapObj) {
                                 if (ring->isDirect) {
                                     if ((int32_t)mappedId >= 0) {
-                                        mappedId = ((int32_t*)mapObj->unk10)[mappedId];
+                                        mappedId = ((int32_t*)mapObj->idArray)[mappedId];
                                     }
                                 } else if ((int32_t)mappedId >= 0) {
-                                    mappedId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mapObj->unk20, (int32_t)mappedId + 1, ~0ULL);
+                                    mappedId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mapObj->idMap, (int32_t)mappedId + 1, ~0ULL);
                                 }
                             }
                             int32_t cap = ring->cap;
@@ -475,10 +475,10 @@ void BGSGamebryoSequenceGenerator::update(Struct_140baf650* context /* src: GUES
 
     Struct_140baf650_tls* tlsEnd = (Struct_140baf650_tls*)TlsGetValue((hkMonitorStream_m_instance));
     Struct_140baf650_pEnd* pEnd = (Struct_140baf650_pEnd*)tlsEnd->pEnd;
-    if ((uint64_t)pEnd < tlsEnd->unk18) {
-        pEnd->unk00 = str_1419c09c0;
-        pEnd->unk08 = __rdtsc();
-        tlsEnd->pEnd = (uint64_t)&pEnd->unk10;
+    if ((uint64_t)pEnd < tlsEnd->traceEnd) {
+        pEnd->label = str_1419c09c0;
+        pEnd->timestamp = __rdtsc();
+        tlsEnd->pEnd = (uint64_t)&pEnd->next;
     }
 }
 

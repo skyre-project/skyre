@@ -8,7 +8,7 @@ namespace {
 // Struct_14114cdb0_node_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114cdb0_node_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_14114cdb0_ULL_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114cdb0_ULL_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_14114cdb0_v4_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14114cdb0_v4_2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char plane[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14114cdb0_v4_2) == 0x48, "Struct_14114cdb0_v4_2 layout");
 }
@@ -44,12 +44,12 @@ static_assert(sizeof(Struct_14114cdb0_a1) == 0x110, "Struct_14114cdb0_a1 layout"
 namespace {
 // Struct_14114cdb0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14114cdb0_v4 {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long vertexA;           // 10  src: GUESS (medium)
+    unsigned long long vertexB;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x30];
-    int unk50;  // 50
+    int groupId;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14114cdb0_v4) == 0x58, "Struct_14114cdb0_v4 layout");
@@ -83,10 +83,10 @@ extern "C" void sub_14114cdb0(Struct_14114cdb0_a1* mesh /* src: GUESS (medium) *
     arr.count = 0;
     arr.cap = 0x80000000u;
 
-    for (; nodeCur; nodeCur = (Struct_14114cdb0_v4*)nodeCur->unk00) {
-        if (nodeCur->unk50 != matchTag)
+    for (; nodeCur; nodeCur = (Struct_14114cdb0_v4*)nodeCur->next) {
+        if (nodeCur->groupId != matchTag)
             continue;
-        *(__m128*)((Struct_14114cdb0_v4_2*)nodeCur)->unk40 = _mm_mul_ps(*(__m128*)kVec4_Neg1, *(__m128*)((Struct_14114cdb0_v4_2*)nodeCur)->unk40);
+        *(__m128*)((Struct_14114cdb0_v4_2*)nodeCur)->plane = _mm_mul_ps(*(__m128*)kVec4_Neg1, *(__m128*)((Struct_14114cdb0_v4_2*)nodeCur)->plane);
         int k = 0;
         int countCur = arr.count;
         do {
@@ -106,9 +106,9 @@ extern "C" void sub_14114cdb0(Struct_14114cdb0_a1* mesh /* src: GUESS (medium) *
             ++k;
             arr.count = countCur;
         } while (k < 3);
-        unsigned long long t = nodeCur->unk10;
-        nodeCur->unk10 = nodeCur->unk18;
-        nodeCur->unk18 = t;
+        unsigned long long t = nodeCur->vertexA;
+        nodeCur->vertexA = nodeCur->vertexB;
+        nodeCur->vertexB = t;
     }
 
     int clearIdx = 0;
@@ -116,11 +116,11 @@ extern "C" void sub_14114cdb0(Struct_14114cdb0_a1* mesh /* src: GUESS (medium) *
         long long off = 0;
         do {
             Elem* e = (Elem*)(arr.data + off);
-            unsigned long long linkVal = ((unsigned long long*)((Struct_14114cdb0_node_h*)e->node)->unk28)[(long long)e->idx];
+            unsigned long long linkVal = ((unsigned long long*)((Struct_14114cdb0_node_h*)e->node)->links)[(long long)e->idx];
             if (linkVal & ~3ULL)
-                *&((unsigned long long*)((Struct_14114cdb0_ULL_h*)(linkVal & ~3ULL))->unk28)[(long long)(int)(linkVal & 3)] = 0;
+                *&((unsigned long long*)((Struct_14114cdb0_ULL_h*)(linkVal & ~3ULL))->links)[(long long)(int)(linkVal & 3)] = 0;
             ++clearIdx;
-            ((unsigned long long*)((Struct_14114cdb0_node_h*)e->node)->unk28)[(long long)e->idx] = 0;
+            ((unsigned long long*)((Struct_14114cdb0_node_h*)e->node)->links)[(long long)e->idx] = 0;
             off += 0x10;
         } while (clearIdx < arr.count);
     }

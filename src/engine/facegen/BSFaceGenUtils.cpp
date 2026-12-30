@@ -75,7 +75,7 @@
 namespace {
 // Struct_14043c530_a0_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14043c530_a0_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char textureSlot[0x20];  // 00  src: GUESS (low)
 };
 }
 namespace {
@@ -596,7 +596,7 @@ namespace {
 // Struct_14043c530_DAT_1431e76f0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043c530_DAT_1431e76f0 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043c530_DAT_1431e76f0) == 0xC, "Struct_14043c530_DAT_1431e76f0 layout");
 }
@@ -612,13 +612,13 @@ namespace {
 // Struct_14043c530_tintSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043c530_tintSlot {
     unsigned char _pad_0[0x200];
-    unsigned char unk200[0x30];         // 200  src: SHAPE (embedded object: address only)
+    unsigned char shaderParam[0x30];         // 200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* bufA;                       // 230  src: GUESS (low)
     unsigned char _pad_238[0x8];
     void* bufB;                       // 240  src: GUESS (low)
-    unsigned int unk248;                // 248
+    unsigned int bufferCapacity;                // 248  src: GUESS (medium)
     unsigned char _pad_24C[0x34];
-    void* unk280;  // 280
+    void* owner;  // 280  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043c530_tintSlot) == 0x288, "Struct_14043c530_tintSlot layout");
 }
@@ -630,9 +630,9 @@ struct Opaque_14043c530_oldBufB;
 namespace {
 // Struct_14043c530_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043c530_entry {
-    Struct_14043c530_unk00* unk00;      // 00
+    Struct_14043c530_unk00* textureSource;      // 00  src: GUESS (low)
     unsigned int colour;                 // 08  src: GUESS (low)
-    float unk0C;                        // 0C
+    float alpha;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043c530_entry) == 0x10, "Struct_14043c530_entry layout");
 }
@@ -992,8 +992,8 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     Struct_14043c530_tintSlot* tintSlot = (Struct_14043c530_tintSlot*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x288, 0, false);  // src: GUESS (medium)
     if (tintSlot) {
         EHVectorConstructorIterator(tintSlot, 0x20, 0x10, ImageSpaceTexture_ctor, ReleaseRefCountedSlot_54ed0);
-        ImageSpaceShaderParam_ctor(&tintSlot->unk200);
-        tintSlot->unk280 = 0;
+        ImageSpaceShaderParam_ctor(&tintSlot->shaderParam);
+        tintSlot->owner = 0;
     } else {
         tintSlot = 0;
     }
@@ -1001,16 +1001,16 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     AllocFunctor_14043c530 functor;
     functor.vftable = vtbl_1417e16e8;
     functor.array = g_BSGraphics_ShutdownPerThreadState_BSTArrayHeapAllocator;
-    unsigned slotIndex = BSTArrayBase_AddUninitialized(&g_BSGraphics_ShutdownPerThreadState_BSTArrayBase, &functor, ((Struct_14043c530_DAT_1431e76f0*)g_BSGraphics_ShutdownPerThreadState_BSTArrayHeapAllocator)->unk08, 8);  // src: GUESS (medium)
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&g_BSGraphics_ShutdownPerThreadState_BSTArrayBase, &functor, ((Struct_14043c530_DAT_1431e76f0*)g_BSGraphics_ShutdownPerThreadState_BSTArrayHeapAllocator)->capacity, 8);  // src: GUESS (medium)
     if (slotIndex != 0xffffffffu)
         (*(char***)g_BSGraphics_ShutdownPerThreadState_BSTArrayHeapAllocator)[slotIndex] = (char*)tintSlot;
 
     // swap the owner reference held at +0x280, releasing the previous one
-    NiRefObject* oldOwner = (NiRefObject*)tintSlot->unk280;  // src: GUESS (medium)
+    NiRefObject* oldOwner = (NiRefObject*)tintSlot->owner;  // src: GUESS (medium)
     if ((volatile long*)oldOwner != owner) {
         if (owner)
             _InterlockedIncrement(owner + 2);
-        *(volatile long**)&tintSlot->unk280 = owner;
+        *(volatile long**)&tintSlot->owner = owner;
         if (oldOwner && _InterlockedExchangeAdd((volatile long*)&oldOwner->_refCount, -1) == 1)
             oldOwner->DeleteThis();
     }
@@ -1026,14 +1026,14 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     MemoryManager_Instance_cbuffer.Deallocate(oldBufB, false);
     EnsureMM();
     tintSlot->bufB = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, false);
-    tintSlot->unk248 = 0x10;
+    tintSlot->bufferCapacity = 0x10;
     core1_tlsAllocTag = savedTag;
 
     for (unsigned i = 0; i < sourceEntries->unk10; ++i) {
         volatile long* texRef = 0;  // src: GUESS (medium)
         Struct_14043c530_entry* entry = (Struct_14043c530_entry*)((char**)sourceEntries->unk00)[i];  // src: GUESS (medium)
-        if (entry && !(entry->unk0C <= 0.0f)) {
-            BSTextureDB_Demand(entry->unk00->unk08, &texRef, true, 0, 3, 0, 0);
+        if (entry && !(entry->alpha <= 0.0f)) {
+            BSTextureDB_Demand(entry->textureSource->unk08, &texRef, true, 0, 3, 0, 0);
             char* slotPtr = (char*)&((Struct_14043c530_a0_el*)tintSlot)[(unsigned long long)filledCount];  // src: GUESS (medium)
             if (texRef) {
                 BSTSmartPointer_Assign_54fe0(slotPtr, (void*)texRef);
@@ -1041,10 +1041,10 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
                 float red = (float)(int)((colour >> 16) & 0xff) * 0.0039215689f;  // src: GUESS (low)
                 float green = (float)(int)((colour & 0xffff) >> 8) * 0.0039215689f;  // src: GUESS (low)
                 float blue = (float)(int)(colour & 0xff) * 0.0039215689f;  // src: GUESS (low)
-                ImageSpaceShaderParam_SetPixelConstant_2b170((char*)&tintSlot->unk200, filledCount, blue, green, red, entry->unk0C);
+                ImageSpaceShaderParam_SetPixelConstant_2b170((char*)&tintSlot->shaderParam, filledCount, blue, green, red, entry->alpha);
             } else {
                 BSTSmartPointer_Assign_54fe0(slotPtr, g_pNiSourceTexture_8);
-                ImageSpaceShaderParam_SetPixelConstant_2b170((char*)&tintSlot->unk200, filledCount, 0.0f, 0.0f, 0.0f, 0.0f);
+                ImageSpaceShaderParam_SetPixelConstant_2b170((char*)&tintSlot->shaderParam, filledCount, 0.0f, 0.0f, 0.0f, 0.0f);
             }
             ++filledCount;
         }
@@ -1056,7 +1056,7 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
         char* slotPtr = (char*)&((Struct_14043c530_a0_el*)tintSlot)[(unsigned long long)filledCount];  // src: GUESS (medium)
         do {
             BSTSmartPointer_Assign_54fe0(slotPtr, g_pNiSourceTexture_8);
-            ImageSpaceShaderParam_SetPixelConstant_2b170((char*)&tintSlot->unk200, filledCount++, 0.0f, 0.0f, 0.0f, 0.0f);
+            ImageSpaceShaderParam_SetPixelConstant_2b170((char*)&tintSlot->shaderParam, filledCount++, 0.0f, 0.0f, 0.0f, 0.0f);
             slotPtr += 0x20;
         } while (filledCount < 0x10);
     }

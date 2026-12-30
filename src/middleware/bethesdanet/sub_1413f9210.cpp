@@ -10,11 +10,11 @@ namespace {
 // Struct_1413f9210_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f9210_p {
     unsigned char _pad_0[0x5750];
-    unsigned char unk5750[0x5A8];       // 5750  src: SHAPE (embedded object: address only)
-    unsigned long long unk5CF8;         // 5CF8
-    unsigned long long unk5D00;         // 5D00
-    unsigned long long unk5D08;         // 5D08
-    unsigned long long unk5D10;         // 5D10
+    unsigned char mediaInfo[0x5A8];       // 5750  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long mediaBegin;         // 5CF8  src: GUESS (medium)
+    unsigned long long mediaEnd;         // 5D00  src: GUESS (medium)
+    unsigned long long mediaCapacity;         // 5D08  src: GUESS (low)
+    unsigned long long mediaCount;         // 5D10  src: GUESS (medium)
     unsigned char _pad_5D18[0x43E0];
     unsigned long long unkA0F8;         // A0F8
     unsigned long long unkA100;         // A100
@@ -41,12 +41,12 @@ extern "C" void sub_1413f9210(void* a1, Struct_1413f9210_p* p) {
     try {
         crt_memset(p, 0, 0xab58);
         bnet_Mods_ContentBase_ctor(p);
-        crt_memset(&p->unk5750, 0, 0x5a8);
-        bnet_Mods_MediaInfo_ctor(&p->unk5750);
-        p->unk5CF8 = 0;
-        p->unk5D00 = 0;
-        p->unk5D08 = 0;
-        p->unk5D10 = 0;
+        crt_memset(&p->mediaInfo, 0, 0x5a8);
+        bnet_Mods_MediaInfo_ctor(&p->mediaInfo);
+        p->mediaBegin = 0;
+        p->mediaEnd = 0;
+        p->mediaCapacity = 0;
+        p->mediaCount = 0;
         p->unkA0F8 = 0;
         p->unkA100 = 0;
         p->unkA108 = 0;

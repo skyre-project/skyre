@@ -8,7 +8,7 @@
 namespace {
 // Struct_140ad7660_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad7660_base_el {
-    unsigned char unk00[0x40];  // 00
+    unsigned char hit[0x40];  // 00  src: GUESS (medium)
 };
 }
 
@@ -35,9 +35,9 @@ namespace {
 // Struct_140ad7660_collidable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7660_collidable {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad7660_collidable) == 0x29, "Struct_140ad7660_collidable layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140ad7660_collidable) == 0x29, "Struct_140ad7660_col
 namespace {
 // Struct_140ad7660_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7660_cur {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140ad7660_cur) == 0x18, "Struct_140ad7660_cur layout
 namespace {
 // Struct_140ad7660_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad7660_curEnd {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -79,9 +79,9 @@ namespace {
 // Struct_140ad7660_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad7660_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad7660_tls) == 0x20, "Struct_140ad7660_tls layout");
 }
@@ -90,9 +90,9 @@ namespace {
 // Struct_140ad7660_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad7660_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad7660_tlsEnd) == 0x20, "Struct_140ad7660_tlsEnd layout");
 }
@@ -143,12 +143,12 @@ extern "C" void sub_140ad7660(
     bool skipMatch /* src: GUESS (medium) */,
     bool skipUnset /* src: GUESS (medium) */) {
     Struct_140ad7660_tls* tls = (Struct_140ad7660_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad7660_cur* cur = (Struct_140ad7660_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtgetNearbyBodies;
+    Struct_140ad7660_cur* cur = (Struct_140ad7660_cur*)tls->timerCursor;
+    if ((uint64_t)cur < tls->timerEnd) {
+        cur->label = str_TtgetNearbyBodies;
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->timerCursor = (uint64_t)&cur->unk10;
     }
 
     CdPointCollector collector;
@@ -167,8 +167,8 @@ extern "C" void sub_140ad7660(
     if (base != (char*)&((Struct_140ad7660_base_el*)base)[(int64_t)count]) {
         do {
             Struct_140ad7660_collidable* collidable = (Struct_140ad7660_collidable*)it->collidable;
-            if (collidable->unk28 == 1) {
-                Struct_140ad7660_body* body = (Struct_140ad7660_body*)((char*)collidable + (int8_t)collidable->unk20);
+            if (collidable->broadPhaseType == 1) {
+                Struct_140ad7660_body* body = (Struct_140ad7660_body*)((char*)collidable + (int8_t)collidable->ownerOffset);
                 if (skipMatch || skipUnset) {
                     int64_t propCount = body->propCount;
                     int64_t idx = 0;
@@ -205,12 +205,12 @@ extern "C" void sub_140ad7660(
     hkpWorld_unlock((char*)world);
 
     Struct_140ad7660_tlsEnd* tlsEnd = (Struct_140ad7660_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ad7660_curEnd* curEnd = (Struct_140ad7660_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
+    Struct_140ad7660_curEnd* curEnd = (Struct_140ad7660_curEnd*)tlsEnd->timerCursor;
+    if ((uint64_t)curEnd < tlsEnd->timerEnd) {
+        curEnd->label = str_Et;
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+        tlsEnd->timerCursor = (uint64_t)&curEnd->unk10;
     }
 
     int cap = collector.hitsCapAndFlags;

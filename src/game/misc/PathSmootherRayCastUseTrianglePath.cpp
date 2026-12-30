@@ -11,7 +11,7 @@ namespace {
 // Struct_14120ac40_buckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120ac40_buckets {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120ac40_buckets) == 0x18, "Struct_14120ac40_buckets layout");
 }
@@ -61,8 +61,8 @@ static_assert(sizeof(Struct_14120ac40_srcEntry_unk00) == 0x30, "Struct_14120ac40
 namespace {
 // Struct_14120ac40_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120ac40_srcEntry {
-    Struct_14120ac40_srcEntry_unk00* unk00;  // 00
-    unsigned short unk08;                    // 08
+    Struct_14120ac40_srcEntry_unk00* navMesh;  // 00  src: GUESS (medium)
+    unsigned short triangleIndex;                    // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14120ac40_srcEntry) == 0x10, "Struct_14120ac40_srcEntry layout");
@@ -81,9 +81,9 @@ namespace {
 // Struct_14120ac40_sourceObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120ac40_sourceObj {
     unsigned char _pad_0[0x8];
-    Struct_14120ac40_unk08_el* unk08;  // 08
+    Struct_14120ac40_unk08_el* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14120ac40_sourceObj) == 0x20, "Struct_14120ac40_sourceObj layout");
@@ -93,10 +93,10 @@ namespace {
 // Struct_14120ac40_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120ac40_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (low)
+    unsigned int freeIndex;                 // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* buckets;  // 20  src: GUESS (low)
 };
@@ -157,10 +157,10 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     } else {
         bucketCount = 0;
     }
-    table->unk04 = bucketCount;
-    table->unk08 = bucketCount;
-    table->unk0C = bucketCount;
-    table->unk10 = g_PathSmootherRayCastUseTrianglePath_ctor_data;
+    table->capacity = bucketCount;
+    table->freeCount = bucketCount;
+    table->freeIndex = bucketCount;
+    table->sentinel = g_PathSmootherRayCastUseTrianglePath_ctor_data;
     Struct_14120ac40_buckets* buckets;  // src: GUESS (medium) bucket array from the MemoryManager
     if (capacityNeeded) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -170,9 +170,9 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     }
     table->buckets = buckets;
     if (capacityNeeded && buckets) {
-        int remaining = table->unk04;  // src: GUESS (medium) buckets left to clear
+        int remaining = table->capacity;  // src: GUESS (medium) buckets left to clear
         if (remaining) {
-            char* bucketCursor = (char*)&buckets->unk10;  // src: GUESS (medium) walks the bucket slots
+            char* bucketCursor = (char*)&buckets->next;  // src: GUESS (medium) walks the bucket slots
             do {
                 *(void**)bucketCursor = 0;
                 bucketCursor += 0x18;
@@ -183,16 +183,16 @@ PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath::Construc
     *(unsigned long long*)&this->paramsPreferredCostMultiplier = *seed;
     unsigned idx = 0;  // src: GUESS (medium) out-param index for the insert helper
     Struct_14120ac40_sourceObj* sourceObj = (Struct_14120ac40_sourceObj*)this->trianglePath;  // src: GUESS (medium) source array holder
-    if (sourceObj->unk18) {
+    if (sourceObj->count) {
         do {
-            Struct_14120ac40_srcEntry* srcEntry = (Struct_14120ac40_srcEntry*)(sourceObj->unk08)[entryIdx].unk00;  // src: GUESS (medium) current source element
-            unsigned long long key = srcEntry->unk00->unk28 + ((unsigned long long)srcEntry->unk08 << 4);  // src: GUESS (low) hashed key
+            Struct_14120ac40_srcEntry* srcEntry = (Struct_14120ac40_srcEntry*)(sourceObj->entries)[entryIdx].unk00;  // src: GUESS (medium) current source element
+            unsigned long long key = srcEntry->navMesh->unk28 + ((unsigned long long)srcEntry->triangleIndex << 4);  // src: GUESS (low) hashed key
             if (key) {
                 BSTHashMap_Insert_0db80((char*)SCATTER_BODY(&this->triangleToPathTriangleIndexMap), &key, &idx, &tableSlot);
                 sourceObj = (Struct_14120ac40_sourceObj*)this->trianglePath;
             }
             idx = ++entryIdx;
-        } while (entryIdx < sourceObj->unk18);
+        } while (entryIdx < sourceObj->count);
     }
     return this;
 }

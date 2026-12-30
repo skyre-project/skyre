@@ -34,38 +34,38 @@ namespace {
 // Struct_1402e4d50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e4d50_this {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 }
 namespace {
 // Struct_1402e4d50_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e4d50_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1402e4d50_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e4d50_ref2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x5C];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1402e4d50_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e4d50_found {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float delay;  // 04  src: GUESS (low)
 };
 }
 namespace {
 // Struct_1402e4d50_node2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e4d50_node2 {
-    unsigned int unk00;  // 00
+    unsigned int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -101,7 +101,7 @@ extern "C" __int64 ExtraDataList_AddAliasToExtraInstanceArray(void* self, TESQue
 void TESObjectREFR::RemoveParentsFromPersistentChildren() {
     SKD_FN(1402e4d50);
     TESForm* self = (TESForm*)this;
-    LinkedRefListNode* node = (LinkedRefListNode*)ExtraDataList_GetActivateRefChildren(((Struct_1402e4d50_this*)self)->unk70);  // src: GUESS (medium)
+    LinkedRefListNode* node = (LinkedRefListNode*)ExtraDataList_GetActivateRefChildren(((Struct_1402e4d50_this*)self)->extraList);  // src: GUESS (medium)
     while (node) {
         if (!node->next && !node->item)
             break;
@@ -110,35 +110,35 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren() {
         RefHold hold = {0};  // src: GUESS (medium)
         Struct_1402e4d50_ref* ref = (Struct_1402e4d50_ref*)refObj;  // src: GUESS (medium)
         hold.p = (char*)ref;
-        if (ref && ((unsigned char)(ref->unk10 >> 10) & 1)) {
-            Struct_1402e4d50_found* found = (Struct_1402e4d50_found*)ExtraDataList_GetActivateData(&ref->unk70, self);  // src: GUESS (medium)
+        if (ref && ((unsigned char)(ref->formFlags >> 10) & 1)) {
+            Struct_1402e4d50_found* found = (Struct_1402e4d50_found*)ExtraDataList_GetActivateData(&ref->extraList, self);  // src: GUESS (medium)
             if (found) {
-                ExtraMissingRefIDs* extraList = (ExtraMissingRefIDs*)ExtraDataList_GetOrCreateMissingIDExtra((char*)&ref->unk70);  // src: GUESS (medium)
-                sub_140189530((char*)extraList, self->formID, found->unk04);
+                ExtraMissingRefIDs* extraList = (ExtraMissingRefIDs*)ExtraDataList_GetOrCreateMissingIDExtra((char*)&ref->extraList);  // src: GUESS (medium)
+                sub_140189530((char*)extraList, self->formID, found->delay);
             }
-            ((void (*)(void*, long long))ExtraDataList_RemoveActivateRecord)(&ref->unk70, (long long)self);
+            ((void (*)(void*, long long))ExtraDataList_RemoveActivateRecord)(&ref->extraList, (long long)self);
         }
         node = node->next;
     }
 
     Struct_1402e4d50_node2* node2 = (Struct_1402e4d50_node2*)((char* (*)(char*))TESObjectREFR_GetEnableStateChildList)((char*)self);  // src: GUESS (medium)
     while (node2) {
-        if (!node2->next && !node2->unk00)
+        if (!node2->next && !node2->handle)
             break;
         char* refObj2 = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)node2, &refObj2);
         RefHold hold = {0};  // src: GUESS (medium)
         Struct_1402e4d50_ref2* ref2 = (Struct_1402e4d50_ref2*)refObj2;  // src: GUESS (medium)
         hold.p = (char*)ref2;
-        if (ref2 && ((unsigned char)(ref2->unk10 >> 10) & 1))
-            *(unsigned*)&((ExtraMissingRefIDs*)(ExtraDataList_GetOrCreateMissingIDExtra((char*)&ref2->unk70)))->enableParentFormID = self->formID;
+        if (ref2 && ((unsigned char)(ref2->formFlags >> 10) & 1))
+            *(unsigned*)&((ExtraMissingRefIDs*)(ExtraDataList_GetOrCreateMissingIDExtra((char*)&ref2->extraList)))->enableParentFormID = self->formID;
         node2 = (Struct_1402e4d50_node2*)node2->next;
     }
 
     AddExtra extra;  // src: GUESS (medium)
     extra.vt = AddExtraMissingRefIDFunctor_vftable;
     extra.v = self->formID;
-    sub_140167c20(((Struct_1402e4d50_this*)self)->unk70, (long long*)&extra);
+    sub_140167c20(((Struct_1402e4d50_this*)self)->extraList, (long long*)&extra);
 }
 
 // sub_1402e6810  name: TESObjectREFR::AddQuestAlias  // src: LE_MAP (order: between 1402e6780 and 1402e6ab0, callees or strings agree)
@@ -147,7 +147,7 @@ __int64 TESObjectREFR::AddQuestAlias(TESQuest* quest /* src: GUESS (low) */, BGS
     TESForm* self = (TESForm*)this;
     // slot 0x0A (AddChange) called with the 0x80000000 flag; cast kept so the return width stays as compiled
     __int64 result = ((__int64 (*)(void*, unsigned int))(*(const TESForm_vtbl**)self)->AddChange)(self, 0x80000000u);
-    ExtraDataList* subObj = (ExtraDataList*)((Struct_1402e4d50_this*)self)->unk70;  // src: GUESS (medium)
+    ExtraDataList* subObj = (ExtraDataList*)((Struct_1402e4d50_this*)self)->extraList;  // src: GUESS (medium)
     if (subObj != 0)
         return ExtraDataList_AddAliasToExtraInstanceArray(subObj, quest, refAlias, arg4);
     return result;

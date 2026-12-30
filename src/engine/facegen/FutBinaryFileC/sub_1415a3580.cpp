@@ -6,9 +6,9 @@
 namespace {
 // Struct_1415a3580_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a3580_vec {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a3580_vec) == 0x18, "Struct_1415a3580_vec layout");
 }
@@ -21,21 +21,21 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_para
 
 // vec: {begin, end, capacity} pointers of a 2-byte-element vector
 extern "C" char* sub_1415a3580(Struct_1415a3580_vec* vec /* src: GUESS (high) */, unsigned long long newCount /* src: GUESS (high) */) {
-    char* oldEnd = (char*)vec->unk08;  // src: GUESS (medium)
-    char* resultPtr = (char*)vec->unk00;  // src: GUESS (medium)
-    unsigned long long oldSize = (oldEnd - (char*)vec->unk00) >> 1;  // src: GUESS (medium)
-    unsigned long long oldCapacity = ((char*)vec->unk10 - (char*)vec->unk00) >> 1;  // src: GUESS (medium)
+    char* oldEnd = (char*)vec->end;  // src: GUESS (medium)
+    char* resultPtr = (char*)vec->begin;  // src: GUESS (medium)
+    unsigned long long oldSize = (oldEnd - (char*)vec->begin) >> 1;  // src: GUESS (medium)
+    unsigned long long oldCapacity = ((char*)vec->capacityEnd - (char*)vec->begin) >> 1;  // src: GUESS (medium)
     if (newCount <= oldCapacity) {
         if (newCount <= oldSize) {
             if (newCount != oldSize) {
                 resultPtr += 2 * newCount;
-                vec->unk08 = resultPtr;
+                vec->end = resultPtr;
             }
         } else {
             // grow within capacity: zero-fill the new tail
             unsigned long long fillBytes = 2 * (newCount - oldSize);  // src: GUESS (medium)
             crt_memset(oldEnd, 0, fillBytes);
-            vec->unk08 = oldEnd + fillBytes;
+            vec->end = oldEnd + fillBytes;
             return oldEnd + fillBytes;
         }
     } else {
@@ -57,10 +57,10 @@ extern "C" char* sub_1415a3580(Struct_1415a3580_vec* vec /* src: GUESS (high) */
             allocBytes = 0xFFFFFFFFFFFFFFFFULL;
         char* newData = (char*)MemoryManager_AllocAligned_0ec50(allocBytes);  // src: GUESS (medium)
         crt_memset(newData + 2 * oldSize, 0, 2 * (newCount - oldSize));
-        crt_memmove(newData, vec->unk00, (char*)vec->unk08 - (char*)vec->unk00);
-        char* oldData = (char*)vec->unk00;  // src: GUESS (medium)
+        crt_memmove(newData, vec->begin, (char*)vec->end - (char*)vec->begin);
+        char* oldData = (char*)vec->begin;  // src: GUESS (medium)
         if (oldData) {
-            unsigned long long oldAllocBytes = 2 * (unsigned long long)(((char*)vec->unk10 - oldData) >> 1);  // src: GUESS (medium)
+            unsigned long long oldAllocBytes = 2 * (unsigned long long)(((char*)vec->capacityEnd - oldData) >> 1);  // src: GUESS (medium)
             // large blocks carry a back-pointer to the original allocation
             if (oldAllocBytes >= 0x1000) {
                 oldAllocBytes += 0x27;
@@ -70,10 +70,10 @@ extern "C" char* sub_1415a3580(Struct_1415a3580_vec* vec /* src: GUESS (high) */
             }
             operator_delete_sized(oldData, oldAllocBytes);
         }
-        vec->unk00 = newData;
-        vec->unk08 = newData + 2 * newCount;
+        vec->begin = newData;
+        vec->end = newData + 2 * newCount;
         resultPtr = newData + newBytesCap;
-        vec->unk10 = newData + newBytesCap;
+        vec->capacityEnd = newData + newBytesCap;
     }
     return resultPtr;  // src: GUESS (low)
 }

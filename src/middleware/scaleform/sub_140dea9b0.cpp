@@ -8,7 +8,7 @@ namespace {
 // Struct_140dea9b0_n: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dea9b0_n {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long functionId;  // 10  src: GUESS (medium)
 };
 }
 
@@ -16,8 +16,8 @@ namespace {
 // Struct_140dea9b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dea9b0_node {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long beginTime;                    // 18  src: GUESS (medium)
+    long long endTime;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dea9b0_node) == 0x28, "Struct_140dea9b0_node layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_140dea9b0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dea9b0_parent {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    void* children;                        // 30  src: GUESS (medium)
+    unsigned long long childCount;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dea9b0_parent) == 0x40, "Struct_140dea9b0_parent layout");
 }
@@ -39,10 +39,10 @@ struct Struct_140dea9b0_self {
     void* stack;                        // 20  src: GUESS (low)
     unsigned long long size;           // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    void* unk38;                        // 38
-    unsigned long long unk40;           // 40
+    void* rootItems;                        // 38  src: GUESS (medium)
+    unsigned long long rootCount;           // 40  src: GUESS (medium)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dea9b0_self) == 0x78, "Struct_140dea9b0_self layout");
 }
@@ -56,7 +56,7 @@ extern "C" void GArrayData_GPtr_FuncTreeItem_Resize(void* self, void* heapOwner,
 extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, void* pheapAddr, unsigned long long newSize);  // 140deb630
 
 extern "C" void sub_140dea9b0(Struct_140dea9b0_self* self, unsigned idHi, unsigned idLo, long long elapsed) {
-    EnterCriticalSection(&self->unk70);
+    EnterCriticalSection(&self->lock);
 
     // Ptr<node> top = stack.back()
     char** stackEnd = (char**)self->stack + self->size;
@@ -65,7 +65,7 @@ extern "C" void sub_140dea9b0(Struct_140dea9b0_self* self, unsigned idHi, unsign
         RefCountImpl_AddRef(node);
         node = (Struct_140dea9b0_node*)stackEnd[-1];
     }
-    node->unk20 = node->unk18 + elapsed;
+    node->endTime = node->beginTime + elapsed;
 
     // stack.pop_back()
     unsigned long long oldSize = self->size;
@@ -83,15 +83,15 @@ extern "C" void sub_140dea9b0(Struct_140dea9b0_self* self, unsigned idHi, unsign
     char** listEnd;
     if (self->size == 0) {
         ids.parentId = 0;
-        GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&self->unk38, &self->unk38, self->unk40 + 1);
-        listEnd = (char**)self->unk38 + self->unk40;
+        GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&self->rootItems, &self->rootItems, self->rootCount + 1);
+        listEnd = (char**)self->rootItems + self->rootCount;
     } else {
         unsigned long long n = self->size;
         char** stack = (char**)self->stack;
-        ids.parentId = ((Struct_140dea9b0_n*)(stack[n - 1]))->unk10;
+        ids.parentId = ((Struct_140dea9b0_n*)(stack[n - 1]))->functionId;
         Struct_140dea9b0_parent* parent = (Struct_140dea9b0_parent*)stack[n - 1];
-        GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&parent->unk30, &parent->unk30, parent->unk38 + 1);
-        listEnd = (char**)parent->unk30 + parent->unk38;
+        GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&parent->children, &parent->children, parent->childCount + 1);
+        listEnd = (char**)parent->children + parent->childCount;
     }
     RefCountImpl_AddRef(node);
     listEnd[-1] = (char*)node;
@@ -100,5 +100,5 @@ extern "C" void sub_140dea9b0(Struct_140dea9b0_self* self, unsigned idHi, unsign
         sub_140dea9b0(self, 1, 0x16, elapsed);
 
     RefCountImpl_Release(node);
-    LeaveCriticalSection(&self->unk70);
+    LeaveCriticalSection(&self->lock);
 }

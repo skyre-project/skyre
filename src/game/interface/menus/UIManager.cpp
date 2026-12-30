@@ -83,13 +83,13 @@ namespace {
 struct Struct_1415f02b0_child {
     void* unk00;  // 00
     unsigned char _pad_8[0xC];
-    float unk14;                        // 14
+    float width;                        // 14  src: GUESS (medium)
     float extent;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x34];
     int unk50;  // 50
     unsigned char _pad_54[0x4];
     void* helper;                        // 58  src: GUESS (low)
-    char* unk60;                        // 60
+    char* manager;                        // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f02b0_child) == 0x68, "Struct_1415f02b0_child layout");
 }
@@ -220,10 +220,10 @@ long long UIManager::Refresh() {
         SearchPage_InitComponents((*(void**)&ui_mgr->unk28), ui_mgr);
         UI_homePage_Initialize((*(void**)&ui_mgr->unk18), ui_mgr);
         Struct_1415f02b0_child* child = (Struct_1415f02b0_child*)(*(char**)&ui_mgr->unk30);  // src: GUESS (medium) (sub-object at +0x30, gets back pointer)
-        child->unk60 = (char*)ui_mgr;
+        child->manager = (char*)ui_mgr;
         float extent = ceilf((float)g_MenuManager_UpdateViewportLayout_int_3 / g_MenuManager_UpdateViewportLayout_float);  // src: GUESS (low) (ceil of int/float ratio)
         *(unsigned long long*)((Struct_1415f02b0_child_2*)child)->unk0C = 0;
-        child->unk14 = 3840.0f;
+        child->width = 3840.0f;
         child->extent = extent;
         child->unk50 = 10;
         ((char*)child)[0x92] = 0;

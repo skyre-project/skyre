@@ -37,14 +37,14 @@ namespace {
 struct Struct_1410ac950_transform {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10
-    unsigned char unk18[0x8];           // 18
-    unsigned char unk20[0x8];           // 20
-    unsigned char unk28[0x8];           // 28
-    unsigned char unk30[0x8];           // 30
-    unsigned char unk38[0x8];           // 38
-    unsigned char unk40[0x8];           // 40
-    unsigned char unk48[0x8];           // 48
+    unsigned char rotXx[0x8];           // 10  src: GUESS (low)
+    unsigned char rotXz[0x8];           // 18  src: GUESS (low)
+    unsigned char rotYx[0x8];           // 20  src: GUESS (low)
+    unsigned char rotYz[0x8];           // 28  src: GUESS (low)
+    unsigned char rotZx[0x8];           // 30  src: GUESS (low)
+    unsigned char rotZz[0x8];           // 38  src: GUESS (low)
+    unsigned char translateX[0x8];           // 40  src: GUESS (medium)
+    unsigned char translateZ[0x8];           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ac950_transform) == 0x50, "Struct_1410ac950_transform layout");
 }
@@ -250,28 +250,28 @@ void* bhkConvexTransformShape::LoadBinary(BSStream* stream /* src: GUESS (medium
     ((Struct_1410ac950_transform*)transform)->unk08 = 0;
     // stream flag at 0x20d set means the data needs byte-swapping
     if (stream->sourceIsLittleEndian != 1) {
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk40[0]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk40[4]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk48[0]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk48[4]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk10[0]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk10[4]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk18[0]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk18[4]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk20[0]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk20[4]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk28[0]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk28[4]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk30[0]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk30[4]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk38[0]);
-        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->unk38[4]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->translateX[0]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->translateX[4]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->translateZ[0]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->translateZ[4]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotXx[0]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotXx[4]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotXz[0]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotXz[4]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotYx[0]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotYx[4]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotYz[0]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotYz[4]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotZx[0]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotZx[4]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotZz[0]);
+        bswap_at((char*)&((Struct_1410ac950_transform*)transform)->rotZz[4]);
     }
     // older stream versions (< 0x2f) need the extra transform scaled
     if (stream->header.version < 0x2fu) {
         transform = ((char* (*)(void*, char*, char*))(*(const bhkConvexTransformShape_vtbl**)(this))->CreateCinfo)(this, &outB, (char*)baseTransform);
         __m128 scaleFactors = _mm_load_ps((const float*)kVec4_0p1);  // src: GUESS (low)
-        __m128* scaledVec = (__m128*)&((Struct_1410ac950_transform*)transform)->unk40[0];  // src: GUESS (low)
+        __m128* scaledVec = (__m128*)&((Struct_1410ac950_transform*)transform)->translateX[0];  // src: GUESS (low)
         *scaledVec = _mm_mul_ps(scaleFactors, *scaledVec);
     }
     return transform;

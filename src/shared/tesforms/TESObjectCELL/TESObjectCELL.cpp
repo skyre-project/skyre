@@ -66,8 +66,8 @@ namespace {
 // Struct_1401b5930_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401b5930_e {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    char* unk28;                        // 28
+    unsigned char motionType[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* rigidBody;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b5930_e) == 0x30, "Struct_1401b5930_e layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_1402da3d0_roomNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402da3d0_roomNode {
     unsigned char _pad_0[0x18];
-    Struct_1402da3d0_shape* unk18;  // 18
+    Struct_1402da3d0_shape* shape;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402da3d0_roomNode) == 0x20, "Struct_1402da3d0_roomNode layout");
 }
@@ -118,9 +118,9 @@ namespace {
 // Struct_1402da3d0_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402da3d0_shape {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk60;                 // 60
+    unsigned char rotationFirst[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotationSecond[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int rotationLast;                 // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402da3d0_shape) == 0x64, "Struct_1402da3d0_shape layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_1401b5930_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b5930_holder {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* havokWorld;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b5930_holder) == 0x438, "Struct_1401b5930_holder layout");
 }
@@ -604,13 +604,13 @@ void TESObjectCELL::UpdatePhysicsTransforms(TESObjectCELL* visitRoot /* src: GUE
     {
         TagScope inner(0x2f);
         Struct_1401b5930_holder* holder = (Struct_1401b5930_holder*)(char*)owner->GetWorld2();  // src: GUESS (medium)
-        if (holder != 0 && holder->unk430 != 0)
-            bhkWorld_LockForWrite(holder->unk430);
+        if (holder != 0 && holder->havokWorld != 0)
+            bhkWorld_LockForWrite(holder->havokWorld);
 
         for (int i = 0; i < nodes.size; i++) {  // src: GUESS (low)
             Struct_1401b5930_e* e = (Struct_1401b5930_e*)(nodes.data + i * 0x30);  // src: GUESS (low)
-            hkpRigidBody_setMotionType(e->unk28, 4, 1, 0);
-            char* nd = e->unk28;  // src: GUESS (low)
+            hkpRigidBody_setMotionType(e->rigidBody, 4, 1, 0);
+            char* nd = e->rigidBody;  // src: GUESS (low)
             hkpEntity_Activate(nd);
             void** ifc = (void**)(nd + 0x150);  // src: GUESS (low)
             ((void (*)(void*, void*))((void**)*ifc)[0x80 / 8])(ifc, kVec4_Zero_copy2);
@@ -623,22 +623,22 @@ void TESObjectCELL::UpdatePhysicsTransforms(TESObjectCELL* visitRoot /* src: GUE
         __m128 eps = _mm_set1_ps(0.001f);  // src: GUESS (medium)
         for (int i = 0; i < nodes.size; i++) {  // src: GUESS (low)
             Struct_1401b5930_e* e = (Struct_1401b5930_e*)(nodes.data + i * 0x30);  // src: GUESS (low)
-            hkpRigidBody_setMotionType(e->unk28, *(uint*)e->unk20, 1, 0);
+            hkpRigidBody_setMotionType(e->rigidBody, *(uint*)e->motionType, 1, 0);
             if (!NearIdentity((float*)e, eps)) {
-                char* nd = e->unk28;  // src: GUESS (low)
+                char* nd = e->rigidBody;  // src: GUESS (low)
                 hkpEntity_Activate(nd);
                 void** ifc = (void**)(nd + 0x150);  // src: GUESS (low)
                 ((void (*)(void*, void*))((void**)*ifc)[0x80 / 8])(ifc, nodes.data + i * 0x30);
             }
             if (!NearIdentity((float*)(nodes.data + i * 0x30 + 0x10), eps)) {
-                char* nd = e->unk28;  // src: GUESS (low)
+                char* nd = e->rigidBody;  // src: GUESS (low)
                 hkpEntity_Activate(nd);
                 void** ifc = (void**)(nd + 0x150);  // src: GUESS (low)
                 ((void (*)(void*, void*))((void**)*ifc)[0x88 / 8])(ifc, nodes.data + i * 0x30 + 0x10);
             }
         }
-        if (holder != 0 && holder->unk430 != 0)
-            bhkWorld_UnlockForWrite(holder->unk430);
+        if (holder != 0 && holder->havokWorld != 0)
+            bhkWorld_UnlockForWrite(holder->havokWorld);
     }
     if ((((unsigned char*)this)[0x40] & 1) == 0) {
         if (cellGrid != 0) cellGrid->UpdateManagedNodeTransforms();
@@ -1030,7 +1030,7 @@ void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
         roomNode = portal->unk128;
     }
 
-    Struct_1402da3d0_shape* shape = ((Struct_1402da3d0_roomNode*)roomNode)->unk18;
+    Struct_1402da3d0_shape* shape = ((Struct_1402da3d0_roomNode*)roomNode)->shape;
     if (!shape) {
         unsigned long long factory = (unsigned long long)((ExtraDataList*)extraList)->GetPrimitive();
         if (!factory) {
@@ -1055,9 +1055,9 @@ void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
     if ((unsigned)((BSMultiBoundShape*)shape)->GetType() == 2) {
         char transformBuf[0x30];
         Struct_1402da3d0* tr = (Struct_1402da3d0*)TESObjectREFR_GetOrientation(r, transformBuf);  // src: GUESS (confidence: low) (read off the code: tr -> Struct_1402da3d0)
-        _mm_storeu_ps((float*)&shape->unk40, _mm_loadu_ps((const float*)tr));
-        _mm_storeu_ps((float*)&shape->unk50, _mm_loadu_ps((const float*)&tr->unk10));
-        shape->unk60 = tr->unk20;
+        _mm_storeu_ps((float*)&shape->rotationFirst, _mm_loadu_ps((const float*)tr));
+        _mm_storeu_ps((float*)&shape->rotationSecond, _mm_loadu_ps((const float*)&tr->unk10));
+        shape->rotationLast = tr->unk20;
     }
 
     BSMultiBoundNode_SetMultiBound(portal, roomNode);

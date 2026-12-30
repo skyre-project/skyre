@@ -8,7 +8,7 @@ namespace {
 // Struct_140989140_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140989140_self_2 {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char frustum[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140989140_self_2) == 0x100, "Struct_140989140_self_2 layout");
 }
@@ -89,7 +89,7 @@ extern "C" Struct_140989140* sub_140989140(Struct_140989140* self /* src: GUESS 
         self->unkC8 = 0;
         self->unkD0 = 0;
         try {
-            NiFrustum_ctor_f89d0(((Struct_140989140_self_2*)self)->unkF8, 0);
+            NiFrustum_ctor_f89d0(((Struct_140989140_self_2*)self)->frustum, 0);
         } catch (...) { throw; }
         self->unk38 = 0;
         self->unk40 = 0;

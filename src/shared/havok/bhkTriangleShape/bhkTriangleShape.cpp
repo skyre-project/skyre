@@ -32,18 +32,18 @@ namespace {
 // Struct_1410b2030_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b2030_shape {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short memSizeAndFlags;               // 08  src: GUESS (low) (field of hkpTriangleShape)
     unsigned char _pad_A[0x6];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned long long userData;           // 10  src: GUESS (low) (field of hkpTriangleShape)
+    unsigned int type;                 // 18  src: GUESS (low) (field of hkpTriangleShape)
     unsigned char _pad_1C[0x4];
     float radius;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexB[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char vertexC[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1410b2030_shape) == 0x68, "Struct_1410b2030_shape layout");
@@ -250,7 +250,7 @@ __int64 bhkTriangleShape::Init(uint32_t* srcData /* src: GUESS (low) */) {
     hkMemoryRouter* tlsSlot = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* router = tlsSlot->heap;  // src: GUESS (low)
     Struct_1410b2030_shape* shape = (Struct_1410b2030_shape*)router->blockAlloc(0x70);  // src: GUESS (medium) -- allocated shape block
-    shape->unk08 = 0x70;
+    shape->memSizeAndFlags = 0x70;
 
     // Float rows of the 4x4 matrix at srcData+4..15, unpacked into 4-float groups
     __m128 rowC = _mm_unpacklo_ps(  // src: GUESS (low)
@@ -264,14 +264,14 @@ __int64 bhkTriangleShape::Init(uint32_t* srcData /* src: GUESS (low) */) {
         _mm_unpacklo_ps(_mm_load_ss((const float*)&srcData[5]), _mm_load_ss((const float*)&srcData[7])));
 
     float radius = hkConvexShapeDefaultRadius;  // src: GUESS (medium)
-    *(uint32_t*)&shape->unk08 = 0x1FFFF;
-    shape->unk10 = 0;
-    shape->unk18 = 3;
+    *(uint32_t*)&shape->memSizeAndFlags = 0x1FFFF;
+    shape->userData = 0;
+    shape->type = 3;
     shape->radius = radius;
     shape->unk00 = vtbl_1419ea130;
-    _mm_storeu_ps((float*)&shape->unk30, rowA);
-    _mm_storeu_ps((float*)&shape->unk40, rowB);
-    _mm_storeu_ps((float*)&shape->unk50, rowC);
+    _mm_storeu_ps((float*)&shape->vertexA, rowA);
+    _mm_storeu_ps((float*)&shape->vertexB, rowB);
+    _mm_storeu_ps((float*)&shape->vertexC, rowC);
     shape->unk28 = 0x60000;
     _mm_storeu_ps((float*)&shape->unk60, _mm_setzero_ps());
     *(uint32_t*)&shape->radius = srcData[1];

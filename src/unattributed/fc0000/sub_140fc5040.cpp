@@ -11,8 +11,8 @@ namespace {
 // Struct_140fc5040_ULL: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140fc5040_ULL {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* mappedRef;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 
@@ -20,8 +20,8 @@ namespace {
 // Struct_140fc5040_ULL_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140fc5040_ULL_b {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* mappedRef;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140fc5040_table) == 0x20, "Struct_140fc5040_table la
 namespace {
 // Struct_140fc5040_outKey: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc5040_outKey {
-    void* unk00;  // 00
+    void* key;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc5040_outKey) == 0x8, "Struct_140fc5040_outKey layout");
 }
@@ -159,10 +159,10 @@ extern "C" bool sub_140fc5040(Container* cont /* src: GUESS (high) */, Iter* ite
                             tbl,
                             *(uint64_t*)(ctx->cur & ~1ULL),
                             &iter->key);
-                        AssignRef(outRef, *(RefObj**)&((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->unk08);
+                        AssignRef(outRef, *(RefObj**)&((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->mappedRef);
                         found = true;
                         _mm_mfence();
-                        retry = (((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->unk10 & 1) != 0;
+                        retry = (((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->next & 1) != 0;
                     } else {
                         found = false;
                         break;
@@ -184,16 +184,16 @@ extern "C" bool sub_140fc5040(Container* cont /* src: GUESS (high) */, Iter* ite
                         found = false;
                         break;
                     }
-                    if ((((Struct_140fc5040_ULL_b*)(ctx->next & ~1ULL))->unk10 & 1) == 0) {
+                    if ((((Struct_140fc5040_ULL_b*)(ctx->next & ~1ULL))->next & 1) == 0) {
                         void* tbl = ctx->table;
                         ((void (*)(void*, unsigned long long, void**))(*(const BSTaskManager_vtbl**)tbl)->vfB)(
                             tbl,
                             *(uint64_t*)(ctx->next & ~1ULL),
                             &iter->key);
-                        AssignRef(outRef, *(RefObj**)&((Struct_140fc5040_ULL_b*)(ctx->next & ~1ULL))->unk08);
+                        AssignRef(outRef, *(RefObj**)&((Struct_140fc5040_ULL_b*)(ctx->next & ~1ULL))->mappedRef);
                         _mm_mfence();
                         found = true;
-                        if ((((Struct_140fc5040_ULL_b*)(ctx->next & ~1ULL))->unk10 & 1) == 0)
+                        if ((((Struct_140fc5040_ULL_b*)(ctx->next & ~1ULL))->next & 1) == 0)
                             break;
                         ClearRef(outRef);
                     }
@@ -202,16 +202,16 @@ extern "C" bool sub_140fc5040(Container* cont /* src: GUESS (high) */, Iter* ite
                         found = false;
                         break;
                     }
-                    if ((((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->unk10 & 1) == 0) {
+                    if ((((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->next & 1) == 0) {
                         void* tbl = ctx->table;
                         ((void (*)(void*, unsigned long long, void**))(*(const BSTaskManager_vtbl**)tbl)->vfB)(
                             tbl,
                             *(uint64_t*)(ctx->cur & ~1ULL),
                             &iter->key);
-                        AssignRef(outRef, *(RefObj**)&((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->unk08);
+                        AssignRef(outRef, *(RefObj**)&((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->mappedRef);
                         _mm_mfence();
                         found = true;
-                        if ((((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->unk10 & 1) == 0)
+                        if ((((Struct_140fc5040_ULL*)(ctx->cur & ~1ULL))->next & 1) == 0)
                             break;
                         ClearRef(outRef);
                     }
@@ -223,7 +223,7 @@ extern "C" bool sub_140fc5040(Container* cont /* src: GUESS (high) */, Iter* ite
         }
 
         if (found) {
-            outKey->unk00 = iter->key;
+            outKey->key = iter->key;
         } else if (++iter->bucket >= cont->numBuckets) {
             iter->flags |= 2;
         } else if (advance) {

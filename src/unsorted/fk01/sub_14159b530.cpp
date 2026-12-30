@@ -10,13 +10,13 @@ namespace {
 // Struct_14159b530_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14159b530_a1 {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int position;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned long long unk18;  // 18
+    unsigned long long writeFunc;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xBA0];
-    unsigned int unkBC0;                // BC0
-    unsigned int unkBC4;                // BC4
-    unsigned short unkBC8;              // BC8
+    unsigned int uncompressedSize;                // BC0  src: GUESS (medium)
+    unsigned int startOffset;                // BC4  src: GUESS (medium)
+    unsigned short compressionType;              // BC8  src: GUESS (medium)
     unsigned char _pad_BCA[0x6];
 };
 static_assert(sizeof(Struct_14159b530_a1) == 0xBD0, "Struct_14159b530_a1 layout");
@@ -52,10 +52,10 @@ struct Compressor {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14159b530(Struct_14159b530_a1* archive /* src: GUESS (low) */) {
-    unsigned int startOffset = archive->unkBC4;
+    unsigned int startOffset = archive->startOffset;
     unsigned int (*getSize)(void*) = *(unsigned int (**)(void*))(archive->unk00 + 0x50);
     unsigned int uncompSize = getSize(archive) - startOffset;
-    archive->unkBC0 = uncompSize;
+    archive->uncompressedSize = uncompSize;
 
     Compressor lzCodec;
     lzCodec.vftable = vtbl_141b51f20;
@@ -63,7 +63,7 @@ extern "C" void sub_14159b530(Struct_14159b530_a1* archive /* src: GUESS (low) *
     zlib.vftable = vtbl_141b51f48;
 
     Compressor* comp;
-    unsigned short mode = archive->unkBC8;
+    unsigned short mode = archive->compressionType;
     if (mode == 1) {
         comp = &zlib;
     } else if (mode == 2) {
@@ -79,9 +79,9 @@ extern "C" void sub_14159b530(Struct_14159b530_a1* archive /* src: GUESS (low) *
     ScrapBuffer buf(maxCompSize, 8);
 
     u64 rawBufPtr = buf.ptr;
-    unsigned long long offset = archive->unkBC4;
+    unsigned long long offset = archive->startOffset;
     void** vtbl = comp->vftable;
-    unsigned int srcSize = archive->unkBC0;
+    unsigned int srcSize = archive->uncompressedSize;
     char* (*getData)(void*) = *(char* (**)(void*))(archive->unk00 + 0xa0);
     char* srcData = getData(archive);
 
@@ -92,22 +92,22 @@ extern "C" void sub_14159b530(Struct_14159b530_a1* archive /* src: GUESS (low) *
     if (compSize) {
         void (*seekFn)(void*, unsigned int, unsigned int) =
             *(void (**)(void*, unsigned int, unsigned int))(archive->unk00 + 0x30);
-        seekFn(archive, archive->unkBC4, kInt32_0);
+        seekFn(archive, archive->startOffset, kInt32_0);
 
         typedef int (*WriteFn)(void*, const void*, unsigned int, int*, int);
 
         int count = 1;
-        archive->unk08 += (((WriteFn)archive->unk18))(archive, &archive->unkBC0, 4, &count, 1);
+        archive->position += (((WriteFn)archive->writeFunc))(archive, &archive->uncompressedSize, 4, &count, 1);
 
         unsigned int compSize32 = compSize;
         count = 1;
-        archive->unk08 += (((WriteFn)archive->unk18))(archive, &compSize32, 4, &count, 1);
+        archive->position += (((WriteFn)archive->writeFunc))(archive, &compSize32, 4, &count, 1);
 
         count = 1;
-        archive->unk08 += (((WriteFn)archive->unk18))(archive, (const void*)buf.ptr, compSize32, &count, 1);
+        archive->position += (((WriteFn)archive->writeFunc))(archive, (const void*)buf.ptr, compSize32, &count, 1);
 
         void (*setEndFn)(void*, unsigned long long) =
             *(void (**)(void*, unsigned long long))(archive->unk00 + 0x98);
-        setEndFn(archive, (unsigned long long)archive->unkBC4 + 8 + compSize);
+        setEndFn(archive, (unsigned long long)archive->startOffset + 8 + compSize);
     }
 }

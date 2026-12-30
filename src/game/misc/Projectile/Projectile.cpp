@@ -119,8 +119,8 @@ namespace {
 // Struct_1407fe850_offset: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407fe850_offset {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    char* body;                        // 10  src: GUESS (medium)
+    unsigned int shapeKey;                 // 18  src: GUESS (medium)
 };
 }
 
@@ -446,7 +446,7 @@ namespace {
 // Struct_1408030b0_baseObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408030b0_baseObj {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* defaultWeapon;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408030b0_baseObj) == 0xE8, "Struct_1408030b0_baseObj layout");
 }
@@ -455,9 +455,9 @@ namespace {
 // Struct_1408030b0_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408030b0_objectReference {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* lightForm;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x20];
-    void* unkB8;  // B8
+    void* soundForm;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408030b0_objectReference) == 0xC0, "Struct_1408030b0_objectReference layout");
 }
@@ -475,10 +475,10 @@ namespace {
 // Struct_1408030b0_v28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408030b0_v28 {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int projectileFlags;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x20];
-    float unkA4;                        // A4
-    unsigned int unkA8;                 // A8
+    float explosionProximity;                        // A4  src: GUESS (low)
+    unsigned int explosionTime;                 // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408030b0_v28) == 0xAC, "Struct_1408030b0_v28 layout");
 }
@@ -487,7 +487,7 @@ namespace {
 // Struct_1408030b0_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408030b0_DAT_143254a78 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* threatMap;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408030b0_DAT_143254a78) == 0x30, "Struct_1408030b0_DAT_143254a78 layout");
 }
@@ -555,7 +555,7 @@ namespace {
 // Struct_1408030b0_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408030b0_v22 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of BSLight)
 };
 static_assert(sizeof(Struct_1408030b0_v22) == 0xC, "Struct_1408030b0_v22 layout");
 }
@@ -650,7 +650,7 @@ namespace {
 // Struct_1408030b0_attachRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408030b0_attachRef {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408030b0_attachRef) == 0x10, "Struct_1408030b0_attachRef layout");
 }
@@ -718,13 +718,13 @@ static_assert(sizeof(Struct_1407fbb70_refObj) == 0x30, "Struct_1407fbb70_refObj 
 namespace {
 // Struct_1407fe850_body: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407fe850_body {
-    Struct_1407fe850_root* unk00;  // 00
+    Struct_1407fe850_root* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     unsigned char off;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char collidableType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x3];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407fe850_body) == 0x30, "Struct_1407fe850_body layout");
 }
@@ -3031,20 +3031,20 @@ void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* h
         float colorScale = kFloat_0p003921569;
         size_t offset = 0;
         do {
-            Struct_1407fe850_body* body = (Struct_1407fe850_body*)((Struct_1407fe850_offset*)((char*)(collector.data) + offset))->unk10;
+            Struct_1407fe850_body* body = (Struct_1407fe850_body*)((Struct_1407fe850_offset*)((char*)(collector.data) + offset))->body;
             if (body) {
-                uint32_t shapeKey = ((Struct_1407fe850_offset*)((char*)(collector.data) + offset))->unk18;
+                uint32_t shapeKey = ((Struct_1407fe850_offset*)((char*)(collector.data) + offset))->shapeKey;
                 uint32_t matId;
                 bool matched = false;
                 if (shapeKey == 0xFFFFFFFF) {
-                    Struct_1407fe850_root* root = body->unk00;
+                    Struct_1407fe850_root* root = body->shape;
                     if (!root) goto next_iter;
                     Struct_1407fe850_shapePtr* shapePtr = (Struct_1407fe850_shapePtr*)root->shapePtr;
                     if (!shapePtr) goto next_iter;
                     matId = shapePtr->matId;
                     matched = (matId == materialId);
                 } else {
-                    Struct_1407fe850_root* root = body->unk00;
+                    Struct_1407fe850_root* root = body->shape;
                     if (!root) goto next_iter;
                     char* shapePtr = root->shapePtr;
                     if (!shapePtr) goto next_iter;
@@ -3059,11 +3059,11 @@ void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* h
 
                 if (matched && body != prevBody) {
                     Struct_1407fe850_body* curBody = body;
-                    uint32_t colLayer = (body->unk2C) >> 16;
+                    uint32_t colLayer = (body->filterInfo) >> 16;
                     char* node = nullptr;
                     if (colLayer != 1) {
                         node = (char*)bhkUtilFunctions_GetNiAVObject((char*)body);
-                    } else if (body->unk28 == 1) {
+                    } else if (body->collidableType == 1) {
                         int64_t off = (int8_t)body->off;
                         Struct_1407fe850_modPtr* modPtr = (Struct_1407fe850_modPtr*)((char*)body + off);
                         if (modPtr) {
@@ -3645,7 +3645,7 @@ bool Projectile::Check3DLoaded() {
             Struct_1408030b0_attachRef* attachRef = (Struct_1408030b0_attachRef*)self->muzzleFlashDBHandle.entry;  // src: GUESS (low)
             if (attachRef) {
                 if (self->clonePoolKey != nullptr || !attachRef ||
-                    (((attachRef->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0) {
+                    (((attachRef->stateFlags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) != 0) {
                     return false;
                 }
                 NiObject* clonedNode = NiObject_Clone_dc850((void**)((Struct_1407f8e30_DAT_143254a78*)self->muzzleFlashDBHandle.entry)->unk28);  // src: GUESS (medium)
@@ -3672,7 +3672,7 @@ bool Projectile::Check3DLoaded() {
 
     TESBoundObject* baseObj = self->data.objectReference;  // src: GUESS (low)
     if (!self->weaponSource) {
-        *(void**)&self->weaponSource = ((Struct_1408030b0_baseObj*)baseObj)->unkE0;
+        *(void**)&self->weaponSource = ((Struct_1408030b0_baseObj*)baseObj)->defaultWeapon;
     }
     if (BGSDestructibleObjectForm_IsDestructible(baseObj)) {
         self->SetFormFlags0x01000000(true);
@@ -3723,7 +3723,7 @@ bool Projectile::Check3DLoaded() {
     }
 
     if (this->Get3D2() != nullptr) {
-        Struct_1402ffd70* lightData = (Struct_1402ffd70*)*(long long**)&((Struct_1408030b0_objectReference*)self->data.objectReference)->unk90;
+        Struct_1402ffd70* lightData = (Struct_1402ffd70*)*(long long**)&((Struct_1408030b0_objectReference*)self->data.objectReference)->lightForm;
         if (lightData) {
             if (((self->formFlags >> 5) & 1) == 0) {
                 Opaque_1408030b0_v20* parentNode = (Opaque_1408030b0_v20*)this->Get3D2();
@@ -3731,7 +3731,7 @@ bool Projectile::Check3DLoaded() {
                 BSLight* previousLight = self->light;
                 if ((long long*)previousLight != (long long*)dynamicLight) {
                     if (dynamicLight) {
-                        _InterlockedIncrement((volatile long*)&dynamicLight->unk08);
+                        _InterlockedIncrement((volatile long*)&dynamicLight->_refCount);
                     }
                     *(long long**)&self->light = (long long*)dynamicLight;
                     if (previousLight && _InterlockedExchangeAdd((volatile long*)&previousLight->_refCount, -1) == 1) {
@@ -3791,8 +3791,8 @@ bool Projectile::Check3DLoaded() {
     }
 
     TESBoundObject* baseObject = self->data.objectReference;
-    if (((((Struct_1408030b0_v28*)baseObject)->unk80 >> 2) & 1) == 0 || ((Struct_1408030b0_v28*)baseObject)->unkA4 <= 0.0f) {
-        *(unsigned int*)&self->explosionTimer = ((Struct_1408030b0_v28*)baseObject)->unkA8;
+    if (((((Struct_1408030b0_v28*)baseObject)->projectileFlags >> 2) & 1) == 0 || ((Struct_1408030b0_v28*)baseObject)->explosionProximity <= 0.0f) {
+        *(unsigned int*)&self->explosionTimer = ((Struct_1408030b0_v28*)baseObject)->explosionTime;
     }
 
     if (!skipUpdates) {
@@ -3826,9 +3826,9 @@ bool Projectile::Check3DLoaded() {
         }
     }
 
-    if (((Struct_1408030b0_objectReference*)self->data.objectReference)->unkB8 != nullptr &&
+    if (((Struct_1408030b0_objectReference*)self->data.objectReference)->soundForm != nullptr &&
         (((self->flags >> 22) & 1) == 0 || !this->GetStopMainSoundAfterImpact())) {
-        SetupActiveSound((int*)&self->sndHandle, (char*)((Struct_1408030b0_objectReference*)self->data.objectReference)->unkB8);
+        SetupActiveSound((int*)&self->sndHandle, (char*)((Struct_1408030b0_objectReference*)self->data.objectReference)->soundForm);
         BSSoundHandle_SetObjectToFollow((int*)&self->sndHandle, magicNode);
         BSSoundHandle_Play((int*)&self->sndHandle);
     }
@@ -3842,7 +3842,7 @@ bool Projectile::Check3DLoaded() {
     }
 
     self->ComputeLinearVelocity();
-    CombatThreatMap_AddThreat_64600(((Struct_1408030b0_DAT_143254a78*)pCombatManager)->unk28, (char*)self);
+    CombatThreatMap_AddThreat_64600(((Struct_1408030b0_DAT_143254a78*)pCombatManager)->threatMap, (char*)self);
     return true;
 }
 

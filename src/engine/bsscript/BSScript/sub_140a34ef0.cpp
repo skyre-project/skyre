@@ -15,9 +15,9 @@ namespace {
 // Struct_140a34ef0__descTable: the fields this code uses; src: SHAPE (10 accesses, class not known)
 struct Struct_140a34ef0__descTable {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long paramType;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long nextParamType;  // 18  src: GUESS (low)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140a34ef0_slots: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140a34ef0_slots {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long paramType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a34ef0_slots) == 0x10, "Struct_140a34ef0_slots layout");
 }
@@ -216,7 +216,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             argSlot = (void*)3;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
             char* slots = (char*)*(long long*)((NativeFunction3*)nativeFn)->_descTable;  // src: GUESS (low)
-            ((Struct_140a34ef0_slots*)slots)->unk08 = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argSlot, *owner);
+            ((Struct_140a34ef0_slots*)slots)->paramType = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argSlot, *owner);
             core1_tlsAllocTag = savedTag;
         } else {
             nativeFn = 0;
@@ -268,7 +268,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             argSlot = (void*)5;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 5;
             char* slots = (char*)*(long long*)((NativeFunction3*)nativeFn)->_descTable;  // src: GUESS (low)
-            ((Struct_140a34ef0_slots*)slots)->unk08 = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argSlot, *owner);
+            ((Struct_140a34ef0_slots*)slots)->paramType = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argSlot, *owner);
             core1_tlsAllocTag = savedTag;
         } else {
             nativeFn = 0;
@@ -302,8 +302,8 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
             core1_tlsAllocTag = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk08 = 3;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk18 = 5;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 3;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->nextParamType = 5;
             core1_tlsAllocTag = savedTag;
         } else {
             nativeFn = 0;
@@ -334,8 +334,8 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
             core1_tlsAllocTag = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk08 = 5;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk18 = 5;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 5;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->nextParamType = 5;
             core1_tlsAllocTag = savedTag;
         } else {
             nativeFn = 0;
@@ -369,8 +369,8 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
             core1_tlsAllocTag = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 5;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk08 = 5;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk18 = 5;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 5;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->nextParamType = 5;
             core1_tlsAllocTag = savedTag;
             *(void**)nativeFn = vtbl_1419a4830;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
@@ -400,7 +400,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
             core1_tlsAllocTag = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk08 = 3;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 3;
             core1_tlsAllocTag = savedTag;
         } else {
             nativeFn = 0;
@@ -418,7 +418,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
             core1_tlsAllocTag = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk08 = 3;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 3;
             core1_tlsAllocTag = savedTag;
         } else {
             nativeFn = 0;
@@ -444,7 +444,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
             core1_tlsAllocTag = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk08 = 5;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 5;
             core1_tlsAllocTag = savedTag;
         } else {
             nativeFn = 0;
@@ -462,7 +462,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
             core1_tlsAllocTag = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
-            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->unk08 = 5;
+            ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 5;
             core1_tlsAllocTag = savedTag;
         } else {
             nativeFn = 0;

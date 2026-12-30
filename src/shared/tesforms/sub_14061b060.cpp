@@ -17,7 +17,7 @@ namespace {
 // Struct_14061b060_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061b060_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061b060_entry) == 0x10, "Struct_14061b060_entry layout");
 }
@@ -26,11 +26,11 @@ namespace {
 // Struct_14061b060_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061b060_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int freeIndex;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061b060_self) == 0x28, "Struct_14061b060_self layout");
 }
@@ -40,29 +40,29 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14061b060(Struct_14061b060_self* self /* src: GUESS (high) */) {
-    Struct_14061b060_entry* entry = (Struct_14061b060_entry*)self->unk20;  // src: GUESS (medium) first array entry
+    Struct_14061b060_entry* entry = (Struct_14061b060_entry*)self->entries;  // src: GUESS (medium) first array entry
     if (entry) {
-        int remaining = self->unk04;  // src: GUESS (high) entry count
+        int remaining = self->capacity;  // src: GUESS (high) entry count
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk08) {
+                if (entry->next) {
                     EmptyFunction_1b3d0(entry, ((Struct_14061b060_entry_2*)entry)->unk04);
-                    entry->unk08 = 0;
+                    entry->next = 0;
                 }
                 ++entry;
             } while (remaining);
-            entry = (Struct_14061b060_entry*)self->unk20;
+            entry = (Struct_14061b060_entry*)self->entries;
         }
         // Lazily initialise the memory manager's once-flag before freeing.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        *(uint64_t*)&self->unk04 = 0;
-        self->unk20 = 0;
-        self->unk0C = 0;
+        *(uint64_t*)&self->capacity = 0;
+        self->entries = 0;
+        self->freeIndex = 0;
     } else {
-        *(uint64_t*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(uint64_t*)&self->capacity = 0;
+        self->freeIndex = 0;
     }
 }

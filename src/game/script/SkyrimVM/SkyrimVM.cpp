@@ -263,7 +263,7 @@ namespace {
 // Struct_1409dfa40_cur: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409dfa40_cur {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -290,7 +290,7 @@ namespace {
 // Struct_1409d5760_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d5760_v19 {
     unsigned char _pad_0[0x630];
-    unsigned char eventSource[0x8];  // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unk630[0x8];  // 630  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409d5760_v19) == 0x638, "Struct_1409d5760_v19 layout");
 }
@@ -299,7 +299,7 @@ namespace {
 // Struct_1409d6580_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d6580_holder {
     unsigned char _pad_0[0x630];
-    unsigned char eventSource[0x8];  // 630  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char unk630[0x8];  // 630  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409d6580_holder) == 0x638, "Struct_1409d6580_holder layout");
 }
@@ -339,7 +339,7 @@ namespace {
 // Struct_1409e3fb0_refArr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e3fb0_refArr1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stack[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e3fb0_refArr1) == 0x10, "Struct_1409e3fb0_refArr1 layout");
 }
@@ -348,7 +348,7 @@ namespace {
 // Struct_1409e3fb0_refArr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e3fb0_refArr2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stack[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e3fb0_refArr2) == 0x10, "Struct_1409e3fb0_refArr2 layout");
 }
@@ -357,7 +357,7 @@ namespace {
 // Struct_1409e3fb0_refArr3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e3fb0_refArr3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char stack[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e3fb0_refArr3) == 0x10, "Struct_1409e3fb0_refArr3 layout");
 }
@@ -647,7 +647,7 @@ namespace {
 // Struct_1409dfa40_lock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409dfa40_lock {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lockCount[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409dfa40_lock) == 0x8, "Struct_1409dfa40_lock layout");
 }
@@ -656,7 +656,7 @@ namespace {
 // Struct_1409e0ca0_watchdog_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e0ca0_watchdog_2 {
     unsigned char _pad_0[0x8798];
-    unsigned int unk8798;  // 8798
+    unsigned int suspendLock;  // 8798  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e0ca0_watchdog_2) == 0x879C, "Struct_1409e0ca0_watchdog_2 layout");
 }
@@ -684,7 +684,7 @@ namespace {
 struct Struct_1409e3fb0_entF {
     unsigned char _pad_0[0x8];
     void* objF;                        // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e3fb0_entF) == 0x18, "Struct_1409e3fb0_entF layout");
 }
@@ -694,7 +694,7 @@ namespace {
 struct Struct_1409e3fb0_entG {
     unsigned char _pad_0[0x8];
     Struct_1409e3fb0_subG* subG;       // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e3fb0_entG) == 0x18, "Struct_1409e3fb0_entG layout");
 }
@@ -1033,7 +1033,7 @@ struct Struct_1409d5760_self {
     void* unk198;                       // 198
     void* unk1A0;                       // 1A0
     unsigned char statsEventSink[0x8];          // 1A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    unsigned char __vftable_BSTSingletonSDM_[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
+    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
     unsigned char sinks[0x58];         // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
     unsigned char impl[0x8];          // 210  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SkyrimVM)
     long long saveLoadInterface;                   // 218  src: GUESS (low) (field of SkyrimVM)
@@ -1077,10 +1077,10 @@ namespace {
 // field names: those of SkyrimVM at the same offsets
 struct Struct_1409dfa40_self {
     unsigned char _pad_0[0xC8];
-    long long unkC8;  // C8
+    long long virtualMachine;  // C8  src: GUESS (medium)
     unsigned char _pad_D0[0x588];
-    unsigned char unk658[0x14];         // 658  src: SHAPE (embedded object: address only)
-    unsigned int unk66C;                // 66C
+    unsigned char lock[0x14];         // 658  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;                // 66C  src: GUESS (medium)
     unsigned char _pad_670[0x18];
     Struct_1409dfa40_base_el* frozenLock;  // 688
 };
@@ -1091,13 +1091,13 @@ namespace {
 // Struct_1409e0ca0_watchdog: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409e0ca0_watchdog {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* virtualMachine;  // 68  src: GUESS (medium)
     unsigned char _pad_70[0x24];
-    unsigned char unk94;  // 94
+    unsigned char isOverstressed;  // 94  src: GUESS (medium)
     unsigned char _pad_95[0x4B];
-    unsigned char unkE0[0x86BC];        // E0  src: SHAPE (embedded object: address only)
-    unsigned int unk879C;               // 879C
-    unsigned int unk87A0;               // 87A0
+    unsigned char logger[0x86BC];        // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int lockCount;               // 879C  src: GUESS (medium)
+    unsigned int suspendStartTime;               // 87A0  src: GUESS (medium)
     unsigned int now;               // 87A4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e0ca0_watchdog) == 0x87A8, "Struct_1409e0ca0_watchdog layout");
@@ -2512,7 +2512,7 @@ __forceinline bool ReadU32(unsigned char* stream, volatile unsigned int* out) {
 char* SkyrimVM::Construct() {
     SKD_FN(1409d5760);
     Struct_1409d5760_self* self /* src: GUESS (high) */ = (Struct_1409d5760_self*)this;
-    if ((&self->__vftable_BSTSingletonSDM_) == nullptr)
+    if ((&self->unk1B0) == nullptr)
         GameVM_pInstance = nullptr;
     else
         GameVM_pInstance = self;
@@ -2853,7 +2853,7 @@ char* SkyrimVM::Construct() {
         SkyrimVM_RegisterForAllGameEvents((long long)self);
         ((BSScript__IVirtualMachine*)(*vmSlot))->RegisterForStatsEvent(&self->statsEventSink);
         Struct_1409d5760_v19* eventHolder = (Struct_1409d5760_v19*)ScriptEventSourceHolder::GetSingleton();
-        sub_1409f3890((char*)&eventHolder->eventSource, (long long)&self->unk90);
+        sub_1409f3890((char*)&eventHolder->unk630, (long long)&self->unk90);
 
         char Buffer[1096];
         crt_sprintf_s_18990(
@@ -2967,7 +2967,7 @@ void SkyrimVM::Destruct() {
     ((void (*)(void*, void*))(*(BSScript__IVirtualMachine_vtbl**)vmRef)->UnregisterForStatsEvent)(vmRef, &(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this)));
 
     Struct_1409d6580_holder* holder = (Struct_1409d6580_holder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-    sub_1409f8f30(&holder->eventSource, &((Struct_1409d6580_this*)this)->unk90);
+    sub_1409f8f30(&holder->unk630, &((Struct_1409d6580_this*)this)->unk90);
 
     // Release each 0x18-byte entry that still holds an object, then reset the count.
     Struct_1409d6580_entries* entries = (Struct_1409d6580_entries*)this->userLogMap.entries;  // src: GUESS (medium)
@@ -4695,10 +4695,10 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
     Struct_1409dfa40_self* self /* src: GUESS (high) */ = (Struct_1409dfa40_self*)this;
     unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) saved TLS alloc tag
     core1_tlsAllocTag = 0x14;
-    Struct_1409dfa40_lock* lock = (Struct_1409dfa40_lock*)&self->unk658;  // src: GUESS (high) recursive lock
+    Struct_1409dfa40_lock* lock = (Struct_1409dfa40_lock*)&self->lock;  // src: GUESS (high) recursive lock
     BSRecursiveLock_Lock((unsigned*)lock, 0);
 
-    s64 owner = self->unkC8;  // src: GUESS (medium) VM object
+    s64 owner = self->virtualMachine;  // src: GUESS (medium) VM object
     int val = event->value;  // src: GUESS (medium) event value
     EventObj obj;  // src: GUESS (medium) stack event payload
     obj.vt = vtbl_141991d60;
@@ -4710,20 +4710,20 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
     long long* end = 0;  // src: GUESS (high) end of key table
     Struct_1409dfa40_base_el* base = self->frozenLock;  // src: GUESS (medium) key table base
     if (base) {
-        end = (long long*)base[self->unk66C].unk00;
+        end = (long long*)base[self->capacity].unk00;
         char found = 0;  // src: GUESS (high) skip-empty loop flag
         cur = (long long*)base;
         do {
             if ((unsigned long long)cur >= (unsigned long long)end) break;
-            if (((Struct_1409dfa40_cur*)cur)->unk08)
+            if (((Struct_1409dfa40_cur*)cur)->next)
                 found = 1;
             else
                 cur += 2;
         } while (!found);
-        end = (long long*)base[self->unk66C].unk00;
+        end = (long long*)base[self->capacity].unk00;
     }
     if (cur != end) {
-        Opaque_1409dfa40_limit* limit = (Opaque_1409dfa40_limit*)base[self->unk66C].unk00;  // src: GUESS (high) table end
+        Opaque_1409dfa40_limit* limit = (Opaque_1409dfa40_limit*)base[self->capacity].unk00;  // src: GUESS (high) table end
         do {
             Opaque_1409dfa40_key* key = (Opaque_1409dfa40_key*)*cur;  // src: GUESS (medium) registered key
             if (SkyrimVM_ProcessEvent_dfa40_guard > boot_tls2a08) {
@@ -4741,19 +4741,19 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
             core1_tlsAllocTag = saved;
             do {
                 cur += 2;
-            } while ((unsigned long long)cur < (unsigned long long)limit && !((Struct_1409dfa40_cur*)cur)->unk08);
+            } while ((unsigned long long)cur < (unsigned long long)limit && !((Struct_1409dfa40_cur*)cur)->next);
         } while (cur != end);
     }
     BSFixedString_Release((clib::BSFixedString*)&obj.str);
     BSScript_IFunctionArguments_dtor((void**)&obj);
     _mm_lfence();
     if (*(volatile unsigned*)lock == GetCurrentThreadId()) {
-        if (*(volatile int*)lock->unk04 == 1) {
+        if (*(volatile int*)lock->lockCount == 1) {
             *(volatile unsigned*)lock = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock->unk04);
+            _InterlockedDecrement((volatile long*)&lock->lockCount);
         }
     }
     core1_tlsAllocTag = oldTag;
@@ -4778,43 +4778,43 @@ long long SkyrimVM::ProcessEvent(PositionPlayerEvent* eventCode /* src: GUESS (m
 long long SkyrimVM::ProcessEvent(BSScript__StatsEvent* ctx /* src: GUESS (low) */) {
     SKD_FN(1409e0ca0);
     Struct_1409e0ca0_watchdog* watchdog /* src: GUESS (low) */ = (Struct_1409e0ca0_watchdog*)this;
-    BSScript__IVirtualMachine* obj = (BSScript__IVirtualMachine*)watchdog->unk68;  // src: GUESS (low)
+    BSScript__IVirtualMachine* obj = (BSScript__IVirtualMachine*)watchdog->virtualMachine;  // src: GUESS (low)
     if (ctx->suspendedStacksCount <= 0x64u) {
-        watchdog->unk94 = 0;
+        watchdog->isOverstressed = 0;
         obj->SetOverstressed(false);
-        watchdog->unk87A0 = 0;
+        watchdog->suspendStartTime = 0;
         return 0;
     }
-    watchdog->unk94 = 1;
+    watchdog->isOverstressed = 1;
     obj->SetOverstressed(true);
     SkyrimVM* self = (SkyrimVM*)((char*)watchdog - 0x1a8);
-    unsigned* lockWord = &((Struct_1409e0ca0_watchdog_2*)watchdog)->unk8798;  // src: GUESS (low)
+    unsigned* lockWord = &((Struct_1409e0ca0_watchdog_2*)watchdog)->suspendLock;  // src: GUESS (low)
     unsigned now = SkyrimVM_GetTimeIncludingMenus(self);  // src: GUESS (medium)
     bool overThreshold = false;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lockWord, 0);
-    unsigned suspendStart = watchdog->unk87A0;  // src: GUESS (medium)
+    unsigned suspendStart = watchdog->suspendStartTime;  // src: GUESS (medium)
     if (suspendStart) {
         if (suspendStart + 0x1388 < now && watchdog->now + 0xea60 < now) {
             overThreshold = true;
             watchdog->now = now;
         }
     } else {
-        watchdog->unk87A0 = now;
+        watchdog->suspendStartTime = now;
     }
     if (lockWord) {
         _mm_lfence();
         if (*lockWord == GetCurrentThreadId()) {
-            if (watchdog->unk879C == 1) {
+            if (watchdog->lockCount == 1) {
                 *lockWord = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&watchdog->unk879C, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&watchdog->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&watchdog->unk879C);
+                _InterlockedDecrement((volatile long*)&watchdog->lockCount);
             }
         }
     }
     if (overThreshold) {
-        BSScript_ErrorLogger_PostError_99d90((char*)&watchdog->unkE0, str_SuspendedStackCountIsOverOurWarningThreshold, 0);
+        BSScript_ErrorLogger_PostError_99d90((char*)&watchdog->logger, str_SuspendedStackCountIsOverOurWarningThreshold, 0);
         if (self->debugInterface) {
             SkyrimVM_Freeze(self, true);
             long long startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (medium)
@@ -5102,7 +5102,7 @@ void SkyrimVM::ClearAll() {
         if (refArr1) {
             unsigned refCount1 = (*(clib::BSTArray<void>*)(&this->queuedWaitCalls.capacity)).capacity;  // src: GUESS (medium)
             if (refCount1) {
-                RefObj** refCur1 = (RefObj**)&refArr1->unk08;  // src: GUESS (medium)
+                RefObj** refCur1 = (RefObj**)&refArr1->stack;  // src: GUESS (medium)
                 size_t remain1 = refCount1;  // src: GUESS (medium)
                 do {
                     RefObj* ref1 = *refCur1;  // src: GUESS (medium)
@@ -5121,7 +5121,7 @@ void SkyrimVM::ClearAll() {
         if (refArr2) {
             unsigned refCount2 = (*(clib::BSTArray<void>*)(&this->queuedWaitMenuModeCalls.capacity)).capacity;  // src: GUESS (medium)
             if (refCount2) {
-                RefObj** refCur2 = (RefObj**)&refArr2->unk08;  // src: GUESS (medium)
+                RefObj** refCur2 = (RefObj**)&refArr2->stack;  // src: GUESS (medium)
                 size_t remain2 = refCount2;  // src: GUESS (medium)
                 do {
                     RefObj* ref2 = *refCur2;  // src: GUESS (medium)
@@ -5140,7 +5140,7 @@ void SkyrimVM::ClearAll() {
         if (refArr3) {
             unsigned refCount3 = this->queuedWaitGameCalls.size;  // src: GUESS (medium)
             if (refCount3) {
-                RefObj** refCur3 = (RefObj**)&refArr3->unk08;  // src: GUESS (medium)
+                RefObj** refCur3 = (RefObj**)&refArr3->stack;  // src: GUESS (medium)
                 size_t remain3 = refCount3;  // src: GUESS (medium)
                 do {
                     RefObj* ref3 = *refCur3;  // src: GUESS (medium)
@@ -5289,12 +5289,12 @@ void SkyrimVM::ClearAll() {
             if (countF) {
                 do {
                     --countF;
-                    if (entF->unk10) {
+                    if (entF->next) {
                         void* objF = entF->objF;  // src: GUESS (medium)
                         if (objF) {
                             ((PolymorphicObject*)objF)->DeletingDtor(1);
                         }
-                        entF->unk10 = 0;
+                        entF->next = 0;
                         ((float (*)(...))BSFixedString_Release)((char*)entF);
                     }
                     ++entF;
@@ -5318,9 +5318,9 @@ void SkyrimVM::ClearAll() {
             if (countG) {
                 do {
                     --countG;
-                    if (entG->unk10) {
+                    if (entG->next) {
                         ((void (*)(...))EmptyFunction_f1930)((char*)entG, (char*)&entG->subG);
-                        entG->unk10 = 0;
+                        entG->next = 0;
                         Struct_1409e3fb0_subG* subG = entG->subG;  // src: GUESS (medium)
                         if (subG) {
                             if (_InterlockedExchangeAdd((volatile long*)subG, -1) == 1) {

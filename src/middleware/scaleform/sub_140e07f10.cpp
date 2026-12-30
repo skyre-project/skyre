@@ -6,14 +6,14 @@ namespace {
 // Struct_140e07f10_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e07f10_p {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
-    unsigned int unk18;                 // 18
+    unsigned int characterId;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     long long unk20;                    // 20
     long long unk28;                    // 28
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char textMatrix[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk48;                    // 48
     long long unk50;                    // 50
     long long unk58;                    // 58
@@ -30,13 +30,13 @@ extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void* sub_140e07f10(GFxStaticTextCharacterDef* self /* src: GUESS (high) */) {
     Struct_140e07f10_p* p = (Struct_140e07f10_p*)self;
     p->unk00 = GFxResource_vftable;
-    p->unk08 = 1;
+    p->refCount = 1;
     p->unk10 = 0;
-    p->unk18 = 0x40000;
+    p->characterId = 0x40000;
     p->unk00 = DAT_141a3c950;
     p->unk20 = 0;
     p->unk28 = 0;
-    GFxMatrix2D_SetIdentity(&p->unk30);
+    GFxMatrix2D_SetIdentity(&p->textMatrix);
     p->unk48 = 0;
     p->unk50 = 0;
     p->unk58 = 0;

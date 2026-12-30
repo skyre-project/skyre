@@ -12,8 +12,8 @@ namespace {
 // Struct_141101cc0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141101cc0_a1_2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char shapeTransform[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141101cc0_a1_2) == 0x58, "Struct_141101cc0_a1_2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_141101cc0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141101cc0_child {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141101cc0_child) == 0x24, "Struct_141101cc0_child layout");
 }
@@ -52,10 +52,10 @@ namespace {
 struct Struct_141101cc0_a1 {
     Struct_141101cc0_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
-    void* unk28;                        // 28
-    Struct_141101cc0_child* unk30;      // 30
+    void* childShape;                        // 28  src: GUESS (medium)
+    Struct_141101cc0_child* convexChild;      // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141101cc0_a1) == 0x38, "Struct_141101cc0_a1 layout");
 }
@@ -104,7 +104,7 @@ extern "C" hkpShape* sub_141101cc0(Struct_141101cc0_a1* shapeIn /* src: GUESS (m
     HkTransform t1;
     HkTransform t2;
 
-    switch (shapeIn->unk18) {
+    switch (shapeIn->shapeType) {
     case 0xB: {
         if (!*hkMatrix3_isApproximatelyEqual(xform, &isIdent, hkTransformIdentity, eps))
             break;
@@ -112,44 +112,44 @@ extern "C" hkpShape* sub_141101cc0(Struct_141101cc0_a1* shapeIn /* src: GUESS (m
         t1.col0 = zero;
         t1.col1 = zero;
         t1.col2 = zero;
-        t1.translation = *(__m128*)((Struct_141101cc0_a1_2*)shapeIn)->unk40;
+        t1.translation = *(__m128*)((Struct_141101cc0_a1_2*)shapeIn)->transform;
         unsigned int one = 0x3F800000;
         *(unsigned int*)&t1.col0 = one;
         *((unsigned int*)&t1.col1 + 1) = one;
         *((unsigned int*)&t1.col2 + 2) = one;
         hkTransform_setMul(&t2, xform, &t1);
         if (*hkTransform_isApproximatelyEqual((__m128*)&t2, &isIdent, hkTransformIdentity, eps)) {
-            char* child = (char*)shapeIn->unk30;
+            char* child = (char*)shapeIn->convexChild;
             hkReferencedObject_AddReference(child);
             return (hkpShape*)child;
         }
         Struct_141101cc0_p* p = (Struct_141101cc0_p*)hkThreadAlloc(0x50);
-        Struct_141101cc0_child* child = shapeIn->unk30;
-        hkpConvexTransformShapeBase_ctor((char*)p, 0xB, child->unk20, (char*)child, 1);
+        Struct_141101cc0_child* child = shapeIn->convexChild;
+        hkpConvexTransformShapeBase_ctor((char*)p, 0xB, child->radius, (char*)child, 1);
         *(void**)p = vtbl_1419e9fa8;
         *(__m128*)p->transform = _mm_and_ps(t2.translation, kMask_FFF0);
         p->unk38 = 0;
         return (hkpShape*)p;
     }
     case 0xC: {
-        hkTransform_setMul(&t1, xform, ((Struct_141101cc0_a1_2*)shapeIn)->unk40);
+        hkTransform_setMul(&t1, xform, ((Struct_141101cc0_a1_2*)shapeIn)->transform);
         if (*hkTransform_isApproximatelyEqual((__m128*)&t1, &isIdent, hkTransformIdentity, eps)) {
-            char* child = (char*)shapeIn->unk30;
+            char* child = (char*)shapeIn->convexChild;
             hkReferencedObject_AddReference(child);
             return (hkpShape*)child;
         }
         char* p = hkThreadAlloc(0x80);
-        return (hkpShape*)hkpConvexTransformShape_ctor(p, shapeIn->unk30, &t1, 1);
+        return (hkpShape*)hkpConvexTransformShape_ctor(p, shapeIn->convexChild, &t1, 1);
     }
     case 0xF: {
-        hkTransform_setMul(&t1, xform, ((Struct_141101cc0_a1_2*)shapeIn)->unk50);
+        hkTransform_setMul(&t1, xform, ((Struct_141101cc0_a1_2*)shapeIn)->shapeTransform);
         if (*hkTransform_isApproximatelyEqual((__m128*)&t1, &isIdent, hkTransformIdentity, eps)) {
-            char* child = (char*)shapeIn->unk28;
+            char* child = (char*)shapeIn->childShape;
             hkReferencedObject_AddReference(child);
             return (hkpShape*)child;
         }
         char* p = hkThreadAlloc(0x90);
-        return (hkpShape*)hkpTransformShape_ctor(p, shapeIn->unk28, &t1);
+        return (hkpShape*)hkpTransformShape_ctor(p, shapeIn->childShape, &t1);
     }
     }
 

@@ -14,7 +14,7 @@ namespace {
 // Struct_140d0fbb0_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d0fbb0_tbl_el {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];  // 20
+    unsigned char memberValue[0x10];  // 20  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d0fbb0_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d0fbb0_slot {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d0fbb0_slot_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d0fbb0_slot_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x20];  // 10
+    unsigned char firstEntry[0x20];  // 10  src: GUESS (low)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140d0fbb0_slot_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d0fbb0_slot_b {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_140d0fbb0_tbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0fbb0_tbl {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0fbb0_tbl) == 0x10, "Struct_140d0fbb0_tbl layout");
 }
@@ -62,10 +62,10 @@ namespace {
 // Struct_140d0fbb0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0fbb0_p1 {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    void* unk58;                        // 58
+    long long prototype;                    // 30  src: GUESS (medium)
+    unsigned char members[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char resolveHandler[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* watchpoints;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0fbb0_p1) == 0x60, "Struct_140d0fbb0_p1 layout");
 }
@@ -86,7 +86,7 @@ __forceinline It begin6(long long* slot) {
         if (*e != -2) break;
         i = i + 1;
         e = e + 6;
-    } while ((unsigned long long)i <= ((Struct_140d0fbb0_tbl*)tbl)->unk08);
+    } while ((unsigned long long)i <= ((Struct_140d0fbb0_tbl*)tbl)->sizeMask);
     return It{slot, i};
 }
 __forceinline It begin9(long long* slot) {
@@ -98,21 +98,21 @@ __forceinline It begin9(long long* slot) {
         if (*e != -2) break;
         i = i + 1;
         e = e + 9;
-    } while ((unsigned long long)i <= ((Struct_140d0fbb0_tbl*)tbl)->unk08);
+    } while ((unsigned long long)i <= ((Struct_140d0fbb0_tbl*)tbl)->sizeMask);
     return It{slot, i};
 }
 }
 
 extern "C" void sub_140d0fbb0(Struct_140d0fbb0_p1* owner /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
-    It it = begin6((long long*)&owner->unk38);
+    It it = begin6((long long*)&owner->members);
     for (;;) {
         Struct_140d0fbb0_tbl* tbl;
-        if (it.slot == 0 || (tbl = (Struct_140d0fbb0_tbl*)*it.slot) == 0 || *(long long*)&tbl->unk08 < it.idx)
+        if (it.slot == 0 || (tbl = (Struct_140d0fbb0_tbl*)*it.slot) == 0 || *(long long*)&tbl->sizeMask < it.idx)
             break;
-        GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor((unsigned long long)&((Struct_140d0fbb0_tbl_el*)tbl)[it.idx].unk20[0], (long long)collector);
-        long long cnt = ((Struct_140d0fbb0_slot*)(*it.slot))->unk08;
+        GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor((unsigned long long)&((Struct_140d0fbb0_tbl_el*)tbl)[it.idx].memberValue[0], (long long)collector);
+        long long cnt = ((Struct_140d0fbb0_slot*)(*it.slot))->sizeMask;
         if (it.idx <= cnt && (it.idx = it.idx + 1, (unsigned long long)it.idx <= (unsigned long long)cnt)) {
-            long long* e = (long long*)&((Struct_140d0fbb0_slot_el*)(*it.slot))[it.idx].unk10[0];
+            long long* e = (long long*)&((Struct_140d0fbb0_slot_el*)(*it.slot))[it.idx].firstEntry[0];
             do {
                 if (*e != -2) break;
                 it.idx = it.idx + 1;
@@ -121,18 +121,18 @@ extern "C" void sub_140d0fbb0(Struct_140d0fbb0_p1* owner /* src: GUESS (medium) 
         }
     }
 
-    GASFunctionRefBase_ForEachChild_GC_15850((long long)&owner->unk40, (long long)collector);
+    GASFunctionRefBase_ForEachChild_GC_15850((long long)&owner->resolveHandler, (long long)collector);
 
-    long long* slot2 = (long long*)owner->unk58;
+    long long* slot2 = (long long*)owner->watchpoints;
     It it2 = slot2 ? begin9(slot2) : It{0, 0};
     for (;;) {
         Struct_140d0fbb0_tbl* tbl;
-        if (it2.slot == 0 || (tbl = (Struct_140d0fbb0_tbl*)*it2.slot) == 0 || *(long long*)&tbl->unk08 < it2.idx)
+        if (it2.slot == 0 || (tbl = (Struct_140d0fbb0_tbl*)*it2.slot) == 0 || *(long long*)&tbl->sizeMask < it2.idx)
             break;
         long long ent = (unsigned long long)&((Struct_140d0fbb0_tbl_el_2*)tbl)[it2.idx];
         GASFunctionRefBase_ForEachChild_GC_15850(ent + 0x20, (long long)collector);
         GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(ent + 0x38, (long long)collector);
-        long long cnt = ((Struct_140d0fbb0_slot_b*)(*it2.slot))->unk08;
+        long long cnt = ((Struct_140d0fbb0_slot_b*)(*it2.slot))->sizeMask;
         if (it2.idx <= cnt && (it2.idx = it2.idx + 1, (unsigned long long)it2.idx <= (unsigned long long)cnt)) {
             long long* e = &((long long*)(*it2.slot))[(it2.idx * 9 + 2)];
             do {
@@ -143,7 +143,7 @@ extern "C" void sub_140d0fbb0(Struct_140d0fbb0_p1* owner /* src: GUESS (medium) 
         }
     }
 
-    Struct_140dc7aa0* o = (Struct_140dc7aa0*)owner->unk30;
+    Struct_140dc7aa0* o = (Struct_140dc7aa0*)owner->prototype;
     if (o != 0) {
         unsigned uv = (int)o->unk10 - 1;
         o->unk10 = uv;

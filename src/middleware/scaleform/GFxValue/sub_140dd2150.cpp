@@ -8,9 +8,9 @@ namespace {
 // Struct_140dd2150_stringContext_pContext: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140dd2150_stringContext_pContext {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* StringManager;  // 4F8  src: GUESS (low) (field of GASGlobalContext)
     unsigned char _pad_500[0x50];
-    char* unk550;  // 550
+    char* pGlobal;  // 550  src: GUESS (low) (field of GASGlobalContext)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140dd2150_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd2150_v5 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd2150_v5) == 0x28, "Struct_140dd2150_v5 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140dd2150_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd2150_v6 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd2150_v6) == 0x28, "Struct_140dd2150_v6 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140dd2150_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd2150_x {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd2150_x) == 0x28, "Struct_140dd2150_x layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140dd2150_v16: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd2150_v16 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* stringNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd2150_v16) == 0x10, "Struct_140dd2150_v16 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140dd2150_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd2150_v20 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd2150_v20) == 0x14, "Struct_140dd2150_v20 layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_140dd2150_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd2150_v21 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd2150_v21) == 0x14, "Struct_140dd2150_v21 layout");
 }
@@ -72,9 +72,9 @@ namespace {
 // Struct_140dd2150_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd2150_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140dd2150_v8) == 0x20, "Struct_140dd2150_v8 layout");
@@ -99,23 +99,23 @@ extern "C" void sub_140dd2150(GASEnvironment* environment, GASEnvironment* imeNa
     Struct_140dd2150_v21* object;
     memberValue[0] = 0;
     statusValue[0] = 0;
-    object = (Struct_140dd2150_v21*)GASStringManager_CreateConstStringNode(((Struct_140dd2150_stringContext_pContext*)(*stringContext_pContext))->unk4F8, "System", 6, 0);
-    ++object->unk10;
-    Struct_140dd2150_x* x = (Struct_140dd2150_x*)((Struct_140dd2150_stringContext_pContext*)(*stringContext_pContext))->unk550;
-    char* sub = (char*)&x->unk20;
+    object = (Struct_140dd2150_v21*)GASStringManager_CreateConstStringNode(((Struct_140dd2150_stringContext_pContext*)(*stringContext_pContext))->StringManager, "System", 6, 0);
+    ++object->refCount;
+    Struct_140dd2150_x* x = (Struct_140dd2150_x*)((Struct_140dd2150_stringContext_pContext*)(*stringContext_pContext))->pGlobal;
+    char* sub = (char*)&x->objectInterface;
     if ((*(unsigned char (**)(char*, char*, unsigned long long**, char*))(*(char**)sub + 0x58))(sub, (char*)stringContext_pContext, (unsigned long long**)&object, statusValue)) {
         Struct_140dd2150_v5* globalObject = (Struct_140dd2150_v5*)GASValue_ToObject(statusValue, (long long*)environment);
-        char* s5 = (char*)&globalObject->unk20;
+        char* s5 = (char*)&globalObject->objectInterface;
         if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)s5 + 0x58))(s5, (char*)stringContext_pContext, (char*)*stringContext_pContext + 0xC0, memberValue)) {
             Struct_140dd2150_v6* imeObject = (Struct_140dd2150_v6*)GASValue_ToObject(memberValue, (long long*)environment);
             if (imeObject) {
-                char* pthis = (char*)&imeObject->unk20;
+                char* pthis = (char*)&imeObject->objectInterface;
                 if (pthis) {
                     Struct_140dd2150_v8* vftable = (Struct_140dd2150_v8*)imeName->__vftable;
-                    if (vftable->unk18) {
+                    if (vftable->length) {
                         buffer[0] = 5;
-                        ((Struct_140dd2150_v16*)buffer)->unk08 = (char*)vftable;
-                        ++vftable->unk10;
+                        ((Struct_140dd2150_v16*)buffer)->stringNode = (char*)vftable;
+                        ++vftable->refCount;
                         *(long long*)&environment->Stack += 0x20;
                         char* stack = (char*)environment->Stack;
                         if ((unsigned long long)stack >= environment->Stack_pPageEnd) {
@@ -134,10 +134,10 @@ extern "C" void sub_140dd2150(GASEnvironment* environment, GASEnvironment* imeNa
                         stack->valueType = 1;
                     }
                     int firstArgBottomIndex = (int)(((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + (environment->Stack_Pages_Size << 5) - 0x20;
-                    constStringNode = (Struct_140dd2150_v20*)GASStringManager_CreateConstStringNode(((Struct_140dd2150_stringContext_pContext*)(*stringContext_pContext))->unk4F8, "onSetConversionStatus", 0x15, 0);
-                    ++constStringNode->unk10;
+                    constStringNode = (Struct_140dd2150_v20*)GASStringManager_CreateConstStringNode(((Struct_140dd2150_stringContext_pContext*)(*stringContext_pContext))->StringManager, "onSetConversionStatus", 0x15, 0);
+                    ++constStringNode->refCount;
                     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, (unsigned long long**)&constStringNode, 1, firstArgBottomIndex);
-                    if (--constStringNode->unk10 == 0)
+                    if (--constStringNode->refCount == 0)
                         GASStringNode_ReleaseNode((Obj*)constStringNode);
                     GASValue_dtor((char*)environment->Stack);
                     *(long long*)&environment->Stack -= 0x20;
@@ -147,7 +147,7 @@ extern "C" void sub_140dd2150(GASEnvironment* environment, GASEnvironment* imeNa
             }
         }
     }
-    if (--object->unk10 == 0)
+    if (--object->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)object);
     GASValue_dtor(statusValue);
     GASValue_dtor(memberValue);

@@ -46,7 +46,7 @@ namespace {
 // Struct_140af6700_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af6700_unk00 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -90,7 +90,7 @@ namespace {
 // Struct_140af6700_rbase2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af6700_rbase2 {
     unsigned char _pad_0[0x2];
-    short unk02;  // 02
+    short transitionIndex;  // 02  src: GUESS (medium)
 };
 }
 
@@ -106,7 +106,7 @@ namespace {
 struct Struct_140af6700_data_b {
     unsigned char _pad_0[0x10];
     int unk10;                          // 10
-    unsigned char unk14;                // 14
+    unsigned char isKeepPrevious;                // 14  src: GUESS (low)
     unsigned char unk15;                // 15
 };
 }
@@ -115,7 +115,7 @@ namespace {
 // Struct_140af6700_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af6700_rec {
     unsigned char _pad_0[0x10];
-    short unk10;  // 10
+    short transitionRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af6700_rec) == 0x12, "Struct_140af6700_rec layout");
 }
@@ -123,7 +123,7 @@ static_assert(sizeof(Struct_140af6700_rec) == 0x12, "Struct_140af6700_rec layout
 namespace {
 // Struct_140af6700_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af6700_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char transition[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_140af6700_data_el) == 0x28, "Struct_140af6700_data_el layout");
@@ -133,7 +133,7 @@ namespace {
 // Struct_140af6700_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af6700_data {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateId;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af6700_data) == 0x10, "Struct_140af6700_data layout");
 }
@@ -142,8 +142,8 @@ namespace {
 // Struct_140af6700_e12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af6700_e12 {
     unsigned char _pad_0[0x40];
-    short unk40;                        // 40
-    unsigned char unk42;                // 42
+    short priority;                        // 40  src: GUESS (medium)
+    unsigned char transitionFlags;                // 42  src: GUESS (medium)
     unsigned char _pad_43[0x1];
 };
 static_assert(sizeof(Struct_140af6700_e12) == 0x44, "Struct_140af6700_e12 layout");
@@ -153,7 +153,7 @@ namespace {
 // Struct_140af6700_e3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af6700_e3 {
     unsigned char _pad_0[0x40];
-    short unk40;  // 40
+    short priority;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af6700_e3) == 0x42, "Struct_140af6700_e3 layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_140af6700_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af6700_e {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char transitionFlags;  // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af6700_e) == 0x43, "Struct_140af6700_e layout");
 }
@@ -171,7 +171,7 @@ namespace {
 // Struct_140af6700_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140af6700_e2 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long transitionEffect;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af6700_e2) == 0x28, "Struct_140af6700_e2 layout");
 }
@@ -232,37 +232,37 @@ __forceinline char* entryOf(char* self, char* graph, short* rec) {
 
 __forceinline bool keepPrevOf(char* self, int p4, char* e) {
     if (p4 == -1 || p4 != ((hkbStateMachine*)self)->returnToPreviousStateEventID || ((Struct_keepPrevOf_a2*)e)->unk34 != ((hkbStateMachine*)self)->previousStateID ||
-        ((hkbStateMachine*)self)->previousStateID == ((hkbStateMachine*)self)->currentStateID || (((Struct_140af6700_e*)e)->unk42 & 0x40) != 0)
+        ((hkbStateMachine*)self)->previousStateID == ((hkbStateMachine*)self)->currentStateID || (((Struct_140af6700_e*)e)->transitionFlags & 0x40) != 0)
         return false;
     return true;
 }
 }  // namespace
 
 extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* ctx /* src: GUESS (medium) */, Arr16* buf /* src: GUESS (low) */, int eventKey /* src: GUESS (medium) */, char recomputeKeep /* src: GUESS (medium) */, char keepPrevFlag /* src: GUESS (medium) */) {
-    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af6700_unk00*)ctx->unk00)->unk58;
+    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af6700_unk00*)ctx->unk00)->behaviorGraph;
     if (*(char*)&self->isActive == 0) {
         if (recomputeKeep == 0) {
             char* e = entryOf((char*)self, (char*)graph, (short*)buf->data);
             keepPrevFlag = keepPrevOf((char*)self, eventKey, e) ? 1 : 0;
         }
-        hkbStateMachine_setStateInternal((char*)self, ((Struct_140af6700_data*)buf->data)->unk0C, (unsigned long long)(unsigned char)keepPrevFlag, (void**)ctx, false);
+        hkbStateMachine_setStateInternal((char*)self, ((Struct_140af6700_data*)buf->data)->stateId, (unsigned long long)(unsigned char)keepPrevFlag, (void**)ctx, false);
         return;
     }
 
     if (self->delayedTransitions.size < 1) {
         if (0 < self->activeTransitions.size) {
-            Struct_140af6700_rec* rec = (Struct_140af6700_rec*)((Struct_140af6700_data_el*)self->activeTransitions.data)[(long long)(self->activeTransitions.size - 1)].unk00;
+            Struct_140af6700_rec* rec = (Struct_140af6700_rec*)((Struct_140af6700_data_el*)self->activeTransitions.data)[(long long)(self->activeTransitions.size - 1)].transition;
             if (rec != 0) {
-                Struct_140af6700_e12* e12 = (Struct_140af6700_e12*)entryOf((char*)self, (char*)graph, &rec->unk10);
-                if ((e12->unk42 & 4) != 0) return;
+                Struct_140af6700_e12* e12 = (Struct_140af6700_e12*)entryOf((char*)self, (char*)graph, &rec->transitionRef);
+                if ((e12->transitionFlags & 4) != 0) return;
                 Struct_140af6700_e3* e3 = (Struct_140af6700_e3*)entryOf((char*)self, (char*)graph, (short*)buf->data);
-                if (e3->unk40 < e12->unk40) return;
+                if (e3->priority < e12->priority) return;
             }
         }
     } else {
         Struct_140af6700_e12* e12 = (Struct_140af6700_e12*)entryOf((char*)self, (char*)graph, (short*)self->delayedTransitions.data);
         Struct_140af6700_e3* e3 = (Struct_140af6700_e3*)entryOf((char*)self, (char*)graph, (short*)buf->data);
-        bool bVar = e3->unk40 < e12->unk40;
+        bool bVar = e3->priority < e12->priority;
         int n = hkMapBase_getSizeInBytesFor(self->delayedTransitions.size);
         int local40 = n;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -282,7 +282,7 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* ctx /* sr
                 do {
                     char* base = (char*)self->delayedTransitions.data;
                     Struct_140af6700_e* e = (Struct_140af6700_e*)entryOf((char*)self, (char*)graph, (short*)(base + ofs));
-                    if ((e->unk42 & 8) != 0) {
+                    if ((e->transitionFlags & 8) != 0) {
                         bVar = true;
                         goto cleanup;
                     }
@@ -353,14 +353,14 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* ctx /* sr
                 flags = (char*)self->wildcardTransitionFlags.data;
             else
                 flags = (char*)self->transitionFlags.data;
-            if ((*(unsigned short*)&e->unk42 & 2) == 0 ||
-                (*(unsigned char*)(((Struct_140af6700_rbase2*)((char*)rbase2 + ofs))->unk02 + flags) & 2) != 0) {
+            if ((*(unsigned short*)&e->transitionFlags & 2) == 0 ||
+                (*(unsigned char*)(((Struct_140af6700_rbase2*)((char*)rbase2 + ofs))->transitionIndex + flags) & 2) != 0) {
                 bool fire = false;
-                if ((*(unsigned short*)&e->unk42 & 0x4000) == 0) {
+                if ((*(unsigned short*)&e->transitionFlags & 0x4000) == 0) {
                     fire = true;
                 } else if (st->unk4D == 0) {
                     Struct_140af6700_e2* e2 = (Struct_140af6700_e2*)entryOf((char*)self, (char*)graph, (short*)(rbase2 + ofs + 6));
-                    if (hkbStateMachine_isTransitionInAbutmentRange((char*)self, st, e2->unk20) != 0) fire = true;
+                    if (hkbStateMachine_isTransitionInAbutmentRange((char*)self, st, e2->transitionEffect) != 0) fire = true;
                 }
                 if (fire) {
                     unsigned char keep = keepPrevOf((char*)self, eventKey, (char*)e) ? 1 : 0;
@@ -418,7 +418,7 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* ctx /* sr
             }
             k++;
             sofs += 0x10;
-            ((Struct_140af6700_data_b*)((char*)pend->data + dofs))->unk14 = flag;
+            ((Struct_140af6700_data_b*)((char*)pend->data + dofs))->isKeepPrevious = flag;
             ((Struct_140af6700_data_b*)((char*)pend->data + dofs))->unk15 = 1;
             ((Struct_140af6700_data_b*)((char*)pend->data + dofs))->unk10 = 0;
             dofs += 0x18;

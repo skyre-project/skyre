@@ -16,7 +16,7 @@ namespace {
 // Struct_1401f03b0_unk08: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1401f03b0_unk08 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -75,17 +75,17 @@ struct Item {
 namespace {
 // Struct_1401f03b0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f03b0_cur {
-    void* unk00;                        // 00
+    void* faction;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int fightReaction;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f03b0_cur) == 0x10, "Struct_1401f03b0_cur layout");
 }
 namespace {
 // Struct_1401f03b0_tail: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f03b0_tail {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* reaction;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f03b0_tail) == 0x10, "Struct_1401f03b0_tail layout");
 }
@@ -227,11 +227,11 @@ void* TESReactionForm::SetFightReaction(TESFaction* key /* src: GUESS (medium) *
                 Struct_1401f03b0_cur* cur = (Struct_1401f03b0_cur*)*slot;  // src: GUESS (low)
                 if (!cur)
                     break;
-                if (cur->unk00 == (void*)key) {
-                    cur->unk0C = value;
+                if (cur->faction == (void*)key) {
+                    cur->fightReaction = value;
                     goto LABEL_19;
                 }
-                slot = (void**)((Struct_1401f03b0_tail*)slot)->unk08;
+                slot = (void**)((Struct_1401f03b0_tail*)slot)->next;
             } while (slot);
         }
         if (value) {
@@ -241,23 +241,23 @@ void* TESReactionForm::SetFightReaction(TESFaction* key /* src: GUESS (medium) *
             newNode = slot;
             *slot = key;
             ((Struct_1401f03b0_cur*)slot)->unk08 = 0;
-            ((Struct_1401f03b0_cur*)slot)->unk0C = value;
-            for (node = (void**)tail->unk08; node; node = (void**)((Struct_1401f03b0_unk08*)node)->unk08)
+            ((Struct_1401f03b0_cur*)slot)->fightReaction = value;
+            for (node = (void**)tail->next; node; node = (void**)((Struct_1401f03b0_unk08*)node)->next)
                 tail = (Struct_1401f03b0_tail*)node;
-            if (tail->unk00) {
+            if (tail->reaction) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 slot = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
                 if (slot) {
                     *slot = newNode;
-                    ((Struct_1401f03b0_tail*)slot)->unk08 = 0;
-                    tail->unk08 = slot;
+                    ((Struct_1401f03b0_tail*)slot)->next = 0;
+                    tail->next = slot;
                 } else {
                     slot = 0;
-                    tail->unk08 = 0;
+                    tail->next = 0;
                 }
             } else {
-                tail->unk00 = slot;
+                tail->reaction = slot;
             }
         }
     }

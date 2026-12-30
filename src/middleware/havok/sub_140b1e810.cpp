@@ -9,7 +9,7 @@ namespace {
 // Struct_140b1e810_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b1e810_unk18 {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char sweptTransform[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1e810_unk18) == 0x158, "Struct_140b1e810_unk18 layout");
 }
@@ -17,15 +17,15 @@ static_assert(sizeof(Struct_140b1e810_unk18) == 0x158, "Struct_140b1e810_unk18 l
 namespace {
 // Struct_140b1e810_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1e810_a2 {
-    float unk00;  // 00
+    float diagonalX;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    float unk14;                        // 14
+    unsigned char columnY[0x4];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float diagonalY;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    float unk28;                        // 28
+    unsigned char columnZ[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float diagonalZ;                        // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1e810_a2) == 0x38, "Struct_140b1e810_a2 layout");
 }
@@ -67,18 +67,18 @@ extern "C" void sub_140b1e810(Struct_140afbaa0* handle /* src: GUESS (low) */, S
                 hkpWorld_lock(rb);
                 float f = hkpWorld_getCurrentPsiTime(rb);
                 float s = f + t;
-                ((void (*)(char*, float, void*))hkSweepTransformUtil_lerp2_AtOffset_0x60)((char*)((Struct_140b1e810_unk18*)handle->unk18)->unk150, s, w);
+                ((void (*)(char*, float, void*))hkSweepTransformUtil_lerp2_AtOffset_0x60)((char*)((Struct_140b1e810_unk18*)handle->unk18)->sweptTransform, s, w);
                 hkpWorld_unlock(rb);
             }
             hkTransform_setMul(worldFromHandle, w, v);
         }
     } else {
-        *(__m128*)&worldFromHandle->unk00 = _mm_setzero_ps();
-        *(__m128*)&worldFromHandle->unk10 = _mm_setzero_ps();
-        *(__m128*)&worldFromHandle->unk20 = _mm_setzero_ps();
-        worldFromHandle->unk00 = 1.0f;
-        worldFromHandle->unk14 = 1.0f;
-        worldFromHandle->unk28 = 1.0f;
-        *(__m128*)&worldFromHandle->unk30 = _mm_setzero_ps();
+        *(__m128*)&worldFromHandle->diagonalX = _mm_setzero_ps();
+        *(__m128*)&worldFromHandle->columnY = _mm_setzero_ps();
+        *(__m128*)&worldFromHandle->columnZ = _mm_setzero_ps();
+        worldFromHandle->diagonalX = 1.0f;
+        worldFromHandle->diagonalY = 1.0f;
+        worldFromHandle->diagonalZ = 1.0f;
+        *(__m128*)&worldFromHandle->translation = _mm_setzero_ps();
     }
 }

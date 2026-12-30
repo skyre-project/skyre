@@ -9,11 +9,11 @@
 namespace {
 // Struct_140cea5b0_bucket: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140cea5b0_bucket {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
+    char* head;                        // 00  src: GUESS (medium)
+    char* currentPage;                        // 08  src: GUESS (medium)
+    int freeBlockCount;                          // 10  src: GUESS (medium)
+    int usedBlockCount;                          // 14  src: GUESS (medium)
+    int pageBytes;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x24];        // 1C
 };
 }
@@ -21,7 +21,7 @@ struct Struct_140cea5b0_bucket {
 namespace {
 // Struct_140cea5b0_this_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cea5b0_this_el {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
+    unsigned char pool[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x40];
 };
 static_assert(sizeof(Struct_140cea5b0_this_el) == 0x48, "Struct_140cea5b0_this_el layout");
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140cea5b0_unk00) == 0x10, "Struct_140cea5b0_unk00 la
 namespace {
 // Struct_140cea5b0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cea5b0_slot {
-    void* unk00;                        // 00
+    void* block;                        // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cea5b0_slot) == 0x8, "Struct_140cea5b0_slot layout");
 }
@@ -59,12 +59,12 @@ struct Opaque_140cea5b0_p;
 namespace {
 // Struct_140cea5b0_page: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cea5b0_page {
-    Struct_140cea5b0_unk00* unk00;                        // 00
-    void* unk08;                        // 08
+    Struct_140cea5b0_unk00* prev;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
-    unsigned short unk1C;               // 1C
+    unsigned short blockCapacity;               // 18  src: GUESS (medium)
+    unsigned short freeBlockCount;               // 1A  src: GUESS (medium)
+    unsigned short blockSize;               // 1C  src: GUESS (medium)
     unsigned char _pad_1E[0x2];
 };
 static_assert(sizeof(Struct_140cea5b0_page) == 0x20, "Struct_140cea5b0_page layout");
@@ -165,30 +165,30 @@ void BSSmallBlockAllocator::GetMemoryStats(MemoryStats* stats__p /* src: GUESS (
 void BSSmallBlockAllocator::DeallocateAlignImpl(void* slot__p /* src: GUESS (high) */) {
     SKD_FN(140cea5b0);
     Struct_140cea5b0_slot* slot = (Struct_140cea5b0_slot*)slot__p;
-  Opaque_140cea5b0_p* p = (Opaque_140cea5b0_p*)slot->unk00;  // src: GUESS (high) block being freed
+  Opaque_140cea5b0_p* p = (Opaque_140cea5b0_p*)slot->block;  // src: GUESS (high) block being freed
   unsigned long long base = (unsigned long long)this->allocBase;  // src: GUESS (medium) arena base
   unsigned long long chunk = base + (((unsigned long long)p - base) & 0xFFFFFFFFFFE00000ull);  // src: GUESS (medium) 2MB chunk containing p
   Struct_140cea5b0_page* page = &((Struct_140cea5b0_page*)chunk)[(((long long)((long long)p - (long long)chunk) >> 13) + 0xFF00)];  // src: GUESS (medium) page descriptor
-  char* bucket = (char*)((Struct_140cea5b0_this_el*)this)[((unsigned long long)page->unk1C >> 3)].unk00;  // src: GUESS (medium) size-class bucket
+  char* bucket = (char*)((Struct_140cea5b0_this_el*)this)[((unsigned long long)page->blockSize >> 3)].pool;  // src: GUESS (medium) size-class bucket
   LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)(bucket - 0x20);  // src: GUESS (medium) bucket lock
   EnterCriticalSection(cs);
   bool freed = BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(bucket - 0x40, page, p);  // src: GUESS (medium) true when page became fully free
   if (freed) {
-    char* next = (char*)page->unk08;  // src: GUESS (medium) next page in circular list
+    char* next = (char*)page->next;  // src: GUESS (medium) next page in circular list
     if (next == (char*)page) {
-      ((Struct_140cea5b0_bucket*)bucket)[-1].unk00 = 0;
+      ((Struct_140cea5b0_bucket*)bucket)[-1].head = 0;
     } else {
-      if ((char*)page == ((Struct_140cea5b0_bucket*)bucket)[-1].unk00) *(char**)(bucket - 0x40) = next;
-      *(char**)next = (char*)page->unk00;
-      page->unk00->unk08 = next;
+      if ((char*)page == ((Struct_140cea5b0_bucket*)bucket)[-1].head) *(char**)(bucket - 0x40) = next;
+      *(char**)next = (char*)page->prev;
+      page->prev->unk08 = next;
     }
-    if ((char*)page == ((Struct_140cea5b0_bucket*)bucket)[-1].unk08) *(char**)(bucket - 0x38) = 0;
-    int n = page->unk1A;  // src: GUESS (low) block count of page
-    ((Struct_140cea5b0_bucket*)bucket)[-1].unk10 -= n;
-    ((Struct_140cea5b0_bucket*)bucket)[-1].unk14 += n - page->unk18;
-    ((Struct_140cea5b0_bucket*)bucket)[-1].unk18 -= 0x2000;
-    page->unk08 = 0;
-    page->unk00 = 0;
+    if ((char*)page == ((Struct_140cea5b0_bucket*)bucket)[-1].currentPage) *(char**)(bucket - 0x38) = 0;
+    int n = page->freeBlockCount;  // src: GUESS (low) block count of page
+    ((Struct_140cea5b0_bucket*)bucket)[-1].freeBlockCount -= n;
+    ((Struct_140cea5b0_bucket*)bucket)[-1].usedBlockCount += n - page->blockCapacity;
+    ((Struct_140cea5b0_bucket*)bucket)[-1].pageBytes -= 0x2000;
+    page->next = 0;
+    page->prev = 0;
   }
   if (cs) LeaveCriticalSection(cs);
   if (freed) {
@@ -198,7 +198,7 @@ void BSSmallBlockAllocator::DeallocateAlignImpl(void* slot__p /* src: GUESS (hig
     this->PopUnusedBlockPages();
     if (hcs) LeaveCriticalSection(hcs);
   }
-  slot->unk00 = 0;
+  slot->block = 0;
 }
 
 // sub_140ceb0c0  name: BSSmallBlockAllocator::~BSSmallBlockAllocator  // src: COMMONLIB (vtable slot 0x0: ~BSSmallBlockAllocator() override)

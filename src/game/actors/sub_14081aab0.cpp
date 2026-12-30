@@ -18,7 +18,7 @@ namespace {
 // Struct_14081aab0_recordList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081aab0_recordList {
     unsigned char _pad_0[0x8];
-    Struct_14081aab0_unk08_el* unk08;  // 08
+    Struct_14081aab0_unk08_el* records;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_14081aab0_outData) == 0x18, "Struct_14081aab0_outDat
 namespace {
 // Struct_14081aab0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14081aab0_record {
-    unsigned int unk00;  // 00
+    unsigned int actorHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x3C];
     unsigned int unk40;                 // 40
     unsigned int unk44;                 // 44
@@ -49,7 +49,7 @@ struct Struct_14081aab0_record {
     unsigned char _pad_4C[0x4];
     unsigned long long unk50;  // 50
     unsigned char _pad_58[0x30];
-    float unk88;  // 88
+    float timeStamp;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_14081aab0_record) == 0x90, "Struct_14081aab0_record layout");
@@ -67,14 +67,14 @@ extern "C" char sub_14081aab0(Struct_14081aab0_recordList* recordList /* src: GU
         return 0;
     unsigned key = *handlePtr;  // src: GUESS (medium)
     while (1) {
-        record = (Struct_14081aab0_record*)(recordList->unk08)[index].unk00;
-        if (record->unk00 == key)
+        record = (Struct_14081aab0_record*)(recordList->records)[index].unk00;
+        if (record->actorHandle == key)
             break;
         if (++index >= count)
             return 0;
     }
     // record age at +0x88 must be within maxAge
-    if (!record || (float)(AITimer_fTimer - record->unk88) >= maxAge)
+    if (!record || (float)(AITimer_fTimer - record->timeStamp) >= maxAge)
         return 0;
     outData->unk00 = record->unk40;
     outData->unk04 = record->unk44;

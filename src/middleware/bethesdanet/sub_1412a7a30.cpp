@@ -8,8 +8,8 @@ struct Struct_1412a7a30_a2 {
     unsigned char _pad_0[0x8];
     void* ownedValue;                        // 08  src: GUESS (low)
     void* delFn;                        // 10  src: GUESS (low)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x1DA0];        // 78  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x1DA0];        // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk1E18;              // 1E18
     unsigned char _pad_1E19[0x7];
 };
@@ -20,10 +20,10 @@ namespace {
 // Struct_1412a7a30_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a7a30_d {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x1DA0];        // 78  src: SHAPE (embedded object: address only)
+    void* callable;                        // 08  src: GUESS (medium)
+    void* destroyFn;                        // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x1DA0];        // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk1E18;              // 1E18
     unsigned char _pad_1E19[0x7];
 };
@@ -52,16 +52,16 @@ struct OutGuard {
 extern "C" long long* sub_1412a7a30(long long* out /* src: GUESS (medium) */, Struct_1412a7a30_a2* source /* src: GUESS (medium) */) {
     Struct_1412a7a30_d* d = (Struct_1412a7a30_d*)g_bnet_ModDetails_dtor_pItem(0x1E20u);
     d->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdA;
-    d->unk08 = 0;
-    d->unk10 = 0;
-    if ((char*)&d->unk08 != (char*)&source->ownedValue) {
+    d->callable = 0;
+    d->destroyFn = 0;
+    if ((char*)&d->callable != (char*)&source->ownedValue) {
         void* src = source->ownedValue;
-        if (src && src == (char*)&source->unk18) {
+        if (src && src == (char*)&source->inlineStorage) {
             {
                 OutGuard g;
                 void* obj = src;
-                long long r = (*(long long (**)(void*, void*, void*, unsigned int))(*(char**)obj + 0x18))(obj, &g, &d->unk18, 0x60u);
-                bnet_std_Functional_assign_acb10(&d->unk08, (void*)r);
+                long long r = (*(long long (**)(void*, void*, void*, unsigned int))(*(char**)obj + 0x18))(obj, &g, &d->inlineStorage, 0x60u);
+                bnet_std_Functional_assign_acb10(&d->callable, (void*)r);
             }
             DelFn delFn = (DelFn)source->delFn;
             source->delFn = 0;
@@ -72,10 +72,10 @@ extern "C" long long* sub_1412a7a30(long long* out /* src: GUESS (medium) */, St
             if (delFn)
                 delFn(0);
         } else {
-            bnet_std_Functional_assign_acb10(&d->unk08, &source->ownedValue);
+            bnet_std_Functional_assign_acb10(&d->callable, &source->ownedValue);
         }
     }
-    bnet_DocumentsParams_ctor(&d->unk78, &source->unk78);
+    bnet_DocumentsParams_ctor(&d->params, &source->params);
     d->unk1E18 = source->unk1E18;
     d->unk00 = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdAllocator_bnet;
     *(void**)out = d;

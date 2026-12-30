@@ -14,18 +14,18 @@ namespace {
 // Struct_1411a7d60_png: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a7d60_png {
     unsigned char _pad_0[0x158];
-    unsigned long long unk158;          // 158
+    unsigned long long nextIn;          // 158  src: GUESS (medium)
     int availIn;                         // 160  src: GUESS (low)
     unsigned char _pad_164[0x4];
-    unsigned long long unk168;          // 168
+    unsigned long long nextOut;          // 168  src: GUESS (medium)
     unsigned int availOut;                // 170  src: GUESS (low)
     unsigned char _pad_174[0x4];
     void* message;  // 178  src: GUESS (low)
     unsigned char _pad_180[0x30];
-    void* unk1B0;                       // 1B0
-    long long unk1B8;                   // 1B8
+    void* zBuffer;                       // 1B0  src: GUESS (medium)
+    long long zBufferSize;                   // 1B8  src: GUESS (medium)
     unsigned char _pad_1C0[0x8C];
-    unsigned char unk24C[0x1];  // 24C only its address is used: extent unknown
+    unsigned char chunkName[0x1];  // 24C only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a7d60_png) == 0x250, "Struct_1411a7d60_png layout");
 }
@@ -55,23 +55,23 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
         *newlength = prefix;
         return text;
     }
-    png->unk158 = prefix + (long long)text;
+    png->nextIn = prefix + (long long)text;
     outLen = 0;
     int availIn = (int)chunklen - (int)prefix;  // src: GUESS (medium) bytes left after the prefix
     png->availIn = availIn;
     outBuf = 0;
-    png->unk168 = (unsigned long long)png->unk1B0;
-    png->availOut = *(unsigned int*)&png->unk1B8;
+    png->nextOut = (unsigned long long)png->zBuffer;
+    png->availOut = *(unsigned int*)&png->zBufferSize;
     if (availIn == 0) {
         goto L8025;
     }
     do {
-        inflateRet = inflate_95710(&png->unk158, 1);
+        inflateRet = inflate_95710(&png->nextIn, 1);
         if (1 < inflateRet) {
             msg = (const char*)png->message;
             if (msg == 0) msg = "Error decoding compressed text";
             png_warning_a16f0((PngReadContext*)png, msg);
-            inflateReset(&png->unk158);
+            inflateReset(&png->nextIn);
             png->availIn = 0;
             if (outBuf == 0) {
                 outLen = prefix + 0x20;
@@ -93,16 +93,16 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
         if (availOut == 0 || inflateRet == 1) {
             char* newBuf;  // src: GUESS (medium) replacement buffer
             if (outBuf == 0) {
-                outLen = (prefix - availOut) + png->unk1B8;
+                outLen = (prefix - availOut) + png->zBufferSize;
                 newBuf = (char*)png_malloc_warn(png, (int)outLen + 1);
                 if (newBuf == 0) {
                     png_free(png, text);
                     png_error((PngReadContext*)png, "Not enough memory to decompress chunk.");
                 }
-                memcpy(newBuf + prefix, png->unk1B0, outLen - prefix);
+                memcpy(newBuf + prefix, png->zBuffer, outLen - prefix);
                 memcpy(newBuf, text, prefix);
             } else {
-                newBuf = (char*)png_malloc_warn(png, *(int*)&png->unk1B8 + 1 + ((int)outLen - availOut));
+                newBuf = (char*)png_malloc_warn(png, *(int*)&png->zBufferSize + 1 + ((int)outLen - availOut));
                 if (newBuf == 0) {
                     png_free(png, outBuf);  // src: GUESS (low)
                     png_free(png, text);
@@ -110,14 +110,14 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
                 }
                 memcpy(newBuf, outBuf, outLen);
                 png_free(png, outBuf);  // src: GUESS (low)
-                memcpy(newBuf + outLen, png->unk1B0, png->unk1B8 - (unsigned long long)png->availOut);
-                outLen = outLen + (png->unk1B8 - (unsigned long long)png->availOut);
+                memcpy(newBuf + outLen, png->zBuffer, png->zBufferSize - (unsigned long long)png->availOut);
+                outLen = outLen + (png->zBufferSize - (unsigned long long)png->availOut);
             }
             newBuf[outLen] = 0;
             outBuf = newBuf;
             if (inflateRet == 1) goto L8093;
-            png->unk168 = (unsigned long long)png->unk1B0;
-            png->availOut = *(unsigned int*)&png->unk1B8;
+            png->nextOut = (unsigned long long)png->zBuffer;
+            png->availOut = *(unsigned int*)&png->zBufferSize;
         }
     } while (png->availIn != 0);
     if (inflateRet == 1) goto L8093;
@@ -131,7 +131,7 @@ extern "C" void* sub_1411a7d60(Struct_1411a7d60_png* png /* src: GUESS (high) */
 L8025:
     msg = "Incomplete compressed datastream in %s chunk";
 Lreport:
-    crt_sprintf(errbuf, msg, (char*)&png->unk24C);
+    crt_sprintf(errbuf, msg, (char*)&png->chunkName);
     png_warning_a16f0((PngReadContext*)png, errbuf);
     if (outBuf == 0) {
         outBuf = (char*)png_malloc_warn(png, (int)prefix + 1);  // src: GUESS (low)
@@ -144,7 +144,7 @@ Lreport:
     outBuf[prefix] = 0;
     outLen = prefix;
 L8093:
-    inflateReset(&png->unk158);
+    inflateReset(&png->nextIn);
     png->availIn = 0;
     png_free(png, text);
     *newlength = outLen;

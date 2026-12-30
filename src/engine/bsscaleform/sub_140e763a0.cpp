@@ -12,7 +12,7 @@ namespace {
 // Struct_140e763a0_p0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e763a0_p0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e763a0_p0) == 0x10, "Struct_140e763a0_p0 layout");
 }
@@ -23,7 +23,7 @@ struct Struct_140e763a0_g {
     unsigned char _pad_0[0x2];
     unsigned short adv;               // 02  src: GUESS (low)
     unsigned short glyphWord;               // 04  src: GUESS (low)
-    unsigned char unk06;                // 06
+    unsigned char glyphFlags;                // 06  src: GUESS (medium)
     unsigned char _pad_7[0x1];
 };
 static_assert(sizeof(Struct_140e763a0_g) == 0x8, "Struct_140e763a0_g layout");
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_140e763a0_g) == 0x8, "Struct_140e763a0_g layout");
 namespace {
 // Struct_140e763a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e763a0_arr {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long lines;           // 00  src: GUESS (medium)
+    unsigned long long lineCount;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e763a0_arr) == 0x10, "Struct_140e763a0_arr layout");
 }
@@ -158,7 +158,7 @@ LABEL_2:
     uint64_t startPos = it.startPos;
 
     while (true) {
-        bool done = (curIdx >= ((Struct_140e763a0_p0*)it.p0)->unk08) || (remLen == 0);
+        bool done = (curIdx >= ((Struct_140e763a0_p0*)it.p0)->count) || (remLen == 0);
         if (done)
             return done;
 
@@ -177,8 +177,8 @@ LABEL_2:
         float prevY2 = 0.0f;
         int64_t curRem = remLen;
 
-        while (arr && (uint64_t)lineIdx < arr->unk08 && (int32_t)lineIdx >= 0 && curRem != 0) {
-            Struct_140e087c0* line = (Struct_140e087c0*)((uintptr_t*)arr->unk00)[lineIdx];
+        while (arr && (uint64_t)lineIdx < arr->lineCount && (int32_t)lineIdx >= 0 && curRem != 0) {
+            Struct_140e087c0* line = (Struct_140e087c0*)((uintptr_t*)arr->lines)[lineIdx];
             uint32_t cval = GFxTextLineBuffer_GetVScrollOffsetInTwips((const Container*)lineContainer);
             if (Scaleform_Render_Text_LineBuffer_IsLineVisible(lineContainer, lineIdx, -(float)cval)) {
                 uint32_t flags0 = line->unk00;
@@ -316,7 +316,7 @@ LABEL_2:
                         break;
                     if ((uint64_t)gIdx >= skipGlyphs) {
                         int32_t adv = g->adv;
-                        if ((g->unk06 >> 6) & 1)
+                        if ((g->glyphFlags >> 6) & 1)
                             adv = -adv;
                         float curX = xAccum;
                         float glyphLeft = curX + 0.0f;
@@ -339,7 +339,7 @@ LABEL_2:
                         minX = glyphLeft;
                     }
                     int32_t adv2 = g->adv;
-                    if ((g->unk06 >> 6) & 1)
+                    if ((g->glyphFlags >> 6) & 1)
                         adv2 = -adv2;
                     uint16_t glyphWord = g->glyphWord;
                     uint32_t nextIdx = gIdx + 1;
@@ -431,7 +431,7 @@ LABEL_2:
             }
             arr = (Struct_140e763a0_arr*)lc.arr;
             lineIdx = lc.idx;
-            if ((uint64_t)lineIdx < arr->unk08) {
+            if ((uint64_t)lineIdx < arr->lineCount) {
                 ++lineIdx;
                 lc.idx = lineIdx;
             }
@@ -475,7 +475,7 @@ LABEL_2:
         curIdx = it.idx;
         remLen = it.len;
         container = (Struct_140e32e40*)lineContainer;
-        if (curIdx < ((Struct_140e763a0_p0*)it.p0)->unk08 && remLen != 0) {
+        if (curIdx < ((Struct_140e763a0_p0*)it.p0)->count && remLen != 0) {
             Scaleform_Render_Text_HighlighterRangeIterator_InitCurDesc((__int64)&it);
             goto LABEL_2;
         }

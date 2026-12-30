@@ -12,7 +12,7 @@ namespace {
 // Struct_140cf3700_str: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf3700_str {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf3700_str) == 0x14, "Struct_140cf3700_str layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_140cf3700_o2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf3700_o2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20  src: GUESS (low)
     unsigned char _pad_28[0xA8];
-    char* unkD0;  // D0
+    char* characterHandle;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf3700_o2) == 0xD8, "Struct_140cf3700_o2 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140cf3700_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf3700_node {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf3700_node) == 0x14, "Struct_140cf3700_node layout");
 }
@@ -41,10 +41,10 @@ namespace {
 // Struct_140cf3700_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf3700_obj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    void* stringNode;                        // 10  src: GUESS (medium)
+    unsigned char wideText[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf3700_obj) == 0x20, "Struct_140cf3700_obj layout");
 }
@@ -124,7 +124,7 @@ extern "C" void sub_140cf3700(GFxMovieRoot* root /* src: GUESS (low) */, GASEnvi
         tag->Type = 0x44;
         tag->pObjectInterface = root->pObjectInterface;
         GFxValue_ObjectInterface_ObjectAddRef(root->pObjectInterface, (char*)tag, s);
-        if (--str->unk10 == 0)
+        if (--str->refCount == 0)
             GASStringNode_ReleaseNode((char*)str);
         break;
     }
@@ -137,18 +137,18 @@ extern "C" void sub_140cf3700(GFxMovieRoot* root /* src: GUESS (low) */, GASEnvi
         Struct_140cf3700_obj* obj = (Struct_140cf3700_obj*)(char*)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 2ull * len + 0x1F, 0);
         tag->Type = 0x45;
         obj->unk00 = GRefCountImplCore_vftable;
-        obj->unk10 = node;
+        obj->stringNode = node;
         _ReadWriteBarrier();
         obj->unk00 = DAT_141a235b0;
-        obj->unk08 = 1;
-        ++node->unk10;
-        char* copy = (char*)&obj->unk18;
-        GUTF8Util_DecodeString(copy, *(char**)obj->unk10, len);
+        obj->refCount = 1;
+        ++node->refCount;
+        char* copy = (char*)&obj->wideText;
+        GUTF8Util_DecodeString(copy, *(char**)obj->stringNode, len);
         *(char**)&tag->Value = copy;
         tag->pObjectInterface = root->pObjectInterface;
         GFxValue_ObjectInterface_ObjectAddRef(root->pObjectInterface, (char*)tag, copy);
         RefCountImpl_Release((char*)obj);
-        if (--str->unk10 == 0)
+        if (--str->refCount == 0)
             GASStringNode_ReleaseNode((char*)str);
         break;
     }
@@ -157,7 +157,7 @@ extern "C" void sub_140cf3700(GFxMovieRoot* root /* src: GUESS (low) */, GASEnvi
         unsigned t = ((unsigned (*)(char*))(*(void***)o)[2])(o);
         if (t - 6 <= 0x26) {
             Struct_140cf3700_o2* o2 = (Struct_140cf3700_o2*)GASObjectInterface_ToASObject_14790(o);
-            if (((int (*)(char*))((void**)o2->unk20)[2])((char*)&o2->unk20) == 7)
+            if (((int (*)(char*))((void**)o2->objectInterfaceVtable)[2])((char*)&o2->objectInterfaceVtable) == 7)
                 tagKind = 7;
         }
         *(char**)&tag->Value = o;
@@ -170,7 +170,7 @@ extern "C" void sub_140cf3700(GFxMovieRoot* root /* src: GUESS (low) */, GASEnvi
         char* o = GASValue_ToObjectInterface((const unsigned char*)source, env);
         Struct_140cf3700_o2* o2 = (Struct_140cf3700_o2*)GASObjectInterface_ToASCharacter_14730(o);
         tag->Type = 0x48;
-        char* fn = o2->unkD0;
+        char* fn = o2->characterHandle;
         if (!fn)
             fn = GFxASCharacter_CreateCharacterHandle((char*)o2);
         *(char**)&tag->Value = fn;

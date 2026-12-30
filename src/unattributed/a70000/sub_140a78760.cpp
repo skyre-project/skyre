@@ -9,9 +9,9 @@ namespace {
 // Struct_140a78760_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a78760_owner {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a78760_owner) == 0x30, "Struct_140a78760_owner layout");
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140a78760_owner) == 0x30, "Struct_140a78760_owner la
 namespace {
 // Struct_140a78760_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a78760_query {
-    int unk00;  // 00
+    int kind;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* queryName;  // 08  src: GUESS (low)
 };
@@ -31,11 +31,11 @@ namespace {
 // Struct_140a78760_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a78760_entry {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int kind;                          // 10  src: GUESS (low)
     int unk14;                          // 14
-    void* unk18;                        // 18
+    void* firstName;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* secondName;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a78760_entry) == 0x30, "Struct_140a78760_entry layout");
 }
@@ -60,21 +60,21 @@ struct KeyGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140a78760(Struct_140a78760_owner* owner /* src: GUESS (medium) */, Struct_140a78760_query* query /* src: GUESS (medium) */) {
     unsigned index = 0;  // src: GUESS (high)
-    if (owner->unk28 != 0) {
+    if (owner->count != 0) {
         for (;;) {
-            Struct_140a78760_entry* entry = (Struct_140a78760_entry*)((char**)owner->unk18)[index];  // src: GUESS (medium)
+            Struct_140a78760_entry* entry = (Struct_140a78760_entry*)((char**)owner->entries)[index];  // src: GUESS (medium)
             bool matched;  // src: GUESS (high)
             {
                 // Copy the entry's two id dwords into a local so KeyGuard can release it.
-                int ids[2] = {entry->unk10, entry->unk14};  // src: GUESS (medium)
+                int ids[2] = {entry->kind, entry->unk14};  // src: GUESS (medium)
                 KeyGuard g = {(char*)ids};  // src: GUESS (medium)
                 Str firstName = {nullptr, 0};  // src: GUESS (medium)
                 const char* name1 = str_Empty_19;  // src: GUESS (medium)
-                if (entry->unk18) name1 = (char*)entry->unk18;
+                if (entry->firstName) name1 = (char*)entry->firstName;
                 BSString_Set_0d710(&firstName, name1, 0);
                 Str secondName = {nullptr, 0};  // src: GUESS (medium)
                 const char* name2 = str_Empty_19;  // src: GUESS (medium)
-                if (entry->unk28) name2 = (char*)entry->unk28;
+                if (entry->secondName) name2 = (char*)entry->secondName;
                 BSString_Set_0d710(&secondName, name2, 0);
                 const char* entryName = str_Empty_19;  // src: GUESS (medium)
                 if (firstName.p) entryName = firstName.p;
@@ -82,14 +82,14 @@ extern "C" void* sub_140a78760(Struct_140a78760_owner* owner /* src: GUESS (medi
                 const char* queryStr = str_Empty_19;  // src: GUESS (medium)
                 if (queryName) queryStr = queryName;
                 bool namesEqual = entryName ? (_stricmp(queryStr, entryName) == 0) : (queryName == nullptr);  // src: GUESS (medium)
-                matched = namesEqual && (query->unk00 == ids[0]);
+                matched = namesEqual && (query->kind == ids[0]);
             }
             if (matched) {
-                Opaque_140a78760_found* found = (Opaque_140a78760_found*)((char**)owner->unk18)[index];  // src: GUESS (medium)
+                Opaque_140a78760_found* found = (Opaque_140a78760_found*)((char**)owner->entries)[index];  // src: GUESS (medium)
                 BSPlatform_ContentId_dtor(query);
                 return found;
             }
-            if (++index >= owner->unk28) break;
+            if (++index >= owner->count) break;
         }
     }
     BSPlatform_ContentId_dtor(query);

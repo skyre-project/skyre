@@ -17,7 +17,7 @@ namespace {
 // Struct_140bca110_ownerRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bca110_ownerRef {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long ownerData;  // 28  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140bca110_x28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bca110_x28 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long resource;  // 20  src: GUESS (low) (field of BShkbHkxDB__DBData)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140bca110_ownerData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bca110_ownerData {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long resource;  // 20  src: GUESS (low) (field of BShkbHkxDB__DBData)
 };
 static_assert(sizeof(Struct_140bca110_ownerData) == 0x28, "Struct_140bca110_ownerData layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140bca110_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bca110_pool {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk228;                         // 228
 };
 static_assert(sizeof(Struct_140bca110_pool) == 0x22C, "Struct_140bca110_pool layout");
@@ -61,8 +61,8 @@ namespace {
 // Struct_140bca110_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bca110_slot {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    long long resourceEntry;                    // 10  src: GUESS (medium)
+    int lockAndUseCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bca110_slot) == 0x20, "Struct_140bca110_slot layout");
@@ -157,13 +157,13 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
     long long ownerId = 0;  // src: GUESS (medium)
     unsigned slotU = (unsigned)(int)slotIndex;  // src: GUESS (high)
     Struct_140bca110_slot* slot = &((Struct_140bca110_slot*)projectDB->animationSlots.data)[slotU];  // src: GUESS (medium)
-    long slotWord = slot->unk18;  // src: GUESS (medium)
+    long slotWord = slot->lockAndUseCount;  // src: GUESS (medium)
     Struct_140bca110_newOwner* releasedRef = 0;  // src: GUESS (medium)
     Struct_140bca110_newOwner* newOwnerBits = (Struct_140bca110_newOwner*)*ownerRef;  // src: GUESS (medium)
     int ownerCount;  // src: GUESS (medium)
     for (;;) {
         ownerCount = slotWord & 0x7FFFFFFF;
-        long casResult = _InterlockedCompareExchange((volatile long*)&slot->unk18, (slotWord & 0x7FFFFFFF) | 0x80000000, slotWord & 0x7FFFFFFF);  // src: GUESS (medium)
+        long casResult = _InterlockedCompareExchange((volatile long*)&slot->lockAndUseCount, (slotWord & 0x7FFFFFFF) | 0x80000000, slotWord & 0x7FFFFFFF);  // src: GUESS (medium)
         bool casEq = (slotWord & 0x7FFFFFFF) == casResult;  // src: GUESS (medium)
         slotWord = casResult;
         if (casEq) break;
@@ -178,7 +178,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
     char changed = 1;  // src: GUESS (high)
     Struct_140bca110_newOwner* newOwner = (Struct_140bca110_newOwner*)*ownerRef;  // src: GUESS (medium)
     int flagWord = 0;  // src: GUESS (medium)
-    Struct_140bca110_newOwner* oldOwner = (Struct_140bca110_newOwner*)slot->unk10;  // src: GUESS (medium)
+    Struct_140bca110_newOwner* oldOwner = (Struct_140bca110_newOwner*)slot->resourceEntry;  // src: GUESS (medium)
     if (newOwner) {
         if (!oldOwner) {
             ownerCount = 1;
@@ -186,36 +186,36 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
             if (newOwnerData) {
                 newOwnerData->PlatformPrepare();
                 newOwner = (Struct_140bca110_newOwner*)*ownerRef;
-                ownerId = ((Struct_140bca110_x28*)(((Struct_140bca110_ownerRef*)(*ownerRef))->unk28))->unk20;
+                ownerId = ((Struct_140bca110_x28*)(((Struct_140bca110_ownerRef*)(*ownerRef))->ownerData))->resource;
             }
-            Struct_140bca110_newOwner* oldOwnerSwap = (Struct_140bca110_newOwner*)slot->unk10;  // src: GUESS (medium)
+            Struct_140bca110_newOwner* oldOwnerSwap = (Struct_140bca110_newOwner*)slot->resourceEntry;  // src: GUESS (medium)
             if (newOwner != oldOwnerSwap) {
                 *ownerRef = 0;
-                slot->unk10 = (long long)newOwner;
+                slot->resourceEntry = (long long)newOwner;
                 BSResource_DecRefAndRelease(oldOwnerSwap);
             }
         } else if (oldOwner == newOwner) {
             ++ownerCount;
             Struct_140bca110_ownerData* ownerData = newOwner->ownerData;  // src: GUESS (medium)
-            ownerId = ownerData ? ownerData->unk20 : 0;
+            ownerId = ownerData ? ownerData->resource : 0;
         } else {
             changed = 0;
         }
     } else if (oldOwner) {
         if (!--ownerCount) {
-            slot->unk10 = 0;
+            slot->resourceEntry = 0;
             releasedRef = oldOwner;
             BSResource_DecRefAndRelease(0);
             long long refNow = *ownerRef;  // src: GUESS (medium)
-            long long prevOwner = slot->unk10;  // src: GUESS (medium)
+            long long prevOwner = slot->resourceEntry;  // src: GUESS (medium)
             if (refNow != prevOwner) {
                 *ownerRef = 0;
-                slot->unk10 = refNow;
+                slot->resourceEntry = refNow;
                 BSResource_DecRefAndRelease((void*)prevOwner);
             }
         } else {
             Struct_140bca110_ownerData* ownerData = oldOwner->ownerData;  // src: GUESS (medium)
-            ownerId = ownerData ? ownerData->unk20 : 0;
+            ownerId = ownerData ? ownerData->resource : 0;
         }
     }
     BShkbHkxDB__ProjectDBData* projectDB2 = this->projectDBData;  // src: GUESS (medium)
@@ -269,7 +269,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
         }
     }
     _mm_mfence();
-    slot->unk18 = ownerCount;
+    slot->lockAndUseCount = ownerCount;
     if (releasedRef) {
         Struct_140bca110_pool* pool = (Struct_140bca110_pool*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
         long refCount = releasedRef->refCount;  // src: GUESS (medium)
@@ -282,7 +282,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
             }
             refCount = _InterlockedCompareExchange((volatile long*)&releasedRef->refCount, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
-        BSResource_EntryQueue_Push_c8620(&pool->unk1F8, releasedRef, pool->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620(&pool->releaseQueue, releasedRef, pool->unk228 + 1);
     }
     return changed;  // src: GUESS (low)
 }

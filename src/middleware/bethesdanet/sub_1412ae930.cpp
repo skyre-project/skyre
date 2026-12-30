@@ -7,14 +7,14 @@ namespace {
 // Struct_1412ae930_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ae930_o {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    long long callable;                    // 08  src: GUESS (medium)
+    long long destroyFn;                    // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
     long long unk90;                    // 90
-    unsigned char unk98[0x1950];        // 98  src: SHAPE (embedded object: address only)
+    unsigned char documentStatus[0x1950];        // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk19E8;                  // 19E8
     unsigned char unk19F0;              // 19F0
     unsigned char _pad_19F1[0x7];
@@ -47,7 +47,7 @@ extern "C" long long* sub_1412ae930(unsigned long long* source /* src: GUESS (me
         void* obj = (void*)source[1];
         long long* (*fn)(void*, Slot*, void*, int, int, unsigned long long) =
             (long long* (*)(void*, Slot*, void*, int, int, unsigned long long))(*(void***)obj)[2];
-        r6 = fn(obj, &s40, &o->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
+        r6 = fn(obj, &s40, &o->inlineStorage, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
         flags = 4;
         savedValue = *r6;
     } else {
@@ -56,8 +56,8 @@ extern "C" long long* sub_1412ae930(unsigned long long* source /* src: GUESS (me
         flags = 8;
         savedValue = 0;
     }
-    o->unk08 = savedValue;
-    o->unk10 = r6[1];
+    o->callable = savedValue;
+    o->destroyFn = r6[1];
     r6[0] = 0;
     r6[1] = 0;
     if ((flags & 8) != 0) {
@@ -71,7 +71,7 @@ extern "C" long long* sub_1412ae930(unsigned long long* source /* src: GUESS (me
     o->unk80 = 0;
     o->unk88 = 0;
     o->unk90 = 0;
-    bnet_DocumentStatus_ctor_abc90(&o->unk98);
+    bnet_DocumentStatus_ctor_abc90(&o->documentStatus);
     o->unk19E8 = 0;
     o->unk19F0 = 0;
     o->unk78 = source[0xF];

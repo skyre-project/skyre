@@ -7,7 +7,7 @@ namespace {
 // Struct_141468250_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141468250_unk08 {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long callback;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141468250_unk08) == 0x60, "Struct_141468250_unk08 layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_141468250_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141468250_v5 {
     unsigned char _pad_0[0x58];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
+    long long callback;                    // 58  src: GUESS (medium)
+    long long callbackDeleter;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141468250_v5) == 0x68, "Struct_141468250_v5 layout");
 }
@@ -38,7 +38,7 @@ struct Struct_141468250_v_sub {
     long long unk78;  // 78
     unsigned char _pad_80[0x8];
     long long unk88;                    // 88
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char resultText[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141468250_v_sub) == 0x98, "Struct_141468250_v_sub layout");
 }
@@ -99,10 +99,10 @@ struct MovedHandle {
 extern "C" void sub_141468250(Struct_141468250_a1* self /* src: GUESS (medium) */, long long* payload /* src: GUESS (medium) */) {
     Payload240 p(payload);
 
-    Struct_141468250_v_sub* v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->state)->unk58;
+    Struct_141468250_v_sub* v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->state)->callback;
     v_sub->unk78 = p.f0;
 
-    v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->state)->unk58;
+    v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->state)->callback;
     v_sub->unk88 = p.f10;
 
     const char* str_ptr = p.v14;
@@ -111,17 +111,17 @@ extern "C" void sub_141468250(Struct_141468250_a1* self /* src: GUESS (medium) *
 
     {
         TempStr ts(str_ptr);
-        v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->state)->unk58;
-        FixedString_FixedString_Copy_627a0((long long)&v_sub->unk90, (long long)ts.buf);
+        v_sub = (Struct_141468250_v_sub*)((Struct_141468250_unk08*)self->state)->callback;
+        FixedString_FixedString_Copy_627a0((long long)&v_sub->resultText, (long long)ts.buf);
     }
 
     Struct_141468250_v5* state = (Struct_141468250_v5*)self->state;
     {
         MovedHandle mh;
-        mh.ptr = state->unk58;
-        mh.dtor = (void (*)(long long))state->unk60;
-        state->unk58 = 0;
-        state->unk60 = 0;
+        mh.ptr = state->callback;
+        mh.dtor = (void (*)(long long))state->callbackDeleter;
+        state->callback = 0;
+        state->callbackDeleter = 0;
         bnet_JobQueueSet_Push_dd9e0((char**)(self->state + 0x50), &mh.ptr);
     }
 }

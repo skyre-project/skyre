@@ -24,8 +24,8 @@ namespace {
 // Struct_140994a30_DAT_143210e38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140994a30_DAT_143210e38 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float cursorX;                        // 04  src: GUESS (medium)
+    float cursorY;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140994a30_DAT_143210e38) == 0xC, "Struct_140994a30_DAT_143210e38 layout");
 }
@@ -54,10 +54,10 @@ namespace {
 // Struct_140994a30_localMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140994a30_localMap {
     unsigned char _pad_0[0x30];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    float minX;                        // 30  src: GUESS (medium)
+    float minY;                        // 34  src: GUESS (medium)
+    float maxX;                        // 38  src: GUESS (medium)
+    float maxY;                        // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x303BD];
     unsigned char unk303FD[0x3];  // 303FD  src: SHAPE (embedded object: address only)
 };
@@ -131,11 +131,11 @@ char LocalMapMenu__InputHandler::ProcessInputEvent(ButtonEvent* event__p /* src:
             UserEvents* moveModeEvents = g_pUserEvents;  // src: GUESS (medium) global UI singleton
             if (*(void**)(event->QUserEvent()) == (void*)moveModeEvents->localMapMoveMode.data) {
                 Struct_140994a30_localMap* localMap = (Struct_140994a30_localMap*)this->localMapMenu;  // src: GUESS (low)
-                float mouseX = ((Struct_140994a30_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04;  // src: GUESS (medium) cursor X
+                float mouseX = ((Struct_140994a30_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorX;  // src: GUESS (medium) cursor X
                 // Cursor inside the map rectangle: update the map flag from the event's scroll values.
-                if (mouseX >= localMap->unk30 && mouseX <= localMap->unk38) {
-                    float mouseY = ((Struct_140994a30_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk08;  // src: GUESS (medium) cursor Y
-                    if (mouseY >= localMap->unk34 && mouseY <= localMap->unk3C) {
+                if (mouseX >= localMap->minX && mouseX <= localMap->maxX) {
+                    float mouseY = ((Struct_140994a30_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->cursorY;  // src: GUESS (medium) cursor Y
+                    if (mouseY >= localMap->minY && mouseY <= localMap->maxY) {
                         if (event->value == 0.0f || event->heldDownSecs < 0.0f) {
                             *(char*)&localMap->unk303FD = 0;
                             return 1;

@@ -6,19 +6,19 @@ namespace {
 // Struct_141237db0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141237db0_dst_2 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int y;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141237db0_dst_2) == 0x18, "Struct_141237db0_dst_2 layout");
 }
 namespace {
 // Struct_141237db0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141237db0_src {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmesh;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int x;                 // 10  src: GUESS (medium)
+    unsigned int y;                 // 14  src: GUESS (medium)
+    unsigned int z;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141237db0_src) == 0x20, "Struct_141237db0_src layout");
@@ -33,13 +33,13 @@ char* BSNavmeshTriLocation::Construct_141237db0(void* src__p) {
     BSNavmeshTriLocation* dst /* src: GUESS (medium) */ = (BSNavmeshTriLocation*)this;
     Struct_141237db0_src* src /* src: GUESS (medium) */ = (Struct_141237db0_src*)src__p;
     // copies a 0x1C-byte record; first qword is the result of sub_1411deea0 on src's pointer
-    (*(unsigned long long*)&dst->unk00) = BSNavmesh_QNavmeshInfo((char*)src->unk00);  // src: GUESS (low)
-    dst->unk08 = src->unk08;
+    (*(unsigned long long*)&dst->unk00) = BSNavmesh_QNavmeshInfo((char*)src->navmesh);  // src: GUESS (low)
+    dst->unk08 = src->triangleIndex;
     (*(unsigned long long*)&dst->unk10) = 0;
     (*(unsigned int*)&dst->unk18) = 0;
-    *(unsigned int*)&(*(unsigned long long*)&dst->unk10) = src->unk10;
-    ((Struct_141237db0_dst_2*)dst)->unk14 = src->unk14;
-    (*(unsigned int*)&dst->unk18) = src->unk18;
+    *(unsigned int*)&(*(unsigned long long*)&dst->unk10) = src->x;
+    ((Struct_141237db0_dst_2*)dst)->y = src->y;
+    (*(unsigned int*)&dst->unk18) = src->z;
     return (char*)dst;  // src: GUESS (low)
 }
 

@@ -8,15 +8,15 @@ namespace {
 // Struct_140578010_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140578010_stream {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* readCallback;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;                        // 28
-    int unk30;                          // 30
-    unsigned int unk34;                 // 34
-    char unk38;                         // 38
+    void* readContext;                        // 28  src: GUESS (medium)
+    int hasMore;                          // 30  src: GUESS (medium)
+    unsigned int bufferSize;                 // 34  src: GUESS (medium)
+    char buffer;                         // 38  src: GUESS (medium)
     unsigned char unk39[0x7F];          // 39
     void* bufPtr;                        // B8  src: GUESS (low)
-    void* unkC0;                        // C0
+    void* bufferEnd;                        // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140578010_stream) == 0xC8, "Struct_140578010_stream layout");
 }
@@ -30,18 +30,18 @@ extern "C" int sub_140578010(Struct_140578010_stream* stream /* src: GUESS (medi
     unsigned char byte;  // src: GUESS (medium) (current stream byte)
     for (;;) {
         char* cursor = (char*)stream->bufPtr;  // src: GUESS (medium) (read position)
-        if ((unsigned long long)cursor >= (unsigned long long)stream->unkC0) {
+        if ((unsigned long long)cursor >= (unsigned long long)stream->bufferEnd) {
             // Buffer exhausted: refill via callback if the stream still has data.
-            if (stream->unk30) {
-                int bytesRead = ((int (*)(void*, char*, unsigned))(stream->unk10))(  // src: GUESS (low)
-                    stream->unk28, &stream->unk38, stream->unk34);  // src: GUESS (medium) (refill count)
-                stream->bufPtr = &stream->unk38;
+            if (stream->hasMore) {
+                int bytesRead = ((int (*)(void*, char*, unsigned))(stream->readCallback))(  // src: GUESS (low)
+                    stream->readContext, &stream->buffer, stream->bufferSize);  // src: GUESS (medium) (refill count)
+                stream->bufPtr = &stream->buffer;
                 if (bytesRead) {
-                    stream->unkC0 = (char*)&stream->unk38 + (long long)bytesRead;
+                    stream->bufferEnd = (char*)&stream->buffer + (long long)bytesRead;
                 } else {
-                    stream->unk30 = 0;
-                    stream->unkC0 = &stream->unk39;
-                    stream->unk38 = 0;
+                    stream->hasMore = 0;
+                    stream->bufferEnd = &stream->unk39;
+                    stream->buffer = 0;
                 }
                 char* bufPtr = (char*)stream->bufPtr;  // src: GUESS (medium) (buffer read pointer)
                 byte = *bufPtr;

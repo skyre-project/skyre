@@ -25,7 +25,7 @@ namespace {
 // Struct_1408db0f0_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of CombatPathRequestLanding at the same offsets
 struct Struct_1408db0f0_request {
-    Struct_1408db0f0_request_unk00* unk00;  // 00
+    Struct_1408db0f0_request_unk00* combatPath;  // 00  src: GUESS (medium)
     unsigned int landingRefHandle;                     // 08
     float heading;                            // 0C
     unsigned int landingType;                     // 10
@@ -37,15 +37,15 @@ namespace {
 // Struct_1408db0f0_object: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408db0f0_object {
     void* unk00;                        // 00
-    long unk08;                         // 08
+    long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0xF4];
     unsigned int actor;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x24];
     unsigned int landingRefHandle;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0xC];
     unsigned int landingType;                // 138  src: GUESS (medium)
-    unsigned int unk13C;                // 13C
-    unsigned char unk140;               // 140
+    unsigned int searchRadius;                // 13C  src: GUESS (low)
+    unsigned char hasSearchRadius;               // 140  src: GUESS (medium)
     unsigned char _pad_141[0x7];
 };
 static_assert(sizeof(Struct_1408db0f0_object) == 0x148, "Struct_1408db0f0_object layout");
@@ -58,7 +58,7 @@ struct Struct_1408db0f0_owner {
     unsigned char _pad_4C[0x8];
     unsigned int unk54;  // 54
     unsigned char _pad_58[0x2B];
-    unsigned char unk83;  // 83
+    unsigned char pathFlags;  // 83  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1408db0f0_owner) == 0x88, "Struct_1408db0f0_owner layout");
@@ -94,23 +94,23 @@ char* CombatPathRequestLanding::Construct_1408db080(TESObjectREFR* ref /* src: G
 void CombatPathRequestLanding::SetupRequest(CombatPathT* source /* src: GUESS (low) */) {
     SKD_FN(1408db0f0);
     Struct_1408db0f0_request* request /* src: GUESS (medium) */ = (Struct_1408db0f0_request*)this;
-    Struct_1408db0f0_owner* owner = (Struct_1408db0f0_owner*)request->unk00;  // src: GUESS (high)
+    Struct_1408db0f0_owner* owner = (Struct_1408db0f0_owner*)request->combatPath;  // src: GUESS (high)
     float distance = request->heading;  // src: GUESS (low)
-    owner->unk83 &= 0xF7;
-    owner->unk83 |= 4;
+    owner->pathFlags &= 0xF7;
+    owner->pathFlags |= 4;
     owner->distance = distance;
     owner->unk54 = 0;
-    Struct_1408db0f0_object* object = (Struct_1408db0f0_object*)request->unk00->unk118;  // src: GUESS (medium)
+    Struct_1408db0f0_object* object = (Struct_1408db0f0_object*)request->combatPath->unk118;  // src: GUESS (medium)
     // temporary reference held while the object's path fields are written
     if (object)
-        _InterlockedIncrement(&object->unk08);
+        _InterlockedIncrement(&object->refCount);
     object->actor = source->actor;
     object->landingType = request->landingType;
-    object->unk13C = *(uint32_t*)&request->searchRadius;
-    object->unk140 = (0.0f != request->searchRadius) ? 1 : 0;
+    object->searchRadius = *(uint32_t*)&request->searchRadius;
+    object->hasSearchRadius = (0.0f != request->searchRadius) ? 1 : 0;
     object->landingRefHandle = request->landingRefHandle;
-    request->unk00->unkBA |= 1;
-    if (_InterlockedExchangeAdd(&object->unk08, -1) == 1)
+    request->combatPath->unkBA |= 1;
+    if (_InterlockedExchangeAdd(&object->refCount, -1) == 1)
         ((PolymorphicObject*)object)->DeletingDtor(1);
 }
 

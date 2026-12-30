@@ -13,7 +13,7 @@ namespace {
 // Struct_140d0a130_unk10_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d0a130_unk10_h {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char entries[0x8];  // 18  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ struct Struct_140d091b0_unk10_el {
 namespace {
 // Struct_140d0a130_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d0a130_unk10_el {
-    void** unk00;                       // 00
+    void** stringNode;                       // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -84,7 +84,7 @@ extern "C" void** sub_140d0a130(GASStringManager* self /* src: GUESS (medium) */
                 slot = (Struct_140cf4d20*)&((Struct_140d091b0_unk10_el*)tbl)[(cur + 1)];
             }
             if ((long long)cur >= 0)
-                return ((Struct_140d0a130_unk10_el*)((Struct_140d0a130_unk10_h*)self->StringSet)->unk18)[cur].unk00;
+                return ((Struct_140d0a130_unk10_el*)((Struct_140d0a130_unk10_h*)self->StringSet)->entries)[cur].stringNode;
         }
     }
 insert:

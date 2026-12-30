@@ -8,7 +8,7 @@ namespace {
 // Struct_140d1c340_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1c340_p {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x4F0];         // 10  src: SHAPE (embedded object: address only)
     unsigned long long unk500;          // 500
@@ -31,7 +31,7 @@ extern "C" void GASGlobalContext_Init(void* self, void* proot);  // 140d28d60
 extern "C" void* sub_140d1c340(GASGlobalContext* self, GFxMovieRoot* proot, void* strMgr /* src: GUESS (medium) */) {
     Struct_140d1c340_p* p = (Struct_140d1c340_p*)self;
     p->unk00 = GRefCountImplCore_vftable;
-    p->unk08 = 1;
+    p->refCount = 1;
     p->unk00 = DAT_141a28d08;
     GASStringBuiltinManager_ctor(&p->unk10, strMgr);
     p->unk00 = GASGlobalContext_vftable;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1401f9880_newEntry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f9880_newEntry_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f9880_newEntry_2) == 0x10, "Struct_1401f9880_newEntry_2 layout");
 }
@@ -18,10 +18,10 @@ namespace {
 // Struct_1401f9880_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f9880_newEntry {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    char* unk18;                        // 18
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    char* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9880_newEntry) == 0x30, "Struct_1401f9880_newEntry layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1401f9880_innerForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f9880_innerForm {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char flags;  // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1401f9880_innerForm) == 0x20, "Struct_1401f9880_innerForm layout");
@@ -42,9 +42,9 @@ static_assert(sizeof(Struct_1401f9880_innerForm) == 0x20, "Struct_1401f9880_inne
 namespace {
 // Struct_1401f9880_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f9880_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* storedValue;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9880_bucket) == 0x18, "Struct_1401f9880_bucket layout");
@@ -54,12 +54,12 @@ namespace {
 // Struct_1401f9880_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f9880_entry {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char capacityAndFree[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned int unk30;                 // 30
+    unsigned long long entries;           // 28  src: GUESS (medium)
+    unsigned int flags;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1401f9880_entry) == 0x38, "Struct_1401f9880_entry layout");
@@ -69,13 +69,13 @@ namespace {
 // Struct_1401f9880_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f9880_cache {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char tableBody[0x4];           // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* persistentForms;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9880_cache) == 0x38, "Struct_1401f9880_cache layout");
 }
@@ -105,39 +105,39 @@ extern "C" long long sub_1401f9880(Struct_1401f9880_cache* cache /* src: GUESS (
     char* result;  // src: GUESS (medium) cache entry returned to caller
 
     // Fast path: form resolves to a valid inner form that is not flagged (bit 1 at +0x18).
-    if (form && (innerForm = (Struct_1401f9880_innerForm*)((TESForm*)form)->AsReference2(), (innerFormChk = innerForm) != 0) && TESObjectREFR_GetPermanentlyPersistent((char*)innerForm) && (innerFormChk->unk18 & 2) == 0) {
-        entry = (Struct_1401f9880_entry*)cache->unk30;
+    if (form && (innerForm = (Struct_1401f9880_innerForm*)((TESForm*)form)->AsReference2(), (innerFormChk = innerForm) != 0) && TESObjectREFR_GetPermanentlyPersistent((char*)innerForm) && (innerFormChk->flags & 2) == 0) {
+        entry = (Struct_1401f9880_entry*)cache->persistentForms;
         if (!entry) {
             // Lazily allocate the per-cache object (0x38 bytes) on first use.
             entry = (Struct_1401f9880_entry*)MemoryManager_Allocate_0b9f0(0x38);
             form = (char*)entry;
             if (entry) {
-                (*(unsigned long long*)&entry->unk0C) = 0;
-                entry->unk18 = g_TESFormMap_FindOrInsertForwarding_data;
-                entry->unk14 = 0;
-                entry->unk28 = 0;
-                entry->unk30 = 0;
+                (*(unsigned long long*)&entry->capacityAndFree) = 0;
+                entry->sentinel = g_TESFormMap_FindOrInsertForwarding_data;
+                entry->lastFreeIndex = 0;
+                entry->entries = 0;
+                entry->flags = 0;
             } else {
                 entry = 0;
             }
-            cache->unk30 = entry;
+            cache->persistentForms = entry;
         }
         return BGSConstructFormsMap_AddForm(entry, formArg, paramA, paramB);
     } else {
         // Slow path: hash the key and probe the bucket chain for a matching entry.
         hashKey = sub_1402b9710((char*)(unsigned long long)keyLo, (char*)(unsigned long long)keyHi);
-        clib::BSTScatterTableBody* bucketsLock = (clib::BSTScatterTableBody*)&cache->unk08;  // src: GUESS (low) lock/table header passed to sub_1401fcc60 [retyped bucketsLock -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
+        clib::BSTScatterTableBody* bucketsLock = (clib::BSTScatterTableBody*)&cache->tableBody;  // src: GUESS (low) lock/table header passed to sub_1401fcc60 [retyped bucketsLock -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
         BSCRC32_CRC_4Bytes((unsigned*)&form, hashKey);
         char* buckets = (char*)cache->buckets;  // src: GUESS (medium) bucket array
         Struct_1401f9880_bucket* bucket;  // src: GUESS (medium) current bucket node
-        if (buckets && (bucket = (Struct_1401f9880_bucket*)(buckets + 0x18ULL * ((unsigned)(unsigned long long)form & (cache->unk0C - 1))),
+        if (buckets && (bucket = (Struct_1401f9880_bucket*)(buckets + 0x18ULL * ((unsigned)(unsigned long long)form & (cache->capacity - 1))),
                         *(char**)&bucket->next)) {
-            while (bucket->unk00 != hashKey) {
+            while (bucket->key != hashKey) {
                 bucket = (Struct_1401f9880_bucket*)bucket->next;
-                if ((char*)bucket == (char*)cache->unk18)
+                if ((char*)bucket == (char*)cache->sentinel)
                     goto LABEL_15;
             }
-            result = (char*)bucket->unk08;
+            result = (char*)bucket->storedValue;
         } else {
         LABEL_15:
             // Miss: create a new entry; initialize the one-time table if needed.
@@ -147,10 +147,10 @@ extern "C" long long sub_1401f9880(Struct_1401f9880_cache* cache /* src: GUESS (
             form = (char*)newEntry;
             result = (char*)newEntry;
             if (newEntry) {
-                *(unsigned long long*)((Struct_1401f9880_newEntry_2*)newEntry)->unk0C = 0;
-                newEntry->unk14 = 0;
-                newEntry->unk18 = g_BGSConstructCellBlocksMap_AddCellForm_data;
-                newEntry->unk28 = 0;
+                *(unsigned long long*)((Struct_1401f9880_newEntry_2*)newEntry)->capacityAndFree = 0;
+                newEntry->lastFreeIndex = 0;
+                newEntry->sentinel = g_BGSConstructCellBlocksMap_AddCellForm_data;
+                newEntry->entries = 0;
             } else {
                 result = 0;
             }

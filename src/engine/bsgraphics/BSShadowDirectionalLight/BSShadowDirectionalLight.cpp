@@ -128,11 +128,11 @@ namespace {
 // Struct_14157ed80_data_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14157ed80_data_b {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* cullingProcess;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    char* unk48;  // 48
+    char* contextEntry;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
+    unsigned int slotIndex;  // 58  src: GUESS (medium)
 };
 }
 
@@ -140,7 +140,7 @@ namespace {
 // Struct_14157ed80_records: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14157ed80_records {
     unsigned char _pad_0[0x10];
-    int* unk10;  // 10
+    int* camera;  // 10  src: GUESS (medium)
 };
 }
 
@@ -202,7 +202,7 @@ namespace {
 // Struct_14157ed80_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157ed80_data {
     unsigned char _pad_0[0xE0];
-    char* unkE0;  // E0
+    char* sourceProcess;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14157ed80_data) == 0xE8, "Struct_14157ed80_data layout");
 }
@@ -211,11 +211,11 @@ namespace {
 // Struct_14157ed80_data_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14157ed80_data_2 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* contextEntry;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
+    unsigned int slotIndex;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x5];
-    unsigned char unk61;  // 61
+    unsigned char isFinalPass;  // 61  src: GUESS (low)
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_14157ed80_data_2) == 0x68, "Struct_14157ed80_data_2 layout");
@@ -619,23 +619,23 @@ void BSShadowDirectionalLight::UpdateFullFrustumCulling(char** contextTable /* s
         ((BSCullingProcess*)ctxSlots[ctxIndex])->Reset();
         ((Struct_14157ed80_ctxIndex*)ctxSlots[ctxIndex])->unk30198 = (unsigned int)(this->portalStrict != 0) + 3;
         ((char*)self->fullFrustumCullingProcessArray.items[ctxIndex])[0x11c] = 0;
-        char* sharedPtr = ((Struct_14157ed80_unkE0*)(((Struct_14157ed80_data*)self->shadowMapDataList.data)->unkE0))->unk30190;  // src: GUESS (low)
+        char* sharedPtr = ((Struct_14157ed80_unkE0*)(((Struct_14157ed80_data*)self->shadowMapDataList.data)->sourceProcess))->unk30190;  // src: GUESS (low)
         ((Struct_BSShadowDirectionalLight_fullFrustumCullingProcessArray_items*)self->fullFrustumCullingProcessArray.items[ctxIndex])->unk30190 = sharedPtr;
         ((Struct_BSShadowDirectionalLight_fullFrustumCullingProcessArray_items*)self->fullFrustumCullingProcessArray.items[ctxIndex])->unk18 = (char*)self->fullFrustumCamera;
         unsigned long long recordOff = (unsigned long long)ctxIndex * 0x68;  // src: GUESS (medium)
-        ((Struct_14157ed80_data_b*)((char*)arr.data + recordOff))->unk30 = ((char*)self->fullFrustumCullingProcessArray.items[ctxIndex]);
+        ((Struct_14157ed80_data_b*)((char*)arr.data + recordOff))->cullingProcess = ((char*)self->fullFrustumCullingProcessArray.items[ctxIndex]);
         char* records = arr.data;  // src: GUESS (medium)
-        NiRefObject* oldRef = (NiRefObject*)*(volatile int**)&((Struct_14157ed80_records*)((char*)records + recordOff))->unk10;  // src: GUESS (medium)
+        NiRefObject* oldRef = (NiRefObject*)*(volatile int**)&((Struct_14157ed80_records*)((char*)records + recordOff))->camera;  // src: GUESS (medium)
         volatile NiCamera* newRef = self->fullFrustumCamera;  // src: GUESS (medium)
         if ((volatile int*)oldRef != (volatile int*)newRef) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)&newRef->_refCount);
-            *(volatile int**)&((Struct_14157ed80_records*)((char*)records + recordOff))->unk10 = (volatile int*)newRef;
+            *(volatile int**)&((Struct_14157ed80_records*)((char*)records + recordOff))->camera = (volatile int*)newRef;
             if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                 oldRef->DeleteThis();
         }
-        ((Struct_14157ed80_data_b*)((char*)arr.data + recordOff))->unk48 = (char*)&((Struct_14157ed80_contextTable_el*)(*contextTable))[(unsigned long long)ctxIndex];
-        ((Struct_14157ed80_data_b*)((char*)arr.data + recordOff))->unk58 = ctxIndex + 6;
+        ((Struct_14157ed80_data_b*)((char*)arr.data + recordOff))->contextEntry = (char*)&((Struct_14157ed80_contextTable_el*)(*contextTable))[(unsigned long long)ctxIndex];
+        ((Struct_14157ed80_data_b*)((char*)arr.data + recordOff))->slotIndex = ctxIndex + 6;
         if (g_pHeapHolder) {
             TaskGuard taskGuard(g_pHeapHolder);  // src: GUESS (medium)
             BSJobs_JobList_AddJob(g_pHeapHolder, (void*)sub_14152bb50, arr.data + recordOff, 0);
@@ -655,9 +655,9 @@ void BSShadowDirectionalLight::UpdateFullFrustumCulling(char** contextTable /* s
             ++finishIdx;
         } while (finishIdx < (g_BSCullingProcess_GatherRenderableRoots_index));
     }
-    ((Struct_14157ed80_data_2*)arr.data)->unk48 = dispatchArg;
-    ((Struct_14157ed80_data_2*)arr.data)->unk61 = 1;
-    ((Struct_14157ed80_data_2*)arr.data)->unk58 = 0xa;
+    ((Struct_14157ed80_data_2*)arr.data)->contextEntry = dispatchArg;
+    ((Struct_14157ed80_data_2*)arr.data)->isFinalPass = 1;
+    ((Struct_14157ed80_data_2*)arr.data)->slotIndex = 0xa;
     BSCullingProcess_Process_2b740(arr.data, 1, 1);  // BSCullingProcess::Process
 }
 

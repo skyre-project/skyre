@@ -17,8 +17,8 @@ struct Opaque_14063d520_dummy;
 namespace {
 // Struct_14063d520_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063d520_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* path;                        // 00  src: GUESS (medium)
+    void* archive;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14063d520_a2) == 0x10, "Struct_14063d520_a2 layout");
 }
@@ -27,20 +27,20 @@ namespace {
 // Struct_14063d520_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063d520_a1 {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;  // 54
+    unsigned int fileCapacity;  // 54  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* fileSentinel;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    void* unk70;  // 70
+    void* fileEntries;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
-    unsigned char unk80[0x4];           // 80
-    unsigned int unk84;                 // 84
+    unsigned char seenMap[0x4];           // 80  src: GUESS (medium)
+    unsigned int seenCapacity;                 // 84  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    void* unk90;  // 90
+    void* seenSentinel;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
-    void* unkA0;  // A0
+    void* seenEntries;  // A0  src: GUESS (medium)
     unsigned char _pad_A8[0x60];
-    void* unk108;  // 108
+    void* task;  // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063d520_a1) == 0x110, "Struct_14063d520_a1 layout");
 }
@@ -109,7 +109,7 @@ struct AllocObj {
 
 extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* resourceIndex /* src: GUESS (low) */, Struct_14063d520_a2* request /* src: GUESS (low) */) {
     FileID id;
-    long long stripped = BSResource_SkipPrefix_cdfc0((const char*)request->unk00, "data\\");
+    long long stripped = BSResource_SkipPrefix_cdfc0((const char*)request->path, "data\\");
     BSResource_ID_ctor(&id, (const void*)stripped);
 
     unsigned int hash = 0;
@@ -119,12 +119,12 @@ extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* resourceIndex
     uint32_t idExt = id.ext;
     uint32_t idFile = id.file;
 
-    ScatterEntry* table1 = (ScatterEntry*)resourceIndex->unkA0;
+    ScatterEntry* table1 = (ScatterEntry*)resourceIndex->seenEntries;
     if (table1) {
-        uint32_t mask1 = resourceIndex->unk84 - 1;
+        uint32_t mask1 = resourceIndex->seenCapacity - 1;
         ScatterEntry* e = &table1[hash & mask1];
         if (e->next != nullptr) {
-            ScatterEntry* sentinel1 = (ScatterEntry*)resourceIndex->unk90;
+            ScatterEntry* sentinel1 = (ScatterEntry*)resourceIndex->seenSentinel;
             uint64_t keyLo = ((uint64_t)idExt << 32) | idFile;
             do {
                 if (e->dir == idDir) {
@@ -137,12 +137,12 @@ extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* resourceIndex
         }
     }
 
-    ScatterEntry* table2 = (ScatterEntry*)resourceIndex->unk70;
+    ScatterEntry* table2 = (ScatterEntry*)resourceIndex->fileEntries;
     if (table2) {
-        uint32_t mask2 = resourceIndex->unk54 - 1;
+        uint32_t mask2 = resourceIndex->fileCapacity - 1;
         ScatterEntry* e = &table2[idFile & mask2];
         if (e->next != nullptr) {
-            ScatterEntry* sentinel2 = (ScatterEntry*)resourceIndex->unk60;
+            ScatterEntry* sentinel2 = (ScatterEntry*)resourceIndex->fileSentinel;
             uint64_t keyLo = ((uint64_t)idExt << 32) | idFile;
             do {
                 if (e->dir == idDir) {
@@ -151,23 +151,23 @@ extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* resourceIndex
                         uint32_t index = e->val;
                         char dest[0x104];
                         char* writePtr;
-                        if (_strnicmp((char*)request->unk00, "data\\", 5) != 0) {
+                        if (_strnicmp((char*)request->path, "data\\", 5) != 0) {
                             strcpy_s(dest, 0x104, "DATA");
                             dest[4] = BSResource_QPathSeparator();
                             writePtr = &dest[5];
                         } else {
                             writePtr = dest;
                         }
-                        AppResourceCaching_Manager_UpcasePath((char*)resourceIndex - 8, writePtr, request->unk00);
+                        AppResourceCaching_Manager_UpcasePath((char*)resourceIndex - 8, writePtr, request->path);
 
                         StreamGuard stream;
-                        BSResource_CacheArchiveOp_Create(request->unk08, &stream.p, dest);
+                        BSResource_CacheArchiveOp_Create(request->archive, &stream.p, dest);
 
-                        if (resourceIndex->unk108 == nullptr) {
+                        if (resourceIndex->task == nullptr) {
                             AllocObj* obj = new AllocObj();
-                            BSTSmartPointer_assign_3cb50(&resourceIndex->unk108, obj);
+                            BSTSmartPointer_assign_3cb50(&resourceIndex->task, obj);
                         }
-                        BSResource_CacheDrive_Task_AddOp((char*)resourceIndex->unk108, &stream.p, index, 0);
+                        BSResource_CacheDrive_Task_AddOp((char*)resourceIndex->task, &stream.p, index, 0);
                         break;
                     }
                 }
@@ -177,6 +177,6 @@ extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* resourceIndex
     }
 
     Opaque_14063d520_dummy* dummy = nullptr;
-    BSTScatterTable_Insert_3c320(&resourceIndex->unk80, &id, &id, &dummy);
+    BSTScatterTable_Insert_3c320(&resourceIndex->seenMap, &id, &id, &dummy);
     return BSEventNotifyControl::kContinue;
 }

@@ -9,9 +9,9 @@ namespace {
 // Struct_140b0b0a0_context: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b0b0a0_context {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x20];
-    void* unk80;  // 80
+    void* eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
@@ -19,17 +19,17 @@ namespace {
 // Struct_140b0b0a0_v11: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140b0b0a0_v11 {
     unsigned char _pad_0[0x60];
-    int unk60;  // 60
+    int eventId;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
-    unsigned long long unk68;  // 68
+    unsigned long long payload;  // 68  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b0b0a0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0b0a0_c2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -39,8 +39,8 @@ static_assert(sizeof(Struct_140b0b0a0_c2) == 0x18, "Struct_140b0b0a0_c2 layout")
 namespace {
 // Struct_140b0b0a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0b0a0_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -60,9 +60,9 @@ namespace {
 // Struct_140b0b0a0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b0b0a0_src {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* eventIds;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventIdMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0b0a0_src) == 0x28, "Struct_140b0b0a0_src layout");
 }
@@ -71,9 +71,9 @@ namespace {
 // Struct_140b0b0a0_tb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b0b0a0_tb {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0b0a0_tb) == 0x20, "Struct_140b0b0a0_tb layout");
 }
@@ -82,9 +82,9 @@ namespace {
 // Struct_140b0b0a0_tb2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b0b0a0_tb2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b0b0a0_tb2) == 0x20, "Struct_140b0b0a0_tb2 layout");
 }
@@ -118,33 +118,33 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(ch
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b0b0a0(hkbFootIkModifier* modifier /* src: GUESS (medium) */, void** context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
     Struct_140b0b0a0_tb* tb = (Struct_140b0b0a0_tb*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b0b0a0_cur* cur = (Struct_140b0b0a0_cur*)tb->unk08;
-    if ((char*)cur < (char*)tb->unk18) {
-        cur->unk00 = (void*)str_TthkbFootIkModifierUpdate;
+    Struct_140b0b0a0_cur* cur = (Struct_140b0b0a0_cur*)tb->timerCursor;
+    if ((char*)cur < (char*)tb->timerEnd) {
+        cur->label = (void*)str_TthkbFootIkModifierUpdate;
         unsigned long long t = __rdtsc();
-        cur->unk08 = (unsigned int)t;
-        tb->unk08 = (char*)&cur->unk10;
+        cur->timeStamp = (unsigned int)t;
+        tb->timerCursor = (char*)&cur->unk10;
     }
     modifier->timeStep = timestep;
     RingBuf* queue = (RingBuf*)context[3];
     if (!queue)
-        queue = *(RingBuf**)&((Struct_140b0b0a0_context*)context[0])->unk80;
+        queue = *(RingBuf**)&((Struct_140b0b0a0_context*)context[0])->eventQueue;
     long long legCount = modifier->legs.size;
     if (legCount > 0) {
         long long legOff = 0;
         do {
             char* legBase = (char*)modifier->legs.data;
-            if (legBase[legOff + 0x97] != 0 && legBase[legOff + 0x96] == 0 && ((Struct_140b0b0a0_v11*)((char*)legBase + legOff))->unk60 != -1) {
-                char* nodeClone = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140b0b0a0_context*)context[0])->unk58, (char*)modifier);
+            if (legBase[legOff + 0x97] != 0 && legBase[legOff + 0x96] == 0 && ((Struct_140b0b0a0_v11*)((char*)legBase + legOff))->eventId != -1) {
+                char* nodeClone = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140b0b0a0_context*)context[0])->behaviorGraph, (char*)modifier);
                 Struct_140b0b0a0_src* src = (Struct_140b0b0a0_src*)queue->src;
-                int srcIdx = ((Struct_140b0b0a0_v11*)((char*)legBase + legOff))->unk60;
-                unsigned long long hi = ((Struct_140b0b0a0_v11*)((char*)legBase + legOff))->unk68;
+                int srcIdx = ((Struct_140b0b0a0_v11*)((char*)legBase + legOff))->eventId;
+                unsigned long long hi = ((Struct_140b0b0a0_v11*)((char*)legBase + legOff))->payload;
                 if (src) {
                     if (queue->flag) {
                         if (srcIdx >= 0)
-                            srcIdx = ((int*)src->unk10)[srcIdx];
+                            srcIdx = ((int*)src->eventIds)[srcIdx];
                     } else if (srcIdx >= 0) {
-                        srcIdx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&src->unk20, (long long)srcIdx + 1, 0xFFFFFFFFFFFFFFFFull);
+                        srcIdx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&src->eventIdMap, (long long)srcIdx + 1, 0xFFFFFFFFFFFFFFFFull);
                     }
                 }
                 RingKey k;
@@ -172,13 +172,13 @@ extern "C" void* sub_140b0b0a0(hkbFootIkModifier* modifier /* src: GUESS (medium
         } while (legCount);
     }
     Struct_140b0b0a0_tb2* tb2 = (Struct_140b0b0a0_tb2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b0b0a0_c2* c2 = (Struct_140b0b0a0_c2*)tb2->unk08;
+    Struct_140b0b0a0_c2* c2 = (Struct_140b0b0a0_c2*)tb2->timerCursor;
     void* result = tb2;
-    if ((char*)c2 < (char*)tb2->unk18) {
-        c2->unk00 = (void*)str_Et;
+    if ((char*)c2 < (char*)tb2->timerEnd) {
+        c2->label = (void*)str_Et;
         unsigned long long t = __rdtsc();
-        c2->unk08 = (unsigned int)t;
-        tb2->unk08 = (char*)&c2->unk10;
+        c2->timeStamp = (unsigned int)t;
+        tb2->timerCursor = (char*)&c2->unk10;
         result = (void*)t;
     }
     return result;

@@ -50,7 +50,7 @@ namespace {
 // Struct_1407c0430_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c0430_objB {
     unsigned char _pad_0[0x54];
-    int unk54;  // 54
+    int locationX;  // 54  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407c0430_objB) == 0x58, "Struct_1407c0430_objB layout");
 }
@@ -178,7 +178,7 @@ void SpectatorThreatInfo::Update() {
     self->unk24 = vecA[2];
 
     Struct_1407c0430_objB* objB = (Struct_1407c0430_objB*)refB.p;  // src: GUESS (high) (object behind refB)
-    const int* vecB = &objB->unk54;  // src: GUESS (medium) (3-dword vector source)
+    const int* vecB = &objB->locationX;  // src: GUESS (medium) (3-dword vector source)
     if (!objB) vecB = &self->unk28;
     self->unk28 = vecB[0];
     self->unk2C = vecB[1];

@@ -7,19 +7,19 @@
 namespace {
 // Struct_14137b9c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137b9c0_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x48];
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    void* unk70;                        // 70
+    void* itemsBegin;                        // 60  src: GUESS (low)
+    void* itemsEnd;                        // 68  src: GUESS (low)
+    void* itemsCapacityEnd;                        // 70  src: GUESS (low)
     unsigned char _pad_78[0x40];
-    void* unkB8;                        // B8
-    void* unkC0;                        // C0
-    void* unkC8;                        // C8
+    void* entriesBegin;                        // B8  src: GUESS (low)
+    void* entriesEnd;                        // C0  src: GUESS (low)
+    void* entriesCapacityEnd;                        // C8  src: GUESS (low)
     unsigned char _pad_D0[0x40];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char smallItems[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14137b9c0_p) == 0x118, "Struct_14137b9c0_p layout");
 }
@@ -40,24 +40,24 @@ __forceinline void hook_free(void* v) {
 extern "C" void sub_14137b9c0(void* self /* src: GUESS (medium) */) {
     if (!self) return;
     Struct_14137b9c0_p* p = (Struct_14137b9c0_p*)self;
-    SmallVector_clear_7d000(&p->unk110);
-    if (p->unkB8) {
-        hook_free(p->unkB8);
-        p->unkB8 = 0;
-        p->unkC0 = 0;
-        p->unkC8 = 0;
+    SmallVector_clear_7d000(&p->smallItems);
+    if (p->entriesBegin) {
+        hook_free(p->entriesBegin);
+        p->entriesBegin = 0;
+        p->entriesEnd = 0;
+        p->entriesCapacityEnd = 0;
     }
-    if (p->unk60) {
-        hook_free(p->unk60);
-        p->unk60 = 0;
-        p->unk68 = 0;
-        p->unk70 = 0;
+    if (p->itemsBegin) {
+        hook_free(p->itemsBegin);
+        p->itemsBegin = 0;
+        p->itemsEnd = 0;
+        p->itemsCapacityEnd = 0;
     }
-    if (p->unk00) {
-        hook_free(p->unk00);
-        p->unk00 = 0;
-        p->unk08 = 0;
-        p->unk10 = 0;
+    if (p->begin) {
+        hook_free(p->begin);
+        p->begin = 0;
+        p->end = 0;
+        p->capacityEnd = 0;
     }
     if (g_bnet_ModDetails_dtor_pItem) {
         void (*f)(void*) = (void (*)(void*))g_bnet_ModDetails_dtor_ptr;

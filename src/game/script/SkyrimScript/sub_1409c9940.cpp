@@ -8,7 +8,7 @@ namespace {
 // Struct_1409c9940_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c9940_b {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writePos;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c9940_b) == 0x18, "Struct_1409c9940_b layout");
 }
@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_1409c9940_b) == 0x18, "Struct_1409c9940_b layout");
 namespace {
 // Struct_1409c9940_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c9940_ctx {
-    char unk00;                         // 00
-    char unk01;                         // 01
+    char isOk;                         // 00  src: GUESS (medium)
+    char writeAsFormID;                         // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    void* unk08;  // 08
+    void* stream;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c9940_ctx) == 0x10, "Struct_1409c9940_ctx layout");
 }
@@ -28,10 +28,10 @@ namespace {
 // Struct_1409c9940_valPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c9940_valPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x4];           // 28  src: SHAPE (embedded object: address only)
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned char entries[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char records[0x4];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int capacity;                 // 2C  src: GUESS (medium)
+    unsigned int freeCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x1C];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
@@ -93,23 +93,23 @@ extern "C" int sub_1409c9940(clib::BSTScatterTableBody* self /* src: GUESS (medi
                 return result;
 
             uint32_t key = *cur;  // src: GUESS (medium)
-            uint8_t status = ctx->unk00;  // src: GUESS (medium)
+            uint8_t status = ctx->isOk;  // src: GUESS (medium)
             uint8_t stepOk = 0;  // src: GUESS (medium)
 
-            if (ctx->unk01) {
-                if (status && GameScript_WriteFormIDToSave(ctx->unk08, key)) {
+            if (ctx->writeAsFormID) {
+                if (status && GameScript_WriteFormIDToSave(ctx->stream, key)) {
                     stepOk = 1;
                 }
             } else if (status) {
-                Stream* st = (Stream*)ctx->unk08;  // src: GUESS (medium)
+                Stream* st = (Stream*)ctx->stream;  // src: GUESS (medium)
                 uint32_t val = key;  // src: GUESS (medium)
                 if (st->swapEndian)
                     val = _byteswap_ulong(val);
                 if (st->fastWrite && st->buf) {
                     if (BSStorage_PrepareStreamBuffer(st, 4) == 0) {
                         Struct_1409c9940_b* b = (Struct_1409c9940_b*)st->buf;  // src: GUESS (medium)
-                        *(uint32_t*)b->unk10 = val;
-                        *(uint64_t*)&b->unk10 += 4;
+                        *(uint32_t*)b->writePos = val;
+                        *(uint64_t*)&b->writePos += 4;
                         stepOk = 1;
                     }
                 } else {
@@ -122,14 +122,14 @@ extern "C" int sub_1409c9940(clib::BSTScatterTableBody* self /* src: GUESS (medi
                 }
             }
 
-            ctx->unk00 = stepOk;
+            ctx->isOk = stepOk;
             uint8_t entryOk = 0;  // src: GUESS (medium)
             if (stepOk) {
                 Struct_1409c9940_valPtr* valPtr = (Struct_1409c9940_valPtr*)*((char**)cur + 1);  // src: GUESS (medium)
                 if (valPtr) {
-                    Stream* st = (Stream*)ctx->unk08;  // src: GUESS (medium)
-                    if (ScatterTable_WriteEntries(st, (Arr*)&valPtr->unk08)) {
-                        uint32_t count = valPtr->unk2C - valPtr->unk30;  // src: GUESS (medium)
+                    Stream* st = (Stream*)ctx->stream;  // src: GUESS (medium)
+                    if (ScatterTable_WriteEntries(st, (Arr*)&valPtr->entries)) {
+                        uint32_t count = valPtr->capacity - valPtr->freeCount;  // src: GUESS (medium)
                         if (st->swapEndian)
                             count = _byteswap_ulong(count);
 
@@ -137,8 +137,8 @@ extern "C" int sub_1409c9940(clib::BSTScatterTableBody* self /* src: GUESS (medi
                         if (st->fastWrite && st->buf) {
                             if (BSStorage_PrepareStreamBuffer(st, 4) == 0) {
                                 Struct_1409c9940_b* b = (Struct_1409c9940_b*)st->buf;  // src: GUESS (medium)
-                                *(uint32_t*)b->unk10 = count;
-                                *(uint64_t*)&b->unk10 += 4;
+                                *(uint32_t*)b->writePos = count;
+                                *(uint64_t*)&b->writePos += 4;
                                 countWritten = true;
                             }
                         } else {
@@ -153,7 +153,7 @@ extern "C" int sub_1409c9940(clib::BSTScatterTableBody* self /* src: GUESS (medi
                             SubVisitor vis;  // src: GUESS (medium)
                             vis.ok = 1;
                             vis.stream = st;
-                            ScatterTable_SerializeRecords((char*)&valPtr->unk28, (char*)&vis);
+                            ScatterTable_SerializeRecords((char*)&valPtr->records, (char*)&vis);
                             if (vis.ok && BSStream_WriteUInt32((char*)st, valPtr->unk50) == 0) {
                                 entryOk = 1;
                             }
@@ -162,7 +162,7 @@ extern "C" int sub_1409c9940(clib::BSTScatterTableBody* self /* src: GUESS (medi
                 }
             }
 
-            ctx->unk00 = entryOk;
+            ctx->isOk = entryOk;
             result = entryOk;
 
             // advance to the next entry that has a sub-record

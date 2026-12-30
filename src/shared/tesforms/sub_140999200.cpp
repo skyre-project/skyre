@@ -24,11 +24,11 @@ namespace {
 // Struct_140999200_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140999200_record {
     long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    unsigned int refHandle;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10
+    unsigned char name[0x8];           // 10  src: GUESS (medium)
     int flags;                          // 18  src: GUESS (low)
-    int unk1C;                          // 1C
+    int kind;                          // 1C  src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
     long long unk28;                    // 28
@@ -60,28 +60,28 @@ struct RelGuard {
 
 extern "C" char* sub_140999200(Struct_140999200_record* record /* src: GUESS (medium) */, unsigned* nameId /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, int kind /* src: GUESS (low) */, char* name /* src: GUESS (medium) */) {
     record->unk00 = 0;
-    record->unk08 = *nameId;
-    BGSLocalizedString_ctor(&record->unk10);  // src: GUESS (low)
+    record->refHandle = *nameId;
+    BGSLocalizedString_ctor(&record->name);  // src: GUESS (low)
     record->flags = flags;
-    record->unk1C = kind;
+    record->kind = kind;
     record->unk20 = 0xFFFFFFFFu;
     record->unk28 = 0;
     record->unk30 = 1;
     if (name && *name) {
-        UpdateTaggedString(&record->unk10, name);  // src: GUESS (low)
+        UpdateTaggedString(&record->name, name);  // src: GUESS (low)
     } else if (!flags && kind == 1) {
         name = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer(&record->unk08, &name);  // src: GUESS (low)
+        BSPointerHandleManagerInterface_GetSmartPointer(&record->refHandle, &name);  // src: GUESS (low)
         char* resolved = name;  // src: GUESS (medium)
         RelGuard g(resolved);
         if (resolved) {
             Opaque_140999200_target* target = (Opaque_140999200_target*)((void* (*)(char*))TESObjectREFR_GetTeleport)(resolved);  // src: GUESS (medium)
             if (target) {
                 Opaque_1402846b0_listA* entry = (Opaque_1402846b0_listA*)ExtraDataList_GetTeleportName((char*)&((TESObjectREFR*)resolved)->extraList);  // src: GUESS (low)
-                BSFixedString_assign_b11e0(&record->unk10, entry);  // src: GUESS (low)
-                if (!BGSLocalizedString_QLength(&record->unk10)) {
+                BSFixedString_assign_b11e0(&record->name, entry);  // src: GUESS (low)
+                if (!BGSLocalizedString_QLength(&record->name)) {
                     void* fallback = DoorTeleportData_GetTeleportCellMapName(target);  // src: GUESS (low)
-                    BSFixedString_assign_b11e0(&record->unk10, fallback);  // src: GUESS (low)
+                    BSFixedString_assign_b11e0(&record->name, fallback);  // src: GUESS (low)
                 }
             }
         }

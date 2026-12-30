@@ -108,8 +108,8 @@ namespace {
 // Struct_14104f7f0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104f7f0_entry {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    char* userData;                        // 18  src: GUESS (medium)
+    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104f7f0_entry) == 0x28, "Struct_14104f7f0_entry layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_14104f7f0_dataNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104f7f0_dataNode {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char flags;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104f7f0_dataNode) == 0x21, "Struct_14104f7f0_dataNode layout");
 }
@@ -127,9 +127,9 @@ namespace {
 // Struct_14104f7f0_entryInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104f7f0_entryInfo {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104f7f0_entryInfo) == 0x29, "Struct_14104f7f0_entryInfo layout");
 }
@@ -192,7 +192,7 @@ namespace {
 // Struct_14104f7f0_dataNode2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104f7f0_dataNode2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28;  // 28
+    unsigned char flags;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_14104f7f0_dataNode2) == 0x30, "Struct_14104f7f0_dataNode2 layout");
@@ -202,7 +202,7 @@ namespace {
 // Struct_14104f7f0_relEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104f7f0_relEntry {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long userData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104f7f0_relEntry) == 0x20, "Struct_14104f7f0_relEntry layout");
 }
@@ -1274,12 +1274,12 @@ bool bhkWorld::RemoveEntity(void* entry__p) {
     bool res = false;
     if (this->addBatchDepth > 0) {
         LockGuard guard((char*)this);
-        Struct_14104f7f0_entryInfo* entryInfo = (Struct_14104f7f0_entryInfo*)((Struct_14104f7f0_entry*)entry)->unk20;  // src: GUESS (low) embedded sub-object at +0x20
-        uint8_t kind = entryInfo->unk28;  // src: GUESS (medium) type tag, 1 or 2
+        Struct_14104f7f0_entryInfo* entryInfo = (Struct_14104f7f0_entryInfo*)((Struct_14104f7f0_entry*)entry)->collidable;  // src: GUESS (low) embedded sub-object at +0x20
+        uint8_t kind = entryInfo->broadPhaseType;  // src: GUESS (medium) type tag, 1 or 2
         if (kind == 1) {
             if (entry) {
-                Struct_14104f7f0_dataNode* dataNode = (Struct_14104f7f0_dataNode*)((Struct_14104f7f0_entry*)entry)->unk18;  // src: GUESS (low)
-                if (dataNode && (dataNode->unk20 & 0x30) != 0) {
+                Struct_14104f7f0_dataNode* dataNode = (Struct_14104f7f0_dataNode*)((Struct_14104f7f0_entry*)entry)->userData;  // src: GUESS (low)
+                if (dataNode && (dataNode->flags & 0x30) != 0) {
                     uint32_t foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of entry in list
                     uint32_t scan = 0;  // src: GUESS (medium) loop counter
                     uint32_t count = this->pendingAddEntityCount;  // src: GUESS (medium) list length
@@ -1303,16 +1303,16 @@ bool bhkWorld::RemoveEntity(void* entry__p) {
                         this->pendingAddEntityCount -= 1;
                         res = true;
                     }
-                    *(uint16_t*)&dataNode->unk20 &= 0xFFCFu;  // clear the 0x30 state bits
+                    *(uint16_t*)&dataNode->flags &= 0xFFCFu;  // clear the 0x30 state bits
                 }
             }
         } else if (kind == 2) {
-            Struct_14104f7f0_relEntry* relEntry = (Struct_14104f7f0_relEntry*)((char*)entryInfo + (int8_t)entryInfo->unk20);  // src: GUESS (low) relative pointer
-            if (relEntry && relEntry->unk18 != 0) {
+            Struct_14104f7f0_relEntry* relEntry = (Struct_14104f7f0_relEntry*)((char*)entryInfo + (int8_t)entryInfo->ownerOffset);  // src: GUESS (low) relative pointer
+            if (relEntry && relEntry->userData != 0) {
                 res = false;
                 if (entry) {
-                    Struct_14104f7f0_dataNode2* dataNode2 = (Struct_14104f7f0_dataNode2*)((Struct_14104f7f0_entry*)entry)->unk18;  // src: GUESS (low)
-                    if (dataNode2 && (dataNode2->unk28 & 0x30) != 0) {
+                    Struct_14104f7f0_dataNode2* dataNode2 = (Struct_14104f7f0_dataNode2*)((Struct_14104f7f0_entry*)entry)->userData;  // src: GUESS (low)
+                    if (dataNode2 && (dataNode2->flags & 0x30) != 0) {
                         Arr* listA = (Arr*)&this->pendingAddPhantoms;  // src: GUESS (medium) first entry list
                         uint32_t posA = 0xFFFFFFFF;  // src: GUESS (medium) index in listA
                         uint32_t sizeA = listA->size;  // src: GUESS (medium)
@@ -1349,7 +1349,7 @@ bool bhkWorld::RemoveEntity(void* entry__p) {
                                 hkReferencedObject_RemoveReference(entry);
                             }
                         }
-                        dataNode2->unk28 &= 0xCFu;  // clear the 0x30 state bits
+                        dataNode2->flags &= 0xCFu;  // clear the 0x30 state bits
                         res = true;
                     }
                 }

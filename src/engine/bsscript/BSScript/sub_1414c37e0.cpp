@@ -17,7 +17,7 @@ namespace {
 // Struct_1414c37e0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c37e0_data {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char query[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c37e0_data) == 0x18, "Struct_1414c37e0_data layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1414c37e0_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c37e0_buf {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* cursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c37e0_buf) == 0x18, "Struct_1414c37e0_buf layout");
 }
@@ -37,7 +37,7 @@ struct Opaque_1414c37e0_ctx;
 namespace {
 // Struct_1414c37e0_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c37e0_records {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -52,12 +52,12 @@ extern "C" bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSScript__Internal__
 extern "C" int sub_1414c37e0(Struct_1414c37e0_records* records /* src: GUESS (low) */, Struct_1414c37e0* stream /* src: GUESS (low) */) {
     unsigned count = records->count;  // src: GUESS (medium) record count
     if (!count) return 1;
-    Struct_1414c37e0_data* data = (Struct_1414c37e0_data*)records->unk00;  // src: GUESS (medium) record array base
+    Struct_1414c37e0_data* data = (Struct_1414c37e0_data*)records->entries;  // src: GUESS (medium) record array base
     char* end = (char*)((Struct_1414c37e0_data_el*)data)[count].unk00;  // src: GUESS (medium) one past last record
     if ((char*)data == end) return 1;
     unsigned char res = stream->unk10;  // src: GUESS (medium) running success flag
     // cursor starts at +0x10 so cursor-0x10 is the byte field, cursor-8 the dword source, cursor the pointer field
-    char* cursor = (char*)&data->unk10;  // src: GUESS (medium) field cursor inside current record
+    char* cursor = (char*)&data->query;  // src: GUESS (medium) field cursor inside current record
     for (;;) {
         if (!res) goto L32;
         BSMemStorage* out = (BSMemStorage*)(*(char**)stream);  // src: GUESS (medium) output storage
@@ -72,8 +72,8 @@ extern "C" int sub_1414c37e0(Struct_1414c37e0_records* records /* src: GUESS (lo
         if (out->useStreamBuffer && out->streamBuffer) {
             if (BSStorage_PrepareStreamBuffer(out, 1)) goto L18;
             Struct_1414c37e0_buf* buf = (Struct_1414c37e0_buf*)*(char**)&out->streamBuffer;  // src: GUESS (medium) memory write buffer
-            *(unsigned char*)buf->unk10 = byteVal;
-            ++buf->unk10;
+            *(unsigned char*)buf->cursor = byteVal;
+            ++buf->cursor;
         } else {
             if (((int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)out)->Write)(out, 1, &byteVal)) goto L18;
         }
@@ -82,9 +82,9 @@ extern "C" int sub_1414c37e0(Struct_1414c37e0_records* records /* src: GUESS (lo
         if (out->useStreamBuffer && out->streamBuffer) {
             if (!BSStorage_PrepareStreamBuffer(out, 4)) {
                 Struct_1414c37e0_buf* buf = (Struct_1414c37e0_buf*)*(char**)&out->streamBuffer;  // src: GUESS (medium) memory write buffer
-                *(unsigned int*)buf->unk10 = dwordVal;
+                *(unsigned int*)buf->cursor = dwordVal;
                 ok = 1;
-                buf->unk10 += 4;
+                buf->cursor += 4;
                 goto L19;
             }
         } else if (!((int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)out)->Write)(out, 4, &dwordVal)) {
@@ -100,9 +100,9 @@ extern "C" int sub_1414c37e0(Struct_1414c37e0_records* records /* src: GUESS (lo
         if (out->useStreamBuffer && out->streamBuffer) {
             if (BSStorage_PrepareStreamBuffer(out, 1)) goto L26;
             Struct_1414c37e0_buf* buf = (Struct_1414c37e0_buf*)*(char**)&out->streamBuffer;  // src: GUESS (medium) memory write buffer
-            *(unsigned char*)buf->unk10 = boolVal;
+            *(unsigned char*)buf->cursor = boolVal;
             cbResult = 1;
-            ++buf->unk10;
+            ++buf->cursor;
         } else {
             if (((int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)out)->Write)(out, 1, &boolVal)) goto L26;
             cbResult = 1;

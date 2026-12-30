@@ -116,12 +116,12 @@ struct Struct_140c0ed20_mem {
 namespace {
 // Struct_140c10f90_data_el: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140c10f90_data_el {
-    unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short minY;               // 00  src: GUESS (medium)
+    unsigned short minZ;               // 02  src: GUESS (medium)
+    unsigned short maxY;               // 04  src: GUESS (medium)
+    unsigned short maxZ;               // 06  src: GUESS (medium)
+    unsigned short minX;               // 08  src: GUESS (medium)
+    unsigned short maxX;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0xC];          // 0C
 };
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_140c0c8a0_k: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c0c8a0_k {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short nodeIndex;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0c8a0_k) == 0x4, "Struct_140c0c8a0_k layout");
 }
@@ -174,12 +174,12 @@ namespace {
 // Struct_140c0c8a0_item: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140c0c8a0_item {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char collidableHandle;  // 0C  src: GUESS (low)
     unsigned char _pad_D[0x7];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int packedMin;                 // 14  src: GUESS (medium)
+    unsigned int packedMax;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x8];
-    unsigned char unk24;  // 24
+    unsigned char nextCollidableHandle;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x3B];
 };
 static_assert(sizeof(Struct_140c0c8a0_item) == 0x60, "Struct_140c0c8a0_item layout");
@@ -252,7 +252,7 @@ static_assert(sizeof(Struct_140c0bf00_node) == 0x14, "Struct_140c0bf00_node layo
 namespace {
 // Struct_140c10f90_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v10 {
-    unsigned short unk00;               // 00
+    unsigned short position;               // 00  src: GUESS (medium)
     unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v10) == 0x4, "Struct_140c10f90_v10 layout");
@@ -261,7 +261,7 @@ static_assert(sizeof(Struct_140c10f90_v10) == 0x4, "Struct_140c10f90_v10 layout"
 namespace {
 // Struct_140c10f90_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v14 {
-    unsigned short unk00;               // 00
+    unsigned short position;               // 00  src: GUESS (medium)
     unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v14) == 0x4, "Struct_140c10f90_v14 layout");
@@ -270,7 +270,7 @@ static_assert(sizeof(Struct_140c10f90_v14) == 0x4, "Struct_140c10f90_v14 layout"
 namespace {
 // Struct_140c10f90_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v18 {
-    unsigned short unk00;               // 00
+    unsigned short position;               // 00  src: GUESS (medium)
     unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v18) == 0x4, "Struct_140c10f90_v18 layout");
@@ -279,7 +279,7 @@ static_assert(sizeof(Struct_140c10f90_v18) == 0x4, "Struct_140c10f90_v18 layout"
 namespace {
 // Struct_140c10f90_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v22 {
-    unsigned short unk00;               // 00
+    unsigned short position;               // 00  src: GUESS (medium)
     unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v22) == 0x4, "Struct_140c10f90_v22 layout");
@@ -288,7 +288,7 @@ static_assert(sizeof(Struct_140c10f90_v22) == 0x4, "Struct_140c10f90_v22 layout"
 namespace {
 // Struct_140c10f90_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v26 {
-    unsigned short unk00;               // 00
+    unsigned short position;               // 00  src: GUESS (medium)
     unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v26) == 0x4, "Struct_140c10f90_v26 layout");
@@ -297,7 +297,7 @@ static_assert(sizeof(Struct_140c10f90_v26) == 0x4, "Struct_140c10f90_v26 layout"
 namespace {
 // Struct_140c10f90_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v6 {
-    unsigned short unk00;               // 00
+    unsigned short position;               // 00  src: GUESS (medium)
     unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v6) == 0x4, "Struct_140c10f90_v6 layout");
@@ -327,8 +327,8 @@ namespace {
 // Struct_140c0c8a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0c8a0_node {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short minIndex;               // 08  src: GUESS (medium)
+    unsigned short maxIndex;               // 0A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c0c8a0_node) == 0xC, "Struct_140c0c8a0_node layout");
 }
@@ -599,14 +599,14 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* collector /*
             }
             Struct_140c0c8a0_node* node = (Struct_140c0c8a0_node*)&((Struct_140c0c8a0_m128_u64_el_b*)self[11].m128_u64[0])[(*cell)];
             uintptr_t base = self[12].m128_u64[0];
-            uintptr_t end = base + 4LL * (node->unk0A);
-            for (Struct_140c0c8a0_k* k = &((Struct_140c0c8a0_k*)base)[(node->unk08 + 1)]; (uintptr_t)k < end; ++k) {
+            uintptr_t end = base + 4LL * (node->maxIndex);
+            for (Struct_140c0c8a0_k* k = &((Struct_140c0c8a0_k*)base)[(node->minIndex + 1)]; (uintptr_t)k < end; ++k) {
                 if ((*(uint8_t*)k & 1) == 0) {
-                    int v = *(uint16_t*)&k->unk02;
+                    int v = *(uint16_t*)&k->nodeIndex;
                     bitset[v >> 5] &= ~(1 << (v & 0x1F));
                 }
             }
-            axisX = (uint16_t*)&((Struct_140c0c8a0_m128_u64_el_c*)self[12].m128_u64[0])[(node->unk08 + 1)];
+            axisX = (uint16_t*)&((Struct_140c0c8a0_m128_u64_el_c*)self[12].m128_u64[0])[(node->minIndex + 1)];
         }
     }
 
@@ -656,11 +656,11 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* collector /*
                         if ((mask & 2) != 0 && (((*(uint32_t*)((uintptr_t)item - 0x18) - minPacked) | (maxPacked - *(uint32_t*)((uintptr_t)item - 0x1C))) & 0x80008000) == 0 && (*(uint8_t*)((uintptr_t)item - 0xC) & 1) == 0) {
                             (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)collector + 8))(collector, *(uintptr_t*)((uintptr_t)item - 0xC), 0);
                         }
-                        if ((mask & 4) != 0 && (((*(uint32_t*)(item)-minPacked) | (maxPacked - *(uint32_t*)((uintptr_t)item - 0x4))) & 0x80008000) == 0 && (*(uint8_t*)&item->unk0C & 1) == 0) {
-                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)collector + 8))(collector, *(uintptr_t*)&item->unk0C, 0);
+                        if ((mask & 4) != 0 && (((*(uint32_t*)(item)-minPacked) | (maxPacked - *(uint32_t*)((uintptr_t)item - 0x4))) & 0x80008000) == 0 && (*(uint8_t*)&item->collidableHandle & 1) == 0) {
+                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)collector + 8))(collector, *(uintptr_t*)&item->collidableHandle, 0);
                         }
-                        if ((mask & 8) != 0 && (((*(uint32_t*)&item->unk18 - minPacked) | (maxPacked - *(uint32_t*)&item->unk14)) & 0x80008000) == 0 && (*(uint8_t*)&item->unk24 & 1) == 0) {
-                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)collector + 8))(collector, *(uintptr_t*)&item->unk24, 0);
+                        if ((mask & 8) != 0 && (((*(uint32_t*)&item->packedMax - minPacked) | (maxPacked - *(uint32_t*)&item->packedMin)) & 0x80008000) == 0 && (*(uint8_t*)&item->nextCollidableHandle & 1) == 0) {
+                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)collector + 8))(collector, *(uintptr_t*)&item->nextCollidableHandle, 0);
                         }
                     }
                     ++item;
@@ -1133,16 +1133,16 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
     unsigned short minimumX = node[4];
     Struct_140c10f90_v6* copy = (Struct_140c10f90_v6*)&((Struct_140c10f90_data_el_b*)this->axis[0].endPoints.data)[(unsigned long long)minimumX];
     unsigned int* cursor = (unsigned int*)((char*)copy - 4);
-    if (copy->unk00 == *(unsigned short*)((char*)copy - 4)) {
+    if (copy->position == *(unsigned short*)((char*)copy - 4)) {
         do {
             unsigned int minimumNodeX = *(unsigned short*)((char*)copy - 2);
             if (index >= minimumNodeX) break;
             *(unsigned int*)copy = *cursor;
             copy = (Struct_140c10f90_v6*)cursor;
-            ((Struct_140c10f90_data_el*)data)[minimumNodeX].unk08 = minimumX;
+            ((Struct_140c10f90_data_el*)data)[minimumNodeX].minX = minimumX;
             cursor -= 1;
             minimumX = (unsigned short)(minimumX - 1);
-        } while (copy->unk00 == *(unsigned short*)cursor);
+        } while (copy->position == *(unsigned short*)cursor);
     }
     copy->index = (unsigned short)index;
     node[4] = minimumX;
@@ -1150,16 +1150,16 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
     unsigned short maximumX = node[5];
     Struct_140c10f90_v10* object = (Struct_140c10f90_v10*)&((Struct_140c10f90_data_el_b*)this->axis[0].endPoints.data)[(unsigned long long)maximumX];
     unsigned int* srcCursor = (unsigned int*)((char*)object - 4);
-    if (object->unk00 == *(unsigned short*)((char*)object - 4)) {
+    if (object->position == *(unsigned short*)((char*)object - 4)) {
         do {
             unsigned int maximumNodeX = *(unsigned short*)((char*)object - 2);
             if (index >= maximumNodeX) break;
             *(unsigned int*)object = *srcCursor;
             object = (Struct_140c10f90_v10*)srcCursor;
-            ((Struct_140c10f90_data_el*)data)[maximumNodeX].unk0A = maximumX;
+            ((Struct_140c10f90_data_el*)data)[maximumNodeX].maxX = maximumX;
             srcCursor -= 1;
             maximumX = (unsigned short)(maximumX - 1);
-        } while (object->unk00 == *(unsigned short*)srcCursor);
+        } while (object->position == *(unsigned short*)srcCursor);
     }
     object->index = (unsigned short)index;
     node[5] = maximumX;
@@ -1167,16 +1167,16 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
     unsigned short minimumY = node[0];
     Struct_140c10f90_v14* endPointY = (Struct_140c10f90_v14*)&((Struct_140c10f90_data_el_c*)this->axis[1].endPoints.data)[(unsigned long long)minimumY];
     unsigned int* previousMinimumY = (unsigned int*)((char*)endPointY - 4);
-    if (endPointY->unk00 == *(unsigned short*)((char*)endPointY - 4)) {
+    if (endPointY->position == *(unsigned short*)((char*)endPointY - 4)) {
         do {
             unsigned int minimumNodeY = *(unsigned short*)((char*)endPointY - 2);
             if (index >= minimumNodeY) break;
             *(unsigned int*)endPointY = *previousMinimumY;
             endPointY = (Struct_140c10f90_v14*)previousMinimumY;
-            ((Struct_140c10f90_data_el*)data)[minimumNodeY].unk00 = minimumY;
+            ((Struct_140c10f90_data_el*)data)[minimumNodeY].minY = minimumY;
             previousMinimumY -= 1;
             minimumY = (unsigned short)(minimumY - 1);
-        } while (endPointY->unk00 == *(unsigned short*)previousMinimumY);
+        } while (endPointY->position == *(unsigned short*)previousMinimumY);
     }
     endPointY->index = (unsigned short)index;
     node[0] = minimumY;
@@ -1184,16 +1184,16 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
     unsigned short maximumY = node[2];
     Struct_140c10f90_v18* maximumEndPointY = (Struct_140c10f90_v18*)&((Struct_140c10f90_data_el_c*)this->axis[1].endPoints.data)[(unsigned long long)maximumY];
     unsigned int* previousMaximumY = (unsigned int*)((char*)maximumEndPointY - 4);
-    if (maximumEndPointY->unk00 == *(unsigned short*)((char*)maximumEndPointY - 4)) {
+    if (maximumEndPointY->position == *(unsigned short*)((char*)maximumEndPointY - 4)) {
         do {
             unsigned int maximumNodeY = *(unsigned short*)((char*)maximumEndPointY - 2);
             if (index >= maximumNodeY) break;
             *(unsigned int*)maximumEndPointY = *previousMaximumY;
             maximumEndPointY = (Struct_140c10f90_v18*)previousMaximumY;
-            ((Struct_140c10f90_data_el*)data)[maximumNodeY].unk04 = maximumY;
+            ((Struct_140c10f90_data_el*)data)[maximumNodeY].maxY = maximumY;
             previousMaximumY -= 1;
             maximumY = (unsigned short)(maximumY - 1);
-        } while (maximumEndPointY->unk00 == *(unsigned short*)previousMaximumY);
+        } while (maximumEndPointY->position == *(unsigned short*)previousMaximumY);
     }
     maximumEndPointY->index = (unsigned short)index;
     node[2] = maximumY;
@@ -1201,16 +1201,16 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
     unsigned short minimumZ = node[1];
     Struct_140c10f90_v22* endPointZ = (Struct_140c10f90_v22*)&((Struct_140c10f90_data_el_d*)this->axis[2].endPoints.data)[(unsigned long long)minimumZ];
     unsigned int* previousMinimumZ = (unsigned int*)((char*)endPointZ - 4);
-    if (endPointZ->unk00 == *(unsigned short*)((char*)endPointZ - 4)) {
+    if (endPointZ->position == *(unsigned short*)((char*)endPointZ - 4)) {
         do {
             unsigned int minimumNodeZ = *(unsigned short*)((char*)endPointZ - 2);
             if (index >= minimumNodeZ) break;
             *(unsigned int*)endPointZ = *previousMinimumZ;
             endPointZ = (Struct_140c10f90_v22*)previousMinimumZ;
-            ((Struct_140c10f90_data_el*)data)[minimumNodeZ].unk02 = minimumZ;
+            ((Struct_140c10f90_data_el*)data)[minimumNodeZ].minZ = minimumZ;
             previousMinimumZ -= 1;
             minimumZ = (unsigned short)(minimumZ - 1);
-        } while (endPointZ->unk00 == *(unsigned short*)previousMinimumZ);
+        } while (endPointZ->position == *(unsigned short*)previousMinimumZ);
     }
     endPointZ->index = (unsigned short)index;
     node[1] = minimumZ;
@@ -1219,12 +1219,12 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
     Struct_140c10f90_v26* entry = (Struct_140c10f90_v26*)&((Struct_140c10f90_data_el_d*)this->axis[2].endPoints.data)[(unsigned long long)maximumZ];
     unsigned long long result = *(unsigned short*)((char*)entry - 4);
     unsigned int* i = (unsigned int*)((char*)entry - 4);
-    for (; entry->unk00 == (unsigned short)result; result = *(unsigned short*)i) {
+    for (; entry->position == (unsigned short)result; result = *(unsigned short*)i) {
         unsigned int maximumNodeZ = *(unsigned short*)((char*)entry - 2);
         if (index >= maximumNodeZ) break;
         *(unsigned int*)entry = *i;
         entry = (Struct_140c10f90_v26*)i;
-        ((Struct_140c10f90_data_el*)data)[maximumNodeZ].unk06 = maximumZ;
+        ((Struct_140c10f90_data_el*)data)[maximumNodeZ].maxZ = maximumZ;
         i -= 1;
         maximumZ = (unsigned short)(maximumZ - 1);
     }
@@ -1268,7 +1268,7 @@ unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: G
             Struct_140c0c8a0_k* k = (Struct_140c0c8a0_k*)&((Struct_140c11660_endPoints_el*)endPoints)[(unsigned long long)(startNode->unk08 + 1)];
             for (; (char*)k < endPointsEnd; ++k) {
                 if ((*(unsigned char*)k & 1) == 0)
-                    bits[(int)k->unk02 >> 5] &= ~(1u << (k->unk02 & 0x1F));
+                    bits[(int)k->nodeIndex >> 5] &= ~(1u << (k->nodeIndex & 0x1F));
             }
             data = (Struct_140c11660_v12*)this->axis[0].endPoints.data;
             unk04 = (Struct_140c0c8a0_k*)&((Struct_140c11660_data_el_b*)data)[(unsigned long long)(startNode->unk08 + 1)];
@@ -1277,14 +1277,14 @@ unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: G
     int unk02 = 0;
     char* m = (char*)&((Struct_140c11660_data_el_b*)data)[unk08];
     for (; (char*)unk04 < m; ++unk04) {
-        unk02 = unk04->unk02;
+        unk02 = unk04->nodeIndex;
         bits[unk02 >> 5] ^= 1u << (unk02 & 0x1F);
     }
     Struct_140c0c8a0_k* result = (Struct_140c0c8a0_k*)((Struct_140c11660_v13*)unk04)->unk04;
     char* n = (char*)&((Struct_140c11660_data_el_c*)this->axis[0].endPoints.data)[unk0A];
     for (; (char*)result < n; ++result) {
         if ((*(unsigned char*)result & 1) == 0)
-            bits[(int)result->unk02 >> 5] ^= 1u << (result->unk02 & 0x1F);
+            bits[(int)result->nodeIndex >> 5] ^= 1u << (result->nodeIndex & 0x1F);
     }
     return (unsigned long long)result;
 }

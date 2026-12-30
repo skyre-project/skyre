@@ -24,9 +24,9 @@ struct Struct_1413f89a0_e {
 
 // Struct_1413f89a0_item: src: SHAPE
 struct Struct_1413f89a0_item {
-    Struct_1413f89a0_a unk0000;         // 0000
-    Struct_1413f89a0_b unk5750;         // 5750
-    Struct_1413f89a0_c unk5CF8;         // 5CF8
+    Struct_1413f89a0_a contentInfo;         // 0000  src: GUESS (medium)
+    Struct_1413f89a0_b mediaInfo;         // 5750  src: GUESS (medium)
+    Struct_1413f89a0_c mediaItems;         // 5CF8  src: GUESS (medium)
     Struct_1413f89a0_d unkA0F8;         // A0F8
     Struct_1413f89a0_e unkAA18[12];     // AA18
     void* listFirst;                    // AB38  a std::vector  // src: GUESS (low)
@@ -50,9 +50,9 @@ extern "C" void std_Destroy_range_0xAB58(Struct_1413f89a0_item* first, Struct_14
 extern "C" Struct_1413f89a0_item* sub_1413f89a0(Struct_1413f89a0_item* first /* src: GUESS (high) */, Struct_1413f89a0_item* last /* src: GUESS (high) */,
                                                 Struct_1413f89a0_item* to /* src: GUESS (high) */, void* allocator /* src: GUESS (high) */) {
     for (; first != last; ++first, ++to) {
-        bnet_Mods_ContentInfo_ContentInfo_Move(&to->unk0000, &first->unk0000);
-        bnet_Mods_MediaInfo_MediaInfo_Move(&to->unk5750, &first->unk5750);
-        bnet_FixedVector_0x5A8_FixedVector_Move(&to->unk5CF8, &first->unk5CF8);
+        bnet_Mods_ContentInfo_ContentInfo_Move(&to->contentInfo, &first->contentInfo);
+        bnet_Mods_MediaInfo_MediaInfo_Move(&to->mediaInfo, &first->mediaInfo);
+        bnet_FixedVector_0x5A8_FixedVector_Move(&to->mediaItems, &first->mediaItems);
         bnet_FixedVector_FixedVector_Move_fa1e0(&to->unkA0F8, &first->unkA0F8);
         EHVectorCopyConstructorIterator(to->unkAA18, first->unkAA18, sizeof(Struct_1413f89a0_e), 12, sub_1413fa4e0, std_vector_dtor_6e7a0);
         to->listFirst = nullptr;

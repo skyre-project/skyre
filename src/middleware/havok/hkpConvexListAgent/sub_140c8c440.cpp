@@ -10,7 +10,7 @@ namespace {
 // Struct_140c8c440_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8c440_shape {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float radius;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8c440_shape) == 0x34, "Struct_140c8c440_shape layout");
 }
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_140c8c440_vt) == 0x10, "Struct_140c8c440_vt layout")
 namespace {
 // Struct_140c8c440_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8c440_v13 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_140c8c440_v13) == 0x18, "Struct_140c8c440_v13 layout
 namespace {
 // Struct_140c8c440_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8c440_v17 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -49,10 +49,10 @@ static_assert(sizeof(Struct_140c8c440_v17) == 0x18, "Struct_140c8c440_v17 layout
 namespace {
 // Struct_140c8c440_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8c440_v9 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* splitName;                        // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c8c440_v9) == 0x20, "Struct_140c8c440_v9 layout");
@@ -64,7 +64,7 @@ struct Struct_140c8c440_rt {
     unsigned char _pad_0[0x8];
     void* exitTimer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8c440_rt) == 0x20, "Struct_140c8c440_rt layout");
 }
@@ -75,7 +75,7 @@ struct Struct_140c8c440_t2 {
     unsigned char _pad_0[0x8];
     void* childTimer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8c440_t2) == 0x20, "Struct_140c8c440_t2 layout");
 }
@@ -86,7 +86,7 @@ struct Struct_140c8c440_tv {
     unsigned char _pad_0[0x8];
     void* hullTimer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8c440_tv) == 0x20, "Struct_140c8c440_tv layout");
 }
@@ -128,10 +128,10 @@ struct Pay {
 extern "C" unsigned long long sub_140c8c440(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void** collector /* src: GUESS (medium) */) {
     Struct_140c8c440_tv* tv = (Struct_140c8c440_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c440_v9* hullTimer = (Struct_140c8c440_v9*)tv->hullTimer;
-    if ((char*)hullTimer < (char*)tv->unk18) {
-        hullTimer->unk00 = str_LtCvxList;
-        hullTimer->unk10 = str_StcheckHull;
-        hullTimer->unk08 = __rdtsc();
+    if ((char*)hullTimer < (char*)tv->timerEnd) {
+        hullTimer->label = str_LtCvxList;
+        hullTimer->splitName = str_StcheckHull;
+        hullTimer->timeStamp = __rdtsc();
         tv->hullTimer = &hullTimer->unk18;
     }
 
@@ -150,7 +150,7 @@ extern "C" unsigned long long sub_140c8c440(hkpCdBody* bodyA /* src: GUESS (medi
     hkpGskBaseAgent_staticGetClosestPoints(bodyA, bodyB, input, &cc);
     if (!cc.hit)
         goto L10;
-    if (*((float*)&cc.n + 3) <= ((Struct_140c8c440_shape*)bodyB->shape)->unk30)
+    if (*((float*)&cc.n + 3) <= ((Struct_140c8c440_shape*)bodyB->shape)->radius)
         goto L7;
     {
         Pay pay;
@@ -167,9 +167,9 @@ extern "C" unsigned long long sub_140c8c440(hkpCdBody* bodyA /* src: GUESS (medi
 L7: {
     Struct_140c8c440_t2* t2 = (Struct_140c8c440_t2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c440_v13* childTimer = (Struct_140c8c440_v13*)t2->childTimer;
-    if ((char*)childTimer < (char*)t2->unk18) {
-        childTimer->unk00 = str_Stchildren;
-        childTimer->unk08 = __rdtsc();
+    if ((char*)childTimer < (char*)t2->timerEnd) {
+        childTimer->label = str_Stchildren;
+        childTimer->timeStamp = __rdtsc();
         t2->childTimer = &childTimer->unk10;
     }
     hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60(bodyA, bodyB, input, collector);
@@ -179,10 +179,10 @@ L10: {
     Struct_140c8c440_rt* rt = (Struct_140c8c440_rt*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c440_v17* exitTimer = (Struct_140c8c440_v17*)rt->exitTimer;
     unsigned long long ret = (unsigned long long)rt;
-    if ((char*)exitTimer < (char*)rt->unk18) {
-        exitTimer->unk00 = str_lt;
+    if ((char*)exitTimer < (char*)rt->timerEnd) {
+        exitTimer->label = str_lt;
         ret = __rdtsc();
-        exitTimer->unk08 = ret;
+        exitTimer->timeStamp = ret;
         rt->exitTimer = &exitTimer->unk10;
     }
     return ret;

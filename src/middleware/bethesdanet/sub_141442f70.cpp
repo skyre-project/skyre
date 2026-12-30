@@ -44,7 +44,7 @@ namespace {
 // Struct_141442f70_c1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141442f70_c1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141442f70_c1) == 0xC, "Struct_141442f70_c1 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_141442f70_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141442f70_c2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141442f70_c2) == 0xC, "Struct_141442f70_c2 layout");
 }
@@ -62,8 +62,8 @@ namespace {
 // Struct_141442f70_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141442f70_ctrl {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141442f70_ctrl) == 0x10, "Struct_141442f70_ctrl layout");
 }
@@ -179,7 +179,7 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GU
         SP sp1 = {nullptr, nullptr};
         Struct_141442f70_c1* c1 = (Struct_141442f70_c1*)pair[1];
         if (c1) {
-            _InterlockedIncrement((volatile long*)&c1->unk08);
+            _InterlockedIncrement((volatile long*)&c1->useCount);
             c1 = (Struct_141442f70_c1*)pair[1];
         }
         sp1.p = pair[0];
@@ -193,7 +193,7 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GU
     long long sp2[2] = {0, 0};
     Struct_141442f70_c2* c2 = (Struct_141442f70_c2*)pair[1];
     if (c2) {
-        _InterlockedIncrement((volatile long*)&c2->unk08);
+        _InterlockedIncrement((volatile long*)&c2->useCount);
         c2 = (Struct_141442f70_c2*)pair[1];
     }
     sp2[0] = (long long)pair[0];
@@ -202,9 +202,9 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GU
 
     Struct_141442f70_ctrl* ctrl = (Struct_141442f70_ctrl*)pair[1];
     if (ctrl) {
-        if (_InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&ctrl->useCount, -1) == 1) {
             (*(void (**)(void*))(*(char**)ctrl + 0))(ctrl);
-            if (_InterlockedExchangeAdd((volatile long*)&ctrl->unk0C, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&ctrl->weakCount, -1) == 1) {
                 (*(void (**)(void*))(*(char**)ctrl + 8))(ctrl);
             }
         }

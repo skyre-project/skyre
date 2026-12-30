@@ -7,14 +7,14 @@
 namespace {
 // Struct_14086c310_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086c310_unk40_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char edgeType[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14086c310_triangles_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14086c310_triangles_data_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char vertexIndices[0x10];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086c310_triangles_data_el) == 0x10, "Struct_14086c310_triangles_data_el layout");
 }
@@ -32,11 +32,11 @@ namespace {
 // Struct_14086c310_mesh: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14086c310_mesh {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* triangles;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
-    char* unk40;  // 40
+    char* extraEdgeInfos;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int extraEdgeCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14086c310_mesh) == 0x58, "Struct_14086c310_mesh layout");
@@ -48,7 +48,7 @@ struct Struct_14086c310_nMesh {
     unsigned char _pad_0[0x10];
     void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    Struct_14086c310_unk28_el* unk28;  // 28
+    Struct_14086c310_unk28_el* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14086c310_nMesh) == 0x30, "Struct_14086c310_nMesh layout");
 }
@@ -101,9 +101,9 @@ static_assert(sizeof(Struct_14086c310_tris_a_eC) == 0x10, "Struct_14086c310_tris
 // Struct_14086c310_tris_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14086c310_tris_a {
     unsigned char _pad_0[0x6];
-    unsigned short unk06[1];  // 06
+    unsigned short edgeLinks[1];  // 06  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    Struct_14086c310_tris_a_eC unk0C[1];  // 0C
+    Struct_14086c310_tris_a_eC triangleFlags[1];  // 0C  src: GUESS (medium)
 };
 }
 
@@ -186,12 +186,12 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
 
         int32_t* portal = nullptr;
         if ((unsigned int)edge <= 2) {
-            char* tris = ((Struct_14086c310_mesh*)curLoc.mesh)->unk28;
-            long flags = ((Struct_14086c310_tris_a*)tris)->unk0C[(unsigned long long)curLoc.tri].unk00;
+            char* tris = ((Struct_14086c310_mesh*)curLoc.mesh)->triangles;
+            long flags = ((Struct_14086c310_tris_a*)tris)->triangleFlags[(unsigned long long)curLoc.tri].unk00;
             if (_bittest(&flags, edge)) {
-                uint32_t idx = *(uint16_t*)&((Struct_14086c310_tris_a*)tris)->unk06[(unsigned long long)(edge + 8LL * curLoc.tri)];
-                if (idx < ((Struct_14086c310_mesh*)curLoc.mesh)->unk50) {
-                    portal = (int32_t*)&((Struct_14086c310_unk40_el*)(((Struct_14086c310_mesh*)curLoc.mesh)->unk40))[idx];
+                uint32_t idx = *(uint16_t*)&((Struct_14086c310_tris_a*)tris)->edgeLinks[(unsigned long long)(edge + 8LL * curLoc.tri)];
+                if (idx < ((Struct_14086c310_mesh*)curLoc.mesh)->extraEdgeCount) {
+                    portal = (int32_t*)&((Struct_14086c310_unk40_el*)(((Struct_14086c310_mesh*)curLoc.mesh)->extraEdgeInfos))[idx];
                 }
             }
         }
@@ -243,7 +243,7 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
             curPos.z = pz;
 
             float* verts = (float*)nMesh->verts;
-            uint16_t* triPtr = (uint16_t*)(nMesh->unk28)[nTri].unk00;
+            uint16_t* triPtr = (uint16_t*)(nMesh->triangles)[nTri].unk00;
             uint16_t firstVertex = triPtr[0];
             uint16_t secondVertex = triPtr[1];
             uint16_t thirdVertex = triPtr[2];
@@ -274,7 +274,7 @@ extern "C" bool sub_14086c310(RayInput* rayIn /* src: GUESS (medium) */, void* u
 
         if (flagEnd) {
             float* verts = (float*)nMesh->verts;
-            uint16_t* triPtr = (uint16_t*)(nMesh->unk28)[nTri].unk00;
+            uint16_t* triPtr = (uint16_t*)(nMesh->triangles)[nTri].unk00;
             uint16_t firstVertex = triPtr[0];
             uint16_t secondVertex = triPtr[1];
             uint16_t thirdVertex = triPtr[2];

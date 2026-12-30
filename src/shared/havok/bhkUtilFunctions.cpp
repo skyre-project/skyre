@@ -50,25 +50,25 @@ namespace {
 // Struct_1410527f0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410527f0_v24 {
     unsigned char _pad_0[0x60];
-    float unk60;  // 60
+    float pivotA;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x3C];
-    float unkA0;  // A0
+    float pivotB;  // A0  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1410527f0_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410527f0_v30 {
     unsigned char _pad_0[0x60];
-    float unk60;  // 60
+    float pivotA;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x3C];
-    float unkA0;  // A0
+    float pivotB;  // A0  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1410527f0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410527f0_data {
     unsigned char _pad_0[0x54];
-    float unk54;  // 54
+    float restLength;  // 54  src: GUESS (medium)
 };
 }
 namespace {
@@ -105,14 +105,14 @@ namespace {
 // Struct_1410527f0_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410527f0_v25 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* userData;  // 18  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1410527f0_v44: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410527f0_v44 {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* userData;  // 430  src: GUESS (low)
 };
 }
 struct IAllocatorFunctor;
@@ -415,12 +415,12 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                                 void** pivotSlot = (void**)constraint->serializable;
                                 pivotData = (Struct_1410527f0_v30*)(pivotSlot ? (char*)*pivotSlot : nullptr);
                             }
-                            pivotA = _mm_loadu_ps(&pivotData->unk60);
-                            pivotB = _mm_loadu_ps(&pivotData->unkA0);
+                            pivotA = _mm_loadu_ps(&pivotData->pivotA);
+                            pivotB = _mm_loadu_ps(&pivotData->pivotB);
                             Struct_1410527f0_v25* bodyEntityA = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityA)((char*)constraint);
-                            bodyA = (Struct_1410527f0_bodyA*)(bodyEntityA ? (char*)bodyEntityA->unk18 : nullptr);
+                            bodyA = (Struct_1410527f0_bodyA*)(bodyEntityA ? (char*)bodyEntityA->userData : nullptr);
                             Struct_1410527f0_v25* bodyEntityB = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityB)((char*)constraint);
-                            bodyB = (Struct_1410527f0_bodyB*)(bodyEntityB ? (char*)bodyEntityB->unk18 : nullptr);
+                            bodyB = (Struct_1410527f0_bodyB*)(bodyEntityB ? (char*)bodyEntityB->userData : nullptr);
                         } else if (constraintType == 0xD) {
                             bhkConstraint* wrappedOwner = (bhkConstraint*)constraint->referencedObject;
                             bhkSerializable* wrappedSerial;
@@ -432,20 +432,20 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                             }
                             Struct_1410527f0_v24* wrappedData = (Struct_1410527f0_v24*)hkpMalleableConstraintData_getWrappedConstraintData((char*)wrappedSerial);
                             if ((*(int(__fastcall**)(char*))(*(char**)wrappedData + 0x58))((char*)wrappedData) == 7) {
-                                pivotA = _mm_loadu_ps(&wrappedData->unk60);
-                                pivotB = _mm_loadu_ps(&wrappedData->unkA0);
+                                pivotA = _mm_loadu_ps(&wrappedData->pivotA);
+                                pivotB = _mm_loadu_ps(&wrappedData->pivotB);
                                 Struct_1410527f0_v25* entityA = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityA)((char*)constraint);
-                                bodyA = (Struct_1410527f0_bodyA*)(entityA ? (char*)entityA->unk18 : nullptr);
+                                bodyA = (Struct_1410527f0_bodyA*)(entityA ? (char*)entityA->userData : nullptr);
                                 Struct_1410527f0_v25* entityB = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityB)((char*)constraint);
-                                bodyB = (Struct_1410527f0_bodyB*)(entityB ? (char*)entityB->unk18 : nullptr);
+                                bodyB = (Struct_1410527f0_bodyB*)(entityB ? (char*)entityB->userData : nullptr);
                             }
                             if ((*(int(__fastcall**)(char*))(*(char**)wrappedData + 0x58))((char*)wrappedData) == 2) {
-                                pivotA = _mm_loadu_ps(&wrappedData->unk60);
-                                pivotB = _mm_loadu_ps(&wrappedData->unkA0);
+                                pivotA = _mm_loadu_ps(&wrappedData->pivotA);
+                                pivotB = _mm_loadu_ps(&wrappedData->pivotB);
                                 Struct_1410527f0_v25* entityC = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityA)((char*)constraint);
-                                bodyA = (Struct_1410527f0_bodyA*)(entityC ? (char*)entityC->unk18 : nullptr);
+                                bodyA = (Struct_1410527f0_bodyA*)(entityC ? (char*)entityC->userData : nullptr);
                                 Struct_1410527f0_v25* entityD = (Struct_1410527f0_v25*)((char* (*)(char*))(*(const bhkConstraint_vtbl**)constraint)->GethkEntityB)((char*)constraint);
-                                bodyB = (Struct_1410527f0_bodyB*)(entityD ? (char*)entityD->unk18 : nullptr);
+                                bodyB = (Struct_1410527f0_bodyB*)(entityD ? (char*)entityD->userData : nullptr);
                             }
                         } else {
                             continue;
@@ -484,7 +484,7 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                                 dist = kFloat_0p001;
                             }
                             if (cinfo.data) {
-                                ((Struct_1410527f0_data*)cinfo.data)->unk54 = dist;
+                                ((Struct_1410527f0_data*)cinfo.data)->restLength = dist;
                             }
 
                             bhkStiffSpringObj* spring = new bhkStiffSpringObj(&cinfo.data);
@@ -500,7 +500,7 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                 }
 
                 Struct_1410527f0_v44* worldHandle = (Struct_1410527f0_v44*)(*(char*(__fastcall**)(Node1402fa190_1410527f0*))(nodeObj->vftable)->unk138)(nodeObj);
-                Opaque_1410527f0_v45* worldObj = (Opaque_1410527f0_v45*)(worldHandle ? (char*)worldHandle->unk430 : nullptr);
+                Opaque_1410527f0_v45* worldObj = (Opaque_1410527f0_v45*)(worldHandle ? (char*)worldHandle->userData : nullptr);
 
                 for (unsigned int i = 0; i < arr.size; ++i) {
                     bhkRigidBody_AddLinkedObject((char*)nodeObj, (char*)arr.data[i]);

@@ -20,7 +20,7 @@ namespace {
 // Struct_140c54d80_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c54d80_p_2 {
     unsigned char _pad_0[0x180];
-    unsigned char unk180[0x8];  // 180  src: SHAPE (embedded object: address only)
+    unsigned char lastRow[0x8];  // 180  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c54d80_p_2) == 0x188, "Struct_140c54d80_p_2 layout");
 }
@@ -69,7 +69,7 @@ extern "C" __m128i* sub_140c54d80(int numDone /* src: GUESS (medium) */, int num
         arr[9] = *(__m128i*)p->unk390;
         arr[10] = *(__m128i*)p->unk3A0;
         arr[11] = *(__m128i*)p->unk3B0;
-        result = (__m128i*)((Struct_140c54d80_p_2*)p)->unk180;
+        result = (__m128i*)((Struct_140c54d80_p_2*)p)->lastRow;
     } else {
         arr[0] = _mm_setzero_si128();
         arr[1] = _mm_setzero_si128();

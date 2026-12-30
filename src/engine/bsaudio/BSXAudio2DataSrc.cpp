@@ -186,7 +186,7 @@ namespace {
 // Struct_140cdbd80_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdbd80_stream {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int totalSize;  // 08  src: GUESS (low) (field of BSResource__AsyncStream)
 };
 static_assert(sizeof(Struct_140cdbd80_stream) == 0xC, "Struct_140cdbd80_stream layout");
 }
@@ -194,11 +194,11 @@ namespace {
 // Struct_140cdbd80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdbd80_self {
     unsigned char _pad_0[0xF];
-    unsigned char unk0F;  // 0F
+    unsigned char shouldCloseStream;  // 0F  src: GUESS (low)
     unsigned char _pad_10[0x1C];
-    unsigned short unk2C;  // 2C
+    unsigned short blockAlign;  // 2C  src: GUESS (medium)
     unsigned char _pad_2E[0x6E];
-    unsigned int unk9C;  // 9C
+    unsigned int bufferSize;  // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdbd80_self) == 0xA0, "Struct_140cdbd80_self layout");
 }
@@ -206,7 +206,7 @@ namespace {
 // Struct_140cdbd80_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdbd80_s {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSResource__AsyncStream)
 };
 static_assert(sizeof(Struct_140cdbd80_s) == 0x18, "Struct_140cdbd80_s layout");
 }
@@ -536,7 +536,7 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
 
     Struct_140cdbd80_stream* stream = (Struct_140cdbd80_stream*)self->requests.unk08;  // src: GUESS (medium)
     unsigned int dataSize = *(unsigned int*)&self->unk98;  // src: GUESS (high)
-    if (dataSize < stream->unk08) {
+    if (dataSize < stream->totalSize) {
         self->requests.unk04 &= ~0x01000000u;
         self->requests.unk04 |= 0x02000000u;
     } else {
@@ -560,7 +560,7 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
         if (*(unsigned short*)&self->beamEnd.x == 0x161) {
             unsigned int count = *(unsigned int*)&self->faderAttenuation;  // src: GUESS (medium)
             unsigned short blockAlign;  // src: GUESS (low)
-            if (!count || (blockAlign = ((Struct_140cdbd80_self*)self)->unk2C) == 0 ||
+            if (!count || (blockAlign = ((Struct_140cdbd80_self*)self)->blockAlign) == 0 ||
                 *(unsigned int*)&self->staticAttenuation / (unsigned int)blockAlign != count) {
                 result = false;
                 goto done;
@@ -577,11 +577,11 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
             copyLen = *(unsigned int*)&self->staticAttenuation;
 
         // unk90 is the destination buffer pointer; read it directly
-        memmove_s(self->unk90, ((Struct_140cdbd80_self*)self)->unk9C, base + dataOffset, copyLen);
+        memmove_s(self->unk90, ((Struct_140cdbd80_self*)self)->bufferSize, base + dataOffset, copyLen);
 
         *(unsigned int*)&self->category = copyLen;
         if (((self->requests.unk04 >> 25) & 1) != 0) {
-            unsigned int align2 = (unsigned int)((Struct_140cdbd80_self*)self)->unk2C * 2;  // src: GUESS (medium)
+            unsigned int align2 = (unsigned int)((Struct_140cdbd80_self*)self)->blockAlign * 2;  // src: GUESS (medium)
             copyLen -= copyLen % align2;
             *(unsigned int*)&self->category = copyLen;
         }
@@ -589,13 +589,13 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
     }
 
 done:
-    if ((((Struct_140cdbd80_self*)self)->unk0F & 1) != 0) {
+    if ((((Struct_140cdbd80_self*)self)->shouldCloseStream & 1) != 0) {
         Struct_140cdbd80_s* s = (Struct_140cdbd80_s*)self->requests.unk08;  // src: GUESS (medium)
-        _m_prefetchw(&s->unk10);
+        _m_prefetchw(&s->flags);
         long oldVal;  // src: GUESS (medium)
         do {
-            oldVal = *(volatile long*)s->unk10;
-        } while (_InterlockedCompareExchange((volatile long*)&s->unk10, oldVal & ~0xE, oldVal) != oldVal);
+            oldVal = *(volatile long*)s->flags;
+        } while (_InterlockedCompareExchange((volatile long*)&s->flags, oldVal & ~0xE, oldVal) != oldVal);
 
         ((BSResource__StreamBase*)s)->DoClose();
 

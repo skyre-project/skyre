@@ -10,12 +10,12 @@ namespace {
 // Struct_140d6fc90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6fc90_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* owner;                        // 08  src: GUESS (medium)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
     void* unk18;                        // 18
-    unsigned int unk20;                 // 20
-    unsigned char unk24;                // 24
+    unsigned int flags;                 // 20  src: GUESS (medium)
+    unsigned char styleFlags;                // 24  src: GUESS (low)
     unsigned char unk25;                // 25
     unsigned char flagByte;                // 26  src: GUESS (low)
     unsigned char _pad_27[0x1];
@@ -25,7 +25,7 @@ struct Struct_140d6fc90_self {
     double delay;                       // 38  src: GUESS (low)
     unsigned long long unk40;           // 40
     unsigned char _pad_48[0x15B];
-    unsigned char unk1A3[0x1];  // 1A3 only its address is used: extent unknown
+    unsigned char inlineText[0x1];  // 1A3 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6fc90_self) == 0x1A8, "Struct_140d6fc90_self layout");
 }
@@ -36,21 +36,21 @@ extern "C" char vtbl_141a2d1f0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d6fc90(Struct_140d6fc90_self* self, Opaque_140d6fc90_a2* owner /* src: GUESS (medium) */, double delay /* src: GUESS (medium) */) {
-    self->unk08 = owner;
+    self->owner = owner;
     self->unk00 = vtbl_141a2cf60;
     self->unk10 = 0;
 
     _ReadWriteBarrier();
 
     uint8_t flagByte = self->flagByte;
-    self->unk20 = (self->unk20 & 0xFFFFFC21u) | 0x21u;
-    self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
+    self->flags = (self->flags & 0xFFFFFC21u) | 0x21u;
+    self->styleFlags = (self->styleFlags & 0xA0u) | 0x20u;
     self->flagByte = (flagByte & 0xF1u) | 0x01u;
     self->unk25 = 0;
     self->unk00 = vtbl_141a2d170;
     self->unk18 = vtbl_141a2d1f0;
 
-    char* buf = (char*)&self->unk1A3;
+    char* buf = (char*)&self->inlineText;
     self->buffer = buf;
     self->delay = delay;
     self->unk30 = 0;
@@ -59,6 +59,6 @@ extern "C" void* sub_140d6fc90(Struct_140d6fc90_self* self, Opaque_140d6fc90_a2*
 
     _ReadWriteBarrier();
 
-    self->unk20 = (self->unk20 & 0xFFFFFFE6u) | 0x06u;
+    self->flags = (self->flags & 0xFFFFFFE6u) | 0x06u;
     return self;
 }

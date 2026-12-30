@@ -187,8 +187,8 @@ namespace {
 // Struct_1411dfbe0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfbe0_record {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned short unk08;               // 08
+    unsigned int navmeshId;                 // 04  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411dfbe0_record) == 0x10, "Struct_1411dfbe0_record layout");
@@ -197,9 +197,9 @@ namespace {
 // Struct_1411dfbe0_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411dfbe0_key {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short triangleIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edgeIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411dfbe0_key) == 0x18, "Struct_1411dfbe0_key layout");
@@ -207,8 +207,8 @@ static_assert(sizeof(Struct_1411dfbe0_key) == 0x18, "Struct_1411dfbe0_key layout
 namespace {
 // Struct_1411dfbe0_outRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411dfbe0_outRecord {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmeshId;                        // 00  src: GUESS (low)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411dfbe0_outRecord) == 0x10, "Struct_1411dfbe0_outRecord layout");
@@ -219,13 +219,13 @@ struct Struct_1411dfbe0_self {
     unsigned char _pad_0[0x28];
     void* table;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int triangleCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    Struct_1411dfbe0_unk40_el* unk40;  // 40
+    Struct_1411dfbe0_unk40_el* extraEdgeInfo;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int extraEdgeInfoCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0xBC];
-    void* unk110;  // 110
+    void* navmeshInfo;  // 110  src: GUESS (low) (field of BSNavmesh)
 };
 static_assert(sizeof(Struct_1411dfbe0_self) == 0x118, "Struct_1411dfbe0_self layout");
 }
@@ -256,28 +256,28 @@ namespace {
 // Struct_1411e02f0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411e02f0_obj {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertices;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int vertexCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* triangles;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int triangleCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* extraEdgeInfo;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int extraEdgeInfoCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
-    void* unk58;  // 58
+    void* doorPortals;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int doorPortalCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x1C];
-    void* unk88;  // 88
+    void* triangleIndices;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x8];
-    unsigned int unk98;  // 98
+    unsigned int triangleIndexCount;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
-    unsigned char unkA0[0x68];          // A0
-    void* unk108;                       // 108
+    unsigned char meshGrid[0x68];          // A0  src: GUESS (low) (field of BSNavmesh)
+    void* parentCell;                       // 108  src: GUESS (low) (field of BSNavmesh)
 };
 static_assert(sizeof(Struct_1411e02f0_obj) == 0x110, "Struct_1411e02f0_obj layout");
 }
@@ -979,9 +979,9 @@ bool BSNavmesh::GetMatchingTri_1411dfbe0(void* key__p, void* outRecord__p) {
     Struct_1411dfbe0_self* resultObj;  // src: GUESS (medium)
     unsigned short outValue;  // src: GUESS (medium)
 
-    slot = key->unk10;
+    slot = key->edgeIndex;
     index = slot;
-    id = key->unk08;
+    id = key->triangleIndex;
     found = false;
     table = (char*)self->table;
     entry = (Struct_1411dfbe0_entry*)(table + (id << 4));
@@ -998,16 +998,16 @@ bool BSNavmesh::GetMatchingTri_1411dfbe0(void* key__p, void* outRecord__p) {
         }
         if (slot <= 2) {
             recIndex = *(unsigned short*)(table + 2 * ((long long)index + 8 * id) + 6);
-            if ((unsigned int)recIndex < self->unk50) {
-                record = (Struct_1411dfbe0_record*)(self->unk40)[recIndex].unk00;
+            if ((unsigned int)recIndex < self->extraEdgeInfoCount) {
+                record = (Struct_1411dfbe0_record*)(self->extraEdgeInfo)[recIndex].unk00;
                 if (record) {
-                    if (record->unk04) {
-                        dataPtr = (Opaque_1411dfbe0_dataPtr*)((BSNavmeshInfoMap*)(*(char**)&BSNavmeshInfoMap_pInstance))->GetNavmeshInfo(record->unk04);
+                    if (record->navmeshId) {
+                        dataPtr = (Opaque_1411dfbe0_dataPtr*)((BSNavmeshInfoMap*)(*(char**)&BSNavmeshInfoMap_pInstance))->GetNavmeshInfo(record->navmeshId);
                         if (dataPtr) {
                             if (BSPathingQueue_GetFirst(dataPtr, &resultObj)) {
                                 self = resultObj;
-                                outValue = record->unk08;
-                                if ((unsigned int)outValue < resultObj->unk38)
+                                outValue = record->triangleIndex;
+                                if ((unsigned int)outValue < resultObj->triangleCount)
                                     goto LABEL_12;
                             }
                         }
@@ -1020,8 +1020,8 @@ bool BSNavmesh::GetMatchingTri_1411dfbe0(void* key__p, void* outRecord__p) {
 
 LABEL_12:
     found = true;
-    outRecord->unk00 = self->unk110;
-    outRecord->unk08 = outValue;
+    outRecord->navmeshId = self->navmeshInfo;
+    outRecord->triangleIndex = outValue;
     return found;  // src: GUESS (low)
 }
 
@@ -1056,69 +1056,69 @@ __int64 BSNavmesh::Write(BSPathingStreamWrite* archive /* src: GUESS (high) */) 
 
     // Header: write version tag 0xC.
     (*(void (**)(void*, unsigned))(*(char**)archive + 0x28))(archive, 0xC);
-    child = obj->unk108;
+    child = obj->parentCell;
     if (child) {
         // Typed child: write its type id, then let it serialize itself.
         childType = (*(unsigned (**)(void*))(*(char**)child + 8))(child);
         archive->DoWrite_4(childType);
-        (*(void (**)(void*, void*))(*(char**)obj->unk108 + 0x10))(obj->unk108, archive);
+        (*(void (**)(void*, void*))(*(char**)obj->parentCell + 0x10))(obj->parentCell, archive);
     } else {
         archive->DoWrite_4(0);
     }
 
     // Each array: write its count, then serialize every element (12- or 16-byte stride).
-    count20 = obj->unk20;
+    count20 = obj->vertexCount;
     archive->DoWrite_4(count20);
     u16Index = 0;
     if (count20) {
         off20 = 0;
         do {
-            BSNavmeshVertex_Write((char*)(obj->unk10) + off20, archive);
+            BSNavmeshVertex_Write((char*)(obj->vertices) + off20, archive);
             off20 += 0xC;
         } while (--count20);
     }
 
-    count38 = obj->unk38;
+    count38 = obj->triangleCount;
     archive->DoWrite_4(count38);
     if (count38) {
         off38 = 0;
         do {
-            BSNavmeshTriangle_Write((char*)(obj->unk28) + off38, archive);
+            BSNavmeshTriangle_Write((char*)(obj->triangles) + off38, archive);
             off38 += 0x10;
         } while (--count38);
     }
 
-    count50 = obj->unk50;
+    count50 = obj->extraEdgeInfoCount;
     archive->DoWrite_4(count50);
     if (count50) {
         off50 = 0;
         do {
-            BSNavmeshEdgeExtraInfo_Write((char*)(obj->unk40) + off50, archive);
+            BSNavmeshEdgeExtraInfo_Write((char*)(obj->extraEdgeInfo) + off50, archive);
             off50 += 0xC;
         } while (--count50);
     }
 
-    count68 = obj->unk68;
+    count68 = obj->doorPortalCount;
     archive->DoWrite_4(count68);
     if (count68) {
         off68 = 0;
         do {
-            BSNavmeshTriangleDoorPortal_Write((char*)(obj->unk58) + off68, archive);
+            BSNavmeshTriangleDoorPortal_Write((char*)(obj->doorPortals) + off68, archive);
             off68 += 0x10;
         } while (--count68);
     }
 
     // Final array is u16 values, written through the archive's 16-bit slot.
-    count98 = obj->unk98;
+    count98 = obj->triangleIndexCount;
     archive->DoWrite_4(count98);
     if (count98) {
         do {
-            (*(void (**)(void*, unsigned))(*(char**)archive + 0x30))(archive, *(unsigned short*)(u16Index + (char*)obj->unk88));
+            (*(void (**)(void*, unsigned))(*(char**)archive + 0x30))(archive, *(unsigned short*)(u16Index + (char*)obj->triangleIndices));
             u16Index += 2;
         } while (--count98);
     }
 
-    return BSNavmeshGrid_Write(&obj->unkA0, archive);
+    return BSNavmeshGrid_Write(&obj->meshGrid, archive);
 }
 
 namespace {

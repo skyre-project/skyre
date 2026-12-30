@@ -16,9 +16,9 @@ namespace {
 struct Struct_141110690_a1 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* nodes;                        // 08  src: GUESS (medium)
     int count;                          // 10  src: GUESS (medium)
-    int unk14;                          // 14
+    int nodeCapacityAndFlags;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141110690_a1) == 0x18, "Struct_141110690_a1 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 struct Struct_141110690_a2 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* nodes;                        // 08  src: GUESS (medium)
+    int nodeCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141110690_a2) == 0x18, "Struct_141110690_a2 layout");
@@ -46,23 +46,23 @@ extern "C" void* sub_141110690(Struct_141110690_a1* dest /* src: GUESS (medium) 
     Struct_141110690_a1* a1 = dest;
     Struct_141110690_a2* a2 = source;
     a1->unk00 = a2->unk00;
-    int srcCount = a2->unk10;
+    int srcCount = a2->nodeCount;
     int dstCount = a1->count;
     int copyCount = srcCount;
     if (srcCount > dstCount)
         copyCount = dstCount;
-    int dstCap = a1->unk14 & 0x3fffffff;
+    int dstCap = a1->nodeCapacityAndFlags & 0x3fffffff;
     if (dstCap < srcCount) {
         int doubleCap = 2 * dstCap;
-        int reqCount = a2->unk10;
+        int reqCount = a2->nodeCount;
         if (srcCount < doubleCap)
             reqCount = doubleCap;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->unk08, reqCount, 0x38);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->nodes, reqCount, 0x38);
     }
     int tailStart = dstCount - srcCount - 1;
     int64_t tailIdx = tailStart;
     if (tailStart >= 0) {
-        char* p = (char*)a1->unk08 + 0x38 * (int64_t)tailStart + 0x38 * (int64_t)srcCount + 0x24;
+        char* p = (char*)a1->nodes + 0x38 * (int64_t)tailStart + 0x38 * (int64_t)srcCount + 0x24;
         do {
             int ctlA = *(int*)p;
             *(int*)(p - 4) = 0;
@@ -80,9 +80,9 @@ extern "C" void* sub_141110690(Struct_141110690_a1* dest /* src: GUESS (medium) 
             --tailIdx;
         } while (tailIdx >= 0);
     }
-    char* base = (char*)a1->unk08;
+    char* base = (char*)a1->nodes;
     if (copyCount > 0) {
-        int64_t diff = (int64_t)a2->unk08 - (int64_t)base;
+        int64_t diff = (int64_t)a2->nodes - (int64_t)base;
         unsigned cnt = copyCount;
         char* d = base;
         do {
@@ -91,11 +91,11 @@ extern "C" void* sub_141110690(Struct_141110690_a1* dest /* src: GUESS (medium) 
             --cnt;
         } while (cnt);
     }
-    base = (char*)a1->unk08;
+    base = (char*)a1->nodes;
     char* q = (char*)&((Struct_Container_arr_data_el*)base)[(int64_t)copyCount];
     int r = srcCount - copyCount;
     if (r > 0) {
-        int64_t diff2 = (int64_t)a2->unk08 + 0x38 * (int64_t)copyCount - (int64_t)q;
+        int64_t diff2 = (int64_t)a2->nodes + 0x38 * (int64_t)copyCount - (int64_t)q;
         unsigned cnt2 = r;
         do {
             if (q)

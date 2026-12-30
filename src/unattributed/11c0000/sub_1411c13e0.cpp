@@ -26,10 +26,10 @@ namespace {
 // Struct_1411c13e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c13e0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c13e0_self) == 0x20, "Struct_1411c13e0_self layout");
 }
@@ -42,9 +42,9 @@ struct Struct_1411c13e0_slot {
     unsigned char _pad_A[0x6];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float posX;                        // 18  src: GUESS (medium)
+    float posY;                        // 1C  src: GUESS (medium)
+    float posZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1411c13e0_slot) == 0x28, "Struct_1411c13e0_slot layout");
@@ -66,7 +66,7 @@ extern "C" unsigned sub_1411c13e0(Struct_1411c13e0_self* self /* src: GUESS (med
     ScrapFunctor f;  // src: GUESS (medium)
     f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     f.owner = self;
-    unsigned idx = BSTArrayBase_AddUninitialized(&self->unk18, &f, self->unk10, 0x28u);  // src: GUESS (medium)
+    unsigned idx = BSTArrayBase_AddUninitialized(&self->count, &f, self->capacity, 0x28u);  // src: GUESS (medium)
     if (idx != 0xFFFFFFFFu) {
         float x = pos[0];  // src: GUESS (medium)
         float y = pos[1];  // src: GUESS (medium)
@@ -74,15 +74,15 @@ extern "C" unsigned sub_1411c13e0(Struct_1411c13e0_self* self /* src: GUESS (med
         unsigned short w = record->unk08;  // src: GUESS (low)
         unsigned d = record->unk10;  // src: GUESS (low)
         u64 slotOffset = 5ull * idx;  // src: GUESS (medium)
-        char* base = (char*)self->unk08;  // src: GUESS (medium)
+        char* base = (char*)self->entries;  // src: GUESS (medium)
         Struct_1411c13e0_slot* slot = (Struct_1411c13e0_slot*)&((Struct_1411c13e0_base_el*)base)[slotOffset];  // src: GUESS (medium)
         // 40-byte slot: 8 bytes record, 2 short, 4 uint, 3 floats
         slot->unk00 = record->unk00;
         slot->unk08 = w;
         slot->unk10 = d;
-        slot->unk18 = x;
-        slot->unk1C = y;
-        slot->unk20 = z;
+        slot->posX = x;
+        slot->posY = y;
+        slot->posZ = z;
     }
     return idx;
 }

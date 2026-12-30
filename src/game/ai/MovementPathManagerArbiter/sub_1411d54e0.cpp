@@ -12,9 +12,9 @@ struct Struct_1411d54e0_node;
 namespace {
 // Struct_1411d54e0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d54e0_bucket {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d54e0_bucket) == 0x18, "Struct_1411d54e0_bucket layout");
 }
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_1411d54e0_bucket) == 0x18, "Struct_1411d54e0_bucket 
 namespace {
 // Struct_1411d54e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411d54e0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedValue;           // 08  src: GUESS (medium)
     Struct_1411d54e0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d54e0_node) == 0x18, "Struct_1411d54e0_node layout");
@@ -61,11 +61,11 @@ retry:
     }
     mask = self->unk04 - 1;
     bucket = (Struct_1411d54e0_bucket*)(buckets + 0x18 * (hash & (unsigned)mask));
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_1411d54e0_node*)(buckets + 0x18 * (hash & (unsigned)(self->unk04 - 1)));
         do {
-            if (node->unk00 == *key) {
-                node->unk08 = *value;
+            if (node->key == *key) {
+                node->mappedValue = *value;
                 return 1;
             }
             node = node->next;
@@ -84,32 +84,32 @@ retry:
             freeSlot = candidate;
         } while (!candidate);
         self->unk08 = freeCount - 1;
-        BSCRC32_CRC_8Bytes(&slotHash, bucket->unk00);
+        BSCRC32_CRC_8Bytes(&slotHash, bucket->key);
         prev = buckets + 0x18 * (slotHash & (unsigned)(self->unk04 - 1));
         if ((unsigned long long*)prev == (unsigned long long*)bucket) {
-            savedHeadNext = bucket->unk10;
+            savedHeadNext = bucket->next;
             BSFixedString_ctor_b1040(freeSlot, key);
             ((unsigned long long*)freeSlot)[1] = *value;
             ((unsigned long long*)freeSlot)[2] = savedHeadNext;
-            bucket->unk10 = (unsigned long long)freeSlot;
+            bucket->next = (unsigned long long)freeSlot;
         } else {
             // occupant belongs to another chain: walk to its predecessor and move it out
             for (it = (char*)((unsigned long long*)prev)[2]; (unsigned long long*)it != (unsigned long long*)bucket;
                  it = (char*)((unsigned long long*)it)[2])
                 prev = it;
             *(__m128i*)freeSlot = *(__m128i*)bucket;
-            ((unsigned long long*)freeSlot)[2] = bucket->unk10;
+            ((unsigned long long*)freeSlot)[2] = bucket->next;
             ((unsigned long long*)prev)[2] = (unsigned long long)freeSlot;
             bucketNextSaved = self->unk10;
             BSFixedString_ctor_b1040(bucket, key);
-            bucket->unk08 = *value;
-            bucket->unk10 = bucketNextSaved;
+            bucket->mappedValue = *value;
+            bucket->next = bucketNextSaved;
         }
     } else {
         emptyNextSaved = self->unk10;
         BSFixedString_ctor_b1040(bucket, key);
-        bucket->unk08 = *value;
-        bucket->unk10 = emptyNextSaved;
+        bucket->mappedValue = *value;
+        bucket->next = emptyNextSaved;
         --*(int*)&self->unk08;
     }
     return 1;

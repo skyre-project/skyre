@@ -8,7 +8,7 @@
 namespace {
 // Struct_141456ca0_a1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141456ca0_a1_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char begin[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x58];
 };
 static_assert(sizeof(Struct_141456ca0_a1_el) == 0x60, "Struct_141456ca0_a1_el layout");
@@ -37,8 +37,8 @@ struct Struct_141456ca0_dst {
     unsigned int unk14;                 // 14
     unsigned char unk18[0x30];          // 18  src: SHAPE (embedded object: address only)
     unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned char unk58;                // 58
+    unsigned long long optionalValue;           // 50  src: GUESS (low)
+    unsigned char hasOptional;                // 58  src: GUESS (medium)
     unsigned char _pad_59[0x7];
 };
 static_assert(sizeof(Struct_141456ca0_dst) == 0x60, "Struct_141456ca0_dst layout");
@@ -60,15 +60,15 @@ extern "C" char* std_vector_Reallocate_55dd0(char** allocator, long long capacit
 extern "C" __declspec(noreturn) void std_vector_Xlen_564c0();
 
 extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* allocator /* src: GUESS (medium) */) {
-    if (*(long long*)&allocator->unk00 != ((__int64*)allocator)[1]) {
+    if (*(long long*)&allocator->begin != ((__int64*)allocator)[1]) {
         std_vector_emplace_back_52400((__int64*)allocator);
-        ((__int64*)allocator)[3] = (((__int64*)allocator)[1] - *(long long*)&allocator->unk00) / 0x60;
+        ((__int64*)allocator)[3] = (((__int64*)allocator)[1] - *(long long*)&allocator->begin) / 0x60;
         return ((__int64*)allocator)[1] - 0x60;
     }
 
     uint64_t newSize = (uint64_t)((__int64*)allocator)[3] + 1;
     if (newSize <= 8) {
-        Struct_141456ca0_endPtr* endPtr = (Struct_141456ca0_endPtr*)allocator[newSize].unk00;
+        Struct_141456ca0_endPtr* endPtr = (Struct_141456ca0_endPtr*)allocator[newSize].begin;
         memset((char*)endPtr - 0x38, 0, 0x58);
         _ReadWriteBarrier();
         char* elem = (char*)endPtr - 0x40;
@@ -103,7 +103,7 @@ extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* allocator /* src: GUESS
         }
     }
 
-    uint64_t cap = (((__int64*)allocator)[2] - *(long long*)&allocator->unk00) / 0x60;
+    uint64_t cap = (((__int64*)allocator)[2] - *(long long*)&allocator->begin) / 0x60;
     if (newSize > cap) {
         if (newSize > 0x2AAAAAAAAAAAAAALL) {
             std_vector_Xlen_564c0();
@@ -127,9 +127,9 @@ extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* allocator /* src: GUESS
                 dst->unk14 = *(uint32_t*)(p - 0x44);
                 FixedString_FixedString_Move_4aca0(&dst->unk18, p - 0x40);
                 dst->unk48 = *(uint64_t*)(p - 0x10);
-                dst->unk58 = *p;
+                dst->hasOptional = *p;
                 if (*p != 0) {
-                    dst->unk50 = *(uint64_t*)(p - 0x08);
+                    dst->optionalValue = *(uint64_t*)(p - 0x08);
                     *p = 0;
                 }
                 ((__int64*)allocator)[1] += 0x60;
@@ -141,6 +141,6 @@ extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* allocator /* src: GUESS
 
     bnet_FixedVector_0x60_Destroy_Inline40(allocator);
     std_vector_emplace_back_52400((__int64*)allocator);
-    ((__int64*)allocator)[3] = (((__int64*)allocator)[1] - *(long long*)&allocator->unk00) / 0x60;
+    ((__int64*)allocator)[3] = (((__int64*)allocator)[1] - *(long long*)&allocator->begin) / 0x60;
     return ((__int64*)allocator)[1] - 0x60;
 }

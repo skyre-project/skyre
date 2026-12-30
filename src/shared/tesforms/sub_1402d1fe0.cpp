@@ -22,7 +22,7 @@ struct Struct_1402d1fe0_obj {
     unsigned char _pad_8[0x8];
     unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    Struct_1402d1fe0_unk20* unk20;  // 20
+    Struct_1402d1fe0_unk20* handleRefObject;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x18];
     long long formType;  // 40  src: GUESS (low)
 };
@@ -54,7 +54,7 @@ extern "C" long long sub_1402d1fe0(int** dispatch /* src: GUESS (low) */, Struct
                 long newRefCount = _InterlockedExchangeAdd((volatile long*)((long long)obj + 0x28), -1) - 1;  // src: GUESS (medium)
                 // release the ref block once every 1024 references
                 if ((newRefCount & 0x3ff) == 0)
-                    ((NiRefObject*)&obj->unk20)->DeleteThis();
+                    ((NiRefObject*)&obj->handleRefObject)->DeleteThis();
             }
             return 1;
         }

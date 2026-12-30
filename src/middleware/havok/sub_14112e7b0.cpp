@@ -8,8 +8,8 @@ namespace {
 // Struct_14112e7b0_unk34: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14112e7b0_unk34 {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int childStart;                          // 0C  src: GUESS (low)
+    int childSize;                          // 10  src: GUESS (low)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_14112e7b0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14112e7b0_a3 {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x4];  // 34  src: SHAPE (embedded object: address only)
+    unsigned char childOffsets[0x4];  // 34  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112e7b0_a3) == 0x38, "Struct_14112e7b0_a3 layout");
 }
@@ -54,8 +54,8 @@ struct Struct_14112e7b0_d {
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
-    int unk3C;                          // 3C
+    int primitiveCount;                          // 38  src: GUESS (low)
+    int childCount;                          // 3C  src: GUESS (medium)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14112e7b0_d) == 0x48, "Struct_14112e7b0_d layout");
@@ -72,17 +72,17 @@ extern "C" __int64 sub_14112e7b0(__int64 dest /* src: GUESS (medium) */, __int64
     _mm_storeu_ps((float*)&d->unk20, _mm_loadu_ps(&s->unk20));
     _mm_storeu_ps((float*)&d->unk30, _mm_loadu_ps(&s->unk30));
     _mm_store_sd((double*)&d->unk40, _mm_load_sd(&s->unk40));
-    d->unk38 = source[0xB] - source[0xA];
+    d->primitiveCount = source[0xB] - source[0xA];
     int unk3C = source[0xC];
     int index = 0;
-    d->unk3C = unk3C;
+    d->childCount = unk3C;
     if (source[0xC] > 0) {
         long long childOffset = (char*)dest - (char*)source;
-        char* unk34 = (char*)((Struct_14112e7b0_a3*)source)->unk34;
+        char* unk34 = (char*)((Struct_14112e7b0_a3*)source)->childOffsets;
         do {
             ++index;
-            ((Struct_14112e7b0_unk34*)((char*)unk34 + childOffset))->unk0C = *(int*)unk34;
-            ((Struct_14112e7b0_unk34*)((char*)unk34 + childOffset))->unk10 = ((int*)unk34)[1] - *(int*)unk34;
+            ((Struct_14112e7b0_unk34*)((char*)unk34 + childOffset))->childStart = *(int*)unk34;
+            ((Struct_14112e7b0_unk34*)((char*)unk34 + childOffset))->childSize = ((int*)unk34)[1] - *(int*)unk34;
             unk34 += 4;
         } while (index < source[0xC]);
     }

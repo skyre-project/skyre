@@ -117,7 +117,7 @@ namespace {
 // Struct_14091fab0_ingr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091fab0_ingr {
     unsigned char _pad_0[0x58];
-    char* effects;  // 58  src: GUESS (low) (field of IngredientItem)
+    char* effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0xCC];

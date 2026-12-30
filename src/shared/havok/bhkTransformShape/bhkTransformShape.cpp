@@ -76,15 +76,15 @@ namespace {
 // Struct_1410b3e20_transform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b3e20_transform {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10
-    unsigned char unk18[0x8];           // 18
-    unsigned char unk20[0x8];           // 20
-    unsigned char unk28[0x8];           // 28
-    unsigned char unk30[0x8];           // 30
-    unsigned char unk38[0x8];           // 38
-    unsigned char unk40[0x8];           // 40
-    unsigned char unk48[0x8];           // 48
+    void* childShape;                        // 08  src: GUESS (medium)
+    unsigned char rotXx[0x8];           // 10  src: GUESS (low)
+    unsigned char rotXz[0x8];           // 18  src: GUESS (low)
+    unsigned char rotYx[0x8];           // 20  src: GUESS (low)
+    unsigned char rotYz[0x8];           // 28  src: GUESS (low)
+    unsigned char rotZx[0x8];           // 30  src: GUESS (low)
+    unsigned char rotZz[0x8];           // 38  src: GUESS (low)
+    unsigned char translateX[0x8];           // 40  src: GUESS (low)
+    unsigned char translateZ[0x8];           // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b3e20_transform) == 0x50, "Struct_1410b3e20_transform layout");
 }
@@ -394,11 +394,11 @@ namespace {
 // Struct_1410b4230_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b4230_src {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float rowY;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
-    float unk20;  // 20
+    float rowZ;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    float unk30;  // 30
+    float translation;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b4230_src) == 0x34, "Struct_1410b4230_src layout");
 }
@@ -406,7 +406,7 @@ namespace {
 // Struct_1410b4230_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b4230_refObj {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b4230_refObj) == 0x58, "Struct_1410b4230_refObj layout");
 }
@@ -414,14 +414,14 @@ namespace {
 // Struct_1410b4230_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b4230_out {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk1C[0x8];           // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x8];           // 2C  src: SHAPE (embedded object: address only)
-    unsigned char unk34[0x8];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
-    unsigned char unk44[0x8];           // 44  src: SHAPE (embedded object: address only)
-    unsigned char unk4C[0x4];           // 4C  src: SHAPE (embedded object: address only)
+    unsigned char rotXy[0x8];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotXw[0x8];           // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotYy[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotYw[0x8];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotZy[0x8];           // 34  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotZw[0x8];           // 3C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char translateY[0x8];           // 44  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char translateW[0x4];           // 4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b4230_out) == 0x50, "Struct_1410b4230_out layout");
 }
@@ -687,19 +687,19 @@ void bhkTransformShape::Init_1410b3e20(char* transform /* src: GUESS (medium) (m
     // Gather the 4x4 matrix, transposed into four column registers.
     __m128 m[4];  // src: GUESS (medium) (transposed matrix rows)
     m[0] = _mm_unpacklo_ps(
-        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk10[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk18[0])),
-        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk10[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk18[4])));
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotXx[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotXz[0])),
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotXx[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotXz[4])));
     m[1] = _mm_unpacklo_ps(
-        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk20[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk28[0])),
-        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk20[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk28[4])));
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotYx[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotYz[0])),
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotYx[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotYz[4])));
     m[2] = _mm_unpacklo_ps(
-        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk30[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk38[0])),
-        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk30[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk38[4])));
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotZx[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotZz[0])),
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotZx[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->rotZz[4])));
     m[3] = _mm_unpacklo_ps(
-        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk40[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk48[0])),
-        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk40[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->unk48[4])));
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->translateX[0]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->translateZ[0])),
+        _mm_unpacklo_ps(_mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->translateX[4]), _mm_load_ss((const float*)&((Struct_1410b3e20_transform*)transform)->translateZ[4])));
 
-    RefObj* shape = (RefObj*)hkpTransformShape_ctor((char*)mem, ((Struct_1410b3e20_transform*)transform)->unk08, m);  // src: GUESS (medium) (new Havok shape)
+    RefObj* shape = (RefObj*)hkpTransformShape_ctor((char*)mem, ((Struct_1410b3e20_transform*)transform)->childShape, m);  // src: GUESS (medium) (new Havok shape)
     this->SetReferencedObject((hkReferencedObject*)shape);
     hkReferencedObject_RemoveReference(shape);  // release local reference after handing it to this
     // vtbl slot 0x31 is not yet named in the header; called with (this, transform).
@@ -867,29 +867,29 @@ void* bhkTransformShape::GetTransform_1410b4230(Struct_1410b4230* out /* src: GU
     Struct_1410b4230_src* src;  // src: GUESS (medium) block source: referencedObject+0x50, else default table
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (low)
     if (refObj)
-        src = (Struct_1410b4230_src*)((Struct_1410b4230_refObj*)refObj)->unk50;
+        src = (Struct_1410b4230_src*)((Struct_1410b4230_refObj*)refObj)->transform;
     else
         src = (Struct_1410b4230_src*)hkTransformIdentity;
     __m128 row0 = _mm_loadu_ps((float*)src);  // src: GUESS (medium) 4x4 matrix row
-    __m128 row1 = _mm_loadu_ps(&src->unk10);  // src: GUESS (medium) 4x4 matrix row
-    __m128 row2 = _mm_loadu_ps(&src->unk20);  // src: GUESS (medium) 4x4 matrix row
+    __m128 row1 = _mm_loadu_ps(&src->rowY);  // src: GUESS (medium) 4x4 matrix row
+    __m128 row2 = _mm_loadu_ps(&src->rowZ);  // src: GUESS (medium) 4x4 matrix row
     __m128 row0Alias = row0;  // src: GUESS (low) copy kept so shuffles match original lane order
-    __m128 row3 = _mm_loadu_ps(&src->unk30);  // src: GUESS (medium) 4x4 matrix row
+    __m128 row3 = _mm_loadu_ps(&src->translation);  // src: GUESS (medium) 4x4 matrix row
     stf((char*)&out->unk10, row0);
-    stf((char*)((Struct_1410b4230_out*)out)->unk14, _mm_shuffle_ps(row0, row0, 0x55));
+    stf((char*)((Struct_1410b4230_out*)out)->rotXy, _mm_shuffle_ps(row0, row0, 0x55));
     stf((char*)&out->unk18, _mm_shuffle_ps(row0Alias, row0, 0xAA));
-    stf((char*)((Struct_1410b4230_out*)out)->unk1C, _mm_shuffle_ps(row0, row0, 0xFF));
-    stf((char*)((Struct_1410b4230_out*)out)->unk24, _mm_shuffle_ps(row1, row1, 0x55));
+    stf((char*)((Struct_1410b4230_out*)out)->rotXw, _mm_shuffle_ps(row0, row0, 0xFF));
+    stf((char*)((Struct_1410b4230_out*)out)->rotYy, _mm_shuffle_ps(row1, row1, 0x55));
     stf((char*)&out->unk28, _mm_shuffle_ps(row1, row1, 0xAA));
     stf((char*)&out->unk20, row1);
-    stf((char*)((Struct_1410b4230_out*)out)->unk2C, _mm_shuffle_ps(row1, row1, 0xFF));
-    stf((char*)((Struct_1410b4230_out*)out)->unk34, _mm_shuffle_ps(row2, row2, 0x55));
+    stf((char*)((Struct_1410b4230_out*)out)->rotYw, _mm_shuffle_ps(row1, row1, 0xFF));
+    stf((char*)((Struct_1410b4230_out*)out)->rotZy, _mm_shuffle_ps(row2, row2, 0x55));
     stf((char*)&out->unk38, _mm_shuffle_ps(row2, row2, 0xAA));
     stf((char*)&out->unk30, row2);
-    stf((char*)((Struct_1410b4230_out*)out)->unk3C, _mm_shuffle_ps(row2, row2, 0xFF));
+    stf((char*)((Struct_1410b4230_out*)out)->rotZw, _mm_shuffle_ps(row2, row2, 0xFF));
     stf((char*)&out->unk40, row3);
-    stf((char*)((Struct_1410b4230_out*)out)->unk4C, _mm_shuffle_ps(row3, row3, 0xFF));
-    stf((char*)((Struct_1410b4230_out*)out)->unk44, _mm_shuffle_ps(row3, row3, 0x55));
+    stf((char*)((Struct_1410b4230_out*)out)->translateW, _mm_shuffle_ps(row3, row3, 0xFF));
+    stf((char*)((Struct_1410b4230_out*)out)->translateY, _mm_shuffle_ps(row3, row3, 0x55));
     stf((char*)&out->unk48, _mm_shuffle_ps(row3, row3, 0xAA));
     return src;  // src: GUESS (low)
 }

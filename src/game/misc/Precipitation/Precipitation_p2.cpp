@@ -224,13 +224,13 @@ namespace {
 // Struct_14040ea30_rbx_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040ea30_rbx_ptr {
     unsigned char _pad_0[0xED0];
-    float unkED0;  // ED0
+    float maskRowX;  // ED0  src: GUESS (medium)
     unsigned char _pad_ED4[0xC];
-    float unkEE0;  // EE0
+    float maskRowY;  // EE0  src: GUESS (medium)
     unsigned char _pad_EE4[0xC];
-    float unkEF0;  // EF0
+    float maskRowZ;  // EF0  src: GUESS (medium)
     unsigned char _pad_EF4[0xC];
-    float unkF00;  // F00
+    float maskRowW;  // F00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040ea30_rbx_ptr) == 0xF04, "Struct_14040ea30_rbx_ptr layout");
 }
@@ -238,7 +238,7 @@ namespace {
 // Struct_14040ea30_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040ea30_data {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int particleType;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040ea30_data) == 0x28, "Struct_14040ea30_data layout");
 }
@@ -246,7 +246,7 @@ namespace {
 // Struct_14040ea30_shaderProperty: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040ea30_shaderProperty {
     unsigned char _pad_0[0x190];
-    Struct_14040ea30_rbx_ptr* unk190;  // 190
+    Struct_14040ea30_rbx_ptr* particleData;  // 190  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040ea30_shaderProperty) == 0x198, "Struct_14040ea30_shaderProperty layout");
 }
@@ -254,9 +254,9 @@ namespace {
 // Struct_14040ea30_camRaw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040ea30_camRaw {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float positionX;                        // A0  src: GUESS (medium)
+    float positionY;                        // A4  src: GUESS (medium)
+    float positionZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_14040ea30_camRaw) == 0xB0, "Struct_14040ea30_camRaw layout");
@@ -762,15 +762,15 @@ void Precipitation::UpdateOcclusionMask() {
     TESWeather* lastWeather = mgr->lastWeather;
     BGSShaderParticleGeometryData* lastWeatherData = (BGSShaderParticleGeometryData*)(lastWeather ? (char*)lastWeather->precipitationData : nullptr);  // src: GUESS (low) weather sub-record at +0x8C8
 
-    bool cond = (currentWeatherData && ((Struct_14040ea30_data*)currentWeatherData->data.data)->unk24 < 2u) ||
-                (lastWeatherData && ((Struct_14040ea30_data*)lastWeatherData->data.data)->unk24 <= 1u);
+    bool cond = (currentWeatherData && ((Struct_14040ea30_data*)currentWeatherData->data.data)->particleType < 2u) ||
+                (lastWeatherData && ((Struct_14040ea30_data*)lastWeatherData->data.data)->particleType <= 1u);
     if (cond) {
         BSGeometry* sceneNode = precipData->currentPrecip;  // src: GUESS (low) scene node candidate
         if (!sceneNode) {
             sceneNode = precipData->lastPrecip;
         }
         if (sceneNode) {
-            rbx_ptr = ((Struct_14040ea30_shaderProperty*)sceneNode->shaderProperty)->unk190;
+            rbx_ptr = ((Struct_14040ea30_shaderProperty*)sceneNode->shaderProperty)->particleData;
         }
     }
 
@@ -784,9 +784,9 @@ void Precipitation::UpdateOcclusionMask() {
             Struct_14040ea30_camRaw* camRaw = (Struct_14040ea30_camRaw*)camGuard.p;  // src: GUESS (medium) raw camera object for position deltas
             NiAVObject* cameraNode = (NiAVObject*)(precipData->occlusionData).camera;  // src: GUESS (medium) node compared against camera
 
-            __m128 xmm4 = _mm_set_ss(camRaw->unkA8 - cameraNode->world.translate.z);
-            __m128 xmm6 = _mm_set_ss(camRaw->unkA4 - cameraNode->world.translate.y);
-            __m128 xmm3 = _mm_set_ss(camRaw->unkA0 - cameraNode->world.translate.x);
+            __m128 xmm4 = _mm_set_ss(camRaw->positionZ - cameraNode->world.translate.z);
+            __m128 xmm6 = _mm_set_ss(camRaw->positionY - cameraNode->world.translate.y);
+            __m128 xmm3 = _mm_set_ss(camRaw->positionX - cameraNode->world.translate.x);
             __m128 xmm5 = _mm_set_ss(kFloat_1_copy10);
 
             __m128 row0 = kVec4_1_0_0_0_copy3;
@@ -796,10 +796,10 @@ void Precipitation::UpdateOcclusionMask() {
 
             Mat4Out rows = {row0, row1, row2, row3};
             Mat4Out res = DirectX_XMMatrixMultiplyTranspose(rows, &g_BSGraphics_UpdatePerFrameConstants_vector_4);
-            _mm_storeu_ps(&rbx_ptr->unkED0, res.r0);
-            _mm_storeu_ps(&rbx_ptr->unkEE0, res.r1);
-            _mm_storeu_ps(&rbx_ptr->unkEF0, res.r2);
-            _mm_storeu_ps(&rbx_ptr->unkF00, res.r3);
+            _mm_storeu_ps(&rbx_ptr->maskRowX, res.r0);
+            _mm_storeu_ps(&rbx_ptr->maskRowY, res.r1);
+            _mm_storeu_ps(&rbx_ptr->maskRowZ, res.r2);
+            _mm_storeu_ps(&rbx_ptr->maskRowW, res.r3);
 
             BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, 10, nullptr, nullptr, 0);
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, -1, 3, 1);
@@ -823,10 +823,10 @@ void Precipitation::UpdateOcclusionMask() {
             (*(char*)&g_Precipitation_flag) = 0;
             if (rbx_ptr) {
                 __m128 zero = kVec4_Zero_copy4;
-                _mm_storeu_ps(&rbx_ptr->unkED0, zero);
-                _mm_storeu_ps(&rbx_ptr->unkEE0, zero);
-                _mm_storeu_ps(&rbx_ptr->unkEF0, zero);
-                _mm_storeu_ps(&rbx_ptr->unkF00, zero);
+                _mm_storeu_ps(&rbx_ptr->maskRowX, zero);
+                _mm_storeu_ps(&rbx_ptr->maskRowY, zero);
+                _mm_storeu_ps(&rbx_ptr->maskRowZ, zero);
+                _mm_storeu_ps(&rbx_ptr->maskRowW, zero);
             }
         }
         RefObj_14040ea30* node = (RefObj_14040ea30*)(precipData->occlusionData).camera;

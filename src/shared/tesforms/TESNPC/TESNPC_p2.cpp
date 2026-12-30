@@ -90,9 +90,9 @@ namespace {
 // Struct_1403bc130_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403bc130_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bc130_arr) == 0x14, "Struct_1403bc130_arr layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_1403bc130_DAT_1431e0590: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403bc130_DAT_1431e0590 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* itemExtra;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bc130_DAT_1431e0590) == 0x18, "Struct_1403bc130_DAT_1431e0590 layout");
 }
@@ -110,7 +110,7 @@ namespace {
 // Struct_1403bc130_actorEffects: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403bc130_actorEffects {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int spellCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bc130_actorEffects) == 0x1C, "Struct_1403bc130_actorEffects layout");
 }
@@ -145,10 +145,10 @@ struct Opaque_1403c7b10_val;
 namespace {
 // Struct_1403bc130_layer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403bc130_layer {
-    unsigned int unk00;                 // 00
+    unsigned int color;                 // 00  src: GUESS (low)
     unsigned short index;               // 04  src: GUESS (low)
-    unsigned short unk06;               // 06
-    char unk08;                         // 08
+    unsigned short presetIndex;               // 06  src: GUESS (low)
+    char intensity;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1403bc130_layer) == 0x10, "Struct_1403bc130_layer layout");
@@ -157,10 +157,10 @@ static_assert(sizeof(Struct_1403bc130_layer) == 0x10, "Struct_1403bc130_layer la
 namespace {
 // Struct_1403bc130_sp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403bc130_sp {
-    void* unk00;                        // 00
+    void* spells;                        // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long spellCount;           // 18  src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -611,9 +611,9 @@ namespace {
 // Struct_1403c8870_entry_1403c8870: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c8870_entry_1403c8870 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x7C];
-    Struct_1403c8870_entry_1403c8870* unk90;  // 90
+    Struct_1403c8870_entry_1403c8870* tintData;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c8870_entry_1403c8870) == 0x98, "Struct_1403c8870_entry layout");
 }
@@ -637,10 +637,10 @@ static_assert(sizeof(Struct_1403c8870_slotEntry) == 0x98, "Struct_1403c8870_slot
 namespace {
 // Struct_1403c8870_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c8870_src {
-    unsigned short unk00;               // 00
-    char unk02;                         // 02
+    unsigned short tintIndex;               // 00  src: GUESS (medium)
+    char layerType;                         // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
-    unsigned char unk08[0x10];               // 08  src: SHAPE (embedded object: address only)
+    unsigned char texture[0x10];               // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     Struct_1403c8870_info_1403c8870* info;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c8870_src) == 0x20, "Struct_1403c8870_src layout");
@@ -648,8 +648,8 @@ static_assert(sizeof(Struct_1403c8870_src) == 0x20, "Struct_1403c8870_src layout
 namespace {
 // Struct_1403c8870_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c8870_alloc {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* texture;                        // 00  src: GUESS (low)
+    int level;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403c8870_alloc) == 0x10, "Struct_1403c8870_alloc layout");
@@ -657,9 +657,9 @@ static_assert(sizeof(Struct_1403c8870_alloc) == 0x10, "Struct_1403c8870_alloc la
 namespace {
 // Struct_1403c8870_entryTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c8870_entryTable {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403c8870_entryTable) == 0x18, "Struct_1403c8870_entryTable layout");
@@ -667,10 +667,10 @@ static_assert(sizeof(Struct_1403c8870_entryTable) == 0x18, "Struct_1403c8870_ent
 namespace {
 // Struct_1403c8870_layer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c8870_layer {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned int color;                 // 00  src: GUESS (low)
+    unsigned short tintIndex;               // 04  src: GUESS (medium)
     unsigned char _pad_6[0x2];
-    char unk08;  // 08
+    char intensity;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1403c8870_layer) == 0x10, "Struct_1403c8870_layer layout");
@@ -678,10 +678,10 @@ static_assert(sizeof(Struct_1403c8870_layer) == 0x10, "Struct_1403c8870_layer la
 namespace {
 // Struct_1403c8870_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c8870_rec {
-    void* unk00;                        // 00
+    void* texture;                        // 00  src: GUESS (low)
     unsigned int level;                 // 08  src: GUESS (low)
     float magnitude;                        // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int layerType;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403c8870_rec) == 0x18, "Struct_1403c8870_rec layout");
@@ -1167,7 +1167,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
             if (TintsAllowed((char*)this)) {
                 Struct_1403bc130_arr* arr = (Struct_1403bc130_arr*)this->tintLayers;
                 if (arr) {
-                    unsigned n = arr->unk10;
+                    unsigned n = arr->count;
                     if (n) TESFile_ReadUInt32_46260(mod, (unsigned*)(*(char***)arr)[n - 1]);
                 }
             }
@@ -1197,7 +1197,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                 if (TESNPC_Load_plastloaded) {
                     Struct_140528cd0* mem = (Struct_140528cd0*)MemoryManager_Allocate_0b9f0(0x18);
                     char* extra = mem ? ContainerItemExtra_ctor((char*)mem) : 0;
-                    ((Struct_1403bc130_DAT_1431e0590*)TESNPC_Load_plastloaded)->unk10 = extra;
+                    ((Struct_1403bc130_DAT_1431e0590*)TESNPC_Load_plastloaded)->itemExtra = extra;
                     ContainerItemExtra_Load(extra, mod);
                     TESNPC_Load_plastloaded = 0;
                 }
@@ -1262,7 +1262,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                 Struct_1403bc130_arr* arr = (Struct_1403bc130_arr*)MemoryManager_Allocate_0b9f0(0x18);
                 if (arr) {
                     BSTArrayHeapAllocator_ctor(arr);
-                    BSTArrayBase_ctor((char*)&arr->unk10);
+                    BSTArrayBase_ctor((char*)&arr->count);
                 } else {
                     arr = 0;
                 }
@@ -1270,10 +1270,10 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
             }
             Struct_1403bc130_layer* layer = (Struct_1403bc130_layer*)MemoryManager_Allocate_0b9f0(0xc);
             if (layer) {
-                layer->unk00 = 0xffffffffu;
+                layer->color = 0xffffffffu;
                 layer->index = idx;
-                layer->unk06 = 0xffff;
-                layer->unk08 = 0;
+                layer->presetIndex = 0xffff;
+                layer->intensity = 0;
             } else {
                 layer = 0;
             }
@@ -1281,7 +1281,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
             Functor f;
             f.vtbl = vtbl_1417e16e8;
             f.arr = arr;
-            unsigned i = BSTArrayBase_AddUninitialized(&arr->unk10, &f, arr->unk08, 8);
+            unsigned i = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);
             f.vtbl = vtbl_1417e1408;
             (*(char***)arr)[i] = (char*)layer;
             break;
@@ -1391,7 +1391,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                 if (v > 0) c = v;
                 Struct_1403bc130_arr* arr = (Struct_1403bc130_arr*)this->tintLayers;
                 if (arr) {
-                    unsigned n = arr->unk10;
+                    unsigned n = arr->count;
                     if (n) (*(char***)arr)[n - 1][8] = c;
                 }
             }
@@ -1508,7 +1508,7 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                 mod->ReadData(&v, 2);
                 if (mod->isBigEndian) v = _rotr16(v, 8);
                 Struct_1403bc130_arr* arr = (Struct_1403bc130_arr*)this->tintLayers;
-                unsigned n = arr ? arr->unk10 : 0;
+                unsigned n = arr ? arr->count : 0;
                 if (n) *(unsigned short*)((*(char***)arr)[n - 1] + 6) = v;
             }
             break;
@@ -1548,21 +1548,21 @@ char TESNPC::Load_1403bc130(TESFile* mod) {
                 if (!sp) {
                     sp = (Struct_1403bc130_sp*)MMAlloc(0x28);
                     if (sp) {
-                        sp->unk00 = 0;
+                        sp->spells = 0;
                         sp->unk08 = 0;
                         sp->unk10 = 0;
-                        sp->unk18 = 0;
+                        sp->spellCount = 0;
                         sp->unk20 = 0;
                     } else {
                         sp = 0;
                     }
                     *(char**)&this->actorEffects = (char*)sp;
                 }
-                if (!sp->unk00) {
+                if (!sp->spells) {
                     unsigned long long bytes = 8ull * n;
                     *(void**)this->actorEffects = MMAlloc(bytes);
                     memset(*(void**)this->actorEffects, 0, 8ull * n);
-                    ((Struct_1403bc130_actorEffects*)this->actorEffects)->unk18 = n;
+                    ((Struct_1403bc130_actorEffects*)this->actorEffects)->spellCount = n;
                 }
             }
             break;
@@ -1902,31 +1902,31 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
                 result = entry;
                 if (!entry)
                     break;
-                entry = entry->unk90;
+                entry = entry->tintData;
                 result = entry;
-                if (!entry || i >= entry->unk10)
+                if (!entry || i >= entry->count)
                     break;
                 race2 = (char*)self->race;
                 slotEntry = (Struct_1403c8870_slotEntry*)*(char**)(race2 + 8LL * (long long)::TESActorBase_GetSex((char*)this) + 0x4a8);
                 if (slotEntry) {
                     entryTable = (Struct_1403c8870_entryTable*)slotEntry->entryTable;
                     if (entryTable) {
-                        if (i < entryTable->unk10) {
-                            src = (Struct_1403c8870_src*)((char**)entryTable->unk00)[i];
+                        if (i < entryTable->count) {
+                            src = (Struct_1403c8870_src*)((char**)entryTable->entries)[i];
                             if (src) {
                                 if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
                                 alloc = (Struct_1403c8870_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
                                 rec = (Struct_1403c8870_rec*)alloc;
                                 if (alloc) {
-                                    alloc->unk00 = 0;
-                                    alloc->unk08 = -1;
+                                    alloc->texture = 0;
+                                    alloc->level = -1;
                                     *(unsigned long long*)((Struct_1403c8870_alloc_2*)alloc)->unk0C = 0;
                                 } else {
                                     rec = 0;
                                 }
-                                rec->unk00 = &src->unk08;
-                                rec->unk10 = (unsigned char)src->unk02;
+                                rec->texture = &src->texture;
+                                rec->layerType = (unsigned char)src->layerType;
                                 layer = 0;
                                 layers = (clib::BSTArray<void*>*)self->tintLayers;
                                 if (layers) {
@@ -1936,12 +1936,12 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
                                         if (layerIdx >= layers->size)
                                             break;
                                         layer = (Struct_1403c8870_layer*)((char**)layers->data)[layerIdx];
-                                        if (layer->unk04 != src->unk00)
+                                        if (layer->tintIndex != src->tintIndex)
                                             layer = prevLayer;
                                         ++layerIdx;
                                         if (layer) {
-                                            rec->magnitude = (float)(signed char)layer->unk08 * scale;
-                                            rec->level = layer->unk00;
+                                            rec->magnitude = (float)(signed char)layer->intensity * scale;
+                                            rec->level = layer->color;
                                             goto LABEL_30;
                                         }
                                     }

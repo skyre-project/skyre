@@ -9,7 +9,7 @@ namespace {
 // Struct_140f7e1e0_newValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7e1e0_newValue {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e1e0_newValue) == 0xC, "Struct_140f7e1e0_newValue layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140f7e1e0_oldValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7e1e0_oldValue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e1e0_oldValue) == 0x10, "Struct_140f7e1e0_oldValue layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140f7e1e0_refVal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7e1e0_refVal {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e1e0_refVal) == 0xC, "Struct_140f7e1e0_refVal layout");
 }
@@ -58,8 +58,8 @@ namespace {
 // Struct_140f7e1e0_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7e1e0_newNode {
     void* next;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* key;                        // 08  src: GUESS (medium)
+    void* mappedValue;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7e1e0_newNode) == 0x18, "Struct_140f7e1e0_newNode layout");
 }
@@ -91,22 +91,22 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
     Struct_140f7e1e0_newNode* node = (Struct_140f7e1e0_newNode*)*(char***)(self->ppkHashTable + bucketOffset);  // src: GUESS (low)
     long long returnValue = 0;  // src: GUESS (low)
     if (node) {
-        while (!(*(unsigned char (**)(char*, void*, char*))(self->unk00)->unk10)((char*)self, key, (char*)node->unk08)) {
+        while (!(*(unsigned char (**)(char*, void*, char*))(self->unk00)->unk10)((char*)self, key, (char*)node->key)) {
             node = (Struct_140f7e1e0_newNode*)node->next;
             if (!node)
                 goto LABEL_4;
         }
         if (!self->_copy)
-            node->unk08 = key;
-        Struct_140f7e1e0_oldValue* oldValue = (Struct_140f7e1e0_oldValue*)node->unk10;  // src: GUESS (medium)
+            node->key = key;
+        Struct_140f7e1e0_oldValue* oldValue = (Struct_140f7e1e0_oldValue*)node->mappedValue;  // src: GUESS (medium)
         Struct_140f7e1e0_newValue* newValue = (Struct_140f7e1e0_newValue*)valueRef->refVal;  // src: GUESS (medium)
         returnValue = (long long)newValue;
         if ((char*)oldValue != (char*)newValue) {
             if (newValue)
-                _InterlockedIncrement((volatile long*)&newValue->unk08);
-            node->unk10 = newValue;
+                _InterlockedIncrement((volatile long*)&newValue->refCount);
+            node->mappedValue = newValue;
             if (oldValue) {
-                returnValue = _InterlockedExchangeAdd((volatile long*)&oldValue->unk08, -1);
+                returnValue = _InterlockedExchangeAdd((volatile long*)&oldValue->refCount, -1);
                 if ((int)returnValue == 1)
                     returnValue = ((long long (*)(char*))(*(const NiRefObject_vtbl**)oldValue)->DeleteThis)((char*)oldValue);
             }
@@ -122,15 +122,15 @@ extern "C" long long sub_140f7e1e0(Struct_140f7e1e0_self* self /* src: GUESS (me
         Struct_140f7e1e0_newNode* newNode = (Struct_140f7e1e0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL, 0, false);  // src: GUESS (medium)
         if (newNode) {
             newNode->next = 0;
-            newNode->unk08 = 0;
-            newNode->unk10 = 0;
+            newNode->key = 0;
+            newNode->mappedValue = 0;
         } else {
             newNode = nullptr;
         }
         Struct_140f7e1e0_refVal* refVal = (Struct_140f7e1e0_refVal*)valueRef->refVal;  // src: GUESS (medium)
         char* refHolder = (char*)refVal;  // src: GUESS (low)
         if (refVal)
-            _InterlockedIncrement((volatile long*)&refVal->unk08);
+            _InterlockedIncrement((volatile long*)&refVal->refCount);
         refHolder = (char*)refVal;
         (*(void (**)(char*, char**, void*, char**))(self->unk00)->unk18)((char*)self, (char**)newNode, key, &refHolder);
         newNode->next = *(char**)(self->ppkHashTable + bucketOffset);

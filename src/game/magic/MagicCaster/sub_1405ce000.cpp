@@ -13,10 +13,10 @@ namespace {
 // Struct_1405ce000_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405ce000_request {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int filterInfo;  // 24  src: GUESS (low)
     unsigned char _pad_28[0x18];
-    float unk40;                        // 40
-    unsigned char unk44[0xC];           // 44  src: SHAPE (embedded object: address only)
+    float hitFraction;                        // 40  src: GUESS (low)
+    unsigned char shapeKeys[0xC];           // 44  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x1C];
     int unk70;  // 70
@@ -68,8 +68,8 @@ extern "C" long long sub_1405ce000(MagicCaster* self /* src: GUESS (high) */, fl
     }
     // Local request block consumed by sub_1405cefc0 (layout fixed by the callee).
     __declspec(align(16)) unsigned char request[0xc8];  // src: GUESS (low)
-    ((Struct_1405ce000_request*)request)->unk40 = kFloat_1_copy10;
-    *(unsigned long long*)((Struct_1405ce000_request*)request)->unk44 = 0xFFFFFFFFFFFFFFFFULL;
+    ((Struct_1405ce000_request*)request)->hitFraction = kFloat_1_copy10;
+    *(unsigned long long*)((Struct_1405ce000_request*)request)->shapeKeys = 0xFFFFFFFFFFFFFFFFULL;
     ((Struct_1405ce000_request*)request)->unk50 = 0xFFFFFFFFu;
     ((Struct_1405ce000_request*)request)->unk70 = 0;
     ((Struct_1405ce000_request*)request)->unk80 = 0;
@@ -79,7 +79,7 @@ extern "C" long long sub_1405ce000(MagicCaster* self /* src: GUESS (high) */, fl
     ((Struct_1405ce000_request*)request)->unkB0 = 0;
     ((Struct_1405ce000_request*)request)->unkB8 = 0;
     request[0x20] = 0;
-    ((Struct_1405ce000_request*)request)->unk24 = 0;
+    ((Struct_1405ce000_request*)request)->filterInfo = 0;
     request[0xc0] = 0;
     bool searchAll = true;  // src: GUESS (low)
     return MagicCaster_FindPickTarget(self, searchAll, maxDistance, &pos, &self, request);

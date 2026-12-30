@@ -19,18 +19,18 @@ namespace {
 // Struct_140ae8d00_trigArray: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ae8d00_trigArray {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int eventId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    unsigned char unk18;                // 18
-    unsigned char unk19;                // 19
+    unsigned char isRelativeToEnd;                // 18  src: GUESS (medium)
+    unsigned char isRawTime;                // 19  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140ae8d00_a3_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ae8d00_a3_el {
-    int unk00;                          // 00
-    float unk04;                        // 04
+    int eventId;                          // 00  src: GUESS (medium)
+    float time;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae8d00_a3_el) == 0x8, "Struct_140ae8d00_a3_el layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140ae8d00_idMap) == 0x18, "Struct_140ae8d00_idMap la
 namespace {
 // Struct_140ae8d00_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae8d00_ptr {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_140ae8d00_ptr) == 0x18, "Struct_140ae8d00_ptr layout
 namespace {
 // Struct_140ae8d00_ptrEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae8d00_ptrEnd {
-    void* unk00;                        // 00
+    void* label;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -74,13 +74,13 @@ struct Struct_140ae8d00_a3 {
     float phase;                        // 44  src: GUESS (low)
     float unk48;                        // 48
     unsigned char numPoints;                // 4C  src: GUESS (low)
-    unsigned char unk4D;                // 4D
+    unsigned char isCyclic;                // 4D  src: GUESS (low)
     unsigned char unk4E;                // 4E
-    unsigned char unk4F;                // 4F
+    unsigned char isAdditive;                // 4F  src: GUESS (medium)
     unsigned char _pad_50[0x18];
     int index;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
-    unsigned char unk89;  // 89
+    unsigned char isDelegated;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140ae8d00_a3) == 0x90, "Struct_140ae8d00_a3 layout");
@@ -92,7 +92,7 @@ struct Struct_140ae8d00_tls {
     unsigned char _pad_0[0x8];
     unsigned long long ptrEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae8d00_tls) == 0x20, "Struct_140ae8d00_tls layout");
 }
@@ -108,14 +108,14 @@ extern "C" float hkbClipGenerator_computeStartTime(char* self_);  // 140aea620
 extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src: GUESS (medium) */, Struct_140ae8d00_a3* syncOut /* src: GUESS (medium) */) {
     Struct_140ae8d00_tls* tls = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ae8d00_ptr* ptr = (Struct_140ae8d00_ptr*)tls->ptrEnd;
-    if ((uint64_t)ptr < tls->unk18) {
-        ptr->unk00 = str_TthkbClipGeneratorUpdateSync;
+    if ((uint64_t)ptr < tls->timerEnd) {
+        ptr->label = str_TthkbClipGeneratorUpdateSync;
         uint64_t tsc = __rdtsc();
         ptr->tsc = tsc;
         tls->ptrEnd = (uint64_t)&ptr->unk10;
     }
 
-    if (syncOut->unk89 != 0) {
+    if (syncOut->isDelegated != 0) {
         hkbCharacter* b0 = context->character;
         hkbBehaviorGraph* b1 = b0->behaviorGraph;
         int64_t idx = syncOut->index;
@@ -125,7 +125,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
 
     syncOut->numPoints = 0;
     syncOut->unk48 = 1.0f;
-    syncOut->unk4D = (self->mode == 1);
+    syncOut->isCyclic = (self->mode == 1);
 
     if (self->userData != 8) {
         float speed = self->computeSpeed();
@@ -172,7 +172,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
                             break;
 
                         char* trigArray = (char*)self->triggers->triggers.data;
-                        int64_t id = *(int32_t*)&((Struct_140ae8d00_trigArray*)((char*)trigArray + offset))->unk08;
+                        int64_t id = *(int32_t*)&((Struct_140ae8d00_trigArray*)((char*)trigArray + offset))->eventId;
                         if (hasEventMap) {
                             uint32_t flags = 0;
                             if ((int32_t)id < eventMap->eventInfos.size) {
@@ -185,21 +185,21 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
                                     int32_t* mapArr = (int32_t*)idMap->mapArr;
                                     id = mapArr[id];
                                 }
-                                ((Struct_140ae8d00_a3_el*)syncOut)[slot].unk00 = id;
+                                ((Struct_140ae8d00_a3_el*)syncOut)[slot].eventId = id;
 
                                 float t;
-                                if (*(uint8_t*)&((Struct_140ae8d00_trigArray*)((char*)trigArray + offset))->unk19 != 0) {
+                                if (*(uint8_t*)&((Struct_140ae8d00_trigArray*)((char*)trigArray + offset))->isRawTime != 0) {
                                     t = *(float*)(trigArray + offset);
                                 } else {
                                     float raw = *(float*)(trigArray + offset);
-                                    if (*(uint8_t*)&((Struct_140ae8d00_trigArray*)((char*)trigArray + offset))->unk18 != 0)
+                                    if (*(uint8_t*)&((Struct_140ae8d00_trigArray*)((char*)trigArray + offset))->isRelativeToEnd != 0)
                                         raw = duration + raw;
                                     __m128 v = _mm_set_ss(raw);
                                     v = _mm_max_ss(v, _mm_setzero_ps());
                                     v = _mm_min_ss(v, _mm_set_ss(duration));
                                     t = _mm_cvtss_f32(v);
                                 }
-                                ((Struct_140ae8d00_a3_el*)syncOut)[slot].unk04 = t * invCropSpeed;
+                                ((Struct_140ae8d00_a3_el*)syncOut)[slot].time = t * invCropSpeed;
                                 syncOut->numPoints += 1;
                             }
                         }
@@ -217,15 +217,15 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
 done_sync:
     syncOut->unk4E = 0;
     hkaAnimationBinding* binding = (hkaAnimationBinding*)*(char**)&self->animationControl->binding;
-    syncOut->unk4F = (binding != nullptr) ? ((uint8_t)binding->blendHint == 1) : 0;
+    syncOut->isAdditive = (binding != nullptr) ? ((uint8_t)binding->blendHint == 1) : 0;
 
     if ((self->flags & 4) != 0)
         hkbGeneratorSyncInfo_mirrorSyncInfo((char*)syncOut, (void**)context);
 
     Struct_140ae8d00_tls* tlsEnd = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ae8d00_ptrEnd* ptrEnd = (Struct_140ae8d00_ptrEnd*)tlsEnd->ptrEnd;
-    if ((uint64_t)ptrEnd < tlsEnd->unk18) {
-        ptrEnd->unk00 = str_Et;
+    if ((uint64_t)ptrEnd < tlsEnd->timerEnd) {
+        ptrEnd->label = str_Et;
         uint64_t tsc = __rdtsc();
         ptrEnd->tsc = tsc;
         tlsEnd->ptrEnd = (uint64_t)&ptrEnd->unk10;

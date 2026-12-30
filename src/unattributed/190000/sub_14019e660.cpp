@@ -7,7 +7,7 @@ namespace {
 // Struct_14019e660_new_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019e660_new_value {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e660_new_value) == 0xC, "Struct_14019e660_new_value layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14019e660_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019e660_node_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* mappedRef;                        // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019e660_node_2) == 0x18, "Struct_14019e660_node_2 layout");
@@ -43,9 +43,9 @@ static_assert(sizeof(Struct_14019e660_chain_cur) == 0x18, "Struct_14019e660_chai
 namespace {
 // Struct_14019e660_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019e660_next {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* mappedRef;                        // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e660_next) == 0x18, "Struct_14019e660_next layout");
@@ -55,8 +55,8 @@ namespace {
 // Struct_14019e660_released_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019e660_released_node {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* mappedRef;                        // 08  src: GUESS (medium)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e660_released_node) == 0x18, "Struct_14019e660_released_node layout");
 }
@@ -71,8 +71,8 @@ struct Opaque_14019e660_released_value;
 namespace {
 // Struct_14019e660_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019e660_iter {
-    Struct_14019e660_node* unk00;       // 00
-    void* unk08;                        // 08
+    Struct_14019e660_node* current;       // 00  src: GUESS (medium)
+    void* endEntry;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e660_iter) == 0x10, "Struct_14019e660_iter layout");
 }
@@ -80,8 +80,8 @@ static_assert(sizeof(Struct_14019e660_iter) == 0x10, "Struct_14019e660_iter layo
 namespace {
 // Struct_14019e660_iter_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019e660_iter_out {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long current;                    // 00  src: GUESS (medium)
+    long long endEntry;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019e660_iter_out) == 0x10, "Struct_14019e660_iter_out layout");
 }
@@ -100,7 +100,7 @@ inline void e27b_release(char* obj /* src: GUESS (medium) */) {
 }
 
 extern "C" long long* sub_14019e660(clib::BSTScatterTableBody* hash_table /* src: GUESS (medium) */, Struct_14019e660_iter_out* iter_out /* src: GUESS (medium) */, Struct_14019e660_iter* iter /* src: GUESS (medium) */) {
-    Struct_14019e660_node_2* node = (Struct_14019e660_node_2*)iter->unk00;  // src: GUESS (medium)
+    Struct_14019e660_node_2* node = (Struct_14019e660_node_2*)iter->current;  // src: GUESS (medium)
     if (node != nullptr) {
         Struct_14019e660_next* next = (Struct_14019e660_next*)node->next;  // src: GUESS (medium)
         if (next != nullptr) {
@@ -120,33 +120,33 @@ extern "C" long long* sub_14019e660(clib::BSTScatterTableBody* hash_table /* src
                 released_node = (Struct_14019e660_released_node*)node;
                 ++node;
             } else {
-                *(unsigned int*)node = next->unk00;
-                char* old_value = node->unk08;  // src: GUESS (medium)
-                Struct_14019e660_new_value* new_value = (Struct_14019e660_new_value*)next->unk08;  // src: GUESS (medium)
+                *(unsigned int*)node = next->key;
+                char* old_value = node->mappedRef;  // src: GUESS (medium)
+                Struct_14019e660_new_value* new_value = (Struct_14019e660_new_value*)next->mappedRef;  // src: GUESS (medium)
                 if (old_value != (char*)new_value) {
-                    if (new_value != nullptr) _InterlockedIncrement((volatile long*)&new_value->unk08);
-                    node->unk08 = (char*)new_value;
+                    if (new_value != nullptr) _InterlockedIncrement((volatile long*)&new_value->refCount);
+                    node->mappedRef = (char*)new_value;
                     e27b_release(old_value);
                 }
                 node->next = next->next;
                 released_node = (Struct_14019e660_released_node*)next;
                 if ((char*)next < (char*)node) ++node;
             }
-            Opaque_14019e660_released_value* released_value = (Opaque_14019e660_released_value*)released_node->unk08;  // src: GUESS (medium)
-            released_node->unk10 = nullptr;
+            Opaque_14019e660_released_value* released_value = (Opaque_14019e660_released_value*)released_node->mappedRef;  // src: GUESS (medium)
+            released_node->next = nullptr;
             e27b_release((char*)released_value);
             hash_table->free += 1;
         }
         bool found = false;  // src: GUESS (high)
         do {
-            if ((char*)node >= (char*)iter->unk08) break;
+            if ((char*)node >= (char*)iter->endEntry) break;
             if (node->next != nullptr)
                 found = true;
             else
                 ++node;
         } while (!found);
     }
-    iter_out->unk08 = (long long)iter->unk08;
-    iter_out->unk00 = (long long)node;
+    iter_out->endEntry = (long long)iter->endEntry;
+    iter_out->current = (long long)node;
     return (long long*)iter_out;  // src: GUESS (low)
 }

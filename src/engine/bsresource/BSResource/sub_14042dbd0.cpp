@@ -9,7 +9,7 @@ namespace {
 // Struct_14042dbd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042dbd0_self {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char entryTable[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042dbd0_self) == 0x48, "Struct_14042dbd0_self layout");
 }
@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_14042dbd0_self) == 0x48, "Struct_14042dbd0_self layo
 namespace {
 // Struct_14042dbd0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042dbd0_entry {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    long long fileKey;                    // 00  src: GUESS (low)
+    int directoryHash;                          // 08  src: GUESS (medium)
+    unsigned char refCount[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042dbd0_entry) == 0x10, "Struct_14042dbd0_entry layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_14042dbd0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042dbd0_found {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
+    unsigned char fileLocation[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long stream;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042dbd0_found) == 0x28, "Struct_14042dbd0_found layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_14042dbd0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042dbd0_table {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int hitCount;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
+    int lock;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042dbd0_table) == 0x20, "Struct_14042dbd0_table layout");
 }
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_14042dbd0_table) == 0x20, "Struct_14042dbd0_table la
 namespace {
 // Struct_14042dbd0_outEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042dbd0_outEntry {
-    void* unk00;  // 00
+    void* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042dbd0_outEntry) == 0x8, "Struct_14042dbd0_outEntry layout");
 }
@@ -78,15 +78,15 @@ extern "C" bool sub_14042dbd0(Struct_14042dbd0_self* self /* src: GUESS (high) *
                               Struct_14042dbd0_outEntry* outEntry /* src: GUESS (high) */, char direct /* src: GUESS (low) */) {
     Struct_14042dbd0_found* found;  // src: GUESS (medium)
     if (direct) {
-        found = (Struct_14042dbd0_found*)BSResource_EntryDB_GetOrCreateEntry_2b810(&self->unk40, key);
+        found = (Struct_14042dbd0_found*)BSResource_EntryDB_GetOrCreateEntry_2b810(&self->entryTable, key);
     } else {
-        Struct_14042dbd0_table* table = (Struct_14042dbd0_table*)&self->unk40;  // src: GUESS (medium)
+        Struct_14042dbd0_table* table = (Struct_14042dbd0_table*)&self->entryTable;  // src: GUESS (medium)
         unsigned int spin = 0;  // src: GUESS (medium)
         found = 0;
-        int observed = table->unk1C;  // src: GUESS (medium)
+        int observed = table->lock;  // src: GUESS (medium)
         for (;;) {
             int count = observed & 0x7FFFFFFF;  // src: GUESS (low)
-            long prev = _InterlockedCompareExchange((volatile long*)&table->unk1C, count + 1, count);  // src: GUESS (high)
+            long prev = _InterlockedCompareExchange((volatile long*)&table->lock, count + 1, count);  // src: GUESS (high)
             bool swapped = (count == prev);  // src: GUESS (high)
             observed = prev;
             if (swapped) break;
@@ -101,27 +101,27 @@ extern "C" bool sub_14042dbd0(Struct_14042dbd0_self* self /* src: GUESS (high) *
         if (bucket) {
             Struct_14042dbd0_entry* entry = (Struct_14042dbd0_entry*)*(char**)bucket;  // src: GUESS (medium)
             if (entry) {
-                if ((char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode && entry->unk08 == (int)key[2] &&
-                    entry->unk00 == *(long long*)key) {
-                    _InterlockedIncrement((volatile long*)&entry->unk0C);
+                if ((char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_2b810_pNode && entry->directoryHash == (int)key[2] &&
+                    entry->fileKey == *(long long*)key) {
+                    _InterlockedIncrement((volatile long*)&entry->refCount);
                     found = (Struct_14042dbd0_found*)entry;
-                    ++table->unk14;
+                    ++table->hitCount;
                 }
             }
         }
         _mm_mfence();
-        _InterlockedDecrement((volatile long*)&table->unk1C);
+        _InterlockedDecrement((volatile long*)&table->lock);
         if (!found) {
             Guard guard;  // src: GUESS (high)
             Opaque_14042dbd0_resolved* resolved = 0;  // src: GUESS (low)
             int status = 0;  // src: GUESS (medium)
             if (BSResource_BPlusTree_Cursor_RefreshEntry((BPlusTreeCursorState*)(guard.d + 8), key, &resolved)) {
                 found = (Struct_14042dbd0_found*)BSResource_EntryDB_GetOrCreateEntry_2b810(table, key);
-                if (!found->unk20)
-                    BSResource_CreateEntryStream((BPlusTreeCursorState*)(guard.d + 8), resolved, &found->unk08, &status);
+                if (!found->stream)
+                    BSResource_CreateEntryStream((BPlusTreeCursorState*)(guard.d + 8), resolved, &found->fileLocation, &status);
             }
         }
     }
-    outEntry->unk00 = found;
+    outEntry->entry = found;
     return found != 0;
 }

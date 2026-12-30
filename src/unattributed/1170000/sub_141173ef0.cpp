@@ -8,12 +8,12 @@
 namespace {
 // Struct_141173ef0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141173ef0_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     char* payloadObj;                        // 08  src: GUESS (low)
     long long unk10;                    // 10
     long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long next;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141173ef0_entry) == 0x28, "Struct_141173ef0_entry layout");
 }
@@ -33,7 +33,7 @@ struct Struct_141173ef0_nextEntry {
     unsigned char _pad_0[0x10];
     float unk10;  // 10
     unsigned char _pad_14[0xC];
-    double unk20;  // 20
+    double next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141173ef0_nextEntry) == 0x28, "Struct_141173ef0_nextEntry layout");
 }
@@ -51,12 +51,12 @@ extern "C" unsigned char sub_141173ef0(clib::BSTScatterTableBody* self /* src: G
     if (!bucketBase)
         return erased;  // src: GUESS (low)
     Struct_141173ef0_entry* entry = (Struct_141173ef0_entry*)(bucketBase + 0x28ULL * (keyHash & (unsigned)(self->capacity - 1)));  // src: GUESS (medium)
-    if (entry->unk20) {
+    if (entry->next) {
         Struct_141173ef0_prevEntry* prevEntry = 0;  // src: GUESS (medium)
         long long* linkSlot;  // src: GUESS (medium)
         for (;;) {
-            linkSlot = &entry->unk20;
-            if (entry->unk00 == *key)
+            linkSlot = &entry->next;
+            if (entry->key == *key)
                 break;
             prevEntry = (Struct_141173ef0_prevEntry*)entry;
             entry = (Struct_141173ef0_entry*)*linkSlot;
@@ -85,17 +85,17 @@ extern "C" unsigned char sub_141173ef0(clib::BSTScatterTableBody* self /* src: G
             if (nextEntry) {
                 _mm_storeu_ps((float*)entry, _mm_loadu_ps((float*)nextEntry));
                 _mm_storeu_ps((float*)&entry->unk10, _mm_loadu_ps(&nextEntry->unk10));
-                *(double*)&entry->unk20 = nextEntry->unk20;
+                *(double*)&entry->next = nextEntry->next;
             } else {
                 *(long long*)entry = 0;
                 entry->payloadObj = 0;
                 entry->unk10 = 0;
                 entry->unk18 = 0;
-                entry->unk20 = 0;
+                entry->next = 0;
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             }
-            *(long long*)&nextEntry->unk20 = 0;
+            *(long long*)&nextEntry->next = 0;
         }
         ++*(int*)&self->free;
     }

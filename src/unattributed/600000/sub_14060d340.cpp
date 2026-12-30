@@ -7,7 +7,7 @@
 namespace {
 // Struct_14060d340_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060d340_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char record[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_14060d340_data_el) == 0x50, "Struct_14060d340_data_el layout");
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14060d340_data_el) == 0x50, "Struct_14060d340_data_e
 namespace {
 // Struct_14060d340_entryMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060d340_entryMap {
-    void* unk00;  // 00
+    void* registry;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14060d340_entryMap) == 0x8, "Struct_14060d340_entryMap layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_14060d340_victim: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060d340_victim {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* key;                        // 08  src: GUESS (medium)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14060d340_victim) == 0x18, "Struct_14060d340_victim layout");
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_14060d340_victim) == 0x18, "Struct_14060d340_victim 
 namespace {
 // Struct_14060d340_matchEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060d340_matchEntry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* name;                        // 00  src: GUESS (medium)
+    void* key;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060d340_matchEntry) == 0x10, "Struct_14060d340_matchEntry layout");
 }
@@ -43,9 +43,9 @@ static_assert(sizeof(Struct_14060d340_matchEntry) == 0x10, "Struct_14060d340_mat
 namespace {
 // Struct_14060d340_srcRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14060d340_srcRec {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int majorId;                 // 08  src: GUESS (low)
+    unsigned int minorId;                 // 0C  src: GUESS (low)
     void* strPtrA;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* strPtrB;  // 20  src: GUESS (low)
@@ -71,15 +71,15 @@ extern "C" __int64 sub_14060d340(Struct_14060d340_entryMap* entryMap /* src: GUE
     unsigned recIndex;  // src: GUESS (high)
     if (!mode) {
         for (recIndex = 0; recIndex < recList->size; ++recIndex) {
-            Struct_14060d340_srcRec* srcRec = (Struct_14060d340_srcRec*)((Struct_14060d340_data_el*)recList->data)[recIndex].unk00;  // src: GUESS (medium)
+            Struct_14060d340_srcRec* srcRec = (Struct_14060d340_srcRec*)((Struct_14060d340_data_el*)recList->data)[recIndex].record;  // src: GUESS (medium)
             unsigned probeIdx = 0;  // src: GUESS (medium)
-            unsigned mapCount = *(unsigned*)&((long long*)entryMap->unk00)[3];  // src: GUESS (medium)
+            unsigned mapCount = *(unsigned*)&((long long*)entryMap->registry)[3];  // src: GUESS (medium)
             Struct_14060d340_matchEntry* matchEntry = 0;  // src: GUESS (medium)
             if (mapCount) {
-                void** mapSlots = (void**)((long long*)entryMap->unk00)[1];  // src: GUESS (medium)
+                void** mapSlots = (void**)((long long*)entryMap->registry)[1];  // src: GUESS (medium)
                 for (;;) {
                     Struct_14060d340_matchEntry* candidate = (Struct_14060d340_matchEntry*)mapSlots[probeIdx];  // src: GUESS (medium)
-                    if (candidate->unk08 == srcRec->unk00) {
+                    if (candidate->key == srcRec->key) {
                         matchEntry = candidate;
                         break;
                     }
@@ -108,8 +108,8 @@ extern "C" __int64 sub_14060d340(Struct_14060d340_entryMap* entryMap /* src: GUE
                 unsigned long long& strBData = strB_s.a;  // src: GUESS (low)
                 unsigned& strBLen = strB_s.b;  // src: GUESS (low)
                 char* extra = (char*)Rec_ctor_e7ac0((Rec*)refBuf, (const Rec*)&srcRec->unk38);  // src: GUESS (low) [retyped member none: GUESS (confidence: medium), read off the code]
-                ids[0] = srcRec->unk08;
-                ids[1] = srcRec->unk0C;
+                ids[0] = srcRec->majorId;
+                ids[1] = srcRec->minorId;
                 strAData = 0;
                 strALen = 0;
                 char* strPtrA = str_Empty_19;  // src: GUESS (medium)
@@ -120,16 +120,16 @@ extern "C" __int64 sub_14060d340(Struct_14060d340_entryMap* entryMap /* src: GUE
                 char* strPtrB = str_Empty_19;  // src: GUESS (medium)
                 if (srcRec->strPtrB) strPtrB = (char*)srcRec->strPtrB;
                 BSString_Set_0d710((BSStr*)&strBData, strPtrB, 0);
-                sub_14060c550(entryMap->unk00, matchEntry->unk00, &callArgRec, extra, srcRec->unk30, false);
+                sub_14060c550(entryMap->registry, matchEntry->name, &callArgRec, extra, srcRec->unk30, false);
                 unsigned victimIdx = 0;  // src: GUESS (medium)
-                unsigned* countPtr = (unsigned*)&((long long*)entryMap->unk00)[3];  // src: GUESS (medium)
+                unsigned* countPtr = (unsigned*)&((long long*)entryMap->registry)[3];  // src: GUESS (medium)
                 unsigned count = *countPtr;  // src: GUESS (medium)
                 if (count) {
-                    __int64 arrBase = ((long long*)entryMap->unk00)[1];  // src: GUESS (medium)
+                    __int64 arrBase = ((long long*)entryMap->registry)[1];  // src: GUESS (medium)
                     Struct_14060d340_victim* victim;  // src: GUESS (medium)
                     for (;;) {
                         victim = (Struct_14060d340_victim*)*(__int64*)(arrBase + 8 * (unsigned long long)victimIdx);
-                        if (victim->unk08 == matchEntry->unk08) break;
+                        if (victim->key == matchEntry->key) break;
                         if (++victimIdx >= count) goto next;
                     }
                     if (count == 1) {
@@ -146,5 +146,5 @@ extern "C" __int64 sub_14060d340(Struct_14060d340_entryMap* entryMap /* src: GUE
         next:;
         }
     }
-    return BSPlatform_BatchResolveContentIDs(entryMap->unk00);
+    return BSPlatform_BatchResolveContentIDs(entryMap->registry);
 }

@@ -12,7 +12,7 @@ namespace {
 // Struct_14087f8f0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087f8f0_r {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleBase[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087f8f0_r) == 0x28, "Struct_14087f8f0_r layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_14087f8f0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087f8f0_ctx {
     unsigned char _pad_0[0x158];
-    Struct_14087f8f0_unk158* unk158;  // 158
+    Struct_14087f8f0_unk158* treeState;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087f8f0_ctx) == 0x160, "Struct_14087f8f0_ctx layout");
 }
@@ -42,13 +42,13 @@ namespace {
 // Struct_14087f8f0_state1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087f8f0_state1 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int selfHandle;                 // 28  src: GUESS (low)
+    unsigned int targetHandle;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int hasDirectTarget;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* directSelf;                        // D0  src: GUESS (low)
+    void* directTarget;                        // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087f8f0_state1) == 0xE0, "Struct_14087f8f0_state1 layout");
 }
@@ -99,14 +99,14 @@ struct ResolvedRef {
 extern "C" bool sub_14087f8f0() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_14087f8f0_ctx* ctx = (Struct_14087f8f0_ctx*)*(char**)&tlsBase->unk6A0;
-    Struct_14087f8f0_state1* state1 = (ctx->unk158)->unk20;
+    Struct_14087f8f0_state1* state1 = (ctx->treeState)->unk20;
 
     HandleEntry firstHandle;
-    if (state1->unkC8 != 0) {
-        firstHandle.ptr = (char*)state1->unkD0;
+    if (state1->hasDirectTarget != 0) {
+        firstHandle.ptr = (char*)state1->directSelf;
         firstHandle.handle = 0;
     } else {
-        firstHandle.handle = state1->unk28;
+        firstHandle.handle = state1->selfHandle;
         firstHandle.ptr = nullptr;
     }
 
@@ -125,7 +125,7 @@ extern "C" bool sub_14087f8f0() {
         __forceinline ~Guard() {
             Struct_14087f8f0_r* r = (Struct_14087f8f0_r*)ref;
             if (r) {
-                NiRefObject* rc = (NiRefObject*)&r->unk20;  // src: GUESS (confidence: low) (read off the code: rc -> NiRefObject)
+                NiRefObject* rc = (NiRefObject*)&r->handleBase;  // src: GUESS (confidence: low) (read off the code: rc -> NiRefObject)
                 if (((_InterlockedExchangeAdd((volatile long*)&rc->_refCount, -1) - 1) & 0x3FF) == 0) {
                     rc->DeleteThis();
                 }
@@ -133,13 +133,13 @@ extern "C" bool sub_14087f8f0() {
         }
     } g1{ref1, ptr1};
 
-    Struct_14087f8f0_state1* state2 = (ctx->unk158)->unk20;
+    Struct_14087f8f0_state1* state2 = (ctx->treeState)->unk20;
     HandleEntry secondHandle;
-    if (state2->unkC8 != 0) {
-        secondHandle.ptr = (char*)state2->unkD8;
+    if (state2->hasDirectTarget != 0) {
+        secondHandle.ptr = (char*)state2->directTarget;
         secondHandle.handle = 0;
     } else {
-        secondHandle.handle = state2->unk2C;
+        secondHandle.handle = state2->targetHandle;
         secondHandle.ptr = nullptr;
     }
 

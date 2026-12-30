@@ -43,7 +43,7 @@ namespace {
 // Struct_14028c450_weaponData_rangedData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14028c450_weaponData_rangedData {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char projectileCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028c450_weaponData_rangedData) == 0x19, "Struct_14028c450_weaponData_rangedData layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_14028c450_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14028c450_p {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float rotation;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028c450_p) == 0x4C, "Struct_14028c450_p layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_14028c450_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14028c450_p_2 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028c450_p_2) == 0x38, "Struct_14028c450_p_2 layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_14028c450_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14028c450_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    int unk160;  // 160
+    int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_14028c450_DAT_14219e5c0) == 0x164, "Struct_14028c450_DAT_14219e5c0 layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_14028c450_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14028c450_e {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028c450_e) == 0x10, "Struct_14028c450_e layout");
 }
@@ -88,11 +88,11 @@ namespace {
 // Struct_14028c450_p_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14028c450_p_3 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCountAndHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x11C];
     void* unk148;  // 148
     unsigned char _pad_150[0x40];
-    float unk190;  // 190
+    float speed;  // 190  src: GUESS (medium)
     unsigned char _pad_194[0x4];
 };
 static_assert(sizeof(Struct_14028c450_p_3) == 0x198, "Struct_14028c450_p_3 layout");
@@ -111,9 +111,9 @@ namespace {
 // Struct_14028c450_fireNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028c450_fireNode {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x68];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char worldTranslate[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028c450_fireNode) == 0xA8, "Struct_14028c450_fireNode layout");
 }
@@ -712,11 +712,11 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
         fireNode = (Struct_14028c450_fireNode*)this->GetFireNode((TESObjectREFR*)(isPlayer ? CallSlot<void*>(&PlayerCharacter_vtbl::GetCurrent3D, g_pPlayer) : CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, (char*)ref)));  // class: GUESS (confidence: medium) (read, not recorded)
     }
     if (fireNode) {
-        origin = *(Pt*)&fireNode->unkA0;
+        origin = *(Pt*)&fireNode->worldTranslate;
         vf<void>((char*)ref, SlotOf(Actor, GetProjectileLaunchAngles), (void*)fireNode, &rotX, &rotZ, &origin);  // class: GUESS (confidence: medium) (read, not recorded)
         if (bLaserSights_Combat) {
             NiObj* root = CallSlot<NiObj*>(&NiObject_vtbl::AsNode, (NiObj*)fireNode);  // class: GUESS (confidence: medium) (read, not recorded)
-            if (!root) root = CallSlot<NiObj*>(&NiObject_vtbl::AsNode, (NiObj*)fireNode->unk30);  // class: GUESS (confidence: medium) (read, not recorded)
+            if (!root) root = CallSlot<NiObj*>(&NiObject_vtbl::AsNode, (NiObj*)fireNode->parent);  // class: GUESS (confidence: medium) (read, not recorded)
             if (root) {
                 NiPtr geom(CallSlot<NiObj*>(&NiAVObject_vtbl::GetObjectByName, root, (char*)&FixedStrings_GetSingleton()->laserSight));  // class: GUESS (confidence: medium) (read, not recorded)
                 if (!geom.p) {
@@ -724,7 +724,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
                     geom.assign((NiObj*)ReturnZero_f2700(1.0f, 1.0f, 4096.0f, 10, 10, color));
                     NiObjectNET_SetName(geom.p, &FixedStrings_GetSingleton()->laserSight);
                     static const unsigned rotBits[9] = {0x3f800000, 0, 0, 0, 0xb33bbd2e, 0x3f800000, 0, 0xbf800000, 0xb33bbd2e};
-                    float* dst = &((Struct_14028c450_p*)geom.p)->unk48;
+                    float* dst = &((Struct_14028c450_p*)geom.p)->rotation;
                     for (int i = 0; i < 9; ++i) dst[i] = *(const float*)&rotBits[i];
                     EnsureEffectShaderPropertyRecursive(geom.p);
                     vf<void>(root, SlotOf(NiNode, AttachChild), geom.p, true);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -751,7 +751,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
                 NiObj* node = ((NiObj**)cell->children.data)[1];  // src: GUESS (low)
                 if (node) {
                     NiPtr line(CallSlot<NiObj*>(&NiAVObject_vtbl::GetObjectByName, node, (char*)&FixedStrings_GetSingleton()->aimSight));  // class: GUESS (confidence: medium) (read, not recorded)
-                    if (line.p) CallSlot<void>(&NiNode_vtbl::DetachChild2, (NiObj*)((Struct_14028c450_p_2*)line.p)->unk30, line.p);  // class: GUESS (confidence: medium) (read, not recorded)
+                    if (line.p) CallSlot<void>(&NiNode_vtbl::DetachChild2, (NiObj*)((Struct_14028c450_p_2*)line.p)->parent, line.p);  // class: GUESS (confidence: medium) (read, not recorded)
                     float color[4] = {0.0f, 1.0f, 0.0f, 1.0f};
                     line.assign((NiObj*)BSTestObjects_CreateBox_f1f60(&origin, &aim, 0.5f, 0.5f, 0.5f, 0.5f, color, nullptr));
                     NiObjectNET_SetName(line.p, &FixedStrings_GetSingleton()->aimSight);
@@ -791,7 +791,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
             }
         }
     }
-    if (((char*)ref) == TESObjectREFR_pPlayerRefr && ai && AIProcess_GetBothHands(ai) && !((Struct_14028c450_DAT_14219e5c0*)UI_pInstance)->unk160) {
+    if (((char*)ref) == TESObjectREFR_pPlayerRefr && ai && AIProcess_GetBothHands(ai) && !((Struct_14028c450_DAT_14219e5c0*)UI_pInstance)->numPausesGame) {
         Struct_140289810* rd = (Struct_140289810*)*(char**)&this->weaponData.rangedData;  // src: GUESS (low)
         float dur = rd ? rd->unk10 : g_TESObjectWEAP_Fire_float;  // src: GUESS (low)
         if (dur > 0.0f) {
@@ -801,7 +801,7 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
         }
     }
     unsigned char shots = ai ? sub_1407245c0(ai) : 1;  // src: GUESS (medium)
-    unsigned char perShot = this->weaponData.rangedData ? ((Struct_14028c450_weaponData_rangedData*)this->weaponData.rangedData)->unk18 : g_BGSProjectile_GetPreCloneCount_flag;  // src: GUESS (low)
+    unsigned char perShot = this->weaponData.rangedData ? ((Struct_14028c450_weaponData_rangedData*)this->weaponData.rangedData)->projectileCount : g_BGSProjectile_GetPreCloneCount_flag;  // src: GUESS (low)
     int fired = 0;  // src: GUESS (medium)
     Struct_14032f6c0* vats = nullptr;  // src: GUESS (medium)
     if ((*(int*)&((VATS*)VATS_pInstance)->mode) == 4 && ((char*)actor) == (*(char**)&((VATS*)VATS_pInstance)->attacker)) vats = (Struct_14032f6c0*)VATS_GetFirstQueuedCommand(VATS_pInstance);  // retail 0x14028cd41: rcx = DAT_1431a5720
@@ -907,14 +907,14 @@ void TESObjectWEAP::Fire(TESObjectREFR* ref /* src: GUESS (high) */, TESAmmo* am
                     unsigned idx = ph & 0xfffff;  // src: GUESS (low)
                     unsigned age = ph & 0x3f00000;  // src: GUESS (low)
                     Struct_14028c450_e* e = (Struct_14028c450_e*)&BSPointerHandleManager_5_HandleEntries[idx * 4];  // src: GUESS (low)
-                    char* raw = e->unk08;  // src: GUESS (low)
+                    char* raw = e->refObject;  // src: GUESS (low)
                     proj.assign(raw ? raw - 0x20 : nullptr);
                     if (!((((unsigned*)e)[0] >> 26) & 1) || (((unsigned*)e)[0] & 0x3f00000) != age ||
-                        (((Struct_14028c450_p_3*)proj.p)->unk28 >> 11) != idx) {
+                        (((Struct_14028c450_p_3*)proj.p)->refCountAndHandle >> 11) != idx) {
                         ph = 0;
                         proj.assign(nullptr);
-                    } else if (maxSpeed <= ((Struct_14028c450_p_3*)proj.p)->unk190) {
-                        maxSpeed = ((Struct_14028c450_p_3*)proj.p)->unk190;
+                    } else if (maxSpeed <= ((Struct_14028c450_p_3*)proj.p)->speed) {
+                        maxSpeed = ((Struct_14028c450_p_3*)proj.p)->speed;
                     }
                 } else {
                     proj.assign(nullptr);

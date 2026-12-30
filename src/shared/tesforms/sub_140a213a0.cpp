@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140a213a0_refObj) == 0x18, "Struct_140a213a0_refObj 
 namespace {
 // Struct_140a213a0_binding: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a213a0_binding {
-    void* unk00;  // 00
+    void* aliases;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -42,8 +42,8 @@ static_assert(sizeof(Struct_140a213a0_binding) == 0x18, "Struct_140a213a0_bindin
 namespace {
 // Struct_140a213a0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a213a0_ctx {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long quest;           // 00  src: GUESS (medium)
+    unsigned long long log;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a213a0_ctx) == 0x10, "Struct_140a213a0_ctx layout");
 }
@@ -54,7 +54,7 @@ struct Struct_140a213a0_item {
     Struct_140a213a0_unk00* unk00;      // 00
     void* name;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int aliasId;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140a213a0_item) == 0x20, "Struct_140a213a0_item layout");
@@ -91,7 +91,7 @@ extern "C" long long sub_140a213a0(Struct_140a213a0_binding* binding /* src: GUE
     char Buffer[0x400];  // src: GUESS (medium) (1 KiB output line buffer)
     unsigned int count = binding->count;  // src: GUESS (high)
     if (count) {
-        unsigned long long* entry = (unsigned long long*)binding->unk00;  // src: GUESS (medium)
+        unsigned long long* entry = (unsigned long long*)binding->aliases;  // src: GUESS (medium)
         unsigned long long* entryEnd = entry + count;  // src: GUESS (medium)
         if (entry != entryEnd) {
             do {
@@ -99,7 +99,7 @@ extern "C" long long sub_140a213a0(Struct_140a213a0_binding* binding /* src: GUE
                 if (item) {
                     u64* typeInfo = (u64*)(*(void* (**)(void*))(item->unk00)->unk18)(item);  // src: GUESS (low)
                     if (*typeInfo == g_strRef) {
-                        unsigned* refHandle = TESQuest_GetAliasedRef((TESQuest*)ctx->unk00, &binding, item->unk18);  // src: GUESS (medium)
+                        unsigned* refHandle = TESQuest_GetAliasedRef((TESQuest*)ctx->quest, &binding, item->aliasId);  // src: GUESS (medium)
                         unsigned* refPtr = nullptr;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(refHandle, &refPtr);
                         Struct_140a213a0_refObj* refObj = (Struct_140a213a0_refObj*)refPtr;  // src: GUESS (medium)
@@ -115,7 +115,7 @@ extern "C" long long sub_140a213a0(Struct_140a213a0_binding* binding /* src: GUE
                     } else {
                         u64* typeInfo2 = (u64*)(*(void* (**)(void*))(item->unk00)->unk18)(item);  // src: GUESS (low)
                         if (*typeInfo2 == BGSLocAlias_Type) {
-                            BGSLocation* form = TESQuest_GetAliasedLoc((TESQuest*)ctx->unk00, item->unk18);  // src: GUESS (medium)
+                            BGSLocation* form = TESQuest_GetAliasedLoc((TESQuest*)ctx->quest, item->aliasId);  // src: GUESS (medium)
                             if (form) {
                                 unsigned int formID = form->formID;  // src: GUESS (medium)
                                 char* name = (char*)item->name;  // src: GUESS (medium)
@@ -126,7 +126,7 @@ extern "C" long long sub_140a213a0(Struct_140a213a0_binding* binding /* src: GUE
                             }
                         }
                     }
-                    BSLog_WriteEntry((void*)ctx->unk08, Buffer, 0);
+                    BSLog_WriteEntry((void*)ctx->log, Buffer, 0);
                 }
                 ++entry;
             } while (entry != entryEnd);

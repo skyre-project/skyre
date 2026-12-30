@@ -20,7 +20,7 @@ namespace {
 // Struct_1408ab2d0_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ab2d0_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab2d0_unk6A0) == 0x160, "Struct_1408ab2d0_unk6A0 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1408ab2d0_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab2d0_newObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab2d0_newObj) == 0xC, "Struct_1408ab2d0_newObj layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1408ab2d0_newSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab2d0_newSub {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab2d0_newSub) == 0xC, "Struct_1408ab2d0_newSub layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1408ab2d0_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ab2d0_tlsBase {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* combatThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab2d0_tlsBase) == 0x6A8, "Struct_1408ab2d0_tlsBase layout");
 }
@@ -56,7 +56,7 @@ struct Struct_1408ab2d0_mgr {
     unsigned char _pad_0[0x28];
     unsigned int hVal;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* actor;  // D0  src: GUESS (low)
 };
@@ -65,8 +65,8 @@ static_assert(sizeof(Struct_1408ab2d0_mgr) == 0xD8, "Struct_1408ab2d0_mgr layout
 namespace {
 // Struct_1408ab2d0_posPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408ab2d0_posPtr {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab2d0_posPtr) == 0x8, "Struct_1408ab2d0_posPtr layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_1408ab630_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ab630_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab630_unk158) == 0x28, "Struct_1408ab630_unk158 layout");
 }
@@ -152,14 +152,14 @@ namespace {
 // Struct_1408ab630_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab630_result {
     unsigned char _pad_0[0xC8];
-    int unkC8;  // C8
+    int actorStateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ab630_result) == 0xCC, "Struct_1408ab630_result layout");
 }
 namespace {
 // Struct_1408ab630_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab630_tlsSlot {
-    Struct_1408ab630_unk00* unk00;  // 00
+    Struct_1408ab630_unk00* combatThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab630_tlsSlot) == 0x8, "Struct_1408ab630_tlsSlot layout");
 }
@@ -169,8 +169,8 @@ namespace {
 // Struct_1408ab630_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab630_resolved {
     unsigned char _pad_0[0x20];
-    Struct_1408ab630_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1408ab630_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab630_resolved) == 0x30, "Struct_1408ab630_resolved layout");
 }
@@ -178,11 +178,11 @@ namespace {
 // Struct_1408ab630_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408ab630_info {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int attackerHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    Struct_1408ab630_result* unkD0;  // D0
+    Struct_1408ab630_result* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab630_info) == 0xD8, "Struct_1408ab630_info layout");
 }
@@ -209,11 +209,11 @@ void CombatBehaviorLand::Enter() {
     CombatBehaviorLand* landState = this;
     if (unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorLand_uiActiveCount <= 1 && unsigned_CombatBehaviorGroundAttack_uiActiveCount <= 1) {
         Struct_1408ab2d0_tlsBase* tlsBase = (Struct_1408ab2d0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];
-        Struct_1408ab2d0_mgr* mgr = (Struct_1408ab2d0_mgr*)*(char**)(((Struct_1408ab2d0_unk6A0*)tlsBase->unk6A0)->unk158 + 0x20);
+        Struct_1408ab2d0_mgr* mgr = (Struct_1408ab2d0_mgr*)*(char**)(((Struct_1408ab2d0_unk6A0*)tlsBase->combatThread)->behaviorController + 0x20);
 
         Actor* actor = nullptr;
         unsigned int hVal = 0;
-        if (mgr->unkC8 != 0) {
+        if (mgr->cacheCount != 0) {
             actor = (Actor*)mgr->actor;
         } else {
             hVal = mgr->hVal;
@@ -250,8 +250,8 @@ void CombatBehaviorLand::Enter() {
                 target = (TESObjectREFR*)Actor_FindClosestLandingZone((char*)actor, posPtr, true, flag != 0);
                 if (!target)
                     goto cleanup;
-                float dy = target->data.location.y - posPtr->unk04;
-                float dx = target->data.location.x - posPtr->unk00;
+                float dy = target->data.location.y - posPtr->y;
+                float dx = target->data.location.x - posPtr->x;
                 float r = landState->distance;
                 if ((dx * dx + dy * dy) >= (r * r))
                     goto cleanup;
@@ -262,8 +262,8 @@ void CombatBehaviorLand::Enter() {
                 target = outB;
                 bool useB = false;
                 if (target) {
-                    float dy = target->data.location.y - posPtr->unk04;
-                    float dx = target->data.location.x - posPtr->unk00;
+                    float dy = target->data.location.y - posPtr->y;
+                    float dx = target->data.location.x - posPtr->x;
                     float r = landState->distance;
                     if ((dx * dx + dy * dy) < (r * r))
                         useB = true;
@@ -272,8 +272,8 @@ void CombatBehaviorLand::Enter() {
                     target = outA;
                     if (!target)
                         goto cleanup;
-                    float dy = target->data.location.y - posPtr->unk04;
-                    float dx = target->data.location.x - posPtr->unk00;
+                    float dy = target->data.location.y - posPtr->y;
+                    float dx = target->data.location.x - posPtr->x;
                     float r = landState->distance;
                     if ((dx * dx + dy * dy) >= (r * r))
                         goto cleanup;
@@ -287,7 +287,7 @@ void CombatBehaviorLand::Enter() {
             NiRefObject* oldObj = (NiRefObject*)landState->path;
             if (((char*)oldObj) != (char*)newObj) {
                 if (newObj) {
-                    _InterlockedIncrement((volatile long*)&newObj->unk08);
+                    _InterlockedIncrement((volatile long*)&newObj->refCount);
                     actor = savedActor;
                 }
                 landState->path = newObj;
@@ -309,7 +309,7 @@ void CombatBehaviorLand::Enter() {
             NiRefObject* oldSub = (NiRefObject*)landState->disableActionController;
             if (((char*)oldSub) != (char*)newSub) {
                 if (newSub) {
-                    _InterlockedIncrement((volatile long*)&newSub->unk08);
+                    _InterlockedIncrement((volatile long*)&newSub->refCount);
                 }
                 landState->disableActionController = newSub;
                 if (oldSub) {
@@ -324,7 +324,7 @@ void CombatBehaviorLand::Enter() {
 
     if (!landState->path) {
         Struct_1408ab2d0_tlsBase* tlsBase = (Struct_1408ab2d0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];
-        Opaque_1408ab2d0_p* p = (Opaque_1408ab2d0_p*)tlsBase->unk6A0;
+        Opaque_1408ab2d0_p* p = (Opaque_1408ab2d0_p*)tlsBase->combatThread;
         CombatBehaviorThread_SetStatus((char*)p, (char*)1);
         CombatBehaviorThread_Ascend((char*)p);
     }
@@ -357,15 +357,15 @@ long long CombatBehaviorLand::Update() {
         }
 
         Struct_1408ab630_tlsSlot* tlsSlot = (Struct_1408ab630_tlsSlot*)(TlsBase() + 0x6a0);  // src: GUESS (low)
-        Struct_1408ab630_info* info = (Struct_1408ab630_info*)((Struct_1408ab630_unk158*)tlsSlot->unk00->unk158)->unk20;  // src: GUESS (low)
+        Struct_1408ab630_info* info = (Struct_1408ab630_info*)((Struct_1408ab630_unk158*)tlsSlot->combatThread->unk158)->combatController;  // src: GUESS (low)
         Struct_1408ab630_resolved* resolved = 0;  // src: GUESS (low)
         Struct_1408ab630_result* result;  // src: GUESS (low)
         int flag;  // src: GUESS (low)
-        if (info->unkC8) {
-            result = info->unkD0;
+        if (info->cacheCount) {
+            result = info->cachedAttacker;
             flag = 0;
         } else {
-            flag = info->unk28;
+            flag = info->attackerHandle;
             result = 0;
         }
         // splitlocal_fix: retail stack record rsp+0x38..0x48 {handleVal +0x0, resultCopy +0x8} as ONE object (were separate locals)
@@ -397,15 +397,15 @@ long long CombatBehaviorLand::Update() {
         }
         (void)outCopy;
         (void)resultCopy;
-        if (((result->unkC8) & 0x1c0000) == 0 ||
-            ((result->unkC8) & 0x1c0000) == 0x140000)
-            CombatBehaviorThread_Ascend((char*)tlsSlot->unk00);  // CombatBehaviorThread::Ascend
+        if (((result->actorStateFlags) & 0x1c0000) == 0 ||
+            ((result->actorStateFlags) & 0x1c0000) == 0x140000)
+            CombatBehaviorThread_Ascend((char*)tlsSlot->combatThread);  // CombatBehaviorThread::Ascend
         if (resolved) {
-            long prev = _InterlockedExchangeAdd((volatile long*)&resolved->unk28, -1);  // src: GUESS (low)
+            long prev = _InterlockedExchangeAdd((volatile long*)&resolved->refCount, -1);  // src: GUESS (low)
             unsigned int newCount = prev - 1;  // src: GUESS (low)
             result = (Struct_1408ab630_result*)newCount;
             if ((newCount & 0x3ff) == 0)
-                return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&resolved->unk20))->DeleteThis)((char*)&resolved->unk20);
+                return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&resolved->handleRefObject))->DeleteThis)((char*)&resolved->handleRefObject);
         }
         return (long long)result;
     } catch (...) {

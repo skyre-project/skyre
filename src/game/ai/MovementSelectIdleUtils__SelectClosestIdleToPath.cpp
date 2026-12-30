@@ -14,8 +14,8 @@ namespace {
 // Struct_141235c30_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141235c30_base {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float translationY;                        // 04  src: GUESS (medium)
+    float translationZ;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -23,12 +23,12 @@ namespace {
 // Struct_141235c30_base2: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_141235c30_base2 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float translationY;                        // 04  src: GUESS (medium)
+    float translationZ;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x18];
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float velocityX;                        // 24  src: GUESS (low)
+    float velocityY;                        // 28  src: GUESS (low)
+    float velocityZ;                        // 2C  src: GUESS (low)
 };
 }
 struct NiTransform;
@@ -84,8 +84,8 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
         size_t offset = (size_t)i * 0x68;
         char* base = (char*)itemList->unk08;
         float vx = *(float*)(base + offset + 0x0);
-        float vy = ((Struct_141235c30_base*)((char*)base + offset))->unk04;
-        float vz = ((Struct_141235c30_base*)((char*)base + offset))->unk08;
+        float vy = ((Struct_141235c30_base*)((char*)base + offset))->translationY;
+        float vz = ((Struct_141235c30_base*)((char*)base + offset))->translationZ;
 
         Vec3 outPos = {0.0f, 0.0f, 0.0f};
         Vec3 outNorm = {0.0f, 0.0f, 0.0f};
@@ -122,11 +122,11 @@ unsigned int MovementSelectIdleUtils__SelectClosestIdleToPath::SelectBestIdle(St
                 if (checkVec.z * angle >= 0.0f) {
                     char* base2 = (char*)itemList->unk08;
                     float localX = *(float*)(base2 + offset + 0x0);
-                    float localY = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk04;
-                    float localZ = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk08;
-                    float animX = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk24;
-                    float animY = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk28;
-                    float animZ = ((Struct_141235c30_base2*)((char*)base2 + offset))->unk2C;
+                    float localY = ((Struct_141235c30_base2*)((char*)base2 + offset))->translationY;
+                    float localZ = ((Struct_141235c30_base2*)((char*)base2 + offset))->translationZ;
+                    float animX = ((Struct_141235c30_base2*)((char*)base2 + offset))->velocityX;
+                    float animY = ((Struct_141235c30_base2*)((char*)base2 + offset))->velocityY;
+                    float animZ = ((Struct_141235c30_base2*)((char*)base2 + offset))->velocityZ;
 
                     float outVal1 = 0.0f;
                     unsigned int maxBits2 = 0x7F7FFFFF;

@@ -29,7 +29,7 @@ namespace {
 // Struct_140a78990_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a78990_v8 {
     unsigned char _pad_0[0x10];
-    Struct_140a78990_j* unk10;  // 10
+    Struct_140a78990_j* right;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a78990_v8) == 0x18, "Struct_140a78990_v8 layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_140a78990_j: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a78990_j {
     unsigned char _pad_0[0x10];
-    Struct_140a78990_j* unk10;  // 10
+    Struct_140a78990_j* right;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    unsigned char unk19;  // 19
+    unsigned char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140a78990_j) == 0x20, "Struct_140a78990_j layout");
@@ -49,8 +49,8 @@ static_assert(sizeof(Struct_140a78990_j) == 0x20, "Struct_140a78990_j layout");
 namespace {
 // Struct_140a78990_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a78990_a2 {
-    Struct_140a78990_unk00* unk00;      // 00
-    long long unk08;                    // 08
+    Struct_140a78990_unk00* head;      // 00  src: GUESS (medium)
+    long long nodeCount;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a78990_a2) == 0x10, "Struct_140a78990_a2 layout");
 }
@@ -58,9 +58,9 @@ static_assert(sizeof(Struct_140a78990_a2) == 0x10, "Struct_140a78990_a2 layout")
 namespace {
 // Struct_140a78990_i: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a78990_i {
-    Struct_140a78990_i* unk00;  // 00
+    Struct_140a78990_i* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x11];
-    unsigned char unk19;  // 19
+    unsigned char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140a78990_i) == 0x20, "Struct_140a78990_i layout");
@@ -69,9 +69,9 @@ static_assert(sizeof(Struct_140a78990_i) == 0x20, "Struct_140a78990_i layout");
 namespace {
 // Struct_140a78990_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a78990_v6 {
-    Struct_140a78990_i* unk00;  // 00
+    Struct_140a78990_i* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x11];
-    unsigned char unk19;  // 19
+    unsigned char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140a78990_v6) == 0x20, "Struct_140a78990_v6 layout");
@@ -88,21 +88,21 @@ extern "C" __int64* sub_140a78990(Struct_140a78990* self /* src: GUESS (medium) 
     self->unk00 = (__int64)jsonNode;
     try {
         *(long long*)&jsonNode->sibling = (__int64)std_Tree_Copy_nodes(self,
-                                                                       object->unk00->unk08, jsonNode, (unsigned char)(unsigned __int64)(unsigned __int64)self);
-        self->unk08 = object->unk08;
+                                                                       object->head->unk08, jsonNode, (unsigned char)(unsigned __int64)(unsigned __int64)self);
+        self->unk08 = object->nodeCount;
         JsonNode* unk00 = (JsonNode*)self->unk00;
         Struct_140a78990_v6* sibling = (Struct_140a78990_v6*)unk00->sibling;
-        if (sibling->unk19) {
+        if (sibling->isNil) {
             unk00->child = unk00;
             *(__int64*)((long long)self->unk00 + 0x10) = self->unk00;
         } else {
             Struct_140a78990_i* i;
-            for (i = sibling->unk00; !i->unk19; i = i->unk00)
+            for (i = sibling->left; !i->isNil; i = i->left)
                 sibling = (Struct_140a78990_v6*)i;
             *(long long***)&unk00->child = (__int64**)sibling;
             Struct_140a78990_v8* maximumNode = (Struct_140a78990_v8*)*(__int64*)((long long)self->unk00 + 8);
             Struct_140a78990_j* j;
-            for (j = maximumNode->unk10; !j->unk19; j = j->unk10)
+            for (j = maximumNode->right; !j->isNil; j = j->right)
                 maximumNode = (Struct_140a78990_v8*)j;
             *(__int64*)((long long)self->unk00 + 0x10) = (__int64)maximumNode;
         }

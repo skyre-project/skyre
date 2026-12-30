@@ -10,7 +10,7 @@ namespace {
 // Struct_140b07b40_physicsInterface: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b07b40_physicsInterface {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char castRay[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140b07b40_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b07b40_v7 {
     unsigned char _pad_0[0x1A0];
-    unsigned char unk1A0[0x8];  // 1A0  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b07b40_v7) == 0x1A8, "Struct_140b07b40_v7 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140b07b40_rax_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b07b40_rax_ptr {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldDataOffset;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b07b40_rax_ptr) == 0x16, "Struct_140b07b40_rax_ptr layout");
 }
@@ -36,11 +36,11 @@ namespace {
 // Struct_140b07b40_a3_val: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b07b40_a3_val {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0xC];
-    unsigned short unk14;  // 14
+    unsigned short worldDataOffset;  // 14  src: GUESS (low)
     unsigned char _pad_16[0x1C];
-    unsigned short unk32;  // 32
+    unsigned short boneCount;  // 32  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140b07b40_a3_val) == 0x38, "Struct_140b07b40_a3_val layout");
@@ -59,9 +59,9 @@ namespace {
 // Struct_140b07b40_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b07b40_v12 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* ragdollDriver;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    Struct_140b07b40_v12_unk50* unk50;  // 50
+    Struct_140b07b40_v12_unk50* setup;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b07b40_v12) == 0x58, "Struct_140b07b40_v12 layout");
 }
@@ -79,9 +79,9 @@ namespace {
 // Struct_140b07b40_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b07b40_v14 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rigidBodies;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    Struct_140b07b40_v14_unk30* unk30;  // 30
+    Struct_140b07b40_v14_unk30* boneToBodyMap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b07b40_v14) == 0x38, "Struct_140b07b40_v14 layout");
 }
@@ -104,10 +104,10 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
     Struct_140b07b40_v7* attachedBody = nullptr;
     Struct_140b07b40_a3_val* a3_val = (Struct_140b07b40_a3_val*)*output;
     int unk32;
-    if (a3_val->unk04 <= 2)
+    if (a3_val->trackCount <= 2)
         unk32 = 0;
     else
-        unk32 = (int16_t)a3_val->unk32;
+        unk32 = (int16_t)a3_val->boneCount;
 
     int animBoneIndex = self->animBoneIndex;
     if (animBoneIndex < unk32) {
@@ -123,18 +123,18 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
 
         __m128 bonePosition;
         if (!is_neg1) {
-            char* unk30 = (char*)character->unk30;
+            char* unk30 = (char*)character->ragdollDriver;
             Struct_140b07b40_v14* ragdollInstance = (Struct_140b07b40_v14*)(unk30 ? (char*)hkbRagdollDriver_getRagdoll(unk30) : (char*)attachedBody);
-            int64_t bodyIndex = ((int32_t*)ragdollInstance->unk30)[self->boneIndex];
+            int64_t bodyIndex = ((int32_t*)ragdollInstance->boneToBodyMap)[self->boneIndex];
             if (bodyIndex >= 0)
-                attachedBody = (Struct_140b07b40_v7*)((char**)ragdollInstance->unk10)[bodyIndex];
-            bonePosition = *(__m128*)&attachedBody->unk1A0;
+                attachedBody = (Struct_140b07b40_v7*)((char**)ragdollInstance->rigidBodies)[bodyIndex];
+            bonePosition = *(__m128*)&attachedBody->position;
             castStart = bonePosition;
         } else {
-            void* r8_ptr = character->unk50->unk20;
+            void* r8_ptr = character->setup->unk20;
             hkbGeneratorOutputUtils_calcBoneModelSpace(animBoneIndex, output, r8_ptr, modelBones);
             Struct_140b07b40_rax_ptr* rax_ptr = (Struct_140b07b40_rax_ptr*)*output;
-            hkVector4_setTransformedPos_a7390(&castStart, (__m128*)((char*)rax_ptr + (int16_t)rax_ptr->unk14), modelBones);
+            hkVector4_setTransformedPos_a7390(&castStart, (__m128*)((char*)rax_ptr + (int16_t)rax_ptr->worldDataOffset), modelBones);
             bonePosition = castStart;
         }
 
@@ -148,7 +148,7 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
         hkpWorld_lock((__int64)lock1);
 
         typedef char*(__fastcall * VFunc8)(void*, char*, __m128*, __m128*, uint32_t, float*, __m128*);
-        VFunc8 fn = *(VFunc8*)&((Struct_140b07b40_physicsInterface*)(*(char**)physicsInterface))->unk08[0];
+        VFunc8 fn = *(VFunc8*)&((Struct_140b07b40_physicsInterface*)(*(char**)physicsInterface))->castRay[0];
         char* hit_res = fn(physicsInterface, &castResult, &castStart, &castEnd, self->collisionFilterInfo, &dist, &hitNormal);
         bool hit = (*hit_res != 0);
 

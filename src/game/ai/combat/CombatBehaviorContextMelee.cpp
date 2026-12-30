@@ -89,7 +89,7 @@ namespace {
 // Struct_1408b9200_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408b9200_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* combatController;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -104,7 +104,7 @@ namespace {
 // Struct_1408b9200_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408b9200_unk00 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long attackEvent;           // 10  src: GUESS (low)
 };
 }
 namespace {
@@ -503,14 +503,14 @@ namespace {
 // Struct_1408b9200_entry_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b9200_entry_base {
     unsigned char _pad_0[0x248];
-    unsigned char unk248[0x8];          // 248  src: SHAPE (embedded object: address only)
+    unsigned char attackClipSource[0x8];          // 248  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b9200_entry_base) == 0x250, "Struct_1408b9200_entry_base layout");
 }
 namespace {
 // Struct_1408b9200_unk18_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b9200_unk18_el {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
+    unsigned char attackRecord[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1408b9200_unk18_el) == 0x30, "Struct_1408b9200_unk18_el layout");
@@ -519,17 +519,17 @@ namespace {
 // Struct_1408b9200_tls_slot_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b9200_tls_slot_6a0 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];          // 158  src: SHAPE (embedded object: address only)
+    unsigned char behaviorController[0x8];          // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b9200_tls_slot_6a0) == 0x160, "Struct_1408b9200_tls_slot_6a0 layout");
 }
 namespace {
 // Struct_1408b9200_entry_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b9200_entry_data {
-    int unk00;                          // 00
+    int clipNameCapacity;                          // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* clipNames;                        // 08  src: GUESS (medium)
+    unsigned int clipNameCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1408b9200_entry_data) == 0x18, "Struct_1408b9200_entry_data layout");
@@ -552,15 +552,15 @@ static_assert(sizeof(Struct_1408b9200_self) == 0x38, "Struct_1408b9200_self layo
 namespace {
 // Struct_1408b9200_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b9200_slot {
-    unsigned long long unk00;           // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    unsigned long long attackData;           // 00  src: GUESS (medium)
+    float boundMinX;                        // 08  src: GUESS (medium)
+    float boundMinY;                        // 0C  src: GUESS (medium)
+    float boundMinZ;                        // 10  src: GUESS (medium)
+    float boundMaxX;                        // 14  src: GUESS (medium)
+    float boundMaxY;                        // 18  src: GUESS (medium)
+    float boundMaxZ;                        // 1C  src: GUESS (medium)
     float radius;                        // 20  src: GUESS (low)
-    float unk24;                        // 24
+    float hitTime;                        // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b9200_slot) == 0x28, "Struct_1408b9200_slot layout");
 }
@@ -1400,7 +1400,7 @@ void CombatBehaviorContextMelee::GatherAttackData() {
 void CombatBehaviorContextMelee::CalculateAnimationData() {
     SKD_FN(1408b9200);
     CellRefRecordEntry* self /* src: GUESS (medium) */ = (CellRefRecordEntry*)this;
-    Struct_1408bb920* tls_ctx = (Struct_1408bb920*)((Struct_1408b9200_unk158*)(*(uintptr_t*)((Struct_1408b9200_tls_slot_6a0*)tls_slot_6a0)->unk158))->unk20;  // src: GUESS (medium)
+    Struct_1408bb920* tls_ctx = (Struct_1408bb920*)((Struct_1408b9200_unk158*)(*(uintptr_t*)((Struct_1408b9200_tls_slot_6a0*)tls_slot_6a0)->behaviorController))->combatController;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
     Actor* ref;  // src: GUESS (medium) [retyped ref -> Actor: GUESS (confidence: medium), read off the code]
     if (tls_ctx->unkC8 != 0) {
@@ -1441,7 +1441,7 @@ void CombatBehaviorContextMelee::CalculateAnimationData() {
             if (self->attackRecords.size > 0) {
                 float neg_one = kFloat_Neg1;
                 do {
-                    Struct_1408b9200_slot* slot = (Struct_1408b9200_slot*)((Struct_1408b9200_unk18_el*)self->attackRecords.data)[i].unk00;  // src: GUESS (medium)
+                    Struct_1408b9200_slot* slot = (Struct_1408b9200_slot*)((Struct_1408b9200_unk18_el*)self->attackRecords.data)[i].attackRecord;  // src: GUESS (medium)
                     float dist = 0.0f;  // src: GUESS (low)
                     float radius_out = 0.0f;  // src: GUESS (medium)
                     float radius = 0.0f;  // src: GUESS (medium)
@@ -1455,7 +1455,7 @@ void CombatBehaviorContextMelee::CalculateAnimationData() {
 
                     SearchArr* table = (SearchArr*)self->refPointer;  // src: GUESS (medium)
                     if (table) {
-                        uintptr_t target = ((Struct_1408b9200_unk00*)slot->unk00)->unk10;
+                        uintptr_t target = ((Struct_1408b9200_unk00*)slot->attackData)->attackEvent;
                         uint32_t found = 0xFFFFFFFF;
                         uint32_t count = table->size;
                         uint32_t j = 0;
@@ -1473,11 +1473,11 @@ void CombatBehaviorContextMelee::CalculateAnimationData() {
                                 SearchEntry* found_entry = &table->data[found];  // src: GUESS (medium)
                                 if (found_entry) {
                                     Struct_1408b9200_entry_data* entry_data = found_entry->data;  // src: GUESS (medium)
-                                    if (entry_data && entry_data->unk10 != 0) {
-                                        void* name_ptr = &entry_data->unk08;  // src: GUESS (low)
-                                        if (entry_data->unk00 >= 0)
-                                            name_ptr = entry_data->unk08;
-                                        BGSAttackData_GetAttackClipData(&entry_base->unk248, name_ptr, &dist, &bmin, &bmax);
+                                    if (entry_data && entry_data->clipNameCount != 0) {
+                                        void* name_ptr = &entry_data->clipNames;  // src: GUESS (low)
+                                        if (entry_data->clipNameCapacity >= 0)
+                                            name_ptr = entry_data->clipNames;
+                                        BGSAttackData_GetAttackClipData(&entry_base->attackClipSource, name_ptr, &dist, &bmin, &bmax);
                                         float x = bmin.x * scale;
                                         bmin.x = x;
                                         float y = bmin.y * scale;
@@ -1501,14 +1501,14 @@ void CombatBehaviorContextMelee::CalculateAnimationData() {
                         }
                     }
 
-                    slot->unk24 = radius_out;
+                    slot->hitTime = radius_out;
                     slot->radius = radius;
-                    slot->unk08 = bmin.x;
-                    slot->unk0C = bmin.y;
-                    slot->unk10 = bmin.z;
-                    slot->unk14 = bmax.x;
-                    slot->unk18 = bmax.y;
-                    slot->unk1C = bmax.z;
+                    slot->boundMinX = bmin.x;
+                    slot->boundMinY = bmin.y;
+                    slot->boundMinZ = bmin.z;
+                    slot->boundMaxX = bmax.x;
+                    slot->boundMaxY = bmax.y;
+                    slot->boundMaxZ = bmax.z;
                     i++;
                 } while (i < self->attackRecords.size);
             }

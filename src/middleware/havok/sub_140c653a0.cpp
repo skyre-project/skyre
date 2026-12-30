@@ -10,7 +10,7 @@ namespace {
 // Struct_140c653a0_a1_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c653a0_a1::unk18; class not known)
 struct Struct_140c653a0_a1_unk18 {
     unsigned char _pad_0[0x48];
-    char unk48;  // 48
+    char includeIgnored;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c653a0_a1_unk18) == 0x49, "Struct_140c653a0_a1_unk18 layout");
 }
@@ -19,11 +19,11 @@ namespace {
 // Struct_140c653a0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c653a0_a3 {
     unsigned long long name;           // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* ownerClass;                        // 08  src: GUESS (medium)
+    int memberType;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
-    int unk20;                          // 20
+    unsigned long long memberClass;           // 18  src: GUESS (medium)
+    int tupleSize;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c653a0_a3) == 0x28, "Struct_140c653a0_a3 layout");
@@ -41,14 +41,14 @@ extern "C" void* DAT_1420c8b58;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c653a0(hkDataClassNative* self /* src: GUESS (medium) */, hkClassMember* classMember, Struct_140c653a0_a3* out /* src: GUESS (medium) */) {
     out->name = (unsigned long long)classMember->name;
-    out->unk08 = self;
+    out->ownerClass = self;
     if ((classMember->flags & 0x400) == 0 ||
-        ((Struct_140c653a0_a1_unk18*)self->unk18)->unk48) {
+        ((Struct_140c653a0_a1_unk18*)self->unk18)->includeIgnored) {
         unsigned int type = classMember->type;
         unsigned int subtype = classMember->subtype;
         int tupleSize = hkClassMember_getCstyleArraySize((char*)classMember);
         unsigned long long itemClass = hkClassMember_getClass((char*)classMember);
-        out->unk10 = GetDataObjectType(type, subtype, itemClass, tupleSize);
+        out->memberType = GetDataObjectType(type, subtype, itemClass, tupleSize);
         unsigned long long unk18 = hkClassMember_getClass((char*)classMember);
         if (unk18) {
             char* defaultAttribute = hkClassMember_getAttribute((char*)classMember, DAT_1420c8b58);
@@ -67,14 +67,14 @@ extern "C" int sub_140c653a0(hkDataClassNative* self /* src: GUESS (medium) */, 
                 unk18 = (*(unsigned long long (**)(char*, unsigned long long))(vt + 0x48))(o, q);
             }
         }
-        out->unk18 = unk18;
+        out->memberClass = unk18;
         int r = hkClassMember_getCstyleArraySize((char*)classMember);
-        out->unk20 = r;
+        out->tupleSize = r;
         return r;
     } else {
-        out->unk10 = 0;
-        out->unk18 = 0;
-        out->unk20 = 0;
+        out->memberType = 0;
+        out->memberClass = 0;
+        out->tupleSize = 0;
         return 0;
     }
 }

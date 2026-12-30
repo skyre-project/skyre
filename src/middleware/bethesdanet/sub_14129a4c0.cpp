@@ -10,9 +10,9 @@ struct Struct_14129a4c0_a1 {
     unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
-    void* unk80;                        // 80
+    void* items;                        // 80  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    int unk90;  // 90
+    int count;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];
     unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
 };
@@ -28,12 +28,12 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14129a4c0(Struct_14129a4c0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     FreeBlockAndNull((void**)&self->unk98);
-    if (self->unk80 != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk80);
-        self->unk90 = 0;
+    if (self->items != 0) {
+        BSTArrayHeapAllocator_Deallocate(&self->items);
+        self->count = 0;
     }
-    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->unk90);
-    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->unk80);
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->count);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->items);
     FreeBlockAndNull((void**)&self->unk60);
     FreeBlockAndNull((void**)&self->unk50);
     FreeBlockAndNull((void**)&self->unk38);

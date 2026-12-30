@@ -8,7 +8,7 @@ namespace {
 // Struct_1412fbd80_s1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fbd80_s1 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char isStopping[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fbd80_s1) == 0x18, "Struct_1412fbd80_s1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1412fbd80_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fbd80_s2 {
     unsigned char _pad_0[0x11];
-    unsigned char unk11[0x7];  // 11  src: SHAPE (embedded object: address only)
+    unsigned char isStopping[0x7];  // 11  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fbd80_s2) == 0x18, "Struct_1412fbd80_s2 layout");
 }
@@ -26,11 +26,11 @@ namespace {
 // Struct_1412fbd80_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is Library, field names from there)
 struct Struct_1412fbd80_a1 {
     unsigned char _pad_0[0x1A50];
-    unsigned char unk1A50;  // 1A50
+    unsigned char isInitialized;  // 1A50  src: GUESS (medium)
     unsigned char _pad_1A51[0x1];
-    unsigned char unk1A52;              // 1A52
-    unsigned char unk1A53;              // 1A53
-    unsigned char unk1A54;              // 1A54
+    unsigned char isRunning;              // 1A52  src: GUESS (medium)
+    unsigned char isStopRequested;              // 1A53  src: GUESS (low)
+    unsigned char isStopped;              // 1A54  src: GUESS (medium)
     unsigned char _pad_1A55[0x1B];
     void* service;  // 1A70
 };
@@ -41,10 +41,10 @@ namespace {
 // Struct_1412fbd80_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fbd80_v11 {
     unsigned char _pad_0[0xB7C0];
-    unsigned char unkB7C0[0x1A0];       // B7C0  src: SHAPE (embedded object: address only)
-    int unkB960;                        // B960
+    unsigned char primaryTasks[0x1A0];       // B7C0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int state;                        // B960  src: GUESS (medium)
     unsigned char _pad_B964[0x1EC4];
-    unsigned char unkD828[0x8];  // D828  src: SHAPE (embedded object: address only)
+    unsigned char secondaryTasks[0x8];  // D828  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412fbd80_v11) == 0xD830, "Struct_1412fbd80_v11 layout");
 }
@@ -94,13 +94,13 @@ extern "C" int sub_1412fbd80(Struct_1412fbd80_a1* self /* src: GUESS (medium) */
         if (bnet_Logger_GoesToReport(2, g_bnet_LogCategory_BdkEngineState))
             bnet_ReportLog_bdk_engine_state((void*)2, "BDK Destroying");
     }
-    if (!self->unk1A50)
+    if (!self->isInitialized)
         return 1;
-    if (self->unk1A52 && !self->unk1A53)
+    if (self->isRunning && !self->isStopRequested)
         return 2;
 
     long long deadline = now_ns() + 5000000000LL;
-    while (self->unk1A52 && !self->unk1A54) {
+    while (self->isRunning && !self->isStopped) {
         if (now_ns() >= deadline)
             break;
         int c = ++g_bnet_PumpDepth;
@@ -121,7 +121,7 @@ extern "C" int sub_1412fbd80(Struct_1412fbd80_a1* self /* src: GUESS (medium) */
         g_bnet_PumpDepth = c - 1;
     }
 
-    if (self->unk1A52 && !self->unk1A54) {
+    if (self->isRunning && !self->isStopped) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal((void*)1, "BDK Stop timed-out!");
@@ -135,13 +135,13 @@ extern "C" int sub_1412fbd80(Struct_1412fbd80_a1* self /* src: GUESS (medium) */
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkEngineState))
                 bnet_ReportLog_bdk_engine_state((void*)1, "BDK Terminate Now!");
         }
-        Struct_1412fbd80_s1* s1 = (Struct_1412fbd80_s1*)&serviceObj->unkB7C0;
-        if (!_InterlockedExchange8((char*)&s1->unk11, 1))
+        Struct_1412fbd80_s1* s1 = (Struct_1412fbd80_s1*)&serviceObj->primaryTasks;
+        if (!_InterlockedExchange8((char*)&s1->isStopping, 1))
             (*(void (**)(void*))(*(char**)s1 + 0x20))(s1);
-        Struct_1412fbd80_s2* s2 = (Struct_1412fbd80_s2*)&serviceObj->unkD828;
-        if (!_InterlockedExchange8((char*)&s2->unk11, 1))
+        Struct_1412fbd80_s2* s2 = (Struct_1412fbd80_s2*)&serviceObj->secondaryTasks;
+        if (!_InterlockedExchange8((char*)&s2->isStopping, 1))
             (*(void (**)(void*))(*(char**)s2 + 0x20))(s2);
-        serviceObj->unkB960 = 5;
+        serviceObj->state = 5;
         bnet_Network_SignalStop(serviceObj);
     }
 

@@ -40,7 +40,7 @@ namespace {
 // Struct_14055e200_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055e200_target {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int packedState;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055e200_target) == 0xCC, "Struct_14055e200_target layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_14055e200_d1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055e200_d1 {
     unsigned char _pad_0[0x7];
-    unsigned char unk07;  // 07
+    unsigned char isReady;  // 07  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055e200_d1) == 0x8, "Struct_14055e200_d1 layout");
 }
@@ -71,9 +71,9 @@ namespace {
 // Struct_14055e200_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055e200_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int targetHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int hasDirectTarget;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     Struct_14055e200_target* actionTarget;  // D0  src: GUESS (low)
 };
@@ -84,11 +84,11 @@ namespace {
 // Struct_14055e200_ctx2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055e200_ctx2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int targetHandle;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int hasDirectTarget;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0xC];
-    void* unkD8;  // D8
+    void* directTarget;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055e200_ctx2) == 0xE0, "Struct_14055e200_ctx2 layout");
 }
@@ -147,11 +147,11 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
     Struct_14055e200_ctx* ctx = (Struct_14055e200_ctx*)get_ctx();  // src: GUESS (medium)
     Struct_14055e200_target* target;  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
-    if (ctx->unkC8) {
+    if (ctx->hasDirectTarget) {
         target = ctx->actionTarget;
         targetHandle = 0;
     } else {
-        targetHandle = ctx->unk28;
+        targetHandle = ctx->targetHandle;
         target = nullptr;
     }
 
@@ -166,7 +166,7 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
     }
     targetGuard.ptr = (char*)target;
 
-    uint32_t combatState = target->unkC8 >> 28;  // src: GUESS (medium)
+    uint32_t combatState = target->packedState >> 28;  // src: GUESS (medium)
     if (combatState == 0 || combatState == 0xD) {
         CombatBehaviorThread_Ascend(tls_6a0);
         return;
@@ -185,7 +185,7 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
             Struct_14055d960* targetSlot = GetCombatBehaviorContext();  // src: GUESS (medium)
             Struct_14055e200_ctx1* ctx1 = (Struct_14055e200_ctx1*)get_ctx();  // src: GUESS (low)
             Struct_14055e200_d1* rangedState = ctx1->rangedState;  // src: GUESS (low)
-            if (rangedState->unk07 == 0) {
+            if (rangedState->isReady == 0) {
                 timers[0] = now;
                 timers[1] = 0.25f;
                 return;
@@ -201,11 +201,11 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
                     Struct_14055e200_ctx2* ctx2 = (Struct_14055e200_ctx2*)get_ctx();  // src: GUESS (low)
                     char* directObject;  // src: GUESS (low)
                     unsigned refId;  // src: GUESS (low)
-                    if (ctx2->unkC8) {
-                        directObject = (char*)ctx2->unkD8;
+                    if (ctx2->hasDirectTarget) {
+                        directObject = (char*)ctx2->directTarget;
                         refId = 0;
                     } else {
-                        refId = ctx2->unk2C;
+                        refId = ctx2->targetHandle;
                         directObject = nullptr;
                     }
                     HandlePair aimHandlePair;
@@ -235,11 +235,11 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
             Struct_14055e200_ctx* ctx3 = (Struct_14055e200_ctx*)get_ctx();  // src: GUESS (low)
             char* actionTarget;  // src: GUESS (low)
             unsigned actionHandle;  // src: GUESS (low)
-            if (ctx3->unkC8) {
+            if (ctx3->hasDirectTarget) {
                 actionTarget = (char*)ctx3->actionTarget;
                 actionHandle = 0;
             } else {
-                actionHandle = ctx3->unk28;
+                actionHandle = ctx3->targetHandle;
                 actionTarget = nullptr;
             }
             HandlePair actionHandlePair;
@@ -272,11 +272,11 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
         Struct_14055e200_ctx2* ctx4 = (Struct_14055e200_ctx2*)get_ctx();  // src: GUESS (low)
         Actor* otherActor;  // src: GUESS (low) [retyped otherActor -> Actor: GUESS (confidence: medium), read off the code]
         unsigned otherHandle;  // src: GUESS (low)
-        if (ctx4->unkC8) {
-            otherActor = (Actor*)ctx4->unkD8;
+        if (ctx4->hasDirectTarget) {
+            otherActor = (Actor*)ctx4->directTarget;
             otherHandle = 0;
         } else {
-            otherHandle = ctx4->unk2C;
+            otherHandle = ctx4->targetHandle;
             otherActor = nullptr;
         }
         HandlePair otherHandlePair;

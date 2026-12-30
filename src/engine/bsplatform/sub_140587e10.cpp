@@ -11,7 +11,7 @@ namespace {
 // Struct_140587e10_i_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140587e10_i_2 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char predicate[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140587e10_i_2) == 0x60, "Struct_140587e10_i_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140587e10_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140587e10_base {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char firstText[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140587e10_base) == 0xC0, "Struct_140587e10_base layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_140587e10_i: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140587e10_i {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* secondText;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x48];
-    void* unk60;  // 60
+    void* predicateRefs;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x130];
 };
 static_assert(sizeof(Struct_140587e10_i) == 0x198, "Struct_140587e10_i layout");
@@ -50,7 +50,7 @@ namespace {
 // Struct_140587e10_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140587e10_v9 {
     unsigned char _pad_0[0xC0];
-    void* unkC0;  // C0
+    void* controlBlock;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140587e10_v9) == 0xC8, "Struct_140587e10_v9 layout");
 }
@@ -61,7 +61,7 @@ struct Opaque_140587e10_pstr;
 namespace {
 // Struct_140587e10_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140587e10_a2 {
-    Struct_140587e10_unk00_el* unk00;  // 00
+    Struct_140587e10_unk00_el* records;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -264,11 +264,11 @@ extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Str
     AutoVec vec;
 
     unsigned int count = recordList->count;
-    Struct_140587e10_base* base = (Struct_140587e10_base*)(count ? (char*)recordList->unk00 : nullptr);
+    Struct_140587e10_base* base = (Struct_140587e10_base*)(count ? (char*)recordList->records : nullptr);
 
-    for (Struct_140587e10_i* i = (Struct_140587e10_i*)&base->unkB8;; ++i) {
+    for (Struct_140587e10_i* i = (Struct_140587e10_i*)&base->firstText;; ++i) {
         unsigned int c = recordList->count;
-        char* end = c ? (char*)(recordList->unk00)[c].unk00 : nullptr;
+        char* end = c ? (char*)(recordList->records)[c].unk00 : nullptr;
         Struct_140588720* item = (Struct_140588720*)((char*)i - 0xB8);  // src: GUESS (confidence: low) (read off the code: item -> Struct_140588720)
         if ((char*)item == end)
             break;
@@ -285,7 +285,7 @@ extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Str
 
         entryRecord.s2.data = nullptr;
         entryRecord.s2.size = 0;
-        const char* src2 = i->unk10 ? (const char*)i->unk10 : str_Empty_19;
+        const char* src2 = i->secondText ? (const char*)i->secondText : str_Empty_19;
         BSString_Set_0d710(&entryRecord.s2, src2, 0);
 
         AutoBSStr nameCopy(entryRecord.s2.data);
@@ -299,20 +299,20 @@ extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Str
         EntryObj entryHolder(&copyStr.data);
         BSPlatform_BSUserContentCollection_FillRecord(item, entryHolder.buf);
 
-        RefBlock* r14_ref = (RefBlock*)resolved->unkC0;
+        RefBlock* r14_ref = (RefBlock*)resolved->controlBlock;
         if (r14_ref) {
             _InterlockedIncrement(&r14_ref->uses);
-            r14_ref = (RefBlock*)resolved->unkC0;
+            r14_ref = (RefBlock*)resolved->controlBlock;
         }
         SharedCheck chk1{*(unsigned char (****)(void*))((long long)resolved + 0xB8), r14_ref};
 
         if (chk1.ptr && (**chk1.ptr)(chk1.ptr)) {
-            RefBlock* rsi_ref = (RefBlock*)i->unk60;
+            RefBlock* rsi_ref = (RefBlock*)i->predicateRefs;
             if (rsi_ref) {
                 _InterlockedIncrement(&rsi_ref->uses);
-                rsi_ref = (RefBlock*)i->unk60;
+                rsi_ref = (RefBlock*)i->predicateRefs;
             }
-            SharedCheck chk2{*(unsigned char (****)(void*))((Struct_140587e10_i_2*)i)->unk58, rsi_ref};
+            SharedCheck chk2{*(unsigned char (****)(void*))((Struct_140587e10_i_2*)i)->predicate, rsi_ref};
 
             if (!chk2.ptr || !(**chk2.ptr)(chk2.ptr)) {
                 StdStr str;

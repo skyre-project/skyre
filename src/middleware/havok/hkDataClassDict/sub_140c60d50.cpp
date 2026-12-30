@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140c60d50_unk00) == 0x50, "Struct_140c60d50_unk00 la
 namespace {
 // Struct_140c60d50_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c60d50_a3 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* name;                        // 00  src: GUESS (low)
+    void* declaringClass;                        // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
     void* memberClass;                        // 18  src: GUESS (low)
@@ -32,7 +32,7 @@ namespace {
 // Struct_140c60d50_v6_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c60d50_v6::unk10; class not known)
 struct Struct_140c60d50_v6_unk10 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* tracker;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c60d50_v6_unk10) == 0x18, "Struct_140c60d50_v6_unk10 layout");
 }
@@ -53,8 +53,8 @@ static_assert(sizeof(Struct_140c60d50_v9_unk08) == 0x18, "Struct_140c60d50_v9_un
 namespace {
 // Struct_140c60d50_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c60d50_v9 {
-    void* unk00;                        // 00
-    Struct_140c60d50_v9_unk08* unk08;   // 08
+    void* name;                        // 00  src: GUESS (low)
+    Struct_140c60d50_v9_unk08* typeNode;   // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
@@ -79,13 +79,13 @@ extern "C" unsigned long long sub_140c60d50(hkDataClassDict* self /* src: GUESS 
     }
     long long idx = sum;
     Struct_140c60d50_v9* memberInfo = &(*(Struct_140c60d50_v9**)&unk28->memberInfo)[idx];
-    out->unk00 = memberInfo->unk00;
-    out->unk08 = self;
+    out->name = memberInfo->name;
+    out->declaringClass = self;
     out->unk10 = memberInfo->unk18;
-    void* unk10 = memberInfo->unk08->unk10;
+    void* unk10 = memberInfo->typeNode->unk10;
     void* memberClass;
     if (unk10)
-        memberClass = hkCachedHashMap_getWithDefault(((Struct_140c60d50_v6_unk10*)self->world)->unk10 + 8, unk10, 0);
+        memberClass = hkCachedHashMap_getWithDefault(((Struct_140c60d50_v6_unk10*)self->world)->tracker + 8, unk10, 0);
     else
         memberClass = 0;
     out->memberClass = memberClass;

@@ -13,7 +13,7 @@ namespace {
 // Struct_140bb70c0_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bb70c0_unk00 {
     unsigned char _pad_0[0x80];
-    long long unk80;  // 80
+    long long eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
@@ -21,15 +21,15 @@ namespace {
 // Struct_140bb70c0_record: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140bb70c0_record {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long payload;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140bb70c0_retval: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bb70c0_retval {
-    unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    unsigned char event[0x10];          // 00  src: GUESS (medium)
+    long long sender;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -40,9 +40,9 @@ namespace {
 // Struct_140bb70c0_treeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb70c0_treeNode {
     unsigned char _pad_0[0x10];
-    unsigned int* unk10;  // 10; src: GUESS (confidence: low) (read off the code: treeNode->unk10 -> unsigned int*)
+    unsigned int* eventIdMap;  // 10; src: GUESS (confidence: low) (read off the code: treeNode->unk10 -> unsigned int*); name src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char eventIdHashMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb70c0_treeNode) == 0x28, "Struct_140bb70c0_treeNode layout");
 }
@@ -73,10 +73,10 @@ struct Struct_140bb70c0_buffer {
     long long retval;                    // 00  src: GUESS (low)
     int capacity;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int writeIndex;                          // 10  src: GUESS (medium)
+    int count;                          // 14  src: GUESS (medium)
     long long treeNode;                    // 18  src: GUESS (low)
-    char unk20;                         // 20
+    char isDenseMap;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140bb70c0_buffer) == 0x28, "Struct_140bb70c0_buffer layout");
@@ -142,25 +142,25 @@ __int64 BSEventEveryNEventsModifier::handleEvent(Struct_140bb70c0* arContext /* 
             if (buffer)
                 retval = arContext->unk18;
             else
-                retval = ((Struct_140bb70c0_unk00*)arContext->unk00)->unk80;
+                retval = ((Struct_140bb70c0_unk00*)arContext->unk00)->eventQueue;
             if (retval) {
                 if (!buffer)
-                    buffer = (Struct_140bb70c0_buffer*)((Struct_140bb70c0_unk00*)arContext->unk00)->unk80;
+                    buffer = (Struct_140bb70c0_buffer*)((Struct_140bb70c0_unk00*)arContext->unk00)->eventQueue;
                 Struct_140bb70c0_treeNode* treeNode = (Struct_140bb70c0_treeNode*)buffer->treeNode;  // src: GUESS (low)
                 __int64 idx = this->eventToSendId;  // src: GUESS (low)
                 __m128i record;  // src: GUESS (low)
-                ((Struct_140bb70c0_record*)(&record))->unk08 = (long long)this->eventToSendPayload;
+                ((Struct_140bb70c0_record*)(&record))->payload = (long long)this->eventToSendPayload;
                 if (treeNode) {
-                    if (buffer->unk20) {
+                    if (buffer->isDenseMap) {
                         if ((int)idx >= 0)
-                            idx = treeNode->unk10[idx];
+                            idx = treeNode->eventIdMap[idx];
                     } else if ((int)idx >= 0) {
-                        idx = (unsigned int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&treeNode->unk20, (int)idx + 1, -1);
+                        idx = (unsigned int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&treeNode->eventIdHashMap, (int)idx + 1, -1);
                     }
                 }
                 int capacity = buffer->capacity;  // src: GUESS (medium)
                 *(int*)&record = idx;
-                if (buffer->unk14 >= capacity) {
+                if (buffer->count >= capacity) {
                     int newCapacity;  // src: GUESS (medium)
                     if (capacity)
                         newCapacity = 2 * capacity;
@@ -168,14 +168,14 @@ __int64 BSEventEveryNEventsModifier::handleEvent(Struct_140bb70c0* arContext /* 
                         newCapacity = 8;
                     hkbEventQueue_Reserve(buffer, newCapacity);
                 }
-                if (buffer->unk10 == buffer->capacity)
-                    buffer->unk10 = 0;
-                __int64 slotOffset = 3LL * buffer->unk10;  // src: GUESS (low)
+                if (buffer->writeIndex == buffer->capacity)
+                    buffer->writeIndex = 0;
+                __int64 slotOffset = 3LL * buffer->writeIndex;  // src: GUESS (low)
                 retval = buffer->retval;
-                _mm_storeu_si128((__m128i*)&((Struct_140bb70c0_retval*)(&((unsigned long long*)retval)[slotOffset]))->unk00[0], record);
-                ((Struct_140bb70c0_retval*)(&((unsigned long long*)retval)[slotOffset]))->unk10 = (__int64)this;
-                ++buffer->unk10;
-                ++buffer->unk14;
+                _mm_storeu_si128((__m128i*)&((Struct_140bb70c0_retval*)(&((unsigned long long*)retval)[slotOffset]))->event[0], record);
+                ((Struct_140bb70c0_retval*)(&((unsigned long long*)retval)[slotOffset]))->sender = (__int64)this;
+                ++buffer->writeIndex;
+                ++buffer->count;
             }
             if (this->randomizeNumberOfEvents)
                 return ::BSEventEveryNEventsModifier_ChooseNewRandomNumber(this, arContext);

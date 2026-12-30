@@ -7,8 +7,8 @@ namespace {
 // Struct_140e14720_cs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e14720_cs {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* head;                        // 30  src: GUESS (medium)
+    void* tail;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e14720_cs) == 0x40, "Struct_140e14720_cs layout");
 }
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140e14720_cs) == 0x40, "Struct_140e14720_cs layout")
 namespace {
 // Struct_140e14720_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e14720_e {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* eventHandle;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
+    void* prev;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e14720_e) == 0x18, "Struct_140e14720_e layout");
 }
@@ -28,27 +28,27 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 extern "C" void sub_140e14720(char** self) {
     Struct_140e14720_cs* cs = (Struct_140e14720_cs*)*self;
     EnterCriticalSection(cs);
-    Struct_140e14720_e* e = (Struct_140e14720_e*)cs->unk30;
+    Struct_140e14720_e* e = (Struct_140e14720_e*)cs->head;
     if (e != 0) {
-        Struct_140e14720_e* nx = (Struct_140e14720_e*)e->unk08;
+        Struct_140e14720_e* nx = (Struct_140e14720_e*)e->next;
         if (nx == 0) {
-            cs->unk30 = 0;
-            cs->unk38 = 0;
+            cs->head = 0;
+            cs->tail = 0;
         } else {
-            cs->unk30 = nx;
-            nx->unk10 = 0;
+            cs->head = nx;
+            nx->prev = 0;
         }
         while (e != 0) {
-            SetEvent(e->unk00);
-            e = (Struct_140e14720_e*)cs->unk30;
+            SetEvent(e->eventHandle);
+            e = (Struct_140e14720_e*)cs->head;
             if (e == 0) break;
-            nx = (Struct_140e14720_e*)e->unk08;
+            nx = (Struct_140e14720_e*)e->next;
             if (nx == 0) {
-                cs->unk30 = 0;
-                cs->unk38 = 0;
+                cs->head = 0;
+                cs->tail = 0;
             } else {
-                cs->unk30 = nx;
-                nx->unk10 = 0;
+                cs->head = nx;
+                nx->prev = 0;
             }
         }
     }

@@ -11,7 +11,7 @@ namespace {
 // Struct_1411c9f70_oldTable: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1411c9f70_oldTable {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_1411c9f70_prevFree: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1411c9f70_prevFree {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_1411c9f70_homeBucket: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1411c9f70_homeBucket {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -43,16 +43,16 @@ namespace {
 // Struct_1411c9f70_chainNode: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1411c9f70_chainNode {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411c9f70_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c9f70_bucket {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c9f70_bucket) == 0x18, "Struct_1411c9f70_bucket layout");
 }
@@ -98,7 +98,7 @@ extern "C" void sub_1411c9f70(clib::BSTScatterTableBody* map /* src: GUESS (medi
     if (oldTable != 0) {
         while (oldCount != 0) {
             oldCount = oldCount + -1;
-            if (((Struct_1411c9f70_oldTable*)oldEntry)->unk10 != 0) {
+            if (((Struct_1411c9f70_oldTable*)oldEntry)->next != 0) {
                 unsigned keyHash[2];  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(keyHash, *oldEntry);
                 long long table = (long long)map->entries;  // src: GUESS (high)
@@ -109,7 +109,7 @@ extern "C" void sub_1411c9f70(clib::BSTScatterTableBody* map /* src: GUESS (medi
                     if (((Struct_Holder_cap_el*)table)[homeIdx].unk10 == 0) {
                         // home bucket is free: drop the entry straight in
                         *(E24*)bucket = *(E24*)oldEntry;
-                        bucket->unk10 = (long long)map->sentinel;
+                        bucket->next = (long long)map->sentinel;
                         *(int*)&map->free = map->free + -1;
                     } else {
                         // home bucket is taken: find a free slot by scanning backwards
@@ -127,7 +127,7 @@ extern "C" void sub_1411c9f70(clib::BSTScatterTableBody* map /* src: GUESS (medi
                             map->free = map->free + -1;
                         }
                         unsigned keyHash2[2];  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(keyHash2, bucket->unk00);
+                        BSCRC32_CRC_8Bytes(keyHash2, bucket->key);
                         long long* homeBucket = (long long*)(table + (unsigned long long)(map->capacity - 1U & keyHash2[0]) * 0x18);  // src: GUESS (medium)
                         if ((long long*)bucket == homeBucket) {
                             // occupant belongs here: the new entry goes to the free slot, chained off the bucket
@@ -137,21 +137,21 @@ extern "C" void sub_1411c9f70(clib::BSTScatterTableBody* map /* src: GUESS (medi
                             } else {
                                 *(E24*)freeEntry = *(E24*)oldEntry;
                             }
-                            ((Struct_1411c9f70_prevFree*)freeEntry)->unk10 = bucket->unk10;
-                            bucket->unk10 = (long long)freeEntry;
+                            ((Struct_1411c9f70_prevFree*)freeEntry)->next = bucket->next;
+                            bucket->next = (long long)freeEntry;
                         } else {
                             // occupant is a squatter: move it to the free slot and take its bucket
                             long long* prevInChain = homeBucket;  // src: GUESS (medium)
-                            for (long long* chainNode = (long long*)((Struct_1411c9f70_homeBucket*)prevInChain)->unk10; chainNode != (long long*)bucket; chainNode = (long long*)((Struct_1411c9f70_chainNode*)chainNode)->unk10) prevInChain = chainNode;
+                            for (long long* chainNode = (long long*)((Struct_1411c9f70_homeBucket*)prevInChain)->next; chainNode != (long long*)bucket; chainNode = (long long*)((Struct_1411c9f70_chainNode*)chainNode)->next) prevInChain = chainNode;
                             if (freeEntry == 0) {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             } else {
                                 *(E24*)freeEntry = *(E24*)bucket;
                             }
-                            ((Struct_1411c9f70_homeBucket*)prevInChain)->unk10 = (long long)freeEntry;
+                            ((Struct_1411c9f70_homeBucket*)prevInChain)->next = (long long)freeEntry;
                             *(E24*)bucket = *(E24*)oldEntry;
-                            bucket->unk10 = (long long)map->sentinel;
+                            bucket->next = (long long)map->sentinel;
                         }
                     }
                 }

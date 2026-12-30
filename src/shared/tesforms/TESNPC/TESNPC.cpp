@@ -87,7 +87,7 @@ namespace {
 // Struct_1403c1570_foundIdx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403c1570_foundIdx {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int tintColor;  // 30  src: GUESS (low)
 };
 }
 
@@ -103,9 +103,9 @@ namespace {
 // Struct_1403c71f0_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403c71f0_self_b {
     unsigned char _pad_0[0xA2];
-    unsigned char unkA2;  // A2
+    unsigned char skillValues;  // A2  src: GUESS (medium)
     unsigned char _pad_A3[0x11];
-    unsigned char unkB4;  // B4
+    unsigned char skillOffsets;  // B4  src: GUESS (medium)
 };
 }
 
@@ -167,7 +167,7 @@ namespace {
 // Struct_1403c1570_linkedNpc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c1570_linkedNpc {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c1570_linkedNpc) == 0x38, "Struct_1403c1570_linkedNpc layout");
 }
@@ -213,7 +213,7 @@ namespace {
 // Struct_1403c1570_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c1570_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c1570_node) == 0x10, "Struct_1403c1570_node layout");
 }
@@ -222,7 +222,7 @@ namespace {
 // Struct_1403c1570_headParts: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c1570_headParts {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nextPart[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c1570_headParts) == 0x10, "Struct_1403c1570_headParts layout");
 }
@@ -258,11 +258,11 @@ namespace {
 // Struct_1403c71f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403c71f0_p {
     unsigned char _pad_0[0x6C];
-    int unk6C;  // 6C
+    int voicePoints;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x9C];
-    float unk10C;                       // 10C
-    float unk110;                       // 110
-    float unk114;                       // 114
+    float startingHealth;                       // 10C  src: GUESS (medium)
+    float startingMagicka;                       // 110  src: GUESS (medium)
+    float startingStamina;                       // 114  src: GUESS (medium)
     float unk118;                       // 118
     float unk11C;                       // 11C
 };
@@ -300,9 +300,9 @@ static_assert(sizeof(Struct_1403be3c0_v21) == 0x20, "Struct_1403be3c0_v21 layout
 namespace {
 // Struct_1403c1570_headData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c1570_headData {
-    unsigned int unk00;  // 00
+    unsigned int hairColor;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned int unk08;  // 08
+    unsigned int faceTexture;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c1570_headData) == 0xC, "Struct_1403c1570_headData layout");
 }
@@ -311,11 +311,11 @@ namespace {
 // Struct_1403c71f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c71f0_self {
     unsigned char _pad_0[0xCC];
-    short unkCC;                        // CC
-    short unkCE;                        // CE
-    short unkD0;                        // D0
+    short health;                        // CC  src: GUESS (medium)
+    short magicka;                        // CE  src: GUESS (medium)
+    short stamina;                        // D0  src: GUESS (medium)
     unsigned char _pad_D2[0x6];
-    Struct_1403c71f0_p* unkD8;  // D8
+    Struct_1403c71f0_p* voiceData;  // D8  src: GUESS (low)
     unsigned char _pad_E0[0xD4];
     unsigned char unk1B4[0x2];          // 1B4  src: SHAPE (embedded object: address only)
     unsigned char unk1B6[0x2];          // 1B6  src: SHAPE (embedded object: address only)
@@ -393,8 +393,8 @@ static_assert(sizeof(Struct_1403be3c0_v22) == 0x98, "Struct_1403be3c0_v22 layout
 namespace {
 // Struct_1403c1570_layer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c1570_layer {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
+    unsigned int tintColor;                 // 00  src: GUESS (low)
+    unsigned short tintIndex;               // 04  src: GUESS (medium)
     unsigned short swatchIndex;               // 06  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c1570_layer) == 0x8, "Struct_1403c1570_layer layout");
@@ -1889,9 +1889,9 @@ void TESNPC::InitItemImpl() {
             Struct_1403c1570_node* node = (Struct_1403c1570_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low) (pending-list node)
             if (node) {
                 ((char**)node)[0] = g_TESNPC_data_3;
-                node->unk08 = nullptr;
+                node->next = nullptr;
             }
-            node->unk08 = g_TESNPC_pNPCItemListNode;
+            node->next = g_TESNPC_pNPCItemListNode;
             g_TESNPC_pNPCItemListNode = (char*)node;
         }
         g_TESNPC_data_3 = ((char*)this);
@@ -1919,14 +1919,14 @@ void TESNPC::InitItemImpl() {
     unsigned headId = 0;  // src: GUESS (medium) (head-related form ID)
     Struct_1403c1570_headData* headData = (Struct_1403c1570_headData*)this->headRelatedData;  // src: GUESS (medium) (HeadRelatedData*)
     if (headData) {
-        headId = headData->unk00;
+        headId = headData->hairColor;
         if (headId) {
             *(void**)headData = ResolveAs(((char*)this), &headId, desc_1420e6a98);
             headData = (Struct_1403c1570_headData*)this->headRelatedData;
         }
-        headId = headData->unk08;
+        headId = headData->faceTexture;
         if (headId)
-            *(void**)&headData->unk08 = ResolveAs(((char*)this), &headId, desc_1420e04b8);
+            *(void**)&headData->faceTexture = ResolveAs(((char*)this), &headId, desc_1420e04b8);
     }
 
     void** vt = *(void***)this;  // src: GUESS (medium) (vtable of the NPC)
@@ -1971,7 +1971,7 @@ void TESNPC::InitItemImpl() {
                     if ((int)headPartIdx < shiftCount - 1) {
                         long long shiftOff = 8LL * (int)headPartIdx;  // src: GUESS (low)
                         do {
-                            *(long long*)(shiftOff + (char*)this->headParts) = *(long long*)(shiftOff + (char*)((Struct_1403c1570_headParts*)this->headParts)->unk08);
+                            *(long long*)(shiftOff + (char*)this->headParts) = *(long long*)(shiftOff + (char*)((Struct_1403c1570_headParts*)this->headParts)->nextPart);
                             ++shiftIdx;
                             shiftOff += 8;
                             shiftCount = *(unsigned char*)&this->numHeadParts;
@@ -2015,7 +2015,7 @@ void TESNPC::InitItemImpl() {
         if (ok) {
             Struct_1403c1570_linkedNpc* linkedNpc = (Struct_1403c1570_linkedNpc*)*(char**)&this->sounds;  // src: GUESS (low)
             if (linkedNpc) {
-                if ((char*)linkedNpc == ((char*)this) || TESActorBaseData_QBaseTemplateForm((char*)&linkedNpc->unk30))
+                if ((char*)linkedNpc == ((char*)this) || TESActorBaseData_QBaseTemplateForm((char*)&linkedNpc->actorBaseData))
                     *(char**)&this->sounds = nullptr;
             }
         }
@@ -2040,7 +2040,7 @@ void TESNPC::InitItemImpl() {
     if (list) {
         for (unsigned i = 0; i < list->size; list = (clib::BSTArray<void*>*)this->tintLayers) {
             Struct_1403c1570_layer* layer = (Struct_1403c1570_layer*)((char**)list->data)[i];  // src: GUESS (medium) (tint layer)
-            Struct_1403c8700* swatchSet = (Struct_1403c8700*)this->race->GetTintingTemplateEntryByID(layer->unk04);  // src: GUESS (medium)
+            Struct_1403c8700* swatchSet = (Struct_1403c8700*)this->race->GetTintingTemplateEntryByID(layer->tintIndex);  // src: GUESS (medium)
             if (swatchSet) {
                 unsigned short swatchIndex = layer->swatchIndex;  // src: GUESS (medium)
                 unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (low)
@@ -2063,7 +2063,7 @@ void TESNPC::InitItemImpl() {
                     }
                     if (found) {
                         if (foundIdx < swatchSet->unk30) {
-                            layer->unk00 = ((Struct_1403c1570_foundIdx*)(((char**)swatchSet->unk20)[foundIdx]))->unk30;
+                            layer->tintColor = ((Struct_1403c1570_foundIdx*)(((char**)swatchSet->unk20)[foundIdx]))->tintColor;
                         } else {
                             TESRace* race = this->race;
                             unsigned raceId = race->formID;
@@ -2786,36 +2786,36 @@ float TESNPC::GetActorValue_1403c71f0(int avIndex /* src: GUESS (high) */) {
 
     float value;  // src: GUESS (high) -- returned actor value
     if ((uint32_t)(idx - 6) <= 0x11) {
-        value = ((Struct_1403c71f0_self_b*)((char*)self + idx))->unkA2;
+        value = ((Struct_1403c71f0_self_b*)((char*)self + idx))->skillValues;
         if (!flag) {
-            value += (float)((Struct_1403c71f0_self_b*)((char*)self + idx))->unkB4;
+            value += (float)((Struct_1403c71f0_self_b*)((char*)self + idx))->skillOffsets;
         }
     } else {
         switch ((int)idx) {
         case 24:
             if (flag) {
-                value = (float)(int16_t)self->unkCC;
+                value = (float)(int16_t)self->health;
             } else {
                 Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)(*(char**)&whole->race);
-                float v = p ? p->unk10C : 0.0f;
+                float v = p ? p->startingHealth : 0.0f;
                 value = TESActorBase_GetActorValue((char*)self, idx) + v;  // src: GUESS (low)
             }
             break;
         case 26:
             if (flag) {
-                value = (float)(int16_t)self->unkD0;
+                value = (float)(int16_t)self->stamina;
             } else {
                 Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)(*(char**)&whole->race);
-                float v = p ? p->unk114 : 0.0f;
+                float v = p ? p->startingStamina : 0.0f;
                 value = TESActorBase_GetActorValue((char*)self, idx) + v;  // src: GUESS (low)
             }
             break;
         case 25:
             if (flag) {
-                value = (float)(int16_t)self->unkCE;
+                value = (float)(int16_t)self->magicka;
             } else {
                 Struct_1403c71f0_p* p = (Struct_1403c71f0_p*)(*(char**)&whole->race);
-                float v = p ? p->unk110 : 0.0f;
+                float v = p ? p->startingMagicka : 0.0f;
                 value = TESActorBase_GetActorValue((char*)self, idx) + v;  // src: GUESS (low)
             }
             break;
@@ -2830,8 +2830,8 @@ float TESNPC::GetActorValue_1403c71f0(int avIndex /* src: GUESS (high) */) {
             break;
         }
         case 37: {
-            Struct_1403c71f0_p* p = self->unkD8;
-            value = p ? (float)p->unk6C : (float)iVoicePointsDefault;
+            Struct_1403c71f0_p* p = self->voiceData;
+            value = p ? (float)p->voicePoints : (float)iVoicePointsDefault;
             break;
         }
         default:

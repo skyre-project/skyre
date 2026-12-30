@@ -17,7 +17,7 @@ namespace {
 // Struct_140a02de0_callbackA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a02de0_callbackA {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a02de0_callbackA) == 0x10, "Struct_140a02de0_callbackA layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_140a02de0_callbackB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a02de0_callbackB {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a02de0_callbackB) == 0x10, "Struct_140a02de0_callbackB layout");
@@ -37,11 +37,11 @@ namespace {
 // Struct_140a02de0_callbackObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a02de0_callbackObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int stackId;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    char* unk18;  // 18
+    char* machine;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a02de0_callbackObj) == 0x20, "Struct_140a02de0_callbackObj layout");
 }
@@ -66,19 +66,19 @@ extern "C" char sub_140a02de0(BSScript__Internal__VirtualMachine* self /* src: G
         Struct_140a02de0_callbackObj* callbackObj = (Struct_140a02de0_callbackObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (0x20-byte callback object)
         callbackB = (Struct_140a02de0_callbackB*)callbackObj;
         if (callbackObj) {
-            callbackObj->unk08 = 0;
+            callbackObj->refCount = 0;
             *(void**)callbackObj = SkyrimScript_GiftMenuCallbackFunc_vftable;
-            callbackObj->unk10 = kind;
-            callbackObj->unk18 = (char*)self;
+            callbackObj->stackId = kind;
+            callbackObj->machine = (char*)self;
             if (self)
                 _InterlockedIncrement((volatile long*)&self->_refCount);
         }
         callbackA = (Struct_140a02de0_callbackA*)callbackObj;
         if (callbackObj)
-            _InterlockedIncrement((volatile long*)&callbackObj->unk08);
+            _InterlockedIncrement((volatile long*)&callbackObj->refCount);
         GiftMenu_OpenMenu_Impl((GiftMenu*)g_pPlayer, target, &callbackA, (unsigned long long)giftList, flag, arg7);
         // Drop our temporary reference; release the callback when the count hits zero.
-        if (callbackA && _InterlockedExchangeAdd((volatile long*)&callbackA->unk08, -1) == 1)
+        if (callbackA && _InterlockedExchangeAdd((volatile long*)&callbackA->refCount, -1) == 1)
             ((PolymorphicObject*)callbackA)->DeletingDtor(1);
     } else {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -86,19 +86,19 @@ extern "C" char sub_140a02de0(BSScript__Internal__VirtualMachine* self /* src: G
         Struct_140a02de0_callbackObj* callbackObj = (Struct_140a02de0_callbackObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) (0x20-byte callback object)
         callbackA = (Struct_140a02de0_callbackA*)callbackObj;
         if (callbackObj) {
-            callbackObj->unk08 = 0;
+            callbackObj->refCount = 0;
             *(void**)callbackObj = SkyrimScript_GiftMenuCallbackFunc_vftable;
-            callbackObj->unk10 = kind;
-            callbackObj->unk18 = (char*)self;
+            callbackObj->stackId = kind;
+            callbackObj->machine = (char*)self;
             if (self)
                 _InterlockedIncrement((volatile long*)&self->_refCount);
         }
         callbackB = (Struct_140a02de0_callbackB*)callbackObj;
         if (callbackObj)
-            _InterlockedIncrement((volatile long*)&callbackObj->unk08);
+            _InterlockedIncrement((volatile long*)&callbackObj->refCount);
         GiftMenu_OpenMenu_Impl((GiftMenu*)target, (TESObjectREFR*)g_pPlayer, &callbackB, (unsigned long long)giftList, flag, arg7);
         // Drop our temporary reference; release the callback when the count hits zero.
-        if (callbackB && _InterlockedExchangeAdd((volatile long*)&callbackB->unk08, -1) == 1)
+        if (callbackB && _InterlockedExchangeAdd((volatile long*)&callbackB->refCount, -1) == 1)
             ((PolymorphicObject*)callbackB)->DeletingDtor(1);
     }
     return 1;

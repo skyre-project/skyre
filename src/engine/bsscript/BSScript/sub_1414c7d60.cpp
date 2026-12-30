@@ -6,7 +6,7 @@ namespace {
 // Struct_1414c7d60_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c7d60_d {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long objectRef;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c7d60_d) == 0x10, "Struct_1414c7d60_d layout");
 }
@@ -21,36 +21,36 @@ extern "C" int* sub_1414c7d60(int* dst /* src: GUESS (medium) */, int* src /* sr
     if (*src == 1) {
         if (dstTag == 1) {
             // both tagged: swap in new pointer, release old one
-            unsigned long long srcBits = s->unk08;  // src: GUESS (medium)
-            d->unk08 &= ~1ULL;
+            unsigned long long srcBits = s->objectRef;  // src: GUESS (medium)
+            d->objectRef &= ~1ULL;
             unsigned long long srcPtr = srcBits & ~1ULL;  // src: GUESS (medium)
-            unsigned long long oldBits = d->unk08;  // src: GUESS (medium)
+            unsigned long long oldBits = d->objectRef;  // src: GUESS (medium)
             if (srcPtr != oldBits) {
                 if (srcPtr)
                     BSScript_Object_IncRef((BSScript__Object*)srcPtr);  // BSScript::Object::IncRef
-                d->unk08 = srcPtr;
+                d->objectRef = srcPtr;
                 BSScript_Object_ReleaseAndFree((BSScript__Object*)oldBits);  // BSScript::Object::ReleaseAndFree
             }
-            d->unk08 = srcBits;
+            d->objectRef = srcBits;
             *dst = *src;
             return dst;  // src: GUESS (low)
         } else {
             // dst was untagged: copy the masked pointer and retain it
-            unsigned long long newPtr = s->unk08 & ~1ULL;  // src: GUESS (medium)
-            d->unk08 = newPtr;
+            unsigned long long newPtr = s->objectRef & ~1ULL;  // src: GUESS (medium)
+            d->objectRef = newPtr;
             if (newPtr)
                 BSScript_Object_IncRef((BSScript__Object*)newPtr);  // BSScript::Object::IncRef
-            d->unk08 = s->unk08;
+            d->objectRef = s->objectRef;
             *dst = *src;
             return dst;  // src: GUESS (low)
         }
     } else {
         // src is not tagged: drop dst's tagged pointer if it had one, then copy
         if (dstTag == 1) {
-            d->unk08 &= ~1ULL;
-            BSScript_Object_ReleaseHeld(&d->unk08);  // BSScript::Object::ReleaseHeld
+            d->objectRef &= ~1ULL;
+            BSScript_Object_ReleaseHeld(&d->objectRef);  // BSScript::Object::ReleaseHeld
         }
-        d->unk08 = s->unk08;
+        d->objectRef = s->objectRef;
         *dst = *src;
         return dst;  // src: GUESS (low)
     }

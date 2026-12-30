@@ -23,7 +23,7 @@ namespace {
 // Struct_14149e920_frame_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149e920_frame_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char selfVariable[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149e920_frame_2) == 0x30, "Struct_14149e920_frame_2 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14149e920_function: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149e920_function {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149e920_function) == 0x10, "Struct_14149e920_function layout");
 }
@@ -41,10 +41,10 @@ namespace {
 // Struct_14149e920_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149e920_out {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* entries;                        // 08  src: GUESS (medium)
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149e920_out) == 0x20, "Struct_14149e920_out layout");
 }
@@ -98,8 +98,8 @@ struct TagScope {
 
 extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */, Struct_14149e920_out* out /* src: GUESS (medium) */) {
     TagScope tag;
-    char* data = (char*)out->unk08;  // src: GUESS (high)
-    unsigned* sizePtr = &out->unk18;  // src: GUESS (high)
+    char* data = (char*)out->entries;  // src: GUESS (high)
+    unsigned* sizePtr = &out->count;  // src: GUESS (high)
     if (data) {
         if (*sizePtr) {
             unsigned long long n = *sizePtr;
@@ -120,7 +120,7 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
         unsigned newIdx = BSTArrayBase_AddUninitialized(sizePtr, allocCtx, out->capacity, 8);  // src: GUESS (medium)
         allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         if (newIdx != 0xFFFFFFFFu)
-            BSFixedString_ctor_b1040(&((unsigned long long*)out->unk08)[newIdx], g_strEmptyStack_2);
+            BSFixedString_ctor_b1040(&((unsigned long long*)out->entries)[newIdx], g_strEmptyStack_2);
         return;
     }
     unsigned capacity = out->capacity;  // src: GUESS (high)
@@ -138,7 +138,7 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
         char Destination[0x400];  // src: GUESS (medium)
         char Buffer[16];  // src: GUESS (medium)
         unsigned long long variant[2] = {0, 0};  // src: GUESS (medium)
-        BSScript_Variable_Assign(variant, ((Struct_14149e920_frame_2*)frame)->unk28);
+        BSScript_Variable_Assign(variant, ((Struct_14149e920_frame_2*)frame)->selfVariable);
         unsigned typeTag = variant[0];  // src: GUESS (medium)
         unsigned kindCode = typeTag;  // src: GUESS (medium)
         if (typeTag >= 0x10)
@@ -179,7 +179,7 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
         const char* lastText;  // src: GUESS (medium)
         if (function) {
             funcHeld = function;
-            _InterlockedIncrement((volatile long*)function->unk08);
+            _InterlockedIncrement((volatile long*)function->refCount);
             const char** nameStr = (const char**)((BSScript__IFunction*)function)->GetName();  // src: GUESS (medium)
             strcat_s(Destination, 0x400, *nameStr);
             strcat_s(Destination, 0x400, "() - \"");
@@ -204,10 +204,10 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
         allocCtx[1] = out;
         unsigned newIdx = BSTArrayBase_AddUninitialized(sizePtr, allocCtx, out->capacity, 8);  // src: GUESS (medium)
         allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        BSFixedString_ctor_b1090(&((unsigned long long*)out->unk08)[newIdx], made);
+        BSFixedString_ctor_b1090(&((unsigned long long*)out->entries)[newIdx], made);
         BSFixedString_Release(&tmp);
         frame = frame->unk08;
-        if (funcHeld && _InterlockedExchangeAdd((volatile long*)funcHeld->unk08, -1) == 1)
+        if (funcHeld && _InterlockedExchangeAdd((volatile long*)funcHeld->refCount, -1) == 1)
             ((PolymorphicObject*)funcHeld)->DeletingDtor(1);
         if (nameHeld && _InterlockedExchangeAdd((volatile long*)nameHeld, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)nameHeld);

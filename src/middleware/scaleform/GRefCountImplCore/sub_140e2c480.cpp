@@ -8,12 +8,12 @@ namespace {
 // field names: those of GRasterizer at the same offsets
 struct Struct_140e2c480_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* cells;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
     long long Cells_Size;                    // 20
-    long long unk28;                    // 28
+    long long pageCount;                    // 28  src: GUESS (low)
     long long unk30;                    // 30
-    void* unk38;                        // 38
+    void* pages;                        // 38  src: GUESS (medium)
     void* SortedCells_Data;                        // 40
     unsigned char _pad_48[0x10];
     void* SortedYs_Data;  // 58
@@ -25,21 +25,21 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140e2c480(Struct_140e2c480_a1* self) {
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->SortedYs_Data);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->SortedCells_Data);
-    long long n = self->unk28;
+    long long n = self->pageCount;
     if (n) {
-        void** p = (void**)self->unk38 + (n - 1);
+        void** p = (void**)self->pages + (n - 1);
         do {
-            --self->unk28;
+            --self->pageCount;
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *p);
             p = p - 1;
-        } while (self->unk28);
-        void* unk38 = self->unk38;
-        self->unk28 = -1;
+        } while (self->pageCount);
+        void* unk38 = self->pages;
+        self->pageCount = -1;
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk38);
     }
     self->unk30 = 0;
-    self->unk28 = 0;
+    self->pageCount = 0;
     self->Cells_Size = 0;
-    self->unk38 = 0;
-    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, self->unk08);
+    self->pages = 0;
+    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, self->cells);
 }

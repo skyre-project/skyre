@@ -20,29 +20,29 @@ struct Struct_CellAt_a1 {
 namespace {
 // Struct_140e85c20_pageIndex_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e85c20_pageIndex_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char cell[0x10];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e85c20_rowTable_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140e85c20_rowTable_el {
-    int unk00;                          // 00
-    unsigned int unk04;                 // 04
+    int startIndex;                          // 00  src: GUESS (medium)
+    unsigned int cellCount;                 // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e85c20_unk40_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e85c20_unk40_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char cell[0x8];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140e85c20_unk58_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e85c20_unk58_el {
-    int unk00;  // 00
+    int cellCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140e85c20_unk58_el) == 0x8, "Struct_140e85c20_unk58_el layout");
@@ -52,7 +52,7 @@ namespace {
 // Struct_140e85c20_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e85c20_a1_2 {
     unsigned char _pad_0[0x74];
-    unsigned char unk74[0x4];  // 74  src: SHAPE (embedded object: address only)
+    unsigned char currCellY[0x4];  // 74  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e85c20_a1_2) == 0x78, "Struct_140e85c20_a1_2 layout");
 }
@@ -63,9 +63,9 @@ namespace {
 struct Struct_140e85c20_a1 {
     unsigned char _pad_0[0x20];
     unsigned long long Cells_Size;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long pageCount;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    void* unk38;                        // 38
+    void* pages;                        // 38  src: GUESS (medium)
     void* SortedCells_Data;                        // 40
     unsigned long long SortedCells_Size;           // 48
     unsigned long long SortedCells_Capacity;           // 50
@@ -74,7 +74,7 @@ struct Struct_140e85c20_a1 {
     unsigned long long SortedYs_Capacity;           // 68
     int CurrCell_x;                          // 70
     unsigned char _pad_74[0x4];
-    int unk78;                          // 78
+    int currCellCover;                          // 78  src: GUESS (medium)
     int CurrCell_Area;                          // 7C
     unsigned char _pad_80[0x4];
     int MinY;  // 84
@@ -106,20 +106,20 @@ inline Cell* CellAt(char* a1, unsigned long long i) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
-    if (self->unk78 | self->CurrCell_Area) {
+    if (self->currCellCover | self->CurrCell_Area) {
         unsigned long long unk20 = self->Cells_Size;
         unsigned long long pageIndex = unk20 >> 8;
-        if (pageIndex >= self->unk28) {
+        if (pageIndex >= self->pageCount) {
             GArrayPagedBase_allocatePage_86200(&self->Cells_Size, unk20 >> 8);
             unk20 = self->Cells_Size;
         }
-        *(Cell*)&((Struct_140e85c20_pageIndex_el*)(((char**)self->unk38)[pageIndex]))[(unsigned char)unk20].unk00[0] = *(Cell*)&self->CurrCell_x;
+        *(Cell*)&((Struct_140e85c20_pageIndex_el*)(((char**)self->pages)[pageIndex]))[(unsigned char)unk20].cell[0] = *(Cell*)&self->CurrCell_x;
         ++self->Cells_Size;
     }
     unsigned long long cellsSize = self->Cells_Size;
     unsigned int index = 0;
     self->CurrCell_x = 0x7FFFFFFF;
-    *(unsigned long long*)((Struct_140e85c20_a1_2*)self)->unk74 = 0x7FFFFFFF;
+    *(unsigned long long*)((Struct_140e85c20_a1_2*)self)->currCellY = 0x7FFFFFFF;
     self->CurrCell_Area = 0;
     if (!cellsSize) return 0;
     if (self->SortedYs_Size) return 1;
@@ -169,7 +169,7 @@ extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
             ++innerIndex;
             long long rowIndex = CellAt((char*)self, curInnerIndex)->y - self->MinY;
             curInnerIndex = innerIndex;
-            ++((Struct_140e85c20_unk58_el*)self->SortedYs_Data)[rowIndex].unk00;
+            ++((Struct_140e85c20_unk58_el*)self->SortedYs_Data)[rowIndex].cellCount;
             cellCount = self->Cells_Size;
         } while (innerIndex < cellCount);
     }
@@ -181,8 +181,8 @@ extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
         do {
             char* rowTable = (char*)self->SortedYs_Data;
             ++rowCursor;
-            int cellsInRow = ((Struct_140e85c20_rowTable_el*)rowTable)[curRowCursor].unk00;
-            ((Struct_140e85c20_rowTable_el*)rowTable)[curRowCursor].unk00 = sum;
+            int cellsInRow = ((Struct_140e85c20_rowTable_el*)rowTable)[curRowCursor].startIndex;
+            ((Struct_140e85c20_rowTable_el*)rowTable)[curRowCursor].startIndex = sum;
             sum += cellsInRow;
             unk60 = self->SortedYs_Size;
             curRowCursor = rowCursor;
@@ -206,9 +206,9 @@ extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
         unsigned long long sortedRow = 0;
         do {
             char* sortedRows = (char*)self->SortedYs_Data;
-            unsigned long long rowCellCount = ((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].unk04;
+            unsigned long long rowCellCount = ((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].cellCount;
             if ((unsigned int)rowCellCount) {
-                unsigned long long firstCell = *(unsigned int*)&((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].unk00;
+                unsigned long long firstCell = *(unsigned int*)&((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].startIndex;
                 char* unk40 = (char*)self->SortedCells_Data;
                 void* cells[2];
                 cells[0] = (char*)&((Struct_140e85c20_unk40_el*)unk40)[firstCell];

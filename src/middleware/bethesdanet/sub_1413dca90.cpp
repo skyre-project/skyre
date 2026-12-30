@@ -8,18 +8,18 @@ namespace {
 // the request object; src: SHAPE (unk<offset>, known prefix)
 struct Struct_1413dca90_self {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* request;  // 168  src: GUESS (medium)
     unsigned char _pad_170[0x30];
-    unsigned char unk1A0[0x8];  // 1A0  // timer slot handed to the scoped timer
+    unsigned char timings[0x8];  // 1A0  // timer slot handed to the scoped timer  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_1413dca90_self, unk168) == 0x168, "unk168");
-static_assert(offsetof(Struct_1413dca90_self, unk1A0) == 0x1A0, "unk1A0");
+static_assert(offsetof(Struct_1413dca90_self, request) == 0x168, "unk168");
+static_assert(offsetof(Struct_1413dca90_self, timings) == 0x1A0, "unk1A0");
 static_assert(sizeof(Struct_1413dca90_self) == 0x1A8, "Struct_1413dca90_self layout");
 
 // a string with an inline buffer, heap data when unk10 != data; src: SHAPE
 struct Struct_1413dca90_text {
     char* data;                         // 00
-    char* unk08;                        // 08
+    char* end;                        // 08  src: GUESS (medium)
     char* unk10;                        // 10
     unsigned long long length;          // 18
     char inlineText[0x1F0];             // 20
@@ -79,16 +79,16 @@ static_assert(sizeof(Struct_1413dca90_error) == 0x428, "Struct_1413dca90_error l
 // the callback object the request gives back; src: SHAPE (known prefix)
 struct Struct_1413dca90_result {
     unsigned char _pad_0[0x90];
-    long long unk90;                    // 90  // src: GUESS (confidence: medium) (library error)
-    unsigned int unk98;                 // 98
+    long long libraryError;                    // 90  // src: GUESS (confidence: medium) (library error); name src: GUESS (medium)
+    unsigned int status;                 // 98  src: GUESS (medium)
     unsigned int code;                 // 9C  src: GUESS (medium)
-    Struct_1413dca90_message unkA0;     // A0
-    Struct_1413dca90_message unk2B0;    // 2B0
+    Struct_1413dca90_message errorMessage;     // A0  src: GUESS (medium)
+    Struct_1413dca90_message errorDetail;    // 2B0  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_1413dca90_result, unk90) == 0x90, "unk90");
-static_assert(offsetof(Struct_1413dca90_result, unk98) == 0x98, "unk98");
-static_assert(offsetof(Struct_1413dca90_result, unkA0) == 0xA0, "unkA0");
-static_assert(offsetof(Struct_1413dca90_result, unk2B0) == 0x2B0, "unk2B0");
+static_assert(offsetof(Struct_1413dca90_result, libraryError) == 0x90, "unk90");
+static_assert(offsetof(Struct_1413dca90_result, status) == 0x98, "unk98");
+static_assert(offsetof(Struct_1413dca90_result, errorMessage) == 0xA0, "unkA0");
+static_assert(offsetof(Struct_1413dca90_result, errorDetail) == 0x2B0, "unk2B0");
 static_assert(sizeof(Struct_1413dca90_result) == 0x4C0, "Struct_1413dca90_result layout");
 
 // owning pointer with its release function; src: SHAPE
@@ -163,7 +163,7 @@ extern "C" Struct_1413dca90_callback* sub_1413dca90(Struct_1413dca90_self* self 
                                                     Struct_1413dca90_shared* shared /* src: GUESS (medium) */,
                                                     Struct_1413dca90_response* response /* src: GUESS (medium) */) {
     Struct_1413dca90_timer timer;
-    bnet_HttpTimings_ScopedTimer_ctor(&timer, self->unk1A0, 2);
+    bnet_HttpTimings_ScopedTimer_ctor(&timer, self->timings, 2);
 
     long long libraryError = bnet_ResultFromHttpStatus_Thunk(response->status, response->code, response->context);
     if (!libraryError) {
@@ -175,13 +175,13 @@ extern "C" Struct_1413dca90_callback* sub_1413dca90(Struct_1413dca90_self* self 
             copy.unk10 = nullptr;
             copy.length = 0;
             copy.inlineText[0] = 0;
-            copy.unk08 = nullptr;
+            copy.end = nullptr;
             FixedString_Append_18560(&copy, TextOf(text), text.length);
 
             Struct_1413dca90_text* target = &shared->ptr->text;
             target->length = 0;
             target->inlineText[0] = 0;
-            target->unk08 = target->data;
+            target->end = target->data;
             FixedString_Append_18560(target, TextOf(copy), copy.length);
             FreeText(copy.data);
         }
@@ -189,7 +189,7 @@ extern "C" Struct_1413dca90_callback* sub_1413dca90(Struct_1413dca90_self* self 
     }
 
     Struct_1413dca90_owned owned;
-    bnet_HttpRequest_FinishWithAnswer_42db0(self->unk168, &owned, shared);
+    bnet_HttpRequest_FinishWithAnswer_42db0(self->request, &owned, shared);
 
     Struct_1413dca90_json json;
     Struct_1413dca90_json* errorText = bnet_HttpResponse_GetErrorMessage(response, &json);
@@ -236,16 +236,16 @@ extern "C" Struct_1413dca90_callback* sub_1413dca90(Struct_1413dca90_self* self 
     ClearMessage(error.detail);
 
     Struct_1413dca90_result* result = owned.ptr;
-    result->unk98 = error.status;
+    result->status = error.status;
     result->code = error.code;
-    ClearMessage(result->unkA0);
-    FixedString_Append_8baf0(&result->unkA0, error.message.text, error.message.length);
+    ClearMessage(result->errorMessage);
+    FixedString_Append_8baf0(&result->errorMessage, error.message.text, error.message.length);
     ClearMessage(error.message);
-    ClearMessage(result->unk2B0);
-    FixedString_Append_8baf0(&result->unk2B0, error.detail.text, error.detail.length);
+    ClearMessage(result->errorDetail);
+    FixedString_Append_8baf0(&result->errorDetail, error.detail.text, error.detail.length);
 
     if (libraryError)
-        owned.ptr->unk90 = libraryError;
+        owned.ptr->libraryError = libraryError;
 
     Struct_1413dca90_result* taken = owned.ptr;
     owned.ptr = nullptr;

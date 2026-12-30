@@ -11,8 +11,8 @@ struct Struct_1413e10d0_a1 {
     unsigned char _pad_8[0x4];
     unsigned int status;  // 0C
     unsigned char _pad_10[0x218];
-    unsigned char unk228[0x1C00];       // 228  src: SHAPE (embedded object: address only)
-    char* unk1E28;                      // 1E28
+    unsigned char headers[0x1C00];       // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* body;                      // 1E28  src: GUESS (medium)
     unsigned long long context;         // 1E30
 };
 static_assert(sizeof(Struct_1413e10d0_a1) == 0x1E38, "Struct_1413e10d0_a1 layout");
@@ -21,11 +21,11 @@ static_assert(sizeof(Struct_1413e10d0_a1) == 0x1E38, "Struct_1413e10d0_a1 layout
 namespace {
 // Struct_1413e10d0_hdrVec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e10d0_hdrVec {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 18  src: GUESS (medium)
+    unsigned char inlineItems[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e10d0_hdrVec) == 0x28, "Struct_1413e10d0_hdrVec layout");
 }
@@ -99,14 +99,14 @@ extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* request /* src: GUESS (medium
     bool isBinary = false;
     StreamBuf sbuf;
 
-    Struct_1413e10d0_hdrVec* hdrVec = (Struct_1413e10d0_hdrVec*)&request->unk228;
-    HeaderEntry* cur = (HeaderEntry*)hdrVec->unk00;
+    Struct_1413e10d0_hdrVec* hdrVec = (Struct_1413e10d0_hdrVec*)&request->headers;
+    HeaderEntry* cur = (HeaderEntry*)hdrVec->begin;
     HeaderEntry* end;
-    if (cur == (HeaderEntry*)hdrVec->unk08) {
-        cur = (HeaderEntry*)&hdrVec->unk20;
-        end = (HeaderEntry*)((char*)hdrVec + ((hdrVec->unk18 + 1) << 5));
+    if (cur == (HeaderEntry*)hdrVec->end) {
+        cur = (HeaderEntry*)&hdrVec->inlineItems;
+        end = (HeaderEntry*)((char*)hdrVec + ((hdrVec->count + 1) << 5));
     } else {
-        end = (HeaderEntry*)((char*)cur + (hdrVec->unk18 << 5));
+        end = (HeaderEntry*)((char*)cur + (hdrVec->count << 5));
     }
 
     typedef int (*StrnicmpFn)(const char*, const char*, unsigned long long);
@@ -153,7 +153,7 @@ extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* request /* src: GUESS (medium
         }
     }
 
-    if (request->unk1E28 != nullptr) {
+    if (request->body != nullptr) {
         if (isJson) {
             unsigned long long id = request->reqId;
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) > 0 && (*textMembers != 0 || *listMembers != 0)) {
@@ -171,10 +171,10 @@ extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* request /* src: GUESS (medium
                 }
             } else if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-                    bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): %.*s", id, *(unsigned int*)&request->context, (const char*)request->unk1E28);
+                    bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): %.*s", id, *(unsigned int*)&request->context, (const char*)request->body);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): %.*s", id, *(unsigned int*)&request->context, (const char*)request->unk1E28);
+                    bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): %.*s", id, *(unsigned int*)&request->context, (const char*)request->body);
                 }
             }
         } else {
@@ -192,12 +192,12 @@ extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* request /* src: GUESS (medium
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
                     int bodyLen = request->context;
                     if (bodyLen > 0x400) bodyLen = 0x400;
-                    bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): %.*s", reqId, bodyLen, (const char*)request->unk1E28);
+                    bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): %.*s", reqId, bodyLen, (const char*)request->body);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                     int bodyLen = request->context;
                     if (bodyLen > 0x400) bodyLen = 0x400;
-                    bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): %.*s", reqId, bodyLen, (const char*)request->unk1E28);
+                    bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): %.*s", reqId, bodyLen, (const char*)request->body);
                 }
             }
         }

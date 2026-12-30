@@ -13,7 +13,7 @@ namespace {
 // Struct_140d89860_unk180: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d89860_unk180 {
     unsigned char _pad_0[0x10];
-    Struct_140d89860_ed* unk10;  // 10
+    Struct_140d89860_ed* selection;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d89860_unk180) == 0x18, "Struct_140d89860_unk180 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140d89860_doc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89860_doc {
     unsigned char _pad_0[0x180];
-    void* unk180;  // 180
+    void* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89860_doc) == 0x188, "Struct_140d89860_doc layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140d89860_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89860_root {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int movieFlags;  // 25E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89860_root) == 0x25E4, "Struct_140d89860_root layout");
 }
@@ -49,8 +49,8 @@ namespace {
 // Struct_140d89860_docInner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d89860_docInner {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* paragraphFormat;                        // 30  src: GUESS (medium)
+    void* textFormat;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d89860_docInner) == 0x40, "Struct_140d89860_docInner layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140d89860_ed: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d89860_ed {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;           // 38
+    unsigned long long startPos;           // 38  src: GUESS (low)
     unsigned long long endPos;           // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d89860_ed) == 0x48, "Struct_140d89860_ed layout");
@@ -68,9 +68,9 @@ static_assert(sizeof(Struct_140d89860_ed) == 0x48, "Struct_140d89860_ed layout")
 namespace {
 // Struct_140d89860_str: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d89860_str {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d89860_str) == 0x18, "Struct_140d89860_str layout");
@@ -94,7 +94,7 @@ struct Struct_140d89860_tf {
     unsigned char _pad_8[0x110];
     Struct_140d89860_tf_unk118* doc;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x50];
-    void* unk170;  // 170
+    void* styleSheet;  // 170  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d89860_tf) == 0x178, "Struct_140d89860_tf layout");
 }
@@ -121,12 +121,12 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     char* p = (char*)(void*)fnCall->ThisPtr;
     Struct_140d89860_tf* tf = (Struct_140d89860_tf*)(p ? (p - 0x98) : nullptr);
 
-    void** unk170 = (void**)tf->unk170;
+    void** unk170 = (void**)tf->styleSheet;
     if ((unk170 && *unk170) || (*(int*)(uint32_t*)&fnCall->NArgs) < 1)
         return;
 
     Struct_140d89860_doc* doc = (Struct_140d89860_doc*)tf->doc;
-    if (!doc->unk180)
+    if (!doc->editorKit)
         return;
 
     long long ctx = (long long)(Struct_140d192f0*)fnCall->Env;
@@ -136,15 +136,15 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
     GASValue_ToStringImpl(arg, &str, ctx, -1, 0);
 
     Struct_140d89860_docInner* docInner = tf->doc->unk10;
-    void* cb38 = docInner->unk38;
-    void* cb30 = docInner->unk30;
+    void* cb38 = docInner->textFormat;
+    void* cb30 = docInner->paragraphFormat;
 
     unsigned int len = GASString_GetLength(&str);
     unsigned long long len64 = len;
 
-    Struct_140d89860_ed* ed = ((Struct_140d89860_unk180*)tf->doc->unk180)->unk10;
+    Struct_140d89860_ed* ed = ((Struct_140d89860_unk180*)tf->doc->unk180)->selection;
     unsigned long long endPos = ed->endPos;
-    unsigned long long pos38 = ed->unk38;
+    unsigned long long pos38 = ed->startPos;
     unsigned long long startPos = endPos;
     if (pos38 < endPos)
         startPos = pos38;
@@ -174,9 +174,9 @@ extern "C" void sub_140d89860(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
     Struct_140d89860_root* root = (Struct_140d89860_root*)(*(char* (**)(char*))(tf->unk00)->unkA8)((char*)tf);
     if (root)
-        root->unk25E0 |= 0x400u;
+        root->movieFlags |= 0x400u;
 
     Struct_140d89860_str* snode = (Struct_140d89860_str*)str;
-    if ((snode->unk10 += -1) == 0)
+    if ((snode->refCount += -1) == 0)
         GASStringNode_ReleaseNode(snode);
 }

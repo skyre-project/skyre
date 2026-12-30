@@ -5,7 +5,7 @@ namespace {
 // Struct_1400f5fc0_DAT_1420d4e48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1400f5fc0_DAT_1420d4e48 {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int environmentId;                          // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1400f5fc0_DAT_1420d4e48) == 0x14, "Struct_1400f5fc0_DAT_1420d4e48 layout");
 }
@@ -16,7 +16,7 @@ struct Struct_1400f5fc0_DAT_1420d4e60 {
     unsigned char _pad_0[0x8];
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
+    int environmentId;                          // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1400f5fc0_DAT_1420d4e60) == 0x14, "Struct_1400f5fc0_DAT_1420d4e60 layout");
 }
@@ -42,23 +42,23 @@ extern "C" char DAT_1417b7d90[];
 
 extern "C" int sub_1400f5fc0() {
     BSString_Set_0d710(DAT_1420d4e48, "https://creations.bethesda.net/skyrim", 0);
-    ((Struct_1400f5fc0_DAT_1420d4e48*)DAT_1420d4e48)->unk10 = 1;
+    ((Struct_1400f5fc0_DAT_1420d4e48*)DAT_1420d4e48)->environmentId = 1;
     *(void**)DAT_1420d4e60 = 0;
     *(unsigned*)&((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4e60)->unk08 = 0;
     BSString_Set_0d710(DAT_1420d4e60, "https://dev-site.bnet.run", 0);
-    ((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4e60)->unk10 = 2;
+    ((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4e60)->environmentId = 2;
     *(void**)DAT_1420d4e78 = 0;
     *(unsigned*)&((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4e78)->unk08 = 0;
     BSString_Set_0d710(DAT_1420d4e78, "https://test-site.bnet.run", 0);
-    ((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4e78)->unk10 = 3;
+    ((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4e78)->environmentId = 3;
     *(void**)DAT_1420d4e90 = 0;
     *(unsigned*)&((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4e90)->unk08 = 0;
     BSString_Set_0d710(DAT_1420d4e90, "https://int-creations.bnet.run/skyrim", 0);
-    ((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4e90)->unk10 = 5;
+    ((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4e90)->environmentId = 5;
     *(void**)DAT_1420d4ea8 = 0;
     *(unsigned*)&((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4ea8)->unk08 = 0;
     BSString_Set_0d710(DAT_1420d4ea8, "https://staging-site.bnet.run", 0);
-    ((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4ea8)->unk10 = 6;
+    ((Struct_1400f5fc0_DAT_1420d4e60*)DAT_1420d4ea8)->environmentId = 6;
     *(void**)DAT_1420d4ec0 = 0;
     *(unsigned*)&((Struct_1400f5fc0_DAT_1420d4ec0*)DAT_1420d4ec0)->unk08 = 0;
     BSString_Set_0d710(DAT_1420d4ec0, "https://certb-creations.bethesda.net/skyrim", 0);

@@ -145,13 +145,13 @@ namespace {
 struct Struct_14100d990_result {
     void* texture;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    short unk18;                        // 18
-    short unk1A;                        // 1A
+    unsigned char shaderView[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    short height;                        // 18  src: GUESS (medium)
+    short width;                        // 1A  src: GUESS (medium)
     char unk1C;                         // 1C
-    char unk1D;                         // 1D
+    char format;                         // 1D  src: GUESS (medium)
     short unk1E;                        // 1E
-    int unk20;                          // 20
+    int refCount;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14100d990_result) == 0x28, "Struct_14100d990_result layout");
@@ -159,11 +159,11 @@ static_assert(sizeof(Struct_14100d990_result) == 0x28, "Struct_14100d990_result 
 namespace {
 // Struct_14100d990_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100d990_alloc {
-    long long unk00;                    // 00
+    long long texture;                    // 00  src: GUESS (medium)
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long shaderView;                    // 10  src: GUESS (medium)
     long long unk18;                    // 18
-    int unk20;                          // 20
+    int refCount;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14100d990_alloc) == 0x28, "Struct_14100d990_alloc layout");
@@ -376,20 +376,20 @@ void* BSGraphics__Renderer::CreateRenderTexture(int width /* src: GUESS (low) */
         Struct_14100d990_alloc* alloc /* src: GUESS (medium) */ = (Struct_14100d990_alloc*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
         result = (Struct_14100d990_result*)alloc;
         if (alloc) {
-            alloc->unk00 = 0;
+            alloc->texture = 0;
             alloc->unk08 = 0;
-            alloc->unk10 = 0;
+            alloc->shaderView = 0;
             alloc->unk18 = 0;
-            alloc->unk20 = 0;
+            alloc->refCount = 0;
         } else {
             result = nullptr;
         }
-        result->unk1A = req.a;
-        result->unk18 = req.b;
-        result->unk1D = req.e;
+        result->width = req.a;
+        result->height = req.b;
+        result->format = req.e;
         result->unk1C = 1;
         result->unk1E = 0;
-        result->unk20 = 1;
+        result->refCount = 1;
         result->texture = texture;
         Rec rec /* src: GUESS (medium) */;
         rec.b = 4;
@@ -397,7 +397,7 @@ void* BSGraphics__Renderer::CreateRenderTexture(int width /* src: GUESS (low) */
         rec.a = req.e;
         rec.c = req.c;
         // vtable notify with the record; the result's +0x10 block is the out-param
-        ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(BSGraphics_pDevice, texture, &rec, &result->unk10);
+        ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(BSGraphics_pDevice, texture, &rec, &result->shaderView);
     }
     return result;
 }

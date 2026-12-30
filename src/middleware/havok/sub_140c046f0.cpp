@@ -13,7 +13,7 @@ namespace {
 // Struct_140c046f0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c046f0_a3 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char useShapeFilter[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c046f0_a3) == 0x28, "Struct_140c046f0_a3 layout");
 }
@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_140c046f0_a3) == 0x28, "Struct_140c046f0_a3 layout")
 namespace {
 // Struct_140c046f0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c046f0_v11 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c046f0_v11) == 0x18, "Struct_140c046f0_v11 layout");
 }
@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_140c046f0_v11) == 0x18, "Struct_140c046f0_v11 layout
 namespace {
 // Struct_140c046f0_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c046f0_v19 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c046f0_v19) == 0x18, "Struct_140c046f0_v19 layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_140c046f0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c046f0_Value {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c046f0_Value) == 0x20, "Struct_140c046f0_Value layout");
 }
@@ -57,7 +57,7 @@ struct Struct_140c046f0_result {
     unsigned char _pad_0[0x8];
     long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c046f0_result) == 0x20, "Struct_140c046f0_result layout");
 }
@@ -68,12 +68,12 @@ extern "C" char DAT_1419c09c0[];
 
 extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* broadphase /* src: GUESS (medium) */, __m128i* rayInput /* src: GUESS (medium) */, bhkCollisionFilter* collisionFilter, __int64 a5, __int64 output) {
     Struct_140c046f0_Value* Value = (Struct_140c046f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c046f0_v11* unk08 = (Struct_140c046f0_v11*)Value->unk08;
-    if ((unsigned __int64)unk08 < (unsigned __int64)Value->unk18) {
-        unk08->unk00 = str_TtRayCstCchSim;
+    Struct_140c046f0_v11* unk08 = (Struct_140c046f0_v11*)Value->streamCursor;
+    if ((unsigned __int64)unk08 < (unsigned __int64)Value->streamEnd) {
+        unk08->timerName = str_TtRayCstCchSim;
         unsigned __int64 timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        Value->unk08 = (__int64)&unk08->unk10;
+        Value->streamCursor = (__int64)&unk08->nextCommand;
     }
     __int64 rayFilter = (__int64)collisionFilter + 0x28;
     *(long long*)&self->result = output;
@@ -82,7 +82,7 @@ extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* broadp
     if (!collisionFilter)
         rayFilter = 0;
     *(long long*)&self->filter = rayFilter;
-    if (*((char*)((Struct_140c046f0_a3*)rayInput)->unk20) && collisionFilter)
+    if (*((char*)((Struct_140c046f0_a3*)rayInput)->useShapeFilter) && collisionFilter)
         collectionFilter = (__int64)collisionFilter + 0x20;
     *(long long*)&self->shapeInput.rayShapeCollectionFilter = collectionFilter;
     // retail builds ONE 0x30-byte record at rsp+0x20 and passes its address to the vfunc:
@@ -110,11 +110,11 @@ extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* broadp
     Struct_140c046f0_result* result = (Struct_140c046f0_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c046f0_result* monitorStream = result;
     Struct_140c046f0_v19* timerCommand = (Struct_140c046f0_v19*)result->timerCommand;
-    if ((unsigned __int64)timerCommand < (unsigned __int64)result->unk18) {
-        timerCommand->unk00 = str_Et;
+    if ((unsigned __int64)timerCommand < (unsigned __int64)result->streamEnd) {
+        timerCommand->timerName = str_Et;
         result = (Struct_140c046f0_result*)__rdtsc();
-        timerCommand->unk08 = (unsigned int)(unsigned __int64)result;
-        monitorStream->timerCommand = (__int64)&timerCommand->unk10;
+        timerCommand->timeStamp = (unsigned int)(unsigned __int64)result;
+        monitorStream->timerCommand = (__int64)&timerCommand->nextCommand;
     }
     return (__int64*)result;
 }

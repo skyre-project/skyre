@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1401de0b0_zeroPtr) == 0x10, "Struct_1401de0b0_zeroPt
 namespace {
 // Struct_1401de0b0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401de0b0_src {
-    Struct_1401de0b0_unk00_el* unk00;  // 00
+    Struct_1401de0b0_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -57,9 +57,9 @@ extern "C" char sub_1401de0b0(Struct_1401de0b0_src* src /* src: GUESS (medium) *
     if (dst->size >= srcCount) {
         unsigned i = 0;  // src: GUESS (medium) (loop index for copy)
         if (srcCount) {
-            char* srcPtr = (char*)src->unk00;  // src: GUESS (medium) (source element cursor)
-            char* srcEnd = (char*)(src->unk00)[(size_t)srcCount].unk00;  // src: GUESS (medium) (source end)
-            if ((char*)src->unk00 != srcEnd) {
+            char* srcPtr = (char*)src->entries;  // src: GUESS (medium) (source element cursor)
+            char* srcEnd = (char*)(src->entries)[(size_t)srcCount].unk00;  // src: GUESS (medium) (source end)
+            if ((char*)src->entries != srcEnd) {
                 do {
                     *(__m128i*)((Struct_1401de0b0_unk00_el*)dst->data)[(size_t)i].unk00 = *(__m128i*)srcPtr;
                     i++;
@@ -125,9 +125,9 @@ extern "C" char sub_1401de0b0(Struct_1401de0b0_src* src /* src: GUESS (medium) *
         unsigned j = 0;  // src: GUESS (medium) (loop index for copy)
         unsigned srcCount2 = src->count;  // src: GUESS (medium) (source count)
         if (srcCount2) {
-            char* srcPtr2 = (char*)src->unk00;  // src: GUESS (medium) (source element cursor)
-            char* srcEnd2 = (char*)(src->unk00)[(size_t)srcCount2].unk00;  // src: GUESS (medium) (source end)
-            if ((char*)src->unk00 != srcEnd2) {
+            char* srcPtr2 = (char*)src->entries;  // src: GUESS (medium) (source element cursor)
+            char* srcEnd2 = (char*)(src->entries)[(size_t)srcCount2].unk00;  // src: GUESS (medium) (source end)
+            if ((char*)src->entries != srcEnd2) {
                 do {
                     if (j >= dstCount) {
                         HeapFunctor allocFunctor2((char*)dst);  // src: GUESS (medium) (allocator functor temp)

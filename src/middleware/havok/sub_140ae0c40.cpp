@@ -7,12 +7,12 @@ namespace {
 // Struct_140ae0c40_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae0c40_p {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char name;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x1F];
     void* unk58;                        // 58
-    void* unk60;                        // 60
-    int unk68;                          // 68
-    unsigned int unk6C;                 // 6C
+    void* elements;                        // 60  src: GUESS (medium)
+    int elementCount;                          // 68  src: GUESS (medium)
+    unsigned int elementCapacity;                 // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae0c40_p) == 0x70, "Struct_140ae0c40_p layout");
 }
@@ -25,15 +25,15 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 
 extern "C" void sub_140ae0c40(Obj* self, long long deleteFlags /* src: GUESS (high) */, long long a3, long long a4) {
     Struct_140ae0c40_p* p = (Struct_140ae0c40_p*)self;
-    p->unk68 = 0;
-    if ((int)p->unk6C >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(p->unk60, p->unk6C & 0x3fffffff);
+    p->elementCount = 0;
+    if ((int)p->elementCapacity >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(p->elements, p->elementCapacity & 0x3fffffff);
     }
-    p->unk60 = 0;
-    p->unk6C = 0x80000000u;
+    p->elements = 0;
+    p->elementCapacity = 0x80000000u;
     if (p->unk58)
         hkReferencedObject_RemoveReference((RefObj*)p->unk58);
     p->unk58 = 0;
-    hkStringPtr_dtor(&p->unk38, deleteFlags, 0x80000000u, a4);
+    hkStringPtr_dtor(&p->name, deleteFlags, 0x80000000u, a4);
     return hkbNode_dtor_d1a70(self);
 }

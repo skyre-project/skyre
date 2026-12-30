@@ -15,14 +15,14 @@ namespace {
 // Struct_140d09b20_StringSet_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d09b20_StringSet_h {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char entries[0x8];  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d09b20_StringSet_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d09b20_StringSet_el {
-    void* unk00;                        // 00
+    void* stringNode;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140d09b20_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d09b20_unk08 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashFlags;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d09b20_unk08) == 0x18, "Struct_140d09b20_unk08 layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_140d09b20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d09b20_node {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // +14
-    unsigned int unk18;  // 18
+    unsigned int hashFlags;  // +14  src: GUESS (medium)
+    unsigned int length;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d09b20_node) == 0x1C, "Struct_140d09b20_node layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140d09b20_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d09b20_e {
     unsigned long long index;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long stringNode;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d09b20_e) == 0x10, "Struct_140d09b20_e layout");
 }
@@ -58,10 +58,10 @@ static_assert(sizeof(Struct_140d09b20_e) == 0x10, "Struct_140d09b20_e layout");
 namespace {
 // Struct_140d09b20_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d09b20_n {
-    unsigned long long unk00;           // 00
+    unsigned long long text;           // 00  src: GUESS (medium)
     unsigned long long pFreeStringNodes;           // 08  src: GUESS (medium)
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int refCount;                 // 10  src: GUESS (medium)
+    unsigned int hashFlags;                 // 14  src: GUESS (medium)
     int length;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -80,11 +80,11 @@ extern "C" unsigned long long* sub_140d09b20(GASStringManager* pool, const char*
         Struct_140d09b20_e* e = &((Struct_140d09b20_e*)tbl)[(bucket + 1)];
         unsigned long long idx;
         if (e->index != 0xfffffffffffffffeULL &&
-            (idx = bucket, ((unsigned long long)((Struct_140d09b20_unk08*)e->unk08)->unk14 & tbl->unk08) == bucket)) {
+            (idx = bucket, ((unsigned long long)((Struct_140d09b20_unk08*)e->stringNode)->hashFlags & tbl->unk08) == bucket)) {
             Struct_140d09b20_node* node;
-            while ((node = (Struct_140d09b20_node*)e->unk08,
-                    ((unsigned long long)*(unsigned*)&node->unk14 & tbl->unk08) != bucket) ||
-                   (node->unk18 != len ||
+            while ((node = (Struct_140d09b20_node*)e->stringNode,
+                    ((unsigned long long)*(unsigned*)&node->hashFlags & tbl->unk08) != bucket) ||
+                   (node->length != len ||
                     strncmp((const char*)*(unsigned long long*)node, str, len) != 0)) {
                 idx = e->index;
                 if (idx == 0xffffffffffffffffULL)
@@ -93,8 +93,8 @@ extern "C" unsigned long long* sub_140d09b20(GASStringManager* pool, const char*
                 e = &((Struct_140d09b20_e*)tbl)[(idx + 1)];
             }
             if ((long long)idx >= 0) {
-                node = (Struct_140d09b20_node*)*(unsigned long long**)&((Struct_140d09b20_StringSet_el*)((Struct_140d09b20_StringSet_h*)pool->StringSet)->unk18)[idx].unk00;
-                *(unsigned*)&node->unk14 |= flags;
+                node = (Struct_140d09b20_node*)*(unsigned long long**)&((Struct_140d09b20_StringSet_el*)((Struct_140d09b20_StringSet_h*)pool->StringSet)->entries)[idx].stringNode;
+                *(unsigned*)&node->hashFlags |= flags;
                 return (unsigned long long*)node;
             }
         }
@@ -112,10 +112,10 @@ have:
     unsigned long long* local = (unsigned long long*)n;
     if (n == 0)
         return (unsigned long long*)pool->pEmptyStringNode;
-    n->unk10 = 0;
+    n->refCount = 0;
     n->length = len;
-    n->unk00 = (unsigned long long)str;
-    n->unk14 = h24 | flags | 0x40000000;
+    n->text = (unsigned long long)str;
+    n->hashFlags = h24 | flags | 0x40000000;
     n->pFreeStringNodes = 0;
     GHashSet_GASStringNode_Add_088d0(&pool->StringSet, &pool->StringSet, &local);
     return (unsigned long long*)n;

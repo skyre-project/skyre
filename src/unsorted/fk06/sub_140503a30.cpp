@@ -53,7 +53,7 @@ struct Struct_140503a30_m {
     unsigned char _pad_0[0x10];
     void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140503a30_m) == 0x30, "Struct_140503a30_m layout");
 }
@@ -64,9 +64,9 @@ struct Struct_140503a30_fallback {
     unsigned char _pad_0[0x8];
     void* endMesh;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float posX;                        // 18  src: GUESS (medium)
+    float posY;                        // 1C  src: GUESS (medium)
+    float posZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140503a30_fallback) == 0x28, "Struct_140503a30_fallback layout");
@@ -77,9 +77,9 @@ namespace {
 struct Struct_140503a30_lastElem {
     void* endMesh;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float posX;                        // 10  src: GUESS (medium)
+    float posY;                        // 14  src: GUESS (medium)
+    float posZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140503a30_lastElem) == 0x20, "Struct_140503a30_lastElem layout");
@@ -89,16 +89,16 @@ namespace {
 // Struct_140503a30_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140503a30_obj {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float startX;                        // 10  src: GUESS (medium)
+    float startY;                        // 14  src: GUESS (medium)
+    float startZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x3C];
     float targetX;                        // 58  src: GUESS (low)
     float targetY;                        // 5C  src: GUESS (low)
     float targetZ;                        // 60  src: GUESS (low)
     unsigned char _pad_64[0x9C];
-    float unk100;                       // 100
-    float unk104;                       // 104
+    float innerRadius;                       // 100  src: GUESS (low)
+    float outerRadius;                       // 104  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140503a30_obj) == 0x108, "Struct_140503a30_obj layout");
 }
@@ -252,8 +252,8 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* pathRequest /* src: GUESS 
     uint16_t triIdx = 0xFFFF;
     if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&pathRequest->outObj->unk10, &meshRef.p, &triIdx)) {
         Struct_140503a30_obj* obj = (Struct_140503a30_obj*)pathRequest->outObj;
-        float radius = (obj->unk104 + obj->unk100) * kFloat_0p5_copy3;
-        float* pos1 = &obj->unk10;
+        float radius = (obj->outerRadius + obj->innerRadius) * kFloat_0p5_copy3;
+        float* pos1 = &obj->startX;
         float targetX = obj->targetX;
         float targetY = obj->targetY;
         float targetZ = obj->targetZ;
@@ -304,7 +304,7 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* pathRequest /* src: GUESS 
                 node.mesh = (char*)m;
                 node.tri = triIdx;
 
-                uint16_t* triPtr = (uint16_t*)((char*)m->unk28 + ((size_t)triIdx << 4));
+                uint16_t* triPtr = (uint16_t*)((char*)m->triangles + ((size_t)triIdx << 4));
                 float* verts = (float*)m->verts;
                 size_t vertexIndexA = (size_t)triPtr[0] * 3;
                 size_t vertexIndexB = (size_t)triPtr[1] * 3;
@@ -319,9 +319,9 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* pathRequest /* src: GUESS 
 
                 Struct_140503a30_obj* curObj = (Struct_140503a30_obj*)pathRequest->outObj;
                 Vec3 startPos;
-                startPos.x = curObj->unk10;
-                startPos.y = curObj->unk14;
-                startPos.z = curObj->unk18;
+                startPos.x = curObj->startX;
+                startPos.y = curObj->startY;
+                startPos.z = curObj->startZ;
 
                 if (!BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)originGuard.buf))
                     originGuard.flag |= 2;
@@ -353,9 +353,9 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* pathRequest /* src: GUESS 
                 if (NavMeshSearchMaxCost_BuildNodePath((char*)searchGuard.q, (uint64_t*)&node, (char*)originGuard.buf, (char*)&arr48.a, (char*)&arr53.a)) {
                     Struct_140503a30_lastElem* lastElem = (Struct_140503a30_lastElem*)((char*)arr48.a.data + ((size_t)(arr48.a.size - 1) << 5));
                     endMesh = (char*)lastElem->endMesh;
-                    ex = lastElem->unk10;
-                    ey = lastElem->unk14;
-                    ez = lastElem->unk18;
+                    ex = lastElem->posX;
+                    ey = lastElem->posY;
+                    ez = lastElem->posZ;
                     if (!(originGuard.flag & 2)) {
                         ex = hitPos.x;
                         ey = hitPos.y;
@@ -364,9 +364,9 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* pathRequest /* src: GUESS 
                 } else if (arr48.a.size != 0) {
                     Struct_140503a30_fallback* fallback = (Struct_140503a30_fallback*)searchGuard.ptr198;
                     endMesh = (char*)fallback->endMesh;
-                    ex = fallback->unk18;
-                    ey = fallback->unk1C;
-                    ez = fallback->unk20;
+                    ex = fallback->posX;
+                    ey = fallback->posY;
+                    ez = fallback->posZ;
                 } else {
                     checkRange = false;
                     Struct_140503a30_o* o = (Struct_140503a30_o*)pathRequest->outObj;

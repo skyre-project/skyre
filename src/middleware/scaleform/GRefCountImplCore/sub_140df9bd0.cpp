@@ -6,7 +6,7 @@ namespace {
 // Struct_140df9bd0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140df9bd0_self_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char values[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140df9bd0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140df9bd0_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_140df9bd0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df9bd0_v14 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char nameChars[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df9bd0_v14) == 0x10, "Struct_140df9bd0_v14 layout");
 }
@@ -77,11 +77,11 @@ namespace {
 // Struct_140df9bd0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df9bd0_rec {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int fontFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long fontName;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    Struct_140df9bd0_rec_unk30* unk30;  // 30
+    Struct_140df9bd0_rec_unk30* font;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9bd0_rec) == 0x38, "Struct_140df9bd0_rec layout");
 }
@@ -89,9 +89,9 @@ static_assert(sizeof(Struct_140df9bd0_rec) == 0x38, "Struct_140df9bd0_rec layout
 namespace {
 // Struct_140df9bd0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df9bd0_v10 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    Struct_140df9bd0_rec* unk10;        // 10
+    long long nextInChain;                    // 00  src: GUESS (medium)
+    long long hashValue;                    // 08  src: GUESS (medium)
+    Struct_140df9bd0_rec* fontRecord;        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9bd0_v10) == 0x18, "Struct_140df9bd0_v10 layout");
 }
@@ -101,7 +101,7 @@ namespace {
 struct Struct_140df9bd0_v13 {
     Struct_140df9bd0_unk00* unk00;  // 00
     unsigned char _pad_8[0x14];
-    unsigned int unk1C;  // 1C
+    unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df9bd0_v13) == 0x20, "Struct_140df9bd0_v13 layout");
 }
@@ -116,32 +116,32 @@ extern "C" void* sub_140df9bd0(void* self, Struct_140df9bd0_a2* key /* src: GUES
     unsigned long long len = 0xFFFFFFFFFFFFFFFFull;
     do { ++len; } while (name[len]);
     unsigned int flags = key->flags;
-    unsigned long long idx = ((Struct_140df9bd0_self*)(*(char**)self))->unk08 &
+    unsigned long long idx = ((Struct_140df9bd0_self*)(*(char**)self))->sizeMask &
                              (GString_BernsteinHashFunctionCIS(name, len, 0x1505) ^ (flags & 3));
     long long unk00 = idx;
     Struct_140df9bd0_v10* slot = (Struct_140df9bd0_v10*)&((Struct_140df9bd0_self_el*)(*(char**)self))[idx].unk10[0];
-    if (slot->unk00 == (long long)0xFFFFFFFFFFFFFFFEull || (unsigned long long)slot->unk08 != idx)
+    if (slot->nextInChain == (long long)0xFFFFFFFFFFFFFFFEull || (unsigned long long)slot->hashValue != idx)
         return 0;
     for (;;) {
-        if ((unsigned long long)slot->unk08 == idx) {
+        if ((unsigned long long)slot->hashValue == idx) {
             int styleMask = 3;
-            Struct_140df9bd0_rec* rec = slot->unk10;
+            Struct_140df9bd0_rec* rec = slot->fontRecord;
             if ((flags & 0x300) != 0) styleMask = 0x303;
-            Struct_140df9bd0_v13* unk18 = rec->unk30->unk18;
-            if (((rec->unk10 | unk18->unk1C) & ((flags & 0x10) | styleMask)) == (flags & 0x313)) {
-                Struct_140df9bd0_v14* nameNode = (Struct_140df9bd0_v14*)(rec->unk18 & 0xFFFFFFFFFFFFFFFCull);
+            Struct_140df9bd0_v13* unk18 = rec->font->unk18;
+            if (((rec->fontFlags | unk18->fontFlags) & ((flags & 0x10) | styleMask)) == (flags & 0x313)) {
+                Struct_140df9bd0_v14* nameNode = (Struct_140df9bd0_v14*)(rec->fontName & 0xFFFFFFFFFFFFFFFCull);
                 const char* candidateName = (*(unsigned long long*)nameNode & 0x7FFFFFFFFFFFFFFFull) != 0
-                                      ? (const char*)&nameNode->unk0C
+                                      ? (const char*)&nameNode->nameChars
                                       : (const char*)(*(void* (**)(void*))(unk18->unk00)->unk78)(unk18);
                 if (((int (*)(const char*, const char*))GString_CompareNoCase)(candidateName, name) == 0)
                     break;
             }
         }
-        unk00 = slot->unk00;
+        unk00 = slot->nextInChain;
         if ((unsigned long long)unk00 == 0xFFFFFFFFFFFFFFFFull) return 0;
         slot = (Struct_140df9bd0_v10*)&((Struct_140df9bd0_self_el*)(*(char**)self))[(unsigned long long)unk00].unk10[0];
     }
     if (unk00 >= 0)
-        return (char*)&((Struct_140df9bd0_self_el_b*)((Struct_140df9bd0_self_h*)(*(void**)self))->unk20)[(unsigned long long)unk00];
+        return (char*)&((Struct_140df9bd0_self_el_b*)((Struct_140df9bd0_self_h*)(*(void**)self))->values)[(unsigned long long)unk00];
     return 0;
 }

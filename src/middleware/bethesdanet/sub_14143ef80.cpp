@@ -9,26 +9,26 @@ namespace {
 // the response object read here; src: SHAPE (unk<offset>)
 struct Struct_14143ef80_response {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C  // src: GUESS (confidence: medium) (HTTP status, first argument of sub_1413406c0)
-    unsigned int unk10;                 // 10  // src: GUESS (confidence: medium) (error code)
+    unsigned int status;                 // 0C  // src: GUESS (confidence: medium) (HTTP status, first argument of sub_1413406c0); name src: GUESS (medium)
+    unsigned int errorCode;                 // 10  // src: GUESS (confidence: medium) (error code); name src: GUESS (medium)
     unsigned char _pad_14[0x1E30 - 0x14];
-    void* unk1E30;  // 1E30  // src: GUESS (confidence: low) (error body)
+    void* errorBody;  // 1E30  // src: GUESS (confidence: low) (error body); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143ef80_response) == 0x1E38, "Struct_14143ef80_response layout");
-static_assert(offsetof(Struct_14143ef80_response, unk1E30) == 0x1E30, "unk1E30");
+static_assert(offsetof(Struct_14143ef80_response, errorBody) == 0x1E30, "unk1E30");
 
 // the pending request the parsed data is attached to; src: SHAPE (unk<offset>)
 struct Struct_14143ef80_pending {
     unsigned char _pad_0[0x80];
     void* list;                        // 80  // src: GUESS (confidence: medium) (converted data); name src: GUESS (low)
     void (*unk88)(void*);               // 88  // src: GUESS (confidence: medium) (deleter of unk80)
-    unsigned long long unk90;           // 90  // src: GUESS (confidence: medium) (result code)
+    unsigned long long resultCode;           // 90  // src: GUESS (confidence: medium) (result code); name src: GUESS (medium)
     unsigned char _pad_98[0x4C8 - 0x98];
-    unsigned char unk4C8;  // 4C8  // src: GUESS (confidence: low) (has data)
+    unsigned char hasResult;  // 4C8  // src: GUESS (confidence: low) (has data); name src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14143ef80_pending) == 0x4D0, "Struct_14143ef80_pending layout");
-static_assert(offsetof(Struct_14143ef80_pending, unk4C8) == 0x4C8, "unk4C8");
+static_assert(offsetof(Struct_14143ef80_pending, hasResult) == 0x4C8, "unk4C8");
 
 struct Struct_14143ef80_self;
 
@@ -51,8 +51,8 @@ static_assert(offsetof(Struct_14143ef80_self, unk23028) == 0x23028, "unk23028");
 
 // the returned owning pointer: object plus deleter; src: SHAPE
 struct Struct_14143ef80_result {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* operation;                        // 00  src: GUESS (medium)
+    void* operationDeleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143ef80_result) == 0x10, "Struct_14143ef80_result layout");
 
@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_14143ef80_list) == 0x310, "Struct_14143ef80_list lay
 // the error record the converter fills; src: SHAPE
 struct Struct_14143ef80_parseError {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long textLength;           // 08  src: GUESS (low)
     char text[512];                     // 10  // src: GUESS (confidence: medium) (passed to the error text slot)
 };
 static_assert(sizeof(Struct_14143ef80_parseError) == 0x210, "Struct_14143ef80_parseError layout");
@@ -107,7 +107,7 @@ extern "C" Struct_14143ef80_result* sub_14143ef80(Struct_14143ef80_self* self /*
                                                   Struct_14143ef80_result* result /* src: GUESS (high) */,
                                                   Struct_14143ef80_response* response /* src: GUESS (high) */) {
     sub_14143e530(self, response);
-    const unsigned long long status = bnet_CommerceResultFromHttpStatus(response->unk0C, response->unk10, response->unk1E30);
+    const unsigned long long status = bnet_CommerceResultFromHttpStatus(response->status, response->errorCode, response->errorBody);
 
     if (bnet_HttpResponse_HasError(response)) {
         self->vtbl->unk20(self, result, status);
@@ -135,7 +135,7 @@ extern "C" Struct_14143ef80_result* sub_14143ef80(Struct_14143ef80_self* self /*
 
     unsigned long long errorCode = 0;
     Struct_14143ef80_parseError parseError;
-    parseError.unk08 = 0;
+    parseError.textLength = 0;
     parseError.text[0] = 0;
     Struct_14143ef80_convert context;
     context.name = "ConvertUserItemList";
@@ -159,13 +159,13 @@ extern "C" Struct_14143ef80_result* sub_14143ef80(Struct_14143ef80_self* self /*
     pending->list = list;
     if (oldDeleter)
         oldDeleter(oldData);
-    pending->unk4C8 = 1;
-    self->unk23028->unk90 = status;
+    pending->hasResult = 1;
+    self->unk23028->resultCode = status;
 
     Struct_14143ef80_pending* taken = self->unk23028;
     self->unk23028 = nullptr;
-    result->unk00 = taken;
-    result->unk08 = (void*)bnet_DeleteObject_09e30;
+    result->operation = taken;
+    result->operationDeleter = (void*)bnet_DeleteObject_09e30;
     // the emptied holder's destructor still runs the old deleter, on null
     if (oldDeleter)
         oldDeleter(nullptr);

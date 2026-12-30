@@ -128,9 +128,9 @@ struct Opaque_140fd99a0_removedValue;
 namespace {
 // Struct_140fd99a0_chainEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd99a0_chainEnd {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* removedValue;                        // 08  src: GUESS (low)
-    Struct_140fd99a0_chainEnd* unk10;   // 10
+    Struct_140fd99a0_chainEnd* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd99a0_chainEnd) == 0x18, "Struct_140fd99a0_chainEnd layout");
 }
@@ -418,34 +418,34 @@ void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: 
         if (table) {
             unsigned int bucket = hash & (self->visibilityMap.capacity - 1);  // src: GUESS (medium) bucket index, mask is size-1
             Struct_140fd99a0_chainEnd* node = (Struct_140fd99a0_chainEnd*)(table + (unsigned long long)bucket * 0x18);  // src: GUESS (medium) first node in bucket
-            if (node->unk10) {
+            if (node->next) {
                 Struct_140fd99a0_chainEnd* prev = 0;  // src: GUESS (medium) node before the current one
-                while (node->unk00 != key) {
+                while (node->key != key) {
                     prev = node;
-                    node = node->unk10;
+                    node = node->next;
                     if ((char*)node == (char*)self->visibilityMap.sentinel)
                         goto done;
                 }
                 removedValue = (Opaque_140fd99a0_removedValue*)node->removedValue;
-                Struct_140fd99a0_chainEnd* next = node->unk10;  // src: GUESS (medium) successor of the removed node
+                Struct_140fd99a0_chainEnd* next = node->next;  // src: GUESS (medium) successor of the removed node
                 char* chainEnd = (char*)self->visibilityMap.sentinel;  // src: GUESS (medium) chain sentinel
                 if ((char*)next == chainEnd) {
                     if (prev)
-                        *(char**)&prev->unk10 = chainEnd;
-                    node->unk10 = 0;
+                        *(char**)&prev->next = chainEnd;
+                    node->next = 0;
                 } else {
-                    node->unk10 = 0;
+                    node->next = 0;
                     if (next) {
                         _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((__m128i*)next));
-                        node->unk10 = next->unk10;
+                        node->next = next->next;
                     } else {
-                        node->unk00 = 0;
+                        node->key = 0;
                         node->removedValue = 0;
-                        node->unk10 = 0;
+                        node->next = 0;
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();
                     }
-                    next->unk10 = 0;
+                    next->next = 0;
                 }
                 ++self->visibilityMap.free;
             }

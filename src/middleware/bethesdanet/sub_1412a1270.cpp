@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_1412a1270_a2) == 0x30, "Struct_1412a1270_a2 layout")
 namespace {
 // Struct_1412a1270_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a1270_s {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long chars;           // 00  src: GUESS (medium)
+    unsigned int length;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412a1270_s) == 0x10, "Struct_1412a1270_s layout");
@@ -51,8 +51,8 @@ extern "C" void* sub_1412a1270(Struct_1412a1270_a1* dest /* src: GUESS (medium) 
     dest->unk08 = other->unk08;
     dest->unk10 = other->unk10;
     Struct_1412a1270_s* s = (Struct_1412a1270_s*)&dest->unk18;
-    s->unk00 = 0;
-    s->unk08 = 0;
+    s->chars = 0;
+    s->length = 0;
     char* src = other->unk18;
     char* d = str_Empty_19;
     if (src)

@@ -21,7 +21,7 @@ struct Struct_141124570_pending {
     int unk0C;                          // 0C  // src: GUESS (confidence: low) (count of moved entities, added on each move)
     int unk10;                          // 10  // src: GUESS (confidence: low) (count of moved entities, added on each move)
     unsigned char _pad_14[0x74];
-    Struct_141124570_entity** unk88;    // 88  pending entities
+    Struct_141124570_entity** entities;    // 88  pending entities  src: GUESS (medium)
     int count;                          // 90  number of pending entities  src: GUESS (low)
     int capFlags;                          // 94  capacity; bit 31 set = the array is not owned (hkArray flag)  src: GUESS (low)
 };
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_141124570_pending) == 0x98, "Struct_141124570_pendin
 // Struct_141124570_islandList: the entity list of the island a taken job works on; src: SHAPE (hkArray at 40, class not known)
 struct Struct_141124570_islandList {
     unsigned char _pad_0[0x40];
-    Struct_141124570_entity** unk40;    // 40  entity array
-    int unk48;                          // 48  entity count
-    int unk4C;                          // 4C  capacity; low 30 bits, flags in the top bits
+    Struct_141124570_entity** entities;    // 40  entity array  src: GUESS (medium)
+    int entityCount;                          // 48  entity count  src: GUESS (medium)
+    int entityCapacityAndFlags;                          // 4C  capacity; low 30 bits, flags in the top bits  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141124570_islandList) == 0x50, "Struct_141124570_islandList layout");
 
@@ -46,12 +46,12 @@ static_assert(sizeof(Struct_141124570_work) == 0x28, "Struct_141124570_work layo
 // Struct_141124570_job: the 0xC job, as this function uses it; src: SHAPE (known prefix, class not known)
 struct Struct_141124570_job {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10  // src: GUESS (confidence: low) (counter, copied from the active islands, stepped up when idle)
+    unsigned short islandIndex;  // 10  // src: GUESS (confidence: low) (counter, copied from the active islands, stepped up when idle); name src: GUESS (low)
     unsigned char _pad_12[0x6];
-    Struct_141124570_work* unk18;       // 18  (taken job) work record
+    Struct_141124570_work* workRecord;       // 18  (taken job) work record  src: GUESS (medium)
     Struct_141124570_pending* pending;    // 20  (job) pending entities  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned short unk30;  // 30  // src: GUESS (confidence: low) (steps left)
+    unsigned short remainingSteps;  // 30  // src: GUESS (confidence: low) (steps left); name src: GUESS (medium)
     unsigned char _pad_32[0x6];
 };
 static_assert(sizeof(Struct_141124570_job) == 0x38, "Struct_141124570_job layout");
@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_141124570_job) == 0x38, "Struct_141124570_job layout
 // Struct_141124570_islands: the active islands record; src: SHAPE (known prefix, class not known)
 struct Struct_141124570_islands {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short firstIslandIndex;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_141124570_islands) == 0x10, "Struct_141124570_islands layout");
@@ -68,11 +68,11 @@ typedef void (*HeapFreeFn)(void* allocator, void* block, unsigned int bytes);  /
 
 // Appends one entity to the island list, stamping its index; grows the array when it is full. src: GUESS (confidence: low) (name)
 __forceinline void AppendEntity(Struct_141124570_islandList* list, Struct_141124570_entity* entity) {
-    entity->unk2C = list->unk48;
-    if (list->unk48 == (list->unk4C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &list->unk40, 8);
-    list->unk40[list->unk48] = entity;
-    ++list->unk48;
+    entity->unk2C = list->entityCount;
+    if (list->entityCount == (list->entityCapacityAndFlags & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &list->entities, 8);
+    list->entities[list->entityCount] = entity;
+    ++list->entityCount;
 }
 }  // namespace
 
@@ -84,32 +84,32 @@ extern "C" int sub_141124570(Struct_141124570_job* job /* src: GUESS (high) */,
         const int count = pending->count;
         pending->unk0C += count;
         pending->unk10 += count;
-        job->unk10 = activeIslands->unk08;
-        job->unk30 = count;
+        job->islandIndex = activeIslands->firstIslandIndex;
+        job->remainingSteps = count;
 
-        Struct_141124570_islandList* list = taken->unk18->unk20;
+        Struct_141124570_islandList* list = taken->workRecord->unk20;
         for (int i = 0; i < count; ++i)
-            AppendEntity(list, pending->unk88[i]);
+            AppendEntity(list, pending->entities[i]);
 
         // Release the pending array: it is freed unless the array is not owned.
         const int capFlags = pending->capFlags;
         pending->count = 0;
         if (capFlags >= 0) {
             void** vtable = *(void***)&hkContainerHeapAllocator_s_alloc;
-            ((HeapFreeFn)vtable[4])(&hkContainerHeapAllocator_s_alloc, pending->unk88,
+            ((HeapFreeFn)vtable[4])(&hkContainerHeapAllocator_s_alloc, pending->entities,
                                     static_cast<unsigned int>(capFlags & 0x3FFFFFFF) << 3);
         }
-        pending->unk88 = nullptr;
+        pending->entities = nullptr;
         pending->capFlags = 0x80000000u;
         return 1;
     }
 
     // Nothing pending: take one step of the job, if it has any left.
-    const unsigned short steps = job->unk30;
+    const unsigned short steps = job->remainingSteps;
     if (steps <= 1)
         return 0;
-    ++job->unk10;
-    job->unk30 = steps - 1;
-    taken->unk30 = 1;
+    ++job->islandIndex;
+    job->remainingSteps = steps - 1;
+    taken->remainingSteps = 1;
     return 1;
 }

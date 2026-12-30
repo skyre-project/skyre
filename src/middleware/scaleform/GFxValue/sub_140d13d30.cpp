@@ -40,7 +40,7 @@ namespace {
 // Struct_140d13d30_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d13d30_table_el {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;                // 20
+    unsigned char valueType;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0xF];         // 21
 };
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140d13d30_table_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d13d30_table_el_b {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];  // 20
+    unsigned char memberValue[0x10];  // 20  src: GUESS (medium)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_140d13d30_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d13d30_tls {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initEpoch;  // 2A08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13d30_tls) == 0x2A0C, "Struct_140d13d30_tls layout");
 }
@@ -75,9 +75,9 @@ namespace {
 // Struct_140d13d30_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13d30_obj {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    unsigned char unk38[0x28];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk60;                // 60
+    char* prototype;                        // 30  src: GUESS (medium)
+    unsigned char members[0x28];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasProperties;                // 60  src: GUESS (medium)
     unsigned char _pad_61[0x7];
 };
 static_assert(sizeof(Struct_140d13d30_obj) == 0x68, "Struct_140d13d30_obj layout");
@@ -87,9 +87,9 @@ namespace {
 // Struct_140d13d30_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d13d30_v28 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8C];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d13d30_v28) == 0xA0, "Struct_140d13d30_v28 layout");
 }
@@ -116,11 +116,11 @@ namespace {
 // Struct_140d13d30_ctxObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d13d30_ctxObj {
     unsigned char _pad_0[0x280];
-    Struct_140d13d30_ctxObj_unk280* unk280;  // 280
+    Struct_140d13d30_ctxObj_unk280* protoName;  // 280  src: GUESS (medium)
     unsigned char _pad_288[0x18];
-    Struct_140d13d30_ctxObj_unk2A0* unk2A0;  // 2A0
+    Struct_140d13d30_ctxObj_unk2A0* resolveName;  // 2A0  src: GUESS (medium)
     unsigned char _pad_2A8[0x98];
-    long long unk340;  // 340
+    long long constructorName;  // 340  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d13d30_ctxObj) == 0x348, "Struct_140d13d30_ctxObj layout");
 }
@@ -227,7 +227,7 @@ extern "C" char sub_140d13d30(GASObject* owner /* src: GUESS (medium) */, GASEnv
     // one-time static init guard (registers the member-table destructor)
     {
         Struct_140d13d30_tls* tls = (Struct_140d13d30_tls*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        if (GASObject_SetMember_guard > tls->unk2A08) {
+        if (GASObject_SetMember_guard > tls->initEpoch) {
             crt_Init_thread_header(&GASObject_SetMember_guard);
             if (GASObject_SetMember_guard == -1) {
                 crt_atexit(GASValue_Destroy_GASValue_On);
@@ -240,12 +240,12 @@ extern "C" char sub_140d13d30(GASObject* owner /* src: GUESS (medium) */, GASEnv
     findRec(&rec52, (char*)environment, (char*)&owner->unk18, (long long*)a3);
     long long recIndex;
     if (!recValid(rec52)) {
-        for (Struct_140d13d30_obj* obj = (Struct_140d13d30_obj*)*(char**)&owner->RefCount; obj; obj = (Struct_140d13d30_obj*)obj->unk30) {
-            if (obj->unk60) {
+        for (Struct_140d13d30_obj* obj = (Struct_140d13d30_obj*)*(char**)&owner->RefCount; obj; obj = (Struct_140d13d30_obj*)obj->prototype) {
+            if (obj->hasProperties) {
                 Rec rec54;
-                findRec(&rec54, (char*)environment, (char*)&obj->unk38, (long long*)a3);
+                findRec(&rec54, (char*)environment, (char*)&obj->members, (long long*)a3);
                 if (recValid(rec54)) {
-                    if (((Struct_140d13d30_table_el*)(*(char**)rec54.table))[rec54.idx].unk20 == 9)
+                    if (((Struct_140d13d30_table_el*)(*(char**)rec54.table))[rec54.idx].valueType == 9)
                         rec52 = rec54;
                     break;
                 }
@@ -259,7 +259,7 @@ extern "C" char sub_140d13d30(GASObject* owner /* src: GUESS (medium) */, GASEnv
         valueSlot = 0;
         flag63 = propFlags->Flags;
     } else {
-        valueSlot = (char*)&((Struct_140d13d30_table_el_b*)(*(char**)rec52.table))[recIndex].unk20[0];
+        valueSlot = (char*)&((Struct_140d13d30_table_el_b*)(*(char**)rec52.table))[recIndex].memberValue[0];
         flag63 = valueSlot[1];
         if (*valueSlot == 9) {
             char heldCopy[88];
@@ -267,8 +267,8 @@ extern "C" char sub_140d13d30(GASObject* owner /* src: GUESS (medium) */, GASEnv
             char* base = (char*)owner - 0x20;
             Struct_140d13d30_v28* charNode = (Struct_140d13d30_v28*)(*(char* (**)(char*))(*(char**)base + 0x38))(base);
             if (charNode) {
-                receiver = (char*)&charNode->unk98;
-                ++charNode->unk08;
+                receiver = (char*)&charNode->objectInterface;
+                ++charNode->refCount;
             } else if ((char*)owner != (char*)0x20) {
                 receiver = (char*)owner;
             }
@@ -309,19 +309,19 @@ extern "C" char sub_140d13d30(GASObject* owner /* src: GUESS (medium) */, GASEnv
                 nameNode = a3->pNode;
             }
             long long h = (long long)nameNode->pLower;
-            if (ctxObj->unk280->unk08 == h)
+            if (ctxObj->protoName->unk08 == h)
                 which = 1;
-            else if (ctxObj->unk2A0->unk08 == h)
+            else if (ctxObj->resolveName->unk08 == h)
                 which = 2;
             else
-                special = (long long)nameNode == ctxObj->unk340;
+                special = (long long)nameNode == ctxObj->constructorName;
         } else {
-            if ((long long)nameNode == (long long)ctxObj->unk280)
+            if ((long long)nameNode == (long long)ctxObj->protoName)
                 which = 1;
-            else if ((long long)nameNode == (long long)ctxObj->unk2A0)
+            else if ((long long)nameNode == (long long)ctxObj->resolveName)
                 which = 2;
             else
-                special = (long long)nameNode == ctxObj->unk340;
+                special = (long long)nameNode == ctxObj->constructorName;
         }
         if (which == 1) {
             if ((char)newVal->T != 10) {

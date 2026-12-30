@@ -25,7 +25,7 @@ struct Struct_1414bb2c0_result {
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* scrapHeap;                        // 20  src: GUESS (medium)
     unsigned long long unk28;           // 28
 };
 static_assert(sizeof(Struct_1414bb2c0_result) == 0x30, "Struct_1414bb2c0_result layout");
@@ -35,9 +35,9 @@ namespace {
 // Struct_1414bb2c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bb2c0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* type;  // 08  src: GUESS (low) (field of BSScript__Object)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long lockStructure;  // 18  src: GUESS (low) (field of BSScript__Object)
 };
 static_assert(sizeof(Struct_1414bb2c0_entry) == 0x20, "Struct_1414bb2c0_entry layout");
 }
@@ -168,12 +168,12 @@ void BSScript__Internal__VirtualMachine::ProcessPendingObjects(float budgetScale
                     releaseObj(prevObj);
             }
             if (obj) {
-                if (obj->unk18 & ~1ull) {
+                if (obj->lockStructure & ~1ull) {
                     ++index;
                 } else {
                     void* typeInfo = BSScript_Object_GetHandle(obj);
                     BSScript__ObjectTypeInfo* holder = 0;  // src: GUESS (medium) (refcounted block from obj+8)
-                    BSScript__ObjectTypeInfo* refPtr = (BSScript__ObjectTypeInfo*)obj->unk08;  // src: GUESS (medium) (refcount block)
+                    BSScript__ObjectTypeInfo* refPtr = (BSScript__ObjectTypeInfo*)obj->type;  // src: GUESS (medium) (refcount block)
                     if (refPtr) {
                         holder = refPtr;
                         _InterlockedIncrement((volatile long*)refPtr);
@@ -184,7 +184,7 @@ void BSScript__Internal__VirtualMachine::ProcessPendingObjects(float budgetScale
                     ((Struct_1414bb2c0_result*)result)->unk18 = g_ObjectBindPolicy_DispatchEvent_data;
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-                    ((Struct_1414bb2c0_result*)result)->unk20 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+                    ((Struct_1414bb2c0_result*)result)->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
                     ((Struct_1414bb2c0_result*)result)->unk28 = 0;
                     int outValue = 0;  // src: GUESS (low) (out parameter of sub_141488850)
                     BSScript_ObjectBindPolicy_GetInitialPropertyValues(self_->objectBindPolicy, typeInfo, &holder->name, result, &outValue);

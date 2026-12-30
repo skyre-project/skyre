@@ -6,7 +6,7 @@ namespace {
 // Struct_140665ba0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140665ba0_node_2 {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float localTransform;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140665ba0_node_2) == 0x4C, "Struct_140665ba0_node_2 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140665ba0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140665ba0_node {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140665ba0_node) == 0x38, "Struct_140665ba0_node layout");
 }
@@ -53,7 +53,7 @@ extern "C" bool sub_140665ba0(char* listEnd /* src: GUESS (medium) */, char* lis
         for (;;) {
             if (!node) break;
             // Compute the transform for this node and copy its 0x34 bytes into dst.
-            Struct_140665ba0_src* src = (Struct_140665ba0_src*)NiTransform_times(dst, xform, &((Struct_140665ba0_node_2*)node)->unk48);  // src: GUESS (low)
+            Struct_140665ba0_src* src = (Struct_140665ba0_src*)NiTransform_times(dst, xform, &((Struct_140665ba0_node_2*)node)->localTransform);  // src: GUESS (low)
             _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((__m128i*)src));
             _mm_storeu_si128((__m128i*)((Struct_140665ba0_dst*)dst)->unk10, _mm_loadu_si128((__m128i*)&src->unk10));
             dst->unk20 = src->unk20;
@@ -61,7 +61,7 @@ extern "C" bool sub_140665ba0(char* listEnd /* src: GUESS (medium) */, char* lis
             dst->unk28 = src->unk28;
             dst->unk2C = src->unk2C;
             dst->unk30 = src->unk30;
-            node = (Struct_140665ba0_node*)node->unk30;  // next link in the list
+            node = (Struct_140665ba0_node*)node->parent;  // next link in the list
             if ((char*)node == listEnd) break;
         }
     }

@@ -17,14 +17,14 @@ static_assert(sizeof(Struct_14122e8c0_unk08_el) == 0xC, "Struct_14122e8c0_unk08_
 namespace {
 // Struct_14122e8c0_polyline: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14122e8c0_polyline {
-    unsigned long long unk00;           // 00
-    Struct_14122e8c0_unk08_el* unk08;   // 08
-    unsigned int unk10;                 // 10
+    unsigned long long scrapHeap;           // 00  src: GUESS (low)
+    Struct_14122e8c0_unk08_el* points;   // 08  src: GUESS (medium)
+    unsigned int pointCapacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned pointCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* follower;                        // 20  src: GUESS (low)
-    float unk28;                        // 28
+    float startParameter;                        // 28  src: GUESS (medium)
     float length;                        // 2C  src: GUESS (low)
     float spacing;                        // 30  src: GUESS (low)
     char unk34;                         // 34
@@ -56,32 +56,32 @@ extern "C" char* sub_14122e8c0(Struct_14122e8c0_polyline* polyline /* src: GUESS
     float spacing = stepSize;  // src: GUESS (medium)
     long long segments = fabsf(length) / stepSize;  // src: GUESS (medium)
     // reset the scrap-array header (data, capacity, count) before reserving
-    polyline->unk00 = 0;
-    polyline->unk08 = 0;
-    polyline->unk10 = 0;
-    BSTArrayBase_ctor((char*)&polyline->unk18);  // src: GUESS (low)
+    polyline->scrapHeap = 0;
+    polyline->points = 0;
+    polyline->pointCapacity = 0;
+    BSTArrayBase_ctor((char*)&polyline->pointCount);  // src: GUESS (low)
     AllocFunctor allocA;  // src: GUESS (medium)
     allocA.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocA.owner = polyline;
-    BSTArrayBase_InitialReserve(&polyline->unk18, (void***)&allocA, segments + 2, 0xC);  // src: GUESS (low)
+    BSTArrayBase_InitialReserve(&polyline->pointCount, (void***)&allocA, segments + 2, 0xC);  // src: GUESS (low)
     allocA.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
     polyline->follower = follower;
-    polyline->unk28 = startParam;
+    polyline->startParameter = startParam;
     polyline->length = length;
     polyline->spacing = spacing;
     polyline->unk34 = 0;
     AllocFunctor allocB;  // src: GUESS (medium)
     allocB.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     allocB.owner = polyline;
-    unsigned slot = BSTArrayBase_AddUninitialized(&polyline->unk18, (IAllocatorFunctor*)&allocB, polyline->unk10, 0xC);  // src: GUESS (medium)
+    unsigned slot = BSTArrayBase_AddUninitialized(&polyline->pointCount, (IAllocatorFunctor*)&allocB, polyline->pointCapacity, 0xC);  // src: GUESS (medium)
     allocB.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slot != 0xFFFFFFFFu) {
         // 12-byte float3 entry: zero the first sample at the reserved slot
-        char* data = (char*)polyline->unk08;  // src: GUESS (low)
+        char* data = (char*)polyline->points;  // src: GUESS (low)
         *(unsigned long long*)&((unsigned(*)[3])data)[slot] = 0;
         ((unsigned(*)[3])data)[slot][2] = 0;
     }
-    BSPathingSolution_ComputeLocationFromParameter(polyline->follower, startParam, (float*)(polyline->unk08)[slot].unk00);  // src: GUESS (low)
+    BSPathingSolution_ComputeLocationFromParameter(polyline->follower, startParam, (float*)(polyline->points)[slot].unk00);  // src: GUESS (low)
     stepSize = startParam;
     unsigned count = segments + 1;  // src: GUESS (medium)
     if (count != 0) {
@@ -90,14 +90,14 @@ extern "C" char* sub_14122e8c0(Struct_14122e8c0_polyline* polyline /* src: GUESS
         do {
             allocB.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             allocB.owner = polyline;
-            unsigned loopSlot = BSTArrayBase_AddUninitialized(&polyline->unk18, (IAllocatorFunctor*)&allocB, polyline->unk10, 0xC);  // src: GUESS (medium)
+            unsigned loopSlot = BSTArrayBase_AddUninitialized(&polyline->pointCount, (IAllocatorFunctor*)&allocB, polyline->pointCapacity, 0xC);  // src: GUESS (medium)
             allocB.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
             if (loopSlot != 0xFFFFFFFFu) {
-                char* data = (char*)polyline->unk08;  // src: GUESS (low)
+                char* data = (char*)polyline->points;  // src: GUESS (low)
                 *(unsigned long long*)&((unsigned(*)[3])data)[loopSlot] = 0;
                 ((unsigned(*)[3])data)[loopSlot][2] = 0;
             }
-            BSPathingSolution_FindPointOnPath(follower, stepSize, spacing, forward, (long long)&stepSize, (long long)(polyline->unk08)[loopSlot].unk00, 1.0f);  // src: GUESS (low)
+            BSPathingSolution_FindPointOnPath(follower, stepSize, spacing, forward, (long long)&stepSize, (long long)(polyline->points)[loopSlot].unk00, 1.0f);  // src: GUESS (low)
             --remaining;
         } while (remaining);
     }

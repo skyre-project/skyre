@@ -42,7 +42,7 @@ namespace {
 // Struct_14049c530_packTarg: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14049c530_packTarg {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_14049c530_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14049c530_unk40 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 }
 
@@ -67,7 +67,7 @@ namespace {
 // Struct_14049b7d0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049b7d0_base {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049b7d0_base) == 0x1B, "Struct_14049b7d0_base layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_14049c530_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049c530_p {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049c530_p) == 0x48, "Struct_14049c530_p layout");
 }
@@ -121,7 +121,7 @@ namespace {
 // Struct_14049b7d0_actorCell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049b7d0_actorCell {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_14049b7d0_actorCell) == 0x41, "Struct_14049b7d0_actorCell layout");
 }
@@ -130,7 +130,7 @@ namespace {
 // Struct_14049b7d0_subjectLoc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049b7d0_subjectLoc {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_14049b7d0_subjectLoc) == 0x41, "Struct_14049b7d0_subjectLoc layout");
 }
@@ -139,7 +139,7 @@ namespace {
 // Struct_14049b7d0_target: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectREFR, field names from there)
 struct Struct_14049b7d0_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x25];
     Struct_14049b7d0_base* data;  // 40
 };
@@ -164,9 +164,9 @@ namespace {
 // Struct_14049b7d0_pkgData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049b7d0_pkgData {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* location;                        // 08  src: GUESS (medium)
+    void* alternateLocation;                        // 10  src: GUESS (low)
+    void* otherLocation;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049b7d0_pkgData) == 0x20, "Struct_14049b7d0_pkgData layout");
 }
@@ -974,25 +974,25 @@ bool TESPackage::IsActorAtSecondLocation(Actor* actor /* src: GUESS (medium) */,
     switch (this->packData.packType) {
     case 0xF:
     case 0x1C:
-        locRef = (char*)pkgData->unk18;
+        locRef = (char*)pkgData->otherLocation;
         break;
     case 3:
-        locRef = (char*)pkgData->unk08;
+        locRef = (char*)pkgData->location;
         break;
     case 2:
-        locRef = (char*)pkgData->unk08;
+        locRef = (char*)pkgData->location;
         break;
     case 9:
-        locRef = (char*)pkgData->unk08;
+        locRef = (char*)pkgData->location;
         break;
     case 8:
-        locRef = (char*)pkgData->unk08;
+        locRef = (char*)pkgData->location;
         break;
     case 1:
-        locRef = (char*)pkgData->unk08;
+        locRef = (char*)pkgData->location;
         break;
     case 0x10:
-        locRef = (char*)pkgData->unk10;
+        locRef = (char*)pkgData->alternateLocation;
         break;
     default:
         return true;
@@ -1005,12 +1005,12 @@ bool TESPackage::IsActorAtSecondLocation(Actor* actor /* src: GUESS (medium) */,
 
     long long pkgSubjectResult = this->GetSecondLocationWorld(subject);  // src: GUESS (low)
     Struct_14049b7d0_subjectLoc* subjectLoc = (Struct_14049b7d0_subjectLoc*)TESPackage_GetSecondLocationCell((char*)this, (char*)subject);  // src: GUESS (low)
-    if (subjectLoc && (subjectLoc->unk40 & 1) == 0)
+    if (subjectLoc && (subjectLoc->cellFlags & 1) == 0)
         subjectLoc = nullptr;
 
     TESWorldSpace* actorHandle = actor->GetWorldSpace();  // src: GUESS (low)
     Struct_14049b7d0_actorCell* actorCell = (Struct_14049b7d0_actorCell*)*(char**)&actor->parentCell;  // src: GUESS (medium)
-    if (!actorCell || (actorCell->unk40 & 1) == 0) {
+    if (!actorCell || (actorCell->cellFlags & 1) == 0) {
         actorCell = nullptr;
         if (subjectLoc || (long long)actorHandle != pkgSubjectResult)
             return false;
@@ -1058,7 +1058,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor* actor /* src: GUESS (medium) */,
                     r = 20;
                     flag = false;
                 } else {
-                    Actor* targetActor = (Actor*)((target->unk1A == 0x3E) ? (char*)target : nullptr);
+                    Actor* targetActor = (Actor*)((target->formType == 0x3E) ? (char*)target : nullptr);
                     if (targetActor) {
                         if ((targetActor->actorState1.lifeState & 0x3C000) == 0x1C000) {
                             r = 90;
@@ -1069,7 +1069,7 @@ bool TESPackage::IsActorAtSecondLocation(Actor* actor /* src: GUESS (medium) */,
                         }
                     } else {
                         float pad = 50.0f;
-                        unsigned char ft = base->unk1A;
+                        unsigned char ft = base->formType;
                         if (ft <= 0x23 && ((0xC11000000ULL >> ft) & 1)) {
                             pad = 0.0f;
                         }
@@ -1367,8 +1367,8 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
             RefGuard_14049c530 g;
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, (long long*)&g.p);
             if (g.p) {
-                Struct_14049b7d0_base* f = (Struct_14049b7d0_base*)((Struct_14049c530_p*)g.p)->unk40;
-                switch (f->unk1A) {
+                Struct_14049b7d0_base* f = (Struct_14049b7d0_base*)((Struct_14049c530_p*)g.p)->baseForm;
+                switch (f->formType) {
                 case 0x18:
                 case 0x1C:
                 case 0x1D:
@@ -1388,7 +1388,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
             }
         } else if (targetKind == 1) {
             Struct_14049b7d0_base* f = (Struct_14049b7d0_base*)PackageTarget_GetTargObject((char*)this->packTarg);
-            switch (f->unk1A) {
+            switch (f->formType) {
             case 0x18:
             case 0x1D:
             case 0x22:
@@ -1423,8 +1423,8 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 return;
             }
         } else if (targetKind == 3 && apLinkedRef) {
-            Struct_14049b7d0_base* f = (Struct_14049b7d0_base*)((Struct_14049c530_p*)apLinkedRef)->unk40;
-            switch (f->unk1A) {
+            Struct_14049b7d0_base* f = (Struct_14049b7d0_base*)((Struct_14049c530_p*)apLinkedRef)->baseForm;
+            switch (f->formType) {
             case 0x18:
             case 0x1C:
             case 0x1D:
@@ -1479,7 +1479,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 RefGuard_14049c530 g;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, (long long*)&g.p);
                 if (g.p) {
-                    char* ownerGroup = ((Struct_14049c530_p*)g.p)->unk40;
+                    char* ownerGroup = ((Struct_14049c530_p*)g.p)->baseForm;
                     if (ownerGroup && ((TESNPC*)ownerGroup)->formType == 0x2B) {
                         isOwned = true;
                     }
@@ -1491,7 +1491,7 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 }
             } else if (kindCode == 1) {
                 if (PackageTarget_GetTargObject((char*)this->packTarg) &&
-                    ((Struct_14049c530_packTarg*)(PackageTarget_GetTargObject((char*)this->packTarg)))->unk1A == 0x2B) {
+                    ((Struct_14049c530_packTarg*)(PackageTarget_GetTargObject((char*)this->packTarg)))->formType == 0x2B) {
                     this->procedureType = 8;
                 } else {
                     this->procedureType = 9;
@@ -1502,8 +1502,8 @@ void TESPackage::CalculateProcedureType(char* apLinkedRef /* name src: FO4_PDB *
                 } else {
                     this->procedureType = 9;
                 }
-            } else if (kindCode == 3 && apLinkedRef && ((Struct_14049c530_p*)apLinkedRef)->unk40 &&
-                       ((Struct_14049c530_unk40*)(((Struct_14049c530_p*)apLinkedRef)->unk40))->unk1A == 0x2B) {
+            } else if (kindCode == 3 && apLinkedRef && ((Struct_14049c530_p*)apLinkedRef)->baseForm &&
+                       ((Struct_14049c530_unk40*)(((Struct_14049c530_p*)apLinkedRef)->baseForm))->formType == 0x2B) {
                 this->procedureType = 8;
             } else {
                 this->procedureType = 9;

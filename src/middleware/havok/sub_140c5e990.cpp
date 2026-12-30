@@ -15,7 +15,7 @@ namespace {
 // Struct_140c5e990_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5e990_unk20 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5e990_unk20) == 0x18, "Struct_140c5e990_unk20 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140c5e990_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5e990_v11 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* classRegistry;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5e990_v11) == 0x18, "Struct_140c5e990_v11 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140c5e990_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5e990_v13 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5e990_v13) == 0x10, "Struct_140c5e990_v13 layout");
 }
@@ -50,12 +50,12 @@ static_assert(sizeof(Struct_140c5e990_a2_unk08) == 0x18, "Struct_140c5e990_a2_un
 namespace {
 // Struct_140c5e990_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5e990_a2 {
-    void* unk00;                        // 00
-    Struct_140c5e990_a2_unk08* unk08;   // 08
+    void* name;                        // 00  src: GUESS (medium)
+    Struct_140c5e990_a2_unk08* classInfo;   // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    void* unk20;                        // 20
+    int memberType;                          // 18  src: GUESS (medium)
+    int tupleSize;                          // 1C  src: GUESS (low)
+    void* initialElement;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5e990_a2) == 0x28, "Struct_140c5e990_a2 layout");
 }
@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_140c5e990_a2) == 0x28, "Struct_140c5e990_a2 layout")
 namespace {
 // Struct_140c5e990_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5e990_v9 {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     void* arrayDict;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5e990_v9) == 0x10, "Struct_140c5e990_v9 layout");
@@ -92,7 +92,7 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
     void* tempClass;
     void* memberArray;
 
-    if (memberInfo->unk18 == 0)
+    if (memberInfo->memberType == 0)
         return -1;
     if (self->memberDataSize == ((int)self->memberDataCapacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)self->world, (ArrData*)&self->memberDataData, 0x10);
@@ -103,33 +103,33 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
     int old = self->memberDataSize;
     memberSlot = (Struct_140c5e990_v9*)&((Struct_140c5e990_unk10_el*)self->memberDataData)[(long long)old];
     self->memberDataSize = old + 1;
-    memberSlot->unk00 = memberInfo->unk00;
-    unk10 = memberInfo->unk08->unk10;
+    memberSlot->name = memberInfo->name;
+    unk10 = memberInfo->classInfo->unk10;
     hkDataClassImpl* obj = (hkDataClassImpl*)self->unk20;
     dataWorld = (Struct_140c5e990_v11*)obj->getWorld();
     if (unk10)
-        classRef = (char*)hkCachedHashMap_getWithDefault(dataWorld->unk10 + 8, unk10, nullptr);
+        classRef = (char*)hkCachedHashMap_getWithDefault(dataWorld->classRegistry + 8, unk10, nullptr);
     else
         classRef = 0;
-    arrayDict = (Struct_140c5e990_v13*)hkDataArrayDict_create(self->world, memberInfo->unk18, classRef, memberInfo->unk1C, 0);
+    arrayDict = (Struct_140c5e990_v13*)hkDataArrayDict_create(self->world, memberInfo->memberType, classRef, memberInfo->tupleSize, 0);
     memberSlot->arrayDict = arrayDict;
-    ++arrayDict->unk0C;
+    ++arrayDict->refCount;
     (*(void (**)(void*, int))(*(char**)memberSlot->arrayDict + 0x20))(memberSlot->arrayDict, arraySize);
-    if ((memberInfo->unk20 != 0 || memberInfo->unk18 == 9) && arraySize > 0) {
+    if ((memberInfo->initialElement != 0 || memberInfo->memberType == 9) && arraySize > 0) {
         do {
-            unk18 = memberInfo->unk18;
+            unk18 = memberInfo->memberType;
             if ((unsigned)(unk18 - 1) <= 1) {
                 char* o = (char*)memberSlot->arrayDict;
-                (*(void (**)(void*, int, void*))(*(char**)o + 0xa0))(o, index, *(void**)memberInfo->unk20);
+                (*(void (**)(void*, int, void*))(*(char**)o + 0xa0))(o, index, *(void**)memberInfo->initialElement);
             } else if (unk18 == 3) {
                 char* o = (char*)memberSlot->arrayDict;
-                (*(void (**)(void*, int, float))(*(char**)o + 0x70))(o, index, *(float*)memberInfo->unk20);
+                (*(void (**)(void*, int, float))(*(char**)o + 0x70))(o, index, *(float*)memberInfo->initialElement);
             } else if ((unsigned)(unk18 - 4) <= 3) {
                 char* o = (char*)memberSlot->arrayDict;
-                (*(void (**)(void*, int, void*))(*(char**)o + 0x50))(o, index, memberInfo->unk20);
+                (*(void (**)(void*, int, void*))(*(char**)o + 0x50))(o, index, memberInfo->initialElement);
             } else if (unk18 == 9) {
                 hkDataClass_ctor((char*)&tempClass, classRef);
-                char* q = ((Struct_140c5e990_unk20*)self->unk20)->unk10;
+                char* q = ((Struct_140c5e990_unk20*)self->unk20)->world;
                 memberClass = (*(char* (**)(char*, void*))(*(char**)q + 0x20))(q, &tempClass);
                 hkRefPtr_ctor((char*)&memberArray, memberClass);
                 ((void (*)(void*))hkDataClass_dtor)(&tempClass);
@@ -138,7 +138,7 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
                 hkRefPtr_Release((char*)&memberArray);
             } else if (unk18 == 0xA) {
                 char* o = (char*)memberSlot->arrayDict;
-                (*(void (**)(void*, int, void*))(*(char**)o + 0x60))(o, index, memberInfo->unk20);
+                (*(void (**)(void*, int, void*))(*(char**)o + 0x60))(o, index, memberInfo->initialElement);
             }
             ++index;
         } while (index < arraySize);

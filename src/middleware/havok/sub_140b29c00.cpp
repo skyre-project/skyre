@@ -20,9 +20,9 @@ namespace {
 // Struct_140b29c00_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b29c00_unk08 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x50];
-    float unk58;  // 58
+    float onFraction;  // 58  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140b29c00_a5: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b29c00_a5 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldDataOffset;  // 14  src: GUESS (medium)
 };
 }
 
@@ -38,8 +38,8 @@ namespace {
 // Struct_140b29c00_transformOffset: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b29c00_transformOffset {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char rotation[0x10];          // 10  src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ namespace {
 // Struct_140b29c00_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b29c00_v20 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldDataOffset;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b29c00_v20) == 0x16, "Struct_140b29c00_v20 layout");
 }
@@ -55,8 +55,8 @@ static_assert(sizeof(Struct_140b29c00_v20) == 0x16, "Struct_140b29c00_v20 layout
 namespace {
 // Struct_140b29c00_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b29c00_a4 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* fromOutput;                        // 00  src: GUESS (medium)
+    void* toOutput;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b29c00_a4) == 0x10, "Struct_140b29c00_a4 layout");
 }
@@ -65,14 +65,14 @@ namespace {
 // Struct_140b29c00_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b29c00_v14 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x2A];
-    short unk32;                        // 32
-    short unk34;                        // 34
+    short poseCount;                        // 32  src: GUESS (medium)
+    short poseDataOffset;                        // 34  src: GUESS (medium)
     unsigned char _pad_36[0x22];
-    float unk58;  // 58
+    float referenceOnFraction;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x1C];
-    float unk78;  // 78
+    float additiveOnFraction;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140b29c00_v14) == 0x80, "Struct_140b29c00_v14 layout");
@@ -110,24 +110,24 @@ extern "C" void* sub_140b29c00(hkbBlendingTransitionEffect* self /* src: GUESS (
     ProfTls* tv = (ProfTls*)TlsGetValue(hkMonitorStream_m_instance);
     prof_rec(tv, str_TthkbBlendingTransitionEffectUtils);
     if ((long long)self->fromGenerator == (long long)self->toGenerator) {
-        if (outRec != (long long*)outputPair->unk00)
-            ((void (*)(void*, void*))&CopyRecordDataPlanes_Thunk)(outputPair->unk00, outRec);
+        if (outRec != (long long*)outputPair->fromOutput)
+            ((void (*)(void*, void*))&CopyRecordDataPlanes_Thunk)(outputPair->fromOutput, outRec);
     } else {
-        long long* unk08 = (long long*)outputPair->unk08;
-        long long* unk00 = (long long*)outputPair->unk00;
+        long long* unk08 = (long long*)outputPair->toOutput;
+        long long* unk00 = (long long*)outputPair->fromOutput;
         float blendParameter = 0.0f;
         Struct_140b29c00_v14* toHeader = (Struct_140b29c00_v14*)*unk08;
-        if (toHeader->unk04 > 6 && !(toHeader->unk78 <= 0.0f) &&
-            toHeader->unk58 <= 0.0f &&
-            ((Struct_140b29c00_unk08*)(*unk00))->unk04 > 4 && !(((Struct_140b29c00_unk08*)(*unk00))->unk58 <= 0.0f)) {
+        if (toHeader->trackCount > 6 && !(toHeader->additiveOnFraction <= 0.0f) &&
+            toHeader->referenceOnFraction <= 0.0f &&
+            ((Struct_140b29c00_unk08*)(*unk00))->trackCount > 4 && !(((Struct_140b29c00_unk08*)(*unk00))->onFraction <= 0.0f)) {
             int unk32 = 0;
-            *(int*)&toHeader->unk78 = 0;
+            *(int*)&toHeader->additiveOnFraction = 0;
             Struct_140b29c00_v14* reloadedToHeader = (Struct_140b29c00_v14*)*unk08;
-            if (reloadedToHeader->unk04 > 2)
-                unk32 = reloadedToHeader->unk32;
+            if (reloadedToHeader->trackCount > 2)
+                unk32 = reloadedToHeader->poseCount;
             if (self->characterPoseAtBeginningOfTransition.size)
                 sourcePose = self->characterPoseAtBeginningOfTransition.data;
-            hkString_memCpy((char*)((__int64)reloadedToHeader + reloadedToHeader->unk34), (char*)sourcePose,
+            hkString_memCpy((char*)((__int64)reloadedToHeader + reloadedToHeader->poseDataOffset), (char*)sourcePose,
                             (char*)(intptr_t)(0x30 * unk32));
             self->initializeCharacterPose = 1;
         }
@@ -151,12 +151,12 @@ extern "C" void* sub_140b29c00(hkbBlendingTransitionEffect* self /* src: GUESS (
             chosenHeader = (Struct_140b29c00_v20*)*unk08;
         }
         {
-            __m128i* chosenTransform = (__m128i*)((__int64)chosenHeader + chosenHeader->unk14);
+            __m128i* chosenTransform = (__m128i*)((__int64)chosenHeader + chosenHeader->worldDataOffset);
             __int64 outputData = *outRec;
-            __int64 transformOffset = ((Struct_140b29c00_a5*)(*outRec))->unk14;
+            __int64 transformOffset = ((Struct_140b29c00_a5*)(*outRec))->worldDataOffset;
             *(__m128i*)(transformOffset + outputData) = chosenTransform[0];
-            *(__m128i*)&((Struct_140b29c00_transformOffset*)((char*)transformOffset + outputData))->unk10[0] = chosenTransform[1];
-            *(__m128i*)&((Struct_140b29c00_transformOffset*)((char*)transformOffset + outputData))->unk20[0] = chosenTransform[2];
+            *(__m128i*)&((Struct_140b29c00_transformOffset*)((char*)transformOffset + outputData))->rotation[0] = chosenTransform[1];
+            *(__m128i*)&((Struct_140b29c00_transformOffset*)((char*)transformOffset + outputData))->scale[0] = chosenTransform[2];
         }
     }
 LABEL_23:

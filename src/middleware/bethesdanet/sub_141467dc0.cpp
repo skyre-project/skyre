@@ -39,15 +39,15 @@ static_assert(sizeof(Struct_141467dc0_pair) == 0x10, "Struct_141467dc0_pair layo
 // the subobject this function is called on; src: SHAPE (unk<offset>)
 struct Struct_141467dc0_service {
     unsigned char _pad_0[0x20E0];
-    uint64_t unk20E0;                   // 20E0
-    Struct_141467dc0_callable unk20E8;  // 20E8  // completion callable
+    uint64_t operationId;                   // 20E0  src: GUESS (low)
+    Struct_141467dc0_callable completionCallback;  // 20E8  // completion callable  src: GUESS (medium)
     unsigned char _pad_20F8[0x10];
-    Struct_141467dc0_sharedPtr unk2108;  // 2108  // session
+    Struct_141467dc0_sharedPtr session;  // 2108  // session  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141467dc0_service) == 0x2118, "Struct_141467dc0_service layout");
-static_assert(offsetof(Struct_141467dc0_service, unk20E0) == 0x20E0, "unk20E0");
-static_assert(offsetof(Struct_141467dc0_service, unk20E8) == 0x20E8, "unk20E8");
-static_assert(offsetof(Struct_141467dc0_service, unk2108) == 0x2108, "unk2108");
+static_assert(offsetof(Struct_141467dc0_service, operationId) == 0x20E0, "unk20E0");
+static_assert(offsetof(Struct_141467dc0_service, completionCallback) == 0x20E8, "unk20E8");
+static_assert(offsetof(Struct_141467dc0_service, session) == 0x2108, "unk2108");
 
 // an object with a vtable inside the owner; src: SHAPE
 struct Struct_141467dc0_queue {
@@ -104,9 +104,9 @@ static_assert(offsetof(Struct_141467dc0_callback, storage) == 0x18, "storage");
 // the created operation; src: SHAPE
 struct Struct_141467dc0_operation {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  // what the proxy holds
+    unsigned char observable[0x8];  // 120  // what the proxy holds  src: GUESS (low)
 };
-static_assert(offsetof(Struct_141467dc0_operation, unk120) == 0x120, "unk120");
+static_assert(offsetof(Struct_141467dc0_operation, observable) == 0x120, "unk120");
 }
 
 // Opaque_141467dc0_proxy: the returned proxy, only passed on; src: SHAPE (opaque placeholder)
@@ -151,13 +151,13 @@ extern "C" Opaque_141467dc0_proxy* sub_141467dc0(Struct_141467dc0_service* self 
     Struct_141467dc0_owner* owner =
         (Struct_141467dc0_owner*)((char*)self - offsetof(Struct_141467dc0_owner, service));
 
-    self->unk20E0 = *id;
+    self->operationId = *id;
 
     Struct_141467dc0_callable produced;
     Struct_141467dc0_callable* fresh =
         ((Struct_141467dc0_callable * (*)(Struct_141467dc0_factory*, Struct_141467dc0_callable*)) factory->vtbl[3])(
             factory, &produced);
-    TakeCallable(&self->unk20E8, fresh);
+    TakeCallable(&self->completionCallback, fresh);
     if (produced.fn)
         produced.fn(produced.ctx);
     produced.ctx = nullptr;
@@ -183,10 +183,10 @@ extern "C" Opaque_141467dc0_proxy* sub_141467dc0(Struct_141467dc0_service* self 
 
     Struct_141467dc0_pair keyCopy = *key;
     Struct_141467dc0_sharedPtr session = {};
-    if (self->unk2108.ctrl)
-        _InterlockedIncrement(&self->unk2108.ctrl->uses);
-    session.ptr = self->unk2108.ptr;
-    session.ctrl = self->unk2108.ctrl;
+    if (self->session.ctrl)
+        _InterlockedIncrement(&self->session.ctrl->uses);
+    session.ptr = self->session.ptr;
+    session.ctrl = self->session.ctrl;
 
     Struct_141467dc0_operation* operation = (Struct_141467dc0_operation*)bnet_WebSocketJob_ctor(
         memory, owner, &session, text, port, urlText, &keyCopy, &extra, &callback);
@@ -203,7 +203,7 @@ extern "C" Opaque_141467dc0_proxy* sub_141467dc0(Struct_141467dc0_service* self 
         callback.destroy(callback.target);
     callback.target = nullptr;
 
-    bnet_AsyncOperationProxy_ctor_ed4b0(out, operation ? operation->unk120 : nullptr);
+    bnet_AsyncOperationProxy_ctor_ed4b0(out, operation ? operation->observable : nullptr);
 
     Struct_141467dc0_callable queued;
     queued.ctx = operation;

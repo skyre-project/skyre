@@ -7,8 +7,8 @@ struct BSScript__Stack;
 namespace {
 // Struct_1414c2c50_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c2c50_next {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long item;                    // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c2c50_next) == 0x18, "Struct_1414c2c50_next layout");
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_1414c2c50_next) == 0x18, "Struct_1414c2c50_next layo
 namespace {
 // Struct_1414c2c50_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c2c50_node {
-    long long unk00;                    // 00
-    void* unk08;                        // 08
+    long long key;                    // 00  src: GUESS (medium)
+    void* item;                        // 08  src: GUESS (low)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c2c50_node) == 0x18, "Struct_1414c2c50_node layout");
@@ -38,7 +38,7 @@ namespace {
 struct Struct_1414c2c50_table {
     unsigned char _pad_0[0x4];
     unsigned int capacity;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* sentinel;  // 10  src: GUESS (low)
 };
@@ -82,7 +82,7 @@ extern "C" unsigned char sub_1414c2c50(Struct_1414c2c50_table* table /* src: GUE
             return found;
     }
     volatile long** slot = *outValue;  // src: GUESS (medium)
-    volatile long* val = (volatile long*)node->unk08;  // src: GUESS (medium)
+    volatile long* val = (volatile long*)node->item;  // src: GUESS (medium)
     volatile long* old = *slot;  // src: GUESS (medium)
     if (val != old) {
         if (val)
@@ -98,28 +98,28 @@ extern "C" unsigned char sub_1414c2c50(Struct_1414c2c50_table* table /* src: GUE
         if (prev)
             prev->sentinel = sentinel;
         node->next = 0;
-        volatile long* value = (volatile long*)node->unk08;  // src: GUESS (medium)
+        volatile long* value = (volatile long*)node->item;  // src: GUESS (medium)
         if (value)
             releaseNode(value);
     } else {
-        volatile long* value = (volatile long*)node->unk08;  // src: GUESS (medium)
+        volatile long* value = (volatile long*)node->item;  // src: GUESS (medium)
         node->next = 0;
         if (value)
             releaseNode(value);
         if (next) {
-            node->unk00 = next->unk00;
-            *(long long*)&node->unk08 = next->unk08;
+            node->key = next->key;
+            *(long long*)&node->item = next->item;
             node->next = next->next;
         } else {
             // Chain ran out with no successor: zero the bucket and raise invalid parameter.
-            node->unk00 = 0;
-            node->unk08 = 0;
+            node->key = 0;
+            node->item = 0;
             node->next = 0;
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
         next->next = 0;
     }
-    ++table->unk08;
+    ++table->freeCount;
     return found;
 }

@@ -94,9 +94,9 @@ namespace {
 // Struct_1403dd210_base: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1403dd210_base {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refFormId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* location;  // 10  src: GUESS (medium)
 };
 }
 
@@ -188,7 +188,7 @@ namespace {
 // Struct_1403dd210_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403dd210_unk08 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* conditions;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dd210_unk08) == 0x48, "Struct_1403dd210_unk08 layout");
 }
@@ -197,7 +197,7 @@ namespace {
 // Struct_1403dd210_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403dd210_ctx {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char evalContext[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dd210_ctx) == 0x30, "Struct_1403dd210_ctx layout");
 }
@@ -206,9 +206,9 @@ namespace {
 // Struct_1403dd210_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403dd210_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dd210_arr) == 0x18, "Struct_1403dd210_arr layout");
 }
@@ -258,7 +258,7 @@ namespace {
 // Struct_1403dd210_cfg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dd210_cfg {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int flags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dd210_cfg) == 0x20, "Struct_1403dd210_cfg layout");
 }
@@ -1622,30 +1622,30 @@ void BGSLocation::AppendUniqueNPCRecords(Struct_1403dd210* ctx /* src: GUESS (lo
         TESNPC* npc = (TESNPC*)*(void**)(base + off);  // src: GUESS (medium) (entry first pointer)
         if (npc) {
             Struct_1403dd210_cfg* cfg = (Struct_1403dd210_cfg*)ctx->unk08;  // src: GUESS (medium) (config block from ctx)
-            if (test_bit(cfg->unk1C, 4) || !TES_GetDeadCount(g_tes, npc)) {
+            if (test_bit(cfg->flags, 4) || !TES_GetDeadCount(g_tes, npc)) {
                 cfg = (Struct_1403dd210_cfg*)ctx->unk08;
-                if (test_bit(cfg->unk1C, 7) || !BGSLocation_IsRefDisabled(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->unk08)) {
+                if (test_bit(cfg->flags, 7) || !BGSLocation_IsRefDisabled(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->refFormId)) {
                     cfg = (Struct_1403dd210_cfg*)ctx->unk08;
-                    if (test_bit(cfg->unk1C, 9) || !TESQuest_IsFormReserved(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->unk08)) {
+                    if (test_bit(cfg->flags, 9) || !TESQuest_IsFormReserved(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->refFormId)) {
                         TESObjectREFR* vobj = (TESObjectREFR*)ctx->unk20;  // src: GUESS (medium) (object receiving the virtual calls)
                         vobj->SetObjectReference((TESBoundObject*)(*(void**)(base + off)));
                         vobj = (TESObjectREFR*)ctx->unk20;
-                        vobj->SetFormID(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->unk08, true);
+                        vobj->SetFormID(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->refFormId, true);
                         vobj = (TESObjectREFR*)ctx->unk20;
-                        vobj->ForceEditorLocation((BGSLocation*)(((Struct_1403dd210_base*)((char*)base + off))->unk10));
+                        vobj->ForceEditorLocation((BGSLocation*)(((Struct_1403dd210_base*)((char*)base + off))->location));
                         Script_ClearCachedValues();
-                        TESCondition* sub = (TESCondition*)((Struct_1403dd210_unk08*)ctx->unk08)->unk40;  // src: GUESS (low) (optional sub-object in config)
-                        if (!sub || sub->IsTrue((ConditionEvalContext*)((Struct_1403dd210_ctx*)ctx)->unk28)) {
+                        TESCondition* sub = (TESCondition*)((Struct_1403dd210_unk08*)ctx->unk08)->conditions;  // src: GUESS (low) (optional sub-object in config)
+                        if (!sub || sub->IsTrue((ConditionEvalContext*)((Struct_1403dd210_ctx*)ctx)->evalContext)) {
                             Elem32 item;  // src: GUESS (medium) (record to append)
-                            item.f0 = *(uint32_t*)&((Struct_1403dd210_base*)((char*)base + off))->unk08;
+                            item.f0 = *(uint32_t*)&((Struct_1403dd210_base*)((char*)base + off))->refFormId;
                             item.f8 = *(void**)(base + off);
                             item.f10 = ctx->unk18;
-                            item.f18 = ((Struct_1403dd210_base*)((char*)base + off))->unk10;
+                            item.f18 = ((Struct_1403dd210_base*)((char*)base + off))->location;
                             Struct_1403dd210_arr* arr = (Struct_1403dd210_arr*)ctx->unk00;  // src: GUESS (medium) (destination BSTArray)
                             unsigned idx;  // src: GUESS (medium) (index returned by ReserveSlot)
                             {
                                 AllocFunctor fn(((char*)arr));
-                                idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &fn, arr->unk08, 0x20);
+                                idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &fn, arr->capacity, 0x20);
                             }
                             if (idx != 0xFFFFFFFFu) {
                                 Elem32* dst = &((Elem32*)(*(char**)arr))[(uintptr_t)idx];  // src: GUESS (medium) (new slot in array)

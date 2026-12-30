@@ -34,7 +34,7 @@ namespace {
 // Struct_140b56fd0_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b56fd0_off {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* broadPhaseHandle;  // 08  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140b56fd0_e1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b56fd0_e1 {
     unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
+    signed char ownerOffset;  // 05  src: GUESS (medium)
 };
 }
 
@@ -60,7 +60,7 @@ struct Struct_hkpWorld_collisionFilter {
 namespace {
 // Struct_140b56fd0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b56fd0_data_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char handlePair[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -68,8 +68,8 @@ namespace {
 // Struct_140b56fd0_off_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140b56fd0_off_b {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* firstEntity;                        // 18  src: GUESS (medium)
+    char* secondEntity;                        // 20  src: GUESS (medium)
 };
 }
 
@@ -77,7 +77,7 @@ namespace {
 // Struct_140b56fd0_140b56fd0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b56fd0_140b56fd0 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* partner;  // 08  src: GUESS (medium)
 };
 }
 
@@ -85,9 +85,9 @@ namespace {
 // Struct_140b56fd0_lVar6: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b56fd0_lVar6 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x9];
-    signed char unk2A;  // 2A
+    signed char qualityType;  // 2A  src: GUESS (medium)
 };
 }
 
@@ -95,7 +95,7 @@ namespace {
 // Struct_140b56fd0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b56fd0_a0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char priority;  // 10  src: GUESS (low)
 };
 }
 extern "C" void hkpWorld_queueOperation(void* self, void* rec);  // 140b5c280
@@ -197,8 +197,8 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int flag /
             long long off = 0;
             unsigned n = A.size;
             do {
-                char* e1 = ((Struct_140b56fd0_off*)((char*)(A.data) + off))->unk08;
-                char* t = e1 + (long long)((Struct_140b56fd0_e1*)e1)->unk05;
+                char* e1 = ((Struct_140b56fd0_off*)((char*)(A.data) + off))->broadPhaseHandle;
+                char* t = e1 + (long long)((Struct_140b56fd0_e1*)e1)->ownerOffset;
                 char* tgt;
                 if (*(char*)&((Struct_hkpWorld_collisionFilter*)t)->unk28 == 2 && (tgt = t + (long long)((Struct_hkpWorld_collisionFilter*)t)->unk20) != 0) {
                     hkWorld_updateFilterOnSinglePhantom(tgt, &obj->collidable, self->collisionFilter);
@@ -223,7 +223,7 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int flag /
         if (0 < (int)L->size) {
             long long off = 0;
             do {
-                Push(B, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->unk18 + 0x24, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->unk20 + 0x24);
+                Push(B, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->firstEntity + 0x24, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->secondEntity + 0x24);
                 j++;
                 off += 0x10;
             } while (j < (int)L->size);
@@ -241,20 +241,20 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int flag /
             char* e = L->data + off;
             char* w = ((char*)self->collisionFilter) + 0x10;
             char tmp[8];
-            char* res = ((char* (*)(void*, void*, void*, void*))VT_(w, 8))(w, tmp, &obj->collidable, ((Struct_140b56fd0_140b56fd0*)e)->unk08);
+            char* res = ((char* (*)(void*, void*, void*, void*))VT_(w, 8))(w, tmp, &obj->collidable, ((Struct_140b56fd0_140b56fd0*)e)->partner);
             bool remove = true;
             if (*res != 0) {
-                char* lVar6 = *(char**)&((Struct_140b56fd0_140b56fd0*)e)->unk08;
-                signed char fb = F_(signed char, ((char*)self->collisionDispatcher), (long long)((Struct_140b56fd0_lVar6*)lVar6)->unk2A + (long long)c2 * 10 + 0x26e0);
+                char* lVar6 = *(char**)&((Struct_140b56fd0_140b56fd0*)e)->partner;
+                signed char fb = F_(signed char, ((char*)self->collisionDispatcher), (long long)((Struct_140b56fd0_lVar6*)lVar6)->qualityType + (long long)c2 * 10 + 0x26e0);
                 if (fb != 0) {
                     char* lVar11 = F_(char*, e, 0);
-                    if ((int)fb != (unsigned)((Struct_140b56fd0_a0*)lVar11)->unk10) {
-                        Push(A, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->unk18 + 0x24, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->unk20 + 0x24);
+                    if ((int)fb != (unsigned)((Struct_140b56fd0_a0*)lVar11)->priority) {
+                        Push(A, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->firstEntity + 0x24, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->secondEntity + 0x24);
                     } else {
                         remove = false;
                         if (flag == 1) {
                             if ((char)obj->motion.type == 5)
-                                hkAgentNnMachine_UpdateShapeCollectionFilter(lVar11, self->collisionInput, F_(void*, lVar6, (long long)((Struct_140b56fd0_lVar6*)lVar6)->unk20 + 0x130));
+                                hkAgentNnMachine_UpdateShapeCollectionFilter(lVar11, self->collisionInput, F_(void*, lVar6, (long long)((Struct_140b56fd0_lVar6*)lVar6)->ownerOffset + 0x130));
                             else
                                 hkAgentNnMachine_UpdateShapeCollectionFilter(lVar11, self->collisionInput, obj->simulationIsland);
                         }

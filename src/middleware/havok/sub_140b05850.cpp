@@ -10,7 +10,7 @@ namespace {
 // Struct_140b05850_unk90: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b05850_unk90 {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C;  // 2C
+    unsigned char keepsMotionType;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b05850_unk90) == 0x2D, "Struct_140b05850_unk90 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140b05850_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b05850_body {
     unsigned char _pad_0[0x4A];
-    char unk4A;  // 4A
+    char isKeyframed;  // 4A  src: GUESS (low)
     unsigned char _pad_4B[0x1];
     unsigned int filter;  // 4C  src: GUESS (low)
     unsigned char _pad_50[0x110];
@@ -33,7 +33,7 @@ namespace {
 // Struct_140b05850_unkB0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b05850_unkB0 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b05850_unkB0) == 0x18, "Struct_140b05850_unkB0 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140b05850_rbA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b05850_rbA {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b05850_rbA) == 0x18, "Struct_140b05850_rbA layout");
 }
@@ -182,18 +182,18 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
             return;
         }
         Struct_140b05850_rbA* rbA = (Struct_140b05850_rbA*)hA->rigidBody;
-        if (rbA && !rbA->unk10)
+        if (rbA && !rbA->world)
             return;
 
         hkpWorld_lock(rbBInner);
 
-        if (((Struct_140b05850_unk90*)modifier->attachmentSetup)->unk2C == 0) {
+        if (((Struct_140b05850_unk90*)modifier->attachmentSetup)->keepsMotionType == 0) {
             Struct_140b05850_body* body = (Struct_140b05850_body*)modifier->attacheeRB;
             char motionType = body->motionType;
-            if (motionType != 4 || body->unk4A != 1) {
+            if (motionType != 4 || body->isKeyframed != 1) {
                 modifier->oldMotionType = motionType;
                 hkpRigidBody_setMotionType((char*)body, 4, 1, 0);
-                body->unk4A = 1;
+                body->isKeyframed = 1;
             }
         }
 
@@ -225,7 +225,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
 
         char* world = (char*)hkbContext_getWorld(context);
         hkpWorld_updateCollisionFilterOnEntity(world, (char*)body, 0, 1);
-        hkpWorld_unlock(((Struct_140b05850_unkB0*)modifier->attacheeRB)->unk10);
+        hkpWorld_unlock(((Struct_140b05850_unkB0*)modifier->attacheeRB)->world);
     }
 
     HkbHandle* srcA = (HkbHandle*)modifier->attacherHandle;

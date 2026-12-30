@@ -118,14 +118,14 @@ namespace {
 // Struct_14098afe0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14098afe0_self {
     unsigned char _pad_0[0xC8];
-    float unkC8;                           // C8
-    float unkCC;                           // CC
-    float unkD0;                           // D0
-    unsigned char unkD4[0x8];              // D4
-    unsigned char unkDC[0x8];              // DC
-    unsigned char unkE4[0x8];              // E4
-    unsigned char unkEC[0x8];              // EC
-    unsigned int unkF4;                    // F4
+    float savedTranslateX;                           // C8  src: GUESS (medium)
+    float savedTranslateY;                           // CC  src: GUESS (medium)
+    float savedTranslateZ;                           // D0  src: GUESS (medium)
+    unsigned char savedRotation[0x8];              // D4  src: GUESS (medium)
+    unsigned char savedRotationNext[0x8];              // DC  src: GUESS (medium)
+    unsigned char savedRotationMiddle[0x8];              // E4  src: GUESS (medium)
+    unsigned char savedRotationLater[0x8];              // EC  src: GUESS (medium)
+    unsigned int savedRotationLast;                    // F4  src: GUESS (medium)
     unsigned char lastCameraFrustum[0x1];  // F8 only its address is used: extent unknown  // src: FO4_PDB (confidence: medium) (UI3DSceneManager::kLastCameraFrustum)
 };
 static_assert(sizeof(Struct_14098afe0_self) == 0xFC, "Struct_14098afe0_self layout");
@@ -404,21 +404,21 @@ void UI3DSceneManager::RestoreCamera() {
     UI3DSceneManager* const mgr = (UI3DSceneManager*)self;  // src: GUESS (high)
     NiCamera* camera = mgr->camera;  // src: GUESS (medium)
     if (camera) {
-        camera->local.translate.x = self->unkC8;
-        camera->local.translate.y = self->unkCC;
-        camera->local.translate.z = self->unkD0;
-        _mm_storeu_si128((__m128i*)&(*(unsigned char(*)[16])(&camera->local.rotate.entry[0])), _mm_loadu_si128((const __m128i*)&self->unkD4));
-        _mm_storeu_si128((__m128i*)&(*(unsigned char(*)[16])(&camera->local.rotate.entry[1][1])), _mm_loadu_si128((const __m128i*)&self->unkE4));
-        *(unsigned int*)&camera->local.rotate.entry[2][2] = self->unkF4;
+        camera->local.translate.x = self->savedTranslateX;
+        camera->local.translate.y = self->savedTranslateY;
+        camera->local.translate.z = self->savedTranslateZ;
+        _mm_storeu_si128((__m128i*)&(*(unsigned char(*)[16])(&camera->local.rotate.entry[0])), _mm_loadu_si128((const __m128i*)&self->savedRotation));
+        _mm_storeu_si128((__m128i*)&(*(unsigned char(*)[16])(&camera->local.rotate.entry[1][1])), _mm_loadu_si128((const __m128i*)&self->savedRotationMiddle));
+        *(unsigned int*)&camera->local.rotate.entry[2][2] = self->savedRotationLast;
         ((void (*)(void* self, void* arg))NiCamera_SetViewFrustum)(camera, &self->lastCameraFrustum);
-        self->unkC8 = *(float*)NiPoint3_ZERO;
-        self->unkCC = *(float*)g_HighProcessData_ctor_float;
-        self->unkD0 = *(float*)g_HighProcessData_ctor_float_2;
-        *(unsigned long long*)&self->unkD4 = 0x3f800000ULL;
-        (*(unsigned long long*)&self->unkDC) = 0;
-        *(unsigned long long*)&self->unkE4 = 0x3f800000ULL;
-        (*(unsigned long long*)&self->unkEC) = 0;
-        self->unkF4 = 0x3f800000u;
+        self->savedTranslateX = *(float*)NiPoint3_ZERO;
+        self->savedTranslateY = *(float*)g_HighProcessData_ctor_float;
+        self->savedTranslateZ = *(float*)g_HighProcessData_ctor_float_2;
+        *(unsigned long long*)&self->savedRotation = 0x3f800000ULL;
+        (*(unsigned long long*)&self->savedRotationNext) = 0;
+        *(unsigned long long*)&self->savedRotationMiddle = 0x3f800000ULL;
+        (*(unsigned long long*)&self->savedRotationLater) = 0;
+        self->savedRotationLast = 0x3f800000u;
         FloatInt loc;  // src: GUESS (low)
         loc.f = 0.0f;
         loc.i = 0;

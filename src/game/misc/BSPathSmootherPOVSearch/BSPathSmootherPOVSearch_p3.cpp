@@ -38,11 +38,11 @@ namespace {
 // field names: those of BSPathSmootherPOVSearch at the same offsets
 struct Struct_141238b90_self {
     unsigned char _pad_0[0x1C0];
-    int startTriLocationLocation;                         // 1C0  src: GUESS (low) (field of BSPathSmootherPOVSearch)
+    int startX;                         // 1C0  src: GUESS (low)
     int startY;                         // 1C4  src: GUESS (low)
     int startZ;                         // 1C8  src: GUESS (low)
     unsigned char _pad_1CC[0x14];
-    int goalTriLocationLocation;                         // 1E0  src: GUESS (low) (field of BSPathSmootherPOVSearch)
+    int goalX;                         // 1E0  src: GUESS (low)
     int goalY;                         // 1E4  src: GUESS (low)
     int goalZ;                         // 1E8  src: GUESS (low)
     unsigned char _pad_1EC[0xF4];
@@ -88,7 +88,7 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
     }
     self->startPov = record;
     record->kind = 2;
-    *(int*)&((Struct_141238b90_record*)self->startPov)->positionX = self->startTriLocationLocation;  // src: GUESS (confidence: low) (read off the code: member Struct_141238b90_record)
+    *(int*)&((Struct_141238b90_record*)self->startPov)->positionX = self->startX;  // src: GUESS (confidence: low) (read off the code: member Struct_141238b90_record)
     *(int*)&((Struct_141238b90_record*)self->startPov)->positionY = self->startY;
     *(int*)&((Struct_141238b90_record*)self->startPov)->positionZ = self->startZ;
     ((Struct_141238b90_record*)self->startPov)->radius = 0;
@@ -117,7 +117,7 @@ long long BSPathSmootherPOVSearch::InitializeMotionRecords() {
     }
     self->goalPov = record;
     record->kind = 3;
-    ((Struct_141238b90_unk2E8*)self->goalPov)->positionX = self->goalTriLocationLocation;
+    ((Struct_141238b90_unk2E8*)self->goalPov)->positionX = self->goalX;
     ((Struct_141238b90_unk2E8*)self->goalPov)->positionY = self->goalY;
     ((Struct_141238b90_unk2E8*)self->goalPov)->positionZ = self->goalZ;
     ((Struct_141238b90_unk2E8*)self->goalPov)->radius = 0;

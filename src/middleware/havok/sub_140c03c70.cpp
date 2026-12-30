@@ -8,9 +8,9 @@ namespace {
 // Struct_140c03c70_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpTypedBroadPhaseDispatcher, field names from there)
 struct Struct_140c03c70_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x1F0];         // 10  src: SHAPE (embedded object: address only)
+    unsigned char listenerSlots[0x1F0];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char nullBroadPhaseListener[0x10];         // 200  src: SHAPE (embedded object: address only)
-    unsigned char unk210[0x8];          // 210  src: SHAPE (embedded object: address only)
+    unsigned char nullListenerInterface[0x8];          // 210  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c03c70_a1) == 0x218, "Struct_140c03c70_a1 layout");
 }
@@ -32,16 +32,16 @@ extern "C" char* sub_140c03c70(Struct_140c03c70_a1* self /* src: GUESS (high) */
     *(uint32_t*)&nul->memSizeAndFlags = 0x1ffff;
     *(void**)nul = vtbl_141a0fe30;
     ((Struct_140c03c70_nul*)nul)->unk10 = vtbl_141a0fe50;
-    char** slot = (char**)&self->unk10;
+    char** slot = (char**)&self->listenerSlots;
     for (int64_t i = 8; i; --i) {
-        slot[-2] = nul ? (char*)&self->unk210 : 0;
-        slot[-1] = nul ? (char*)&self->unk210 : 0;
-        slot[0] = nul ? (char*)&self->unk210 : 0;
-        slot[1] = nul ? (char*)&self->unk210 : 0;
-        slot[2] = nul ? (char*)&self->unk210 : 0;
-        slot[3] = nul ? (char*)&self->unk210 : 0;
-        slot[4] = nul ? (char*)&self->unk210 : 0;
-        slot[5] = nul ? (char*)&self->unk210 : 0;
+        slot[-2] = nul ? (char*)&self->nullListenerInterface : 0;
+        slot[-1] = nul ? (char*)&self->nullListenerInterface : 0;
+        slot[0] = nul ? (char*)&self->nullListenerInterface : 0;
+        slot[1] = nul ? (char*)&self->nullListenerInterface : 0;
+        slot[2] = nul ? (char*)&self->nullListenerInterface : 0;
+        slot[3] = nul ? (char*)&self->nullListenerInterface : 0;
+        slot[4] = nul ? (char*)&self->nullListenerInterface : 0;
+        slot[5] = nul ? (char*)&self->nullListenerInterface : 0;
         slot += 8;
     }
     return (char*)self;

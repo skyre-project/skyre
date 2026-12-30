@@ -8,7 +8,7 @@ struct Struct_1412ab870_p {
     long long unk08;                    // 08
     long long unk10;                    // 10
     long long unk18;                    // 18
-    unsigned char unk20[0x1950];        // 20  src: SHAPE (embedded object: address only)
+    unsigned char documentStatus[0x1950];        // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk1970;                  // 1970
     unsigned char _pad_1978[0x8];
     long long unk1980;                  // 1980
@@ -29,7 +29,7 @@ extern "C" void* sub_1412ab870(void* self, void* documentId /* src: GUESS (mediu
     p->unk08 = 0;
     p->unk10 = 0;
     p->unk18 = 0;
-    bnet_DocumentStatus_ctor_abc90(&p->unk20, documentId, versionText, languageText);
+    bnet_DocumentStatus_ctor_abc90(&p->documentStatus, documentId, versionText, languageText);
     p->unk1970 = -1;
     p->unk1980 = 0;
     p->unk1988 = 0;

@@ -21,7 +21,7 @@ namespace {
 // Struct_1408b2900_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b2900_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b2900_unk158) == 0x28, "Struct_1408b2900_unk158 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1408b2900_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2900_target {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int state;  // 14  src: GUESS (low) (field of CombatPath)
 };
 static_assert(sizeof(Struct_1408b2900_target) == 0x18, "Struct_1408b2900_target layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1408b2900_thread: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2900_thread {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b2900_unk6A0* unk6A0;  // 6A0
+    Struct_1408b2900_unk6A0* combatThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b2900_thread) == 0x6A8, "Struct_1408b2900_thread layout");
 }
@@ -62,7 +62,7 @@ struct Struct_1408b2900_behavior {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* handleObj;  // D0  src: GUESS (low)
 };
@@ -72,9 +72,9 @@ static_assert(sizeof(Struct_1408b2900_behavior) == 0xD8, "Struct_1408b2900_behav
 namespace {
 // Struct_1408b2900_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b2900_slot {
-    Struct_1408b2900_target* unk00;     // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    Struct_1408b2900_target* combatPath;     // 00  src: GUESS (medium)
+    float timerStartTime;                        // 08  src: GUESS (medium)
+    float timerDuration;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b2900_slot) == 0x10, "Struct_1408b2900_slot layout");
 }
@@ -100,21 +100,21 @@ struct RelGuard {
 
 extern "C" int sub_1408b2900(CombatBehaviorTreeNodeObjectBase* ctx /* src: GUESS (low) */, CombatBehaviorThread* apThread /* name src: FO4_PDB */) {
     Struct_1408b2900_slot* slot = (Struct_1408b2900_slot*)(*(char**)apThread + apThread->stackPos);  // src: GUESS (medium)
-    CombatPath_Update(slot->unk00);
-    Struct_1408b2900_target* target = slot->unk00;  // src: GUESS (medium)
+    CombatPath_Update(slot->combatPath);
+    Struct_1408b2900_target* target = slot->combatPath;  // src: GUESS (medium)
     // Out-of-range state: ascend the behavior thread and bail out
-    if ((unsigned int)(target->unk14 - 1) > 2) {
+    if ((unsigned int)(target->state - 1) > 2) {
         char** tls0 = (char**)__readgsqword(0x58);
         Struct_1408b2900_thread* thread0 = (Struct_1408b2900_thread*)tls0[g_tls_index];  // src: GUESS (medium)
-        return ((char (*)(char*))CombatBehaviorThread_Ascend)((char*)thread0->unk6A0);
+        return ((char (*)(char*))CombatBehaviorThread_Ascend)((char*)thread0->combatThread);
     }
-    if (*(float*)AITimer_fTimer - slot->unk08 > slot->unk0C) {
+    if (*(float*)AITimer_fTimer - slot->timerStartTime > slot->timerDuration) {
         char** tls = (char**)__readgsqword(0x58);
         Struct_1408b2900_thread* thread = (Struct_1408b2900_thread*)tls[g_tls_index];  // src: GUESS (medium)
-        Struct_1408b2900_behavior* behavior = (Struct_1408b2900_behavior*)((Struct_1408b2900_unk158*)thread->unk6A0->unk158)->unk20;  // src: GUESS (medium)
+        Struct_1408b2900_behavior* behavior = (Struct_1408b2900_behavior*)((Struct_1408b2900_unk158*)thread->combatThread->unk158)->combatController;  // src: GUESS (medium)
         Actor* handleObj;  // src: GUESS (low) [retyped handleObj -> Actor: GUESS (confidence: medium), read off the code]
         unsigned int handleId;  // src: GUESS (low)
-        if (behavior->unkC8) {
+        if (behavior->cacheCount) {
             handleObj = (Actor*)behavior->handleObj;
             handleId = 0;
         } else {
@@ -134,7 +134,7 @@ extern "C" int sub_1408b2900(CombatBehaviorTreeNodeObjectBase* ctx /* src: GUESS
         }
         char result = Actor_IsMidAction(handleObj);  // src: GUESS (medium)
         if (!result)
-            CombatBehaviorThread_Ascend(thread->unk6A0);
+            CombatBehaviorThread_Ascend(thread->combatThread);
         return result;
     }
     return 0;

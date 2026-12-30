@@ -9,9 +9,9 @@
 namespace {
 // Struct_1405f7950_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f7950_entry {
-    long long unk00;  // 00
+    long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;                        // 10
+    char* payload;                        // 10  src: GUESS (low)
     char* nextEntry;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f7950_entry) == 0x20, "Struct_1405f7950_entry layout");
@@ -41,9 +41,9 @@ struct Struct_1405f7950_nextNode {
     unsigned int unk1C;                 // 1C
     void* unk20;                        // 20
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long key;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    Struct_1405f7950_nextNode* unk48;  // 48
+    Struct_1405f7950_nextNode* next;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f7950_nextNode) == 0x50, "Struct_1405f7950_nextNode layout");
 }
@@ -53,8 +53,8 @@ namespace {
 struct Struct_1405f7950_table {
     void* nextNode;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x28];          // 10
-    int unk38;                          // 38
+    unsigned char lock[0x28];          // 10  src: GUESS (medium)
+    int pendingCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1405f7950_table) == 0x40, "Struct_1405f7950_table layout");
@@ -71,7 +71,7 @@ struct Struct_1405f7950_node {
     unsigned int unk1C;                 // 1C
     void* defaultStr;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long key;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
     void* nextNode;  // 48  src: GUESS (medium)
 };
@@ -93,14 +93,14 @@ struct CSGuard {
 
 extern "C" bool sub_1405f7950(Struct_1405f7950_table* table /* src: GUESS (low) */, long long key /* src: GUESS (medium) */, unsigned int* out /* src: GUESS (medium) */) {
     MemoryManager* const self_ = (MemoryManager*)table;  // src: GUESS (medium)
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&table->unk10;  // src: GUESS (medium)
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&table->lock;  // src: GUESS (medium)
     EnterCriticalSection(cs);
     CSGuard g = {cs};  // src: GUESS (low)
     bool found = false;  // src: GUESS (medium)
     Struct_1405f7950_node* prevNode = 0;  // src: GUESS (medium)
     Struct_1405f7950_node* node = (Struct_1405f7950_node*)table->nextNode;  // src: GUESS (medium)
     // first list: walk until the node whose key matches
-    while (node && node->unk30 != key) {
+    while (node && node->key != key) {
         prevNode = node;
         node = (Struct_1405f7950_node*)node->nextNode;
     }
@@ -121,13 +121,13 @@ extern "C" bool sub_1405f7950(Struct_1405f7950_table* table /* src: GUESS (low) 
         BSString_Set_0d710(out + 8, defaultStr, 0);
         found = true;
         BNETRequester_DeleteRequest(node, 1);
-        --table->unk38;
+        --table->pendingCount;
     } else {
         // second list: entries keyed by the same value
         Struct_1405f7950_entry* entry = (Struct_1405f7950_entry*)self_->heaps;  // src: GUESS (medium)
         Struct_1405f7950_prevEntry* prevEntry = 0;  // src: GUESS (medium)
         if (entry) {
-            while (entry->unk00 != key) {
+            while (entry->key != key) {
                 prevEntry = (Struct_1405f7950_prevEntry*)entry;
                 entry = (Struct_1405f7950_entry*)entry->nextEntry;
                 if (!entry) return found;
@@ -137,7 +137,7 @@ extern "C" bool sub_1405f7950(Struct_1405f7950_table* table /* src: GUESS (low) 
                 prevEntry->nextEntry = nextEntry;
             else
                 *(char**)&self_->heaps = nextEntry;
-            NiRefObject* payload = (NiRefObject*)entry->unk10;  // src: GUESS (medium)
+            NiRefObject* payload = (NiRefObject*)entry->payload;  // src: GUESS (medium)
             if (payload) {
                 if (_InterlockedDecrement((volatile long*)&payload->_refCount) == 0) {
                     ((void (*)(void*))(*(NiRefObject_vtbl**)payload)->__vecDelDtor)(payload);

@@ -10,7 +10,7 @@ namespace {
 // Struct_1405f8d60_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f8d60_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f8d60_refObj) == 0xC, "Struct_1405f8d60_refObj layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_1405f8d60_released {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f8d60_released) == 0x10, "Struct_1405f8d60_released layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1405f8d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f8d60_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f8d60_self) == 0x50, "Struct_1405f8d60_self layout");
 }
@@ -84,15 +84,15 @@ extern "C" void sub_1405f8d60(Struct_1405f8d60_self* self /* src: GUESS (medium)
     __m128i copy = _mm_setzero_si128();  // src: GUESS (medium)
     Struct_1405f8d60_refObj* refObj = (Struct_1405f8d60_refObj*)*(char**)((char*)&rec + 8);  // src: GUESS (medium)
     if (refObj) {
-        _InterlockedIncrement((volatile long*)&refObj->unk08);
+        _InterlockedIncrement((volatile long*)&refObj->refCount);
         refObj = (Struct_1405f8d60_refObj*)*(char**)((char*)&rec + 8);
     }
     copy = rec;
-    BNETRequester_QueueResponse(&self->unk48, &copy);
-    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1) {
+    BNETRequester_QueueResponse(&self->responseQueue, &copy);
+    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1) {
         Struct_1405f8d60_released* released = (Struct_1405f8d60_released*)*(char**)((char*)&rec + 8);  // src: GUESS (low)
         (*(void (**)(void*))(released->unk00))(released);
-        if (_InterlockedExchangeAdd((volatile long*)&released->unk0C, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&released->weakCount, -1) == 1)
             (*(void (**)(void*))(released->unk00 + 8))(released);
     }
 }

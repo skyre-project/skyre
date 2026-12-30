@@ -6,7 +6,7 @@ namespace {
 // Struct_1411dc840_oldPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411dc840_oldPtr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dc840_oldPtr) == 0x10, "Struct_1411dc840_oldPtr layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1411dc840_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dc840_newPtr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dc840_newPtr) == 0xC, "Struct_1411dc840_newPtr layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1411dc840_srcBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411dc840_srcBytes {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* heldRef;                        // 30  src: GUESS (medium)
     int unk38;                          // 38
     int unk3C;                          // 3C
     int unk40;                          // 40
@@ -40,14 +40,14 @@ extern "C" Rec* sub_1411dc840(Rec* self /* src: GUESS (high) */, const Rec* othe
     BSPathingLocation_assign(self, other);
     Struct_1411dc840_srcBytes* dst = (Struct_1411dc840_srcBytes*)self;  // src: GUESS (medium)
     Struct_1411dc840_srcBytes* srcBytes = (Struct_1411dc840_srcBytes*)other;  // src: GUESS (medium)
-    Struct_1411dc840_newPtr* newPtr = (Struct_1411dc840_newPtr*)srcBytes->unk30;  // src: GUESS (medium)
-    void* oldPtr = dst->unk30;  // src: GUESS (medium)
+    Struct_1411dc840_newPtr* newPtr = (Struct_1411dc840_newPtr*)srcBytes->heldRef;  // src: GUESS (medium)
+    void* oldPtr = dst->heldRef;  // src: GUESS (medium)
     if (newPtr != oldPtr) {
         // Retain the new refcounted object before dropping the old one.
         if (newPtr)
-            _InterlockedIncrement((volatile long*)&newPtr->unk08);
-        dst->unk30 = newPtr;
-        if (oldPtr && _InterlockedExchangeAdd((volatile long*)((Struct_1411dc840_oldPtr*)oldPtr)->unk08, -1) == 1)
+            _InterlockedIncrement((volatile long*)&newPtr->refCount);
+        dst->heldRef = newPtr;
+        if (oldPtr && _InterlockedExchangeAdd((volatile long*)((Struct_1411dc840_oldPtr*)oldPtr)->refCount, -1) == 1)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }
     dst->unk38 = srcBytes->unk38;

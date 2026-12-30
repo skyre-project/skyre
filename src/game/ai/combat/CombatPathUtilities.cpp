@@ -27,7 +27,7 @@ namespace {
 // Struct_1408ecc80_req: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ecc80_req {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long pathingRequest;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     int unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -104,7 +104,7 @@ CombatPathT* CombatPathUtilities::CreatePath_1408ecc80(Actor* actor /* src: GUES
         Struct_1408ecc80_req* req = (Struct_1408ecc80_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
         if (req) {
             CombatPath_ctor((CombatPath*)req, actor);
-            req->unk38 = 0;
+            req->pathingRequest = 0;
             req->unk48 = out.a;
             req->unk50 = out.b;
             req->unk54 = out.c;
@@ -124,7 +124,7 @@ CombatPathT* CombatPathUtilities::CreatePath_1408ecc80(Actor* actor /* src: GUES
         result = (char*)req;
         if (req) {
             CombatPath_ctor((CombatPath*)req, actor);
-            CombatPathRequestFlight_ctor(&req->unk38);
+            CombatPathRequestFlight_ctor(&req->pathingRequest);
             req->unk48 = out.a;
             req->unk50 = out.b;
             req->unk54 = out.c;

@@ -8,7 +8,7 @@ namespace {
 // Struct_1414adee0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414adee0_candidate {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414adee0_candidate) == 0x18, "Struct_1414adee0_candidate layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1414adee0_newBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414adee0_newBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414adee0_newBucket) == 0x18, "Struct_1414adee0_newBucket layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1414adee0_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414adee0_walker {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414adee0_walker) == 0x18, "Struct_1414adee0_walker layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1414adee0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414adee0_freeSlot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int mappedIndex;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_1414adee0_freeSlot* nextInChain;  // 10  src: GUESS (low)
 };
@@ -50,8 +50,8 @@ static_assert(sizeof(Struct_1414adee0_freeSlot) == 0x18, "Struct_1414adee0_freeS
 namespace {
 // Struct_1414adee0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414adee0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_1414adee0_node* next;  // 10  src: GUESS (medium)
 };
@@ -61,10 +61,10 @@ static_assert(sizeof(Struct_1414adee0_node) == 0x18, "Struct_1414adee0_node layo
 namespace {
 // Struct_1414adee0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414adee0_bucket {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414adee0_bucket) == 0x18, "Struct_1414adee0_bucket layout");
 }
@@ -101,11 +101,11 @@ top:
     }
     mask = table->capacity - 1;
     bucket = (Struct_1414adee0_bucket*)(nodes + 0x18ULL * (hashValue & (unsigned)mask));
-    if (bucket->unk10) {
+    if (bucket->next) {
         node = (Struct_1414adee0_node*)(nodes + 0x18ULL * (hashValue & (unsigned)(table->capacity - 1)));
         do {
-            if (node->unk00 == (uint64_t)key->data) {
-                node->unk08 = *value;
+            if (node->key == (uint64_t)key->data) {
+                node->mappedIndex = *value;
                 return 1;
             }
             node = node->next;
@@ -121,35 +121,35 @@ top:
             freeIndex = (unsigned)mask & (freeIndex - 1);
             table->good = freeIndex;
             candidate = (Struct_1414adee0_candidate*)(nodes + 0x18ULL * freeIndex);
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = (Struct_1414adee0_candidate*)freeSlot;
             freeSlot = (Struct_1414adee0_freeSlot*)candidate;
         } while (!candidate);
         table->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(rehash, bucket->unk00);
+        BSCRC32_CRC_8Bytes(rehash, bucket->key);
         newBucket = (Struct_1414adee0_newBucket*)(nodes + 0x18ULL * (rehash[0] & (unsigned)(table->capacity - 1)));
         if ((char*)bucket == (char*)newBucket) {
-            nextInChain = (char*)bucket->unk10;
+            nextInChain = (char*)bucket->next;
             BSFixedString_ctor_b1040(freeSlot, key);
-            freeSlot->unk08 = *value;
+            freeSlot->mappedIndex = *value;
             *(char**)&freeSlot->nextInChain = nextInChain;
-            bucket->unk10 = freeSlot;
+            bucket->next = freeSlot;
         } else {
-            for (walker = (Struct_1414adee0_walker*)newBucket->unk10; (char*)walker != (char*)bucket; walker = (Struct_1414adee0_walker*)walker->unk10)
+            for (walker = (Struct_1414adee0_walker*)newBucket->next; (char*)walker != (char*)bucket; walker = (Struct_1414adee0_walker*)walker->next)
                 newBucket = (Struct_1414adee0_newBucket*)walker;
             *(__m128i*)freeSlot = *(__m128i*)bucket;
-            *(unsigned long long*)&freeSlot->nextInChain = (unsigned long long)bucket->unk10;
-            newBucket->unk10 = (char*)freeSlot;
+            *(unsigned long long*)&freeSlot->nextInChain = (unsigned long long)bucket->next;
+            newBucket->next = (char*)freeSlot;
             sentinel = (Struct_1414adee0_freeSlot*)*(char**)&table->sentinel;
             BSFixedString_ctor_b1040(bucket, key);
-            bucket->unk08 = *value;
-            bucket->unk10 = sentinel;
+            bucket->mappedIndex = *value;
+            bucket->next = sentinel;
         }
     } else {
         sentinel = (Struct_1414adee0_freeSlot*)*(char**)&table->sentinel;
         BSFixedString_ctor_b1040(bucket, key);
-        bucket->unk08 = *value;
-        bucket->unk10 = sentinel;
+        bucket->mappedIndex = *value;
+        bucket->next = sentinel;
         --*(int*)&table->free;
     }
     return 1;

@@ -11,8 +11,8 @@
 namespace {
 // Struct_1409b3640_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3640_lockWord {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b3640_lockWord) == 0x8, "Struct_1409b3640_lockWord layout");
 }
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1409b3640_lockWord) == 0x8, "Struct_1409b3640_lockWo
 namespace {
 // Struct_1409b3640_newObjCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3640_newObjCur {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -36,7 +36,7 @@ struct Opaque_1409b3640_srcB;
 namespace {
 // Struct_1409b3640_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3640_newObj {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_1409b3640_newObj) == 0x10, "Struct_1409b3640_newObj 
 namespace {
 // Struct_1409b3640_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3640_oldObj {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
@@ -100,10 +100,10 @@ extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* sr
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     volatile Struct_1409b3640_newObj* newObj = (Struct_1409b3640_newObj*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
-    volatile Struct_1409b3640_newObjCur* newObjCur = (Struct_1409b3640_newObjCur*)&newObj->unk00;  // src: GUESS (medium)
+    volatile Struct_1409b3640_newObjCur* newObjCur = (Struct_1409b3640_newObjCur*)&newObj->refCount;  // src: GUESS (medium)
     args[2] = (void*)newObj;
     if (newObj) {
-        newObj->unk00 = 0;
+        newObj->refCount = 0;
         BSFixedString_ctor_b1040((void**)&newObj->unk08, (void* const*)srcA);
         BSFixedString_ctor_b1040((void**)&newObjCur->unk10, (void* const*)srcB);
     } else {
@@ -111,7 +111,7 @@ extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* sr
     }
     Struct_1409b3640_holder* holder = (Struct_1409b3640_holder*)args[0];  // src: GUESS (medium)
     volatile Struct_1409b3640_oldObj* oldObj = (Struct_1409b3640_oldObj*)holder->objCur;  // src: GUESS (medium)
-    if ((volatile long*)newObjCur != &oldObj->unk00) {
+    if ((volatile long*)newObjCur != &oldObj->refCount) {
         if (newObjCur) {
             _InterlockedIncrement((volatile long*)newObjCur);
             lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;
@@ -119,7 +119,7 @@ extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* sr
         *(volatile long**)&holder->objCur = (volatile long*)newObjCur;
         if (oldObj) {
             // last reference dropped: destroy the old snapshot
-            if (_InterlockedExchangeAdd(&oldObj->unk00, 0xFFFFFFFF) == 1) {
+            if (_InterlockedExchangeAdd(&oldObj->refCount, 0xFFFFFFFF) == 1) {
                 BSFixedString_Release((clib::BSFixedString*)&oldObj->unk10);
                 BSFixedString_Release((clib::BSFixedString*)&oldObj->unk08);
                 operator_delete_sized((void*)oldObj, 0x18);
@@ -131,13 +131,13 @@ extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* sr
     ReleaseRefCountedObject_b90e0(args[0]);
     if (lockWord) {
         _mm_lfence();
-        if (lockWord->unk00 == GetCurrentThreadId()) {
-            if (lockWord->unk04 == 1) {
-                lockWord->unk00 = 0;
+        if (lockWord->ownerThread == GetCurrentThreadId()) {
+            if (lockWord->lockCount == 1) {
+                lockWord->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockWord->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockWord->unk04);
+                _InterlockedDecrement((volatile long*)&lockWord->lockCount);
             }
         }
     }

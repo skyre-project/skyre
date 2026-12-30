@@ -17,7 +17,7 @@ namespace {
 // Struct_140db1e90_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db1e90_obj {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long stringNode;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db1e90_obj) == 0x50, "Struct_140db1e90_obj layout");
 }
@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_140db1e90_obj) == 0x50, "Struct_140db1e90_obj layout
 namespace {
 // Struct_140db1e90_strSearch: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db1e90_strSearch {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140db1e90_strSearch) == 0x18, "Struct_140db1e90_strSearch layout");
@@ -37,11 +37,11 @@ namespace {
 // Struct_140db1e90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db1e90_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* result;                        // 08  src: GUESS (medium)
+    void* thisObject;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
     void* env;                        // 30  src: GUESS (low)
-    int unk38;                          // 38
+    int argCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140db1e90_a1) == 0x40, "Struct_140db1e90_a1 layout");
@@ -70,9 +70,9 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
         return;
     }
 
-    Struct_140db1e90_obj* obj = (Struct_140db1e90_obj*)call->unk10;
-    if (call->unk38 < 1) {
-        Struct_140d0cd70* res = (Struct_140d0cd70*)call->unk08;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
+    Struct_140db1e90_obj* obj = (Struct_140db1e90_obj*)call->thisObject;
+    if (call->argCount < 1) {
+        Struct_140d0cd70* res = (Struct_140d0cd70*)call->result;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
         if (res->unk00 >= 5) {
             GASValue_DropRefs(res);
         }
@@ -81,8 +81,8 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
         return;
     }
 
-    Struct_140db1e90_strSearch* strThis = (Struct_140db1e90_strSearch*)*(long long*)(obj ? (char*)&obj->unk48 : (char*)0x68);
-    strThis->unk10 += 1;
+    Struct_140db1e90_strSearch* strThis = (Struct_140db1e90_strSearch*)*(long long*)(obj ? (char*)&obj->stringNode : (char*)0x68);
+    strThis->refCount += 1;
 
     long long env = (long long)call->env;
     char* firstSlot = GASFnCall_Arg(call, 0);
@@ -92,12 +92,12 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
 
     if ((unsigned int)GASString_GetLength((GASString*)&strSearch) == 0) {
         unsigned int len = GASString_GetLength((GASString*)&strThis);
-        GASValue_SetNumber((GASValue*)call->unk08, (double)(int64_t)len);
+        GASValue_SetNumber((GASValue*)call->result, (double)(int64_t)len);
     } else {
         int maxIdx = 0x7FFFFFF;
-        Opaque_140db1e90_pThis* pThis = (Opaque_140db1e90_pThis*)strThis->unk00;
-        Opaque_140db1e90_pSearch* pSearch = (Opaque_140db1e90_pSearch*)strSearch->unk00;
-        if (call->unk38 > 1) {
+        Opaque_140db1e90_pThis* pThis = (Opaque_140db1e90_pThis*)strThis->text;
+        Opaque_140db1e90_pSearch* pSearch = (Opaque_140db1e90_pSearch*)strSearch->text;
+        if (call->argCount > 1) {
             Val* secondSlot = (Val*)GASFnCall_Arg(call, 1);
             maxIdx = GASValue_ToNumber(secondSlot, (GASEnvironment*)call->env);
         }
@@ -127,7 +127,7 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
             ++i;
         }
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)call->unk08;
+        Struct_140d0cd70* res = (Struct_140d0cd70*)call->result;
         if (res->unk00 >= 5) {
             GASValue_DropRefs(res);
         }
@@ -135,10 +135,10 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
         *(int*)&res->unk08 = lastIndex;
     }
 
-    if ((strSearch->unk10 += -1) == 0) {
+    if ((strSearch->refCount += -1) == 0) {
         GASStringNode_ReleaseNode(strSearch);
     }
-    if ((strThis->unk10 += -1) == 0) {
+    if ((strThis->refCount += -1) == 0) {
         GASStringNode_ReleaseNode(strThis);
     }
 }

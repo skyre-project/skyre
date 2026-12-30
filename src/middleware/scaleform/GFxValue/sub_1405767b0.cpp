@@ -5,13 +5,13 @@ namespace {
 // Struct_1405767b0_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405767b0_a {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* firstArray;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    int unk30;  // 30
+    int firstCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xC];
-    void* unk40;  // 40
+    void* secondArray;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    int unk50;  // 50
+    int secondCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1405767b0_a) == 0x58, "Struct_1405767b0_a layout");
@@ -25,18 +25,18 @@ extern "C" void sub_1405767b0(Struct_1405767b0_a* p) {
     Struct_1405767b0_a* a = p;
     try {
         ImageLoader_Clear(p);
-        if (a->unk40) {
-            BSTArrayHeapAllocator_Deallocate(&a->unk40);
-            a->unk50 = 0;
+        if (a->secondArray) {
+            BSTArrayHeapAllocator_Deallocate(&a->secondArray);
+            a->secondCount = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a->unk50);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a->unk40);
-        if (a->unk20) {
-            BSTArrayHeapAllocator_Deallocate(&a->unk20);
-            a->unk30 = 0;
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a->secondCount);
+        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a->secondArray);
+        if (a->firstArray) {
+            BSTArrayHeapAllocator_Deallocate(&a->firstArray);
+            a->firstCount = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a->unk30);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a->unk20);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a->firstCount);
+        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a->firstArray);
     } catch (...) {
         throw;
     }

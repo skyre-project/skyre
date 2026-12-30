@@ -41,7 +41,7 @@ namespace {
 // Struct_14049f440_handleA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f440_handleA {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char target[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f440_handleA) == 0x18, "Struct_14049f440_handleA layout");
 }
@@ -59,12 +59,12 @@ namespace {
 // Struct_14049ef00_package: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049ef00_package {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long dataList;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    void* unk20;                        // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    unsigned short unk38;               // 38
+    void* procedureTree;                        // 20  src: GUESS (medium)
+    long long nameMap;                    // 28  src: GUESS (medium)
+    long long templateParent;                    // 30  src: GUESS (medium)
+    unsigned short version;               // 38  src: GUESS (medium)
     unsigned char _pad_3A[0x6];
 };
 static_assert(sizeof(Struct_14049ef00_package) == 0x40, "Struct_14049ef00_package layout");
@@ -110,7 +110,7 @@ namespace {
 // Struct_14049f440_handleD: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f440_handleD {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long boolBits;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049f440_handleD) == 0x10, "Struct_14049f440_handleD layout");
 }
@@ -155,9 +155,9 @@ static_assert(sizeof(Struct_14049ed10_oldNameMap) == 0x10, "Struct_14049ed10_old
 namespace {
 // Struct_14049ef00_oldNameMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049ef00_oldNameMap {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPackageDataNameMap)
 };
 static_assert(sizeof(Struct_14049ef00_oldNameMap) == 0x10, "Struct_14049ef00_oldNameMap layout");
 }
@@ -399,32 +399,32 @@ long long TESCustomPackageData::Copy_14049ef00(TESPackageData* package, TESForm*
     TagScope_14049ef00 tag;  // src: GUESS (medium)
     long long result = __readgsqword(0x58);
     if (package) {
-        *(long long*)&this->templateParent = ((Struct_14049ef00_package*)package)->unk30;
-        BGSPackageDataList_Copy((long long*)&this->data, &((Struct_14049ef00_package*)package)->unk08);
-        IProcedureTreeItem* srcTree = (IProcedureTreeItem*)((Struct_14049ef00_package*)package)->unk20;  // src: GUESS (medium)
+        *(long long*)&this->templateParent = ((Struct_14049ef00_package*)package)->templateParent;
+        BGSPackageDataList_Copy((long long*)&this->data, &((Struct_14049ef00_package*)package)->dataList);
+        IProcedureTreeItem* srcTree = (IProcedureTreeItem*)((Struct_14049ef00_package*)package)->procedureTree;  // src: GUESS (medium)
         if (srcTree) {
-            srcTree->SetParameterListToPointerMode(&((Struct_14049ef00_package*)package)->unk08, 0);
+            srcTree->SetParameterListToPointerMode(&((Struct_14049ef00_package*)package)->dataList, 0);
             IProcedureTreeItem* oldTree = this->procedureTree;  // src: GUESS (high)
             if (oldTree)
                 ((void (*)(void*, int))(*(IProcedureTreeItem_vtbl**)(oldTree))->__vecDelDtor)(oldTree, 1);
-            IProcedureTreeItem* srcTreeRef = (IProcedureTreeItem*)((Struct_14049ef00_package*)package)->unk20;  // src: GUESS (low)
+            IProcedureTreeItem* srcTreeRef = (IProcedureTreeItem*)((Struct_14049ef00_package*)package)->procedureTree;  // src: GUESS (low)
             Opaque_14049ef00_treeBase* treeBase = (Opaque_14049ef00_treeBase*)((void* (*)(void*))(*(IProcedureTreeItem_vtbl**)(srcTreeRef))->QType)(srcTreeRef);  // src: GUESS (low)
             IProcedureTreeItem* newTree = (IProcedureTreeItem*)BSTCreateFactoryManager_Create((unsigned long long*)treeBase);  // src: GUESS (medium)
             this->procedureTree = newTree;
-            newTree->Copy((char*)(((Struct_14049ef00_package*)package)->unk20), (char*)form);
+            newTree->Copy((char*)(((Struct_14049ef00_package*)package)->procedureTree), (char*)form);
         }
         if (this->templateParent) {
-            BSTSmartPointer_TESCustomPackageData_SharedData_assign(&this->nameMap, &((Struct_14049ef00_package*)package)->unk28);
+            BSTSmartPointer_TESCustomPackageData_SharedData_assign(&this->nameMap, &((Struct_14049ef00_package*)package)->nameMap);
         } else {
             volatile Struct_14049ef00_oldNameMap* oldNameMap = (Struct_14049ef00_oldNameMap*)this->nameMap;  // src: GUESS (medium)
             if (oldNameMap) {
                 this->nameMap = 0;
-                if (_InterlockedExchangeAdd(&oldNameMap->unk00, -1) == 1) {
-                    BSTArray_dtor_9fd40((char*)&oldNameMap->unk08);
+                if (_InterlockedExchangeAdd(&oldNameMap->refCount, -1) == 1) {
+                    BSTArray_dtor_9fd40((char*)&oldNameMap->nameMap);
                     operator_delete_sized((void*)oldNameMap, 0x20);
                 }
             }
-            if (((Struct_14049ef00_package*)package)->unk28) {
+            if (((Struct_14049ef00_package*)package)->nameMap) {
                 if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
                 TESCustomPackageData* allocated = (TESCustomPackageData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (low)
@@ -432,10 +432,10 @@ long long TESCustomPackageData::Copy_14049ef00(TESPackageData* package, TESForm*
                 if (allocated)
                     newNameMap = ((BGSPackageDataNameMap*)allocated)->Construct();
                 BSTSmartPointer_assign_9fe60(&this->nameMap, newNameMap);
-                BGSPackageDataNameMap_Copy(this->nameMap, (void*)((Struct_14049ef00_package*)package)->unk28);
+                BGSPackageDataNameMap_Copy(this->nameMap, (void*)((Struct_14049ef00_package*)package)->nameMap);
             }
         }
-        this->version = ((Struct_14049ef00_package*)package)->unk38;
+        this->version = ((Struct_14049ef00_package*)package)->version;
         result = form->formFlags >> 14;
         if (form->formFlags & 0x4000) {
             IProcedureTreeItem* activeTree = this->procedureTree;  // src: GUESS (low)
@@ -551,7 +551,7 @@ long long TESCustomPackageData::InitKeepAnEyeOnPackageData(TESObjectREFR* srcArg
     char* objA = (char*)handleA;  // src: GUESS (low)
     char* slotPtr;  // src: GUESS (low)
     if (handleA) {
-        slotPtr = (char*)&handleA->unk10;
+        slotPtr = (char*)&handleA->target;
     } else {
         slotPtr = (char*)0x18;
         objA = (char*)8;
@@ -569,7 +569,7 @@ long long TESCustomPackageData::InitKeepAnEyeOnPackageData(TESObjectREFR* srcArg
     char* handleC = (char*)sub_1404508f0((u64*)vtblResultB);  // src: GUESS (low)
     (*(void (**)(char*, char*))(*(char**)handleC + 0x18))(handleC, (char*)&refB->unk08);
     Struct_14049f440_handleD* handleD = (Struct_14049f440_handleD*)sub_1404508f0((u64*)kPackageDataBoolTypeName);  // src: GUESS (low)
-    handleD->unk08 &= ~2ULL;
+    handleD->boolBits &= ~2ULL;
     BGSPackageDataList_DeleteData((char*)&this->data);
     BGSPackageDataList_Add((char*)&this->data, objA, 0);
     BGSPackageDataList_Add((char*)&this->data, handleB, 1);

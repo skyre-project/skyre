@@ -22,7 +22,7 @@ namespace {
 // Struct_1408c9bc0_unk38_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c9bc0_unk38_2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70
+    unsigned char refCount[0x8];  // 70  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_1408c9bc0_unk38: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c9bc0_unk38 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70
+    unsigned char refCount[0x8];  // 70  src: GUESS (medium)
 };
 }
 namespace {
@@ -40,7 +40,7 @@ namespace {
 // Struct_1408c98c0_resolved: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c98c0_resolved {
     unsigned char _pad_0[0x160];
-    Struct_1408c98c0_owned* unk160;  // 160
+    Struct_1408c98c0_owned* combatController;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c98c0_resolved) == 0x168, "Struct_1408c98c0_resolved layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1408c98c0_created: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c98c0_created {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c98c0_created) == 0x78, "Struct_1408c98c0_created layout");
 }
@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_1408c98c0_owned_unk00) == 0xE8, "Struct_1408c98c0_ow
 namespace {
 // Struct_1408c98c0_owned: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c98c0_owned {
-    Struct_1408c98c0_owned_unk00* unk00;  // 00
+    Struct_1408c98c0_owned_unk00* combatGroup;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c98c0_owned) == 0x8, "Struct_1408c98c0_owned layout");
 }
@@ -81,10 +81,10 @@ namespace {
 // Struct_1408c98c0_cached: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c98c0_cached {
     unsigned char _pad_0[0x20];
-    Struct_1408c98c0_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_1408c98c0_unk20* handleRefObject;      // 20  src: GUESS (low)
+    long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x134];
-    void* unk160;  // 160
+    void* combatController;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c98c0_cached) == 0x168, "Struct_1408c98c0_cached layout");
 }
@@ -92,11 +92,11 @@ namespace {
 // Struct_1408c98c0_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c98c0_data {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
+    float originX;                        // 40  src: GUESS (medium)
+    float originY;                        // 44  src: GUESS (medium)
+    float originZ;                        // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x24];
-    float unk70;  // 70
+    float radius;  // 70  src: GUESS (low) (field of BSPathingLOSGridMap)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_1408c98c0_data) == 0x78, "Struct_1408c98c0_data layout");
@@ -126,7 +126,7 @@ namespace {
 // Struct_1408c9bc0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c9bc0_newRef {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (low) (field of BSPathingLOSGridMap)
 };
 static_assert(sizeof(Struct_1408c9bc0_newRef) == 0x84, "Struct_1408c9bc0_newRef layout");
 }
@@ -135,7 +135,7 @@ namespace {
 struct Struct_1408c9bc0_oldRef {
     char* unk00;  // 00
     unsigned char _pad_8[0x78];
-    int unk80;  // 80
+    int refCount;  // 80  src: GUESS (low) (field of BSPathingLOSGridMap)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1408c9bc0_oldRef) == 0x88, "Struct_1408c9bc0_oldRef layout");
@@ -148,12 +148,12 @@ struct Struct_1408c9bc0_src {
     unsigned int actorHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* ref;                        // 08  src: GUESS (low)
-    unsigned char unk10[0x18];          // 10
+    unsigned char ignoreLocationArray[0x18];          // 10  src: GUESS (low) (field of CombatPathingGoalPolicySearch)
     unsigned int searchLocation;                 // 28  src: GUESS (medium)
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    long long unk38;  // 38
+    long long losMap;  // 38  src: GUESS (low) (field of CombatPathingGoalPolicySearch)
 };
 static_assert(sizeof(Struct_1408c9bc0_src) == 0x40, "Struct_1408c9bc0_src layout");
 }
@@ -193,14 +193,14 @@ long long CombatPathingGoalPolicySearch::Setup(CombatNavmeshSearchT* ctx /* src:
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)self, (char**)&resolved);
         cached = (Struct_1408c98c0_cached*)resolved;
         if (resolved) {
-            owned = resolved->unk160;
+            owned = resolved->combatController;
             if (owned) {
-                if (owned->unk00) BSTSmartPointer_CombatSearchVolume_assign((char*)&self->LOSGridMap, (char*)&owned->unk00->unkE0);
+                if (owned->combatGroup) BSTSmartPointer_CombatSearchVolume_assign((char*)&self->LOSGridMap, (char*)&owned->combatGroup->unkE0);
             }
         }
         // release the temporary reference taken by the handle lookup
-        if (cached && ((_InterlockedExchangeAdd(&cached->unk28, -1) - 1) & 0x3FF) == 0)
-            ((NiRefObject*)&cached->unk20)->DeleteThis();
+        if (cached && ((_InterlockedExchangeAdd(&cached->refCount, -1) - 1) & 0x3FF) == 0)
+            ((NiRefObject*)&cached->handleRefObject)->DeleteThis();
         ret = (long long)self->LOSGridMap;
         if (!ret) {
             ctx->state = 2;
@@ -214,14 +214,14 @@ L10:
     if (allocated) {
         Struct_1408c98c0_data* data = (Struct_1408c98c0_data*)*(char**)&self->LOSGridMap;  // src: GUESS (medium) object at self+0x8
         float pos[3];  // src: GUESS (medium) position copied from data+0x40
-        pos[0] = data->unk40;
-        pos[1] = data->unk44;
-        pos[2] = data->unk48;
-        created = BSPathingLOSMap_ctor(allocated, pos, data->unk70);  // retail xmm2 = [data+0x70]
+        pos[0] = data->originX;
+        pos[1] = data->originY;
+        pos[2] = data->originZ;
+        created = BSPathingLOSMap_ctor(allocated, pos, data->radius);  // retail xmm2 = [data+0x70]
     }
     prevCached = self->LOSMap;
     if (created != prevCached) {
-        if (created) _InterlockedIncrement((volatile long*)((Struct_1408c98c0_created*)created)->unk70);
+        if (created) _InterlockedIncrement((volatile long*)((Struct_1408c98c0_created*)created)->refCount);
         *(void**)&self->LOSMap = created;
         if (prevCached) {
             // drop the old sub-object's reference; free it when the count reaches zero
@@ -290,24 +290,24 @@ long long CombatPathingGoalPolicySearch::sub_1408c9bc0(void* arPolicy__p) {
     if ((char*)newRef != (char*)oldRef) {
         // refcount lives at +0x80 for this block
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk80);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         dst->losGridMap = newRef;
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk80, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
-    BSTArray_CopyTo_f8520(&arPolicy->unk10, &dst->ignoreLocationArray);
+    BSTArray_CopyTo_f8520(&arPolicy->ignoreLocationArray, &dst->ignoreLocationArray);
     dst->searchLocation = arPolicy->searchLocation;
     dst->unk2C = arPolicy->unk2C;
     dst->unk30 = arPolicy->unk30;
-    long long result = arPolicy->unk38;  // src: GUESS (low)
+    long long result = arPolicy->losMap;  // src: GUESS (low)
     char* oldTail = (char*)dst->losMap;  // src: GUESS (low)
     if ((char*)result != oldTail) {
         // refcount lives at +0x70 for this block
         if (result)
-            _InterlockedIncrement((volatile long*)&((Struct_1408c9bc0_unk38_2*)result)->unk70[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_1408c9bc0_unk38_2*)result)->refCount[0]);
         *(long long*)&dst->losMap = result;
         if (oldTail) {
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_1408c9bc0_unk38*)oldTail)->unk70[0], -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_1408c9bc0_unk38*)oldTail)->refCount[0], -1) == 1) {
                 ((long long (*)(void*))BSPathingLOSMap_dtor)(oldTail);
                 return ((long long (*)(void*, int))operator_delete_sized)(oldTail, 0x78);
             }

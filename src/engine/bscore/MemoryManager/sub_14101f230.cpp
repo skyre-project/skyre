@@ -8,7 +8,7 @@ namespace {
 struct Struct_14101f230_holder {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* shaderView;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     void* unk20;                        // 20
 };
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_14101f230_vtable) == 0x38, "Struct_14101f230_vtable 
 namespace {
 // Struct_14101f230_outHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101f230_outHolder {
-    void* unk00;  // 00
+    void* texture;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101f230_outHolder) == 0x8, "Struct_14101f230_outHolder layout");
 }
@@ -85,7 +85,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
                     if (holder) {
                         holder[0] = 0;
                         ((Struct_14101f230_holder*)holder)->unk08 = 0;
-                        ((Struct_14101f230_holder*)holder)->unk10 = 0;
+                        ((Struct_14101f230_holder*)holder)->shaderView = 0;
                         ((Struct_14101f230_holder*)holder)->unk18 = 0;
                         *(unsigned*)&((Struct_14101f230_holder*)holder)->unk20 = 0;
                     } else {
@@ -133,7 +133,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
                     if (holder) {
                         holder[0] = 0;
                         ((Struct_14101f230_holder*)holder)->unk08 = 0;
-                        ((Struct_14101f230_holder*)holder)->unk10 = 0;
+                        ((Struct_14101f230_holder*)holder)->shaderView = 0;
                         ((Struct_14101f230_holder*)holder)->unk18 = 0;
                         *(unsigned*)&((Struct_14101f230_holder*)holder)->unk20 = 0;
                     } else {
@@ -170,7 +170,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
                 if (holder) {
                     holder[0] = 0;
                     ((Struct_14101f230_holder*)holder)->unk08 = 0;
-                    ((Struct_14101f230_holder*)holder)->unk10 = 0;
+                    ((Struct_14101f230_holder*)holder)->shaderView = 0;
                     ((Struct_14101f230_holder*)holder)->unk18 = 0;
                     *(unsigned*)&((Struct_14101f230_holder*)holder)->unk20 = 0;
                 } else {
@@ -199,7 +199,7 @@ extern "C" int sub_14101f230(long long* device /* src: GUESS (high) */,
             }
             hr = ((int (*)(void*, void*, const void*, void**))(*(ID3D11Device_vtbl**)device)->CreateShaderResourceView)(device, texturePtr, srvDesc, holder + 2);  // class: GUESS (confidence: medium) (read, not recorded)
             if (hr >= 0)
-                outHolder->unk00 = holder;
+                outHolder->texture = holder;
             else
                 ((void (*)(void*))(*(IUnknown_vtbl**)(*holder))->Release)(*holder);  // class: GUESS (confidence: medium) (read, not recorded)
             return hr;  // src: GUESS (low)

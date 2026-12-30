@@ -39,8 +39,8 @@ namespace {
 // Struct_140f98fe0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f98fe0_node {
     void* next;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* prev;                        // 08  src: GUESS (medium)
+    void* modifier;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f98fe0_node) == 0x18, "Struct_140f98fe0_node layout");
 }
@@ -408,7 +408,7 @@ unsigned long long NiParticleSystem::LinkObject(NiStream* stream /* src: GUESS (
             Struct_140f98fe0_node* node = (Struct_140f98fe0_node*)*head;  // src: GUESS (medium) list node cursor
             if (node) {
                 for (;;) {
-                    if (((NiPSysModifier*)node->unk10)->order > item->order)
+                    if (((NiPSysModifier*)node->modifier)->order > item->order)
                         break;
                     node = (Struct_140f98fe0_node*)node->next;
                     if (!node) {
@@ -421,36 +421,36 @@ unsigned long long NiParticleSystem::LinkObject(NiStream* stream /* src: GUESS (
                 }
                 AddRef((char*)item);
                 Struct_140f98fe0_node* newNode = (Struct_140f98fe0_node*)NewNode();  // src: GUESS (medium) node inserted before cursor
-                char* oldItem = (char*)newNode->unk10;  // src: GUESS (low) previous item held by new node
+                char* oldItem = (char*)newNode->modifier;  // src: GUESS (low) previous item held by new node
                 if (oldItem != (char*)item) {
                     AddRef((char*)item);
-                    newNode->unk10 = item;
+                    newNode->modifier = item;
                     if (oldItem)
                         Release(oldItem);
                 }
                 newNode->next = node;
-                newNode->unk08 = node->unk08;
-                Struct_140f98fe0_node* prevNode = (Struct_140f98fe0_node*)node->unk08;  // src: GUESS (medium) predecessor of cursor
+                newNode->prev = node->prev;
+                Struct_140f98fe0_node* prevNode = (Struct_140f98fe0_node*)node->prev;  // src: GUESS (medium) predecessor of cursor
                 if (prevNode)
                     prevNode->next = newNode;
                 else
                     *head = newNode;
-                node->unk08 = newNode;
+                node->prev = newNode;
                 ++this->modifierList.numItems;
                 Release((char*)item);
             } else {
                 if (item)
                     AddRef((char*)item);
                 Struct_140f98fe0_node* appendNode = (Struct_140f98fe0_node*)NewNode();  // src: GUESS (medium) node appended to empty/tail position
-                char* oldItem = (char*)appendNode->unk10;  // src: GUESS (low) previous item held by new node
+                char* oldItem = (char*)appendNode->modifier;  // src: GUESS (low) previous item held by new node
                 if (oldItem != (char*)item) {
                     if (item)
                         AddRef((char*)item);
-                    appendNode->unk10 = item;
+                    appendNode->modifier = item;
                     if (oldItem)
                         Release(oldItem);
                 }
-                appendNode->unk08 = nullptr;
+                appendNode->prev = nullptr;
                 appendNode->next = *head;
                 if ((*head))
                     *(char**)((char*)*head + 8) = (char*)appendNode;

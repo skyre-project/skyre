@@ -16,7 +16,7 @@ namespace {
 // Struct_1410147f0_element: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410147f0_element {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* resource;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410147f0_element) == 0x18, "Struct_1410147f0_element layout");
 }
@@ -25,11 +25,11 @@ namespace {
 // Struct_1410147f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410147f0_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410147f0_self) == 0x28, "Struct_1410147f0_self layout");
 }
@@ -40,29 +40,29 @@ extern "C" void EmptyFunction_14be0(void*, void*) throw(...);  // 141014be0
 
 // body: MUDCRAB (unmapped/support/ScatterTable_10147f0.cpp)
 extern "C" void sub_1410147f0(Struct_1410147f0_self* self) noexcept {
-    Struct_1410147f0_element* element = (Struct_1410147f0_element*)self->unk20;  // src: GUESS (medium) first element of the 0x18-byte array
+    Struct_1410147f0_element* element = (Struct_1410147f0_element*)self->entries;  // src: GUESS (medium) first element of the 0x18-byte array
     if (element) {
-        unsigned remaining = self->unk04;  // src: GUESS (medium) element count
+        unsigned remaining = self->capacity;  // src: GUESS (medium) element count
         while (remaining) {
             --remaining;
             // Release each element's owned object before moving on.
-            if (element->unk10) {
+            if (element->resource) {
                 EmptyFunction_14be0(element, ((Struct_1410147f0_element_2*)element)->unk08);
-                element->unk10 = 0;
+                element->resource = 0;
                 BSFixedString_Release(element);
             }
             ++element;
         }
-        element = (Struct_1410147f0_element*)self->unk20;
+        element = (Struct_1410147f0_element*)self->entries;
         // Lazily initialise the global manager once before freeing the array.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(element, false);
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk20 = 0;
+        *(unsigned long long*)&self->capacity = 0;
+        self->entries = 0;
         self->unk0C = 0;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
+        *(unsigned long long*)&self->capacity = 0;
         self->unk0C = 0;
     }
 }

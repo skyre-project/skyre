@@ -92,7 +92,7 @@ struct Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el {
 namespace {
 // Struct_1403c66f0_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403c66f0_data_el {
-    signed char unk00;                  // 00
+    signed char skillValueID;                  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x1];          // 01
 };
 }
@@ -100,7 +100,7 @@ struct Struct_1403c66f0_data_el {
 namespace {
 // Struct_1403c66f0_bonus_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403c66f0_bonus_el {
-    unsigned char unk00;                // 00
+    unsigned char skillBonus;                // 00  src: GUESS (medium)
     unsigned char _pad_1[0x1];          // 01
 };
 }
@@ -108,7 +108,7 @@ struct Struct_1403c66f0_bonus_el {
 namespace {
 // Struct_1403c66f0_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403c66f0_a1_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char weightNode[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -147,8 +147,8 @@ namespace {
 // Struct_1403bf230_table_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403bf230_table_2 {
     unsigned char _pad_0[0x4C];
-    unsigned char unk4C[0x8];           // 4C  src: SHAPE (embedded object: address only)
-    unsigned char unk54[0x4];           // 54  src: SHAPE (embedded object: address only)
+    unsigned char firstPresets[0x8];           // 4C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lastPresets[0x4];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403bf230_table_2) == 0x58, "Struct_1403bf230_table_2 layout");
 }
@@ -185,7 +185,7 @@ static_assert(sizeof(Struct_1403bebf0_relationships) == 0x18, "Struct_1403bebf0_
 namespace {
 // Struct_1403bf230_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bf230_table {
-    unsigned long long unk00;           // 00
+    unsigned long long morphValues;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -203,7 +203,7 @@ static_assert(sizeof(Struct_1403bf230_table) == 0x50, "Struct_1403bf230_table la
 namespace {
 // Struct_1403bf330_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bf330_record {
-    unsigned long long unk00;           // 00
+    unsigned long long morphValues;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -221,7 +221,7 @@ static_assert(sizeof(Struct_1403bf330_record) == 0x50, "Struct_1403bf330_record 
 namespace {
 // Struct_1403c66f0_nodeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c66f0_nodeB {
-    unsigned int unk00;                 // 00
+    unsigned int actorValueID;                 // 00  src: GUESS (medium)
     unsigned int valueB;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c66f0_nodeB) == 0x8, "Struct_1403c66f0_nodeB layout");
@@ -574,10 +574,10 @@ extern "C" void TESNPC_CopyHeadPartsFrom(TESNPC* self, long long srcEntries, uns
 namespace {
 // Struct_1403c66f0_nodeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c66f0_nodeA {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    unsigned int actorValueID;                 // 00  src: GUESS (medium)
+    unsigned int weight;                 // 04  src: GUESS (medium)
+    void* previousNode;                        // 08  src: GUESS (low)
+    void* nextNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c66f0_nodeA) == 0x18, "Struct_1403c66f0_nodeA layout");
 }
@@ -1156,7 +1156,7 @@ void* TESNPC::SetFaceMorphValue(int index /* src: GUESS (medium) */, float value
         table = (Struct_1403bf230_table*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x5c, 0, 0);  // src: GUESS (low)
         if (table) {
             // fill with FLT_MAX (0x7F7FFFFF) as the "unset" marker; tail 0x4C..0x5B is all-ones
-            table->unk00 = 0x7F7FFFFF7F7FFFFFULL;
+            table->morphValues = 0x7F7FFFFF7F7FFFFFULL;
             table->unk08 = 0x7F7FFFFF7F7FFFFFULL;
             table->unk10 = 0x7F7FFFFF7F7FFFFFULL;
             table->unk18 = 0x7F7FFFFF7F7FFFFFULL;
@@ -1166,8 +1166,8 @@ void* TESNPC::SetFaceMorphValue(int index /* src: GUESS (medium) */, float value
             table->unk38 = 0x7F7FFFFF7F7FFFFFULL;
             table->unk40 = 0x7F7FFFFF7F7FFFFFULL;
             table->unk48 = 0x7F7FFFFFu;
-            *(unsigned long long*)((Struct_1403bf230_table_2*)table)->unk4C = 0xFFFFFFFFFFFFFFFFULL;
-            *(unsigned long long*)((Struct_1403bf230_table_2*)table)->unk54 = 0xFFFFFFFFFFFFFFFFULL;
+            *(unsigned long long*)((Struct_1403bf230_table_2*)table)->firstPresets = 0xFFFFFFFFFFFFFFFFULL;
+            *(unsigned long long*)((Struct_1403bf230_table_2*)table)->lastPresets = 0xFFFFFFFFFFFFFFFFULL;
         }
         this->faceData = table;
     }
@@ -1179,7 +1179,7 @@ namespace {
 // Struct_1403bf330_record_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1403bf330_record_a {
     unsigned char _pad_0[0x4C];
-    int unk4C[1];  // 4C
+    int presetIndices[1];  // 4C  src: GUESS (medium)
 };
 }
 
@@ -1194,7 +1194,7 @@ void* TESNPC::SetMorphPreset(int index /* src: GUESS (medium) */, int value /* s
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         record = (Struct_1403bf330_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x5C, 0, 0);  // src: GUESS (low)
         if (record) {
-            record->unk00 = 0x7F7FFFFF7F7FFFFFULL;
+            record->morphValues = 0x7F7FFFFF7F7FFFFFULL;
             record->unk08 = 0x7F7FFFFF7F7FFFFFULL;
             record->unk10 = 0x7F7FFFFF7F7FFFFFULL;
             record->unk18 = 0x7F7FFFFF7F7FFFFFULL;
@@ -1204,12 +1204,12 @@ void* TESNPC::SetMorphPreset(int index /* src: GUESS (medium) */, int value /* s
             record->unk38 = 0x7F7FFFFF7F7FFFFFULL;
             record->unk40 = 0x7F7FFFFF7F7FFFFFULL;
             record->unk48 = 0x7F7FFFFFu;
-            *(unsigned long long*)((Struct_1403bf230_table_2*)record)->unk4C = 0xFFFFFFFFFFFFFFFFULL;
-            *(unsigned long long*)((Struct_1403bf230_table_2*)record)->unk54 = 0xFFFFFFFFFFFFFFFFULL;
+            *(unsigned long long*)((Struct_1403bf230_table_2*)record)->firstPresets = 0xFFFFFFFFFFFFFFFFULL;
+            *(unsigned long long*)((Struct_1403bf230_table_2*)record)->lastPresets = 0xFFFFFFFFFFFFFFFFULL;
         }
         this->faceData = record;
     }
-    ((Struct_1403bf330_record_a*)record)->unk4C[slotIndex] = value;
+    ((Struct_1403bf330_record_a*)record)->presetIndices[slotIndex] = value;
     return record;  // src: GUESS (low)
 }
 
@@ -1964,9 +1964,9 @@ void TESNPC::AutoCalcSkillsAttributes() {
         *(unsigned char*)((char*)&this->playerSkills + i) = baseSkill;
     if (raceData) {
         for (int k = 0; k < 7; ++k) {
-            int idx = *(signed char*)&((Struct_1403c66f0_data_el*)(&raceData->data))[k].unk00;
+            int idx = *(signed char*)&((Struct_1403c66f0_data_el*)(&raceData->data))[k].skillValueID;
             if ((unsigned)(idx - 6) <= 0x11)
-                *(unsigned char*)((char*)&this->playerSkills + (unsigned)(idx - 6)) += *(unsigned char*)&((Struct_1403c66f0_bonus_el*)(&raceData->data.skillBoosts[0].bonus))[k].unk00;
+                *(unsigned char*)((char*)&this->playerSkills + (unsigned)(idx - 6)) += *(unsigned char*)&((Struct_1403c66f0_bonus_el*)(&raceData->data.skillBoosts[0].bonus))[k].skillBonus;
         }
     }
 
@@ -1987,16 +1987,16 @@ void TESNPC::AutoCalcSkillsAttributes() {
 
     // health node: id 0x18, value from class byte +0x70
     Struct_1403c66f0_nodeA* nodeA = (Struct_1403c66f0_nodeA*)(statBuf + 0x1B0);  // src: GUESS (medium) health stat node
-    nodeA->unk00 = 0x18;
+    nodeA->actorValueID = 0x18;
     unsigned valueA = npcClassData ? npcClassData->data.attributeWeights.health : 0;  // src: GUESS (medium) class value for health
-    nodeA->unk04 = valueA;
-    nodeA->unk10 = nullptr;
-    nodeA->unk08 = nullptr;
+    nodeA->weight = valueA;
+    nodeA->nextNode = nullptr;
+    nodeA->previousNode = nullptr;
     head = (char*)nodeA;
 
     // magicka node: id 0x19, value from class byte +0x71
     Struct_1403c66f0_nodeB* nodeB = (Struct_1403c66f0_nodeB*)(statBuf + 0x1C8);  // src: GUESS (medium) magicka stat node
-    nodeB->unk00 = 0x19;
+    nodeB->actorValueID = 0x19;
     unsigned valueB = npcClassData ? npcClassData->data.attributeWeights.magicka : 0;  // src: GUESS (medium) class value for magicka
     nodeB->valueB = valueB;
     InsertSorted(head, (char*)nodeB);
@@ -2004,17 +2004,17 @@ void TESNPC::AutoCalcSkillsAttributes() {
 
     // stamina node: id 0x1A, value from class byte +0x72
     Struct_1403c66f0_nodeA* nodeC = (Struct_1403c66f0_nodeA*)(statBuf + 0x1E0);  // src: GUESS (medium) stamina stat node
-    nodeC->unk00 = 0x1A;
+    nodeC->actorValueID = 0x1A;
     unsigned valueC = npcClassData ? npcClassData->data.attributeWeights.stamina : 0;  // src: GUESS (medium) class value for stamina
-    nodeC->unk04 = valueC;
+    nodeC->weight = valueC;
     if (head) {
         InsertSorted(head, (char*)nodeC);
     } else {
-        nodeC->unk08 = nullptr;
+        nodeC->previousNode = nullptr;
         head = (char*)nodeC;
-        nodeC->unk10 = nullptr;
+        nodeC->nextNode = nullptr;
     }
-    totalValue += nodeC->unk04;
+    totalValue += nodeC->weight;
     ::NPCAutoCalc_DistributePoints(this, level, &head, 3, totalValue, iAVDhmsLevelUp);
 }
 

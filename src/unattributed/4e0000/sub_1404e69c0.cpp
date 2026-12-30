@@ -9,8 +9,8 @@
 namespace {
 // Struct_1404e69c0_page: a record only this function uses (one 0xb008-byte page: 0xb000 bytes of slots, then the next-page link); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1404e69c0_page {
-    unsigned char unk00[0xb000];        // 00  src: SHAPE (embedded object: address only; the slots)
-    s64 unkB000;                        // B000  next page
+    unsigned char slots[0xb000];        // 00  src: SHAPE (embedded object: address only; the slots); name src: GUESS (medium)
+    s64 nextPage;                        // B000  next page  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e69c0_page) == 0xb008, "Struct_1404e69c0_page layout");
 // Struct_1404e69c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -34,8 +34,8 @@ extern "C" long long sub_1404e69c0(Struct_14021fd70* self) {
         if (cursor == 0)
             cursor = (Struct_1404e69c0_page*)DefaultAllocator_Allocate(self, 0xb008);  // src: GUESS (low)
         else
-            *(long long*)&self->unk18 = cursor->unkB000;
-        cursor->unkB000 = 0;
+            *(long long*)&self->unk18 = cursor->nextPage;
+        cursor->nextPage = 0;
         *(long long*)self->unk08 = (long long)cursor;
         *(long long*)&*(void**)&self->unk08 = (long long)cursor + 0xb000;
         self->unk10 = cursor;

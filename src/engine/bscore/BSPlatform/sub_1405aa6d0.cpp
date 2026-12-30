@@ -8,8 +8,8 @@ namespace {
 // Struct_1405aa6d0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405aa6d0_ctrl {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int useCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405aa6d0_ctrl) == 0x10, "Struct_1405aa6d0_ctrl layout");
 }
@@ -41,11 +41,11 @@ extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */
     if (!holder->unk00 || BSPlatform_IsErrorResult((holder->unk00->unk18))) {
         Struct_1405aa6d0_ctrl* ctrl = (Struct_1405aa6d0_ctrl*)holder->unk08;  // src: GUESS (medium) control block of the holder
         if (ctrl) {
-            volatile long* refCount = (volatile long*)&ctrl->unk08;  // src: GUESS (medium) strong count at +8
+            volatile long* refCount = (volatile long*)&ctrl->useCount;  // src: GUESS (medium) strong count at +8
             if (_InterlockedExchangeAdd(refCount, -1) == 1) {
                 Struct_1405aa6d0_vtbl* vtbl = (Struct_1405aa6d0_vtbl*)ctrl->unk00;  // src: GUESS (medium) vtable of the control block
                 ((void (*)(void*))vtbl->unk00)(ctrl);
-                volatile long* weakCount = (volatile long*)&ctrl->unk0C;  // src: GUESS (medium) weak count at +0xC
+                volatile long* weakCount = (volatile long*)&ctrl->weakCount;  // src: GUESS (medium) weak count at +0xC
                 if (_InterlockedExchangeAdd(weakCount, -1) == 1) {
                     ((void (*)(void*))vtbl->unk08)(ctrl);
                 }

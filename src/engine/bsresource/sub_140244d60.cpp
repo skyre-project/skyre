@@ -7,7 +7,7 @@ namespace {
 // Struct_140244d60_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140244d60_next {
     unsigned char _pad_0[0x400];
-    unsigned long long unk400;  // 400
+    unsigned long long nextBlock;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140244d60_next) == 0x408, "Struct_140244d60_next layout");
 }
@@ -16,13 +16,13 @@ namespace {
 // Struct_140244d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140244d60_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char headBlock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* listHead;                        // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
+    unsigned long long tailBlock;           // 18  src: GUESS (medium)
     void* nextPending;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    int unk38;                          // 38
+    unsigned long long readCursor;           // 30  src: GUESS (medium)
+    int popCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140244d60_self) == 0x40, "Struct_140244d60_self layout");
@@ -32,43 +32,43 @@ extern "C" void DeallocateFromScrapHeap(void* a, void* block);  // 140ce3f90: fr
 extern "C" void ScrapHeapAllocator_Dtor(void* self);  // 140ce3f60
 
 extern "C" void sub_140244d60(Struct_140244d60_self* self /* src: GUESS (high) */) {
-    uint64_t* listHead = (uint64_t*)&self->unk08;  // src: GUESS (medium) address of the list head slot at +0x08
+    uint64_t* listHead = (uint64_t*)&self->headBlock;  // src: GUESS (medium) address of the list head slot at +0x08
     uint64_t next;  // src: GUESS (medium) next node in the list
     uint64_t nextNode;  // src: GUESS (medium) next node read from the tail walk
     uint64_t nextPending;  // src: GUESS (medium) next entry in the pending list at +0x20
-    if (self->unk38) {  // src: GUESS (low) count of blocks still to release
+    if (self->popCount) {  // src: GUESS (low) count of blocks still to release
         do {
-            self->unk30 += 8;
+            self->readCursor += 8;
             u64* blockEnd = (u64*)(*listHead + 0x400);  // src: GUESS (medium) end of the current 0x400-byte block
-            if (self->unk30 < (uint64_t)blockEnd) {
+            if (self->readCursor < (uint64_t)blockEnd) {
                 next = *listHead;
             } else {
                 next = *blockEnd;
-                if (*listHead == self->unk18) {
+                if (*listHead == self->tailBlock) {
                     self->unk28 = 0;
-                    self->unk30 = 0;
+                    self->readCursor = 0;
                     self->listHead = listHead;
-                    self->unk18 = 0;
+                    self->tailBlock = 0;
                 } else {
-                    self->unk30 = next;
+                    self->readCursor = next;
                 }
                 DeallocateFromScrapHeap(self, (void*)*listHead);
                 *listHead = next;
             }
-        } while ((self->unk38)-- != 1);
+        } while ((self->popCount)-- != 1);
     } else {
         next = *listHead;
     }
     if (next) {
         do {
-            nextNode = ((Struct_140244d60_next*)next)->unk400;
-            if (next == self->unk18) {
+            nextNode = ((Struct_140244d60_next*)next)->nextBlock;
+            if (next == self->tailBlock) {
                 self->unk28 = 0;
-                self->unk30 = 0;
+                self->readCursor = 0;
                 self->listHead = listHead;
-                self->unk18 = 0;
+                self->tailBlock = 0;
             } else {
-                self->unk30 = nextNode;
+                self->readCursor = nextNode;
             }
             DeallocateFromScrapHeap(self, (void*)next);
             *listHead = nextNode;
@@ -76,9 +76,9 @@ extern "C" void sub_140244d60(Struct_140244d60_self* self /* src: GUESS (high) *
         } while (nextNode);
     }
     self->listHead = listHead;
-    self->unk18 = 0;
+    self->tailBlock = 0;
     self->unk28 = 0;
-    self->unk30 = 0;
+    self->readCursor = 0;
     if (self->nextPending) {
         do {
             nextPending = *(uint64_t*)((uint64_t)self->nextPending + 0x400);

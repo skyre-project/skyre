@@ -95,14 +95,14 @@ namespace {
 struct Struct_140626380_cmd {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x108];         // 18  src: SHAPE (embedded object: address only)
-    unsigned long long unk120;          // 120
-    unsigned int unk128;                // 128
+    unsigned char fileName[0x108];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long name;          // 120  src: GUESS (low)
+    unsigned int nameLength;                // 128  src: GUESS (low)
     unsigned char _pad_12C[0x4];
-    unsigned long long unk130;          // 130
-    unsigned long long unk138;          // 138
-    unsigned long long unk140;          // 140
-    unsigned long long unk148;          // 148
+    unsigned long long saveDataRequest;          // 130  src: GUESS (medium)
+    unsigned long long requestMiddle;          // 138  src: GUESS (low)
+    unsigned long long requestTail;          // 140  src: GUESS (low)
+    unsigned long long saveEntry;          // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140626380_cmd) == 0x150, "Struct_140626380_cmd layout");
 }
@@ -117,8 +117,8 @@ namespace {
 // Struct_140626380_saveInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140626380_saveInfo {
     unsigned char _pad_0[0x64];
-    unsigned char unk64[0xB4C];         // 64
-    void* unkBB0;                       // BB0
+    unsigned char filePath[0xB4C];         // 64  src: GUESS (medium)
+    void* saveName;                       // BB0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140626380_saveInfo) == 0xBB8, "Struct_140626380_saveInfo layout");
 }
@@ -230,9 +230,9 @@ extern "C" bool BSSaveDataSystemUtility_GetCanSave(void*** a);  // 14159ab20
 namespace {
 // Struct_140624650_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140624650_bucket {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long name;           // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140624650_bucket) == 0x18, "Struct_140624650_bucket layout");
 }
@@ -240,8 +240,8 @@ namespace {
 // Struct_140624650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140624650_self {
     unsigned char _pad_0[0x7C];
-    int unk7C;                          // 7C
-    int unk80;                          // 80
+    int capacity;                          // 7C  src: GUESS (medium)
+    int freeCount;                          // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
     void* sentinel;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x8];
@@ -451,9 +451,9 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
         BSStringPool__Entry* saveList = (BSStringPool__Entry*)sub_14159b400((char*)payload);  // src: GUESS (low)
         char Destination[272], Source[272], savePathBase[272], FileName[272], NewFilename[272], statsPath[272];
         char entryBuffer[0x1a0];
-        const char* name = (const char*)saveInfo->unkBB0;
+        const char* name = (const char*)saveInfo->saveName;
         strcpy_s(Destination, 0x104, name ? name : "");
-        bool isLocalCharacterData = strstr((char*)&saveInfo->unk64, sLocalCharacterDataPath_General) != 0;
+        bool isLocalCharacterData = strstr((char*)&saveInfo->filePath, sLocalCharacterDataPath_General) != 0;
         BSWin32SaveDataSystemUtility* util = BSWin32SaveDataSystemUtility::GetSingleton();
         ((void (*)(void*, char*, char*, int, bool))(*(BSWin32SaveDataSystemUtility_vtbl**)(util))->PrepareFileSavePath)(util, Destination, Source, 1, isLocalCharacterData);
         strcpy_s(savePathBase, 0x104, Source);
@@ -474,13 +474,13 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
         const char* saveName = "";  // src: GUESS (medium)
         if (sub_14159b410(sub_14159b4e0((char*)request)) != 0) {
             BSWin32SaveDataSystemUtility* util2 = BSWin32SaveDataSystemUtility::GetSingleton();
-            const char* nm = (const char*)saveInfo->unkBB0;
+            const char* nm = (const char*)saveInfo->saveName;
             ((void (*)(void*, const char*, char*, int, int))(*(BSWin32SaveDataSystemUtility_vtbl**)(util2))->PrepareFileSavePath)(util2, nm ? nm : "", statsPath, 0, 0);
             BGSSaveLoadStatsMap_OutputSaveLoadStats(statsPath, sub_14159b410((char*)payload));
         }
         if (this->isSaveListBuilt) {
             BSSaveDataSystemUtility_Entry_ctor(entryBuffer);
-            const char* nm = (const char*)saveInfo->unkBB0;
+            const char* nm = (const char*)saveInfo->saveName;
             sub_14159ad60(entryBuffer, nm ? nm : "");
             entryBuffer[0x18A] = 1;
             BGSSaveLoadManager_AddSaveFileEntry(this, entryBuffer, (char*)&this->saveGameList, -1);
@@ -490,7 +490,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
             BGSSaveLoadManagerEntry* r = this->FindOrAllocateEntry((char*)&this->currentCharacterID);
             ++r->saveIndex;
         }
-        if (saveInfo->unkBB0) saveName = (const char*)saveInfo->unkBB0;
+        if (saveInfo->saveName) saveName = (const char*)saveInfo->saveName;
         BGSSaveLoadManager_SetMostRecentSaveGame(this, saveName, -1);
         this->tickCount = (unsigned)GetTickCount();
         if (saveList && (unsigned)BSFixedString_length((char**)saveList) != 0) {
@@ -500,13 +500,13 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
             if (cmd) {
                 BGSSaveLoadRequest_ctor(cmd, 0x40000004, 1);
                 cmd->unk00 = vtbl_14190abf8;
-                cmd->unk120 = 0;
-                cmd->unk128 = 0;
-                BSString_Assign_9ebc0((char*)&cmd->unk18, (char*)saveList->_left, 0);
-                cmd->unk130 = cmdArgs[0];
-                cmd->unk138 = cmdArgs[1];
-                cmd->unk140 = cmdArgs[2];
-                cmd->unk148 = 0;
+                cmd->name = 0;
+                cmd->nameLength = 0;
+                BSString_Assign_9ebc0((char*)&cmd->fileName, (char*)saveList->_left, 0);
+                cmd->saveDataRequest = cmdArgs[0];
+                cmd->requestMiddle = cmdArgs[1];
+                cmd->requestTail = cmdArgs[2];
+                cmd->saveEntry = 0;
             }
             bgs__saveload__SaveOperationRequest* cmdRef = (bgs__saveload__SaveOperationRequest*)cmd;  // src: GUESS (medium)
             if (cmdRef) _InterlockedIncrement((volatile long*)&cmdRef->_refCount);
@@ -669,39 +669,39 @@ void BGSSaveLoadManager::RemoveEntry(u64* key /* src: GUESS (medium) */) {
     char* buckets = (char*)self->buckets;  // src: GUESS (low) bucket array
     if (!buckets)
         return;
-    Struct_140624650_bucket* bucket = (Struct_140624650_bucket*)(buckets + 0x18ULL * (hash & (unsigned)(self->unk7C - 1)));  // src: GUESS (medium) head bucket
-    if (!bucket->unk10)
+    Struct_140624650_bucket* bucket = (Struct_140624650_bucket*)(buckets + 0x18ULL * (hash & (unsigned)(self->capacity - 1)));  // src: GUESS (medium) head bucket
+    if (!bucket->next)
         return;
     Struct_140624650_bucket* prev = 0;  // src: GUESS (medium) node preceding the match
     while (!((unsigned char (*)(void* a, void* b))SaveCharacterID_Equal)(bucket, key)) {
         prev = bucket;
-        bucket = (Struct_140624650_bucket*)bucket->unk10;
+        bucket = (Struct_140624650_bucket*)bucket->next;
         if ((char*)bucket == (char*)self->sentinel)
             return;
     }
     Struct_140624650_bucket* sentinel = (Struct_140624650_bucket*)self->sentinel;  // src: GUESS (medium) end-of-chain marker
-    Struct_140624650_bucket* next = (Struct_140624650_bucket*)bucket->unk10;  // src: GUESS (medium) node after the match
+    Struct_140624650_bucket* next = (Struct_140624650_bucket*)bucket->next;  // src: GUESS (medium) node after the match
     if (next == sentinel) {
         if (prev)
-            prev->unk10 = sentinel;
-        bucket->unk10 = 0;
-        ((void (*)(void* str))BSFixedString_Release)(&bucket->unk08);
+            prev->next = sentinel;
+        bucket->next = 0;
+        ((void (*)(void* str))BSFixedString_Release)(&bucket->name);
     } else {
-        bucket->unk10 = 0;
-        ((void (*)(void* str))BSFixedString_Release)(&bucket->unk08);
+        bucket->next = 0;
+        ((void (*)(void* str))BSFixedString_Release)(&bucket->name);
         if (next) {
             _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)next));
-            bucket->unk10 = next->unk10;
+            bucket->next = next->next;
         } else {
-            bucket->unk00 = 0;
-            bucket->unk08 = 0;
-            bucket->unk10 = 0;
+            bucket->key = 0;
+            bucket->name = 0;
+            bucket->next = 0;
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }
-        next->unk10 = 0;
+        next->next = 0;
     }
-    ++self->unk80;
+    ++self->freeCount;
 }
 
 // sub_140624780  name: BGSSaveLoadManager::TestSize  // src: GUESS (confidence: medium) (reads the field at that offset; nothing else happens)

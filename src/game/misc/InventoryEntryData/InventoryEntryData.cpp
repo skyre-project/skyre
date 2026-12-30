@@ -60,8 +60,8 @@ struct Opaque_140228c60_found;
 namespace {
 // Struct_140227f70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140227f70_cur {
-    void* unk00;                        // 00
-    Struct_140227f70_cur* unk08;        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    Struct_140227f70_cur* next;        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140227f70_cur) == 0x10, "Struct_140227f70_cur layout");
 }
@@ -69,8 +69,8 @@ static_assert(sizeof(Struct_140227f70_cur) == 0x10, "Struct_140227f70_cur layout
 namespace {
 // Struct_140227f70_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140227f70_newNode {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140227f70_newNode) == 0x10, "Struct_140227f70_newNode layout");
 }
@@ -265,8 +265,8 @@ char* InventoryEntryData::DeepCopy(Struct_140464aa0* src /* src: GUESS (high) */
         dstHead = 0;
     }
     *(void**)&dst->extraLists = dstHead;
-    for (Struct_140227f70_newNode* srcNode = (Struct_140227f70_newNode*)src->unk08; srcNode; srcNode = (Struct_140227f70_newNode*)srcNode->unk08) {  // src: GUESS (medium) walks source list
-        if (!srcNode->unk00)
+    for (Struct_140227f70_newNode* srcNode = (Struct_140227f70_newNode*)src->unk08; srcNode; srcNode = (Struct_140227f70_newNode*)srcNode->next) {  // src: GUESS (medium) walks source list
+        if (!srcNode->item)
             break;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -276,25 +276,25 @@ char* InventoryEntryData::DeepCopy(Struct_140464aa0* src /* src: GUESS (high) */
             copy = ((ExtraDataList*)payloadRaw)->Construct();
         else
             copy = 0;
-        ExtraDataList_DuplicateExtraListForContainer((char*)copy, (char*)srcNode->unk00);
+        ExtraDataList_DuplicateExtraListForContainer((char*)copy, (char*)srcNode->item);
         if (copy) {
             Struct_140227f70_newNode* tail = (Struct_140227f70_newNode*)*(void***)&dst->extraLists;  // src: GUESS (medium) dst list tail cursor
             Struct_140227f70_cur* cur;  // src: GUESS (high) walks to last node
-            for (cur = (Struct_140227f70_cur*)tail->unk08; cur; cur = cur->unk08)
+            for (cur = (Struct_140227f70_cur*)tail->next; cur; cur = cur->next)
                 tail = (Struct_140227f70_newNode*)cur;
-            if (tail->unk00) {
+            if (tail->item) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 Struct_140227f70_newNode* newNode = (Struct_140227f70_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list link
                 if (newNode) {
-                    newNode->unk00 = copy;
-                    newNode->unk08 = 0;
-                    tail->unk08 = newNode;
+                    newNode->item = copy;
+                    newNode->next = 0;
+                    tail->next = newNode;
                 } else {
-                    tail->unk08 = 0;
+                    tail->next = 0;
                 }
             } else {
-                tail->unk00 = copy;
+                tail->item = copy;
             }
         }
     }

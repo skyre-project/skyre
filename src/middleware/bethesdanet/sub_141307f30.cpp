@@ -8,7 +8,7 @@ namespace {
 // Struct_141307f30_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141307f30_rc {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141307f30_rc) == 0x10, "Struct_141307f30_rc layout");
 }
@@ -18,16 +18,16 @@ namespace {
 struct Struct_141307f30_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;                        // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    char* control;                        // 10  src: GUESS (medium)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk20;                        // 20
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
     void* unk30;                        // 30
     unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x18];          // 48  src: SHAPE (embedded object: address only)
     void* buffer;                        // 60  src: GUESS (low)
-    void* unk68;                        // 68
-    void* unk70;                        // 70
+    void* bufferEnd;                        // 68  src: GUESS (medium)
+    void* bufferCapacityEnd;                        // 70  src: GUESS (medium)
     unsigned char _pad_78[0x40];
     void* unkB8;                        // B8
     unsigned char unkC0[0x8];           // C0  src: SHAPE (embedded object: address only)
@@ -56,7 +56,7 @@ extern "C" void sub_141309010(void* a);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141307f30(Struct_141307f30_self* self) {
     *(void**)self = DAT_141ae83b0;
-    char* lk = (char*)&self->unk18;
+    char* lk = (char*)&self->lock;
     if (lk)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(lk);
     if (lk)
@@ -76,8 +76,8 @@ extern "C" void* sub_141307f30(Struct_141307f30_self* self) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
         self->buffer = nullptr;
-        self->unk68 = nullptr;
-        self->unk70 = nullptr;
+        self->bufferEnd = nullptr;
+        self->bufferCapacityEnd = nullptr;
     }
     sub_141309010(&self->unk48);
     void (*fn1)(void*) = *(void (**)(void*))(&self->unk38);
@@ -88,9 +88,9 @@ extern "C" void* sub_141307f30(Struct_141307f30_self* self) {
     if (fn2)
         fn2(self->unk20);
     self->unk20 = nullptr;
-    Struct_141307f30_rc* rc = (Struct_141307f30_rc*)self->unk10;
+    Struct_141307f30_rc* rc = (Struct_141307f30_rc*)self->control;
     if (rc) {
-        if (_InterlockedExchangeAdd((volatile long*)&rc->unk0C, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&rc->weakCount, -1) == 1)
             (*(void (**)(void*))(*(char**)rc + 8))(rc);
     }
     *(void**)self = bnet_User_CounterBase_vftable;

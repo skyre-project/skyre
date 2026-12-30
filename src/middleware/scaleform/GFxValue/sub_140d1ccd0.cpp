@@ -7,9 +7,9 @@
 namespace {
 // Struct_140d1ccd0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1ccd0_a1 {
-    void* unk00;                        // 00
+    void* nameNode;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* heldObject;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1ccd0_a1) == 0x18, "Struct_140d1ccd0_a1 layout");
 }
@@ -18,17 +18,17 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 extern "C" void** sub_140d1ccd0(Struct_140d1ccd0_a1* self /* src: GUESS (medium) */, const Struct_140d1ccd0_a1* object /* src: SCALEFORM_SDK (operator=: the same node type, const &) */) {
-    Struct_140d1af70* unk00 = (Struct_140d1af70*)object->unk00;
+    Struct_140d1af70* unk00 = (Struct_140d1af70*)object->nameNode;
     ++unk00->unk10;
-    Struct_140d1af70* oldNode = (Struct_140d1af70*)self->unk00;
+    Struct_140d1af70* oldNode = (Struct_140d1af70*)self->nameNode;
     if (--oldNode->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)oldNode);
-    self->unk00 = unk00;
+    self->nameNode = unk00;
     self->unk08 = object->unk08;
-    Struct_140d1ccd0* unk10 = (Struct_140d1ccd0*)object->unk10;
+    Struct_140d1ccd0* unk10 = (Struct_140d1ccd0*)object->heldObject;
     if (unk10)
         unk10->unk10 = (unk10->unk10 + 1) & 0x8fffffffu;
-    Struct_140d1ccd0* oldObject = (Struct_140d1ccd0*)self->unk10;
+    Struct_140d1ccd0* oldObject = (Struct_140d1ccd0*)self->heldObject;
     if (oldObject) {
         unsigned refCountBits = oldObject->unk10;
         if (refCountBits & 0x3ffffffu) {
@@ -36,6 +36,6 @@ extern "C" void** sub_140d1ccd0(Struct_140d1ccd0_a1* self /* src: GUESS (medium)
             GRefCountBaseGC_323_ReleaseInternal((char*)oldObject);
         }
     }
-    self->unk10 = object->unk10;
+    self->heldObject = object->heldObject;
     return (void**)self;
 }

@@ -8,8 +8,8 @@ namespace {
 // Struct_1413e4560_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413e4560_cur_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x428];         // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk448[0x8];          // 448  src: SHAPE (embedded object: address only)
+    unsigned char inlineHost[0x428];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char connection[0x8];          // 448  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413e4560_cur_2) == 0x450, "Struct_1413e4560_cur_2 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_1413e4560_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1413e4560_cur {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long hostEnd;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x42C];
-    unsigned int unk444;  // 444
+    unsigned int connectionState;  // 444  src: GUESS (low)
     unsigned char _pad_448[0x238];
 };
 static_assert(sizeof(Struct_1413e4560_cur) == 0x680, "Struct_1413e4560_cur layout");
@@ -30,16 +30,16 @@ namespace {
 // Struct_1413e4560_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e4560_a1 {
     unsigned char _pad_0[0x180];
-    char* unk180;                       // 180
-    char* unk188;                       // 188
+    char* serversBegin;                       // 180  src: GUESS (medium)
+    char* serversEnd;                       // 188  src: GUESS (medium)
     unsigned char _pad_190[0x8];
-    long long unk198;                   // 198
-    unsigned char unk1A0[0x82D8];       // 1A0  src: SHAPE (embedded object: address only)
-    unsigned int unk8478;               // 8478
+    long long serverCount;                   // 198  src: GUESS (medium)
+    unsigned char inlineServers[0x82D8];       // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int state;               // 8478  src: GUESS (medium)
     unsigned char _pad_847C[0x4];
     long long errorCode;                  // 8480  src: GUESS (low)
-    unsigned char unk8488[0x8];         // 8488  src: SHAPE (embedded object: address only)
-    unsigned long long unk8490;         // 8490
+    unsigned char errorMessage[0x8];         // 8488  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long errorMessageLength;         // 8490  src: GUESS (low)
     char unk8498;                       // 8498
     unsigned char _pad_8499[0x7];
 };
@@ -98,20 +98,20 @@ struct BNetDynString {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413e4560(Struct_1413e4560_a1* self /* src: GUESS (medium) */) {
-    Struct_1413e4560_cur* cur = (Struct_1413e4560_cur*)self->unk180;
+    Struct_1413e4560_cur* cur = (Struct_1413e4560_cur*)self->serversBegin;
     char* end;
-    if ((char*)cur == self->unk188) {
-        cur = (Struct_1413e4560_cur*)&self->unk1A0;
-        end = (char*)&self->unk1A0 + self->unk198 * 0x680;
+    if ((char*)cur == self->serversEnd) {
+        cur = (Struct_1413e4560_cur*)&self->inlineServers;
+        end = (char*)&self->inlineServers + self->serverCount * 0x680;
     } else {
-        end = (char*)cur + self->unk198 * 0x680;
+        end = (char*)cur + self->serverCount * 0x680;
     }
 
     for (; (char*)cur != end; ++cur) {
-        if (cur->unk444 != 0)
+        if (cur->connectionState != 0)
             continue;
 
-        long long errorCode = HttpConnection_Open((char*)((Struct_1413e4560_cur_2*)cur)->unk448, (char*)cur);
+        long long errorCode = HttpConnection_Open((char*)((Struct_1413e4560_cur_2*)cur)->connection, (char*)cur);
         if (!errorCode)
             continue;
 
@@ -122,8 +122,8 @@ extern "C" void sub_1413e4560(Struct_1413e4560_a1* self /* src: GUESS (medium) *
         FixedString_Append_18560(&msg.data, "Could not connect to ", prefixLen);
 
         const wchar_t* wsrc = *(const wchar_t**)cur;
-        if (((cur->unk10 - (long long)wsrc) >> 1) == 0)
-            wsrc = (const wchar_t*)((Struct_1413e4560_cur_2*)cur)->unk20;
+        if (((cur->hostEnd - (long long)wsrc) >> 1) == 0)
+            wsrc = (const wchar_t*)((Struct_1413e4560_cur_2*)cur)->inlineHost;
 
         {
             BNetDynString conv;
@@ -132,15 +132,15 @@ extern "C" void sub_1413e4560(Struct_1413e4560_a1* self /* src: GUESS (medium) *
             FixedString_Append_18560(&msg.data, conv.c_str(), conv.len);
         }
 
-        self->unk8478 = 5;
+        self->state = 5;
         self->errorCode = errorCode;
         const char* finalStr = msg.c_str();
-        self->unk8490 = 0;
+        self->errorMessageLength = 0;
         self->unk8498 = 0;
 
         if (finalStr) {
             unsigned long long slen = bnet_StringLength(finalStr);
-            FixedString_Append_47460((char*)&self->unk8488, finalStr, slen);
+            FixedString_Append_47460((char*)&self->errorMessage, finalStr, slen);
         } else {
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {

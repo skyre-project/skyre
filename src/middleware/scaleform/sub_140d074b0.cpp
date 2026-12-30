@@ -13,14 +13,14 @@ namespace {
 // Struct_140d074b0_hdr_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d074b0_hdr_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char entryResources[0x8];  // 28  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d074b0_hdr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d074b0_hdr_el {
-    char* unk00;                        // 00
+    char* resource;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d074b0_hdr_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d074b0_hdr_el_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // 10
+    unsigned char nextInChain[0x10];  // 10  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d074b0_x28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d074b0_x28 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* ownerLib;  // 10  src: GUESS (low)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140d074b0_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d074b0_slot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_140d074b0_slot_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d074b0_slot_b {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 }
 
@@ -61,8 +61,8 @@ namespace {
 // Struct_140d074b0_self_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d074b0_self_3 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char lock[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* resourceSet;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d074b0_self_3) == 0x48, "Struct_140d074b0_self_3 layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140d074b0_hdr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d074b0_hdr_2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextInChain;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d074b0_hdr_2) == 0x18, "Struct_140d074b0_hdr_2 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140d074b0_hdr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d074b0_hdr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d074b0_hdr) == 0x10, "Struct_140d074b0_hdr layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_140d074b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d074b0_self_2 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* imageHeap;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d074b0_self_2) == 0x50, "Struct_140d074b0_self_2 layout");
 }
@@ -114,17 +114,17 @@ union alignas(16) SlotPair {
 extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium) */, int flags) {
     Struct_140d074b0_self_2* self = (Struct_140d074b0_self_2*)weakLib;
     *(void**)self = GFxResourceWeakLib_vftable;
-    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->unk18);
+    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->lock);
 
-    void** slot = &((Struct_140d074b0_self_3*)self)->unk40;
+    void** slot = &((Struct_140d074b0_self_3*)self)->resourceSet;
     SlotPair pr;
     pr.s.p = 0;
     pr.s.i = 0;
     if (*slot) {
         Struct_140d074b0_hdr* hdr = (Struct_140d074b0_hdr*)*slot;
-        unsigned long long unk08 = hdr->unk08;
+        unsigned long long unk08 = hdr->sizeMask;
         unsigned long long index = 0;
-        unsigned long long* unk10 = &((Struct_140d074b0_hdr_2*)hdr)->unk10;
+        unsigned long long* unk10 = &((Struct_140d074b0_hdr_2*)hdr)->nextInChain;
         do {
             if (*unk10 != 0xFFFFFFFFFFFFFFFEull) break;
             ++index;
@@ -137,11 +137,11 @@ extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium
 
     while (pr.s.p) {
         Struct_140d074b0_hdr* hdr = (Struct_140d074b0_hdr*)*pr.s.p;
-        if (!hdr || pr.s.i > *(long long*)&hdr->unk08) break;
-        ((Struct_140d074b0_x28*)(((Struct_140d074b0_hdr_el*)((Struct_140d074b0_hdr_h*)hdr)->unk28)[pr.s.i].unk00))->unk10 = 0;
-        unsigned long long unk08 = hdr->unk08;
+        if (!hdr || pr.s.i > *(long long*)&hdr->sizeMask) break;
+        ((Struct_140d074b0_x28*)(((Struct_140d074b0_hdr_el*)((Struct_140d074b0_hdr_h*)hdr)->entryResources)[pr.s.i].resource))->ownerLib = 0;
+        unsigned long long unk08 = hdr->sizeMask;
         if (pr.s.i <= (long long)unk08 && ++pr.s.i <= (long long)unk08) {
-            unsigned long long* cursor = (unsigned long long*)&((Struct_140d074b0_hdr_el_b*)hdr)[pr.s.i].unk10[0];
+            unsigned long long* cursor = (unsigned long long*)&((Struct_140d074b0_hdr_el_b*)hdr)[pr.s.i].nextInChain[0];
             do {
                 if (*cursor != 0xFFFFFFFFFFFFFFFEull) break;
                 ++pr.s.i;
@@ -150,17 +150,17 @@ extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium
         }
     }
 
-    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->unk18);
+    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->lock);
 
-    void* unk48 = self->unk48;
+    void* unk48 = self->imageHeap;
     if (unk48)
         (*(void (**)(void*))(*(char**)unk48 + 0x40))(unk48);
 
     if (*slot) {
         long long offset = 0;
-        unsigned long long remaining = ((Struct_140d074b0_slot*)(*slot))->unk08 + 1;
+        unsigned long long remaining = ((Struct_140d074b0_slot*)(*slot))->sizeMask + 1;
         do {
-            if (((Struct_140d074b0_slot_b*)((char*)(*slot) + offset))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+            if (((Struct_140d074b0_slot_b*)((char*)(*slot) + offset))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)((char*)*slot + offset + 0x10) = 0xFFFFFFFFFFFFFFFEull;
             offset += 0x20;
             --remaining;
@@ -171,7 +171,7 @@ extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium
 
     // retail: lea rcx,[rdi+0x18]; call sub_140d6eb90 -- ONE DeleteCriticalSection, through the thunk (ours deleted it
     // directly and then called the thunk again with whatever rcx held)
-    GLock_dtor((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->unk18);
+    GLock_dtor((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->lock);
     GRefCountImplCore_dtor_f3100((void**)self);
 
     if (flags & 1) {

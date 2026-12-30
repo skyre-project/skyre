@@ -7,7 +7,7 @@ namespace {
 // Struct_140e55d40_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e55d40_v7 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long lowercaseNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e55d40_v7) == 0x10, "Struct_140e55d40_v7 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140e55d40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e55d40_a2 {
     void* globalContext;                        // 00  src: GUESS (low)
-    unsigned char unk08;                // 08
+    unsigned char swfVersion;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140e55d40_a2) == 0x10, "Struct_140e55d40_a2 layout");
@@ -44,8 +44,8 @@ namespace {
 // Struct_140e55d40_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e55d40_v12 {
     unsigned char _pad_0[0x288];
-    Struct_140e55d40_v12_unk288* unk288;  // 288
-    Struct_140e55d40_v12_unk290* unk290;  // 290
+    Struct_140e55d40_v12_unk288* prototypeName;  // 288  src: GUESS (low)
+    Struct_140e55d40_v12_unk290* constructorName;  // 290  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e55d40_v12) == 0x298, "Struct_140e55d40_v12 layout");
 }
@@ -57,14 +57,14 @@ extern "C" char sub_140e55d40(long long objectInterface /* src: GUESS (medium) *
     Struct_140e55d40_v12* unk00 = (Struct_140e55d40_v12*)stringContext->globalContext;
     Struct_140e55d40_v7* object = (Struct_140e55d40_v7*)*name;
     bool matchesConstructor;
-    if (stringContext->unk08 > 6) {
-        matchesConstructor = (long long)unk00->unk290 == (long long)object;
+    if (stringContext->swfVersion > 6) {
+        matchesConstructor = (long long)unk00->constructorName == (long long)object;
     } else {
-        if (!object->unk08) {
+        if (!object->lowercaseNode) {
             GASString_ResolveLowercase_Impl((unsigned long long*)object);
             object = (Struct_140e55d40_v7*)*name;
         }
-        matchesConstructor = unk00->unk290->unk08 == object->unk08;
+        matchesConstructor = unk00->constructorName->unk08 == object->lowercaseNode;
     }
     char isConstructor2 = matchesConstructor;
     if (matchesConstructor)
@@ -72,14 +72,14 @@ extern "C" char sub_140e55d40(long long objectInterface /* src: GUESS (medium) *
     {
         Struct_140e55d40_v12* globalContext = (Struct_140e55d40_v12*)stringContext->globalContext;
         bool matchesProto;
-        if (stringContext->unk08 > 6) {
-            matchesProto = (long long)globalContext->unk288 == (long long)object;
+        if (stringContext->swfVersion > 6) {
+            matchesProto = (long long)globalContext->prototypeName == (long long)object;
         } else {
-            if (!object->unk08) {
+            if (!object->lowercaseNode) {
                 GASString_ResolveLowercase_Impl((unsigned long long*)object);
                 object = (Struct_140e55d40_v7*)*name;
             }
-            matchesProto = globalContext->unk288->unk08 == object->unk08;
+            matchesProto = globalContext->prototypeName->unk08 == object->lowercaseNode;
         }
         if (matchesProto)
             goto L_match;

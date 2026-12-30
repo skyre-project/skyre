@@ -17,10 +17,10 @@ namespace {
 struct Struct_1411a3dc0_s {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1411a3dc0_s_unk10* unk10;    // 10
-    void* unk18;                        // 18
+    Struct_1411a3dc0_s_unk10* prev;    // 10  src: GUESS (medium)
+    void* next;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned char unk28;  // 28
+    unsigned char ownsRows;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
     void* ownedRows;  // 30  src: GUESS (low)
 };
@@ -35,17 +35,17 @@ extern "C" void* sub_1411a3dc0(Struct_1411a3dc0_s* self) {
     Struct_1411a3dc0_s* s = self;
     void** ownedRows = (void**)s->ownedRows;
     s->unk00 = DAT_141ab9528;
-    if (ownedRows && s->unk28) {
+    if (ownedRows && s->ownsRows) {
         GMemoryHeap* g = GMemory_pGlobalHeap;
         g->vtbl->Free(g, *ownedRows);
         g = GMemory_pGlobalHeap;
         g->vtbl->Free(g, ownedRows);
     }
-    if (s->unk18) {
-        s->unk10->unk08 = s->unk18;
-        *(void**)s->unk18 = s->unk10;
-        s->unk10 = 0;
-        s->unk18 = 0;
+    if (s->next) {
+        s->prev->unk08 = s->next;
+        *(void**)s->next = s->prev;
+        s->prev = 0;
+        s->next = 0;
     }
     s->unk00 = GRenderTarget_vftable;
     return GRenderTarget_vftable;

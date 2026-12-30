@@ -11,8 +11,8 @@ namespace {
 // Struct_141198fc0_png_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141198fc0_png_ptr {
     unsigned char _pad_0[0x45C];
-    unsigned int unk45C;                // 45C
-    unsigned int unk460;                // 460
+    unsigned int widthLimit;                // 45C  src: GUESS (medium)
+    unsigned int heightLimit;                // 460  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141198fc0_png_ptr) == 0x464, "Struct_141198fc0_png_ptr layout");
 }
@@ -21,10 +21,10 @@ namespace {
 // Struct_141198fc0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141198fc0_p {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (medium)
     unsigned char _pad_154[0x5C];
-    void* unk1B0;                       // 1B0
-    unsigned char unk1B8[0x8];          // 1B8  src: SHAPE (embedded object: address only)
+    void* buffer;                       // 1B0  src: GUESS (medium)
+    unsigned char bufferSize[0x8];          // 1B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141198fc0_p) == 0x1C0, "Struct_141198fc0_p layout");
 }
@@ -78,13 +78,13 @@ extern "C" void* sub_141198fc0(
     if (!png_ptr)
         return nullptr;
 
-    ((Struct_141198fc0_png_ptr*)png_ptr)->unk45C = 1000000;
-    ((Struct_141198fc0_png_ptr*)png_ptr)->unk460 = 1000000;
+    ((Struct_141198fc0_png_ptr*)png_ptr)->widthLimit = 1000000;
+    ((Struct_141198fc0_png_ptr*)png_ptr)->heightLimit = 1000000;
 
     if (setjmp(*(jmp_buf*)png_ptr)) {
         Struct_141198fc0_p* p = (Struct_141198fc0_p*)png_ptr;
-        png_free(p, p->unk1B0);
-        p->unk1B0 = nullptr;
+        png_free(p, p->buffer);
+        p->buffer = nullptr;
         sub_1411a6e60(p);
         return nullptr;
     }
@@ -96,10 +96,10 @@ extern "C" void* sub_141198fc0(
     int i = 0;
     do {
         if (user_png_ver[i] != str_1_2_18_copy2[i])
-            p->unk150 |= 0x20000u;
+            p->flags |= 0x20000u;
     } while (str_1_2_18_copy2[i++]);
 
-    if ((p->unk150 & 0x20000u) != 0) {
+    if ((p->flags & 0x20000u) != 0) {
         if (!user_png_ver ||
             user_png_ver[0] != str_1_2_18_copy2[0] ||
             (user_png_ver[0] == '1' && user_png_ver[2] != str_1_2_18_copy2[2]) ||
@@ -111,13 +111,13 @@ extern "C" void* sub_141198fc0(
             }
             crt_sprintf(msg, "Application  is  running with png.c from libpng-%.20s", str_1_2_18_copy2);
             png_warning_a16f0((PngReadContext*)p, msg);
-            p->unk150 = 0;
+            p->flags = 0;
             png_error((PngReadContext*)p, "Incompatible libpng version in application and library");
         }
     }
 
-    *(size_t*)p->unk1B8 = 0x2000;
-    p->unk1B0 = png_malloc((PngReadContext*)p, *(size_t*)p->unk1B8);
+    *(size_t*)p->bufferSize = 0x2000;
+    p->buffer = png_malloc((PngReadContext*)p, *(size_t*)p->bufferSize);
     png_set_write_fn(p, nullptr, nullptr, nullptr);
     png_set_filter_heuristics(p, 0, 1, nullptr, nullptr);
 

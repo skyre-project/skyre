@@ -145,8 +145,8 @@ namespace {
 // Struct_1410b4580_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b4580_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* shapes;                        // 08  src: GUESS (medium)
+    int shapeCount;                          // 10  src: GUESS (medium)
     unsigned int capacity;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b4580_arr) == 0x18, "Struct_1410b4580_arr layout");
@@ -209,7 +209,7 @@ namespace {
 struct Struct_1410b4580_o {
     Struct_1410b4580_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410b4580_o) == 0x20, "Struct_1410b4580_o layout");
@@ -476,17 +476,17 @@ void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
     char scratch;  // src: GUESS (low)
     Struct_1410b4580_arr* arr = (Struct_1410b4580_arr*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (low)
     int count = NiStream_GetNumberOfLinkIDs(stream);  // src: GUESS (medium)
-    arr->unk10 = 0;
+    arr->shapeCount = 0;
     int cap = arr->capacity;  // src: GUESS (medium)
     if (cap >= 0) {
         unsigned bufBytes = (cap & 0x3fffffff) * 8;  // src: GUESS (low)
-        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, arr->unk08, bufBytes);
+        ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, arr->shapes, bufBytes);
     }
-    arr->unk08 = 0;
+    arr->shapes = 0;
     arr->capacity = 0x80000000u;
     bool zero = count == 0;  // src: GUESS (low)
     if (count > 0) {
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&arr->unk08, count, 8);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&arr->shapes, count, 8);
         zero = count == 0;
     }
     if (!zero) {
@@ -497,19 +497,19 @@ void bhkListShape::LinkObject(NiStream* stream /* src: GUESS (high) */) {
                 // cache the "is alias-able" flag on this on first use
                 if (!this->hasContainerChild) {
                     Struct_1410b4580_o* o = (Struct_1410b4580_o*)extra->referencedObject;  // src: GUESS (low)
-                    int t = o->unk18;  // src: GUESS (low)
+                    int t = o->shapeType;  // src: GUESS (low)
                     bool si = ((((unsigned)(t - 0xB)) & 0xFFFFFFFAu) == 0) && t != 0x10;  // src: GUESS (low)
                     bool al = (((hkpShape*)o)->getContainer() != 0) && !si;  // src: GUESS (low)
                     this->hasContainerChild = al;
                 }
                 void* src = extra->referencedObject;  // src: GUESS (medium)
-                int c = arr->unk10;  // src: GUESS (medium)
+                int c = arr->shapeCount;  // src: GUESS (medium)
                 if (c == (int)(arr->capacity & 0x3FFFFFFFu)) {
-                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&arr->unk08, 8);
-                    c = arr->unk10;
+                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&arr->shapes, 8);
+                    c = arr->shapeCount;
                 }
-                ((void**)(arr->unk08))[c] = src;
-                ++arr->unk10;
+                ((void**)(arr->shapes))[c] = src;
+                ++arr->shapeCount;
             }
             --n;
         } while (n);

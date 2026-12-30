@@ -14,21 +14,21 @@
 namespace {
 // Struct_1414aa500_entries_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414aa500_entries_b {
-    void* unk00;  // 00
+    void* scrapHeap;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1414aa500_prevEntries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414aa500_prevEntries {
-    void* unk00;  // 00
+    void* scrapHeap;  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1414aa500_unk08_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1414aa500_unk08_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char chars[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -36,7 +36,7 @@ namespace {
 // Struct_1414aa500_entryBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414aa500_entryBlock {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414aa500_entryBlock) == 0x14, "Struct_1414aa500_entryBlock layout");
 }
@@ -54,10 +54,10 @@ namespace {
 // Struct_1414aa500_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414aa500_entries {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* entries;                        // 08  src: GUESS (medium)
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414aa500_entries) == 0x20, "Struct_1414aa500_entries layout");
@@ -67,8 +67,8 @@ namespace {
 // Struct_1414aa500_page: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414aa500_page {
     unsigned char _pad_0[0x1000];
-    unsigned long long unk1000;         // 1000
-    unsigned long long unk1008;         // 1008
+    unsigned long long writeCursor;         // 1000  src: GUESS (medium)
+    unsigned long long pageEnd;         // 1008  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414aa500_page) == 0x1010, "Struct_1414aa500_page layout");
 }
@@ -116,7 +116,7 @@ extern "C" bool sub_1414aa500(CompiledScriptStringTable* strtab, Store* store, i
     strtab->arena = 0;
     if (entries) {
         BSScrapArray_BSFixedString_dtor(entries);
-        ScrapHeap_Deallocate(*(void**)&((Struct_1414aa500_entries_b*)entries)[-1].unk00, (char*)entries - 8);
+        ScrapHeap_Deallocate(*(void**)&((Struct_1414aa500_entries_b*)entries)[-1].scrapHeap, (char*)entries - 8);
     }
     Struct_1414aae00* oldArena = (Struct_1414aae00*)strtab->data;  // src: GUESS (high)
     strtab->data = 0;
@@ -140,7 +140,7 @@ extern "C" bool sub_1414aa500(CompiledScriptStringTable* strtab, Store* store, i
         if (entryBlock) {
             entryBlock[0] = 0;
             *(unsigned long long*)&((ScrapHeap*)entryBlock)->smallBlocks[0] = 0;
-            ((Struct_1414aa500_entryBlock*)entryBlock)->unk10 = 0;
+            ((Struct_1414aa500_entryBlock*)entryBlock)->capacity = 0;
             BSTArrayBase_ctor(entryBlock + 3);
         } else {
             newEntries = 0;
@@ -150,7 +150,7 @@ extern "C" bool sub_1414aa500(CompiledScriptStringTable* strtab, Store* store, i
         entries = (Struct_1414aa500_entries*)newEntries;
         if (prevEntries) {
             BSScrapArray_BSFixedString_dtor(prevEntries);
-            ScrapHeap_Deallocate(*(void**)&((Struct_1414aa500_prevEntries*)prevEntries)[-1].unk00, prevEntries - 8);
+            ScrapHeap_Deallocate(*(void**)&((Struct_1414aa500_prevEntries*)prevEntries)[-1].scrapHeap, prevEntries - 8);
             entries = (Struct_1414aa500_entries*)strtab->arena;
         }
     }
@@ -179,7 +179,7 @@ extern "C" bool sub_1414aa500(CompiledScriptStringTable* strtab, Store* store, i
             arena = (char*)strtab->data;
         }
     }
-    unsigned oldCount = entries->unk18;  // src: GUESS (medium)
+    unsigned oldCount = entries->count;  // src: GUESS (medium)
     if (entryCount != oldCount) {
         unsigned capacity = entries->capacity;  // src: GUESS (medium)
         if (entryCount <= capacity) {
@@ -194,11 +194,11 @@ extern "C" bool sub_1414aa500(CompiledScriptStringTable* strtab, Store* store, i
             else
                 grew = BSScrapArrayAllocator_Allocate(entries, entryCount, 0x10);
             if (!grew) goto readLoop;
-            oldCount = entries->unk18;
+            oldCount = entries->count;
         }
         sub_1414ae980(entries, oldCount, entryCount - oldCount);
     sized:
-        entries->unk18 = entryCount;
+        entries->count = entryCount;
     }
 readLoop:
     Struct_1414aa500_page* page = (Struct_1414aa500_page*)BSStringArena_AcquirePage(arena);
@@ -208,20 +208,20 @@ readLoop:
         if (StoreRead(store, 2, &rawLen) == 0) {
             unsigned short len = rawLen;  // src: GUESS (medium)
             if (store->swap) len = (len << 8) | (len >> 8);
-            unsigned long long* entry = (unsigned long long*)ARRAY_ELEMENT(Struct_1414aa500_unk08_el, entries->unk08, (unsigned long long)idx);  // src: GUESS (medium)
+            unsigned long long* entry = (unsigned long long*)ARRAY_ELEMENT(Struct_1414aa500_unk08_el, entries->entries, (unsigned long long)idx);  // src: GUESS (medium)
             if (len) {
-                if (page->unk1000 + (unsigned long long)len + 1 > page->unk1008) page = (Struct_1414aa500_page*)BSStringArena_AcquirePage(arena);
-                entry = (unsigned long long*)ARRAY_ELEMENT(Struct_1414aa500_unk08_el, entries->unk08, (unsigned long long)idx);
-                int readRes = StoreRead(store, len, (void*)page->unk1000);  // src: GUESS (medium)
+                if (page->writeCursor + (unsigned long long)len + 1 > page->pageEnd) page = (Struct_1414aa500_page*)BSStringArena_AcquirePage(arena);
+                entry = (unsigned long long*)ARRAY_ELEMENT(Struct_1414aa500_unk08_el, entries->entries, (unsigned long long)idx);
+                int readRes = StoreRead(store, len, (void*)page->writeCursor);  // src: GUESS (medium)
                 ok = readRes == 0;
                 if (readRes) {
                     entry[0] = 0;
                     BSFixedString_assign_b11e0(entry + 1, InputEvent_QUserEvent_7eed0());
                 } else {
-                    *((char*)page->unk1000 + len) = 0;
-                    entry[0] = page->unk1000;
+                    *((char*)page->writeCursor + len) = 0;
+                    entry[0] = page->writeCursor;
                     BSFixedString_assign_b11e0(entry + 1, InputEvent_QUserEvent_7eed0());
-                    page->unk1000 += (unsigned long long)len + 1;
+                    page->writeCursor += (unsigned long long)len + 1;
                 }
             } else {
                 entry[0] = (unsigned long long)Table_CompiledScriptLoader_ReadStringTable;

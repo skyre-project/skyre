@@ -11,7 +11,7 @@ namespace {
 // Struct_141441770_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141441770_v13 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141441770_v13) == 0x18, "Struct_141441770_v13 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_141441770_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141441770_v14 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141441770_v14) == 0x18, "Struct_141441770_v14 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_141441770_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141441770_v17 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141441770_v17) == 0x18, "Struct_141441770_v17 layout");
 }
@@ -158,19 +158,19 @@ extern "C" char* sub_141441770(Struct_141441770_a1* self, long long* session /* 
         }
         if (object->lto_viewer_time) {
             Struct_141441770_v13* fixedString = (Struct_141441770_v13*)FixedString_ctor_55310(timeStorage, "%ju", object->lto_viewer_time);
-            bnet_Url_AppendParameter(&urlBuilder, "lto_viewer_time", &fixedString->unk10);
+            bnet_Url_AppendParameter(&urlBuilder, "lto_viewer_time", &fixedString->inlineText);
         }
         bnet_Url_AppendParameter(&urlBuilder, "include_metadata", "true");
         if (object->count > 0) {
             Struct_141441770_v14* fixedString = (Struct_141441770_v14*)FixedString_ctor_55310(rowStorage, "%zu", object->start_row);
-            bnet_Url_AppendParameter(&urlBuilder, "start_row", &fixedString->unk10);
+            bnet_Url_AppendParameter(&urlBuilder, "start_row", &fixedString->inlineText);
             uint64_t count = object->count;
             uint64_t start_row = object->start_row;
             if (count) {
                 start_row = start_row - 1 + count;
             }
             Struct_141441770_v17* countText = (Struct_141441770_v17*)FixedString_ctor_55310(countStorage, "%zu", start_row);
-            bnet_Url_AppendParameter(&urlBuilder, "stop_row", &countText->unk10);
+            bnet_Url_AppendParameter(&urlBuilder, "stop_row", &countText->inlineText);
         }
 
         void* urlText = (void*)url[0];

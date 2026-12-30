@@ -319,7 +319,7 @@ namespace {
 // Struct_1405e8e30_form_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8e30_form_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char descriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e8e30_form_2) == 0x28, "Struct_1405e8e30_form_2 layout");
 }
@@ -327,7 +327,7 @@ namespace {
 // Struct_1405e8e30_obj30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e8e30_obj30 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char descriptor[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e8e30_obj30) == 0x28, "Struct_1405e8e30_obj30 layout");
 }
@@ -336,7 +336,7 @@ namespace {
 // Struct_1405e8e30_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8e30_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_1405e8e30_DAT_14219e5c0) == 0x164, "Struct_1405e8e30_DAT_14219e5c0 layout");
 }
@@ -344,7 +344,7 @@ namespace {
 // Struct_1405e8e30_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8e30_res {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char soundList[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e8e30_res) == 0x20, "Struct_1405e8e30_res layout");
 }
@@ -352,7 +352,7 @@ namespace {
 // Struct_1405e8e30_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8e30_form {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e8e30_form) == 0x18, "Struct_1405e8e30_form layout");
 }
@@ -364,7 +364,7 @@ namespace {
 // Struct_1405e8e30_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e8e30_mgr {
     unsigned char _pad_0[0x16C];
-    unsigned char unk16C;  // 16C
+    unsigned char flags;  // 16C  src: GUESS (low) (field of BSAudioManager)
     unsigned char _pad_16D[0x3];
 };
 static_assert(sizeof(Struct_1405e8e30_mgr) == 0x170, "Struct_1405e8e30_mgr layout");
@@ -372,7 +372,7 @@ static_assert(sizeof(Struct_1405e8e30_mgr) == 0x170, "Struct_1405e8e30_mgr layou
 namespace {
 // Struct_1405e8e30_listPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e8e30_listPtr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -382,9 +382,9 @@ static_assert(sizeof(Struct_1405e8e30_listPtr) == 0x18, "Struct_1405e8e30_listPt
 namespace {
 // Struct_1405e8e30_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e8e30_item {
-    void* unk00;                        // 00
+    void* sound;                        // 00  src: GUESS (medium)
     unsigned int mask;                 // 08  src: GUESS (low)
-    float unk0C;                        // 0C
+    float chance;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e8e30_item) == 0x10, "Struct_1405e8e30_item layout");
 }
@@ -719,7 +719,7 @@ void TESAudio::UpdateRegionSounds() {
     TagGuard tagGuard;
 
     Struct_1405e8e30_mgr* mgr = (Struct_1405e8e30_mgr*)BSAudioManager_GetSingleton_ca610();
-    if ((mgr->unk16C & 1) == 0)
+    if ((mgr->flags & 1) == 0)
         return;
     if (g_MenuModeChangeListener_ProcessEvent_int > 0)
         return;
@@ -734,7 +734,7 @@ void TESAudio::UpdateRegionSounds() {
         weather = (BGSAcousticSpace*)pCurrentCellSpace;
         if (weather) {
             Struct_1405e8e30_obj30* obj30 = (Struct_1405e8e30_obj30*)weather->loopingSound;
-            if (((Struct_1405e8e30_DAT_14219e5c0*)UI_pInstance)->unk160 > 0) {
+            if (((Struct_1405e8e30_DAT_14219e5c0*)UI_pInstance)->numPausesGame > 0) {
                 BSSoundHandle_Stop(AmbientLoop);
                 BSSoundHandle_NonForwardingRelease(AmbientLoop);
             } else {
@@ -749,7 +749,7 @@ void TESAudio::UpdateRegionSounds() {
             }
             if (obj30) {
                 unsigned long long m = BSAudioManager_GetSingleton_ca610();
-                ((BSAudioManager*)m)->GetSoundHandle(AmbientLoop, &obj30->unk20, 0x82);
+                ((BSAudioManager*)m)->GetSoundHandle(AmbientLoop, &obj30->descriptor, 0x82);
                 unsigned short v = BSAudioUtil_ClampFadeTimeSeconds(fASFadeInTime_Audio);
                 BSSoundHandle_FadeInPlay((unsigned int*)AmbientLoop, v);
             }
@@ -761,7 +761,7 @@ void TESAudio::UpdateRegionSounds() {
         if (obj38) {
             TESRegionData* res = TESRegionDataList_Find(obj38->dataList, 7);
             if (res) {
-                listPtr = (Struct_1405e8e30_listPtr*)((Struct_1405e8e30_res*)res)->unk18;
+                listPtr = (Struct_1405e8e30_listPtr*)((Struct_1405e8e30_res*)res)->soundList;
             }
         }
     }
@@ -809,7 +809,7 @@ void TESAudio::UpdateRegionSounds() {
     unsigned int countLeft = uRegionSoundsAllowedPerUpdate_Audio;
     // Sky pointer as stored at TES::sky (+0x100); read as a raw byte pointer for the offset accesses below.
     Sky* sky = g_tes->sky;
-    char** it = (char**)listPtr->unk00;
+    char** it = (char**)listPtr->entries;
 
     float signMask = *(float*)kMask_AllS_copy3;
     float one = kFloat_1_copy10;
@@ -818,16 +818,16 @@ void TESAudio::UpdateRegionSounds() {
 
     while (true) {
         unsigned int count = listPtr->count;
-        char** end = count ? ((char**)listPtr->unk00 + count) : nullptr;
+        char** end = count ? ((char**)listPtr->entries + count) : nullptr;
         if (it == end)
             break;
 
         Struct_1405e8e30_item* item = (Struct_1405e8e30_item*)*it;
-        Struct_1405e8e30_form* form = (Struct_1405e8e30_form*)(item ? (char*)item->unk00 : nullptr);
+        Struct_1405e8e30_form* form = (Struct_1405e8e30_form*)(item ? (char*)item->sound : nullptr);
         if (form) {
-            BSISoundDescriptor* vobj = (BSISoundDescriptor*)((Struct_1405e8e30_form_2*)form)->unk20;
+            BSISoundDescriptor* vobj = (BSISoundDescriptor*)((Struct_1405e8e30_form_2*)form)->descriptor;
             bool active = vobj->DoAudibilityTest(fRegionRandomSoundPlacementBase_Audio);
-            bool geOne = !(one > item->unk0C);
+            bool geOne = !(one > item->chance);
             if (active) {
                 unsigned int mask = item->mask;
                 if ((unsigned short)mask != 0 && sky) {
@@ -841,7 +841,7 @@ void TESAudio::UpdateRegionSounds() {
                 }
             }
 
-            unsigned int formId = form->unk14;
+            unsigned int formId = form->formID;
             unsigned int hash;
             BSCRC32_CRC_4Bytes(&hash, formId);
             bool found = false;
@@ -864,7 +864,7 @@ void TESAudio::UpdateRegionSounds() {
                     if (!active && BSSoundHandle_IsPlaying((int*)foundVal)) {
                         unsigned short fade = BSAudioUtil_ClampFadeTimeSeconds(fRegionLoopFadeOutTime_Audio);
                         BSSoundHandle_FadeOutAndRelease((int*)foundVal, fade);
-                        unsigned int fid = form->unk14;
+                        unsigned int fid = form->formID;
                         unsigned int fidHash;
                         BSCRC32_CRC_4Bytes(&fidHash, fid);
                         if ((*(char**)&g_TESAudio_qword)) {
@@ -922,9 +922,9 @@ void TESAudio::UpdateRegionSounds() {
                     }
                     SoundHandle* nhVal = nh;
                     unsigned long long m = BSAudioManager_GetSingleton_ca610();
-                    ((BSAudioManager*)m)->GetSoundHandle((int*)nh, ((Struct_1405e8e30_form_2*)form)->unk20, 0x80);
+                    ((BSAudioManager*)m)->GetSoundHandle((int*)nh, ((Struct_1405e8e30_form_2*)form)->descriptor, 0x80);
                     nh->flag = 1;
-                    unsigned int fid = form->unk14;
+                    unsigned int fid = form->formID;
                     Opaque_1405e8e30_dummyOut* dummyOut;
                     BSTHashMap_Insert_ea8e0(CurrentRegionSounds, &fid, &nhVal, &dummyOut);
                     BSSoundHandle_CloneState((int*)nh, 0xC0);
@@ -936,9 +936,9 @@ void TESAudio::UpdateRegionSounds() {
                 }
             }
 
-            if (countLeft != 0 && !geOne && active && RollRandomChance(item->unk0C * half)) {
+            if (countLeft != 0 && !geOne && active && RollRandomChance(item->chance * half)) {
                 BSAudioManager* placementAudio = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
-                placementAudio->GetSoundHandle((int*)&localHandle, ((Struct_1405e8e30_form_2*)form)->unk20, 0x90);
+                placementAudio->GetSoundHandle((int*)&localHandle, ((Struct_1405e8e30_form_2*)form)->descriptor, 0x90);
                 unsigned long long listenerAudio = BSAudioManager_GetSingleton_ca610();
                 float* pos = ((float* (*)(unsigned long long a1))BSAudioManager_GetListenerPosition)(listenerAudio);
                 float px = pos[0];

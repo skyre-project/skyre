@@ -13,7 +13,7 @@ namespace {
 // Struct_140e3dac0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e3dac0_parent {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int defaultTextFormat;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3dac0_parent) == 0x3C, "Struct_140e3dac0_parent layout");
 }
@@ -22,13 +22,13 @@ namespace {
 // Struct_140e3dac0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3dac0_obj {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* allocator;                        // 10  src: GUESS (medium)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
-    void* unk30;                        // 30
+    void* paragraphFormat;                        // 30  src: GUESS (medium)
     void* ref;                        // 38  src: GUESS (medium)
     char unk40;                         // 40
     unsigned char _pad_41[0x7];
@@ -61,14 +61,14 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
     Struct_140e3dac0_obj* obj = (Struct_140e3dac0_obj*)(*(unsigned long long (**)(void*, unsigned long long, void*))(*(char**)parent->textBuffer + 0x50))(parent->textBuffer, 0x48, 0);  // src: GUESS (medium) Alloc(size, info=0): retail xor r8d
     if (obj) {
         obj->unk00 = GRefCountImplCore_vftable;
-        obj->unk08 = 1;
+        obj->refCount = 1;
         obj->unk00 = Scaleform_vftable_with_Destruct_3bd50;
         ++parent->refCount;
-        obj->unk10 = parent;
+        obj->allocator = parent;
         obj->unk18 = 0;
         obj->unk20 = 0;
         obj->unk28 = 0;
-        obj->unk30 = 0;
+        obj->paragraphFormat = 0;
         obj->ref = 0;
         obj->unk40 = 0;
         KeyBlk key;  // src: GUESS (medium) stack key block passed to FindOrInternCacheEntry
@@ -77,7 +77,7 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
         key.keyB = 0;
         key.keyC = 0;
         unsigned long long keyRes = GFxTextAllocator_AllocateParagraphFormat(self ? ((char*)self) : ((char*)self), &key);  // src: GUESS (medium)
-        int* oldKey = (int*)obj->unk30;  // src: GUESS (medium)
+        int* oldKey = (int*)obj->paragraphFormat;  // src: GUESS (medium)
         u64 newKey = keyRes;  // src: GUESS (medium)
         if (oldKey) {
             if ((*oldKey)-- == 1) {
@@ -85,9 +85,9 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
                 ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, oldKey);
             }
         }
-        *(unsigned long long*)&obj->unk30 = newKey;
+        *(unsigned long long*)&obj->paragraphFormat = newKey;
         GFxTextParagraphFormat_FreeTabStops(&key);
-        unsigned long long relRes = GFxTextAllocator_AllocateTextFormat((long long)parent, &((Struct_140e3dac0_parent*)parent)->unk38);  // src: GUESS (medium)
+        unsigned long long relRes = GFxTextAllocator_AllocateTextFormat((long long)parent, &((Struct_140e3dac0_parent*)parent)->defaultTextFormat);  // src: GUESS (medium)
         Struct_140d403b0* oldRef = (Struct_140d403b0*)obj->ref;  // src: GUESS (medium)
         u64 newRef = relRes;  // src: GUESS (medium)
         if (oldRef) {

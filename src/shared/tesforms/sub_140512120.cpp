@@ -20,8 +20,8 @@ namespace {
 // Struct_140512120_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140512120_base {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char entryQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int slotCount;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140512120_base) == 0x22C, "Struct_140512120_base layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140512120_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140512120_child {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140512120_child) == 0x10, "Struct_140512120_child layout");
 }
@@ -46,10 +46,10 @@ static_assert(sizeof(Struct_140512120_ctxPtr) == 0x8, "Struct_140512120_ctxPtr l
 namespace {
 // Struct_140512120_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140512120_self {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
-    unsigned int unk1C;  // 1C
+    unsigned int lock;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140512120_self) == 0x20, "Struct_140512120_self layout");
 }
@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140512120_childRef) == 0x30, "Struct_140512120_child
 namespace {
 // Struct_140512120_ctxObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140512120_ctxObj {
-    void* unk00;                        // 00
+    void* cullProcess;                        // 00  src: GUESS (medium)
     void* ctxSub;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140512120_ctxObj) == 0x10, "Struct_140512120_ctxObj layout");
@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140512120_ctxObj) == 0x10, "Struct_140512120_ctxObj 
 namespace {
 // Struct_140512120_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140512120_link {
-    void* unk00;  // 00
+    void* boundNode;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* linkB;                        // 10  src: GUESS (low)
     void* linkA;                        // 18  src: GUESS (low)
@@ -106,19 +106,19 @@ struct LockRelease {
 
 extern "C" char sub_140512120(Struct_140512120_self* self /* src: GUESS (medium) */, Struct_140512120_ctxPtr* ctxPtr /* src: GUESS (medium) */) {
     LockRelease guard(((char*)self));  // src: GUESS (low)
-    unsigned int cur = self->unk1C;  // src: GUESS (medium)
+    unsigned int cur = self->lock;  // src: GUESS (medium)
     unsigned int unlocked;  // src: GUESS (low)
     do {
         unlocked = cur & 0x7FFFFFFFu;
-        cur = _InterlockedCompareExchange((volatile long*)&self->unk1C, unlocked + 1, unlocked);
+        cur = _InterlockedCompareExchange((volatile long*)&self->lock, unlocked + 1, unlocked);
     } while (cur != unlocked);
 
     char ret = 0;  // src: GUESS (medium)
-    for (unsigned int idx = 0; idx < self->unk08; ++idx) {  // src: GUESS (medium)
-        Struct_140512120_child* child = (Struct_140512120_child*)((char**)self->unk00)[idx];  // src: GUESS (medium)
+    for (unsigned int idx = 0; idx < self->capacity; ++idx) {  // src: GUESS (medium)
+        Struct_140512120_child* child = (Struct_140512120_child*)((char**)self->entries)[idx];  // src: GUESS (medium)
         if (!child || (char*)child == g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry)
             continue;
-        unsigned int flagBits = (child->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
+        unsigned int flagBits = (child->stateFlags & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
         if ((flagBits & 0xEFFFFFFFu) != 0)
             continue;
 
@@ -135,15 +135,15 @@ extern "C" char sub_140512120(Struct_140512120_self* self /* src: GUESS (medium)
         if (link) {
             BSMultiBoundNode* linkA = (BSMultiBoundNode*)link->linkA;  // src: GUESS (low)
             BSMultiBoundNode* linkB = (BSMultiBoundNode*)link->linkB;  // src: GUESS (low)
-            ret = BGSTerrainNode_CheckNodeIntersectsViewFrustum2D((char*)link->unk00) ? 1 : 0;
+            ret = BGSTerrainNode_CheckNodeIntersectsViewFrustum2D((char*)link->boundNode) ? 1 : 0;
             if (ret) {
                 if (linkA) {
                     linkA->multiBound->data->cullResult = 0;
-                    ShadowSceneNode_UpdateMultiboundVisibility_10c90(g_pMainShadowSceneNode, linkA, pos, (BSCullingProcess*)ctxObj->unk00);
+                    ShadowSceneNode_UpdateMultiboundVisibility_10c90(g_pMainShadowSceneNode, linkA, pos, (BSCullingProcess*)ctxObj->cullProcess);
                 }
                 if (linkB) {
                     linkB->multiBound->data->cullResult = 0;
-                    ShadowSceneNode_UpdateMultiboundVisibility_10c90(g_pMainShadowSceneNode, linkB, pos, (BSCullingProcess*)ctxObj->unk00);
+                    ShadowSceneNode_UpdateMultiboundVisibility_10c90(g_pMainShadowSceneNode, linkB, pos, (BSCullingProcess*)ctxObj->cullProcess);
                 }
             } else {
                 if (linkA)
@@ -168,7 +168,7 @@ extern "C" char sub_140512120(Struct_140512120_self* self /* src: GUESS (medium)
                 }
                 expected = _InterlockedCompareExchange((volatile long*)&childRef->expected, 0x40000000L, 0x30000001L);
             } while (expected != 0x30000001u);
-            BSResource_EntryQueue_Push_14ca0((char*)&base->unk1F8, (char*)childRef, base->unk228 + 1);
+            BSResource_EntryQueue_Push_14ca0((char*)&base->entryQueue, (char*)childRef, base->slotCount + 1);
         }
     LABEL_22:;
     }

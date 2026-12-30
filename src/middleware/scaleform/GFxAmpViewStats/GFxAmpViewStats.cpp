@@ -10,7 +10,7 @@ namespace {
 // Struct_140de8470_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de8470_entries {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de8470_entries) == 0x10, "Struct_140de8470_entries layout");
 }
@@ -18,13 +18,13 @@ namespace {
 // Struct_140de8470_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de8470_base {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x20];
-    unsigned char unk38[0x18];          // 38
+    unsigned char treeItems[0x18];          // 38  src: GUESS (medium)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x18];
-    unsigned char unk70[0x1];  // 70 only its address is used: extent unknown
+    unsigned char lock[0x1];  // 70 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de8470_base) == 0x78, "Struct_140de8470_base layout");
 }
@@ -127,26 +127,26 @@ void GFxAmpViewStats::ClearAmpFunctionStats() {
     SKD_FN(140de8470);
     Struct_140de8470_base* self /* src: GUESS (high) */ = (Struct_140de8470_base*)this;
     Struct_140de8470_base* base = self;  // src: GUESS (medium)
-    EnterCriticalSection((LPCRITICAL_SECTION)(&base->unk70));
-    Struct_140de8470_entries* entries = (Struct_140de8470_entries*)base->unk10;  // src: GUESS (medium)
+    EnterCriticalSection((LPCRITICAL_SECTION)(&base->lock));
+    Struct_140de8470_entries* entries = (Struct_140de8470_entries*)base->entries;  // src: GUESS (medium)
     if (entries) {
         // Mark every 0x30-byte entry's +0x10 slot as invalid (-2).
         u64 offset = 0;  // src: GUESS (medium)
-        unsigned long long count = entries->unk08 + 1;  // src: GUESS (medium)
+        unsigned long long count = entries->sizeMask + 1;  // src: GUESS (medium)
         do {
-            char* entryArray = (char*)base->unk10;  // src: GUESS (medium)
+            char* entryArray = (char*)base->entries;  // src: GUESS (medium)
             if (*(unsigned long long*)(entryArray + offset + 0x10) != 0xFFFFFFFFFFFFFFFEULL)
                 *(unsigned long long*)(entryArray + offset + 0x10) = 0xFFFFFFFFFFFFFFFEULL;
             offset += 0x30;
             --count;
         } while (count);
         // Release the entry array through the global's vtable slot 0x60.
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, base->unk10);
-        base->unk10 = 0;
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, base->entries);
+        base->entries = 0;
     }
-    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&base->unk38, &base->unk38, 0);
+    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&base->treeItems, &base->treeItems, 0);
     base->unk50 = 0;
-    LeaveCriticalSection((LPCRITICAL_SECTION)(&base->unk70));
+    LeaveCriticalSection((LPCRITICAL_SECTION)(&base->lock));
 }
 
 // sub_140de85f0  name: GFxAmpViewStats::ClearAmpSourceLineStats  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.641; declared void GFxAmpViewStats::ClearAmpSourceLineStats(void))

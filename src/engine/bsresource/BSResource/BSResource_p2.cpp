@@ -53,14 +53,14 @@ struct Struct_1405083f0_queue_h {
 namespace {
 // Struct_140246390_unk200_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140246390_unk200_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char head[0x18];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140246390_unk1F8_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140246390_unk1F8_el {
-    int unk00;                          // 00
+    int lock;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];         // 04
 };
 }
@@ -68,7 +68,7 @@ struct Struct_140246390_unk1F8_el {
 namespace {
 // Struct_140246390_unk208_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140246390_unk208_el {
-    void** unk00;                       // 00
+    void** tail;                       // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -116,21 +116,21 @@ struct Struct_14051e180_entry {
 namespace {
 // Struct_14051f510_unk130_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14051f510_unk130_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char head[0x18];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14051f510_unk128_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14051f510_unk128_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char lock[0x18];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14051f510_unk138_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14051f510_unk138_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char tail[0x18];  // 00  src: GUESS (medium)
 };
 }
 
@@ -213,10 +213,10 @@ namespace {
 // Struct_140246390_queue_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140246390_queue_2 {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x128];         // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk1F8[0x8];          // 1F8  src: SHAPE (embedded object: address only)
-    unsigned char unk200[0x8];          // 200  src: SHAPE (embedded object: address only)
-    unsigned char unk208[0x8];          // 208  src: SHAPE (embedded object: address only)
+    unsigned char resourceCache[0x128];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char locks[0x8];          // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char heads[0x8];          // 200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char tails[0x8];          // 208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140246390_queue_2) == 0x210, "Struct_140246390_queue_2 layout");
 }
@@ -224,7 +224,7 @@ namespace {
 // Struct_140246390_queue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140246390_queue {
     unsigned char _pad_0[0x228];
-    unsigned int unk228;  // 228
+    unsigned int cursor;  // 228  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140246390_queue) == 0x22C, "Struct_140246390_queue layout");
 }
@@ -235,14 +235,14 @@ namespace {
 // Struct_140246390_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140246390_head {
     unsigned char _pad_0[0x18];
-    Struct_140246390_head* unk18;  // 18
+    Struct_140246390_head* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140246390_head) == 0x20, "Struct_140246390_head layout");
 }
 namespace {
 // Struct_140246390_slotHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140246390_slotHead {
-    Struct_140246390_head* unk00;  // 00
+    Struct_140246390_head* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140246390_slotHead) == 0x8, "Struct_140246390_slotHead layout");
 }
@@ -468,9 +468,9 @@ static_assert(sizeof(Struct_140429e50_bucketList) == 0xC8, "Struct_140429e50_buc
 namespace {
 // Struct_140429e50_ctxCopy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140429e50_ctxCopy {
-    void* unk00;                        // 00
+    void* database;                        // 00  src: GUESS (medium)
     void* releaser;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int handledCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140429e50_ctxCopy) == 0x18, "Struct_140429e50_ctxCopy layout");
@@ -478,10 +478,10 @@ static_assert(sizeof(Struct_140429e50_ctxCopy) == 0x18, "Struct_140429e50_ctxCop
 namespace {
 // Struct_140429e50_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140429e50_bucket {
-    unsigned int unk00;  // 00
+    unsigned int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* head;                        // 08  src: GUESS (medium)
+    void* tail;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140429e50_bucket) == 0x18, "Struct_140429e50_bucket layout");
 }
@@ -491,7 +491,7 @@ namespace {
 // Struct_14042a470_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042a470_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char content[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042a470_entry_2) == 0x10, "Struct_14042a470_entry_2 layout");
 }
@@ -499,7 +499,7 @@ namespace {
 // Struct_14042a470_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042a470_entry {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042a470_entry) == 0x18, "Struct_14042a470_entry layout");
 }
@@ -509,11 +509,11 @@ namespace {
 // Struct_14042a470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042a470_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042a470_self) == 0x28, "Struct_14042a470_self layout");
 }
@@ -881,7 +881,7 @@ namespace {
 // Struct_14050a490_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050a490_manager {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char jobQueue[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050a490_manager) == 0xD8, "Struct_14050a490_manager layout");
 }
@@ -896,7 +896,7 @@ static_assert(sizeof(Struct_14050a490_streamRef_unk00) == 0x10, "Struct_14050a49
 namespace {
 // Struct_14050a490_streamRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050a490_streamRef {
-    Struct_14050a490_streamRef_unk00* unk00;  // 00
+    Struct_14050a490_streamRef_unk00* stream;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050a490_streamRef) == 0x8, "Struct_14050a490_streamRef layout");
 }
@@ -1329,7 +1329,7 @@ namespace {
 // Struct_14051f510_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051f510_self {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char queue[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051f510_self) == 0xD8, "Struct_14051f510_self layout");
 }
@@ -1337,9 +1337,9 @@ namespace {
 // Struct_14051f510_queueBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051f510_queueBase_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];          // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk130[0x8];          // 130  src: SHAPE (embedded object: address only)
-    unsigned char unk138[0x8];          // 138  src: SHAPE (embedded object: address only)
+    unsigned char locks[0x8];          // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char heads[0x8];          // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char tails[0x8];          // 138  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051f510_queueBase_2) == 0x140, "Struct_14051f510_queueBase_2 layout");
 }
@@ -1347,7 +1347,7 @@ namespace {
 // Struct_14051f510_queueBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051f510_queueBase {
     unsigned char _pad_0[0x2A8];
-    unsigned char unk2A8[0x8];  // 2A8  src: SHAPE (embedded object: address only)
+    unsigned char cursor[0x8];  // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051f510_queueBase) == 0x2B0, "Struct_14051f510_queueBase layout");
 }
@@ -1357,7 +1357,7 @@ struct Struct_14051f510_drained;
 namespace {
 // Struct_14051f510_bucketHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051f510_bucketHead {
-    Struct_14051f510_drained* unk00;  // 00
+    Struct_14051f510_drained* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051f510_bucketHead) == 0x8, "Struct_14051f510_bucketHead layout");
 }
@@ -1365,7 +1365,7 @@ namespace {
 // Struct_14051f510_drained: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051f510_drained {
     unsigned char _pad_0[0x18];
-    Struct_14051f510_drained* unk18;  // 18
+    Struct_14051f510_drained* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051f510_drained) == 0x20, "Struct_14051f510_drained layout");
 }
@@ -1849,13 +1849,13 @@ namespace {
 // Struct_140ed2d50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed2d50_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xC0];          // 08
-    void* unkC8;                        // C8
-    unsigned int unkD0;                 // D0
-    unsigned int unkD4;                 // D4
-    unsigned int unkD8;                 // D8
+    unsigned char recordTable[0xC0];          // 08  src: GUESS (medium)
+    void* pathPrefix;                        // C8  src: GUESS (low)
+    unsigned int cachedFileHash;                 // D0  src: GUESS (medium)
+    unsigned int cachedExtension;                 // D4  src: GUESS (medium)
+    unsigned int cachedDirectory;                 // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x4];
-    long long unkE0;                    // E0
+    long long cachedDatabase;                    // E0  src: GUESS (medium)
     void* unkE8;                        // E8
 };
 static_assert(sizeof(Struct_140ed2d50_self) == 0xF0, "Struct_140ed2d50_self layout");
@@ -1887,7 +1887,7 @@ namespace {
 // Struct_140eda370_cbPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eda370_cbPtr {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* path;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eda370_cbPtr) == 0x20, "Struct_140eda370_cbPtr layout");
 }
@@ -1895,8 +1895,8 @@ namespace {
 // Struct_140eda370_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eda370_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;                // 38
-    unsigned char unk39;                // 39
+    unsigned char isCancelled;                // 38  src: GUESS (medium)
+    unsigned char hideProgress;                // 39  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eda370_self) == 0x3A, "Struct_140eda370_self layout");
 }
@@ -1905,12 +1905,12 @@ namespace {
 struct Struct_140eda370_job {
     unsigned long long jobContext;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long buffer;           // 10  src: GUESS (medium)
     unsigned long long chunkBytes;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x18];
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long resumeEvent;           // 38  src: GUESS (medium)
+    unsigned long long pauseMutex;           // 40  src: GUESS (medium)
+    unsigned long long pauseFlags;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eda370_job) == 0x50, "Struct_140eda370_job layout");
 }
@@ -2129,7 +2129,7 @@ void BSResource::DrainQueue(void* queue__p, char drain /* src: GUESS (medium) */
     SKD_FN(140246390);
     Struct_140246390_queue* queue /* src: GUESS (medium) */ = (Struct_140246390_queue*)queue__p;
     if (drain == 0) {
-        sub_140246280(((Struct_140246390_queue_2*)queue)->unkD0);
+        sub_140246280(((Struct_140246390_queue_2*)queue)->resourceCache);
         return;
     }
     s64 passesLeft = 2;  // two passes over the 2-slot ring  // src: GUESS (medium) (loop counter)
@@ -2138,36 +2138,36 @@ void BSResource::DrainQueue(void* queue__p, char drain /* src: GUESS (medium) */
         u64 slotIdx;  // src: GUESS (medium) (ring slot index)
         bool popped;  // src: GUESS (low) (pop result flag)
         do {
-            cursor = queue->unk228;
+            cursor = queue->cursor;
             slotIdx = cursor;
-            popped = ((unsigned int)_InterlockedCompareExchange((long*)&queue->unk228, (cursor - 1) & 1,
+            popped = ((unsigned int)_InterlockedCompareExchange((long*)&queue->cursor, (cursor - 1) & 1,
                                                                 cursor) == cursor);
         } while (!popped);
-        Struct_140246390_slotHead* slotHead = (Struct_140246390_slotHead*)&((Struct_140246390_unk200_el*)(((Struct_140246390_queue_2*)queue)->unk200))[slotIdx];  // src: GUESS (medium)
+        Struct_140246390_slotHead* slotHead = (Struct_140246390_slotHead*)&((Struct_140246390_unk200_el*)(((Struct_140246390_queue_2*)queue)->heads))[slotIdx];  // src: GUESS (medium)
         Struct_140246390_head* node = nullptr;  // src: GUESS (medium) (node popped from the slot)
         while (true) {
-            int* slotLock = (int*)&((Struct_140246390_unk1F8_el*)(((Struct_140246390_queue_2*)queue)->unk1F8))[slotIdx];  // src: GUESS (medium)
+            int* slotLock = (int*)&((Struct_140246390_unk1F8_el*)(((Struct_140246390_queue_2*)queue)->locks))[slotIdx];  // src: GUESS (medium)
             while (_InterlockedCompareExchange((long*)slotLock, 1, 0) != 0) {
                 Sleep(0);
             }
-            Struct_140246390_head* head = slotHead->unk00;  // src: GUESS (medium)
+            Struct_140246390_head* head = slotHead->head;  // src: GUESS (medium)
             if (head == nullptr) {
                 popped = false;
             } else {
-                slotHead->unk00 = head->unk18;
-                head->unk18 = nullptr;
+                slotHead->head = head->next;
+                head->next = nullptr;
                 node = head;
                 popped = true;
-                if (slotHead->unk00 == nullptr) {
-                    ((Struct_140246390_unk208_el*)(((Struct_140246390_queue_2*)queue)->unk208))[slotIdx].unk00 = (void**)slotHead;
+                if (slotHead->head == nullptr) {
+                    ((Struct_140246390_unk208_el*)(((Struct_140246390_queue_2*)queue)->tails))[slotIdx].tail = (void**)slotHead;
                     popped = true;
                 }
             }
-            ((Struct_140246390_unk1F8_el*)(((Struct_140246390_queue_2*)queue)->unk1F8))[slotIdx].unk00 = 0;  // release spin lock
+            ((Struct_140246390_unk1F8_el*)(((Struct_140246390_queue_2*)queue)->locks))[slotIdx].lock = 0;  // release spin lock
             if (!popped) {
                 break;
             }
-            BSResourceCache_TryRetireEntry(((Struct_140246390_queue_2*)queue)->unkD0, node, cursor);
+            BSResourceCache_TryRetireEntry(((Struct_140246390_queue_2*)queue)->resourceCache, node, cursor);
         }
         passesLeft = passesLeft - 1;
     } while (passesLeft != 0);
@@ -2278,16 +2278,16 @@ void* BSResource::DrainDeferredReleases(void* bucketList__p, void* ctx__p, void*
         ctxCopy = ctx;
     }
     _mm_mfence();
-    void** ret = (void**)bucket->unk08;  // src: GUESS (medium)
-    void** headLink = &bucket->unk08;  // src: GUESS (medium)
+    void** ret = (void**)bucket->head;  // src: GUESS (medium)
+    void** headLink = &bucket->head;  // src: GUESS (medium)
     if (ret) {
-        tail = (void**)bucket->unk10;
+        tail = (void**)bucket->tail;
         haveList = 1;
-        bucket->unk10 = headLink;
+        bucket->tail = headLink;
         detached = ret;
         *headLink = nullptr;
     }
-    *(volatile unsigned int*)&bucket->unk00 = 0;
+    *(volatile unsigned int*)&bucket->lock = 0;
     _mm_mfence();
     if (haveList) {
         Opaque_140429e50_nextChunk* nextChunk = nullptr;  // src: GUESS (medium)
@@ -2298,17 +2298,17 @@ void* BSResource::DrainDeferredReleases(void* bucketList__p, void* ctx__p, void*
                 do
                     Sleep(0);
                 while (_InterlockedCompareExchange((volatile long*)bucket, 1, 0));
-                headLink = &bucket->unk08;
+                headLink = &bucket->head;
             }
             _mm_mfence();
             if (*headLink) {
-                chunkTail = (void**)bucket->unk10;
+                chunkTail = (void**)bucket->tail;
                 nextChunk = (Opaque_140429e50_nextChunk*)*headLink;
-                bucket->unk10 = headLink;
+                bucket->tail = headLink;
                 gotChunk = 1;
                 *headLink = nullptr;
             }
-            *(volatile unsigned int*)&bucket->unk00 = 0;
+            *(volatile unsigned int*)&bucket->lock = 0;
             _mm_mfence();
             if (!gotChunk)
                 break;
@@ -2322,11 +2322,11 @@ void* BSResource::DrainDeferredReleases(void* bucketList__p, void* ctx__p, void*
             do {
                 nextNode = (void**)node[3];
                 node[3] = nullptr;
-                BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_HandleRequest(ctxCopy->unk00, node);  // retail rdx = the current node
+                BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_HandleRequest(ctxCopy->database, node);  // retail rdx = the current node
                 void* releaser = ctxCopy->releaser;  // src: GUESS (medium)
                 if (releaser)
                     (*(void (**)(void*))(*(char**)releaser + 8))(releaser);
-                ++ctxCopy->unk10;
+                ++ctxCopy->handledCount;
                 node = nextNode;
             } while (nextNode);
         }
@@ -2341,28 +2341,28 @@ long long BSResource::ClearEntryArray(void* self__p) {
     Struct_14042a470_self* self /* src: GUESS (medium) */ = (Struct_14042a470_self*)self__p;
     s64 retval = 0;  // src: GUESS (low)
     try {
-        Struct_14042a470_entry* entry = (Struct_14042a470_entry*)self->unk20;  // src: GUESS (medium) (base of the entry array)
+        Struct_14042a470_entry* entry = (Struct_14042a470_entry*)self->entries;  // src: GUESS (medium) (base of the entry array)
         if (entry) {
-            int remaining = self->unk04;  // src: GUESS (medium) (entry count)
+            int remaining = self->capacity;  // src: GUESS (medium) (entry count)
             if (remaining) {
                 do {
                     --remaining;
                     // release the per-entry object only when its slot at +0x10 is set
-                    if (entry->unk10) {
-                        EmptyFunction_2edb0(entry, ((Struct_14042a470_entry_2*)entry)->unk08);
-                        entry->unk10 = 0;
+                    if (entry->next) {
+                        EmptyFunction_2edb0(entry, ((Struct_14042a470_entry_2*)entry)->content);
+                        entry->next = 0;
                     }
                     ++entry;  // entries are 0x18 bytes apart
                 } while (remaining);
-                entry = (Struct_14042a470_entry*)self->unk20;
+                entry = (Struct_14042a470_entry*)self->entries;
             }
             BSResource_DeallocateTagged_2c600(entry);  // free the array block
-            *(long long*)&self->unk04 = 0;
-            self->unk20 = 0;
+            *(long long*)&self->capacity = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
             // no array allocated: only reset the header
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->capacity = 0;
             self->unk0C = 0;
         }
     } catch (...) {
@@ -2759,9 +2759,9 @@ long long BSResource::WaitForStreamReady(void* streamRef__p, char noBusyWait /* 
     SKD_FN(14050a490);
     Struct_14050a490_streamRef* streamRef /* src: GUESS (medium) */ = (Struct_14050a490_streamRef*)streamRef__p;
     Struct_14050a490_manager* manager = (Struct_14050a490_manager*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (low)
-    if (!streamRef->unk00) return 1;
+    if (!streamRef->stream) return 1;
     unsigned spinCount = 0;  // src: GUESS (medium)
-    unsigned stateBits = streamRef->unk00->unk0C & 0x70000000u;  // src: GUESS (medium)
+    unsigned stateBits = streamRef->stream->unk0C & 0x70000000u;  // src: GUESS (medium)
     int helperRounds = 8;  // src: GUESS (medium)
     for (;;) {
         for (;;) {
@@ -2770,16 +2770,16 @@ long long BSResource::WaitForStreamReady(void* streamRef__p, char noBusyWait /* 
                 if (((stateBits - 0x30000000u) & 0xEFFFFFFFu) == 0) return 0;
                 if (stateBits == 0x50000000u) return 1;
                 if (helperRounds) break;
-                BSResource_FinishJob(&manager->unkD0, streamRef->unk00);
-                stateBits = streamRef->unk00->unk0C & 0x70000000u;
+                BSResource_FinishJob(&manager->jobQueue, streamRef->stream);
+                stateBits = streamRef->stream->unk0C & 0x70000000u;
             }
             if (!noBusyWait && BSResource_IEntryDB_bPrimaryLoadingThreadActive) break;
             BSQueuedResourceCollection_ProcessDeferredJobs((char*)manager, 0);
             --helperRounds;
-            stateBits = streamRef->unk00->unk0C & 0x70000000u;
+            stateBits = streamRef->stream->unk0C & 0x70000000u;
         }
         if (((unsigned char (*)())boot_tls888)()) {
-            stateBits = streamRef->unk00->unk0C & 0x70000000u;
+            stateBits = streamRef->stream->unk0C & 0x70000000u;
             continue;
         }
         if (spinCount >= 0x2710) {
@@ -2788,7 +2788,7 @@ long long BSResource::WaitForStreamReady(void* streamRef__p, char noBusyWait /* 
             ++spinCount;
             Sleep(0);
         }
-        stateBits = streamRef->unk00->unk0C & 0x70000000u;
+        stateBits = streamRef->stream->unk0C & 0x70000000u;
     }
 }
 
@@ -3300,32 +3300,32 @@ void* BSResource::GetOrCreateEntry(void* table__p, const uint32_t* key) {
 void BSResource::FlushDeferredBuckets(void* self__p, unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(14051f510);
     Struct_14051f510_self* self = (Struct_14051f510_self*)self__p;
-    Struct_14051f510_queueBase* queueBase = (Struct_14051f510_queueBase*)&self->unkD0;  // src: GUESS (medium) (offset base for the bucket block)
+    Struct_14051f510_queueBase* queueBase = (Struct_14051f510_queueBase*)&self->queue;  // src: GUESS (medium) (offset base for the bucket block)
     if (flag != 0) {
         for (unsigned int round = 0; round < 0x10; ++round) {  // src: GUESS (medium) (16 drain passes)
             unsigned int slot;  // src: GUESS (medium) (rotating 4-bit bucket index)
             // Advance the shared rotating index with CAS; retry if another thread raced us.
             do {
-                slot = *(volatile unsigned int*)&queueBase->unk2A8;
-            } while (_InterlockedCompareExchange((volatile long*)&queueBase->unk2A8, (slot + 1) & 0xf, slot) != (long)slot);
-            Struct_14051f510_bucketHead* bucketHead = (Struct_14051f510_bucketHead*)&((Struct_14051f510_unk130_el*)(((Struct_14051f510_queueBase_2*)queueBase)->unk130))[(unsigned long long)slot];  // src: GUESS (medium) (bucket list head)
+                slot = *(volatile unsigned int*)&queueBase->cursor;
+            } while (_InterlockedCompareExchange((volatile long*)&queueBase->cursor, (slot + 1) & 0xf, slot) != (long)slot);
+            Struct_14051f510_bucketHead* bucketHead = (Struct_14051f510_bucketHead*)&((Struct_14051f510_unk130_el*)(((Struct_14051f510_queueBase_2*)queueBase)->heads))[(unsigned long long)slot];  // src: GUESS (medium) (bucket list head)
             Struct_14051f510_drained* drained = 0;  // src: GUESS (medium) (last node taken from bucket)
             for (;;) {
-                volatile long* bucketLock = (volatile long*)&((Struct_14051f510_unk128_el*)(((Struct_14051f510_queueBase_2*)queueBase)->unk128))[(unsigned long long)slot];  // src: GUESS (medium) (spin lock for bucket)
+                volatile long* bucketLock = (volatile long*)&((Struct_14051f510_unk128_el*)(((Struct_14051f510_queueBase_2*)queueBase)->locks))[(unsigned long long)slot];  // src: GUESS (medium) (spin lock for bucket)
                 if (_InterlockedCompareExchange(bucketLock, 1, 0) != 0) {
                     do { ((void (*)(unsigned long))Sleep)(0); } while (_InterlockedCompareExchange(bucketLock, 1, 0) != 0);
                 }
                 _mm_mfence();
-                Struct_14051f510_drained* node = bucketHead->unk00;  // src: GUESS (medium) (list head node)
+                Struct_14051f510_drained* node = bucketHead->head;  // src: GUESS (medium) (list head node)
                 bool hadNode;  // src: GUESS (medium) (whether a node was popped)
                 if (node == 0) {
                     hadNode = false;
                 } else {
-                    bucketHead->unk00 = node->unk18;
+                    bucketHead->head = node->next;
                     hadNode = true;
-                    node->unk18 = 0;
+                    node->next = 0;
                     drained = node;
-                    if (bucketHead->unk00 == nullptr) *(char***)&((Struct_14051f510_unk138_el*)(((Struct_14051f510_queueBase_2*)queueBase)->unk138))[(unsigned long long)slot] = (char**)bucketHead;
+                    if (bucketHead->head == nullptr) *(char***)&((Struct_14051f510_unk138_el*)(((Struct_14051f510_queueBase_2*)queueBase)->tails))[(unsigned long long)slot] = (char**)bucketHead;
                 }
                 *(volatile long*)bucketLock = 0;
                 _mm_mfence();
@@ -3976,25 +3976,25 @@ void BSResource::ResolveResource(void* self__p, void* resPath /* src: GUESS (hig
     Struct_140ed2d50_loader* loader /* src: GUESS (medium) */ = (Struct_140ed2d50_loader*)loader__p;
     typedef int (*LoadFn)(void*, void*, void*, void*, char);
     Id id;
-    long long normPath = BSResource_SkipPrefix_cf9f0(resPath, self->unkC8, self->unkE8);  // src: GUESS (medium)
+    long long normPath = BSResource_SkipPrefix_cf9f0(resPath, self->pathPrefix, self->unkE8);  // src: GUESS (medium)
     BSResource_ID_ctor(&id, (const void*)normPath);
     Opaque_140ed2d50_outRef* outRef = nullptr;  // src: GUESS (medium) object returned by loader
     unsigned ext = id.b;
-    if (self->unkD4 != ext) {
+    if (self->cachedExtension != ext) {
         // ID changed: reset and refresh the cached directory bucket
-        self->unkE0 = 0;
-        self->unkD8 = id.c;
+        self->cachedDatabase = 0;
+        self->cachedDirectory = id.c;
         unsigned long long q = id.a | ((unsigned long long)ext << 32);
-        self->unkD0 = q;
-        self->unkD4 = q >> 32;
-        BSResource_ExtensionToDB_GetDB(BSTSingletonSDMBase_QInstancePtr_pinstanceS_3, ext, &self->unkE0);
+        self->cachedFileHash = q;
+        self->cachedExtension = q >> 32;
+        BSResource_ExtensionToDB_GetDB(BSTSingletonSDMBase_QInstancePtr_pinstanceS_3, ext, &self->cachedDatabase);
     }
-    if (self->unkE0) {
+    if (self->cachedDatabase) {
         char* loaded = nullptr;  // src: GUESS (medium)
         char* spare = nullptr;  // src: GUESS (low)
         if (resPath) {
             if (!((LoadFn)((void**)loader->unk00)[3])(loader, resPath, &loaded, &spare, 0))
-                sub_140ecd730(self->unkE0, &self->unk08, &id, &loaded);
+                sub_140ecd730(self->cachedDatabase, &self->recordTable, &id, &loaded);
             outRef = (Opaque_140ed2d50_outRef*)loaded;
         }
         if (outRef) ReleaseRef((char*)outRef);
@@ -4003,7 +4003,7 @@ void BSResource::ResolveResource(void* self__p, void* resPath /* src: GUESS (hig
         char* spare = nullptr;  // src: GUESS (low)
         if (resPath) {
             if (!((LoadFn)((void**)loader->unk00)[3])(loader, resPath, &loaded, &spare, 0))
-                BSResource_Table_FindOrCreateRecord(&self->unk08, &id, &loaded);
+                BSResource_Table_FindOrCreateRecord(&self->recordTable, &id, &loaded);
             outRef = (Opaque_140ed2d50_outRef*)loaded;
         }
         if (outRef) ReleaseRef((char*)outRef);
@@ -4033,40 +4033,40 @@ uint32_t BSResource::BSResource_CacheDrive_Task_CopyStreamData(void* self__p, vo
         (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)callbackObj + 0x10))(callbackObj, jobCtx);
 
         if (bytesLeft != 0) {
-            while (status == 0 && self->unk38 == 0) {
+            while (status == 0 && self->isCancelled == 0) {
                 volatile long* curSrcStream = *srcSlot;  // src: GUESS (medium)
                 volatile long* curDstStream = *dstSlot;  // src: GUESS (medium)
                 if (((curSrcStream[4] & 1) != 0) ||
                     (*(uint32_t(__fastcall**)(volatile long*, uint64_t, uint64_t, uint64_t*))(*(uint64_t*)curSrcStream + 0x30))(
-                        curSrcStream, job->unk10, chunkBytes, &bytesRead) != 0 ||
+                        curSrcStream, job->buffer, chunkBytes, &bytesRead) != 0 ||
                     ((curDstStream[4] & 1) == 0) ||
                     (*(uint32_t(__fastcall**)(volatile long*, uint64_t, uint64_t, uint64_t*))(*(uint64_t*)curDstStream + 0x38))(
-                        curDstStream, job->unk10, bytesRead, &bytesWritten) != 0 ||
+                        curDstStream, job->buffer, bytesRead, &bytesWritten) != 0 ||
                     bytesWritten != bytesRead) {
                     Struct_140eda370_cbPtr* cbPtr = (Struct_140eda370_cbPtr*)*callbacks;  // src: GUESS (medium)
-                    BSResource_CacheDrive_VMessage(str_CopyErrorS, (const char*)cbPtr->unk18);
+                    BSResource_CacheDrive_VMessage(str_CopyErrorS, (const char*)cbPtr->path);
                     (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*callbacks) + 0x28))(*callbacks, job->jobContext);
                     status = 3;
-                    if (self->unk39 == 0) {
+                    if (self->hideProgress == 0) {
                         (*(void(__fastcall**)(uint8_t*, uint64_t))(*(uint64_t*)self + 0x28))((uint8_t*)self, bytesLeft);
                     }
                 } else {
                     (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*callbacks) + 0x18))(*callbacks, job->jobContext);
                     bytesLeft -= bytesRead;
-                    if (self->unk39 == 0) {
+                    if (self->hideProgress == 0) {
                         (*(void(__fastcall**)(uint8_t*, uint64_t))(*(uint64_t*)self + 0x28))((uint8_t*)self, bytesLeft);
                     }
                 }
 
                 // pause handshake: signal the waiter and block until resumed
-                if ((*(volatile long*)job->unk48 & 1) != 0) {
-                    _InterlockedOr((volatile long*)job->unk48, 2);
-                    ReleaseMutex((HANDLE)job->unk40);
+                if ((*(volatile long*)job->pauseFlags & 1) != 0) {
+                    _InterlockedOr((volatile long*)job->pauseFlags, 2);
+                    ReleaseMutex((HANDLE)job->pauseMutex);
                     do {
-                        WaitForSingleObject((HANDLE)job->unk38, INFINITE);
-                    } while ((*(volatile long*)job->unk48 & 1) != 0);
-                    WaitForSingleObject((HANDLE)job->unk40, INFINITE);
-                    _InterlockedAnd((volatile long*)job->unk48, ~2L);
+                        WaitForSingleObject((HANDLE)job->resumeEvent, INFINITE);
+                    } while ((*(volatile long*)job->pauseFlags & 1) != 0);
+                    WaitForSingleObject((HANDLE)job->pauseMutex, INFINITE);
+                    _InterlockedAnd((volatile long*)job->pauseFlags, ~2L);
                 }
 
                 if (bytesLeft == 0)
@@ -4074,9 +4074,9 @@ uint32_t BSResource::BSResource_CacheDrive_Task_CopyStreamData(void* self__p, vo
             }
         }
 
-        if (status == 0 && self->unk38 == 0) {
+        if (status == 0 && self->isCancelled == 0) {
             Struct_140eda370_cbPtr* cbPtr = (Struct_140eda370_cbPtr*)*callbacks;  // src: GUESS (medium)
-            BSResource_CacheDrive_VMessage(str_OnCompleteS, (const char*)cbPtr->unk18);
+            BSResource_CacheDrive_VMessage(str_OnCompleteS, (const char*)cbPtr->path);
             EmptyFunction_dbc10(job->jobContext);
             (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*callbacks) + 0x20))(*callbacks, job->jobContext);
         }

@@ -11,7 +11,7 @@ namespace {
 // Struct_1407eefd0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407eefd0_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407eefd0_self) == 0x8, "Struct_1407eefd0_self layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1407eefd0_self) == 0x8, "Struct_1407eefd0_self layou
 namespace {
 // Struct_1407eefd0_searchCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407eefd0_searchCtx {
-    void* unk00;  // 00
+    void* owner;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x30];
     void* wantedId;  // 38  src: GUESS (low)
 };
@@ -30,8 +30,8 @@ namespace {
 // Struct_1407eefd0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407eefd0_ctx {
     void* searchContext;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* bestMatch;                        // 08  src: GUESS (medium)
+    int matchCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407eefd0_ctx) == 0x18, "Struct_1407eefd0_ctx layout");
@@ -41,12 +41,12 @@ namespace {
 // Struct_1407eefd0_resolved: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407eefd0_resolved {
     unsigned char _pad_0[0xA8];
-    int unkA8;                          // A8
-    float unkAC;                        // AC
+    int sourceId;                          // A8  src: GUESS (low)
+    float age;                        // AC  src: GUESS (low)
     unsigned char _pad_B0[0x10];
-    void* unkC0;  // C0
+    void* owner;  // C0  src: GUESS (low)
     unsigned char _pad_C8[0x14];
-    unsigned int unkDC;  // DC
+    unsigned int flags;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407eefd0_resolved) == 0xE0, "Struct_1407eefd0_resolved layout");
 }
@@ -91,7 +91,7 @@ struct HandleRef {
 
 extern "C" void sub_1407eefd0(Struct_1407ed000* self, Struct_1407eefd0_ctx* ctx /* src: GUESS (medium) (search context: id, key, best ref) */) {
     LockRef lock;
-    BSAutoLock_BSSpinLock_ctor(&lock.p, ((Struct_1407eefd0_self*)self)->unk04);
+    BSAutoLock_BSSpinLock_ctor(&lock.p, ((Struct_1407eefd0_self*)self)->lock);
     unsigned count = self->unk20;  // src: GUESS (medium) (element count)
     if (count) {
         int* idIt = (int*)self->unk10;  // src: GUESS (medium) (cursor over id array)
@@ -105,12 +105,12 @@ extern "C" void sub_1407eefd0(Struct_1407ed000* self, Struct_1407eefd0_ctx* ctx 
                 Struct_1407eefd0_searchCtx* searchCtx = (Struct_1407eefd0_searchCtx*)ctx->searchContext;  // src: GUESS (medium) (search context record)
                 int* wantedId = (int*)searchCtx->wantedId;  // src: GUESS (low) (pointer to context id)
                 if (wantedId) {
-                    if (*wantedId == resolved->unkA8) {
-                        if ((char*)resolved->unkC0 == (char*)searchCtx->unk00) {
-                            if (!((resolved->unkDC >> 3) & 1)) {
-                                ++ctx->unk10;  // match count at ctx+0x10
-                                Struct_1407eefd0_resolved* best = (Struct_1407eefd0_resolved*)ctx->unk08;  // src: GUESS (medium) (best candidate so far)
-                                if (!best || best->unkAC < resolved->unkAC) ctx->unk08 = resolved;
+                    if (*wantedId == resolved->sourceId) {
+                        if ((char*)resolved->owner == (char*)searchCtx->owner) {
+                            if (!((resolved->flags >> 3) & 1)) {
+                                ++ctx->matchCount;  // match count at ctx+0x10
+                                Struct_1407eefd0_resolved* best = (Struct_1407eefd0_resolved*)ctx->bestMatch;  // src: GUESS (medium) (best candidate so far)
+                                if (!best || best->age < resolved->age) ctx->bestMatch = resolved;
                             }
                         }
                     }

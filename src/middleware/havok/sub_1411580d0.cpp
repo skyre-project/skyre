@@ -7,7 +7,7 @@ namespace {
 // Struct_1411580d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411580d0_v3 {
     unsigned char _pad_0[0x610];
-    char* unk610;  // 610
+    char* nextBlock;  // 610  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411580d0_v3) == 0x618, "Struct_1411580d0_v3 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1411580d0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411580d0_v5 {
     unsigned char _pad_0[0x608];
-    void* unk608;  // 608
+    void* prevBlock;  // 608  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411580d0_v5) == 0x610, "Struct_1411580d0_v5 layout");
 }
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1411580d0_v5) == 0x610, "Struct_1411580d0_v5 layout"
 namespace {
 // Struct_1411580d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411580d0_a1 {
-    long long unk00;                    // 00
+    long long firstBlock;                    // 00  src: GUESS (medium)
     long long unk08;                    // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -36,7 +36,7 @@ namespace {
 // Struct_1411580d0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411580d0_v2 {
     unsigned char _pad_0[0x608];
-    void* unk608;                       // 608
+    void* prevBlock;                       // 608  src: GUESS (medium)
     void* nextBlock;                       // 610  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411580d0_v2) == 0x618, "Struct_1411580d0_v2 layout");
@@ -44,20 +44,20 @@ static_assert(sizeof(Struct_1411580d0_v2) == 0x618, "Struct_1411580d0_v2 layout"
 extern "C" char DAT_1420bce08[];
 
 extern "C" __int64 sub_1411580d0(Struct_1411580d0_a1* self /* src: GUESS (medium) */) {
-    if (self->unk00) {
+    if (self->firstBlock) {
         do {
-            Struct_1411580d0_v2* unk00 = (Struct_1411580d0_v2*)self->unk00;
-            Struct_1411580d0_v3* unk608 = (Struct_1411580d0_v3*)unk00->unk608;
+            Struct_1411580d0_v2* unk00 = (Struct_1411580d0_v2*)self->firstBlock;
+            Struct_1411580d0_v3* unk608 = (Struct_1411580d0_v3*)unk00->prevBlock;
             char* unk610 = (char*)unk00->nextBlock;
             if (unk608)
-                unk608->unk610 = unk610;
+                unk608->nextBlock = unk610;
             else
-                self->unk00 = (__int64)unk610;
+                self->firstBlock = (__int64)unk610;
             Struct_1411580d0_v5* nextBlock = (Struct_1411580d0_v5*)unk00->nextBlock;
             if (nextBlock)
-                nextBlock->unk608 = unk00->unk608;
+                nextBlock->prevBlock = unk00->prevBlock;
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(unk00, 0x620);
-        } while (self->unk00);
+        } while (self->firstBlock);
         self->unk08 = 0;
         self->unk10 = 0;
         return 0;

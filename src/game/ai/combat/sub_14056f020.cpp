@@ -13,9 +13,9 @@ struct Struct_14056f020_recA {
     unsigned char unk08[0x10];          // 08
     unsigned char unk18[0x10];          // 18
     int unk28;                          // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float velocityX;                        // 2C  src: GUESS (low)
+    float velocityY;                        // 30  src: GUESS (low)
+    float velocityZ;                        // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14056f020_recA) == 0x38, "Struct_14056f020_recA layout");
 }
@@ -28,9 +28,9 @@ struct Struct_14056f020_recB {
     float unk0C;                        // 0C
     int unk10;                          // 10
     int unk14;                          // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float velocityX;                        // 18  src: GUESS (low)
+    float velocityY;                        // 1C  src: GUESS (low)
+    float velocityZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14056f020_recB) == 0x28, "Struct_14056f020_recB layout");
@@ -67,9 +67,9 @@ struct Frame {
 extern "C" unsigned int sub_14056f020(Struct_14056f020_recA* pa /* src: GUESS (low) */, Struct_14056f020_recB* pb /* src: GUESS (low) */) {
     Struct_14056f020_recA* recA = pa;  // src: GUESS (low)
     Struct_14056f020_recB* recB = pb;  // src: GUESS (low)
-    float dx = recA->unk2C - recB->unk18;  // src: GUESS (medium)
-    float dy = recA->unk30 - recB->unk1C;  // src: GUESS (medium)
-    float dz = recA->unk34 - recB->unk20;  // src: GUESS (medium)
+    float dx = recA->velocityX - recB->velocityX;  // src: GUESS (medium)
+    float dy = recA->velocityY - recB->velocityY;  // src: GUESS (medium)
+    float dz = recA->velocityZ - recB->velocityZ;  // src: GUESS (medium)
     float w = recB->unk0C;  // src: GUESS (low)
     Frame f;  // src: GUESS (medium) (scratch record passed to GJKOverlap)
     f.g = g_InitCollisionPairDispatchTable_index_5;

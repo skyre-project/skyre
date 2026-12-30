@@ -30,7 +30,7 @@ namespace {
 // Struct_140f084c0_ctx_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140f084c0_ctx_b {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* skinInstance;  // 130  src: GUESS (medium)
 };
 }
 
@@ -74,7 +74,7 @@ namespace {
 // Struct_140f084c0_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f084c0_ctx {
     unsigned char _pad_0[0x8];
-    void* unk08;  // +08
+    void* geometry;  // +08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
@@ -88,7 +88,7 @@ namespace {
 // Struct_140f084c0_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f084c0_child {
     unsigned char _pad_0[0x178];
-    unsigned char unk178[0x8];  // 178  src: SHAPE (embedded object: address only)
+    unsigned char dynamicData[0x8];  // 178  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f084c0_child) == 0x180, "Struct_140f084c0_child layout");
 }
@@ -145,7 +145,7 @@ struct Struct_140f084c0_rec {
     unsigned char _pad_3C[0x6];
     unsigned char unk42;  // 42
     unsigned char _pad_43[0x5];
-    void* unk48;  // 48
+    void* rendererData;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f084c0_rec) == 0x50, "Struct_140f084c0_rec layout");
 }
@@ -499,23 +499,23 @@ char NiSkinPartition::Render(void** ctx /* src: GUESS (low) */, unsigned int rec
         return 0;
     Struct_140f084c0_ctxFirst* ctxFirst = (Struct_140f084c0_ctxFirst*)ctx[0];  // src: GUESS (low)
     Struct_140f084c0_firstVt* firstVt = ctxFirst->firstVt;  // src: GUESS (low)
-    ((void (*)(void*, void*, void*, void*))(*(const NiBoneMatrixSetterI_vtbl**)ctxFirst)->SetupBoneMatrices)(ctxFirst, ((Struct_140f084c0_ctx_b*)((Struct_140f084c0_ctx*)ctx)->unk08)->unk130, rec, (char*)((Struct_140f084c0_ctx*)ctx)->unk08 + 0x7c);
-    Struct_140f084c0_second* second = (Struct_140f084c0_second*)((Struct_140f084c0_ctx*)ctx)->unk08;  // src: GUESS (low)
+    ((void (*)(void*, void*, void*, void*))(*(const NiBoneMatrixSetterI_vtbl**)ctxFirst)->SetupBoneMatrices)(ctxFirst, ((Struct_140f084c0_ctx_b*)((Struct_140f084c0_ctx*)ctx)->geometry)->skinInstance, rec, (char*)((Struct_140f084c0_ctx*)ctx)->geometry + 0x7c);
+    Struct_140f084c0_second* second = (Struct_140f084c0_second*)((Struct_140f084c0_ctx*)ctx)->geometry;  // src: GUESS (low)
     Struct_140f084c0_secondRefVt* secondVt = second->unk00;  // src: GUESS (low)
     if (((NiObject*)second)->AsDynamicTriShape()) {  // class: RECORDED (receiver seen in the original game)
-        Struct_140f084c0_second* secondRef = (Struct_140f084c0_second*)((Struct_140f084c0_ctx*)ctx)->unk08;  // src: GUESS (low)
+        Struct_140f084c0_second* secondRef = (Struct_140f084c0_second*)((Struct_140f084c0_ctx*)ctx)->geometry;  // src: GUESS (low)
         Struct_140f084c0_secondRefVt* secondRefVt = secondRef->unk00;  // src: GUESS (low)
         Opaque_140f084c0_child* child = (Opaque_140f084c0_child*)((NiObject*)secondRef)->AsDynamicTriShape();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
         void* mgr = IRendererResourceManager_pInstance;  // src: GUESS (medium) global manager
         void** mgrVt = *(void***)mgr;  // src: GUESS (low)
         ((void (*)(void*, void*, void*, void*, unsigned, unsigned))((const BSShaderResourceManager_vtbl*)mgrVt)->vf6)(  // class: GUESS (confidence: medium) (read, not recorded)
-            mgr, rec->unk48, ((Struct_140f084c0_child*)child)->unk178, nullptr,
+            mgr, rec->rendererData, ((Struct_140f084c0_child*)child)->dynamicData, nullptr,
             rec->unk3A, ((Struct_140f084c0_ctx*)ctx)->unk24);
     } else {
         void* mgr = IRendererResourceManager_pInstance;  // src: GUESS (medium) global manager
         void** mgrVt = *(void***)mgr;  // src: GUESS (low)
         ((void (*)(void*, void*, void*, unsigned))((const BSShaderResourceManager_vtbl*)mgrVt)->vf7)(  // class: GUESS (confidence: medium) (read, not recorded)
-            mgr, rec->unk48, nullptr, rec->unk3A);
+            mgr, rec->rendererData, nullptr, rec->unk3A);
     }
     return 1;
 }

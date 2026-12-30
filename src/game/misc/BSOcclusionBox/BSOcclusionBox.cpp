@@ -74,8 +74,8 @@ namespace {
 // Struct_140fe5e90_boundsIn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe5e90_boundsIn {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // +10
-    int unk20;  // 20
+    unsigned char rotationMiddle[0x10];  // +10  src: GUESS (low)
+    int rotationLast;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fe5e90_boundsIn) == 0x24, "Struct_140fe5e90_boundsIn layout");
 }
@@ -84,8 +84,8 @@ namespace {
 // Struct_140fe5e90_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140fe5e90_entry {
     unsigned char _pad_0[0x60];
-    int unk60;                          // 60
-    int unk64;                          // 64
+    int activePlanes;                          // 60  src: GUESS (medium)
+    int basePlaneStates;                          // 64  src: GUESS (medium)
     unsigned char _pad_68[0x8];
 };
 static_assert(sizeof(Struct_140fe5e90_entry) == 0x70, "Struct_140fe5e90_entry layout");
@@ -95,7 +95,7 @@ namespace {
 // Struct_140fe6d90_fr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe6d90_fr {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int activePlanes;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe6d90_fr) == 0x64, "Struct_140fe6d90_fr layout");
 }
@@ -104,15 +104,15 @@ namespace {
 // Struct_140fe6d90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe6d90_this {
     unsigned char _pad_0[0x1C];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    float xAxisX;                        // 1C  src: GUESS (medium)
+    float yAxisX;                        // 20  src: GUESS (medium)
+    float zAxisX;                        // 24  src: GUESS (medium)
+    float xAxisY;                        // 28  src: GUESS (medium)
+    float yAxisY;                        // 2C  src: GUESS (medium)
+    float zAxisY;                        // 30  src: GUESS (medium)
+    float xAxisZ;                        // 34  src: GUESS (medium)
+    float yAxisZ;                        // 38  src: GUESS (medium)
+    float zAxisZ;                        // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe6d90_this) == 0x40, "Struct_140fe6d90_this layout");
 }
@@ -131,18 +131,18 @@ namespace {
 struct Struct_140fe5e90_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    int unk18;                          // 18
-    unsigned char unk1C[0x10];          // 1C  src: SHAPE (embedded object: address only)
-    unsigned char unk2C[0x10];          // 2C  src: SHAPE (embedded object: address only)
-    int unk3C;                          // 3C
-    int unk40;                          // 40
-    unsigned char unk44;                // 44
+    int centerX;                          // 10  src: GUESS (low)
+    int centerY;                          // 14  src: GUESS (low)
+    int centerZ;                          // 18  src: GUESS (low)
+    unsigned char rotation[0x10];          // 1C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSOcclusionBox)
+    unsigned char rotationMiddle[0x10];          // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int rotationLast;                          // 3C  src: GUESS (low)
+    int cullResult;                          // 40  src: GUESS (low) (field of BSOcclusionBox)
+    unsigned char updateFacesOrVertices;                // 44  src: GUESS (low) (field of BSOcclusionBox)
     unsigned char _pad_45[0x3];
-    int unk48;                          // 48
-    int unk4C;                          // 4C
-    int unk50;                          // 50
+    int sizeX;                          // 48  src: GUESS (low)
+    int sizeY;                          // 4C  src: GUESS (low)
+    int sizeZ;                          // 50  src: GUESS (low)
     unsigned char frustumPlanes[0xE0];          // 54  src: SHAPE (embedded object: address only)
     unsigned char _pad_134[0x64];
     long long boundShape;  // 198
@@ -406,18 +406,18 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
     Struct_140fe5e90_self* self = (Struct_140fe5e90_self*)occlusion;  // src: GUESS (medium)
     NiObject_ctor(occlusion);  // base class init runs before the derived vtable is written
     self->unk00 = BSOcclusionShape_vftable;  // base vtable
-    self->unk10 = posA[0];
-    self->unk14 = posA[1];
-    self->unk18 = posA[2];
-    _mm_storeu_ps((float*)&self->unk1C, _mm_loadu_ps((const float*)boundsIn));
-    _mm_storeu_ps((float*)&self->unk2C, _mm_loadu_ps((const float*)&((Struct_140fe5e90_boundsIn*)boundsIn)->unk10[0]));
-    self->unk3C = ((Struct_140fe5e90_boundsIn*)boundsIn)->unk20;
-    self->unk44 = 1;
-    self->unk40 = 0;
+    self->centerX = posA[0];
+    self->centerY = posA[1];
+    self->centerZ = posA[2];
+    _mm_storeu_ps((float*)&self->rotation, _mm_loadu_ps((const float*)boundsIn));
+    _mm_storeu_ps((float*)&self->rotationMiddle, _mm_loadu_ps((const float*)&((Struct_140fe5e90_boundsIn*)boundsIn)->rotationMiddle[0]));
+    self->rotationLast = ((Struct_140fe5e90_boundsIn*)boundsIn)->rotationLast;
+    self->updateFacesOrVertices = 1;
+    self->cullResult = 0;
     self->unk00 = BSOcclusionBox_vftable;  // derived vtable overrides the base one
-    self->unk48 = posB[0];
-    self->unk4C = posB[1];
-    self->unk50 = posB[2];
+    self->sizeX = posB[0];
+    self->sizeY = posB[1];
+    self->sizeZ = posB[2];
     int outer = 2;  // src: GUESS (medium)
     Struct_140fe5e90_entry* entry = (Struct_140fe5e90_entry*)&self->frustumPlanes;  // src: GUESS (medium)
     do {
@@ -429,8 +429,8 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
             q += 0x10;
             --n;
         } while (n);
-        entry->unk60 = 0x3F;  // default value for each entry
-        entry->unk64 = 0x3F;
+        entry->activePlanes = 0x3F;  // default value for each entry
+        entry->basePlaneStates = 0x3F;
         ++entry;
     } while (outer);
     *(long long*)&((BSOcclusionBox*)self)->cachedVertices = 0;  // reset runtime state
@@ -445,7 +445,7 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
     *(long long*)&((BSOcclusionBox*)self)->cachedVertices[6].x = 0;
     *(long long*)&((BSOcclusionBox*)self)->cachedVertices[6].z = 0;
     *(long long*)&((BSOcclusionBox*)self)->cachedVertices[7].y = 0;
-    self->unk40 = 0;
+    self->cullResult = 0;
     self->boundShape = 0;
     self->hullLength = 0;
     *(long long*)&((BSOcclusionBox*)self)->secondaryFacePlanes = -1;  // -1 marks the three slots as unset
@@ -474,7 +474,7 @@ bool BSOcclusionBox::WithinFrustum(NiCamera* obj /* src: GUESS (medium) */, char
     unsigned i = 0;  // src: GUESS (medium)
     do {
         if (!ok) return ok;
-        if ((((Struct_140fe6d90_fr*)fr)->unk60 & bit) != 0) {
+        if ((((Struct_140fe6d90_fr*)fr)->activePlanes & bit) != 0) {
             ok = true;
             float* q = &this->cachedVertices[0].z;  // src: GUESS (low)
             unsigned j = 0;  // src: GUESS (medium)
@@ -530,9 +530,9 @@ bool BSOcclusionBox::WithinFrustum(NiCamera* obj /* src: GUESS (medium) */, char
             float px = cx + e * (Ax + sB * Bx + sC * Cx);  // src: GUESS (low)
             float py = cy + e * (Ay + sB * By + sC * Cy);  // src: GUESS (low)
             float pz = cz + e * (Az + sB * Bz + sC * Cz);  // src: GUESS (low)
-            float X = px * ((Struct_140fe6d90_this*)this)->unk1C + py * ((Struct_140fe6d90_this*)this)->unk28 + pz * ((Struct_140fe6d90_this*)this)->unk34;  // src: GUESS (low)
-            float Y = px * ((Struct_140fe6d90_this*)this)->unk20 + py * ((Struct_140fe6d90_this*)this)->unk2C + pz * ((Struct_140fe6d90_this*)this)->unk38;  // src: GUESS (low)
-            float Z = px * ((Struct_140fe6d90_this*)this)->unk24 + py * ((Struct_140fe6d90_this*)this)->unk30 + pz * ((Struct_140fe6d90_this*)this)->unk3C;  // src: GUESS (low)
+            float X = px * ((Struct_140fe6d90_this*)this)->xAxisX + py * ((Struct_140fe6d90_this*)this)->xAxisY + pz * ((Struct_140fe6d90_this*)this)->xAxisZ;  // src: GUESS (low)
+            float Y = px * ((Struct_140fe6d90_this*)this)->yAxisX + py * ((Struct_140fe6d90_this*)this)->yAxisY + pz * ((Struct_140fe6d90_this*)this)->yAxisZ;  // src: GUESS (low)
+            float Z = px * ((Struct_140fe6d90_this*)this)->zAxisX + py * ((Struct_140fe6d90_this*)this)->zAxisY + pz * ((Struct_140fe6d90_this*)this)->zAxisZ;  // src: GUESS (low)
             if (X <= minX) minX = X;
             if (maxX <= X) maxX = X;
             if (Y <= minY) minY = Y;

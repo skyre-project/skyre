@@ -24,9 +24,9 @@
 namespace {
 // Struct_14099d000_self_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14099d000_self_b {
-    void* unk00;  // 00
+    void* movie;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
+    unsigned int menuFlags;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];        // 10
 };
 }
@@ -86,11 +86,11 @@ namespace {
 // Struct_14099d000_valArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14099d000_valArr {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* objectInterface;                        // 18  src: GUESS (medium)
     int two;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     void* flagQword;                        // 28  src: GUESS (low)
-    int unk30;                          // 30
+    int argumentCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14099d000_valArr) == 0x38, "Struct_14099d000_valArr layout");
@@ -402,15 +402,15 @@ BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /*
         int two = 2;  // src: GUESS (low)
         s64 flagQword;  // src: GUESS (low)
         *(unsigned char*)&flagQword = eventFlag;
-        valArr->unk30 = 2;
+        valArr->argumentCount = 2;
         if ((valArr->two & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(valArr->unk18, (char*)&valArr->unk18, (int*)valArr->flagQword);
-            valArr->unk18 = 0;
+            GFxValue_ObjectInterface_ObjectRelease(valArr->objectInterface, (char*)&valArr->objectInterface, (int*)valArr->flagQword);
+            valArr->objectInterface = 0;
         }
         valArr->two = two;
         *(long long*)&valArr->flagQword = flagQword;
         Opaque_14099d000_unusedCtx* unusedCtx;  // src: GUESS (low)
-        FxValue_AssignAndInvokeCall(((Struct_14099d000_self_b*)self)[-1].unk00, str_ShowJournal, (Provider*)&rec, unusedCtx);
+        FxValue_AssignAndInvokeCall(((Struct_14099d000_self_b*)self)[-1].movie, str_ShowJournal, (Provider*)&rec, unusedCtx);
         unsigned char eventFlag2 = a_event->opening;  // src: GUESS (low)
         unsigned int showKind = 4;  // src: GUESS (low)
         if (eventFlag2 || !self->unk3042C) showKind = 7;
@@ -423,8 +423,8 @@ BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /*
             int* threadState = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (medium)
             int savedState = *threadState;  // src: GUESS (medium)
             *threadState = 0x46;
-            ((Struct_14099d000_self_b*)self)[-1].unk0C |= 4u;
-            char* vmObj = *(char**)&((Struct_14099d000_self_b*)self)[-1].unk00;  // src: GUESS (medium)
+            ((Struct_14099d000_self_b*)self)[-1].menuFlags |= 4u;
+            char* vmObj = *(char**)&((Struct_14099d000_self_b*)self)[-1].movie;  // src: GUESS (medium)
             ((GFxMovieView*)vmObj)->vtbl->SetMouseCursorCount((GFxMovieView*)vmObj, 1);  // class: GUESS (confidence: medium) (read, not recorded)
             UIMessageQueue_AddMessage(g_pUIMessageQueue, &g_pInterfaceStrings->cursorMenu, 1, 0);
             *threadState = savedState;

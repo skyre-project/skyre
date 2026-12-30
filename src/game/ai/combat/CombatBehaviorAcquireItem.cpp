@@ -71,7 +71,7 @@ namespace {
 // Struct_140877320_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140877320_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140877320_unk6A0) == 0x160, "Struct_140877320_unk6A0 layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_140877320_pathObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140877320_pathObj {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int state;  // 14  src: GUESS (low) (field of CombatPath)
 };
 static_assert(sizeof(Struct_140877320_pathObj) == 0x18, "Struct_140877320_pathObj layout");
 }
@@ -87,9 +87,9 @@ namespace {
 // Struct_140877320_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140877320_mgr {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     char* actor;  // D0  src: GUESS (low)
 };
@@ -99,11 +99,11 @@ namespace {
 // Struct_140877320_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140877320_actor {
     unsigned char _pad_0[0x5C];
-    float unk5C;  // 5C
+    float locationZ;  // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x6C];
-    unsigned int unkCC;  // CC
+    unsigned int actorStateFlags;  // CC  src: GUESS (low)
     unsigned char _pad_D0[0x28];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140877320_actor) == 0x100, "Struct_140877320_actor layout");
 }
@@ -111,9 +111,9 @@ namespace {
 // Struct_140877320_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140877320_tls {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* combatThread;  // 6A0  src: GUESS (medium)
     unsigned char _pad_6A8[0x2360];
-    int unk2A08;  // 2A08
+    int initEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140877320_tls) == 0x2A10, "Struct_140877320_tls layout");
@@ -124,7 +124,7 @@ namespace {
 // Struct_140877320_mgr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140877320_mgr2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* inventory;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140877320_mgr2) == 0x18, "Struct_140877320_mgr2 layout");
 }
@@ -333,7 +333,7 @@ void CombatBehaviorAcquireItem::Update() {
     if (path) {
         path->Update();
         NiRefObject* pathObj = (NiRefObject*)thread->path;  // src: GUESS (medium)
-        int pathState = ((Struct_140877320_pathObj*)pathObj)->unk14;  // src: GUESS (medium)
+        int pathState = ((Struct_140877320_pathObj*)pathObj)->state;  // src: GUESS (medium)
         if (pathState == 5) {
             Opaque_140877320_behaviorThread* behaviorThread = (Opaque_140877320_behaviorThread*)get_tls_6a0();  // src: GUESS (medium)
             ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)((char*)behaviorThread, (char*)1);
@@ -354,11 +354,11 @@ void CombatBehaviorAcquireItem::Update() {
         HandleRef ref;
         Struct_140877320_actor* actor;  // src: GUESS (medium)
         unsigned h;  // src: GUESS (medium)
-        if (mgr->unkC8) {
+        if (mgr->cacheCount) {
             actor = (Struct_140877320_actor*)mgr->actor;
             h = 0;
         } else {
-            h = mgr->unk28;
+            h = mgr->attackerHandle;
             actor = nullptr;
         }
         PlayerRef pr;
@@ -372,7 +372,7 @@ void CombatBehaviorAcquireItem::Update() {
         }
         volatile char* keep = (char*)actor;  // src: GUESS (medium)
         (void)keep;
-        if ((actor->unkCC & 0xE0u) < 0x60u) {
+        if ((actor->actorStateFlags & 0xE0u) < 0x60u) {
             float actionDelay = fCombatAcquirePickupAnimationDelay;  // src: GUESS (medium)
             float now = AITimer_fTimer;  // src: GUESS (medium)
             thread->waitTimer.startTime = now;
@@ -384,15 +384,15 @@ void CombatBehaviorAcquireItem::Update() {
     float now = AITimer_fTimer;  // src: GUESS (medium)
     if (thread->pickupTimer.targetTime != 0.0f && (now - thread->pickupTimer.startTime) > thread->pickupTimer.targetTime) {
         Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
-        Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)
+        Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->combatThread)->behaviorController + 0x20);  // src: GUESS (medium)
         HandleRef ref1;
         char* actor;  // src: GUESS (medium)
         unsigned h;  // src: GUESS (medium)
-        if (mgr->unkC8) {
+        if (mgr->cacheCount) {
             actor = mgr->actor;
             h = 0;
         } else {
-            h = mgr->unk28;
+            h = mgr->attackerHandle;
             actor = nullptr;
         }
         PlayerRef pr;
@@ -429,8 +429,8 @@ void CombatBehaviorAcquireItem::Update() {
                 baseFormArg = (long long)thread->itemObject;
             }
             weaponRefPtr->ActivateRef(actor, 1, baseFormArg, itemCount, false);
-            Struct_140877320_mgr2* mgr2 = (Struct_140877320_mgr2*)*(char**)(((Struct_140877320_unk6A0*)tls->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)
-            CombatInventory_ForceEquipmentUpdate(mgr2->unk10);
+            Struct_140877320_mgr2* mgr2 = (Struct_140877320_mgr2*)*(char**)(((Struct_140877320_unk6A0*)tls->combatThread)->behaviorController + 0x20);  // src: GUESS (medium)
+            CombatInventory_ForceEquipmentUpdate(mgr2->inventory);
         }
         *(unsigned int*)&thread->pickupTimer.targetTime = 0;
         thread->itemRadius = -1.0f;
@@ -449,15 +449,15 @@ void CombatBehaviorAcquireItem::Update() {
                 CombatBehaviorAccessors_Fail();
             } else {
                 Struct_140877320_tls* tls = (Struct_140877320_tls*)get_tls_base();  // src: GUESS (medium)
-                Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)
+                Struct_140877320_mgr* mgr = (Struct_140877320_mgr*)*(char**)(((Struct_140877320_unk6A0*)tls->combatThread)->behaviorController + 0x20);  // src: GUESS (medium)
                 HandleRef ref_player;
                 Struct_140877320_actor* actor;  // src: GUESS (medium)
                 unsigned hp;  // src: GUESS (medium)
-                if (mgr->unkC8) {
+                if (mgr->cacheCount) {
                     actor = (Struct_140877320_actor*)mgr->actor;
                     hp = 0;
                 } else {
-                    hp = mgr->unk28;
+                    hp = mgr->attackerHandle;
                     actor = nullptr;
                 }
                 PlayerRef pr;
@@ -475,11 +475,11 @@ void CombatBehaviorAcquireItem::Update() {
                 }
                 (void)keep;
 
-                AIProcess_SetHigh_ActivationHeight(actor->unkF8, weaponRefPtr->data.location.z - actor->unk5C);
+                AIProcess_SetHigh_ActivationHeight(actor->currentProcess, weaponRefPtr->data.location.z - actor->locationZ);
                 {
                     TESActionDataLocal actionData(((char*)actor), (char*)weaponRefPtr, 9);
                     if (CombatAnimation_Check((char*)&actionData)) {
-                        if (StatsMenu_InitSkills_guard > tls->unk2A08) {
+                        if (StatsMenu_InitSkills_guard > tls->initEpoch) {
                             crt_Init_thread_header(&StatsMenu_InitSkills_guard);
                             if (StatsMenu_InitSkills_guard == -1) {
                                 FixedStrings_ctor(g_FixedStrings);

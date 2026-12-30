@@ -18,10 +18,10 @@ namespace {
 // Struct_140b48490_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b48490_a2_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    unsigned char intToFloatScale[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char floatToIntScale[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char floatToIntOffset[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extents[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b48490_a2_2) == 0x68, "Struct_140b48490_a2_2 layout");
 }
@@ -65,10 +65,10 @@ extern "C" void* sub_140b48490(hkpCompressedSampledHeightFieldShape* self, Struc
     int cellCount = heightField->zRes * heightField->xRes;
     *(unsigned char*)&heightField->triangleFlip = flag;
     *(int*)&heightField->heightCenter = srcData->heightCenter;
-    (*(__m128*)&heightField->intToFloatScale.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk30;
-    (*(__m128*)&heightField->floatToIntScale.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk40;
-    (*(__m128*)&heightField->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk50;
-    (*(__m128*)&heightField->extents.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk60;
+    (*(__m128*)&heightField->intToFloatScale.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->intToFloatScale;
+    (*(__m128*)&heightField->floatToIntScale.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->floatToIntScale;
+    (*(__m128*)&heightField->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->floatToIntOffset;
+    (*(__m128*)&heightField->extents.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->extents;
     int eax = heightField->storage.capacityAndFlags & 0x3FFFFFFF;
     if (eax < cellCount) {
         int doubleCap = 2 * eax;

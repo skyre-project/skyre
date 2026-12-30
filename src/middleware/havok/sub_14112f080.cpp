@@ -13,7 +13,7 @@ struct Struct_14112f080_unk00 {
 namespace {
 // Struct_14112f080_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14112f080_dst {
-    unsigned int unk00;                 // 00
+    unsigned int address;                 // 00  src: GUESS (medium)
     int unk04;                          // 04
 };
 static_assert(sizeof(Struct_14112f080_dst) == 0x8, "Struct_14112f080_dst layout");
@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_14112f080_dst) == 0x8, "Struct_14112f080_dst layout"
 namespace {
 // Struct_14112f080_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14112f080_self {
-    Struct_14112f080_dst* unk00;        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    Struct_14112f080_dst* entries;        // 00  src: GUESS (medium)
+    int entryCount;                          // 08  src: GUESS (medium)
+    int entryCapacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112f080_self) == 0x10, "Struct_14112f080_self layout");
 }
@@ -32,8 +32,8 @@ static_assert(sizeof(Struct_14112f080_self) == 0x10, "Struct_14112f080_self layo
 namespace {
 // Struct_14112f080_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14112f080_src {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int entryCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14112f080_src) == 0x10, "Struct_14112f080_src layout");
@@ -49,21 +49,21 @@ extern "C" __int64 sub_14112f080(Struct_14112f080_self* dest /* src: GUESS (medi
     int index = 0;
     __int64 offset = 0;
     __int64 result = 0;
-    if (src->unk08 > 0) {
+    if (src->entryCount > 0) {
         do {
-            if (self->unk08 == (self->unk0C & 0x3FFFFFFF))
+            if (self->entryCount == (self->entryCapacityAndFlags & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)dest, 8);
-            __int64 unk08 = self->unk08;
+            __int64 unk08 = self->entryCount;
             ++index;
-            Struct_14112f080_dst* dst = &self->unk00[unk08];
-            self->unk08 = unk08 + 1;
-            int hi = ((Struct_14112f080_unk00*)((char*)src->unk00 + offset))->unk04;
-            int lo = *(int*)((char*)src->unk00 + offset);
+            Struct_14112f080_dst* dst = &self->entries[unk08];
+            self->entryCount = unk08 + 1;
+            int hi = ((Struct_14112f080_unk00*)((char*)src->entries + offset))->unk04;
+            int lo = *(int*)((char*)src->entries + offset);
             offset += 8;
             result = (unsigned int)(addressOffset + lo);
             dst->unk04 = hi;
-            dst->unk00 = result;
-        } while (index < src->unk08);
+            dst->address = result;
+        } while (index < src->entryCount);
     }
     return result;
 }

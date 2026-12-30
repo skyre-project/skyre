@@ -8,11 +8,11 @@ namespace {
 // Struct_140d74830_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d74830_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* handlerList;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* waitObject;                        // 20  src: GUESS (medium)
     int waitValue;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -22,12 +22,12 @@ static_assert(sizeof(Struct_140d74830_self) == 0x30, "Struct_140d74830_self layo
 namespace {
 // Struct_140d74830_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d74830_v6 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d74830_v6) == 0x28, "Struct_140d74830_v6 layout");
 }
@@ -43,7 +43,7 @@ extern "C" void sub_140d75f10(char* a);
 extern "C" void* sub_140d74830(Struct_140d74830_self* waitable /* src: GUESS (medium) */, void* object /* src: GUESS (low) */, int waitValue /* src: GUESS (medium) */) {
     Struct_140d74830_self* self = waitable;
     self->unk00 = GRefCountImplCore_vftable;
-    self->unk08 = 1;
+    self->refCount = 1;
     self->unk00 = GWaitable_vftable;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     Struct_140d74830_v6* unk10 = (Struct_140d74830_v6*)obj->vtbl->Alloc_A(obj, 0x48, 0);
@@ -51,14 +51,14 @@ extern "C" void* sub_140d74830(Struct_140d74830_self* waitable /* src: GUESS (me
         unk10->unk08 = 0;
         unk10->unk10 = 0;
         unk10->unk18 = 0;
-        GLock_ctor(&unk10->unk20, 0);
-        unk10->unk00 = 1;
+        GLock_ctor(&unk10->lock, 0);
+        unk10->refCount = 1;
     } else {
         unk10 = 0;
     }
-    self->unk10 = unk10;
+    self->handlerList = unk10;
     self->unk00 = GSemaphoreWaitableIncrement_vftable;
-    self->unk20 = object;
+    self->waitObject = object;
     self->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
     self->waitValue = waitValue;
     GWaitable_AddWaitHandler(object, (void*)&sub_140d75f10, waitable);

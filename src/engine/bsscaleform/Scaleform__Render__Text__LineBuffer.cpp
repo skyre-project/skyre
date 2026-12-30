@@ -36,16 +36,16 @@ static_assert(sizeof(Struct_140e32ce0_result) == 0x20, "Struct_140e32ce0_result 
 namespace {
 // Struct_140e32ce0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e32ce0_entry {
-    int unk00;  // 00
+    int packedFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0xC];
     int entryStart;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2];
-    unsigned short unk16;               // 16
-    int unk18;                          // 18
+    unsigned short shortHeight;               // 16  src: GUESS (low)
+    int height;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x1];
-    signed char unk1D;  // 1D
+    signed char shortLeading;  // 1D  src: GUESS (low)
     unsigned char _pad_1E[0xA];
-    short unk28;  // 28
+    short leading;  // 28  src: GUESS (low)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_140e32ce0_entry) == 0x30, "Struct_140e32ce0_entry layout");
@@ -201,9 +201,9 @@ void* Scaleform__Render__Text__LineBuffer::FindLineAtYOffset(void* result__p, fl
         mid = (remaining >> 1) + lo;
         entry = (Struct_140e32ce0_entry*)((char**)table->linesData)[mid];
         entryStart = entry->entryStart;
-        if (keyTime >= entryStart && (entry->unk00 >= 0
-                                          ? (startOffset = entry->unk18, endOffset = entry->unk28)
-                                          : (startOffset = entry->unk16, endOffset = entry->unk1D),
+        if (keyTime >= entryStart && (entry->packedFlags >= 0
+                                          ? (startOffset = entry->height, endOffset = entry->leading)
+                                          : (startOffset = entry->shortHeight, endOffset = entry->shortLeading),
                                       (float)((float)((float)startOffset + entryStart) + (float)endOffset) > keyTime) ||
             (int)(float)(entryStart - keyTime) >= 0) {
             remaining >>= 1;
@@ -216,9 +216,9 @@ void* Scaleform__Render__Text__LineBuffer::FindLineAtYOffset(void* result__p, fl
     if (lo != table->linesSize)
         index = (unsigned int)lo;
     lastEntry = (Struct_140e32ce0_entry*)((char**)table->linesData)[index];
-    if (keyTime >= (float)lastEntry->entryStart && (lastEntry->unk00 >= 0
-                                                   ? (lastStart = lastEntry->unk18, lastDuration = lastEntry->unk28)
-                                                   : (lastStart = lastEntry->unk16, lastDuration = lastEntry->unk1D),
+    if (keyTime >= (float)lastEntry->entryStart && (lastEntry->packedFlags >= 0
+                                                   ? (lastStart = lastEntry->height, lastDuration = lastEntry->leading)
+                                                   : (lastStart = lastEntry->shortHeight, lastDuration = lastEntry->shortLeading),
                                                (float)(lastStart + lastEntry->entryStart + lastDuration) > keyTime)) {
         unsigned char flag = (table->geomFlags & 4) != 0;  // src: GUESS (low) flag bit 4 of +0x88
         result->table = table;

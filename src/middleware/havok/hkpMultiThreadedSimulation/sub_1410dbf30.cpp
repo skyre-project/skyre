@@ -13,7 +13,7 @@ namespace {
 // Struct_1410dbf30_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410dbf30_a2 {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* island;  // 130  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_1410dbf30_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410dbf30_base {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* collidable;  // 08  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_1410dbf30_d8: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410dbf30_d8 {
     unsigned char _pad_0[0x2760];
-    int unk2760;                        // 2760
+    int useContinuous;                        // 2760  src: GUESS (low)
     unsigned char unk2764;              // 2764
 };
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1410dbf30_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbf30_buf {
     unsigned char _pad_0[0x1F80];
-    unsigned char unk1F80[0x8];  // 1F80  src: SHAPE (embedded object: address only)
+    unsigned char bufferEnd[0x8];  // 1F80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbf30_buf) == 0x1F88, "Struct_1410dbf30_buf layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1410dbf30_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbf30_p {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbf30_p) == 0x21, "Struct_1410dbf30_p layout");
 }
@@ -74,9 +74,9 @@ namespace {
 // Struct_1410dbf30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbf30_entry {
     unsigned char _pad_0[0x10];
-    signed char unk10;  // 10
+    signed char qualityIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x1];
-    unsigned char unk12;  // 12
+    unsigned char priority;  // 12  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dbf30_entry) == 0x13, "Struct_1410dbf30_entry layout");
 }
@@ -85,10 +85,10 @@ namespace {
 // Struct_1410dbf30_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbf30_item {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0xDC];          // 20  src: SHAPE (embedded object: address only)
-    unsigned short unkFC;               // FC
+    unsigned char collidable[0xDC];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short storageIndex;               // FC  src: GUESS (medium)
     unsigned char _pad_FE[0x3E];
-    unsigned int unk13C;  // 13C
+    unsigned int uniqueId;  // 13C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbf30_item) == 0x140, "Struct_1410dbf30_item layout");
 }
@@ -97,9 +97,9 @@ namespace {
 // Struct_1410dbf30_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbf30_target {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short storageIndex;  // FC  src: GUESS (medium)
     unsigned char _pad_FE[0x32];
-    char* unk130;  // 130
+    char* island;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dbf30_target) == 0x138, "Struct_1410dbf30_target layout");
 }
@@ -160,7 +160,7 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (med
         return;
     }
 
-    Struct_1410dbf30_v8* island = (Struct_1410dbf30_v8*)((Struct_1410dbf30_a2*)(*items))->unk130;
+    Struct_1410dbf30_v8* island = (Struct_1410dbf30_v8*)((Struct_1410dbf30_a2*)(*items))->island;
     unsigned int maskBytes = island->maskBytes;
     char* cellMask;
     if (maskBytes != 0) {
@@ -188,7 +188,7 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (med
 
     hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_1410dbf30_buf* buf = (Struct_1410dbf30_buf*)lifo2->stack.cur;
-    char* next2 = (char*)&buf->unk1F80;
+    char* next2 = (char*)&buf->bufferEnd;
     if (lifo2->stack.slabSize < 0x1F80 || (uintptr_t)next2 > (uintptr_t)lifo2->stack.end) {
         buf = (Struct_1410dbf30_buf*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo2, 0x1F80);
     } else {
@@ -215,30 +215,30 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     if ((int)count > 0) {
         for (intptr_t i = 0; i < count; ++i) {
             Struct_1410dbf30_item* item = (Struct_1410dbf30_item*)items[i];
-            cellMask[item->unkFC] = 1;
-            hkpLinkedCollidable_getCollisionEntriesSorted((char*)&item->unk20, &arr38);
+            cellMask[item->storageIndex] = 1;
+            hkpLinkedCollidable_getCollisionEntriesSorted((char*)&item->collidable, &arr38);
 
             if (arr38.size > 0) {
                 intptr_t offset = 0;
                 for (int j = 0; j < arr38.size; ++j, offset += 0x10) {
                     char* base = arr38.data;
-                    Struct_1410dbf30_p* p = (Struct_1410dbf30_p*)((Struct_1410dbf30_base*)((char*)base + offset))->unk08;
-                    Struct_1410dbf30_target* target = (Struct_1410dbf30_target*)((char*)p + (int8_t)p->unk20);
-                    if (target->unk130 != (char*)island || cellMask[target->unkFC] == 0) {
+                    Struct_1410dbf30_p* p = (Struct_1410dbf30_p*)((Struct_1410dbf30_base*)((char*)base + offset))->collidable;
+                    Struct_1410dbf30_target* target = (Struct_1410dbf30_target*)((char*)p + (int8_t)p->ownerOffset);
+                    if (target->island != (char*)island || cellMask[target->storageIndex] == 0) {
                         Struct_1410dbf30_entry* entry = (Struct_1410dbf30_entry*)*(char**)(base + offset);
                         char* d8 = (char*)sim->world->collisionDispatcher;
-                        intptr_t idx = (intptr_t)(int8_t)entry->unk10 << 6;
-                        if (((Struct_1410dbf30_d8*)((char*)d8 + idx))->unk2760 != 0 && *(uint8_t*)&((Struct_1410dbf30_d8*)((char*)d8 + idx))->unk2764 == 0) {
-                            intptr_t cidx = (int)entry->unk12 - 1;
+                        intptr_t idx = (intptr_t)(int8_t)entry->qualityIndex << 6;
+                        if (((Struct_1410dbf30_d8*)((char*)d8 + idx))->useContinuous != 0 && *(uint8_t*)&((Struct_1410dbf30_d8*)((char*)d8 + idx))->unk2764 == 0) {
+                            intptr_t cidx = (int)entry->priority - 1;
                             info.counts[cidx]++;
                             if (arr41.size == (int)(arr41.capAndFlags & 0x3FFFFFFFu)) {
                                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &arr41, 8);
                             }
                             ((void**)arr41.data)[arr41.size++] = *(void**)(base + offset);
                         } else {
-                            if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, item->unk13C, 0)) {
+                            if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, item->uniqueId, 0)) {
                                 hkReferencedObject_AddReference((char*)item);
-                                hkMapBase_insert_a6a60(table, &hkContainerHeapAllocator_s_alloc, item->unk13C, (uintptr_t)item);
+                                hkMapBase_insert_a6a60(table, &hkContainerHeapAllocator_s_alloc, item->uniqueId, (uintptr_t)item);
                             }
                         }
                     }

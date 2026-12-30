@@ -11,7 +11,7 @@ namespace {
 // Struct_140e1f620_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e1f620_a2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e1f620_a2) == 0x20, "Struct_140e1f620_a2 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 struct Struct_140e1f620_v14 {
     void* unk00;  // 00
     unsigned char _pad_8[0x14];
-    unsigned char unk1C;  // 1C
+    unsigned char fontFlags;  // 1C  src: GUESS (medium)
     unsigned char _pad_1D[0x3];
 };
 static_assert(sizeof(Struct_140e1f620_v14) == 0x20, "Struct_140e1f620_v14 layout");
@@ -72,12 +72,12 @@ extern "C" unsigned int sub_140e1f620(Struct_140e1f620* self, Struct_140e1f620_a
             Struct_140e1f620_v14* unk18 = (Struct_140e1f620_v14*)self->unk18;
             const char* boldText = "";
             const char* italicText = "";
-            if (unk18->unk1C & 1)
+            if (unk18->fontFlags & 1)
                 italicText = " Italic";
-            if ((*(unsigned int*)&unk18->unk1C >> 1) & 1)
+            if ((*(unsigned int*)&unk18->fontFlags >> 1) & 1)
                 boldText = " Bold";
             const char* fontName = ((const char* (*)(void*))((void**)unk18->unk00)[0x78 / 8])(unk18);
-            GFxLogBase_GFxLog_LogWarning((long long)&log->unk18,
+            GFxLogBase_GFxLog_LogWarning((long long)&log->logBase,
                                          "Warning: Font '%s%s%s': No hinting chars (any of 'HEFTUVWXZ' and 'zxvwy'). Auto-Hinting is "
                                          "disabled\n",
                                          fontName, boldText, italicText);

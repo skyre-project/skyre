@@ -23,7 +23,7 @@ namespace {
 // Struct_140b1bab0_contextPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b1bab0_contextPtr {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140b1bab0_v8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b1bab0_v8_2 {
     unsigned char _pad_0[0x44];
-    float unk44;  // 44
+    float syncPhase;  // 44  src: GUESS (low)
     unsigned char _pad_48[0x6];
     unsigned char unk4E;  // 4E
     unsigned char _pad_4F[0x1];
@@ -43,7 +43,7 @@ namespace {
 // Struct_140b1bab0_v39: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1bab0_v39 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float frequency;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1bab0_v39) == 0x44, "Struct_140b1bab0_v39 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140b1bab0_v43: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1bab0_v43 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float frequency;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1bab0_v43) == 0x44, "Struct_140b1bab0_v43 layout");
 }
@@ -70,8 +70,8 @@ static_assert(sizeof(Struct_140b1bab0_v8) == 0x50, "Struct_140b1bab0_v8 layout")
 namespace {
 // Struct_140b1bab0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b1bab0_v18 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* fromSyncInfo;                        // 00  src: GUESS (medium)
+    void* toSyncInfo;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1bab0_v18) == 0x10, "Struct_140b1bab0_v18 layout");
 }
@@ -137,7 +137,7 @@ __forceinline void LifoFree128(void* p) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b1bab0(hkbBlendingTransitionEffect* self, void** contextPtr /* src: GUESS (medium) */, char* slotOut /* src: GUESS (low) */) {
-    __int64** graphCtx = *(__int64***)&((Struct_140b1bab0_contextPtr*)(*contextPtr))->unk58;
+    __int64** graphCtx = *(__int64***)&((Struct_140b1bab0_contextPtr*)(*contextPtr))->behaviorGraph;
     if ((uint8_t)self->applySelfTransition != 0) {
         hkbTransitionEffect_getSelfTransitionMode(self, graphCtx, self->toGenerator);
         self->applySelfTransition = 0;
@@ -165,8 +165,8 @@ extern "C" __int64 sub_140b1bab0(hkbBlendingTransitionEffect* self, void** conte
                 Struct_140b1bab0_v18* infos = (Struct_140b1bab0_v18*)LifoAlloc128();
                 float* weights = (float*)LifoAlloc128();
 
-                infos->unk00 = ((void* (*)(hkbBlendingTransitionEffect*, __int64**))(*(const hkbBlendingTransitionEffect_vtbl**)self)->getFromGeneratorSyncInfo)(self, graphCtx);
-                infos->unk08 = ResolveSlot(graphCtx, (char*)self->toGenerator);
+                infos->fromSyncInfo = ((void* (*)(hkbBlendingTransitionEffect*, __int64**))(*(const hkbBlendingTransitionEffect_vtbl**)self)->getFromGeneratorSyncInfo)(self, graphCtx);
+                infos->toSyncInfo = ResolveSlot(graphCtx, (char*)self->toGenerator);
 
                 float blendFraction;
                 if (duration == 0.0f) {
@@ -185,7 +185,7 @@ extern "C" __int64 sub_140b1bab0(hkbBlendingTransitionEffect* self, void** conte
             }
             if (mustStartAnew) {
                 char* toSlot = ResolveSlot(graphCtx, (char*)self->toGenerator);
-                float toLocalTime = sub_140b26de0(((Struct_140b1bab0_v8_2*)object)->unk44, object, toSlot);
+                float toLocalTime = sub_140b26de0(((Struct_140b1bab0_v8_2*)object)->syncPhase, object, toSlot);
                 hkbBehaviorGraph_setActiveGeneratorLocalTime(graphCtx, (unsigned long long)self->toGenerator, toLocalTime);
             }
         } else {
@@ -198,9 +198,9 @@ extern "C" __int64 sub_140b1bab0(hkbBlendingTransitionEffect* self, void** conte
         object->unk40 = 0;
         if (((bool (*)(hkbBlendingTransitionEffect*))(*(const hkbBlendingTransitionEffect_vtbl**)self)->hasToGeneratorBeenActivatedInThisFrame)(self) && self->toGeneratorStartTimeFraction != 0.0f) {
             Struct_140b1bab0_v39* toNodeInfo = (Struct_140b1bab0_v39*)ResolveSlot(graphCtx, (char*)self->toGenerator);
-            if (toNodeInfo->unk40 != 0.0f) {
+            if (toNodeInfo->frequency != 0.0f) {
                 Struct_140b1bab0_v43* reloadedToInfo = (Struct_140b1bab0_v43*)ResolveSlot(graphCtx, (char*)self->toGenerator);
-                float syncTime = (1.0f / reloadedToInfo->unk40) * self->toGeneratorStartTimeFraction;
+                float syncTime = (1.0f / reloadedToInfo->frequency) * self->toGeneratorStartTimeFraction;
                 hkbBehaviorGraph_setActiveGeneratorLocalTime(graphCtx, (unsigned long long)self->toGenerator, syncTime);
             }
         }

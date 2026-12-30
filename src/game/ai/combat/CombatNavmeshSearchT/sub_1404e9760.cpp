@@ -7,12 +7,12 @@
 namespace {
 // Struct_1404e9760_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e9760_dst {
-    unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
+    unsigned long long navmesh;           // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int locationX;                 // 10  src: GUESS (low)
+    unsigned int locationY;                 // 14  src: GUESS (low)
+    unsigned int locationZ;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404e9760_dst) == 0x20, "Struct_1404e9760_dst layout");
@@ -34,11 +34,11 @@ extern "C" unsigned sub_1404e9760(NavmeshPathResult* self /* src: GUESS (medium)
         if (slotIdx != 0xffffffff) {
             // Copy the 32-byte element into the slot at data + idx * 0x20.
             Struct_1404e9760_dst* dst = &((Struct_1404e9760_dst*)self->nodes.data)[(unsigned long long)slotIdx];  // src: GUESS (medium)
-            dst->unk00 = elem->unk00;
-            dst->unk08 = elem->unk08;
-            dst->unk10 = elem->unk10;
-            dst->unk14 = elem->unk14;
-            dst->unk18 = elem->unk18;
+            dst->navmesh = elem->navmesh;
+            dst->triangleIndex = elem->triangleIndex;
+            dst->locationX = elem->locationX;
+            dst->locationY = elem->locationY;
+            dst->locationZ = elem->locationZ;
         }
     } catch (...) {
         throw;

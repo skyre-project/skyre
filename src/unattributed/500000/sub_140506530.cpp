@@ -21,7 +21,7 @@ namespace {
 // Struct_140506530_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506530_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506530_entry) == 0x10, "Struct_140506530_entry layout");
 }
@@ -30,8 +30,8 @@ namespace {
 // Struct_140506530_globals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506530_globals {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int releaseCount;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506530_globals) == 0x22C, "Struct_140506530_globals layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140506530_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506530_child {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506530_child) == 0x120, "Struct_140506530_child layout");
 }
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140506530_child) == 0x120, "Struct_140506530_child l
 namespace {
 // Struct_140506530_flagPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506530_flagPtr {
-    unsigned char unk00;  // 00
+    unsigned char isEnabled;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140506530_flagPtr) == 0x8, "Struct_140506530_flagPtr layout");
@@ -79,9 +79,9 @@ namespace {
 // Struct_140506530_cellInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506530_cellInfo {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_140506530_cellInfo) == 0x128, "Struct_140506530_cellInfo layout");
@@ -91,9 +91,9 @@ namespace {
 // Struct_140506530_entryRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506530_entryRef {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* owner;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140506530_entryRef) == 0x30, "Struct_140506530_entryRef layout");
 }
@@ -119,8 +119,8 @@ static_assert(sizeof(Struct_140506530_owner) == 0x10, "Struct_140506530_owner la
 namespace {
 // Struct_140506530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140506530_self {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
     int lockVal;  // 1C  src: GUESS (low)
 };
@@ -165,56 +165,56 @@ extern "C" void sub_140506530(Struct_140506530_self* self /* src: GUESS (medium)
         lockVal = _InterlockedCompareExchange((volatile long*)&self->lockVal, expected + 1, expected);
     } while (lockVal != expected);
 
-    for (unsigned int i = 0; i < self->unk08; ++i) {  // src: GUESS (high)
-        char** base = (char**)self->unk00;  // src: GUESS (high)
+    for (unsigned int i = 0; i < self->count; ++i) {  // src: GUESS (high)
+        char** base = (char**)self->entries;  // src: GUESS (high)
         Struct_140506530_entry* entry = (Struct_140506530_entry*)base[i];  // src: GUESS (high)
         if (entry && (char*)entry != g_BSResource_EntryDB_GetOrCreateEntry_074e0_pNode) {
-            unsigned int state = (entry->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (medium)
+            unsigned int state = (entry->refCount & 0x70000000u) + 0xD0000000u;  // src: GUESS (medium)
             if ((state & 0xEFFFFFFFu) == 0) {
-                Struct_140506530_entryRef* entryRef = (Struct_140506530_entryRef*)((char**)self->unk00)[i];  // src: GUESS (medium)
-                _InterlockedIncrement((volatile long*)&entryRef->unk0C);
+                Struct_140506530_entryRef* entryRef = (Struct_140506530_entryRef*)((char**)self->entries)[i];  // src: GUESS (medium)
+                _InterlockedIncrement((volatile long*)&entryRef->refCount);
                 EntryGuard guard{(char*)entryRef};  // src: GUESS (medium)
 
                 Struct_140506530_flagPtr* flagPtr = flagSrc->flagPtr;  // src: GUESS (medium)
                 unsigned int idx = 0;  // src: GUESS (medium)
-                Struct_140506530_owner* owner = (Struct_140506530_owner*)entryRef->unk28;  // src: GUESS (medium)
+                Struct_140506530_owner* owner = (Struct_140506530_owner*)entryRef->owner;  // src: GUESS (medium)
                 if (owner->cellInfo->unk124 != 0) {
                     do {
                         Struct_140506530_cellInfo* cellInfo = (Struct_140506530_cellInfo*)owner->cellInfo;  // src: GUESS (medium)
                         NiObject* target;  // src: GUESS (low)
-                        if (idx >= cellInfo->unk124) {
+                        if (idx >= cellInfo->childCount) {
                             target = nullptr;
                         } else {
-                            NiObject* obj = ((NiObject**)cellInfo->unk118)[idx];  // src: GUESS (low)
+                            NiObject* obj = ((NiObject**)cellInfo->children)[idx];  // src: GUESS (low)
                             Struct_140506530_child* child = (Struct_140506530_child*)obj->AsNode();  // src: GUESS (low)
-                            NiObject* inner = (NiObject*)*(char**)child->unk118;  // src: GUESS (low)
+                            NiObject* inner = (NiObject*)*(char**)child->children;  // src: GUESS (low)
                             target = (NiObject*)inner->AsSubIndexTriShape();
                         }
                         Struct_140506530_node* node = (Struct_140506530_node*)target->AsSubIndexTriShape();  // src: GUESS (low)
                         BSShaderProperty* shader = (BSShaderProperty*)node->shader;  // src: GUESS (medium)
                         if (shader) {
-                            shader->SetFlags(0x37, flagPtr->unk00);
+                            shader->SetFlags(0x37, flagPtr->isEnabled);
                         }
                         ++idx;
-                        owner = (Struct_140506530_owner*)entryRef->unk28;
+                        owner = (Struct_140506530_owner*)entryRef->owner;
                     } while (idx < owner->cellInfo->unk124);
                 }
 
                 guard.p = nullptr;  // release the guard; the unlock is done below
                 Struct_140506530_globals* globals = (Struct_140506530_globals*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium)
-                signed __int32 cur = entryRef->unk0C;  // src: GUESS (medium)
+                signed __int32 cur = entryRef->refCount;  // src: GUESS (medium)
                 for (;;) {
                     while (cur != 0x30000001) {
-                        signed __int32 prev = _InterlockedCompareExchange((volatile long*)&entryRef->unk0C, cur - 1, cur);  // src: GUESS (medium)
+                        signed __int32 prev = _InterlockedCompareExchange((volatile long*)&entryRef->refCount, cur - 1, cur);  // src: GUESS (medium)
                         if (prev == cur)
                             goto next_iter;
                         cur = prev;
                     }
-                    cur = _InterlockedCompareExchange((volatile long*)&entryRef->unk0C, 0x40000000, 0x30000001);
+                    cur = _InterlockedCompareExchange((volatile long*)&entryRef->refCount, 0x40000000, 0x30000001);
                     if (cur == 0x30000001)
                         break;
                 }
-                BSResource_EntryQueue_Push((char*)&globals->unk1F8, (char*)entryRef, globals->unk228 + 1);
+                BSResource_EntryQueue_Push((char*)&globals->releaseQueue, (char*)entryRef, globals->releaseCount + 1);
             }
         }
     next_iter:;

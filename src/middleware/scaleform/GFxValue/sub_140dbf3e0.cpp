@@ -7,7 +7,7 @@ namespace {
 // Struct_140dbf3e0_a1_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dbf3e0_a1_b {
     unsigned char _pad_0[0x78];
-    int unk78;  // 78
+    int slotIndex;  // 78  src: GUESS (low)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140dbf3e0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbf3e0_sub {
     unsigned char _pad_0[0x558];
-    char unk558;  // 558
+    char gfxExtensions;  // 558  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbf3e0_sub) == 0x559, "Struct_140dbf3e0_sub layout");
 }
@@ -35,13 +35,13 @@ namespace {
 // Struct_140dbf3e0_rsi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dbf3e0_rsi {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    void* Stack;                        // 10  src: GUESS (low) (field of GASEnvironment)
+    unsigned long long Stack_pPageStart;           // 18  src: GUESS (low) (field of GASEnvironment)
+    unsigned long long Stack_pPageEnd;           // 20  src: GUESS (low) (field of GASEnvironment)
     unsigned char _pad_28[0x10];
-    int unk38;  // 38
+    int Stack_Pages_Size;  // 38  src: GUESS (low) (field of GASEnvironment)
     unsigned char _pad_3C[0xB4];
-    void* unkF0;  // F0
+    void* StringContext_pContext;  // F0  src: GUESS (low) (field of GASEnvironment)
 };
 static_assert(sizeof(Struct_140dbf3e0_rsi) == 0xF8, "Struct_140dbf3e0_rsi layout");
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140dbf3e0_rsi) == 0xF8, "Struct_140dbf3e0_rsi layout
 namespace {
 // Struct_140dbf3e0_top: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dbf3e0_top {
-    char unk00;  // 00
+    char valueType;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
     unsigned int pushMark;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
@@ -95,7 +95,7 @@ extern "C" void sub_140dbf3e0(
     sp.c = 0xFF000000u;
 
     size_t off = (size_t)pushMark * 12;
-    ((Struct_140dbf3e0_a1_b*)((char*)keyObject + off))->unk78 = slotIndex;
+    ((Struct_140dbf3e0_a1_b*)((char*)keyObject + off))->slotIndex = slotIndex;
     Struct_140dbf3e0_slot* slot = (Struct_140dbf3e0_slot*)((char*)keyObject + off);
     slot->slotFlag = slotFlag;
     slot->slotCount = slotCount;
@@ -112,27 +112,27 @@ extern "C" void sub_140dbf3e0(
         if (ctx) {
             Struct_140dbf3e0_rsi* rsi = (Struct_140dbf3e0_rsi*)(*(char* (**)(void*))(*(char**)ctx + 0xE0))(ctx);
             if (rsi) {
-                Struct_140dbf3e0_sub* sub = (Struct_140dbf3e0_sub*)rsi->unkF0;
-                if (sub->unk558 == 1) {
-                    *(uint64_t*)&rsi->unk10 += 0x20;
-                    if ((uint64_t)rsi->unk10 >= rsi->unk20) {
-                        GASPagedStack_GASValue_32_PushPage((long long*)&rsi->unk10);
+                Struct_140dbf3e0_sub* sub = (Struct_140dbf3e0_sub*)rsi->StringContext_pContext;
+                if (sub->gfxExtensions == 1) {
+                    *(uint64_t*)&rsi->Stack += 0x20;
+                    if ((uint64_t)rsi->Stack >= rsi->Stack_pPageEnd) {
+                        GASPagedStack_GASValue_32_PushPage((long long*)&rsi->Stack);
                     }
-                    Struct_140dbf3e0_top* top = (Struct_140dbf3e0_top*)rsi->unk10;
+                    Struct_140dbf3e0_top* top = (Struct_140dbf3e0_top*)rsi->Stack;
                     pushed = 1;
                     top->pushMark = pushMark;
-                    top->unk00 = 4;
+                    top->valueType = 4;
                 }
 
-                int idx = ((rsi->unk38) << 5) - 0x20 +
-                          (int)(((int64_t)rsi->unk10 - (int64_t)rsi->unk18) >> 5);
+                int idx = ((rsi->Stack_Pages_Size) << 5) - 0x20 +
+                          (int)(((int64_t)rsi->Stack - (int64_t)rsi->Stack_pPageStart) >> 5);
                 GASAsBroadcaster_BroadcastMessage(rsi, &keyObject->unk20, &objPtr, pushed, idx);
 
                 while (pushed) {
-                    GASValue_dtor((char*)rsi->unk10);
-                    *(uint64_t*)&rsi->unk10 -= 0x20;
-                    if ((uint64_t)rsi->unk10 < rsi->unk18) {
-                        GASPagedStack_GASValue_32_PopPage((long long*)&rsi->unk10);
+                    GASValue_dtor((char*)rsi->Stack);
+                    *(uint64_t*)&rsi->Stack -= 0x20;
+                    if ((uint64_t)rsi->Stack < rsi->Stack_pPageStart) {
+                        GASPagedStack_GASValue_32_PopPage((long long*)&rsi->Stack);
                     }
                     --pushed;
                 }

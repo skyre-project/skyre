@@ -7,7 +7,7 @@
 namespace {
 // Struct_14053c880_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14053c880_entry {
-    char* unk00;  // 00
+    char* mappedArray;  // 00  src: GUESS (low)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_14053c880_slotArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053c880_slotArray {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c880_slotArray) == 0x18, "Struct_14053c880_slotArray layout");
 }
@@ -26,9 +26,9 @@ struct Opaque_14053c880_arrayToFree;
 namespace {
 // Struct_14053c880_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053c880_slotObj {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14053c880_slotObj) == 0x18, "Struct_14053c880_slotObj layout");
@@ -38,11 +38,11 @@ namespace {
 // Struct_14053c880_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c880_self {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int capacity;                          // 0C  src: GUESS (medium)
+    int freeCount;                          // 10  src: GUESS (medium)
+    int freeIndex;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c880_self) == 0x30, "Struct_14053c880_self layout");
 }
@@ -54,27 +54,27 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_14053c880(Struct_14053c880_self* self /* src: GUESS (high) */, bool resetSlots /* src: GUESS (medium) */) {
-    Struct_14053c880_slotArray* slotArray = (Struct_14053c880_slotArray*)self->unk28;  // src: GUESS (high) (array base at +0x28)
+    Struct_14053c880_slotArray* slotArray = (Struct_14053c880_slotArray*)self->entries;  // src: GUESS (high) (array base at +0x28)
     if (!slotArray) {
-        *(s64*)&self->unk0C = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14053c880_self)
-        self->unk14 = 0;
+        *(s64*)&self->capacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14053c880_self)
+        self->freeIndex = 0;
         return;
     }
-    int count = self->unk0C;  // src: GUESS (high) (count at +0xC)
+    int count = self->capacity;  // src: GUESS (high) (count at +0xC)
     if (count) {
-        char* entry = (char*)&slotArray->unk10;  // src: GUESS (medium) (16-byte header, 0x18-byte entries)
+        char* entry = (char*)&slotArray->next;  // src: GUESS (medium) (16-byte header, 0x18-byte entries)
         do {
             --count;
             if (*(void**)entry) {
-                Struct_14053c880_slotObj* slotObj = (Struct_14053c880_slotObj*)((Struct_14053c880_entry*)entry)[-1].unk00;  // src: GUESS (medium) (owned object pointer)
+                Struct_14053c880_slotObj* slotObj = (Struct_14053c880_slotObj*)((Struct_14053c880_entry*)entry)[-1].mappedArray;  // src: GUESS (medium) (owned object pointer)
                 if (slotObj) {
                     char* slotBase;  // src: GUESS (medium) (embedded sub-object)
-                    if (slotObj->unk00) {
+                    if (slotObj->entries) {
                         BSTArrayHeapAllocator_Deallocate(slotObj);
-                        slotBase = (char*)&slotObj->unk10;
-                        slotObj->unk10 = 0;
+                        slotBase = (char*)&slotObj->count;
+                        slotObj->count = 0;
                     } else {
-                        slotBase = (char*)&slotObj->unk10;
+                        slotBase = (char*)&slotObj->count;
                     }
                     BSTArrayBase_dtor_e0ca0(slotBase);
                     BSTArrayHeapAllocator_dtor(slotObj);
@@ -84,17 +84,17 @@ extern "C" void sub_14053c880(Struct_14053c880_self* self /* src: GUESS (high) *
             }
             entry += 0x18;
         } while (count);
-        count = self->unk0C;
+        count = self->capacity;
     }
     if (resetSlots) {
-        Opaque_14053c880_arrayToFree* arrayToFree = (Opaque_14053c880_arrayToFree*)self->unk28;  // src: GUESS (medium) (array handed to allocator)
+        Opaque_14053c880_arrayToFree* arrayToFree = (Opaque_14053c880_arrayToFree*)self->entries;  // src: GUESS (medium) (array handed to allocator)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(arrayToFree, false);
-        self->unk0C = 0;
-        self->unk28 = 0;
+        self->capacity = 0;
+        self->entries = 0;
         count = 0;
     }
-    self->unk10 = count;
-    self->unk14 = count;
+    self->freeCount = count;
+    self->freeIndex = count;
 }

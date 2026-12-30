@@ -6,7 +6,7 @@ namespace {
 // Struct_140e48220_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e48220_self_2 {
     unsigned char _pad_0[0x94];
-    unsigned int unk94;  // 94
+    unsigned int pendingAdvance;  // 94  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e48220_self_2) == 0x98, "Struct_140e48220_self_2 layout");
 }
@@ -15,10 +15,10 @@ namespace {
 // Struct_140e48220_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e48220_cursor {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short packedLength;  // 04  src: GUESS (low)
     unsigned char _pad_6[0x2];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned short unk0C;               // 0C
+    unsigned char nextGlyph[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short nextPackedLength;               // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e48220_cursor) == 0xE, "Struct_140e48220_cursor layout");
 }
@@ -40,17 +40,17 @@ extern "C" void sub_140e48220(Struct_140e2f7d0* self) {
     // self is not typed: the header has no member at +0x94 to access.
     Struct_140e48220_cursor* cursor = (Struct_140e48220_cursor*)self->unk00;  // src: GUESS (medium)
     if (cursor && (unsigned long long)cursor < (unsigned long long)self->unk08) {
-        unsigned nibbleCount = (((Struct_140e48220_self_2*)self)->unk94);  // src: GUESS (medium)
+        unsigned nibbleCount = (((Struct_140e48220_self_2*)self)->pendingAdvance);  // src: GUESS (medium)
         if (nibbleCount == 0) {
             // Latch the count from the record's high nibble field when not yet set.
-            nibbleCount = cursor->unk04 >> 12;
-            (((Struct_140e48220_self_2*)self)->unk94) = nibbleCount;
+            nibbleCount = cursor->packedLength >> 12;
+            (((Struct_140e48220_self_2*)self)->pendingAdvance) = nibbleCount;
         }
-        self->unk00 = &cursor->unk08;
-        if ((cursor->unk0C & 0xf000) && nibbleCount && GHighlighterPosIterator_IsFinished(&self->unk18) == 0) {
-            GHighlighterPosIterator_add(&self->unk18, (void*)(((Struct_140e48220_self_2*)self)->unk94));
+        self->unk00 = &cursor->nextGlyph;
+        if ((cursor->nextPackedLength & 0xf000) && nibbleCount && GHighlighterPosIterator_IsFinished(&self->unk18) == 0) {
+            GHighlighterPosIterator_add(&self->unk18, (void*)(((Struct_140e48220_self_2*)self)->pendingAdvance));
             // Clear the latched count so the next record re-latches it.
-            (((Struct_140e48220_self_2*)self)->unk94) = 0;
+            (((Struct_140e48220_self_2*)self)->pendingAdvance) = 0;
         }
         GFxTextLineBuffer_GlyphIterator_UpdateDesc(self);
     }

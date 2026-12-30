@@ -22,7 +22,7 @@ namespace {
 // Struct_1407338f0_tab: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407338f0_tab {
     unsigned char _pad_0[0x18];
-    int unk18;                          // 18
+    int useCount;                          // 18  src: GUESS (low)
 };
 }
 
@@ -30,8 +30,8 @@ namespace {
 // Struct_1407338f0_mgr_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1407338f0_mgr_b {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x10];         // 1F8
-    char** unk208;                      // 208
+    unsigned char queueLock[0x10];         // 1F8  src: GUESS (medium)
+    char** queueTail;                      // 208  src: GUESS (medium)
 };
 }
 
@@ -61,7 +61,7 @@ namespace {
 // Struct_1407338f0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407338f0_o {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407338f0_o) == 0x10, "Struct_1407338f0_o layout");
@@ -70,7 +70,7 @@ namespace {
 // Struct_1407338f0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407338f0_mgr {
     unsigned char _pad_0[0x228];
-    unsigned int unk228;                // 228
+    unsigned int queueSelector;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407338f0_mgr) == 0x22C, "Struct_1407338f0_mgr layout");
 }
@@ -78,9 +78,9 @@ namespace {
 // Struct_1407338f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407338f0_obj {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
+    int refState;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char queueNext[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407338f0_obj) == 0x20, "Struct_1407338f0_obj layout");
 }
@@ -90,7 +90,7 @@ struct Struct_1407338f0_ent {
     unsigned char _pad_0[0x8];
     void* list;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;                 // 18
+    unsigned int count;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1407338f0_ent) == 0x20, "Struct_1407338f0_ent layout");
@@ -417,7 +417,7 @@ void MiddleHighProcessData::ClearAnimationSets() {
             do {
                 char* tab = (char*)this->subGraphHandles.data;  // src: GUESS (medium)
                 unsigned long long off = (unsigned long long)i << 5;  // src: GUESS (medium)
-                if (*(long long*)(tab + off) && (!((Struct_1407338f0_tab*)((char*)tab + off))->unk18 || i == 3)) {
+                if (*(long long*)(tab + off) && (!((Struct_1407338f0_tab*)((char*)tab + off))->useCount || i == 3)) {
                     Functor allocTwo = { vtbl_1417efb40, &scrap };
                     unsigned idx = BSTArrayBase_AddUninitialized(scrap.base, &allocTwo, scrap.size, 8);  // src: GUESS (medium)
                     if (idx != 0xFFFFFFFFu)
@@ -444,36 +444,36 @@ void MiddleHighProcessData::ClearAnimationSets() {
             Struct_1407338f0_ent* ent = (Struct_1407338f0_ent*)((char*)this->subGraphHandles.data + off);  // src: GUESS (medium)
             char** list = (char**)ent->list;  // src: GUESS (medium)
             if (list) {
-                unsigned n = ent->unk18;  // src: GUESS (medium)
+                unsigned n = ent->count;  // src: GUESS (medium)
                 if (n) {
                     u64 rem = n;  // src: GUESS (medium)
                     do {
                         Struct_1407338f0_obj* obj = (Struct_1407338f0_obj*)*list;  // src: GUESS (medium)
                         if (obj) {
                             Struct_1407338f0_mgr* mgr = (Struct_1407338f0_mgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
-                            int cur = obj->unk0C;  // src: GUESS (medium)
+                            int cur = obj->refState;  // src: GUESS (medium)
                             for (;;) {
                                 int prev = cur;  // src: GUESS (high)
                                 if (cur == 0x30000001) {
-                                    cur = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
+                                    cur = _InterlockedCompareExchange((volatile long*)&obj->refState, 0x40000000, 0x30000001);
                                     if (cur == 0x30000001) {
-                                        unsigned long long s = ((mgr->unk228 + 1) & 1ull) * 3;  // src: GUESS (low)
-                                        volatile long* q = (volatile long*)&((Struct_1407338f0_mgr_b*)(&((unsigned long long*)mgr)[s]))->unk1F8[0];  // src: GUESS (low)
+                                        unsigned long long s = ((mgr->queueSelector + 1) & 1ull) * 3;  // src: GUESS (low)
+                                        volatile long* q = (volatile long*)&((Struct_1407338f0_mgr_b*)(&((unsigned long long*)mgr)[s]))->queueLock[0];  // src: GUESS (low)
                                         if (_InterlockedCompareExchange(q, 1, 0) != 0) {
                                             do {
                                                 Sleep(0);
                                             } while (_InterlockedCompareExchange(q, 1, 0) != 0);
                                         }
                                         _mm_mfence();
-                                        *((Struct_1407338f0_mgr_b*)(&((unsigned long long*)mgr)[s]))->unk208 = (char*)obj;
-                                        *(char**)&((Struct_1407338f0_mgr_b*)(&((unsigned long long*)mgr)[s]))->unk208 = (char*)&obj->unk18;
+                                        *((Struct_1407338f0_mgr_b*)(&((unsigned long long*)mgr)[s]))->queueTail = (char*)obj;
+                                        *(char**)&((Struct_1407338f0_mgr_b*)(&((unsigned long long*)mgr)[s]))->queueTail = (char*)&obj->queueNext;
                                         *(volatile long*)q = 0;
                                         _mm_mfence();
                                         break;
                                     }
                                     continue;
                                 }
-                                cur = _InterlockedCompareExchange((volatile long*)&obj->unk0C, cur - 1, cur);
+                                cur = _InterlockedCompareExchange((volatile long*)&obj->refState, cur - 1, cur);
                                 if (cur == prev) break;
                             }
                         }
@@ -482,7 +482,7 @@ void MiddleHighProcessData::ClearAnimationSets() {
                     } while (rem);
                 }
                 BSTArrayHeapAllocator_Deallocate(&ent->list);
-                ent->unk18 = 0;
+                ent->count = 0;
             }
             ++idx;
         } while (idx < this->subGraphHandles.size);
@@ -494,13 +494,13 @@ void MiddleHighProcessData::ClearAnimationSets() {
     Struct_1407338f0_o* o = (Struct_1407338f0_o*)this->instantInteractionCallback;  // src: GUESS (low)
     if (o) {
         this->instantInteractionCallback = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
             ((PolymorphicObject*)o)->DeletingDtor(1);
     }
     o = (Struct_1407338f0_o*)this->weaponAnimationCallback;
     if (o) {
         this->weaponAnimationCallback = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&o->refCount, -1) == 1)
             ((PolymorphicObject*)o)->DeletingDtor(1);
     }
     *(unsigned int*)&this->loadedLeftHandEquipType = 0xFFFFFFFFu;

@@ -19,8 +19,8 @@ struct Struct_140da4830_a1 {
     unsigned char _pad_8[0x18];
     void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
-    unsigned char unk68[0x20];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x20];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char prototypeBase[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140da4830_a1) == 0x90, "Struct_140da4830_a1 layout");
 }
@@ -105,10 +105,10 @@ extern "C" char* sub_140da4830(Struct_140da4830_a1* self, long long* stringConte
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
     self->__vftable = GASColorTransformObject_vftable;
     self->objectInterfaceVtable = GASColorTransformObject_vftable_GASObjectInterface;
-    GRenderer_Cxform_ctor((char*)&self->unk68);
+    GRenderer_Cxform_ctor((char*)&self->colorTransform);
     GASObject_Set_proto(&self->objectInterfaceVtable, stringContext, prototype);
 
-    Struct_140da4830_sub* sub = (Struct_140da4830_sub*)&self->unk88;
+    Struct_140da4830_sub* sub = (Struct_140da4830_sub*)&self->prototypeBase;
     sub->unk18 = 0;
     sub->unk08 = 0;
     sub->unk10 = 0;

@@ -6,7 +6,7 @@ namespace {
 // Struct_140b3c230_input_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b3c230_input_h {
     unsigned char _pad_0[0x220];
-    unsigned char unk220[0x8];  // 220
+    unsigned char shapeTypeFlags[0x8];  // 220  src: GUESS (low)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_140b3c230_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3c230_i {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b3c230_i) == 0x20, "Struct_140b3c230_i layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140b3c230_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3c230_q {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b3c230_q) == 0x20, "Struct_140b3c230_q layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140b3c230_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3c230_a5 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b3c230_a5) == 0x20, "Struct_140b3c230_a5 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_140b3c230_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3c230_v12 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b3c230_v12) == 0x30, "Struct_140b3c230_v12 layout");
 }
@@ -69,10 +69,10 @@ static_assert(sizeof(Struct_140b3c230_a4_unk00) == 0x28, "Struct_140b3c230_a4_un
 namespace {
 // Struct_140b3c230_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3c230_a4 {
-    Struct_140b3c230_a4_unk00* unk00;   // 00
-    unsigned int unk08;                 // 08
+    Struct_140b3c230_a4_unk00* shape;   // 00  src: GUESS (medium)
+    unsigned int shapeKey;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* parent;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xC];
     unsigned int infoVal;  // 2C  src: GUESS (low)
 };
@@ -89,28 +89,28 @@ extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, 
     unk2C = (*(unsigned int (**)(void*, unsigned int))(*(char**)container + 0x20))(container, key);
     if (unk2C == 0xFFFFFFFFu) {
         Struct_140b3c230_v12* copy = (Struct_140b3c230_v12*)chain;
-        for (Struct_140b3c230_i* i = (Struct_140b3c230_i*)chain->unk18; i; i = (Struct_140b3c230_i*)i->unk18)
+        for (Struct_140b3c230_i* i = (Struct_140b3c230_i*)chain->parent; i; i = (Struct_140b3c230_i*)i->parent)
             copy = (Struct_140b3c230_v12*)i;
-        unk2C = copy->unk2C;
+        unk2C = copy->collisionFilterInfo;
     }
 
-    containerPtr = (char**)&object->unk18;
-    unk18 = (Struct_140b3c230_a4*)object->unk18;
+    containerPtr = (char**)&object->parent;
+    unk18 = (Struct_140b3c230_a4*)object->parent;
     if (!unk18)
         goto L11;
 
     for (;;) {
-        int idx = unk18->unk00->unk18;
-        unsigned int bodyFlags = ((unsigned int*)((Struct_140b3c230_input_h*)(*input))->unk220)[(long long)idx];
+        int idx = unk18->shape->unk18;
+        unsigned int bodyFlags = ((unsigned int*)((Struct_140b3c230_input_h*)(*input))->shapeTypeFlags)[(long long)idx];
         if (bodyFlags & 0x80u) {
-            char* sub = (char*)&unk18->unk00->unk20;
-            infoVal = (*(unsigned int (**)(void*, unsigned int))(*(char**)sub + 0x20))(sub, object->unk08);
+            char* sub = (char*)&unk18->shape->unk20;
+            infoVal = (*(unsigned int (**)(void*, unsigned int))(*(char**)sub + 0x20))(sub, object->shapeKey);
             goto L18;
         }
         if (bodyFlags & 0x100u) {
-            char* obj = (char*)unk18->unk00;
+            char* obj = (char*)unk18->shape;
             char* wrapper = (*(char* (**)(void*))(*(char**)obj + 0x20))(obj);
-            infoVal = (*(unsigned int (**)(void*, unsigned int))(*(char**)wrapper + 0x20))(wrapper, object->unk08);
+            infoVal = (*(unsigned int (**)(void*, unsigned int))(*(char**)wrapper + 0x20))(wrapper, object->shapeKey);
             goto L18;
         }
         if (bodyFlags & 0x400000u) {
@@ -118,7 +118,7 @@ extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, 
             Struct_140b3c230_last* last;
             do {
                 last = (Struct_140b3c230_last*)q;
-                q = (Struct_140b3c230_q*)q->unk18;
+                q = (Struct_140b3c230_q*)q->parent;
             } while (q);
             infoVal = last->infoVal;
             goto L18;
@@ -128,7 +128,7 @@ extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, 
             return out;
         }
         object = unk18;
-        unk18 = (Struct_140b3c230_a4*)unk18->unk18;
+        unk18 = (Struct_140b3c230_a4*)unk18->parent;
         if (!unk18)
             break;
     }

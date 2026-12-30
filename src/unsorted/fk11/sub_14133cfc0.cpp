@@ -10,7 +10,7 @@ namespace {
 // Struct_14133cfc0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14133cfc0_cur {
     unsigned char _pad_0[0xD58];
-    unsigned char unkD58[0x8];  // D58  src: SHAPE (embedded object: address only)
+    unsigned char platforms[0x8];  // D58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133cfc0_cur) == 0xD60, "Struct_14133cfc0_cur layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14133cfc0_arr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14133cfc0_arr_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133cfc0_arr_2) == 0x14, "Struct_14133cfc0_arr_2 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14133cfc0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133cfc0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133cfc0_arr) == 0xC, "Struct_14133cfc0_arr layout");
 }
@@ -40,13 +40,13 @@ namespace {
 // Struct_14133cfc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133cfc0_a1 {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;           // 78
-    unsigned char unk80;                // 80
+    unsigned long long previousCount;           // 78  src: GUESS (medium)
+    unsigned char hasPreviousCount;                // 80  src: GUESS (medium)
     unsigned char _pad_81[0x647];
-    unsigned char unk6C8[0x10];         // 6C8  src: SHAPE (embedded object: address only)
-    unsigned int unk6D8;                // 6D8
+    unsigned char downloadedItems[0x10];         // 6C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int downloadedCount;                // 6D8  src: GUESS (medium)
     unsigned char _pad_6DC[0x14];
-    unsigned int unk6F0;  // 6F0
+    unsigned int wantedCount;  // 6F0  src: GUESS (low)
     unsigned char _pad_6F4[0x4];
 };
 static_assert(sizeof(Struct_14133cfc0_a1) == 0x6F8, "Struct_14133cfc0_a1 layout");
@@ -55,11 +55,11 @@ static_assert(sizeof(Struct_14133cfc0_a1) == 0x6F8, "Struct_14133cfc0_a1 layout"
 namespace {
 // Struct_14133cfc0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14133cfc0_s {
-    void* unk00;                        // 00
+    void* text;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
     unsigned long long length;           // 18  src: GUESS (low)
-    unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
+    unsigned char inlineText[0x1];           // 20 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133cfc0_s) == 0x28, "Struct_14133cfc0_s layout");
 }
@@ -133,11 +133,11 @@ extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* target /* src: GUESS (low) */
         count = items->end - cur;
         if (cur != cur + count) {
             do {
-                Struct_14133cfc0_s* s = (Struct_14133cfc0_s*)((Struct_14133cfc0_cur*)cur)->unkD58;
+                Struct_14133cfc0_s* s = (Struct_14133cfc0_s*)((Struct_14133cfc0_cur*)cur)->platforms;
                 uint64_t len = s->length;
-                const void* p = s->unk00;
+                const void* p = s->text;
                 if (p == (const void*)s->unk08) {
-                    p = &s->unk20;
+                    p = &s->inlineText;
                 }
                 StrView sv;
                 sv.ptr = p;
@@ -146,11 +146,11 @@ extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* target /* src: GUESS (low) */
                 if (bnet_IsForThisPlatform(&sv_copy)) {
                     ScopedUserContent temp((char*)cur);
                     if (BSPlatform_BSUserContent_IsDownloaded(&temp.uc)) {
-                        Struct_14133cfc0_arr* arr = (Struct_14133cfc0_arr*)&target->unk6C8;
+                        Struct_14133cfc0_arr* arr = (Struct_14133cfc0_arr*)&target->downloadedItems;
                         unsigned idx;
                         {
                             ScopedAllocFunctor func(((char*)arr));
-                            idx = BSTArrayBase_AddUninitialized(&((Struct_14133cfc0_arr_2*)arr)->unk10, &func.f, arr->unk08, 0x2A8u);
+                            idx = BSTArrayBase_AddUninitialized(&((Struct_14133cfc0_arr_2*)arr)->count, &func.f, arr->capacity, 0x2A8u);
                         }
                         if (idx != 0xFFFFFFFFu) {
                             Opaque_14133cfc0_dst* dst = (Opaque_14133cfc0_dst*)(*(char**)arr + (uint64_t)idx * 0x2A8ULL);
@@ -165,13 +165,13 @@ extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* target /* src: GUESS (low) */
         }
     }
     bool changed;
-    if (target->unk80) {
-        changed = (count != (int64_t)target->unk78);
+    if (target->hasPreviousCount) {
+        changed = (count != (int64_t)target->previousCount);
     } else {
         changed = true;
     }
     if (changed) {
         return true;
     }
-    return target->unk6D8 >= target->unk6F0;
+    return target->downloadedCount >= target->wantedCount;
 }

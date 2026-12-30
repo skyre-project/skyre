@@ -11,10 +11,10 @@ namespace {
 // Struct_140e85ad0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e85ad0_a1 {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    float gamma;                        // 04  src: GUESS (medium)
+    void* gammaTable;                        // 08  src: GUESS (medium)
+    unsigned long long tableSize;           // 10  src: GUESS (medium)
+    unsigned long long tableCapacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e85ad0_a1) == 0x20, "Struct_140e85ad0_a1 layout");
 }
@@ -23,26 +23,26 @@ extern "C" double crt_pow(double, double);  // 1415a9afe: pow
 
 extern "C" void sub_140e85ad0(Struct_140e85ad0_a1* self, float value /* src: GUESS (low) */) {
     if (value == 1.0f) {
-        self->unk04 = value;
-        self->unk10 = 0;
+        self->gamma = value;
+        self->tableSize = 0;
         return;
     }
-    if (self->unk18 < 0x100) {
+    if (self->tableCapacity < 0x100) {
         GMemoryHeap* heap = GMemory_pGlobalHeap;
-        ((void (*)(void*, void*))(((void**)(*(void**)heap)))[0x60 / 8])(heap, self->unk08);
-        self->unk18 = 0x100;
+        ((void (*)(void*, void*))(((void**)(*(void**)heap)))[0x60 / 8])(heap, self->gammaTable);
+        self->tableCapacity = 0x100;
         int flags = 0x86;
         heap = GMemory_pGlobalHeap;
-        self->unk08 = ((void* (*)(void*, void*, unsigned long long, int*))(((void**)(*(void**)heap)))[0x70 / 8])(heap, &self->unk08, 0x400, &flags);
+        self->gammaTable = ((void* (*)(void*, void*, unsigned long long, int*))(((void**)(*(void**)heap)))[0x70 / 8])(heap, &self->gammaTable, 0x400, &flags);
     }
     int index = 0;
     long long offset = 0;
-    self->unk10 = 0x100;
+    self->tableSize = 0x100;
     do {
         double corrected = crt_pow((float)index / 255.0f, value);
         ++index;
-        *(int*)((char*)self->unk08 + offset) = (int)(long long)(corrected * 255.0 + 0.5);
+        *(int*)((char*)self->gammaTable + offset) = (int)(long long)(corrected * 255.0 + 0.5);
         offset += 4;
     } while (index < 0x100);
-    self->unk04 = value;
+    self->gamma = value;
 }

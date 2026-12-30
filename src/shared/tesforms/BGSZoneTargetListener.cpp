@@ -26,9 +26,9 @@ struct Struct_1403f7a90_entry {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    unsigned long long next;           // 10  src: GUESS (low)
+    void* collidable;                        // 18  src: GUESS (low)
+    int handle;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
@@ -252,7 +252,7 @@ namespace {
 // Struct_1403f7720_ownerNextNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f7720_ownerNextNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7720_ownerNextNode) == 0x18, "Struct_1403f7720_ownerNextNode layout");
 }
@@ -263,7 +263,7 @@ struct Struct_1403f7720_child {
     unsigned char _pad_8[0x8];
     void* ownerListHead;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* targetList;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7720_child) == 0x30, "Struct_1403f7720_child layout");
 }
@@ -272,9 +272,9 @@ namespace {
 struct Struct_1403f7720_matchEntry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int handle;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1403f7720_matchEntry) == 0x28, "Struct_1403f7720_matchEntry layout");
@@ -328,10 +328,10 @@ TargetEntry* BGSZoneTargetListener::CreateTargetEntry(int* srcId /* src: GUESS (
     Struct_1403f7a90_entry* entry = (Struct_1403f7a90_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0x10, true);  // src: GUESS (medium)
     if (!entry)
         return 0;
-    entry->unk20 = *srcId;
-    entry->unk18 = data;
+    entry->handle = *srcId;
+    entry->collidable = data;
     entry->unk08 = 0;
-    entry->unk10 = 0;
+    entry->next = 0;
     entry->unk50 = 0;
     entry->unk00 = TargetEntry_vftable;
     entry->unk30 = 0;
@@ -606,38 +606,38 @@ long long BGSZoneTargetListener::RemoveTargetFromZone_1403f7720(void* node__p, u
     Struct_1403f7720_child* child = node;  // src: GUESS (low)
     long long result = *keyPtr;  // src: GUESS (medium)
     if ((unsigned int)result) {
-        char* childHead = (char*)child->unk28;  // src: GUESS (medium)
+        char* childHead = (char*)child->targetList;  // src: GUESS (medium)
         if (childHead) {
-            Struct_1403f7720_matchEntry* matchEntry = (Struct_1403f7720_matchEntry*)child->unk28;  // src: GUESS (medium)
+            Struct_1403f7720_matchEntry* matchEntry = (Struct_1403f7720_matchEntry*)child->targetList;  // src: GUESS (medium)
             // find the entry in the child list whose key matches
-            while (matchEntry->unk20 != (unsigned int)result) {
-                matchEntry = (Struct_1403f7720_matchEntry*)matchEntry->unk10;
+            while (matchEntry->handle != (unsigned int)result) {
+                matchEntry = (Struct_1403f7720_matchEntry*)matchEntry->next;
                 if (!matchEntry)
                     goto LABEL_15;
             }
             if ((char*)matchEntry == childHead) {
-                childHead = (char*)matchEntry->unk10;
+                childHead = (char*)matchEntry->next;
             } else {
-                Struct_1403f7720_matchEntry* prevEntry = (Struct_1403f7720_matchEntry*)child->unk28;  // src: GUESS (medium)
+                Struct_1403f7720_matchEntry* prevEntry = (Struct_1403f7720_matchEntry*)child->targetList;  // src: GUESS (medium)
                 Struct_1403f7720_matchEntry* nextEntry;  // src: GUESS (medium)
                 for (;;) {
-                    nextEntry = (Struct_1403f7720_matchEntry*)prevEntry->unk10;
+                    nextEntry = (Struct_1403f7720_matchEntry*)prevEntry->next;
                     if (matchEntry == nextEntry)
                         break;
-                    prevEntry = (Struct_1403f7720_matchEntry*)prevEntry->unk10;
+                    prevEntry = (Struct_1403f7720_matchEntry*)prevEntry->next;
                     if (!nextEntry)
                         goto LABEL_14;
                 }
                 // unlink matchEntry from the middle of the list
-                prevEntry->unk10 = nextEntry->unk10;
+                prevEntry->next = nextEntry->next;
             }
         LABEL_14:
-            child->unk28 = childHead;
+            child->targetList = childHead;
             // release the detached entry through its vtable
             result = (*(long long (**)(void*, int))(matchEntry->unk00))(matchEntry, 1);
         }
     LABEL_15:
-        if (!child->unk28) {
+        if (!child->targetList) {
             char* ownerListHead = (char*)owner->unk08;  // src: GUESS (medium)
             if ((char*)child == ownerListHead) {
                 ownerListHead = (char*)child->ownerListHead;
@@ -654,7 +654,7 @@ long long BGSZoneTargetListener::RemoveTargetFromZone_1403f7720(void* node__p, u
                             goto LABEL_23;
                     }
                     // unlink child from the owner list
-                    *(char**)&ownerPrevNode->unk10 = ownerNextNode->unk10;
+                    *(char**)&ownerPrevNode->unk10 = ownerNextNode->next;
                 }
             }
         LABEL_23:

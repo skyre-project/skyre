@@ -8,10 +8,10 @@ namespace {
 // Struct_1412cf9d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cf9d0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0xC60];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* destroyFn;                        // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0xC60];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCD8;               // CD8
     unsigned char _pad_CD9[0x7];
 };
@@ -22,10 +22,10 @@ namespace {
 // Struct_1412cf9d0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cf9d0_v4 {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0xC60];         // 78  src: SHAPE (embedded object: address only)
+    unsigned long long callable;           // 08  src: GUESS (medium)
+    unsigned long long destroyFn;           // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0xC60];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCD8;               // CD8
     unsigned char _pad_CD9[0x7];
 };
@@ -52,23 +52,23 @@ struct TmpGuard {
 extern "C" __int64* sub_1412cf9d0(__int64* dest /* src: GUESS (medium) */, Struct_1412cf9d0_a2* object /* src: GUESS (low) */) {
     Struct_1412cf9d0_v4* newCallback = (Struct_1412cf9d0_v4*)g_bnet_ModDetails_dtor_pItem(0xCE0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vf;
-    newCallback->unk08 = 0;
-    newCallback->unk10 = 0;
-    __int64* unk08 = (__int64*)&object->unk08;
-    if ((char*)&newCallback->unk08 != (char*)&object->unk08) {
+    newCallback->callable = 0;
+    newCallback->destroyFn = 0;
+    __int64* unk08 = (__int64*)&object->callable;
+    if ((char*)&newCallback->callable != (char*)&object->callable) {
         __int64 sourceCallable = *unk08;
-        if (sourceCallable && sourceCallable == (__int64)&object->unk18) {
+        if (sourceCallable && sourceCallable == (__int64)&object->inlineStorage) {
             TmpGuard g;
             g.obj = 0;
             g.fn = 0;
             void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(
-                (void*)sourceCallable, &g, &newCallback->unk18, 0x60);
-            bnet_std_Functional_assign_d1d10((__int64*)&newCallback->unk08, (__int64*)copiedCallable);
+                (void*)sourceCallable, &g, &newCallback->inlineStorage, 0x60);
+            bnet_std_Functional_assign_d1d10((__int64*)&newCallback->callable, (__int64*)copiedCallable);
             if (g.fn) g.fn(g.obj);
             g.fn = 0;
             g.obj = 0;
-            void (*unk10)(void*) = (void (*)(void*))object->unk10;
-            object->unk10 = 0;
+            void (*unk10)(void*) = (void (*)(void*))object->destroyFn;
+            object->destroyFn = 0;
             void* count = (void*)*unk08;
             *unk08 = 0;
             if (unk10) {
@@ -76,10 +76,10 @@ extern "C" __int64* sub_1412cf9d0(__int64* dest /* src: GUESS (medium) */, Struc
                 unk10(0);
             }
         } else {
-            bnet_std_Functional_assign_d1d10((__int64*)&newCallback->unk08, (__int64*)&object->unk08);
+            bnet_std_Functional_assign_d1d10((__int64*)&newCallback->callable, (__int64*)&object->callable);
         }
     }
-    bnet_CallbackParams_CallbackParams_MoveText(&newCallback->unk78, &object->unk78);
+    bnet_CallbackParams_CallbackParams_MoveText(&newCallback->params, &object->params);
     newCallback->unkCD8 = object->unkCD8;
     newCallback->unk00 = bnet_Callback_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vftable;
     *dest = (__int64)newCallback;

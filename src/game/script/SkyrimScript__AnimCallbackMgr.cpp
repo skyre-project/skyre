@@ -41,15 +41,15 @@ static_assert(sizeof(Struct_1409afce0_obj_unk00) == 0x34, "Struct_1409afce0_obj_
 namespace {
 // Struct_1409afce0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409afce0_obj {
-    Struct_1409afce0_obj_unk00* unk00;  // 00
+    Struct_1409afce0_obj_unk00* callbacks;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409afce0_obj) == 0x8, "Struct_1409afce0_obj layout");
 }
 namespace {
 // Struct_1409afce0_guardPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409afce0_guardPtr {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409afce0_guardPtr) == 0x8, "Struct_1409afce0_guardPtr layout");
 }
@@ -126,26 +126,26 @@ unsigned SkyrimScript__AnimCallbackMgr::ProcessAnimationEvent(void* obj__p, BSAn
     Struct_1409afce0_obj* obj = (Struct_1409afce0_obj*)obj__p;
     Struct_1409afce0_guardPtr* guard = nullptr;
     BSAutoLock_BSSpinLock_ctor(&guard, &self->callbacksLock);
-    SkyrimScript_Internal_AnimationCallbacks_ReceivedEvent(obj->unk00, arg);
-    unsigned result = obj->unk00->unk2C;  // src: GUESS (low)
-    if (result == obj->unk00->unk30) {
+    SkyrimScript_Internal_AnimationCallbacks_ReceivedEvent(obj->callbacks, arg);
+    unsigned result = obj->callbacks->unk2C;  // src: GUESS (low)
+    if (result == obj->callbacks->unk30) {
         // TLS slot tagged with 0x14 for the duration of the call
         unsigned* tagSlot = (unsigned*)((char*)*((void**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
         TagScope ts(tagSlot, 0x14);
-        int ownerKey = obj->unk00->unk18;  // src: GUESS (low)
+        int ownerKey = obj->callbacks->unk18;  // src: GUESS (low)
         result = ((unsigned (*)(void* a, int* b))BSTHashMap_Erase_b1ff0)(&self->callbackMap, &ownerKey);
     }
     Struct_1409afce0_guardPtr* guardPtr = guard;  // src: GUESS (medium)
     if (guardPtr) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (guardPtr->unk00 == result) {
-            if (guardPtr->unk04 == 1) {
-                guardPtr->unk00 = 0;
+        if (guardPtr->ownerThread == result) {
+            if (guardPtr->lockCount == 1) {
+                guardPtr->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&guardPtr->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&guardPtr->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardPtr->unk04);
+                _InterlockedDecrement((volatile long*)&guardPtr->lockCount);
             }
         }
     }

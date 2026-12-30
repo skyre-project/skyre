@@ -15,7 +15,7 @@ namespace {
 // Struct_141613ab0_innerObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613ab0_innerObj {
     Struct_141613ab0_unk00* unk00;      // 00
-    char unk08;                         // 08
+    char isActive;                         // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141613ab0_innerObj) == 0x10, "Struct_141613ab0_innerObj layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_141613ab0_ownerObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613ab0_ownerObj {
     void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    unsigned char isActive;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141613ab0_ownerObj) == 0x10, "Struct_141613ab0_ownerObj layout");
@@ -36,9 +36,9 @@ namespace {
 struct Struct_141613ab0_self {
     unsigned char _pad_0[0x80];
     float resetValue;                        // 80  src: GUESS (medium)
-    float unk84;                        // 84
-    float unk88;                        // 88
-    int unk8C;                          // 8C
+    float startOffset;                        // 84  src: GUESS (medium)
+    float targetOffset;                        // 88  src: GUESS (medium)
+    int isAnimating;                          // 8C  src: GUESS (low)
     int stateFlag;                          // 90  src: GUESS (low)
     unsigned char unk94[0x8];           // 94
     unsigned char _pad_9C[0x34];
@@ -54,10 +54,10 @@ extern "C" float DAT_141b5bf54;
 extern "C" float DAT_141b5bdf8;
 
 extern "C" void** sub_141613ab0(Struct_141613ab0_self* self /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */) {
-    float clampedValue = self->unk88 + kFloat_200;  // src: GUESS (medium)
+    float clampedValue = self->targetOffset + kFloat_200;  // src: GUESS (medium)
     if (clampedValue >= 0.0f)
         clampedValue = 0.0f;
-    if (self->unk88 != clampedValue) {
+    if (self->targetOffset != clampedValue) {
         // value changed: reset the transition state
         float oldValue = self->resetValue;  // src: GUESS (medium)
         int stateFlag = 0x3E4CCCCD;  // src: GUESS (low)
@@ -70,14 +70,14 @@ extern "C" void** sub_141613ab0(Struct_141613ab0_self* self /* src: GUESS (mediu
         }
         self->resetValue = resetValue;
         (*(unsigned long long*)&self->unk94) = 0;
-        self->unk84 = oldValue;
-        self->unk88 = clampedValue;
+        self->startOffset = oldValue;
+        self->targetOffset = clampedValue;
         self->stateFlag = stateFlag;
-        self->unk8C = 1;
+        self->isAnimating = 1;
     }
     Struct_141613ab0_innerObj* innerObj = self->innerObj;  // src: GUESS (low)
     if ((char*)innerObj->unk00 == UI_Button3_vftable) {
-        innerObj->unk08 = 1;
+        innerObj->isActive = 1;
     } else {
         (*(void (**)(void*, unsigned char))(innerObj->unk00)->unk28)(innerObj, 1);
     }
@@ -86,6 +86,6 @@ extern "C" void** sub_141613ab0(Struct_141613ab0_self* self /* src: GUESS (mediu
     unsigned char flag = !(clampedValue >= 0.0f) ? 1 : 0;  // src: GUESS (medium)
     if ((void**)ownerObj->unk00 != (void**)UI_Button3_vftable)
         return (void**)((void* (*)(void*, unsigned char))vtable[5])(ownerObj, flag);
-    ownerObj->unk08 = flag;
+    ownerObj->isActive = flag;
     return vtable;  // src: GUESS (low)
 }

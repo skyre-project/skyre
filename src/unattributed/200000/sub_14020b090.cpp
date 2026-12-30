@@ -7,7 +7,7 @@ namespace {
 // Struct_14020b090_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020b090_it {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* record;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020b090_it) == 0x10, "Struct_14020b090_it layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14020b090_chunk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020b090_chunk {
     unsigned char _pad_0[0x200];
-    unsigned char unk200[0x8];  // 200  src: SHAPE (embedded object: address only)
+    unsigned char nextChunk[0x8];  // 200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020b090_chunk) == 0x208, "Struct_14020b090_chunk layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_14020b090_chunk_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14020b090_chunk_hdr {
     unsigned char _pad_0[0x200];
-    void* unk200;  // 200
+    void* nextChunk;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020b090_chunk_hdr) == 0x208, "Struct_14020b090_chunk_hdr layout");
 }
@@ -48,8 +48,8 @@ extern "C" long long sub_14020b090(Struct_14020aca0* list /* src: GUESS (medium)
     chunk_hdr = (Struct_14020b090_chunk_hdr*)list->unk18;
     if ((long long)list->unk30 == (long long)end) {
         it = (Struct_14020b090_it*)list->unk28;
-        if (chunk_hdr && end >= (unsigned long long)&chunk_hdr->unk200 && chunk_hdr->unk200)
-            it = (Struct_14020b090_it*)chunk_hdr->unk200;
+        if (chunk_hdr && end >= (unsigned long long)&chunk_hdr->nextChunk && chunk_hdr->nextChunk)
+            it = (Struct_14020b090_it*)chunk_hdr->nextChunk;
         chunk = nullptr;
     } else {
         it = nullptr;
@@ -57,8 +57,8 @@ extern "C" long long sub_14020b090(Struct_14020aca0* list /* src: GUESS (medium)
             it = (Struct_14020b090_it*)list->unk30;
         chunk = (Struct_14020b090_chunk*)list->unk08;
     }
-    if (chunk_hdr && end >= (unsigned long long)&chunk_hdr->unk200 && chunk_hdr->unk200)
-        end = (unsigned long long)chunk_hdr->unk200;
+    if (chunk_hdr && end >= (unsigned long long)&chunk_hdr->nextChunk && chunk_hdr->nextChunk)
+        end = (unsigned long long)chunk_hdr->nextChunk;
     while ((unsigned long long)it != end) {
         struct {
             char buf[8];
@@ -67,10 +67,10 @@ extern "C" long long sub_14020b090(Struct_14020aca0* list /* src: GUESS (medium)
         int dat_val = CellGrassDir;  // src: GUESS (low) global read before insert
         BSResource_FileID_ctor_d3d40(t.buf, (char*)(unsigned long long)*(unsigned int*)it, (char*)(unsigned long long)((unsigned int*)it)[1]);
         t.tag = dat_val;
-        BSResource_ArchiveIndex_AddEntry(table, t.buf, it->unk08);
+        BSResource_ArchiveIndex_AddEntry(table, t.buf, it->record);
         ++it;
-        unsigned int** next_slot = (unsigned int**)&chunk->unk200;  // src: GUESS (medium) link slot at chunk+0x200
-        if ((char*)it >= (char*)&chunk->unk200) {
+        unsigned int** next_slot = (unsigned int**)&chunk->nextChunk;  // src: GUESS (medium) link slot at chunk+0x200
+        if ((char*)it >= (char*)&chunk->nextChunk) {
             unsigned int* next_chunk = *next_slot;  // src: GUESS (medium) next chunk link
             chunk = (Struct_14020b090_chunk*)next_chunk;
             if (next_chunk)

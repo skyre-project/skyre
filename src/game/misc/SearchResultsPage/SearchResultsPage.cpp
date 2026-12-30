@@ -29,7 +29,7 @@ namespace {
 // Struct_1416141c0_anim_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416141c0_anim_2 {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char elapsedTime[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416141c0_anim_2) == 0x18, "Struct_1416141c0_anim_2 layout");
 }
@@ -78,10 +78,10 @@ static_assert(sizeof(Struct_141613eb0_target) == 0x58, "Struct_141613eb0_target 
 namespace {
 // Struct_1416141c0_anim: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1416141c0_anim {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    int unk0C;                          // 0C
+    float currentPos;                        // 00  src: GUESS (medium)
+    float startPos;                        // 04  src: GUESS (medium)
+    float targetPos;                        // 08  src: GUESS (medium)
+    int isAnimating;                          // 0C  src: GUESS (medium)
     float dur;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -540,7 +540,7 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
         int currentRow = grid->unk78;
         int previousRow = currentRow - 1;
         if (previousRow < 0) {
-            float cur = anim->unk00;
+            float cur = anim->currentPos;
             float dur = 0.25f;
             float target = -((float)currentRow * *(float*)&grid->unk7C);
             float start;
@@ -550,12 +550,12 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
             } else {
                 start = cur;
             }
-            anim->unk00 = start;
-            anim->unk04 = cur;
-            anim->unk08 = target;
+            anim->currentPos = start;
+            anim->startPos = cur;
+            anim->targetPos = target;
             anim->dur = dur;
-            anim->unk0C = 1;
-            *(uint64_t*)((Struct_1416141c0_anim_2*)anim)->unk14 = 0;
+            anim->isAnimating = 1;
+            *(uint64_t*)((Struct_1416141c0_anim_2*)anim)->elapsedTime = 0;
         } else {
             if (previousRow != currentRow) {
                 int col = grid->unk74;

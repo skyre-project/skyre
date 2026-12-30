@@ -16,7 +16,7 @@ namespace {
 // Struct_140d3e230_xFFFFFFFFFFFFFFFCull: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3e230_xFFFFFFFFFFFFFFFCull {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -33,14 +33,14 @@ namespace {
 // Struct_140d3e230_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3e230_v13 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned int taskId;                 // 10  src: GUESS (medium)
+    unsigned int taskState;                 // 14  src: GUESS (low)
+    void* loadStates;                        // 18  src: GUESS (medium)
+    unsigned long long basePath;           // 20  src: GUESS (medium)
+    unsigned long long url;           // 28  src: GUESS (medium)
+    unsigned long long xmlData;           // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
 };
@@ -124,19 +124,19 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
         unk30 = (unsigned long long)unk98;
         loadTask->unk00 = GRefCountImplCore_vftable;
         loadTask->unk00 = GFxTask_vftable;
-        loadTask->unk08 = 1;
-        loadTask->unk10 = 0x20001;
+        loadTask->refCount = 1;
+        loadTask->taskId = 0x20001;
         loadTask->unk00 = DAT_141a2ad88;
-        loadTask->unk14 = 0;
+        loadTask->taskState = 0;
         if (unk18)
             RefCountImpl_AddRef(unk18);
-        loadTask->unk18 = unk18;
-        GString_ctor_fc640(&loadTask->unk20, &fileName);
-        GString_ctor_fc640(&loadTask->unk28, &pqueueEntry->unk10);
+        loadTask->loadStates = unk18;
+        GString_ctor_fc640(&loadTask->basePath, &fileName);
+        GString_ctor_fc640(&loadTask->url, &pqueueEntry->unk10);
         if (unk30) {
             RefCountImpl_AddRef((void*)unk30);
         }
-        loadTask->unk30 = unk30;
+        loadTask->xmlData = unk30;
         loadTask->unk38 = 0;
         if (unk30)
             RefCountImpl_Release((void*)unk30);
@@ -158,7 +158,7 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
         RefCountImpl_Release(taskInterface);
     }
 
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3e230_xFFFFFFFFFFFFFFFCull*)(fileName & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d3e230_xFFFFFFFFFFFFFFFCull*)(fileName & 0xFFFFFFFFFFFFFFFCull))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(fileName & 0xFFFFFFFFFFFFFFFCull));
 
     return (unsigned long long*)self;

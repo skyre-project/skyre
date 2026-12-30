@@ -17,8 +17,8 @@ struct Struct_1411075d0_a4 {
     int unk0C;                          // 0C
     int unk10;                          // 10
     int unk14;                          // 14
-    long long unk18;                    // 18
-    int unk20;                          // 20
+    long long buffer;                    // 18  src: GUESS (medium)
+    int bufferSize;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* unk28;                        // 28
     void* unk30;                        // 30
@@ -37,13 +37,13 @@ extern "C" long long sub_1411075d0(hkpDefaultToiResourceMgr* self, hkpToiEvent* 
     if (!*((char* (*)(char*, char*, char*))sub_141107730)((char*)self, resultStorage, (char*)event))
         return 1;
     int unk14 = self->unk14;
-    resourcesOut->unk20 = unk14;
+    resourcesOut->bufferSize = unk14;
     self->unk10 = unk14;
     hkMemoryAllocator* memoryAllocator = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x68);
     unk10 = self->unk10;
     long long unk18 = (long long)memoryAllocator->bufAlloc(&unk10);
     self->unk10 = unk10;
-    resourcesOut->unk18 = unk18;
+    resourcesOut->buffer = unk18;
     resourcesOut->unk28 = desc_141a97f18;
     resourcesOut->unk30 = desc_141a97f20;
     resourcesOut->unk10 = 3;

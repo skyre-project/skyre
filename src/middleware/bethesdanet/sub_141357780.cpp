@@ -8,7 +8,7 @@ namespace {
 // Struct_141357780_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357780_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141357780_c) == 0xC, "Struct_141357780_c layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141357780_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357780_c2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141357780_c2) == 0xC, "Struct_141357780_c2 layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_141357780_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357780_v14 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141357780_v14) == 0x10, "Struct_141357780_v14 layout");
 }
@@ -35,9 +35,9 @@ static_assert(sizeof(Struct_141357780_v14) == 0x10, "Struct_141357780_v14 layout
 namespace {
 // Struct_141357780_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357780_p {
-    char* unk00;  // 00
+    char* contentId;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* product;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141357780_p) == 0x18, "Struct_141357780_p layout");
 }
@@ -45,11 +45,11 @@ static_assert(sizeof(Struct_141357780_p) == 0x18, "Struct_141357780_p layout");
 namespace {
 // Struct_141357780_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357780_r14 {
-    void* unk00;  // 00
+    void* begin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacityEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141357780_r14) == 0x28, "Struct_141357780_r14 layout");
 }
@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_141357780_r14) == 0x28, "Struct_141357780_r14 layout
 namespace {
 // Struct_141357780_sp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357780_sp {
-    void* unk00;                        // 00
+    void* session;                        // 00  src: GUESS (medium)
     char* controlBlock;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141357780_sp) == 0x10, "Struct_141357780_sp layout");
@@ -96,18 +96,18 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
     unsigned long long ck = *(unsigned long long*)security_cookie ^ (unsigned long long)&ck;
 
     Struct_141357780_r14* r14 = (Struct_141357780_r14*)bnet_Url_ctor(buf, str_ugcmodsV2Content_3);
-    bnet_Url_AppendPath(buf, p->unk00);
+    bnet_Url_AppendPath(buf, p->contentId);
     if (((char*)p)[9]) {
         const char* v = str_false;
         if (((char*)p)[8])
             v = str_true;
         bnet_Url_AppendParameter(buf, str_draft, v);
     }
-    if (!bnet_IsNullOrEmpty(p->unk10))
-        bnet_Url_AppendParameter(buf, str_product, p->unk10);
+    if (!bnet_IsNullOrEmpty(p->product))
+        bnet_Url_AppendParameter(buf, str_product, p->product);
 
-    void* data = r14->unk00;
-    const void* name = (r14->unk10 == data) ? (const void*)&r14->unk20 : (const void*)data;
+    void* data = r14->begin;
+    const void* name = (r14->capacityEnd == data) ? (const void*)&r14->inlineBuffer : (const void*)data;
     bnet_Mods_ContentRequest_Base_ctor(self, 10, name, 0, contentType, false, false);
 
     if (buf[0]) {
@@ -124,10 +124,10 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
     SP2 sessionToken = {0, 0};
     Struct_141357780_c* c = (Struct_141357780_c*)sp->controlBlock;
     if (c) {
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
         c = (Struct_141357780_c*)sp->controlBlock;
     }
-    sessionToken.p = sp->unk00;
+    sessionToken.p = sp->session;
     sessionToken.c = c;
     bnet_Request_AddSessionToken(self, &sessionToken, true);
 
@@ -135,19 +135,19 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
         SP2 languageSession = {0, 0};
         Struct_141357780_c2* c2 = (Struct_141357780_c2*)sp->controlBlock;
         if (c2) {
-            _InterlockedIncrement((volatile long*)&c2->unk08);
+            _InterlockedIncrement((volatile long*)&c2->refCount);
             c2 = (Struct_141357780_c2*)sp->controlBlock;
         }
-        languageSession.p = sp->unk00;
+        languageSession.p = sp->session;
         languageSession.c = c2;
         AddLanguageHeader(self, &languageSession);
     }
 
     Struct_141357780_v14* controlBlock = (Struct_141357780_v14*)sp->controlBlock;
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
             (*(void (**)(char*))(controlBlock->unk00))((char*)controlBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                 (*(void (**)(char*))(controlBlock->unk00 + 8))((char*)controlBlock);
         }
     }

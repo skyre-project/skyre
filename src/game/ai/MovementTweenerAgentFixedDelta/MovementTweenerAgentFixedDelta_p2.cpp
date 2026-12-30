@@ -14,7 +14,7 @@ struct Struct_141222410_S {
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
     unsigned int unk18;                 // 18
-    unsigned char unk1C[0x8];           // 1C
+    unsigned char coefficients[0x8];           // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141222410_S) == 0x24, "Struct_141222410_S layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_141222410_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141222410_out {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int rotationZZ;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141222410_out) == 0x30, "Struct_141222410_out layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_141222410_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141222410_r {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int rotationZZ;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141222410_r) == 0x24, "Struct_141222410_r layout");
 }
@@ -136,7 +136,7 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
             BSTArrayBase_ctor((char*)&((Struct_141222410_S*)S)->unk10);
             ((Struct_141222410_S*)S)->unk18 = 1;
             for (int i = 0; i < 16; ++i)
-                ((float*)&((Struct_141222410_S*)S)->unk1C[0])[i] = kHermite[i];
+                ((float*)&((Struct_141222410_S*)S)->coefficients[0])[i] = kHermite[i];
             BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &agent->unk3C, &agent->unk48, &agent->unk54, s, tmp, p);
             BSSpline_Interpolate_NiPoint3(S, &NiPoint3_ZERO, &agent->unk60, &agent->unk6C, &agent->unk78, s, tmp, q);
             ((float*)agent)[4] = params[7] + ((float*)agent)[4];
@@ -191,7 +191,7 @@ unsigned MovementTweenerAgentFixedDelta::Update(float* params /* src: GUESS (med
         Struct_141222410_r* r = (Struct_141222410_r*)NiMatrix3_Congruence(m, scratch, (float*)agent + 5);
         for (int i = 0; i < 8; ++i)
             out[3 + i] = ((float*)r)[i];
-        ((Struct_141222410_out*)out)->unk2C = r->unk20;
+        ((Struct_141222410_out*)out)->rotationZZ = r->rotationZZ;
 
         float basisRow = ((float*)agent)[5], b1 = ((float*)agent)[6], b2 = ((float*)agent)[7], b3 = ((float*)agent)[8], b4 = ((float*)agent)[9], b5 = agent->unk28, b6 = agent->unk2C, b7 = agent->unk30, b8 = agent->unk34;
         float orientA = (m[0] * basisRow + m[3] * b1) + m[6] * b2;

@@ -7,7 +7,7 @@ namespace {
 struct Struct_14039d850_dst {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned short unk18;               // 18
     unsigned short unk1A;               // 1A
     unsigned short unk1C;               // 1C
@@ -51,7 +51,7 @@ extern "C" unsigned int sub_14039d850(Struct_14039d850_dst* dst /* src: GUESS (m
     const char* text = str_Empty_19;  // src: GUESS (medium)  // fallback when the source string is null
     if (srcText) text = srcText;
     // BSString::Set (sub_14010d710) copies the string into dst+8
-    BSString_Set_0d710(&dst->unk08, text, 0);
+    BSString_Set_0d710(&dst->text, text, 0);
     dst->unk00 = src->unk00;
     dst->unk18 = src->unk18;
     dst->unk1A = src->unk1A;

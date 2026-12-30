@@ -15,7 +15,7 @@ namespace {
 // Struct_140fc59f0_ref1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc59f0_ref1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc59f0_ref1) == 0xC, "Struct_140fc59f0_ref1 layout");
 }
@@ -24,16 +24,16 @@ namespace {
 // Struct_140fc59f0_ref2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc59f0_ref2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc59f0_ref2) == 0xC, "Struct_140fc59f0_ref2 layout");
 }
 namespace {
 // Struct_140fc59f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc59f0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long item;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc59f0_node) == 0x18, "Struct_140fc59f0_node layout");
 }
@@ -79,17 +79,17 @@ long long SynchronizedMap::Clear(char reallocate /* src: GUESS (low) */) {
                 *(unsigned long long*)((char*)this->buckets + bucketOffset) = 0;
                 if (node) {
                     do {
-                        nextNode = node->unk10 & ~1ULL;
-                        node->unk10 = 0;
-                        Struct_140fc59f0_ref1* ref1 = (Struct_140fc59f0_ref1*)node->unk08;  // src: GUESS (low)
+                        nextNode = node->next & ~1ULL;
+                        node->next = 0;
+                        Struct_140fc59f0_ref1* ref1 = (Struct_140fc59f0_ref1*)node->item;  // src: GUESS (low)
                         if (ref1) {
-                            node->unk08 = 0;
-                            if (_InterlockedExchangeAdd((volatile long*)&ref1->unk08, -1) == 1)
+                            node->item = 0;
+                            if (_InterlockedExchangeAdd((volatile long*)&ref1->refCount, -1) == 1)
                                 ((PolymorphicObject*)ref1)->DeletingDtor(1);
                         }
-                        ((void (*)(void*, void*))(*(const SynchronizedMap_vtbl**)this)->ReleaseItem)(this, (void*)node->unk00);  // class: GUESS (confidence: medium) (read, not recorded)
-                        Struct_140fc59f0_ref2* ref2 = (Struct_140fc59f0_ref2*)node->unk08;  // src: GUESS (low)
-                        if (ref2 && _InterlockedExchangeAdd((volatile long*)&ref2->unk08, -1) == 1)
+                        ((void (*)(void*, void*))(*(const SynchronizedMap_vtbl**)this)->ReleaseItem)(this, (void*)node->key);  // class: GUESS (confidence: medium) (read, not recorded)
+                        Struct_140fc59f0_ref2* ref2 = (Struct_140fc59f0_ref2*)node->item;  // src: GUESS (low)
+                        if (ref2 && _InterlockedExchangeAdd((volatile long*)&ref2->refCount, -1) == 1)
                             ((PolymorphicObject*)ref2)->DeletingDtor(1);
                         operator_delete_sized(node, 0x18);
                         node = (Struct_140fc59f0_node*)nextNode;

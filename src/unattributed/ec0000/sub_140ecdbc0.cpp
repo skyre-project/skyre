@@ -12,7 +12,7 @@ namespace {
 // Struct_140ecdbc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecdbc0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char queues[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecdbc0_self) == 0x10, "Struct_140ecdbc0_self layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140ecdbc0_n_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecdbc0_n_2 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecdbc0_n_2) == 0x18, "Struct_140ecdbc0_n_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140ecdbc0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecdbc0_base {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char queueIndex[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecdbc0_base) == 0xC8, "Struct_140ecdbc0_base layout");
 }
@@ -39,8 +39,8 @@ namespace {
 // Struct_140ecdbc0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecdbc0_slot {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char head[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* tail;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecdbc0_slot) == 0x18, "Struct_140ecdbc0_slot layout");
 }
@@ -50,7 +50,7 @@ namespace {
 struct Struct_140ecdbc0_n {
     long unk00;  // 00
     unsigned char _pad_4[0xC];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecdbc0_n) == 0x18, "Struct_140ecdbc0_n layout");
 }
@@ -60,9 +60,9 @@ namespace {
 struct Struct_140ecdbc0_node {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned int unk08;  // 08
+    unsigned int state;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecdbc0_node) == 0x18, "Struct_140ecdbc0_node layout");
 }
@@ -93,17 +93,17 @@ extern "C" void sub_140ecdbc0(Struct_140ecdbc0_self* self) {
     Requeue rq(((char*)self));  // src: GUESS (medium) re-queue collector
     unsigned cur;  // src: GUESS (medium) bucket index taken from the round-robin cursor
     unsigned long prev;  // src: GUESS (medium) value returned by the CAS on the cursor
-    Struct_140ecdbc0_base* base = (Struct_140ecdbc0_base*)&self->unk08;  // src: GUESS (high) bucket array base
-    _m_prefetchw(&base->unkC0);
+    Struct_140ecdbc0_base* base = (Struct_140ecdbc0_base*)&self->queues;  // src: GUESS (high) bucket array base
+    _m_prefetchw(&base->queueIndex);
     do {
-        cur = *(volatile unsigned int*)&base->unkC0;
-        prev = _InterlockedCompareExchange((volatile long*)&base->unkC0, (cur + 1) & 7, cur);
+        cur = *(volatile unsigned int*)&base->queueIndex;
+        prev = _InterlockedCompareExchange((volatile long*)&base->queueIndex, (cur + 1) & 7, cur);
     } while (prev != cur);
 
     unsigned long long k = 3ull * cur;  // src: GUESS (low) bucket stride offset
     Struct_140ecdbc0_slot* slot = (Struct_140ecdbc0_slot*)(&((unsigned long long*)base)[k]);  // src: GUESS (medium) selected bucket
     volatile long* lock = (volatile long*)slot;  // src: GUESS (high) spin-lock word at bucket start
-    long long* head = (long long*)&slot->unk08;  // src: GUESS (high) list head after the lock
+    long long* head = (long long*)&slot->head;  // src: GUESS (high) list head after the lock
     if (*head) {
         volatile Struct_140ecdbc0_node* node = 0;  // src: GUESS (medium) job currently being processed
         while (true) {
@@ -114,11 +114,11 @@ extern "C" void sub_140ecdbc0(Struct_140ecdbc0_self* self) {
             volatile Struct_140ecdbc0_n* n = (Struct_140ecdbc0_n*)*head;  // src: GUESS (medium) candidate node popped from head
             if (n) {
                 node = (Struct_140ecdbc0_node*)&n->unk00;
-                *head = ((Struct_140ecdbc0_n_2*)n)->unk10;
-                ((Struct_140ecdbc0_n_2*)n)->unk10 = 0;
+                *head = ((Struct_140ecdbc0_n_2*)n)->next;
+                ((Struct_140ecdbc0_n_2*)n)->next = 0;
                 got = true;
                 if (!*head)
-                    slot->unk10 = head;
+                    slot->tail = head;
             } else {
                 got = false;
             }
@@ -126,7 +126,7 @@ extern "C" void sub_140ecdbc0(Struct_140ecdbc0_self* self) {
             _mm_mfence();
             if (!got)
                 break;
-            long st = _InterlockedCompareExchange((volatile long*)&node->unk08, 1, 0);  // src: GUESS (medium) prior state from claim CAS
+            long st = _InterlockedCompareExchange((volatile long*)&node->state, 1, 0);  // src: GUESS (medium) prior state from claim CAS
             if (st) {
                 if (st == 2) {
                     (*(Fn2*)(*(char***)node + 2))((void*)node);
@@ -136,13 +136,13 @@ extern "C" void sub_140ecdbc0(Struct_140ecdbc0_self* self) {
             } else {
                 if ((*(Fn1*)(*(char***)node + 1))((void*)node)) {
                     *(volatile long**)rq.tail = &node->unk00;
-                    rq.tail = (long long*)&node->unk10;
+                    rq.tail = (long long*)&node->next;
                     ++rq.count;
                     _mm_mfence();
-                    *(unsigned*)&node->unk08 = 0;
+                    *(unsigned*)&node->state = 0;
                 } else {
                     _mm_mfence();
-                    *(unsigned*)&node->unk08 = 0;
+                    *(unsigned*)&node->state = 0;
                     (*(Fn2*)(*(char***)node + 2))((void*)node);
                 }
                 rq.idx = cur;

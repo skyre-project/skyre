@@ -18,8 +18,8 @@ namespace {
 // Struct_141174150_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141174150_cache {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x40];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x8];          // 110  src: SHAPE (embedded object: address only)
+    unsigned char database[0x40];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char entryTable[0x8];          // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141174150_cache) == 0x118, "Struct_141174150_cache layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_141174150_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141174150_mgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char pendingQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk228;                // 228
 };
 static_assert(sizeof(Struct_141174150_mgr) == 0x22C, "Struct_141174150_mgr layout");
@@ -51,7 +51,7 @@ struct Struct_141174150_cacheData {
     int dataSize;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* name;                        // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char fileBytes[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141174150_cacheData) == 0x18, "Struct_141174150_cacheData layout");
 }
@@ -60,12 +60,12 @@ namespace {
 // Struct_141174150_memFile: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141174150_memFile {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char filePath[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* dataPtr;                        // 18  src: GUESS (low)
     int dataSize;                          // 20  src: GUESS (low)
-    int unk24;                          // 24
+    int position;                          // 24  src: GUESS (medium)
     char valid;                         // 28  src: GUESS (low)
     unsigned char _pad_29[0x7];
     void* cacheBuffer;  // 30  src: GUESS (low)
@@ -169,9 +169,9 @@ char* BSScaleformFileOpener::OpenFileEx(const char* path /* src: GUESS (high) */
     BSFixedString_ctor_b0f90(fixedName, path);
     for (;;) {
         Struct_141174150_cache* cache = (Struct_141174150_cache*)BSResource_EntryDB_ScaleformFil_pInstance;  // src: GUESS (medium)
-        Struct_1411760b0* entry = (Struct_1411760b0*)ConcurrentHashSet_FindOrInsert(&cache->unk110, cacheKey);  // src: GUESS (medium) [retyped entry -> Struct_1411760b0: GUESS (confidence: low), read off the code]
+        Struct_1411760b0* entry = (Struct_1411760b0*)ConcurrentHashSet_FindOrInsert(&cache->entryTable, cacheKey);  // src: GUESS (medium) [retyped entry -> Struct_1411760b0: GUESS (confidence: low), read off the code]
         if (entry) {
-            if (!sub_1411760b0(&cache->unkD0, 0, entry, &cacheEntry, fixedName))
+            if (!sub_1411760b0(&cache->database, 0, entry, &cacheEntry, fixedName))
                 break;
         }
         volatile int* loadedFile = 0;  // src: GUESS (medium)
@@ -203,17 +203,17 @@ char* BSScaleformFileOpener::OpenFileEx(const char* path /* src: GUESS (high) */
             Struct_1411760b0* cacheBuf = cacheEntry;  // src: GUESS (medium)
             Struct_141174150_cacheData* cacheData = (Struct_141174150_cacheData*)cacheBuf->unk28;  // src: GUESS (medium)
             int dataSize = cacheData->dataSize;  // src: GUESS (medium)
-            char* dataPtr = (char*)&cacheData->unk10;  // src: GUESS (medium)
+            char* dataPtr = (char*)&cacheData->fileBytes;  // src: GUESS (medium)
             if (!cacheData->dataSize)
                 dataPtr = 0;
             char* srcName = (char*)cacheData->name;  // src: GUESS (low)
             memFile->unk00 = vtbl_1418ef390;
-            memFile->unk08 = 1;
+            memFile->refCount = 1;
             memFile->unk00 = vtbl_141a9aed0;
-            GString_ctor_fc860(&memFile->unk10, srcName);
+            GString_ctor_fc860(&memFile->filePath, srcName);
             memFile->dataPtr = dataPtr;
             memFile->dataSize = dataSize;
-            memFile->unk24 = 0;
+            memFile->position = 0;
             bool valid = srcName && dataPtr && dataSize > 0;  // src: GUESS (low)
             memFile->valid = valid;
             memFile->unk00 = vtbl_141a9b4b0;
@@ -241,7 +241,7 @@ LABEL_15:
                 }
                 cur = _InterlockedCompareExchange((volatile long*)&heldEntry->unk0C, 0x40000000, 0x30000001);
             } while (cur != 0x30000001u);
-            BSResource_EntryQueue_Push_77120(&mgr->unk1F8, cacheEntry, mgr->unk228 + 1, observed);
+            BSResource_EntryQueue_Push_77120(&mgr->pendingQueue, cacheEntry, mgr->unk228 + 1, observed);
         }
     }
 LABEL_20:

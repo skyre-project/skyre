@@ -13,7 +13,7 @@ namespace {
 // Struct_140c348c0_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c348c0_buf {
     unsigned char _pad_0[0x2000];
-    unsigned char unk2000[0x8];  // 2000  src: SHAPE (embedded object: address only)
+    unsigned char bufferEnd[0x8];  // 2000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c348c0_buf) == 0x2008, "Struct_140c348c0_buf layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140c348c0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c348c0_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char agentDataEnd[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c348c0_a2) == 0x28, "Struct_140c348c0_a2 layout");
 }
@@ -30,10 +30,10 @@ static_assert(sizeof(Struct_140c348c0_a2) == 0x28, "Struct_140c348c0_a2 layout")
 namespace {
 // Struct_140c348c0_c0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c348c0_c0 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c348c0_c0) == 0x18, "Struct_140c348c0_c0 layout");
 }
@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_140c348c0_c0) == 0x18, "Struct_140c348c0_c0 layout")
 namespace {
 // Struct_140c348c0_c1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c348c0_c1 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c348c0_c1) == 0x18, "Struct_140c348c0_c1 layout");
 }
@@ -52,10 +52,10 @@ static_assert(sizeof(Struct_140c348c0_c1) == 0x18, "Struct_140c348c0_c1 layout")
 namespace {
 // Struct_140c348c0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c348c0_c2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c348c0_c2) == 0x18, "Struct_140c348c0_c2 layout");
 }
@@ -63,10 +63,10 @@ static_assert(sizeof(Struct_140c348c0_c2) == 0x18, "Struct_140c348c0_c2 layout")
 namespace {
 // Struct_140c348c0_c3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c348c0_c3 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c348c0_c3) == 0x18, "Struct_140c348c0_c3 layout");
 }
@@ -117,14 +117,14 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* bvAgent /* src: GUESS (medium) */
     TlsTimerStream* t0 = (TlsTimerStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c348c0_c0* c0 = (Struct_140c348c0_c0*)t0->cur;
     if ((char*)c0 < t0->end) {
-        c0->unk00 = ":TtBvTree3Mid";
-        c0->unk08 = __rdtsc();
-        t0->cur = (char*)&c0->unk10;
+        c0->timerName = ":TtBvTree3Mid";
+        c0->timeStamp = __rdtsc();
+        t0->cur = (char*)&c0->nextCommand;
     }
 
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140c348c0_buf* buf = (Struct_140c348c0_buf*)lifo->stack.cur;
-    char* next = (char*)&buf->unk2000;
+    char* next = (char*)&buf->bufferEnd;
     if (lifo->stack.slabSize < 0x2000 || next > (char*)lifo->stack.end) {
         buf = (Struct_140c348c0_buf*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo, 0x2000);
     } else {
@@ -150,9 +150,9 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* bvAgent /* src: GUESS (medium) */
         TlsTimerStream* t1 = (TlsTimerStream*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c348c0_c1* c1 = (Struct_140c348c0_c1*)t1->cur;
         if ((char*)c1 < t1->end) {
-            c1->unk00 = ":TtWriteShapeKeys";
-            c1->unk08 = __rdtsc();
-            t1->cur = (char*)&c1->unk10;
+            c1->timerName = ":TtWriteShapeKeys";
+            c1->timeStamp = __rdtsc();
+            t1->cur = (char*)&c1->nextCommand;
         }
 
         KeyBlock* curBlock = keyList->tail;
@@ -185,23 +185,23 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* bvAgent /* src: GUESS (medium) */
         TlsTimerStream* t2 = (TlsTimerStream*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c348c0_c2* c2 = (Struct_140c348c0_c2*)t2->cur;
         if ((char*)c2 < t2->end) {
-            c2->unk00 = str_Et;
-            c2->unk08 = __rdtsc();
-            t2->cur = (char*)&c2->unk10;
+            c2->timerName = str_Et;
+            c2->timeStamp = __rdtsc();
+            t2->cur = (char*)&c2->nextCommand;
         }
     }
 
     TlsTimerStream* t3 = (TlsTimerStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c348c0_c3* c3 = (Struct_140c348c0_c3*)t3->cur;
     if ((char*)c3 < t3->end) {
-        c3->unk00 = str_Et;
-        c3->unk08 = __rdtsc();
-        t3->cur = (char*)&c3->unk10;
+        c3->timerName = str_Et;
+        c3->timeStamp = __rdtsc();
+        t3->cur = (char*)&c3->nextCommand;
     }
 
-    void* ret = outCount->unk20;
+    void* ret = outCount->agentDataEnd;
     hkMemoryRouter* lifoEnd = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    if (lifoEnd->stack.slabSize < 0x2000 || (char*)&buf->unk2000 != (char*)lifoEnd->stack.cur || (char*)lifoEnd->stack.firstNonLifoEnd == (char*)buf) {
+    if (lifoEnd->stack.slabSize < 0x2000 || (char*)&buf->bufferEnd != (char*)lifoEnd->stack.cur || (char*)lifoEnd->stack.firstNonLifoEnd == (char*)buf) {
         hkLifoAllocator_slowBlockFree((Lifo*)lifoEnd, buf, 0x2000);
         return ret;
     }

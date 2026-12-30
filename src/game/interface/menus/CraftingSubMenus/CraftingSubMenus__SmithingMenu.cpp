@@ -217,7 +217,7 @@ struct GFxValue {
 namespace {
 // Struct_1409228d0_unk100_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409228d0_unk100_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char recipeEntry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_1409228d0_unk100_el) == 0x30, "Struct_1409228d0_unk100_el layout");
@@ -230,8 +230,8 @@ namespace {
 // Struct_1409228d0_reqList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409228d0_reqList {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* requirements;                        // 28  src: GUESS (medium)
+    unsigned int requirementCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1409228d0_reqList) == 0x38, "Struct_1409228d0_reqList layout");
@@ -240,14 +240,14 @@ namespace {
 // Struct_1409228d0_self_unk20: a record only this function uses, as far as it is known; src: SHAPE (pointee of CraftingSubMenus__SmithingMenu::unk20; class not known)
 struct Struct_1409228d0_self_unk20 {
     unsigned char _pad_0[0xE1];
-    signed char unkE1;  // E1
+    signed char workbenchSkill;  // E1  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409228d0_self_unk20) == 0xE2, "Struct_1409228d0_self_unk20 layout");
 }
 namespace {
 // Struct_1409228d0_itemPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409228d0_itemPtr {
-    void* unk00;                        // 00
+    void* form;                        // 00  src: GUESS (medium)
     void* extraPtr;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409228d0_itemPtr) == 0x10, "Struct_1409228d0_itemPtr layout");
@@ -255,9 +255,9 @@ static_assert(sizeof(Struct_1409228d0_itemPtr) == 0x10, "Struct_1409228d0_itemPt
 namespace {
 // Struct_1409228d0_reqItem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409228d0_reqItem {
-    unsigned int unk00;  // 00
+    unsigned int requiredCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* requiredForm;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409228d0_reqItem) == 0x10, "Struct_1409228d0_reqItem layout");
 }
@@ -743,7 +743,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     if (entryIndex >= self->recipes.size)
         return;
 
-    Entry* entry = (Entry*)((*(Struct_1409228d0_unk100_el**)&self->recipes.data))[(size_t)entryIndex].unk00;
+    Entry* entry = (Entry*)((*(Struct_1409228d0_unk100_el**)&self->recipes.data))[(size_t)entryIndex].recipeEntry;
     if ((entry->unk24 - entry->unk20) < kFloat_1_copy10)
         return;
     if (!entry->unk28 || !entry->unk29)
@@ -755,15 +755,15 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
 
     // walk the requirement list; any failed check resets the loop bound
     unsigned int reqIndex = 0;  // src: GUESS (medium)
-    unsigned int reqCount = reqList->unk30;  // src: GUESS (medium)
+    unsigned int reqCount = reqList->requirementCount;  // src: GUESS (medium)
     if (reqCount > 0) {
         do {
-            Struct_1409228d0_reqItem* reqItem = (Struct_1409228d0_reqItem*)((char**)reqList->unk28)[(size_t)reqIndex];  // src: GUESS (low)
-            if (sub_14025e640(reqItem->unk08, reqItem->unk00) != 1) {
-                reqIndex = reqList->unk30;
+            Struct_1409228d0_reqItem* reqItem = (Struct_1409228d0_reqItem*)((char**)reqList->requirements)[(size_t)reqIndex];  // src: GUESS (low)
+            if (sub_14025e640(reqItem->requiredForm, reqItem->requiredCount) != 1) {
+                reqIndex = reqList->requirementCount;
                 reqCount = reqIndex;
             } else {
-                reqCount = reqList->unk30;
+                reqCount = reqList->requirementCount;
             }
             ++reqIndex;
         } while (reqIndex < reqCount);
@@ -774,7 +774,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     if (itemMgr) {
         void** extraPtr = (void**)itemPtr->extraPtr;  // src: GUESS (low)
         ExtraDataList* extraData = (ExtraDataList*)(extraPtr ? *extraPtr : nullptr);  // src: GUESS (low)
-        InventoryChanges_SetHealthOnItem(itemMgr, itemPtr->unk00, extraData, entry->unk1c);
+        InventoryChanges_SetHealthOnItem(itemMgr, itemPtr->form, extraData, entry->unk1c);
     }
 
     PlayerCharacter* player = g_pPlayer;
@@ -783,8 +783,8 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     player = g_pPlayer;
     player->OnArmorActorValueChanged();
 
-    float skillDelta = TESForm_GetTemperedFormSkillAdvanceAmount(itemPtr->unk00, entry->unk1c, entry->unk18);  // src: GUESS (medium)
-    int skillIdx = (*(Struct_1409228d0_self_unk20**)&self->furniture)->unkE1;  // src: GUESS (medium)
+    float skillDelta = TESForm_GetTemperedFormSkillAdvanceAmount(itemPtr->form, entry->unk1c, entry->unk18);  // src: GUESS (medium)
+    int skillIdx = (*(Struct_1409228d0_self_unk20**)&self->furniture)->workbenchSkill;  // src: GUESS (medium)
     if ((unsigned int)(skillIdx - 6) <= 0x11) {
         player = g_pPlayer;
         (*(void (**)(char*, int, float, void*, unsigned int))(*(void***)player + (0x7b8 / 8)))(
@@ -799,7 +799,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handlePtr, (char**)&refOut);
 
     RefGuard guard;
-    Opaque_14023ee00_key* itemForm = (Opaque_14023ee00_key*)itemPtr->unk00;  // src: GUESS (medium)
+    Opaque_14023ee00_key* itemForm = (Opaque_14023ee00_key*)itemPtr->form;  // src: GUESS (medium)
     TESObjectREFR* ref = refOut;
     guard.p = (char*)ref;
 
@@ -811,7 +811,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     storyMgr->AddEvent_Impl(BGSCraftItemEvent_uiIndex, eventBuf);
 
     ItemEvent itemEvent;  // src: GUESS (medium)
-    itemEvent.form = itemPtr->unk00;
+    itemEvent.form = itemPtr->form;
     itemEvent.unk8 = 0;
     itemEvent.unkA = 0;
     BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_GetEventSource();  // src: GUESS (medium)

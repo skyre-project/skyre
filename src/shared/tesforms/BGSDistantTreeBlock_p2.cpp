@@ -30,8 +30,8 @@ namespace {
 // Struct_14050c6d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050c6d0_entry {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float width;                        // 04  src: GUESS (low)
+    float height;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14050c6d0_entry) == 0x10, "Struct_14050c6d0_entry layout");
@@ -41,13 +41,13 @@ namespace {
 // Struct_14050c6d0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050c6d0_src {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
-    unsigned short unk0C;               // 0C
+    unsigned short posX;               // 04  src: GUESS (low)
+    unsigned short posY;               // 06  src: GUESS (low)
+    unsigned short posZ;               // 08  src: GUESS (low)
+    unsigned short rotation;               // 0A  src: GUESS (medium)
+    unsigned short scale;               // 0C  src: GUESS (medium)
     unsigned short unk0E;               // 0E
-    unsigned char unk10;                // 10
+    unsigned char flags;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14050c6d0_src) == 0x18, "Struct_14050c6d0_src layout");
@@ -129,8 +129,8 @@ extern "C" __int64 BGSDistantTreeBlock_SetupInstanceVB(BGSDistantTreeBlock* tree
 namespace {
 // Struct_14050c6d0_input: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050c6d0_input {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* shape;                        // 00  src: GUESS (medium)
+    void* instances;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x8];
@@ -274,24 +274,24 @@ void BGSDistantTreeBlock::SetupInstanceVB(BSInstanceTriShape* input__p) {
         size_t offset = 0;  // src: GUESS (high) byte offset into input array, stride 0x14
         float constVal = kFloat_Neg1;  // src: GUESS (medium) constant written to buf[+7]
         do {
-            Struct_14050c6d0_src* src = (Struct_14050c6d0_src*)((char*)input->unk08 + offset);  // src: GUESS (high) current instance record
+            Struct_14050c6d0_src* src = (Struct_14050c6d0_src*)((char*)input->instances + offset);  // src: GUESS (high) current instance record
             uint8_t flag;  // src: GUESS (medium) zeroed when tree block is all visible
             if (*(uint8_t*)&this->allVisible != 0) {
                 flag = 0;
             } else {
-                flag = src->unk10 & 1;
+                flag = src->flags & 1;
             }
 
             unsigned int baseIdx = i * 16;  // src: GUESS (high) output element index
-            buf[baseIdx] = src->unk04;
-            buf[baseIdx + 1] = src->unk06;
-            buf[baseIdx + 2] = src->unk08;
-            buf[baseIdx + 3] = (flag == 0) ? src->unk0C : 0;
+            buf[baseIdx] = src->posX;
+            buf[baseIdx + 1] = src->posY;
+            buf[baseIdx + 2] = src->posZ;
+            buf[baseIdx + 3] = (flag == 0) ? src->scale : 0;
 
-            float angle1 = Float16ToFloat32(src->unk0A);  // src: GUESS (low) rotation angle
+            float angle1 = Float16ToFloat32(src->rotation);  // src: GUESS (low) rotation angle
             buf[baseIdx + 4] = ConvertFloatToHalfFloat(cosf(angle1));
 
-            float angle2 = Float16ToFloat32(src->unk0A);  // src: GUESS (low) rotation angle
+            float angle2 = Float16ToFloat32(src->rotation);  // src: GUESS (low) rotation angle
             buf[baseIdx + 5] = ConvertFloatToHalfFloat(sinf(angle2));
 
             buf[baseIdx + 6] = src->unk0E;
@@ -300,7 +300,7 @@ void BGSDistantTreeBlock::SetupInstanceVB(BSInstanceTriShape* input__p) {
             *(uint64_t*)&buf[baseIdx + 8] = 0;
             *(uint64_t*)&buf[baseIdx + 12] = 0;
 
-            float s = Float16ToFloat32(src->unk0C);  // src: GUESS (medium) scale of this instance
+            float s = Float16ToFloat32(src->scale);  // src: GUESS (medium) scale of this instance
             if (maxScale <= s) {
                 maxScale = s;
             }
@@ -313,8 +313,8 @@ void BGSDistantTreeBlock::SetupInstanceVB(BSInstanceTriShape* input__p) {
     uint32_t typeIdx = input->typeIndex;  // src: GUESS (medium) type index
     Struct_14050c6d0_entry* entry = (Struct_14050c6d0_entry*)((typeIdx < g_BGSDistantTreeBlock_BSTArrayBase) ? ((char*)&((Struct_BSTArray_BGSDistantTreeBlock_TreeTypes_el*)BSTArray_BGSDistantTreeBlock_TreeTypes)[typeIdx]) : BSTArray_BGSDistantTreeBlock_TreeTypes);  // src: GUESS (medium) per-type record
 
-    float entryMax = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(entry->unk08), _mm_set_ss(entry->unk04)));  // src: GUESS (low) max of two record floats
-    BSInstanceTriShape* obj = (BSInstanceTriShape*)input->unk00;  // src: GUESS (medium) render object held in input
+    float entryMax = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(entry->height), _mm_set_ss(entry->width)));  // src: GUESS (low) max of two record floats
+    BSInstanceTriShape* obj = (BSInstanceTriShape*)input->shape;  // src: GUESS (medium) render object held in input
     obj->AddGroup(count, buf, 0x10u, entryMax * maxScale);
 
     heap->Deallocate((u64)buf);

@@ -8,9 +8,9 @@ namespace {
 // Struct_141184700_recSlot: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141184700_recSlot {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;  // 50
+    unsigned long long stringPointer;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x14];
-    unsigned char unk6C;  // 6C
+    unsigned char validFlags;  // 6C  src: GUESS (medium)
 };
 }
 
@@ -18,13 +18,13 @@ namespace {
 // Struct_141184700_newRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141184700_newRec {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int floatData;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x44];
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    int unk68;                          // 68
-    unsigned char unk6C;                // 6C
+    unsigned long long stringPointer;           // 50  src: GUESS (medium)
+    unsigned long long floatPointer;           // 58  src: GUESS (medium)
+    unsigned long long vectorPointer;           // 60  src: GUESS (medium)
+    int vectorCount;                          // 68  src: GUESS (medium)
+    unsigned char validFlags;                // 6C  src: GUESS (medium)
     unsigned char _pad_6D[0x3];
 };
 static_assert(sizeof(Struct_141184700_newRec) == 0x70, "Struct_141184700_newRec layout");
@@ -43,12 +43,12 @@ extern "C" unsigned long long sub_141184700(GFxDrawTextImpl* self, GString* src 
         Struct_141184700_newRec* newRec = (Struct_141184700_newRec*)allocated;  // src: GUESS (medium) new 0x70-byte record
         if (allocated) {
             ((void (*)(void* p))GString_ctor_fc9d0)(allocated);  // src: GUESS (low)
-            newRec->unk08 = 0;
-            newRec->unk50 = 0;
-            newRec->unk58 = 0;
-            newRec->unk60 = 0;
-            newRec->unk68 = 0;
-            newRec->unk6C = 0;
+            newRec->floatData = 0;
+            newRec->stringPointer = 0;
+            newRec->floatPointer = 0;
+            newRec->vectorPointer = 0;
+            newRec->vectorCount = 0;
+            newRec->validFlags = 0;
         } else {
             newRec = 0;
         }
@@ -56,8 +56,8 @@ extern "C" unsigned long long sub_141184700(GFxDrawTextImpl* self, GString* src 
         rec = (unsigned long long*)*recSlot;
     }
     GString_assign_fd1f0(rec, (unsigned long long*)src);
-    ((Struct_141184700_recSlot*)(*recSlot))->unk6C |= 1;  // flag: record in use
+    ((Struct_141184700_recSlot*)(*recSlot))->validFlags |= 1;  // flag: record in use
     unsigned long long result = (*(unsigned long long*)*recSlot & 0xFFFFFFFFFFFFFFFCULL) + 0xC;  // src: GUESS (medium) pointer with low tag bits masked, plus 0xC
-    ((Struct_141184700_recSlot*)(*recSlot))->unk50 = result;
+    ((Struct_141184700_recSlot*)(*recSlot))->stringPointer = result;
     return result;
 }

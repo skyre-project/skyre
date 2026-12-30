@@ -18,9 +18,9 @@ namespace {
 // Struct_1406f52d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f52d0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* boundObject;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* extraData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f52d0_entry) == 0x20, "Struct_1406f52d0_entry layout");
 }
@@ -32,10 +32,10 @@ struct Struct_1406f52d0_list {
     unsigned char _pad_0[0x10];
     void* high;  // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* package;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x38];
     void* objects;                        // 60
-    void* unk68;                        // 68
+    void* objectsNext;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f52d0_list) == 0x70, "Struct_1406f52d0_list layout");
 }
@@ -123,7 +123,7 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
         float radius;  // src: GUESS (medium)
         Opaque_1406f52d0_unusedPtr* unusedPtr;  // src: GUESS (low)
         tmpPtr = 0;
-        if (list->unk20 && TESPackage_GetAcquireRadius((char*)list->unk20, ref, &radiusOut)) {
+        if (list->package && TESPackage_GetAcquireRadius((char*)list->package, ref, &radiusOut)) {
             radius = radiusOut;
         } else {
             radius = fAIAcquireObjectDistance;
@@ -131,18 +131,18 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
         }
         TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, cell, key, radius, &ref->data.location, radius, (void*)AIProcessPriv_EvaluateReferenceforAcquire, rec);
         AIProcess_EvaluateOrderAcquireList_High((void**)list, rec);
-        if (list->unk68 || list->objects) {
+        if (list->objectsNext || list->objects) {
             Struct_1406f52d0_entry* entry = (Struct_1406f52d0_entry*)list->objects;  // src: GUESS (low)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             InventoryEntryData* mem = (InventoryEntryData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
             tmpPtr = mem;
             if (mem)
-                result = InventoryEntryData_ctor(mem, entry->unk08, 1);
+                result = InventoryEntryData_ctor(mem, entry->boundObject, 1);
             else
                 result = 0;
             Struct_140228200* slot = (Struct_140228200*)result->extraLists;  // src: GUESS (low)
-            Struct_14022af40* head = (Struct_14022af40*)entry->unk18;  // src: GUESS (low)
+            Struct_14022af40* head = (Struct_14022af40*)entry->extraData;  // src: GUESS (low)
             if (head) {
                 if (slot->unk00) {
                     if (MemoryManager_Instance_uiinitFence != 2)
@@ -158,7 +158,7 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
                     }
                     nodePtr->unk08 = slot->unk08;
                     slot->unk08 = nodePtr;
-                    head = (Struct_14022af40*)entry->unk18;
+                    head = (Struct_14022af40*)entry->extraData;
                 }
                 slot->unk00 = head;
             }

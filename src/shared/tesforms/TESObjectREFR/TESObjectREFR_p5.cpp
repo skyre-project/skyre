@@ -190,7 +190,7 @@ namespace {
 // Struct_140166b20_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140166b20_holder {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* decalGroup;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140166b20_holder) == 0x18, "Struct_140166b20_holder layout");
 }
@@ -387,13 +387,13 @@ namespace {
 // Struct_140166b20_decalGroup: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140166b20_decalGroup {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* firstDecals;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int firstCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* secondDecals;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    int unk30;  // 30
+    int secondCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140166b20_decalGroup) == 0x38, "Struct_140166b20_decalGroup layout");
@@ -848,7 +848,7 @@ namespace {
 // Struct_1401d45b0_typeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d45b0_typeNode {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long parentType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d45b0_typeNode) == 0x10, "Struct_1401d45b0_typeNode layout");
 }
@@ -856,13 +856,13 @@ namespace {
 // Struct_1401d45b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d45b0_node {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    float unk8C;                        // 8C
+    unsigned char rotationFirst[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float rotationSecond;                        // 8C  src: GUESS (medium)
     unsigned char _pad_90[0xC];
-    int unk9C;                          // 9C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    int rotationLast;                          // 9C  src: GUESS (medium)
+    float posX;                        // A0  src: GUESS (medium)
+    float posY;                        // A4  src: GUESS (medium)
+    float posZ;                        // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d45b0_node) == 0xAC, "Struct_1401d45b0_node layout");
 }
@@ -870,9 +870,9 @@ namespace {
 // Struct_1401d45b0_childContainer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d45b0_childContainer {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401d45b0_childContainer) == 0x128, "Struct_1401d45b0_childContainer layout");
@@ -987,27 +987,27 @@ void TESObjectREFR::SetExtraDecalGroup(long long groupPtr /* src: GUESS (medium)
     if (groupPtr != 0) {
         BSExtraData* holder = ((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(this, 0xa2);  // src: GUESS (medium) (existing ExtraDecalGroup holder)
         if (holder != 0) {
-            Struct_140166b20_decalGroup* decalGroup = (Struct_140166b20_decalGroup*)((Struct_140166b20_holder*)holder)->unk10;  // src: GUESS (low) (group payload of holder)
+            Struct_140166b20_decalGroup* decalGroup = (Struct_140166b20_decalGroup*)((Struct_140166b20_holder*)holder)->decalGroup;  // src: GUESS (low) (group payload of holder)
             if (decalGroup != 0) {
-                if (decalGroup->unk08 != 0) {
-                    BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&decalGroup->unk08);
-                    decalGroup->unk18 = 0;
+                if (decalGroup->firstDecals != 0) {
+                    BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&decalGroup->firstDecals);
+                    decalGroup->firstCount = 0;
                 }
-                if (decalGroup->unk20 != 0) {
-                    BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&decalGroup->unk20);
-                    decalGroup->unk30 = 0;
+                if (decalGroup->secondDecals != 0) {
+                    BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&decalGroup->secondDecals);
+                    decalGroup->secondCount = 0;
                 }
-                BSTArrayBase_dtor_e0ca0(&decalGroup->unk30);
-                BSTArrayHeapAllocator_dtor(&decalGroup->unk20);
-                if (decalGroup->unk08 != 0) {
-                    BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&decalGroup->unk08);
-                    decalGroup->unk18 = 0;
+                BSTArrayBase_dtor_e0ca0(&decalGroup->secondCount);
+                BSTArrayHeapAllocator_dtor(&decalGroup->secondDecals);
+                if (decalGroup->firstDecals != 0) {
+                    BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&decalGroup->firstDecals);
+                    decalGroup->firstCount = 0;
                 }
-                BSTArrayBase_dtor_e0ca0(&decalGroup->unk18);
-                BSTArrayHeapAllocator_dtor(&decalGroup->unk08);
+                BSTArrayBase_dtor_e0ca0(&decalGroup->firstCount);
+                BSTArrayHeapAllocator_dtor(&decalGroup->firstDecals);
                 operator_delete_sized(decalGroup, 0x38);
             }
-            *(long long*)&((Struct_140166b20_holder*)holder)->unk10 = groupPtr;
+            *(long long*)&((Struct_140166b20_holder*)holder)->decalGroup = groupPtr;
         } else {
             ExtraDecalGroup* newGroup = new ExtraDecalGroup();  // src: GUESS (medium) (freshly allocated holder)
             newGroup->f10 = groupPtr;
@@ -2104,22 +2104,22 @@ int TESObjectREFR::SubmitSceneQueryRecords(void* node__p, void* userData__p, uns
     if (node == 0) return 0;
     int count = 0;  // src: GUESS (medium) -- number of submissions
     unsigned childIdx = 0;  // src: GUESS (medium) -- next child index
-    for (Struct_1401d45b0_typeNode* typeNode = (Struct_1401d45b0_typeNode*)((NiObject*)node)->GetRTTI(); typeNode != 0; typeNode = (Struct_1401d45b0_typeNode*)typeNode->unk08) {  // src: GUESS (medium) -- type chain walk; class: GUESS (confidence: medium) (read, not recorded)
+    for (Struct_1401d45b0_typeNode* typeNode = (Struct_1401d45b0_typeNode*)((NiObject*)node)->GetRTTI(); typeNode != 0; typeNode = (Struct_1401d45b0_typeNode*)typeNode->parentType) {  // src: GUESS (medium) -- type chain walk; class: GUESS (confidence: medium) (read, not recorded)
         if ((char*)typeNode == BSBlastNode_ms_RTTI) {
             count = 0;
             if (BSRangeNode_SetCurrent(node, filter)) {
                 Rec_1401d45b0 rec;  // src: GUESS (medium) -- transform/query record
                 rec.q38 = (long long)sceneState->parentCell;
-                rec.d9c = node->unk9C;
+                rec.d9c = node->rotationLast;
                 rec.z0 = _mm_setzero_ps();
                 rec.one = kFloat_1_copy10;
-                rec.v[0] = node->unkA0;
-                rec.v[2] = node->unkA8;
+                rec.v[0] = node->posX;
+                rec.v[2] = node->posZ;
                 rec.z1 = _mm_setzero_ps();
-                rec.v[1] = node->unkA4;
-                _mm_storeu_ps((float*)rec.m2, _mm_loadu_ps(&node->unk8C));
+                rec.v[1] = node->posY;
+                _mm_storeu_ps((float*)rec.m2, _mm_loadu_ps(&node->rotationSecond));
                 rec.p3 = userData;
-                _mm_storeu_ps((float*)rec.m1, _mm_loadu_ps((float*)&node->unk7C));
+                _mm_storeu_ps((float*)rec.m1, _mm_loadu_ps((float*)&node->rotationFirst));
                 rec.q40 = (long long)sceneState;
                 rec.q48 = (long long)sceneState;
                 Explosion_SpawnExplosion(&rec);
@@ -2129,11 +2129,11 @@ int TESObjectREFR::SubmitSceneQueryRecords(void* node__p, void* userData__p, uns
         }
     }
     Struct_1401d45b0_childContainer* childContainer = (Struct_1401d45b0_childContainer*)((NiObject*)node)->AsNode();  // src: GUESS (medium) -- child array owner; class: GUESS (confidence: medium) (read, not recorded)
-    if (childContainer != 0 && childIdx < childContainer->unk122) {
+    if (childContainer != 0 && childIdx < childContainer->childCount) {
         do {
-            count += BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(self, (Struct_1401d45b0_node*)(((long long**)childContainer->unk118)[(unsigned long long)childIdx]), userData, filter, sceneState);  // src: GUESS (low)
+            count += BGSDestructibleObjectForm_SpawnExplosionsAtBlastNodes(self, (Struct_1401d45b0_node*)(((long long**)childContainer->children)[(unsigned long long)childIdx]), userData, filter, sceneState);  // src: GUESS (low)
             ++childIdx;
-        } while (childIdx < childContainer->unk122);
+        } while (childIdx < childContainer->childCount);
     }
     return count;  // src: GUESS (low)
 }

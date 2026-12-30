@@ -7,9 +7,9 @@ namespace {
 // Struct_1413996d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413996d0_a1 {
     unsigned char _pad_0[0x1358];
-    unsigned char unk1358[0x8];         // 1358  src: SHAPE (embedded object: address only)
-    unsigned char unk1360[0x20];        // 1360  src: SHAPE (embedded object: address only)
-    unsigned char unk1380[0x8];         // 1380  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];         // 1358  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entries[0x20];        // 1360  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineEntries[0x8];         // 1380  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413996d0_a1) == 0x1388, "Struct_1413996d0_a1 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1413996d0_pos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413996d0_pos {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nextEntry[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413996d0_pos) == 0x28, "Struct_1413996d0_pos layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_1413996d0_last: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413996d0_last {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    unsigned long long context;           // 10  src: GUESS (medium)
+    void* deleter;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413996d0_last) == 0x20, "Struct_1413996d0_last layout");
 }
@@ -36,11 +36,11 @@ static_assert(sizeof(Struct_1413996d0_last) == 0x20, "Struct_1413996d0_last layo
 namespace {
 // Struct_1413996d0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413996d0_arr {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* entriesBegin;                        // 00  src: GUESS (medium)
+    void* entriesEnd;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned long long count;           // 18  src: GUESS (low)
-    unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
+    unsigned char inlineEntries[0x1];           // 20 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413996d0_arr) == 0x28, "Struct_1413996d0_arr layout");
 }
@@ -67,11 +67,11 @@ struct LockGuard {
 }  // namespace
 
 extern "C" void sub_1413996d0(Struct_1413996d0_a1* owner /* src: GUESS (low) */, u64 handle /* src: GUESS (low) */) {
-    LockGuard guard((char*)&owner->unk1358);
+    LockGuard guard((char*)&owner->lock);
 
-    Struct_1413996d0_arr* arr = (Struct_1413996d0_arr*)&owner->unk1360;
-    char* begin = (char*)arr->unk00;
-    char* end = (char*)arr->unk08;
+    Struct_1413996d0_arr* arr = (Struct_1413996d0_arr*)&owner->entries;
+    char* begin = (char*)arr->entriesBegin;
+    char* end = (char*)arr->entriesEnd;
     uint64_t count = arr->count;
 
     char* searchEnd;
@@ -83,7 +83,7 @@ extern "C" void sub_1413996d0(Struct_1413996d0_a1* owner /* src: GUESS (low) */,
 
     char* cur = begin;
     if (begin == end) {
-        cur = (char*)&owner->unk1380;
+        cur = (char*)&owner->inlineEntries;
     }
 
     for (; cur != searchEnd; cur += 0x20) {
@@ -95,26 +95,26 @@ extern "C" void sub_1413996d0(Struct_1413996d0_a1* owner /* src: GUESS (low) */,
     if (begin != end) {
         char* base = begin;
         if (arr->count == 0) {
-            base = (char*)&arr->unk20;
+            base = (char*)&arr->inlineEntries;
         }
         Struct_1413996d0_pos* pos = (Struct_1413996d0_pos*)(begin + ((cur - base) & ~static_cast<intptr_t>(0x1F)));
         std_Move(
-            &pos->unk20,
+            &pos->nextEntry,
             end,
             pos);
 
-        Struct_1413996d0_last* last = (Struct_1413996d0_last*)((char*)arr->unk08 - 0x20);
+        Struct_1413996d0_last* last = (Struct_1413996d0_last*)((char*)arr->entriesEnd - 0x20);
         if (last != nullptr) {
-            void (*fn)(uint64_t) = (void (*)(uint64_t))last->unk18;
+            void (*fn)(uint64_t) = (void (*)(uint64_t))last->deleter;
             if (fn) {
-                fn(last->unk10);
+                fn(last->context);
             }
-            last->unk10 = 0;
+            last->context = 0;
         }
 
-        char* newEnd = (char*)arr->unk08 - 0x20;
-        arr->unk08 = newEnd;
-        arr->count = (newEnd - (char*)arr->unk00) >> 5;
+        char* newEnd = (char*)arr->entriesEnd - 0x20;
+        arr->entriesEnd = newEnd;
+        arr->count = (newEnd - (char*)arr->entriesBegin) >> 5;
     } else {
         FixedVector_erase_9bae0(arr, cur, cur + 0x20);
     }

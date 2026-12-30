@@ -26,9 +26,9 @@ namespace {
 // Struct_1404c5190_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5190_a1_2 {
     unsigned char _pad_0[0x9C];
-    unsigned int unk9C;  // 9C
+    unsigned int capacity;  // 9C  src: GUESS (medium)
     unsigned char _pad_A0[0x18];
-    void* unkB8;  // B8
+    void* entries;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5190_a1_2) == 0xC0, "Struct_1404c5190_a1_2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1404c5190_apNavMeshInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5190_apNavMeshInfo {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* cell;  // 38  src: GUESS (low) (field of BSNavmeshInfo)
 };
 static_assert(sizeof(Struct_1404c5190_apNavMeshInfo) == 0x40, "Struct_1404c5190_apNavMeshInfo layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1404c5190_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5190_cur {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5190_cur) == 0x18, "Struct_1404c5190_cur layout");
 }
@@ -118,7 +118,7 @@ static_assert(sizeof(Struct_1404c4ed0_node) == 0x18, "Struct_1404c4ed0_node layo
 namespace {
 // Struct_1404c5190_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c5190_slot {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long list;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -329,8 +329,8 @@ namespace {
 // Struct_1404c4ff0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c4ff0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned long long unk10;           // 10
+    long long navmeshInfo;                    // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c4ff0_entry) == 0x18, "Struct_1404c4ff0_entry layout");
 }
@@ -338,10 +338,10 @@ namespace {
 // Struct_1404c4ff0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c4ff0_self {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
+    unsigned int capacity;                 // 6C  src: GUESS (medium)
+    unsigned int freeCount;                 // 70  src: GUESS (medium)
     unsigned char _pad_74[0x14];
-    long long unk88;  // 88
+    long long entries;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c4ff0_self) == 0x90, "Struct_1404c4ff0_self layout");
 }
@@ -860,9 +860,9 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
     ArrayObj* results = (ArrayObj*)a3__p;
     LockGuard_1404c5190 lock((unsigned*)&mapOwner->ckNavMeshInfoMap.free);
 
-    PathingCell* s = (PathingCell*)((Struct_1404c5190_apNavMeshInfo*)apNavMeshInfo)->unk38;
+    PathingCell* s = (PathingCell*)((Struct_1404c5190_apNavMeshInfo*)apNavMeshInfo)->cell;
     TESForm* sub = (TESForm*)PathingCell_GetWorldSpace((char*)s);
-    s = (PathingCell*)((Struct_1404c5190_apNavMeshInfo*)apNavMeshInfo)->unk38;
+    s = (PathingCell*)((Struct_1404c5190_apNavMeshInfo*)apNavMeshInfo)->cell;
     if (!sub) {
         TESObjectCELL* rec = (TESObjectCELL*)PathingCell_GetCell((char*)s);
         ArrayObj* list = (ArrayObj*)NavMeshInfoMap_FindNavMeshInfoForInteriorCell((char*)mapOwner - 0x20, rec);
@@ -904,15 +904,15 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
 
         Struct_1404c5190_cur* cur = nullptr;
         char* end = nullptr;
-        char* table = (char*)(((Struct_1404c5190_a1_2*)mapOwner)->unkB8);
+        char* table = (char*)(((Struct_1404c5190_a1_2*)mapOwner)->entries);
         if (table) {
-            end = table + 0x18ULL * (((Struct_1404c5190_a1_2*)mapOwner)->unk9C);
+            end = table + 0x18ULL * (((Struct_1404c5190_a1_2*)mapOwner)->capacity);
             bool found = false;
             cur = (Struct_1404c5190_cur*)table;
             do {
                 if ((char*)cur >= end)
                     break;
-                if (cur->unk10 != 0)
+                if (cur->next != 0)
                     found = true;
                 else
                     ++cur;
@@ -920,21 +920,21 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
         }
 
         while (1) {
-            char* tbl = (char*)(((Struct_1404c5190_a1_2*)mapOwner)->unkB8);
-            char* tblEnd = tbl ? (tbl + 0x18ULL * (((Struct_1404c5190_a1_2*)mapOwner)->unk9C)) : nullptr;
+            char* tbl = (char*)(((Struct_1404c5190_a1_2*)mapOwner)->entries);
+            char* tblEnd = tbl ? (tbl + 0x18ULL * (((Struct_1404c5190_a1_2*)mapOwner)->capacity)) : nullptr;
             if ((char*)cur == tblEnd)
                 break;
 
             ArrayObj* list = nullptr;
             unsigned hash = 0;
             BSCRC32_CRC_8Bytes(&hash, 0);
-            char* tbl2 = (char*)(((Struct_1404c5190_a1_2*)mapOwner)->unkB8);
+            char* tbl2 = (char*)(((Struct_1404c5190_a1_2*)mapOwner)->entries);
             if (tbl2) {
-                unsigned mask = (((Struct_1404c5190_a1_2*)mapOwner)->unk9C) - 1;
+                unsigned mask = (((Struct_1404c5190_a1_2*)mapOwner)->capacity) - 1;
                 Struct_1404c5190_slot* slot = (Struct_1404c5190_slot*)(tbl2 + 0x18ULL * (hash & mask));
                 if (slot->next != 0) {
                     while (1) {
-                        if (slot->unk00 == 0) {
+                        if (slot->key == 0) {
                             list = (ArrayObj*)slot->list;
                             break;
                         }
@@ -980,7 +980,7 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
 
             do {
                 ++cur;
-            } while ((char*)cur < end && cur->unk10 == 0);
+            } while ((char*)cur < end && cur->next == 0);
         }
     }
 }
@@ -1024,21 +1024,21 @@ __int64 NavMeshInfoMap::GetAllNavMeshInfo_1404c4ff0(clib::BSTArray<void>* result
     // Lock the map for the duration of the walk.
     LockScope lock((void*)((__int64)self + 0xC0));
     results->size = 0;
-    count = self->unk6C - self->unk70;
+    count = self->capacity - self->freeCount;
     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = results;
     BSTArrayBase_SetAllocSize((unsigned*)((__int64)results + 0x10), &functor, results->capacity, count, 8);
     entry = 0;
     entryEnd = 0;
-    head = self->unk88;
+    head = self->entries;
     if (head) {
-        entryEnd = head + 0x18ULL * self->unk6C;
+        entryEnd = head + 0x18ULL * self->capacity;
         found = 0;
-        entry = (Struct_1404c4ff0_entry*)self->unk88;
+        entry = (Struct_1404c4ff0_entry*)self->entries;
         do {
             if ((unsigned long long)entry >= entryEnd)
                 break;
-            if (entry->unk10)
+            if (entry->next)
                 found = 1;
             else
                 ++entry;
@@ -1046,15 +1046,15 @@ __int64 NavMeshInfoMap::GetAllNavMeshInfo_1404c4ff0(clib::BSTArray<void>* result
     }
     curValue = (__int64)lock.p;
     while (1) {
-        headNow = self->unk88;
-        ret = headNow ? headNow + 0x18ULL * self->unk6C : 0;
+        headNow = self->entries;
+        ret = headNow ? headNow + 0x18ULL * self->capacity : 0;
         if ((unsigned long long)entry == (unsigned long long)ret)
             break;
         if (entry)
-            curValue = entry->unk08;
+            curValue = entry->navmeshInfo;
         do
             ++entry;
-        while ((unsigned long long)entry < entryEnd && !entry->unk10);
+        while ((unsigned long long)entry < entryEnd && !entry->next);
         functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         functor.owner = results;
         index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)((unsigned*)((__int64)results + 0x10), &functor, results->capacity, 8);

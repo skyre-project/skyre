@@ -130,7 +130,7 @@ namespace {
 // Struct_1408c78c0_tlsCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c78c0_tlsCtx {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContext[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c78c0_tlsCtx) == 0x130, "Struct_1408c78c0_tlsCtx layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_1408c78c0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c78c0_c {
     unsigned char _pad_0[0x158];
-    Struct_1408c78c0_unk158* unk158;  // 158
+    Struct_1408c78c0_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c78c0_c) == 0x160, "Struct_1408c78c0_c layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_1408c78c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c78c0_elem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int remainingSearchTime;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408c78c0_elem) == 0x10, "Struct_1408c78c0_elem layout");
@@ -157,11 +157,11 @@ namespace {
 // Struct_1408c78c0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c78c0_mgr {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c78c0_mgr) == 0xD8, "Struct_1408c78c0_mgr layout");
 }
@@ -343,13 +343,13 @@ void CombatBehaviorSearchLocation::Enter() {
     SKD_FN(1408c78c0);
     CombatPathState* pathState /* src: GUESS (medium) */ = (CombatPathState*)this;
     Struct_1408c78c0_c* tlsCtx = (Struct_1408c78c0_c*)tls6a0_tls6a0;  // src: GUESS (medium)
-    Struct_1408c78c0_mgr* mgr = (tlsCtx->unk158)->unk20;  // src: GUESS (medium)
+    Struct_1408c78c0_mgr* mgr = (tlsCtx->behaviorController)->unk20;  // src: GUESS (medium)
     Actor* target = 0;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handle = 0;  // src: GUESS (medium)
-    if (mgr->unkC8 != 0) {
-        target = (Actor*)mgr->unkD0;
+    if (mgr->cacheCount != 0) {
+        target = (Actor*)mgr->cachedAttacker;
     } else {
-        handle = mgr->unk28;
+        handle = mgr->attackerHandle;
     }
 
     HandlePair_1408c78c0 hp;
@@ -365,11 +365,11 @@ void CombatBehaviorSearchLocation::Enter() {
     guard.p2 = (char*)target;
 
     // object used as first argument to sub_14081ea50
-    Opaque_1408c78c0_ctxObj* ctxObj = (Opaque_1408c78c0_ctxObj*)*(char**)tlsCtx->unk158->unk20;  // src: GUESS (low)
-    ArrSlice slice = *(ArrSlice*)((Struct_1408c78c0_tlsCtx*)tlsCtx)->unk128;
+    Opaque_1408c78c0_ctxObj* ctxObj = (Opaque_1408c78c0_ctxObj*)*(char**)tlsCtx->behaviorController->unk20;  // src: GUESS (low)
+    ArrSlice slice = *(ArrSlice*)((Struct_1408c78c0_tlsCtx*)tlsCtx)->currentContext;
     Struct_1408c78c0_elem* elem = (Struct_1408c78c0_elem*)(slice.base ? (*slice.base + slice.off) : 0);  // src: GUESS (low)
 
-    Struct_1408c78c0* res = CombatGroup_FindSearchLocation((char*)ctxObj, (char*)target, elem->unk08, kFloat_NegMax);  // src: GUESS (medium)
+    Struct_1408c78c0* res = CombatGroup_FindSearchLocation((char*)ctxObj, (char*)target, elem->remainingSearchTime, kFloat_NegMax);  // src: GUESS (medium)
     if (res) {
         pathState->searchLocation = res->unk00;
         pathState->searchLocationY = res->unk04;
@@ -412,9 +412,9 @@ void CombatBehaviorSearchLocation::Enter() {
 
             // remaining time, truncated to int and stored back into the slot
             int rem = (int)(long long)(res->unk1C - (AITimer_fTimer - res->unk18));  // src: GUESS (low)
-            ArrSlice slice2 = *(ArrSlice*)((Struct_1408c78c0_tlsCtx*)tls6a0_tls6a0)->unk128;
+            ArrSlice slice2 = *(ArrSlice*)((Struct_1408c78c0_tlsCtx*)tls6a0_tls6a0)->currentContext;
             Struct_1408c78c0_elem* elem2 = (Struct_1408c78c0_elem*)(slice2.base ? (*slice2.base + slice2.off) : 0);  // src: GUESS (low)
-            elem2->unk08 = rem;
+            elem2->remainingSearchTime = rem;
         }
     }
 

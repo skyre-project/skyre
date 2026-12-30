@@ -7,8 +7,8 @@ namespace {
 // Struct_141147360_v8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141147360_v8_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* vertexA;                        // 10  src: GUESS (medium)
+    char* vertexB;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
@@ -21,7 +21,7 @@ namespace {
 // Struct_141147360_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141147360_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141147360_a2) == 0x28, "Struct_141147360_a2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_141147360_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141147360_a3 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141147360_a3) == 0x28, "Struct_141147360_a3 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_141147360_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141147360_a4 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141147360_a4) == 0x28, "Struct_141147360_a4 layout");
 }
@@ -73,9 +73,9 @@ extern "C" void* sub_141147360(hkgpMesh* self, Struct_141147360_a2* vertexA /* s
     (((Struct_141147360_v8_2*)result)->unk28) = 0;
     (((Struct_141147360_v8_2*)result)->unk30) = 0;
     *(unsigned long long*)&result->unk38 = 0;
-    (((Struct_141147360_v8_2*)result)->unk10) = (char*)vertexA;
-    (((Struct_141147360_v8_2*)result)->unk18) = (char*)vertexB;
+    (((Struct_141147360_v8_2*)result)->vertexA) = (char*)vertexA;
+    (((Struct_141147360_v8_2*)result)->vertexB) = (char*)vertexB;
     (*(char**)&result->unk20) = (char*)vertexC;
-    hkgpMesh_setPlane_401f0(self, &vertexA->unk20, &vertexB->unk20, &vertexC->unk20, &(*(unsigned char(*)[16])(&result->unk40)), true);
+    hkgpMesh_setPlane_401f0(self, &vertexA->position, &vertexB->position, &vertexC->position, &(*(unsigned char(*)[16])(&result->unk40)), true);
     return result;
 }

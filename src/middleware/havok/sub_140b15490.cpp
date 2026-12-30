@@ -17,13 +17,13 @@ namespace {
 // Struct_140b15490_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b15490_a1 {
     unsigned char _pad_0[0xB0];
-    float unkB0;  // B0
+    float velocityGain;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
-    float unkB8;  // B8
+    float maxVelocity;  // B8  src: GUESS (medium)
     unsigned char _pad_BC[0x2C];
-    void* unkE8;  // E8
+    void* characterProxy;  // E8  src: GUESS (medium)
     unsigned char _pad_F0[0x24];
-    float unk114;  // 114
+    float timeStep;  // 114  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b15490_a1) == 0x118, "Struct_140b15490_a1 layout");
 }
@@ -50,26 +50,26 @@ extern "C" char* sub_140b15490(__m128* self /* src: GUESS (medium) */, Opaque_14
     __m128 vel;
     StepInfo step;
 
-    __m128 gravityStep = _mm_div_ss(_mm_set_ss(((Struct_140b15490_a1*)self)->unkB0), _mm_set_ss(((Struct_140b15490_a1*)self)->unk114));
+    __m128 gravityStep = _mm_div_ss(_mm_set_ss(((Struct_140b15490_a1*)self)->velocityGain), _mm_set_ss(((Struct_140b15490_a1*)self)->timeStep));
     __m128 gravityVector = _mm_mul_ps(_mm_shuffle_ps(gravityStep, gravityStep, 0x00), self[0x10]);
-    void* unkE8 = ((Struct_140b15490_a1*)self)->unkE8;
+    void* unkE8 = ((Struct_140b15490_a1*)self)->characterProxy;
     vel = _mm_add_ps(gravityVector, *velIn);
     hkpCharacterProxy_setLinearVelocity(unkE8, &vel);
 
-    __m128 splatTimestep = _mm_set_ss(((Struct_140b15490_a1*)self)->unk114);
+    __m128 splatTimestep = _mm_set_ss(((Struct_140b15490_a1*)self)->timeStep);
     splatTimestep = _mm_shuffle_ps(splatTimestep, splatTimestep, 0x00);
-    __m128* proxyPosition = (__m128*)sub_140b9dd80((char*)((Struct_140b15490_a1*)self)->unkE8);
+    __m128* proxyPosition = (__m128*)sub_140b9dd80((char*)((Struct_140b15490_a1*)self)->characterProxy);
 
-    float dt = ((Struct_140b15490_a1*)self)->unk114;
+    float dt = ((Struct_140b15490_a1*)self)->timeStep;
     __m128 desiredPosition = _mm_add_ps(_mm_mul_ps(splatTimestep, vel), *proxyPosition);
     step.invDt = kFloat_1_copy10 / dt;
     step.dt = dt;
 
     Struct_140b15490_v11* worldNode = (Struct_140b15490_v11*)hkbContext_getWorld(context);
-    ((void (*)(void*, void*, void*))hkpCharacterProxy_integrate)(((Struct_140b15490_a1*)self)->unkE8, &step, &worldNode->unk20);
+    ((void (*)(void*, void*, void*))hkpCharacterProxy_integrate)(((Struct_140b15490_a1*)self)->characterProxy, &step, &worldNode->unk20);
 
     __m128* alignedOwnerBlock = hkbContext_getWorldUpWS(context);
-    char* result = sub_140b9dd80((char*)((Struct_140b15490_a1*)self)->unkE8);
+    char* result = sub_140b9dd80((char*)((Struct_140b15490_a1*)self)->characterProxy);
 
     __m128 upVector = *alignedOwnerBlock;
     __m128 c3 = kVec4_Zero;
@@ -87,7 +87,7 @@ extern "C" char* sub_140b15490(__m128* self /* src: GUESS (medium) */, Opaque_14
     desiredHeight = _mm_shuffle_ps(desiredHeight, desiredHeight, 0x00);
     __m128 remainingVelocity = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(desiredHeight, upVector), desiredPosition), newPlanePosition);
 
-    float b8 = ((Struct_140b15490_a1*)self)->unkB8;
+    float b8 = ((Struct_140b15490_a1*)self)->maxVelocity;
     float maxSpeedSquared = b8 * b8;
     self[0x10] = remainingVelocity;
 

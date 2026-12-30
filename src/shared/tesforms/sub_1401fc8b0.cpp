@@ -9,7 +9,7 @@ namespace {
 // Struct_1401fc8b0_nodeArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fc8b0_nodeArr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fc8b0_nodeArr) == 0x18, "Struct_1401fc8b0_nodeArr layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1401fc8b0_subArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fc8b0_subArr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fc8b0_subArr) == 0x18, "Struct_1401fc8b0_subArr layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1401fc8b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fc8b0_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fc8b0_self) == 0x8, "Struct_1401fc8b0_self layout");
 }
@@ -36,8 +36,8 @@ namespace {
 // Struct_1401fc8b0_nodeV: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fc8b0_nodeV {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* firstSubMap;                        // 30  src: GUESS (low)
+    void* secondSubMap;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fc8b0_nodeV) == 0x40, "Struct_1401fc8b0_nodeV layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1401fc8b0_subA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fc8b0_subA {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char tableBody[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fc8b0_subA) == 0x10, "Struct_1401fc8b0_subA layout");
 }
@@ -55,10 +55,10 @@ namespace {
 // Struct_1401fc8b0_subB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fc8b0_subB {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    long long unk10;                    // 10
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    long long freeCount;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    char* unk28;  // 28
+    char* entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fc8b0_subB) == 0x30, "Struct_1401fc8b0_subB layout");
 }
@@ -111,50 +111,50 @@ __forceinline void MMFree(void* p) {
 extern "C" void sub_1401fc8b0(clib::BSTScatterTableBody* self, Opaque_1401fc8b0_unused* unused /* src: GUESS (low) */, bool freeMem /* src: GUESS (high) */, Opaque_1401fc8b0_extra* extra /* src: GUESS (low) */) {
     Struct_1401fc8b0_nodeArr* nodeArr = (Struct_1401fc8b0_nodeArr*)*(char**)&self->entries;  // src: GUESS (medium) (backing array of NodeV entries)
     if (!nodeArr) {
-        *(long long*)((Struct_1401fc8b0_self*)self)->unk04 = 0;
+        *(long long*)((Struct_1401fc8b0_self*)self)->capacity = 0;
         *(int*)&self->good = 0;
         return;
     }
     unsigned count = self->capacity;  // src: GUESS (medium) (entry count)
     if (count) {
-        char** entry = (char**)&nodeArr->unk10;  // src: GUESS (medium) (stride-3 slot walker)
+        char** entry = (char**)&nodeArr->next;  // src: GUESS (medium) (stride-3 slot walker)
         do {
             --count;
             if (*entry) {
                 NodeV* nodeV = (NodeV*)entry[-1];  // src: GUESS (medium)
                 if (nodeV) {
                     BSContainer_ClearHashMap(nodeV, true);  // src: GUESS (low)
-                    NodeA* subA = (NodeA*)((Struct_1401fc8b0_nodeV*)nodeV)->unk30;  // src: GUESS (medium)
+                    NodeA* subA = (NodeA*)((Struct_1401fc8b0_nodeV*)nodeV)->firstSubMap;  // src: GUESS (medium)
                     if (subA) {
-                        BSTScatterTableBase_ClearEachImpl(((Struct_1401fc8b0_subA*)subA)->unk08, &extra, true);  // src: GUESS (low)
+                        BSTScatterTableBase_ClearEachImpl(((Struct_1401fc8b0_subA*)subA)->tableBody, &extra, true);  // src: GUESS (low)
                         delete subA;  // src: GUESS (low)
                     }
-                    NodeB* subB = (NodeB*)((Struct_1401fc8b0_nodeV*)nodeV)->unk38;  // src: GUESS (medium)
+                    NodeB* subB = (NodeB*)((Struct_1401fc8b0_nodeV*)nodeV)->secondSubMap;  // src: GUESS (medium)
                     if (subB) {
-                        Struct_1401fc8b0_subArr* subArr = (Struct_1401fc8b0_subArr*)((Struct_1401fc8b0_subB*)subB)->unk28;  // src: GUESS (medium)
+                        Struct_1401fc8b0_subArr* subArr = (Struct_1401fc8b0_subArr*)((Struct_1401fc8b0_subB*)subB)->entries;  // src: GUESS (medium)
                         if (subArr) {
-                            unsigned subCount = ((Struct_1401fc8b0_subB*)subB)->unk0C;  // src: GUESS (medium)
+                            unsigned subCount = ((Struct_1401fc8b0_subB*)subB)->capacity;  // src: GUESS (medium)
                             if (subCount) {
-                                char** subEntry = (char**)&subArr->unk10;  // src: GUESS (medium)
+                                char** subEntry = (char**)&subArr->next;  // src: GUESS (medium)
                                 do {
                                     --subCount;
                                     if (*subEntry) {
                                         NodeA* subNodeA = (NodeA*)subEntry[-1];  // src: GUESS (medium)
                                         if (subNodeA) {
-                                            BSTScatterTableBase_ClearEachImpl(((Struct_1401fc8b0_subA*)subNodeA)->unk08, &extra, true);  // src: GUESS (low)
+                                            BSTScatterTableBase_ClearEachImpl(((Struct_1401fc8b0_subA*)subNodeA)->tableBody, &extra, true);  // src: GUESS (low)
                                             delete subNodeA;  // src: GUESS (low)
                                         }
                                         *subEntry = 0;
                                     }
                                     subEntry += 3;
                                 } while (subCount);
-                                subArr = (Struct_1401fc8b0_subArr*)((Struct_1401fc8b0_subB*)subB)->unk28;
+                                subArr = (Struct_1401fc8b0_subArr*)((Struct_1401fc8b0_subB*)subB)->entries;
                             }
                             MMFree(subArr);
-                            ((Struct_1401fc8b0_subB*)subB)->unk28 = nullptr;
+                            ((Struct_1401fc8b0_subB*)subB)->entries = nullptr;
                         }
-                        ((Struct_1401fc8b0_subB*)subB)->unk0C = 0;
-                        ((Struct_1401fc8b0_subB*)subB)->unk10 = 0;
+                        ((Struct_1401fc8b0_subB*)subB)->capacity = 0;
+                        ((Struct_1401fc8b0_subB*)subB)->freeCount = 0;
                         delete subB;  // src: GUESS (low)
                     }
                     delete nodeV;  // src: GUESS (low)

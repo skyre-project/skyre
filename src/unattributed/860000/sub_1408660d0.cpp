@@ -7,8 +7,8 @@ namespace {
 // Struct_1408660d0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408660d0_node {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* mappedRef;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408660d0_node) == 0x18, "Struct_1408660d0_node layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1408660d0_walker: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408660d0_walker {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408660d0_walker) == 0x18, "Struct_1408660d0_walker layout");
 }
@@ -27,7 +27,7 @@ namespace {
 struct Struct_1408660d0_newRef {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408660d0_newRef) == 0xC, "Struct_1408660d0_newRef layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1408660d0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408660d0_prev {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408660d0_prev) == 0x18, "Struct_1408660d0_prev layout");
 }
@@ -44,10 +44,10 @@ static_assert(sizeof(Struct_1408660d0_prev) == 0x18, "Struct_1408660d0_prev layo
 namespace {
 // Struct_1408660d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408660d0_entry {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* mappedRef;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408660d0_entry) == 0x18, "Struct_1408660d0_entry layout");
 }
@@ -68,7 +68,7 @@ extern "C" unsigned int** sub_1408660d0(clib::BSTScatterTableBody* map /* src: G
     node = (Struct_1408660d0_node*)*iter;
     if (!node)
         goto LABEL_27;
-    entry = (Struct_1408660d0_entry*)*(unsigned int**)&node->unk10;
+    entry = (Struct_1408660d0_entry*)*(unsigned int**)&node->next;
     if (entry) {
         if ((unsigned int*)entry == (unsigned int*)map->sentinel) {
             // Key hashes to a different bucket head: relink predecessor chain.
@@ -76,35 +76,35 @@ extern "C" unsigned int** sub_1408660d0(clib::BSTScatterTableBody* map /* src: G
             bucketIndex = (unsigned long long)hash & (unsigned long long)(unsigned)(map->capacity - 1);
             prev = &((Struct_1408660d0_prev*)map->entries)[bucketIndex];
             if ((unsigned int*)prev != (unsigned int*)node) {
-                walker = (Struct_1408660d0_walker*)prev->unk10;
+                walker = (Struct_1408660d0_walker*)prev->next;
                 while ((unsigned int*)walker != (unsigned int*)node) {
                     prev = (Struct_1408660d0_prev*)walker;
-                    walker = (Struct_1408660d0_walker*)*(unsigned int**)&walker->unk10;
+                    walker = (Struct_1408660d0_walker*)*(unsigned int**)&walker->next;
                 }
-                prev->unk10 = map->sentinel;
+                prev->next = map->sentinel;
             }
             entry = (Struct_1408660d0_entry*)node;
         } else {
             // Copy the next entry's key and value into the current node, then release the old refs.
-            *(unsigned int*)node = entry->unk00;
-            oldRef = (NiRefObject*)*(volatile signed int**)&node->unk08;
-            newRef = (Struct_1408660d0_newRef*)entry->unk08;
+            *(unsigned int*)node = entry->key;
+            oldRef = (NiRefObject*)*(volatile signed int**)&node->mappedRef;
+            newRef = (Struct_1408660d0_newRef*)entry->mappedRef;
             if ((volatile signed int*)oldRef != &newRef->unk00) {
                 if (newRef)
-                    _InterlockedIncrement((volatile long*)&newRef->unk08);
-                *(volatile signed int**)&node->unk08 = &newRef->unk00;
+                    _InterlockedIncrement((volatile long*)&newRef->refCount);
+                *(volatile signed int**)&node->mappedRef = &newRef->unk00;
                 if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                     oldRef->DeleteThis();
             }
-            node->unk10 = entry->unk10;
+            node->next = entry->next;
             if ((unsigned int*)entry >= (unsigned int*)node)
                 goto LABEL_17;
         }
         ++node;
     LABEL_17:
         // Detach the consumed entry and release its ref.
-        entry->unk10 = 0;
-        releasedRef = (NiRefObject*)entry->unk08;
+        entry->next = 0;
+        releasedRef = (NiRefObject*)entry->mappedRef;
         if (releasedRef && _InterlockedExchangeAdd((volatile long*)&releasedRef->_refCount, -1) == 1)
             releasedRef->DeleteThis();
         ++*(int*)&map->free;
@@ -113,7 +113,7 @@ extern "C" unsigned int** sub_1408660d0(clib::BSTScatterTableBody* map /* src: G
     do {
         if ((unsigned int*)node >= (unsigned int*)iter[1])
             break;
-        if (node->unk10)
+        if (node->next)
             found = 1;
         else
             ++node;

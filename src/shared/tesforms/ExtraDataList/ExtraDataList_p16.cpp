@@ -62,7 +62,7 @@ namespace {
 // Struct_140167450_x_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140167450_x_el {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int formID;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -92,11 +92,11 @@ namespace {
 // Struct_140167450_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140167450_holder {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long storage;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 }
@@ -104,9 +104,9 @@ namespace {
 // Struct_140167450_holder2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140167450_holder2 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long entries;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 }
@@ -187,28 +187,28 @@ namespace {
 // Struct_14016b220_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016b220_holder {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long portalData;  // 10  src: GUESS (low)
 };
 }
 namespace {
 // Struct_14016b220_holder74: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016b220_holder74 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (low)
 };
 }
 namespace {
 // Struct_14016b220_linkedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b220_linkedRef {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14016b220_targetRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b220_targetRef {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 // Opaque_14016b220_result: an object the code only passes on; src: SHAPE (class not known)
@@ -217,18 +217,18 @@ namespace {
 // Struct_14016b220_extraSlots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016b220_extraSlots {
     unsigned char _pad_0[0x118];
-    void* unk118;                       // 118
-    void* unk120;                       // 120
+    void* firstRoom;                       // 118  src: GUESS (low)
+    void* secondRoom;                       // 120  src: GUESS (low)
 };
 }
 namespace {
 // Struct_14016b220_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016b220_obj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int primaryLink;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    char unk20;                         // 20
+    long long secondaryLink;                    // 18  src: GUESS (low)
+    char isDisabled;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 }
@@ -247,13 +247,13 @@ namespace {
 // Struct_14016b6e0_extraEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b6e0_extraEntry {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long roomData;  // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14016b6e0_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b6e0_cursor {
-    int unk00;  // 00
+    int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -261,17 +261,17 @@ struct Struct_14016b6e0_cursor {
 namespace {
 // Struct_14016b6e0_newOverflow: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b6e0_newOverflow {
-    int unk00;  // 00
+    int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14016b6e0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016b6e0_holder {
-    int unk00;  // 00
+    int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -460,15 +460,15 @@ TESObjectREFR* ExtraDataList::GetLinkedRef(BGSKeyword* key /* src: GUESS (low) *
     TESObjectREFR* result = 0;  // src: GUESS (medium) (resolved value, returned as the pointer) [retyped result -> TESObjectREFR: GUESS (confidence: low), read off the code]
     try {
         Struct_140167450_holder* holder = (Struct_140167450_holder*)self->GetExtraByType(0x50);  // src: GUESS (medium) (first pair-array table)
-        if (holder != 0 && holder->unk28 != 0) {
+        if (holder != 0 && holder->count != 0) {
             unsigned idx = 0;  // src: GUESS (medium) (scan index)
             do {
                 if (result != 0) break;
-                long long* arr = &holder->unk18;  // src: GUESS (medium) (pair-array storage)
-                if (holder->unk10 >= 0) arr = *(long long**)arr;
+                long long* arr = &holder->storage;  // src: GUESS (medium) (pair-array storage)
+                if (holder->capacity >= 0) arr = *(long long**)arr;
                 if (arr[(unsigned long long)idx * 2] == (long long)key) {
-                    long long* arr2 = &holder->unk18;  // src: GUESS (medium) (pair-array storage)
-                    if (holder->unk10 >= 0) arr2 = *(long long**)arr2;
+                    long long* arr2 = &holder->storage;  // src: GUESS (medium) (pair-array storage)
+                    if (holder->capacity >= 0) arr2 = *(long long**)arr2;
                     result = (TESObjectREFR*)arr2[(unsigned long long)idx * 2 + 1];
                     if (result == 0) {
                         BSReadWriteLock_LockForRead(lock);
@@ -479,27 +479,27 @@ TESObjectREFR* ExtraDataList::GetLinkedRef(BGSKeyword* key /* src: GUESS (low) *
                         if (hasPresence != 0) {
                             Struct_140167450_holder2* holder2 = (Struct_140167450_holder2*)self->GetExtraByType(0x30);  // src: GUESS (medium) (second pair-array table)
                             result = 0;
-                            if ((int)holder2->unk20 != 0) {
+                            if ((int)holder2->count != 0) {
                                 unsigned idx2 = 0;  // src: GUESS (medium) (fallback scan index)
                                 do {
-                                    long long* b = &holder2->unk10;  // src: GUESS (medium) (fallback pair storage)
-                                    if (holder2->unk20 > 1) b = *(long long**)b;
+                                    long long* b = &holder2->entries;  // src: GUESS (medium) (fallback pair storage)
+                                    if (holder2->count > 1) b = *(long long**)b;
                                     result = 0;
                                     if (b[(unsigned long long)idx2 * 2] == (long long)key) {
                                         TESForm* form = (TESForm*)TESForm_GetFormByNumericID(  // src: GUESS (medium) (form resolved from the stored id)
-                                            *(unsigned*)&((Struct_140167450_x_el*)b)[(unsigned long long)idx2].unk08);
+                                            *(unsigned*)&((Struct_140167450_x_el*)b)[(unsigned long long)idx2].formID);
                                         if (form != 0)
                                             result = form->AsReference2();
                                         break;
                                     }
                                     ++idx2;
-                                } while (idx2 < holder2->unk20);
+                                } while (idx2 < holder2->count);
                             }
                         }
                     }
                 }
                 ++idx;
-            } while (idx < (unsigned int)holder->unk28);
+            } while (idx < (unsigned int)holder->count);
         }
     } catch (...) { throw; }
     if (lock != 0) BSReadWriteLock_UnlockForRead(lock);
@@ -656,7 +656,7 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
     Struct_14016b220_extraSlots* extraSlots = 0;  // src: GUESS (medium) -- holder 0x74 payload, receives resolved target
     if (*formValue != ((*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull))) {
         Struct_14016b220_holder* holder = (Struct_14016b220_holder*)((BaseExtraList*)this)->GetExtraByType(0x73);  // src: GUESS (low)
-        if (holder == 0 || holder->unk10 == 0) {
+        if (holder == 0 || holder->portalData == 0) {
             s64* node = (s64*)MMAlloc(8);
             s64* arg = 0;
             if (node != 0) {
@@ -667,11 +667,11 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
         }
     }
     Struct_14016b220_holder* holder73 = (Struct_14016b220_holder*)((BaseExtraList*)this)->GetExtraByType(0x73);  // src: GUESS (medium)
-    if (holder73 != 0 && holder73->unk10 != 0)
-        *(unsigned*)(holder73->unk10 + (long long)slotIndex * 4) = *formValue;
+    if (holder73 != 0 && holder73->portalData != 0)
+        *(unsigned*)(holder73->portalData + (long long)slotIndex * 4) = *formValue;
 
     Struct_14016b220_holder74* holder74 = (Struct_14016b220_holder74*)((BaseExtraList*)this)->GetExtraByType(0x74);  // src: GUESS (medium)
-    if (holder74 != 0) extraSlots = (Struct_14016b220_extraSlots*)*(void***)&holder74->unk10;
+    if (holder74 != 0) extraSlots = (Struct_14016b220_extraSlots*)*(void***)&holder74->payload;
 
     Struct_14016b220_linkedRef* linkedRef = 0;  // src: GUESS (medium) -- ref resolved from formValue
     BSPointerHandleManagerInterface_GetSmartPointer(formValue, (long long*)&linkedRef);
@@ -680,13 +680,13 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
         resolved = ((*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull));
     } else {
         resolved = 0;
-        BSExtraData* holder77 = ((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(&linkedRef->unk70, 0x77);  // src: GUESS (low)
+        BSExtraData* holder77 = ((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(&linkedRef->extraList, 0x77);  // src: GUESS (low)
         if (holder77 != 0) {
-            Struct_14016b220_holder* holder75 = (Struct_14016b220_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(&linkedRef->unk70, 0 /*0x75?*/);  // src: GUESS (low)
+            Struct_14016b220_holder* holder75 = (Struct_14016b220_holder*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(&linkedRef->extraList, 0 /*0x75?*/);  // src: GUESS (low)
             if (holder75 != 0) {
-                Struct_14016b220_obj* obj = (Struct_14016b220_obj*)holder75->unk10;  // src: GUESS (low)
-                if (obj->unk20 == 0 &&
-                    (obj->unk18 != 0 || obj->unk10 != 0)) {
+                Struct_14016b220_obj* obj = (Struct_14016b220_obj*)holder75->portalData;  // src: GUESS (low)
+                if (obj->isDisabled == 0 &&
+                    (obj->secondaryLink != 0 || obj->primaryLink != 0)) {
                     // ONE object (retail rsp0-0x1068): tmp2 (+0x0) followed by the 0x1020 scratch table (+0x8,
                     // rsp0-0x1060); sub_14017e9b0 uses it through r8 to +0x1028
                     struct {
@@ -697,8 +697,8 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
                     char(&tmp2)[8] = st.tmp2;
                     char tmp1[8];
                     memset(scratch, 0, 0x1020);
-                    ((Struct_14016b220_holder74*)scratch)->unk10 = &g_ExtraDataList_data;
-                    unsigned* got = (unsigned*)TESObjectREFR_ResolveEnableState(tmp1, (long long)&linkedRef->unk70, &st);
+                    ((Struct_14016b220_holder74*)scratch)->payload = &g_ExtraDataList_data;
+                    unsigned* got = (unsigned*)TESObjectREFR_ResolveEnableState(tmp1, (long long)&linkedRef->extraList, &st);
                     resolved = *got;
                     BSTStaticHashMap_BSPointerHandle_TESObjectREFR_bool_256_dtor(scratch);
                 }
@@ -714,15 +714,15 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
     BSPointerHandleManagerInterface_GetSmartPointer(&holderVal, (long long*)&targetRef);
     Opaque_14016b220_result* result = 0;  // src: GUESS (medium)
     if (targetRef != 0) {
-        Struct_14016b220_holder74* holder75b = (Struct_14016b220_holder74*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(&targetRef->unk70, 0x75);  // src: GUESS (low)
-        if (holder75b != 0) result = (Opaque_14016b220_result*)holder75b->unk10;
+        Struct_14016b220_holder74* holder75b = (Struct_14016b220_holder74*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(&targetRef->extraList, 0x75);  // src: GUESS (low)
+        if (holder75b != 0) result = (Opaque_14016b220_result*)holder75b->payload;
     }
 
     if (extraSlots != 0) {
         if (slotIndex == 0)
-            extraSlots->unk118 = result;
+            extraSlots->firstRoom = result;
         else if (slotIndex == 1)
-            extraSlots->unk120 = result;
+            extraSlots->secondRoom = result;
     }
 
     if (targetRef != 0) niRelease((long long)targetRef);
@@ -736,7 +736,7 @@ void ExtraDataList::AddRoomLinkedPortalRef(int* value /* src: GUESS (high) */, l
     TagScope tag(0x61);
 
     Struct_14016b6e0_extraEntry* extraEntry = (Struct_14016b6e0_extraEntry*)self->GetExtraByType(0x77);  // src: GUESS (medium) 0x77 extra entry
-    if ((extraEntry == 0 || extraEntry->unk10 == 0) && *value != 0) {
+    if ((extraEntry == 0 || extraEntry->roomData == 0) && *value != 0) {
         int* newHolder = (int*)MMAlloc(0x38);  // src: GUESS (medium) holder allocation
         int* newHolderOrNull = 0;  // src: GUESS (medium) passed to SetExtraRoomRefData
         if (newHolder != 0) {
@@ -757,30 +757,30 @@ void ExtraDataList::AddRoomLinkedPortalRef(int* value /* src: GUESS (high) */, l
     }
 
     extraEntry = (Struct_14016b6e0_extraEntry*)self->GetExtraByType(0x77);
-    Struct_14016b6e0_holder* holder = (Struct_14016b6e0_holder*)(extraEntry ? (int*)extraEntry->unk10 : 0);  // src: GUESS (medium) value set head
+    Struct_14016b6e0_holder* holder = (Struct_14016b6e0_holder*)(extraEntry ? (int*)extraEntry->roomData : 0);  // src: GUESS (medium) value set head
     if (holder != 0) {
-        Struct_14016b6e0_cursor* cursor = (Struct_14016b6e0_cursor*)&holder->unk00;  // src: GUESS (medium) walks the overflow list
+        Struct_14016b6e0_cursor* cursor = (Struct_14016b6e0_cursor*)&holder->handle;  // src: GUESS (medium) walks the overflow list
         do {
-            if (cursor->unk00 == *value) return;
+            if (cursor->handle == *value) return;
             cursor = (Struct_14016b6e0_cursor*)cursor->next;
         } while (cursor != 0);
     }
     int incoming = *value;  // src: GUESS (medium) value to insert
     if (incoming != 0) {
-        if (holder->unk00 != 0) {
+        if (holder->handle != 0) {
             int* overflowNode = (int*)MMAlloc(0x10);  // src: GUESS (medium) overflow list node
             Struct_14016b6e0_newOverflow* newOverflow = 0;  // src: GUESS (medium) node to link in
             if (overflowNode != 0) {
-                *overflowNode = holder->unk00;
+                *overflowNode = holder->handle;
                 overflowNode[2] = 0;
                 overflowNode[3] = 0;
                 newOverflow = (Struct_14016b6e0_newOverflow*)overflowNode;
             }
-            newOverflow->unk08 = holder->unk08;
-            *(int**)&holder->unk08 = &newOverflow->unk00;
+            newOverflow->next = holder->next;
+            *(int**)&holder->next = &newOverflow->handle;
             incoming = *value;
         }
-        holder->unk00 = incoming;
+        holder->handle = incoming;
     }
 }
 

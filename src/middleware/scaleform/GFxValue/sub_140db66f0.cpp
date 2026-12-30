@@ -16,7 +16,7 @@ namespace {
 // Struct_140db66f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db66f0_a2 {
     unsigned char _pad_0[0x280];
-    long long unk280;  // 280
+    long long protoName;  // 280  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db66f0_a2) == 0x288, "Struct_140db66f0_a2 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140db66f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db66f0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db66f0_v8) == 0x14, "Struct_140db66f0_v8 layout");
 }
@@ -142,12 +142,12 @@ extern "C" GASFunctionRef* sub_140db66f0(GASFunctionRef* functionRef, Struct_140
         if (pthis->pProto == 0) {
             unsigned char mode = 3;
             memberValue.type = 0xA;
-            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, &object->unk280, (char*)&memberValue,
+            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, &object->protoName, (char*)&memberValue,
                                    &mode);
             GASValue_dtor((char*)&memberValue);
         }
         if (prototype)
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
+            prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFF;
         release(pthis->pProto);
         pthis->pProto = (unsigned long long)prototype;
         pthis->unk88 = 0;

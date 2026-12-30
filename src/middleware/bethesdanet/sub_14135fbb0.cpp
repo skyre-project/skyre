@@ -8,8 +8,8 @@
 namespace {
 // Struct_14135fbb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135fbb0_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* product;                        // 00  src: GUESS (medium)
+    void* platform;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135fbb0_a2) == 0x10, "Struct_14135fbb0_a2 layout");
 }
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_14135fbb0_a2) == 0x10, "Struct_14135fbb0_a2 layout")
 namespace {
 // Struct_14135fbb0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135fbb0_a3 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* callback;                        // 00  src: GUESS (medium)
+    void* destroyFn;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135fbb0_a3) == 0x10, "Struct_14135fbb0_a3 layout");
 }
@@ -27,9 +27,9 @@ namespace {
 // Struct_14135fbb0_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135fbb0_rbx {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
-    void* unk2B8;                       // 2B8
-    unsigned char unk2C0;               // 2C0
+    unsigned char errorDetail[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* errorDetailLength;                       // 2B8  src: GUESS (low)
+    unsigned char errorDetailChars;               // 2C0  src: GUESS (low)
     unsigned char _pad_2C1[0x7];
 };
 static_assert(sizeof(Struct_14135fbb0_rbx) == 0x2C8, "Struct_14135fbb0_rbx layout");
@@ -38,11 +38,11 @@ static_assert(sizeof(Struct_14135fbb0_rbx) == 0x2C8, "Struct_14135fbb0_rbx layou
 namespace {
 // Struct_14135fbb0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135fbb0_v6 {
-    void* unk00;  // 00
+    void* begin;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacityEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135fbb0_v6) == 0x28, "Struct_14135fbb0_v6 layout");
 }
@@ -77,21 +77,21 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
     acceptType[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
     acceptType[2] = self;
     Struct_14135fbb0_v6* url = (Struct_14135fbb0_v6*)((char* (*)(void*, const char*))bnet_Url_ctor)(destination, str_ugcmodsV2Categories);
-    bnet_Url_AppendParameter(destination, str_product, object->unk00);
+    bnet_Url_AppendParameter(destination, str_product, object->product);
     if (((char*)object)[0x10]) {
-        unsigned long long platformName = GetPlatformName_d2850(object->unk08);
+        unsigned long long platformName = GetPlatformName_d2850(object->platform);
         bnet_Url_AppendParameter(destination, str_countsPlatform, (void*)platformName);
     }
-    void* unk00 = url->unk00;
-    if (url->unk10 == url->unk00)
-        unk00 = &url->unk20;
+    void* unk00 = url->begin;
+    if (url->capacityEnd == url->begin)
+        unk00 = &url->inlineBuffer;
     bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
     self->unk00 = bnet_Mods_ListCategoriesRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-    self->unk23028 = callbackRef->unk00;
-    self->unk23030 = callbackRef->unk08;
-    callbackRef->unk00 = 0;
-    callbackRef->unk08 = 0;
+    self->unk23028 = callbackRef->callback;
+    self->unk23030 = callbackRef->destroyFn;
+    callbackRef->callback = 0;
+    callbackRef->destroyFn = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_5ff40((char*)self);
     acceptType[0] = wstr_ApplicationJson;
@@ -103,14 +103,14 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
     }
     self->unk00 = DAT_141af6590;
     bnet_Request_AddStandardHeaders(self);
-    if (bnet_IsNullOrEmpty((char*)object->unk00)) {
+    if (bnet_IsNullOrEmpty((char*)object->product)) {
         *(unsigned long long*)&self->unk23038 = 0x1000000000001ULL;
         Struct_14135fbb0_rbx* rbx = (Struct_14135fbb0_rbx*)self->unk23028;
-        if (rbx->unk2B8 == 0) {
-            rbx->unk2B8 = 0;
-            rbx->unk2C0 = 0;
+        if (rbx->errorDetailLength == 0) {
+            rbx->errorDetailLength = 0;
+            rbx->errorDetailChars = 0;
             unsigned long long n = bnet_StringLength(str_InvalidProduct);
-            FixedString_Append_8baf0((char*)&rbx->unk2B0, str_InvalidProduct, n);
+            FixedString_Append_8baf0((char*)&rbx->errorDetail, str_InvalidProduct, n);
         }
     }
     return (char*)self;

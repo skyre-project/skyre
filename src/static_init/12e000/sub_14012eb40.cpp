@@ -8,7 +8,7 @@ namespace {
 // Struct_14012eb40_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012eb40_arr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlocks[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012eb40_arr) == 0x10, "Struct_14012eb40_arr layout");
 }
@@ -21,10 +21,10 @@ struct Struct_14012eb40_a1 {
     unsigned char _pad_C0[0xB0];
     void* unk170;                       // 170
     unsigned char _pad_178[0xB0];
-    unsigned char unk228[0x100];        // 228  src: SHAPE (embedded object: address only)
-    char* unk328;                       // 328
+    unsigned char text[0x100];        // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* entries;                       // 328  src: GUESS (medium)
     unsigned char _pad_330[0x8];
-    unsigned int unk338;                // 338
+    unsigned int entryCount;                // 338  src: GUESS (medium)
     unsigned char _pad_33C[0x4];
 };
 static_assert(sizeof(Struct_14012eb40_a1) == 0x340, "Struct_14012eb40_a1 layout");
@@ -38,11 +38,11 @@ extern "C" void UI_Text_dtor_f4d50(char* self) noexcept;  // 1415f4d50
 
 extern "C" char* sub_14012eb40(UI_image* self /* src: GUESS (medium) */) {
     try {
-        Struct_14012eb40_arr* arr = (Struct_14012eb40_arr*)((Struct_14012eb40_a1*)self)->unk328;
+        Struct_14012eb40_arr* arr = (Struct_14012eb40_arr*)((Struct_14012eb40_a1*)self)->entries;
         if (arr) {
-            unsigned n = *(unsigned*)&((Struct_14012eb40_a1*)self)->unk338;
+            unsigned n = *(unsigned*)&((Struct_14012eb40_a1*)self)->entryCount;
             if (n) {
-                char* p = (char*)&arr->unk08;
+                char* p = (char*)&arr->controlBlocks;
                 unsigned long long i = n;
                 do {
                     void* q = *(void**)p;
@@ -52,11 +52,11 @@ extern "C" char* sub_14012eb40(UI_image* self /* src: GUESS (medium) */) {
                     --i;
                 } while (i);
             }
-            BSTArrayHeapAllocator_Deallocate((void**)&((Struct_14012eb40_a1*)self)->unk328);
-            *(unsigned*)&((Struct_14012eb40_a1*)self)->unk338 = 0;
+            BSTArrayHeapAllocator_Deallocate((void**)&((Struct_14012eb40_a1*)self)->entries);
+            *(unsigned*)&((Struct_14012eb40_a1*)self)->entryCount = 0;
         }
-        ReleaseEntryArray_0bf00((char*)&((Struct_14012eb40_a1*)self)->unk328);
-        UI_Text_dtor_f4d50((char*)((Struct_14012eb40_a1*)self)->unk228);
+        ReleaseEntryArray_0bf00((char*)&((Struct_14012eb40_a1*)self)->entries);
+        UI_Text_dtor_f4d50((char*)((Struct_14012eb40_a1*)self)->text);
         ((Struct_14012eb40_a1*)self)->unk170 = (void*)UI_image_vftable;
         ((UI_element*)&((Struct_14012eb40_a1*)self)->unk170)->UI_element::Destruct();
         ((Struct_14012eb40_a1*)self)->unkB8 = (void*)UI_image_vftable;

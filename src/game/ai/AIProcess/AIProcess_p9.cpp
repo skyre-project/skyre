@@ -44,7 +44,7 @@ namespace {
 // Struct_140723b60_g_pPlayer: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140723b60_g_pPlayer {
     unsigned char _pad_0[0x8D8];
-    unsigned int unk8D8;  // 8D8
+    unsigned int grabbedObject;  // 8D8  src: GUESS (low) (field of PlayerCharacter)
 };
 }
 extern "C" void AIProcess_AddToProcedureIndexRunning(AIProcess*, Actor*, int);  // 1406e9b70
@@ -57,9 +57,9 @@ namespace {
 // Struct_140723b60_pathObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140723b60_pathObj {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140723b60_pathObj) == 0x128, "Struct_140723b60_pathObj layout");
@@ -79,14 +79,14 @@ namespace {
 struct Struct_140723b60_proxy {
     void* unk00;  // 00
     unsigned char _pad_8[0x1D8];
-    unsigned char unk1E0[0x18];         // 1E0
+    unsigned char context[0x18];         // 1E0  src: GUESS (low) (field of bhkCharacterController)
     void* world;                       // 1F8  src: GUESS (low)
     unsigned char _pad_200[0x18];
-    unsigned int unk218;                // 218
-    unsigned int unk21C;                // 21C
+    unsigned int flags;                // 218  src: GUESS (low) (field of bhkCharacterController)
+    unsigned int wantState;                // 21C  src: GUESS (low) (field of bhkCharacterController)
     unsigned char _pad_220[0x20];
-    float unk240;                       // 240
-    unsigned int unk244;                // 244
+    float fallStartHeight;                       // 240  src: GUESS (low) (field of bhkCharacterController)
+    unsigned int fallTime;                // 244  src: GUESS (low) (field of bhkCharacterController)
 };
 static_assert(sizeof(Struct_140723b60_proxy) == 0x248, "Struct_140723b60_proxy layout");
 }
@@ -398,7 +398,7 @@ void AIProcess::UpdateKnockState(Actor* actor /* src: GUESS (medium) */) {
     LABEL_26: {
         if (actor->IsDead(0) ||
             *(int*)&actor->boolBits < 0) goto sub_timer;
-        unsigned playerHandle = ((Struct_140723b60_g_pPlayer*)(*(char**)g_pPlayer))->unk8D8;  // src: GUESS (confidence: medium)
+        unsigned playerHandle = ((Struct_140723b60_g_pPlayer*)(*(char**)g_pPlayer))->grabbedObject;  // src: GUESS (confidence: medium)
         if (*actor->GetHandle((unsigned*)handle) == playerHandle) goto sub_timer;
         if (!Actor_IsRagdollAtRest(actor) && ((MiddleHighProcessData*)this->middleHigh)->explosionKnockStateExplodeDownTime > 0.0f) goto sub_timer;
         if (TaskQueueInterface_ShouldUseTaskQueue())
@@ -421,7 +421,7 @@ void AIProcess::UpdateKnockState(Actor* actor /* src: GUESS (medium) */) {
                 Struct_140723b60_pathObj* pathObj = (Struct_140723b60_pathObj*)Actor_GetObjectByName((char*)actor, refA, *(void**)tmp);  // src: GUESS (low)
                 if (pathObj) {
                     bhkCharacterController* navData = 0;  // src: GUESS (low)
-                    float* origin = pathObj->unk122 ? *(float**)pathObj->unk118 : nullptr;  // src: GUESS (low)
+                    float* origin = pathObj->childCount ? *(float**)pathObj->children : nullptr;  // src: GUESS (low)
                     tmp = (NiObjectNET*)((char* (*)())FixedStrings_GetSingleton)();
                     float* target = (float*)Actor_GetObjectByName((char*)actor, origin, tmp->name.data);  // src: GUESS (low)
                     if (target ||
@@ -472,15 +472,15 @@ LABEL_34: {
         if (animData) animData->ToggleCompositeEffect(1, 0);
         Struct_140723b60_proxy* proxy = (Struct_140723b60_proxy*)Actor_GetCharController((char*)actor);  // src: GUESS (medium)
         if (proxy) {
-            proxy->unk21C = 2;
+            proxy->wantState = 2;
             bhkCharacterController_SwitchState((char*)proxy);
             Struct_140723b60_vtblPtr* vtblPtr = (Struct_140723b60_vtblPtr*)proxy->unk00;  // src: GUESS (low)
-            proxy->unk218 &= ~0x100u;
-            proxy->unk244 = 0;
+            proxy->flags &= ~0x100u;
+            proxy->fallTime = 0;
             ((void (*)(char*, float*, long long))(*(const bhkCharacterController_vtbl**)((char*)proxy))->GetPositionImpl)((char*)proxy, dir, 1);  // class: GUESS (confidence: medium) (read, not recorded)
             Opaque_140723b60_world* world = (Opaque_140723b60_world*)proxy->world;  // src: GUESS (low)
-            proxy->unk240 = dir[2] * 69.991249f;
-            unsigned idx = hkpCharacterContext_getState((char*)&proxy->unk1E0);  // src: GUESS (low)
+            proxy->fallStartHeight = dir[2] * 69.991249f;
+            unsigned idx = hkpCharacterContext_getState((char*)&proxy->context);  // src: GUESS (low)
             char* obj = hkpCharacterStateManager_getState((char*)world, idx);  // src: GUESS (low)
             ((void (*)(char*, char*))(*(const bhkCharacterState_vtbl**)obj)->Update_8)(obj, (char*)proxy);  // class: GUESS (confidence: medium) (read, not recorded)
         }

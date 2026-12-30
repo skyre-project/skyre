@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_141313750_a2) == 0x3C8, "Struct_141313750_a2 layout"
 namespace {
 // Struct_141313750_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141313750_v4 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long chars;           // 00  src: GUESS (low)
+    unsigned int length;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141313750_v4) == 0x10, "Struct_141313750_v4 layout");
@@ -45,8 +45,8 @@ extern "C" void* sub_141313750(Struct_141313750_a1* self, Struct_141313750_a2* o
         unsigned long long z = 0;
         self->unk00 = object->unk10;
         Struct_141313750_v4* unk08 = (Struct_141313750_v4*)&self->unk08;
-        unk08->unk00 = z;
-        unk08->unk08 = z;
+        unk08->chars = z;
+        unk08->length = z;
         BSString_Set_0d710((BSStr*)unk08, (const char*)&object->unk3C0, 0);
         self->unk18 = object->unk360;
         self->unk20 = z;

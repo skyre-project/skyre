@@ -8,8 +8,8 @@ namespace {
 // Struct_1409933a0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409933a0_base {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0xC];           // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk84[0x4];           // 84  src: SHAPE (embedded object: address only)
+    unsigned char maxExtent[0xC];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char minExtent[0x4];           // 84  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409933a0_base) == 0x88, "Struct_1409933a0_base layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_1409933a0_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409933a0_DAT_143230778 {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0xC];  // +54
-    char* unk60;  // 60
+    unsigned char position[0xC];  // +54  src: GUESS (medium)
+    char* parentCell;  // 60  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_1409933a0_DAT_143230778) == 0x68, "Struct_1409933a0_DAT_143230778 layout");
 }
@@ -73,10 +73,10 @@ extern "C" void sub_1409933a0(Struct_1409933a0_a1* self /* src: GUESS (medium) *
         LocalMapCamera* unk302A0 = (LocalMapCamera*)&self->unk302A0;
         LocalMapCamera_Reset((char*)unk302A0);
         if (isEnabled) {
-            LocalMapCamera_SetInitialPosition((char*)unk302A0, (char*)&((Struct_1409933a0_DAT_143230778*)g_pPlayer)->unk54[0]);
+            LocalMapCamera_SetInitialPosition((char*)unk302A0, (char*)&((Struct_1409933a0_DAT_143230778*)g_pPlayer)->position[0]);
             Struct_1409933a0_base* base = (Struct_1409933a0_base*)((Struct_1409933a0_DAT_1432303b8*)g_tes)->unk2B8;
-            LocalMapCamera_SetExtents((char*)unk302A0, (char*)&base->unk78, (char*)&base->unk84);
-            char* unk60 = ((Struct_1409933a0_DAT_143230778*)g_pPlayer)->unk60;
+            LocalMapCamera_SetExtents((char*)unk302A0, (char*)&base->maxExtent, (char*)&base->minExtent);
+            char* unk60 = ((Struct_1409933a0_DAT_143230778*)g_pPlayer)->parentCell;
             if (unk60) {
                 float loadedDataFloat = TESObjectCELL_GetNorthRotation(unk60);
                 unk302A0->SetZRotation(-loadedDataFloat);

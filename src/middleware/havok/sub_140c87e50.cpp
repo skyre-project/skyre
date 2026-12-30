@@ -9,7 +9,7 @@ namespace {
 // Struct_140c87e50_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c87e50_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c87e50_a3) == 0x14, "Struct_140c87e50_a3 layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_140c87e50_a3) == 0x14, "Struct_140c87e50_a3 layout")
 namespace {
 // Struct_140c87e50_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c87e50_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c87e50_cur) == 0x18, "Struct_140c87e50_cur layout");
 }
@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_140c87e50_cur) == 0x18, "Struct_140c87e50_cur layout
 namespace {
 // Struct_140c87e50_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c87e50_curEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c87e50_curEnd) == 0x18, "Struct_140c87e50_curEnd layout");
 }
@@ -42,7 +42,7 @@ struct Struct_140c87e50_msShape {
     unsigned char _pad_0[0x20];
     int numSpheres;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char spheres[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c87e50_msShape) == 0x38, "Struct_140c87e50_msShape layout");
 }
@@ -61,9 +61,9 @@ namespace {
 // Struct_140c87e50_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c87e50_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c87e50_tls) == 0x20, "Struct_140c87e50_tls layout");
 }
@@ -72,9 +72,9 @@ namespace {
 // Struct_140c87e50_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c87e50_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c87e50_tlsEnd) == 0x20, "Struct_140c87e50_tlsEnd layout");
 }
@@ -104,11 +104,11 @@ struct ContactEvent {
 
 extern "C" void sub_140c87e50(Struct_140c87e50_a1* multiSphere /* src: GUESS (medium) */, __m128** triBody /* src: GUESS (medium) */, Struct_140c87e50_a3* input /* src: GUESS (medium) */, void* collector /* src: GUESS (medium) */) {
     Struct_140c87e50_tls* tls = (Struct_140c87e50_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c87e50_cur* cur = (Struct_140c87e50_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtMultiSphereTriangle;
-        cur->unk08 = __rdtsc();
-        tls->unk08 = (uint64_t)&cur->unk10;
+    Struct_140c87e50_cur* cur = (Struct_140c87e50_cur*)tls->streamCursor;
+    if ((uint64_t)cur < tls->streamEnd) {
+        cur->timerName = str_TtMultiSphereTriangle;
+        cur->timeStamp = __rdtsc();
+        tls->streamCursor = (uint64_t)&cur->nextCommand;
     }
 
     __m128* triTransform = triBody[2];
@@ -136,7 +136,7 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* multiSphere /* src: GUESS (me
     } while (i >= 0);
 
     __m128* msTransform = (__m128*)multiSphere->msTransform;
-    __m128* spheresSrc = (__m128*)&msShape->unk30;
+    __m128* spheresSrc = (__m128*)&msShape->spheres;
     intptr_t numSpheres = msShape->numSpheres;
     __m128 transformedSpheres[8];
 
@@ -168,7 +168,7 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* multiSphere /* src: GUESS (me
             HitOut hit;
             hkpCollideTriangleUtil_closestPointTriangle(curSphere, transformedTri, triFeature, &hit.normal, nullptr);
             float dist = hit.dist;
-            if (dist < radiusSum + input->unk10) {
+            if (dist < radiusSum + input->tolerance) {
                 __m128 triRadius = _mm_load_ss(&triShape[2].m128_f32[0]);
                 __m128 dVec = _mm_sub_ss(triRadius, _mm_set_ss(dist));
                 ContactEvent ev;
@@ -190,10 +190,10 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* multiSphere /* src: GUESS (me
     }
 
     Struct_140c87e50_tlsEnd* tlsEnd = (Struct_140c87e50_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c87e50_curEnd* curEnd = (Struct_140c87e50_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
-        curEnd->unk00 = str_Et;
-        curEnd->unk08 = __rdtsc();
-        tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
+    Struct_140c87e50_curEnd* curEnd = (Struct_140c87e50_curEnd*)tlsEnd->streamCursor;
+    if ((uint64_t)curEnd < tlsEnd->streamEnd) {
+        curEnd->timerName = str_Et;
+        curEnd->timeStamp = __rdtsc();
+        tlsEnd->streamCursor = (uint64_t)&curEnd->nextCommand;
     }
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_14136c1e0_v9_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136c1e0_v9_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char destroyFn[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136c1e0_v9_2) == 0x90, "Struct_14136c1e0_v9_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14136c1e0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136c1e0_v7 {
     unsigned char _pad_0[0xED0];
-    unsigned char unkED0[0x5A8];        // ED0  src: SHAPE (embedded object: address only)
+    unsigned char mediaInfo[0x5A8];        // ED0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk1478;         // 1478
     unsigned long long unk1480;         // 1480
     unsigned long long unk1488;         // 1488
@@ -35,7 +35,7 @@ struct Struct_14136c1e0_v9 {
     unsigned char _pad_0[0x80];
     char* collectionRecord;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char hasResponse;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14136c1e0_v9) == 0x4D0, "Struct_14136c1e0_v9 layout");
@@ -92,8 +92,8 @@ extern "C" uint64_t* sub_14136c1e0(unsigned long long* self /* src: GUESS (mediu
         Struct_14136c1e0_v7* collectionRecord = (Struct_14136c1e0_v7*)g_bnet_ModDetails_dtor_pItem(0x2B40);
         memset(collectionRecord, 0, 0x2B40);
         bnet_Mods_CollectionInfo_ctor((char*)collectionRecord);
-        memset(&collectionRecord->unkED0, 0, 0x5A8);
-        bnet_Mods_MediaInfo_ctor((char*)&collectionRecord->unkED0);
+        memset(&collectionRecord->mediaInfo, 0, 0x5A8);
+        bnet_Mods_MediaInfo_ctor((char*)&collectionRecord->mediaInfo);
         collectionRecord->unk1478 = 0;
         collectionRecord->unk1480 = 0;
         collectionRecord->unk1488 = 0;
@@ -133,8 +133,8 @@ extern "C" uint64_t* sub_14136c1e0(unsigned long long* self /* src: GUESS (mediu
                 uptr.deleter = nullptr;
             } else {
                 Struct_14136c1e0_v9* targetState = (Struct_14136c1e0_v9*)self[0x4605];
-                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136c1e0_v9_2*)targetState)->unk88;
-                *(void* (**)(char*))((Struct_14136c1e0_v9_2*)targetState)->unk88 = &bnet_Mods_DeleteCollectionResponse;
+                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136c1e0_v9_2*)targetState)->destroyFn;
+                *(void* (**)(char*))((Struct_14136c1e0_v9_2*)targetState)->destroyFn = &bnet_Mods_DeleteCollectionResponse;
                 uptr.deleter = oldDel;
                 char* oldPtr = targetState->collectionRecord;
                 targetState->collectionRecord = (char*)collectionRecord;
@@ -142,7 +142,7 @@ extern "C" uint64_t* sub_14136c1e0(unsigned long long* self /* src: GUESS (mediu
                 if (oldDel) {
                     oldDel(oldPtr);
                 }
-                targetState->unk4C8 = 1;
+                targetState->hasResponse = 1;
                 *(long long*)(self[0x4605] + 0x90) = mappedError;
                 uint64_t resultObject = self[0x4605];
                 self[0x4605] = 0;

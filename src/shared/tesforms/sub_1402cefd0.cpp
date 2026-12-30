@@ -17,7 +17,7 @@ namespace {
 // Struct_1402cefd0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402cefd0_cur {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cefd0_cur) == 0x10, "Struct_1402cefd0_cur layout");
 }
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_1402cefd0_ownerRef_unk00) == 0x138, "Struct_1402cefd
 namespace {
 // Struct_1402cefd0_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cefd0_ownerRef {
-    Struct_1402cefd0_ownerRef_unk00* unk00;  // 00
+    Struct_1402cefd0_ownerRef_unk00* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cefd0_ownerRef) == 0x8, "Struct_1402cefd0_ownerRef layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_1402cefd0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cefd0_container {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* entryArray;  // 20  src: GUESS (low)
 };
@@ -67,9 +67,9 @@ static_assert(sizeof(Struct_1402cefd0_container) == 0x28, "Struct_1402cefd0_cont
 namespace {
 // Struct_1402cefd0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cefd0_listHead {
-    unsigned int unk00;  // 00
+    unsigned int handle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cefd0_listHead) == 0x10, "Struct_1402cefd0_listHead layout");
 }
@@ -94,18 +94,18 @@ extern "C" int sub_1402cefd0(Struct_1402cefd0_container* container /* src: GUESS
     char* entryArrayEnd = 0;  // src: GUESS (medium)
     char* entryArray = (char*)container->entryArray;  // src: GUESS (medium)
     if (entryArray) {
-        endAddr = (unsigned long long)&((Struct_1402cefd0_entryArray_el*)entryArray)[container->unk04];
+        endAddr = (unsigned long long)&((Struct_1402cefd0_entryArray_el*)entryArray)[container->capacity];
         unsigned char found = 0;  // src: GUESS (low)
         cur = (Struct_1402cefd0_cur*)entryArray;
         // Skip forward to the first entry whose +8 field is non-null.
         do {
             if ((unsigned long long)cur >= endAddr) break;
-            if (cur->unk08)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
         } while (!found);
-        entryArrayEnd = (char*)&((Struct_1402cefd0_entryArray_el*)entryArray)[container->unk04];
+        entryArrayEnd = (char*)&((Struct_1402cefd0_entryArray_el*)entryArray)[container->capacity];
     }
     if ((char*)cur != entryArrayEnd) {
         TESObjectREFR* heldEntry = 0;  // src: GUESS (medium)
@@ -124,27 +124,27 @@ extern "C" int sub_1402cefd0(Struct_1402cefd0_container* container /* src: GUESS
                         TESObjectREFR* candidate = 0;  // src: GUESS (low)
                         if (entry->formType == 0x3E)
                             candidate = entry;
-                        if (candidate && (ownerRef->unk00->unk10 & 0x2000) != 0)
-                            TESObjectCELL_AddSkyActorRef((TESObjectCELL*)ownerRef->unk00, candidate);
+                        if (candidate && (ownerRef->cell->unk10 & 0x2000) != 0)
+                            TESObjectCELL_AddSkyActorRef((TESObjectCELL*)ownerRef->cell, candidate);
                         if (TESObjectREFR_IsActivatingChildren(heldEntry)) {
                             unsigned* flagsOut = heldEntry->GetHandle((unsigned*)&heldRef);  // src: GUESS (low)
-                            Struct_1402cefd0_listHead* listHead = (Struct_1402cefd0_listHead*)(ownerRef->unk00->unk130 + 0xF0);  // src: GUESS (medium)
+                            Struct_1402cefd0_listHead* listHead = (Struct_1402cefd0_listHead*)(ownerRef->cell->unk130 + 0xF0);  // src: GUESS (medium)
                             if (*flagsOut) {
-                                if (listHead->unk00) {
+                                if (listHead->handle) {
                                     if (MemoryManager_Instance_uiinitFence != 2)
                                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                                     Struct_1402cefd0_listHead* node = (Struct_1402cefd0_listHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                                     if (node) {
-                                        node->unk00 = listHead->unk00;
-                                        node->unk08 = 0;
+                                        node->handle = listHead->handle;
+                                        node->next = 0;
                                     } else {
                                         node = 0;
                                     }
-                                    node->unk08 = listHead->unk08;
-                                    listHead->unk08 = node;
-                                    listHead->unk00 = *flagsOut;
+                                    node->next = listHead->next;
+                                    listHead->next = node;
+                                    listHead->handle = *flagsOut;
                                 } else {
-                                    listHead->unk00 = *flagsOut;
+                                    listHead->handle = *flagsOut;
                                 }
                             }
                         }
@@ -159,7 +159,7 @@ extern "C" int sub_1402cefd0(Struct_1402cefd0_container* container /* src: GUESS
             }
             do {
                 ++cur;
-            } while ((unsigned long long)cur < endAddr && !cur->unk08);
+            } while ((unsigned long long)cur < endAddr && !cur->next);
         } while ((char*)cur != entryArrayEnd);
     }
     return 1;

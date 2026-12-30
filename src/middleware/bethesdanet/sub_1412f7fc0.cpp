@@ -13,8 +13,8 @@ struct Struct_1412f7fc0_p {
     unsigned char unkE8[0x68];          // E8  src: SHAPE (embedded object: address only)
     void* unk150;                       // 150
     unsigned char unk158[0x68];         // 158  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0[0x1898];       // 1C0  src: SHAPE (embedded object: address only)
-    void* unk1A58;                      // 1A58
+    unsigned char librarySettings[0x1898];       // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* head;                      // 1A58  src: GUESS (medium)
     unsigned char _pad_1A60[0x10];
     void* unk1A70;                      // 1A70
     unsigned char unk1A78[0x8];         // 1A78  src: SHAPE (embedded object: address only)
@@ -33,10 +33,10 @@ extern "C" void sub_1412f7fc0(void* self /* src: GUESS (medium) */) {
     if (f) f(p->unk1A70);
     p->unk1A70 = nullptr;
     __int64* buf;
-    __int64* root = (long long*)p->unk1A58;
-    std_Tree_erase_ffa30((__int64***)&p->unk1A58, &buf, (__int64*)*root, root);
-    if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(p->unk1A58);
-    bnet_LibrarySettings_dtor((char*)&p->unk1C0);
+    __int64* root = (long long*)p->head;
+    std_Tree_erase_ffa30((__int64***)&p->head, &buf, (__int64*)*root, root);
+    if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(p->head);
+    bnet_LibrarySettings_dtor((char*)&p->librarySettings);
     void (*g)(void*) = *(void (**)(void*))(&p->unk158);
     if (g) g(p->unk150);
     p->unk150 = nullptr;

@@ -6,10 +6,10 @@
 namespace {
 // Struct_140a8f520_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a8f520_a1 {
-    void* unk00;  // 00
+    void* heapBuffer;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a8f520_a1) == 0x20, "Struct_140a8f520_a1 layout");
 }
@@ -20,8 +20,8 @@ struct Struct_140a8f520_obj {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x60];
-    unsigned long long unk70;           // 70
-    int unk78;                          // 78
+    unsigned long long highMark;           // 70  src: GUESS (medium)
+    int streamMode;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0xC];
     unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
 };
@@ -52,11 +52,11 @@ extern "C" __declspec(noreturn) void sub_140a8f520(Struct_140a8f520_a1* msg /* s
         }
         ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk08);
         obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
-        obj->unk70 = 0;
-        obj->unk78 = 4;
-        unsigned long long n = msg->unk10;
+        obj->highMark = 0;
+        obj->streamMode = 4;
+        unsigned long long n = msg->length;
         const char* s = (const char*)msg;
-        if (msg->unk18 >= 0x10) s = (const char*)msg->unk00;
+        if (msg->capacity >= 0x10) s = (const char*)msg->heapBuffer;
         std_Insert_string(obj, s, n);
         _wassert(L"false && oss.str().c_str()", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xA0Au);
         abort();

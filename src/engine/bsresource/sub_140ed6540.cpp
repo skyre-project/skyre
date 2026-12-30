@@ -19,10 +19,10 @@ namespace {
 // Struct_140ed6540_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed6540_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* pathPrefix;                        // 08  src: GUESS (medium)
+    void* pathMiddle;                        // 10  src: GUESS (medium)
+    void* pathSuffix;                        // 18  src: GUESS (medium)
+    unsigned int file;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140ed6540_self) == 0x28, "Struct_140ed6540_self layout");
@@ -52,12 +52,12 @@ extern "C" unsigned sub_140ed6540(Struct_140ed6540_self* self, Struct_140ed6540_
     {
         ResId probe;  // src: GUESS (low)
         char* probeOut = BSSystemFile_ctor_c0190(probe.v);  // src: GUESS (low)
-        cacheUnset = sub_140ec0230(&self->unk20, probeOut);
+        cacheUnset = sub_140ec0230(&self->file, probeOut);
     }
     if (cacheUnset) {
-        const char* prefix3 = (const char*)self->unk18;  // src: GUESS (medium)
-        const char* prefix2 = (const char*)self->unk10;  // src: GUESS (medium)
-        const char* prefix1 = (const char*)self->unk08;  // src: GUESS (medium)
+        const char* prefix3 = (const char*)self->pathSuffix;  // src: GUESS (medium)
+        const char* prefix2 = (const char*)self->pathMiddle;  // src: GUESS (medium)
+        const char* prefix1 = (const char*)self->pathPrefix;  // src: GUESS (medium)
         char path[272];  // src: GUESS (medium)
         path[0] = 0;
         if (prefix1) strcat_s(path, 0x103, prefix1);
@@ -85,9 +85,9 @@ extern "C" unsigned sub_140ed6540(Struct_140ed6540_self* self, Struct_140ed6540_
             }
         }
     } else {
-        int classified = BSSystemFile_DoGetInfo(&self->unk20, &parsed);  // src: GUESS (medium)
-        self->unk20 &= 0xA0000000u;
-        self->unk20 |= (unsigned)classified;
+        int classified = BSSystemFile_DoGetInfo(&self->file, &parsed);  // src: GUESS (medium)
+        self->file &= 0xA0000000u;
+        self->file |= (unsigned)classified;
         if (classified) {
             int rMinus1 = classified - 1;  // src: GUESS (low)
             if (!rMinus1) {

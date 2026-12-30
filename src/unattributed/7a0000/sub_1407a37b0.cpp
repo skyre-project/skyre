@@ -8,7 +8,7 @@ namespace {
 // Struct_1407a37b0_entriesBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a37b0_entriesBase {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a37b0_entriesBase) == 0x18, "Struct_1407a37b0_entriesBase layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1407a37b0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a37b0_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a37b0_candidate) == 0x18, "Struct_1407a37b0_candidate layout");
 }
@@ -34,9 +34,9 @@ static_assert(sizeof(Struct_1407a37b0_prevFree) == 0x18, "Struct_1407a37b0_prevF
 namespace {
 // Struct_1407a37b0_dstEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407a37b0_dstEntry {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a37b0_dstEntry) == 0x18, "Struct_1407a37b0_dstEntry layout");
 }
@@ -62,7 +62,7 @@ extern "C" unsigned long long sub_1407a37b0(Struct_1407a3560* self /* src: GUESS
     *(char**)&self->unk318 = (char*)entriesBase;
     self->unk0C = (int)resultVal;
     if (!badTable && (int)resultVal) {
-        unsigned long long* entryNext = &entriesBase->unk10;  // src: GUESS (low)
+        unsigned long long* entryNext = &entriesBase->next;  // src: GUESS (low)
         do {
             *entryNext = 0;
             entryNext += 3;
@@ -81,7 +81,7 @@ extern "C" unsigned long long sub_1407a37b0(Struct_1407a3560* self /* src: GUESS
                 if (buckets) {
                     int mask = self->unk04 - 1;  // src: GUESS (medium)
                     Struct_1407a37b0_dstEntry* dstEntry = (Struct_1407a37b0_dstEntry*)(buckets + 0x18LL * (hashLo & (unsigned int)mask));  // src: GUESS (medium)
-                    if (dstEntry->unk10) {
+                    if (dstEntry->next) {
                         int freeCount = self->unk08;  // src: GUESS (low)
                         Struct_1407a37b0_prevFree* prevFree = 0;  // src: GUESS (low)
                         if (freeCount) {
@@ -91,28 +91,28 @@ extern "C" unsigned long long sub_1407a37b0(Struct_1407a3560* self /* src: GUESS
                                 freeIdx = mask & (freeIdx - 1);
                                 self->unk0C = freeIdx;
                                 candidate = (Struct_1407a37b0_candidate*)(buckets + 0x18LL * freeIdx);
-                                if (candidate->unk10)
+                                if (candidate->next)
                                     candidate = (Struct_1407a37b0_candidate*)prevFree;
                                 prevFree = (Struct_1407a37b0_prevFree*)candidate;
                             } while (!candidate);
                             self->unk08 = freeCount - 1;
                         }
                         unsigned int hashDst;  // src: GUESS (medium)
-                        BSCRC32_CRC_8Bytes(&hashDst, dstEntry->unk00);
+                        BSCRC32_CRC_8Bytes(&hashDst, dstEntry->key);
                         unsigned long long* chainHead = (unsigned long long*)(buckets + 0x18LL * (hashDst & (unsigned int)(self->unk04 - 1)));  // src: GUESS (low)
                         if ((unsigned long long*)dstEntry == chainHead) {
                             if (prevFree) {
                                 *(Slot16*)prevFree = *(Slot16*)oldBuckets;
                                 prevFree->resultVal = oldBuckets[2];
-                                resultVal = dstEntry->unk10;
+                                resultVal = dstEntry->next;
                                 prevFree->resultVal = resultVal;
-                                dstEntry->unk10 = (unsigned long long)prevFree;
+                                dstEntry->next = (unsigned long long)prevFree;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                resultVal = dstEntry->unk10;
-                                dstEntry->unk10 = resultVal;
-                                dstEntry->unk10 = 0;
+                                resultVal = dstEntry->next;
+                                dstEntry->next = resultVal;
+                                dstEntry->next = 0;
                             }
                         } else {
                             unsigned long long* walk;  // src: GUESS (low)
@@ -120,22 +120,22 @@ extern "C" unsigned long long sub_1407a37b0(Struct_1407a3560* self /* src: GUESS
                                 chainHead = walk;
                             if (prevFree) {
                                 *(Slot16*)prevFree = *(Slot16*)dstEntry;
-                                prevFree->resultVal = dstEntry->unk10;
+                                prevFree->resultVal = dstEntry->next;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
                             chainHead[2] = (unsigned long long)prevFree;
                             *(Slot16*)dstEntry = *(Slot16*)oldBuckets;
-                            dstEntry->unk10 = oldBuckets[2];
+                            dstEntry->next = oldBuckets[2];
                             resultVal = self->unk10;
-                            dstEntry->unk10 = resultVal;
+                            dstEntry->next = resultVal;
                         }
                     } else {
                         *(Slot16*)dstEntry = *(Slot16*)oldBuckets;
-                        dstEntry->unk10 = oldBuckets[2];
+                        dstEntry->next = oldBuckets[2];
                         resultVal = self->unk10;
-                        dstEntry->unk10 = resultVal;
+                        dstEntry->next = resultVal;
                         --*(int*)&self->unk08;
                     }
                 }

@@ -15,7 +15,7 @@ extern "C" long long BSGraphics_Renderer_UpdateViewPort(void*, int, int, int);  
 namespace {
 // Struct_14101c470_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101c470_base {
-    void* unk00;                        // 00
+    void* renderTargetData;                        // 00  src: GUESS (low) (field of BSGraphics__RenderTargetManager)
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -29,9 +29,9 @@ struct Struct_14101c470_base {
     void* unkA0;                        // A0
     void* unkA8;                        // A8
     void* unkB0;                        // B0
-    void* unkB8;                        // B8
+    void* entries;                        // B8  src: GUESS (low)
     unsigned char _pad_C0[0x8];
-    int unkC8;  // C8
+    int entryCount;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_14101c470_base) == 0xD0, "Struct_14101c470_base layout");
@@ -140,9 +140,9 @@ long long BSGraphics__RenderTargetManager::SetCurrentCubeMapRenderTarget(int sta
 void BSGraphics__RenderTargetManager::DestroyRenderTargets() {
     SKD_FN(14101c470);
     Struct_14101c470_base* base /* src: GUESS (medium) */ = (Struct_14101c470_base*)this;
-    if (base->unkB8) {
-        BSTArrayHeapAllocator_Deallocate(&base->unkB8);
-        base->unkC8 = 0;
+    if (base->entries) {
+        BSTArrayHeapAllocator_Deallocate(&base->entries);
+        base->entryCount = 0;
     } else {
         BSTArrayBase_dtor_e0ca0();
     }
@@ -159,7 +159,7 @@ void BSGraphics__RenderTargetManager::DestroyRenderTargets() {
     rc_release(base->unk18);
     rc_release(base->unk10);
     rc_release(base->unk08);
-    rc_release(base->unk00);
+    rc_release(base->renderTargetData);
 }
 
 // sub_141015670  name: BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget  // src: COMMONLIB (CommonLibSSE-po3)

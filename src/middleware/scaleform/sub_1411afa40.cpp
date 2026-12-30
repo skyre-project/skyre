@@ -7,12 +7,12 @@
 namespace {
 // Struct_1411afa40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411afa40_a2 {
-    unsigned short unk00;               // 00
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
+    unsigned short year;               // 00  src: GUESS (medium)
+    unsigned char month;                // 02  src: GUESS (medium)
+    unsigned char day;                // 03  src: GUESS (medium)
+    unsigned char hour;                // 04  src: GUESS (medium)
+    unsigned char minute;                // 05  src: GUESS (medium)
+    unsigned char second;                // 06  src: GUESS (medium)
     unsigned char _pad_7[0x1];
 };
 static_assert(sizeof(Struct_1411afa40_a2) == 0x8, "Struct_1411afa40_a2 layout");
@@ -21,13 +21,13 @@ static_assert(sizeof(Struct_1411afa40_a2) == 0x8, "Struct_1411afa40_a2 layout");
 namespace {
 // Struct_1411afa40_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411afa40_v9 {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
+    unsigned char yearHigh;                // 00  src: GUESS (medium)
+    unsigned char yearLow;                // 01  src: GUESS (medium)
+    unsigned char month;                // 02  src: GUESS (medium)
+    unsigned char day;                // 03  src: GUESS (medium)
+    unsigned char hour;                // 04  src: GUESS (medium)
+    unsigned char minute;                // 05  src: GUESS (medium)
+    unsigned char second;                // 06  src: GUESS (medium)
     unsigned char _pad_7[0x1];
 };
 static_assert(sizeof(Struct_1411afa40_v9) == 0x8, "Struct_1411afa40_v9 layout");
@@ -41,29 +41,29 @@ extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411afa40(Struct_141196a30* readContext /* src: GUESS (medium) */, Struct_1411afa40_a2* modTime /* src: GUESS (medium) */) {
-    unsigned char unk02 = modTime->unk02;
+    unsigned char unk02 = modTime->month;
     if ((unsigned char)(unk02 - 1) > 0xB)
         return png_warning_a16f0((char*)readContext, str_InvalidTimeSpecifiedForTIMEChunk);
-    unsigned char unk03 = modTime->unk03;
+    unsigned char unk03 = modTime->day;
     if ((unsigned char)(unk03 - 1) > 0x1E)
         return png_warning_a16f0((char*)readContext, str_InvalidTimeSpecifiedForTIMEChunk);
-    unsigned char unk04 = modTime->unk04;
+    unsigned char unk04 = modTime->hour;
     if (unk04 > 0x17)
         return png_warning_a16f0((char*)readContext, str_InvalidTimeSpecifiedForTIMEChunk);
-    unsigned char unk06 = modTime->unk06;
+    unsigned char unk06 = modTime->second;
     if (unk06 > 0x3C)
         return png_warning_a16f0((char*)readContext, str_InvalidTimeSpecifiedForTIMEChunk);
-    unsigned short w = modTime->unk00;
+    unsigned short w = modTime->year;
     unsigned char b[12];
     Struct_1411afa40_v9* timeBytes = (Struct_1411afa40_v9*)(b + 4);
-    timeBytes->unk00 = w >> 8;
-    timeBytes->unk01 = w;
-    s64 result = modTime->unk05;
-    timeBytes->unk05 = modTime->unk05;
-    timeBytes->unk02 = unk02;
-    timeBytes->unk03 = unk03;
-    timeBytes->unk04 = unk04;
-    timeBytes->unk06 = unk06;
+    timeBytes->yearHigh = w >> 8;
+    timeBytes->yearLow = w;
+    s64 result = modTime->minute;
+    timeBytes->minute = modTime->minute;
+    timeBytes->month = unk02;
+    timeBytes->day = unk03;
+    timeBytes->hour = unk04;
+    timeBytes->second = unk06;
     if (readContext) {
         *(unsigned int*)b = 0x7000000;
         png_write_data_a1850((char*)readContext, b, 4);

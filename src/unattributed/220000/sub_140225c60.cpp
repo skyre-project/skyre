@@ -16,7 +16,7 @@ namespace {
 // Struct_140225c60_ret: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140225c60_ret {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long baseRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140225c60_ret) == 0x10, "Struct_140225c60_ret layout");
 }
@@ -35,7 +35,7 @@ namespace {
 struct Struct_140225c60_container {
     Struct_140225c60_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140225c60_secondList* unk10;  // 10
+    Struct_140225c60_secondList* target;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140225c60_container) == 0x18, "Struct_140225c60_container layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_140225c60_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140225c60_query {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int matchCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x14];
-    unsigned int unk28;  // 28
+    unsigned int flags;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140225c60_query) == 0x30, "Struct_140225c60_query layout");
@@ -63,7 +63,7 @@ extern "C" long long sub_140225c60(Struct_140225c60_container* container /* src:
     char* tagBytes;  // src: GUESS (medium) (6-byte tag compared against DAT_141803848)
     unsigned long long tagIndex;  // src: GUESS (high) (loop index for the 6-byte compare)
 
-    ret = query->unk28;
+    ret = query->flags;
     if ((ret & 1) == 0 || !container)
         goto LABEL_7;
 
@@ -71,32 +71,32 @@ extern "C" long long sub_140225c60(Struct_140225c60_container* container /* src:
     if (!ret)
         goto LABEL_6;
     while (ret != (long long)g_strWeaponObject) {
-        ret = ((Struct_140225c60_ret*)ret)->unk08;
+        ret = ((Struct_140225c60_ret*)ret)->baseRtti;
         if (!ret)
             goto LABEL_6;
     }
     return ret;  // src: GUESS (low)
 
 LABEL_6:
-    ret = query->unk28;
+    ret = query->flags;
 LABEL_7:
     if ((ret & 2) != 0) {
-        firstList = container->unk10;
+        firstList = container->target;
         if (firstList) {
             ret = (*(long long (**)(void*))(*(char**)firstList + 0x10))(firstList);
             if (ret) {
                 while (ret != (long long)BSFadeNode_ms_RTTI) {
-                    ret = ((Struct_140225c60_ret*)ret)->unk08;
+                    ret = ((Struct_140225c60_ret*)ret)->baseRtti;
                     if (!ret)
                         goto LABEL_12;
                 }
                 return ret;  // src: GUESS (low)
             }
         LABEL_12:
-            ret = query->unk28;
+            ret = query->flags;
         }
         if ((ret & 2) != 0) {
-            secondList = container->unk10;
+            secondList = container->target;
             if (secondList) {
                 tagBytes = secondList->tagBytes;
                 if (tagBytes) {
@@ -112,6 +112,6 @@ LABEL_7:
             }
         }
     }
-    ++query->unk10;
+    ++query->matchCount;
     return ret;  // src: GUESS (low)
 }

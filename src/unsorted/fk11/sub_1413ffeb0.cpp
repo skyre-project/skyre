@@ -7,19 +7,19 @@ namespace {
 // Struct_1413ffeb0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ffeb0_a2 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x60];         // 120  src: SHAPE (embedded object: address only)
-    long long unk180;                   // 180
+    unsigned char uploadType[0x60];         // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long uploadError;                   // 180  src: GUESS (medium)
     unsigned char _pad_188[0x58];
-    unsigned char unk1E0[0x60];         // 1E0  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x40];         // 240  src: SHAPE (embedded object: address only)
-    long long unk280;                   // 280
+    unsigned char fileName[0x60];         // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char slotName[0x40];         // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long hardwarePlatforms;                   // 280  src: GUESS (medium)
     unsigned char _pad_288[0x60];
-    unsigned long long unk2E8;          // 2E8
-    unsigned char unk2F0[0x48];         // 2F0  src: SHAPE (embedded object: address only)
-    unsigned char unk338[0x48];         // 338  src: SHAPE (embedded object: address only)
-    unsigned long long unk380;          // 380
-    unsigned long long unk388;          // 388
-    unsigned long long unk390;          // 390
+    unsigned long long uploadStatus;          // 2E8  src: GUESS (medium)
+    unsigned char noteId[0x48];         // 2F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x48];         // 338  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long startTime;          // 380  src: GUESS (medium)
+    unsigned long long uploadSize;          // 388  src: GUESS (medium)
+    unsigned long long partCount;          // 390  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ffeb0_a2) == 0x398, "Struct_1413ffeb0_a2 layout");
 }
@@ -33,7 +33,7 @@ struct Opaque_1413ffeb0_a4;
 namespace {
 // Struct_1413ffeb0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ffeb0_a3 {
-    void* unk00;  // 00
+    void* error;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ffeb0_a3) == 0x8, "Struct_1413ffeb0_a3 layout");
 }
@@ -91,35 +91,35 @@ extern "C" bool sub_1413ffeb0(Opaque_1413ffeb0_a1* object /* src: GUESS (low) */
     lastContext[2] = out;
     lastContext[3] = extra;
 
-    out->unk00 = 0;
+    out->error = 0;
 
     if (!ReadJsonString_edc60(stringContext, "upload_id", result, 0, 0))
         return false;
-    if (!ReadJsonString_ee900(stringContext, "upload_type", &result->unk120, false, false))
+    if (!ReadJsonString_ee900(stringContext, "upload_type", &result->uploadType, false, false))
         return false;
 
     Src source;
     source.d[0] = 0;
     source.d[1] = 0;
     if (!bnet_JsonNode_ReadStringView(object, "upload_error", source.d))
-        UnescapeJsonText_f07a0(&source, &result->unk180, 0, 0);
+        UnescapeJsonText_f07a0(&source, &result->uploadError, 0, 0);
 
-    if (!ReadJsonString_ee900(stringContext, "filename", &result->unk1E0, false, false))
+    if (!ReadJsonString_ee900(stringContext, "filename", &result->fileName, false, false))
         return false;
-    if (!ReadJsonString_ee180(stringContext, "slot_name", &result->unk240, 0, 0))
+    if (!ReadJsonString_ee180(stringContext, "slot_name", &result->slotName, 0, 0))
         return false;
-    if (!ReadJsonList_e9450((char**)listContext, "hardware_platforms", (void (*)(unsigned long long, long long, void*, void*))ConvertHardwarePlatforms, &result->unk280, 0, 0))
+    if (!ReadJsonList_e9450((char**)listContext, "hardware_platforms", (void (*)(unsigned long long, long long, void*, void*))ConvertHardwarePlatforms, &result->hardwarePlatforms, 0, 0))
         return false;
-    if (!bnet_Json_ReadString_Required(stringContext, "content_id", &result->unk338, false, false))
+    if (!bnet_Json_ReadString_Required(stringContext, "content_id", &result->contentId, false, false))
         return false;
-    if (!bnet_Json_ReadString_Required(stringContext, "note_id", &result->unk2F0, false, false))
+    if (!bnet_Json_ReadString_Required(stringContext, "note_id", &result->noteId, false, false))
         return false;
-    if (!ReadJsonDate(dateContext, "stime", &result->unk380, false))
+    if (!ReadJsonDate(dateContext, "stime", &result->startTime, false))
         return false;
-    if (!ReadJsonUInt64(plainContext, "upload_size", &result->unk388, 0, 0))
+    if (!ReadJsonUInt64(plainContext, "upload_size", &result->uploadSize, 0, 0))
         return false;
-    if (!ReadJsonUInt64(plainContext, "parts_total", &result->unk390, 0, 0))
+    if (!ReadJsonUInt64(plainContext, "parts_total", &result->partCount, 0, 0))
         return false;
 
-    return ReadJsonEnum_ed6a0((char*)lastContext, "upload_status", (unsigned char* (*)(const char**, unsigned char*))UploadStateFromText, &result->unk2E8, 0) != 0;
+    return ReadJsonEnum_ed6a0((char*)lastContext, "upload_status", (unsigned char* (*)(const char**, unsigned char*))UploadStateFromText, &result->uploadStatus, 0) != 0;
 }

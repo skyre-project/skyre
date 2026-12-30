@@ -25,7 +25,7 @@
 namespace {
 // Struct_1401fbec0_arr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401fbec0_arr {
-    unsigned int unk00;                 // 00
+    unsigned int capacity;                 // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -34,15 +34,15 @@ namespace {
 // Struct_1401fbec0_it: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1401fbec0_it {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long fileMap;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1401fbec0_begin_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401fbec0_begin_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char mapEntry[0x18];  // 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -115,8 +115,8 @@ struct Opaque_1401fb720_extra;
 namespace {
 // Struct_1401fb910_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fb910_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long fileMap;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fb910_node) == 0x18, "Struct_1401fb910_node layout");
@@ -125,14 +125,14 @@ namespace {
 // Struct_1401fb910_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fb910_entry {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned int unk40;                 // 40
+    unsigned long long entries;           // 28  src: GUESS (medium)
+    unsigned long long cellBlocksMap;           // 30  src: GUESS (low)
+    unsigned long long worldSpacesMap;           // 38  src: GUESS (medium)
+    unsigned int formCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1401fb910_entry) == 0x48, "Struct_1401fb910_entry layout");
@@ -151,8 +151,8 @@ extern "C" char DAT_1420791fc[];
 namespace {
 // Struct_1401fba60_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fba60_cursor {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long fileMap;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fba60_cursor) == 0x18, "Struct_1401fba60_cursor layout");
@@ -161,14 +161,14 @@ namespace {
 // Struct_1401fba60_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fba60_newNode {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char capacity[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned int unk40;                 // 40
+    unsigned long long entries;           // 28  src: GUESS (medium)
+    unsigned long long cellBlocksMap;           // 30  src: GUESS (low)
+    unsigned long long worldSpacesMap;           // 38  src: GUESS (medium)
+    unsigned int formCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1401fba60_newNode) == 0x48, "Struct_1401fba60_newNode layout");
@@ -180,7 +180,7 @@ namespace {
 // Struct_1401fbec0_tlsBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fbec0_tlsBase_2 {
     unsigned char _pad_0[0x5D8];
-    unsigned char unk5D8[0x8];  // 5D8  src: SHAPE (embedded object: address only)
+    unsigned char flagSlot[0x8];  // 5D8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fbec0_tlsBase_2) == 0x5E0, "Struct_1401fbec0_tlsBase_2 layout");
 }
@@ -188,7 +188,7 @@ namespace {
 // Struct_1401fbec0_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401fbec0_tlsBase {
     unsigned char _pad_0[0x670];
-    unsigned char unk670;  // 670
+    unsigned char threadFlags;  // 670  src: GUESS (low)
     unsigned char _pad_671[0x7];
 };
 static_assert(sizeof(Struct_1401fbec0_tlsBase) == 0x678, "Struct_1401fbec0_tlsBase layout");
@@ -336,8 +336,8 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
                 Struct_1401fb910_node* node = &((Struct_1401fb910_node*)buckets)[bucketIndex];  // src: GUESS (medium)
                 if (node->next != 0) {
                     do {
-                        if ((void*)node->unk00 == entry) {
-                            entry = (Struct_1401fb910_entry*)node->unk08;
+                        if ((void*)node->key == entry) {
+                            entry = (Struct_1401fb910_entry*)node->fileMap;
                             found = true;
                             break;
                         }
@@ -352,13 +352,13 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
                 }
                 entry = (Struct_1401fb910_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
                 if (entry != 0) {
-                    (*(unsigned long long*)&entry->unk0C) = 0;
-                    entry->unk14 = 0;
-                    entry->unk18 = g_BGSConstructFormsInAllFilesMap_data;
-                    entry->unk28 = 0;
-                    entry->unk30 = 0;
-                    entry->unk38 = 0;
-                    entry->unk40 = 0;
+                    (*(unsigned long long*)&entry->capacity) = 0;
+                    entry->lastFreeIndex = 0;
+                    entry->sentinel = g_BGSConstructFormsInAllFilesMap_data;
+                    entry->entries = 0;
+                    entry->cellBlocksMap = 0;
+                    entry->worldSpacesMap = 0;
+                    entry->formCount = 0;
                 }
                 void* newNode = entry;  // src: GUESS (low)
                 void* newNodeCopy = entry;  // src: GUESS (low)
@@ -393,8 +393,8 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
                 Struct_1401fba60_cursor* cursor = &((Struct_1401fba60_cursor*)bucketTable)[bucketIndex];  // src: GUESS (medium)
                 if (cursor->next != 0) {
                     do {
-                        if ((void*)cursor->unk00 == entry) {
-                            result = (Struct_1401fa3f0*)cursor->unk08;
+                        if ((void*)cursor->key == entry) {
+                            result = (Struct_1401fa3f0*)cursor->fileMap;
                             found = true;
                             break;
                         }
@@ -410,13 +410,13 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
                 Struct_1401fba60_newNode* newNode = (Struct_1401fba60_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);  // src: GUESS (medium)
                 hash = (unsigned long long)newNode;
                 if (newNode != 0) {
-                    (*(unsigned long long*)&newNode->unk0C) = 0;
-                    newNode->unk14 = 0;
-                    newNode->unk18 = g_BGSConstructFormsInAllFilesMap_data;
-                    newNode->unk28 = 0;
-                    newNode->unk30 = 0;
-                    newNode->unk38 = 0;
-                    newNode->unk40 = 0;
+                    (*(unsigned long long*)&newNode->capacity) = 0;
+                    newNode->lastFreeIndex = 0;
+                    newNode->sentinel = g_BGSConstructFormsInAllFilesMap_data;
+                    newNode->entries = 0;
+                    newNode->cellBlocksMap = 0;
+                    newNode->worldSpacesMap = 0;
+                    newNode->formCount = 0;
                     result = (Struct_1401fa3f0*)newNode;
                 }
                 void* resultOut = result;  // src: GUESS (low)
@@ -435,10 +435,10 @@ unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUE
     SKD_FN(1401fbec0);
     clib::BGSConstructFormsInAllFilesMap* self /* src: GUESS (medium) */ = (clib::BGSConstructFormsInAllFilesMap*)this;
     Struct_1401fbec0_tlsBase* tlsBase = (Struct_1401fbec0_tlsBase*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) (TLS slot base)
-    unsigned* flag = (unsigned*)&tlsBase->unk670;  // src: GUESS (medium) (TLS flag word, returned)
+    unsigned* flag = (unsigned*)&tlsBase->threadFlags;  // src: GUESS (medium) (TLS flag word, returned)
     FlagGuard g;  // src: GUESS (medium) (RAII restore of TLS flag)
     g.p = flag;
-    g.old = (tlsBase->unk670 & 1) == 0;
+    g.old = (tlsBase->threadFlags & 1) == 0;
     *flag |= 1u;
     int reqSize = (*(int*)&self->count);  // src: GUESS (low) (passed as req to sub_140ce0c10)
     char* arr = (char*)&self->constructedForms.data[0].size;  // src: GUESS (medium) (3 entries, stride 0x18)
@@ -447,11 +447,11 @@ unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUE
     do {
         callArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         callArgs[1] = arr - 0x10;
-        BSTArrayBase_SetAllocSize(arr, callArgs, *(unsigned*)&((Struct_1401fbec0_arr*)arr)[-1].unk00, reqSize, 0x10);
+        BSTArrayBase_SetAllocSize(arr, callArgs, *(unsigned*)&((Struct_1401fbec0_arr*)arr)[-1].capacity, reqSize, 0x10);
         callArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         arr += 0x18;
     } while (--loopCount);
-    Struct_1401fbec0_tlsSaved* tlsSaved = (Struct_1401fbec0_tlsSaved*)((Struct_1401fbec0_tlsBase_2*)tlsBase)->unk5D8;  // src: GUESS (low) (TLS byte, set to 1 while iterating)
+    Struct_1401fbec0_tlsSaved* tlsSaved = (Struct_1401fbec0_tlsSaved*)((Struct_1401fbec0_tlsBase_2*)tlsBase)->flagSlot;  // src: GUESS (low) (TLS byte, set to 1 while iterating)
     Struct_1401fbec0_tlsSaved* savedSlot = tlsSaved;  // src: GUESS (low)
     unsigned char savedByte = tlsSaved->unk00;  // src: GUESS (low)
     tlsSaved->unk00 = 1;
@@ -466,7 +466,7 @@ unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUE
         it = (long long*)begin;
         do {
             if ((unsigned long long)it >= endAddr) break;
-            if (((Struct_1401fbec0_it*)it)->unk10)
+            if (((Struct_1401fbec0_it*)it)->next)
                 found = 1;
             else
                 it += 3;
@@ -474,12 +474,12 @@ unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUE
         endIt = (long long*)&((Struct_1401fbec0_begin_el*)begin)[self->files.capacity];
     }
     while (it != endIt) {
-        long long entryB = ((Struct_1401fbec0_it*)it)->unk08;  // src: GUESS (low)
+        long long entryB = ((Struct_1401fbec0_it*)it)->fileMap;  // src: GUESS (low)
         TESFile* dup = TESFile_GetThreadSafeFile((TESFile*)*it, 0x4000u);  // src: GUESS (medium) (TESFile::GetThreadSafeFile result)
         BGSConstructFormsInFileMap_ConstructForms((void*)entryB, dup, &self->constructedForms);
         do
             it += 3;
-        while ((unsigned long long)it < endAddr && !((Struct_1401fbec0_it*)it)->unk10);
+        while ((unsigned long long)it < endAddr && !((Struct_1401fbec0_it*)it)->next);
     }
     savedSlot->unk00 = savedByte;
     long long* arrB = (long long*)&self->constructedForms;  // src: GUESS (medium)

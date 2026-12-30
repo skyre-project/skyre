@@ -9,15 +9,15 @@ namespace {
 // Struct_140e0e210_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0e210_v9 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int baseImageId;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     long long unk18;                    // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int rectLeft;                          // 20  src: GUESS (medium)
+    int rectTop;                          // 24  src: GUESS (medium)
+    int rectRight;                          // 28  src: GUESS (medium)
+    int rectBottom;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0e210_v9) == 0x30, "Struct_140e0e210_v9 layout");
 }
@@ -45,18 +45,18 @@ extern "C" long long sub_140e0e210(char* object /* src: GUESS (low) */) {
     if (infoMemory) {
         *(void* volatile*)&subImageInfo->unk00 = (void*)GRefCountImplCore_vftable;
         subImageInfo->unk00 = DAT_141a3cc90;
-        subImageInfo->unk08 = 1;
+        subImageInfo->refCount = 1;
         subImageInfo->unk18 = 0;
-        *(long long*)&subImageInfo->unk24 = 0;
-        subImageInfo->unk2C = 0;
+        *(long long*)&subImageInfo->rectTop = 0;
+        subImageInfo->rectBottom = 0;
     } else {
         subImageInfo = 0;
     }
-    subImageInfo->unk10 = baseImageId | 0x90000;
-    subImageInfo->unk24 = unk24;
-    subImageInfo->unk28 = unk28;
-    subImageInfo->unk20 = unk20;
-    subImageInfo->unk2C = unk2C;
+    subImageInfo->baseImageId = baseImageId | 0x90000;
+    subImageInfo->rectTop = unk24;
+    subImageInfo->rectRight = unk28;
+    subImageInfo->rectLeft = unk20;
+    subImageInfo->rectBottom = unk2C;
     void* resData[2];
     GFxSubImageResourceCreator_CreateSubImageResourceData(resData, subImageInfo);
     unsigned int rid = characterId;

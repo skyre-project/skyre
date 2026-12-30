@@ -5,8 +5,8 @@ namespace {
 // Struct_141013730_chainNext: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_141013730_chainNext {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long payload;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_141013730_head: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_141013730_head {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_141013730_walk: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_141013730_walk {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -66,7 +66,7 @@ extern "C" void sub_141013730(clib::BSTScatterTableBody* scatterTable /* src: GU
             // Skip free slots (null next) until a live node or the end.
             if ((unsigned long long)node >= (unsigned long long)nodesEnd)
                 break;
-            if (((Struct_141013730_chainNext*)node)->unk10)
+            if (((Struct_141013730_chainNext*)node)->next)
                 found = 1;
             else
                 node += 3;
@@ -76,22 +76,22 @@ extern "C" void sub_141013730(clib::BSTScatterTableBody* scatterTable /* src: GU
         tableEnd = 0;
     }
     if (node != tableEnd) {
-        while (((Struct_141013730_chainNext*)node)->unk08) {
+        while (((Struct_141013730_chainNext*)node)->payload) {
             do
                 node += 3;
-            while ((unsigned long long)node < (unsigned long long)nodesEnd && !((Struct_141013730_chainNext*)node)->unk10);
+            while ((unsigned long long)node < (unsigned long long)nodesEnd && !((Struct_141013730_chainNext*)node)->next);
         LABEL_31:
             if (node == tableEnd)
                 return;
         }
-        chainNext = (unsigned long long*)((Struct_141013730_chainNext*)node)->unk10;
+        chainNext = (unsigned long long*)((Struct_141013730_chainNext*)node)->next;
         if (!chainNext) {
         LABEL_22:
             found2 = 0;
             do {
                 if ((unsigned long long)node >= (unsigned long long)nodesEnd)
                     break;
-                if (((Struct_141013730_chainNext*)node)->unk10)
+                if (((Struct_141013730_chainNext*)node)->next)
                     found2 = 1;
                 else
                     node += 3;
@@ -103,16 +103,16 @@ extern "C" void sub_141013730(clib::BSTScatterTableBody* scatterTable /* src: GU
             BSCRC32_CRC_8Bytes(&hashValue, *node);
             head = (unsigned long long*)scatterTable->entries + 3 * (hashValue & (unsigned int)(scatterTable->capacity - 1));
             if (head != node) {
-                for (walk = (unsigned long long*)((Struct_141013730_head*)head)->unk10; walk != node; walk = (unsigned long long*)((Struct_141013730_walk*)walk)->unk10)
+                for (walk = (unsigned long long*)((Struct_141013730_head*)head)->next; walk != node; walk = (unsigned long long*)((Struct_141013730_walk*)walk)->next)
                     head = walk;
-                ((Struct_141013730_head*)head)->unk10 = (unsigned long long)scatterTable->sentinel;
+                ((Struct_141013730_head*)head)->next = (unsigned long long)scatterTable->sentinel;
             }
             chainNext = node;
         } else {
             // Move the chained node down into the free slot.
             *node = *chainNext;
-            ((Struct_141013730_chainNext*)node)->unk08 = ((Struct_141013730_chainNext*)chainNext)->unk08;
-            ((Struct_141013730_chainNext*)node)->unk10 = ((Struct_141013730_chainNext*)chainNext)->unk10;
+            ((Struct_141013730_chainNext*)node)->payload = ((Struct_141013730_chainNext*)chainNext)->payload;
+            ((Struct_141013730_chainNext*)node)->next = ((Struct_141013730_chainNext*)chainNext)->next;
             if (chainNext >= node) {
             LABEL_21:
                 chainNext[2] = 0;

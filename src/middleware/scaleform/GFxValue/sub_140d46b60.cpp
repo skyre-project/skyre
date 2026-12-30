@@ -19,8 +19,8 @@ namespace {
 // Struct_140d46b60_i: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d46b60_i {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char eventId[0x30];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char arguments[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d46b60_i) == 0x58, "Struct_140d46b60_i layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_140d46b60_v3 {
     Struct_140d46b60_unk00* unk00;  // 00
     unsigned char _pad_8[0x8E];
-    char unk96;  // 96
+    char characterFlags;  // 96  src: GUESS (medium)
     unsigned char _pad_97[0x1];
 };
 static_assert(sizeof(Struct_140d46b60_v3) == 0x98, "Struct_140d46b60_v3 layout");
@@ -56,19 +56,19 @@ extern "C" __int64 sub_140d46b60(GFxMovieRoot* movieRoot /* src: GUESS (medium) 
     Struct_140d40980* i = (Struct_140d40980*)res;
     while (res) {
         Struct_140d46b60_v3* targetChar = (Struct_140d46b60_v3*)i->unk10;
-        if (targetChar && !((targetChar->unk96 >> 4) & 1)) {
+        if (targetChar && !((targetChar->characterFlags >> 4) & 1)) {
             switch (i->unk08) {
             case 1:
                 (*(void (**)(void*, void*))(targetChar->unk00)->unk298)(targetChar, i->unk18);
                 break;
             case 2:
-                (*(void (**)(void*, void*))(targetChar->unk00)->unk2A0)(targetChar, ((Struct_140d46b60_i*)i)->unk20);
+                (*(void (**)(void*, void*))(targetChar->unk00)->unk2A0)(targetChar, ((Struct_140d46b60_i*)i)->eventId);
                 break;
             case 3:
-                (*(void (**)(void*, void*, void*))(targetChar->unk00)->unk2A8)(targetChar, &i->unk30, ((Struct_140d46b60_i*)i)->unk50);
+                (*(void (**)(void*, void*, void*))(targetChar->unk00)->unk2A8)(targetChar, &i->unk30, ((Struct_140d46b60_i*)i)->arguments);
                 break;
             case 4:
-                (*(void (**)(void*, __int64, void*))(targetChar->unk00)->unk2B0)(targetChar, i->unk48, ((Struct_140d46b60_i*)i)->unk50);
+                (*(void (**)(void*, __int64, void*))(targetChar->unk00)->unk2B0)(targetChar, i->unk48, ((Struct_140d46b60_i*)i)->arguments);
                 break;
             }
         }

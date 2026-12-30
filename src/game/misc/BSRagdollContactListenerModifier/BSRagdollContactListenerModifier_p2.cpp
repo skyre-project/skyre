@@ -148,7 +148,7 @@ namespace {
 // Struct_140bb2470_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb2470_entry {
     unsigned char _pad_0[0x1C];
-    float unk1C;  // 1C
+    float distance;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb2470_entry) == 0x20, "Struct_140bb2470_entry layout");
 }
@@ -156,10 +156,10 @@ namespace {
 // Struct_140bb2470_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb2470_ctx {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long bodyA;                    // 08  src: GUESS (medium)
+    long long bodyB;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    long long unk28;  // 28
+    long long contactPoint;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb2470_ctx) == 0x30, "Struct_140bb2470_ctx layout");
 }
@@ -167,10 +167,10 @@ namespace {
 // Struct_140bb2470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb2470_self {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char hasExternalContact;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
-    long long unk28;                    // 28
-    int unk30;                          // 30
+    long long bodies;                    // 28  src: GUESS (low)
+    int bodyCount;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140bb2470_self) == 0x38, "Struct_140bb2470_self layout");
@@ -482,42 +482,42 @@ long long BSRagdollContactListenerModifier::contactPointCallback(void* ctx__p) {
     SKD_FN(140bb2470);
     Struct_140bb2470_self* self = (Struct_140bb2470_self*)this;
     Struct_140bb2470_ctx* ctx /* src: GUESS (low) */ = (Struct_140bb2470_ctx*)ctx__p;
-    long long entry = ctx->unk28;  // src: GUESS (low)
-    if (((Struct_140bb2470_entry*)entry)->unk1C < 0.0f) {
-        int idx = self->unk30 - 1;  // src: GUESS (low)
-        long long key = ctx->unk08;  // src: GUESS (low)
+    long long entry = ctx->contactPoint;  // src: GUESS (low)
+    if (((Struct_140bb2470_entry*)entry)->distance < 0.0f) {
+        int idx = self->bodyCount - 1;  // src: GUESS (low)
+        long long key = ctx->bodyA;  // src: GUESS (low)
         if (idx < 0) goto set;
         {
-            entry = self->unk28;
+            entry = self->bodies;
             long long* slot = (long long*)entry + idx;  // src: GUESS (low)
             long long remaining = idx;  // src: GUESS (low)
             while (*slot != key) {
                 --idx;
                 --slot;
                 if (--remaining < 0) {
-                    self->unk20 = 1;
+                    self->hasExternalContact = 1;
                     return entry;
                 }
             }
         }
         if (idx == -1) goto set;
-        idx = self->unk30 - 1;
+        idx = self->bodyCount - 1;
         if (idx < 0) goto set;
         {
             long long remaining = idx;  // src: GUESS (low)
             long long* slot = (long long*)entry + idx;  // src: GUESS (low)
-            while (*slot != ctx->unk10) {
+            while (*slot != ctx->bodyB) {
                 --idx;
                 --slot;
                 if (--remaining < 0) {
-                    self->unk20 = 1;
+                    self->hasExternalContact = 1;
                     return entry;
                 }
             }
         }
         if (idx == -1) {
         set:
-            self->unk20 = 1;
+            self->hasExternalContact = 1;
         }
     }
     return entry;  // src: GUESS (low)

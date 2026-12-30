@@ -11,17 +11,17 @@ namespace {
 // Struct_1415ed790_page: the page; src: SHAPE (unk<offset>, no class identity)
 struct Struct_1415ed790_page {
     unsigned char logo[0xB8];          // 00  UI_image: the logo  src: GUESS (low)
-    unsigned char unkB8[0xB8];          // B8  UI_image
+    unsigned char picture[0xB8];          // B8  UI_image  src: GUESS (medium)
     unsigned char background[0xB8];         // 170  UI_image: the background  src: GUESS (low)
-    unsigned char unk228[0xE8];         // 228  UI_Text
+    unsigned char messageText[0xE8];         // 228  UI_Text  src: GUESS (medium)
     unsigned long long unk310;          // 310
     unsigned int unk318;                // 318
-    unsigned int unk31C;                // 31C  how many banners it waits for
-    unsigned int unk320;                // 320  how many have come
-    bool unk324;                        // 324  all have come
+    unsigned int awaitedBannerCount;                // 31C  how many banners it waits for  src: GUESS (medium)
+    unsigned int loadedBannerCount;                // 320  how many have come  src: GUESS (medium)
+    bool isAllLoaded;                        // 324  all have come  src: GUESS (medium)
     unsigned char _pad_325[0x3];
-    unsigned char unk328[0x10];         // 328  BSTArray of the event handlers: items and capacity
-    unsigned int unk338;                // 338  and its size
+    unsigned char handlers[0x10];         // 328  BSTArray of the event handlers: items and capacity  src: GUESS (medium)
+    unsigned int handlerCount;                // 338  and its size  src: GUESS (medium)
     unsigned int _pad_33C;
 };
 static_assert(sizeof(Struct_1415ed790_page) == 0x340, "Struct_1415ed790_page layout");
@@ -76,8 +76,8 @@ __forceinline UI_Text* MakeText(Struct_1415ed790_page* page) {
     msvc::String text;
     msvc::ConstructString(&text, " ");
     const float unit[4] = {0.0f, 0.0f, 1.0f, 1.0f};
-    UI_Text_ctor_f4e80(page->unk228, nullptr, &text, nullptr, unit);
-    return (UI_Text*)page->unk228;
+    UI_Text_ctor_f4e80(page->messageText, nullptr, &text, nullptr, unit);
+    return (UI_Text*)page->messageText;
 }
 
 __forceinline void FillText(UI_Text* text) {
@@ -109,7 +109,7 @@ __forceinline HandlerPointer MakeHandler(Struct_1415ed790_page* page, EventMetho
 
 __forceinline void Listen(Struct_1415ed790_page* page, EventMethod method, int type) {
     HandlerPointer handler = MakeHandler(page, method, type);
-    BSTArray_EmplaceMove(page->unk328, &handler);
+    BSTArray_EmplaceMove(page->handlers, &handler);
     if (handler.counts)
         SharedPtrControlBlock_Decref(handler.counts);
 }
@@ -123,16 +123,16 @@ void* Warning::Construct_1415ed790() {
     SKD_FN(1415ed790);
     Struct_1415ed790_page* page /* src: GUESS (high) */ = (Struct_1415ed790_page*)this;
     UI_image_ctor(page->logo, nullptr);
-    UI_image_ctor(page->unkB8, nullptr);
+    UI_image_ctor(page->picture, nullptr);
     UI_image_ctor(page->background, nullptr);
     UI_Text* text = MakeText(page);  // src: GUESS (high)
     page->unk310 = 0;
     page->unk318 = 0;
-    page->unk31C = 0;
-    page->unk320 = 0;
-    page->unk324 = false;
-    BSTArrayHeapAllocator_ctor(page->unk328);
-    BSTArrayBase_ctor(&page->unk338);
+    page->awaitedBannerCount = 0;
+    page->loadedBannerCount = 0;
+    page->isAllLoaded = false;
+    BSTArrayHeapAllocator_ctor(page->handlers);
+    BSTArrayBase_ctor(&page->handlerCount);
     FillText(text);
 
     UI_image* logo = (UI_image*)page->logo;  // src: GUESS (low)
@@ -144,7 +144,7 @@ void* Warning::Construct_1415ed790() {
     ui::SetPicture(background, ui::FindPicture(kPicture_Background));
     ui::SetRect(background, 0.0f, 0.0f, 3840.0f, 2160.0f);
 
-    UI_image* second = (UI_image*)page->unkB8;  // src: GUESS (low)
+    UI_image* second = (UI_image*)page->picture;  // src: GUESS (low)
     ui::SetPicture(second, g_MemoryManager_Shutdown_bb9b0_pSlot18->unk10);
     ui::SetRect(second, 0.0f, 0.0f, 275.0f, 154.0f);
     ui::Slots(second)->MoveCenterTo(1923.0f, 1160.0f);

@@ -11,16 +11,16 @@ namespace {
 // Struct_1403e9120_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e9120_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x24];          // 08  src: SHAPE (embedded object: address only)
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    unsigned char refCount[0x24];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float attackAngle;                        // 2C  src: GUESS (medium)
+    float strikeAngle;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e9120_item) == 0x34, "Struct_1403e9120_item layout");
 // Struct_1403e9120_entry: a record only this function uses (the 0x18-byte slots of the table at +0x38); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1403e9120_entry {
     unsigned char _pad_0[0x8];
-    Struct_1403e9120_item* unk08;       // 08
-    void* unk10;                        // 10  (slot in use when set)
+    Struct_1403e9120_item* attack;       // 08  src: GUESS (low)
+    void* next;                        // 10  (slot in use when set)  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e9120_entry) == 0x18, "Struct_1403e9120_entry layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1403e9120_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e9120_self {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* attackMap;  // 90  src: GUESS (low)
     unsigned char _pad_98[0xBC];
     float unk154;  // 154
 };
@@ -40,8 +40,8 @@ namespace {
 // Struct_1403e9120_scrapTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e9120_scrapTable {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int capacity;                 // 1C  src: GUESS (medium)
+    unsigned int freeCount;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x14];
     void* entries;  // 38  src: GUESS (low)
 };
@@ -125,27 +125,27 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
     float maxVal = 0.0f;
     if (self->unk154 <= 0.0f)
         return;
-    Struct_1403e9120_scrapTable* table = (Struct_1403e9120_scrapTable*)self->unk90;
+    Struct_1403e9120_scrapTable* table = (Struct_1403e9120_scrapTable*)self->attackMap;
     if (!table)
         return;
-    if (table->unk1C == table->unk20)
+    if (table->capacity == table->freeCount)
         return;
 
     ScrapArrayT negArr;
     ScrapArrayT posArr;
 
-    Struct_1403e9120_scrapTable* scrapTable = (Struct_1403e9120_scrapTable*)self->unk90;  // src: GUESS (medium)
+    Struct_1403e9120_scrapTable* scrapTable = (Struct_1403e9120_scrapTable*)self->attackMap;  // src: GUESS (medium)
     Struct_1403e9120_entry* cur = 0;
     Struct_1403e9120_entry* end = 0;
     Struct_1403e9120_entry* entries = (Struct_1403e9120_entry*)scrapTable->entries;
     if (entries) {
-        end = entries + scrapTable->unk1C;
+        end = entries + scrapTable->capacity;
         bool found = false;
         cur = entries;
         do {
             if (cur >= end)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = true;
             else
                 ++cur;
@@ -153,9 +153,9 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
     }
 
     for (;;) {
-        Struct_1403e9120_scrapTable* t = (Struct_1403e9120_scrapTable*)self->unk90;
+        Struct_1403e9120_scrapTable* t = (Struct_1403e9120_scrapTable*)self->attackMap;
         Struct_1403e9120_entry* d = (Struct_1403e9120_entry*)t->entries;
-        Struct_1403e9120_entry* curEnd = d ? (d + t->unk1C) : 0;
+        Struct_1403e9120_entry* curEnd = d ? (d + t->capacity) : 0;
         if (cur == curEnd)
             break;
 
@@ -163,19 +163,19 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
         RefGuard guard;
         guard.p = 0;
         if (cur) {
-            Struct_1403e9120_item* p = cur->unk08;
+            Struct_1403e9120_item* p = cur->attack;
             if (p) {
                 item = p;
-                _InterlockedIncrement((volatile long*)p->unk08);
+                _InterlockedIncrement((volatile long*)p->refCount);
                 guard.p = (char*)p;
             }
         }
 
         do {
             ++cur;
-        } while (cur < end && !cur->unk10);
+        } while (cur < end && !cur->next);
 
-        float negVal = item->unk2C;  // src: GUESS (medium)
+        float negVal = item->attackAngle;  // src: GUESS (medium)
         if (negVal <= 0.0f) {
             float key = fabsf(negVal);
             unsigned int idx = 0xFFFFFFFF;
@@ -225,7 +225,7 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
         }
     after_neg:
 
-        float posVal = item->unk2C;  // src: GUESS (medium)
+        float posVal = item->attackAngle;  // src: GUESS (medium)
         if (posVal >= 0.0f) {
             unsigned int idx = 0xFFFFFFFF;
             Entry* data = (Entry*)posArr.data;
@@ -274,7 +274,7 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
         }
     after_pos:
 
-        if (_InterlockedExchangeAdd((volatile long*)&item->unk08, -1) != 1)
+        if (_InterlockedExchangeAdd((volatile long*)&item->refCount, -1) != 1)
             continue;
     }
 
@@ -286,8 +286,8 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
         u64 rem = negCount;
         do {
             Struct_1403e9120_item* obj = *pPtr;
-            float ext = obj->unk30 * scale;
-            float pos = obj->unk2C;
+            float ext = obj->strikeAngle * scale;
+            float pos = obj->attackAngle;
             if (pos + ext >= minVal) {
                 float cand = pos - ext;
                 minVal = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(cand), _mm_set_ss(minVal)));
@@ -303,8 +303,8 @@ extern "C" void sub_1403e9120(Struct_1403e9120_self* self /* src: GUESS (high) *
         u64 rem = posCount;
         do {
             Struct_1403e9120_item* obj = *pPtr;
-            float ext = obj->unk30 * scale;
-            float pos = obj->unk2C;
+            float ext = obj->strikeAngle * scale;
+            float pos = obj->attackAngle;
             if (pos - ext <= maxVal) {
                 float cand = pos + ext;
                 maxVal = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(cand), _mm_set_ss(maxVal)));

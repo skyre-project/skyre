@@ -10,7 +10,7 @@ struct Struct_1412b9fa0_F {
     unsigned char _pad_0[0x50];
     long long unk50;  // 50
     unsigned char _pad_58[0x10];
-    long long unk68;  // 68
+    long long requestId;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b9fa0_F) == 0x70, "Struct_1412b9fa0_F layout");
 }
@@ -29,7 +29,7 @@ struct Struct_1412b9fa0_B {
     unsigned char _pad_240[0x200];
     long long unk440;  // 440
     unsigned char _pad_448[0x38];
-    void* unk480;  // 480
+    void* allocation;  // 480  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b9fa0_B) == 0x488, "Struct_1412b9fa0_B layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1412b9fa0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b9fa0_a2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b9fa0_a2) == 0x40, "Struct_1412b9fa0_a2 layout");
 }
@@ -95,12 +95,12 @@ extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, Struc
             if (fn)
                 ((void (*)(void*))fn)(*(void**)((char*)B - 0x70));
             *(void**)((char*)B - 0x70) = nullptr;
-            ret = ((Struct_1412b9fa0_F*)F)->unk68;
+            ret = ((Struct_1412b9fa0_F*)F)->requestId;
             if (ret != -1) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 void* unk480 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
-                B->unk480 = unk480;
+                B->allocation = unk480;
                 void** asyncRequest;
                 if (unk480)
                     asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)unk480, F + 0x60, (void**)object);
@@ -111,10 +111,10 @@ extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, Struc
             }
             std_shared_ptr_dtor_84e80((void**)(F + 0x70));
         }
-        char* unk38 = object->unk38;
+        char* unk38 = object->impl;
         if (unk38) {
             (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
-            object->unk38 = nullptr;
+            object->impl = nullptr;
         }
     } catch (...) {
         throw;

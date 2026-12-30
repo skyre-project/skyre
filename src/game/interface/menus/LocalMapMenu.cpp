@@ -20,7 +20,7 @@ namespace {
 // Struct_140993880_cell_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140993880_cell_2 {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char spinLock[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_140993880_cell_2) == 0x128, "Struct_140993880_cell_2 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_140993880_cell2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140993880_cell2 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x90];          // 90  src: SHAPE (embedded object: address only)
-    unsigned int unk120;                // 120
+    unsigned char references[0x90];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int lock;                // 120  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993880_cell2) == 0x124, "Struct_140993880_cell2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140993880_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140993880_r {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993880_r) == 0x28, "Struct_140993880_r layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140993880_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140993880_refObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993880_refObj) == 0x10, "Struct_140993880_refObj layout");
 }
@@ -53,9 +53,9 @@ namespace {
 // Struct_140993880_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140993880_cell {
     unsigned char _pad_0[0x44];
-    unsigned char unk44;  // 44
+    unsigned char cellState;  // 44  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_45[0x4F];
-    unsigned int unk94;  // 94
+    unsigned int referenceCapacity;  // 94  src: GUESS (medium)
     unsigned char _pad_98[0x18];
     void* table;  // B0  src: GUESS (low)
 };
@@ -65,12 +65,12 @@ namespace {
 // Struct_140993880_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140993880_elem {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned char _pad_20[0x20];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993880_elem) == 0x48, "Struct_140993880_elem layout");
 }
@@ -78,8 +78,8 @@ namespace {
 // Struct_140993880_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140993880_refr {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140993880_refr) == 0x5C, "Struct_140993880_refr layout");
 }
@@ -282,7 +282,7 @@ void LocalMapMenu::ResetMarkers() {
                     unsigned int y = 0;
                     for (unsigned int curDim = dim; y < curDim; curDim = grid->length) {
                         Struct_140993880_cell* cell = (Struct_140993880_cell*)*(char**)GridCellArray_Get((char*)grid, (char*)(uintptr_t)x, (char*)(uintptr_t)y);
-                        if (cell && cell->unk44 == 7) {
+                        if (cell && cell->cellState == 7) {
                             ((TESObjectCELL*)cell)->VisitEntries((u64*)&listHead);
                         }
                         ++y;
@@ -299,7 +299,7 @@ void LocalMapMenu::ResetMarkers() {
     while (node != head) {
         Struct_140993880_refr* refr = (Struct_140993880_refr*)node->refr;
         if (refr) {
-            if ((int)TESObjectCELL_GetSeenValue(&refr->unk54) <= 0) {
+            if ((int)TESObjectCELL_GetSeenValue(&refr->locationX) <= 0) {
                 ListNode* nextNode = node->next;
                 node->prev->next = nextNode;
                 node->next->prev = node->prev;
@@ -307,8 +307,8 @@ void LocalMapMenu::ResetMarkers() {
                 node->next = nullptr;
                 Struct_140993880_r* r = (Struct_140993880_r*)node->refr;
                 if (r) {
-                    Struct_140993880_refObj* refObj = (Struct_140993880_refObj*)&r->unk20;
-                    if ((_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) - 1 & 0x3FF) == 0) {
+                    Struct_140993880_refObj* refObj = (Struct_140993880_refObj*)&r->handleRefObject;
+                    if ((_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) - 1 & 0x3FF) == 0) {
                         ((NiRefObject*)refObj)->DeleteThis();
                     }
                 }
@@ -334,13 +334,13 @@ void LocalMapMenu::ResetMarkers() {
             if (cell) {
                 unsigned int matchCount = 0;
                 Opaque_140993880_lockGuard1* lockGuard1 = nullptr;
-                BSAutoLock_BSSpinLock_ctor((void**)&lockGuard1, (volatile unsigned long*)((Struct_140993880_cell_2*)cell)->unk120);
+                BSAutoLock_BSSpinLock_ctor((void**)&lockGuard1, (volatile unsigned long*)((Struct_140993880_cell_2*)cell)->spinLock);
 
                 u64* curEntry = nullptr;
                 u64* endEntry = nullptr;
                 u64* table = (u64*)cell->table;
                 if (table) {
-                    endEntry = table + 2ULL * cell->unk94;
+                    endEntry = table + 2ULL * cell->referenceCapacity;
                     uint8_t found = 0;
                     curEntry = table;
                     while (curEntry < endEntry) {
@@ -353,10 +353,10 @@ void LocalMapMenu::ResetMarkers() {
                             break;
                     }
                 }
-                u64* stopEntry = table ? (table + 2ULL * cell->unk94) : nullptr;
+                u64* stopEntry = table ? (table + 2ULL * cell->referenceCapacity) : nullptr;
                 while (curEntry != stopEntry) {
                     Struct_140993880_elem* elem = (Struct_140993880_elem*)*curEntry;
-                    if (elem->unk40 == ((void*)form13F) && ((elem->unk10 >> 11) & 1) == 0) {
+                    if (elem->baseForm == ((void*)form13F) && ((elem->formFlags >> 11) & 1) == 0) {
                         ++matchCount;
                     }
                     do {
@@ -385,9 +385,9 @@ void LocalMapMenu::ResetMarkers() {
 
                     Struct_140993880_cell2* cell2 = (Struct_140993880_cell2*)*(char**)&g_tes->interiorCell;
                     Opaque_140993880_lockGuard2* lockGuard2 = nullptr;
-                    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard2, (volatile unsigned long*)&cell2->unk120);
+                    BSAutoLock_BSSpinLock_ctor((void**)&lockGuard2, (volatile unsigned long*)&cell2->lock);
                     Opaque_140993880_pCtx* pCtx = (Opaque_140993880_pCtx*)ctx;
-                    LocalMapMenu_CollectCellMarkers(&cell2->unk90, &pCtx);
+                    LocalMapMenu_CollectCellMarkers(&cell2->references, &pCtx);
                     UnlockSpin((char*)lockGuard2);
 
                     ListNode* keepHead = listHead;
@@ -398,8 +398,8 @@ void LocalMapMenu::ResetMarkers() {
                         do {
                             Struct_140993880_refr* refr = (Struct_140993880_refr*)it->refr;
                             if (refr) {
-                                float ry = refr->unk58;
-                                float rx = refr->unk54;
+                                float ry = refr->locationY;
+                                float rx = refr->locationX;
                                 float radSq = radius * radius;
                                 float halfDiag = radius * kFloat_0p7071068;
                                 bool keep = true;

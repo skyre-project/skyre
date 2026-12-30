@@ -11,14 +11,14 @@ namespace {
 // Struct_1411c2030_tris_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c2030_tris_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeLinks[0x8];  // 06  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411c2030_unk28_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411c2030_unk28_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char vertexIndices[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_1411c2030_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c2030_p {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char _refCount[0x8];  // 08  src: GUESS (low) (field of BSNavmesh)
 };
 }
 
@@ -42,9 +42,9 @@ namespace {
 // Struct_1411c2030_mesh: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c2030_mesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertices;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    long long unk28;  // 28
+    long long triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c2030_mesh) == 0x30, "Struct_1411c2030_mesh layout");
 }
@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_1411c2030_filterRef) == 0x8, "Struct_1411c2030_filte
 namespace {
 // Struct_1411c2030_pathEnds: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c2030_pathEnds {
-    void* unk00;                        // 00
+    void* startLocation;                        // 00  src: GUESS (medium)
     void* endIn;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c2030_pathEnds) == 0x10, "Struct_1411c2030_pathEnds layout");
@@ -73,8 +73,8 @@ namespace {
 // Struct_1411c2030_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c2030_arr {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long navmeshes;                    // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int size;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -133,7 +133,7 @@ extern "C" void BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(V3_1411df7f0
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS (medium) */, Struct_1411c2030_filterRef* pathCache /* src: GUESS (medium) */, Struct_1411c2030_filterRef* filterRef /* src: GUESS (medium) */, NavPos* outPos /* src: GUESS (high) */) {
-    NavPos* start = (NavPos*)pathEnds->unk00;
+    NavPos* start = (NavPos*)pathEnds->startLocation;
     long long mesh0 = start->mesh;
     bool res = mesh0 != 0;
     if (!mesh0)
@@ -163,8 +163,8 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
         curPos.edge = edge;
 
         if (retryFlag) {
-            unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)curPos.mesh)->unk28))[curPos.tri];
-            float* verts = (float*)((Struct_1411c2030_mesh*)curPos.mesh)->unk10;
+            unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)curPos.mesh)->triangles))[curPos.tri];
+            float* verts = (float*)((Struct_1411c2030_mesh*)curPos.mesh)->vertices;
             long long firstVertex = 3LL * triPtr[0];
             long long secondVertex = 3LL * triPtr[1];
             long long thirdVertex = 3LL * triPtr[2];
@@ -192,7 +192,7 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
             long long tris = (long long)((BSNavmesh*)curPos.mesh)->triangles.data;
             int flags = ((Struct_BSNavmesh_triangles_data_el_2*)tris)[curPos.tri].unk0C;
             if (_bittest((const long*)&flags, edge)) {
-                unsigned int idx = ((unsigned short*)((Struct_1411c2030_tris_h*)tris)->unk06)[((int)edge + 8LL * curPos.tri)];
+                unsigned int idx = ((unsigned short*)((Struct_1411c2030_tris_h*)tris)->edgeLinks)[((int)edge + 8LL * curPos.tri)];
                 if (idx < ((BSNavmesh*)curPos.mesh)->extraEdgeInfo.size) {
                     portalInfo = (int*)&((clib::BSNavmeshEdgeExtraInfo*)(((BSNavmesh*)curPos.mesh)->extraEdgeInfo.data))[(unsigned short)idx];
                 }
@@ -210,16 +210,16 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
                 // append next mesh to the path cache unless it is already the last entry
                 Struct_1411c2030_arr* arr = pathCache->filter;
                 unsigned int sz = arr->size;
-                if (!sz || ((long long*)arr->unk08)[(sz - 1)] != nextMesh.p) {
+                if (!sz || ((long long*)arr->navmeshes)[(sz - 1)] != nextMesh.p) {
                     unsigned int idx;
                     {
                         IAllocatorFunctor func(((char*)arr));
-                        idx = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->unk10, 8u);
+                        idx = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->capacity, 8u);
                     }
                     if (idx != 0xFFFFFFFF) {
-                        ((long long*)arr->unk08)[idx] = nextMesh.p;
+                        ((long long*)arr->navmeshes)[idx] = nextMesh.p;
                         if (nextMesh.p) {
-                            _InterlockedIncrement((volatile long*)&((Struct_1411c2030_p*)nextMesh.p)->unk08[0]);
+                            _InterlockedIncrement((volatile long*)&((Struct_1411c2030_p*)nextMesh.p)->_refCount[0]);
                         }
                     }
                 }
@@ -303,8 +303,8 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
         }
 
         if (nudgeEndFlag) {
-            unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)nextPos.mesh)->unk28))[nextPos.tri];
-            float* verts = (float*)((Struct_1411c2030_mesh*)nextPos.mesh)->unk10;
+            unsigned short* triPtr = (unsigned short*)&((Struct_1411c2030_unk28_el*)(((Struct_1411c2030_mesh*)nextPos.mesh)->triangles))[nextPos.tri];
+            float* verts = (float*)((Struct_1411c2030_mesh*)nextPos.mesh)->vertices;
             long long firstVertex = 3LL * triPtr[0];
             long long secondVertex = 3LL * triPtr[1];
             long long thirdVertex = 3LL * triPtr[2];

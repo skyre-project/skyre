@@ -6,7 +6,7 @@
 namespace {
 // Struct_1414aa200_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414aa200_base_2 {
-    char* unk00;  // 00
+    char* paramName;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414aa200_base_2) == 0x8, "Struct_1414aa200_base_2 layout");
 }
@@ -46,7 +46,7 @@ char** BSScript__NF_util__NativeFunctionBase::InitParamNames(unsigned int n) {
     SKD_FN(1414aa200);
     char** lastResult;  // src: GUESS (medium) return value of the most recent sub_140eb11e0 call
     Struct_1414aa200_base* base = (Struct_1414aa200_base*)*(char**)&this->_descTable;  // src: GUESS (medium) pointer stored at +0x30 (header types it as an inline array)
-    if (n) lastResult = (char**)BSFixedString_assign_b11e0(&((Struct_1414aa200_base_2*)base)->unk00, g_strparam1);  // src: GUESS (low)
+    if (n) lastResult = (char**)BSFixedString_assign_b11e0(&((Struct_1414aa200_base_2*)base)->paramName, g_strparam1);  // src: GUESS (low)
     if (n >= 2) lastResult = (char**)BSFixedString_assign_b11e0(&base->unk10, g_strparam2);  // src: GUESS (low)
     if (n >= 3) lastResult = (char**)BSFixedString_assign_b11e0(&base->unk20, g_strparam3);  // src: GUESS (low)
     if (n >= 4) lastResult = (char**)BSFixedString_assign_b11e0(&base->unk30, g_strparam4);  // src: GUESS (low)

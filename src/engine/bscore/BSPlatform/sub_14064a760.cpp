@@ -14,9 +14,9 @@ namespace {
 // Struct_14064a760_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14064a760_slot {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* streamRequest;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x10];
-    char unk78;  // 78
+    char isComplete;  // 78  src: GUESS (low)
     unsigned char _pad_79[0x7];
 };
 static_assert(sizeof(Struct_14064a760_slot) == 0x80, "Struct_14064a760_slot layout");
@@ -26,13 +26,13 @@ namespace {
 // Struct_14064a760_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14064a760_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x38];          // 48
-    void* unk80;                        // 80
+    unsigned char callbackStorage[0x38];          // 48  src: GUESS (medium)
+    void* callback;                        // 80  src: GUESS (medium)
     unsigned char unk88[0x4C];          // 88
     unsigned int unkD4;                 // D4
-    void* unkD8;                        // D8
+    void* entries;                        // D8  src: GUESS (medium)
     unsigned char _pad_E0[0x8];
-    unsigned int unkE8;  // E8
+    unsigned int entryCount;  // E8  src: GUESS (medium)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_14064a760_self) == 0xF0, "Struct_14064a760_self layout");
@@ -43,23 +43,23 @@ extern "C" long long BSPlatform_ClearUserContentEntries(void* p, bool b);  // 14
 extern "C" long long sub_14064a760(Struct_14064a760_self* self /* src: GUESS (high) */) {
     long long result;
     unsigned i = 0;  // src: GUESS (high)
-    for (; i < self->unkE8; ++i) {
-        Struct_14064a760_slot* slot = (Struct_14064a760_slot*)((char*)self->unkD8 + ((unsigned long long)i << 7));  // src: GUESS (medium)
-        if (!slot->unk78) {
-            void* handle = slot->unk60;  // src: GUESS (medium)
+    for (; i < self->entryCount; ++i) {
+        Struct_14064a760_slot* slot = (Struct_14064a760_slot*)((char*)self->entries + ((unsigned long long)i << 7));  // src: GUESS (medium)
+        if (!slot->isComplete) {
+            void* handle = slot->streamRequest;  // src: GUESS (medium)
             if ((long long)handle != -1) {
                 FileStreamRequests_Cancel(handle);
-                *(long long*)&slot->unk60 = -1;
+                *(long long*)&slot->streamRequest = -1;
             }
         }
     }
     self->unkD4 = 0;
-    result = BSPlatform_ClearUserContentEntries(&self->unkD8, true);
-    void* owned = self->unk80;  // src: GUESS (medium)
+    result = BSPlatform_ClearUserContentEntries(&self->entries, true);
+    void* owned = self->callback;  // src: GUESS (medium)
     if (owned) {
-        bool notEmbedded = (char*)owned != (char*)&self->unk48;  // src: GUESS (low)
+        bool notEmbedded = (char*)owned != (char*)&self->callbackStorage;  // src: GUESS (low)
         result = (*(long long (**)(void*, bool))(*(char**)owned + 0x20))(owned, notEmbedded);
-        self->unk80 = 0;
+        self->callback = 0;
     }
     Struct_14064a760_sub* sub = (Struct_14064a760_sub*)&self->unk88;  // src: GUESS (medium)
     void* subOwned = sub->subOwned;  // src: GUESS (medium)

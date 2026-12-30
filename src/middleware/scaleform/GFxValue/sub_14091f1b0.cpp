@@ -11,7 +11,7 @@
 namespace {
 // Struct_14091f1b0_listEntries_el: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_14091f1b0_listEntries_el {
-    char* unk00;  // 00
+    char* listEntry;  // 00  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_14091f1b0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091f1b0_item {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* entryData;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091f1b0_item) == 0x20, "Struct_14091f1b0_item layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14091f1b0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091f1b0_v15 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int filterFlag;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091f1b0_v15) == 0x10, "Struct_14091f1b0_v15 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_14091f1b0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091f1b0_elem {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int magnitude;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091f1b0_elem) == 0x24, "Struct_14091f1b0_elem layout");
 }
@@ -46,12 +46,12 @@ namespace {
 // Struct_14091f1b0_mb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091f1b0_mb {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char bodyText[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char buttonTexts[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int warningType;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned int unk48;                 // 48
+    unsigned char callback[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int menuDepth;                 // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091f1b0_mb) == 0x4C, "Struct_14091f1b0_mb layout");
 }
@@ -60,10 +60,10 @@ namespace {
 // Struct_14091f1b0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091f1b0_v24 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int filterFlag;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float magnitude;                        // 20  src: GUESS (medium)
+    float maxMagnitude;                        // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091f1b0_v24) == 0x28, "Struct_14091f1b0_v24 layout");
 }
@@ -179,11 +179,11 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
         return;
 
     void** listEntries = (void**)&self->listEntries;
-    char* entry = ((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
+    char* entry = ((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].listEntry;
     const char* sound = entry[0x10] ? "UISelectOff" : "UISelectOn";
     UIUtils_PlayMenuSound_920a0((void*)sound);
 
-    char* toggledEntry = ((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
+    char* toggledEntry = ((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].listEntry;
     if ((toggledEntry[0xC] & 0xA) != 0) {
         if (!toggledEntry[0x11]) {
             SendHUDMessage_ShowHUDMessage(sEnchantmentKnown, nullptr, true);
@@ -192,18 +192,18 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
             return;
         }
         CraftingSubMenus_EnchantConstructMenu_ClearSelections(self);
-        (((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00)[0x10] = 1;
+        (((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].listEntry)[0x10] = 1;
         CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(self, (char*)listEntries, 0);
 
         Struct_14091f1b0_mb* mb = (Struct_14091f1b0_mb*)new MsgBoxData();
-        BSString_Set_0d710((BSStr*)&mb->unk10, sConfirmDisenchant, 0);
-        BSTArray_AppendStringSlot((long long*)&mb->unk20, (void*)sYes);
-        BSTArray_AppendStringSlot((long long*)&mb->unk20, sNo);
+        BSString_Set_0d710((BSStr*)&mb->bodyText, sConfirmDisenchant, 0);
+        BSTArray_AppendStringSlot((long long*)&mb->buttonTexts, (void*)sYes);
+        BSTArray_AppendStringSlot((long long*)&mb->buttonTexts, sNo);
 
         DisenchantCallback* cb = new DisenchantCallback(((char*)self));
-        BSTSmartPointer_IMessageBoxCallback_assign((void**)&mb->unk40, cb);
-        mb->unk38 = 0x19;
-        mb->unk48 = 4;
+        BSTSmartPointer_IMessageBoxCallback_assign((void**)&mb->callback, cb);
+        mb->warningType = 0x19;
+        mb->menuDepth = 4;
         MessageBoxMenu_QueueMessage((long long)mb);
         return;
     }
@@ -212,10 +212,10 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
         return;
 
     self->enabledFilters = CraftingEquipSlots_ToggleItem(&self->selected, (char*)&((Struct_14091f1b0_listEntries_el*)(*listEntries))[index]);
-    Struct_14091f1b0_v15* effectEntry = (Struct_14091f1b0_v15*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
+    Struct_14091f1b0_v15* effectEntry = (Struct_14091f1b0_v15*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].listEntry;
     char* previewEntry = nullptr;
     if (self->selected.item != nullptr) {
-        previewEntry = (char*)new InvEntry(((Struct_14091f1b0_item*)self->selected.item)->unk18);
+        previewEntry = (char*)new InvEntry(((Struct_14091f1b0_item*)self->selected.item)->entryData);
         InventoryEntryData_SetCountDelta(previewEntry, 1);
         if (ItemChange_GetWorn(previewEntry)) {
             ItemChange_SetWorn(previewEntry, false, true, true);
@@ -226,12 +226,12 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
     CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment((char*)self);
 
     if (((char*)effectEntry)[0x10]) {
-        uint32_t unk0C = effectEntry->unk0C;
+        uint32_t unk0C = effectEntry->filterFlag;
         if (unk0C == 0x10 || unk0C == 0x40) {
             if (self->chargeAmount < self->enchantmentCost) {
                 for (uint32_t i = 0; i < self->selected.effects.size; ++i) {
                     Struct_14091f1b0_elem* elem = (Struct_14091f1b0_elem*)((char**)self->selected.effects.data)[i];
-                    elem->unk20 = 0x3F800000;
+                    elem->magnitude = 0x3F800000;
                 }
                 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment((char*)self);
             }
@@ -250,16 +250,16 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
     CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(self, (char*)listEntries, 0);
     CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(self);
 
-    if (((char*)effectEntry)[0x10] && effectEntry->unk0C == 0x10 && index < self->listEntries.size) {
-        Struct_14091f1b0_v24* sliderEntry = (Struct_14091f1b0_v24*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
-        if (sliderEntry->unk0C == 0x10) {
+    if (((char*)effectEntry)[0x10] && effectEntry->filterFlag == 0x10 && index < self->listEntries.size) {
+        Struct_14091f1b0_v24* sliderEntry = (Struct_14091f1b0_v24*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].listEntry;
+        if (sliderEntry->filterFlag == 0x10) {
             float sliderStep = 1.0f;
-            if (sliderEntry->unk24 > 1.0f) {
+            if (sliderEntry->maxMagnitude > 1.0f) {
                 self->sliderEnchantmentIndex = index;
                 self->UpdateInterface();
-                float unk20 = sliderEntry->unk20;
+                float unk20 = sliderEntry->magnitude;
                 self->sliderMaxMagnitude = unk20;
-                float unk24 = sliderEntry->unk24;
+                float unk24 = sliderEntry->maxMagnitude;
                 if (unk24 > fEnchantingRuleOfTen) {
                     sliderStep = 10.0f;
                 } else if (unk24 > fEnchantingRuleOfFive) {

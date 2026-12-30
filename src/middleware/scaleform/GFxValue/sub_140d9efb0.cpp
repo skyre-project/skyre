@@ -30,7 +30,7 @@ namespace {
 // Struct_140d9efb0_v3_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d9efb0_v3_2 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9efb0_v3_2) == 0x40, "Struct_140d9efb0_v3_2 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d9efb0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9efb0_target {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d9efb0_target) == 0x10, "Struct_140d9efb0_target layout");
@@ -58,7 +58,7 @@ namespace {
 // Struct_140d9efb0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9efb0_v3 {
     long long unk00;                    // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d9efb0_v3) == 0x10, "Struct_140d9efb0_v3 layout");
@@ -67,9 +67,9 @@ static_assert(sizeof(Struct_140d9efb0_v3) == 0x10, "Struct_140d9efb0_v3 layout")
 namespace {
 // Struct_140d9efb0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9efb0_v5 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9efb0_v5) == 0x10, "Struct_140d9efb0_v5 layout");
 }
@@ -128,14 +128,14 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
 
     Struct_140d9efb0_v5* transformSlot = (Struct_140d9efb0_v5*)colorObject->transformSlot;
     if (transformSlot) {
-        Struct_140d9efb0_target* target = (Struct_140d9efb0_target*)transformSlot->unk08;
+        Struct_140d9efb0_target* target = (Struct_140d9efb0_target*)transformSlot->character;
         if (target) {
             colorTarget = (Struct_140d9efb0_v3*)target;
-            colorTarget->unk08 = target->unk08 + 1;
-            colorTarget->unk08 = colorTarget->unk08 + 1;
+            colorTarget->refCount = target->refCount + 1;
+            colorTarget->refCount = colorTarget->refCount + 1;
             GRefCountNTSImpl_Release(colorTarget);
         } else {
-            if (--transformSlot->unk00 == 0) {
+            if (--transformSlot->refCount == 0) {
                 GMemoryHeap* heap = GMemory_pGlobalHeap;
                 heap->vtbl->Free(heap, transformSlot);
             }
@@ -150,7 +150,7 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         char* transformArg = GASFnCall_Arg(fnCall, 0);
         long long argObject = GASValue_ToObjectInterface(transformArg, (long long)(*(void**)&fnCall->Env));
         if (argObject) {
-            ColorTransform ct = *(ColorTransform*)((Struct_140d9efb0_v3_2*)colorTarget)->unk38;
+            ColorTransform ct = *(ColorTransform*)((Struct_140d9efb0_v3_2*)colorTarget)->colorTransform;
             GASEnvironment* env = (GASEnvironment*)(*(void**)&fnCall->Env);
             Val val;
             val.type = 0;
@@ -189,7 +189,7 @@ extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
                 ct.m[1][3] = v;
             }
 
-            *(ColorTransform*)((Struct_140d9efb0_v3_2*)colorTarget)->unk38 = ct;
+            *(ColorTransform*)((Struct_140d9efb0_v3_2*)colorTarget)->colorTransform = ct;
             (*(void (**)(void*))(colorTarget->unk00 + 0x8))(colorTarget);
             (*(void (**)(void*, int))(colorTarget->unk00 + 0x40))(colorTarget, 0);
             GASValue_dtor((char*)&val);

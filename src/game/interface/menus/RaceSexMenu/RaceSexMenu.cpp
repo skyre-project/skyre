@@ -987,7 +987,7 @@ namespace {
 // Struct_1409713a0_defOpt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409713a0_defOpt {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int color;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1409713a0_defOpt) == 0x38, "Struct_1409713a0_defOpt layout");
@@ -996,7 +996,7 @@ namespace {
 // Struct_1409713a0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409713a0_elem {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char tintType;  // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_1409713a0_elem) == 0x8, "Struct_1409713a0_elem layout");
@@ -1014,21 +1014,21 @@ namespace {
 // Struct_1409713a0_raceEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409713a0_raceEntry {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* tintAssets;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409713a0_raceEntry) == 0x98, "Struct_1409713a0_raceEntry layout");
 }
 namespace {
 // Struct_1409713a0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409713a0_cur {
-    unsigned short unk00;  // 00
+    unsigned short tintIndex;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x16];
     void* defOpt;                        // 18  src: GUESS (low)
-    void* unk20;                        // 20
+    void* presetColors;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int presetCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* presetAlphas;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409713a0_cur) == 0x40, "Struct_1409713a0_cur layout");
 }
@@ -1464,7 +1464,7 @@ namespace {
 // Struct_14096c230_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096c230_unk00_el {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sliders;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 }
@@ -1472,7 +1472,7 @@ namespace {
 // Struct_14096c230_entries: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14096c230_entries {
     unsigned char _pad_0[0x124];
-    unsigned int unk124;  // 124
+    unsigned int partType;  // 124  src: GUESS (medium)
     unsigned char _pad_128[0x8];
     float unk130;  // 130
 };
@@ -1488,7 +1488,7 @@ namespace {
 // Struct_14096c230_resultPtr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096c230_resultPtr_el {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sliders;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 static_assert(sizeof(Struct_14096c230_resultPtr_el) == 0x28, "Struct_14096c230_resultPtr_el layout");
@@ -1497,9 +1497,9 @@ namespace {
 // Struct_14096c230_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096c230_self {
     unsigned char _pad_0[0x188];
-    unsigned int unk188;  // 188
+    unsigned int raceIndex;  // 188  src: GUESS (low) (field of RaceSexMenu)
     unsigned char _pad_18C[0xC];
-    unsigned int unk198;  // 198
+    unsigned int sex;  // 198  src: GUESS (low) (field of RaceSexMenu)
 };
 static_assert(sizeof(Struct_14096c230_self) == 0x19C, "Struct_14096c230_self layout");
 }
@@ -1522,9 +1522,9 @@ static_assert(sizeof(Struct_14096c230_self_a_e140) == 0x18, "Struct_14096c230_se
 // Struct_14096c230_self_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14096c230_self_a {
     unsigned char _pad_0[0x40];
-    Struct_14096c230_self_a_e40 unk40[1];  // 40
+    Struct_14096c230_self_a_e40 headPartsByType[1];  // 40  src: GUESS (low) (field of RaceSexMenu)
     unsigned char _pad_58[0xE8];
-    Struct_14096c230_self_a_e140 unk140[1];  // 140
+    Struct_14096c230_self_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
 };
 }
 
@@ -2516,7 +2516,7 @@ void RaceSexMenu::FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, uns
         Struct_1409713a0_raceEntry* raceEntry = (Struct_1409713a0_raceEntry*)*(char**)(mgr1 + (int64_t)idx1 * 8 + 0x4A8);
         uint32_t entryIdx = 0xFFFFFFFFu;
         if (raceEntry) {
-            PtrArr* arr = (PtrArr*)raceEntry->unk90;
+            PtrArr* arr = (PtrArr*)raceEntry->tintAssets;
             if (arr) {
                 uint32_t i = 0;
                 while (i < arr->size) {
@@ -2539,26 +2539,26 @@ void RaceSexMenu::FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, uns
             targetId = item->targetId;
             targetVal = item->targetVal;
         } else {
-            Struct_1403c86b0* ov = TESNPC_FindTintLayerById(targetNpc, cur->unk00);
+            Struct_1403c86b0* ov = TESNPC_FindTintLayerById(targetNpc, cur->tintIndex);
             if (ov) {
                 targetId = ov->unk00;
                 targetVal = (float)(ov->unk08) * 0.01f;
             } else {
                 Struct_1409713a0_defOpt* defOpt = (Struct_1409713a0_defOpt*)cur->defOpt;
-                targetId = defOpt ? defOpt->unk30 : 0xFFFFFFFFu;
-                uint32_t optIdx = findPtr((PtrArr*)&cur->unk20, defOpt);
+                targetId = defOpt ? defOpt->color : 0xFFFFFFFFu;
+                uint32_t optIdx = findPtr((PtrArr*)&cur->presetColors, defOpt);
                 if (optIdx != 0xFFFFFFFFu)
-                    targetVal = ((float*)cur->unk38)[optIdx];
+                    targetVal = ((float*)cur->presetAlphas)[optIdx];
                 else
                     targetVal = 0.0f;
             }
         }
 
         uint32_t j = 1;
-        while (!found && j < cur->unk30) {
-            Struct_1409713a0_defOpt* opt = (Struct_1409713a0_defOpt*)((char**)cur->unk20)[j];
-            if (opt->unk30 == targetId &&
-                targetVal == ((float*)cur->unk38)[j]) {
+        while (!found && j < cur->presetCount) {
+            Struct_1409713a0_defOpt* opt = (Struct_1409713a0_defOpt*)((char**)cur->presetColors)[j];
+            if (opt->color == targetId &&
+                targetVal == ((float*)cur->presetAlphas)[j]) {
                 found = true;
                 *outPresetIndex = (float)step - 1.0f;
                 *outWeightIndex = (float)(int)j;
@@ -2573,12 +2573,12 @@ void RaceSexMenu::FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, uns
         cur = nullptr;
         Struct_1409713a0_raceEntry* raceEntry2 = (Struct_1409713a0_raceEntry*)*(char**)(mgr2 + (int64_t)idx2 * 8 + 0x4A8);
         if (raceEntry2) {
-            PtrArr* arr2 = (PtrArr*)raceEntry2->unk90;
+            PtrArr* arr2 = (PtrArr*)raceEntry2->tintAssets;
             if (arr2) {
                 uint32_t k = 0;
                 while (k < arr2->size) {
                     Struct_1409713a0_elem* elem = (Struct_1409713a0_elem*)arr2->data[k];
-                    if (elem->unk02 == tintType) {
+                    if (elem->tintType == tintType) {
                         if (matchCount == step)
                             cur = (Struct_1409713a0_cur*)elem;
                         else
@@ -2852,15 +2852,15 @@ long long RaceSexMenu::ApplyHeadPartSelection(unsigned int index /* src: GUESS (
     SKD_FN(14096c230);
     Struct_14096c230_self* self /* src: GUESS (medium) */ = (Struct_14096c230_self*)this;
     size_t entryOffset = (size_t)entryIndex * 0x138;  // src: GUESS (medium)
-    char* entries = ((Struct_14096c230_unk00_el*)(*(char**)&((Struct_14096c230_self_a*)self)->unk140[self->unk198].unk00))[self->unk188].unk08;  // src: GUESS (low)
-    unsigned int slotIndex = ((Struct_14096c230_entries*)((char*)entries + entryOffset))->unk124;  // src: GUESS (medium)
-    if (index < ((Struct_14096c230_self_a*)self)->unk40[slotIndex].unk10) {
+    char* entries = ((Struct_14096c230_unk00_el*)(*(char**)&((Struct_14096c230_self_a*)self)->racesBySex[self->sex].unk00))[self->raceIndex].sliders;  // src: GUESS (low)
+    unsigned int slotIndex = ((Struct_14096c230_entries*)((char*)entries + entryOffset))->partType;  // src: GUESS (medium)
+    if (index < ((Struct_14096c230_self_a*)self)->headPartsByType[slotIndex].unk10) {
         unsigned bits = 0x7F7FFFFF;  // src: GUESS (high) // float max, used as "no value" sentinel
         float maxFloat = *(float*)&bits;  // src: GUESS (high)
         float rawIndex = ((Struct_14096c230_entries*)((char*)entries + entryOffset))->unk130;  // src: GUESS (medium)
         if (rawIndex != maxFloat)
-            *outValue = ((unsigned long long*)(*(char**)&((Struct_14096c230_self_a*)self)->unk40[slotIndex].unk00))[(unsigned int)rawIndex];
-        long long entryPtr = ((long long*)(*(char**)&((Struct_14096c230_self_a*)self)->unk40[slotIndex].unk00))[index];  // src: GUESS (medium)
+            *outValue = ((unsigned long long*)(*(char**)&((Struct_14096c230_self_a*)self)->headPartsByType[slotIndex].unk00))[(unsigned int)rawIndex];
+        long long entryPtr = ((long long*)(*(char**)&((Struct_14096c230_self_a*)self)->headPartsByType[slotIndex].unk00))[index];  // src: GUESS (medium)
         *outPtr = entryPtr;
         TESNPC* helper = (TESNPC*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)((Actor*)g_pPlayer);  // src: GUESS (low)
         if (entryPtr)
@@ -2868,7 +2868,7 @@ long long RaceSexMenu::ApplyHeadPartSelection(unsigned int index /* src: GUESS (
         else
             sub_1403c5eb0(helper, slotIndex);  // TESNPC::RebuildNodeListExcludingMatch
     }
-    long long resultPtr = *(long long*)&((Struct_14096c230_self_a*)self)->unk140[self->unk198].unk00;  // src: GUESS (low)
-    ((Struct_14096c230_unk08*)((char*)(((Struct_14096c230_resultPtr_el*)resultPtr)[self->unk188].unk08) + entryOffset))->unk130 = (float)(int)index;
+    long long resultPtr = *(long long*)&((Struct_14096c230_self_a*)self)->racesBySex[self->sex].unk00;  // src: GUESS (low)
+    ((Struct_14096c230_unk08*)((char*)(((Struct_14096c230_resultPtr_el*)resultPtr)[self->raceIndex].sliders) + entryOffset))->unk130 = (float)(int)index;
     return resultPtr;  // src: GUESS (low)
 }

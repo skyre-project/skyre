@@ -24,7 +24,7 @@ struct Struct_140b9de10_a1 {
     unsigned char velocity[0x30];          // 60  src: SHAPE (embedded object: address only)
     unsigned char up[0x24];          // 90  src: SHAPE (embedded object: address only)
     int userPlanes;                          // B4
-    unsigned char unkB8[0x20];          // B8  src: SHAPE (embedded object: address only)
+    unsigned char maxSpeed[0x20];          // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float maxSlopeCosine;                        // D8
     unsigned char _pad_DC[0x4];
 };
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140b9de10_a1) == 0xE0, "Struct_140b9de10_a1 layout")
 namespace {
 // Struct_140b9de10_profCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b9de10_profCur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -45,8 +45,8 @@ static_assert(sizeof(Struct_140b9de10_profCur) == 0x18, "Struct_140b9de10_profCu
 namespace {
 // Struct_140b9de10_profCurEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b9de10_profCurEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -59,7 +59,7 @@ struct Struct_140b9de10_tlsProf {
     unsigned char _pad_0[0x8];
     unsigned long long profCur;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9de10_tlsProf) == 0x20, "Struct_140b9de10_tlsProf layout");
 }
@@ -70,7 +70,7 @@ struct Struct_140b9de10_tlsProfEnd {
     unsigned char _pad_0[0x8];
     unsigned long long profCurEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b9de10_tlsProfEnd) == 0x20, "Struct_140b9de10_tlsProfEnd layout");
 }
@@ -140,9 +140,9 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) */, __m128* startPos /* src: GUESS (medium) */, __m128* contactOut /* src: GUESS (medium) */) {
     Struct_140b9de10_tlsProf* tlsProf = (Struct_140b9de10_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b9de10_profCur* profCur = (Struct_140b9de10_profCur*)tlsProf->profCur;
-    if ((uint64_t)profCur < tlsProf->unk18) {
-        profCur->unk00 = str_TtcheckSupport;
-        profCur->unk08 = __rdtsc();
+    if ((uint64_t)profCur < tlsProf->timerEnd) {
+        profCur->label = str_TtcheckSupport;
+        profCur->timeStamp = __rdtsc();
         tlsProf->profCur = (uint64_t)&profCur->unk10;
     }
 
@@ -250,7 +250,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
     unsigned int numItems = proxy->numItems;
     simOut.data2 = data2;
     simIn.v1 = sumPos;
-    __m128 b8 = _mm_load_ss((float*)&proxy->unkB8);
+    __m128 b8 = _mm_load_ss((float*)&proxy->maxSpeed);
     simIn.v2 = _mm_shuffle_ps(b8, b8, 0);
     arr2.size = total2;
     simIn.v0 = zero;
@@ -341,9 +341,9 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) 
 
     Struct_140b9de10_tlsProfEnd* tlsProfEnd = (Struct_140b9de10_tlsProfEnd*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b9de10_profCurEnd* profCurEnd = (Struct_140b9de10_profCurEnd*)tlsProfEnd->profCurEnd;
-    if ((uint64_t)profCurEnd < tlsProfEnd->unk18) {
-        profCurEnd->unk00 = str_Et;
-        profCurEnd->unk08 = __rdtsc();
+    if ((uint64_t)profCurEnd < tlsProfEnd->timerEnd) {
+        profCurEnd->label = str_Et;
+        profCurEnd->timeStamp = __rdtsc();
         tlsProfEnd->profCurEnd = (uint64_t)&profCurEnd->unk10;
     }
 

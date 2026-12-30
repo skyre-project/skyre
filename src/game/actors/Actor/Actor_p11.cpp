@@ -473,7 +473,7 @@ namespace {
 // Struct_140697510_xform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140697510_xform {
     unsigned char _pad_0[0x24];
-    float unk24;  // 24
+    float position;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140697510_xform) == 0x28, "Struct_140697510_xform layout");
 }
@@ -481,9 +481,9 @@ namespace {
 // Struct_140697510_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140697510_item {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0xBC];          // 30  src: SHAPE (embedded object: address only)
-    float unkEC;                        // EC
+    unsigned char model[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char fixedName[0xBC];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float scale;                        // EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140697510_item) == 0xF0, "Struct_140697510_item layout");
 }
@@ -491,9 +491,9 @@ namespace {
 // Struct_140697510_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140697510_src {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
-    float unk9C;                        // 9C
+    unsigned char rotation[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationMiddle[0x10];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float rotationLast;                        // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140697510_src) == 0xA0, "Struct_140697510_src layout");
 }
@@ -732,7 +732,7 @@ namespace {
 struct Struct_140698490_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x128];
-    void* unk130;  // 130
+    void* skinInstance;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140698490_node) == 0x138, "Struct_140698490_node layout");
 }
@@ -751,11 +751,11 @@ struct Struct_140698490_rec {
     unsigned int entriesLeft;  // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
     Struct_140698490_rec_unk90* entries;  // 90  src: GUESS (low)
-    unsigned char unk98;                // 98
+    unsigned char combinedFlags;                // 98  src: GUESS (low)
     unsigned char _pad_99[0x7F];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140698490_rec) == 0x128, "Struct_140698490_rec layout");
@@ -1982,7 +1982,7 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
             if (item && ((uint8_t)item->unk7C & 8) != 0) {
                 if (launch) {
                     Opaque_140697510_unk90* unk90 = (Opaque_140697510_unk90*)item->unk90;
-                    float* posPtr = &xform->unk24;
+                    float* posPtr = &xform->position;
                     if (unk90) {
                         LaunchData ld;
                         ld.unk10 = _mm_setzero_ps();
@@ -1994,9 +1994,9 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
                         ld.pos[0] = posPtr[0];
                         ld.pos[1] = posPtr[1];
                         ld.pos[2] = posPtr[2];
-                        _mm_storeu_ps(&ld.rot[0], _mm_loadu_ps((const float*)&src->unk7C));
-                        _mm_storeu_ps(&ld.rot[4], _mm_loadu_ps((const float*)&src->unk8C));
-                        ld.rot[8] = src->unk9C;
+                        _mm_storeu_ps(&ld.rot[0], _mm_loadu_ps((const float*)&src->rotation));
+                        _mm_storeu_ps(&ld.rot[4], _mm_loadu_ps((const float*)&src->rotationMiddle));
+                        ld.rot[8] = src->rotationLast;
                         Explosion_SpawnExplosion(&ld);
                     }
                     BGSDebris* unk88 = (BGSDebris*)item->unk88;
@@ -2010,13 +2010,13 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
                         }
                     }
                 }
-                if ((uint32_t)BSFixedString_length((char* const*)((Struct_140697510_item*)item)->unk30) && src) {
+                if ((uint32_t)BSFixedString_length((char* const*)((Struct_140697510_item*)item)->fixedName) && src) {
                     SmartPtr sp;
                     uint32_t loadArgs[6];
                     loadArgs[0] = 0;
                     loadArgs[1] = 3;
                     loadArgs[2] = 0x1010001;
-                    char* vfObj = (char*)((Struct_140697510_item*)item)->unk28;
+                    char* vfObj = (char*)((Struct_140697510_item*)item)->model;
                     void* path = (*(void* (**)(char*))(*(uintptr_t*)vfObj + 0x20))(vfObj);
                     int err = BSModelDB_Demand_c92c0(path, (char**)&sp.ptr, loadArgs);
                     if (!err && sp.ptr) {
@@ -2053,7 +2053,7 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
                         NiTransform_Invert_bdfd0((float*)&vres->world, tfA.mat);
 
                         float tfOut[20];
-                        float* mulRes = NiTransform_times(tfA.mat, tfOut, (float*)&src->unk7C);
+                        float* mulRes = NiTransform_times(tfA.mat, tfOut, (float*)&src->rotation);
 
                         __m128 rotationHead = _mm_loadu_ps(&mulRes[0]);
                         __m128 rotationMid = _mm_loadu_ps(&mulRes[4]);
@@ -2069,7 +2069,7 @@ NiAVObject* Actor::ExplodeLimb(unsigned int index /* src: GUESS (low) */, void* 
                         _mm_storeu_ps(&effectNode->local.rotate.entry[1][1], rotationMid);
                         *(uint32_t*)&effectNode->local.rotate.entry[2][2] = rotationTail;
 
-                        __m128 v = _mm_load_ss(&((Struct_140697510_item*)item)->unkEC);
+                        __m128 v = _mm_load_ss(&((Struct_140697510_item*)item)->scale);
                         v = _mm_and_ps(v, kMask_AllA);
                         _mm_store_ss(&effectNode->local.scale, v);
                     }
@@ -2308,7 +2308,7 @@ void Actor::HideDecapitateParts(NiAVObject* obj /* src: GUESS (medium) */, char 
     Struct_140698490_rec* rec = (Struct_140698490_rec*)((void* (*)(void*))((void**)node->unk00)[3])(node);  // src: GUESS (low)
     if (rec == 0) {
         rec = (Struct_140698490_rec*)((void* (*)(void*))((void**)node->unk00)[9])(node);
-        NiSkinInstance* subObj = (NiSkinInstance*)node->unk130;  // src: GUESS (medium)
+        NiSkinInstance* subObj = (NiSkinInstance*)node->skinInstance;  // src: GUESS (medium)
         if (rec != 0 && subObj != 0 && subObj->skinPartition != nullptr) {
             rec = (Struct_140698490_rec*)NiDynamicCast(BSDismemberSkinInstance_ms_RTTI, (char*)subObj);
             if (rec != 0) {
@@ -2327,7 +2327,7 @@ void Actor::HideDecapitateParts(NiAVObject* obj /* src: GUESS (medium) */, char 
                         }
                         if (skipInBand == 0 || inBand == 0) {
                             u64 entryIdx = 0;  // src: GUESS (medium)
-                            rec->unk98 = 0;
+                            rec->combinedFlags = 0;
                             if ((int)rec->entriesLeft != 0) {
                                 char* entries = (char*)rec->entries;  // src: GUESS (medium)
                                 do {
@@ -2338,7 +2338,7 @@ void Actor::HideDecapitateParts(NiAVObject* obj /* src: GUESS (medium) */, char 
                                     }
                                     unsigned int next = (unsigned int)entryIdx + 1;  // src: GUESS (low)
                                     entryIdx = next;
-                                    rec->unk98 = rec->unk98 | *(unsigned char*)(off + entries);
+                                    rec->combinedFlags = rec->combinedFlags | *(unsigned char*)(off + entries);
                                 } while (entryIdx < rec->entriesLeft);
                             }
                         }
@@ -2350,13 +2350,13 @@ void Actor::HideDecapitateParts(NiAVObject* obj /* src: GUESS (medium) */, char 
         }
     } else {
         unsigned long long childIdx = 0;  // src: GUESS (medium)
-        if (rec->unk122 != 0) {
+        if (rec->childCount != 0) {
             do {
-                NiAVObject* child = (NiAVObject*)((char**)rec->unk118)[childIdx];  // src: GUESS (medium)
+                NiAVObject* child = (NiAVObject*)((char**)rec->children)[childIdx];  // src: GUESS (medium)
                 if (child != 0) Actor_HideDecapitateParts(this, child, lowBand, skipInBand);
                 unsigned int next = (unsigned int)childIdx + 1;  // src: GUESS (low)
                 childIdx = next;
-            } while (childIdx < rec->unk122);
+            } while (childIdx < rec->childCount);
         }
     }
 }

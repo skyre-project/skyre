@@ -50,14 +50,14 @@ namespace {
 // Struct_141557090_unk38: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141557090_unk38 {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* light;  // 48  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141557090_boneBuf_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141557090_boneBuf_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char row[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -65,9 +65,9 @@ namespace {
 // Struct_141557090_v137_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141557090_v137_2 {
     unsigned char _pad_0[0x158];
-    void* unk158;  // 158
+    void* skinInstance;  // 158  src: GUESS (medium)
     unsigned char _pad_160[0xC];
-    unsigned char unk16C[0x4];  // 16C  src: SHAPE (embedded object: address only)
+    unsigned char projectionMatrix[0x4];  // 16C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141557090_v137_2) == 0x170, "Struct_141557090_v137_2 layout");
 }
@@ -108,7 +108,7 @@ namespace {
 // Struct_141557090_unk60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141557090_unk60 {
     unsigned char _pad_0[0x14C];
-    float unk14C;  // 14C
+    float currentFade;  // 14C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141557090_unk60) == 0x150, "Struct_141557090_unk60 layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_141557090_entry2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141557090_entry2 {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float fade;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141557090_entry2) == 0x18, "Struct_141557090_entry2 layout");
 }
@@ -160,7 +160,7 @@ namespace {
 // Struct_141557090_tex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141557090_tex {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* resourceView;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141557090_tex) == 0x18, "Struct_141557090_tex layout");
 }
@@ -178,7 +178,7 @@ namespace {
 // Struct_141557090_skinInst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141557090_skinInst {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
+    void* boneMatrices;                        // 60  src: GUESS (medium)
     unsigned int boneCount;                 // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
@@ -209,13 +209,13 @@ namespace {
 // Struct_141557090_lgt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141557090_lgt {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x7C];          // A0
-    float unk11C;                       // 11C
-    float unk120;                       // 120
-    float unk124;                       // 124
+    unsigned char position[0x7C];          // A0  src: GUESS (medium)
+    float colorRed;                       // 11C  src: GUESS (medium)
+    float colorGreen;                       // 120  src: GUESS (medium)
+    float colorBlue;                       // 124  src: GUESS (medium)
     float radius;                       // 128  src: GUESS (low)
     unsigned char _pad_12C[0x8];
-    float unk134;  // 134
+    float dimmer;  // 134  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141557090_lgt) == 0x138, "Struct_141557090_lgt layout");
 }
@@ -624,7 +624,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         if ((techniqueFlags & 0x10000) != 0 && passData->numLights != 0) {
             float* psBuf = (float*)psCB->unk08;
             size_t dIdx = pixelShaderState->unk4B;
-            Struct_141549550* dLight = (Struct_141549550*)((Struct_141557090_unk38*)(*(char**)passData->lights))->unk48;
+            Struct_141549550* dLight = (Struct_141549550*)((Struct_141557090_unk38*)(*(char**)passData->lights))->light;
             float dScale = ImageSpaceManager_pInstance->data.baseData.hdr.sunlightScale * dLight->unk134;
             psBuf[dIdx + 0] = dScale * dLight->unk14C;
             psBuf[dIdx + 1] = dScale * dLight->unk150;
@@ -649,12 +649,12 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
                     Struct_141557090_entry1* entry1 = (Struct_141557090_entry1*)BSRenderPass_QLights(passData)[i + 1];
                     Struct_141557090_lgt* lgt = entry1->lgt;
                     Struct_141557090_entry2* entry2 = (Struct_141557090_entry2*)BSRenderPass_QLights(passData)[i + 1];
-                    float fade = entry2->unk14 * lgt->unk134;
-                    pColR[i] = fade * lgt->unk11C;
-                    pColG[i] = fade * lgt->unk120;
-                    pColB[i] = fade * lgt->unk124;
+                    float fade = entry2->fade * lgt->dimmer;
+                    pColR[i] = fade * lgt->colorRed;
+                    pColG[i] = fade * lgt->colorGreen;
+                    pColB[i] = fade * lgt->colorBlue;
 
-                    Vec3 lpos = *(Vec3*)&lgt->unkA0;
+                    Vec3 lpos = *(Vec3*)&lgt->position;
                     float radius;
                     if ((*(char*)&this->currentTechniqueID & 8) != 0) {
                         lpos.x -= g_BSGraphics_UpdateCameraState_float;
@@ -699,11 +699,11 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
 
         if ((int8_t)*(char*)&this->currentTechniqueID < 0) {
-            Struct_141557090_skinInst* skinInst = (Struct_141557090_skinInst*)(((Struct_141557090_v137_2*)shapeGeometry)->unk158);
+            Struct_141557090_skinInst* skinInst = (Struct_141557090_skinInst*)(((Struct_141557090_v137_2*)shapeGeometry)->skinInstance);
             uint32_t boneCount = skinInst->boneCount;
             char* boneBuf = nullptr;
             long long* lockHandle = sub_1410104f0(BSGraphics_gRenderer, (void*)0x80, (long long*)&boneBuf, 0xB);
-            crt_memcpy_s_0c240(boneBuf, 0x10ULL * boneCount, skinInst->unk60, 0x10ULL * boneCount);
+            crt_memcpy_s_0c240(boneBuf, 0x10ULL * boneCount, skinInst->boneMatrices, 0x10ULL * boneCount);
             if (boneCount < 0x80) {
                 crt_memset((char*)&((Struct_141557090_boneBuf_el*)boneBuf)[boneCount], 0, 0x10ULL * (0x80 - boneCount));
             }
@@ -739,9 +739,9 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
 
         if ((techniqueBits & 0x20000) != 0) {
-            D3DXMatrixTranspose_a9c78(&((unsigned int*)programData->perGeometryData)[programData->unk5D], &(*(unsigned char(*)[1])((Struct_141557090_v137_2*)shapeGeometry)->unk16C));
+            D3DXMatrixTranspose_a9c78(&((unsigned int*)programData->perGeometryData)[programData->unk5D], &(*(unsigned char(*)[1])((Struct_141557090_v137_2*)shapeGeometry)->projectionMatrix));
             Struct_141557090_tex* tex = (Struct_141557090_tex*)*(char**)&g_BSGraphics_ShadowSampleSet->rendererTexture;
-            void* srv = tex ? tex->unk10 : nullptr;
+            void* srv = tex ? tex->resourceView : nullptr;
             if (((void*)g_BSGraphics_Renderer_Init_07b70_ptr_3) != srv) {
                 (g_BSGraphics_Renderer_Init_07b70_index) |= 4u;
                 (*(void**)&g_BSGraphics_Renderer_Init_07b70_ptr_3) = srv;
@@ -760,7 +760,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         }
 
         if ((int8_t)(unsigned char)passData->unk1E < 0) {
-            constantBuffer[constantOffset + 3] = ((Struct_141557090_unk60*)shaderState->fadeNode)->unk14C * constantBuffer[constantOffset + 3];
+            constantBuffer[constantOffset + 3] = ((Struct_141557090_unk60*)shaderState->fadeNode)->currentFade * constantBuffer[constantOffset + 3];
         }
     }
 

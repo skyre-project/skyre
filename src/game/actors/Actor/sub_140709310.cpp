@@ -38,12 +38,12 @@ namespace {
 // Struct_140709310_pk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140709310_pk {
     unsigned char _pad_0[0x104];
-    float fleeTimer;                       // 104  src: GUESS (low) (field of FleePackage)
+    float fleeTimer;                       // 104  src: GUESS (medium)
     unsigned int teleportDoorHandle;                // 108  src: GUESS (low) (field of FleePackage)
     unsigned int refFleeToHandle;                // 10C  src: GUESS (low) (field of FleePackage)
     char evaluatePoint;                        // 110  src: GUESS (low) (field of FleePackage)
     char combatMode;                        // 111  src: GUESS (low) (field of FleePackage)
-    char fleeSucceeded;                        // 112  src: GUESS (low) (field of FleePackage)
+    char isWaiting;                        // 112  src: GUESS (medium)
     char bknowstarget;                        // 113  src: GUESS (low) (field of FleePackage)
 };
 static_assert(sizeof(Struct_140709310_pk) == 0x114, "Struct_140709310_pk layout");
@@ -285,7 +285,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
     if (((VfB)vt((char*)actor, SlotOf(Actor, IsInCombat)))((char*)actor))
         ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*actor), 0x400);
     if (actor->IsOverEncumbered()) {
-        (((Struct_140709310_pk*)pk)->fleeSucceeded) = 0;
+        (((Struct_140709310_pk*)pk)->isWaiting) = 0;
         *(unsigned int*)&(((Struct_140709310_pk*)pk)->fleeTimer) = 0;
         refRelease((char*)dest);
         return;
@@ -314,7 +314,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
     else if ((dest->formFlags >> 0x17) & 1)
         ok = false;
     else
-        ok = (((Struct_140709310_pk*)pk)->fleeSucceeded) == 0;
+        ok = (((Struct_140709310_pk*)pk)->isWaiting) == 0;
     if (!ok) {
         self->AddToProcedureIndexRunning(actor, 1);
         refRelease((char*)dest);
@@ -361,7 +361,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             if ((pk->packData.packFlags >> 1) & 1)
                 *(unsigned*)&self->high->evaluatePackageTimer = 0;
             actor->StopMoving(1.0f, 0, 0);
-            (((Struct_140709310_pk*)pk)->fleeSucceeded) = 1;
+            (((Struct_140709310_pk*)pk)->isWaiting) = 1;
             self->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
             HighProcessData* hi = self->high;  // src: GUESS (medium)
             if (!(0.0f < hi->idleChatterTimer) && !PlayerCharacter_IsImportantConversationRunning(PLAYER) && !(PLAYER[0xbe9] & 0x40)) {
@@ -483,7 +483,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                     ((VfP)(*(const IMovementQueryPathFollowing_vtbl**)r)->GetDistanceToStoppingPoint)(r, &val);  // class: RECORDED (receiver seen in the original game)
             }
             if (!Actor_IsPathingComplete(actor) && (!swim || !(val > 50.0f) || val >= 100.0f)) {
-                (((Struct_140709310_pk*)pk)->fleeSucceeded) = 0;
+                (((Struct_140709310_pk*)pk)->isWaiting) = 0;
                 *(unsigned int*)&(((Struct_140709310_pk*)pk)->fleeTimer) = 0;
                 refRelease((char*)followRefHolder);
                 goto tail;
@@ -510,7 +510,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
             niReleaseN((char*)T);
             niRelease((char*)S);
             if (!fail) {
-                (((Struct_140709310_pk*)pk)->fleeSucceeded) = 0;
+                (((Struct_140709310_pk*)pk)->isWaiting) = 0;
                 *(unsigned int*)&(((Struct_140709310_pk*)pk)->fleeTimer) = 0;
                 refRelease((char*)followRefHolder);
                 goto tail;
@@ -599,7 +599,7 @@ extern "C" void sub_140709310(AIProcess* self /* src: GUESS (medium) */, Actor* 
                 FleePackage_SetRefFleeTo((char*)pk, 0);
         } else {
             self->SetupSpecialIdle(actor, 0x40, 0, 1, 0, 0);
-            (((Struct_140709310_pk*)pk)->fleeSucceeded) = 1;
+            (((Struct_140709310_pk*)pk)->isWaiting) = 1;
             (((Struct_140709310_pk*)pk)->fleeTimer) = DELTA + (((Struct_140709310_pk*)pk)->fleeTimer);
         }
         refRelease((char*)followRefFinal);

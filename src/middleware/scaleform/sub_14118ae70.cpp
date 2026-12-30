@@ -19,7 +19,7 @@ struct Struct_14118ae70_cbData {
 namespace {
 // Struct_14118ae70_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14118ae70_dst_2 {
-    float unk00;  // 00
+    float topLeft;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118ae70_dst_2) == 0x4, "Struct_14118ae70_dst_2 layout");
 }
@@ -28,11 +28,11 @@ namespace {
 // Struct_14118ae70_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118ae70_dst {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float topRight;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    float unk20;  // 20
+    float bottomLeft;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    float unk30;  // 30
+    float bottomRight;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118ae70_dst) == 0x34, "Struct_14118ae70_dst layout");
 }
@@ -41,10 +41,10 @@ namespace {
 // Struct_14118ae70_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14118ae70_a1 {
     unsigned char _pad_0[0x1C0];
-    unsigned char unk1C0[0x218];        // 1C0  src: SHAPE (embedded object: address only)
-    unsigned char unk3D8[0x40];         // 3D8  src: SHAPE (embedded object: address only)
-    unsigned char unk418[0x104];        // 418  src: SHAPE (embedded object: address only)
-    unsigned char unk51C[0x4];          // 51C  src: SHAPE (embedded object: address only)
+    unsigned char vertexConstants[0x218];        // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char blendStates[0x40];         // 3D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char altBlendStates[0x104];        // 418  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char userMatrix[0x4];          // 51C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14118ae70_a1) == 0x520, "Struct_14118ae70_a1 layout");
 }
@@ -53,8 +53,8 @@ namespace {
 // Struct_14118ae70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118ae70_a2 {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
+    unsigned int width;                 // 38  src: GUESS (medium)
+    unsigned int height;                 // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118ae70_a2) == 0x40, "Struct_14118ae70_a2 layout");
 }
@@ -89,8 +89,8 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
         ((void (*)(void*, void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->PSSetShader)(ctx, ps, nullptr, 0);
     }
 
-    float w = textureInfo->unk38;
-    float h = textureInfo->unk3C;
+    float w = textureInfo->width;
+    float h = textureInfo->height;
     float u0 = uvRect[0] / w;
     float topV = uvRect[1] / h;
     float u1 = uvRect[2] / w;
@@ -109,7 +109,7 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
         void* ctx = renderer->unk498;
         mapDataOrFactor = kVec4_1;
         unsigned int idx = (blendIdx < 0xF) ? blendIdx : 0;
-        void* blendState = ((void**)(((Struct_14118ae70_a1*)renderer)->unk418))[kBlendModeToBlendStateIndex[idx]];
+        void* blendState = ((void**)(((Struct_14118ae70_a1*)renderer)->altBlendStates))[kBlendModeToBlendStateIndex[idx]];
         ((void (*)(void*, void*, __m128*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->OMSetBlendState)(ctx, blendState, &mapDataOrFactor, 0xFFFFFFFF);
     }
 
@@ -185,10 +185,10 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
                     renderer->unk6EC = curOff;
                     Struct_14118ae70_dst* dst = (Struct_14118ae70_dst*)(*(char**)&mapDataOrFactor + curOff);
                     if (dst != nullptr) {
-                        _mm_storeu_ps(&((Struct_14118ae70_dst_2*)dst)->unk00, _mm_load_ps(&verts[0]));
-                        _mm_storeu_ps(&dst->unk10, _mm_load_ps(&verts[4]));
-                        _mm_storeu_ps(&dst->unk20, _mm_load_ps(&verts[8]));
-                        _mm_storeu_ps(&dst->unk30, _mm_load_ps(&verts[12]));
+                        _mm_storeu_ps(&((Struct_14118ae70_dst_2*)dst)->topLeft, _mm_load_ps(&verts[0]));
+                        _mm_storeu_ps(&dst->topRight, _mm_load_ps(&verts[4]));
+                        _mm_storeu_ps(&dst->bottomLeft, _mm_load_ps(&verts[8]));
+                        _mm_storeu_ps(&dst->bottomRight, _mm_load_ps(&verts[12]));
 
                         void* dc1 = renderer->unk690;
                         (*(void(__fastcall**)(void*, void*, unsigned int))(*(char**)dc1 + 0x78))(
@@ -221,7 +221,7 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
         void* ctx = renderer->unk498;
         mapDataOrFactor = kVec4_1;
         unsigned int idx = (endBlendIdx < 0xF) ? endBlendIdx : 0;
-        void* blendState = ((void**)(((Struct_14118ae70_a1*)renderer)->unk3D8))[kBlendModeToBlendStateIndex[idx]];
+        void* blendState = ((void**)(((Struct_14118ae70_a1*)renderer)->blendStates))[kBlendModeToBlendStateIndex[idx]];
         ((void (*)(void*, void*, __m128*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->OMSetBlendState)(ctx, blendState, &mapDataOrFactor, 0xFFFFFFFF);
     }
 

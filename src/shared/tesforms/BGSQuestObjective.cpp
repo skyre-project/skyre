@@ -237,10 +237,10 @@ static_assert(sizeof(Struct_14039bc60_sortedArr) == 0x14, "Struct_14039bc60_sort
 namespace {
 // Struct_14039bc60_arrObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14039bc60_arrObj {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* targets;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14039bc60_arrObj) == 0x18, "Struct_14039bc60_arrObj layout");
@@ -256,10 +256,10 @@ static_assert(sizeof(Struct_14039bc60_arrHolder_unk00) == 0x18, "Struct_14039bc6
 namespace {
 // Struct_14039bc60_arrHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14039bc60_arrHolder {
-    Struct_14039bc60_arrHolder_unk00* unk00;  // 00
-    void* unk08;                              // 08
-    void* unk10;                              // 10
-    char unk18;                               // 18
+    Struct_14039bc60_arrHolder_unk00* targetArray;  // 00  src: GUESS (medium)
+    void* quest;                              // 08  src: GUESS (medium)
+    void* evalContext;                              // 10  src: GUESS (medium)
+    char isBuildingPaths;                               // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_14039bc60_arrHolder) == 0x20, "Struct_14039bc60_arrHolder layout");
@@ -620,7 +620,7 @@ void BGSQuestObjective::SyncTargetList(void* arrHolder__p) {
     unsigned i;  // src: GUESS (low)
     for (i = 0; i < this->numTargets; ++i) {
         TESQuestTarget* target = (TESQuestTarget*)(((char**)(this->targets))[i]);  // src: GUESS (medium)
-        Struct_14039bc60_sortedArr* sortedArr = (Struct_14039bc60_sortedArr*)arrHolder->unk00;  // src: GUESS (medium)
+        Struct_14039bc60_sortedArr* sortedArr = (Struct_14039bc60_sortedArr*)arrHolder->targetArray;  // src: GUESS (medium)
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
         unsigned count = sortedArr->count;  // src: GUESS (medium)
         for (unsigned j = 0; j < count; ++j)  // src: GUESS (low)
@@ -631,25 +631,25 @@ void BGSQuestObjective::SyncTargetList(void* arrHolder__p) {
             if (((char**)*(char**)sortedArr)[j] != (char*)target)
                 foundIdx = 0xFFFFFFFF;
         }
-        if (target && (!target->conditions.head || TESCondition_IsTrue_a6e70((TESCondition*)&target->conditions, (ConditionEvalContext*)arrHolder->unk10))) {
+        if (target && (!target->conditions.head || TESCondition_IsTrue_a6e70((TESCondition*)&target->conditions, (ConditionEvalContext*)arrHolder->evalContext))) {
             if (foundIdx == 0xFFFFFFFF) {
-                Struct_14039bc60_arrObj* arrObj = (Struct_14039bc60_arrObj*)arrHolder->unk00;  // src: GUESS (medium)
+                Struct_14039bc60_arrObj* arrObj = (Struct_14039bc60_arrObj*)arrHolder->targetArray;  // src: GUESS (medium)
                 IAllocatorFunctor_14039bc60 allocFunctor;  // src: GUESS (low)
                 allocFunctor.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocFunctor.obj = (char*)arrObj;
-                unsigned newIdx = BSTArrayBase_AddUninitialized(&arrObj->unk10, &allocFunctor, arrObj->unk08, 8);  // src: GUESS (medium)
+                unsigned newIdx = BSTArrayBase_AddUninitialized(&arrObj->count, &allocFunctor, arrObj->capacity, 8);  // src: GUESS (medium)
                 allocFunctor.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (newIdx != 0xFFFFFFFF)
-                    ((char**)arrObj->unk00)[newIdx] = (char*)target;
+                    ((char**)arrObj->targets)[newIdx] = (char*)target;
             }
-            if (arrHolder->unk18) {
-                if (*(void**)arrHolder->unk10) {
+            if (arrHolder->isBuildingPaths) {
+                if (*(void**)arrHolder->evalContext) {
                     PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (medium)
                     unsigned char flag = TestBit0(target);  // src: GUESS (medium)
-                    PlayerCharacter_BuildPathToTarget(mgr, (Actor*)*(void**)arrHolder->unk10, &target->teleportPath, flag);
+                    PlayerCharacter_BuildPathToTarget(mgr, (Actor*)*(void**)arrHolder->evalContext, &target->teleportPath, flag);
                 } else {
                     alignas(8) char handleBuf[4];  // src: GUESS (medium) sub_1403e2be0 stores a dword handle
-                    unsigned* handle = target->GetTargetRef((unsigned*)handleBuf, 1, (TESQuest*)arrHolder->unk08);  // src: GUESS (medium)
+                    unsigned* handle = target->GetTargetRef((unsigned*)handleBuf, 1, (TESQuest*)arrHolder->quest);  // src: GUESS (medium)
                     TESObjectREFR* outRef = 0;  // src: GUESS (medium) [retyped outRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &outRef);
                     PlayerCharacter* mgr2 = g_pPlayer;  // src: GUESS (medium)
@@ -660,13 +660,13 @@ void BGSQuestObjective::SyncTargetList(void* arrHolder__p) {
                 }
             }
         } else if (foundIdx != 0xFFFFFFFF) {
-            unsigned* sizeField = (unsigned*)&arrHolder->unk00->unk10;  // src: GUESS (medium)
+            unsigned* sizeField = (unsigned*)&arrHolder->targetArray->unk10;  // src: GUESS (medium)
             unsigned cnt = *sizeField;  // src: GUESS (medium)
             unsigned e = cnt - foundIdx - 1;  // src: GUESS (low)
             unsigned c = 1;  // src: GUESS (low)
             if (e < c)
                 c = e;
-            BSTArrayBase_MoveItems(sizeField, *(char**)arrHolder->unk00, foundIdx, cnt - c, c, 8);
+            BSTArrayBase_MoveItems(sizeField, *(char**)arrHolder->targetArray, foundIdx, cnt - c, c, 8);
             --*sizeField;
         }
     }

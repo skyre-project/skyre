@@ -14,18 +14,18 @@ namespace {
 // Struct_14064bc70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14064bc70_self {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int impactX;                 // 08  src: GUESS (low)
+    unsigned int impactY;                 // 0C  src: GUESS (low)
+    unsigned int impactZ;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned* unk18;                    // 18; src: GUESS (confidence: low) (read off the code: self->unk18 -> unsigned*)
-    unsigned int unk20;                 // 20
+    unsigned* handles;                    // 18; src: GUESS (confidence: low) (read off the code: self->unk18 -> unsigned*); name src: GUESS (medium)
+    unsigned int handleCapacity;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int handleId;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x18];
     unsigned int unk4C;                 // 4C
-    float unk50;                        // 50
+    float effectiveness;                        // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     char unk58;  // 58
     unsigned char _pad_59[0x7];
@@ -65,9 +65,9 @@ BSEventNotifyControl ChainExplosion::ProcessEvent(const BeamProjectileImpactEven
     BSTEventSink* removeTarget /* src: GUESS (medium) */ = ((char*)self - 0x148) ? (BSTEventSink*)self : 0;  // src: GUESS (confidence: low) (read off the code: removeTarget -> BSTEventSink)
     self->unk58 = 0;
     self->unk4C = 0;
-    self->unk08 = ((unsigned*)src)[2];
-    self->unk0C = ((unsigned*)src)[3];
-    self->unk10 = ((unsigned*)src)[4];
+    self->impactX = ((unsigned*)src)[2];
+    self->impactY = ((unsigned*)src)[3];
+    self->impactZ = ((unsigned*)src)[4];
     BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(listenerSet, removeTarget);
     unsigned handleId /* src: GUESS (medium) */ = self->handleId;
     long long refOut /* src: GUESS (medium) */ = 0;
@@ -75,17 +75,17 @@ BSEventNotifyControl ChainExplosion::ProcessEvent(const BeamProjectileImpactEven
     char* refObj /* src: GUESS (medium) */ = (char*)refOut;
     g.p = refObj;
     if (refObj) {
-        self->unk50 = self->unk50 - *(float*)fMagicChainExplosionEffectivenessDelta;
+        self->effectiveness = self->effectiveness - *(float*)fMagicChainExplosionEffectivenessDelta;
         unsigned newHandle /* src: GUESS (medium) */;
         BSPointerHandleManager_GetHandle(&newHandle, 0);
         self->handleId = newHandle;
         void* allocFunctor /* src: GUESS (medium) */[2];
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        allocFunctor[1] = &self->unk18;
-        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&self->unk28, allocFunctor,
-                                                                                self->unk20, 4);
+        allocFunctor[1] = &self->handles;
+        unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&self->handleCount, allocFunctor,
+                                                                                self->handleCapacity, 4);
         if (slot != 0xFFFFFFFFu)
-            self->unk18[slot] = self->handleId;
+            self->handles[slot] = self->handleId;
     }
     return BSEventNotifyControl::kContinue;
 }

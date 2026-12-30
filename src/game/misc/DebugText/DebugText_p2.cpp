@@ -450,22 +450,22 @@ struct GViewport;
 namespace {
 // Struct_1411798b0_displayParams: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411798b0_displayParams {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
+    unsigned int BufferWidth;                 // 00  src: GUESS (low) (field of GViewport)
+    unsigned int BufferHeight;                 // 04  src: GUESS (low) (field of GViewport)
+    void* Left;                        // 08  src: GUESS (low) (field of GViewport)
+    unsigned int Width;                 // 10  src: GUESS (low) (field of GViewport)
+    unsigned int Height;                 // 14  src: GUESS (low) (field of GViewport)
+    void* ScissorLeft;                        // 18  src: GUESS (low) (field of GViewport)
+    void* ScissorWidth;                        // 20  src: GUESS (low) (field of GViewport)
+    unsigned int Scale;                 // 28  src: GUESS (low) (field of GViewport)
+    unsigned char AspectRatio[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of GViewport)
 };
 static_assert(sizeof(Struct_1411798b0_displayParams) == 0x30, "Struct_1411798b0_displayParams layout");
 }
 namespace {
 // Struct_1411798b0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411798b0_elem {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411798b0_elem) == 0x8, "Struct_1411798b0_elem layout");
 }
@@ -480,8 +480,8 @@ static_assert(sizeof(Struct_1411798b0_element) == 0x48, "Struct_1411798b0_elemen
 namespace {
 // Struct_1411798b0_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411798b0_lockOwner {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411798b0_lockOwner) == 0x8, "Struct_1411798b0_lockOwner layout");
 }
@@ -1054,20 +1054,20 @@ int DebugText::Render() {
         char displayParams[0x30];  // src: GUESS (low) (begin/end display parameter block)
         unsigned int x = g_BSGraphics_Renderer_Init_07b70_int_35;  // src: GUESS (low) (default x from global)
         unsigned int y = g_BSGraphics_Renderer_Init_07b70_int_36;  // src: GUESS (low) (default y from global)
-        ((Struct_1411798b0_displayParams*)displayParams)->unk00 = x;
-        ((Struct_1411798b0_displayParams*)displayParams)->unk04 = y;
-        ((Struct_1411798b0_displayParams*)displayParams)->unk08 = 0;
-        ((Struct_1411798b0_displayParams*)displayParams)->unk10 = x;
-        ((Struct_1411798b0_displayParams*)displayParams)->unk14 = y;
-        *(unsigned long long*)((Struct_1411798b0_displayParams*)displayParams)->unk2C = 0x3f800000ULL;
-        ((Struct_1411798b0_displayParams*)displayParams)->unk20 = 0;
-        ((Struct_1411798b0_displayParams*)displayParams)->unk18 = 0;
-        ((Struct_1411798b0_displayParams*)displayParams)->unk28 = 0x3f800000u;
+        ((Struct_1411798b0_displayParams*)displayParams)->BufferWidth = x;
+        ((Struct_1411798b0_displayParams*)displayParams)->BufferHeight = y;
+        ((Struct_1411798b0_displayParams*)displayParams)->Left = 0;
+        ((Struct_1411798b0_displayParams*)displayParams)->Width = x;
+        ((Struct_1411798b0_displayParams*)displayParams)->Height = y;
+        *(unsigned long long*)((Struct_1411798b0_displayParams*)displayParams)->AspectRatio = 0x3f800000ULL;
+        ((Struct_1411798b0_displayParams*)displayParams)->ScissorWidth = 0;
+        ((Struct_1411798b0_displayParams*)displayParams)->ScissorLeft = 0;
+        ((Struct_1411798b0_displayParams*)displayParams)->Scale = 0x3f800000u;
         GFxDrawTextManager_BeginDisplay(textManager, (GViewport*)displayParams);
         unsigned int i;  // src: GUESS (medium) (loop index over the list at +0x20)
         for (i = 0; i < debugText->unk30; ++i) {
             Struct_1411798b0_elem* elem = (Struct_1411798b0_elem*)((void**)debugText->printData + i);  // src: GUESS (medium) (list entry)
-            Struct_1411798b0_element* element = (Struct_1411798b0_element*)*(void**)elem->unk00;  // src: GUESS (low) (object stored in list entry)
+            Struct_1411798b0_element* element = (Struct_1411798b0_element*)*(void**)elem->element;  // src: GUESS (low) (object stored in list entry)
             void* elementChild = element->elementChild;  // src: GUESS (low) (child object at +0x40)
             (*(void (**)(void*))(*(char**)elementChild + 0x110))(elementChild);
         }
@@ -1078,13 +1078,13 @@ int DebugText::Render() {
         if (lockOwner) {
             _mm_lfence();
             result = GetCurrentThreadId();
-            if (lockOwner->unk00 == (unsigned int)result) {
-                if (lockOwner->unk04 == 1) {
-                    lockOwner->unk00 = 0;
+            if (lockOwner->ownerThread == (unsigned int)result) {
+                if (lockOwner->lockCount == 1) {
+                    lockOwner->ownerThread = 0;
                     _mm_mfence();
-                    result = _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                    result = _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                    _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
                 }
             }
         }

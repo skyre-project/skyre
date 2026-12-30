@@ -8,10 +8,10 @@
 namespace {
 // Struct_1412afd10_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412afd10_p {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    unsigned long long requestId;           // 00  src: GUESS (medium)
+    void* response;                        // 08  src: GUESS (medium)
+    unsigned char destroyFn[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* error;                        // 18  src: GUESS (medium)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1412afd10_p) == 0x28, "Struct_1412afd10_p layout");
@@ -21,7 +21,7 @@ namespace {
 // Struct_1412afd10_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412afd10_v4 {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78
+    unsigned long long resultCount;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412afd10_v4) == 0x80, "Struct_1412afd10_v4 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1412afd10_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412afd10_v6 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412afd10_v6) == 0x88, "Struct_1412afd10_v6 layout");
 }
@@ -51,18 +51,18 @@ typedef void* (*FnT)(void*);
 extern "C" FnT sub_1412afd10(void* unusedArg /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1128];
     Struct_1412afd10_p* p = (Struct_1412afd10_p*)bnet_CallbackParams_ctor_ab970(paramsStorage, other);
-    unsigned long long unk00 = p->unk00;
-    Struct_1412afd10_v4* answerData = (Struct_1412afd10_v4*)*(unsigned long long*)&p->unk08;
-    ((void (*)(unsigned long long, void*, void*))BSPlatform_LogOperationResult_Stripped)(unk00, p->unk18, (char*)&p->unk20);
+    unsigned long long unk00 = p->requestId;
+    Struct_1412afd10_v4* answerData = (Struct_1412afd10_v4*)*(unsigned long long*)&p->response;
+    ((void (*)(unsigned long long, void*, void*))BSPlatform_LogOperationResult_Stripped)(unk00, p->error, (char*)&p->unk20);
     void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find(unk00);
     if (asyncRequestMap) {
         Struct_1412afd10_v6* typedRequest = (Struct_1412afd10_v6*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_142181670, 0);
         if (typedRequest) {
-            int status = BSPlatform_GetBNetResultFromError(p->unk18);
+            int status = BSPlatform_GetBNetResultFromError(p->error);
             unsigned long long unk78 = 0;
             if (!status && answerData)
-                unk78 = answerData->unk78;
-            char* unk80 = typedRequest->unk80;
+                unk78 = answerData->resultCount;
+            char* unk80 = typedRequest->callback;
             if (unk80) {
                 unsigned int resultCount = (unsigned int)unk78;
                 unsigned long long savedUnk00 = unk00;
@@ -72,9 +72,9 @@ extern "C" FnT sub_1412afd10(void* unusedArg /* src: GUESS (low) */, void* other
         }
         BSPlatform_BSAsyncRequestMap_Remove(unk00);
     }
-    FnT result = *(FnT*)&p->unk10;
+    FnT result = *(FnT*)&p->destroyFn;
     if (result)
-        result = (FnT)result(p->unk08);
-    p->unk08 = 0;
+        result = (FnT)result(p->response);
+    p->response = 0;
     return result;
 }

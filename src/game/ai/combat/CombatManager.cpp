@@ -44,8 +44,8 @@ namespace {
 // Struct_140851200_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140851200_base_2 {
     unsigned char _pad_0[0x4C];
-    unsigned char unk4C[0x8];           // 4C  src: SHAPE (embedded object: address only)
-    unsigned char unk54[0x4];           // 54  src: SHAPE (embedded object: address only)
+    unsigned char combatMusicStopTimer[0x8];           // 4C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char combatMusicUpdateTimer[0x4];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140851200_base_2) == 0x58, "Struct_140851200_base_2 layout");
 }
@@ -53,15 +53,15 @@ namespace {
 // Struct_140851200_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851200_base {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long combatGroupsBase;                    // 08  src: GUESS (low) (field of CombatManager)
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
+    unsigned int combatGroupsESize;                 // 14  src: GUESS (low) (field of CombatManager)
+    unsigned char localActorLock[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatManager)
     long long unk40;                    // 40
-    unsigned int unk48;                 // 48
+    unsigned int combatMusicStartedTimeStamp;                 // 48  src: GUESS (low) (field of CombatManager)
     unsigned char _pad_4C[0x10];
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
+    unsigned int combatantCount;                 // 5C  src: GUESS (low) (field of CombatManager)
+    unsigned int nextGroupID;                 // 60  src: GUESS (low) (field of CombatManager)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140851200_base) == 0x68, "Struct_140851200_base layout");
@@ -736,7 +736,7 @@ struct Struct_140851710_DAT_143204950 {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
 };
@@ -746,15 +746,15 @@ namespace {
 // Struct_140851710_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140851710_obj {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long combatGroupsBase;           // 08  src: GUESS (low) (field of CombatManager)
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
+    unsigned int combatGroupsESize;                 // 14  src: GUESS (low) (field of CombatManager)
+    unsigned char localActorLock[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatManager)
     unsigned long long unk40;           // 40
-    unsigned int unk48;                 // 48
+    unsigned int combatMusicStartedTimeStamp;                 // 48  src: GUESS (low) (field of CombatManager)
     unsigned char _pad_4C[0x10];
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
+    unsigned int combatantCount;                 // 5C  src: GUESS (low) (field of CombatManager)
+    unsigned int nextGroupID;                 // 60  src: GUESS (low) (field of CombatManager)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140851710_obj) == 0x68, "Struct_140851710_obj layout");
@@ -890,16 +890,16 @@ NiTPrimitiveArray* CombatManager::Construct_140851200() {
     Struct_140851200_base* base = (Struct_140851200_base*)self;  // src: GUESS (high) byte view of the object for offset writes
     try {
         base->unk00 = NiTPrimitiveArray_CombatGroup_Ptr_vftable;
-        base->unk08 = 0;
+        base->combatGroupsBase = 0;
         base->unk10 = 0;
-        base->unk14 = 0x10000;
-        BSReadWriteLock_ctor(&base->unk18);  // init embedded member at +0x18
+        base->combatGroupsESize = 0x10000;
+        BSReadWriteLock_ctor(&base->localActorLock);  // init embedded member at +0x18
         base->unk40 = 0;
-        base->unk48 = 0xFF7FFFFF;  // -FLT_MAX sentinel
-        *(long long*)((Struct_140851200_base_2*)base)->unk4C = 0;
-        *(long long*)((Struct_140851200_base_2*)base)->unk54 = 0;
-        base->unk5C = 0;
-        base->unk60 = 1;
+        base->combatMusicStartedTimeStamp = 0xFF7FFFFF;  // -FLT_MAX sentinel
+        *(long long*)((Struct_140851200_base_2*)base)->combatMusicStopTimer = 0;
+        *(long long*)((Struct_140851200_base_2*)base)->combatMusicUpdateTimer = 0;
+        base->combatantCount = 0;
+        base->nextGroupID = 1;
         CombatManager_InitializeData(self);  // post-init hook
     } catch (...) {
         throw;
@@ -1692,16 +1692,16 @@ void CombatManager::Init() {
     Struct_140851710_obj* obj = (Struct_140851710_obj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) combat-group manager object
     if (obj) {
         obj->unk10 = 0;
-        obj->unk14 = 0x10000;
-        obj->unk08 = 0;
+        obj->combatGroupsESize = 0x10000;
+        obj->combatGroupsBase = 0;
         obj->unk00 = vtbl_141953fe0;
-        BSReadWriteLock_ctor(&obj->unk18);
+        BSReadWriteLock_ctor(&obj->localActorLock);
         obj->unk40 = 0;
-        obj->unk48 = 0xff7fffff;
+        obj->combatMusicStartedTimeStamp = 0xff7fffff;
         *(unsigned long long*)((Struct_140851710_obj_2*)obj)->combatMusicStopTimer = 0;
         *(unsigned long long*)((Struct_140851710_obj_2*)obj)->combatMusicUpdateTimer = 0;
-        obj->unk5C = 0;
-        obj->unk60 = 1;
+        obj->combatantCount = 0;
+        obj->nextGroupID = 1;
         try {
             CombatManager_InitializeData(obj);
         } catch (...) {
@@ -1719,7 +1719,7 @@ void CombatManager::Init() {
         if (CombatBehaviorTree_ctor_guard == -1) {
             *(unsigned long long*)((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk0C = 0;   // DAT_14320495c
             ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk14 = 0;             // DAT_143204964
-            ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk18 = CombatBehaviorTree_ctor_static_data;    // DAT_143204968
+            ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->sentinel = CombatBehaviorTree_ctor_static_data;    // DAT_143204968
             ((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk28 = 0;   // DAT_143204978
             crt_atexit(sub_141790dc0);
             crt_Init_thread_footer(&CombatBehaviorTree_ctor_guard);

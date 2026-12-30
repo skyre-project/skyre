@@ -11,7 +11,7 @@ namespace {
 // Struct_140e48020_unk50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e48020_unk50 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long textOffset;  // 38  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140e48020_unk48: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e48020_unk48 {
     unsigned char _pad_0[0x1C6];
-    unsigned char unk1C6;  // 1C6
+    unsigned char paragraphFlags;  // 1C6  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140e48020_buffer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e48020_buffer {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char compositionString[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e48020_buffer) == 0x30, "Struct_140e48020_buffer layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140e48020_bufferNow: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e48020_bufferNow {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char compositionString[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e48020_bufferNow) == 0x30, "Struct_140e48020_bufferNow layout");
 }
@@ -74,11 +74,11 @@ extern "C" char* sub_140e48020(GFxLineCursor* self /* src: GUESS (high) */) {
     Struct_140e48020_buffer* buffer = (Struct_140e48020_buffer*)(*(char**)(Struct_140e48020**)&self->unk28);  // src: GUESS (low)
     self->unkB8 = itemRef[1];
     if (buffer) {
-        if (GetWideStringLength_40870(&buffer->unk28)) {
+        if (GetWideStringLength_40870(&buffer->compositionString)) {
             Struct_140e48020* bufferNow = (Struct_140e48020*)self->unk28;  // src: GUESS (low)
-            unsigned long long absOffset = self->unkB8 + ((Struct_140e48020_unk50*)(*(char**)&self->unk50))->unk38;  // src: GUESS (low)
+            unsigned long long absOffset = self->unkB8 + ((Struct_140e48020_unk50*)(*(char**)&self->unk50))->textOffset;  // src: GUESS (low)
             if (absOffset >= bufferNow->unk60) {
-                if (absOffset == bufferNow->unk60 && self->unk40 < GetWideStringLength_40870(((Struct_140e48020_bufferNow*)bufferNow)->unk28)) {
+                if (absOffset == bufferNow->unk60 && self->unk40 < GetWideStringLength_40870(((Struct_140e48020_bufferNow*)bufferNow)->compositionString)) {
                     unsigned long long* listItem = GFxTextParagraph_CharactersIterator_times((unsigned long long*)&self->unk70);  // src: GUESS (low)
                     unsigned long long cursorIndex = self->unk40;  // src: GUESS (medium)
                     char* bufferData = (char*)&((Struct_140e48020*)((Struct_140e48020*)self->unk28))->unk28;  // src: GUESS (low)
@@ -106,7 +106,7 @@ extern "C" char* sub_140e48020(GFxLineCursor* self /* src: GUESS (high) */) {
     HRel(prevHandle);
     self->unkB0 = *headEntry;
     unsigned short keyValue;  // src: GUESS (low)
-    if ((((Struct_140e48020_unk48*)(*(char**)&self->unk48))->unk1C6 & 0x10) && *(unsigned short*)&((GFxTextParagraph__CharactersIterator*)(GFxTextParagraph_CharactersIterator_times((unsigned long long*)&self->unk70)))->PlaceHolder_Character)
+    if ((((Struct_140e48020_unk48*)(*(char**)&self->unk48))->paragraphFlags & 0x10) && *(unsigned short*)&((GFxTextParagraph__CharactersIterator*)(GFxTextParagraph_CharactersIterator_times((unsigned long long*)&self->unk70)))->PlaceHolder_Character)
         keyValue = 0x2a;
     else
         keyValue = *(unsigned short*)&((GFxTextParagraph__CharactersIterator*)(GFxTextParagraph_CharactersIterator_times((unsigned long long*)&self->unk70)))->PlaceHolder_Character;  // src: GUESS (low)

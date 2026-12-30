@@ -23,13 +23,13 @@ namespace {
 struct Struct_14145f570_v2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* jobCollectionVtable;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x158];
-    unsigned char unk178[0x10];         // 178  src: SHAPE (embedded object: address only)
-    void* unk188;                       // 188
+    unsigned char operationHost[0x10];         // 178  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* sharedMutex;                       // 188  src: GUESS (medium)
     unsigned char _pad_190[0x8];
-    void* unk198;                       // 198
-    void* unk1A0;                       // 1A0
+    void* owner;                       // 198  src: GUESS (low)
+    void* ownerControl;                       // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14145f570_v2) == 0x1A8, "Struct_14145f570_v2 layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_14145f570_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14145f570_v8 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14145f570_v8) == 0x18, "Struct_14145f570_v8 layout");
 }
@@ -91,26 +91,26 @@ extern "C" void* sub_14145f570(void** source /* src: GUESS (medium) */) {
     TmpRef tmp(source);
     bnet_Composite_bnet_ta_ThreadSafe_ctor(result);
     result->unk00 = DAT_141b0d378;
-    result->unk18 = bnet_Sequence_ThreadSafe_vftable_for_IJobCollection;
-    Struct_14145f570_rdi* rdi = (Struct_14145f570_rdi*)&result->unk178;
+    result->jobCollectionVtable = bnet_Sequence_ThreadSafe_vftable_for_IJobCollection;
+    Struct_14145f570_rdi* rdi = (Struct_14145f570_rdi*)&result->operationHost;
     rdi->unk00 = bnet_AsyncOperationHost_vftable;
     rdi->unk08 = 0;
     Struct_14145f570_v8* unk188 = (Struct_14145f570_v8*)g_bnet_ModDetails_dtor_pItem(0x38);
-    unk188->unk08 = 1;
+    unk188->refCount = 1;
     unk188->unk00 = bnet_impl_SharedMutex_vftable;
-    bnet_CriticalSection_ctor(&unk188->unk10);
-    result->unk188 = unk188;
+    bnet_CriticalSection_ctor(&unk188->criticalSection);
+    result->sharedMutex = unk188;
     rdi->unk18 = 0;
     result->unk00 = bnet_SocketTask_vftable;
-    result->unk18 = bnet_SocketTask_vftable_for_IJobCollection;
+    result->jobCollectionVtable = bnet_SocketTask_vftable_for_IJobCollection;
     rdi->unk00 = bnet_SocketTask_vftable_for_AsyncOperationHost;
-    result->unk198 = 0;
-    result->unk1A0 = 0;
+    result->owner = 0;
+    result->ownerControl = 0;
     volatile long* b = tmp.s.b;
     if (b)
         _InterlockedIncrement(b + 2);
     b = tmp.s.b;
-    result->unk198 = tmp.s.a;
-    *(volatile long**)&result->unk1A0 = b;
+    result->owner = tmp.s.a;
+    *(volatile long**)&result->ownerControl = b;
     return result;
 }

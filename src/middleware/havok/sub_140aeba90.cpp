@@ -11,7 +11,7 @@ namespace {
 // Struct_140aeba90_A_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeba90_A_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char trackHeaders[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140aeba90_O_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeba90_O_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char trackHeaders[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140aeba90_out: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeba90_out {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
 };
 }
 
@@ -35,14 +35,14 @@ namespace {
 // Struct_140aeba90_A_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeba90_A_b {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short dataOffset;  // 14  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140aeba90_O_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeba90_O_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char trackHeader[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_140aeba90_O: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeba90_O {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short dataOffset;  // 14  src: GUESS (medium)
 };
 }
 
@@ -74,9 +74,9 @@ namespace {
 // Struct_140aeba90_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aeba90_rec {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    unsigned char unk0C;                // 0C
-    unsigned char unk0D[0x3];           // 0D  src: SHAPE (embedded object: address only)
+    float weight;                        // 08  src: GUESS (medium)
+    unsigned char trackFlags;                // 0C  src: GUESS (medium)
+    unsigned char trackType[0x3];           // 0D  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aeba90_rec) == 0x10, "Struct_140aeba90_rec layout");
 }
@@ -85,9 +85,9 @@ namespace {
 // Struct_140aeba90_A: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aeba90_A {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x34];
-    unsigned char unk3C;  // 3C
+    unsigned char poseFlags;  // 3C  src: GUESS (low)
     unsigned char _pad_3D[0x3];
 };
 static_assert(sizeof(Struct_140aeba90_A) == 0x40, "Struct_140aeba90_A layout");
@@ -97,7 +97,7 @@ namespace {
 // Struct_140aeba90_outRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aeba90_outRec {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float weight;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aeba90_outRec) == 0xC, "Struct_140aeba90_outRec layout");
 }
@@ -135,9 +135,9 @@ __forceinline float blendValue(float a, float d, float acc, float w, bool flagge
 
 extern "C" void sub_140aeba90(long long* pose, float w, long long* out, float* arr, char* buf) {
     Struct_140aeba90_A* A = (Struct_140aeba90_A*)*pose;
-    int n = ((Struct_140aeba90_out*)(*out))->unk04;
-    if (A->unk04 < n) n = A->unk04;
-    bool flagged = (n >= 3) && ((A->unk3C & 1) != 0);
+    int n = ((Struct_140aeba90_out*)(*out))->trackCount;
+    if (A->trackCount < n) n = A->trackCount;
+    bool flagged = (n >= 3) && ((A->poseFlags & 1) != 0);
     const float S = *(const float*)kFloat_3p40282e38;
     int i = 3;
     if (3 < (long long)n) {
@@ -146,13 +146,13 @@ extern "C" void sub_140aeba90(long long* pose, float w, long long* out, float* a
         long long toff = 0x30;
         do {
             A = (Struct_140aeba90_A*)*pose;
-            char* aData = (char*)A + ((Struct_140aeba90_A_b*)((char*)A + toff))->unk14;
-            Struct_140aeba90_rec* rec = &((Struct_140aeba90_rec*)((Struct_140aeba90_A_h*)A)->unk10)[(long long)i];
+            char* aData = (char*)A + ((Struct_140aeba90_A_b*)((char*)A + toff))->dataOffset;
+            Struct_140aeba90_rec* rec = &((Struct_140aeba90_rec*)((Struct_140aeba90_A_h*)A)->trackHeaders)[(long long)i];
             char* O = (char*)*out;
-            Struct_140aeba90_outRec* outRec = (Struct_140aeba90_outRec*)&((Struct_140aeba90_O_el*)((Struct_140aeba90_O_h*)O)->unk10)[(long long)i];
-            char* outData = O + ((Struct_140aeba90_O*)((char*)O + toff))->unk14;
-            if (0.0f < rec->unk08) {
-                outRec->unk08 = rec->unk08 * w + outRec->unk08;
+            Struct_140aeba90_outRec* outRec = (Struct_140aeba90_outRec*)&((Struct_140aeba90_O_el*)((Struct_140aeba90_O_h*)O)->trackHeaders)[(long long)i];
+            char* outData = O + ((Struct_140aeba90_O*)((char*)O + toff))->dataOffset;
+            if (0.0f < rec->weight) {
+                outRec->weight = rec->weight * w + outRec->weight;
                 short num = ((short*)rec)[1];
                 long long cnt = num;
                 if (0 < num) {
@@ -170,7 +170,7 @@ extern "C" void sub_140aeba90(long long* pose, float w, long long* out, float* a
                     } else if (((unsigned)flags >> 2 & 1) != 0) {
                         void* pairO2[2] = {pairO[0], pairO[1]};
                         sub_140aee3b0(pairA, w, pairO2, buf, 0);
-                    } else if (*((unsigned char*)rec->unk0D) == 1) {
+                    } else if (*((unsigned char*)rec->trackType) == 1) {
                         __m128 wv = _mm_shuffle_ps(_mm_set_ss(w), _mm_set_ss(w), 0);
                         char* a = aData;
                         char* o = outData;
@@ -193,7 +193,7 @@ extern "C" void sub_140aeba90(long long* pose, float w, long long* out, float* a
                             a += 0x30;
                             o += 0x30;
                         }
-                    } else if (*((unsigned char*)rec->unk0D) == 0) {
+                    } else if (*((unsigned char*)rec->trackType) == 0) {
                         long long total = (long long)((int)((short*)rec)[3] * (int)num) >> 2;
                         float* a = (float*)aData;
                         float* o = (float*)outData;
@@ -208,7 +208,7 @@ extern "C" void sub_140aeba90(long long* pose, float w, long long* out, float* a
                     }
                 }
             }
-            if ((rec->unk0C & 6) != 0) buf = (char*)&((Struct_hkLifoAllocator_cur_el_9*)buf)[(long long)((short*)rec)[0]];
+            if ((rec->trackFlags & 6) != 0) buf = (char*)&((Struct_hkLifoAllocator_cur_el_9*)buf)[(long long)((short*)rec)[0]];
             i++;
             toff += 0x10;
             acc++;

@@ -29,7 +29,7 @@ namespace {
 // Struct_140d2c950_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d2c950_p {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2c950_p) == 0x500, "Struct_140d2c950_p layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140d2c950_s22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2c950_s22 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2c950_s22) == 0x14, "Struct_140d2c950_s22 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140d2c950_s24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2c950_s24 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2c950_s24) == 0x14, "Struct_140d2c950_s24 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140d2c950_s25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2c950_s25 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2c950_s25) == 0x14, "Struct_140d2c950_s25 layout");
 }
@@ -112,11 +112,11 @@ extern "C" long long sub_140d2c950(GVClass_141a28d10* globalCtx /* src: GUESS (m
         ctxVal.p = globalCtx;
         ctxVal.type = 8;
         Struct_140d2c950_s25* s25 = (Struct_140d2c950_s25*)GASStringManager_CreateConstStringNode((char*)(globalCtx->unk4F8), "gfxPlayer", 9, 0);
-        ++s25->unk10;
-        Struct_140d2c950_s24* s24 = (Struct_140d2c950_s24*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)ctxVal.p)->unk4F8, "gfxLanguage", 0xb, 0);
-        ++s24->unk10;
-        Struct_140d2c950_s22* s22 = (Struct_140d2c950_s22*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)ctxVal.p)->unk4F8, "gfxArg", 6, 0);
-        ++s22->unk10;
+        ++s25->refCount;
+        Struct_140d2c950_s24* s24 = (Struct_140d2c950_s24*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)ctxVal.p)->stringManager, "gfxLanguage", 0xb, 0);
+        ++s24->refCount;
+        Struct_140d2c950_s22* s22 = (Struct_140d2c950_s22*)GASStringManager_CreateConstStringNode(((Struct_140d2c950_p*)ctxVal.p)->stringManager, "gfxArg", 6, 0);
+        ++s22->refCount;
 
         unsigned char argBuf[0x28];
         char ownedFlag;

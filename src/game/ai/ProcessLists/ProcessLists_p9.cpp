@@ -122,7 +122,7 @@ struct Struct_14077a130_self {
     unsigned long long numberHighActors;           // 10  src: GUESS (low) (field of ProcessLists)
     unsigned int nextCrimeNumber;                 // 18  src: GUESS (low) (field of ProcessLists)
     unsigned int fRemoveExcessComplexDeadTime;                 // 1C  src: GUESS (low)
-    unsigned long long movementSyncSema;           // 20  src: GUESS (low) (field of ProcessLists)
+    unsigned long long workSemaphore;           // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
     unsigned char highActorHandles[0x18];          // 30  src: GUESS (low) (field of ProcessLists)
@@ -153,7 +153,7 @@ struct Struct_14077a130_self {
     unsigned char _pad_174[0x4];
     unsigned long long unk178;          // 178
     unsigned char initPackageLocationsQueue[0x18];         // 180  src: GUESS (low) (field of ProcessLists)
-    unsigned long long packageLocationsQueueLock;          // 198  src: GUESS (low) (field of ProcessLists)
+    unsigned long long packageLocationsLock;          // 198  src: GUESS (medium)
     unsigned char initAnimPositionQueue[0x18];         // 1A0  src: GUESS (low) (field of ProcessLists)
     unsigned char syncPositionQueue[0x18];         // 1B8  src: GUESS (low) (field of ProcessLists)
     unsigned long long playerActionCommentTimer;          // 1D0  src: GUESS (low) (field of ProcessLists)
@@ -1940,7 +1940,7 @@ char* ProcessLists::Construct_14077a130() {
   self->updatingLowList = 0;
   self->numberHighActors = 0;
   self->nextCrimeNumber = 0;
-  self->movementSyncSema = (unsigned long long)CreateSemaphoreA(nullptr, 0, 0x28, nullptr);
+  self->workSemaphore = (unsigned long long)CreateSemaphoreA(nullptr, 0, 0x28, nullptr);
   self->unk28 = 0;
   {
     Guard g((char*)&self->highActorHandles);  // src: GUESS (low)
@@ -1994,7 +1994,7 @@ char* ProcessLists::Construct_14077a130() {
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }
-  self->packageLocationsQueueLock = 0;
+  self->packageLocationsLock = 0;
   {
     Guard g((char*)&self->initAnimPositionQueue);  // src: GUESS (low)
     EHCALL(((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(g.p));

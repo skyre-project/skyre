@@ -28,10 +28,10 @@ namespace {
 // Struct_1405b83f0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405b83f0_slot {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int messageType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    char unk18;                         // 18
+    char* payload;                        // 10  src: GUESS (medium)
+    char isPooled;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1405b83f0_slot) == 0x20, "Struct_1405b83f0_slot layout");
@@ -41,7 +41,7 @@ namespace {
 // Struct_1405b83f0_msgQueue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b83f0_msgQueue {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* messageQueue;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x368];
     unsigned int slotCount;  // 378  src: GUESS (low)
     unsigned char _pad_37C[0x4];
@@ -228,12 +228,12 @@ unsigned int KinectMenu::ProcessMessage_1405b83f0(UIMessage* message /* src: GUE
                         if (slotCount < 0x40) {
                             Struct_1405b83f0_slot* slot = (Struct_1405b83f0_slot*)&((Struct_Holder_cap_el*)msgQueue)[(unsigned long long)(slotCount + 0x1c)];  // src: GUESS (low)
                             BSFixedString_assign_b11e0((char**)slot, (char**)(uint64_t*)&uiRoot->kinectMenu.data);
-                            slot->unk08 = 3;
-                            slot->unk10 = 0;
-                            slot->unk18 = 1;
+                            slot->messageType = 3;
+                            slot->payload = 0;
+                            slot->isPooled = 1;
                             // queue append: new entry goes at the current count, then the count is bumped
                             char* loc = (char*)&((Struct_Holder_cap_el*)msgQueue)[(unsigned long long)(msgQueue->slotCount + 0x1c)];  // src: GUESS (low)
-                            ((BSTMessageQueue*)&msgQueue->unk08)->Push(&loc);
+                            ((BSTMessageQueue*)&msgQueue->messageQueue)->Push(&loc);
                             ++*(int*)&msgQueue->slotCount;
                         } else {
                             if (MemoryManager_Instance_uiinitFence != 2)
@@ -242,18 +242,18 @@ unsigned int KinectMenu::ProcessMessage_1405b83f0(UIMessage* message /* src: GUE
                             if (slot) {
                                 Opaque_1405b83f0_templ* templ = (Opaque_1405b83f0_templ*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
                                 BSFixedString_ctor_b1040((void**)slot, (void* const*)templ);
-                                slot->unk08 = 0xE;
-                                slot->unk10 = 0;
-                                slot->unk18 = 1;
+                                slot->messageType = 0xE;
+                                slot->payload = 0;
+                                slot->isPooled = 1;
                             } else {
                                 slot = 0;
                             }
                             char* loc = (char*)slot;  // src: GUESS (low)
                             BSFixedString_assign_b11e0((char**)slot, (char**)(uint64_t*)&uiRoot->kinectMenu.data);
-                            slot->unk08 = 3;
-                            slot->unk10 = 0;
-                            slot->unk18 = 0;
-                            if (!((BSTMessageQueue*)&msgQueue->unk08)->Push(&loc)) {
+                            slot->messageType = 3;
+                            slot->payload = 0;
+                            slot->isPooled = 0;
+                            if (!((BSTMessageQueue*)&msgQueue->messageQueue)->Push(&loc)) {
                                 slot = (Struct_1405b83f0_slot*)loc;
                                 if (slot) {
                                     BSFixedString_Release((clib::BSFixedString*)slot);

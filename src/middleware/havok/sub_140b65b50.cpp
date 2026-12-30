@@ -8,9 +8,9 @@ namespace {
 // Struct_140b65b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b65b50_self {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int memSizeAndFlags;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long userData;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     short unk20;  // 20
     unsigned char _pad_22[0xE];
@@ -22,7 +22,7 @@ struct Struct_140b65b50_self {
     int unk54;  // 54
     unsigned char _pad_58[0x8];
     int unk60;                          // 60
-    unsigned char unk64[0x4];           // 64  src: SHAPE (embedded object: address only)
+    unsigned char tauFactor[0x4];           // 64  src: SHAPE (embedded object: address only); name src: GUESS (low)
     long long unk68;                    // 68
 };
 static_assert(sizeof(Struct_140b65b50_self) == 0x70, "Struct_140b65b50_self layout");
@@ -33,8 +33,8 @@ extern "C" float DAT_141b5be28;
 extern "C" void* sub_140b65b50(Struct_140b65b50_self* self) {
     float one = kFloat_1_copy10;
     self->unk00 = vtbl_1419f2a20;
-    self->unk08 = 0x1ffff;
-    self->unk10 = 0;
+    self->memSizeAndFlags = 0x1ffff;
+    self->userData = 0;
     self->unk20 = 3;
     self->unk50 = 0x17;
     self->unk52 = 0;
@@ -42,7 +42,7 @@ extern "C" void* sub_140b65b50(Struct_140b65b50_self* self) {
     self->unk60 = 0x10005;
     float v[8];
     v[0] = one;
-    QuantizeFloatToByte(&self->unk64, v);
+    QuantizeFloatToByte(&self->tauFactor, v);
     __m128 z = _mm_setzero_ps();
     self->unk68 = 0x7f7fffee;
     (*(__m128*)&self->unk30) = z;

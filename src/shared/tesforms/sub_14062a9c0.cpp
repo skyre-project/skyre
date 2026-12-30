@@ -16,7 +16,7 @@ struct Opaque_14062a9c0_fs;
 namespace {
 // Struct_14062a9c0_defName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062a9c0_defName {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062a9c0_defName) == 0x8, "Struct_14062a9c0_defName layout");
 }
@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_14062a9c0_state_unk08) == 0x80, "Struct_14062a9c0_st
 namespace {
 // Struct_14062a9c0_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14062a9c0_state {
-    Struct_14062a9c0_state_unk00* unk00;  // 00
-    Struct_14062a9c0_state_unk08* unk08;  // 08
+    Struct_14062a9c0_state_unk00* currentCharacter;  // 00  src: GUESS (low)
+    Struct_14062a9c0_state_unk08* saveLoadManager;  // 08  src: GUESS (medium)
     void* unk10;                          // 10
 };
 static_assert(sizeof(Struct_14062a9c0_state) == 0x18, "Struct_14062a9c0_state layout");
@@ -101,9 +101,9 @@ extern "C" void sub_14062a9c0(Opaque_14062a9c0_ctx* ctx /* src: GUESS (low) */, 
             int id;
             int isModded;
         } character = {id, rec->modded != 0};  // the key of the tables, hashed as 8 bytes; src: GUESS (high)
-        if (!((u32)state->unk00->unk04 & 2) || sub_140632c60(&character, state->unk00)) {  // retail 0x14062aa83: rdx = *state
-            Struct_140629280* o = (Struct_140629280*)BGSSaveLoadManager_AddSaveFileEntry(state->unk08, rec, (u32*)state->unk10, 0xFFFFFFFFu);  // src: GUESS (medium)
-            if (o && id && !BSTScatterTable_Contains(&state->unk08->unk70, &character)) {
+        if (!((u32)state->currentCharacter->unk04 & 2) || sub_140632c60(&character, state->currentCharacter)) {  // retail 0x14062aa83: rdx = *state
+            Struct_140629280* o = (Struct_140629280*)BGSSaveLoadManager_AddSaveFileEntry(state->saveLoadManager, rec, (u32*)state->unk10, 0xFFFFFFFFu);  // src: GUESS (medium)
+            if (o && id && !BSTScatterTable_Contains(&state->saveLoadManager->unk70, &character)) {
                 const char* nm;  // src: GUESS (medium) entry name
                 if (BSSaveDataSystemUtility_Entry_GetFileNameValid(rec)) {
                     const char** p = BSSaveDataSystemUtility_Entry_GetCharacterNameAddress(rec);  // src: GUESS (medium)
@@ -120,7 +120,7 @@ extern "C" void sub_14062a9c0(Opaque_14062a9c0_ctx* ctx /* src: GUESS (low) */, 
                     Opaque_14062a9c0_def* def;  // src: GUESS (medium) default name storage
                     Struct_14062a9c0_defName* defName = (Struct_14062a9c0_defName*)BSFixedString_ctor_b0f90(&def, sDefaultPlayerName[0]);  // src: GUESS (medium)
                     pendingFlags |= 1;
-                    if (fs != defName->unk00) differs = true;
+                    if (fs != defName->name) differs = true;
                 }
                 if (pendingFlags & 1) {
                     pendingFlags &= ~1;
@@ -128,7 +128,7 @@ extern "C" void sub_14062a9c0(Opaque_14062a9c0_ctx* ctx /* src: GUESS (low) */, 
                 }
                 if (differs) {
                     if (character.isModded) TranslatePlayerIDToPlayerNameSuffix(&fs);
-                    BSTScatterTable_InsertOrAssign_2b390(&state->unk08->unk78, &character, &fs, &extraArg);  // src: GUESS (low)
+                    BSTScatterTable_InsertOrAssign_2b390(&state->saveLoadManager->unk78, &character, &fs, &extraArg);  // src: GUESS (low)
                 }
                 BSFixedString_Release(&fs);
             }

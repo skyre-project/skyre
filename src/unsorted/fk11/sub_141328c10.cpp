@@ -28,7 +28,7 @@ namespace {
 // Struct_141328c10_v27: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141328c10_v27 {
     unsigned char _pad_0[0x1A70];
-    void* unk1A70;  // 1A70
+    void* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141328c10_v27) == 0x1A78, "Struct_141328c10_v27 layout");
 }
@@ -37,12 +37,12 @@ namespace {
 // Struct_141328c10_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141328c10_a3 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long contentId;           // 08  src: GUESS (medium)
+    unsigned long long contentType;           // 10  src: GUESS (medium)
+    unsigned long long versionId;           // 18  src: GUESS (medium)
+    unsigned long long authorId;           // 20  src: GUESS (medium)
+    unsigned long long binaryType;           // 28  src: GUESS (medium)
+    unsigned long long platform;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141328c10_a3) == 0x38, "Struct_141328c10_a3 layout");
 }
@@ -196,7 +196,7 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
     bnet_Telemetry_WriteCommonFields(&event.f0, &buffer);
 
     {
-        const char* unk08 = (const char*)download->unk08;
+        const char* unk08 = (const char*)download->contentId;
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, str_ContentId);
         EscBuf escBuf;
@@ -208,7 +208,7 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
     }
 
     {
-        const char* contentTypeText = bnet_TextOrEmpty((char*)download->unk10);
+        const char* contentTypeText = bnet_TextOrEmpty((char*)download->contentType);
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, str_ContentType);
         EscBuf escBuf;
@@ -219,14 +219,14 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
         FixedString_Append_8b8d0(&buffer, s);
     }
 
-    Opaque_141328c10_v14* unk18 = (Opaque_141328c10_v14*)download->unk18;
+    Opaque_141328c10_v14* unk18 = (Opaque_141328c10_v14*)download->versionId;
     if (unk18 && !bnet_IsNullOrEmpty((char*)unk18)) {
-        Opaque_141328c10_v15* versionText = (Opaque_141328c10_v15*)bnet_TextOrEmpty((char*)download->unk18);
+        Opaque_141328c10_v15* versionText = (Opaque_141328c10_v15*)bnet_TextOrEmpty((char*)download->versionId);
         JsonWriter_WriteTextMember(&buffer, str_ContentVersionId, versionText);
     }
 
     {
-        const char* authorText = bnet_TextOrEmpty((char*)download->unk20);
+        const char* authorText = bnet_TextOrEmpty((char*)download->authorId);
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, str_AuthorBuid);
         EscBuf escBuf;
@@ -238,7 +238,7 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
     }
 
     {
-        const char* netRoleString = GetNetRoleString(download->unk28);
+        const char* netRoleString = GetNetRoleString(download->binaryType);
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, str_BinaryType);
         EscBuf escBuf;
@@ -250,7 +250,7 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
     }
 
     {
-        const char* platformName = GetPlatformName_d2850(download->unk30);
+        const char* platformName = GetPlatformName_d2850(download->platform);
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, str_BinaryHardwarePlatform);
         EscBuf escBuf;
@@ -282,7 +282,7 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
     taskHolder.del = bnet_DeleteObject_27d30;
 
     Struct_141328c10_v27* contextRef = (Struct_141328c10_v27*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest((char*)contextRef->unk1A70, object, &taskHolder);
+    bnet_Network_StartRequest((char*)contextRef->network, object, &taskHolder);
 
     return object;
 }

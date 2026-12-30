@@ -223,10 +223,10 @@ struct CombatTargetLocation;
 namespace {
 // Struct_14085b510_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085b510_rec {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float angle;                        // 00  src: GUESS (medium)
+    float arcWidth;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long targetLocation;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085b510_rec) == 0x18, "Struct_14085b510_rec layout");
 }
@@ -234,8 +234,8 @@ namespace {
 // Struct_14085b510_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085b510_req {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float angleAngle;                        // 18  src: GUESS (low) (field of CombatTargetLocation)
+    float angleWidth;                        // 1C  src: GUESS (low) (field of CombatTargetLocation)
 };
 static_assert(sizeof(Struct_14085b510_req) == 0x20, "Struct_14085b510_req layout");
 }
@@ -308,10 +308,10 @@ struct ScrapArray_14085b750 {
 namespace {
 // Struct_14085b980_arrHeader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14085b980_arrHeader {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085b980_arrHeader) == 0x18, "Struct_14085b980_arrHeader layout");
 }
@@ -667,8 +667,8 @@ char CombatTargetReservation::ReserveTarget_14085b510(void* a2__p) {
     char* records = (char*)self->unk08;  // src: GUESS (medium) 24-byte record array
     do {
         Struct_14085b510_rec* rec = (Struct_14085b510_rec*)(records + 24 * (size_t)idx);  // src: GUESS (medium) current record
-        if (rec->unk10 == 0) {
-            float delta = req->unk18 - rec->unk00;  // src: GUESS (medium) wrapped angle difference
+        if (rec->targetLocation == 0) {
+            float delta = req->angleAngle - rec->angle;  // src: GUESS (medium) wrapped angle difference
             // Fold the difference onto the circle, keeping it within [-pi, pi].
             if (delta != 0.0f) {
                 if (delta >= 0.0f) {
@@ -679,7 +679,7 @@ char CombatTargetReservation::ReserveTarget_14085b510(void* a2__p) {
                 }
             }
             float absDelta = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(delta), _mm_load_ss((float*)kMask_AllA)));  // src: GUESS (medium) |delta|
-            if ((rec->unk04 - (absDelta + absDelta)) > req->unk1C) {
+            if ((rec->arcWidth - (absDelta + absDelta)) > req->angleWidth) {
                 ((void (*)(void* a1, CombatTargetLocation* request, unsigned int idx))CombatTargetReservation_ReserveArc)(owner, (CombatTargetLocation*)request, idx);
                 return 1;
             }
@@ -792,7 +792,7 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
     SKD_FN(14085b980);
     Struct_14085b510* owner /* src: GUESS (medium) */ = (Struct_14085b510*)this;  // src: GUESS (confidence: medium) (read off the code: entry -> CombatTargetLocation)
     Struct_14085b980_arrHeader* arrHeader = (Struct_14085b980_arrHeader*)&owner->unk08;  // BSTArray header at +8 (src: GUESS (low))
-    IntervalEntry* data = (IntervalEntry*)arrHeader->unk00;  // src: GUESS (low)
+    IntervalEntry* data = (IntervalEntry*)arrHeader->entries;  // src: GUESS (low)
     float oldC = data[index].c;  // src: GUESS (medium)
     float oldD = data[index].d;  // src: GUESS (medium)
 
@@ -821,8 +821,8 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
 
         unsigned int nextIdx = index + 1;  // src: GUESS (medium)
         AllocFunctor fn(((char*)arrHeader));  // src: GUESS (low)
-        if (BSTArrayBase_InsertUninitialized(&arrHeader->unk10, &fn.vftbl, arrHeader->unk00 /* src: GUESS (low) */, arrHeader->unk08, nextIdx, 0x18)) {
-            ((IntervalEntry*)arrHeader->unk00)[nextIdx] = ins;
+        if (BSTArrayBase_InsertUninitialized(&arrHeader->entryCount, &fn.vftbl, arrHeader->entries /* src: GUESS (low) */, arrHeader->capacity, nextIdx, 0x18)) {
+            ((IntervalEntry*)arrHeader->entries)[nextIdx] = ins;
         }
     }
 
@@ -837,8 +837,8 @@ void CombatTargetReservation::ReserveArc(CombatTargetLocation* entry /* src: GUE
         ins.ptr = nullptr;
 
         AllocFunctor fn(((char*)arrHeader));  // src: GUESS (low)
-        if (BSTArrayBase_InsertUninitialized(&arrHeader->unk10, &fn.vftbl, arrHeader->unk00 /* src: GUESS (low) */, arrHeader->unk08, index, 0x18)) {
-            ((IntervalEntry*)arrHeader->unk00)[index] = ins;
+        if (BSTArrayBase_InsertUninitialized(&arrHeader->entryCount, &fn.vftbl, arrHeader->entries /* src: GUESS (low) */, arrHeader->capacity, index, 0x18)) {
+            ((IntervalEntry*)arrHeader->entries)[index] = ins;
         }
     }
 }

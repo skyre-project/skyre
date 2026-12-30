@@ -8,7 +8,7 @@ namespace {
 // Struct_140ea0dc0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea0dc0_a1 {
     unsigned char _pad_0[0xA8];
-    unsigned char unkA8[0x8];  // A8  src: SHAPE (embedded object: address only)
+    unsigned char nodeAllocator[0x8];  // A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea0dc0_a1) == 0xB0, "Struct_140ea0dc0_a1 layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_140ea0dc0_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea0dc0_unk18 {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;               // 2C
-    unsigned short unk2E;               // 2E
+    unsigned short width;               // 2C  src: GUESS (medium)
+    unsigned short height;               // 2E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea0dc0_unk18) == 0x30, "Struct_140ea0dc0_unk18 layout");
 }
@@ -36,10 +36,10 @@ namespace {
 // Struct_140ea0dc0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea0dc0_unk20 {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
-    unsigned short unk2C;               // 2C
-    unsigned short unk2E;               // 2E
+    unsigned short x;               // 28  src: GUESS (medium)
+    unsigned short y;               // 2A  src: GUESS (medium)
+    unsigned short width;               // 2C  src: GUESS (medium)
+    unsigned short height;               // 2E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea0dc0_unk20) == 0x30, "Struct_140ea0dc0_unk20 layout");
 }
@@ -48,8 +48,8 @@ namespace {
 // Struct_140ea0dc0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea0dc0_n {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short x;               // 28  src: GUESS (medium)
+    unsigned short y;               // 2A  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140ea0dc0_n) == 0x30, "Struct_140ea0dc0_n layout");
@@ -78,29 +78,29 @@ extern "C" long long sub_140ea0dc0(Struct_140ea0dc0_a1* self, unsigned glyphWidt
     unsigned restWidth = unk2C - glyphWidth;
     unsigned restHeight = unk2E - glyphHeight;
     if (restWidth >= ((unsigned*)self)[0] || restHeight >= ((unsigned*)self)[0]) {
-        Struct_140ea0dc0_n* n = (Struct_140ea0dc0_n*)GListAllocBase_Alloc((char*)self->unkA8, (char*)object);
+        Struct_140ea0dc0_n* n = (Struct_140ea0dc0_n*)GListAllocBase_Alloc((char*)self->nodeAllocator, (char*)object);
         *(void**)&object->pNext = n;
         if (restWidth <= restHeight) {
-            n->unk2A = object->Rect_y + savedHeight;
-            ((Struct_140ea0dc0_unk18*)(void*)object->pNext)->unk2E = restHeight;
+            n->y = object->Rect_y + savedHeight;
+            ((Struct_140ea0dc0_unk18*)(void*)object->pNext)->height = restHeight;
             if (restWidth >= ((unsigned*)self)[0]) {
-                Struct_140ea0dc0_m* m = (Struct_140ea0dc0_m*)GListAllocBase_Alloc((char*)self->unkA8, (char*)object);
+                Struct_140ea0dc0_m* m = (Struct_140ea0dc0_m*)GListAllocBase_Alloc((char*)self->nodeAllocator, (char*)object);
                 *(void**)&object->pNex2 = m;
                 m->unk18 = 0;
-                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->unk28 = object->Rect + savedWidth;
-                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->unk2C = restWidth;
-                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->unk2E = savedHeight;
+                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->x = object->Rect + savedWidth;
+                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->width = restWidth;
+                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->height = savedHeight;
             }
         } else {
-            n->unk28 = object->Rect + savedWidth;
-            ((Struct_140ea0dc0_unk18*)(void*)object->pNext)->unk2C = restWidth;
+            n->x = object->Rect + savedWidth;
+            ((Struct_140ea0dc0_unk18*)(void*)object->pNext)->width = restWidth;
             if (restHeight >= ((unsigned*)self)[0]) {
-                Struct_140ea0dc0_m* m = (Struct_140ea0dc0_m*)GListAllocBase_Alloc((char*)self->unkA8, (char*)object);
+                Struct_140ea0dc0_m* m = (Struct_140ea0dc0_m*)GListAllocBase_Alloc((char*)self->nodeAllocator, (char*)object);
                 *(void**)&object->pNex2 = m;
                 m->unk18 = 0;
-                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->unk2A = object->Rect_y + savedHeight;
-                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->unk2E = restHeight;
-                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->unk2C = savedWidth;
+                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->y = object->Rect_y + savedHeight;
+                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->height = restHeight;
+                ((Struct_140ea0dc0_unk20*)(void*)object->pNex2)->width = savedWidth;
             }
         }
     }

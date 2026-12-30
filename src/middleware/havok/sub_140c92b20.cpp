@@ -24,7 +24,7 @@ namespace {
 // Struct_140c92b20_a2_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140c92b20_a2_el {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short contactPointId;  // 02  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 struct Struct_140c92b20_a1 {
     unsigned char _pad_0[0x18];
     void* listener;                        // 18  src: GUESS (low)
-    void* unk20;                        // 20
+    void* contactOutput;                        // 20  src: GUESS (medium)
     void* xfA;                        // 28  src: GUESS (low)
     void* xfB;                        // 30  src: GUESS (low)
 };
@@ -43,9 +43,9 @@ static_assert(sizeof(Struct_140c92b20_a1) == 0x38, "Struct_140c92b20_a1 layout")
 namespace {
 // Struct_140c92b20_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c92b20_a3 {
-    unsigned char unk00;                // 00
+    unsigned char featureIdA;                // 00  src: GUESS (medium)
     unsigned char idB;                // 01  src: GUESS (medium)
-    unsigned short unk02;               // 02
+    unsigned short contactPointId;               // 02  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140c92b20_a3) == 0x8, "Struct_140c92b20_a3 layout");
@@ -75,7 +75,7 @@ struct alignas(16) ContactQuery {
 extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) */, uint8_t* featureBytes /* src: GUESS (low) */, Struct_140c92b20_a3* fcp /* src: GUESS (medium) */, float closestDist /* src: GUESS (low) */) {
     int lastIdx = (int)featureBytes[0x21] - 1;
     if (lastIdx >= 0) {
-        uint8_t c0 = fcp->unk00;
+        uint8_t c0 = fcp->featureIdA;
         int64_t idx = lastIdx;
         do {
             if (featureBytes[idx * 4] == c0 && featureBytes[idx * 4 + 1] == fcp->idB) {
@@ -87,7 +87,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
 
     ContactQuery q;
     float tmpDist;
-    q.idA = fcp->unk00;
+    q.idA = fcp->featureIdA;
     q.idB = fcp->idB;
     q.negSign = 0.0f;
     q.ptA = _mm_setzero_ps();
@@ -102,7 +102,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
         return;
     }
 
-    uint8_t code = fcp->unk00;
+    uint8_t code = fcp->featureIdA;
     __m128 ptA = q.ptA;
     __m128 ptB = q.ptB;
 
@@ -133,7 +133,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
             uint8_t* p = featureBytes;
             do {
                 if (*p <= 6) {
-                    const uint8_t* base = (const uint8_t*)boxPair->unk20;
+                    const uint8_t* base = (const uint8_t*)boxPair->contactOutput;
                     __m128 diff = _mm_sub_ps(worldPt, *(const __m128*)&((Struct_140c92b20_base*)((char*)base + off))->unk10[0]);
                     __m128 sq = _mm_mul_ps(diff, diff);
                     __m128 s1 = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
@@ -161,10 +161,10 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
         return;
     }
 
-    __m128* out = *(__m128**)boxPair->unk20;
+    __m128* out = *(__m128**)boxPair->contactOutput;
     if (q.idA <= 2) {
-        uint32_t c = fcp->unk00;
-        ((int32_t*)&out[2])[0] = fcp->unk02;
+        uint32_t c = fcp->featureIdA;
+        ((int32_t*)&out[2])[0] = fcp->contactPointId;
         const __m128* xfB = (const __m128*)boxPair->xfB;
         __m128 y = _mm_shuffle_ps(ptB, ptB, 0x55);
         __m128 x = _mm_shuffle_ps(ptB, ptB, 0x00);
@@ -180,11 +180,11 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
         out[1] = _mm_mul_ps(s, xfA[c]);
     } else {
         __m128 y = _mm_shuffle_ps(ptA, ptA, 0x55);
-        int32_t w = fcp->unk02;
+        int32_t w = fcp->contactPointId;
         __m128 x = _mm_shuffle_ps(ptA, ptA, 0x00);
         __m128 z = _mm_shuffle_ps(ptA, ptA, 0xAA);
         if (q.idA <= 6) {
-            int c = (int)fcp->unk00 - 4;
+            int c = (int)fcp->featureIdA - 4;
             ((int32_t*)&out[2])[0] = w;
             const __m128* xfA = (const __m128*)boxPair->xfA;
             __m128 xy = _mm_add_ps(_mm_mul_ps(y, xfA[1]), _mm_mul_ps(x, xfA[0]));
@@ -216,7 +216,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
     ((float*)&out[1])[3] = dist;
 
     if (featureBytes[0x21] > 1) {
-        const __m128* prev = *((const __m128**)boxPair->unk20) - 2;
+        const __m128* prev = *((const __m128**)boxPair->contactOutput) - 2;
         __m128 prod = _mm_mul_ps(*prev, out[1]);
         __m128 s1 = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0x55), prod);
         __m128 s2 = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0xAA), s1);
@@ -236,18 +236,18 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* boxPair /* src: GUESS (low) *
         *(uint64_t*)boxPair,
         *((uint64_t*)boxPair + 1),
         *((uint64_t*)boxPair + 2),
-        boxPair->unk20,
+        boxPair->contactOutput,
         0,
         out);
 
-    *(uint16_t*)&((Struct_140c92b20_a2_el*)featureBytes)[slotIdx].unk02 = id;
+    *(uint16_t*)&((Struct_140c92b20_a2_el*)featureBytes)[slotIdx].contactPointId = id;
     if (id == 0xFFFF) {
         SmallU32Array_RemoveSwapLast(featureBytes, slotIdx);
     } else {
-        *(uint8_t**)boxPair->unk20 += 0x30;
-        fcp->unk02 = *(uint16_t*)&((Struct_140c92b20_a2_el*)featureBytes)[slotIdx].unk02;
-        ((int32_t*)&out[2])[0] = *(uint16_t*)&((Struct_140c92b20_a2_el*)featureBytes)[slotIdx].unk02;
-        if (fcp->unk00 <= 6) {
+        *(uint8_t**)boxPair->contactOutput += 0x30;
+        fcp->contactPointId = *(uint16_t*)&((Struct_140c92b20_a2_el*)featureBytes)[slotIdx].contactPointId;
+        ((int32_t*)&out[2])[0] = *(uint16_t*)&((Struct_140c92b20_a2_el*)featureBytes)[slotIdx].contactPointId;
+        if (fcp->featureIdA <= 6) {
             ++featureBytes[0x20];
         }
     }

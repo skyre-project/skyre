@@ -22,7 +22,7 @@ namespace {
 // Struct_140d18dc0_v41: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d18dc0_v41 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d18dc0_v41) == 0x14, "Struct_140d18dc0_v41 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140d18dc0_v42: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d18dc0_v42 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d18dc0_v42) == 0x14, "Struct_140d18dc0_v42 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140d18dc0_v43: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d18dc0_v43 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d18dc0_v43) == 0x14, "Struct_140d18dc0_v43 layout");
 }
@@ -49,9 +49,9 @@ namespace {
 // Struct_140d18dc0_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d18dc0_v18 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140d18dc0_unk20* unk20;  // 20
+    Struct_140d18dc0_unk20* interfaceVtable;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d18dc0_v18) == 0x28, "Struct_140d18dc0_v18 layout");
 }
@@ -60,10 +60,10 @@ namespace {
 // Struct_140d18dc0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d18dc0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x5C];
-    long long unk70;                    // 70
-    int unk78;                          // 78
+    long long elements;                    // 70  src: GUESS (medium)
+    int elementCount;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d18dc0_v9) == 0x80, "Struct_140d18dc0_v9 layout");
@@ -126,21 +126,21 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
         Struct_140d18dc0* splitNames = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&splitHold, (char*)fnCall->Env, (long long*)&namesText, ",", 0x3fffffff);
         unk00 = (Struct_140d18dc0_v9*)splitNames->unk00;
         if (unk00) {
-            unk00->unk10 = (unk00->unk10 + 1) & 0x8fffffffu;
+            unk00->refCount = (unk00->refCount + 1) & 0x8fffffffu;
             unk00 = (Struct_140d18dc0_v9*)splitNames->unk00;
         }
         relRef(splitHold);
-        if (--namesText->unk10 == 0)
+        if (--namesText->refCount == 0)
             GASStringNode_ReleaseNode(namesText);
     } else if (ch == 6) {
         char* namesSlot = GASFnCall_Arg((char*)fnCall, 1);
         Struct_140d18dc0_v18* namesArray = (Struct_140d18dc0_v18*)GASValue_ToObject(namesSlot, (char*)fnCall->Env);
         if (namesArray) {
-            if ((*(TypeFn*)(namesArray->unk20)->unk10)(&namesArray->unk20) == 7) {
+            if ((*(TypeFn*)(namesArray->interfaceVtable)->unk10)(&namesArray->interfaceVtable) == 7) {
                 unk00 = (Struct_140d18dc0_v9*)namesArray;
-                namesArray->unk10 = (namesArray->unk10 + 1) & 0x8fffffffu;
+                namesArray->refCount = (namesArray->refCount + 1) & 0x8fffffffu;
             } else {
-                int t = (*(TypeFn*)(namesArray->unk20)->unk10)(&namesArray->unk20);
+                int t = (*(TypeFn*)(namesArray->interfaceVtable)->unk10)(&namesArray->interfaceVtable);
                 if (t != 8)
                     return;
                 Struct_140d18dc0_v43* reloadText;
@@ -149,11 +149,11 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
                 Struct_140d18dc0* reloadedSplit = (Struct_140d18dc0*)GASStringProto_StringSplit_Impl(&reloadHold, (char*)fnCall->Env, (long long*)&reloadText, ",", 0x3fffffff);
                 unk00 = (Struct_140d18dc0_v9*)reloadedSplit->unk00;
                 if (unk00) {
-                    unk00->unk10 = (unk00->unk10 + 1) & 0x8fffffffu;
+                    unk00->refCount = (unk00->refCount + 1) & 0x8fffffffu;
                     unk00 = (Struct_140d18dc0_v9*)reloadedSplit->unk00;
                 }
                 relRef(reloadHold);
-                if (--reloadText->unk10 == 0)
+                if (--reloadText->refCount == 0)
                     GASStringNode_ReleaseNode(reloadText);
             }
         }
@@ -174,10 +174,10 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
     unsigned char clearFlags = clearMask & 7;
     char* unkF0 = (char*)&fnCall->Env->StringContext_pContext;
     if (unk00) {
-        long long unk78 = unk00->unk78;
+        long long unk78 = unk00->elementCount;
         if (unk78 > 0) {
             do {
-                char* nameEntry = ((char**)unk00->unk70)[index];
+                char* nameEntry = ((char**)unk00->elements)[index];
                 if (nameEntry) {
                     Struct_140d18dc0_v41* nameText;
                     alignas(8) unsigned char v37_ff[0x20];  // frame_fix: retail frame object v37 (v37), class 20
@@ -190,7 +190,7 @@ extern "C" void sub_140d18dc0(GASFnCall* fnCall) {
                                                                  ((unsigned char)~clearFlags & memberVisitor.flags) | setFlags);
                     }
                     GASValue_dtor(&memberVisitor);
-                    if (--nameText->unk10 == 0)
+                    if (--nameText->refCount == 0)
                         GASStringNode_ReleaseNode(nameText);
                 }
                 ++index;

@@ -5,7 +5,7 @@ namespace {
 // Struct_1404e6ac0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e6ac0_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6ac0_b) == 0x18, "Struct_1404e6ac0_b layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_1404e6ac0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e6ac0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pathNodes[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
@@ -41,10 +41,10 @@ extern "C" bool BSTArray_CopyTo_e7020(const void* a, void* b);  // 1404e7020
 extern "C" bool BSTArray_PathQueryNode_Assign(const void* a, void* b);  // 1404e71d0
 extern "C" char* sub_1404e6ac0(Struct_1404e6ac0_self* self /* src: GUESS (medium) */, int* state /* src: GUESS (low) */) {
     BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->unk10);  // src: GUESS (low)
-    Struct_1404e6ac0_b* b = (Struct_1404e6ac0_b*)&self->unk18;  // src: GUESS (medium)
+    BSTArrayBase_ctor(&self->count);  // src: GUESS (low)
+    Struct_1404e6ac0_b* b = (Struct_1404e6ac0_b*)&self->pathNodes;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(b);
-    BSTArrayBase_ctor(&b->unk10);
+    BSTArrayBase_ctor(&b->count);
     // zero the 24-byte result block at self+0x30 before it is filled from state
     self->unk30 = 0;
     self->unk38 = 0;

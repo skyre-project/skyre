@@ -23,7 +23,7 @@ namespace {
 // Struct_141537fd0_jobElem: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141537fd0_jobElem {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* light;  // 10  src: GUESS (medium)
 };
 }
 
@@ -31,11 +31,11 @@ namespace {
 // Struct_141537fd0_data: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141537fd0_data {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* cullingProcess;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    char* unk48;  // 48
+    char* contextEntry;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
+    unsigned int jobIndex;  // 58  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_141537fd0_ctxData2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141537fd0_ctxData2 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char compoundFrustum[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141537fd0_ctxData2) == 0x70, "Struct_141537fd0_ctxData2 layout");
 }
@@ -322,7 +322,7 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
     g_pMainShadowSceneNode->PreOnVisible((NiCullingProcess*)g_pBSCullingProcess[0]);
 
     Struct_141537fd0_ctxData2* ctxData2 = (Struct_141537fd0_ctxData2*)((Struct_141537fd0_g_pBSCullingProcess*)g_pBSCullingProcess[0])->unk30190;  // src: GUESS (low)
-    char* ctxBlock = (char*)&ctxData2->unk68;  // src: GUESS (low)
+    char* ctxBlock = (char*)&ctxData2->compoundFrustum;  // src: GUESS (low)
     if (ctxBlock != 0) {
         BSCompoundFrustum_PrethreadOpList(ctxBlock);
     }
@@ -352,19 +352,19 @@ extern "C" void sub_141537fd0(volatile long* newRef /* src: GUESS (medium) */) {
             do {
                 uint64_t offset = (uint64_t)j * 0x68;
                 char* jobElem = jobs2.alloc.data;  // src: GUESS (medium)
-                volatile long* oldRef = *(volatile long**)&((Struct_141537fd0_jobElem*)((char*)jobElem + offset))->unk10;
+                volatile long* oldRef = *(volatile long**)&((Struct_141537fd0_jobElem*)((char*)jobElem + offset))->light;
                 if (oldRef != newRef) {
                     if (newRef) {
                         _InterlockedIncrement(newRef + 2);
                     }
-                    *(volatile long**)&((Struct_141537fd0_jobElem*)((char*)jobElem + offset))->unk10 = newRef;
+                    *(volatile long**)&((Struct_141537fd0_jobElem*)((char*)jobElem + offset))->light = newRef;
                     if (oldRef && _InterlockedExchangeAdd(oldRef + 2, -1) == 1) {
                         ((BSShadowDirectionalLight*)oldRef)->DeleteThis();  // src: GUESS (confidence: medium) (read off the code: vcall BSShadowDirectionalLight)
                     }
                 }
-                ((Struct_141537fd0_data*)((char*)jobs2.alloc.data + offset))->unk30 = g_pBSCullingProcess[j];
-                ((Struct_141537fd0_data*)((char*)jobs2.alloc.data + offset))->unk48 = (char*)&((Struct_g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator_el*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator)[(uint64_t)j];
-                ((Struct_141537fd0_data*)((char*)jobs2.alloc.data + offset))->unk58 = j;
+                ((Struct_141537fd0_data*)((char*)jobs2.alloc.data + offset))->cullingProcess = g_pBSCullingProcess[j];
+                ((Struct_141537fd0_data*)((char*)jobs2.alloc.data + offset))->contextEntry = (char*)&((Struct_g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator_el*)g_BSCullingProcess_GatherRenderableRoots_BSTArrayHeapAllocator)[(uint64_t)j];
+                ((Struct_141537fd0_data*)((char*)jobs2.alloc.data + offset))->jobIndex = j;
 
                 Opaque_141537fd0_dispatchFn* dispatchFn = (Opaque_141537fd0_dispatchFn*)((j == 0) ? (void*)FirstListAccumulationJob : (void*)ListAccumulationJob);  // src: GUESS (medium)
                 BSJobs_JobList_AddJob((char**)g_pHeapHolder, dispatchFn, jobs2.alloc.data + offset, 0);  // src: GUESS (low)

@@ -53,16 +53,16 @@ struct Struct_140d64a60_a2 {
     unsigned char _pad_0[0x18];
     Struct_140d64a60_a2_unk18* unk18;  // 18
     unsigned char _pad_20[0x18];
-    GFxMovieDataDef__LoadTaskData* unk38;  // 38
+    GFxMovieDataDef__LoadTaskData* loadData;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned char unk48[0x348];         // 48  src: SHAPE (embedded object: address only)
-    unsigned int unk390;                // 390
+    unsigned char mainStream[0x348];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int loadState;                // 390  src: GUESS (low)
     unsigned char _pad_394[0x4];
     void* spriteDef;  // 398  src: GUESS (low)
     unsigned char _pad_3A0[0x38];
     unsigned long long unk3D8;  // 3D8
     unsigned char _pad_3E0[0x8];
-    void* unk3E8;  // 3E8
+    void* altStream;  // 3E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d64a60_a2) == 0x3F0, "Struct_140d64a60_a2 layout");
 }
@@ -129,11 +129,11 @@ set:
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Struct_140d64a60_a2* loader /* src: GUESS (medium) */, unsigned short* characterId /* src: GUESS (medium) */) {
-    Struct_140d271d0* s = (Struct_140d271d0*)loader->unk3E8;
+    Struct_140d271d0* s = (Struct_140d271d0*)loader->altStream;
     if (!s)
-        s = (Struct_140d271d0*)&loader->unk48;
+        s = (Struct_140d271d0*)&loader->mainStream;
     unsigned end = GFxStream_GetTagEndPosition((char*)s);
-    loader->unk390 = 1;
+    loader->loadState = 1;
     loader->spriteDef = spriteDef;
     unsigned pos = s->unk4C;
     int avail = s->unk50 - (int)pos;
@@ -162,7 +162,7 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
             unsigned tagFields[4];
             unsigned tag = GFxStream_OpenTag_782e0(s, tagFields);
             unsigned long long name;
-            GString_ctor_fc860(&name, ((GString__DataDesc*)(loader->unk38->FileURL & ~3ULL))->Data);
+            GString_ctor_fc860(&name, ((GString__DataDesc*)(loader->loadData->FileURL & ~3ULL))->Data);
             void* sink = loader->unk18->unk28;
             if (sink) {
                 unsigned r3 = tagFields[3], r2 = tagFields[2], r1 = tagFields[1], r0 = tagFields[0];
@@ -203,7 +203,7 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
         } while ((unsigned)Tell((char*)s) < end);
     }
 
-    long long mode = (int)loader->unk390;
+    long long mode = (int)loader->loadState;
     if (((Struct_140d64a60_a2_el*)loader)[mode + 0x27].unk00 || (!mode && loader->unk3D8)) {
         if (spriteDef[0xD] == spriteDef[0x10]) {
             GArrayData_Resize_65620(frameArr, frameArr->unk08 + 1);
@@ -212,7 +212,7 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
         }
         GFxLoadProcess_CommitFrameTags((char*)loader);
     }
-    loader->unk390 = 0;
+    loader->loadState = 0;
     loader->spriteDef = 0;
     GFxLogBase_LogParse_634c0((char*)s, "  -- sprite END, char id = %d --\n", (int)*characterId);
 }

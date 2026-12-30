@@ -4,17 +4,17 @@
 namespace {
 // Struct_1401b0110_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b0110_base {
-    long long unk00;  // 00
+    long long primaryEntries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int primaryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long secondaryEntries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int secondaryCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    long long unk30;  // 30
+    long long tertiaryEntries;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int tertiaryCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1401b0110_base) == 0x48, "Struct_1401b0110_base layout");
@@ -29,23 +29,23 @@ extern "C" void sub_1401b0110(Struct_1401b0110_base* self /* src: GUESS (medium)
     try {
         Struct_1401b0110_base* base = self;  // src: GUESS (medium)
         // Each slot: free the buffer if set, zero its count, then run the ca0/f30 cleanup pair.
-        if (base->unk30) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk30);
-            base->unk40 = 0;
+        if (base->tertiaryEntries) {
+            BSTArrayHeapAllocator_Deallocate(&base->tertiaryEntries);
+            base->tertiaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk40);
-        BSTArrayHeapAllocator_dtor(&base->unk30);
-        if (base->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&base->unk18);
-            base->unk28 = 0;
+        BSTArrayBase_dtor_e0ca0(&base->tertiaryCount);
+        BSTArrayHeapAllocator_dtor(&base->tertiaryEntries);
+        if (base->secondaryEntries) {
+            BSTArrayHeapAllocator_Deallocate(&base->secondaryEntries);
+            base->secondaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk28);
-        BSTArrayHeapAllocator_dtor(&base->unk18);
-        if (base->unk00) {
+        BSTArrayBase_dtor_e0ca0(&base->secondaryCount);
+        BSTArrayHeapAllocator_dtor(&base->secondaryEntries);
+        if (base->primaryEntries) {
             BSTArrayHeapAllocator_Deallocate(base);
-            base->unk10 = 0;
+            base->primaryCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&base->unk10);
+        BSTArrayBase_dtor_e0ca0(&base->primaryCount);
         BSTArrayHeapAllocator_dtor(base);
     } catch (...) {
         throw;

@@ -15,7 +15,7 @@ namespace {
 // Struct_1409b66e0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b66e0_candidate {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b66e0_candidate) == 0x18, "Struct_1409b66e0_candidate layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1409b66e0_occupantHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b66e0_occupantHome {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b66e0_occupantHome) == 0x18, "Struct_1409b66e0_occupantHome layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1409b66e0_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b66e0_walker {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b66e0_walker) == 0x18, "Struct_1409b66e0_walker layout");
 }
@@ -45,10 +45,10 @@ struct Struct_1409b66e0_bucket;
 namespace {
 // Struct_1409b66e0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b66e0_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* ref;                        // 08  src: GUESS (medium)
-    Struct_1409b66e0_bucket* unk10;     // 10
+    Struct_1409b66e0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b66e0_bucket) == 0x18, "Struct_1409b66e0_bucket layout");
 }
@@ -70,11 +70,11 @@ extern "C" char sub_1409b66e0(clib::BSTScatterTableBody* table /* src: GUESS (me
         }
         int bucketMask = table->capacity - 1;  // src: GUESS (medium)
         Struct_1409b66e0_bucket* bucket = (Struct_1409b66e0_bucket*)&((Struct_Holder_cap_el*)buckets)[(hash & (unsigned)bucketMask)];  // src: GUESS (medium)
-        if (bucket->unk10) {
+        if (bucket->next) {
             // Key already present in the chain: replace the value in place.
             Struct_1409b66e0_bucket* chainNode = bucket;  // src: GUESS (medium)
             do {
-                if (chainNode->unk00 == *key) {
+                if (chainNode->key == *key) {
                     volatile long* newRef = *value;  // src: GUESS (medium)
                     volatile long* oldRef = (volatile long*)chainNode->ref;  // src: GUESS (medium)
                     if (newRef != oldRef) {
@@ -84,7 +84,7 @@ extern "C" char sub_1409b66e0(clib::BSTScatterTableBody* table /* src: GUESS (me
                     }
                     return 1;
                 }
-                chainNode = chainNode->unk10;
+                chainNode = chainNode->next;
             } while ((char*)chainNode != (char*)table->sentinel);
 
             // Key is new and the bucket is taken: claim a free node.
@@ -100,41 +100,41 @@ extern "C" char sub_1409b66e0(clib::BSTScatterTableBody* table /* src: GUESS (me
                 freeIdx = (unsigned)bucketMask & (freeIdx - 1);
                 table->good = freeIdx;
                 candidate = (Struct_1409b66e0_candidate*)&((Struct_Holder_cap_el*)buckets)[freeIdx];
-                if (candidate->unk10) candidate = (Struct_1409b66e0_candidate*)freeNode;
+                if (candidate->next) candidate = (Struct_1409b66e0_candidate*)freeNode;
                 freeNode = (Struct_1409b66e0_bucket*)candidate;
             } while (!candidate);
             table->free = freeCount - 1;
 
             unsigned occupantHash;  // src: GUESS (medium)
-            BSCRC32_CRC_4Bytes(&occupantHash, bucket->unk00);
+            BSCRC32_CRC_4Bytes(&occupantHash, bucket->key);
             Struct_1409b66e0_occupantHome* occupantHome = (Struct_1409b66e0_occupantHome*)&((Struct_Holder_cap_el*)buckets)[(occupantHash & (unsigned)(table->capacity - 1))];  // src: GUESS (medium)
             if ((char*)bucket == (char*)occupantHome) {
-                char* nextLink = (char*)bucket->unk10;  // src: GUESS (medium)
-                freeNode->unk00 = *key;
+                char* nextLink = (char*)bucket->next;  // src: GUESS (medium)
+                freeNode->key = *key;
                 *(volatile long**)&freeNode->ref = *value;
                 if (*value) _InterlockedIncrement(*value);
-                *(char**)&freeNode->unk10 = nextLink;
-                bucket->unk10 = freeNode;
+                *(char**)&freeNode->next = nextLink;
+                bucket->next = freeNode;
             } else {
                 Struct_1409b66e0_walker* walker;  // src: GUESS (medium)
-                for (walker = (Struct_1409b66e0_walker*)occupantHome->unk10; (char*)walker != (char*)bucket; walker = (Struct_1409b66e0_walker*)walker->unk10) occupantHome = (Struct_1409b66e0_occupantHome*)walker;
+                for (walker = (Struct_1409b66e0_walker*)occupantHome->next; (char*)walker != (char*)bucket; walker = (Struct_1409b66e0_walker*)walker->next) occupantHome = (Struct_1409b66e0_occupantHome*)walker;
                 *(__m128i*)freeNode = *(__m128i*)bucket;
-                freeNode->unk10 = bucket->unk10;
-                occupantHome->unk10 = (char*)freeNode;
+                freeNode->next = bucket->next;
+                occupantHome->next = (char*)freeNode;
                 char* nextLink = (char*)table->sentinel;  // src: GUESS (medium)
-                bucket->unk00 = *key;
+                bucket->key = *key;
                 *(volatile long**)&bucket->ref = *value;
                 if (*value) _InterlockedIncrement(*value);
-                *(char**)&bucket->unk10 = nextLink;
+                *(char**)&bucket->next = nextLink;
             }
             return 1;
         } else {
             // Empty home bucket: store the new entry directly.
             char* head = (char*)table->sentinel;  // src: GUESS (medium)
-            bucket->unk00 = *key;
+            bucket->key = *key;
             *(volatile long**)&bucket->ref = *value;
             if (*value) _InterlockedIncrement(*value);
-            *(char**)&bucket->unk10 = head;
+            *(char**)&bucket->next = head;
             --*(int*)&table->free;
             return 1;
         }

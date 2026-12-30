@@ -22,14 +22,14 @@ namespace {
 // Struct_1408c8280_unk158: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408c8280_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1408c8280_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c8280_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c8280_unk6A0) == 0x160, "Struct_1408c8280_unk6A0 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1408c8280_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c8280_subObject {
     unsigned char _pad_0[0x108];
-    unsigned int unk108;  // 108
+    unsigned int raceFlags;  // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_1408c8280_subObject) == 0x110, "Struct_1408c8280_subObject layout");
@@ -50,9 +50,9 @@ struct Struct_1408c8280_manager {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c8280_manager) == 0xD8, "Struct_1408c8280_manager layout");
 }
@@ -62,9 +62,9 @@ struct Struct_1408c8280_state {
     unsigned char _pad_0[0x48];
     float angle;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x8];
-    float unk54;  // 54
+    float angleTolerance;  // 54  src: GUESS (medium)
     unsigned char _pad_58[0x2B];
-    char unk83;  // 83
+    char flags;  // 83  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1408c8280_state) == 0x88, "Struct_1408c8280_state layout");
@@ -291,12 +291,12 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
     CombatBehaviorSearchInvestigateDoor* outRef /* src: GUESS (medium) */ = this;
     // Per-thread base; the manager lives at a fixed chain of offsets from it.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408c8280_manager* manager = (Struct_1408c8280_manager*)((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->unk6A0)->unk158))->unk20;  // src: GUESS (medium)
+    Struct_1408c8280_manager* manager = (Struct_1408c8280_manager*)((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->unk6A0)->behaviorController))->combatController;  // src: GUESS (medium)
 
     Actor* target;  // src: GUESS (low) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handleId;  // src: GUESS (low)
-    if (manager->unkC8 != 0) {
-        target = (Actor*)manager->unkD0;
+    if (manager->cacheCount != 0) {
+        target = (Actor*)manager->cachedAttacker;
         handleId = 0;
     } else {
         handleId = manager->handleId;
@@ -316,8 +316,8 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
     refGuard.p2 = (char*)target;
 
     Struct_1408c8280_subObject* subObject = (Struct_1408c8280_subObject*)target->race;  // src: GUESS (medium)
-    if (((subObject->unk108 >> 20) & 1) == 0) {
-        void* ctxObj = **(void***)&((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->unk6A0)->unk158))->unk20;  // src: GUESS (low)
+    if (((subObject->raceFlags >> 20) & 1) == 0) {
+        void* ctxObj = **(void***)&((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->unk6A0)->behaviorController))->combatController;  // src: GUESS (low)
         int res = Actor_GetProcessLevel_af250((char*)target);  // src: GUESS (low)
         bool isZero = (res == 0);
         float dist = res ? fCombatSearchDoorDistanceLow : fCombatSearchDoorDistance;
@@ -341,9 +341,9 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
                     angle += kFloat_Neg6p283185;
                 }
                 Struct_1408c8280_state* state = (Struct_1408c8280_state*)(char*)((CombatPath*)curRef)->GetRequest();  // src: GUESS (low); class: GUESS (confidence: low) (read, not recorded)
-                state->unk83 = (state->unk83 & 0xF7) | 4;
+                state->flags = (state->flags & 0xF7) | 4;
                 state->angle = angle;
-                state->unk54 = scale * kFloat_0p01745329;
+                state->angleTolerance = scale * kFloat_0p01745329;
                 CombatPath_SetSearchRadius((void*)outRef->path, fCombatSearchDoorSearchRadius);
             } else {
                 unsigned* node = ((unsigned* (*)(char*))TESObjectREFR_GetTeleport)((char*)itemNode);  // src: GUESS (low)

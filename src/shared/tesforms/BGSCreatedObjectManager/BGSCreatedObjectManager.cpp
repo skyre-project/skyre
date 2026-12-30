@@ -24,14 +24,14 @@ namespace {
 // Struct_14063e6b0_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14063e6b0_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14063e6b0_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14063e6b0_table_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char mapEntry[0x10];  // 00  src: GUESS (medium)
 };
 }
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* self, unsigned long long v, void* a3, void* a4);  // 140639cd0
@@ -193,7 +193,7 @@ namespace {
 // Struct_14063f3d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063f3d0_self {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int lock;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063f3d0_self) == 0xCC, "Struct_14063f3d0_self layout");
 }
@@ -210,7 +210,7 @@ struct TESDataHandler;
 namespace {
 // Struct_14063f3d0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063f3d0_table {
-    Struct_14063f3d0_unk00_el* unk00;  // 00
+    Struct_14063f3d0_unk00_el* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -325,7 +325,7 @@ namespace {
 // Struct_14063e6b0_table2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14063e6b0_table2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063e6b0_table2) == 0x10, "Struct_14063e6b0_table2 layout");
 }
@@ -335,17 +335,17 @@ struct Struct_14063e6b0_self {
     unsigned char _pad_0[0x8];
     void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int primaryCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* secondaryEntries;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int secondaryCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x30];          // 38
-    unsigned char unk68[0x3C];          // 68
+    unsigned char primaryMap[0x30];          // 38  src: GUESS (low)
+    unsigned char secondaryMap[0x3C];          // 68  src: GUESS (low)
     unsigned int count;                 // A4  src: GUESS (low)
     unsigned char _pad_A8[0x4];
-    unsigned int unkAC;  // AC
+    unsigned int lastFreeIndex;  // AC  src: GUESS (medium)
     unsigned char _pad_B0[0x10];
     unsigned long long table;  // C0  src: GUESS (low)
 };
@@ -793,7 +793,7 @@ void BGSCreatedObjectManager::DestroyEnchantment(char* target /* src: GUESS (med
     Struct_14063f3d0_self* self /* src: GUESS (high) */ = (Struct_14063f3d0_self*)this;
     if (!target) return;
     void* guard;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&guard, (volatile unsigned long*)&self->unkC8);
+    BSAutoLock_BSSpinLock_ctor(&guard, (volatile unsigned long*)&self->lock);
     LockRel lockRel{&guard};  // src: GUESS (medium)
     Struct_14063f3d0_table* table = (Struct_14063f3d0_table*)((char*)self + (useAltTable ? 8 : 0x20));  // src: GUESS (medium)
     unsigned count = table->count;  // src: GUESS (medium)
@@ -805,20 +805,20 @@ void BGSCreatedObjectManager::DestroyEnchantment(char* target /* src: GUESS (med
         if (entryIdx != 0xFFFFFFFF) break;
         unsigned slotIdx = scan++;  // src: GUESS (low)
         entryIdx = cur;
-        if (!sub_14063ff90((char*)&table->unk00[(size_t)slotIdx].unk00, target))
+        if (!sub_14063ff90((char*)&table->entries[(size_t)slotIdx].unk00, target))
             entryIdx = prevIdx;
     }
     if (entryIdx < count) {
-        if (!--table->unk00[(size_t)entryIdx].unk08) {
-            ((TESDataHandler*)g_pTESDataHandler)->ReleaseForm((TESForm*)*(char**)&table->unk00[(size_t)entryIdx].unk00);
-            void* entry = table->unk00[(size_t)entryIdx].unk00;  // src: GUESS (medium)
+        if (!--table->entries[(size_t)entryIdx].unk08) {
+            ((TESDataHandler*)g_pTESDataHandler)->ReleaseForm((TESForm*)*(char**)&table->entries[(size_t)entryIdx].unk00);
+            void* entry = table->entries[(size_t)entryIdx].unk00;  // src: GUESS (medium)
             if (entry)
                 ((PolymorphicObject*)entry)->DeletingDtor(1);
-            table->unk00[(size_t)entryIdx].unk00 = 0;
+            table->entries[(size_t)entryIdx].unk00 = 0;
             unsigned oldCount = table->count;  // src: GUESS (medium)
             unsigned tailCount = oldCount - entryIdx - 1;  // src: GUESS (medium)
             unsigned moveCount = tailCount < 1 ? tailCount : 1;  // src: GUESS (medium)
-            BSTArrayBase_MoveItems(&table->count, (char*)table->unk00, entryIdx,
+            BSTArrayBase_MoveItems(&table->count, (char*)table->entries, entryIdx,
                                    table->count - moveCount, moveCount, 16);
             --*(int*)&table->count;
         }
@@ -942,7 +942,7 @@ void BGSCreatedObjectManager::ClearAllData() {
         tableEnd = table + 0x10ULL * self->count;
         do {
             if ((unsigned long long)entry >= tableEnd) break;
-            if (((Struct_14063e6b0_entry*)entry)->unk08)
+            if (((Struct_14063e6b0_entry*)entry)->next)
                 found = 1;
             else
                 entry += 2;
@@ -957,7 +957,7 @@ void BGSCreatedObjectManager::ClearAllData() {
             ((PolymorphicObject*)obj)->DeletingDtor(1);
         do {
             entry += 2;
-        } while ((unsigned long long)entry < tableEnd && !((Struct_14063e6b0_entry*)entry)->unk08);
+        } while ((unsigned long long)entry < tableEnd && !((Struct_14063e6b0_entry*)entry)->next);
     }
 
     Struct_14063e6b0_table2* table2 = (Struct_14063e6b0_table2*)self->table;  // src: GUESS (medium)
@@ -966,9 +966,9 @@ void BGSCreatedObjectManager::ClearAllData() {
         if (count) {
             do {
                 --count;
-                if (table2->unk08) {
+                if (table2->next) {
                     EmptyFunction_41130();
-                    table2->unk08 = 0;
+                    table2->next = 0;
                 }
                 ++table2;
             } while (count);
@@ -980,9 +980,9 @@ void BGSCreatedObjectManager::ClearAllData() {
         self->table = 0;
     }
     *(unsigned long long*)&self->count = 0;
-    self->unkAC = 0;
+    self->lastFreeIndex = 0;
 
-    unsigned int count2 = self->unk18;  // src: GUESS (medium)
+    unsigned int count2 = self->primaryCount;  // src: GUESS (medium)
     if (count2) {
         unsigned long long* entries = (unsigned long long*)self->entries;  // src: GUESS (medium)
         unsigned long long* entriesEnd = &entries[2 * count2];  // src: GUESS (medium)
@@ -996,12 +996,12 @@ void BGSCreatedObjectManager::ClearAllData() {
     }
     if (self->entries) {
         ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->entries);
-        self->unk18 = 0;
+        self->primaryCount = 0;
     }
 
-    unsigned int count3 = self->unk30;  // src: GUESS (medium)
+    unsigned int count3 = self->secondaryCount;  // src: GUESS (medium)
     if (count3) {
-        unsigned long long* entries2 = (unsigned long long*)self->unk20;  // src: GUESS (medium)
+        unsigned long long* entries2 = (unsigned long long*)self->secondaryEntries;  // src: GUESS (medium)
         unsigned long long* entries2End = &entries2[2 * count3];  // src: GUESS (medium)
         for (; entries2 != entries2End; entries2 += 2) {
             char* obj = (char*)*entries2;  // src: GUESS (medium)
@@ -1011,14 +1011,14 @@ void BGSCreatedObjectManager::ClearAllData() {
             *entries2 = 0;
         }
     }
-    if (self->unk20) {
-        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->unk20);
-        self->unk30 = 0;
+    if (self->secondaryEntries) {
+        ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(&self->secondaryEntries);
+        self->secondaryCount = 0;
     }
 
     char guard;  // src: GUESS (low)
-    sub_1406409e0(&guard, &self->unk38);
-    sub_1406409e0(&guard, &self->unk68);
+    sub_1406409e0(&guard, &self->primaryMap);
+    sub_1406409e0(&guard, &self->secondaryMap);
 }
 
 // sub_14063f870  name: BGSCreatedObjectManager::InitEnchantment  // src: FO4_PDB (order: between 14063f650 and 14063f930; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 243, here 182)

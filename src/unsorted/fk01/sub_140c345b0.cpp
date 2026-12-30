@@ -45,10 +45,10 @@ namespace {
 struct Struct_140c345b0_origBody {
     unsigned char _pad_0[0x10];
     unsigned long long motion;           // 10  src: GUESS (medium)
-    unsigned long long unk18;           // 18
+    unsigned long long parent;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    unsigned char unk30[0x30];  // +30
-    double unk60;  // 60
+    unsigned char transform[0x30];  // +30  src: GUESS (medium)
+    double translation;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c345b0_origBody) == 0x68, "Struct_140c345b0_origBody layout");
 }
@@ -57,9 +57,9 @@ namespace {
 // Struct_140c345b0_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c345b0_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long current;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long end;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c345b0_tls) == 0x20, "Struct_140c345b0_tls layout");
 }
@@ -128,12 +128,12 @@ extern "C" char* hkpCollectionCollectionAgent3_process(const CollInput* collInpu
 
 extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */, Opaque_140c345b0_a2* outList /* src: GUESS (low) */, Opaque_140c345b0_a3* cachePtr /* src: GUESS (low) */, Opaque_140c345b0_a4* scratchA /* src: GUESS (low) */, Opaque_140c345b0_a5* scratchB /* src: GUESS (low) */) {
     Struct_140c345b0_tls* tls = (Struct_140c345b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c345b0_cur* cur = (Struct_140c345b0_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
+    Struct_140c345b0_cur* cur = (Struct_140c345b0_cur*)tls->current;
+    if ((uint64_t)cur < tls->end) {
         *(const char**)cur = "TtColl3";
         uint64_t tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)cur + 0x10;
+        tls->current = (uint64_t)cur + 0x10;
     }
 
     const u64* body0 = (u64*)collData->bodyA;
@@ -173,15 +173,15 @@ extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */,
     Opaque_140c345b0_newShape* newShape = (Opaque_140c345b0_newShape*)hkpListShape_ctor_3ffa0((char*)&container, (char*)&shapePtr, 1, 0);
 
     const Struct_140c345b0_origBody* origBody = (Struct_140c345b0_origBody*)collData->bodyA;
-    if ((const uint64_t)origBody->unk18 == 0) {
-        const __m128* srcTf = (const __m128*)&origBody->unk30[0];
+    if ((const uint64_t)origBody->parent == 0) {
+        const __m128* srcTf = (const __m128*)&origBody->transform[0];
         tempBody.transform[0] = _mm_loadu_ps((const float*)&srcTf[0]);
         tempBody.transform[1] = _mm_loadu_ps((const float*)&srcTf[1]);
         tempBody.transform[2] = _mm_loadu_ps((const float*)&srcTf[2]);
-        tempBody.extra60 = origBody->unk60;
+        tempBody.extra60 = origBody->translation;
     }
 
-    tempBody.parent = (const void*)origBody->unk18;
+    tempBody.parent = (const void*)origBody->parent;
     tempBody.motion = (const void*)origBody->motion;
     localInput.bodyA = &tempBody;
     tempBody.shape = newShape;
@@ -199,12 +199,12 @@ extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */,
     ((void(__fastcall*)(ShapeContainer*, uint32_t))((const PolymorphicObject_vtbl*)container.vftable)->DeletingDtor)(&container, 0);
 
     Struct_140c345b0_tls* tlsEnd = (Struct_140c345b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c345b0_curEnd* curEnd = (Struct_140c345b0_curEnd*)tlsEnd->unk08;
-    if ((uint64_t)curEnd < tlsEnd->unk18) {
+    Struct_140c345b0_curEnd* curEnd = (Struct_140c345b0_curEnd*)tlsEnd->current;
+    if ((uint64_t)curEnd < tlsEnd->end) {
         *(void**)curEnd = str_Et;
         uint64_t tsc = __rdtsc();
         curEnd->tsc = tsc;
-        tlsEnd->unk08 = (uint64_t)curEnd + 0x10;
+        tlsEnd->current = (uint64_t)curEnd + 0x10;
     }
 
     return result;

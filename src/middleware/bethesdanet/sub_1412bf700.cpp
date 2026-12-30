@@ -10,9 +10,9 @@ namespace {
 // Struct_1412bf700_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bf700_v9 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
+    unsigned char contentQuery[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bf700_v9) == 0x18, "Struct_1412bf700_v9 layout");
 }
@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_1412bf700_v9) == 0x18, "Struct_1412bf700_v9 layout")
 namespace {
 // Struct_1412bf700_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bf700_a1 {
-    char* unk00;                        // 00
-    void* unk08;                        // 08
+    char* service;                        // 00  src: GUESS (medium)
+    void* providers;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int providerCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412bf700_a1) == 0x20, "Struct_1412bf700_a1 layout");
@@ -51,7 +51,7 @@ namespace {
 // Struct_1412bf700_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bf700_v10 {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;  // 58
+    unsigned long long lastRequestId;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bf700_v10) == 0x60, "Struct_1412bf700_v10 layout");
 }
@@ -93,8 +93,8 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
     unsigned long long unk58 = 0xFFFFFFFFFFFFFFFFull;
     unsigned long long paramsStorage[14];
 
-    if (self->unk00 && *(self->unk00 + 0xA) && self->unk18) {
-        char* platform = *(char**)self->unk08;
+    if (self->service && *(self->service + 0xA) && self->providerCount) {
+        char* platform = *(char**)self->providers;
         if (platform) {
             functionRef = buffer;
             copy = 0;
@@ -111,13 +111,13 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
                 refCountObj = (Struct_1412bf700_v9*)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(queryBlock, buffer, &functionRef, &unk10, &queryName);
             else
                 refCountObj = 0;
-            queryState = (Struct_1412bf700_v10*)&refCountObj->unk10;
+            queryState = (Struct_1412bf700_v10*)&refCountObj->contentQuery;
             if (copy) {
                 (*(void (**)(void*, bool))(*(char**)copy + 0x20))(copy, copy != buffer);
                 copy = 0;
             }
             if (refCountObj)
-                _InterlockedIncrement((volatile long*)&refCountObj->unk08);
+                _InterlockedIncrement((volatile long*)&refCountObj->refCount);
             paramsStorage[0] = (unsigned long long)std_Func_impl_no_alloc_lambda_0c648407e70a9229a1b3ce9d97bcca04_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
             paramsStorage[1] = (unsigned long long)queryState;
             paramsStorage[2] = (unsigned long long)refCountObj;
@@ -125,11 +125,11 @@ extern "C" unsigned long long sub_1412bf700(Struct_1412bf700_a1* self /* src: GU
             unsigned long long requestId =
                 (*(unsigned long long (**)(void*, void*, void*))(*(char**)platform + 0x60))(platform, searchText, paramsStorage);
             BSPlatform_BNet_ContentQuery_AddRequest(queryState, requestId);
-            unk58 = queryState->unk58;
+            unk58 = queryState->lastRequestId;
             if (refCountObj) {
-                if (_InterlockedExchangeAdd((volatile long*)&refCountObj->unk08, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&refCountObj->refCount, -1) == 1) {
                     (*(void (**)(void*))(refCountObj->unk00))(refCountObj);
-                    if (_InterlockedExchangeAdd((volatile long*)&refCountObj->unk0C, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&refCountObj->weakCount, -1) == 1)
                         (*(void (**)(void*))(refCountObj->unk00 + 8))(refCountObj);
                 }
             }

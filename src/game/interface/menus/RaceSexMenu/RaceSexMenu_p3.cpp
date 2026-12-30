@@ -46,7 +46,7 @@ namespace {
 // Struct_14096c340_record_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096c340_record_el {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sliders;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_14096cdc0_cachedPair_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096cdc0_cachedPair_b {
     unsigned char _pad_0[0x12C];
-    unsigned int unk12C;  // 12C
+    unsigned int parentIndex;  // 12C  src: GUESS (medium)
 };
 }
 
@@ -63,7 +63,7 @@ namespace {
 // Struct_14096cdc0_entryList_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096cdc0_entryList_el {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sliders;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 }
@@ -97,7 +97,7 @@ namespace {
 // Struct_14096c340_group_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096c340_group_el {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sliders;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_14096c340_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096c340_entry {
     unsigned char _pad_0[0x124];
-    unsigned int unk124;  // 124
+    unsigned int tintType;  // 124  src: GUESS (medium)
 };
 }
 
@@ -114,7 +114,7 @@ namespace {
 // Struct_14096c340_idx1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096c340_idx1 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int color;  // 30  src: GUESS (medium)
 };
 }
 
@@ -149,7 +149,7 @@ namespace {
 // Struct_14096cdc0_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096cdc0_unk00_el {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sliders;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 }
@@ -167,9 +167,9 @@ namespace {
 // Struct_14096cdc0_cachedPair: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14096cdc0_cachedPair {
     unsigned char _pad_0[0x124];
-    unsigned int unk124;  // 124
+    unsigned int tintType;  // 124  src: GUESS (medium)
     unsigned char _pad_128[0x4];
-    unsigned int unk12C;  // 12C
+    unsigned int parentIndex;  // 12C  src: GUESS (medium)
 };
 }
 
@@ -177,7 +177,7 @@ namespace {
 // Struct_14096cdc0_index0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096cdc0_index0 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int color;  // 30  src: GUESS (medium)
 };
 }
 
@@ -1085,7 +1085,7 @@ static_assert(sizeof(Struct_14096c340_this_a_e140) == 0x18, "Struct_14096c340_th
 // Struct_14096c340_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14096c340_this_a {
     unsigned char _pad_0[0x140];
-    Struct_14096c340_this_a_e140 unk140[1];  // 140
+    Struct_14096c340_this_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
 };
 }
 
@@ -1094,9 +1094,9 @@ struct Struct_14096c340_this_a {
 long long RaceSexMenu::sub_14096c340(unsigned index /* src: GUESS (low) */, unsigned entryIndex /* src: GUESS (low) */) {
     SKD_FN(14096c340);
     unsigned long long entryOffset = (unsigned long long)entryIndex * 0x138ULL;  // record stride 0x138
-    char* group = *(char**)&((Struct_14096c340_this_a*)this)->unk140[this->sex].unk00;  // src: GUESS (low)
-    char* entry = ((Struct_14096c340_group_el*)group)[*(unsigned int*)&this->raceIndex].unk08;  // src: GUESS (low)
-    unsigned fieldA = ((Struct_14096c340_entry*)((char*)entry + entryOffset))->unk124;  // src: GUESS (low)
+    char* group = *(char**)&((Struct_14096c340_this_a*)this)->racesBySex[this->sex].unk00;  // src: GUESS (low)
+    char* entry = ((Struct_14096c340_group_el*)group)[*(unsigned int*)&this->raceIndex].sliders;  // src: GUESS (low)
+    unsigned fieldA = ((Struct_14096c340_entry*)((char*)entry + entryOffset))->tintType;  // src: GUESS (low)
     RaceSexTintMaskEntry* tintMask = (RaceSexTintMaskEntry*)g_pPlayer->GetTintMask(fieldA, 0);  // GetTintMask (src: GUESS (low))
     TESForm* raceData = (TESForm*)(*(char**)&g_pPlayer->race);  // src: GUESS (low)
     unsigned tintSet = ((unsigned (*)(char*))Actor_GetSex)((char*)g_pPlayer);  // src: GUESS (low)
@@ -1107,7 +1107,7 @@ long long RaceSexMenu::sub_14096c340(unsigned index /* src: GUESS (low) */, unsi
             if (count) {
                 if (presetList->unk48) {
                     unsigned idx1 = (count <= index) ? count - 1 : index;  // clamp to last valid entry (src: GUESS (low))
-                    tintMask->color = ((Struct_14096c340_idx1*)(((char**)presetList->unk20)[idx1]))->unk30;
+                    tintMask->color = ((Struct_14096c340_idx1*)(((char**)presetList->unk20)[idx1]))->color;
                     unsigned count2 = presetList->unk48;  // src: GUESS (low)
                     unsigned idx2 = (count2 <= index) ? count2 - 1 : index;  // clamp to last valid entry (src: GUESS (low))
                     tintMask->alpha = ((unsigned*)presetList->unk38)[idx2];
@@ -1115,8 +1115,8 @@ long long RaceSexMenu::sub_14096c340(unsigned index /* src: GUESS (low) */, unsi
             }
         }
     }
-    char* record = *(char**)&((Struct_14096c340_this_a*)this)->unk140[this->sex].unk00;  // src: GUESS (low)
-    ((Struct_14096c340_unk188*)((char*)(((Struct_14096c340_record_el*)record)[*(unsigned int*)&this->raceIndex].unk08) + entryOffset))->unk130 = (float)(long long)index;
+    char* record = *(char**)&((Struct_14096c340_this_a*)this)->racesBySex[this->sex].unk00;  // src: GUESS (low)
+    ((Struct_14096c340_unk188*)((char*)(((Struct_14096c340_record_el*)record)[*(unsigned int*)&this->raceIndex].sliders) + entryOffset))->unk130 = (float)(long long)index;
     return (long long)record;
 }
 
@@ -1319,7 +1319,7 @@ static_assert(sizeof(Struct_14096cdc0_this_a_e140) == 0x18, "Struct_14096cdc0_th
 // Struct_14096cdc0_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14096cdc0_this_a {
     unsigned char _pad_0[0x140];
-    Struct_14096cdc0_this_a_e140 unk140[1];  // 140
+    Struct_14096cdc0_this_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
 };
 }
 
@@ -1328,11 +1328,11 @@ struct Struct_14096cdc0_this_a {
 char* RaceSexMenu::SetEntryValue(unsigned int index /* src: GUESS (medium) */, unsigned int entryIndex /* src: GUESS (medium) */) {
     SKD_FN(14096cdc0);
     // cached pair table lives behind two indirections from this
-    char* cachedPair = ((Struct_14096cdc0_unk00_el*)(*(char**)&((Struct_14096cdc0_this_a*)this)->unk140[this->sex].unk00))[*(unsigned int*)&this->raceIndex].unk08;
+    char* cachedPair = ((Struct_14096cdc0_unk00_el*)(*(char**)&((Struct_14096cdc0_this_a*)this)->racesBySex[this->sex].unk00))[*(unsigned int*)&this->raceIndex].sliders;
     unsigned long long entryOffset = 0x138ULL * entryIndex;  // src: GUESS (low)
-    int slot = ((Struct_14096cdc0_cachedPair_el*)cachedPair)[((Struct_14096cdc0_cachedPair_b*)((char*)cachedPair + entryOffset))->unk12C].unk130;  // src: GUESS (low)
+    int slot = ((Struct_14096cdc0_cachedPair_el*)cachedPair)[((Struct_14096cdc0_cachedPair_b*)((char*)cachedPair + entryOffset))->parentIndex].unk130;  // src: GUESS (low)
     if (slot > -1) {
-        unsigned int formKey = ((Struct_14096cdc0_cachedPair*)((char*)cachedPair + entryOffset))->unk124;  // src: GUESS (low)
+        unsigned int formKey = ((Struct_14096cdc0_cachedPair*)((char*)cachedPair + entryOffset))->tintType;  // src: GUESS (low)
         TESForm* race = (TESForm*)(*(char**)&g_pPlayer->race);  // src: GUESS (medium)
         int raceIndex = ((int (*)(char* a))Actor_GetSex)((char*)g_pPlayer);  // src: GUESS (low)
         Struct_14096cbd0* lookup = (Struct_14096cbd0*)RaceSexMenu_FindNthEntryByByte_73930(race, (unsigned)raceIndex, formKey, (unsigned)slot);  // src: GUESS (low)
@@ -1342,7 +1342,7 @@ char* RaceSexMenu::SetEntryValue(unsigned int index /* src: GUESS (medium) */, u
             if (countA && lookup->unk48) {
                 unsigned long long index0 = index;  // src: GUESS (low)
                 if (countA <= index) index0 = countA - 1;
-                int pairValue = ((Struct_14096cdc0_index0*)(((char**)lookup->unk20)[index0]))->unk30;  // src: GUESS (low)
+                int pairValue = ((Struct_14096cdc0_index0*)(((char**)lookup->unk20)[index0]))->color;  // src: GUESS (low)
                 unsigned long long index1 = index;  // src: GUESS (low)
                 pairSlot->color = pairValue;
                 unsigned int countB = lookup->unk48;  // src: GUESS (low)
@@ -1351,9 +1351,9 @@ char* RaceSexMenu::SetEntryValue(unsigned int index /* src: GUESS (medium) */, u
             }
         }
     }
-    char* entryList = *(char**)&((Struct_14096cdc0_this_a*)this)->unk140[this->sex].unk00;  // src: GUESS (medium)
+    char* entryList = *(char**)&((Struct_14096cdc0_this_a*)this)->racesBySex[this->sex].unk00;  // src: GUESS (medium)
     // store the requested index as float into the active entry's slot
-    ((Struct_14096cdc0_unk188*)((char*)(((Struct_14096cdc0_entryList_el*)entryList)[*(unsigned int*)&this->raceIndex].unk08) + entryOffset))->unk130 = (float)(long long)index;
+    ((Struct_14096cdc0_unk188*)((char*)(((Struct_14096cdc0_entryList_el*)entryList)[*(unsigned int*)&this->raceIndex].sliders) + entryOffset))->unk130 = (float)(long long)index;
     return entryList;  // src: GUESS (low)
 }
 

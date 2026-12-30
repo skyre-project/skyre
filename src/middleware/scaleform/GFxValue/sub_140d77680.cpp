@@ -40,9 +40,9 @@ namespace {
 // Struct_140d77680_140d77680: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d77680_140d77680 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char functionFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0xBF];
-    int* unkD0;  // D0
+    int* characterHandle;  // D0  src: GUESS (medium)
 };
 }
 
@@ -50,8 +50,8 @@ namespace {
 // Struct_140d77680_env: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d77680_env {
     unsigned char _pad_0[0xE8];
-    char* unkE8;                        // E8
-    char* unkF0;                        // F0
+    char* targetCharacter;                        // E8  src: GUESS (medium)
+    char* globalContext;                        // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d77680_env) == 0xF8, "Struct_140d77680_env layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140d77680_v46: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d77680_v46 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d77680_v46) == 0x14, "Struct_140d77680_v46 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140d77680_v47: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d77680_v47 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d77680_v47) == 0x14, "Struct_140d77680_v47 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140d77680_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d77680_first {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d77680_first) == 0x14, "Struct_140d77680_first layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140d77680_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d77680_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d77680_obj) == 0x14, "Struct_140d77680_obj layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_140d77680_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d77680_str {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d77680_str) == 0x14, "Struct_140d77680_str layout");
 }
@@ -176,16 +176,16 @@ extern "C" void sub_140d77680(GASFnCall* fnCall /* src: GUESS (low) */, unsigned
             intervalTimer->unk10 = 0;
             Struct_140d77680_first* first = (Struct_140d77680_first*)r[0];
             intervalTimer->unk00 = first;
-            if (first) first->unk10 = (first->unk10 + 1) & 0x8fffffff;
+            if (first) first->refCount = (first->refCount + 1) & 0x8fffffff;
             intervalTimer->unk08 = 0;
             long long second = r[1];
-            if (second) GASFunctionRefBase_SetLocalFrame((char*)intervalTimer, (char*)second, ((Struct_140d77680_140d77680*)r)->unk10 & 1);
+            if (second) GASFunctionRefBase_SetLocalFrame((char*)intervalTimer, (char*)second, ((Struct_140d77680_140d77680*)r)->functionFlags & 1);
             intervalTimer->unk18 = 0;
             ownership = 1;
             intervalTimer->unk20 = 0;
-            Struct_140d77680_str* str = (Struct_140d77680_str*)*(char**)&((GASGlobalContext*)env->unkF0)->Builtins;
+            Struct_140d77680_str* str = (Struct_140d77680_str*)*(char**)&((GASGlobalContext*)env->globalContext)->Builtins;
             intervalTimer->unk28 = str;
-            ++str->unk10;
+            ++str->refCount;
             InitTail((char*)intervalTimer);
         } else {
             intervalTimer = 0;
@@ -207,12 +207,12 @@ extern "C" void sub_140d77680(GASFnCall* fnCall /* src: GUESS (low) */, unsigned
             intervalTimer->unk10 = 0;
             intervalTimer->unk00 = 0;
             intervalTimer->unk08 = 0;
-            if (obj) obj->unk10 = (obj->unk10 + 1) & 0x8fffffff;
+            if (obj) obj->refCount = (obj->refCount + 1) & 0x8fffffff;
             intervalTimer->unk18 = obj;
             ownership = 2;
             intervalTimer->unk20 = 0;
             intervalTimer->unk28 = methodName;
-            ++methodName->unk10;
+            ++methodName->refCount;
             InitTail((char*)intervalTimer);
         } else {
             intervalTimer = 0;
@@ -234,7 +234,7 @@ extern "C" void sub_140d77680(GASFnCall* fnCall /* src: GUESS (low) */, unsigned
             intervalTimer->unk20 = mapped;
             ownership = 4;
             intervalTimer->unk28 = targetName;
-            ++targetName->unk10;
+            ++targetName->refCount;
             InitTail((char*)intervalTimer);
         } else {
             intervalTimer = 0;
@@ -245,10 +245,10 @@ extern "C" void sub_140d77680(GASFnCall* fnCall /* src: GUESS (low) */, unsigned
 
     if (fnCall->NArgs > argStart) {
         Struct_140d77680_env* env = (Struct_140d77680_env*)fnCall->Env;
-        GFxASCharacter* owner = (GFxASCharacter*)env->unkE8;
+        GFxASCharacter* owner = (GFxASCharacter*)env->targetCharacter;
         if (owner) {
             char* r = ((char* (*)(GFxASCharacter*, int))(*(const GFxASCharacter_vtbl**)owner)->vf1A)(owner, 0);
-            int* cnt = ((Struct_140d77680_140d77680*)r)->unkD0;
+            int* cnt = ((Struct_140d77680_140d77680*)r)->characterHandle;
             if (cnt || (cnt = (int*)GFxASCharacter_CreateCharacterHandle((long long*)r)) != 0) ++*cnt;
             int* old = (int*)intervalTimer->unk60;
             if (old) {

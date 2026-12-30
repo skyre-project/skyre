@@ -10,8 +10,8 @@ namespace {
 // Struct_140dd8890_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd8890_r {
     unsigned char _pad_0[0x120];
-    long long unk120;                   // 120
-    long long unk128;                   // 128
+    long long perspectiveMatrix;                   // 120  src: GUESS (medium)
+    long long viewMatrix;                   // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd8890_r) == 0x130, "Struct_140dd8890_r layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140dd8890_r1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd8890_r1 {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* worldMatrix;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd8890_r1) == 0x138, "Struct_140dd8890_r1 layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_140dd8890_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd8890_v13 {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int characterId;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x8];
-    unsigned char unk5C;  // 5C
+    unsigned char stateFlags;  // 5C  src: GUESS (medium)
     unsigned char _pad_5D[0x3];
 };
 static_assert(sizeof(Struct_140dd8890_v13) == 0x60, "Struct_140dd8890_v13 layout");
@@ -92,16 +92,16 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
         long long view3D = GFxCharacter_GetView3D((char*)self, 1);
         if (perspective3D) {
             Struct_140dd8890_r* r = (Struct_140dd8890_r*)(*(VFuncA8*)(*(char**)self + 0xA8))(self);
-            r->unk120 = perspective3D;
+            r->perspectiveMatrix = perspective3D;
         }
         if (view3D) {
             Struct_140dd8890_r* r = (Struct_140dd8890_r*)(*(VFuncA8*)(*(char**)self + 0xA8))(self);
-            r->unk128 = view3D;
+            r->viewMatrix = view3D;
         }
         NiMatrix4_SetIdentity(mat3d);
         GFxCharacter_GetWorldMatrix3D(self, mat3d);
         Struct_140dd8890_r1* r1 = (Struct_140dd8890_r1*)(*(VFuncA8*)(*(char**)self + 0xA8))(self);
-        r1->unk130 = mat3d;
+        r1->worldMatrix = mat3d;
         char* r2 = (*(VFuncA8*)(*(char**)self + 0xA8))(self);
         GScreenToWorld_GetWorldPoint(r2 + 0x110, &pt0.x);
     } else {
@@ -116,7 +116,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
     uint64_t wideIndex = 0;
     while (true) {
         Struct_140dd8890_v13* buttonRecord = &((Struct_140dd8890_v13*)unk110->unk28)[wideIndex];
-        if (buttonRecord->unk50 != 0x40000 && (buttonRecord->unk5C & 1) != 0 && wideIndex < self->unk128) {
+        if (buttonRecord->characterId != 0x40000 && (buttonRecord->stateFlags & 1) != 0 && wideIndex < self->unk128) {
             Struct_140dd8890_v15* childCharacter = (Struct_140dd8890_v15*)((char**)self->unk120)[wideIndex];
             if (childCharacter) {
                 mat1 = *(Matrix2D*)&childCharacter->Matrix_1;
@@ -125,16 +125,16 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
                     long long view3D = GFxCharacter_GetView3D((char*)childCharacter, 1);
                     if (perspective3D) {
                         Struct_140dd8890_r* r = (Struct_140dd8890_r*)(*(VFuncA8*)(*(char**)self + 0xA8))(self);
-                        r->unk120 = perspective3D;
+                        r->perspectiveMatrix = perspective3D;
                     }
                     if (view3D) {
                         Struct_140dd8890_r* r = (Struct_140dd8890_r*)(*(VFuncA8*)(*(char**)self + 0xA8))(self);
-                        r->unk128 = view3D;
+                        r->viewMatrix = view3D;
                     }
                     NiMatrix4_SetIdentity(mat3d);
                     GFxCharacter_GetWorldMatrix3D(childCharacter, mat3d);
                     Struct_140dd8890_r1* r1 = (Struct_140dd8890_r1*)(*(VFuncA8*)(*(char**)self + 0xA8))(self);
-                    r1->unk130 = mat3d;
+                    r1->worldMatrix = mat3d;
                     char* r2 = (*(VFuncA8*)(*(char**)self + 0xA8))(self);
                     GScreenToWorld_GetWorldPoint(r2 + 0x110, &pt1.x);
                 } else {

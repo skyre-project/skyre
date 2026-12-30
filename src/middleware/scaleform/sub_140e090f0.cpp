@@ -21,11 +21,11 @@ struct Struct_140e090f0_task {
     int RefCount;                          // 08
     unsigned char _pad_C[0x4];
     unsigned long long pLib;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int characterId;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* unk20;                        // 20
     void* unk28;                        // 28
-    int unk30;                          // 30
+    int textMatrix;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x14];
     void* unk48;                        // 48
     void* unk50;                        // 50
@@ -71,11 +71,11 @@ extern "C" void sub_140e090f0(void* ownerRaw /* src: GUESS (low) */, unsigned in
         task->pLib = 0;
         (task->__vftable) = GFxResource_vftable;
         (task->RefCount) = 1;
-        task->unk18 = 0x40000;  // raw store, unk18 is not a 4-byte field
+        task->characterId = 0x40000;  // raw store, unk18 is not a 4-byte field
         (task->__vftable) = DAT_141a3c950;
         (task->unk20) = 0;
         (task->unk28) = 0;
-        GFxMatrix2D_SetIdentity(&task->unk30);
+        GFxMatrix2D_SetIdentity(&task->textMatrix);
         task->unk48 = 0;
         task->unk50 = 0;
         task->unk58 = 0;

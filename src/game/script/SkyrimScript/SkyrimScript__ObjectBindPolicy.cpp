@@ -80,9 +80,9 @@ namespace {
 // Struct_1409be250_entryList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409be250_entryList {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409be250_entryList) == 0x20, "Struct_1409be250_entryList layout");
@@ -150,7 +150,7 @@ namespace {
 // Struct_1409be250_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409be250_ent {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scriptName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409be250_ent) == 0x10, "Struct_1409be250_ent layout");
 }
@@ -1325,34 +1325,34 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
     if (name3 != name0) BSFixedString_assign_b11e0(&name4, (char**)GetEmptyUserEvent());
 
     unsigned idx = 0;  // src: GUESS (medium)
-    unsigned count = ((Struct_1409be250_entryList*)entryList)->unk18;
+    unsigned count = ((Struct_1409be250_entryList*)entryList)->count;
     if (count) {
         do {
-            Struct_1409be250_ent* ent = (Struct_1409be250_ent*)((char**)(((Struct_1409be250_entryList*)entryList)->unk08))[idx];
+            Struct_1409be250_ent* ent = (Struct_1409be250_ent*)((char**)(((Struct_1409be250_entryList*)entryList)->entries))[idx];
             if (!ent) break;
-            if ((char*)ent->unk08 == name0) break;
+            if ((char*)ent->scriptName == name0) break;
             ++idx;
         } while (idx < count);
     }
     volatile signed __int32* found = 0;  // src: GUESS (medium)
     if (idx < count) {
         unsigned long long off = 8ull * idx;
-        volatile signed __int32* e = *(volatile signed __int32**)(off + ((Struct_1409be250_entryList*)entryList)->unk08);
+        volatile signed __int32* e = *(volatile signed __int32**)(off + ((Struct_1409be250_entryList*)entryList)->entries);
         if (e) {
             _InterlockedIncrement((volatile long*)e);
             found = e;
             BSScript_BoundScript_DecRef(0);
         }
-        if (((Struct_1409be250_entryList*)entryList)->unk18 == 1) {
-            int** arr = (int**)((Struct_1409be250_entryList*)entryList)->unk08;
+        if (((Struct_1409be250_entryList*)entryList)->count == 1) {
+            int** arr = (int**)((Struct_1409be250_entryList*)entryList)->entries;
             if (arr) {
                 BSScript_BoundScript_DecRef(*arr);
-                ((Struct_1409be250_entryList*)entryList)->unk18 = 0;
+                ((Struct_1409be250_entryList*)entryList)->count = 0;
             }
         } else {
-            BSScript_BoundScript_DecRef(*(int**)(off + ((Struct_1409be250_entryList*)entryList)->unk08));
-            BSTArrayBase_MoveItems((char*)&((Struct_1409be250_entryList*)entryList)->unk18, ((Struct_1409be250_entryList*)entryList)->unk08, idx, idx + 1, ((Struct_1409be250_entryList*)entryList)->unk18 - idx - 1, 8);
-            --((Struct_1409be250_entryList*)entryList)->unk18;
+            BSScript_BoundScript_DecRef(*(int**)(off + ((Struct_1409be250_entryList*)entryList)->entries));
+            BSTArrayBase_MoveItems((char*)&((Struct_1409be250_entryList*)entryList)->count, ((Struct_1409be250_entryList*)entryList)->entries, idx, idx + 1, ((Struct_1409be250_entryList*)entryList)->count - idx - 1, 8);
+            --((Struct_1409be250_entryList*)entryList)->count;
         }
     }
     sub_1409b3140((char*)vmObj, dispatchArg, &found, &name2, &name4);  // src: GUESS (low)

@@ -19,7 +19,7 @@
 namespace {
 // Struct_141488250_entry_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141488250_entry_b {
-    int unk00;                          // 00
+    int typeTag;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_141488250_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141488250_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
 };
 static_assert(sizeof(Struct_141488250_entry) == 0x20, "Struct_141488250_entry layout");
@@ -38,10 +38,10 @@ namespace {
 // Struct_141488250_secondEntries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141488250_secondEntries {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int typeTag;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
+    void* boundScript;                        // 10  src: GUESS (medium)
+    long long next;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141488250_secondEntries) == 0x20, "Struct_141488250_secondEntries layout");
 }
@@ -52,8 +52,8 @@ struct Opaque_141489930_lockGuard;
 namespace {
 // Struct_141488250_guardState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141488250_guardState {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141488250_guardState) == 0x8, "Struct_141488250_guardState layout");
 }
@@ -125,8 +125,8 @@ void BSScript__ObjectBindPolicy::Teardown() {
             Struct_141488250_entry* entry = (Struct_141488250_entry*)&entries->unk10;  // src: GUESS (medium) (cursor over 0x20-byte entries)
             do {
                 --count;
-                if (entry->unk08) {
-                    int kind = ((Struct_141488250_entry_b*)entry)[-1].unk00;  // src: GUESS (medium) (entry kind tag)
+                if (entry->next) {
+                    int kind = ((Struct_141488250_entry_b*)entry)[-1].typeTag;  // src: GUESS (medium) (entry kind tag)
                     volatile int* p = *(volatile int**)entry;  // src: GUESS (medium) (entry object pointer)
                     // ONE 0x10 variable copy {kind @+0, value @+8} (retail [rsp+0x28]/[rsp+0x30]): sub_14148d2d0
                     // reads/writes both, and the value released afterwards is re-read from +8
@@ -137,8 +137,8 @@ void BSScript__ObjectBindPolicy::Teardown() {
                     if (tmp.kind == 1 && p) _InterlockedIncrement((volatile long*)p);
                     ReleaseRefCountedArray_8d2d0(&tmp);
                     if (tmp.kind == 1) BSScript_BoundScript_DecRef((int*)tmp.p);
-                    entry->unk08 = 0;
-                    if (((Struct_141488250_entry_b*)entry)[-1].unk00 == 1) BSScript_BoundScript_DecRef(*(int**)entry);
+                    entry->next = 0;
+                    if (((Struct_141488250_entry_b*)entry)[-1].typeTag == 1) BSScript_BoundScript_DecRef(*(int**)entry);
                 }
                 ++entry;
             } while (count);
@@ -155,13 +155,13 @@ void BSScript__ObjectBindPolicy::Teardown() {
     Struct_141488250_guardState* guardState = guard;  // src: GUESS (medium) (guard lock object)
     if (guardState) {
         _mm_lfence();
-        if (guardState->unk00 == (int)GetCurrentThreadId()) {
-            if (guardState->unk04 == 1) {
-                guardState->unk00 = 0;
+        if (guardState->ownerThread == (int)GetCurrentThreadId()) {
+            if (guardState->lockCount == 1) {
+                guardState->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardState->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardState->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardState->unk04);
+                _InterlockedDecrement((volatile long*)&guardState->lockCount);
             }
         }
     }
@@ -172,10 +172,10 @@ void BSScript__ObjectBindPolicy::Teardown() {
         if (secondCount) {
             do {
                 --secondCount;
-                if (secondEntries->unk18) {
-                    ((void (*)(char*, char*))EmptyFunction_f1920)((char*)secondEntries, (char*)&secondEntries->unk08);
-                    secondEntries->unk18 = 0;
-                    if (secondEntries->unk08 == 1) BSScript_BoundScript_DecRef((int*)secondEntries->unk10);
+                if (secondEntries->next) {
+                    ((void (*)(char*, char*))EmptyFunction_f1920)((char*)secondEntries, (char*)&secondEntries->typeTag);
+                    secondEntries->next = 0;
+                    if (secondEntries->typeTag == 1) BSScript_BoundScript_DecRef((int*)secondEntries->boundScript);
                 }
                 ++secondEntries;
             } while (secondCount);

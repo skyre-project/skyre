@@ -37,7 +37,7 @@ namespace {
 // Struct_14050b050_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050b050_b_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050b050_b_2) == 0x10, "Struct_14050b050_b_2 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_14050b050_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050b050_b {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050b050_b) == 0x18, "Struct_14050b050_b layout");
 }
@@ -103,10 +103,10 @@ static_assert(sizeof(Struct_14050b2b0_treeGroup) == 0x28, "Struct_14050b2b0_tree
 namespace {
 // Struct_14050b050_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050b050_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* instanceShape;                        // 00  src: GUESS (medium)
+    void* instances;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int instanceCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14050b050_node) == 0x20, "Struct_14050b050_node layout");
@@ -595,14 +595,14 @@ struct AllocFunctor {
 namespace {
 // Struct_14050b550_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050b550_dst {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
-    unsigned short unk0C;               // 0C
+    unsigned int formId;                 // 00  src: GUESS (medium)
+    unsigned short posX;               // 04  src: GUESS (low)
+    unsigned short posY;               // 06  src: GUESS (low)
+    unsigned short posZ;               // 08  src: GUESS (low)
+    unsigned short rotation;               // 0A  src: GUESS (medium)
+    unsigned short scale;               // 0C  src: GUESS (medium)
     unsigned short unk0E;               // 0E
-    unsigned char unk10;                // 10
+    unsigned char flags;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14050b550_dst) == 0x18, "Struct_14050b550_dst layout");
@@ -610,14 +610,14 @@ static_assert(sizeof(Struct_14050b550_dst) == 0x18, "Struct_14050b550_dst layout
 namespace {
 // Struct_14050b550_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050b550_src {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    unsigned int unk14;                 // 14
+    float posX;                        // 00  src: GUESS (medium)
+    float posY;                        // 04  src: GUESS (medium)
+    float posZ;                        // 08  src: GUESS (medium)
+    float rotation;                        // 0C  src: GUESS (medium)
+    float scale;                        // 10  src: GUESS (medium)
+    unsigned int formId;                 // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    unsigned char unk1C;  // 1C
+    unsigned char flags;  // 1C  src: GUESS (medium)
     unsigned char _pad_1D[0x3];
 };
 static_assert(sizeof(Struct_14050b550_src) == 0x20, "Struct_14050b550_src layout");
@@ -629,11 +629,11 @@ struct Struct_14050b5f0_dst {
     float posX;                        // 00  src: GUESS (low)
     float posY;                        // 04  src: GUESS (low)
     float posZ;                        // 08  src: GUESS (low)
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    unsigned int unk14;                 // 14
+    float rotation;                        // 0C  src: GUESS (medium)
+    float scale;                        // 10  src: GUESS (medium)
+    unsigned int formId;                 // 14  src: GUESS (medium)
     unsigned char _pad_18[0x4];
-    char unk1C;  // 1C
+    char isHidden;  // 1C  src: GUESS (medium)
     unsigned char _pad_1D[0x3];
 };
 static_assert(sizeof(Struct_14050b5f0_dst) == 0x20, "Struct_14050b5f0_dst layout");
@@ -641,14 +641,14 @@ static_assert(sizeof(Struct_14050b5f0_dst) == 0x20, "Struct_14050b5f0_dst layout
 namespace {
 // Struct_14050b5f0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050b5f0_src {
-    unsigned int unk00;                 // 00
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
-    unsigned short unk0C;               // 0C
+    unsigned int formId;                 // 00  src: GUESS (medium)
+    unsigned short posX;               // 04  src: GUESS (low)
+    unsigned short posY;               // 06  src: GUESS (low)
+    unsigned short posZ;               // 08  src: GUESS (low)
+    unsigned short rotation;               // 0A  src: GUESS (medium)
+    unsigned short scale;               // 0C  src: GUESS (medium)
     unsigned char _pad_E[0x2];
-    char unk10;  // 10
+    char flags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14050b5f0_src) == 0x18, "Struct_14050b5f0_src layout");
@@ -707,13 +707,13 @@ void BGSDistantTreeBlock::ClearTrees() {
         do {
             u64 off = 8ull * i;  // src: GUESS (medium) byte offset of group slot i
             Struct_14050b050_node* node = (Struct_14050b050_node*)*(char**)(*(char**)this + off);  // src: GUESS (medium) chunk node pointer
-            char* first = (char*)node->unk00;  // src: GUESS (medium) node's first member object
+            char* first = (char*)node->instanceShape;  // src: GUESS (medium) node's first member object
             if (first)
                 ((BSInstanceTriShape*)first)->RemoveGroup(0);
             node = (Struct_14050b050_node*)*(char**)(*(char**)this + off);
-            if (node->unk08) {
-                BSTArrayHeapAllocator_Deallocate(&node->unk08);
-                node->unk18 = 0;
+            if (node->instances) {
+                BSTArrayHeapAllocator_Deallocate(&node->instances);
+                node->instanceCount = 0;
             }
             NiNode* mgr = NiPointer_NiNode_BGSTerrainManager_spTreeNode;  // src: GUESS (medium) global manager
             if (mgr) {
@@ -732,13 +732,13 @@ void BGSDistantTreeBlock::ClearTrees() {
             }
             node = (Struct_14050b050_node*)*(char**)(*(char**)this + off);
             if (node) {
-                if (node->unk08) {
-                    BSTArrayHeapAllocator_Deallocate(&node->unk08);
-                    node->unk18 = 0;
+                if (node->instances) {
+                    BSTArrayHeapAllocator_Deallocate(&node->instances);
+                    node->instanceCount = 0;
                 }
-                BSTArrayBase_dtor_e0ca0(&node->unk18);
-                BSTArrayHeapAllocator_dtor(&node->unk08);
-                char* c = (char*)node->unk00;  // src: GUESS (medium) refcounted object held by node
+                BSTArrayBase_dtor_e0ca0(&node->instanceCount);
+                BSTArrayHeapAllocator_dtor(&node->instances);
+                char* c = (char*)node->instanceShape;  // src: GUESS (medium) refcounted object held by node
                 if (c && _InterlockedExchangeAdd((volatile long*)&((NiRefObject*)c)->_refCount, -1) == 1)
                     ((NiRefObject*)c)->DeleteThis();
                 operator_delete_sized(node, 0x28);
@@ -757,9 +757,9 @@ void BGSDistantTreeBlock::ClearTrees() {
         if (n) {
             do {
                 --n;
-                if (b->unk10) {
-                    EmptyFunction_0f0e0((char*)b, (char*)((Struct_14050b050_b_2*)b)->unk08);
-                    b->unk10 = 0;
+                if (b->next) {
+                    EmptyFunction_0f0e0((char*)b, (char*)((Struct_14050b050_b_2*)b)->payload);
+                    b->next = 0;
                 }
                 ++b;
             } while (n);
@@ -1339,17 +1339,17 @@ void BGSDistantTreeBlock::CompressInstance(void* src__p, void* dst__p) {
     SKD_FN(14050b550);
     Struct_14050b550_src* src /* src: GUESS (medium) */ = (Struct_14050b550_src*)src__p;
     Struct_14050b550_dst* dst /* src: GUESS (medium) */ = (Struct_14050b550_dst*)dst__p;
-    dst->unk04 = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->unk00);
-    dst->unk06 = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->unk04);
-    dst->unk08 = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->unk08);
-    dst->unk0C = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->unk10);
+    dst->posX = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->posX);
+    dst->posY = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->posY);
+    dst->posZ = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->posZ);
+    dst->scale = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->scale);
     dst->unk0E = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(kFloat_1_copy10);
-    dst->unk0A = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->unk0C);
-    dst->unk00 = src->unk14 & 0xFFFFFFu;
+    dst->rotation = ((unsigned short (*)(float))ConvertFloatToHalfFloat)(src->rotation);
+    dst->formId = src->formId & 0xFFFFFFu;
     // Low bit of the source flag byte goes into the packed flags byte of dst.
-    unsigned char flagBit = src->unk1C & 1;  // src: GUESS (medium)
-    unsigned char keptBits = dst->unk10 & 0xF8;  // src: GUESS (medium)
-    dst->unk10 = (unsigned char)(flagBit | keptBits);
+    unsigned char flagBit = src->flags & 1;  // src: GUESS (medium)
+    unsigned char keptBits = dst->flags & 0xF8;  // src: GUESS (medium)
+    dst->flags = (unsigned char)(flagBit | keptBits);
 }
 
 // sub_14050b5f0  name: BGSDistantTreeBlock::ExpandInstance  // src: FO4_PDB (order: between 14050b2b0 and 14050bc00; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 108, here 115)
@@ -1361,20 +1361,20 @@ char BGSDistantTreeBlock::ExpandInstance(void* src__p, void* dst__p) {
     Struct_14050b5f0_src* src /* src: GUESS (medium) */ = (Struct_14050b5f0_src*)src__p;
     Struct_14050b5f0_dst* dst /* src: GUESS (medium) */ = (Struct_14050b5f0_dst*)dst__p;
     // Stores are not in source-field order: the fifth value goes to dst+0xC, not dst+0xA.
-    float posX = Float16ToFloat32(src->unk04);  // src: GUESS (low)
+    float posX = Float16ToFloat32(src->posX);  // src: GUESS (low)
     dst->posX = posX;
-    float posY = Float16ToFloat32(src->unk06);  // src: GUESS (low)
+    float posY = Float16ToFloat32(src->posY);  // src: GUESS (low)
     dst->posY = posY;
-    float posZ = Float16ToFloat32(src->unk08);  // src: GUESS (low)
+    float posZ = Float16ToFloat32(src->posZ);  // src: GUESS (low)
     dst->posZ = posZ;
-    float f3 = Float16ToFloat32(src->unk0C);  // src: GUESS (low)
-    dst->unk10 = f3;
-    float f4 = Float16ToFloat32(src->unk0A);  // src: GUESS (low)
-    dst->unk0C = f4;
+    float f3 = Float16ToFloat32(src->scale);  // src: GUESS (low)
+    dst->scale = f3;
+    float f4 = Float16ToFloat32(src->rotation);  // src: GUESS (low)
+    dst->rotation = f4;
     // Low 24 bits of the first dword only; the top byte is dropped.
-    dst->unk14 = src->unk00 & 0xFFFFFFu;
-    char flag = src->unk10 & 1;  // src: GUESS (medium)
-    dst->unk1C = flag;
+    dst->formId = src->formId & 0xFFFFFFu;
+    char flag = src->flags & 1;  // src: GUESS (medium)
+    dst->isHidden = flag;
     return flag;  // src: GUESS (low)
 }
 

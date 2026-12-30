@@ -19,7 +19,7 @@ namespace {
 // Struct_1405ddae0_smartPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ddae0_smartPtr {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ddae0_smartPtr) == 0x2C, "Struct_1405ddae0_smartPtr layout");
 }
@@ -35,8 +35,8 @@ namespace {
 // Struct_1405ddae0_checkedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ddae0_checkedObj {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* refBase;                        // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ddae0_checkedObj) == 0x30, "Struct_1405ddae0_checkedObj layout");
 }
@@ -44,8 +44,8 @@ namespace {
 // Struct_1405ddae0_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ddae0_outObj {
     unsigned char _pad_0[0x20];
-    Struct_1405ddae0_unk20* unk20;      // 20
-    unsigned char unk28[0xD8];          // 28  src: SHAPE (embedded object: address only)
+    Struct_1405ddae0_unk20* refBase;      // 20  src: GUESS (low)
+    unsigned char refCount[0xD8];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int innerHandle;                // 100  src: GUESS (low)
     unsigned char _pad_104[0x4];
 };
@@ -55,7 +55,7 @@ namespace {
 // Struct_1405ddae0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ddae0_owner {
     unsigned char _pad_0[0xD0];
-    void* unkD0;  // D0
+    void* searchKey;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ddae0_owner) == 0xD8, "Struct_1405ddae0_owner layout");
 }
@@ -70,10 +70,10 @@ static_assert(sizeof(Struct_1405ddae0_self_unk18) == 0xD8, "Struct_1405ddae0_sel
 namespace {
 // Struct_1405ddae0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ddae0_self {
-    void* unk00;                        // 00
+    void* target;                        // 00  src: GUESS (low)
     void* caster;                       // 08  // src: FO4_PDB (confidence: medium) (ActiveEffectFactory::CheckTargetArgs::pCaster)
     unsigned char _pad_10[0x8];
-    Struct_1405ddae0_self_unk18* unk18;  // 18
+    Struct_1405ddae0_self_unk18* effect;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ddae0_self) == 0x20, "Struct_1405ddae0_self layout");
 }
@@ -127,8 +127,8 @@ bool ScriptedRefEffect::CheckTarget(void* self__p) {
     RefHold g;
     g.p = 0;
     bool result = false;  // src: GUESS (high) (returned at end)
-    Struct_1405ddae0_owner* owner = (Struct_1405ddae0_owner*)self->unk18;  // src: GUESS (medium) (holds the 0xD0 filter table)
-    if (owner && owner->unkD0) {
+    Struct_1405ddae0_owner* owner = (Struct_1405ddae0_owner*)self->effect;  // src: GUESS (medium) (holds the 0xD0 filter table)
+    if (owner && owner->searchKey) {
         TESObjectREFR* refObj = (TESObjectREFR*)self->caster;  // src: GUESS (low) (optional object used for handle lookup)
         unsigned int handleId;  // src: GUESS (medium) (handle value, from lookup or global default)
         unsigned lookupOut;  // src: GUESS (low) (scratch out-param of sub_140687400)
@@ -149,10 +149,10 @@ bool ScriptedRefEffect::CheckTarget(void* self__p) {
         long long& filterKey = callArgs.filterKey;
         char*& heldRef = callArgs.heldRef;
         long long& outRef = callArgs.outRef;
-        filterKey = (long long)self->unk18->unkD0;
+        filterKey = (long long)self->effect->unkD0;
         heldRef = (char*)smartPtr;
         if (smartPtr)
-            _InterlockedIncrement((volatile long*)&smartPtr->unk28);
+            _InterlockedIncrement((volatile long*)&smartPtr->refCount);
         outRef = 0;
         FindExplosionFunctor_call(Explosion_Manager_pInstance + 8, &callArgs.filterKey);
         Struct_1405ddae0_outObj* outObj = (Struct_1405ddae0_outObj*)outRef;  // src: GUESS (medium) (object returned by sub_1405dd770)
@@ -161,15 +161,15 @@ bool ScriptedRefEffect::CheckTarget(void* self__p) {
             char* innerPtr = 0;  // src: GUESS (low) (out-param of GetSmartPointer)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&innerHandle, &innerPtr);
             Struct_1405ddae0_checkedObj* checkedObj = (Struct_1405ddae0_checkedObj*)innerPtr;  // src: GUESS (medium) (object whose virtual check decides result)
-            result = checkedObj && (*(char* (**)(char*))(*(char**)checkedObj + 0x2E8))((char*)checkedObj) == (char*)self->unk00;
+            result = checkedObj && (*(char* (**)(char*))(*(char**)checkedObj + 0x2E8))((char*)checkedObj) == (char*)self->target;
             if (checkedObj) {
-                if ((_InterlockedDecrement((volatile long*)&checkedObj->unk28) & 0x3FF) == 0)
-                    ((NiRefObject*)&checkedObj->unk20)->DeleteThis();
+                if ((_InterlockedDecrement((volatile long*)&checkedObj->refCount) & 0x3FF) == 0)
+                    ((NiRefObject*)&checkedObj->refBase)->DeleteThis();
                 outObj = (Struct_1405ddae0_outObj*)outRef;
             }
         }
-        if (outObj && (_InterlockedDecrement((volatile long*)&outObj->unk28) & 0x3FF) == 0)
-            ((NiRefObject*)&outObj->unk20)->DeleteThis();
+        if (outObj && (_InterlockedDecrement((volatile long*)&outObj->refCount) & 0x3FF) == 0)
+            ((NiRefObject*)&outObj->refBase)->DeleteThis();
         if (heldRef) {
             char* refBase = heldRef + 0x20;  // src: GUESS (medium) (embedded refcount base)
             if ((_InterlockedDecrement((volatile long*)(heldRef + 0x28)) & 0x3FF) == 0)

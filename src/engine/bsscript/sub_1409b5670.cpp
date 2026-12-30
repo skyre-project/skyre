@@ -79,19 +79,19 @@ struct Struct_1409b5670_tables {
     unsigned char _pad_20[0x8];
     void* unk28;  // 28
     unsigned char _pad_30[0x4C];
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
+    unsigned int sceneCapacity;                 // 7C  src: GUESS (medium)
+    unsigned int sceneFreeCount;                 // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
-    void* unk88;  // 88
+    void* sceneSentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* sceneEntries;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x14];
-    unsigned int unkB4;                 // B4
-    unsigned int unkB8;                 // B8
+    unsigned int packageCapacity;                 // B4  src: GUESS (medium)
+    unsigned int packageFreeCount;                 // B8  src: GUESS (medium)
     unsigned char _pad_BC[0x4];
-    void* unkC0;  // C0
+    void* packageSentinel;  // C0  src: GUESS (medium)
     unsigned char _pad_C8[0x8];
-    void* unkD0;  // D0
+    void* packageEntries;  // D0  src: GUESS (medium)
     unsigned char _pad_D8[0x14];
     unsigned int unkEC;                 // EC
     unsigned int unkF0;                 // F0
@@ -108,12 +108,12 @@ struct Struct_1409b5670_a1 {
     unsigned char _pad_0[0x30];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    unsigned char scrapMap[0x30];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int scrapMapLock;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x34];
-    unsigned int unkA0;  // A0
+    unsigned int sceneLock;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x34];
-    unsigned int unkD8;  // D8
+    unsigned int packageLock;  // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x34];
     unsigned int unk110;  // 110
 };
@@ -222,19 +222,19 @@ extern "C" unsigned long long sub_1409b5670(Struct_1409b5670_a1* object /* src: 
     EraseNode<Rel7200>((char*)object, entryKey, offsetof(Struct_1409b5670_tables, unk28), offsetof(Struct_1409b5670_tables, unk0C), offsetof(Struct_1409b5670_tables, unk18), offsetof(Struct_1409b5670_tables, unk10), h);
     Unlock((char*)&object->unk30);
 
-    BSRecursiveLock_Lock(&object->unk68, 0);
-    BSTScrapHashMap_Erase(&object->unk38, &key);
-    Unlock((char*)&object->unk68);
+    BSRecursiveLock_Lock(&object->scrapMapLock, 0);
+    BSTScrapHashMap_Erase(&object->scrapMap, &key);
+    Unlock((char*)&object->scrapMapLock);
 
-    BSRecursiveLock_Lock(&object->unkA0, 0);
+    BSRecursiveLock_Lock(&object->sceneLock, 0);
     BSCRC32_CRC_4Bytes(&h, entryKey);
-    EraseNode<Rel90e0>((char*)object, entryKey, offsetof(Struct_1409b5670_tables, unk98), offsetof(Struct_1409b5670_tables, unk7C), offsetof(Struct_1409b5670_tables, unk88), offsetof(Struct_1409b5670_tables, unk80), h);
-    Unlock((char*)&object->unkA0);
+    EraseNode<Rel90e0>((char*)object, entryKey, offsetof(Struct_1409b5670_tables, sceneEntries), offsetof(Struct_1409b5670_tables, sceneCapacity), offsetof(Struct_1409b5670_tables, sceneSentinel), offsetof(Struct_1409b5670_tables, sceneFreeCount), h);
+    Unlock((char*)&object->sceneLock);
 
-    BSRecursiveLock_Lock(&object->unkD8, 0);
+    BSRecursiveLock_Lock(&object->packageLock, 0);
     BSCRC32_CRC_4Bytes(&h, entryKey);
-    EraseNode<Rel9000>((char*)object, entryKey, offsetof(Struct_1409b5670_tables, unkD0), offsetof(Struct_1409b5670_tables, unkB4), offsetof(Struct_1409b5670_tables, unkC0), offsetof(Struct_1409b5670_tables, unkB8), h);
-    Unlock((char*)&object->unkD8);
+    EraseNode<Rel9000>((char*)object, entryKey, offsetof(Struct_1409b5670_tables, packageEntries), offsetof(Struct_1409b5670_tables, packageCapacity), offsetof(Struct_1409b5670_tables, packageSentinel), offsetof(Struct_1409b5670_tables, packageFreeCount), h);
+    Unlock((char*)&object->packageLock);
 
     BSRecursiveLock_Lock(&object->unk110, 0);
     BSCRC32_CRC_4Bytes(&h, entryKey);

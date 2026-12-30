@@ -14,12 +14,12 @@ namespace {
 // Struct_140ba5b10_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba5b10_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* collidableFilterVtable;                        // 10  src: GUESS (medium)
+    void* shapeFilterVtable;                        // 18  src: GUESS (medium)
+    void* rayShapeFilterVtable;                        // 20  src: GUESS (medium)
+    void* rayFilterVtable;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x18];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char listenerVtable[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba5b10_a1) == 0x50, "Struct_140ba5b10_a1 layout");
 }
@@ -56,12 +56,12 @@ extern "C" void** sub_140ba5b10(hkpDisableEntityCollisionFilter* self) {
     int capacityAndFlags;
 
     *(void**)self = hkpDisableEntityCollisionFilter_vftable;
-    unk48 = (void**)((Struct_140ba5b10_a1*)self)->unk48;
-    ((Struct_140ba5b10_a1*)self)->unk10 = hkpDisableEntityCollisionFilter_vftable_10;
+    unk48 = (void**)((Struct_140ba5b10_a1*)self)->listenerVtable;
+    ((Struct_140ba5b10_a1*)self)->collidableFilterVtable = hkpDisableEntityCollisionFilter_vftable_10;
     index = 0;
-    ((Struct_140ba5b10_a1*)self)->unk18 = hkpDisableEntityCollisionFilter_vftable_18;
-    ((Struct_140ba5b10_a1*)self)->unk20 = hkpDisableEntityCollisionFilter_vftable_20;
-    ((Struct_140ba5b10_a1*)self)->unk28 = hkpDisableEntityCollisionFilter_vftable_28;
+    ((Struct_140ba5b10_a1*)self)->shapeFilterVtable = hkpDisableEntityCollisionFilter_vftable_18;
+    ((Struct_140ba5b10_a1*)self)->rayShapeFilterVtable = hkpDisableEntityCollisionFilter_vftable_20;
+    ((Struct_140ba5b10_a1*)self)->rayFilterVtable = hkpDisableEntityCollisionFilter_vftable_28;
     *unk48 = hkpDisableEntityCollisionFilter_vftable_48;
     if (self->disabledEntities.size > 0) {
         offset = 0;
@@ -110,10 +110,10 @@ extern "C" void** sub_140ba5b10(hkpDisableEntityCollisionFilter* self) {
     self->disabledEntities.data = 0;
     self->disabledEntities.capacityAndFlags = 0x80000000;
     *unk48 = hkpEntityListener_vftable;
-    ((Struct_140ba5b10_a1*)self)->unk28 = hkpRayCollidableFilter_vftable;
-    ((Struct_140ba5b10_a1*)self)->unk20 = hkpRayShapeCollectionFilter_vftable;
-    ((Struct_140ba5b10_a1*)self)->unk18 = hkpShapeCollectionFilter_vftable;
-    ((Struct_140ba5b10_a1*)self)->unk10 = hkpCollidableCollidableFilter_vftable;
+    ((Struct_140ba5b10_a1*)self)->rayFilterVtable = hkpRayCollidableFilter_vftable;
+    ((Struct_140ba5b10_a1*)self)->rayShapeFilterVtable = hkpRayShapeCollectionFilter_vftable;
+    ((Struct_140ba5b10_a1*)self)->shapeFilterVtable = hkpShapeCollectionFilter_vftable;
+    ((Struct_140ba5b10_a1*)self)->collidableFilterVtable = hkpCollidableCollidableFilter_vftable;
     *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

@@ -67,9 +67,9 @@ struct Opaque_14098b520_node8;
 namespace {
 // Struct_14098b520_nodeTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14098b520_nodeTable {
-    Struct_14098b520_unk00* unk00;  // 00
+    Struct_14098b520_unk00* lights;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int lightCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14098b520_nodeTable) == 0x18, "Struct_14098b520_nodeTable layout");
@@ -208,32 +208,32 @@ extern "C" long long sub_14098b520(Struct_140989140* self /* src: GUESS (medium)
                 storeCap = BSTArrayHeapAllocator_Allocate(nodeTable, 8, 8) != 0;  // src: GUESS (low)
         }
     }
-    if (storeCap) nodeTable->unk10 = 8;
-    for (int off = 0; off <= 0x38; off += 8) *(long long*)((char*)nodeTable->unk00 + off) = 0;
+    if (storeCap) nodeTable->lightCount = 8;
+    for (int off = 0; off <= 0x38; off += 8) *(long long*)((char*)nodeTable->lights + off) = 0;
     bool ok;  // src: GUESS (medium) -- out flag of NewNode
     int flags = iLoadingMenuShadowLightFlags_Display_;  // src: GUESS (medium) -- bits feed node flag bytes
     unsigned anyNodeOk = 0;  // src: GUESS (low)
     char* node0 = NewNode(fInventoryLightDiffuseColorR_Interface, fInventoryLightDiffuseColorG_Interface, fInventoryLightDiffuseColorB_Interface, fInventoryMenuLightX_Interface, fInventoryMenuLightY_Interface, fInventoryMenuLightZ_Interface, fInventoryLightRadius_Interface, fInventoryLightDimmerValue_Interface, 0, &ok);  // src: GUESS (low)
     Opaque_14098b520_node1* node1 = (Opaque_14098b520_node1*)NewNode(fInventoryLight2DiffuseColorR_Interface, fInventoryLight2DiffuseColorG_Interface, fInventoryLight2DiffuseColorB_Interface, fInventoryMenuLight2X_Interface, fInventoryMenuLight2Y_Interface, fInventoryMenuLight2Z_Interface, fInventoryLight2Radius_Interface, fInventoryLight2DimmerValue_Interface, 0, &ok);  // src: GUESS (low)
     SetChild(node0, (char*)node1);
-    nodeTable->unk00->unk08 = node0;
+    nodeTable->lights->unk08 = node0;
     char* node2 = NewNode(fBookLightDiffuseColorR_Interface, fBookLightDiffuseColorG_Interface, fBookLightDiffuseColorB_Interface, fBookLightX_Interface, fBookLightY_Interface, fBookLightZ_Interface, fBookLightRadius_Interface, fBookLightDimmerValue_Interface, 0, &ok);  // src: GUESS (low)
     Opaque_14098b520_node3* node3 = (Opaque_14098b520_node3*)NewNode(fBookLight2DiffuseColorR_Interface, fBookLight2DiffuseColorG_Interface, fBookLight2DiffuseColorB_Interface, fBookLight2X_Interface, fBookLight2Y_Interface, fBookLight2Z_Interface, fBookLight2Radius_Interface, fBookLight2DimmerValue_Interface, 0, &ok);  // src: GUESS (low)
     SetChild(node2, (char*)node3);
-    nodeTable->unk00->unk18 = node2;
+    nodeTable->lights->unk18 = node2;
     char* node4 = NewNode(fUIPlayerSceneLightDiffuseColorR_Interface, fUIPlayerSceneLightDiffuseColorG_Interface, fUIPlayerSceneLightDiffuseColorB_Interface, fUIPlayerSceneLightX_Interface, fUIPlayerSceneLightY_Interface, fUIPlayerSceneLightZ_Interface, fUIPlayerSceneLightRadius_Interface, fUIPlayerSceneLightDimmerValue_Interface, flags & 1, &ok);  // src: GUESS (low)
     if (ok) anyNodeOk = 1;
     Opaque_14098b520_node5* node5 = (Opaque_14098b520_node5*)NewNode(fUIPlayerSceneLight2DiffuseColorR_Interface, fUIPlayerSceneLight2DiffuseColorG_Interface, fUIPlayerSceneLight2DiffuseColorB_Interface, fUIPlayerSceneLight2X_Interface, fUIPlayerSceneLight2Y_Interface, fUIPlayerSceneLight2Z_Interface, fUIPlayerSceneLight2Radius_Interface, fUIPlayerSceneLight2DimmerValue_Interface, (flags >> 1) & 1, &ok);  // src: GUESS (low)
     Opaque_14098b520_node6* node6 = (Opaque_14098b520_node6*)NewNode(fUIPlayerSceneLight3DiffuseColorR_Interface, fUIPlayerSceneLight3DiffuseColorG_Interface, fUIPlayerSceneLight3DiffuseColorB_Interface, fUIPlayerSceneLight3X_Interface, fUIPlayerSceneLight3Y_Interface, fUIPlayerSceneLight3Z_Interface, fUIPlayerSceneLight3Radius_Interface, fUIPlayerSceneLight3DimmerValue_Interface, (flags >> 2) & 1, &ok);  // src: GUESS (low)
     SetChild(node4, (char*)node5);
     SetChild((char*)node5, (char*)node6);
-    nodeTable->unk00->unk20 = node4;
+    nodeTable->lights->unk20 = node4;
     char* node7 = NewNode(fUIRaceSexLightDiffuseColorR_Interface, fUIRaceSexLightDiffuseColorG_Interface, fUIRaceSexLightDiffuseColorB_Interface, fUIRaceSexLightX_Interface, fUIRaceSexLightY_Interface, fUIRaceSexLightZ_Interface, fUIRaceSexLightRadius_Interface, fUIRaceSexLightDimmerValue_Interface, 0, &ok);  // src: GUESS (low)
     Opaque_14098b520_node8* node8 = (Opaque_14098b520_node8*)NewNode(fUIRaceSexLight2DiffuseColorR_Interface, fUIRaceSexLight2DiffuseColorG_Interface, fUIRaceSexLight2DiffuseColorB_Interface, fUIRaceSexLight2X_Interface, fUIRaceSexLight2Y_Interface, fUIRaceSexLight2Z_Interface, fUIRaceSexLight2Radius_Interface, fUIRaceSexLight2DimmerValue_Interface, 0, &ok);  // src: GUESS (low)
     SetChild(node7, (char*)node8);
-    nodeTable->unk00->unk28 = node7;
+    nodeTable->lights->unk28 = node7;
     char* node9 = NewNode(fLockpickLightDiffuseColorR_Interface, fLockpickLightDiffuseColorG_Interface, fLockpickLightDiffuseColorB_Interface, fLockpickLightX_Interface, fLockpickLightY_Interface, fLockpickLightZ_Interface, fLockpickLightRadius_Interface, fLockpickLightDimmerValue_Interface, 0, &ok);  // src: GUESS (low)
-    (nodeTable->unk00)->unk38 = node9;
+    (nodeTable->lights)->unk38 = node9;
     core1_tlsAllocTag = oldTag;
     return 0x768;
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140c66710_sourceKey: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c66710_sourceKey {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short copyFlags;  // 08  src: GUESS (low)
 };
 }
 
@@ -105,7 +105,7 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
 
     hkArrayUtil_reserve((void***)&hkContainerTempAllocator_s_alloc, &arrPair.a, 0x20, 0x20);
 
-    *(uint16_t*)&((Struct_140c66710_sourceKey*)(&sourceKey))->unk08 = 0x101;
+    *(uint16_t*)&((Struct_140c66710_sourceKey*)(&sourceKey))->copyFlags = 0x101;
     *(void**)&sourceKey = &nullHandle;
     nullHandle = _mm_setzero_si128();
 

@@ -28,7 +28,7 @@ namespace {
 // Struct_140942b80_v35_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140942b80_v35_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char eventArgument[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140942b80_v35_2) == 0x20, "Struct_140942b80_v35_2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140942b80_v18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140942b80_v18 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* userEvent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140942b80_v18) == 0x20, "Struct_140942b80_v18 layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_140942b80_DAT_143230778: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140942b80_DAT_143230778 {
     unsigned char _pad_0[0xCC];
-    unsigned int unkCC;  // CC
+    unsigned int actorState;  // CC  src: GUESS (medium)
     unsigned char _pad_D0[0x28];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_140942b80_DAT_143230778) == 0x100, "Struct_140942b80_DAT_143230778 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_140942b80_v40: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140942b80_v40 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refHandle;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* updatedForm;  // 18  src: GUESS (low)
 };
@@ -88,13 +88,13 @@ static_assert(sizeof(Struct_140942b80_v40) == 0x20, "Struct_140942b80_v40 layout
 namespace {
 // Struct_140942b80_listData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140942b80_listData {
-    void* unk00;                        // 00
-    unsigned char unk08[0x18];          // 08
-    void* unk20;                        // 20
+    void* movie;                        // 00  src: GUESS (medium)
+    unsigned char listRoot[0x18];          // 08  src: GUESS (medium)
+    void* entryList;                        // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0xC];
-    unsigned char unk38[0x10];          // 38
-    unsigned char unk48[0x8];           // 48
+    unsigned char items[0x10];          // 38  src: GUESS (medium)
+    unsigned char itemCount[0x8];           // 48  src: GUESS (medium)
     unsigned char unk50;                // 50
     unsigned char _pad_51[0x7];
 };
@@ -296,20 +296,20 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                 RefCountImpl_AddRef(m);
                 m = (char*)this->uiMovie;
             }
-            listData->unk00 = m;
-            GFxVal* rootSlot = (GFxVal*)&listData->unk08;
+            listData->movie = m;
+            GFxVal* rootSlot = (GFxVal*)&listData->listRoot;
             rootSlot->obj = nullptr;
             rootSlot->type = 0;
-            listData->unk20 = nullptr;
+            listData->entryList = nullptr;
             listData->unk28 = 0;
-            BSTArrayHeapAllocator_ctor((char*)&listData->unk38);
-            BSTArrayBase_ctor((char*)&listData->unk48);
+            BSTArrayHeapAllocator_ctor((char*)&listData->items);
+            BSTArrayBase_ctor((char*)&listData->itemCount);
             listData->unk50 = 0;
             {
                 GFxVal v65;
                 rootSlot->Assign(itemListVal);
                 bool flag = (itemListVal.type & 0x8F) == 8;
-                GFxValue_ObjectInterface_GetMember((void**)itemListVal.obj, (VObj*)itemListVal.val, "entryList", (char*)&listData->unk20, flag);
+                GFxValue_ObjectInterface_GetMember((void**)itemListVal.obj, (VObj*)itemListVal.val, "entryList", (char*)&listData->entryList, flag);
             }
         } else {
             listData = nullptr;
@@ -378,7 +378,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         Struct_140942b80_v18* eventInfo = (Struct_140942b80_v18*)*(char**)&msg->data;
         if (!eventInfo)
             break;
-        Opaque_140942b80_v19* eventId = (Opaque_140942b80_v19*)eventInfo->unk18;
+        Opaque_140942b80_v19* eventId = (Opaque_140942b80_v19*)eventInfo->userEvent;
         UserEvents* uis = g_pUserEvents;
         Inventory3DManager* cam = g_pInventory3DManager;
         if (eventId == (void*)uis->itemZoom.data ||
@@ -389,7 +389,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             }
             uis = g_pUserEvents;
         }
-        Opaque_140942b80_v19* eventKey = (Opaque_140942b80_v19*)eventInfo->unk18;
+        Opaque_140942b80_v19* eventKey = (Opaque_140942b80_v19*)eventInfo->userEvent;
         if (eventKey == (void*)uis->leftEquip.data) {
             uint64_t bits;
             double d = kDouble_1;
@@ -419,7 +419,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                         InventoryChanges_SetFavorite((Owner*)playerChanges, (SrcRecord*)selectedEntry, baseExtraList);
                     }
                     if (selectedEntry->object->formType == 0x29) {
-                        AIProcess_Set3DUpdateFlag(((Struct_140942b80_DAT_143230778*)g_pPlayer)->unkF8, (char*)1);
+                        AIProcess_Set3DUpdateFlag(((Struct_140942b80_DAT_143230778*)g_pPlayer)->currentProcess, (char*)1);
                     }
                     UIUtils_PlayMenuSound_920a0("UIFavorite");
                     this->itemList->Update_Impl((TESObjectREFR*)g_pPlayer);
@@ -449,7 +449,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
     }
     case 8: {
         Struct_140942b80_v40* updateInfo = (Struct_140942b80_v40*)*(char**)&msg->data;
-        if (!updateInfo || updateInfo->unk10 != hPlayer)
+        if (!updateInfo || updateInfo->refHandle != hPlayer)
             break;
         uint64_t updatedForm = (uint64_t)updateInfo->updatedForm;
         if (updatedForm) {
@@ -526,7 +526,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
                     int shieldSlot = TESObjectREFR_GetRaceShieldBipedObject(g_pPlayer);
                     BGSBipedObjectForm* bipedModel = item->GetBipedModel();
                     if (bipedModel->FillsBipedSlot(shieldSlot)) {
-                        if ((((Struct_140942b80_DAT_143230778*)g_pPlayer)->unkCC & 0xe0) >= 0x60) {
+                        if ((((Struct_140942b80_DAT_143230778*)g_pPlayer)->actorState & 0xe0) >= 0x60) {
                             g_InventoryMenu_ProcessMessage_flag = 1;
                         }
                     }
@@ -535,8 +535,8 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         } else {
             this->RefreshItemList();
             this->RefreshBottomBar();
-            if ((unsigned char)AIProcess_GetUpdate3DModelFlag(((Struct_140942b80_DAT_143230778*)g_pPlayer)->unkF8)) {
-                AIProcess_Update3DModel_Impl((AIProcess*)((Struct_140942b80_DAT_143230778*)g_pPlayer)->unkF8, (long long*)g_pPlayer);
+            if ((unsigned char)AIProcess_GetUpdate3DModelFlag(((Struct_140942b80_DAT_143230778*)g_pPlayer)->currentProcess)) {
+                AIProcess_Update3DModel_Impl((AIProcess*)((Struct_140942b80_DAT_143230778*)g_pPlayer)->currentProcess, (long long*)g_pPlayer);
                 if (g_InventoryMenu_ProcessMessage_flag) {
                     sub_1407416b0(g_pPlayer);
                 }
@@ -553,7 +553,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
         unsigned char isHandled = 1;
         if (userEventIndex != kDouble_Neg1) {
             isHandled = ItemMenu_InvokeSelectCategory(&this->root, userEventIndex - kDouble_10);
-            Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->unk18, isHandled);
+            Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->eventArgument, isHandled);
             break;
         }
         Opaque_140942b80_v38* eventName = (Opaque_140942b80_v38*)uiMessageInfo->eventName;
@@ -566,7 +566,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             kev.e = 0;
             void* m = this->uiMovie;
             ((void (*)(void*, KeyEventStruct*))(*(const GFxMovieView_vtbl**)m)->HandleEvent)(m, &kev);
-            Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->unk18, isHandled);
+            Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->eventArgument, isHandled);
             break;
         }
         if (eventName == g_strSortABC_4) {
@@ -579,7 +579,7 @@ unsigned int InventoryMenu::ProcessMessage(UIMessage* msg /* src: GUESS (high) *
             this->sortMode = ((int)this->sortMode != 6) + 5;
             this->RefreshItemList();
         }
-        Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->unk18, isHandled);
+        Menu_SendUserEvent(((Struct_140942b80_v35_2*)uiMessageInfo)->eventArgument, isHandled);
         break;
     }
     default: {

@@ -10,7 +10,7 @@ namespace {
 struct Struct_140d5ce20_entry {
     unsigned char _pad_0[0x10];
     int entryValue;                          // 10  src: GUESS (low)
-    int unk14;                          // 14
+    int depth;                          // 14  src: GUESS (low)
     char* unk18;                        // 18
     char* unk20;                        // 20
     char* unk28;                        // 28
@@ -53,7 +53,7 @@ extern "C" char* sub_140d5ce20(char* self /* src: GUESS (medium) */, Struct_140d
     } while (entryCount > 0);
     if (lo == 0) goto fallback;
     entry = (Struct_140d5ce20_entry*)entryArray[lo - 1];
-    if (entry->unk14 != key) goto fallback;
+    if (entry->depth != key) goto fallback;
     if (!entry) goto fallback;
     if (((char*)entry)[0x61] & 2) goto fallback;
     goto have;

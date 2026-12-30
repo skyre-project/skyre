@@ -38,7 +38,7 @@ namespace {
 // Struct_1410ed450_arrObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ed450_arrObj {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char entities[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int count;                          // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ed450_arrObj) == 0x7C, "Struct_1410ed450_arrObj layout");
@@ -48,7 +48,7 @@ namespace {
 // Struct_1410ed450_world: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410ed450_world {
     unsigned char _pad_0[0xC6E0];
-    unsigned int unkC6E0;  // C6E0
+    unsigned int lockCount;  // C6E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ed450_world) == 0xC6E4, "Struct_1410ed450_world layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1410ed450_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ed450_item {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* bhkWrapper;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x2C];
     unsigned short lowBits;  // 4C  src: GUESS (low)
     unsigned char _pad_4E[0x2];
@@ -119,7 +119,7 @@ namespace {
 // Struct_1410ed450_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ed450_info {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionFilterInfo;  // 4C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ed450_info) == 0x50, "Struct_1410ed450_info layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_1410ed450_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ed450_inner {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ed450_inner) == 0x18, "Struct_1410ed450_inner layout");
 }
@@ -138,9 +138,9 @@ namespace {
 struct Struct_1410ed450_target {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* havokBody;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20;  // 20
+    unsigned char flags;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1410ed450_target) == 0x28, "Struct_1410ed450_target layout");
@@ -474,22 +474,22 @@ unsigned int bhkConstraintChain::ProcessEntities(char* world /* src: GUESS (low)
     if (count > 0) {
         uintptr_t offset = 0;
         for (int i = 0; i < count; ++i, offset += 8) {
-            Struct_1410ed450_item* item = (Struct_1410ed450_item*)*(char**)(*(uintptr_t*)arrObj->unk70 + offset);  // src: GUESS (medium)
+            Struct_1410ed450_item* item = (Struct_1410ed450_item*)*(char**)(*(uintptr_t*)arrObj->entities + offset);  // src: GUESS (medium)
             if (addMode) {
                 if (item) {
-                    Struct_1410ed450_target* target = (Struct_1410ed450_target*)item->unk18;  // src: GUESS (low)
+                    Struct_1410ed450_target* target = (Struct_1410ed450_target*)item->bhkWrapper;  // src: GUESS (low)
                     if (target) {
-                        Struct_1410ed450_inner* inner = (Struct_1410ed450_inner*)target->unk10;
-                        if (!inner || !inner->unk10) {
+                        Struct_1410ed450_inner* inner = (Struct_1410ed450_inner*)target->havokBody;
+                        if (!inner || !inner->world) {
                             Struct_1410ed450_info* info = (Struct_1410ed450_info*)((char* (*)(char*))(*(const bhkConstraintChain_vtbl**)this)->GethkEntityA)((char*)this);
-                            unsigned int highBits = info->unk4C & 0xFFFF0000u;
+                            unsigned int highBits = info->collisionFilterInfo & 0xFFFF0000u;
                             unsigned int lowBits = item->lowBits;
                             *(unsigned int*)&item->lowBits = highBits | lowBits;
                         }
-                        if (((Struct_1410ed450_world*)world)->unkC6E0 <= 0) {
+                        if (((Struct_1410ed450_world*)world)->lockCount <= 0) {
                             (*(void(__fastcall**)(char*, char*))((uintptr_t)target->unk00 + 0x148))((char*)target, world);
                             if (!(*(uintptr_t(__fastcall**)(char*))((uintptr_t)target->unk00 + 0x138))((char*)target) &&
-                                ((target->unk20 & 0x30) == 0)) {
+                                ((target->flags & 0x30) == 0)) {
                                 char buf[512];
                                 {
                                     OstreamGuard os(buf, 0x200u, 1u);

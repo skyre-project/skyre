@@ -326,9 +326,9 @@ namespace {
 // Struct_1405410e0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405410e0_refObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char clipArray[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondArray[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char names[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405410e0_refObj) == 0x58, "Struct_1405410e0_refObj layout");
 }
@@ -336,8 +336,8 @@ namespace {
 // Struct_1405410e0_entryArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405410e0_entryArray {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* clipData;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405410e0_entryArray) == 0x18, "Struct_1405410e0_entryArray layout");
 }
@@ -345,9 +345,9 @@ namespace {
 // Struct_1405410e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405410e0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int freeCount;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entryArray;  // 20  src: GUESS (low)
 };
@@ -471,19 +471,19 @@ void AnimationClipDataSingleton::Destruct_1405410e0() {
     Struct_1405410e0_self* self /* src: GUESS (high) */ = (Struct_1405410e0_self*)this;
     Struct_1405410e0_entryArray* entryArray = (Struct_1405410e0_entryArray*)self->entryArray;  // src: GUESS (medium)
     if (entryArray) {
-        int remaining = self->unk04;  // src: GUESS (medium)
+        int remaining = self->capacity;  // src: GUESS (medium)
         if (remaining) {
             do {
                 --remaining;
-                if (entryArray->unk10) {
-                    EmptyFunction_415e0(entryArray, &entryArray->unk08);
-                    entryArray->unk10 = 0;
+                if (entryArray->next) {
+                    EmptyFunction_415e0(entryArray, &entryArray->clipData);
+                    entryArray->next = 0;
                     // Release the refcounted object held in this entry; free it on last reference.
-                    Struct_1405410e0_refObj* refObj = (Struct_1405410e0_refObj*)entryArray->unk08;  // src: GUESS (low)
+                    Struct_1405410e0_refObj* refObj = (Struct_1405410e0_refObj*)entryArray->clipData;  // src: GUESS (low)
                     if (refObj && _InterlockedExchangeAdd((volatile long*)refObj, -1) == 1) {
-                        ((void (*)(void* self))BSTArray_BSFixedString_dtor)(&refObj->unk50);
-                        ((void (*)(void* self))BSTArray_dtor_40f60)(&refObj->unk38);
-                        ((void (*)(void* self))BSTArrayBase_Destroy_eb420)(&refObj->unk10);
+                        ((void (*)(void* self))BSTArray_BSFixedString_dtor)(&refObj->names);
+                        ((void (*)(void* self))BSTArray_dtor_40f60)(&refObj->secondArray);
+                        ((void (*)(void* self))BSTArrayBase_Destroy_eb420)(&refObj->clipArray);
                         ((void (*)(char*, unsigned))operator_delete_sized)((char*)refObj, 0x68);
                     }
                     ((void (*)(void* str))BSFixedString_Release)(entryArray);
@@ -495,11 +495,11 @@ void AnimationClipDataSingleton::Destruct_1405410e0() {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         MemoryManager_Instance_cbuffer.Deallocate(entryArray, false);
-        *(unsigned long long*)&self->unk04 = 0;
+        *(unsigned long long*)&self->capacity = 0;
         self->entryArray = 0;
-        self->unk0C = 0;
+        self->freeCount = 0;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(unsigned long long*)&self->capacity = 0;
+        self->freeCount = 0;
     }
 }

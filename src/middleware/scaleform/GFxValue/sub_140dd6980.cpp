@@ -9,8 +9,8 @@ namespace {
 // Struct_140dd6980_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd6980_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long elements;           // 08  src: GUESS (medium)
+    unsigned long long elementCount;           // 10  src: GUESS (medium)
     unsigned long long pendingFlags;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd6980_a1) == 0x20, "Struct_140dd6980_a1 layout");
@@ -22,28 +22,28 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dd6980(Struct_140dd6980_a1* arrayState /* src: GUESS (medium) */) {
-    unsigned long long n = arrayState->unk10;
+    unsigned long long n = arrayState->elementCount;
     unsigned long long i = 0;
     if (n) {
         do {
-            RefCountImpl_Release(((void**)arrayState->unk08)[i]);
+            RefCountImpl_Release(((void**)arrayState->elements)[i]);
             ++i;
         } while (i < n);
     }
     unsigned long long pendingFlags = arrayState->pendingFlags;
-    if (arrayState->unk10) {
+    if (arrayState->elementCount) {
         if ((pendingFlags & 0xFFFFFFFFFFFFFFFEULL) != 0) {
-            if (arrayState->unk08) {
+            if (arrayState->elements) {
                 void* g = GMemory_pGlobalHeap;
-                ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(arrayState->unk08));
-                arrayState->unk08 = 0;
+                ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(arrayState->elements));
+                arrayState->elements = 0;
             }
             arrayState->pendingFlags = 0;
         }
     } else if (!pendingFlags) {
-        GArrayDataBase_Reserve_daf10(&arrayState->unk08, &arrayState->unk08, 0);
+        GArrayDataBase_Reserve_daf10(&arrayState->elements, &arrayState->elements, 0);
     }
-    arrayState->unk10 = 0;
+    arrayState->elementCount = 0;
     void* g = GMemory_pGlobalHeap;
-    return ((long long (*)(GMemoryHeap*, void*))((GMemoryHeap*)g)->vtbl->Free)((GMemoryHeap*)g, (void*)arrayState->unk08);
+    return ((long long (*)(GMemoryHeap*, void*))((GMemoryHeap*)g)->vtbl->Free)((GMemoryHeap*)g, (void*)arrayState->elements);
 }

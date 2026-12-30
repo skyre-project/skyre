@@ -9,7 +9,7 @@ namespace {
 // Struct_140dc68a0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc68a0_a3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc68a0_a3) == 0x18, "Struct_140dc68a0_a3 layout");
@@ -71,13 +71,13 @@ extern "C" char* sub_140dc68a0(Struct_140dc68a0_self* self, long long** stringCo
         GASValue_dtor((char*)buffer);
     }
     if (prototype) {
-        prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
+        prototype->refCount = (prototype->refCount + 1) & 0x8FFFFFFF;
     }
     Struct_140dc68a0_a3* unk30 = (Struct_140dc68a0_a3*)self->pProto;
     if (unk30) {
-        unsigned int unk10 = unk30->unk10;
+        unsigned int unk10 = unk30->refCount;
         if (unk10 & 0x3FFFFFF) {
-            unk30->unk10 = unk10 - 1;
+            unk30->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
         }
     }

@@ -25,7 +25,7 @@ namespace {
 // Struct_140642960_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140642960_body {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140642960_body) == 0x28, "Struct_140642960_body layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140642960_dir: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140642960_dir {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642960_dir) == 0xC, "Struct_140642960_dir layout");
 }
@@ -53,9 +53,9 @@ static_assert(sizeof(Struct_140642960_o) == 0x38, "Struct_140642960_o layout");
 namespace {
 // Struct_140642960_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140642960_DAT_14331c458 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642960_DAT_14331c458) == 0xC, "Struct_140642960_DAT_14331c458 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140642960_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140642960_sub {
     unsigned char _pad_0[0x2C];
-    int unk2C;  // 2C
+    int filterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642960_sub) == 0x30, "Struct_140642960_sub layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_140642960_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140642960_owner {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* userData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642960_owner) == 0x20, "Struct_140642960_owner layout");
 }
@@ -93,11 +93,11 @@ namespace {
 struct Struct_140642960_hitBody {
     void* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char bodyType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x3];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140642960_hitBody) == 0x30, "Struct_140642960_hitBody layout");
 }
@@ -259,7 +259,7 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
         dir[2] = z;
     } else {
         *(unsigned long long*)dir = 0;
-        ((Struct_140642960_dir*)dir)->unk08 = 0;
+        ((Struct_140642960_dir*)dir)->z = 0;
         z = 0.0f;
         y = 0.0f;
         x = 0.0f;
@@ -313,9 +313,9 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
                 Struct_140642960_o* o = (Struct_140642960_o*)(kind ? obj : nullptr);
                 if (o) {
                     Struct_140642960_body* body = (Struct_140642960_body*)o->body;
-                    Struct_140642960_sub* sub = (Struct_140642960_sub*)(body ? (char*)&body->unk20 : nullptr);
+                    Struct_140642960_sub* sub = (Struct_140642960_sub*)(body ? (char*)&body->collidable : nullptr);
                     int fi = 0;
-                    if (body && sub) fi = sub->unk2C;
+                    if (body && sub) fi = sub->filterInfo;
                     At<int>(pick, 0x24) = fi;
                 }
             }
@@ -353,15 +353,15 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
                 if (keys[i] == -1) break;
                 lastKey = keys[i];
             }
-            unsigned layer = hitBody->unk2C >> 16;
+            unsigned layer = hitBody->filterInfo >> 16;
             int material = 0;
             char* hitNode = nullptr;
             if (layer == 1) {
                 material = g_tes->GetLandMaterialType(hit);
-                if (hitBody->unk28 == 1) {
-                    Struct_140642960_owner* owner = (Struct_140642960_owner*)((char*)hitBody + hitBody->unk20);
+                if (hitBody->bodyType == 1) {
+                    Struct_140642960_owner* owner = (Struct_140642960_owner*)((char*)hitBody + hitBody->ownerOffset);
                     bhkRefObject* user;
-                    if (owner && (user = (bhkRefObject*)owner->unk18) != nullptr) {
+                    if (owner && (user = (bhkRefObject*)owner->userData) != nullptr) {
                         Struct_140642960_o* o = (Struct_140642960_o*)bhkWorldObject_GetAVObject_48090((char*)user, 0);
                         hitNode = (char*)o;
                         if (o && o->hitNode) hitNode = o->hitNode;
@@ -406,9 +406,9 @@ bool BGSImpactManager::PlayImpactEffect(TESObjectREFR* ref, BGSImpactDataSet* im
                         }
                         DecalParams dp;
                         dp.node = nullptr;
-                        dp.unk18[0] = ((Struct_140642960_DAT_14331c458*)NiPoint3_ZERO)->unk00;
-                        dp.unk18[1] = ((Struct_140642960_DAT_14331c458*)NiPoint3_ZERO)->unk04;
-                        dp.unk18[2] = ((Struct_140642960_DAT_14331c458*)NiPoint3_ZERO)->unk08;
+                        dp.unk18[0] = ((Struct_140642960_DAT_14331c458*)NiPoint3_ZERO)->x;
+                        dp.unk18[1] = ((Struct_140642960_DAT_14331c458*)NiPoint3_ZERO)->y;
+                        dp.unk18[2] = ((Struct_140642960_DAT_14331c458*)NiPoint3_ZERO)->z;
                         dp.unk24 = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
                         dp.unk30 = 0;
                         dp.unk38 = 0;

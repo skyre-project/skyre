@@ -25,7 +25,7 @@ namespace {
 // Struct_140d80be0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d80be0_v3 {
     unsigned char _pad_0[0x178];
-    unsigned char unk178[0x8];  // 178  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 178  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d80be0_v3) == 0x180, "Struct_140d80be0_v3 layout");
 }
@@ -45,11 +45,11 @@ extern "C" void* sub_140d80be0(GVClass_141a2ddb8* self, Struct_140d80be0_out* ou
     Struct_140d80640* unk40 = (Struct_140d80640*)self->unk40;
     long long entryOffset = 2LL * idx;
     if (unk40->unkD4 < 2) {
-        EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d80be0_v3*)unk40)->unk178);
+        EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d80be0_v3*)unk40)->lock);
         char* unk1A0 = (char*)unk40->unk1A0;
         out->unk00 = ((Struct_140d80be0_unk1A0*)(&((unsigned long long*)unk1A0)[entryOffset]))->unk00;
         out->unk08 = *(unsigned*)&((Struct_140d80be0_unk1A0*)(&((unsigned long long*)unk1A0)[entryOffset]))->unk08;
-        LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140d80be0_v3*)unk40)->unk178);
+        LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140d80be0_v3*)unk40)->lock);
         return out;
     } else {
         char* unk1A0 = (char*)unk40->unk1A0;

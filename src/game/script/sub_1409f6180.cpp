@@ -11,7 +11,7 @@ namespace {
 // Struct_1409f6180_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f6180_next {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f6180_next) == 0x18, "Struct_1409f6180_next layout");
 }
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_1409f6180_next) == 0x18, "Struct_1409f6180_next layo
 namespace {
 // Struct_1409f6180_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409f6180_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long item;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409f6180_node) == 0x18, "Struct_1409f6180_node layout");
 }
@@ -39,12 +39,12 @@ extern "C" bool sub_1409f6180(clib::BSTScatterTable* self, u64* key /* src: GUES
         return 0;
     unsigned long long bucketIdx = (unsigned long long)(self->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
     Struct_1409f6180_node* node = &((Struct_1409f6180_node*)((unsigned long long*)buckets))[bucketIdx];  // src: GUESS (medium)
-    if (node->unk10) {
+    if (node->next) {
         Struct_1409f6180_node* prev = 0;  // src: GUESS (medium)
         void** link;  // src: GUESS (medium)
         for (;;) {
-            link = (void**)&node->unk10;
-            if (node->unk00 == *key)
+            link = (void**)&node->next;
+            if (node->key == *key)
                 break;
             prev = node;
             node = (Struct_1409f6180_node*)*link;
@@ -56,21 +56,21 @@ extern "C" bool sub_1409f6180(clib::BSTScatterTable* self, u64* key /* src: GUES
         unsigned long long* end = (unsigned long long*)self->sentinel;  // src: GUESS (medium)
         if ((unsigned long long*)next == end) {
             if (prev)
-                prev->unk10 = (unsigned long long)end;
+                prev->next = (unsigned long long)end;
             sub_1409f1190(node);  // ScopedRefHandle::Release
         } else {
             sub_1409f1190(node);  // ScopedRefHandle::Release
             if (next) {
                 _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((__m128i*)next));
-                node->unk10 = next->unk10;
+                node->next = next->next;
             } else {
-                node->unk00 = 0;
-                node->unk08 = 0;
-                node->unk10 = 0;
+                node->key = 0;
+                node->item = 0;
+                node->next = 0;
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             }
-            next->unk10 = 0;
+            next->next = 0;
         }
         ++self->free;
     }

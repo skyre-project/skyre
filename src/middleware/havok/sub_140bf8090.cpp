@@ -8,9 +8,9 @@
 namespace {
 // Struct_140bf8090_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf8090_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* elements;                        // 00  src: GUESS (medium)
+    int elementCount;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
     int unk10;                          // 10
     int unk14;                          // 14
 };
@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140bf8090_a1) == 0x18, "Struct_140bf8090_a1 layout")
 namespace {
 // Struct_140bf8090_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf8090_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* elements;                        // 00  src: GUESS (medium)
+    int elementCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int unk10;                          // 10
     int unk14;                          // 14
@@ -33,24 +33,24 @@ extern "C" char DAT_1420bce08[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140bf8090(Struct_140bf8090_a1* self, Struct_140bf8090_a2* object /* src: GUESS (low) */) {
-    self->unk0C = 0x80000000u;
-    self->unk00 = 0;
-    self->unk08 = 0;
+    self->capacityAndFlags = 0x80000000u;
+    self->elements = 0;
+    self->elementCount = 0;
     self->unk14 = object->unk14;
     self->unk10 = object->unk10;
-    if ((self->unk0C & 0x3fffffff) < object->unk08) {
-        if (self->unk0C >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk00, (unsigned)((self->unk0C & 0x3fffffff) << 4));
+    if ((self->capacityAndFlags & 0x3fffffff) < object->elementCount) {
+        if (self->capacityAndFlags >= 0) {
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->elements, (unsigned)((self->capacityAndFlags & 0x3fffffff) << 4));
         }
-        int allocBytes = 0x10 * object->unk08;
-        self->unk00 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
-        self->unk0C = allocBytes / 0x10;
+        int allocBytes = 0x10 * object->elementCount;
+        self->elements = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
+        self->capacityAndFlags = allocBytes / 0x10;
     }
-    __m128* unk00 = (__m128*)self->unk00;
-    int unk08 = object->unk08;
-    self->unk08 = unk08;
+    __m128* unk00 = (__m128*)self->elements;
+    int unk08 = object->elementCount;
+    self->elementCount = unk08;
     if (unk08 > 0) {
-        char* src = (char*)object->unk00;
+        char* src = (char*)object->elements;
         __int64 sourceOffset = src - (char*)unk00;
         do {
             *unk00 = *(__m128*)((char*)unk00 + sourceOffset);

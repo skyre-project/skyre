@@ -12,7 +12,7 @@
 namespace {
 // Struct_140d14930_unk21_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d14930_unk21_el {
-    unsigned char unk00;                // 00
+    unsigned char memberFlags;                // 00  src: GUESS (medium)
     unsigned char _pad_1[0x2F];         // 01
 };
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140d14930_140d14930_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d14930_140d14930_el {
     unsigned char unk00[0x10];          // 00
-    unsigned char unk10[0x8];           // 10
-    unsigned char unk18[0x18];          // 18
+    unsigned char nextInChain[0x8];           // 10  src: GUESS (low)
+    unsigned char memberName[0x18];          // 18  src: GUESS (medium)
 };
 }
 
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d14930_holder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d14930_holder {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -51,9 +51,9 @@ namespace {
 // Struct_140d14930_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14930_t {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x11];
-    unsigned char unk21[0x7];  // 21  src: SHAPE (embedded object: address only)
+    unsigned char firstFlags[0x7];  // 21  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d14930_t) == 0x28, "Struct_140d14930_t layout");
 }
@@ -62,8 +62,8 @@ namespace {
 // Struct_140d14930_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14930_ent {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20;                // 20
+    unsigned char memberName[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char memberValue;                // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d14930_ent) == 0x21, "Struct_140d14930_ent layout");
 }
@@ -73,7 +73,7 @@ namespace {
 struct Struct_140d14930_tbl {
     unsigned char _pad_0[0x8];
     unsigned long long mask;           // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d14930_tbl) == 0x18, "Struct_140d14930_tbl layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140d14930_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14930_v24 {
     unsigned char _pad_0[0x20];
-    Struct_140d14930_unk20* unk20;  // 20
+    Struct_140d14930_unk20* interfaceVtable;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d14930_v24) == 0x28, "Struct_140d14930_v24 layout");
 }
@@ -105,7 +105,7 @@ extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, 
     if (tbl) {
         unsigned long long mask = tbl->mask;
         unsigned long long k = 0;
-        unsigned long long* p = (unsigned long long*)&tbl->unk10;
+        unsigned long long* p = (unsigned long long*)&tbl->entries;
         do {
             if (*p != 0xfffffffffffffffeull)
                 break;
@@ -121,13 +121,13 @@ extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, 
     char* curInstance = (char*)instance;
     while (holder) {
         Struct_140d14930_t* t = (Struct_140d14930_t*)*holder;
-        if (!t || idx > t->unk08)
+        if (!t || idx > t->sizeMask)
             break;
-        unsigned char ch = ((Struct_140d14930_unk21_el*)(&t->unk21))[idx].unk00;
+        unsigned char ch = ((Struct_140d14930_unk21_el*)(&t->firstFlags))[idx].memberFlags;
         Struct_140d14930_ent* ent = (Struct_140d14930_ent*)&((Struct_140d14930_140d14930_el*)t)[idx];
         if ((ch & 1) == 0 || (visitFlags & 4) != 0) {
             typedef void (*VisitFn)(char*, void*, void*, unsigned);
-            if (ent->unk20 == 0xa) {
+            if (ent->memberValue == 0xa) {
                 alignas(8) unsigned char v25_ff[0x20];  // frame_fix: retail frame object visitedValue (visitedValue), class 20
                 typedef MemVal v25_ff_t;
                 v25_ff_t& visitedValue = *reinterpret_cast<v25_ff_t*>(v25_ff + 0x0);
@@ -142,18 +142,18 @@ extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, 
                             visitedObject = (char*)self;
                     }
                     typedef void (*GetFn)(char*, void*, void*, MemVal*);
-                    (*(GetFn*)(*(char**)visitedObject + 0x58))(visitedObject, stringContext, &ent->unk18, &visitedValue);
+                    (*(GetFn*)(*(char**)visitedObject + 0x58))(visitedObject, stringContext, &ent->memberName, &visitedValue);
                 }
-                (*(VisitFn*)(*(char**)pvisitor + 8))((char*)pvisitor, (char*)&((Struct_140d14930_140d14930_el*)(*holder))[idx].unk18[0], &visitedValue, ch);
+                (*(VisitFn*)(*(char**)pvisitor + 8))((char*)pvisitor, (char*)&((Struct_140d14930_140d14930_el*)(*holder))[idx].memberName[0], &visitedValue, ch);
                 GASValue_dtor(&visitedValue);
             } else {
-                (*(VisitFn*)(*(char**)pvisitor + 8))((char*)pvisitor, &ent->unk18, &ent->unk20, ch);
+                (*(VisitFn*)(*(char**)pvisitor + 8))((char*)pvisitor, &ent->memberName, &ent->memberValue, ch);
             }
             curSelf = 0;
         }
-        unsigned long long sizeMask = ((Struct_140d14930_holder*)(*holder))->unk08;
+        unsigned long long sizeMask = ((Struct_140d14930_holder*)(*holder))->sizeMask;
         if (idx <= (long long)sizeMask && (unsigned long long)++idx <= sizeMask) {
-            unsigned long long* cursor = (unsigned long long*)&((Struct_140d14930_140d14930_el*)(*holder))[idx].unk10[0];
+            unsigned long long* cursor = (unsigned long long*)&((Struct_140d14930_140d14930_el*)(*holder))[idx].nextInChain[0];
             do {
                 if (*cursor != 0xfffffffffffffffeull)
                     break;
@@ -171,7 +171,7 @@ extern "C" void sub_140d14930(GASObject* self, GASStringContext* stringContext, 
                 curInstance = curSelf;
             }
             typedef void (*ParentFn)(char*, void*, char*, unsigned, char*);
-            (*(ParentFn*)(unk10->unk20)->unk40)((char*)&unk10->unk20, stringContext, (char*)pvisitor, visitFlags, curInstance);
+            (*(ParentFn*)(unk10->interfaceVtable)->unk40)((char*)&unk10->interfaceVtable, stringContext, (char*)pvisitor, visitFlags, curInstance);
         }
     }
 }

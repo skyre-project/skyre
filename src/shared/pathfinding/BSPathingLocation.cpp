@@ -79,16 +79,16 @@ static_assert(sizeof(Struct_1411b65c0_base) == 0x30, "Struct_1411b65c0_base layo
 namespace {
 // Struct_1411b6600_dstBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6600_dstBytes {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    unsigned short unk28;               // 28
-    unsigned char unk2A;                // 2A
-    unsigned char unk2B;                // 2B
+    unsigned long long navMesh;           // 10  src: GUESS (low) (field of BSPathingLocation)
+    unsigned long long navMeshes;           // 18  src: GUESS (low) (field of BSPathingLocation)
+    unsigned long long pathingCell;           // 20  src: GUESS (low) (field of BSPathingLocation)
+    unsigned short triangle;               // 28  src: GUESS (low) (field of BSPathingLocation)
+    unsigned char flags;                // 2A  src: GUESS (low) (field of BSPathingLocation)
+    unsigned char clientData;                // 2B  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411b6600_dstBytes) == 0x30, "Struct_1411b6600_dstBytes layout");
@@ -104,16 +104,16 @@ static_assert(sizeof(Struct_1411b6810_ref_unk00) == 0x10, "Struct_1411b6810_ref_
 namespace {
 // Struct_1411b6810_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b6810_ref {
-    Struct_1411b6810_ref_unk00* unk00;  // 00
+    Struct_1411b6810_ref_unk00* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b6810_ref) == 0x8, "Struct_1411b6810_ref layout");
 }
 namespace {
 // Struct_1411b6810_resolved: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6810_resolved {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411b6810_resolved) == 0x18, "Struct_1411b6810_resolved layout");
@@ -545,19 +545,19 @@ Struct_1411b6600* BSPathingLocation::Construct_1411b6600(void* src__p) {
     Struct_1411b6600* dst /* src: GUESS (high) */ = (Struct_1411b6600*)this;
     const Struct_1411b6600_dstBytes* src /* src: GUESS (high) */ = (const Struct_1411b6600_dstBytes*)src__p;
     const Struct_1411b6600_dstBytes* srcBytes = src;  // src: GUESS (high)
-    dst->unk00 = srcBytes->unk00;
-    dst->unk04 = srcBytes->unk04;
-    dst->unk08 = srcBytes->unk08;
-    dst->unk10 = srcBytes->unk10;
-    dst->unk18 = srcBytes->unk18;
-    dst->unk20 = srcBytes->unk20;
-    NiRefObject* refObj = (NiRefObject*)srcBytes->unk20;  // src: GUESS (medium)
+    dst->unk00 = srcBytes->x;
+    dst->unk04 = srcBytes->y;
+    dst->unk08 = srcBytes->z;
+    dst->unk10 = srcBytes->navMesh;
+    dst->unk18 = srcBytes->navMeshes;
+    dst->unk20 = srcBytes->pathingCell;
+    NiRefObject* refObj = (NiRefObject*)srcBytes->pathingCell;  // src: GUESS (medium)
     // AddRef on the shared object at +0x20; its refcount lives at +8.
     if (refObj)
         _InterlockedIncrement((volatile long*)&refObj->_refCount);
-    dst->unk28 = srcBytes->unk28;
-    dst->unk2A = srcBytes->unk2A;
-    dst->unk2B = srcBytes->unk2B;
+    dst->unk28 = srcBytes->triangle;
+    dst->unk2A = srcBytes->flags;
+    dst->unk2B = srcBytes->clientData;
     return dst;
 }
 
@@ -574,21 +574,21 @@ unsigned* BSPathingLocation::ctor(unsigned* arLocation /* name src: FO4_PDB */, 
     self->unk00 = arLocation[0];
     self->unk04 = arLocation[1];
     self->unk08 = arLocation[2];
-    *(void**)&base->unk20 = aspCell->unk00;
-    if (aspCell->unk00) _InterlockedIncrement((volatile long*)&aspCell->unk00->unk08);
+    *(void**)&base->unk20 = aspCell->cell;
+    if (aspCell->cell) _InterlockedIncrement((volatile long*)&aspCell->cell->unk08);
     *(unsigned*)&self->triangle = 0xffff;
-    if (aspCell->unk00 == nullptr) {
+    if (aspCell->cell == nullptr) {
         base->navMesh = 0;
         *(void**)&base->unk18 = 0;
     } else {
         Struct_1411b6810_resolved* resolved;  // src: GUESS (medium)
         try {
-            resolved = (Struct_1411b6810_resolved*)(void**)((Pathing*)(*(void***)&BSPathing_pInstance))->GetPotentialNavMeshInfoForLocation((PathingCell*)aspCell->unk00);
+            resolved = (Struct_1411b6810_resolved*)(void**)((Pathing*)(*(void***)&BSPathing_pInstance))->GetPotentialNavMeshInfoForLocation((PathingCell*)aspCell->cell);
         } catch (...) { throw; }
         *(void**)&base->unk18 = resolved;
         // single-entry block: inline its value and free the block
-        if (resolved && resolved->unk10 == 1) {
-            base->navMesh = *(void**)resolved->unk00;
+        if (resolved && resolved->count == 1) {
+            base->navMesh = *(void**)resolved->entries;
             *(void**)&base->unk18 = 0;
             *(char*)&base->unk2A |= 1;
         } else {

@@ -60,10 +60,10 @@ struct Struct_140cf90c0_self {
     unsigned char pendingRegisterCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char pendingUnregisters[0x10];          // 30  src: SHAPE (embedded object: address only)
     unsigned char pendingUnregisterCount[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
-    long long lock;                    // 48  src: GUESS (low) (field of BSInputDeviceManager)
+    long long lock;                    // 48  src: GUESS (low)
     char notifying;                         // 50
     unsigned char _pad_51[0x7];
-    unsigned char __vftable_BSTSingletonSDM_[0x8];  // +58  src: GUESS (low) (field of BSInputDeviceManager)
+    unsigned char unk58[0x8];  // +58
     unsigned char devices[0x10];          // 60  src: SHAPE (embedded object: address only)
     void* gamepadDevice;                        // 70  src: GUESS (medium)
     unsigned char _pad_78[0x18];
@@ -215,7 +215,7 @@ char* BSInputDeviceManager::Construct_140cf90c0() {
         int deviceIndex = 0;  // src: GUESS (medium)
         ((Struct_140cf90c0_self*)this)->lock = 0;
         ((Struct_140cf90c0_self*)this)->notifying = 0;
-        unsigned long long adj = (unsigned long long)&((Struct_140cf90c0_self*)((Struct_140cf90c0_self*)this))->__vftable_BSTSingletonSDM_[0];  // src: GUESS (low)
+        unsigned long long adj = (unsigned long long)&((Struct_140cf90c0_self*)((Struct_140cf90c0_self*)this))->unk58[0];  // src: GUESS (low)
         (*(void**)&g_Main_ctor_ptr) = adj ? (void*)(adj - 0x58) : 0;
         ((Struct_140cf90c0_self*)this)->unk90 = 1;
         curSub = (char*)&((Struct_140cf90c0_self*)this)->otherSinks;

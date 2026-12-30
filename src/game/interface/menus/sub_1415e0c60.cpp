@@ -22,7 +22,7 @@ namespace {
 // Struct_1415e0c60_selected: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e0c60_selected {
     unsigned char _pad_0[0xA0];
-    Struct_1415e0c60_selected_unkA0* unkA0;  // A0
+    Struct_1415e0c60_selected_unkA0* widget;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e0c60_selected) == 0xA8, "Struct_1415e0c60_selected layout");
 }
@@ -54,10 +54,10 @@ namespace {
 // Struct_1415e0c60_textFormat: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e0c60_textFormat {
     unsigned char _pad_0[0xD0];
-    float unkD0;                        // D0
-    float unkD4;                        // D4
-    unsigned int unkD8;                 // D8
-    unsigned char unkDC[0x4];           // DC
+    float opacity;                        // D0  src: GUESS (low)
+    float previousOpacity;                        // D4  src: GUESS (low)
+    unsigned int targetOpacity;                 // D8  src: GUESS (low)
+    unsigned char fadeMode[0x4];           // DC  src: GUESS (low)
     unsigned char _pad_E0[0x4];
     unsigned char unkE4[0x8];  // E4
 };
@@ -129,11 +129,11 @@ struct Scroll {
 extern "C" void sub_1415e0c60(OfflineLoadOrder* self) {
     self->unk70 = 0;
     Struct_1415e0c60_textFormat* textFormat = (Struct_1415e0c60_textFormat*)self->unk80;  // src: GUESS (medium)
-    float savedValue = textFormat->unkD0;  // src: GUESS (low)
-    textFormat->unkD0 = 0.6f;  // float bit pattern (0.6f) written to the format block
-    textFormat->unkD4 = savedValue;
-    textFormat->unkD8 = 0x3f19999a;  // same 0.6f pattern
-    *(unsigned long long*)&textFormat->unkDC = 3;
+    float savedValue = textFormat->opacity;  // src: GUESS (low)
+    textFormat->opacity = 0.6f;  // float bit pattern (0.6f) written to the format block
+    textFormat->previousOpacity = savedValue;
+    textFormat->targetOpacity = 0x3f19999a;  // same 0.6f pattern
+    *(unsigned long long*)&textFormat->fadeMode = 3;
     (*(unsigned long long*)&textFormat->unkE4) = 0;
     Triple items = {};  // src: GUESS (medium)
     Triple* pItems = &items;  // src: GUESS (medium)
@@ -148,7 +148,7 @@ extern "C" void sub_1415e0c60(OfflineLoadOrder* self) {
     Struct_1415e0c60_selected* selected = (Struct_1415e0c60_selected*)((char**)list->entries.data)[list->selectedIndex];  // src: GUESS (medium)
     if (selected) {
         LoadOrder_SSB* scrollBar = self->unk88;  // src: GUESS (medium)
-        long long pos = selected->unkA0->unkB0;  // src: GUESS (low)
+        long long pos = selected->widget->unkB0;  // src: GUESS (low)
         scrollBar->unk88 = pos;
         scrollBar->unk98 = (unsigned long long)pos < (unsigned long long)scrollBar->unk90;
         ((Scroll*)scrollBar)->f14();

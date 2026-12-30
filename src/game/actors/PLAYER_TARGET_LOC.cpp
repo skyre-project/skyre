@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_14073e7b0_node) == 0x98, "Struct_14073e7b0_node layo
 namespace {
 // Struct_14073e7b0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14073e7b0_list {
-    unsigned long long unk00;  // 00
+    unsigned long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14073e7b0_list) == 0x18, "Struct_14073e7b0_list layout");
@@ -32,8 +32,8 @@ struct Struct_14073e7b0_effectList {
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
+    void* secondList;                        // 18  src: GUESS (low)
+    unsigned long long targetRef;           // 20  src: GUESS (low)
     unsigned long long arrivalFunc;           // 28
 };
 static_assert(sizeof(Struct_14073e7b0_effectList) == 0x30, "Struct_14073e7b0_effectList layout");
@@ -109,8 +109,8 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         unsigned short* entry = nullptr;  // src: GUESS (low)
         if (node) {
             Struct_14073e7b0_list* list = (Struct_14073e7b0_list*)node->list;  // src: GUESS (low)
-            if (list && i < list->unk10) {
-                entry = *reinterpret_cast<unsigned short**>(list->unk00 + 8ULL * i);
+            if (list && i < list->count) {
+                entry = *reinterpret_cast<unsigned short**>(list->entries + 8ULL * i);
             }
         }
 
@@ -136,8 +136,8 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         WriteData((char*)saveBuf, valSrc, 4u);
     }
 
-    Struct_14073e7b0_list* arrList = (Struct_14073e7b0_list*)effectList->unk18;  // src: GUESS (medium)
-    count = arrList ? arrList->unk10 : 0;
+    Struct_14073e7b0_list* arrList = (Struct_14073e7b0_list*)effectList->secondList;  // src: GUESS (medium)
+    count = arrList ? arrList->count : 0;
     WriteData((char*)saveBuf, &count, 4u);
 
     for (unsigned int j = 0; j < count; ++j) {
@@ -147,8 +147,8 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         unsigned short* entry2 = nullptr;  // src: GUESS (low)
         if (node2) {
             Struct_14073e7b0_list* list2 = (Struct_14073e7b0_list*)node2->list;  // src: GUESS (low)
-            if (list2 && j < list2->unk10) {
-                entry2 = *reinterpret_cast<unsigned short**>(list2->unk00 + 8ULL * j);
+            if (list2 && j < list2->count) {
+                entry2 = *reinterpret_cast<unsigned short**>(list2->entries + 8ULL * j);
             }
         }
 
@@ -159,11 +159,11 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         if (entry2) {
             entryId = *entry2;
             WriteData((char*)saveBuf, &entryId, 2u);
-            Struct_14073e7b0_list* listHdr = (Struct_14073e7b0_list*)effectList->unk18;
-            unsigned long long* arr = reinterpret_cast<unsigned long long*>(listHdr->unk00);
+            Struct_14073e7b0_list* listHdr = (Struct_14073e7b0_list*)effectList->secondList;
+            unsigned long long* arr = reinterpret_cast<unsigned long long*>(listHdr->entries);
             WriteData((char*)saveBuf, reinterpret_cast<const void*>(arr[j] + 8ULL), 4u);
-            listHdr = (Struct_14073e7b0_list*)effectList->unk18;
-            arr = reinterpret_cast<unsigned long long*>(listHdr->unk00);
+            listHdr = (Struct_14073e7b0_list*)effectList->secondList;
+            arr = reinterpret_cast<unsigned long long*>(listHdr->entries);
             valSrc2 = reinterpret_cast<const void*>(arr[j] + 0xCULL);
         } else {
             // missing entry: write sentinel id, -1 and FLT_MAX
@@ -177,7 +177,7 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         WriteData((char*)saveBuf, valSrc2, 4u);
     }
 
-    WriteRef((char*)saveBuf, effectList->unk20);  // src: GUESS (low)
+    WriteRef((char*)saveBuf, effectList->targetRef);  // src: GUESS (low)
 }
 
 // sub_140772a10  name: PLAYER_TARGET_LOC::InitDefaultVectorHandleState  // src: GUESS (confidence: low) (zeroes fields and fills two float triples from globals, with barriers, then sets handle and flags)

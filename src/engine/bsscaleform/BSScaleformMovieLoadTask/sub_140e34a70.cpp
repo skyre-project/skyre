@@ -13,11 +13,11 @@ namespace {
 // Struct_140e34a70_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e34a70_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int styleType;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int styleName;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long hashValue;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e34a70_self) == 0x20, "Struct_140e34a70_self layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140e34a70_val: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e34a70_val {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char paragraphFormat[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e34a70_val) == 0x50, "Struct_140e34a70_val layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140e34a70_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e34a70_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e34a70_base) == 0x10, "Struct_140e34a70_base layout");
 }
@@ -53,12 +53,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRefCount /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
     char* const self_ = (char*)task;  // src: GUESS (high) task is the BSScaleformMovieLoadTask
-    ((Struct_140e34a70_self*)self_)->unk08 = newRefCount;
+    ((Struct_140e34a70_self*)self_)->styleType = newRefCount;
     GString_assign_fd1f0((unsigned long long*)(task + 0x10), key);
 
     unsigned long long rawStr = *key & ~3ULL;  // src: GUESS (medium) masked string pointer
     unsigned long long h = Scaleform_String_BernsteinHashFunction((const void*)(rawStr + 0xC), *(unsigned long long*)rawStr & 0x7FFFFFFFFFFFFFFFULL, 0x1505U);  // src: GUESS (medium) string hash
-    ((Struct_140e34a70_self*)self_)->unk18 = h + (long long)(((Struct_140e34a70_self*)self_)->unk08);
+    ((Struct_140e34a70_self*)self_)->hashValue = h + (long long)(((Struct_140e34a70_self*)self_)->styleType);
 
     long long idx = GFxTextStyleManager_StringIntHashMap_FindIndex(self_, (void*)(task + 8));  // src: GUESS (medium) index lookup result
     unsigned long long entryPtr;  // src: GUESS (medium) bucket entry address
@@ -74,7 +74,7 @@ extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRef
 
     Struct_140d403b0* val = (Struct_140d403b0*)(*valSlot);  // src: GUESS (medium) stored entry object
     if (val) {
-        GFxTextParagraphFormat_FreeTabStops(((Struct_140e34a70_val*)val)->unk48);
+        GFxTextParagraphFormat_FreeTabStops(((Struct_140e34a70_val*)val)->paragraphFormat);
         GFxTextFormat_dtor(val);
         GMemoryHeap* alloc = GMemory_pGlobalHeap;  // src: GUESS (medium) allocator global
         alloc->vtbl->Free(alloc, val);
@@ -84,8 +84,8 @@ extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRef
     if (!base)
         return;
 
-    unsigned long long mask = ((Struct_140e34a70_base*)base)->unk08;  // src: GUESS (medium) bucket mask
-    unsigned long long curIdx = mask & ((Struct_140e34a70_self*)self_)->unk18;  // src: GUESS (medium) current bucket index
+    unsigned long long mask = ((Struct_140e34a70_base*)base)->sizeMask;  // src: GUESS (medium) bucket mask
+    unsigned long long curIdx = mask & ((Struct_140e34a70_self*)self_)->hashValue;  // src: GUESS (medium) current bucket index
     Struct_140e34a20* slot = (Struct_140e34a20*)(base + 8ULL * (5ULL * curIdx + 2ULL));  // src: GUESS (medium) current node
     if (slot->unk00 == ~1ULL || (mask & slot->unk18) != curIdx)
         return;
@@ -93,9 +93,9 @@ extern "C" void sub_140e34a70(long long task /* src: GUESS (high) */, int newRef
     unsigned long long prevIdx = ~0ULL;  // src: GUESS (medium) previous node index in chain
     u64 bucket = curIdx;  // src: GUESS (medium) home bucket of key
     while (1) {
-        if ((mask & slot->unk18) == bucket && slot->unk08 == (((Struct_140e34a70_self*)self_)->unk08)) {
+        if ((mask & slot->unk18) == bucket && slot->unk08 == (((Struct_140e34a70_self*)self_)->styleType)) {
             const unsigned char* storedText = (const unsigned char*)((slot->unk10 & ~3ULL) + 0xC);  // src: GUESS (low) stored key chars
-            unsigned long long diff = ((*(uint64_t*)&(((Struct_140e34a70_self*)self_)->unk10) & ~3ULL) + 0xC) - (unsigned long long)storedText;  // src: GUESS (low) offset to key chars
+            unsigned long long diff = ((*(uint64_t*)&(((Struct_140e34a70_self*)self_)->styleName) & ~3ULL) + 0xC) - (unsigned long long)storedText;  // src: GUESS (low) offset to key chars
             int cmp;  // src: GUESS (medium) string compare result
             int keyChar;  // src: GUESS (low) compared char
             do {

@@ -14,7 +14,7 @@ namespace {
 // Struct_1402d3190_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d3190_ref {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d3190_ref) == 0x2C, "Struct_1402d3190_ref layout");
 }
@@ -30,11 +30,11 @@ namespace {
 // Struct_1402d3190_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d3190_heldRef {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xC];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d3190_heldRef) == 0x60, "Struct_1402d3190_heldRef layout");
 }
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_1402d3190_heldRef) == 0x60, "Struct_1402d3190_heldRe
 namespace {
 // Struct_1402d3190_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d3190_refPtr {
-    Struct_1402d3190_heldRef* unk00;  // 00
+    Struct_1402d3190_heldRef* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d3190_refPtr) == 0x8, "Struct_1402d3190_refPtr layout");
 }
@@ -80,7 +80,7 @@ extern "C" char* DAT_1431df298;
 extern "C" const float DAT_1417ed6a8;  // FLT_MAX
 
 extern "C" int sub_1402d3190(QFull* query /* src: GUESS (medium) */, Struct_1402d3190_refPtr* refPtr /* src: GUESS (medium) */) {
-    Struct_1402d3190_heldRef* refr = refPtr->unk00;  // src: GUESS (medium)
+    Struct_1402d3190_heldRef* refr = refPtr->ref;  // src: GUESS (medium)
     int result = 1;  // src: GUESS (medium)
     if (refr == 0) return 1;
     do {
@@ -88,9 +88,9 @@ extern "C" int sub_1402d3190(QFull* query /* src: GUESS (medium) */, Struct_1402
         float radiusA = query->ra;  // src: GUESS (medium)
         if (radiusA != floatMax) {
             const float* pointA = query->pa;  // src: GUESS (medium)
-            float dy = refr->unk58 - pointA[1];
-            float dz = refr->unk5C - pointA[2];
-            float dx = refr->unk54 - pointA[0];
+            float dy = refr->posY - pointA[1];
+            float dz = refr->posZ - pointA[2];
+            float dx = refr->posX - pointA[0];
             if (radiusA * radiusA <= dy * dy + dx * dx + dz * dz) break;
         }
         if (query->rb != floatMax) {
@@ -101,7 +101,7 @@ extern "C" int sub_1402d3190(QFull* query /* src: GUESS (medium) */, Struct_1402
                 if (pointB[0] == pointA2[0] && pointB[1] == pointA2[1] && pointB[2] == pointA2[2]) samePoints = true;
             }
             if (!samePoints) {
-                if (CompareDistanceToRadius(&refr->unk54, query->pb, query->rb) >= 0) break;
+                if (CompareDistanceToRadius(&refr->posX, query->pb, query->rb) >= 0) break;
             }
         }
         if (query->pred(refr, query->predArg) != 0) {
@@ -109,9 +109,9 @@ extern "C" int sub_1402d3190(QFull* query /* src: GUESS (medium) */, Struct_1402
             result = 0;
             break;
         }
-        char* owner = refPtr->unk00->unk40;  // src: GUESS (low)
+        char* owner = refPtr->ref->baseObject;  // src: GUESS (low)
         if (owner[0x1a] == 0x1d && owner != pJailMarker) {
-            Opaque_1402d3190_handle* handle = (Opaque_1402d3190_handle*)TESObjectREFR_GetTeleport(refPtr->unk00);  // src: GUESS (medium)
+            Opaque_1402d3190_handle* handle = (Opaque_1402d3190_handle*)TESObjectREFR_GetTeleport(refPtr->ref);  // src: GUESS (medium)
             if (handle != 0) {
                 TESWorldSpace* bestRef = (TESWorldSpace*)DoorTeleportData_GetTeleportWorldSpace(handle);  // src: GUESS (medium)
                 TESObjectCELL* candidate = (TESObjectCELL*)DoorTeleportData_GetTeleportCell(handle);  // src: GUESS (medium) [retyped candidate -> TESObjectCELL: GUESS (confidence: medium), read off the code]
@@ -121,8 +121,8 @@ extern "C" int sub_1402d3190(QFull* query /* src: GUESS (medium) */, Struct_1402
                         Link* node = *(Link**)query->listHead;  // src: GUESS (medium)
                         while (node != 0 && node->val != candidate) node = node->next;
                         if (node == 0) {
-                            Struct_1402d3190_ref* ref = (Struct_1402d3190_ref*)refPtr->unk00;  // src: GUESS (medium)
-                            if (ref != 0) _InterlockedIncrement((volatile long*)&ref->unk28);
+                            Struct_1402d3190_ref* ref = (Struct_1402d3190_ref*)refPtr->ref;  // src: GUESS (medium)
+                            if (ref != 0) _InterlockedIncrement((volatile long*)&ref->refCount);
                             Struct_1402d3190_heldRef* heldRef = (Struct_1402d3190_heldRef*)ref;  // src: GUESS (medium)
                             BSTArray_Add(query->arr, &heldRef);
                         }
@@ -131,14 +131,14 @@ extern "C" int sub_1402d3190(QFull* query /* src: GUESS (medium) */, Struct_1402
                     float distA = floatMax;  // src: GUESS (medium)
                     float radiusA2 = query->ra;  // src: GUESS (medium)
                     if (radiusA2 != floatMax) {
-                        float tA = TESObjectREFR_GetDistanceFromPoint(refPtr->unk00, query->pa);  // src: GUESS (low)
+                        float tA = TESObjectREFR_GetDistanceFromPoint(refPtr->ref, query->pa);  // src: GUESS (low)
                         distA = radiusA2 - tA;
                         if (floatMax <= distA) distA = floatMax;
                     }
                     float radiusB = query->rb;  // src: GUESS (medium)
                     float distB = distA;  // src: GUESS (medium)
                     if (radiusB != floatMax && radiusB != radiusA2) {
-                        float tB = TESObjectREFR_GetDistanceFromPoint(refPtr->unk00, query->pb);  // src: GUESS (low)
+                        float tB = TESObjectREFR_GetDistanceFromPoint(refPtr->ref, query->pb);  // src: GUESS (low)
                         distB = radiusB - tB;
                         if (distA <= distB) distB = distA;
                     }

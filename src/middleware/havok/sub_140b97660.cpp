@@ -7,16 +7,16 @@ namespace {
 // Struct_140b97660_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b97660_self {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* planes;                        // 38  src: GUESS (low)
     int index;                          // 40  src: GUESS (low)
-    unsigned int unk44;                 // 44
+    unsigned int planeCapacity;                 // 44  src: GUESS (low)
     unsigned char _pad_48[0x74];
-    char unkBC;  // BC
+    char hasFoundTarget;  // BC  src: GUESS (low)
     unsigned char _pad_BD[0x7];
-    char unkC4;  // C4
+    char hasTargetPlane;  // C4  src: GUESS (low)
     unsigned char _pad_C5[0x3];
-    int unkC8;                          // C8
-    char unkCC;                         // CC
+    int targetPlane;                          // C8  src: GUESS (low)
+    char isTargetActive;                         // CC  src: GUESS (low)
     unsigned char _pad_CD[0x3];
 };
 static_assert(sizeof(Struct_140b97660_self) == 0xD0, "Struct_140b97660_self layout");
@@ -35,7 +35,7 @@ extern "C" int* sub_140b97660(Struct_140b97660_self* self, int v) {
     bool bpl;
     unsigned cap;
 
-    result = (int*)self->unk38;
+    result = (int*)self->planes;
     n = self->index;
     if (n > 0) {
         int r8 = 0;
@@ -53,19 +53,19 @@ extern "C" int* sub_140b97660(Struct_140b97660_self* self, int v) {
     if (found && r9 != -1)
         goto tail;
 
-    al = self->unkC4;
-    bpl = al && (v == self->unkC8);
+    al = self->hasTargetPlane;
+    bpl = al && (v == self->targetPlane);
     if (!al || bpl) {
         hkpMoppKDopGeometriesVirtualMachine_pushKDop(self, 1, v);
         {
-            char bc = (self->unkBC != 0) || bpl;
-            self->unkBC = bc;
+            char bc = (self->hasFoundTarget != 0) || bpl;
+            self->hasFoundTarget = bc;
         }
     }
-    cap = self->unk44 & 0x3fffffffu;
+    cap = self->planeCapacity & 0x3fffffffu;
     if ((unsigned int)self->index == cap)
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &self->unk38, 4);
-    result = (int*)self->unk38;
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &self->planes, 4);
+    result = (int*)self->planes;
     {
         int idx = self->index;
         result[idx] = v;
@@ -73,7 +73,7 @@ extern "C" int* sub_140b97660(Struct_140b97660_self* self, int v) {
     }
 
 tail:
-    if (self->unkBC != 0)
-        self->unkCC = 1;
+    if (self->hasFoundTarget != 0)
+        self->isTargetActive = 1;
     return result;
 }

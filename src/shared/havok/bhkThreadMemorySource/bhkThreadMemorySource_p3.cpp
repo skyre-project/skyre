@@ -38,7 +38,7 @@ namespace {
 // Struct_1410e2300_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1410e2300_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -174,10 +174,10 @@ namespace {
 // Struct_1410e2300_row: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e2300_row {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* currentPage;                        // 08  src: GUESS (low)
+    int totalElemCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int pageBytes;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410e2300_row) == 0x20, "Struct_1410e2300_row layout");
@@ -187,7 +187,7 @@ namespace {
 // Struct_1410e2300_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e2300_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e2300_unk00) == 0x10, "Struct_1410e2300_unk00 layout");
 }
@@ -324,11 +324,11 @@ struct Opaque_1410e3b80_bins;
 namespace {
 // Struct_1410e2300_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e2300_cur {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long prev;           // 00  src: GUESS (medium)
+    unsigned long long next;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short totalElem;               // 18  src: GUESS (medium)
+    unsigned short freeElem;               // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410e2300_cur) == 0x20, "Struct_1410e2300_cur layout");
@@ -483,10 +483,10 @@ namespace {
 // Struct_1410e4800_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e4800_list {
     long long pageList;                 // 00  // src: FO4_PDB (confidence: high) (bhkThreadMemorySource::Row::pPageList)
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long currentPage;                    // 08  src: GUESS (low)
+    int totalElemCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int pageBytes;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410e4800_list) == 0x20, "Struct_1410e4800_list layout");
@@ -494,7 +494,7 @@ static_assert(sizeof(Struct_1410e4800_list) == 0x20, "Struct_1410e4800_list layo
 namespace {
 // Struct_1410e4800_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e4800_node {
-    long long unk00;                    // 00
+    long long left;                    // 00  src: GUESS (medium)
     long long right;                    // 08  // src: FO4_PDB (confidence: high) (bhkThreadMemorySource::BlockPage::pRight)
     unsigned char _pad_10[0x8];
     unsigned short totalElem;           // 18  // src: FO4_PDB (confidence: medium) (bhkThreadMemorySource::BlockPage::usTotalElem)
@@ -579,9 +579,9 @@ void bhkThreadMemorySource::AttemptMergeAndDecommit() {
                     unsigned long long* next;  // src: GUESS (low)
                     if (node == prev) {
                         node = nullptr;
-                        next = (unsigned long long*)victim->unk08;
+                        next = (unsigned long long*)victim->next;
                     } else {
-                        next = (unsigned long long*)((Struct_1410e2300_cur*)node)->unk08;
+                        next = (unsigned long long*)((Struct_1410e2300_cur*)node)->next;
                         node = next;
                         if (cur != head)
                             prev = head;
@@ -589,24 +589,24 @@ void bhkThreadMemorySource::AttemptMergeAndDecommit() {
                     }
                     if (next == (unsigned long long*)victim) {
                         *(unsigned long long**)row = nullptr;
-                        row->unk08 = nullptr;
+                        row->currentPage = nullptr;
                     } else {
-                        if ((unsigned long long*)victim == (unsigned long long*)row->unk08)
-                            row->unk08 = nullptr;
+                        if ((unsigned long long*)victim == (unsigned long long*)row->currentPage)
+                            row->currentPage = nullptr;
                         if ((unsigned long long*)victim == *(unsigned long long**)row)
                             *(unsigned long long**)row = next;
-                        *next = victim->unk00;
-                        ((Struct_1410e2300_unk00*)victim->unk00)->unk08 = (unsigned long long)next;
+                        *next = victim->prev;
+                        ((Struct_1410e2300_unk00*)victim->prev)->next = (unsigned long long)next;
                     }
-                    victim->unk08 = 0;
-                    victim->unk00 = 0;
-                    row->unk10 -= victim->unk18;
-                    row->unk18 -= 0x2000;
+                    victim->next = 0;
+                    victim->prev = 0;
+                    row->totalElemCount -= victim->totalElem;
+                    row->pageBytes -= 0x2000;
                     // return the victim block to its mega page, base = 2 MiB-aligned block start
                     this->FreeBlockPage((char*)victim, (char*)((unsigned long long)this->allocBase +
                                                                (((unsigned long long)cur - (unsigned long long)this->allocBase) & 0xFFFFFFFFFFE00000ULL)));
                 } else {
-                    node = (unsigned long long*)((Struct_1410e2300_node*)node)->unk08;
+                    node = (unsigned long long*)((Struct_1410e2300_node*)node)->next;
                 }
             } while (node && node != head);
         }
@@ -1454,10 +1454,10 @@ void bhkThreadMemorySource::ClearFullPages(void* list__p) {
         do {
             __int64 start = (__int64)node;  // src: GUESS (low) (node at loop entry)
             if (node->freeElem == node->totalElem) {
-                __int64 next = node->unk00;  // src: GUESS (medium) (forward link)
+                __int64 next = node->left;  // src: GUESS (medium) (forward link)
                 Struct_1410e4800_node* unlinked = node;  // src: GUESS (medium) (node being removed)
                 __int64 after = node->right;  // src: GUESS (medium) (+8 link)
-                if ((__int64)node == node->unk00) {
+                if ((__int64)node == node->left) {
                     node = 0;
                 } else {
                     node = (Struct_1410e4800_node*)node->right;
@@ -1467,20 +1467,20 @@ void bhkThreadMemorySource::ClearFullPages(void* list__p) {
                 }
                 if (after == (__int64)unlinked) {
                     list->pageList = 0;
-                    list->unk08 = 0;
+                    list->currentPage = 0;
                 } else {
-                    if ((__int64)unlinked == list->unk08)
-                        list->unk08 = 0;
+                    if ((__int64)unlinked == list->currentPage)
+                        list->currentPage = 0;
                     if ((__int64)unlinked == list->pageList)
                         list->pageList = after;
-                    *(__int64*)after = unlinked->unk00;
-                    ((Struct_1410e4800_unk00*)unlinked->unk00)->right = after;
+                    *(__int64*)after = unlinked->left;
+                    ((Struct_1410e4800_unk00*)unlinked->left)->right = after;
                 }
                 int rowCount = unlinked->totalElem;  // src: GUESS (medium) (word at +0x18 is a count)
                 unlinked->right = 0;
-                unlinked->unk00 = 0;
-                list->unk10 -= rowCount;
-                list->unk18 -= 0x2000;
+                unlinked->left = 0;
+                list->totalElemCount -= rowCount;
+                list->pageBytes -= 0x2000;
                 this->FreeBlockPage((char*)unlinked, this->allocBase +
                                                          (((__int64)unlinked - (__int64)this->allocBase) & 0xFFFFFFFFFFE00000ULL));
             } else {

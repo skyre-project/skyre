@@ -318,7 +318,7 @@ struct Struct_141578590_list {
     unsigned char _pad_0[0x18];
     void* geomList;                        // 18
     void* wrapper;                        // 20  src: GUESS (low)
-    int unk28;                          // 28
+    int geomCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_141578590_list) == 0x30, "Struct_141578590_list layout");
@@ -327,7 +327,7 @@ namespace {
 // Struct_141578590_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141578590_node {
     Struct_141578590_unk00* unk00;                        // 00
-    long unk08;                         // 08
+    long refCount;                         // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10C];
     void* children;                       // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
@@ -339,9 +339,9 @@ static_assert(sizeof(Struct_141578590_node) == 0x128, "Struct_141578590_node lay
 namespace {
 // Struct_141578590_wrapper: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141578590_wrapper {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* wrapper;                        // 08  src: GUESS (medium)
-    void* unk10;                        // 10
+    void* geometry;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141578590_wrapper) == 0x18, "Struct_141578590_wrapper layout");
 }
@@ -782,29 +782,29 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
   void* result;  // src: GUESS (low)
   if ((*(void* (**)(void*))(node->unk00)->unk38)(node)) {
     // Take a reference on the node while it is wrapped.
-    _InterlockedIncrement(&node->unk08);
+    _InterlockedIncrement(&node->refCount);
     // One-time init of the memory manager singleton.
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
       MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     Struct_141578590_wrapper* wrapper = (Struct_141578590_wrapper*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
     if (wrapper) {
-      wrapper->unk00 = 0;
+      wrapper->next = 0;
       wrapper->wrapper = 0;
-      wrapper->unk10 = 0;
+      wrapper->geometry = 0;
     } else {
       wrapper = 0;
     }
-    NiRefObject* oldNode = (NiRefObject*)wrapper->unk10;  // src: GUESS (medium)
+    NiRefObject* oldNode = (NiRefObject*)wrapper->geometry;  // src: GUESS (medium)
     if (((char*)oldNode) != (char*)node) {
-      _InterlockedIncrement(&node->unk08);
-      wrapper->unk10 = node;
+      _InterlockedIncrement(&node->refCount);
+      wrapper->geometry = node;
       if (oldNode) {
         // Drop the reference held on the previous node; destroy it on last release.
         if (_InterlockedExchangeAdd((volatile long*)&oldNode->_refCount, -1) == 1)
           oldNode->DeleteThis();
       }
     }
-    wrapper->unk00 = 0;
+    wrapper->next = 0;
     wrapper->wrapper = list->wrapper;
     result = list->wrapper;
     if (result)
@@ -812,9 +812,9 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
     else
       list->geomList = wrapper;
     list->wrapper = wrapper;
-    ++list->unk28;
+    ++list->geomCount;
     // Release the temporary reference taken above; destroy the node on last release.
-    if (_InterlockedExchangeAdd(&node->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd(&node->refCount, -1) == 1)
       result = ((void * (*)(void *))(*(const NiRefObject_vtbl**)node)->DeleteThis)(node);
   } else {
     result = (*(void* (**)(void*))(node->unk00)->unk18)(node);

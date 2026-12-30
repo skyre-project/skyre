@@ -9,7 +9,7 @@ namespace {
 // Struct_140e48480_probe: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e48480_probe {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char nameLength[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e48480_probe) == 0x38, "Struct_140e48480_probe layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140e48480_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e48480_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e48480_refObj) == 0xC, "Struct_140e48480_refObj layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_140e48480_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e48480_dst {
     unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
-    unsigned char unk30;                // 30
+    long long image;                    // 28  src: GUESS (low)
+    unsigned char nameLength;                // 30  src: GUESS (medium)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_140e48480_dst) == 0x38, "Struct_140e48480_dst layout");
@@ -42,12 +42,12 @@ long long Scaleform__Render__Text__DocView__ImageSubstitutor::AddImageDesc(void*
     Struct_140d90780* arr /* src: GUESS (medium) */ = (Struct_140d90780*)this;
     Struct_140e48480_dst* entry /* src: GUESS (medium) */ = (Struct_140e48480_dst*)entry__p;
     // Look up the key first; a non-zero result means it is already present, so nothing is inserted.
-    long long ret = Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(arr, entry, entry->unk30, 0);  // src: GUESS (low)
+    long long ret = Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(arr, entry, entry->nameLength, 0);  // src: GUESS (low)
     if (!ret) {
         long long count = arr->unk08;
         long long oldCount = count;
         unsigned long long low = 0;
-        unsigned long long len2 = entry->unk30;
+        unsigned long long len2 = entry->nameLength;
         // Binary search for the insertion index in the sorted array.
         if (count > 0) {
             long long base = arr->unk00;
@@ -56,7 +56,7 @@ long long Scaleform__Render__Text__DocView__ImageSubstitutor::AddImageDesc(void*
                 s64 half = count >> 1;
                 unsigned long long mid = half + low;
                 unsigned short* probe = (unsigned short*)(base + 0x38 * mid);  // src: GUESS (medium)
-                unsigned long long rem1 = *((unsigned char*)((Struct_140e48480_probe*)probe)->unk30);
+                unsigned long long rem1 = *((unsigned char*)((Struct_140e48480_probe*)probe)->nameLength);
                 int cmp = rem1;
                 if (len2) {
                     long long diff = (long long)entry - (long long)probe;
@@ -96,14 +96,14 @@ long long Scaleform__Render__Text__DocView__ImageSubstitutor::AddImageDesc(void*
         Struct_140e48480_dst* dst = (Struct_140e48480_dst*)((long long)arr->unk00 + 0x38 * low);
         memcpy(dst, entry, 0x28);
         // Entry holds a refcounted object at +0x28; the copy takes its own reference.
-        Struct_140e48480_refObj* refObj = (Struct_140e48480_refObj*)entry->unk28;
+        Struct_140e48480_refObj* refObj = (Struct_140e48480_refObj*)entry->image;
         if (refObj) {
-            ++refObj->unk08;
-            refObj = (Struct_140e48480_refObj*)entry->unk28;
+            ++refObj->refCount;
+            refObj = (Struct_140e48480_refObj*)entry->image;
         }
-        dst->unk28 = (long long)refObj;
-        ret = entry->unk30;
-        dst->unk30 = ret;
+        dst->image = (long long)refObj;
+        ret = entry->nameLength;
+        dst->nameLength = ret;
     }
     return ret;  // src: GUESS (low)
 }

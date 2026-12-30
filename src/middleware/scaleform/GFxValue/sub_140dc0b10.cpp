@@ -10,7 +10,7 @@ namespace {
 // Struct_140dc0b10_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0b10_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc0b10_v15) == 0x18, "Struct_140dc0b10_v15 layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_140dc0b10_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc0b10_v17 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dc0b10_v17) == 0x18, "Struct_140dc0b10_v17 layout");
@@ -30,12 +30,12 @@ namespace {
 // Struct_140dc0b10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc0b10_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    long long unk10;                    // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    unsigned char unk20;                // 20
+    int mouseIndex;                          // 08  src: GUESS (medium)
+    int eventName;                          // 0C  src: GUESS (medium)
+    long long targetName;                    // 10  src: GUESS (medium)
+    int button;                          // 18  src: GUESS (medium)
+    int wheelDelta;                          // 1C  src: GUESS (medium)
+    unsigned char isDoubleClick;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140dc0b10_a1) == 0x28, "Struct_140dc0b10_a1 layout");
@@ -66,7 +66,7 @@ extern "C" void sub_140dc0b10(Struct_140dc0b10_a1* self, GASEnvironment* environ
     char eventMethod[32];
     Guard g;
     GASValue_ctor_0baa0((unsigned char*)eventMethod, method);
-    int remaining = GASMouseCtorFunction_PushListenersParams(environment, self->unk08, self->unk0C, eventMethod, self->unk10, self->unk18, self->unk1C, self->unk20);
+    int remaining = GASMouseCtorFunction_PushListenersParams(environment, self->mouseIndex, self->eventName, eventMethod, self->targetName, self->button, self->wheelDelta, self->isDoubleClick);
     GASValue_dtor(eventMethod);
     if (remaining >= 0) {
         long long stackBytes = (long long)(void*)environment->Stack - (long long)(int64_t)environment->Stack_pPageStart;
@@ -89,9 +89,9 @@ extern "C" void sub_140dc0b10(Struct_140dc0b10_a1* self, GASEnvironment* environ
         if ((g.flag & 2) == 0) {
             Struct_140dc0b10_v15* lo = (Struct_140dc0b10_v15*)g.lo;
             if (lo) {
-                int unk10 = lo->unk10;
+                int unk10 = lo->refCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    lo->unk10 = unk10 - 1;
+                    lo->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)lo);
                     flag = g.flag;
                 }
@@ -101,9 +101,9 @@ extern "C" void sub_140dc0b10(Struct_140dc0b10_a1* self, GASEnvironment* environ
         if ((flag & 1) == 0) {
             Struct_140dc0b10_v17* hi = (Struct_140dc0b10_v17*)g.hi;
             if (hi) {
-                int unk10 = hi->unk10;
+                int unk10 = hi->refCount;
                 if ((unk10 & 0x3ffffff) != 0) {
-                    hi->unk10 = unk10 - 1;
+                    hi->refCount = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)hi);
                 }
             }

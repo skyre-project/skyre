@@ -7,9 +7,9 @@ namespace {
 // Struct_1412836a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412836a0_v4 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    void* callable;                        // 08  src: GUESS (medium)
+    void* destroyFn;                        // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
     unsigned long long unk88;           // 88
@@ -43,7 +43,7 @@ extern "C" void** sub_1412836a0(void** source /* src: GUESS (medium) */, void** 
     void* unk08;
     unsigned char cleanupFlags;
     if (callable) {
-        curB1 = (void**)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)callable + 0x10))(callable, b2, &newCallback->unk18, 0x60, 0);
+        curB1 = (void**)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)callable + 0x10))(callable, b2, &newCallback->inlineStorage, 0x60, 0);
         cleanupFlags = 4;
         unk08 = *curB1;
     } else {
@@ -52,8 +52,8 @@ extern "C" void** sub_1412836a0(void** source /* src: GUESS (medium) */, void** 
         cleanupFlags = 8;
         unk08 = nullptr;
     }
-    newCallback->unk08 = unk08;
-    newCallback->unk10 = curB1[1];
+    newCallback->callable = unk08;
+    newCallback->destroyFn = curB1[1];
     curB1[0] = nullptr;
     curB1[1] = nullptr;
     if ((cleanupFlags & 8) != 0) {

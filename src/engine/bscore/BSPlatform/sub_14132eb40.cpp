@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14132eb40_platform) == 0xF0, "Struct_14132eb40_platf
 // Struct_14132eb40_self: the owner; src: SHAPE (unk<offset>)
 struct Struct_14132eb40_self {
     unsigned char _pad_0[0x8];
-    Struct_14132eb40_platform* unk08;  // 08
+    Struct_14132eb40_platform* bethesdaPlatform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14132eb40_self) == 0x10, "Struct_14132eb40_self layout");
 
@@ -188,7 +188,7 @@ extern "C" unsigned long long sub_14132eb40(Struct_14132eb40_self* self /* src: 
                                             bool flag /* src: GUESS (medium) */,
                                             Struct_14132eb40_function* onDone /* src: GUESS (high) */) {
     unsigned long long handle = ~0ull;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->bethesdaPlatform)) {
         Struct_14132eb40_params params;
         InitParams(params);
         bnet_Mods_SearchParams_SetDefaults(&params);
@@ -200,7 +200,7 @@ extern "C" unsigned long long sub_14132eb40(Struct_14132eb40_self* self /* src: 
         if (!params.unk3A1)
             params.unk3A1 = 1;
 
-        const char* platformName = self->unk08->unkE8;
+        const char* platformName = self->bethesdaPlatform->unkE8;
         const char* name = platformName ? platformName : str_Empty_19;
         CheckHasData(params);
         int value = params.unk30;

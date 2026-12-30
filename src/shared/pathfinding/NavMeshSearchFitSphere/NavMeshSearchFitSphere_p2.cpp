@@ -11,35 +11,35 @@
 namespace {
 // Struct_1404eb4a0_elems20_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1404eb4a0_elems20_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char triLocation[0x20];  // 00  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1404eb4a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404eb4a0_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned short unk10;               // 10
+    unsigned long long navmesh;           // 08  src: GUESS (medium)
+    unsigned short triangleIndex;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int x;                 // 18  src: GUESS (medium)
+    unsigned int y;                 // 1C  src: GUESS (medium)
+    unsigned int z;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // 28
+    unsigned long long payload;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* parent;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404eb4a0_node) == 0x40, "Struct_1404eb4a0_node layout");
 }
 namespace {
 // Struct_1404eb4a0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404eb4a0_rec {
-    unsigned long long unk00;           // 00
-    unsigned short unk08;               // 08
+    unsigned long long navmesh;           // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int x;                 // 10  src: GUESS (medium)
+    unsigned int y;                 // 14  src: GUESS (medium)
+    unsigned int z;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404eb4a0_rec) == 0x20, "Struct_1404eb4a0_rec layout");
@@ -82,7 +82,7 @@ void NavMeshSearchFitSphere::sub_1404eb4a0(void* node__p, clib::BSTArray<void>* 
         RetailHeapFn f((char*)elems8);
         BSTArrayBase_SetAllocSize(&elems8->size, &f, elems8->capacity, want, 8);
     }
-    void** nextLink = &node->unk38;  // src: GUESS (medium)
+    void** nextLink = &node->parent;  // src: GUESS (medium)
     if ((*nextLink)) {
         do {
             unsigned slot;  // src: GUESS (medium)
@@ -92,25 +92,25 @@ void NavMeshSearchFitSphere::sub_1404eb4a0(void* node__p, clib::BSTArray<void>* 
             }
             if (slot != 0xffffffffu) {
                 Struct_1404eb4a0_rec* rec = (Struct_1404eb4a0_rec*)&((Struct_1404eb4a0_elems20_el*)(*(char**)elems20))[(unsigned long long)slot];  // src: GUESS (medium)
-                rec->unk00 = node->unk08;
-                rec->unk08 = node->unk10;
-                rec->unk10 = node->unk18;
-                rec->unk14 = node->unk1C;
-                rec->unk18 = node->unk20;
+                rec->navmesh = node->navmesh;
+                rec->triangleIndex = node->triangleIndex;
+                rec->x = node->x;
+                rec->y = node->y;
+                rec->z = node->z;
             }
             {
                 RetailHeapFn f((char*)elems8);
                 slot = BSTArrayBase_AddUninitialized(&elems8->size, &f, elems8->capacity, 8);
             }
             if (slot != 0xffffffffu) {
-                ((unsigned long long*)(*(char**)elems8))[slot] = node->unk28;
+                ((unsigned long long*)(*(char**)elems8))[slot] = node->payload;
             }
             node = (Struct_1404eb4a0_node*)*nextLink;
-            nextLink = &node->unk38;
+            nextLink = &node->parent;
         } while ((char*)*nextLink);
         swapLo = 0;
     }
-    BSTArray_Add_ebf20(elems20, &node->unk08);
+    BSTArray_Add_ebf20(elems20, &node->navmesh);
     char scratch[16];
     unsigned n = elems20->size;
     if (n > 1) {

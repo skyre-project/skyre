@@ -73,9 +73,9 @@ namespace {
 // Struct_14028ffb0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028ffb0_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char refsMap[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char parentMap[0x30];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char ownRefsMap[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14028ffb0_owner) == 0x70, "Struct_14028ffb0_owner layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_14028ffb0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028ffb0_m {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int parentKey;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028ffb0_m) == 0x8, "Struct_14028ffb0_m layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_14028ffb0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028ffb0_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* idArray;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028ffb0_node) == 0x10, "Struct_14028ffb0_node layout");
 }
@@ -311,8 +311,8 @@ unsigned* BGSLargeRefData::LoadChunk(TESFile* file /* src: GUESS (high) */) {
                 if (count <= (unsigned)(n - 2) >> 1) {
                     unsigned* pairs = payload + 2;  // src: GUESS (high)
                     // ---- map 1 (((Struct_14028ffb0_owner*)this)+8): key -> ids ----
-                    Struct_14028ffb0_node* node = (Struct_14028ffb0_node*)findNode24((char*)&((Struct_14028ffb0_owner*)this)->unk08, key);
-                    unsigned* old = node ? (unsigned int*)node->unk08 : 0;  // src: GUESS (medium)
+                    Struct_14028ffb0_node* node = (Struct_14028ffb0_node*)findNode24((char*)&((Struct_14028ffb0_owner*)this)->refsMap, key);
+                    unsigned* old = node ? (unsigned int*)node->idArray : 0;  // src: GUESS (medium)
                     if (old) {
                         ScrapArr extra(count);
                         for (unsigned i = 0; i < count; i++) {
@@ -329,16 +329,16 @@ unsigned* BGSLargeRefData::LoadChunk(TESFile* file /* src: GUESS (high) */) {
                             bool ins = true;
                             if (p[1] == key) {
                                 ins = false;
-                                Struct_14028ffb0_m* m = (Struct_14028ffb0_m*)findNode16((char*)&((Struct_14028ffb0_owner*)this)->unk38, p[0]);
-                                if (m && p[1] != m->unk04) ins = true;
+                                Struct_14028ffb0_m* m = (Struct_14028ffb0_m*)findNode16((char*)&((Struct_14028ffb0_owner*)this)->parentMap, p[0]);
+                                if (m && p[1] != m->parentKey) ins = true;
                             }
-                            if (ins) BSTScatterTable_int_int_InsertOrAssign((char*)&((Struct_14028ffb0_owner*)this)->unk38, p, p + 1);
+                            if (ins) BSTScatterTable_int_int_InsertOrAssign((char*)&((Struct_14028ffb0_owner*)this)->parentMap, p, p + 1);
                         }
                         if (extra.size) {
                             unsigned total = extra.size + *old;  // src: GUESS (medium)
                             unsigned* na = (unsigned*)MemoryManager_Allocate_0ba30(arrBytes(total));  // src: GUESS (medium)
                             *na = total;
-                            BSTScatterTable_Insert_932d0((char*)&((Struct_14028ffb0_owner*)this)->unk08, &val, (unsigned long long*)&na);
+                            BSTScatterTable_Insert_932d0((char*)&((Struct_14028ffb0_owner*)this)->refsMap, &val, (unsigned long long*)&na);
                             for (unsigned k = 0; k < extra.size; k++)
                                 na[k + 1] = extra.data[k];
                             crt_memcpy_s_0c240(&na[extra.size + 1], 4ull * total, old + 1, 4ull * *old);
@@ -347,17 +347,17 @@ unsigned* BGSLargeRefData::LoadChunk(TESFile* file /* src: GUESS (high) */) {
                     } else {
                         unsigned* na = (unsigned*)MemoryManager_Allocate_0ba30(arrBytes(count));  // src: GUESS (medium)
                         *na = count;
-                        BSTScatterTable_Insert_932d0((char*)&((Struct_14028ffb0_owner*)this)->unk08, &val, (unsigned long long*)&na);
+                        BSTScatterTable_Insert_932d0((char*)&((Struct_14028ffb0_owner*)this)->refsMap, &val, (unsigned long long*)&na);
                         for (unsigned i = 0; i < count; i++) {
                             unsigned* p = pairs + 2 * i;
                             TESForm_AddCompileIndex(p, file);
                             na[i + 1] = p[0];
-                            if (p[1] != key) BSTScatterTable_int_int_InsertOrAssign((char*)&((Struct_14028ffb0_owner*)this)->unk38, p, p + 1);
+                            if (p[1] != key) BSTScatterTable_int_int_InsertOrAssign((char*)&((Struct_14028ffb0_owner*)this)->parentMap, p, p + 1);
                         }
                     }
                     // ---- map 3 (((Struct_14028ffb0_owner*)this)+0x68): key -> ids whose parent == key ----
-                    Struct_14028ffb0_node* node3 = (Struct_14028ffb0_node*)findNode24((char*)&((Struct_14028ffb0_owner*)this)->unk68, key);
-                    unsigned* old3 = node3 ? (unsigned int*)node3->unk08 : 0;  // src: GUESS (medium)
+                    Struct_14028ffb0_node* node3 = (Struct_14028ffb0_node*)findNode24((char*)&((Struct_14028ffb0_owner*)this)->ownRefsMap, key);
+                    unsigned* old3 = node3 ? (unsigned int*)node3->idArray : 0;  // src: GUESS (medium)
                     if (old3) {
                         ScrapArr extra;
                         extra.reserve(count);
@@ -379,7 +379,7 @@ unsigned* BGSLargeRefData::LoadChunk(TESFile* file /* src: GUESS (high) */) {
                             unsigned total = extra.size + *old3;  // src: GUESS (medium)
                             unsigned* na = (unsigned*)mmAlloc(arrBytes(total));  // src: GUESS (medium)
                             *na = total;
-                            BSTScatterTable_Insert_932d0((char*)&((Struct_14028ffb0_owner*)this)->unk68, &val, (unsigned long long*)&na);
+                            BSTScatterTable_Insert_932d0((char*)&((Struct_14028ffb0_owner*)this)->ownRefsMap, &val, (unsigned long long*)&na);
                             for (unsigned k = 0; k < extra.size; k++)
                                 na[k + 1] = extra.data[k];
                             crt_memcpy_s_0c240(&na[extra.size + 1], 4ull * total, old3 + 1, 4ull * *old3);
@@ -400,7 +400,7 @@ unsigned* BGSLargeRefData::LoadChunk(TESFile* file /* src: GUESS (high) */) {
                         unsigned total = extra.size;  // src: GUESS (medium)
                         unsigned* na = (unsigned*)mmAlloc(arrBytes(total));  // src: GUESS (medium)
                         *na = total;
-                        BSTScatterTable_Insert_932d0((char*)&((Struct_14028ffb0_owner*)this)->unk68, &val, (unsigned long long*)&na);
+                        BSTScatterTable_Insert_932d0((char*)&((Struct_14028ffb0_owner*)this)->ownRefsMap, &val, (unsigned long long*)&na);
                         for (unsigned k = 0; k < total; k++)
                             na[k + 1] = extra.data[k];
                     }

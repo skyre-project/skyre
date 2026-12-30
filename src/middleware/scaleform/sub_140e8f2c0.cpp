@@ -8,24 +8,24 @@
 namespace {
 // Struct_140e8f2c0_p19_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e8f2c0_p19_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e8f2c0_p18_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e8f2c0_p18_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e8f2c0_edgePage: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e8f2c0_edgePage {
-    unsigned char unk00[0x10];          // 00
-    unsigned long long unk10;           // 10
+    unsigned char segment[0x10];          // 00  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140e8f2c0_lastEdgeIndex_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e8f2c0_lastEdgeIndex_el {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 extern "C" void GArrayPagedBase_allocatePage_8ed20(void* vec, unsigned long long idx);  // 140e8ed20
@@ -78,10 +78,10 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
             r.b = start;
             char* startPage = t[(unsigned long long)old >> 10];
             char* endPage = t[(unsigned long long)start >> 10];
-            float fx = ARRAY_ELEMENT(Struct_140e8f2c0_p19_el, endPage, (start & 0x3ff))->unk00;
-            float fy = ARRAY_ELEMENT(Struct_140e8f2c0_p19_el, endPage, (start & 0x3ff))->unk04;
-            float ax = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, startPage, (old & 0x3ff))->unk00;
-            float ay = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, startPage, (old & 0x3ff))->unk04;
+            float fx = ARRAY_ELEMENT(Struct_140e8f2c0_p19_el, endPage, (start & 0x3ff))->x;
+            float fy = ARRAY_ELEMENT(Struct_140e8f2c0_p19_el, endPage, (start & 0x3ff))->y;
+            float ax = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, startPage, (old & 0x3ff))->x;
+            float ay = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, startPage, (old & 0x3ff))->y;
             float dy = fy - ay;
             unsigned long long unk00 = unk98->unk00;
             unsigned long long pageIndex = unk00 >> 10;
@@ -92,12 +92,12 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
             }
             unsigned long long wordOffset = 3 * (unk00 & 0x3ff);
             char* edgePage = ((char**)unk98->unk18)[pageIndex];
-            *(Rec24*)&((Struct_140e8f2c0_edgePage*)(&((unsigned long long*)edgePage)[wordOffset]))->unk00[0] = r;
-            ((Struct_140e8f2c0_edgePage*)(&((unsigned long long*)edgePage)[wordOffset]))->unk10 = 0;
+            *(Rec24*)&((Struct_140e8f2c0_edgePage*)(&((unsigned long long*)edgePage)[wordOffset]))->segment[0] = r;
+            ((Struct_140e8f2c0_edgePage*)(&((unsigned long long*)edgePage)[wordOffset]))->next = 0;
             unsigned long long lastEdgeIndex = (unk98->unk00)++;
             if (index) {
                 char** ch = (char**)self->unkB0;
-                ARRAY_ELEMENT(Struct_140e8f2c0_lastEdgeIndex_el, (ch[(lastEdgeIndex - 1) >> 10]), ((unsigned)(lastEdgeIndex - 1) & 0x3ff))->unk10 =
+                ARRAY_ELEMENT(Struct_140e8f2c0_lastEdgeIndex_el, (ch[(lastEdgeIndex - 1) >> 10]), ((unsigned)(lastEdgeIndex - 1) & 0x3ff))->next =
                     (unsigned long long)(ch[lastEdgeIndex >> 10] + 0x18 * (lastEdgeIndex & 0x3ff));
             }
             ++index;

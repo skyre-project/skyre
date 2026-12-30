@@ -5,12 +5,12 @@
 namespace {
 // Struct_140ea4520_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea4520_v {
-    unsigned short unk00;  // 00
+    unsigned short reportHeader;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x2];
     unsigned short unk04;               // 04
-    unsigned char unk06[0x1];           // 06  src: SHAPE (embedded object: address only)
-    unsigned char unk07[0x1];           // 07  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char ledRed[0x1];           // 06  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char ledGreen[0x1];           // 07  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char ledBlue[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea4520_v) == 0x10, "Struct_140ea4520_v layout");
 }
@@ -18,14 +18,14 @@ static_assert(sizeof(Struct_140ea4520_v) == 0x10, "Struct_140ea4520_v layout");
 namespace {
 // Struct_140ea4520_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea4520_a1 {
-    unsigned char unk00;  // 00
+    unsigned char isConnected;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int deviceHandle;                 // 08  src: GUESS (medium)
+    unsigned int userId;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x23A0];
-    unsigned char unk23B0;              // 23B0
-    unsigned char unk23B1;              // 23B1
-    unsigned char unk23B2;              // 23B2
+    unsigned char lightBarRed;              // 23B0  src: GUESS (medium)
+    unsigned char lightBarGreen;              // 23B1  src: GUESS (medium)
+    unsigned char lightBarBlue;              // 23B2  src: GUESS (medium)
     unsigned char _pad_23B3[0x5];
 };
 static_assert(sizeof(Struct_140ea4520_a1) == 0x23B8, "Struct_140ea4520_a1 layout");
@@ -34,24 +34,24 @@ extern "C" long long scePad_WriteOutputReport(unsigned int, void*, unsigned int)
 
 extern "C" void sub_140ea4520(Struct_140ea4520_a1* padState /* src: GUESS (medium) */) {
     unsigned long long v[4];
-    if (padState->unk00 == 1) {
+    if (padState->isConnected == 1) {
         v[0] = 0;
         v[1] = 0;
         v[2] = 0;
         v[3] = 0;
-        ((Struct_140ea4520_v*)v)->unk00 = 0x105;
+        ((Struct_140ea4520_v*)v)->reportHeader = 0x105;
         ((Struct_140ea4520_v*)v)->unk04 = 0;
-        scePad_WriteOutputReport(padState->unk08, v, 0x20);
+        scePad_WriteOutputReport(padState->deviceHandle, v, 0x20);
     }
-    if (padState->unk0C != 0 && padState->unk00 == 1) {
+    if (padState->userId != 0 && padState->isConnected == 1) {
         v[0] = 0;
         v[1] = 0;
         v[2] = 0;
         v[3] = 0;
-        *((unsigned char*)((Struct_140ea4520_v*)v)->unk06) = padState->unk23B0;
-        *((unsigned char*)((Struct_140ea4520_v*)v)->unk07) = padState->unk23B1;
-        *((unsigned char*)((Struct_140ea4520_v*)v)->unk08) = padState->unk23B2;
-        ((Struct_140ea4520_v*)v)->unk00 = 0x205;
-        scePad_WriteOutputReport(padState->unk08, v, 0x20);
+        *((unsigned char*)((Struct_140ea4520_v*)v)->ledRed) = padState->lightBarRed;
+        *((unsigned char*)((Struct_140ea4520_v*)v)->ledGreen) = padState->lightBarGreen;
+        *((unsigned char*)((Struct_140ea4520_v*)v)->ledBlue) = padState->lightBarBlue;
+        ((Struct_140ea4520_v*)v)->reportHeader = 0x205;
+        scePad_WriteOutputReport(padState->deviceHandle, v, 0x20);
     }
 }

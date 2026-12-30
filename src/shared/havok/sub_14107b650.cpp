@@ -10,10 +10,10 @@
 namespace {
 // Struct_14107b650_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107b650_rec {
-    short unk00;                        // 00
+    short boneIndexA;                        // 00  src: GUESS (medium)
     short idxB;                        // 02  src: GUESS (low)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107b650_rec) == 0x18, "Struct_14107b650_rec layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14107b650_boneB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107b650_boneB {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isTranslationLocked;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14107b650_boneB) == 0x10, "Struct_14107b650_boneB layout");
@@ -48,7 +48,7 @@ namespace {
 // Struct_14107b650_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107b650_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* rigidBody;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107b650_entry) == 0x20, "Struct_14107b650_entry layout");
 }
@@ -84,10 +84,10 @@ namespace {
 // Struct_14107b650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107b650_self {
     unsigned char _pad_0[0x10];
-    Struct_14107b650_self_unk10* unk10;  // 10
-    Struct_14107b650_self_unk18* unk18;  // 18
-    void* unk20;                         // 20
-    int unk28;                           // 28
+    Struct_14107b650_self_unk10* skeletonA;  // 10  src: GUESS (low)
+    Struct_14107b650_self_unk18* skeletonB;  // 18  src: GUESS (low)
+    void* mappings;                         // 20  src: GUESS (medium)
+    int mappingCount;                           // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14107b650_self) == 0x30, "Struct_14107b650_self layout");
@@ -113,14 +113,14 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
     unsigned char anyFailed = 0;  // src: GUESS (medium)
     int i = 0;  // src: GUESS (high)
     failFlag = 0;
-    if (self->unk28 > 0) {
+    if (self->mappingCount > 0) {
         s64 recOffset = 0;  // src: GUESS (high)
         do {
-            char* base = (char*)self->unk20;  // src: GUESS (medium)
+            char* base = (char*)self->mappings;  // src: GUESS (medium)
             Struct_14107b650_rec* rec = (Struct_14107b650_rec*)(base + recOffset);  // src: GUESS (medium)
-            Opaque_14107b650_boneA* boneA = (Opaque_14107b650_boneA*)(self->unk10->unk28 + 0x10 * (long long)rec->unk00);  // src: GUESS (medium)
+            Opaque_14107b650_boneA* boneA = (Opaque_14107b650_boneA*)(self->skeletonA->unk28 + 0x10 * (long long)rec->boneIndexA);  // src: GUESS (medium)
             int idxB = rec->idxB;  // src: GUESS (medium)
-            Struct_14107b650_boneB* boneB = (Struct_14107b650_boneB*)(self->unk18->unk28 + 0x10 * (long long)idxB);  // src: GUESS (medium)
+            Struct_14107b650_boneB* boneB = (Struct_14107b650_boneB*)(self->skeletonB->unk28 + 0x10 * (long long)idxB);  // src: GUESS (medium)
             long long mapped = ((int*)other->unk30)[(long long)idxB];  // src: GUESS (low)
             void* matched = 0;  // src: GUESS (medium)
             char* candidate = 0;  // src: GUESS (medium)
@@ -128,7 +128,7 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
             if ((int)mapped >= 0) {
                 Struct_14107b650_entry* entry = (Struct_14107b650_entry*)((char**)other->unk10)[mapped];  // src: GUESS (low)
                 if (entry) {
-                    candidate = (char*)entry->unk18;
+                    candidate = (char*)entry->rigidBody;
                     if (candidate) valid = true;
                 }
             }
@@ -149,9 +149,9 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
             } else {
                 matched = 0;
             }
-            if (boneB->unk08) {
+            if (boneB->isTranslationLocked) {
                 if (!matched) {
-                    __m128 prodSq = _mm_mul_ps(_mm_loadu_ps((float*)&rec->unk10), _mm_loadu_ps((float*)&rec->unk10));  // src: GUESS (medium)
+                    __m128 prodSq = _mm_mul_ps(_mm_loadu_ps((float*)&rec->translation), _mm_loadu_ps((float*)&rec->translation));  // src: GUESS (medium)
                     float partial = _mm_cvtss_f32(_mm_shuffle_ps(prodSq, prodSq, 0x55)) + _mm_cvtss_f32(prodSq);  // src: GUESS (medium)
                     __m128 sumVec = _mm_shuffle_ps(prodSq, prodSq, 0xAA);  // src: GUESS (medium)
                     sumVec = _mm_set_ss(_mm_cvtss_f32(sumVec) + partial);
@@ -183,7 +183,7 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
             }
             ++i;
             recOffset += 0x40;
-        } while (i < self->unk28);
+        } while (i < self->mappingCount);
     }
     return anyFailed;  // src: GUESS (low)
 }

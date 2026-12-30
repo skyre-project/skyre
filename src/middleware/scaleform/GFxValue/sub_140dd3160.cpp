@@ -11,7 +11,7 @@ namespace {
 // Struct_140dd3160_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd3160_o {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd3160_o) == 0x14, "Struct_140dd3160_o layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140dd3160_snode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd3160_snode {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd3160_snode) == 0x14, "Struct_140dd3160_snode layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140dd3160_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd3160_old {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd3160_old) == 0x14, "Struct_140dd3160_old layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140dd3160_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd3160_v17 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd3160_v17) == 0x14, "Struct_140dd3160_v17 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140dd3160_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd3160_v19 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd3160_v19) == 0x28, "Struct_140dd3160_v19 layout");
 }
@@ -173,13 +173,13 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* src /* src: GUESS (medi
                 size_t len = strlen(str);
                 Struct_140dd3160_snode* snode = (Struct_140dd3160_snode*)GASStringManager_CreateConstStringNode((char*)ctx.p[0x9F], str, len, 0);
                 keyObject = (unsigned long long*)snode;
-                ++snode->unk10;
+                ++snode->refCount;
 
                 (*(void(__fastcall**)(void**, Ctx*, unsigned long long**, ValOrPair*, int*))((char*)functionObject->objectInterfaceVtable + 0x50))(
                     &functionObject->objectInterfaceVtable, &ctx, &keyObject, &vp, &propertyFlags);
 
                 Obj* o = (Obj*)keyObject;
-                if (--((Struct_140dd3160_o*)o)->unk10 == 0)
+                if (--((Struct_140dd3160_o*)o)->refCount == 0)
                     GASStringNode_ReleaseNode(o);
 
                 GASValue_dtor((char*)&vp);
@@ -214,9 +214,9 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* src /* src: GUESS (medi
         }
         Struct_140dd3160_old* old = (Struct_140dd3160_old*)protoObject->pProto;
         if (old) {
-            int rc = old->unk10;
+            int rc = old->refCount;
             if ((rc & 0x3FFFFFF) != 0) {
-                old->unk10 = rc - 1;
+                old->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)old);
             }
         }
@@ -256,16 +256,16 @@ extern "C" GASFunctionRef* sub_140dd3160(GASFunctionRef* src /* src: GUESS (medi
 
     Struct_140dd3160_v17* registeredObject = (Struct_140dd3160_v17*)keyObject;
     if (registeredObject) {
-        int rc = registeredObject->unk10;
+        int rc = registeredObject->refCount;
         if ((rc & 0x3FFFFFF) != 0) {
-            registeredObject->unk10 = rc - 1;
+            registeredObject->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)registeredObject);
         }
     }
 
     Struct_140dd3160_v19* systemPackage = (Struct_140dd3160_v19*)context->SystemPackage;
     *(unsigned char*)&propertyFlags = 0;
-    long long packageVtable = systemPackage->unk20;
+    long long packageVtable = systemPackage->objectInterface;
     unsigned char* argValue = GASValue_ctor_0baa0((unsigned char*)&vp, src);
     (*(void(__fastcall**)(long long, Ctx*, long long*, unsigned char*, int*))(packageVtable + 0x50))(
         context->SystemPackage + 0x20, &ctx, (long long*)context + 0x18, argValue, &propertyFlags);

@@ -12,8 +12,8 @@ namespace {
 // Struct_1414016b0_a2_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414016b0_a2_3 {
     unsigned char _pad_0[0x2A0];
-    unsigned char unk2A0[0x38];         // 2A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2D8[0x8];          // 2D8  src: SHAPE (embedded object: address only)
+    unsigned char platformStats[0x38];         // 2A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char totalStats[0x8];          // 2D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414016b0_a2_3) == 0x2E0, "Struct_1414016b0_a2_3 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1414016b0_a2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414016b0_a2_2 {
     unsigned char _pad_0[0x2A0];
-    unsigned long long unk2A0;  // 2A0
+    unsigned long long platformStats;  // 2A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414016b0_a2_2) == 0x2A8, "Struct_1414016b0_a2_2 layout");
 }
@@ -41,8 +41,8 @@ namespace {
 // Struct_1414016b0_v8: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1414016b0_v8 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    char* key;                        // 08  src: GUESS (medium)
+    unsigned long long keyLength;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x30];
 };
 static_assert(sizeof(Struct_1414016b0_v8) == 0x48, "Struct_1414016b0_v8 layout");
@@ -52,8 +52,8 @@ namespace {
 // Struct_1414016b0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414016b0_v12 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
-    char* unk38;                        // 38
+    unsigned long long memberCount;           // 30  src: GUESS (medium)
+    char* members;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414016b0_v12) == 0x40, "Struct_1414016b0_v12 layout");
 }
@@ -114,12 +114,12 @@ extern "C" void sub_1414016b0(long long json /* src: GUESS (medium) */, Struct_1
     u.c.a1 = json;
     u.c.err = error;
     u.c.a4 = buf;
-    if (!ReadJsonObject_ec9a0(&u, "totals", (void*)bnet_Mods_ConvertStatsData, &(*(unsigned char(*)[8])((Struct_1414016b0_a2_3*)object)->unk2D8)))
+    if (!ReadJsonObject_ec9a0(&u, "totals", (void*)bnet_Mods_ConvertStatsData, &(*(unsigned char(*)[8])((Struct_1414016b0_a2_3*)object)->totalStats)))
         return;
     if (FindJsonMemberDefault((const void*)json, "platforms", &platformsNode))
         return;
-    Struct_1414016b0_v8* unk38 = (Struct_1414016b0_v8*)platformsNode->unk38;
-    char* recordsEnd = (char*)unk38 + 0x48 * platformsNode->unk30;
+    Struct_1414016b0_v8* unk38 = (Struct_1414016b0_v8*)platformsNode->members;
+    char* recordsEnd = (char*)unk38 + 0x48 * platformsNode->memberCount;
     if ((char*)unk38 == recordsEnd)
         return;
     for (;;) {
@@ -129,20 +129,20 @@ extern "C" void sub_1414016b0(long long json /* src: GUESS (medium) */, Struct_1
         s.cap = 0;
         s.local_buf[0] = 0;
         s.len = 0;
-        FixedString_Append_fb060(&s, unk38->unk08, unk38->unk10);
+        FixedString_Append_fb060(&s, unk38->key, unk38->keyLength);
         const char* key = s.local_buf;
         if (s.end != s.data)
             key = s.data;
         PlatformFromText(&u, key);
         if (u.r.found) {
             char* src = (char*)object + 0x38 * u.r.idx;
-            ((unsigned long long*)&object->unk2A0)[0] = ((unsigned long long*)src)[0];
-            ((unsigned long long*)&object->unk2A0)[1] = ((unsigned long long*)src)[1];
-            ((unsigned long long*)&object->unk2A0)[2] = ((unsigned long long*)src)[2];
-            ((unsigned long long*)&object->unk2A0)[3] = ((unsigned long long*)src)[3];
-            ((unsigned long long*)&object->unk2A0)[4] = ((unsigned long long*)src)[4];
-            ((unsigned long long*)&object->unk2A0)[5] = ((unsigned long long*)src)[5];
-            ((unsigned long long*)&object->unk2A0)[6] = ((unsigned long long*)src)[6];
+            ((unsigned long long*)&object->platformStats)[0] = ((unsigned long long*)src)[0];
+            ((unsigned long long*)&object->platformStats)[1] = ((unsigned long long*)src)[1];
+            ((unsigned long long*)&object->platformStats)[2] = ((unsigned long long*)src)[2];
+            ((unsigned long long*)&object->platformStats)[3] = ((unsigned long long*)src)[3];
+            ((unsigned long long*)&object->platformStats)[4] = ((unsigned long long*)src)[4];
+            ((unsigned long long*)&object->platformStats)[5] = ((unsigned long long*)src)[5];
+            ((unsigned long long*)&object->platformStats)[6] = ((unsigned long long*)src)[6];
         }
         if (FindJsonMemberDefault(unk38, str_Empty_19, totalsHolder)) {
             FixedText512_Format((char*)buf, "%s: \"%s\" not found in JSON", "ConvertStats", str_Empty_19);
@@ -156,7 +156,7 @@ extern "C" void sub_1414016b0(long long json /* src: GUESS (medium) */, Struct_1
             free_str(s);
             return;
         }
-        bnet_Mods_ConvertStatsData((void*)totalsHolder[0], (char*)&(*(unsigned char(*)[56])((Struct_1414016b0_a2_3*)object)->unk2A0), error, (void*)buf);
+        bnet_Mods_ConvertStatsData((void*)totalsHolder[0], (char*)&(*(unsigned char(*)[56])((Struct_1414016b0_a2_3*)object)->platformStats), error, (void*)buf);
         if (*error) {
             free_str(s);
             return;

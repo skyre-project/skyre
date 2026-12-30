@@ -10,10 +10,10 @@
 namespace {
 // Struct_140ca0b40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ca0b40_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ca0b40_cur) == 0x18, "Struct_140ca0b40_cur layout");
 }
@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_140ca0b40_cur) == 0x18, "Struct_140ca0b40_cur layout
 namespace {
 // Struct_140ca0b40_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ca0b40_v22 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ca0b40_v22) == 0x18, "Struct_140ca0b40_v22 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 struct Struct_140ca0b40_a1 {
     unsigned char _pad_0[0x8];
     void* nextBlock;                        // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int indexInBlock;                          // 10  src: GUESS (medium)
     int numShapeKeys;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ca0b40_a1) == 0x18, "Struct_140ca0b40_a1 layout");
@@ -46,7 +46,7 @@ struct Struct_140ca0b40_v21 {
     unsigned char _pad_0[0x8];
     void* timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ca0b40_v21) == 0x20, "Struct_140ca0b40_v21 layout");
 }
@@ -67,9 +67,9 @@ namespace {
 // Struct_140ca0b40_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ca0b40_value {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ca0b40_value) == 0x20, "Struct_140ca0b40_value layout");
 }
@@ -85,11 +85,11 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
     Struct_140ca0b40_value* value = (Struct_140ca0b40_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ca0b40_cur* cur = (Struct_140ca0b40_cur*)value->unk08;
-    if ((char*)cur < (char*)value->unk18) {
-        cur->unk00 = str_TtReadShapeKeys;
-        cur->unk08 = __rdtsc();
-        value->unk08 = &cur->unk10;
+    Struct_140ca0b40_cur* cur = (Struct_140ca0b40_cur*)value->streamCursor;
+    if ((char*)cur < (char*)value->streamEnd) {
+        cur->timerName = str_TtReadShapeKeys;
+        cur->timeStamp = __rdtsc();
+        value->streamCursor = &cur->nextCommand;
     }
     self->numShapeKeys = numShapeKeys;
 
@@ -104,22 +104,22 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
 
     int i = 0;
     for (;;) {
-        if (self->numShapeKeys != 0 && self->unk10 == 0x7E) {
+        if (self->numShapeKeys != 0 && self->indexInBlock == 0x7E) {
             char** unk08 = (char**)self->nextBlock;
             char* nextBlock = *unk08;
             hkMemoryRouter* alloc = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = alloc->heap;
             obj->blockFree(unk08, 0x200);
             self->nextBlock = nextBlock;
-            self->unk10 = 0;
+            self->indexInBlock = 0;
         }
-        long long unk10 = self->unk10;
+        long long unk10 = self->indexInBlock;
         char* srcBase = (char*)self->nextBlock;
         int unk14 = 0x7E - (int)unk10;
         if (self->numShapeKeys < 0x7E - (int)unk10)
             unk14 = self->numShapeKeys;
         self->numShapeKeys -= unk14;
-        self->unk10 += unk14;
+        self->indexInBlock += unk14;
         if (unk14 <= 0)
             break;
         int* cursor = &((int*)current)[i];
@@ -137,10 +137,10 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
 
     Struct_140ca0b40_v21* monitorStream = (Struct_140ca0b40_v21*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ca0b40_v22* timerCommand = (Struct_140ca0b40_v22*)monitorStream->timerCommand;
-    if ((char*)timerCommand < (char*)monitorStream->unk18) {
-        timerCommand->unk00 = str_Et;
-        timerCommand->unk08 = __rdtsc();
-        monitorStream->timerCommand = &timerCommand->unk10;
+    if ((char*)timerCommand < (char*)monitorStream->streamEnd) {
+        timerCommand->timerName = str_Et;
+        timerCommand->timeStamp = __rdtsc();
+        monitorStream->timerCommand = &timerCommand->nextCommand;
     }
     return current;
 }

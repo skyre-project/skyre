@@ -25,9 +25,9 @@ namespace {
 // Struct_141083610_phantom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141083610_phantom {
     unsigned char _pad_0[0xF0];
-    float unkF0;  // F0
+    float aabbMin;  // F0  src: GUESS (medium)
     unsigned char _pad_F4[0xC];
-    float unk100;  // 100
+    float aabbMax;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141083610_phantom) == 0x104, "Struct_141083610_phantom layout");
 }
@@ -45,18 +45,18 @@ static_assert(sizeof(Struct_1410837a0_container) == 0x28, "Struct_1410837a0_cont
 namespace {
 // Struct_141083610_ci: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141083610_ci {
-    int unk00;  // 00
+    int collisionFilterInfo;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    unsigned int unk24;                 // 24
+    void* arrayStorage;                        // 18  src: GUESS (low)
+    int arrayCount;                          // 20  src: GUESS (low)
+    unsigned int arrayCapacity;                 // 24  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char aabbMin[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char aabbMax[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141083610_ci) == 0x48, "Struct_141083610_ci layout");
 }
@@ -267,14 +267,14 @@ bhkSerializable* bhkAabbPhantom::GetOrCreateCinfo(bool* created /* src: GUESS (h
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
         Struct_141083610_ci* ci = (Struct_141083610_ci*)heap->Allocate(0x50, 0x10);  // src: GUESS (medium)
         if (ci) {
-            ci->unk18 = 0;
-            ci->unk20 = 0;
-            ci->unk24 = 0x80000000u;
-            ci->unk00 = 0;
+            ci->arrayStorage = 0;
+            ci->arrayCount = 0;
+            ci->arrayCapacity = 0x80000000u;
+            ci->collisionFilterInfo = 0;
             ci->unk08 = 0;
             ci->unk10 = 2;
-            _mm_storeu_ps((float*)&ci->unk30, _mm_setzero_ps());
-            _mm_storeu_ps((float*)&ci->unk40, _mm_setzero_ps());
+            _mm_storeu_ps((float*)&ci->aabbMin, _mm_setzero_ps());
+            _mm_storeu_ps((float*)&ci->aabbMax, _mm_setzero_ps());
         } else {
             ci = 0;
         }
@@ -287,14 +287,14 @@ bhkSerializable* bhkAabbPhantom::GetOrCreateCinfo(bool* created /* src: GUESS (h
                 // vtable slot 0x28 (GetWorld2) gives the world the phantom lives in
                 ahkpWorld* world = this->GetWorld2();  // src: GUESS (medium)
                 WorldLock lock((char*)world);
-                mn = _mm_loadu_ps(&phantom->unkF0);
-                mx = _mm_loadu_ps(&phantom->unk100);
+                mn = _mm_loadu_ps(&phantom->aabbMin);
+                mx = _mm_loadu_ps(&phantom->aabbMax);
             } else {
                 mn = kVec4_Zero_copy2;
                 mx = mn;
             }
-            _mm_storeu_ps((float*)&ci->unk30, mn);
-            _mm_storeu_ps((float*)&ci->unk40, mx);
+            _mm_storeu_ps((float*)&ci->aabbMin, mn);
+            _mm_storeu_ps((float*)&ci->aabbMax, mx);
         }
     }
     return this->serializable;

@@ -268,7 +268,7 @@ struct Struct_14052afb0_wobj {
     void* unk00;  // 00
     unsigned int _refCount;  // +08  src: GUESS (low) (field of TESWaterObject)
     unsigned char _pad_C[0x4];
-    unsigned int plane;                 // 10  src: GUESS (low) (field of TESWaterObject)
+    unsigned int planeNormalX;                 // 10  src: GUESS (low)
     unsigned int planeNormalY;                 // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned int planeConstant;                 // 1C  src: GUESS (medium)
@@ -1172,7 +1172,7 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
         *(unsigned*)&wobj->_refCount = 0;
         _InterlockedIncrement(&NiRefObject_ms_uiObjects);
         wobj->unk00 = vtbl_1418e5e40;
-        NiPlane_ctor_f7430(&wobj->plane);
+        NiPlane_ctor_f7430(&wobj->planeNormalX);
         wobj->shape = 0;
         wobj->waterRippleObject = 0;
         wobj->reflections = 0;
@@ -1222,14 +1222,14 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
         else
             plane = NiPlane_ctor_f7470(planeBuffer, axisVec, planeHeight);
     }
-    wobj->plane = ((unsigned*)plane)[0];
+    wobj->planeNormalX = ((unsigned*)plane)[0];
     wobj->planeNormalY = ((unsigned*)plane)[1];
     wobj->unk18 = ((unsigned*)plane)[2];
     wobj->planeConstant = ((unsigned*)plane)[3];
 
     flagA = refreshNow;
     if (!refreshNow &&
-        (fabsf(*(float*)&wobj->plane - g_BSCubeMapCamera_SetFace_float_6) > kTol ||
+        (fabsf(*(float*)&wobj->planeNormalX - g_BSCubeMapCamera_SetFace_float_6) > kTol ||
          fabsf(*(float*)&wobj->planeNormalY - g_BSCubeMapCamera_SetFace_float_7) > kTol ||
          fabsf(*(float*)&wobj->unk18 - g_BSCubeMapCamera_SetFace_float_8) > kTol))
         flagA = 1;
@@ -1243,7 +1243,7 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
         wobj->flags |= 4;
         *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88 &= 0xfffffffeu;
     }
-    *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unkA0 = *(unsigned*)&wobj->plane;
+    *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unkA0 = *(unsigned*)&wobj->planeNormalX;
     *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unkA4 = *(unsigned*)&wobj->planeNormalY;
     *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unkA8 = *(unsigned*)&wobj->unk18;
     *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unkAC = *(unsigned*)&wobj->planeConstant;
@@ -1318,7 +1318,7 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
             goto L75;
         for (;;) {
             char* ent = ((char**)self_->waterReflections.data)[reflectIndex];
-            if (!(fabsf(((TESWaterReflections*)ent)->reflectPlane.normal.x - *(float*)&wobj->plane) > kTol) &&
+            if (!(fabsf(((TESWaterReflections*)ent)->reflectPlane.normal.x - *(float*)&wobj->planeNormalX) > kTol) &&
                 !(fabsf(((TESWaterReflections*)ent)->reflectPlane.normal.y - *(float*)&wobj->planeNormalY) > kTol) &&
                 !(fabsf(((TESWaterReflections*)ent)->reflectPlane.normal.z - *(float*)&wobj->unk18) > kTol) &&
                 !(fabsf(((TESWaterReflections*)ent)->reflectPlane.constant - *(float*)&wobj->planeConstant) > kTol)) {
@@ -1362,7 +1362,7 @@ L75:
     {
         TESWaterReflections* ent = (TESWaterReflections*)MemoryManager_Allocate_0b9f0(0x88);
         if (ent)
-            ent = (TESWaterReflections*)TESWaterReflections_ctor(ent, &wobj->plane, mat, reflectQuality, path);
+            ent = (TESWaterReflections*)TESWaterReflections_ctor(ent, &wobj->planeNormalX, mat, reflectQuality, path);
         addrefN((char*)ent);
         if (!this->playerUnderwater && !isLocal)
             ent->flags |= 1;
@@ -1383,7 +1383,7 @@ L80:
         BSWaterShaderMaterial* other = cache->waterMaterial;
         if ((char*)other == (char*)mat)
             goto L133;
-        *(unsigned*)&mat->plane.normal.x = *(unsigned*)&wobj->plane;
+        *(unsigned*)&mat->plane.normal.x = *(unsigned*)&wobj->planeNormalX;
         *(unsigned*)&mat->plane.normal.y = *(unsigned*)&wobj->planeNormalY;
         *(unsigned*)&mat->plane.normal.z = *(unsigned*)&wobj->unk18;
         *(unsigned*)&mat->plane.constant = *(unsigned*)&wobj->planeConstant;

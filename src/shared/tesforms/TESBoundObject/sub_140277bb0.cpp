@@ -18,18 +18,18 @@ namespace {
 // Struct_140277bb0_cloningProcess: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140277bb0_cloningProcess {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x34];  // +08
-    unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
+    unsigned char cloneMap[0x34];  // +08  src: GUESS (medium)
+    unsigned char processMap[0x8];           // 3C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk44;                          // 44
-    void* unk48;                        // 48
+    void* mapSentinel;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
     long long unk58;                    // 58
-    int unk60;                          // 60
-    unsigned char unk64;                // 64
+    int copyType;                          // 60  src: GUESS (low) (field of NiCloningProcess)
+    unsigned char appendChar;                // 64  src: GUESS (low) (field of NiCloningProcess)
     unsigned char _pad_65[0x3];
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
+    float scaleX;                        // 68  src: GUESS (medium)
+    float scaleY;                        // 6C  src: GUESS (medium)
+    float scaleZ;                        // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140277bb0_cloningProcess) == 0x78, "Struct_140277bb0_cloningProcess layout");
@@ -41,7 +41,7 @@ struct Opaque_140277bb0_unusedArg;
 namespace {
 // Struct_140277bb0_extraData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140277bb0_extraData {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140277bb0_extraData) == 0x8, "Struct_140277bb0_extraData layout");
 }
@@ -50,13 +50,13 @@ namespace {
 // Struct_140277bb0_cloneMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140277bb0_cloneMap {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
+    unsigned char capacityAndFree[0x8];           // 04  src: GUESS (low)
+    int lastFreeIndex;                          // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long entries;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x1];  // 30 only its address is used: extent unknown
+    unsigned char processedArray[0x1];  // 30 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140277bb0_cloneMap) == 0x38, "Struct_140277bb0_cloneMap layout");
 }
@@ -106,7 +106,7 @@ extern "C" BSFadeNode* sub_140277bb0(TESForm* form /* src: GUESS (high) */, Opaq
     // NiCloningProcess (retail rsp+0x40, 0x78): cloneMap +0, processMap +0x30, copyType +0x60, appendChar +0x64,
     // scale +0x68. v23 = the cloneMap as sub_14020ade0 sees it (+8); the processMap's view is v22 + 0x38.
     alignas(8) unsigned char cloningProcess[0x78];  // src: GUESS (medium)
-    Struct_140277bb0_cloneMap* cloneMap = (Struct_140277bb0_cloneMap*)&((Struct_140277bb0_cloningProcess*)cloningProcess)->unk08[0];  // src: GUESS (medium)
+    Struct_140277bb0_cloneMap* cloneMap = (Struct_140277bb0_cloneMap*)&((Struct_140277bb0_cloningProcess*)cloningProcess)->cloneMap[0];  // src: GUESS (medium)
     BSFadeNode* editorIdBuf = nullptr;  // src: GUESS (low)
 
     strcpy_s(Destination, 0x104, str_Meshes_copy2);
@@ -117,22 +117,22 @@ extern "C" BSFadeNode* sub_140277bb0(TESForm* form /* src: GUESS (high) */, Opaq
     BSModelDB_Demand_c92c0(Destination, (char**)&spmodel, loadOpts);
     NiAVObject* rc = spmodel;  // src: GUESS (medium)
     if (spmodel) {
-        (*(long long*)&cloneMap->unk04) = 0;
-        cloneMap->unk0C = 0;
-        cloneMap->unk10 = g_TESBoundObject_Clone3D_77e20_data_2;
-        cloneMap->unk20 = 0;
-        *(long long*)((Struct_140277bb0_cloningProcess*)cloningProcess)->unk3C = 0;
+        (*(long long*)&cloneMap->capacityAndFree) = 0;
+        cloneMap->lastFreeIndex = 0;
+        cloneMap->sentinel = g_TESBoundObject_Clone3D_77e20_data_2;
+        cloneMap->entries = 0;
+        *(long long*)((Struct_140277bb0_cloningProcess*)cloningProcess)->processMap = 0;
         ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk44 = 0;
-        ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk48 = g_TESBoundObject_Clone3D_77e20_data;
+        ((Struct_140277bb0_cloningProcess*)cloningProcess)->mapSentinel = g_TESBoundObject_Clone3D_77e20_data;
         ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk58 = 0;
-        ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk60 = g_TES_ctor_int_3;
-        ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk64 = g_TESBoundObject_Clone3D_77e20_flag;
-        ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk70 = scale;
-        ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk6C = scale;
-        ((Struct_140277bb0_cloningProcess*)cloningProcess)->unk68 = scale;
+        ((Struct_140277bb0_cloningProcess*)cloningProcess)->copyType = g_TES_ctor_int_3;
+        ((Struct_140277bb0_cloningProcess*)cloningProcess)->appendChar = g_TESBoundObject_Clone3D_77e20_flag;
+        ((Struct_140277bb0_cloningProcess*)cloningProcess)->scaleZ = scale;
+        ((Struct_140277bb0_cloningProcess*)cloningProcess)->scaleY = scale;
+        ((Struct_140277bb0_cloningProcess*)cloningProcess)->scaleX = scale;
         NiAVObject* clonedObj = NiObject_Clone_dc920(spmodel, cloningProcess);  // src: GUESS (medium)
         NiAVObject* clonedNode = clonedObj;
-        if (extraData->unk00)
+        if (extraData->name)
             NiObjectNET_SetName((char*)clonedObj, extraData);
         result = clonedObj->AsFadeNode();
         if (!result) {
@@ -150,7 +150,7 @@ extern "C" BSFadeNode* sub_140277bb0(TESForm* form /* src: GUESS (high) */, Opaq
         char** editorIdStr = BSFixedString_ctor_b0f90((char**)&editorIdBuf, editorId);  // src: GUESS (medium)
         NiObjectNET_SetName((char*)result, editorIdStr);
         BSFixedString_Release((char**)&editorIdBuf);
-        BSTArrayBase_ClearAndDeallocate((char*)&cloneMap->unk30);
+        BSTArrayBase_ClearAndDeallocate((char*)&cloneMap->processedArray);
         NiCloningProcess_TableType_NiObject_NiObject_dtor((char*)cloneMap);
         rc = spmodel;
     }

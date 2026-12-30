@@ -13,7 +13,7 @@ namespace {
 // Struct_140b8bca0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8bca0_b {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char commands[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bca0_b) == 0x28, "Struct_140b8bca0_b layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140b8bca0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8bca0_obj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char limits[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bca0_obj) == 0x18, "Struct_140b8bca0_obj layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140b8bca0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8bca0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scheme;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bca0_a1) == 0x10, "Struct_140b8bca0_a1 layout");
 }
@@ -40,9 +40,9 @@ namespace {
 // Struct_140b8bca0_h: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8bca0_h {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int sizeOfSchemas;                          // 04  src: GUESS (low)
+    int numSolverResults;                          // 08  src: GUESS (low)
+    int numSolverElemTemps;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b8bca0_h) == 0x10, "Struct_140b8bca0_h layout");
 }
@@ -57,20 +57,20 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 
 extern "C" unsigned int sub_140b8bca0(Struct_140b8bca0_a1* self /* src: GUESS (medium) */, unsigned char axisIdx /* src: GUESS (medium) */, float lowLim /* src: GUESS (medium) */, float highLim /* src: GUESS (medium) */) {
-    Struct_140b8bca0_b* b = (Struct_140b8bca0_b*)self->unk08;
-    ArrData* d = (ArrData*)&b->unk20;
+    Struct_140b8bca0_b* b = (Struct_140b8bca0_b*)self->scheme;
+    ArrData* d = (ArrData*)&b->commands;
     if (d->count == (int)(d->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 4);
     ((unsigned int*)d->data)[d->count++] = 0x11;
 
-    b = (Struct_140b8bca0_b*)self->unk08;
-    d = (ArrData*)&b->unk20;
+    b = (Struct_140b8bca0_b*)self->scheme;
+    d = (ArrData*)&b->commands;
     if (d->count == (int)(d->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 4);
     ((unsigned int*)d->data)[d->count++] = axisIdx;
 
-    Struct_140b8bca0_obj* obj = (Struct_140b8bca0_obj*)self->unk08;
-    ArrData* e = (ArrData*)&obj->unk10;
+    Struct_140b8bca0_obj* obj = (Struct_140b8bca0_obj*)self->scheme;
+    ArrData* e = (ArrData*)&obj->limits;
     __m128 v = _mm_unpacklo_ps(
         _mm_unpacklo_ps(_mm_set_ss(lowLim), _mm_setzero_ps()),
         _mm_unpacklo_ps(_mm_set_ss(highLim), _mm_setzero_ps()));
@@ -79,9 +79,9 @@ extern "C" unsigned int sub_140b8bca0(Struct_140b8bca0_a1* self /* src: GUESS (m
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, e, 0x10);
     ((__m128*)e->data)[(long long)e->count++] = v;
 
-    Struct_140b8bca0_h* h = (Struct_140b8bca0_h*)self->unk08;
-    h->unk04 += 0x30;
-    ++h->unk08;
-    ++h->unk0C;
+    Struct_140b8bca0_h* h = (Struct_140b8bca0_h*)self->scheme;
+    h->sizeOfSchemas += 0x30;
+    ++h->numSolverResults;
+    ++h->numSolverElemTemps;
     return ret;
 }

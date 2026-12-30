@@ -13,16 +13,16 @@ namespace {
 // Struct_14160ba90_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160ba90_child {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float left;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    float unk14;  // 14
+    float right;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x40];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    unsigned long long unk70;           // 70
-    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
-    unsigned long long unk90;           // 90
-    unsigned char unk98[0x48];          // 98  src: SHAPE (embedded object: address only)
-    char unkE0;                         // E0
+    unsigned char text[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long textCapacity;           // 70  src: GUESS (medium)
+    unsigned char upperText[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long upperTextCapacity;           // 90  src: GUESS (medium)
+    unsigned char textStyle[0x48];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isUppercase;                         // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_14160ba90_child) == 0xE8, "Struct_14160ba90_child layout");
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14160ba90_child) == 0xE8, "Struct_14160ba90_child la
 namespace {
 // Struct_14160ba90_children: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160ba90_children {
-    Struct_14160ba90_child* unk00;  // 00
+    Struct_14160ba90_child* firstChild;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160ba90_children) == 0x8, "Struct_14160ba90_children layout");
 }
@@ -42,11 +42,11 @@ struct Struct_14160ba90_self {
     unsigned char _pad_0[0x4];
     float posX;                        // 04  src: GUESS (low)
     float posY;                        // 08  src: GUESS (low)
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float right;                        // 0C  src: GUESS (medium)
+    float bottom;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
     void* children;                        // 28  src: GUESS (low)
-    unsigned long long unk30;           // 30
+    unsigned long long childrenEnd;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14160ba90_self) == 0x38, "Struct_14160ba90_self layout");
 }
@@ -58,37 +58,37 @@ extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, flo
 
 extern "C" unsigned __int64 sub_14160ba90(Struct_14160ba90_self* self /* src: GUESS (high) */, float posX /* src: GUESS (medium) */, float posY /* src: GUESS (medium) */) {
     u64 childIndex = 0;  // src: GUESS (high) loop counter
-    float height = self->unk10 - self->posY;  // src: GUESS (medium) rect extent
-    float width = self->unk0C - self->posX;  // src: GUESS (medium) rect extent
+    float height = self->bottom - self->posY;  // src: GUESS (medium) rect extent
+    float width = self->right - self->posX;  // src: GUESS (medium) rect extent
     self->posX = posX;
     self->posY = posY;
-    self->unk10 = height + self->posY;
-    self->unk0C = width + posX;
+    self->bottom = height + self->posY;
+    self->right = width + posX;
     Struct_14160ba90_children* children = (Struct_14160ba90_children*)self->children;  // src: GUESS (medium) child array begin
-    unsigned __int64 childCount = ((__int64)((uintptr_t)self->unk30 - (uintptr_t)children)) >> 3;  // src: GUESS (medium) child count
+    unsigned __int64 childCount = ((__int64)((uintptr_t)self->childrenEnd - (uintptr_t)children)) >> 3;  // src: GUESS (medium) child count
     if (childCount) {
         do {
-            Struct_14160ba90_child* child = children->unk00;  // src: GUESS (medium) current child
+            Struct_14160ba90_child* child = children->firstChild;  // src: GUESS (medium) current child
             float curX = self->posX;  // src: GUESS (medium) rect left
             float curY = self->posY;  // src: GUESS (medium) rect top
-            float curRight = self->unk0C;  // src: GUESS (medium) rect right
-            float childSpan = child->unk14 - child->unk0C;  // src: GUESS (low) child extent
+            float curRight = self->right;  // src: GUESS (medium) rect right
+            float childSpan = child->right - child->left;  // src: GUESS (low) child extent
             float childHeight;  // src: GUESS (low) height from layout call
-            if (child->unkE0 != 0) {
-                char* nameData = (char*)&child->unk78;  // src: GUESS (low) string data pointer
-                if (child->unk90 >= 0x10)
+            if (child->isUppercase != 0) {
+                char* nameData = (char*)&child->upperText;  // src: GUESS (low) string data pointer
+                if (child->upperTextCapacity >= 0x10)
                     nameData = *(char**)nameData;
                 float measure1[2];  // src: GUESS (low) layout output
                 // text measure, known as BSScaleformMovieLoadTask::MeasureTextExtent
-                MeasureTextExtent(g_pGFxDrawTextManager, measure1, nameData, childSpan, &child->unk98);
+                MeasureTextExtent(g_pGFxDrawTextManager, measure1, nameData, childSpan, &child->textStyle);
                 childHeight = measure1[1];
             } else {
-                char* nameData = (char*)&child->unk58;  // src: GUESS (low) string data pointer
-                if (child->unk70 >= 0x10)
+                char* nameData = (char*)&child->text;  // src: GUESS (low) string data pointer
+                if (child->textCapacity >= 0x10)
                     nameData = *(char**)nameData;
                 float measure2[2];  // src: GUESS (low) layout output
                 // text measure, known as BSScaleformMovieLoadTask::MeasureTextExtent
-                MeasureTextExtent(g_pGFxDrawTextManager, measure2, nameData, childSpan, &child->unk98);
+                MeasureTextExtent(g_pGFxDrawTextManager, measure2, nameData, childSpan, &child->textStyle);
                 childHeight = measure2[1];
             }
             char* childObj = ((char**)self->children)[childIndex];  // src: GUESS (medium) child object
@@ -101,7 +101,7 @@ extern "C" unsigned __int64 sub_14160ba90(Struct_14160ba90_self* self /* src: GU
             (*(void (**)(char*, float*))(*(char**)childObj + 0x40))(childObj, childRect);
             children = (Struct_14160ba90_children*)self->children;
             ++childIndex;
-            childCount = ((__int64)((uintptr_t)self->unk30 - (uintptr_t)children)) >> 3;
+            childCount = ((__int64)((uintptr_t)self->childrenEnd - (uintptr_t)children)) >> 3;
         } while (childIndex < childCount);
     }
     return childCount;  // src: GUESS (low)

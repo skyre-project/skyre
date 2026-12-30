@@ -45,8 +45,8 @@
 namespace {
 // Struct_1401675c0_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401675c0_base_el {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long linkedRef;                    // 08  src: GUESS (medium)
 };
 }
 
@@ -54,7 +54,7 @@ namespace {
 // Struct_140168b30_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140168b30_unk10 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float delay;  // 04  src: GUESS (low)
 };
 }
 
@@ -62,7 +62,7 @@ namespace {
 // Struct_140168b30_param_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140168b30_param_2 {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140168b30_param_2) == 0x78, "Struct_140168b30_param_2 layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140168b30_thr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140168b30_thr {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long parentData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140168b30_thr) == 0x18, "Struct_140168b30_thr layout");
 }
@@ -130,7 +130,7 @@ namespace {
 struct Struct_140168b30_holder {
     unsigned char _pad_0[0x18];
     long long next;                    // 18  src: GUESS (medium)
-    float unk20;                        // 20
+    float activateChildrenTimer;                        // 20  src: GUESS (low) (field of ExtraActivateRefChildren)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140168b30_holder) == 0x28, "Struct_140168b30_holder layout");
@@ -139,7 +139,7 @@ static_assert(sizeof(Struct_140168b30_holder) == 0x28, "Struct_140168b30_holder 
 namespace {
 // Struct_140168b30_kept: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140168b30_kept {
-    long long unk00;                    // 00
+    long long child;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140168b30_kept) == 0x10, "Struct_140168b30_kept layout");
@@ -148,8 +148,8 @@ static_assert(sizeof(Struct_140168b30_kept) == 0x10, "Struct_140168b30_kept layo
 namespace {
 // Struct_140168b30_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140168b30_out {
-    int unk00;                          // 00
-    float unk04;                        // 04
+    int handle;                          // 00  src: GUESS (medium)
+    float delay;                        // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140168b30_out) == 0x8, "Struct_140168b30_out layout");
 }
@@ -158,9 +158,9 @@ namespace {
 // Struct_1401675c0_pairHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401675c0_pairHolder {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    long long unk18;  // 18
+    long long storage;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -519,12 +519,12 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
             do {
                 if (found) return;
                 // inline array vs. heap array: sign bit of the size word selects storage
-                long long* pairArray = &pairHolder->unk18;  // src: GUESS (medium)
-                if (pairHolder->unk10 >= 0) pairArray = (long long*)pairHolder->unk18;
+                long long* pairArray = &pairHolder->storage;  // src: GUESS (medium)
+                if (pairHolder->capacity >= 0) pairArray = (long long*)pairHolder->storage;
                 if (pairArray[i * 2] == key) {
                     found = true;
-                    long long* pairData = &pairHolder->unk18;  // src: GUESS (low)
-                    if (pairHolder->unk10 >= 0) pairData = (long long*)pairHolder->unk18;
+                    long long* pairData = &pairHolder->storage;  // src: GUESS (low)
+                    if (pairHolder->capacity >= 0) pairData = (long long*)pairHolder->storage;
                     pairData[i * 2 + 1] = (long long)value;
                 }
                 unsigned ni = (unsigned)i + 1;
@@ -532,7 +532,7 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
             } while ((unsigned)i < (unsigned int)pairHolder->count);
             if (found) return;
         }
-        unsigned* sizeField = (unsigned*)&pairHolder->unk10;  // src: GUESS (medium)
+        unsigned* sizeField = (unsigned*)&pairHolder->capacity;  // src: GUESS (medium)
         AllocFunctor fn;  // src: GUESS (medium)
         fn.vtbl = &BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
         fn.sizeField = sizeField;
@@ -542,9 +542,9 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
                 ((long long*)pairHolder)[(unsigned long long)idx * 2 + 3] = key;
                 ((long long*)pairHolder)[(unsigned long long)idx * 2 + 4] = (long long)value;
             } else {
-                long long base = pairHolder->unk18;  // src: GUESS (low)
-                ((Struct_1401675c0_base_el*)base)[(unsigned long long)idx].unk00 = key;
-                ((Struct_1401675c0_base_el*)base)[(unsigned long long)idx].unk08 = (long long)value;
+                long long base = pairHolder->storage;  // src: GUESS (low)
+                ((Struct_1401675c0_base_el*)base)[(unsigned long long)idx].key = key;
+                ((Struct_1401675c0_base_el*)base)[(unsigned long long)idx].linkedRef = (long long)value;
             }
         }
     } else {
@@ -555,13 +555,13 @@ void ExtraDataList::SetLinkedRef(TESObjectREFR* value /* src: GUESS (medium) */,
                 unsigned long long i = 0;  // src: GUESS (high)
                 do {
                     if (found) break;
-                    long long* pairArray = &pairHolder->unk18;  // src: GUESS (medium)
-                    if (pairHolder->unk10 >= 0) pairArray = (long long*)pairHolder->unk18;
+                    long long* pairArray = &pairHolder->storage;  // src: GUESS (medium)
+                    if (pairHolder->capacity >= 0) pairArray = (long long*)pairHolder->storage;
                     if (pairArray[i * 2] == key) {
                         found = true;
                         unsigned shift = (count - (unsigned)i != 1);  // src: GUESS (low)
-                        long long* pairData = &pairHolder->unk18;  // src: GUESS (low)
-                        if (pairHolder->unk10 >= 0) pairData = (long long*)pairHolder->unk18;
+                        long long* pairData = &pairHolder->storage;  // src: GUESS (low)
+                        if (pairHolder->capacity >= 0) pairData = (long long*)pairHolder->storage;
                         BSTArrayBase_MoveItems(&pairHolder->count, pairData, i, count - shift, shift, 0x10);
                         pairHolder->count = pairHolder->count - 1;
                         count = pairHolder->count;
@@ -644,9 +644,9 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
     BSExtraData* inner;  // plVar12   // src: GUESS (medium) inner scan cursor
     if (cur != 0) {
         do {
-            if (cur->next == 0 && cur->unk00 == 0) break;
+            if (cur->next == 0 && cur->child == 0) break;
             if (matched) return;
-            rec = (long long*)cur->unk00;
+            rec = (long long*)cur->child;
             next = cur;
             if (*(int*)rec == key[0]) {
                 matched = true;
@@ -657,11 +657,11 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
                     if (kept == 0) {
                         long long* n = (long long*)cur->next;  // src: GUESS (medium) following node
                         if (n == 0) {
-                            cur->unk00 = 0;
+                            cur->child = 0;
                             operator_delete_sized(rec, 8);
                         } else {
                             cur->next = *(long long*)&((BSExtraData*)n)->next;
-                            cur->unk00 = *n;
+                            cur->child = *n;
                             *(long long*)&((BSExtraData*)n)->next = 0;
                             ExtraActivateRefChildren_ClearChildList(n);
                             operator_delete_sized(n, 0x10);
@@ -732,12 +732,12 @@ void ExtraDataList::AddActivateRefChild(long long* reference /* src: GUESS (medi
     long long* head = (long long*)holder + 2;  // src: GUESS (medium) list head slot
     Rec* r = new Rec();  // src: GUESS (medium) new child record
     Struct_140168b30_out* out = (Struct_140168b30_out*)r;  // src: GUESS (medium) record as raw pointer
-    out->unk00 = key[0];
-    BSExtraData* thr = ((BaseExtraList*)((Struct_140168b30_param_2*)reference)->unk70)->GetExtraByType(0x52);  // src: GUESS (medium) threshold holder
-    if (thr != 0 && ((Struct_140168b30_thr*)thr)->unk10 != 0) {
-        float fv = ((Struct_140168b30_unk10*)(((Struct_140168b30_thr*)thr)->unk10))->unk04;  // src: GUESS (medium) threshold value
-        if (holder->unk20 <= fv && fv != holder->unk20)
-            out->unk04 = fv;
+    out->handle = key[0];
+    BSExtraData* thr = ((BaseExtraList*)((Struct_140168b30_param_2*)reference)->extraList)->GetExtraByType(0x52);  // src: GUESS (medium) threshold holder
+    if (thr != 0 && ((Struct_140168b30_thr*)thr)->parentData != 0) {
+        float fv = ((Struct_140168b30_unk10*)(((Struct_140168b30_thr*)thr)->parentData))->delay;  // src: GUESS (medium) threshold value
+        if (holder->activateChildrenTimer <= fv && fv != holder->activateChildrenTimer)
+            out->delay = fv;
     }
     if (*head != 0) {
         SNode* n = new SNode((void*)*head);  // src: GUESS (medium) node linking old head

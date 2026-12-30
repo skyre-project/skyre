@@ -18,7 +18,7 @@ namespace {
 // Struct_141195860_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141195860_unk00_2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141195860_unk00_2) == 0x10, "Struct_141195860_unk00_2 layout");
 }
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_141195860_unk00_2) == 0x10, "Struct_141195860_unk00_
 namespace {
 // Struct_141195860_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141195860_v6 {
-    Struct_141195860_unk00* unk00;      // 00
-    void* unk08;                        // 08
+    Struct_141195860_unk00* prev;      // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141195860_v6) == 0x10, "Struct_141195860_v6 layout");
 }
@@ -44,9 +44,9 @@ extern "C" long long sub_141195860(Struct_141195860* heapAllocEngine, void* seg 
     unsigned long long count = unk30 / blockSize;
     if (count) {
         do {
-            unk38->unk00->unk08 = unk38->unk08;
-            void** unk08 = (void**)unk38->unk08;
-            void* unk00 = unk38->unk00;
+            unk38->prev->unk08 = unk38->next;
+            void** unk08 = (void**)unk38->next;
+            void* unk00 = unk38->prev;
             unk38 = (Struct_141195860_v6*)((char*)unk38 + blockSize);
             *unk08 = unk00;
             --count;
@@ -77,7 +77,7 @@ extern "C" long long sub_141195860(Struct_141195860* heapAllocEngine, void* seg 
         (*(void (**)(void*, void*, unsigned long long, unsigned long long))(*(char**)sysAllocator + 0x28))(
             sysAllocator, savedSeg->unk38, segBytes, curSz);
     }
-    ((Struct_141195860_unk00_2*)savedSeg->unk00)->unk08 = (unsigned long long)savedSeg->unk08;
+    ((Struct_141195860_unk00_2*)savedSeg->unk00)->next = (unsigned long long)savedSeg->unk08;
     *(void**)savedSeg->unk08 = savedSeg->unk00;
     return GHeapBookkeeper_Free(heapAllocEngine->unk10, seg, savedSeg->unk10);
 }

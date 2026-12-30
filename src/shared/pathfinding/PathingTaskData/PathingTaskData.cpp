@@ -38,8 +38,8 @@ struct Struct_ReleaseJob_a0 {
 namespace {
 // Struct_1411f4e90_mem2_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_1411f4e90_mem2_b {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* typeAndState;                        // 00  src: GUESS (low)
+    void* pathEntries;                        // 08  src: GUESS (medium)
 };
 }
 
@@ -543,8 +543,8 @@ namespace {
 // Struct_1411f4b40_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4b40_record {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char startLocation[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endLocation[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4b40_record) == 0x48, "Struct_1411f4b40_record layout");
 }
@@ -552,7 +552,7 @@ namespace {
 // Struct_1411f4b40_cursorEntry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f4b40_cursorEntry_2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int state;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4b40_cursorEntry_2) == 0x8, "Struct_1411f4b40_cursorEntry_2 layout");
 }
@@ -561,17 +561,17 @@ namespace {
 struct Struct_1411f4b40_cursor {
     unsigned char _pad_0[0x4];
     unsigned int state;                 // 04  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char path[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4b40_cursor) == 0x10, "Struct_1411f4b40_cursor layout");
 }
 namespace {
 // Struct_1411f4b40_cursorEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4b40_cursorEntry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long typeAndState;           // 00  src: GUESS (low)
+    unsigned long long pathEntries;           // 08  src: GUESS (medium)
+    unsigned long long pathCapacity;           // 10  src: GUESS (medium)
+    unsigned long long pathCount;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4b40_cursorEntry) == 0x20, "Struct_1411f4b40_cursorEntry layout");
 }
@@ -579,7 +579,7 @@ namespace {
 // Struct_1411f4b40_newOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4b40_newOwner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4b40_newOwner) == 0xC, "Struct_1411f4b40_newOwner layout");
 }
@@ -587,7 +587,7 @@ namespace {
 // Struct_1411f4b40_oldOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4b40_oldOwner {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411f4b40_oldOwner) == 0x10, "Struct_1411f4b40_oldOwner layout");
@@ -637,7 +637,7 @@ namespace {
 // Struct_1411f4e90_rec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f4e90_rec_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char path[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4e90_rec_2) == 0x10, "Struct_1411f4e90_rec_2 layout");
 }
@@ -645,7 +645,7 @@ namespace {
 // Struct_1411f4e90_newOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4e90_newOwner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4e90_newOwner) == 0xC, "Struct_1411f4e90_newOwner layout");
 }
@@ -653,7 +653,7 @@ namespace {
 // Struct_1411f4e90_oldOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4e90_oldOwner {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411f4e90_oldOwner) == 0x10, "Struct_1411f4e90_oldOwner layout");
@@ -662,29 +662,29 @@ namespace {
 // Struct_1411f4e90_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f4e90_rec {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int state;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4e90_rec) == 0x8, "Struct_1411f4e90_rec layout");
 }
 namespace {
 // Struct_1411f4e90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4e90_entry {
-    int unk00;  // 00
+    int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* request;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned char unk40[0x30];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    unsigned char targetLocation[0x30];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char edgeLocations[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4e90_entry) == 0x78, "Struct_1411f4e90_entry layout");
 }
 namespace {
 // Struct_1411f4e90_mem2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f4e90_mem2 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long typeAndState;           // 00  src: GUESS (low)
+    unsigned long long pathEntries;           // 08  src: GUESS (medium)
+    unsigned long long pathCapacity;           // 10  src: GUESS (medium)
+    unsigned long long pathCount;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f4e90_mem2) == 0x20, "Struct_1411f4e90_mem2 layout");
 }
@@ -875,7 +875,7 @@ unsigned PathingTaskData::GetRayCastPath(Struct_141207fd0* key0 /* src: GUESS (m
         for (;;) {
             if (*(unsigned*)((char**)this->rayCastPaths.data)[i] == 2) {
                 Struct_1411f4b40_record* record = (Struct_1411f4b40_record*)((char**)this->rayCastRequests.data)[i];  // src: GUESS (medium)
-                if ((char)BSPathingLocation_IsCloseTo(&record->unk10, key0, 0.1f) != 0 && (char)BSPathingLocation_IsCloseTo(&record->unk40, key1, 0.1f) != 0)
+                if ((char)BSPathingLocation_IsCloseTo(&record->startLocation, key0, 0.1f) != 0 && (char)BSPathingLocation_IsCloseTo(&record->endLocation, key1, 0.1f) != 0)
                     break;
             }
             if (++i >= this->rayCastPaths.size)
@@ -886,7 +886,7 @@ unsigned PathingTaskData::GetRayCastPath(Struct_141207fd0* key0 /* src: GUESS (m
         if (state == 0) {
             *(char*)&this->yielding = 1;
         } else if (state == 1) {
-            BSTArray_CopyTo_f6c20((char*)&cursor->unk08, forwardArg);
+            BSTArray_CopyTo_f6c20((char*)&cursor->path, forwardArg);
         } else if (state != 2) {
             state = 2;
         }
@@ -910,9 +910,9 @@ not_found:
         Struct_1411f4b40_newOwner* newOwner = (Struct_1411f4b40_newOwner*)*(void***)&this->request;  // src: GUESS (medium)
         Struct_1411f4b40_oldOwner* oldOwner = (Struct_1411f4b40_oldOwner*)entry->unk08;  // src: GUESS (medium)
         if ((void**)newOwner != (void**)oldOwner) {
-            if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->unk08);
+            if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->refCount);
             *(void***)&entry->unk08 = (void**)newOwner;
-            if (oldOwner && _InterlockedExchangeAdd((volatile long*)&oldOwner->unk08, -1) == 1)
+            if (oldOwner && _InterlockedExchangeAdd((volatile long*)&oldOwner->refCount, -1) == 1)
                 ((PolymorphicObject*)oldOwner)->DeletingDtor(1);
         }
     }
@@ -923,17 +923,17 @@ not_found:
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1411f4b40_cursorEntry* cursorEntry = (Struct_1411f4b40_cursorEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
     if (cursorEntry) {
-        cursorEntry->unk00 = 0;
-        cursorEntry->unk08 = 0;
-        cursorEntry->unk10 = 0;
-        cursorEntry->unk18 = 0;
-        BSTArrayHeapAllocator_ctor((char*)&cursorEntry->unk08);
-        BSTArrayBase_ctor((char*)&cursorEntry->unk18);
+        cursorEntry->typeAndState = 0;
+        cursorEntry->pathEntries = 0;
+        cursorEntry->pathCapacity = 0;
+        cursorEntry->pathCount = 0;
+        BSTArrayHeapAllocator_ctor((char*)&cursorEntry->pathEntries);
+        BSTArrayBase_ctor((char*)&cursorEntry->pathCount);
     } else {
         cursorEntry = nullptr;
     }
     *(unsigned*)cursorEntry = *(unsigned*)entry;
-    ((Struct_1411f4b40_cursorEntry_2*)cursorEntry)->unk04 = 0;
+    ((Struct_1411f4b40_cursorEntry_2*)cursorEntry)->state = 0;
     {
         // Append the new record to the records array.
         Functor f;
@@ -987,10 +987,10 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
 
     if (found) {
         Struct_1411f4e90_rec* rec = (Struct_1411f4e90_rec*)((char**)this->rayCastPaths.data)[idx];  // src: GUESS (medium)
-        unsigned kind = rec->unk04;  // src: GUESS (medium)
+        unsigned kind = rec->state;  // src: GUESS (medium)
         if (kind) {
             if (kind == 1)
-                ((void (*)(void* self, Struct_1411f6c20* q))BSTArray_CopyTo_f6c20)(((Struct_1411f4e90_rec_2*)rec)->unk08, payload);
+                ((void (*)(void* self, Struct_1411f6c20* q))BSTArray_CopyTo_f6c20)(((Struct_1411f4e90_rec_2*)rec)->path, payload);
             else if (kind != 2)
                 kind = 2;
             ret = kind;
@@ -1008,16 +1008,16 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
             entry = (Struct_1411f4e90_entry*)((int* (*)(Struct_1411f7420* p))PathingCacheEntry_ctor)(mem);
         }
         Struct_1411f4e90_newOwner* newOwner = (Struct_1411f4e90_newOwner*)*(char**)&this->request;  // src: GUESS (medium)
-        Struct_1411f4e90_oldOwner* oldOwner = (Struct_1411f4e90_oldOwner*)entry->unk08;  // src: GUESS (medium)
+        Struct_1411f4e90_oldOwner* oldOwner = (Struct_1411f4e90_oldOwner*)entry->request;  // src: GUESS (medium)
         if ((char*)newOwner != (char*)oldOwner) {
-            if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->unk08);
-            entry->unk08 = (char*)newOwner;
-            if (oldOwner && _InterlockedExchangeAdd((volatile long*)&oldOwner->unk08, -1) == 1)
+            if (newOwner) _InterlockedIncrement((volatile long*)&newOwner->refCount);
+            entry->request = (char*)newOwner;
+            if (oldOwner && _InterlockedExchangeAdd((volatile long*)&oldOwner->refCount, -1) == 1)
                 ((PolymorphicObject*)oldOwner)->DeletingDtor(1);
         }
-        ((Rec * (*)(Rec * self, const Rec* src)) BSPathingLocation_assign)((Rec*)&entry->unk40, (const Rec*)srcRec);
-        BSTArray_CopyAssign_e2eb0(outFirst, &entry->unk70);
-        entry->unk00 = flag ^ 1;
+        ((Rec * (*)(Rec * self, const Rec* src)) BSPathingLocation_assign)((Rec*)&entry->targetLocation, (const Rec*)srcRec);
+        BSTArray_CopyAssign_e2eb0(outFirst, &entry->edgeLocations);
+        entry->type = flag ^ 1;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1026,13 +1026,13 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
         if (mem2) {
             state = (unsigned*)mem2;
             ((unsigned long long*)mem2)[0] = 0;
-            ((Struct_1411f4e90_mem2_b*)mem2)->unk08 = nullptr;
-            mem2->unk10 = 0;
-            mem2->unk18 = 0;
-            BSTArrayHeapAllocator_ctor((char*)&mem2->unk08);
-            BSTArrayBase_ctor((char*)&mem2->unk18);
+            ((Struct_1411f4e90_mem2_b*)mem2)->pathEntries = nullptr;
+            mem2->pathCapacity = 0;
+            mem2->pathCount = 0;
+            BSTArrayHeapAllocator_ctor((char*)&mem2->pathEntries);
+            BSTArrayBase_ctor((char*)&mem2->pathCount);
         }
-        state[0] = entry->unk00;
+        state[0] = entry->type;
         state[1] = 0;
 
         IAllocatorFunctor alloc1 = {(void*)vtbl_1417e16e8, (char*)&this->rayCastRequests};  // src: GUESS (medium)

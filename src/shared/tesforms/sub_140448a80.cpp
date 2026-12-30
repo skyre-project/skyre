@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140448a80_ref_unk00) == 0x48, "Struct_140448a80_ref_
 namespace {
 // Struct_140448a80_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140448a80_ref {
-    Struct_140448a80_ref_unk00* unk00;  // 00
+    Struct_140448a80_ref_unk00* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140448a80_ref) == 0x8, "Struct_140448a80_ref layout");
 }
@@ -27,11 +27,11 @@ namespace {
 // Struct_140448a80_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140448a80_record {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned char unk18;                // 18
+    unsigned int targetHandle;                 // 08  src: GUESS (medium)
+    float radius;                        // 0C  src: GUESS (medium)
+    float height;                        // 10  src: GUESS (medium)
+    float angleTolerance;                        // 14  src: GUESS (medium)
+    unsigned char usesDefaultRadius;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140448a80_record) == 0x20, "Struct_140448a80_record layout");
@@ -62,25 +62,25 @@ __forceinline float mx(float d, float s) {
 extern "C" char* sub_140448a80(Struct_140448a80_ref* ref /* src: GUESS (low) */, float angle /* src: GUESS (medium) */, float limit /* src: GUESS (medium) */) {
     Struct_140448a80_record* record = (Struct_140448a80_record*)((BSTDerivedCreator*)g_pAutoRegisterCreator)->CreateImpl();  // src: GUESS (medium)
     unsigned keyValue;  // src: GUESS (low)
-    record->unk08 = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)ref->unk00, &keyValue);  // src: GUESS (low)
+    record->targetHandle = *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)ref->ref, &keyValue);  // src: GUESS (low)
     float floorValue = fAIMinLocationHeight;  // src: GUESS (low)
-    record->unk18 = 1;
-    record->unk10 = mx(floorValue, limit);
-    long long actorType = ref->unk00->unk40;  // src: GUESS (medium)
+    record->usesDefaultRadius = 1;
+    record->height = mx(floorValue, limit);
+    long long actorType = ref->ref->unk40;  // src: GUESS (medium)
     if (actorType == pXMarkerHeading || actorType == pXMarker) {
-        record->unk0C = mx(fAIMarkerDestinationRadius, angle);
-        record->unk14 = fHeadingMarkerAngleTolerance * kFloat_0p01745329;
-        record->unk18 = (fAIMarkerDestinationRadius >= angle);
+        record->radius = mx(fAIMarkerDestinationRadius, angle);
+        record->angleTolerance = fHeadingMarkerAngleTolerance * kFloat_0p01745329;
+        record->usesDefaultRadius = (fAIMarkerDestinationRadius >= angle);
         return (char*)record;  // src: GUESS (low)
     }
-    if (!TESObjectREFR_IsFurniture_ffa40((TESObjectREFR*)ref->unk00)) {
-        record->unk0C = mx(fAIDistanceRadiusMinLocation, angle);
-        record->unk14 = fDefaultAngleTolerance * kFloat_0p01745329;
-        record->unk18 = (fAIDistanceRadiusMinLocation >= angle);
+    if (!TESObjectREFR_IsFurniture_ffa40((TESObjectREFR*)ref->ref)) {
+        record->radius = mx(fAIDistanceRadiusMinLocation, angle);
+        record->angleTolerance = fDefaultAngleTolerance * kFloat_0p01745329;
+        record->usesDefaultRadius = (fAIDistanceRadiusMinLocation >= angle);
         return (char*)record;  // src: GUESS (low)
     }
-    record->unk0C = mx(fAIFurnitureDestinationRadius, angle);
-    record->unk14 = fFurnitureMarkerAngleTolerance * kFloat_0p01745329;
-    record->unk18 = (fAIFurnitureDestinationRadius >= angle);
+    record->radius = mx(fAIFurnitureDestinationRadius, angle);
+    record->angleTolerance = fFurnitureMarkerAngleTolerance * kFloat_0p01745329;
+    record->usesDefaultRadius = (fAIFurnitureDestinationRadius >= angle);
     return (char*)record;  // src: GUESS (low)
 }

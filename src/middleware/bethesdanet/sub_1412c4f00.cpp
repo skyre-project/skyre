@@ -13,7 +13,7 @@ struct Struct_1412c4f00_callable {
     void* unk00;  // 00
     unsigned char _pad_8[0x58];
     unsigned long long unk60;           // 60
-    void* unk68;                        // 68
+    void* callable;                        // 68  src: GUESS (medium)
     unsigned char _pad_70[0x8];
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
@@ -35,7 +35,7 @@ namespace {
 // Struct_1412c4f00_asyncReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c4f00_asyncReq {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char callbackStorage[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c4f00_asyncReq) == 0x50, "Struct_1412c4f00_asyncReq layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1412c4f00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c4f00_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c4f00_a1) == 0x10, "Struct_1412c4f00_a1 layout");
 }
@@ -139,7 +139,7 @@ struct CallbackFrame {
 extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* owner /* src: GUESS (medium) */, void* a2, StdFunc* callback /* src: GUESS (medium) */) {
     uint64_t result = ~0ull;
 
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->platform)) {
         ContentData content;
         BSPlatform_BNet_FillContentInfo(a2, content.raw);
 
@@ -165,9 +165,9 @@ extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* owner /* src: GUESS (medi
 
         void (*innerDel)(void*) = *(void (**)(void*))(cb.callable + 0x70);
         if (innerDel) {
-            innerDel(((Struct_1412c4f00_callable*)cb.callable)->unk68);
+            innerDel(((Struct_1412c4f00_callable*)cb.callable)->callable);
         }
-        ((Struct_1412c4f00_callable*)cb.callable)->unk68 = nullptr;
+        ((Struct_1412c4f00_callable*)cb.callable)->callable = nullptr;
 
         if (cb.deleter) {
             cb.deleter((void***)cb.callablePtr);
@@ -183,7 +183,7 @@ extern "C" uint64_t sub_1412c4f00(Struct_1412c4f00_a1* owner /* src: GUESS (medi
             if (asyncReq) {
                 BSAsyncRequestBase_ctor((void**)asyncReq, &req);
                 *(void**)asyncReq = vtbl_141ad1940;
-                StdFunc* dstFunc = (StdFunc*)&asyncReq->unk48;
+                StdFunc* dstFunc = (StdFunc*)&asyncReq->callbackStorage;
                 dstFunc->impl = nullptr;
                 void* srcImpl = callback->impl;
                 if (srcImpl) {

@@ -45,9 +45,9 @@ struct Struct_1408aa1f0_info {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa1f0_info) == 0xD8, "Struct_1408aa1f0_info layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1408aa1f0_threadCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa1f0_threadCtx {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* combatThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa1f0_threadCtx) == 0x6A8, "Struct_1408aa1f0_threadCtx layout");
 }
@@ -73,9 +73,9 @@ static_assert(sizeof(Struct_1408aa1f0_holder_unk00) == 0x18, "Struct_1408aa1f0_h
 namespace {
 // Struct_1408aa1f0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa1f0_holder {
-    Struct_1408aa1f0_holder_unk00* unk00;  // 00
+    Struct_1408aa1f0_holder_unk00* combatPath;  // 00  src: GUESS (medium)
     unsigned char unk08[0x8];              // 08
-    float unk10;                           // 10
+    float timerStartTime;                           // 10  src: GUESS (medium)
     float timeLeft;                           // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408aa1f0_holder) == 0x18, "Struct_1408aa1f0_holder layout");
@@ -121,13 +121,13 @@ __forceinline void releaseSlot(char* slot /* src: GUESS (medium) */) {
 extern "C" void sub_1408aa1f0(Struct_1408aa1f0_holder* holder /* src: GUESS (medium) */) {
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1408aa1f0_threadCtx* threadCtx = (Struct_1408aa1f0_threadCtx*)tlsSlots[g_tls_index];  // src: GUESS (low) TLS slot holding the actor context
-    Struct_1408aa1f0_behavior* behaviorCtx = (Struct_1408aa1f0_behavior*)threadCtx->unk6A0;  // src: GUESS (low)
+    Struct_1408aa1f0_behavior* behaviorCtx = (Struct_1408aa1f0_behavior*)threadCtx->combatThread;  // src: GUESS (low)
     Struct_1408aa1f0_controller* controller = behaviorCtx->controller;  // src: GUESS (low)
     Struct_1408aa1f0_info* info = (Struct_1408aa1f0_info*)controller->info;  // src: GUESS (low)
     Actor* target;  // src: GUESS (medium) handle-resolved target ref [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handleId;  // src: GUESS (medium) raw handle from info
-    if (info->unkC8) {
-        target = (Actor*)info->unkD0;
+    if (info->cacheCount) {
+        target = (Actor*)info->cachedAttacker;
         handleId = 0;
     } else {
         handleId = info->handleId;
@@ -143,24 +143,24 @@ extern "C" void sub_1408aa1f0(Struct_1408aa1f0_holder* holder /* src: GUESS (med
         target = (Actor*)guard.p;
     }
     guard.q = (char*)target;
-    if (holder->unk00) {
-        CombatPath_Update((char*)holder->unk00);
-        int stateKind = holder->unk00->unk14;  // src: GUESS (medium) state enum
+    if (holder->combatPath) {
+        CombatPath_Update((char*)holder->combatPath);
+        int stateKind = holder->combatPath->unk14;  // src: GUESS (medium) state enum
         if (stateKind == 5) {
-            Struct_1408aa1f0_behavior* behavior = (Struct_1408aa1f0_behavior*)threadCtx->unk6A0;  // src: GUESS (medium)
+            Struct_1408aa1f0_behavior* behavior = (Struct_1408aa1f0_behavior*)threadCtx->combatThread;  // src: GUESS (medium)
             CombatBehaviorThread_SetStatus((char*)behavior, (char*)1);
             CombatBehaviorThread_Ascend((char*)behavior);
         } else if ((unsigned)(stateKind - 1) > 2) {
             float timeLeft = CombatAIFormulas_CalcHoverTime((char*)target);  // src: GUESS (low) reset timer value
-            holder->unk10 = AITimer_fTimer;
+            holder->timerStartTime = AITimer_fTimer;
             holder->timeLeft = timeLeft;
             releaseSlot((char*)&holder->unk08);
             releaseSlot((char*)holder);
         }
     } else if (holder->timeLeft == 0.0f) {
         if ((target->actorState1.lifeState & 0x1C0000) != 0xC0000)
-            CombatBehaviorThread_Ascend((char*)threadCtx->unk6A0);
-    } else if ((AITimer_fTimer - holder->unk10) > holder->timeLeft && !Actor_IsMidAction((char*)target)) {
+            CombatBehaviorThread_Ascend((char*)threadCtx->combatThread);
+    } else if ((AITimer_fTimer - holder->timerStartTime) > holder->timeLeft && !Actor_IsMidAction((char*)target)) {
         Actor_RequestStopHover((char*)target);
         *(unsigned int*)&holder->timeLeft = 0;
     }

@@ -25,7 +25,7 @@ namespace {
 // Struct_141087ba0_created_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141087ba0_created_2 {
     unsigned char _pad_0[0x44];
-    unsigned int unk44;  // 44
+    unsigned int rotYy;  // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141087ba0_created_2) == 0x48, "Struct_141087ba0_created_2 layout");
 }
@@ -62,12 +62,12 @@ namespace {
 // Struct_1410881a0_block_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410881a0_block_2 {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x8];           // 34  src: SHAPE (embedded object: address only)
-    unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
-    unsigned int unk44;                 // 44
+    unsigned char rotXy[0x8];           // 34  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotXw[0x8];           // 3C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int rotYy;                 // 44  src: GUESS (low)
     unsigned char _pad_48[0x4];
-    unsigned char unk4C[0x8];           // 4C  src: SHAPE (embedded object: address only)
-    unsigned char unk54[0x4];           // 54  src: SHAPE (embedded object: address only)
+    unsigned char rotYw[0x8];           // 4C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotZy[0x4];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410881a0_block_2) == 0x58, "Struct_1410881a0_block_2 layout");
 }
@@ -87,11 +87,11 @@ namespace {
 // Struct_1410881a0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410881a0_block {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int rotXx;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x24];
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
+    unsigned long long rotZz;           // 58  src: GUESS (low)
+    unsigned long long translateX;           // 60  src: GUESS (low)
+    unsigned long long translateZ;           // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410881a0_block) == 0x70, "Struct_1410881a0_block layout");
 }
@@ -123,18 +123,18 @@ struct Struct_141087ba0_created {
     unsigned long long unk08;           // 08
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned long long arrayStorage;           // 18  src: GUESS (low)
+    unsigned int arrayCount;                 // 20  src: GUESS (low)
+    unsigned int arrayCapacity;                 // 24  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
+    unsigned long long rotXx;           // 30  src: GUESS (low)
+    unsigned long long rotXz;           // 38  src: GUESS (low)
+    unsigned long long rotYx;           // 40  src: GUESS (low)
+    unsigned long long rotYz;           // 48  src: GUESS (low)
+    unsigned long long rotZx;           // 50  src: GUESS (low)
+    unsigned long long rotZz;           // 58  src: GUESS (low)
+    unsigned long long translateX;           // 60  src: GUESS (low)
+    unsigned long long translateZ;           // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141087ba0_created) == 0x70, "Struct_141087ba0_created layout");
 }
@@ -282,23 +282,23 @@ bhkSerializable* bhkSimpleShapePhantom::GetOrCreateSerializable(bool* wasNull /*
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         Struct_141087ba0_created* created = (Struct_141087ba0_created*)heap->Allocate(0x70, 0x10);  // src: GUESS (low)
         if (created) {
-            created->unk18 = 0;
-            created->unk20 = 0;
-            created->unk24 = 0x80000000u;
+            created->arrayStorage = 0;
+            created->arrayCount = 0;
+            created->arrayCapacity = 0x80000000u;
             created->unk00 = 0;
             created->unk08 = 0;
             created->unk10 = 2;
-            created->unk30 = 0;
-            created->unk38 = 0;
-            created->unk40 = 0;
-            created->unk48 = 0;
-            created->unk50 = 0;
-            created->unk58 = 0;
-            *(unsigned int*)&created->unk30 = 0x3F800000u;
-            ((Struct_141087ba0_created_2*)created)->unk44 = 0x3F800000u;
-            *(unsigned int*)&created->unk58 = 0x3F800000u;
-            created->unk60 = 0;
-            created->unk68 = 0;
+            created->rotXx = 0;
+            created->rotXz = 0;
+            created->rotYx = 0;
+            created->rotYz = 0;
+            created->rotZx = 0;
+            created->rotZz = 0;
+            *(unsigned int*)&created->rotXx = 0x3F800000u;
+            ((Struct_141087ba0_created_2*)created)->rotYy = 0x3F800000u;
+            *(unsigned int*)&created->rotZz = 0x3F800000u;
+            created->translateX = 0;
+            created->translateZ = 0;
         } else {
             created = 0;
         }
@@ -411,16 +411,16 @@ void bhkSimpleShapePhantom::LoadBinary(NiStream* stream /* src: GUESS (high) */)
     this->bhkWorldObject::LoadBinary(stream);
     Struct_1410881a0_block* block = (Struct_1410881a0_block*)this->CreateCinfo((bool*)&scratch);  // src: GUESS (medium)
     // reset the sub-block to identity defaults (0x3F800000 == 1.0f)
-    *(unsigned long long*)((Struct_1410881a0_block_2*)block)->unk34 = 0;
-    *(unsigned long long*)((Struct_1410881a0_block_2*)block)->unk3C = 0;
-    *(unsigned long long*)&((Struct_1410881a0_block_2*)block)->unk44 = 0;
-    *(unsigned long long*)((Struct_1410881a0_block_2*)block)->unk4C = 0;
-    *(unsigned long long*)((Struct_1410881a0_block_2*)block)->unk54 = 0;
-    block->unk58 = 0x3F800000ULL;
-    block->unk30 = 0x3F800000u;
-    ((Struct_1410881a0_block_2*)block)->unk44 = 0x3F800000u;
-    block->unk60 = 0;
-    block->unk68 = 0;
+    *(unsigned long long*)((Struct_1410881a0_block_2*)block)->rotXy = 0;
+    *(unsigned long long*)((Struct_1410881a0_block_2*)block)->rotXw = 0;
+    *(unsigned long long*)&((Struct_1410881a0_block_2*)block)->rotYy = 0;
+    *(unsigned long long*)((Struct_1410881a0_block_2*)block)->rotYw = 0;
+    *(unsigned long long*)((Struct_1410881a0_block_2*)block)->rotZy = 0;
+    block->rotZz = 0x3F800000ULL;
+    block->rotXx = 0x3F800000u;
+    ((Struct_1410881a0_block_2*)block)->rotYy = 0x3F800000u;
+    block->translateX = 0;
+    block->translateZ = 0;
     return;  // src: GUESS (low)
 }
 

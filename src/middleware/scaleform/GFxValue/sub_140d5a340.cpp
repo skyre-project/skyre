@@ -19,7 +19,7 @@ namespace {
 // Struct_140d5a340_old: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5a340_old {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5a340_old) == 0x14, "Struct_140d5a340_old layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d5a340_sentinel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5a340_sentinel {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* firstNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5a340_sentinel) == 0x10, "Struct_140d5a340_sentinel layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d5a340_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5a340_a2 {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* scaleGrid;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5a340_a2) == 0x58, "Struct_140d5a340_a2 layout");
 }
@@ -90,7 +90,7 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
     self->MouseStatePriv = 0;
     self->pMaskCharacter = 0;
     if (((*(unsigned (**)(char*))(*(char**)spriteDef + 0x10))((char*)spriteDef) & 0xFF00) == 0x8400) {
-        GFxSprite_SetScale9Grid(self, spriteDef->unk50);
+        GFxSprite_SetScale9Grid(self, spriteDef->scaleGrid);
         self->unk348 |= 0x40;
     }
     GASEnvironment_SetTargetOnConstruct(((unsigned char*)&self->ASEnvironment), (char*)self);
@@ -105,7 +105,7 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
     if (pparent && !isRootSprite && (*(long long (**)(char*))(*(char**)pparent + 0xB8))(pparent) != pbindingDefImpl) mism = true;
     if (isRootSprite || !pparent || mism) {
         Struct_140d5a340_sentinel* sentinel = (Struct_140d5a340_sentinel*)&self->pRoot->RootMovieDefNodes;
-        Struct_140d5a340* it = (Struct_140d5a340*)sentinel->unk08;
+        Struct_140d5a340* it = (Struct_140d5a340*)sentinel->firstNode;
         while ((char*)it != (char*)sentinel) {
             if ((long long)it->unk18 == (long long)self->pDefImpl && it->unk28 == (unsigned char)mism) {
                 ++it->unk10;
@@ -167,9 +167,9 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
     if (res) res->valueType = (res->valueType + 1) & 0x8FFFFFFFu;
     Struct_140d5a340_old* old = (Struct_140d5a340_old*)self->pProto;
     if (old) {
-        unsigned rc = old->unk10;
+        unsigned rc = old->refCount;
         if (rc & 0x3FFFFFF) {
-            old->unk10 = rc - 1;
+            old->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal(old);
         }
     }

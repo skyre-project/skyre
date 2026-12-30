@@ -25,7 +25,7 @@ struct Struct_1408eed80_dst {
     unsigned int unk20;                 // 20
     unsigned char unk24[0x4];           // 24
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x1];  // 30 only its address is used: extent unknown
+    unsigned char entries[0x1];  // 30 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408eed80_dst) == 0x38, "Struct_1408eed80_dst layout");
 }
@@ -43,7 +43,7 @@ struct Struct_1408eed80_src {
     unsigned int unk20;                 // 20
     unsigned char unk24[0x8];           // 24
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* entries;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -72,7 +72,7 @@ extern "C" char* sub_1408eed80(Struct_1408eed80_dst* dst /* src: GUESS (high) */
     dst->unk18 = src->unk18;
     dst->unk20 = src->unk20;
     *(double*)&dst->unk24 = (*(double*)&src->unk24);
-    clib::BSTArray<void>* table = (clib::BSTArray<void>*)&dst->unk30;  // src: GUESS (medium) (sub-object at +0x30)
+    clib::BSTArray<void>* table = (clib::BSTArray<void>*)&dst->entries;  // src: GUESS (medium) (sub-object at +0x30)
     BSTArrayHeapAllocator_ctor(table);
     BSTArrayBase_ctor(&table->size);
     void* allocCtx[2];  // src: GUESS (medium) (allocator context for the element table)
@@ -82,7 +82,7 @@ extern "C" char* sub_1408eed80(Struct_1408eed80_dst* dst /* src: GUESS (high) */
     allocCtx[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     unsigned count = src->count;  // src: GUESS (medium) (element count)
     if (count) {
-        Struct_1408eed80_srcEntry* srcEntry = (Struct_1408eed80_srcEntry*)src->unk30;  // src: GUESS (medium) (source element array)
+        Struct_1408eed80_srcEntry* srcEntry = (Struct_1408eed80_srcEntry*)src->entries;  // src: GUESS (medium) (source element array)
         char* srcEnd = (char*)&((unsigned long long*)srcEntry)[(unsigned long long)count];  // src: GUESS (medium)
         for (; (char*)srcEntry != srcEnd; ++srcEntry) {
             void* slotCtx[3];  // src: GUESS (medium) (per-element allocator context)

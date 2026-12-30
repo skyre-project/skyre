@@ -8,11 +8,11 @@
 namespace {
 // Struct_1409554d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409554d0_a1 {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* movie;                        // 00  src: GUESS (medium)
+    long long rootValue;                    // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0xC];
-    long long unk20;                    // 20
+    long long entryList;                    // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0xC];
     unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
@@ -51,10 +51,10 @@ extern "C" char* sub_1409554d0(Struct_1409554d0_a1* object /* src: GUESS (low) *
         RefCountImpl_AddRef(unk00);
         unk00 = *sourceHandle;
     }
-    object->unk00 = unk00;
-    object->unk08 = 0;
+    object->movie = unk00;
+    object->rootValue = 0;
     object->unk10 = 0;
-    object->unk20 = 0;
+    object->entryList = 0;
     object->unk28 = 0;
     BSTArrayHeapAllocator_ctor((char*)&object->unk38);
     BSTArrayBase_ctor((char*)&object->unk48);
@@ -63,8 +63,8 @@ extern "C" char* sub_1409554d0(Struct_1409554d0_a1* object /* src: GUESS (low) *
     loc.a = 0;
     loc.b = 0;
     loc.c = 0;
-    GFxValue_assign(&object->unk08, argsRec);
+    GFxValue_assign(&object->rootValue, argsRec);
     bool flag = (argsRec->unk08 & 0x8F) == 8;
-    GFxValue_ObjectInterface_GetMember((void**)argsRec->unk00, (VObj*)argsRec->unk10, str_entryList, (char*)&object->unk20, flag);
+    GFxValue_ObjectInterface_GetMember((void**)argsRec->unk00, (VObj*)argsRec->unk10, str_entryList, (char*)&object->entryList, flag);
     return (char*)object;
 }

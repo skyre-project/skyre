@@ -15,7 +15,7 @@ struct Struct_14125c7a0_a2 {
     unsigned char _pad_20[0x8];
     char* unk28;  // 28
     unsigned char _pad_30[0x8];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14125c7a0_a2) == 0x40, "Struct_14125c7a0_a2 layout");
 }
@@ -27,7 +27,7 @@ struct Struct_14125c7a0_a1 {
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14125c7a0_a1) == 0x40, "Struct_14125c7a0_a1 layout");
 }
@@ -62,8 +62,8 @@ extern "C" unsigned int* sub_14125c7a0(Struct_14125c7a0_a1* self /* src: GUESS (
                 unk28 = object->unk28;
             BSString_Set_0d710((BSStr*)self->unk28, unk28, 0);
 
-            void** unk38 = (void**)object->unk38;
-            void** heldText = (void**)self->unk38;
+            void** unk38 = (void**)object->text;
+            void** heldText = (void**)self->text;
             if (heldText != unk38) {
                 void* movedText = *unk38;
                 *unk38 = nullptr;

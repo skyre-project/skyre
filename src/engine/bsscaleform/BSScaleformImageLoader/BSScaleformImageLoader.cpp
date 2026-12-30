@@ -23,7 +23,7 @@ namespace {
 // Struct_14117b660_base_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14117b660_base_b {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long keyString;  // 20  src: GUESS (medium)
 };
 }
 
@@ -47,10 +47,10 @@ namespace {
 // Struct_14117b660_base: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_14117b660_base {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;           // 20
-    void* unk28;                        // 28
+    unsigned long long keyString;           // 20  src: GUESS (medium)
+    void* image;                        // 28  src: GUESS (low)
 };
 }
 
@@ -58,7 +58,7 @@ namespace {
 // Struct_14117b660_ULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14117b660_ULL {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -265,8 +265,8 @@ namespace {
 // Struct_14117b660_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117b660_obj {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117b660_obj) == 0x10, "Struct_14117b660_obj layout");
 }
@@ -274,7 +274,7 @@ namespace {
 // Struct_14117b660_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117b660_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117b660_result) == 0x10, "Struct_14117b660_result layout");
 }
@@ -282,10 +282,10 @@ namespace {
 // Struct_14117b660_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117b660_ent {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextInChain;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;           // 20
-    void* unk28;                        // 28
+    unsigned long long keyString;           // 20  src: GUESS (medium)
+    void* image;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117b660_ent) == 0x30, "Struct_14117b660_ent layout");
 }
@@ -547,19 +547,19 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
             long long remaining = ((Struct_14117ae60*)table_slot->unk00)->unk08 + 1;  // src: GUESS (medium)
             do {
                 char* base = (char*)table_slot->unk00;  // src: GUESS (medium)
-                if (((Struct_14117b660_base*)((char*)base + entry_off))->unk10 != -2) {
+                if (((Struct_14117b660_base*)((char*)base + entry_off))->nextInChain != -2) {
                     Struct_14117b660_ent* ent = (Struct_14117b660_ent*)(base + entry_off);  // src: GUESS (medium)
-                    Struct_14117b660_obj* obj = (Struct_14117b660_obj*)(ent->unk20 & ~3ULL);  // src: GUESS (medium) (strip tag bits)
-                    const char* s = (char*)&obj->unk0C;  // src: GUESS (medium) (string data)
+                    Struct_14117b660_obj* obj = (Struct_14117b660_obj*)(ent->keyString & ~3ULL);  // src: GUESS (medium) (strip tag bits)
+                    const char* s = (char*)&obj->chars;  // src: GUESS (medium) (string data)
                     unsigned long long n = -1;  // src: GUESS (medium) (string length)
                     do { ++n; } while (s[n]);
                     void* h = Scaleform_String_BernsteinHashFunction(s, n, 0x1505);  // src: GUESS (medium) (hash of key)
-                    BSScaleform_StringTable_InsertOrUpdate(&g.p, ctx, &ent->unk20, h);
-                    void* o = ent->unk28;  // src: GUESS (medium) (value object)
+                    BSScaleform_StringTable_InsertOrUpdate(&g.p, ctx, &ent->keyString, h);
+                    void* o = ent->image;  // src: GUESS (medium) (value object)
                     if (o) ((void (*)(void*))RefCountImpl_Release)(o);
-                    if (_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                         (*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free((*(GMemoryHeap**)&GMemory_pGlobalHeap), obj);
-                    ent->unk10 = -2;
+                    ent->nextInChain = -2;
                 }
                 entry_off += 0x28;
                 --remaining;
@@ -573,15 +573,15 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
         Struct_14117b660_result* result = (Struct_14117b660_result*)table_slot->unk00;  // src: GUESS (medium) (old table pointer)
         if (result) {
             long long entry_off = 0;  // src: GUESS (medium) (byte offset of entry, stride 0x28)
-            long long remaining = result->unk08 + 1;  // src: GUESS (medium)
+            long long remaining = result->sizeMask + 1;  // src: GUESS (medium)
             do {
                 char* base = (char*)table_slot->unk00;  // src: GUESS (medium)
-                if (((Struct_14117b660_base*)((char*)base + entry_off))->unk10 != -2) {
-                    void* o = ((Struct_14117b660_base*)((char*)base + entry_off))->unk28;  // src: GUESS (medium) (value object)
+                if (((Struct_14117b660_base*)((char*)base + entry_off))->nextInChain != -2) {
+                    void* o = ((Struct_14117b660_base*)((char*)base + entry_off))->image;  // src: GUESS (medium) (value object)
                     if (o) ((void (*)(void*))RefCountImpl_Release)(o);
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117b660_ULL*)(((Struct_14117b660_base_b*)((char*)base + entry_off))->unk20 & ~3ULL))->unk08[0], -1) == 1)
-                        (*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free((*(GMemoryHeap**)&GMemory_pGlobalHeap), (void*)(((Struct_14117b660_base*)((char*)base + entry_off))->unk20 & ~3ULL));
-                    ((Struct_14117b660_base*)((char*)base + entry_off))->unk10 = -2;
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_14117b660_ULL*)(((Struct_14117b660_base_b*)((char*)base + entry_off))->keyString & ~3ULL))->refCount[0], -1) == 1)
+                        (*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free((*(GMemoryHeap**)&GMemory_pGlobalHeap), (void*)(((Struct_14117b660_base*)((char*)base + entry_off))->keyString & ~3ULL));
+                    ((Struct_14117b660_base*)((char*)base + entry_off))->nextInChain = -2;
                 }
                 entry_off += 0x28;
                 --remaining;

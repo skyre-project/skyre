@@ -6,13 +6,13 @@
 namespace {
 // Struct_1415cfde0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cfde0_entry {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* nameLength;                        // 10  src: GUESS (medium)
     unsigned long long capacity;           // 18  src: GUESS (low)
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* itemsBegin;                        // 20  src: GUESS (low)
+    void* itemsEnd;                        // 28  src: GUESS (low)
+    void* itemsCapacity;                        // 30  src: GUESS (low)
     void* unk38;                        // 38
     void* unk40;                        // 40
     void* unk48;                        // 48
@@ -52,18 +52,18 @@ extern "C" void sub_1415cfde0() {
                 entry->unk40 = 0;
                 entry->unk48 = 0;
             }
-            buf = (char*)entry->unk20;
+            buf = (char*)entry->itemsBegin;
             if (buf) {
-                freeBlock(buf, ((size_t)entry->unk30 - (size_t)buf) & ~(size_t)7);
-                entry->unk20 = 0;
-                entry->unk28 = 0;
-                entry->unk30 = 0;
+                freeBlock(buf, ((size_t)entry->itemsCapacity - (size_t)buf) & ~(size_t)7);
+                entry->itemsBegin = 0;
+                entry->itemsEnd = 0;
+                entry->itemsCapacity = 0;
             }
             size_t capacity = entry->capacity;  // src: GUESS (medium)
             if (capacity >= 0x10) {
-                freeBlock((char*)entry->unk00, capacity + 1);
+                freeBlock((char*)entry->name, capacity + 1);
             }
-            entry->unk10 = 0;
+            entry->nameLength = 0;
             entry->capacity = 0xF;
             *(unsigned char*)entry = 0;
             release(entry);

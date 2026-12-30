@@ -60,13 +60,13 @@ namespace {
 // Struct_140fe3940_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fe3940_blk {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];  // +10
+    unsigned char farPlane[0x10];  // +10  src: GUESS (medium)
     unsigned char unk20[0x10];  // +20
     unsigned char unk30[0x10];  // +30
     unsigned char unk40[0x10];  // +40
     unsigned char unk50[0x10];  // +50
-    int unk60;                          // 60
-    int unk64;                          // 64
+    int activePlanes;                          // 60  src: GUESS (medium)
+    int basePlaneStates;                          // 64  src: GUESS (medium)
     long long unk68;                    // 68
 };
 static_assert(sizeof(Struct_140fe3940_blk) == 0x70, "Struct_140fe3940_blk layout");
@@ -340,16 +340,16 @@ namespace {
 // Struct_140fe3b80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe3b80_obj {
     unsigned char _pad_0[0x160];
-    unsigned char unk160[0x38];         // 160  src: SHAPE (embedded object: address only)
-    unsigned int unk198;                // 198
+    unsigned char instanceGroups[0x38];         // 160  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSMultiStreamInstanceTriShape)
+    unsigned int activeGroupCount;                // 198  src: GUESS (low) (field of BSMultiStreamInstanceTriShape)
 };
 static_assert(sizeof(Struct_140fe3b80_obj) == 0x19C, "Struct_140fe3b80_obj layout");
 }
 namespace {
 // Struct_140fe3b80_ptrArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe3b80_ptrArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -359,18 +359,18 @@ static_assert(sizeof(Struct_140fe3b80_ptrArray) == 0x18, "Struct_140fe3b80_ptrAr
 namespace {
 // Struct_140fe3b80_indexArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe3b80_indexArray {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* indices;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe3b80_indexArray) == 0x18, "Struct_140fe3b80_indexArray layout");
 }
 namespace {
 // Struct_140fe3b80_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fe3b80_rec {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* shape;                        // 00  src: GUESS (medium)
+    void* group;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe3b80_rec) == 0x10, "Struct_140fe3b80_rec layout");
 }
@@ -726,10 +726,10 @@ void* BSMultiStreamInstanceTriShape::OnVisible(NiCullingProcess* proc, unsigned 
     int savedDword = proc->planes.activePlanes;  // src: GUESS (low)
     float scale = this->renderDistance;  // src: GUESS (medium)
     _mm_store_si128((__m128i*)(blk + 0x00), _mm_loadu_si128((__m128i*)&proc->planes));
-    _mm_store_si128((__m128i*)&((Struct_140fe3940_blk*)blk)->unk10[0], _mm_loadu_si128((__m128i*)(&proc->planes.cullingPlanes[1].normal.x)));  // src: GUESS (confidence: medium) (read off the code: member NiCullingProcess (member planes.cullingPlanes[1].normal.x))
-    ((Struct_140fe3940_blk*)blk)->unk64 = proc->planes.basePlaneStates;
+    _mm_store_si128((__m128i*)&((Struct_140fe3940_blk*)blk)->farPlane[0], _mm_loadu_si128((__m128i*)(&proc->planes.cullingPlanes[1].normal.x)));  // src: GUESS (confidence: medium) (read off the code: member NiCullingProcess (member planes.cullingPlanes[1].normal.x))
+    ((Struct_140fe3940_blk*)blk)->basePlaneStates = proc->planes.basePlaneStates;
     ((Struct_140fe3940_blk*)blk)->unk68 = *(long long*)&proc->planes.unk68;
-    ((Struct_140fe3940_blk*)blk)->unk60 = savedDword;
+    ((Struct_140fe3940_blk*)blk)->activePlanes = savedDword;
     _mm_store_si128((__m128i*)&((Struct_140fe3940_blk*)blk)->unk20[0], _mm_loadu_si128((__m128i*)&proc->planes.cullingPlanes[2].normal.x));
     _mm_store_si128((__m128i*)&((Struct_140fe3940_blk*)blk)->unk30[0], _mm_loadu_si128((__m128i*)&proc->planes.cullingPlanes[3].normal.x));
     _mm_store_si128((__m128i*)&((Struct_140fe3940_blk*)blk)->unk40[0], _mm_loadu_si128((__m128i*)&proc->planes.cullingPlanes[4].normal.x));
@@ -751,11 +751,11 @@ void* BSMultiStreamInstanceTriShape::OnVisible(NiCullingProcess* proc, unsigned 
         dir[1] = -cy;
         dir[2] = -cz;
         float* plane = (float*)NiPlane_ctor_f74a0(planeOut, dir, pos);  // src: GUESS (medium)
-        savedDword = ((Struct_140fe3940_blk*)blk)->unk60;
-        ((float*)&((Struct_140fe3940_blk*)blk)->unk10[0])[0] = plane[0];
-        ((float*)&((Struct_140fe3940_blk*)blk)->unk10[0])[1] = plane[1];
-        ((float*)&((Struct_140fe3940_blk*)blk)->unk10[0])[2] = plane[2];
-        ((float*)&((Struct_140fe3940_blk*)blk)->unk10[0])[3] = plane[3];
+        savedDword = ((Struct_140fe3940_blk*)blk)->activePlanes;
+        ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[0] = plane[0];
+        ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[1] = plane[1];
+        ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[2] = plane[2];
+        ((float*)&((Struct_140fe3940_blk*)blk)->farPlane[0])[3] = plane[3];
         planeResult = (Opaque_140fe3940_planeResult*)plane;
     }
 
@@ -768,7 +768,7 @@ void* BSMultiStreamInstanceTriShape::OnVisible(NiCullingProcess* proc, unsigned 
                 unsigned char instanceHit = ((BSMultiBoundShape*)instance)->WithinFrustum(blk);  // src: GUESS (medium)
                 instance->instanceHit = instanceHit;
                 hits += instanceHit;
-                ((Struct_140fe3940_blk*)blk)->unk60 = savedDword;
+                ((Struct_140fe3940_blk*)blk)->activePlanes = savedDword;
             }
             ++groupIndex;
         } while (groupIndex < this->instanceGroups.size);
@@ -919,8 +919,8 @@ unsigned BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
     unsigned result = g_BSMultiStreamInstanceTriShape_BSTArrayBase;  // src: GUESS (low) running record count
     while (i < g_BSMultiStreamInstanceTriShape_BSTArrayBase) {
         Struct_140fe3b80_rec* rec = (Struct_140fe3b80_rec*)&((Struct_BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue_el*)BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue)[i];  // src: GUESS (medium) current 24-byte record
-        Struct_140fe3b80_obj* obj = (Struct_140fe3b80_obj*)rec->unk00;  // src: GUESS (medium) registration target object
-        Struct_140fe3b80_ptrArray* ptrArray = (Struct_140fe3b80_ptrArray*)&obj->unk160;  // src: GUESS (medium) pointer array header inside obj
+        Struct_140fe3b80_obj* obj = (Struct_140fe3b80_obj*)rec->shape;  // src: GUESS (medium) registration target object
+        Struct_140fe3b80_ptrArray* ptrArray = (Struct_140fe3b80_ptrArray*)&obj->instanceGroups;  // src: GUESS (medium) pointer array header inside obj
         unsigned slot = 0xFFFFFFFFu;  // src: GUESS (medium) free slot index, -1 if none
         unsigned size = ptrArray->size;  // src: GUESS (medium) element count of the array
         unsigned j = 0;  // src: GUESS (low) scan index
@@ -935,23 +935,23 @@ unsigned BSMultiStreamInstanceTriShape::ProcessGroupAttachQueue() {
             } while (j < size);
         }
         if (slot != 0xFFFFFFFFu) {
-            (*(void***)ptrArray)[slot] = rec->unk08;
+            (*(void***)ptrArray)[slot] = rec->group;
         } else {
             IAllocatorFunctor_140fe3b80 f;  // src: GUESS (medium) allocator for growing the array
             f.vtbl = ((void**)vtbl_1417e16e8);
             f.alloc = ptrArray;
-            slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&ptrArray->size, &f, ptrArray->unk08, 8);
+            slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&ptrArray->size, &f, ptrArray->capacity, 8);
             if (slot != 0xFFFFFFFFu)
-                (*(void***)ptrArray)[slot] = rec->unk08;
+                (*(void***)ptrArray)[slot] = rec->group;
         }
         Struct_140fe3b80_indexArray* indexArray = (Struct_140fe3b80_indexArray*)((Struct_BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue_el*)BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue)[i].unk10;  // src: GUESS (medium) record's u32 index array
         IAllocatorFunctor_140fe3b80 g;  // src: GUESS (medium) allocator for growing the index array
         g.vtbl = ((void**)vtbl_1417e16e8);
         g.alloc = indexArray;
-        unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&indexArray->unk10, &g, indexArray->unk08, 4);  // src: GUESS (medium) index slot in indexArray
+        unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&indexArray->count, &g, indexArray->capacity, 4);  // src: GUESS (medium) index slot in indexArray
         if (idx != 0xFFFFFFFFu)
-            ((unsigned int*)indexArray->unk00)[idx] = slot;
-        ++obj->unk198;
+            ((unsigned int*)indexArray->indices)[idx] = slot;
+        ++obj->activeGroupCount;
         ++i;
         result = g_BSMultiStreamInstanceTriShape_BSTArrayBase;
     }

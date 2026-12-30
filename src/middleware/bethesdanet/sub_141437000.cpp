@@ -17,8 +17,8 @@ namespace {
 // Struct_141437000_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141437000_v12 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141437000_v12) == 0x10, "Struct_141437000_v12 layout");
 }
@@ -51,9 +51,9 @@ extern "C" void* sub_141437000(Struct_141437000_a1* self, long long* session /* 
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     Struct_141437000_v12* controlBlock = (Struct_141437000_v12*)session[1];
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))(controlBlock->unk00 + 8))(controlBlock);
         }
     }

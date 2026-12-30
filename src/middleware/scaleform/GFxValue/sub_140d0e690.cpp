@@ -10,8 +10,8 @@ namespace {
 // Struct_140d0e690_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0e690_unkF0 {
     unsigned char _pad_0[0x2C8];
-    unsigned char unk2C8[0x230];        // 2C8  src: SHAPE (embedded object: address only)
-    void* unk4F8;                       // 4F8
+    unsigned char lengthName[0x230];        // 2C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* stringManager;                       // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0e690_unkF0) == 0x500, "Struct_140d0e690_unkF0 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d0e690_v25: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0e690_v25 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0e690_v25) == 0x14, "Struct_140d0e690_v25 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140d0e690_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0e690_v18 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0e690_v18) == 0x14, "Struct_140d0e690_v18 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_140d0e690_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0e690_v23 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterfaceVtable;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0e690_v23) == 0x28, "Struct_140d0e690_v23 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140d0e690_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0e690_v7 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0e690_v7) == 0x14, "Struct_140d0e690_v7 layout");
 }
@@ -116,8 +116,8 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
                 environment->type = 8;
                 environment->flag = 0;
                 environment->a = (char*)stringNode;
-                ++stringNode->unk10;
-                stringNode->unk10 &= 0x8FFFFFFFu;
+                ++stringNode->refCount;
+                stringNode->refCount &= 0x8FFFFFFFu;
                 char* localFrame = P.b;
                 environment->b = 0;
                 if (localFrame)
@@ -146,7 +146,7 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
     V31.type = 0;
     char* objectInterface = (char*)GASValue_ToObjectInterface(self, hint);
     if (hint && objectInterface &&
-        (*(unsigned char (**)(char*, char*, char*, Value*))(*(char**)objectInterface + 0x58))(objectInterface, (char*)&hint->StringContext_pContext, (char*)((Struct_140d0e690_unkF0*)(*(int64_t*)&hint->StringContext_pContext))->unk2C8, &V31)) {
+        (*(unsigned char (**)(char*, char*, char*, Value*))(*(char**)objectInterface + 0x58))(objectInterface, (char*)&hint->StringContext_pContext, (char*)((Struct_140d0e690_unkF0*)(*(int64_t*)&hint->StringContext_pContext))->lengthName, &V31)) {
         unsigned short funcCallNestingLevel = hint->FuncCallNestingLevel;
         V39.type = 0;
         hint->FuncCallNestingLevel = funcCallNestingLevel + 1;
@@ -164,8 +164,8 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
             P.flags = 0;
             P.a = (char*)functionObject;
             if (functionObject) {
-                ++functionObject->unk10;
-                functionObject->unk10 &= 0x8FFFFFFFu;
+                ++functionObject->refCount;
+                functionObject->refCount &= 0x8FFFFFFFu;
                 functionObject = (Struct_140d0e690_v18*)P.a;
             }
             P.b = 0;
@@ -214,10 +214,10 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
         if (self->type == 6) {
             Struct_140d0e690_v23* typeNode = (Struct_140d0e690_v23*)self->a;
             if (typeNode) {
-                char* str = (*(char* (**)(char*, char*))(typeNode->unk20 + 8))((char*)&typeNode->unk20, (char*)hint);
+                char* str = (*(char* (**)(char*, char*))(typeNode->objectInterfaceVtable + 8))((char*)&typeNode->objectInterfaceVtable, (char*)hint);
                 if (str) {
-                    Struct_140d0e690_v25* stringNode = (Struct_140d0e690_v25*)GASStringManager_CreateStringNode_09c80(((Struct_140d0e690_unkF0*)(*(int64_t*)&hint->StringContext_pContext))->unk4F8, str);
-                    bool z = (stringNode->unk10)++ == 0xFFFFFFFFu;
+                    Struct_140d0e690_v25* stringNode = (Struct_140d0e690_v25*)GASStringManager_CreateStringNode_09c80(((Struct_140d0e690_unkF0*)(*(int64_t*)&hint->StringContext_pContext))->stringManager, str);
+                    bool z = (stringNode->refCount)++ == 0xFFFFFFFFu;
                     P.b = (char*)stringNode;
                     *(unsigned char*)&P = 5;
                     if (z)
@@ -230,9 +230,9 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
         GASValue_ToStringImpl(self, &textOut, hint, -1, 0);
         {
             Struct_140d0e690_v25* object = (Struct_140d0e690_v25*)textOut;
-            u32 refCount = object->unk10;
+            u32 refCount = object->refCount;
             bool z = refCount == 0;
-            object->unk10 = refCount;
+            object->refCount = refCount;
             P.b = (char*)object;
             *(unsigned char*)&P = 5;
             if (z)
@@ -244,7 +244,7 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
         goto L52;
     *(unsigned char*)&P = 5;
     P.b = *(char**)GASValue_GetCharacterNamePath(self, hint);
-    ++((Struct_140d0e690_v25*)P.b)->unk10;
+    ++((Struct_140d0e690_v25*)P.b)->refCount;
 L55:
     GASValue_ctor_0b700(environment, &P);
     if (*(unsigned char*)&P >= 5)

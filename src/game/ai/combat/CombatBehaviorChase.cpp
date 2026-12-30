@@ -33,7 +33,7 @@ namespace {
 // Struct_1408980d0_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408980d0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_140897b80_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140897b80_unk20 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int targetHandle;  // 2C  src: GUESS (low) (field of CombatController)
 };
 }
 
@@ -49,14 +49,14 @@ namespace {
 // Struct_1408980d0_x20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408980d0_x20 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* variableMap;  // 18  src: GUESS (low)
 };
 }
 namespace {
 // Struct_140897b80_unk158_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140897b80_unk158_2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140897b80_unk158_2) == 0x28, "Struct_140897b80_unk158_2 layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140897b80_curCtx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140897b80_curCtx {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140897b80_curCtx) == 0x160, "Struct_140897b80_curCtx layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140897b80_combatCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140897b80_combatCtx {
     unsigned char _pad_0[0x158];
-    Struct_140897b80_unk158* unk158;  // 158
+    Struct_140897b80_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140897b80_combatCtx) == 0x160, "Struct_140897b80_combatCtx layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140897b80_res28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140897b80_res28 {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int flags;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140897b80_res28) == 0x108, "Struct_140897b80_res28 layout");
 }
@@ -180,8 +180,8 @@ namespace {
 // Struct_1408980d0_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408980d0_tls_6a0 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
-    char* unk158;                       // 158
+    unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* behaviorController;                       // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408980d0_tls_6a0) == 0x160, "Struct_1408980d0_tls_6a0 layout");
 }
@@ -189,7 +189,7 @@ namespace {
 // Struct_1408980d0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408980d0_vftable {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char offsetMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408980d0_vftable) == 0x10, "Struct_1408980d0_vftable layout");
 }
@@ -197,7 +197,7 @@ namespace {
 // Struct_1408980d0_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408980d0_params {
     unsigned char _pad_0[0x60];
-    float unk60;  // 60
+    float unreachableDistance;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     unsigned int unk68;  // 68
 };
@@ -211,7 +211,7 @@ struct Struct_1408980d0_ctx;
 namespace {
 // Struct_1408980d0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408980d0_cur {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned int offset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -231,9 +231,9 @@ namespace {
 struct Struct_1408980d0_ctx {
     unsigned char _pad_0[0x14];
     unsigned int state;                 // 14  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int lastState;                 // 18  src: GUESS (low) (field of CombatPath)
     unsigned char _pad_1C[0x14];
-    Struct_1408980d0_ctx_unk30* unk30;  // 30
+    Struct_1408980d0_ctx_unk30* pathController;  // 30  src: GUESS (low) (field of CombatPath)
 };
 static_assert(sizeof(Struct_1408980d0_ctx) == 0x38, "Struct_1408980d0_ctx layout");
 }
@@ -295,7 +295,7 @@ void CombatBehaviorChase::Enter() {
     SKD_FN(140897b80);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_140897b80_combatCtx* combatCtx = (Struct_140897b80_combatCtx*)tlsBase->unk6A0;  // src: GUESS (medium)
-    CombatController* state1 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
+    CombatController* state1 = (combatCtx->behaviorController)->unk20;  // src: GUESS (low)
 
     struct {
         unsigned int handle;
@@ -321,7 +321,7 @@ void CombatBehaviorChase::Enter() {
     pair1.ptr = h1.ptr;
 
     // Same resolution for the second handle, from the sibling state.
-    CombatController* state2 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
+    CombatController* state2 = (combatCtx->behaviorController)->unk20;  // src: GUESS (low)
     if (state2->cacheCount != 0) {
         h2.ptr = (char*)state2->cachedTarget;
         h2.handle = 0;
@@ -339,7 +339,7 @@ void CombatBehaviorChase::Enter() {
     }
     pair2.ptr = h2.ptr;
 
-    CombatController* state3 = (combatCtx->unk158)->unk20;  // src: GUESS (low)
+    CombatController* state3 = (combatCtx->behaviorController)->unk20;  // src: GUESS (low)
     CombatInventory* subState = state3->inventory;  // src: GUESS (low)
     float distLimit = subState->maxRange;  // src: GUESS (medium)
     float speedOffset = subState->optimalMinRange;  // src: GUESS (medium)
@@ -403,13 +403,13 @@ void CombatBehaviorChase::Enter() {
 
         // Start the path request via the path object's vtable slot 5.
         Struct_140897b80_res28* res28 = (Struct_140897b80_res28*)((char* (*)(void*))(*(const CombatPath_vtbl**)(((RefObject**)this)[0]))->GetRequest)(((RefObject**)this)[0]);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-        res28->unk104 |= 4u;
+        res28->flags |= 4u;
 
         CombatApproachTargetSpeedController* mem3 = (CombatApproachTargetSpeedController*)MMAlloc(0x30);  // src: GUESS (medium)
         if (mem3) {
             float extra = fCombatFlankingStalkRange;  // src: GUESS (low)
             Struct_140897b80_curCtx* curCtx = (Struct_140897b80_curCtx*)tlsBase->unk6A0;  // src: GUESS (medium)
-            uint32_t handleVal = ((Struct_140897b80_unk20*)(((Struct_140897b80_unk158_2*)curCtx->unk158)->unk20))->unk2C;  // src: GUESS (low)
+            uint32_t handleVal = ((Struct_140897b80_unk20*)(((Struct_140897b80_unk158_2*)curCtx->behaviorController)->combatController))->targetHandle;  // src: GUESS (low)
             *(void***)mem3 = vtbl_1417fffb8;
             mem3->_refCount = 0;
             _InterlockedIncrement(&NiRefObject_ms_uiObjects);
@@ -443,11 +443,11 @@ void CombatBehaviorChase::Update() {
     RefGuard guard;  // src: GUESS (medium) RAII holder for a refcounted object
 
     Struct_1408980d0_ctx* ctx = (Struct_1408980d0_ctx*)args->path;  // src: GUESS (low) args[0] record, shape only
-    if (ctx->unk18 == 1 &&
+    if (ctx->lastState == 1 &&
         ((ctx->state - 1) & 0xFFFFFFFD) != 0 &&
         CombatTargetLocationSearchResult_GetResult((char*)args->targetLocationSearchResult, (char**)&guard.p)) {
         RefObj* newObj = guard.p;  // src: GUESS (medium) object returned by sub_14085a890
-        Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->unk128;  // src: GUESS (low) TLS slot descriptor
+        Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->currentContext;  // src: GUESS (low) TLS slot descriptor
         RefObj** slot = tmp.base ? (RefObj**)(*tmp.base + tmp.offset) : nullptr;  // src: GUESS (medium) TLS slot holding a ref
         RefObj* oldObj = *slot;  // src: GUESS (medium) previous occupant of the slot
         if (oldObj != newObj) {
@@ -463,11 +463,11 @@ void CombatBehaviorChase::Update() {
 
     ctx = (Struct_1408980d0_ctx*)args->path;
     if (ctx->state - 1 <= 2 &&
-        (*(unsigned char*)&ctx->unk30->unk2C & 1) != 0) {
+        (*(unsigned char*)&ctx->pathController->unk2C & 1) != 0) {
         Struct_1408980d0_params* params = (Struct_1408980d0_params*)args->targetLocationSearch;  // src: GUESS (medium) float at +0x60 read here
-        Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->unk128;  // src: GUESS (low) TLS slot descriptor
+        Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->currentContext;  // src: GUESS (low) TLS slot descriptor
         Opaque_1408980d0_target* target = (Opaque_1408980d0_target*)(tmp.base ? (void*)(*tmp.base + tmp.offset) : nullptr);  // src: GUESS (medium) object passed to ValidateFlankPath
-        if (CombatBehaviorContextFlankingMovement_CheckShouldStop(target, params->unk60)) {
+        if (CombatBehaviorContextFlankingMovement_CheckShouldStop(target, params->unreachableDistance)) {
             CombatPath_Stop((long long*)args->path);
         }
     }
@@ -477,8 +477,8 @@ void CombatBehaviorChase::Update() {
     if (state == 5) {
         Struct_1408980d0_params* params = (Struct_1408980d0_params*)args->targetLocationSearch;  // src: GUESS (medium) same param block as above
         if (params->unk68 != 2) {
-            float val = params->unk60;  // src: GUESS (medium) float param at +0x60
-            Struct_1408d3930* tbl = (Struct_1408d3930*)((Struct_1408980d0_x20*)(((Struct_1408980d0_unk158*)(((Struct_1408980d0_tls_6a0*)tls_6a0)->unk158))->unk20))->unk18;  // src: GUESS (low) hash table in TLS chain
+            float val = params->unreachableDistance;  // src: GUESS (medium) float param at +0x60
+            Struct_1408d3930* tbl = (Struct_1408d3930*)((Struct_1408980d0_x20*)(((Struct_1408980d0_unk158*)(((Struct_1408980d0_tls_6a0*)tls_6a0)->behaviorController))->combatController))->variableMap;  // src: GUESS (low) hash table in TLS chain
 
             unsigned int hash = 0;  // src: GUESS (medium) hash of DAT_1420b9ff0
             unsigned long long key = (unsigned long long)TargetUnreachableDistanceKey;  // src: GUESS (medium) lookup key
@@ -492,7 +492,7 @@ void CombatBehaviorChase::Update() {
                 if (cur->next != nullptr) {
                     char* sentinel = (char*)tbl->unk18;  // src: GUESS (medium) end-of-chain marker
                     do {
-                        if (cur->unk00 == key) {
+                        if (cur->key == key) {
                             offset = cur->offset;
                             goto found;
                         }
@@ -506,7 +506,7 @@ void CombatBehaviorChase::Update() {
                 ByteBuffer_ReserveAdvance(&tbl->unk30, (void**)&allocOut, 4);
                 offset = allocOut.offset;
                 u64 k = key;  // src: GUESS (low) copy of key passed by address
-                BSTHashMap_Insert_644c0(((Struct_1408980d0_vftable*)tbl)->unk08, &k, &offset);
+                BSTHashMap_Insert_644c0(((Struct_1408980d0_vftable*)tbl)->offsetMap, &k, &offset);
             }
 
         found:

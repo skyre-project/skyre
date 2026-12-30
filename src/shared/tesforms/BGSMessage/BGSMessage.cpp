@@ -17,14 +17,14 @@ namespace {
 // Struct_140324570_a0: the fields this code uses; src: SHAPE (12 accesses, class not known)
 struct Struct_140324570_a0 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* secondVtable;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* thirdVtable;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    void* unk40;  // 40
+    void* icon;  // 40  src: GUESS (low) (field of BGSMessage)
     unsigned char _pad_48[0x8];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* headButton;                        // 50  src: GUESS (medium)
+    void* nextButtonNode;                        // 58  src: GUESS (medium)
 };
 }
 
@@ -251,7 +251,7 @@ namespace {
 // Struct_1403241f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403241f0_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403241f0_node) == 0x10, "Struct_1403241f0_node layout");
 }
@@ -259,7 +259,7 @@ namespace {
 // Struct_1403241f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403241f0_self {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char menuButtons[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSMessage)
     void* tailNode;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403241f0_self) == 0x60, "Struct_1403241f0_self layout");
@@ -544,23 +544,23 @@ void** BGSMessage::DeletingDtor(unsigned int flags) {
     SKD_FN(140324570);
     void** message = (void**)this;
     *message = &(*(void**)&vtbl_141833328);
-    ((Struct_140324570_a0*)message)->unk20 = &(*(void**)&vtbl_141833508);
-    ((Struct_140324570_a0*)message)->unk30 = &(*(void**)&vtbl_141833540);
-    ((Struct_140324570_a0*)message)->unk40 = nullptr;
+    ((Struct_140324570_a0*)message)->secondVtable = &(*(void**)&vtbl_141833508);
+    ((Struct_140324570_a0*)message)->thirdVtable = &(*(void**)&vtbl_141833540);
+    ((Struct_140324570_a0*)message)->icon = nullptr;
 
     while (true) {
-        BGSMessageListNode* messageListNode = (BGSMessageListNode*)((Struct_140324570_a0*)message)->unk58;
-        if (!messageListNode && !((Struct_140324570_a0*)message)->unk50)
+        BGSMessageListNode* messageListNode = (BGSMessageListNode*)((Struct_140324570_a0*)message)->nextButtonNode;
+        if (!messageListNode && !((Struct_140324570_a0*)message)->headButton)
             break;
-        BSStringPool__Entry* stringPoolEntry = (BSStringPool__Entry*)((Struct_140324570_a0*)message)->unk50;
+        BSStringPool__Entry* stringPoolEntry = (BSStringPool__Entry*)((Struct_140324570_a0*)message)->headButton;
         if (messageListNode) {
-            ((Struct_140324570_a0*)message)->unk58 = messageListNode->next;
-            ((Struct_140324570_a0*)message)->unk50 = messageListNode->data;
+            ((Struct_140324570_a0*)message)->nextButtonNode = messageListNode->next;
+            ((Struct_140324570_a0*)message)->headButton = messageListNode->data;
             messageListNode->next = nullptr;
             ClearNodeListRecursive((void**)messageListNode);
             SizedDeleter_140324570::free10(messageListNode);
         } else {
-            ((Struct_140324570_a0*)message)->unk50 = nullptr;
+            ((Struct_140324570_a0*)message)->headButton = nullptr;
         }
         if (stringPoolEntry) {
             TESCondition_dtor((void**)&stringPoolEntry->_crc);
@@ -570,10 +570,10 @@ void** BGSMessage::DeletingDtor(unsigned int flags) {
     }
 
     ClearNodeListRecursive(message + 10);
-    ((Struct_140324570_a0*)message)->unk30 = &vtbl_1417df548;
-    ((Struct_140324570_a0*)message)->unk20 = &(*(void**)&vtbl_1417e1430);
+    ((Struct_140324570_a0*)message)->thirdVtable = &vtbl_1417df548;
+    ((Struct_140324570_a0*)message)->secondVtable = &(*(void**)&vtbl_1417e1430);
     BSFixedString_Release((clib::BSFixedString*)(message + 5));
-    ((Struct_140324570_a0*)message)->unk20 = &vtbl_1417df548;
+    ((Struct_140324570_a0*)message)->secondVtable = &vtbl_1417df548;
     ((TESForm*)message)->Destruct();
     if (flags & 1)
         SizedDeleter_140324570::free68(message);
@@ -683,13 +683,13 @@ long long BGSMessage::RemoveMenuButton(void* node__p) {
     Struct_1403241f0* cur;  // src: GUESS (medium)
     char** prev;  // src: GUESS (medium)
     long long result;  // src: GUESS (low)
-    listHeadSlot = (void**)&self->unk50;
+    listHeadSlot = (void**)&self->menuButtons;
     if (node) {
         tailNode = (Struct_1403241f0*)self->tailNode;
         if (!tailNode && !(*listHeadSlot))
             goto LABEL_14;
-        cur = (Struct_1403241f0*)&self->unk50;
-        prev = (char**)&self->unk50;
+        cur = (Struct_1403241f0*)&self->menuButtons;
+        prev = (char**)&self->menuButtons;
         if (!listHeadSlot)
             goto LABEL_14;
         while ((char*)cur->unk00 != (char*)node) {
@@ -716,7 +716,7 @@ long long BGSMessage::RemoveMenuButton(void* node__p) {
         }
     }
 LABEL_14:
-    ((void (*)(void* list))TESCondition_dtor)(&node->unk08);
+    ((void (*)(void* list))TESCondition_dtor)(&node->conditions);
     ((void (*)(void* str))BSFixedString_Release)(node);
     result = ((FreeFn)operator_delete_sized)(node, 16);
     return result;

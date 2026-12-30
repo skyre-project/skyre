@@ -28,8 +28,8 @@ static_assert(offsetof(Struct_141416c60_text, text) == 0x10, "text");
 
 // Struct_141416c60_error: the codes and message pair; src: SHAPE (unk<offset>)
 struct Struct_141416c60_error {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int status;                 // 00  src: GUESS (medium)
+    unsigned int errorCode;                 // 04  src: GUESS (medium)
     Struct_141416c60_text message;      // 08  // src: GUESS (confidence: medium) (filled from the unescaped error text)
     Struct_141416c60_text unk218;       // 218
 };
@@ -123,15 +123,15 @@ extern "C" void sub_141416c60(Struct_141416c60_self* self /* src: GUESS (high) *
     }
 
     alignas(16) Struct_141416c60_error error;
-    error.unk00 = response->status;
-    error.unk04 = response->code;
+    error.status = response->status;
+    error.errorCode = response->code;
     ClearText(error.message);
     FixedString_Append_8baf0(&error.message, buffer.text, buffer.length);
     ClearText(error.unk218);
 
     Struct_141416c60_state* state = self->unk23028;
-    state->error.unk00 = error.unk00;
-    state->error.unk04 = error.unk04;
+    state->error.status = error.status;
+    state->error.errorCode = error.errorCode;
     ClearText(state->error.message);
     FixedString_Append_8baf0(&state->error.message, error.message.text, error.message.length);
     ClearText(error.message);

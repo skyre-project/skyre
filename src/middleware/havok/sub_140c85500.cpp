@@ -12,7 +12,7 @@ namespace {
 // Struct_140c85500_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c85500_base {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85500_base) == 0x24, "Struct_140c85500_base layout");
 }
@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_140c85500_base) == 0x24, "Struct_140c85500_base layo
 namespace {
 // Struct_140c85500_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c85500_cur {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long timerName;           // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85500_cur) == 0x18, "Struct_140c85500_cur layout");
 }
@@ -31,10 +31,10 @@ static_assert(sizeof(Struct_140c85500_cur) == 0x18, "Struct_140c85500_cur layout
 namespace {
 // Struct_140c85500_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c85500_cur2 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long timerName;           // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85500_cur2) == 0x18, "Struct_140c85500_cur2 layout");
 }
@@ -43,9 +43,9 @@ namespace {
 // Struct_140c85500_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c85500_v2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85500_v2) == 0x20, "Struct_140c85500_v2 layout");
 }
@@ -54,9 +54,9 @@ namespace {
 // Struct_140c85500_value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c85500_value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85500_value) == 0x20, "Struct_140c85500_value layout");
 }
@@ -70,11 +70,11 @@ extern "C" void hkCollideCapsuleUtilCapsVsTri(void*, float, void*, float, void*,
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* agent /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, __m128** bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, long long output /* src: GUESS (medium) */) {
     Struct_140c85500_value* value = (Struct_140c85500_value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c85500_cur* cur = (Struct_140c85500_cur*)value->unk08;
-    if ((unsigned long long)cur < value->unk18) {
-        cur->unk00 = (unsigned long long)str_TtCapsTriangle;
-        cur->unk08 = __rdtsc();
-        value->unk08 = (unsigned long long)&cur->unk10;
+    Struct_140c85500_cur* cur = (Struct_140c85500_cur*)value->streamCursor;
+    if ((unsigned long long)cur < value->streamEnd) {
+        cur->timerName = (unsigned long long)str_TtCapsTriangle;
+        cur->timeStamp = __rdtsc();
+        value->streamCursor = (unsigned long long)&cur->nextCommand;
     }
 
     __m128* src = (__m128*)bodyA->motion;
@@ -112,7 +112,7 @@ extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* agent /* src: GUESS (med
     // 3 contacts x 0x20 (pos, normal|dist): sub_140c94b90 writes out+0x5c unconditionally (retail rsp+0xa0..0x100,
     // 16-aligned; it stores __m128s there). Was float[16] = 0x40 -> the callee wrote 0x20 bytes past it.
     alignas(16) float buf[24];
-    hkCollideCapsuleUtilCapsVsTri(&o1[0], ((Struct_140c85500_base*)base)->unk20, &o2[0], ((Struct_140c85500_base*)mat)->unk20, &agent->triangleCache,
+    hkCollideCapsuleUtilCapsVsTri(&o1[0], ((Struct_140c85500_base*)base)->radius, &o2[0], ((Struct_140c85500_base*)mat)->radius, &agent->triangleCache,
                                   input->tolerance, 0u, buf, 0ull);
 
     if (buf[7] < 0.0f || buf[15] < 0.0f) {
@@ -120,13 +120,13 @@ extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* agent /* src: GUESS (med
     }
 
     Struct_140c85500_v2* endTls = (Struct_140c85500_v2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c85500_cur2* cur2 = (Struct_140c85500_cur2*)endTls->unk08;
+    Struct_140c85500_cur2* cur2 = (Struct_140c85500_cur2*)endTls->streamCursor;
     void* result = endTls;
-    if ((unsigned long long)cur2 < endTls->unk18) {
-        cur2->unk00 = (unsigned long long)str_Et;
+    if ((unsigned long long)cur2 < endTls->streamEnd) {
+        cur2->timerName = (unsigned long long)str_Et;
         result = (void*)__rdtsc();
-        cur2->unk08 = (unsigned int)(unsigned long long)result;
-        endTls->unk08 = (unsigned long long)&cur2->unk10;
+        cur2->timeStamp = (unsigned int)(unsigned long long)result;
+        endTls->streamCursor = (unsigned long long)&cur2->nextCommand;
     }
     return result;
 }

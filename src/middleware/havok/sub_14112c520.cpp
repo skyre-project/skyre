@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14112c520_intArray) == 0x10, "Struct_14112c520_intAr
 // one 16-byte entry of the chunk list; src: SHAPE
 struct Struct_14112c520_chunk {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08  // src: GUESS (confidence: low) (chunk size: cost + header)
+    int codeSize;  // 08  // src: GUESS (confidence: low) (chunk size: cost + header); name src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14112c520_chunk) == 0x10, "Struct_14112c520_chunk layout");
@@ -37,18 +37,18 @@ struct Struct_14112c520_callback {
 
 // assembler parameters; src: SHAPE (unk<offset>)
 struct Struct_14112c520_params {
-    int unk00;  // 00  // src: GUESS (confidence: low) (chunk limit)
+    int maxChunkSize;  // 00  // src: GUESS (confidence: low) (chunk limit); name src: GUESS (medium)
     unsigned char _pad_4[0x14];
     Struct_14112c520_chunk* chunks;       // 18
     int chunkCount;                       // 20
     int chunkCapacityAndFlags;            // 24
     Struct_14112c520_callback* callback;  // 28
-    int unk30;                            // 30
+    int reservedBytes;                            // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(offsetof(Struct_14112c520_params, chunks) == 0x18, "chunks");
 static_assert(offsetof(Struct_14112c520_params, callback) == 0x28, "callback");
-static_assert(offsetof(Struct_14112c520_params, unk30) == 0x30, "unk30");
+static_assert(offsetof(Struct_14112c520_params, reservedBytes) == 0x30, "unk30");
 static_assert(sizeof(Struct_14112c520_params) == 0x38, "Struct_14112c520_params layout");
 
 // code writer; src: SHAPE
@@ -77,7 +77,7 @@ struct Struct_14112c520_node {
     unsigned char _pad_9[0x3B];
     int chunkIndex;  // 44  src: GUESS (low)
     unsigned char _pad_48[0x18];
-    int unk60;  // 60
+    int codePosition;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     int* terminalIds;  // 68  // src: GUESS (confidence: medium) (pushed into the terminals array)
     unsigned char _pad_70[0x10];
@@ -85,17 +85,17 @@ struct Struct_14112c520_node {
     Struct_14112c520_node* childB;       // 88  child, assembled first  src: GUESS (low)
 };
 static_assert(offsetof(Struct_14112c520_node, chunkIndex) == 0x44, "unk44");
-static_assert(offsetof(Struct_14112c520_node, unk60) == 0x60, "unk60");
+static_assert(offsetof(Struct_14112c520_node, codePosition) == 0x60, "unk60");
 static_assert(offsetof(Struct_14112c520_node, terminalIds) == 0x68, "terminalIds");
 static_assert(sizeof(Struct_14112c520_node) == 0x90, "Struct_14112c520_node layout");
 
 // node info; src: SHAPE
 struct alignas(16) Struct_14112c520_nodeInfo {
     unsigned char _pad_0[0x34];
-    int unk34;  // 34
+    int terminalId;  // 34  src: GUESS (medium)
     unsigned char _pad_38[0x28];
 };
-static_assert(offsetof(Struct_14112c520_nodeInfo, unk34) == 0x34, "unk34");
+static_assert(offsetof(Struct_14112c520_nodeInfo, terminalId) == 0x34, "unk34");
 static_assert(sizeof(Struct_14112c520_nodeInfo) == 0x60, "Struct_14112c520_nodeInfo layout");
 
 // rescale command; src: SHAPE
@@ -139,11 +139,11 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
                              Struct_14112c520_nodeInfo* parent /* src: GUESS (high) */, Struct_14112c520_nodeInfo* state /* src: GUESS (high) */,
                              Struct_14112c520_intArray* terminals /* src: GUESS (medium) */) {
     if (self->params->callback)
-        state->unk34 = parent->unk34;
+        state->terminalId = parent->terminalId;
 
     if (node->isTerminal) {
         if (self->params->callback)
-            state->unk34 = *node->terminalIds;
+            state->terminalId = *node->terminalIds;
         int before = self->code->size;
         hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(self, node, parent, state);
         int written = self->code->size - before;
@@ -166,7 +166,7 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
 
     Struct_14112c520_intArray idsB;
     idsB.capacityAndFlags = (int)0x80000000;
-    state->unk34 = parent->unk34;
+    state->terminalId = parent->terminalId;
     Struct_14112c520_node* childB = node->childB;
     idsB.data = nullptr;
     idsB.size = 0;
@@ -214,7 +214,7 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
     // While the node is too large for one chunk, split off its more expensive child.
     bool splitA = false;
     bool splitB = false;
-    while (total >= self->params->unk00 - self->params->unk30) {
+    while (total >= self->params->maxChunkSize - self->params->reservedBytes) {
         Struct_14112c520_params* params = self->params;
         int chunkIndex = params->chunkCount;
         if (params->chunkCount == (params->chunkCapacityAndFlags & 0x3FFFFFFF))
@@ -240,13 +240,13 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
             total = splitA ? sizeSelf + 10 : costA + 5 + sizeSelf;
         }
 
-        chunk->unk08 = cost + self->params->unk30 + 5;
+        chunk->codeSize = cost + self->params->reservedBytes + 5;
         child->chunkIndex = chunkIndex;
         self->code->size += 5 - size;
         if (splitB)
-            node->childB->unk60 += 5 - size;
-        node->childA->unk60 += 5 - size;
-        node->unk60 += 5 - size;
+            node->childB->codePosition += 5 - size;
+        node->childA->codePosition += 5 - size;
+        node->codePosition += 5 - size;
     }
 
     terminals->size = 0;

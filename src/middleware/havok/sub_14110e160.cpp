@@ -28,7 +28,7 @@ namespace {
 struct Struct_14110e160_a1 {
     unsigned char _pad_0[0x10];
     void* buffer;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
+    int triangleCount;                          // 18  src: GUESS (medium)
     int capacity;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110e160_a1) == 0x20, "Struct_14110e160_a1 layout");
@@ -66,7 +66,7 @@ extern "C" void hkAlgorithm_quickSortRecursive_141112f0(char* elems, int lowIdx,
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */) {
-    int count = meshIn->unk18;
+    int count = meshIn->triangleCount;
     int newCount = count;
     int allocCount = count;
     SortEntry* entries;
@@ -86,7 +86,7 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
         entriesCap = allocCount;
 
     int i = 0;
-    if (meshIn->unk18 > 0) {
+    if (meshIn->triangleCount > 0) {
         do {
             TriQuad* src = (TriQuad*)((Struct_14110e160_unk10_el*)meshIn->buffer)[(int64_t)i].unk00;
             TriQuad q = *src;
@@ -114,7 +114,7 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
             entries[i].origIdx = i;
             entries[i].hash = h;
             ++i;
-        } while (i < meshIn->unk18);
+        } while (i < meshIn->triangleCount);
     }
 
     if (newCount > 1)
@@ -209,7 +209,7 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */
     }
 
     __m128i* dst = (__m128i*)meshIn->buffer;
-    meshIn->unk18 = finalSize;
+    meshIn->triangleCount = finalSize;
     int64_t copyCnt = finalSize;
     if (finalSize > 0) {
         __m128i* src = (__m128i*)tempArr.data;

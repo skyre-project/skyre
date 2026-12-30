@@ -33,7 +33,7 @@ namespace {
 // Struct_1412ba360_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ba360_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ba360_a2) == 0x40, "Struct_1412ba360_a2 layout");
 }
@@ -104,11 +104,11 @@ extern "C" long long sub_1412ba360(unsigned long long* inputs /* src: GUESS (med
         std_shared_ptr_dtor_84e80((void**)callbackHolder);
     }
     {
-        void* obj = object->unk38;
+        void* obj = object->impl;
         if (obj) {
             void* sel = (void*)(obj != (void*)object);
             (*(void (**)(void*, void*))(*(char**)obj + 0x20))(obj, sel);
-            object->unk38 = 0;
+            object->impl = 0;
         }
     }
     return result;

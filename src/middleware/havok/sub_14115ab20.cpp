@@ -7,10 +7,10 @@
 namespace {
 // Struct_14115ab20_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14115ab20_c {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115ab20_c) == 0x18, "Struct_14115ab20_c layout");
 }
@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_14115ab20_c) == 0x18, "Struct_14115ab20_c layout");
 namespace {
 // Struct_14115ab20_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14115ab20_c2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115ab20_c2) == 0x18, "Struct_14115ab20_c2 layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_14115ab20_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14115ab20_r {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115ab20_r) == 0x20, "Struct_14115ab20_r layout");
 }
@@ -41,9 +41,9 @@ namespace {
 // Struct_14115ab20_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14115ab20_v {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115ab20_v) == 0x20, "Struct_14115ab20_v layout");
 }
@@ -74,12 +74,12 @@ struct Opaque_14115ab20_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14115ab20(AabbQuery* query /* src: GUESS (medium) */, Opaque_14115ab20_a2* box /* src: GUESS (medium) */, Opaque_14115ab20_a3* collector /* src: GUESS (medium) */) {
     Struct_14115ab20_v* v = (Struct_14115ab20_v*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14115ab20_c* c = (Struct_14115ab20_c*)v->unk08;
-    if ((unsigned long long)c < v->unk18) {
-        c->unk00 = "TtqueryAabb";
+    Struct_14115ab20_c* c = (Struct_14115ab20_c*)v->streamCursor;
+    if ((unsigned long long)c < v->streamEnd) {
+        c->timerName = "TtqueryAabb";
         unsigned long long t = __rdtsc();
-        c->unk08 = t;
-        v->unk08 = (unsigned long long)&c->unk10;
+        c->timeStamp = t;
+        v->streamCursor = (unsigned long long)&c->nextCommand;
     }
     int n = 0x80;
     unsigned long long primitives = query->q20;
@@ -91,12 +91,12 @@ extern "C" void* sub_14115ab20(AabbQuery* query /* src: GUESS (medium) */, Opaqu
     __m128 boxExt = sub;
     hkKdTreeAabbQueryUtils_queryAabbInternal(root, (void*)primitives, &boxExt, &boxLo, box, n, 0, collector, 0, 0);
     Struct_14115ab20_r* r = (Struct_14115ab20_r*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14115ab20_c2* c2 = (Struct_14115ab20_c2*)r->unk08;
-    if ((unsigned long long)c2 < r->unk18) {
-        c2->unk00 = str_Et;
+    Struct_14115ab20_c2* c2 = (Struct_14115ab20_c2*)r->streamCursor;
+    if ((unsigned long long)c2 < r->streamEnd) {
+        c2->timerName = str_Et;
         unsigned long long t2 = __rdtsc();
-        c2->unk08 = t2;
-        r->unk08 = (unsigned long long)&c2->unk10;
+        c2->timeStamp = t2;
+        r->streamCursor = (unsigned long long)&c2->nextCommand;
     }
     return r;
 }

@@ -7,8 +7,8 @@ namespace {
 // Struct_14021fd70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021fd70_cur {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x78];          // 08  src: SHAPE (embedded object: address only)
-    long long unk80;                    // 80
+    unsigned char items[0x78];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long next;                    // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021fd70_cur) == 0x88, "Struct_14021fd70_cur layout");
 }
@@ -37,16 +37,16 @@ extern "C" long long sub_14021fd70(Struct_14021fd70* pool /* src: GUESS (medium)
         if (cur == 0) {
             cur = (Struct_14021fd70_cur*)DefaultAllocator_Allocate(pool, 0x88);
         } else {
-            *(long long*)&pool->unk18 = cur->unk80;
+            *(long long*)&pool->unk18 = cur->next;
         }
-        cur->unk80 = 0;
+        cur->next = 0;
         *(long long*)pool->unk08 = (long long)cur;
-        *(long long*)&pool->unk08 = (long long)&cur->unk80;
+        *(long long*)&pool->unk08 = (long long)&cur->next;
         pool->unk10 = cur;
         pool->unk20 = cur;
         if (pool->unk28 == nullptr) pool->unk28 = cur;
     }
     pool->unk30 += 1;  // block count
-    pool->unk20 = &cur->unk08;
+    pool->unk20 = &cur->items;
     return (long long)cur;
 }

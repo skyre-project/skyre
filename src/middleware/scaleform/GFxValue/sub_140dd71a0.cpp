@@ -14,7 +14,7 @@ namespace {
 // Struct_140dd71a0_heldState: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dd71a0_heldState {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140dd71a0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd71a0_result {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long recordCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd71a0_result) == 0x38, "Struct_140dd71a0_result layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140dd71a0_unkC8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd71a0_unkC8 {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long movieDef;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd71a0_unkC8) == 0x40, "Struct_140dd71a0_unkC8 layout");
 }
@@ -49,8 +49,8 @@ namespace {
 // Struct_140dd71a0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd71a0_v10 {
     unsigned char _pad_0[0x28];
-    long long unk28;                    // 28
-    unsigned long long unk30;           // 30
+    long long records;                    // 28  src: GUESS (medium)
+    unsigned long long recordCount;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd71a0_v10) == 0x38, "Struct_140dd71a0_v10 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_140dd71a0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd71a0_v15 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long recordCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd71a0_v15) == 0x38, "Struct_140dd71a0_v15 layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140dd71a0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd71a0_v5 {
     unsigned char _pad_0[0x168];
-    Struct_140dd71a0_unk168* unk168;  // 168
+    Struct_140dd71a0_unk168* pRenderConfig;  // 168  src: GUESS (low) (field of GFxMovieRoot)
 };
 static_assert(sizeof(Struct_140dd71a0_v5) == 0x170, "Struct_140dd71a0_v5 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140dd71a0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd71a0_v13 {
     unsigned char _pad_0[0x5C];
-    unsigned char unk5C;  // 5C
+    unsigned char stateFlags;  // 5C  src: GUESS (medium)
     unsigned char _pad_5D[0x3];
 };
 static_assert(sizeof(Struct_140dd71a0_v13) == 0x60, "Struct_140dd71a0_v13 layout");
@@ -135,9 +135,9 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
     char pmatrix3D[64];
 
     result = (long long)self->unk110;
-    if (((Struct_140dd71a0_result*)result)->unk30) {
+    if (((Struct_140dd71a0_result*)result)->recordCount) {
         unkB8 = (int64_t)object->pResourceBinding;
-        *(int64_t*)&object->pResourceBinding = ((Struct_140dd71a0_unkC8*)self->unkC8)->unk38 + 0x30;
+        *(int64_t*)&object->pResourceBinding = ((Struct_140dd71a0_unkC8*)self->unkC8)->movieDef + 0x30;
         result = ((long long (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
         curResult = (Struct_140dd71a0_v5*)result;
         if (result) {
@@ -161,11 +161,11 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
             GFxMatrix2D_SetIdentity((char*)pmatrix);
             NiMatrix4_SetIdentity(pmatrix3D);
             unk110 = (Struct_140dd71a0_v10*)self->unk110;
-            usesFilters = (curResult->unk168->unk2C & 0x20) != 0;
-            if (unk110->unk30) {
+            usesFilters = (curResult->pRenderConfig->unk2C & 0x20) != 0;
+            if (unk110->recordCount) {
                 curIndex = 0;
                 for (;;) {
-                    filters = &((Struct_140dd71a0_v13*)unk110->unk28)[curIndex];
+                    filters = &((Struct_140dd71a0_v13*)unk110->records)[curIndex];
                     ch = ((long long*)self->unk120)[curIndex];
                     stateRecords = (Struct_140dd71a0_v15*)unk110;
                     if (ch)
@@ -174,20 +174,20 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
                     ++index;
                     unk110 = (Struct_140dd71a0_v10*)stateRecords;
                     curIndex = index;
-                    if ((unsigned long long)index >= stateRecords->unk30)
+                    if ((unsigned long long)index >= stateRecords->recordCount)
                         break;
                     continue;
                 L_check:
                     unk140 = self->unk140;
                     if (unk140) {
                         if (unk140 != 1) {
-                            if (unk140 == 2 && (filters->unk5C & 4) != 0)
+                            if (unk140 == 2 && (filters->stateFlags & 4) != 0)
                                 goto L_dispatch;
                             goto L_skip;
                         }
-                        isVisible = (filters->unk5C & 2) == 0;
+                        isVisible = (filters->stateFlags & 2) == 0;
                     } else {
-                        isVisible = (filters->unk5C & 8) == 0;
+                        isVisible = (filters->stateFlags & 8) == 0;
                     }
                     if (!isVisible)
                         goto L_dispatch;
@@ -212,7 +212,7 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
             GFxDisplayContext_PostDisplay(object, (char*)oldXform);
             result = ((long long (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->DoDisplayCallback)(self);
             if (heldState) {
-                result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_140dd71a0_heldState*)heldState)->unk08[0], -1);
+                result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_140dd71a0_heldState*)heldState)->refCount[0], -1);
                 if ((int)result == 1) {
                     if (heldState)
                         return (*(long long (**)(void*, long long))(*(char**)heldState))((void*)heldState, 1);

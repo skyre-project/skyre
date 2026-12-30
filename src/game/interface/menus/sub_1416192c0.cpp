@@ -14,19 +14,19 @@ namespace {
 // Struct_1416192c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416192c0_self {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* bottomBar;                        // 58  src: GUESS (medium)
+    void* menuHost;                        // 60  src: GUESS (medium)
     unsigned char _pad_68[0x30];
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
-    void* unkA8;                        // A8
+    void* backImage;                        // 98  src: GUESS (low)
+    void* frontImage;                        // A0  src: GUESS (low)
+    void* messageText;                        // A8  src: GUESS (medium)
     void* unkB0;                        // B0
     void* unkB8;                        // B8
     unsigned char _pad_C0[0x18];
     unsigned int unkD8;                 // D8
     char unkDC;                         // DC
     unsigned char _pad_DD[0x3];
-    unsigned int unkE0;  // E0
+    unsigned int selectedIndex;  // E0  src: GUESS (low)
     unsigned char _pad_E4[0x4];
 };
 static_assert(sizeof(Struct_1416192c0_self) == 0xE8, "Struct_1416192c0_self layout");
@@ -159,10 +159,10 @@ __forceinline void register_cb(char* owner /* src: GUESS (medium) */, void* fn_p
 }  // namespace
 
 extern "C" void sub_1416192c0(Struct_1416192c0_self* self /* src: GUESS (high) */, MenuPageHost* arg /* src: GUESS (low) */) {
-    self->unk60 = arg;
+    self->menuHost = arg;
 
-    self->unk98 = new Image3(((char*)self));
-    self->unkA0 = new Image3(((char*)self));
+    self->backImage = new Image3(((char*)self));
+    self->frontImage = new Image3(((char*)self));
 
     UI_Text3* frame_mem = (UI_Text3*)mm_alloc(0xf8);  // src: GUESS (medium)
     UI_Text3* frame_widget = nullptr;  // src: GUESS (medium)
@@ -180,17 +180,17 @@ extern "C" void sub_1416192c0(Struct_1416192c0_self* self /* src: GUESS (high) *
         *(void**)((char*)&s + 0x38) = &s;  // frame_fix: std::function _Impl -> its own storage
         frame_widget = UI_Text3_ctor(frame_mem, self, s, nullptr, &r);
     }
-    self->unkA8 = frame_widget;
+    self->messageText = frame_widget;
 
     self->unkDC = 0;
-    self->unkE0 = 0xffffffff;
+    self->selectedIndex = 0xffffffff;
     self->unkB0 = nullptr;
     self->unkB8 = nullptr;
     self->unkD8 = 0;
 
     UI_bottomBar* menu_mem = (UI_bottomBar*)mm_alloc(0x90);  // src: GUESS (medium)
     UI_bottomBar* menu_widget = menu_mem ? menu_mem->Construct(self) : nullptr;  // src: GUESS (medium)
-    self->unk58 = menu_widget;
+    self->bottomBar = menu_widget;
 
     UI_bottomBar_Initialize(menu_widget, arg);
     (*(void (**)(char*))(*(char**)self + 0x88))((char*)self);

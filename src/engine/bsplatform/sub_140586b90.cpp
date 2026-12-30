@@ -17,10 +17,10 @@ namespace {
 // Struct_140586b90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140586b90_node {
     unsigned char _pad_0[0x8];
-    Struct_140586b90_parent* unk08;     // 08
+    Struct_140586b90_parent* parent;     // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    Struct_140586b90_unk40* unk40;  // 40
+    Struct_140586b90_unk40* entry;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140586b90_node) == 0x48, "Struct_140586b90_node layout");
 }
@@ -36,9 +36,9 @@ struct Opaque_140586b90_ctx;
 namespace {
 // Struct_140586b90_left: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140586b90_left {
-    Struct_140586b90_left* unk00;  // 00
+    Struct_140586b90_left* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x11];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140586b90_left) == 0x20, "Struct_140586b90_left layout");
@@ -49,9 +49,9 @@ namespace {
 struct Struct_140586b90_parent {
     unsigned char _pad_0[0x8];
     Struct_140586b90_parent* next;     // 08  src: GUESS (medium)
-    void* unk10;                        // 10
+    void* right;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140586b90_parent) == 0x20, "Struct_140586b90_parent layout");
@@ -60,9 +60,9 @@ static_assert(sizeof(Struct_140586b90_parent) == 0x20, "Struct_140586b90_parent 
 namespace {
 // Struct_140586b90_right: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140586b90_right {
-    Struct_140586b90_left* unk00;  // 00
+    Struct_140586b90_left* left;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x11];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140586b90_right) == 0x20, "Struct_140586b90_right layout");
@@ -74,23 +74,23 @@ extern "C" void sub_140586b90(Opaque_140586b90_ctx* ctx /* src: GUESS (low) */) 
     char* head = (char*)g_pNode;  // src: GUESS (medium) sentinel node of the tree
     Struct_140586b90_node* node = (Struct_140586b90_node*)*(char**)head;  // src: GUESS (medium)
     while ((char*)node != head) {
-        if (node->unk40->unk8B) {
-            BSTArray_FindOrAppendKey(ctx, &node->unk40);
+        if (node->entry->unk8B) {
+            BSTArray_FindOrAppendKey(ctx, &node->entry);
             head = (char*)g_pNode;
         }
         Struct_140586b90_right* right = (Struct_140586b90_right*)node->next;  // src: GUESS (medium)
-        if (right->unk19) {
-            Struct_140586b90_parent* parent = node->unk08;  // src: GUESS (medium)
-            while (!parent->unk19) {
-                if ((char*)node != (char*)parent->unk10)
+        if (right->isNil) {
+            Struct_140586b90_parent* parent = node->parent;  // src: GUESS (medium)
+            while (!parent->isNil) {
+                if ((char*)node != (char*)parent->right)
                     break;
                 node = (Struct_140586b90_node*)parent;
                 parent = parent->next;
             }
             node = (Struct_140586b90_node*)parent;
         } else {
-            Struct_140586b90_left* left = right->unk00;  // src: GUESS (medium)
-            for (node = (Struct_140586b90_node*)node->next; !left->unk19; left = left->unk00)
+            Struct_140586b90_left* left = right->left;  // src: GUESS (medium)
+            for (node = (Struct_140586b90_node*)node->next; !left->isNil; left = left->left)
                 node = (Struct_140586b90_node*)left;
         }
     }

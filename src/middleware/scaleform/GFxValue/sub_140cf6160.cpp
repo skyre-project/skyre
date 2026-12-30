@@ -12,7 +12,7 @@ namespace {
 // Struct_140cf6160_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf6160_unk00 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* levelMovie;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf6160_unk00) == 0x60, "Struct_140cf6160_unk00 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140cf6160_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf6160_owner {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf6160_owner) == 0xA0, "Struct_140cf6160_owner layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140cf6160_reg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf6160_reg {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf6160_reg) == 0x500, "Struct_140cf6160_reg layout");
 }
@@ -39,11 +39,11 @@ namespace {
 // Struct_140cf6160_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf6160_ctx {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    long long unk18;                    // 18
-    unsigned long long unk20;           // 20
+    void* stackTop;                        // 10  src: GUESS (medium)
+    long long pageStart;                    // 18  src: GUESS (medium)
+    unsigned long long pageEnd;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    int unk38;  // 38
+    int pageCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xB4];
     Struct_140cf6160_reg* reg;  // F0  src: GUESS (low)
 };
@@ -65,9 +65,9 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
     void** target = (void**)slot2;  // slot2's home slot is reused for the ref-counted lookup result
     if (resolve) {
         Struct_140cf6160_owner* owner = (Struct_140cf6160_owner*)GFxCharacterHandle_ResolveCharacter(target, self->unk00);
-        if (!owner || !(target = (void**)&owner->unk98)) return 0;
+        if (!owner || !(target = (void**)&owner->objectInterface)) return 0;
     }
-    Struct_140cf6160_ctx* ctx = (Struct_140cf6160_ctx*)((char* (*)(void*))(*(void***)(*(void***)&((Struct_140cf6160_unk00*)self->unk00)->unk58))[0xe0 / 8])(((Struct_140cf6160_unk00*)self->unk00)->unk58);
+    Struct_140cf6160_ctx* ctx = (Struct_140cf6160_ctx*)((char* (*)(void*))(*(void***)(*(void***)&((Struct_140cf6160_unk00*)self->unk00)->levelMovie))[0xe0 / 8])(((Struct_140cf6160_unk00*)self->unk00)->levelMovie);
     char s1[32];
     char s2[32];
     s1[0] = 0;
@@ -75,7 +75,7 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
     Struct_140cf6160_reg* reg = ctx->reg;
     long long len = -1;
     do { ++len; } while (name[len] != 0);
-    slot2 = (Struct_1401bb0c0*)GASStringManager_CreateConstStringNode(reg->unk4F8, name, len, 0);
+    slot2 = (Struct_1401bb0c0*)GASStringManager_CreateConstStringNode(reg->stringManager, name, len, 0);
     ++slot2->unk10;
     char ok = ((char (*)(void*, void*, void*, void*))(*(void***)target)[0x58 / 8])(target, &ctx->reg, &slot2, s1);
     if (--slot2->unk10 == 0) GASStringNode_ReleaseNode(slot2);
@@ -91,11 +91,11 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
             recs += (long long)last * 0x18;
             do {
                 GFxMovieRoot_GFxValue2ASValue(self->unk00, recs, s0);
-                *(long long*)&ctx->unk10 += 0x20;
-                unsigned long long cur = (unsigned long long)ctx->unk10;
-                if (cur >= ctx->unk20) {
-                    GASPagedStack_GASValue_32_PushPage(&ctx->unk10);
-                    cur = (unsigned long long)ctx->unk10;
+                *(long long*)&ctx->stackTop += 0x20;
+                unsigned long long cur = (unsigned long long)ctx->stackTop;
+                if (cur >= ctx->pageEnd) {
+                    GASPagedStack_GASValue_32_PushPage(&ctx->stackTop);
+                    cur = (unsigned long long)ctx->stackTop;
                 }
                 GASValue_ctor_0b700((void*)cur, s0);
                 recs -= 0x18;
@@ -103,11 +103,11 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
             } while (n != 0);
         }
         result = GAS_Invoke_26750(s1, s2, target, ctx, count,
-                                  (int)(((long long)ctx->unk10 - ctx->unk18) >> 5) + (ctx->unk38 * 0x20 - 0x20), 0);
+                                  (int)(((long long)ctx->stackTop - ctx->pageStart) >> 5) + (ctx->pageCount * 0x20 - 0x20), 0);
         for (; count != 0; count--) {
-            GASValue_dtor(ctx->unk10);
-            *(long long*)&ctx->unk10 -= 0x20;
-            if ((unsigned long long)ctx->unk10 < (unsigned long long)ctx->unk18) GASPagedStack_GASValue_32_PopPage(&ctx->unk10);
+            GASValue_dtor(ctx->stackTop);
+            *(long long*)&ctx->stackTop -= 0x20;
+            if ((unsigned long long)ctx->stackTop < (unsigned long long)ctx->pageStart) GASPagedStack_GASValue_32_PopPage(&ctx->stackTop);
         }
         if (extra) GFxMovieRoot_ASValue2GFxValue(self->unk00, ctx, s2, extra);
         GASValue_dtor(s0);

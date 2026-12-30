@@ -90,10 +90,10 @@ static_assert(sizeof(Struct_140bb3b60_handle) == 0x5A, "Struct_140bb3b60_handle 
 namespace {
 // Struct_140bb3c80_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3c80_cur {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb3c80_cur) == 0x18, "Struct_140bb3c80_cur layout");
 }
@@ -101,10 +101,10 @@ static_assert(sizeof(Struct_140bb3c80_cur) == 0x18, "Struct_140bb3c80_cur layout
 namespace {
 // Struct_140bb3c80_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3c80_cur2 {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb3c80_cur2) == 0x18, "Struct_140bb3c80_cur2 layout");
 }
@@ -222,9 +222,9 @@ namespace {
 // Struct_140bb3c80_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb3c80_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long cursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb3c80_tls) == 0x20, "Struct_140bb3c80_tls layout");
 }
@@ -398,12 +398,12 @@ void BSCyclicBlendTransitionGenerator::Update(char* arContext /* name src: FO4_P
 
     // Entry trace record.
     tls = (Struct_140bb3c80_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    cur = (Struct_140bb3c80_cur*)tls->unk08;
-    if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_TtBSCyclicBlendTransitionGeneratorUpdate;
+    cur = (Struct_140bb3c80_cur*)tls->cursor;
+    if ((uint64_t)cur < tls->bufferEnd) {
+        cur->name = str_TtBSCyclicBlendTransitionGeneratorUpdate;
         tsc = __rdtsc();
         cur->tsc = tsc;
-        tls->unk08 = (uint64_t)&cur->unk10;
+        tls->cursor = (uint64_t)&cur->nextRecord;
     }
     if (this->currentMode != 1) {
         out = (hkbBlenderGenerator*)BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(this, (Struct_140b1bff0*)arContext, this->blenderGenerator);
@@ -433,12 +433,12 @@ void BSCyclicBlendTransitionGenerator::Update(char* arContext /* name src: FO4_P
 L14:
     // Exit trace record.
     tls2 = (Struct_140bb3c80_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    cur2 = (Struct_140bb3c80_cur2*)tls2->unk08;
-    if ((uint64_t)cur2 < tls2->unk18) {
-        cur2->unk00 = str_Et;
+    cur2 = (Struct_140bb3c80_cur2*)tls2->cursor;
+    if ((uint64_t)cur2 < tls2->bufferEnd) {
+        cur2->name = str_Et;
         tsc = __rdtsc();
         cur2->tsc = tsc;
-        tls2->unk08 = (uint64_t)&cur2->unk10;
+        tls2->cursor = (uint64_t)&cur2->nextRecord;
     }
 }
 
@@ -582,12 +582,12 @@ __int64 BSCyclicBlendTransitionGenerator::getChildren(unsigned char aFlags /* na
 unsigned long long* BSCyclicBlendTransitionGenerator::Generate(Opaque_140bb42e0_context* context /* src: GUESS (low) */, void** slot /* src: GUESS (low) */, void* target /* src: GUESS (low) */, float timestep /* src: GUESS (low) */) {
     SKD_FN(140bb42e0);
     Struct_140bb3c80_tls* tlsTrace = (Struct_140bb3c80_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) TLS trace buffer
-    Struct_140bb42e0_cursor* cursor = (Struct_140bb42e0_cursor*)tlsTrace->unk08;  // src: GUESS (medium) trace write cursor
-    if ((unsigned long long)cursor < tlsTrace->unk18) {
+    Struct_140bb42e0_cursor* cursor = (Struct_140bb42e0_cursor*)tlsTrace->cursor;  // src: GUESS (medium) trace write cursor
+    if ((unsigned long long)cursor < tlsTrace->bufferEnd) {
         cursor->unk00 = str_TtBSCyclicBlendTransitionGeneratorGenerate;
         unsigned long long tsc = __rdtsc();  // src: GUESS (medium) timestamp
         cursor->tsc = tsc;
-        tlsTrace->unk08 = (unsigned long long)&cursor->unk10;
+        tlsTrace->cursor = (unsigned long long)&cursor->unk10;
     }
     if (this->currentMode == 2) {
         hkbGenerator* blendTarget = (hkbGenerator*)this->transitionEffect;  // src: GUESS (medium) child generator
@@ -600,12 +600,12 @@ unsigned long long* BSCyclicBlendTransitionGenerator::Generate(Opaque_140bb42e0_
     }
     Struct_140bb3c80_tls* result = (Struct_140bb3c80_tls*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) TLS trace buffer
     Struct_140bb3c80_tls* tlsAfter = result;  // src: GUESS (medium) same buffer
-    Struct_140bb42e0_cursor2* cursor2 = (Struct_140bb42e0_cursor2*)result->unk08;  // src: GUESS (medium) trace write cursor
-    if ((unsigned long long)cursor2 < result->unk18) {
+    Struct_140bb42e0_cursor2* cursor2 = (Struct_140bb42e0_cursor2*)result->cursor;  // src: GUESS (medium) trace write cursor
+    if ((unsigned long long)cursor2 < result->bufferEnd) {
         cursor2->unk00 = str_Et;
         result = (Struct_140bb3c80_tls*)__rdtsc();
         cursor2->unk08 = (unsigned int)(unsigned long long)result;
-        tlsAfter->unk08 = (unsigned long long)&cursor2->unk10;
+        tlsAfter->cursor = (unsigned long long)&cursor2->unk10;
     }
     return (unsigned long long*)result;
 }

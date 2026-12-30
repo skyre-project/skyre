@@ -9,7 +9,7 @@ namespace {
 // Struct_14141b470_rcx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14141b470_rcx_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char deleter[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14141b470_rcx_2) == 0x28, "Struct_14141b470_rcx_2 layout");
 }
@@ -20,7 +20,7 @@ struct Struct_14141b470_rcx {
     unsigned char _pad_0[0x8];
     unsigned long long sessionId;           // 08  src: GUESS (low)
     unsigned long long time;           // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* callbackTarget;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14141b470_rcx) == 0x20, "Struct_14141b470_rcx layout");
 }
@@ -29,13 +29,13 @@ namespace {
 // Struct_14141b470_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141b470_v13 {
     void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStore[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned long long unk80;           // 80
     unsigned long long unk88;           // 88
     unsigned long long unk90;           // 90
-    unsigned long long unk98;           // 98
+    unsigned long long downloadParams;           // 98  src: GUESS (low)
     unsigned char _pad_A0[0x8];
     unsigned long long unkA8;           // A8
     unsigned char unkB0;                // B0
@@ -91,12 +91,12 @@ extern "C" uint64_t* sub_14141b470(
     scopedPair.del = nullptr;
 
     Struct_14141b470_v13* request = (Struct_14141b470_v13*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    char* rdx = (char*)&request->unk08;
-    Struct_14141b470_rcx* rcx = (Struct_14141b470_rcx*)&request->unk18;
+    char* rdx = (char*)&request->callback;
+    Struct_14141b470_rcx* rcx = (Struct_14141b470_rcx*)&request->inlineStore;
     rcx->sessionId = sessionId;
     rcx->time = savedTime;
-    rcx->unk18 = heldPtr;
-    *(void (**)(void*))((Struct_14141b470_rcx_2*)rcx)->unk20 = d0;
+    rcx->callbackTarget = heldPtr;
+    *(void (**)(void*))((Struct_14141b470_rcx_2*)rcx)->deleter = d0;
     *(void**)rcx = off_141B123B8;
     *(void**)rdx = rcx;
     *(void (**)(void***))(rdx + 0x8) = DestroyObject_1b8a0;
@@ -105,7 +105,7 @@ extern "C" uint64_t* sub_14141b470(
     request->unk80 = 0;
     request->unk88 = 0;
     request->unk90 = 0;
-    request->unk98 = ~0ULL;
+    request->downloadParams = ~0ULL;
     request->unkA8 = 0;
     request->unkB0 = 0;
     request->unk2B8 = 0;

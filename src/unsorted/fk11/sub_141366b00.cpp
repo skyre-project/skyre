@@ -43,8 +43,8 @@ struct Opaque_141366b00_comment;
 namespace {
 // Struct_141366b00_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141366b00_a4 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long target;           // 00  src: GUESS (low)
+    unsigned long long control;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141366b00_a4) == 0x10, "Struct_141366b00_a4 layout");
 }
@@ -52,11 +52,11 @@ static_assert(sizeof(Struct_141366b00_a4) == 0x10, "Struct_141366b00_a4 layout")
 namespace {
 // Struct_141366b00_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141366b00_a3 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long contentId;           // 00  src: GUESS (medium)
+    unsigned long long source;           // 08  src: GUESS (medium)
+    unsigned long long reason;           // 10  src: GUESS (medium)
     unsigned long long comment;           // 18  src: GUESS (low)
-    unsigned long long unk20;           // 20
+    unsigned long long platform;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141366b00_a3) == 0x28, "Struct_141366b00_a3 layout");
 }
@@ -143,7 +143,7 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (med
     char* json = (char*)request->unk21FB8;
     {
         StrBuf buf("/ugcmods/v2/content/");
-        bnet_Url_AppendPath((char*)&buf, (const char*)reportInfo->unk00);
+        bnet_Url_AppendPath((char*)&buf, (const char*)reportInfo->contentId);
         bnet_Url_AppendPath((char*)&buf, "/reports");
 
         StrBuf* p = &buf;
@@ -154,10 +154,10 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (med
         bnet_Request_ctor_d39a0(request, 10, url, 1, 0, 0);
         *(void**)request = vtbl_141af2038;
         JsonWriter_ctor_ffec0(json);
-        (((Struct_141366b00_a1_3*)request)->unk23028) = payload->unk00;
-        (((Struct_141366b00_a1_3*)request)->unk23030) = payload->unk08;
-        payload->unk00 = 0;
-        payload->unk08 = 0;
+        (((Struct_141366b00_a1_3*)request)->unk23028) = payload->target;
+        (((Struct_141366b00_a1_3*)request)->unk23030) = payload->control;
+        payload->target = 0;
+        payload->control = 0;
         (((Struct_141366b00_a1_3*)request)->unk23038) = 0;
         bnet_Request_AddAgentHeader_4a520(request);
         void* acceptVal = L"application/json";
@@ -197,15 +197,15 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (med
     bnet_Request_AddHeader_d4050(request, "application/json");
     JsonWriter_BeginObject(json);
     JsonWriter_BeginObject_Named(json, "report");
-    void* srcStr = GetSourceTypeName(reportInfo->unk08);
+    void* srcStr = GetSourceTypeName(reportInfo->source);
     JsonWriter_WriteTextMember(json, "source", srcStr);
-    void* rsnStr = GetReportReasonString(reportInfo->unk10);
+    void* rsnStr = GetReportReasonString(reportInfo->reason);
     JsonWriter_WriteTextMember(json, "reason", rsnStr);
     Opaque_141366b00_comment* comment = (Opaque_141366b00_comment*)reportInfo->comment;
     if (comment) {
         JsonWriter_WriteTextMember(json, "comment", comment);
     }
-    uint64_t hw = reportInfo->unk20;
+    uint64_t hw = reportInfo->platform;
     if (hw) {
         void* hwStr = GetPlatformName_d2850(hw);
         JsonWriter_WriteTextMember(json, "hardware_platform", hwStr);

@@ -72,26 +72,26 @@ struct Res {
 namespace {
 // Struct_140614490_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140614490_self {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
-    unsigned char unk18[0x8];           // 18
-    unsigned char unk20[0x8];           // 20
-    unsigned char unk28[0x8];           // 28
-    int unk30;                          // 30
-    int unk34;                          // 34
-    long long unk38;                    // 38
-    long long unk40;                    // 40
-    long long unk48;                    // 48
-    long long unk50;                    // 50
-    long long unk58;                    // 58
+    void* fileName;                        // 00  src: GUESS (medium)
+    unsigned char characterName[0x8];           // 08  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    unsigned char characterTitle[0x8];           // 10  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    unsigned char currentLocation[0x8];           // 18  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    unsigned char playTime[0x8];           // 20  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    unsigned char characterRace[0x8];           // 28  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    int saveVersion;                          // 30  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    int saveNumber;                          // 34  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    long long characterLevel;                    // 38  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    long long requiredExperience;                    // 40  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    long long screenshotHeight;                    // 48  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    long long fileTime;                    // 50  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    long long saveTime;                    // 58  src: GUESS (low) (field of BGSSaveLoadFileEntry)
     int init;                          // 60  src: GUESS (low)
-    unsigned char unk64;                // 64
+    unsigned char loaded;                // 64  src: GUESS (low) (field of BGSSaveLoadFileEntry)
     unsigned char _pad_65[0x3];
-    unsigned short unk68;  // 68
+    unsigned short hasLoadFailed;  // 68  src: GUESS (low) (field of BGSSaveLoadFileEntry)
     unsigned char _pad_6A[0x2];
-    int unk6C;                          // 6C
-    int unk70;                          // 70
+    int characterID;                          // 6C  src: GUESS (low) (field of BGSSaveLoadFileEntry)
+    int saveType;                          // 70  src: GUESS (low) (field of BGSSaveLoadFileEntry)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140614490_self) == 0x78, "Struct_140614490_self layout");
@@ -230,24 +230,24 @@ void BGSSaveLoadFileEntry::CalculateFileTime() {
 Struct_140629280* BGSSaveLoadFileEntry::ctor(const char* str /* src: GUESS (medium) */, int initArg /* src: GUESS (low) */) {
     SKD_FN(140614490);
     Struct_140614490_self* self /* src: GUESS (medium) */ = (Struct_140614490_self*)this;
-    self->unk00 = 0;
-    BSFixedString_ctor_b0f90(&self->unk08, 0);  // src: GUESS (low)
-    BSFixedString_ctor_b0f90(&self->unk10, 0);  // src: GUESS (low)
-    BSFixedString_ctor_b0f90(&self->unk18, 0);  // src: GUESS (low)
-    BSFixedString_ctor_b0f90(&self->unk20, 0);  // src: GUESS (low)
-    BSFixedString_ctor_b0f90(&self->unk28, 0);  // src: GUESS (low)
-    self->unk30 = 0;
-    self->unk34 = -1;  // sentinel: not yet assigned
-    self->unk38 = 0;
-    self->unk40 = 0;
-    self->unk48 = 0;
+    self->fileName = 0;
+    BSFixedString_ctor_b0f90(&self->characterName, 0);  // src: GUESS (low)
+    BSFixedString_ctor_b0f90(&self->characterTitle, 0);  // src: GUESS (low)
+    BSFixedString_ctor_b0f90(&self->currentLocation, 0);  // src: GUESS (low)
+    BSFixedString_ctor_b0f90(&self->playTime, 0);  // src: GUESS (low)
+    BSFixedString_ctor_b0f90(&self->characterRace, 0);  // src: GUESS (low)
+    self->saveVersion = 0;
+    self->saveNumber = -1;  // sentinel: not yet assigned
+    self->characterLevel = 0;
+    self->requiredExperience = 0;
+    self->screenshotHeight = 0;
     self->init = initArg;
-    self->unk64 = 0;
-    self->unk68 = 0;
-    self->unk6C = 0;
-    self->unk70 = 3;
-    self->unk50 = 0;
-    self->unk58 = 0;
+    self->loaded = 0;
+    self->hasLoadFailed = 0;
+    self->characterID = 0;
+    self->saveType = 3;
+    self->fileTime = 0;
+    self->saveTime = 0;
     StrTmp t;  // src: GUESS (low)
     char* fixedStr = (char*)BSFixedString_ctor_b0f90(&t.p, str);  // src: GUESS (low)
     BSFixedString_MoveAssign(self, fixedStr);  // src: GUESS (low)

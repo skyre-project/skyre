@@ -177,19 +177,19 @@ static_assert(sizeof(Struct_141231110_slot) == 0x40, "Struct_141231110_slot layo
 namespace {
 // Struct_1412313e0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412313e0_rec {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float rotationXX;                        // 00  src: GUESS (low)
+    float rotationXY;                        // 04  src: GUESS (low)
+    float rotationXZ;                        // 08  src: GUESS (low)
+    float rotationYX;                        // 0C  src: GUESS (low)
+    float rotationYY;                        // 10  src: GUESS (low)
+    float rotationYZ;                        // 14  src: GUESS (low)
+    float rotationZX;                        // 18  src: GUESS (low)
+    float rotationZY;                        // 1C  src: GUESS (low)
+    float rotationZZ;                        // 20  src: GUESS (low)
+    float translationX;                        // 24  src: GUESS (low)
+    float translationY;                        // 28  src: GUESS (low)
+    float translationZ;                        // 2C  src: GUESS (low)
+    float scale;                        // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1412313e0_rec) == 0x38, "Struct_1412313e0_rec layout");
@@ -557,19 +557,19 @@ long long MovementTweenerArbiter::SaveGame(PathingStreamSaveGame* sink /* src: G
     for (unsigned int idx = 0; idx < this->agentsA.size; ++idx) {  // src: GUESS (medium)
         Struct_1412313e0_rec* rec = (Struct_1412313e0_rec*)&((Struct_141231110_a1_el*)(*(void**)&this->agentsA))[(size_t)idx];  // src: GUESS (medium)
         // 64-byte records; each field is written in a fixed order.
-        VF8(sink, rec->unk24);
-        VF8(sink, rec->unk28);
-        VF8(sink, rec->unk2C);
-        VF8(sink, rec->unk00);
-        VF8(sink, rec->unk0C);
-        VF8(sink, rec->unk18);
-        VF8(sink, rec->unk04);
-        VF8(sink, rec->unk10);
-        VF8(sink, rec->unk1C);
-        VF8(sink, rec->unk08);
-        VF8(sink, rec->unk14);
-        VF8(sink, rec->unk20);
-        VF8(sink, rec->unk30);
+        VF8(sink, rec->translationX);
+        VF8(sink, rec->translationY);
+        VF8(sink, rec->translationZ);
+        VF8(sink, rec->rotationXX);
+        VF8(sink, rec->rotationYX);
+        VF8(sink, rec->rotationZX);
+        VF8(sink, rec->rotationXY);
+        VF8(sink, rec->rotationYY);
+        VF8(sink, rec->rotationZY);
+        VF8(sink, rec->rotationXZ);
+        VF8(sink, rec->rotationYZ);
+        VF8(sink, rec->rotationZZ);
+        VF8(sink, rec->scale);
     }
     MovementCorrection_Write(&this->unkD4[0], sink);  // AIData::Save
     NiTransform_SaveBinary_32b80(sink, &this->accumulatedTweenTransform[0]);  // ApplyCoefficientsToObject

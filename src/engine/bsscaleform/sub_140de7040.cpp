@@ -6,7 +6,7 @@ struct Struct_140de7040_dst {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long sharedRef;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de7040_dst) == 0x20, "Struct_140de7040_dst layout");
 }
@@ -16,11 +16,11 @@ extern "C" unsigned long long* sub_140de7040(Struct_140de7040_dst* dst /* src: G
     dst->unk00 = src->unk00;
     dst->unk08 = src->unk08;
     dst->unk10 = src->unk10;
-    if (src->unk18) {
-        RefCountImpl_AddRef((void*)src->unk18);
-        dst->unk18 = src->unk18;
+    if (src->sharedRef) {
+        RefCountImpl_AddRef((void*)src->sharedRef);
+        dst->sharedRef = src->sharedRef;
         return (unsigned long long*)dst;  // src: GUESS (low)
     }
-    dst->unk18 = 0;
+    dst->sharedRef = 0;
     return (unsigned long long*)dst;  // src: GUESS (low)
 }

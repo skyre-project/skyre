@@ -10,8 +10,8 @@ namespace {
 // Struct_140451ff0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140451ff0_e {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;                 // 24
-    float unk28;                        // 28
+    unsigned int priority;                 // 24  src: GUESS (low)
+    float distance;                        // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140451ff0_e) == 0x30, "Struct_140451ff0_e layout");
@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_140451ff0_e) == 0x30, "Struct_140451ff0_e layout");
 namespace {
 // Struct_140451ff0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140451ff0_arr {
-    Struct_140451ff0_e* unk00;          // 00
-    unsigned int unk08;                 // 08
+    Struct_140451ff0_e* entries;          // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140451ff0_arr) == 0x18, "Struct_140451ff0_arr layout");
 }
@@ -95,12 +95,12 @@ void BGSPackageDataObjectList::InsertSorted(Struct_140451ff0* entry /* src: GUES
         if (hi >= 0) {
             while (idx == 0xFFFFFFFFu) {
                 unsigned int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium) (midpoint)
-                Struct_140451ff0_e* e = &arr->unk00[mid];  // src: GUESS (medium) (element at mid)
+                Struct_140451ff0_e* e = &arr->entries[mid];  // src: GUESS (medium) (element at mid)
                 unsigned int ka = entry->unk24;  // src: GUESS (medium) (key of new entry)
-                unsigned int ke = e->unk24;  // src: GUESS (medium) (key of element)
+                unsigned int ke = e->priority;  // src: GUESS (medium) (key of element)
                 bool less;  // src: GUESS (medium) (new entry sorts before element)
                 if (ka == ke)
-                    less = !(e->unk28 >= entry->unk28);
+                    less = !(e->distance >= entry->unk28);
                 else
                     less = ka > ke;
                 if (less) {
@@ -108,7 +108,7 @@ void BGSPackageDataObjectList::InsertSorted(Struct_140451ff0* entry /* src: GUES
                 } else {
                     bool greater;  // src: GUESS (medium) (new entry sorts after element)
                     if (ke == ka)
-                        greater = !(entry->unk28 >= e->unk28);
+                        greater = !(entry->unk28 >= e->distance);
                     else
                         greater = ke > ka;
                     if (greater)
@@ -136,7 +136,7 @@ void BGSPackageDataObjectList::InsertSorted(Struct_140451ff0* entry /* src: GUES
     AllocFunctor fn;  // src: GUESS (medium) (allocator functor passed to growth helper)
     fn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     fn.owner = arr;
-    if (BSTArrayBase_InsertUninitialized(&arr->unk10, &fn, (char*)arr->unk00, arr->unk08, idx, 0x30))
+    if (BSTArrayBase_InsertUninitialized(&arr->count, &fn, (char*)arr->entries, arr->capacity, idx, 0x30))
         BSTArray_ConstructItems((char*)arr, idx, 1, (char*)entry);
 }
 

@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14050d080_cur) == 0x408, "Struct_14050d080_cur layou
 namespace {
 // Struct_14050d080_blockEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050d080_blockEnd {
-    void* unk00;  // 00
+    void* nextBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050d080_blockEnd) == 0x8, "Struct_14050d080_blockEnd layout");
 }
@@ -22,13 +22,13 @@ namespace {
 // Struct_14050d080_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050d080_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
+    unsigned char headBlock[0x8];           // 08  src: GUESS (medium)
     void* listHead;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* tailBlock;                        // 18  src: GUESS (medium)
     void* nextLink;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     void* next;                        // 30  src: GUESS (low)
-    int unk38;                          // 38
+    int popCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14050d080_self) == 0x40, "Struct_14050d080_self layout");
@@ -40,31 +40,31 @@ typedef void (*RelFn)(char*, char*);
 typedef long long (*TailFn)(char*);
 
 extern "C" long long sub_14050d080(Struct_14050d080_self* self /* src: GUESS (low) */) {
-    void** listHead = (void**)&self->unk08;  // src: GUESS (medium) head slot of first list
+    void** listHead = (void**)&self->headBlock;  // src: GUESS (medium) head slot of first list
     Struct_14050d080_cur* cur;  // src: GUESS (medium) current node
     char* next;  // src: GUESS (medium) next node
     char* nextLink;  // src: GUESS (medium) next node of the second drain
     RelFn release = (RelFn)DeallocateFromScrapHeap;  // src: GUESS (medium) per-node release callback
-    if (self->unk38) {
+    if (self->popCount) {
         do {
             *(unsigned long long*)&self->next += 8;
             Struct_14050d080_blockEnd* blockEnd = (Struct_14050d080_blockEnd*)((char*)*listHead + 0x400);  // src: GUESS (low) node link boundary
             if ((unsigned long long)self->next < (unsigned long long)blockEnd) {
                 cur = (Struct_14050d080_cur*)*listHead;
             } else {
-                cur = (Struct_14050d080_cur*)blockEnd->unk00;
-                if ((char*)*listHead == (char*)self->unk18) {
+                cur = (Struct_14050d080_cur*)blockEnd->nextBlock;
+                if ((char*)*listHead == (char*)self->tailBlock) {
                     self->unk28 = 0;
                     *(unsigned long long*)&self->next = 0;
                     self->listHead = listHead;
-                    self->unk18 = nullptr;
+                    self->tailBlock = nullptr;
                 } else {
                     self->next = cur;
                 }
                 release((char*)self, (char*)*listHead);
                 *listHead = cur;
             }
-        } while (--self->unk38 != 0);
+        } while (--self->popCount != 0);
     } else {
         cur = (Struct_14050d080_cur*)*listHead;
     }
@@ -72,11 +72,11 @@ extern "C" long long sub_14050d080(Struct_14050d080_self* self /* src: GUESS (lo
         // Release each remaining node before unlinking it from the first list.
         do {
             next = cur->next;
-            if ((char*)cur == (char*)self->unk18) {
+            if ((char*)cur == (char*)self->tailBlock) {
                 self->unk28 = 0;
                 *(unsigned long long*)&self->next = 0;
                 self->listHead = listHead;
-                self->unk18 = nullptr;
+                self->tailBlock = nullptr;
             } else {
                 self->next = next;
             }
@@ -86,7 +86,7 @@ extern "C" long long sub_14050d080(Struct_14050d080_self* self /* src: GUESS (lo
         } while (next);
     }
     self->listHead = listHead;
-    self->unk18 = nullptr;
+    self->tailBlock = nullptr;
     self->unk28 = 0;
     self->next = nullptr;
     if (self->nextLink) {

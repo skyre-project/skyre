@@ -14,14 +14,14 @@ namespace {
 // Struct_140b283f0_trackInOut: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b283f0_trackInOut {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int weight;  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b283f0_v16_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b283f0_v16_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char control[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_140b283f0_v16_el) == 0x20, "Struct_140b283f0_v16_el layout");
@@ -32,7 +32,7 @@ namespace {
 struct Struct_140b283f0_desc {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int weight;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b283f0_desc) == 0xC, "Struct_140b283f0_desc layout");
 }
@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_140b283f0_desc) == 0xC, "Struct_140b283f0_desc layou
 namespace {
 // Struct_140b283f0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b283f0_dst {
-    float unk00;  // 00
+    float maxForce;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char recoveryVelocity[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b283f0_dst) == 0x18, "Struct_140b283f0_dst layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140b283f0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b283f0_v16 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char recoveryVelocity[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b283f0_v16) == 0x18, "Struct_140b283f0_v16 layout");
 }
@@ -60,10 +60,10 @@ namespace {
 // Struct_140b283f0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b283f0_v7 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x68];
-    unsigned char unk70[0x4];           // 70  src: SHAPE (embedded object: address only)
-    short unk74;                        // 74
+    unsigned char ragdollTrack[0x4];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    short ragdollTrackOffset;                        // 74  src: GUESS (medium)
     unsigned char _pad_76[0x2];
 };
 static_assert(sizeof(Struct_140b283f0_v7) == 0x78, "Struct_140b283f0_v7 layout");
@@ -86,13 +86,13 @@ namespace {
 // Struct_140b283f0_v50: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b283f0_v50 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x6C];
-    unsigned short unk74;  // 74
+    unsigned short ragdollTrackOffset;  // 74  src: GUESS (medium)
     unsigned char _pad_76[0xE];
-    unsigned short unk84;  // 84
+    unsigned short modeTrackOffset;  // 84  src: GUESS (low)
     unsigned char _pad_86[0x2];
-    unsigned int unk88;  // 88
+    unsigned int modeTrackWeight;  // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_140b283f0_v50) == 0x90, "Struct_140b283f0_v50 layout");
@@ -176,9 +176,9 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
         reloadedSize = boneWeights->boneWeights.size;
 
     Struct_140b283f0_v7* trackHeader = (Struct_140b283f0_v7*)*inOut;
-    if (trackHeader->unk04 > 6) {
-        char* trackData = (char*)trackHeader + (int16_t)trackHeader->unk74;
-        int16_t* unk70 = (int16_t*)&trackHeader->unk70;
+    if (trackHeader->trackCount > 6) {
+        char* trackData = (char*)trackHeader + (int16_t)trackHeader->ragdollTrackOffset;
+        int16_t* unk70 = (int16_t*)&trackHeader->ragdollTrack;
         void* trackInOut[2];
         trackInOut[0] = unk70;
         trackInOut[1] = trackData;
@@ -228,10 +228,10 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
                 uint8_t* paletteIndices = (uint8_t*)trackIn[0];
                 if (innerIndex > 0) {
                     for (int k = 0; k < innerIndex; ++k) {
-                        Struct_140b283f0_dst* dst = (Struct_140b283f0_dst*)((Struct_140b283f0_v16_el*)trackCopy)[(int64_t)k].unk00;
+                        Struct_140b283f0_dst* dst = (Struct_140b283f0_dst*)((Struct_140b283f0_v16_el*)trackCopy)[(int64_t)k].control;
                         *(__m128*)dst = *(__m128*)&self->controlData.maxForce;
-                        *(__m128*)&dst->unk10 = *(__m128*)&self->controlData.constantRecoveryVelocity;
-                        dst->unk00 = dst->unk00 * weights[k];
+                        *(__m128*)&dst->recoveryVelocity = *(__m128*)&self->controlData.constantRecoveryVelocity;
+                        dst->maxForce = dst->maxForce * weights[k];
                     }
                     if (trackCount > 0) {
                         int64_t remaining = (unsigned int)trackCount;
@@ -261,7 +261,7 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
                 }
             } else {
                 *(__m128*)trackCopy = *(__m128*)&self->controlData.maxForce;
-                *(__m128*)&trackCopy->unk10 = *(__m128*)&self->controlData.constantRecoveryVelocity;
+                *(__m128*)&trackCopy->recoveryVelocity = *(__m128*)&self->controlData.constantRecoveryVelocity;
                 int64_t count70 = boneTotal;
                 innerIndex = 1;
                 uint32_t fill = -(boneTotal != 0);
@@ -279,10 +279,10 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
                 desc->unk04 = 0x200000;
                 ((uint16_t*)desc)[6] = 2;
                 ((uint16_t*)desc)[1] = innerIndex;
-                desc->unk08 = 0x3F800000;
+                desc->weight = 0x3F800000;
                 trackIn[1] = (short*)trackCopy;
                 hkbGeneratorOutputUtils_overlayPaletteTrack(trackIn, trackInOut);
-                *(uint32_t*)&((Struct_140b283f0_trackInOut*)trackInOut[0])->unk08 = 0x3F800000;
+                *(uint32_t*)&((Struct_140b283f0_trackInOut*)trackInOut[0])->weight = 0x3F800000;
             }
 
             lifo_free((char*)trackCopy, trackAllocBytes);
@@ -291,8 +291,8 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
 
 after_block:
     Struct_140b283f0_v50* reloadedHeader = (Struct_140b283f0_v50*)*inOut;
-    if (reloadedHeader->unk04 > 7 && (unsigned char)self->worldFromModelModeData.mode != 3) {
-        hkString_memCpy((char*)reloadedHeader + (int16_t)reloadedHeader->unk84, (char*)&self->worldFromModelModeData, (char*)8);
-        reloadedHeader->unk88 = 0x3F800000;
+    if (reloadedHeader->trackCount > 7 && (unsigned char)self->worldFromModelModeData.mode != 3) {
+        hkString_memCpy((char*)reloadedHeader + (int16_t)reloadedHeader->modeTrackOffset, (char*)&self->worldFromModelModeData, (char*)8);
+        reloadedHeader->modeTrackWeight = 0x3F800000;
     }
 }

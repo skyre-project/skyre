@@ -7,7 +7,7 @@ namespace {
 // Struct_1413a61e0_dst_fn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a61e0_dst_fn {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineStore[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a61e0_dst_fn) == 0x18, "Struct_1413a61e0_dst_fn layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_1413a61e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a61e0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0xC30];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStore[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0xC30];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCA8;               // CA8
 };
 static_assert(sizeof(Struct_1413a61e0_a2) == 0xCA9, "Struct_1413a61e0_a2 layout");
@@ -28,8 +28,8 @@ namespace {
 // Struct_1413a61e0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413a61e0_v4 {
     void* unk00;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0xC30];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0xC30];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCA8;               // CA8
     unsigned char _pad_CA9[0x7];
 };
@@ -61,18 +61,18 @@ extern "C" char off_141B03478[];
 extern "C" long long* sub_1413a61e0(long long* out /* src: GUESS (medium) */, Struct_1413a61e0_a2* object /* src: GUESS (low) */) {
     Struct_1413a61e0_v4* newCallback = (Struct_1413a61e0_v4*)g_bnet_ModDetails_dtor_pItem(0xcb0);
     newCallback->unk00 = off_141B03460;
-    Struct_1413a61e0_dst_fn* dst_fn = (Struct_1413a61e0_dst_fn*)&newCallback->unk08;
+    Struct_1413a61e0_dst_fn* dst_fn = (Struct_1413a61e0_dst_fn*)&newCallback->callback;
     ((long long*)dst_fn)[0] = 0;
     ((long long*)dst_fn)[1] = 0;
-    long long* src_fn = (long long*)&object->unk08;
+    long long* src_fn = (long long*)&object->callback;
     if ((long long*)dst_fn != src_fn) {
         long long sourceCallable = src_fn[0];
-        if (sourceCallable && (char*)sourceCallable == (char*)&object->unk18) {
+        if (sourceCallable && (char*)sourceCallable == (char*)&object->inlineStore) {
             long long* movedCallable;
             {
                 TempDeleter td;
                 movedCallable = (*(long long* (**)(long long, TempDeleter*, char*, int))(*(long long*)sourceCallable + 0x18))(
-                    sourceCallable, &td, (char*)&dst_fn->unk10, 0x60);
+                    sourceCallable, &td, (char*)&dst_fn->inlineStore, 0x60);
                 bnet_OwnedPointer_assign_a89d0((long long*)dst_fn, movedCallable);
             }
             void (*function)(long long) = (void (*)(long long))src_fn[1];
@@ -89,7 +89,7 @@ extern "C" long long* sub_1413a61e0(long long* out /* src: GUESS (medium) */, St
             bnet_OwnedPointer_assign_a89d0((long long*)dst_fn, src_fn);
         }
     }
-    bnet_CallbackParams_CallbackParams_CopyUpgrade((char*)&newCallback->unk78, (char*)&object->unk78);
+    bnet_CallbackParams_CallbackParams_CopyUpgrade((char*)&newCallback->params, (char*)&object->params);
     newCallback->unkCA8 = object->unkCA8;
     newCallback->unk00 = off_141B03478;
     out[0] = (long long)newCallback;

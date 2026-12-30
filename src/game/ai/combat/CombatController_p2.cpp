@@ -541,9 +541,9 @@ namespace {
 // Struct_140563320_table_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140563320_table_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
+    unsigned char keyMap[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int storageCapacity;                 // 38  src: GUESS (medium)
+    unsigned int storageSize;                 // 3C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563320_table_2) == 0x40, "Struct_140563320_table_2 layout");
 }
@@ -561,8 +561,8 @@ namespace {
 // Struct_140563320_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563320_refHolder {
     unsigned char _pad_0[0x20];
-    Struct_140563320_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_140563320_unk20* handleRefObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563320_refHolder) == 0x30, "Struct_140563320_refHolder layout");
 }
@@ -571,7 +571,7 @@ struct Opaque_140563320_newData;
 namespace {
 // Struct_140563320_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563320_node {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     unsigned int slotOffset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -1958,7 +1958,7 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
             Struct_140563320_node* node = &((Struct_140563320_node*)bucketArray)[(hashKey & (unsigned)(table->unk0C - 1))];  // src: GUESS (medium)
             bool atEnd = node->next == 0;  // src: GUESS (medium)
             while (!atEnd) {
-                if (node->unk00 == (void*)TargetUnreachableDistanceKey) {
+                if (node->key == (void*)TargetUnreachableDistanceKey) {
                     slotOffset = node->slotOffset;
                     goto LABEL_24;
                 }
@@ -1968,37 +1968,37 @@ bool CombatController::SetupPath(float slotValue /* src: GUESS (medium) */) {
         }
         {
             // Key not found: grow the slot array if needed, then insert the new key.
-            unsigned newCount = (((Struct_140563320_table_2*)table)->unk3C) + 4;  // src: GUESS (medium)
-            if (newCount > (((Struct_140563320_table_2*)table)->unk38)) {
+            unsigned newCount = (((Struct_140563320_table_2*)table)->storageSize) + 4;  // src: GUESS (medium)
+            if (newCount > (((Struct_140563320_table_2*)table)->storageCapacity)) {
                 Opaque_140563320_newData* oldData = (Opaque_140563320_newData*)table->unk30;  // src: GUESS (medium)
                 unsigned newCapacity = 0x10;  // src: GUESS (medium)
                 if (2 * newCount > 0x10) newCapacity = 2 * newCount;
-                (((Struct_140563320_table_2*)table)->unk38) = newCapacity;
+                (((Struct_140563320_table_2*)table)->storageCapacity) = newCapacity;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 Opaque_140563320_newData* newData = (Opaque_140563320_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCapacity, 0, 0);  // src: GUESS (medium)
                 table->unk30 = newData;
                 if (oldData) {
-                    crt_memcpy_s_0c240(newData, (((Struct_140563320_table_2*)table)->unk38), oldData, (((Struct_140563320_table_2*)table)->unk3C));
+                    crt_memcpy_s_0c240(newData, (((Struct_140563320_table_2*)table)->storageCapacity), oldData, (((Struct_140563320_table_2*)table)->storageSize));
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     MemoryManager_Instance_cbuffer.Deallocate(oldData, 0);
                 }
             }
-            slotOffset = (((Struct_140563320_table_2*)table)->unk3C);
-            (((Struct_140563320_table_2*)table)->unk3C) = newCount;
+            slotOffset = (((Struct_140563320_table_2*)table)->storageSize);
+            (((Struct_140563320_table_2*)table)->storageSize) = newCount;
             unsigned keyIndex = slotOffset;  // src: GUESS (low)
             Opaque_140563320_keyPtr* keyPtr = (Opaque_140563320_keyPtr*)TargetUnreachableDistanceKey;  // src: GUESS (low)
             char keyOut;  // src: GUESS (low)
-            BSTHashMap_Insert_644c0((char*)&(*(unsigned char(*)[4])((Struct_140563320_table_2*)table)->unk08), (void**)&keyPtr, &keyIndex, &keyOut);
+            BSTHashMap_Insert_644c0((char*)&(*(unsigned char(*)[4])((Struct_140563320_table_2*)table)->keyMap), (void**)&keyPtr, &keyIndex, &keyOut);
         }
     LABEL_24:
         *(float*)((char*)table->unk30 + slotOffset) = slotValue;
         result = false;
     }
     // Drop the extra reference taken on refHolder; release it when the count hits zero.
-    if (refHolder && ((_InterlockedExchangeAdd((volatile long*)&refHolder->unk28, -1) - 1) & 0x3FF) == 0)
-        ((NiRefObject*)&refHolder->unk20)->DeleteThis();
+    if (refHolder && ((_InterlockedExchangeAdd((volatile long*)&refHolder->refCount, -1) - 1) & 0x3FF) == 0)
+        ((NiRefObject*)&refHolder->handleRefObject)->DeleteThis();
     return result;
 }
 

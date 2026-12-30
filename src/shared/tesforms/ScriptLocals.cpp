@@ -145,7 +145,7 @@ namespace {
 // Struct_1403426b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403426b0_entry {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double storedValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403426b0_entry) == 0x10, "Struct_1403426b0_entry layout");
 }
@@ -153,7 +153,7 @@ namespace {
 // Struct_1403426b0_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403426b0_stream {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char formData[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403426b0_stream) == 0x30, "Struct_1403426b0_stream layout");
 }
@@ -163,7 +163,7 @@ namespace {
 // Struct_1403426b0_cached: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403426b0_cached {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int variableID;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1403426b0_cached) == 0x20, "Struct_1403426b0_cached layout");
@@ -172,7 +172,7 @@ namespace {
 // Struct_1403426b0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403426b0_found {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int flags;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1403426b0_found) == 0x10, "Struct_1403426b0_found layout");
@@ -181,12 +181,12 @@ namespace {
 // Struct_1403426b0_tlsEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403426b0_tlsEntry {
     unsigned char _pad_0[0x608];
-    void* unk608;                       // 608
-    unsigned int unk610;                // 610
+    void* cachedEvent;                       // 608  src: GUESS (low)
+    unsigned int cachedIndex;                // 610  src: GUESS (low)
     unsigned char _pad_614[0x4];
     void* cached;  // 618  src: GUESS (low)
     unsigned char _pad_620[0x8];
-    void* unk628;  // 628
+    void* cachedLocals;  // 628  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403426b0_tlsEntry) == 0x630, "Struct_1403426b0_tlsEntry layout");
 }
@@ -567,14 +567,14 @@ void ScriptLocals::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
                     break;
                 cur = cur->next;
                 if (*(int*)entry == search_id) {
-                    entry->unk08 = value;
+                    entry->storedValue = value;
                     Struct_1403426b0_tlsEntry* tlsEntry = (Struct_1403426b0_tlsEntry*)tls_array[tls_idx];  // src: GUESS (low)
-                    if ((long long*)tlsEntry->unk628 == (__int64*)this) {
+                    if ((long long*)tlsEntry->cachedLocals == (__int64*)this) {
                         Struct_1403426b0_cached* cached = (Struct_1403426b0_cached*)tlsEntry->cached;  // src: GUESS (low)
-                        if (cached && cached->unk18 == search_id) {
-                            tlsEntry->unk608 = nullptr;
-                            tlsEntry->unk628 = nullptr;
-                            tlsEntry->unk610 = 0xFFFFFFFF;
+                        if (cached && cached->variableID == search_id) {
+                            tlsEntry->cachedEvent = nullptr;
+                            tlsEntry->cachedLocals = nullptr;
+                            tlsEntry->cachedIndex = 0xFFFFFFFF;
                             tlsEntry->cached = nullptr;
                         }
                     }
@@ -604,10 +604,10 @@ void ScriptLocals::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
             if (!entry)
                 break;
             list = list->next;
-            *(int*)&entry->unk08 = 0;
+            *(int*)&entry->storedValue = 0;
         } while (list);
     } else {
-        TESObjectREFR* ref = BGSLoadFormData_GetReference((char*)((Struct_1403426b0_stream*)stream)->unk28);  // src: GUESS (medium)
+        TESObjectREFR* ref = BGSLoadFormData_GetReference((char*)((Struct_1403426b0_stream*)stream)->formData);  // src: GUESS (medium)
         Opaque_1403426b0_manager* manager = (Opaque_1403426b0_manager*)ScriptRunManager_Instance();  // src: GUESS (low)
         ScriptRunManager_InitActionList((long long*)manager, this->masterScript, (__int64)ref, (__int64)this);
     }
@@ -627,7 +627,7 @@ void ScriptLocals::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
                 probe = probe->next;
             } while (probe);
             if (found)
-                found->unk08 |= 0x1000u;
+                found->flags |= 0x1000u;
 
             ListNode* probe2 = (ListNode*)this->actionList;  // src: GUESS (low)
             if (probe2) {
@@ -643,7 +643,7 @@ void ScriptLocals::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
                     probe2 = probe2->next;
                 } while (probe2);
                 if (found2)
-                    found2->unk08 |= 0x1000u;
+                    found2->flags |= 0x1000u;
             }
         }
     }

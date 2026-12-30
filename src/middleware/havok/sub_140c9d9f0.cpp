@@ -12,8 +12,8 @@ namespace {
 struct Struct_140c9d9f0_out {
     unsigned int off;  // 00  src: GUESS (low)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x1F0];         // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk200[0x8];          // 200  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x1F0];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entriesEnd[0x8];          // 200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9d9f0_out) == 0x208, "Struct_140c9d9f0_out layout");
 }
@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_140c9d9f0_out) == 0x208, "Struct_140c9d9f0_out layou
 namespace {
 // Struct_140c9d9f0_inBlk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c9d9f0_inBlk {
-    unsigned int unk00;  // 00
+    unsigned int bytesUsed;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9d9f0_inBlk) == 0x18, "Struct_140c9d9f0_inBlk layout");
 }
@@ -88,10 +88,10 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* blockArr /* src: GUESS (low) */, cons
     int64_t idx69 = 0;
     int blockIdx = 1;
     int64_t dataIdx = 1;
-    char* inEnd = (char*)&inBlk->unk10 + inBlk->unk00;
-    char* cur = (char*)&inBlk->unk10;
-    char* limit = (char*)&out->unk200;
-    char* w = (char*)&out->unk10;
+    char* inEnd = (char*)&inBlk->entries + inBlk->bytesUsed;
+    char* cur = (char*)&inBlk->entries;
+    char* limit = (char*)&out->entriesEnd;
+    char* w = (char*)&out->entries;
     // the spill buffer sits directly below the matrix copy (the spill limit is the matrix copy's address)
     struct alignas(16) Stk {
         char spillbuf[0x80];
@@ -132,8 +132,8 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* blockArr /* src: GUESS (low) */, cons
                 break;
             ++blockIdx;
             inBlk = (Struct_140c9d9f0_inBlk*)blockArr->data[dataIdx];
-            inEnd = (char*)&inBlk->unk10 + inBlk->unk00;
-            cur = (char*)&inBlk->unk10;
+            inEnd = (char*)&inBlk->entries + inBlk->bytesUsed;
+            cur = (char*)&inBlk->entries;
             ++dataIdx;
         }
         if (!(w + 0x80 > limit))
@@ -147,7 +147,7 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* blockArr /* src: GUESS (low) */, cons
         }
         int cnt = w - spillbuf;
         if (cnt <= 0x1F0 - off) {
-            copyUnits((char*)&out->unk10 + off, spillbuf, cnt >> 4);
+            copyUnits((char*)&out->entries + off, spillbuf, cnt >> 4);
             off += cnt;
             if (off < 0x1F0) {
                 w = spillbuf;
@@ -177,11 +177,11 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* blockArr /* src: GUESS (low) */, cons
         } else {
             out = (Struct_140c9d9f0_out*)allocBlock();
         }
-        limit = (char*)&out->unk200;
-        w = (char*)&out->unk10;
+        limit = (char*)&out->entriesEnd;
+        w = (char*)&out->entries;
         if (spill) {
-            copyUnits((char*)&out->unk10, spillbuf, cnt >> 4);
-            w = (char*)&out->unk10 + cnt;
+            copyUnits((char*)&out->entries, spillbuf, cnt >> 4);
+            w = (char*)&out->entries + cnt;
             spill = false;
         }
     }
@@ -189,7 +189,7 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* blockArr /* src: GUESS (low) */, cons
     int newOff;
     if (spill) {
         int cnt = w - spillbuf;
-        copyUnits((char*)&out->unk10 + off, spillbuf, cnt >> 4);
+        copyUnits((char*)&out->entries + off, spillbuf, cnt >> 4);
         newOff = cnt + off;
     } else {
         newOff = (int)(w - (char*)out) - 0x10;

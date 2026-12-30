@@ -10,10 +10,10 @@ namespace {
 // Struct_1409c2500_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c2500_it {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handle;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    void* unk18;                        // 18
+    char* machine;                        // 10  src: GUESS (low)
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c2500_it) == 0x20, "Struct_1409c2500_it layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_1409c2500_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c2500_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c2500_table) == 0x28, "Struct_1409c2500_table layout");
 }
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1409c2500_table) == 0x28, "Struct_1409c2500_table la
 namespace {
 // Struct_1409c2500_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c2500_writer {
-    char unk00;  // 00
+    char isValid;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
     void* sink;  // 08  src: GUESS (low)
 };
@@ -59,29 +59,29 @@ bool WriteU32(char* sink /* src: GUESS (medium) */, unsigned value /* src: GUESS
 }
 
 extern "C" unsigned char sub_1409c2500(Struct_1409c2500_table* table /* src: GUESS (medium) */, Struct_1409c2500_writer* writer /* src: GUESS (medium) */) {
-    char* begin = (char*)table->unk20;  // src: GUESS (medium)
+    char* begin = (char*)table->entries;  // src: GUESS (medium)
     Struct_1409c2500_it* it = 0;  // src: GUESS (medium)
     char* end = 0;  // src: GUESS (medium)
     char* last = 0;  // src: GUESS (medium)
     if (begin) {
-        end = begin + ((unsigned long long)table->unk04 << 5);
+        end = begin + ((unsigned long long)table->capacity << 5);
         unsigned char found = 0;  // src: GUESS (medium)
         it = (Struct_1409c2500_it*)begin;
         do {
             if ((char*)it >= end) break;
-            if (it->unk18)
+            if (it->next)
                 found = 1;
             else
                 ++it;
         } while (!found);
     }
-    if (begin) last = begin + ((unsigned long long)table->unk04 << 5);
+    if (begin) last = begin + ((unsigned long long)table->capacity << 5);
     unsigned char res = 1;  // src: GUESS (medium)
     while ((char*)it != last && res == 1) {
         bool ok = false;  // src: GUESS (medium)
-        if (writer->unk00) {
+        if (writer->isValid) {
             if (WriteU32((char*)writer->sink, *(unsigned*)it)) {
-                writer->unk00 = 1;
+                writer->isValid = 1;
                 Opaque_1409c2500_sink* sink = (Opaque_1409c2500_sink*)writer->sink;  // src: GUESS (medium)
                 volatile long* ref = 0;  // src: GUESS (medium)
                 BSScript__IVirtualMachine* g = GameVM_pInstance->impl;  // src: GUESS (low)
@@ -89,16 +89,16 @@ extern "C" unsigned char sub_1409c2500(Struct_1409c2500_table* table /* src: GUE
                     ref = (volatile long*)g;
                     _InterlockedIncrement(ref + 2);
                 }
-                if (it->unk10 == (char*)ref)
-                    ok = WriteU32((char*)sink, it->unk08);
+                if (it->machine == (char*)ref)
+                    ok = WriteU32((char*)sink, it->handle);
                 if (ref && _InterlockedDecrement(ref + 2) == 0)
                     ((PolymorphicObject*)ref)->DeletingDtor(1);
             }
         }
         res = ok ? 1 : 0;
-        writer->unk00 = res;
+        writer->isValid = res;
         do ++it;
-        while ((char*)it < end && !it->unk18);
+        while ((char*)it < end && !it->next);
     }
     return res;
 }

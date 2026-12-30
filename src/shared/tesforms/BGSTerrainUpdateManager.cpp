@@ -36,7 +36,7 @@ namespace {
 // Struct_14051b6d0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051b6d0_held {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051b6d0_held) == 0x10, "Struct_14051b6d0_held layout");
 }
@@ -45,7 +45,7 @@ namespace {
 struct Struct_14051b6d0_task {
     unsigned char _pad_0[0x8];
     char* terrainNode;                        // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int taskState;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* ref;  // 18  src: GUESS (medium)
 };
@@ -55,8 +55,8 @@ namespace {
 // Struct_14051b6d0_terrainMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051b6d0_terrainMgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int releaseCounter;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051b6d0_terrainMgr) == 0x22C, "Struct_14051b6d0_terrainMgr layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_14051b6d0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051b6d0_m {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int stateRefCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051b6d0_m) == 0x10, "Struct_14051b6d0_m layout");
 }
@@ -73,7 +73,7 @@ namespace {
 struct Struct_14051b6d0_pending {
     void* unk00;                        // 00
     void* pendingTarget;                        // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int taskState;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14051b6d0_pending) == 0x18, "Struct_14051b6d0_pending layout");
@@ -415,7 +415,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
 
     for (unsigned i = 0; i < *taskCount; i++) {
         Struct_14051b6d0_pending* pending = (Struct_14051b6d0_pending*)((char**)queue->unk00)[i];  // src: GUESS (medium)
-        if (pending->unk10 == 1) {
+        if (pending->taskState == 1) {
             typedef unsigned (*Fn)(char*);
             Fn getState = ((Fn)((const BGSQueuedObjectInitialLoad_vtbl*)pending->unk00)->QUpdateType);  // src: GUESS (medium) vslot 5; class: GUESS (confidence: medium) (read, not recorded)
             if (!getState((char*)pending) || getState((char*)pending) == 3) {
@@ -441,7 +441,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
     if (node && !((node->nodeState >> 2) & 1)) {
         do {
             Struct_14051b6d0_m* m = (Struct_14051b6d0_m*)node->chunkHandle.unk00;
-            if (m && ((((m->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0)) break;
+            if (m && ((((m->stateRefCount & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0)) break;
             node = node->parent;
         } while (node);
     }
@@ -457,7 +457,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
                 *(void**)task = vtbl_1418e3050;
                 Struct_1405108c0* slot = (Struct_1405108c0*)&task->ref;  // src: GUESS (medium) [retyped slot -> Struct_1405108c0: GUESS (confidence: low), read off the code]
                 EHVectorConstructorIterator(slot, 8, 4, sub_14051c180, BSResource_ReleaseEntryRef_12840);
-                task->unk10 = 1;
+                task->taskState = 1;
                 task->terrainNode = (char*)node;
                 uint64_t off = 0;
                 for (int q = 0; q < 4; q++) {
@@ -482,7 +482,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
                     ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
                     *(void**)task = vtbl_1418e30c0;
                     task->ref = nullptr;
-                    task->unk10 = 1;
+                    task->taskState = 1;
                     task->terrainNode = (char*)terrainNode;
                 }
                 typedef char (*Fn18)(char*);
@@ -504,14 +504,14 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
             // release the held reference (state word at +0xC counts down; 0x30000001 -> 0x40000000 and queue it)
             if (held) {
                 Struct_14051b6d0_terrainMgr* terrainMgr = (Struct_14051b6d0_terrainMgr*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium)
-                volatile int* stateWord = &held->unk0C;  // src: GUESS (medium)
+                volatile int* stateWord = &held->stateRefCount;  // src: GUESS (medium)
                 int cur = *stateWord;
                 for (;;) {
                     int prev = cur;
                     if (cur == 0x30000001) {
                         cur = _InterlockedCompareExchange((volatile long*)stateWord, 0x40000000, 0x30000001);
                         if (cur == 0x30000001) {
-                            BSResource_EntryQueue_Push_14ca0((char*)&terrainMgr->unk1F8, (char*)held, terrainMgr->unk228 + 1);
+                            BSResource_EntryQueue_Push_14ca0((char*)&terrainMgr->releaseQueue, (char*)held, terrainMgr->releaseCounter + 1);
                             break;
                         }
                     } else {
@@ -530,7 +530,7 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
             ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
             *(void**)task = vtbl_1418e3088;
             task->ref = nullptr;
-            task->unk10 = 1;
+            task->taskState = 1;
             task->terrainNode = (char*)terrainNode;
             BGSBtrDB_Request(&task->ref, (Struct_140510210*)terrainNode, (terrainNode->nodeState >> 0x15) & 0x3FC, terrainNode->baseCellX, terrainNode->baseCellY);
         }

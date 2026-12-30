@@ -27,7 +27,7 @@ namespace {
 // Struct_140ad5ac0_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ad5ac0_ret {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char localNormalAxis[0x8];  // 30  src: GUESS (medium)
 };
 }
 
@@ -35,10 +35,10 @@ namespace {
 // Struct_140ad5ac0_m: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ad5ac0_m {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x38];          // 50  src: SHAPE (embedded object: address only)
-    char* unk88;                        // 88
+    unsigned char localNormalAxis[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char localForwardAxis[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char localUpAxis[0x38];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* gains;                        // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad5ac0_m) == 0x90, "Struct_140ad5ac0_m layout");
 }
@@ -47,8 +47,8 @@ namespace {
 // Struct_140ad5ac0_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad5ac0_params {
     unsigned char _pad_0[0x34];
-    float unk34;                        // 34
-    float unk38;                        // 38
+    float pitchGain;                        // 34  src: GUESS (low)
+    float rollGain;                        // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140ad5ac0_params) == 0x40, "Struct_140ad5ac0_params layout");
@@ -102,12 +102,12 @@ __forceinline char* ModelOf(void** a2) {
 extern "C" void sub_140ad5ac0(void* a1, void** owner /* src: GUESS (medium) */, __m128* pelvisXf /* src: GUESS (medium) */, __m128* normal /* src: GUESS (medium) */) {
     (void)a1;
     Struct_140ad5ac0_m* m = (Struct_140ad5ac0_m*)ModelOf(owner);
-    Struct_140ad5ac0_params* params = (Struct_140ad5ac0_params*)m->unk88;
-    if (!(1.0f > params->unk34) && !(1.0f > params->unk38))
+    Struct_140ad5ac0_params* params = (Struct_140ad5ac0_params*)m->gains;
+    if (!(1.0f > params->pitchGain) && !(1.0f > params->rollGain))
         return;
 
     __m128 q = pelvisXf[1];
-    alignas(16) __m128 axis30 = Normalize3(QuatRotate(*(__m128*)m->unk30, q));  // rsp+0x50
+    alignas(16) __m128 axis30 = Normalize3(QuatRotate(*(__m128*)m->localNormalAxis, q));  // rsp+0x50
     alignas(16) __m128 rotA;  // rsp+0x20
     alignas(16) __m128 axisA;  // rsp+0x30
     alignas(16) __m128 rotB;  // rsp+0x40
@@ -141,22 +141,22 @@ extern "C" void sub_140ad5ac0(void* a1, void** owner /* src: GUESS (medium) */, 
     }
 
     m = (Struct_140ad5ac0_m*)ModelOf(owner);
-    rotB = QuatRotate(*(__m128*)m->unk50, Q);
-    rotA = QuatRotate(*(__m128*)m->unk40, Q);
-    __m128 n50 = Normalize3(QuatRotate(*(__m128*)m->unk50, pelvisXf[1]));
+    rotB = QuatRotate(*(__m128*)m->localUpAxis, Q);
+    rotA = QuatRotate(*(__m128*)m->localForwardAxis, Q);
+    __m128 n50 = Normalize3(QuatRotate(*(__m128*)m->localUpAxis, pelvisXf[1]));
 
     __m128 up = *hkbContext_getWorldUpWS(owner);
     float d = Dot3(up, n50);
     if (!(d >= kFootIkMinSlopeCosine) || d > kFootIkMaxSlopeCosine) {
-        *normal = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(owner)))->unk30[0], pelvisXf[1]);
+        *normal = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(owner)))->localNormalAxis[0], pelvisXf[1]);
         return;
     }
 
     axisA = Normalize3(CrossC9(up, n50));
-    hkbFootIkDriver_computeAxis(params->unk34, &axisA, &rotA);
+    hkbFootIkDriver_computeAxis(params->pitchGain, &axisA, &rotA);
     __m128 up2 = *hkbContext_getWorldUpWS(owner);
     axisB = CrossC9(axisA, up2);
-    hkbFootIkDriver_computeAxis(params->unk38, &axisB, &rotB);
+    hkbFootIkDriver_computeAxis(params->rollGain, &axisB, &rotB);
 
     float dd = Dot3(rotA, rotB);
     dd = dd < 0.0f ? -dd : dd;
@@ -166,7 +166,7 @@ extern "C" void sub_140ad5ac0(void* a1, void** owner /* src: GUESS (medium) */, 
         *normal = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(rotA, rotA, 0xd2), _mm_shuffle_ps(rotB, rotB, 0xc9)),
                          _mm_mul_ps(_mm_shuffle_ps(rotA, rotA, 0xc9), _mm_shuffle_ps(rotB, rotB, 0xd2)));
     } else {
-        *normal = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(owner)))->unk30[0], pelvisXf[1]);
+        *normal = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(owner)))->localNormalAxis[0], pelvisXf[1]);
     }
     __m128 o = *normal;
     *normal = _mm_mul_ps(_mm_set1_ps(InvSqrtNR(Dot3(o, o))), o);

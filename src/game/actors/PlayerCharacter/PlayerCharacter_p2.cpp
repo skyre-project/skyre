@@ -82,7 +82,7 @@ namespace {
 // Struct_140745200_this_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140745200_this_h {
     unsigned char _pad_0[0x7F4];
-    unsigned char unk7F4[0x8];  // 7F4
+    unsigned char actionNextIndices[0x8];  // 7F4  src: GUESS (low)
 };
 }
 
@@ -108,7 +108,7 @@ namespace {
 // Struct_140745200_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140745200_prev {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 
@@ -116,14 +116,14 @@ namespace {
 // Struct_140745200_this_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140745200_this_el {
     unsigned char unk00[0x8];           // 00
-    unsigned char unk08[0x4];           // 08
+    unsigned char nextIndex[0x4];           // 08  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140745200_this_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140745200_this_el_b {
-    int unk00;                          // 00
+    int nextIndex;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_140777c00_GetCurrentWeapon: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140777c00_GetCurrentWeapon {
     unsigned char _pad_0[0x19D];
-    signed char unk19D;  // 19D
+    signed char animationType;  // 19D  src: GUESS (low)
 };
 }
 
@@ -161,7 +161,7 @@ namespace {
 // Struct_140745200_old9d8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140745200_old9d8 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140745200_old9d8) == 0x10, "Struct_140745200_old9d8 layout");
 }
@@ -197,7 +197,7 @@ namespace {
 // Struct_140745200_matched: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140745200_matched {
     unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
+    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_140745200_matched) == 0xEC, "Struct_140745200_matched layout");
 }
@@ -206,7 +206,7 @@ namespace {
 // Struct_140745200_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140745200_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_140745200_DAT_1431a5720) == 0x24, "Struct_140745200_DAT_1431a5720 layout");
 }
@@ -215,7 +215,7 @@ namespace {
 // Struct_140745200_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140745200_DAT_14219e5c0 {
     unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
+    unsigned int numPausesGame;  // 160  src: GUESS (low) (field of UI)
 };
 static_assert(sizeof(Struct_140745200_DAT_14219e5c0) == 0x164, "Struct_140745200_DAT_14219e5c0 layout");
 }
@@ -266,11 +266,11 @@ namespace {
 // Struct_140750450_gameGlobals: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140750450_gameGlobals {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* currentState;  // 28  src: GUESS (low) (field of PlayerCamera)
     unsigned char _pad_30[0x88];
-    void* unkB8;  // B8
+    void* thirdPersonState;  // B8  src: GUESS (low)
     unsigned char _pad_C0[0x10];
-    void* unkD0;  // D0
+    void* freeCameraState;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140750450_gameGlobals) == 0xD8, "Struct_140750450_gameGlobals layout");
 }
@@ -279,7 +279,7 @@ namespace {
 // Struct_140750450_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140750450_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int instanceState;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140750450_cur) == 0x10, "Struct_140750450_cur layout");
@@ -289,9 +289,9 @@ namespace {
 // Struct_140750450_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140750450_p {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int graphCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x5C];
-    unsigned int unkB0;  // B0
+    unsigned int activeGraph;  // B0  src: GUESS (low) (field of BSAnimationGraphManager)
 };
 static_assert(sizeof(Struct_140750450_p) == 0xB4, "Struct_140750450_p layout");
 }
@@ -311,7 +311,7 @@ namespace {
 // Struct_140777c00_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140777c00_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_140777c00_DAT_1431a5720) == 0x24, "Struct_140777c00_DAT_1431a5720 layout");
 }
@@ -320,9 +320,9 @@ namespace {
 // Struct_140777c00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140777c00_p {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140777c00_p) == 0x60, "Struct_140777c00_p layout");
 }
@@ -331,9 +331,9 @@ namespace {
 // Struct_140777c00_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140777c00_node {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
+    float boundCenterX;                        // E4  src: GUESS (medium)
+    float boundCenterY;                        // E8  src: GUESS (medium)
+    float boundCenterZ;                        // EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140777c00_node) == 0xF0, "Struct_140777c00_node layout");
 }
@@ -342,7 +342,7 @@ namespace {
 // Struct_140777c00_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140777c00_p_2 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140777c00_p_2) == 0x1B, "Struct_140777c00_p_2 layout");
 }
@@ -351,8 +351,8 @@ namespace {
 // Struct_140777c00_projBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140777c00_projBase {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;                 // 80
-    float unk84;                        // 84
+    unsigned int projectileFlags;                 // 80  src: GUESS (low)
+    float gravity;                        // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140777c00_projBase) == 0x88, "Struct_140777c00_projBase layout");
 }
@@ -361,7 +361,7 @@ namespace {
 // Struct_140777c00_projectile: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140777c00_projectile {
     unsigned char _pad_0[0x1B4];
-    float unk1B4;  // 1B4
+    float spreadPitch;  // 1B4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140777c00_projectile) == 0x1B8, "Struct_140777c00_projectile layout");
 }
@@ -370,8 +370,8 @@ namespace {
 // Struct_140745200_mount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140745200_mount {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0x74];          // 54  src: SHAPE (embedded object: address only)
-    unsigned int unkC8;                 // C8
+    unsigned char position[0x74];          // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int stateFlags;                 // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140745200_mount) == 0xCC, "Struct_140745200_mount layout");
 }
@@ -380,7 +380,7 @@ namespace {
 // Struct_140745200_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140745200_state {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int id;  // 18  src: GUESS (low) (field of TESCameraState)
 };
 static_assert(sizeof(Struct_140745200_state) == 0x1C, "Struct_140745200_state layout");
 }
@@ -402,8 +402,8 @@ namespace {
 // Struct_1407553e0_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407553e0_heldRef {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    long long handleRefObject;                    // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407553e0_heldRef) == 0x30, "Struct_1407553e0_heldRef layout");
 }
@@ -434,7 +434,7 @@ struct Opaque_140760f50_slot;
 namespace {
 // Struct_140745200_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140745200_cur {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140745200_cur) == 0x10, "Struct_140745200_cur layout");
@@ -444,9 +444,9 @@ namespace {
 // Struct_140745200_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140745200_mgr {
     unsigned char _pad_0[0x188];
-    unsigned char unk188[0x4];          // 188  src: SHAPE (embedded object: address only)
-    unsigned int unk18C;                // 18C
-    unsigned int unk190;                // 190
+    unsigned char handleSet[0x4];          // 188  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int capacity;                // 18C  src: GUESS (low)
+    unsigned int freeCount;                // 190  src: GUESS (low)
     unsigned char _pad_194[0x4];
 };
 static_assert(sizeof(Struct_140745200_mgr) == 0x198, "Struct_140745200_mgr layout");
@@ -467,7 +467,7 @@ namespace {
 // Struct_140750450_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140750450_item {
     unsigned char _pad_0[0x8];
-    Struct_140750450_sub* unk08;  // 08
+    Struct_140750450_sub* objective;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140750450_item) == 0x10, "Struct_140750450_item layout");
 }
@@ -476,7 +476,7 @@ namespace {
 // Struct_140750450_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140750450_sub {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int instanceState;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140750450_sub) == 0x58, "Struct_140750450_sub layout");
@@ -507,9 +507,9 @@ namespace {
 // Struct_1407553e0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407553e0_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long handles;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int count;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1407553e0_entries) == 0x28, "Struct_1407553e0_entries layout");
@@ -1209,7 +1209,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
     Struct_140745200_old9d8* old9d8 = (Struct_140745200_old9d8*)(*(clib::BSTArray<uint32_t>*)&this->targeted3D).data;
     if (old9d8) {
         (*(clib::BSTArray<uint32_t>*)&this->targeted3D).data = nullptr;
-        if (_InterlockedExchangeAdd((volatile long*)&old9d8->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&old9d8->_refCount, -1) == 1) {
             ((NiRefObject*)old9d8)->DeleteThis();
         }
     }
@@ -1218,7 +1218,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
     if (g_RemoveFromGlobalSimpleList_ptr || g_RemoveFromGlobalSimpleList_data) {
         Struct_140745200_cur* cur = (Struct_140745200_cur*)&g_RemoveFromGlobalSimpleList_data;
         for (;;) {
-            long long item = cur->unk00;
+            long long item = cur->item;
             NiAVObject* obj = ((TESObjectREFR*)item)->Get3D2();
             if (obj) {
                 if (((PlayerCharacter*)this)->IsConflictingObject(obj)) {
@@ -1239,7 +1239,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
             Struct_140745200_cur* scan = (Struct_140745200_cur*)&g_RemoveFromGlobalSimpleList_data;
             long long* prev = &g_RemoveFromGlobalSimpleList_data;
             bool found = true;
-            while (scan->unk00 != item) {
+            while (scan->item != item) {
                 prev = (long long*)scan;
                 scan = (Struct_140745200_cur*)scan->next;
                 if (!scan) {
@@ -1260,7 +1260,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
                     BSSimpleList_Clear_7f6b0((long long*)headNext, nullptr, nullptr);
                     toFree = headNext;
                 } else {
-                    ((Struct_140745200_prev*)prev)->unk08 = scan->next;
+                    ((Struct_140745200_prev*)prev)->next = scan->next;
                     scan->next = 0;
                     BSSimpleList_Clear_7f6b0((long long*)scan, nullptr, nullptr);
                     toFree = (Struct_1407420f0*)scan;
@@ -1299,7 +1299,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
                 }
             }
             ReleaseRef20((char*)ref);
-            if (matched && (matched->unkE8 & 0x4000000) == 0 && this->timerOnAction <= 0.0f) {
+            if (matched && (matched->boolBits & 0x4000000) == 0 && this->timerOnAction <= 0.0f) {
                 Actor_SetActionSoundValue((char*)this, iSoundLevelLoud);
             }
         }
@@ -1310,7 +1310,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
     while (idx < 0xf) {
         long long off = (long long)idx + 0xa9;
         float* timer = (float*)&((Struct_140745200_this_el*)this)[off];
-        int* nextPtr = (int*)&((Struct_140745200_this_el*)this)[off].unk08[0];
+        int* nextPtr = (int*)&((Struct_140745200_this_el*)this)[off].nextIndex[0];
         float val = *timer;
         if (val > 0.0f || idx == 4 || idx == 7) {
             *timer = val - appTimer_2;
@@ -1320,7 +1320,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
             if (prevIdx == 0xf) {
                 *(int*)&this->mostRecentAction = *nextPtr;
             } else {
-                ((Struct_140745200_this_el_b*)((Struct_140745200_this_h*)this)->unk7F4)[(long long)prevIdx].unk00 = *nextPtr;
+                ((Struct_140745200_this_el_b*)((Struct_140745200_this_h*)this)->actionNextIndices)[(long long)prevIdx].nextIndex = *nextPtr;
             }
             idx = *nextPtr;
             *nextPtr = 0x10;
@@ -1408,7 +1408,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
         Actor_UpdateMagic((long long*)this, 0.0f);
     }
 
-    if (((Struct_140745200_DAT_1431a5720*)VATS_pInstance)->unk20 == 4) {
+    if (((Struct_140745200_DAT_1431a5720*)VATS_pInstance)->mode == 4) {
         VATS_Update(VATS_pInstance);
     }
 
@@ -1447,7 +1447,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
                 PlayerCamera_SetSittingRotation((char*)cam, lerpHeading - sub);
                 Actor_SetLooking(this, lerpLooking);
             } else {
-                bool ok = state && (state->unk18 >= 9u);
+                bool ok = state && (state->id >= 9u);
                 if (ok) {
                     float pair[2] = {lerpHeading - camVal, 0.0f};
                     PlayerCamera_ModFreeRotation(cam, pair);
@@ -1592,7 +1592,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
             }
             Struct_140745200_mount* mount = nullptr;
             if (!do8650) {
-                float* srcPos = this->GetMount((char**)&mount) ? (float*)&mount->unk54 : (float*)&this->data.location;
+                float* srcPos = this->GetMount((char**)&mount) ? (float*)&mount->position : (float*)&this->data.location;
                 float copyPos[3] = {srcPos[0], srcPos[1], srcPos[2]};
                 if (PlayerRegionState_TestPointInRegions(PlayerRegionState_pInstance, copyPos)) {
                     do8650 = true;
@@ -1601,7 +1601,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
             if (do8650) {
                 PlayerCharacter_SetLastKnownGoodPosition((char*)this);
             } else {
-                unsigned int mFlags = mount ? (mount->unkC8 & 0x1c0000) : 0;
+                unsigned int mFlags = mount ? (mount->stateFlags & 0x1c0000) : 0;
                 if (!mount || mFlags == 0 || mFlags == 0x140000) {
                     SendHUDMessage_ShowHUDMessage(sPlayerLeavingBorderRegion, nullptr, true);
                     this->ReturnToLastKnownGoodPosition(false);
@@ -1617,7 +1617,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
 
         if (bPreloadLinkedInteriors_General) {
             Struct_140745200_mgr* mgr = (Struct_140745200_mgr*)pLoadedReferenceCollection;
-            unsigned int count = mgr->unk18C - mgr->unk190;
+            unsigned int count = mgr->capacity - mgr->freeCount;
             if (count) {
                 ScrapArray_140745200 arr1 = {};
                 BSTArrayBase_ctor((char*)&arr1.size);
@@ -1625,7 +1625,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
                 BSTArrayBase_InitialReserve(&arr1.size, (void***)&func1, count, 8);
                 func1.vtbl = vtbl_1417e1408;
                 ScrapArray_140745200* pArr1 = &arr1;
-                PlayerCharacter_CollectFlaggedRefsSortedByDistance(&mgr->unk188, &pArr1);
+                PlayerCharacter_CollectFlaggedRefsSortedByDistance(&mgr->handleSet, &pArr1);
 
                 unsigned int n = arr1.size;
                 unsigned int lim = GetSetting_uInterior_Cell_Buffer_General(g_tes);
@@ -1698,7 +1698,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
             *(unsigned char*)&this->playerFlags.goToJailQueued &= ~2u;
         }
 
-        if (!TESDataHandler_GetClearingData(g_pTESDataHandler) && ((Struct_140745200_DAT_14219e5c0*)UI_pInstance)->unk160 == 0) {
+        if (!TESDataHandler_GetClearingData(g_pTESDataHandler) && ((Struct_140745200_DAT_14219e5c0*)UI_pInstance)->numPausesGame == 0) {
             float encumberedElapsed = appTimer_2 + this->encumberedTimer;
             this->encumberedTimer = encumberedElapsed;
             if (encumberedElapsed >= fEncumberedReminderTimer_General) {
@@ -2741,7 +2741,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
     if (this->Get3D1(true)) {
         Struct_140750450_gameGlobals* gameGlobals = (Struct_140750450_gameGlobals*)(*(char**)&PlayerCamera_pInstance);  // src: GUESS (low) global singleton read for comparisons
-        unsigned char eq = (gameGlobals->unk28 == gameGlobals->unkB8);
+        unsigned char eq = (gameGlobals->currentState == gameGlobals->thirdPersonState);
         PlayerCharacter_Show1stPerson(this, eq);
     }
 
@@ -2749,7 +2749,7 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
     {
         Struct_140750450_gameGlobals* gameGlobals = (Struct_140750450_gameGlobals*)(*(char**)&PlayerCamera_pInstance);  // src: GUESS (low) global singleton read for comparisons
-        if (gameGlobals->unk28 == gameGlobals->unkD0) {
+        if (gameGlobals->currentState == gameGlobals->freeCameraState) {
             this->UpdateFreeCamera(0.0f, true);
         }
     }
@@ -2777,10 +2777,10 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         if ((char*)cur == end)
             break;
         Struct_140750450_item* item = (Struct_140750450_item*)*(char**)cur;
-        Struct_140750450_sub* sub = item->unk08;
-        if (sub->unk50 == cur->unk08) {
+        Struct_140750450_sub* sub = item->objective;
+        if (sub->instanceState == cur->instanceState) {
             BGSInstancedQuestObjective_RefreshState((char*)cur);
-            cur->unk08 = *(unsigned int*)(*(char**)(*(char**)cur + 8) + 0x50);
+            cur->instanceState = *(unsigned int*)(*(char**)(*(char**)cur + 8) + 0x50);
         }
         ++cur;
     }
@@ -2792,9 +2792,9 @@ void PlayerCharacter::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     NiPtr_140750450 obj30;
     IAnimationGraphManagerHolder* unk38 = &static_cast<IAnimationGraphManagerHolder&>(*this);  // src: GUESS (confidence: medium) (read off the code: unk38 -> IAnimationGraphManagerHolder)
     if (unk38->GetAnimationGraphManagerImpl(&obj30.p)) {
-        if (((Struct_140750450_p*)obj30.p)->unk50 == 2) {
+        if (((Struct_140750450_p*)obj30.p)->graphCount == 2) {
             unsigned int flag = (~(*(unsigned char*)&this->playerFlags.attemptedYieldInCurrentCombat)) & 1;
-            if (flag != ((Struct_140750450_p*)obj30.p)->unkB0) {
+            if (flag != ((Struct_140750450_p*)obj30.p)->activeGraph) {
                 this->SwitchBehaviorGraph();
             }
         }
@@ -2875,11 +2875,11 @@ unsigned long long PlayerCharacter::GetNumberOfFollowers() {
 
     if (entries != 0) {
         unsigned long long cursor = 0;  // src: GUESS (medium) (current element pointer)
-        if (entries->unk20 != 0) cursor = entries->unk10;
+        if (entries->count != 0) cursor = entries->handles;
         for (;;) {
             unsigned long long endPtr = 0;  // src: GUESS (medium) (one past the last element)
-            if ((unsigned int)entries->unk20 != 0)
-                endPtr = entries->unk10 + (unsigned long long)(unsigned int)entries->unk20 * 8;
+            if ((unsigned int)entries->count != 0)
+                endPtr = entries->handles + (unsigned long long)(unsigned int)entries->count * 8;
             heldRef = (Struct_1407553e0_heldRef*)lock;
             if (cursor == endPtr) break;
 
@@ -2888,23 +2888,23 @@ unsigned long long PlayerCharacter::GetNumberOfFollowers() {
             heldRef = (Struct_1407553e0_heldRef*)refObj;
             char keep;  // src: GUESS (high) (filter result; 0 means drop)
             if (refObj == 0 || (keep = Actor_IsFollowing_9ff80(refObj, self)) == '\0') {
-                unsigned long long index = (cursor - entries->unk10) >> 3;  // src: GUESS (high) (element index)
-                unsigned int needsMove = (unsigned int)(entries->unk20 - (int)index) != 1;  // src: GUESS (low) (flag for the tail-shift call)
-                BSTArrayBase_MoveItems(&entries->unk20, entries->unk10, index,
-                                       entries->unk20 - needsMove, needsMove, 8);
-                int* count = &entries->unk20;  // src: GUESS (medium) (element count)
+                unsigned long long index = (cursor - entries->handles) >> 3;  // src: GUESS (high) (element index)
+                unsigned int needsMove = (unsigned int)(entries->count - (int)index) != 1;  // src: GUESS (low) (flag for the tail-shift call)
+                BSTArrayBase_MoveItems(&entries->count, entries->handles, index,
+                                       entries->count - needsMove, needsMove, 8);
+                int* count = &entries->count;  // src: GUESS (medium) (element count)
                 *count = *count - 1;
                 cursor = 0;
-                if (*count != 0) cursor = entries->unk10 + index * 8;
+                if (*count != 0) cursor = entries->handles + index * 8;
             } else {
                 keptCount = (int)keptCount + 1;
                 cursor = cursor + 8;
             }
 
             if (heldRef != 0) {
-                int prevRefs = _InterlockedExchangeAdd((long*)&heldRef->unk28, -1);  // src: GUESS (high) (refcount before decrement)
+                int prevRefs = _InterlockedExchangeAdd((long*)&heldRef->refCount, -1);  // src: GUESS (high) (refcount before decrement)
                 if (((prevRefs - 1) & 0x3ff) == 0)
-                    ((NiRefObject*)&heldRef->unk20)->DeleteThis();  // retail: rcx = the object
+                    ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();  // retail: rcx = the object
             }
         }
     }
@@ -2958,7 +2958,7 @@ void PlayerCharacter::ApplyTemporaryPerk(BGSPerk* perk /* src: GUESS (high) (nam
             char* entryEnd = (char*)entry + 0x10 * (unsigned long long)entryCount;  // src: GUESS (high) (end of scan)
             while ((char*)entry != entryEnd) {
                 if (*(void**)entry == (void*)perk) {
-                    ++entry->unk08;  // bump refcount of existing entry
+                    ++entry->instanceState;  // bump refcount of existing entry
                     return;
                 }
                 ++entry;
@@ -3057,7 +3057,7 @@ L10:
         return 0;
     }
     if (((*(unsigned char*)&obj->sitHeadingDelta) & 0x20) == 0 || state->opening ||
-        ((Struct_140745200_DAT_14219e5c0*)UI_pInstance)->unk160 != 0) {
+        ((Struct_140745200_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0) {
         if (stateForm == (char*)formTable->tweenMenu.data || stateForm == (char*)formTable->containerMenu.data) {
             if (!state->opening)
                 *(unsigned char*)&obj->playerMapMarker |= 2;
@@ -3176,7 +3176,7 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
     origin.y = srcPos[1];
     origin.z = srcPos[2];
 
-    if (((Struct_140777c00_DAT_1431a5720*)VATS_pInstance)->unk20 == 4 && procCtx && procCtx->unk0C != 0) {
+    if (((Struct_140777c00_DAT_1431a5720*)VATS_pInstance)->mode == 4 && procCtx && procCtx->unk0C != 0) {
         RefGuard tmpRef;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer(&procCtx->unk0C, &tmpRef.p);
         targetRef.Assign(tmpRef.p);
@@ -3188,13 +3188,13 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
         }
     }
 
-    if (!projFlag && (!refr || !this->GetCurrentWeapon(0) || (unsigned)(((Struct_140777c00_GetCurrentWeapon*)(this->GetCurrentWeapon(0)))->unk19D + 1) <= 7)) {
+    if (!projFlag && (!refr || !this->GetCurrentWeapon(0) || (unsigned)(((Struct_140777c00_GetCurrentWeapon*)(this->GetCurrentWeapon(0)))->animationType + 1) <= 7)) {
         RefGuard altRef;  // src: GUESS (low)
         PlayerCharacter_GetAutoAimActor(((char*)this), &altRef.p);
         if (altRef.p && (this->playerFlags.escaping & 4) == 0) {
-            float zDiff = ((Struct_140777c00_p*)altRef.p)->unk5C - this->data.location.z;
-            dy = ((Struct_140777c00_p*)altRef.p)->unk58 - this->data.location.y;
-            dx = ((Struct_140777c00_p*)altRef.p)->unk54 - this->data.location.x;
+            float zDiff = ((Struct_140777c00_p*)altRef.p)->positionZ - this->data.location.z;
+            dy = ((Struct_140777c00_p*)altRef.p)->positionY - this->data.location.y;
+            dx = ((Struct_140777c00_p*)altRef.p)->positionX - this->data.location.x;
             float targetHeight = Actor_GetHeight((void**)altRef.p);
             float ownHeight = Actor_GetHeight((void**)this);
             dz = (targetHeight - ownHeight) + zDiff;
@@ -3203,13 +3203,13 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
                 g_HighProcessData_ctor_float != this->bulletAutoAim.y ||
                 g_HighProcessData_ctor_float_2 != this->bulletAutoAim.z) {
                 Struct_140777c00_node* node = (Struct_140777c00_node*)(char*)this->Get3D1(false);
-                dz = this->bulletAutoAim.z - node->unkEC;
-                dy = this->bulletAutoAim.y - node->unkE8;
-                dx = this->bulletAutoAim.x - node->unkE4;
+                dz = this->bulletAutoAim.z - node->boundCenterZ;
+                dy = this->bulletAutoAim.y - node->boundCenterY;
+                dx = this->bulletAutoAim.x - node->boundCenterX;
             }
         }
     } else if (hasTarget) {
-        Actor* target = (Actor*)((((Struct_140777c00_p_2*)targetRef.p)->unk1A == 0x3E) ? targetRef.p : nullptr);
+        Actor* target = (Actor*)((((Struct_140777c00_p_2*)targetRef.p)->formType == 0x3E) ? targetRef.p : nullptr);
         if (target) {
             unsigned mode = this->RequestLOSLocation(target, 3);
             unsigned buf[6];  // 12-byte position (retail rbp+0x28)
@@ -3232,9 +3232,9 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
         PlayerCharacter_GetAutoAimActor(((char*)this), &ownerRef.p);
         if (ownerRef.p && (this->playerFlags.escaping & 4) == 0) {
             Struct_140777c00_node* node = (Struct_140777c00_node*)((TESObjectREFR*)ownerRef.p)->Get3D2();
-            float tz = node->unkEC;
-            float ty = node->unkE8;
-            float tx = node->unkE4;
+            float tz = node->boundCenterZ;
+            float ty = node->boundCenterY;
+            float tx = node->boundCenterX;
             dx = tx - origin.x;
             dy = ty - origin.y;
             dz = tz - origin.z;
@@ -3294,7 +3294,7 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
 
     if (dir.y != 0.0f) {
         Struct_140777c00_projBase* projBase = (Struct_140777c00_projBase*)(projectile ? (char*)projectile->data.objectReference : nullptr);
-        if (hasTarget && projectile && ((projBase->unk80 & 0x20000) != 0 || projBase->unk84 > 0.0f)) {
+        if (hasTarget && projectile && ((projBase->projectileFlags & 0x20000) != 0 || projBase->gravity > 0.0f)) {
             if (projectile->formType == FormType::kProjectileGrenade) {
                 float minRange = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dist * CombatUtilities_fWorldGravity)));
                 float maxRange = projectile->GetSpeed() * kFloat_1p25;
@@ -3380,11 +3380,11 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
 
     float maxTurnDeg;
     if (!projFlag) {
-        if (!this->GetCurrentWeapon(0) || (unsigned)(((Struct_140777c00_GetCurrentWeapon*)(this->GetCurrentWeapon(0)))->unk19D + 1) <= 7) {
+        if (!this->GetCurrentWeapon(0) || (unsigned)(((Struct_140777c00_GetCurrentWeapon*)(this->GetCurrentWeapon(0)))->animationType + 1) <= 7) {
             if (yaw < 0.0f) yaw = 0.0f;
             pitch = 0.0f;
         }
-        if (!this->GetCurrentWeapon(0) || (unsigned)(((Struct_140777c00_GetCurrentWeapon*)(this->GetCurrentWeapon(0)))->unk19D + 1) <= 7) {
+        if (!this->GetCurrentWeapon(0) || (unsigned)(((Struct_140777c00_GetCurrentWeapon*)(this->GetCurrentWeapon(0)))->animationType + 1) <= 7) {
             maxTurnDeg = fAutoAimMaxDegreesMelee;
             goto clamp_turn;
         }
@@ -3431,14 +3431,14 @@ clamp_turn:
                     float offYaw = projectile ? *(float*)&projectile->spreadAngles : 0.0f;
                     float mult = fVatsShotgunSpreadRatio;
                     yaw += offYaw * mult;
-                    float offPitch = projectile ? ((Struct_140777c00_projectile*)projectile)->unk1B4 : 0.0f;
+                    float offPitch = projectile ? ((Struct_140777c00_projectile*)projectile)->spreadPitch : 0.0f;
                     clampedPitch += offPitch * mult;
                 }
             }
         } else {
             float offYaw = projectile ? *(float*)&projectile->spreadAngles : 0.0f;
             yaw += offYaw;
-            float offPitch = projectile ? ((Struct_140777c00_projectile*)projectile)->unk1B4 : 0.0f;
+            float offPitch = projectile ? ((Struct_140777c00_projectile*)projectile)->spreadPitch : 0.0f;
             clampedPitch += offPitch;
         }
 

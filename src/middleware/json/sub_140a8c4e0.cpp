@@ -13,22 +13,22 @@ namespace {
 // Struct_140a8c4e0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a8c4e0_a1 {
     unsigned char _pad_0[0x70];
-    char* unk70;  // 70
+    char* documentBegin;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
-    char* unk80;                        // 80
-    char* unk88;                        // 88
-    char* unk90;                        // 90
-    char* unk98;                        // 98
+    char* currentPosition;                        // 80  src: GUESS (medium)
+    char* lastValueEnd;                        // 88  src: GUESS (medium)
+    char* lastValue;                        // 90  src: GUESS (medium)
+    char* commentsBefore;                        // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x8];
-    unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
-    int unkB8;                          // B8
-    char unkBC;                         // BC
+    unsigned long long commentLength;           // A8  src: GUESS (medium)
+    unsigned long long commentCapacity;           // B0  src: GUESS (medium)
+    int stackDepth;                          // B8  src: GUESS (medium)
+    char allowComments;                         // BC  src: GUESS (medium)
     unsigned char _pad_BD[0x1];
-    char unkBE;  // BE
+    char allowDroppedNulls;  // BE  src: GUESS (medium)
     unsigned char _pad_BF[0x5];
-    int unkC4;                          // C4
-    char unkC8;                         // C8
+    int stackLimit;                          // C4  src: GUESS (medium)
+    char collectComments;                         // C8  src: GUESS (medium)
     unsigned char _pad_C9[0x7];
 };
 static_assert(sizeof(Struct_140a8c4e0_a1) == 0xD0, "Struct_140a8c4e0_a1 layout");
@@ -110,18 +110,18 @@ inline void swapPayload(JVal* a, JVal* b) {
 
 extern "C" char sub_140a8c4e0(char* self /* src: GUESS (medium) */) {
 #define CUR() ((JVal*)Deque_Back(self))
-#define BEGIN (*(const char**)&((Struct_140a8c4e0_a1*)self)->unk70)
-#define CURRENT (*(const char**)&((Struct_140a8c4e0_a1*)self)->unk80)
-    int depth = ((Struct_140a8c4e0_a1*)self)->unkB8;
-    if (depth >= ((Struct_140a8c4e0_a1*)self)->unkC4) {
+#define BEGIN (*(const char**)&((Struct_140a8c4e0_a1*)self)->documentBegin)
+#define CURRENT (*(const char**)&((Struct_140a8c4e0_a1*)self)->currentPosition)
+    int depth = ((Struct_140a8c4e0_a1*)self)->stackDepth;
+    if (depth >= ((Struct_140a8c4e0_a1*)self)->stackLimit) {
         JStr msg;
         std_string_ctor_0cb60((long long*)&msg, "Exceeded stackLimit in readValue().");
         Json_throwLogicError(&msg);
     }
-    ((Struct_140a8c4e0_a1*)self)->unkB8 = depth + 1;
+    ((Struct_140a8c4e0_a1*)self)->stackDepth = depth + 1;
 
     Tok tok;
-    if (((Struct_140a8c4e0_a1*)self)->unkBC) {
+    if (((Struct_140a8c4e0_a1*)self)->allowComments) {
         do {
             Json_OurReader_readToken(self, (char*)&tok);
         } while (tok.type == 12);
@@ -129,11 +129,11 @@ extern "C" char sub_140a8c4e0(char* self /* src: GUESS (medium) */) {
         Json_OurReader_readToken(self, (char*)&tok);
     }
     char ok = 1;
-    if (((Struct_140a8c4e0_a1*)self)->unkC8 && ((Struct_140a8c4e0_a1*)self)->unkA8) {
+    if (((Struct_140a8c4e0_a1*)self)->collectComments && ((Struct_140a8c4e0_a1*)self)->commentLength) {
         JVal* cv = CUR();
         char* s = self + 0x98;
-        if (((Struct_140a8c4e0_a1*)self)->unkB0 >= 0x10) s = ((Struct_140a8c4e0_a1*)self)->unk98;
-        Json_Value_setComment((char*)cv, s, ((Struct_140a8c4e0_a1*)self)->unkA8, 0);
+        if (((Struct_140a8c4e0_a1*)self)->commentCapacity >= 0x10) s = ((Struct_140a8c4e0_a1*)self)->commentsBefore;
+        Json_Value_setComment((char*)cv, s, ((Struct_140a8c4e0_a1*)self)->commentLength, 0);
         std_string_assign_0d1b0((long long*)(self + 0x98), str_Empty_19, 0);
     }
 
@@ -216,7 +216,7 @@ extern "C" char sub_140a8c4e0(char* self /* src: GUESS (medium) */) {
     case 2:
     case 4:
     case 10:
-        if (((Struct_140a8c4e0_a1*)self)->unkBE) {
+        if (((Struct_140a8c4e0_a1*)self)->allowDroppedNulls) {
             CURRENT--;
             JVal dv;
             dv.type_ = 0;
@@ -242,11 +242,11 @@ extern "C" char sub_140a8c4e0(char* self /* src: GUESS (medium) */) {
         return r;
     }
     }
-    if (((Struct_140a8c4e0_a1*)self)->unkC8) {
-        *(const char**)&((Struct_140a8c4e0_a1*)self)->unk88 = CURRENT;
-        ((Struct_140a8c4e0_a1*)self)->unk90 = (char*)CUR();
+    if (((Struct_140a8c4e0_a1*)self)->collectComments) {
+        *(const char**)&((Struct_140a8c4e0_a1*)self)->lastValueEnd = CURRENT;
+        ((Struct_140a8c4e0_a1*)self)->lastValue = (char*)CUR();
     }
-    ((Struct_140a8c4e0_a1*)self)->unkB8 -= 1;
+    ((Struct_140a8c4e0_a1*)self)->stackDepth -= 1;
     return ok;
 #undef CUR
 #undef BEGIN

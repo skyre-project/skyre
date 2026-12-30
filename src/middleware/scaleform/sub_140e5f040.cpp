@@ -10,7 +10,7 @@ namespace {
 // Struct_140e5f040_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e5f040_base {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int lineNumber;  // 08  src: GUESS (low)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140e5f040_ktmp_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e5f040_ktmp_el {
     unsigned char unk00[0x10];          // 00
-    unsigned char unk10[0x10];          // 10
+    unsigned char nextInChain[0x10];          // 10  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140e5f040_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5f040_tbl {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5f040_tbl) == 0x10, "Struct_140e5f040_tbl layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140e5f040_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5f040_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* lineStats;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     void* table;  // 28  src: GUESS (low)
 };
@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_140e5f040_a1) == 0x30, "Struct_140e5f040_a1 layout")
 namespace {
 // Struct_140e5f040_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5f040_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextInChain;           // 00  src: GUESS (medium)
+    unsigned long long hashValue;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5f040_node) == 0x18, "Struct_140e5f040_node layout");
 }
@@ -78,21 +78,21 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */,
     StreamRead(stream, &count1, 4);
     unsigned int n1 = count1;
     uint64_t rem1 = count1;
-    GArrayData_Resize_5f940((unsigned long long*)&stats->unk10, count1);
+    GArrayData_Resize_5f940((unsigned long long*)&stats->lineStats, count1);
     if (n1) {
         uint64_t off = 0;
         do {
             uint64_t f0 = 0;
             StreamRead(stream, &f0, 8);
-            char* base = (char*)stats->unk10;
+            char* base = (char*)stats->lineStats;
             int f1 = 0;
             *(uint64_t*)(base + off) = f0;
             StreamRead(stream, &f1, 4);
-            base = (char*)stats->unk10;
+            base = (char*)stats->lineStats;
             uint64_t f2 = 0;
-            ((Struct_140e5f040_base*)((char*)base + off))->unk08 = f1;
+            ((Struct_140e5f040_base*)((char*)base + off))->lineNumber = f1;
             StreamRead(stream, &f2, 8);
-            base = (char*)stats->unk10;
+            base = (char*)stats->lineStats;
             off += 0x18;
             *(uint64_t*)(base + off - 8) = f2;
             --rem1;
@@ -137,16 +137,16 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */,
             if (!tbl)
                 goto insert_new;
             {
-                uint64_t idx = tbl->unk08 & hash;
+                uint64_t idx = tbl->sizeMask & hash;
                 int64_t cur = idx;
-                Struct_140e5f040_node* node = (Struct_140e5f040_node*)&((Struct_140e5f040_ktmp_el*)tbl)[idx].unk10[0];
-                if (node->unk00 == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != idx)
+                Struct_140e5f040_node* node = (Struct_140e5f040_node*)&((Struct_140e5f040_ktmp_el*)tbl)[idx].nextInChain[0];
+                if (node->nextInChain == 0xFFFFFFFFFFFFFFFEULL || node->hashValue != idx)
                     goto insert_new;
-                while (node->unk08 != idx || node->unk10 != k) {
-                    cur = node->unk00;
+                while (node->hashValue != idx || node->key != k) {
+                    cur = node->nextInChain;
                     if (cur == -1)
                         goto insert_new;
-                    node = (Struct_140e5f040_node*)&((Struct_140e5f040_ktmp_el*)tbl)[(uint64_t)cur].unk10[0];
+                    node = (Struct_140e5f040_node*)&((Struct_140e5f040_ktmp_el*)tbl)[(uint64_t)cur].nextInChain[0];
                 }
                 if (cur < 0)
                     goto insert_new;

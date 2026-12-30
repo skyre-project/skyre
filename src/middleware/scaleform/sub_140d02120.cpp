@@ -15,15 +15,15 @@ static_assert(sizeof(Struct_140d02120_p_2) == 0x10, "Struct_140d02120_p_2 layout
 namespace {
 // Struct_140d02120_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d02120_p {
-    float unk00;  // 00
+    float scaleX;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x10];
-    float unk14;                        // 14
+    float scaleY;                        // 14  src: GUESS (medium)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
-    float unk28;                        // 28
-    unsigned int unk2C;                 // 2C
+    float depthScale;                        // 28  src: GUESS (medium)
+    unsigned int perspectiveW;                 // 2C  src: GUESS (low)
     unsigned long long unk30;           // 30
-    float unk38;                        // 38
+    float depthOffset;                        // 38  src: GUESS (medium)
     unsigned int unk3C;                 // 3C
 };
 static_assert(sizeof(Struct_140d02120_p) == 0x40, "Struct_140d02120_p layout");
@@ -38,10 +38,10 @@ extern "C" __int64 sub_140d02120(Struct_140d02120_p* self, float viewW, float vi
     p->unk20 = 0;
     p->unk30 = 0;
     p->unk3C = 0;
-    p->unk2C = 0xBF800000u;
-    p->unk00 = s / viewW;
-    p->unk28 = farZ / d;
-    p->unk14 = s / viewH;
-    p->unk38 = (nearZ * farZ) / d;
+    p->perspectiveW = 0xBF800000u;
+    p->scaleX = s / viewW;
+    p->depthScale = farZ / d;
+    p->scaleY = s / viewH;
+    p->depthOffset = (nearZ * farZ) / d;
     return 0;
 }

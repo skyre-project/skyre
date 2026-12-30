@@ -22,15 +22,15 @@ namespace {
 // Struct_140d8be70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8be70_a1 {
     unsigned char _pad_0[0x96];
-    unsigned char unk96;  // 96
+    unsigned char characterFlags;  // 96  src: GUESS (low)
     unsigned char _pad_97[0x51];
-    unsigned int unkE8;  // E8
+    unsigned int spriteFlags;  // E8  src: GUESS (medium)
     unsigned char _pad_EC[0x2C];
     Struct_140d8be70_unk118* unk118;  // 118
     unsigned char _pad_120[0x18];
     Struct_140d8be70_p138* textParent;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x20];
-    unsigned short unk160;  // 160
+    unsigned short playFlags;  // 160  src: GUESS (low)
     unsigned char _pad_162[0x6];
 };
 static_assert(sizeof(Struct_140d8be70_a1) == 0x168, "Struct_140d8be70_a1 layout");
@@ -50,7 +50,7 @@ namespace {
 // Struct_140d8be70_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d8be70_v6 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88;  // 88
+    unsigned char objectFlags;  // 88  src: GUESS (low)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_140d8be70_v6) == 0x90, "Struct_140d8be70_v6 layout");
@@ -63,11 +63,11 @@ extern "C" char GFxASCharacter_RemoveFromOptimizedPlayList(void* self, void* mov
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d8be70(Struct_140d8be70_a1* self /* src: GUESS (medium) */, GFxMovieRoot* movieRoot /* src: GUESS (medium) */) {
     unsigned char al = 0;
-    unsigned v = self->unkE8;
+    unsigned v = self->spriteFlags;
     bool hasListener = (v & 0x80000) != 0;
     bool ok = false;
-    if ((v & 0xC) == 0 && !(self->unk96 & 0x40)) {
-        unsigned short w160 = self->unk160;
+    if ((v & 0xC) == 0 && !(self->characterFlags & 0x40)) {
+        unsigned short w160 = self->playFlags;
         al = w160 >> 0xE;
         if (w160 & 0x4000) {
             ok = true;
@@ -79,20 +79,20 @@ extern "C" char sub_140d8be70(Struct_140d8be70_a1* self /* src: GUESS (medium) *
             } else {
                 void* p = (*(void* (**)(void*))(*(char**)self + 0xA8))(self);
                 al = (unsigned char)(uintptr_t)p;
-                if (*(unsigned char*)&self->unkE8 & 1) {
+                if (*(unsigned char*)&self->spriteFlags & 1) {
                     Struct_140d8be70_v6* focusRecord = (self->unk118)->unk180;
                     if (focusRecord != 0) {
-                        if (!(focusRecord->unk88 & 1)) {
+                        if (!(focusRecord->objectFlags & 1)) {
                             al = GFxMovieRoot_IsFocused(p, self);
                             if (al) {
                                 ok = true;
                             } else {
-                                al = focusRecord->unk88 >> 5;
-                                ok = (focusRecord->unk88 & 0x20) != 0;
+                                al = focusRecord->objectFlags >> 5;
+                                ok = (focusRecord->objectFlags & 0x20) != 0;
                             }
                         } else {
-                            al = focusRecord->unk88 >> 5;
-                            ok = (focusRecord->unk88 & 0x20) != 0;
+                            al = focusRecord->objectFlags >> 5;
+                            ok = (focusRecord->objectFlags & 0x20) != 0;
                         }
                     }
                 }

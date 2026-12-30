@@ -9,7 +9,7 @@ namespace {
 // Struct_14053c990_cur: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14053c990_cur {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -24,9 +24,9 @@ namespace {
 // Struct_14053c990_list: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14053c990_list {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c990_list) == 0x14, "Struct_14053c990_list layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_14053c990_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053c990_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20;  // 20
+    unsigned char branchFlags;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x17];
-    unsigned int unk38;  // 38
+    unsigned int questId;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14053c990_entry) == 0x3C, "Struct_14053c990_entry layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_14053c990_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c990_container {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    long long unk20;  // 20
+    long long entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c990_container) == 0x28, "Struct_14053c990_container layout");
 }
@@ -57,9 +57,9 @@ static_assert(sizeof(Struct_14053c990_container) == 0x28, "Struct_14053c990_cont
 namespace {
 // Struct_14053c990_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c990_key {
-    unsigned int unk00;  // 00
+    unsigned int questId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long branch;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c990_key) == 0x10, "Struct_14053c990_key layout");
 }
@@ -83,47 +83,47 @@ extern "C" long long sub_14053c990(Struct_14053c990_container* container /* src:
     long long* end = 0;  // src: GUESS (medium) one-past-last sentinel
     long long* cur = 0;  // src: GUESS (medium) scan cursor
     unsigned long long limit = 0;  // src: GUESS (medium) end address of entry array
-    long long data = container->unk20;
+    long long data = container->entries;
     if (data) {
-        limit = data + 0x18LL * container->unk04;
+        limit = data + 0x18LL * container->capacity;
         char found = 0;  // src: GUESS (medium) set once a populated entry is found
-        cur = (long long*)container->unk20;
+        cur = (long long*)container->entries;
         do {
             if ((unsigned long long)cur >= limit)
                 break;
-            if (((Struct_14053c990_cur*)cur)->unk10)
+            if (((Struct_14053c990_cur*)cur)->next)
                 found = 1;
             else
                 cur += 3;
         } while (!found);
-        end = (long long*)&((Struct_14053c990_data_el*)data)[container->unk04];
+        end = (long long*)&((Struct_14053c990_data_el*)data)[container->capacity];
     }
     if (cur != end) {
         while (1) {
             Struct_14053c990_entry* entry = (Struct_14053c990_entry*)*cur;  // src: GUESS (medium) entry pointer
             if (entry) {
-                if (entry->unk38 == key->unk00) {
-                    long long owner = key->unk08;  // src: GUESS (medium)
+                if (entry->questId == key->questId) {
+                    long long owner = key->branch;  // src: GUESS (medium)
                     if (!owner || owner == (long long)entry) {
-                        if ((entry->unk20 & 1) != 0) {
+                        if ((entry->branchFlags & 1) != 0) {
                             Struct_14053c990_list* list = (Struct_14053c990_list*)&MenuTopicManager_pInstance->topLevelBranches.data;  // src: GUESS (medium) flag 0x1 list
                             unsigned idx;  // src: GUESS (medium) index returned by append
                             {
                                 AllocFn appendAlloc((void*)list, (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);  // src: GUESS (low) scoped allocator functor for append
-                                idx = BSTArrayBase_AddUninitialized(&list->unk10, &appendAlloc,
-                                                                    list->unk08, 8);
+                                idx = BSTArrayBase_AddUninitialized(&list->count, &appendAlloc,
+                                                                    list->capacity, 8);
                             }
                             if (idx != 0xFFFFFFFF)
                                 ((long long*)(*(long long*)list))[idx] = (long long)entry;
                             goto LABEL_20;
                         }
-                        if ((*(unsigned*)&entry->unk20 & 2) != 0) {
+                        if ((*(unsigned*)&entry->branchFlags & 2) != 0) {
                             Struct_14053c990_list* list = (Struct_14053c990_list*)&MenuTopicManager_pInstance->blockingBranches.data;  // src: GUESS (medium) flag 0x2 list
                             unsigned idx;  // src: GUESS (medium) index returned by append
                             {
                                 AllocFn appendAlloc((void*)list, (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);  // src: GUESS (low) scoped allocator functor for append
-                                idx = BSTArrayBase_AddUninitialized(&list->unk10, &appendAlloc,
-                                                                    list->unk08, 8);
+                                idx = BSTArrayBase_AddUninitialized(&list->count, &appendAlloc,
+                                                                    list->capacity, 8);
                             }
                             if (idx != 0xFFFFFFFF)
                                 ((long long*)(*(long long*)list))[idx] = (long long)entry;
@@ -135,7 +135,7 @@ extern "C" long long sub_14053c990(Struct_14053c990_container* container /* src:
             do {
             LABEL_20:
                 cur += 3;
-            } while ((unsigned long long)cur < limit && !((Struct_14053c990_cur*)cur)->unk10);
+            } while ((unsigned long long)cur < limit && !((Struct_14053c990_cur*)cur)->next);
             if (cur == end)
                 return 1;
         }

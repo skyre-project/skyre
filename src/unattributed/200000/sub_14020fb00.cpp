@@ -15,7 +15,7 @@ namespace {
 // Struct_14020fb00_path: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020fb00_path {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int depth;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020fb00_path) == 0x54, "Struct_14020fb00_path layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_14020fb00_parentNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020fb00_parentNode {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int keyCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020fb00_parentNode) == 0x400, "Struct_14020fb00_parentNode layout");
 }
@@ -46,9 +46,9 @@ struct Struct_14020fb00_path_a_e0 {
 static_assert(sizeof(Struct_14020fb00_path_a_e0) == 0x10, "Struct_14020fb00_path_a_e0 layout");
 // Struct_14020fb00_path_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14020fb00_path_a {
-    Struct_14020fb00_path_a_e0 unk00[1];  // 00
+    Struct_14020fb00_path_a_e0 nodes[1];  // 00  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned int unk40[1];  // 40
+    unsigned int indices[1];  // 40  src: GUESS (medium)
 };
 }
 
@@ -56,17 +56,17 @@ namespace {
 // Struct_14020fb00_parentNode_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14020fb00_parentNode_a {
     unsigned char _pad_0[0x1F0];
-    void* unk1F0[1];  // 1F0
+    void* children[1];  // 1F0  src: GUESS (medium)
 };
 }
 
 extern "C" char sub_14020fb00(DirTreeNode* tree /* src: GUESS (high) */, char* path /* src: GUESS (high) */, unsigned* entry /* src: GUESS (high) */, unsigned* oldEntry /* src: GUESS (medium) */, char replace /* src: GUESS (high) */) {
-    int depth = ((Struct_14020fb00_path*)path)->unk50;  // src: GUESS (high)
+    int depth = ((Struct_14020fb00_path*)path)->depth;  // src: GUESS (high)
     if (depth == (int)tree->count) {
         long long leafLevel = (unsigned)(depth - 1);  // src: GUESS (high)
-        unsigned slot = *(unsigned*)&((Struct_14020fb00_path_a*)path)->unk40[leafLevel];  // src: GUESS (high)
+        unsigned slot = *(unsigned*)&((Struct_14020fb00_path_a*)path)->indices[leafLevel];  // src: GUESS (high)
         unsigned slotCopy = slot;  // src: GUESS (medium)
-        unsigned* leaf = *(unsigned**)&((Struct_14020fb00_path_a*)path)->unk00[(unsigned)leafLevel].unk00;  // src: GUESS (high)
+        unsigned* leaf = *(unsigned**)&((Struct_14020fb00_path_a*)path)->nodes[(unsigned)leafLevel].unk00;  // src: GUESS (high)
         if (replace) {
             unsigned* target = &leaf[3 * slot];  // src: GUESS (high)
             *oldEntry = *target;
@@ -98,23 +98,23 @@ extern "C" char sub_14020fb00(DirTreeNode* tree /* src: GUESS (high) */, char* p
         if (inserted) goto done;
         if ((unsigned)leafLevel) {
             long long parentLevel = (unsigned)(leafLevel - 1);  // src: GUESS (high)
-            unsigned sibIdx = *(unsigned*)&((Struct_14020fb00_path_a*)path)->unk40[parentLevel];  // src: GUESS (high)
-            Struct_14020fb00_parentNode* parentNode = (Struct_14020fb00_parentNode*)*(char**)&((Struct_14020fb00_path_a*)path)->unk00[parentLevel].unk00;  // src: GUESS (high)
+            unsigned sibIdx = *(unsigned*)&((Struct_14020fb00_path_a*)path)->indices[parentLevel];  // src: GUESS (high)
+            Struct_14020fb00_parentNode* parentNode = (Struct_14020fb00_parentNode*)*(char**)&((Struct_14020fb00_path_a*)path)->nodes[parentLevel].unk00;  // src: GUESS (high)
             unsigned* rightSib = 0;  // src: GUESS (high)
             Opaque_14020fb00_leftSib* leftSib = 0;  // src: GUESS (high)
             int hasRight = 1;  // src: GUESS (medium)
             int hasLeft;  // src: GUESS (medium)
             if (sibIdx) {
                 hasLeft = 1;
-                leftSib = (Opaque_14020fb00_leftSib*)*(char**)&((Struct_14020fb00_parentNode_a*)parentNode)->unk1F0[(sibIdx - 1)];
+                leftSib = (Opaque_14020fb00_leftSib*)*(char**)&((Struct_14020fb00_parentNode_a*)parentNode)->children[(sibIdx - 1)];
             } else {
                 hasLeft = 0;
             }
             long long rightIdx = sibIdx + 1;  // src: GUESS (medium)
-            if ((unsigned)rightIdx > parentNode->unk3FC)
+            if ((unsigned)rightIdx > parentNode->keyCount)
                 hasRight = 0;
             else
-                rightSib = *(unsigned**)&((Struct_14020fb00_parentNode_a*)parentNode)->unk1F0[rightIdx];
+                rightSib = *(unsigned**)&((Struct_14020fb00_parentNode_a*)parentNode)->children[rightIdx];
             if (hasLeft + hasRight) inserted = BTree_RebalanceLeafOnInsert((char*)leftSib, (char*)rightSib, (char*)leaf, entry, slot, (char*)parentNode, sibIdx, (unsigned*)&sibAux);  // src: GUESS (low)
             if (inserted) goto done;
             inserted = DirectoryTree_InsertLeafSplitCascade((long long*)tree, path, leaf, entry, slotCopy, parentLevel);  // src: GUESS (low)

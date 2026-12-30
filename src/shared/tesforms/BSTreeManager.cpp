@@ -192,15 +192,15 @@ namespace {
 // Struct_14043ef40_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043ef40_entry {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* extraData;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043ef40_entry) == 0x100, "Struct_14043ef40_entry layout");
 }
 namespace {
 // Struct_14043ef40_lockBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043ef40_lockBase {
-    unsigned int unk00;                 // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043ef40_lockBase) == 0x8, "Struct_14043ef40_lockBase layout");
 }
@@ -211,15 +211,15 @@ namespace {
 // Struct_14043ef40_ext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043ef40_ext {
     unsigned char _pad_0[0x40];
-    Struct_14043ef40_owner* unk40;  // 40
+    Struct_14043ef40_owner* sharedOwner;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043ef40_ext) == 0x48, "Struct_14043ef40_ext layout");
 }
 namespace {
 // Struct_14043ef40_lockRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043ef40_lockRec {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043ef40_lockRec) == 0x8, "Struct_14043ef40_lockRec layout");
 }
@@ -250,7 +250,7 @@ namespace {
 // Struct_14043f2b0_lodState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14043f2b0_lodState {
     unsigned char _pad_0[0x80];
-    float unk80;  // 80
+    float maxDistanceSq;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043f2b0_lodState) == 0x84, "Struct_14043f2b0_lodState layout");
 }
@@ -259,7 +259,7 @@ namespace {
 struct Struct_14043f2b0_lodNode {
     unsigned char _pad_0[0x122];
     unsigned short childCount;              // 122  src: GUESS (low)
-    unsigned short unk124;              // 124
+    unsigned short validCount;              // 124  src: GUESS (low)
     unsigned char _pad_126[0x6];
     int index;  // 12C
 };
@@ -269,10 +269,10 @@ namespace {
 // Struct_14043f2b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043f2b0_node {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0xB8];          // A0  src: SHAPE (embedded object: address only)
-    float unk158;                       // 158
+    unsigned char position[0xB8];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float distanceSq;                       // 158  src: GUESS (medium)
     unsigned char _pad_15C[0x24];
-    void* unk180;  // 180
+    void* switchNode;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043f2b0_node) == 0x188, "Struct_14043f2b0_node layout");
 }
@@ -282,7 +282,7 @@ namespace {
 struct Struct_14043f2b0_v27 {
     unsigned char _pad_0[0x122];
     unsigned short childTotal;              // 122  src: GUESS (low)
-    unsigned short unk124;              // 124
+    unsigned short validCount;              // 124  src: GUESS (low)
     unsigned char _pad_126[0x6];
     unsigned int index;  // 12C
 };
@@ -473,21 +473,21 @@ namespace {
 // Struct_14043eb50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043eb50_owner {
     unsigned char _pad_0[0x1];
-    signed char unk01;  // +01
+    signed char isEnabled;  // +01  src: GUESS (medium)
     unsigned char _pad_2[0x16];
-    unsigned int unk18;  // 18
+    unsigned int lock;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x34];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char trees[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043eb50_owner) == 0x58, "Struct_14043eb50_owner layout");
 }
 namespace {
 // Struct_14043eb50_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043eb50_list {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043eb50_list) == 0x18, "Struct_14043eb50_list layout");
 }
@@ -503,8 +503,8 @@ static_assert(sizeof(Struct_14043eb50_bone) == 0xB8, "Struct_14043eb50_bone layo
 namespace {
 // Struct_14043eb50_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043eb50_lockOwner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043eb50_lockOwner) == 0x8, "Struct_14043eb50_lockOwner layout");
 }
@@ -723,10 +723,10 @@ unsigned long BSTreeManager::RemoveAllTrees() {
                 _InterlockedIncrement((volatile long*)&entry->_refCount);
             removedEntry = entry;
             BSTArray_RemoveRange_41590(&self->unk20, idx, 1);
-            Struct_14043ef40_ext* ext = (Struct_14043ef40_ext*)((Struct_14043ef40_entry*)entry)->unkF8;  // src: GUESS (low)
+            Struct_14043ef40_ext* ext = (Struct_14043ef40_ext*)((Struct_14043ef40_entry*)entry)->extraData;  // src: GUESS (low)
             Struct_14043ef40_owner* owner;  // src: GUESS (low)
             if (ext)
-                owner = ext->unk40;
+                owner = ext->sharedOwner;
             else
                 owner = 0;
             if (owner) {
@@ -747,13 +747,13 @@ unsigned long BSTreeManager::RemoveAllTrees() {
     Struct_14043ef40_lockRec* lockRec = (Struct_14043ef40_lockRec*)lockRecord;  // src: GUESS (medium)
     if (lockRec) {
         _mm_lfence();
-        if (lockRec->unk00 == GetCurrentThreadId()) {
-            if (*(volatile long*)&lockRec->unk04 == 1) {
-                lockRec->unk00 = 0;
+        if (lockRec->owningThread == GetCurrentThreadId()) {
+            if (*(volatile long*)&lockRec->lockCount == 1) {
+                lockRec->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockRec->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRec->unk04);
+                _InterlockedDecrement((volatile long*)&lockRec->lockCount);
             }
         }
     }
@@ -804,13 +804,13 @@ unsigned long BSTreeManager::RemoveAllTrees() {
     }
     _mm_lfence();
     DWORD result = GetCurrentThreadId();
-    if (lockBase->unk00 == result) {
-        if (*(volatile long*)&lockBase->unk04 == 1) {
-            lockBase->unk00 = 0;
+    if (lockBase->owningThread == result) {
+        if (*(volatile long*)&lockBase->lockCount == 1) {
+            lockBase->owningThread = 0;
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&lockBase->unk04, 0, 1);
+            return _InterlockedCompareExchange((volatile long*)&lockBase->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lockBase->unk04);
+            _InterlockedDecrement((volatile long*)&lockBase->lockCount);
         }
     }
     return result;
@@ -866,16 +866,16 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                     BSMultiBound* multiBound = sceneNode->multiBound;  // src: GUESS (medium)
                     BSMultiBoundShape* boundShape = multiBound->data;
                     if (boundShape->cullResult == 1 || (*(unsigned int*)&cullProc->cullMode) == 3) {
-                        __m128 pos = _mm_loadu_ps((const float*)&node->unkA0);
+                        __m128 pos = _mm_loadu_ps((const float*)&node->position);
                         __m128 diff = _mm_sub_ps(pos, camPos);
                         __m128 sq = _mm_mul_ps(diff, diff);
                         __m128 shuf1 = _mm_shuffle_ps(sq, sq, 0x99);
                         __m128 sum1 = _mm_add_ss(sq, shuf1);
                         __m128 shuf2 = _mm_shuffle_ps(shuf1, shuf1, 0x55);
                         __m128 sum2 = _mm_add_ss(sum1, shuf2);
-                        _mm_store_ss(&node->unk158, sum2);
+                        _mm_store_ss(&node->distanceSq, sum2);
 
-                        if (((Struct_14043f2b0_lodState*)lodState)->unk80 > node->unk158) {
+                        if (((Struct_14043f2b0_lodState*)lodState)->maxDistanceSq > node->distanceSq) {
                             unsigned int idx;
                             {
                                 FunctorGuard fg((char*)&lodState->unk38);
@@ -884,7 +884,7 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                             if (idx != 0xFFFFFFFF) {
                                 ((void**)lodState->unk38)[idx] = node;
                             }
-                            Struct_14043f2b0_lodNode* lodNode = (Struct_14043f2b0_lodNode*)node->unk180;  // src: GUESS (low)
+                            Struct_14043f2b0_lodNode* lodNode = (Struct_14043f2b0_lodNode*)node->switchNode;  // src: GUESS (low)
                             if (lodNode) {
                                 int lodIdx = (int)((NiNode*)lodNode)->children.size - 1;  // src: GUESS (low)
                                 unsigned int switchIndex = (bRenderSkinnedTrees_Trees == 0 && lodIdx != 0) ? 1u : 0u;
@@ -892,16 +892,16 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                                 if (switchIndex < childCount) {
                                     ((NiSwitchNode*)lodNode)->index = switchIndex;
                                 }
-                                if (BSFadeNode_bFadeEnabled != 0 && ((Struct_14043f2b0_lodState*)lodState)->unk80 <= node->unk158) {
+                                if (BSFadeNode_bFadeEnabled != 0 && ((Struct_14043f2b0_lodState*)lodState)->maxDistanceSq <= node->distanceSq) {
                                     if (lodIdx >= -1 && lodIdx < (int)childCount) {
                                         lodNode->index = lodIdx;
                                     }
                                 }
                             }
                         } else {
-                            Struct_14043f2b0_lodNode* lodNode = (Struct_14043f2b0_lodNode*)node->unk180;  // src: GUESS (low)
+                            Struct_14043f2b0_lodNode* lodNode = (Struct_14043f2b0_lodNode*)node->switchNode;  // src: GUESS (low)
                             if (lodNode) {
-                                int lodIdx = (int)lodNode->unk124 - 1;  // src: GUESS (low)
+                                int lodIdx = (int)lodNode->validCount - 1;  // src: GUESS (low)
                                 unsigned int fallbackIndex = (bRenderSkinnedTrees_Trees == 0 && lodIdx != 0) ? 1u : 0u;
                                 unsigned int childCount = lodNode->childCount;
                                 if (fallbackIndex < childCount) {
@@ -933,15 +933,15 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
         keepCount = uiMaxSkinnedTreesToRender_Trees;
     }
 
-    float threshold = ((Struct_14043f2b0_lodState*)lodState)->unk80 * kFloat_0p25;
+    float threshold = ((Struct_14043f2b0_lodState*)lodState)->maxDistanceSq * kFloat_0p25;
     unsigned int v25 = keepCount;
     if (keepCount < listCount) {
         do {
             Struct_14043f2b0_node* trimmedNode = (Struct_14043f2b0_node*)((void**)lodState->unk38)[v25];
-            if (threshold <= trimmedNode->unk158) {
-                Struct_14043f2b0_v27* lodSwitch = (Struct_14043f2b0_v27*)trimmedNode->unk180;
+            if (threshold <= trimmedNode->distanceSq) {
+                Struct_14043f2b0_v27* lodSwitch = (Struct_14043f2b0_v27*)trimmedNode->switchNode;
                 if (lodSwitch) {
-                    int lodLevel = (int)lodSwitch->unk124 - 1;
+                    int lodLevel = (int)lodSwitch->validCount - 1;
                     unsigned int chosenIndex = (bRenderSkinnedTrees_Trees == 0 && lodLevel != 0) ? 1u : 0u;
                     unsigned int childTotal = lodSwitch->childTotal;
                     if (chosenIndex < childTotal) {
@@ -1088,7 +1088,7 @@ long long BSTreeManager::Destruct_14043e460() {
 void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
     SKD_FN(14043eb50);
     Struct_14043eb50_owner* owner /* src: GUESS (medium) */ = (Struct_14043eb50_owner*)this;
-    if (owner->unk01 && target) {
+    if (owner->isEnabled && target) {
         ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
         TagScope_14043eb50 tag((char*)tls);  // src: GUESS (medium)
         TESObjectREFR* skeleton = target->userData;  // src: GUESS (low)
@@ -1098,26 +1098,26 @@ void BSTreeManager::AddTree(BSLeafAnimNode* target /* src: GUESS (medium) */) {
             *(float*)&target->leafAmplitudeRefr = bone->data.leafAmplitude;
             *(float*)&target->leafFrequency = bone->data.leafFrequency;
             Struct_14043eb50_lockOwner* guard;  // src: GUESS (medium)
-            ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &owner->unk18);
-            Struct_14043eb50_list* list = (Struct_14043eb50_list*)&owner->unk50;  // src: GUESS (low)
+            ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&guard, &owner->lock);
+            Struct_14043eb50_list* list = (Struct_14043eb50_list*)&owner->trees;  // src: GUESS (low)
             Struct_14043eb50_fn functorArgs;  // src: GUESS (low)
             functorArgs.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             functorArgs.owner = list;
-            unsigned index = BSTArrayBase_AddUninitialized(&list->unk10, &functorArgs, list->unk08, 8);  // src: GUESS (low)
+            unsigned index = BSTArrayBase_AddUninitialized(&list->count, &functorArgs, list->capacity, 8);  // src: GUESS (low)
             if (index != 0xFFFFFFFF) {
-                ((void**)list->unk00)[index] = target;
+                ((void**)list->entries)[index] = target;
                 _InterlockedIncrement((volatile long*)&target->_refCount);
             }
             Struct_14043eb50_lockOwner* lockOwner = guard;  // src: GUESS (medium)
             if (lockOwner) {
                 _mm_lfence();
-                if (lockOwner->unk00 == GetCurrentThreadId()) {
-                    if (lockOwner->unk04 == 1) {
-                        lockOwner->unk00 = 0;
+                if (lockOwner->owningThread == GetCurrentThreadId()) {
+                    if (lockOwner->lockCount == 1) {
+                        lockOwner->owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                        _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
                     }
                 }
             }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140c044e0_a3_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c044e0_a3_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char nextRay[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c044e0_a3_2) == 0x38, "Struct_140c044e0_a3_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c044e0_a3: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140c044e0_a3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rayEnd[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_18[0x18];
 };
 static_assert(sizeof(Struct_140c044e0_a3) == 0x30, "Struct_140c044e0_a3 layout");
@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_140c044e0_a3) == 0x30, "Struct_140c044e0_a3 layout")
 namespace {
 // Struct_140c044e0_c2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c044e0_c2 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c044e0_c2) == 0x18, "Struct_140c044e0_c2 layout");
 }
@@ -39,10 +39,10 @@ static_assert(sizeof(Struct_140c044e0_c2) == 0x18, "Struct_140c044e0_c2 layout")
 namespace {
 // Struct_140c044e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c044e0_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextCommand[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c044e0_cur) == 0x18, "Struct_140c044e0_cur layout");
 }
@@ -51,9 +51,9 @@ namespace {
 // Struct_140c044e0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c044e0_Value {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c044e0_Value) == 0x20, "Struct_140c044e0_Value layout");
 }
@@ -62,9 +62,9 @@ namespace {
 // Struct_140c044e0_r2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c044e0_r2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* streamCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* streamEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c044e0_r2) == 0x20, "Struct_140c044e0_r2 layout");
 }
@@ -108,27 +108,27 @@ struct Opaque_140c044e0_a5;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c044e0(Opaque_140c044e0_a1* self, char* broadphase, Struct_140c044e0_a3* inputArray, int numRays, Opaque_140c044e0_a5* filter, char* outputs) {
     Struct_140c044e0_Value* Value = (Struct_140c044e0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c044e0_cur* cur = (Struct_140c044e0_cur*)Value->unk08;
+    Struct_140c044e0_cur* cur = (Struct_140c044e0_cur*)Value->streamCursor;
     unsigned long long timeStamp = 0;
-    if ((char*)cur < (char*)Value->unk18) {
-        cur->unk00 = "TtRayCstGrpSim";
+    if ((char*)cur < (char*)Value->streamEnd) {
+        cur->timerName = "TtRayCstGrpSim";
         unsigned long long t = __rdtsc();
         timeStamp = t & 0xFFFFFFFF00000000ULL;
-        cur->unk08 = t;
-        Value->unk08 = &cur->unk10;
+        cur->timeStamp = t;
+        Value->streamCursor = &cur->nextCommand;
     }
     int remaining = numRays - 2;
-    Struct_140c044e0_a3* unk30 = (Struct_140c044e0_a3*)((Struct_140c044e0_a3_2*)inputArray)->unk30;
-    __m128 boundsMin = _mm_min_ps(*(__m128*)inputArray, *(__m128*)inputArray->unk10);
-    __m128 boundsMaximum = _mm_max_ps(*(__m128*)inputArray, *(__m128*)inputArray->unk10);
+    Struct_140c044e0_a3* unk30 = (Struct_140c044e0_a3*)((Struct_140c044e0_a3_2*)inputArray)->nextRay;
+    __m128 boundsMin = _mm_min_ps(*(__m128*)inputArray, *(__m128*)inputArray->rayEnd);
+    __m128 boundsMaximum = _mm_max_ps(*(__m128*)inputArray, *(__m128*)inputArray->rayEnd);
     __m128 buf[2];
     buf[0] = boundsMin;
     buf[1] = boundsMaximum;
     if (remaining >= 0) {
         do {
             --remaining;
-            boundsMin = _mm_min_ps(_mm_min_ps(boundsMin, *(__m128*)unk30->unk10), *(__m128*)unk30);
-            boundsMaximum = _mm_max_ps(_mm_max_ps(boundsMaximum, *(__m128*)unk30->unk10), *(__m128*)unk30);
+            boundsMin = _mm_min_ps(_mm_min_ps(boundsMin, *(__m128*)unk30->rayEnd), *(__m128*)unk30);
+            boundsMaximum = _mm_max_ps(_mm_max_ps(boundsMaximum, *(__m128*)unk30->rayEnd), *(__m128*)unk30);
             ++unk30;
         } while (remaining >= 0);
         buf[1] = boundsMaximum;
@@ -156,13 +156,13 @@ extern "C" void* sub_140c044e0(Opaque_140c044e0_a1* self, char* broadphase, Stru
     else
         object->stack.cur = current;
     Struct_140c044e0_r2* r2 = (Struct_140c044e0_r2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c044e0_c2* c2 = (Struct_140c044e0_c2*)r2->unk08;
+    Struct_140c044e0_c2* c2 = (Struct_140c044e0_c2*)r2->streamCursor;
     void* result = r2;
-    if ((char*)c2 < (char*)r2->unk18) {
-        c2->unk00 = str_Et;
+    if ((char*)c2 < (char*)r2->streamEnd) {
+        c2->timerName = str_Et;
         unsigned long long t2 = __rdtsc();
-        c2->unk08 = t2;
-        r2->unk08 = &c2->unk10;
+        c2->timeStamp = t2;
+        r2->streamCursor = &c2->nextCommand;
         result = (void*)t2;
     }
     return result;

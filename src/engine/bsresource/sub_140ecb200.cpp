@@ -10,7 +10,7 @@ namespace {
 // Struct_140ecb200_shiftSrc: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ecb200_shiftSrc {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char nextSlot[0x8];  // 08  src: GUESS (medium)
 };
 }
 struct BTreeBlockNode;
@@ -18,7 +18,7 @@ struct BTreeBlockNode;
 namespace {
 // Struct_140ecb200_blockList_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecb200_blockList_el {
-    char* unk00;  // 00
+    char* block;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140ecb200_blockList_el) == 0x10, "Struct_140ecb200_blockList_el layout");
@@ -28,7 +28,7 @@ namespace {
 // Struct_140ecb200_blockList_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecb200_blockList_2 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char slotIndices[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecb200_blockList_2) == 0x88, "Struct_140ecb200_blockList_2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140ecb200_lowerBlock_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ecb200_lowerBlock_2 {
     unsigned char _pad_0[0x258];
-    unsigned char unk258[0x8];  // 258  src: SHAPE (embedded object: address only)
+    unsigned char children[0x8];  // 258  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecb200_lowerBlock_2) == 0x260, "Struct_140ecb200_lowerBlock_2 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140ecb200_lowerBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecb200_lowerBlock {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecb200_lowerBlock) == 0x400, "Struct_140ecb200_lowerBlock layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140ecb200_topBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecb200_topBlock {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecb200_topBlock) == 0x400, "Struct_140ecb200_topBlock layout");
 }
@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_140ecb200_topBlock) == 0x400, "Struct_140ecb200_topB
 namespace {
 // Struct_140ecb200_swapOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecb200_swapOut {
-    void* unk00;  // 00
+    void* oldEntry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ecb200_swapOut) == 0x8, "Struct_140ecb200_swapOut layout");
 }
@@ -103,32 +103,32 @@ extern "C" unsigned long long sub_140ecb200(BTreeBlockNode* owner /* src: GUESS 
     int slotCount = blockList->slotCount;  // src: GUESS (medium)
     if (slotCount != owner->flags) return ((unsigned long long)((unsigned int)slotCount >> 8)) << 8;
     unsigned int topIndex = (unsigned int)slotCount - 1;  // src: GUESS (medium)
-    unsigned int insertPos = ((unsigned int*)(((Struct_140ecb200_blockList_2*)blockList)->unk80))[(unsigned long long)topIndex];  // src: GUESS (low)
+    unsigned int insertPos = ((unsigned int*)(((Struct_140ecb200_blockList_2*)blockList)->slotIndices))[(unsigned long long)topIndex];  // src: GUESS (low)
     unsigned long long insertIdx = insertPos;  // src: GUESS (low)
-    Struct_140ecb200_topBlock* topBlock = (Struct_140ecb200_topBlock*)((Struct_140ecb200_blockList_el*)blockList)[(unsigned long long)topIndex].unk00;  // src: GUESS (medium)
+    Struct_140ecb200_topBlock* topBlock = (Struct_140ecb200_topBlock*)((Struct_140ecb200_blockList_el*)blockList)[(unsigned long long)topIndex].block;  // src: GUESS (medium)
     if (swapMode != 0) {
-        swapOut->unk00 = ((void**)topBlock)[insertIdx];
+        swapOut->oldEntry = ((void**)topBlock)[insertIdx];
         ((void**)topBlock)[insertIdx] = *value;
         return 1;
     }
-    unsigned int blockCount = topBlock->unk3FC & 0x7fffffffu;  // src: GUESS (medium)
+    unsigned int blockCount = topBlock->entryCount & 0x7fffffffu;  // src: GUESS (medium)
     unsigned char result = 0;  // src: GUESS (medium)
     if (blockCount < 0x7e) {
         if (blockCount - insertPos != 0) {
             unsigned int shiftBytes = (blockCount - insertPos) * 8;  // src: GUESS (low)
             char* shiftSrc = (char*)&((void**)topBlock)[insertIdx];  // src: GUESS (low)
             if (shiftBytes != 0) {
-                if ((char*)&((Struct_140ecb200_shiftSrc*)shiftSrc)->unk08[0] == 0 || shiftSrc == 0) {
+                if ((char*)&((Struct_140ecb200_shiftSrc*)shiftSrc)->nextSlot[0] == 0 || shiftSrc == 0) {
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 } else {
-                    memmove((char*)&((Struct_140ecb200_shiftSrc*)shiftSrc)->unk08[0], shiftSrc, shiftBytes);
+                    memmove((char*)&((Struct_140ecb200_shiftSrc*)shiftSrc)->nextSlot[0], shiftSrc, shiftBytes);
                 }
             }
         }
         result = 1;
         ((void**)topBlock)[(unsigned long long)insertPos] = *value;
-        topBlock->unk3FC = (blockCount + 1) | 0x80000000u;
+        topBlock->entryCount = (blockCount + 1) | 0x80000000u;
     }
     if (result == 0) {
         if (topIndex == 0) {
@@ -145,14 +145,14 @@ extern "C" unsigned long long sub_140ecb200(BTreeBlockNode* owner /* src: GUESS 
             }
         } else {
             unsigned int lowerIndex = topIndex - 1;  // src: GUESS (low)
-            int lowerCount = ((int*)(((Struct_140ecb200_blockList_2*)blockList)->unk80))[(unsigned long long)lowerIndex];  // src: GUESS (low)
-            Struct_140ecb200_lowerBlock* lowerBlock = (Struct_140ecb200_lowerBlock*)((Struct_140ecb200_blockList_el*)blockList)[(unsigned long long)lowerIndex].unk00;  // src: GUESS (low)
+            int lowerCount = ((int*)(((Struct_140ecb200_blockList_2*)blockList)->slotIndices))[(unsigned long long)lowerIndex];  // src: GUESS (low)
+            Struct_140ecb200_lowerBlock* lowerBlock = (Struct_140ecb200_lowerBlock*)((Struct_140ecb200_blockList_el*)blockList)[(unsigned long long)lowerIndex].block;  // src: GUESS (low)
             unsigned long long prevValue = 0;  // src: GUESS (low)
             unsigned long long nextValue = 0;  // src: GUESS (low)
-            if (lowerCount != 0) prevValue = ((unsigned long long*)(((Struct_140ecb200_lowerBlock_2*)lowerBlock)->unk258))[(unsigned long long)(lowerCount - 1)];
+            if (lowerCount != 0) prevValue = ((unsigned long long*)(((Struct_140ecb200_lowerBlock_2*)lowerBlock)->children))[(unsigned long long)(lowerCount - 1)];
             unsigned int lowerCountNext = (unsigned int)lowerCount + 1;  // src: GUESS (low)
-            bool hasNext = lowerCountNext <= lowerBlock->unk3FC;  // src: GUESS (low)
-            if (hasNext) nextValue = ((unsigned long long*)(((Struct_140ecb200_lowerBlock_2*)lowerBlock)->unk258))[(unsigned long long)lowerCountNext];
+            bool hasNext = lowerCountNext <= lowerBlock->entryCount;  // src: GUESS (low)
+            if (hasNext) nextValue = ((unsigned long long*)(((Struct_140ecb200_lowerBlock_2*)lowerBlock)->children))[(unsigned long long)lowerCountNext];
             Opaque_140ecb200_lowerOut* lowerOut = 0;  // src: GUESS (low)
             if ((char)(hasNext + (lowerCount != 0)) != 0)
                 result = sub_140eca980((void*)prevValue, (void*)nextValue, topBlock, value, insertPos, lowerBlock, lowerCount, &lowerOut);

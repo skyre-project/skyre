@@ -650,7 +650,7 @@ namespace {
 // Struct_1408633b0_threat: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408633b0_threat {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -662,9 +662,9 @@ struct Struct_1408633b0_threat {
     int unk44;                          // 44
     void* unk48;                        // 48
     void* unk50;                        // 50
-    float unk58;                        // 58
-    float unk5C;                        // 5C
-    float unk60;                        // 60
+    float pointX;                        // 58  src: GUESS (low)
+    float pointY;                        // 5C  src: GUESS (low)
+    float pointZ;                        // 60  src: GUESS (low)
     int unk64;                          // 64
 };
 static_assert(sizeof(Struct_1408633b0_threat) == 0x68, "Struct_1408633b0_threat layout");
@@ -735,12 +735,12 @@ struct Struct_141229a60_obj {
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned int unk40;                 // 40
+    unsigned char lock[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int state;                 // 40  src: GUESS (low) (field of MovementAgentPathFollowerVirtual)
     unsigned char _pad_44[0x4];
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
+    unsigned long long request;           // 48  src: GUESS (low) (field of MovementAgentPathFollowerVirtual)
+    unsigned long long path;           // 50  src: GUESS (low) (field of MovementAgentPathFollowerVirtual)
+    unsigned long long registerInterface;           // 58  src: GUESS (low) (field of MovementAgentPathFollowerVirtual)
 };
 static_assert(sizeof(Struct_141229a60_obj) == 0x60, "Struct_141229a60_obj layout");
 }
@@ -9598,7 +9598,7 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatThreat() {
     if (!threat)
         return 0;
     threat->unk00 = NiRefObject_vftable;
-    threat->unk08 = 0;
+    threat->refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     threat->unk10 = 0;
     threat->unk00 = CombatThreat_vftable;
@@ -9610,9 +9610,9 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatThreat() {
     threat->unk44 = 0;
     threat->unk48 = 0;
     threat->unk50 = 0;
-    threat->unk58 = NiPoint3_ZERO;
-    threat->unk5C = g_HighProcessData_ctor_float;
-    threat->unk60 = g_HighProcessData_ctor_float_2;
+    threat->pointX = NiPoint3_ZERO;
+    threat->pointY = g_HighProcessData_ctor_float;
+    threat->pointZ = g_HighProcessData_ctor_float_2;
     threat->unk64 = 0xFF7FFFFF;
     return (CombatObject*)(threat);  // src: GUESS (low)
 }
@@ -11001,11 +11001,11 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerVirtual() 
         obj->unk20 = MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent;
         obj->unk28 = MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing;
         obj->unk30 = MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing;
-        BSReadWriteLock_ctor((unsigned int*)&obj->unk38);  // src: GUESS (low)
-        obj->unk40 = 0;
-        obj->unk48 = 0;
-        obj->unk50 = 0;
-        obj->unk58 = 0;
+        BSReadWriteLock_ctor((unsigned int*)&obj->lock);  // src: GUESS (low)
+        obj->state = 0;
+        obj->request = 0;
+        obj->path = 0;
+        obj->registerInterface = 0;
         return (MovementAgent*)(obj);  // src: GUESS (low)
     }
     return instance;  // src: GUESS (low)

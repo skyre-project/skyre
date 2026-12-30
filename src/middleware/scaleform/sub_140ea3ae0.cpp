@@ -12,7 +12,7 @@ namespace {
 // Struct_140ea3ae0_cursor_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea3ae0_cursor_h {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150
+    unsigned char samples[0x8];  // 150  src: GUESS (medium)
 };
 }
 
@@ -20,14 +20,14 @@ namespace {
 // Struct_140ea3ae0_v6_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea3ae0_v6_h {
     unsigned char _pad_0[0x1E];
-    unsigned char unk1E[0x8];  // 1E
+    unsigned char touchY[0x8];  // 1E  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ea3ae0_cursor_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea3ae0_cursor_el {
-    unsigned char unk00[0x88];  // 00
+    unsigned char sample[0x88];  // 00  src: GUESS (low)
 };
 }
 
@@ -35,14 +35,14 @@ namespace {
 // Struct_140ea3ae0_v6: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea3ae0_v6 {
     unsigned char _pad_0[0x1C];
-    unsigned short unk1C;  // 1C
+    unsigned short touchX;  // 1C  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140ea3ae0_v6_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ea3ae0_v6_el {
-    unsigned short unk00;               // 00
+    unsigned short touchY;               // 00  src: GUESS (low)
     unsigned char _pad_2[0x4];          // 02
 };
 }
@@ -51,11 +51,11 @@ namespace {
 // Struct_140ea3ae0_v5: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140ea3ae0_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int handle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x12C];
-    int unk138;                         // 138
-    int unk13C;                         // 13C
-    int unk140;                         // 140
+    int sampleCount;                         // 138  src: GUESS (medium)
+    int oldestIndex;                         // 13C  src: GUESS (low)
+    int writeIndex;                         // 140  src: GUESS (medium)
     unsigned char _pad_144[0x4];
     char* dataOut;  // 148  src: GUESS (low)
     unsigned char _pad_150[0x2268];
@@ -75,14 +75,14 @@ extern "C" long long sub_140ea3ae0(int handle /* src: GUESS (medium) */, Struct_
     int r = libpadGiantLock();
     if (r != 0) return r;
     Struct_140ea3ae0_v5* cursor = (Struct_140ea3ae0_v5*)g_scePad_StoreInputState_data;
-    while (!*(char*)cursor || cursor->unk08 != handle) {
+    while (!*(char*)cursor || cursor->handle != handle) {
         ++cursor;
         if ((char*)cursor >= g_scePad_CreateHandle_flag) {
             libpadGiantUnlock();
             return 0;
         }
     }
-    Struct_140ea3ae0* dataOut = (Struct_140ea3ae0*)ARRAY_ELEMENT(Struct_140ea3ae0_cursor_el, ((Struct_140ea3ae0_cursor_h*)cursor)->unk150, cursor->unk140);
+    Struct_140ea3ae0* dataOut = (Struct_140ea3ae0*)ARRAY_ELEMENT(Struct_140ea3ae0_cursor_el, ((Struct_140ea3ae0_cursor_h*)cursor)->samples, cursor->writeIndex);
     crt_memset(dataOut, 0, 0x88);
     int unk19 = 0;
     dataOut->unk00 = padData->unk00;
@@ -109,20 +109,20 @@ extern "C" long long sub_140ea3ae0(int handle /* src: GUESS (medium) */, Struct_
         unk19 = unk19 + 1;
         long long touchOffset = 6 * touchId;
         ((char*)dataOut)[touchOffset + 0x1A] = unk28 & 0x7F;
-        *(uint16_t*)&((Struct_140ea3ae0_v6*)((char*)dataOut + touchOffset))->unk1C = padData->unk2E;
-        *(uint16_t*)&((Struct_140ea3ae0_v6_el*)((Struct_140ea3ae0_v6_h*)dataOut)->unk1E)[touchId].unk00 = padData->unk30;
+        *(uint16_t*)&((Struct_140ea3ae0_v6*)((char*)dataOut + touchOffset))->touchX = padData->unk2E;
+        *(uint16_t*)&((Struct_140ea3ae0_v6_el*)((Struct_140ea3ae0_v6_h*)dataOut)->touchY)[touchId].touchY = padData->unk30;
     }
     dataOut->unk18 = 0;
     dataOut->unk19 = unk19;
     sub_140ea4c40(cursor, dataOut, padData);
-    int nextWriteIndex = cursor->unk140 + 1;
-    if (cursor->unk138 >= 0x40) {
+    int nextWriteIndex = cursor->writeIndex + 1;
+    if (cursor->sampleCount >= 0x40) {
         int unk140 = nextWriteIndex % 0x40;
-        cursor->unk140 = unk140;
-        cursor->unk13C = unk140;
+        cursor->writeIndex = unk140;
+        cursor->oldestIndex = unk140;
     } else {
-        cursor->unk140 = nextWriteIndex % 0x40;
-        ++cursor->unk138;
+        cursor->writeIndex = nextWriteIndex % 0x40;
+        ++cursor->sampleCount;
     }
     cursor->dataOut = (char*)dataOut;
     libpadGiantUnlock();

@@ -11,9 +11,9 @@
 namespace {
 // Struct_140f68010_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f68010_DAT_14331c458 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f68010_DAT_14331c458) == 0xC, "Struct_140f68010_DAT_14331c458 layout");
 }
@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_140f68010_DAT_14331c458) == 0xC, "Struct_140f68010_D
 namespace {
 // Struct_140f68010_DAT_14331d790: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f68010_DAT_14331d790 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float w;                        // 00  src: GUESS (low)
+    float x;                        // 04  src: GUESS (low)
+    float y;                        // 08  src: GUESS (low)
+    float z;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f68010_DAT_14331d790) == 0x10, "Struct_140f68010_DAT_14331d790 layout");
 }
@@ -51,9 +51,9 @@ namespace {
 struct Struct_140f68010_rec {
     Struct_140f68010_interp* interp;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    float unk0C;  // 0C
+    float weight;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    float unk18;  // 18
+    float time;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f68010_rec) == 0x20, "Struct_140f68010_rec layout");
@@ -83,13 +83,13 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
     float wScale = 1.0f;  // v16
     float wTrans = 1.0f;  // v17
     float scaleSum = 0.0f;
-    float tx = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->unk00;
-    float ty = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->unk04;
-    float tz = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->unk08;
-    float accumQuatA = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk00;
-    float accumQuatB = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk04;
-    float accumQuatC = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk08;
-    float accumQuatD = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->unk0C;
+    float tx = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->x;
+    float ty = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->y;
+    float tz = ((Struct_140f68010_DAT_14331c458*)NiPoint3_ZERO)->z;
+    float accumQuatA = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->w;
+    float accumQuatB = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->x;
+    float accumQuatC = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->y;
+    float accumQuatD = ((Struct_140f68010_DAT_14331d790*)g_MapCamera_Init_float)->z;
 
     unsigned char count = this->arraySize;
     if (count) {
@@ -99,11 +99,11 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
             Struct_140f68010_rec* rec = &((Struct_140f68010_rec*)base)[i];
             Struct_140f68010_interp* interp = rec->interp;
             if (interp) {
-                float w = rec->unk0C;
+                float w = rec->weight;
                 if (w > 0.0f) {
                     float t = time;
                     if (this->flags & 1)
-                        t = rec->unk18;
+                        t = rec->time;
                     if (t == INVALID) {
                         wTrans -= w;
                         wScale -= w;
@@ -116,10 +116,10 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
                         o[7] = INVALID;
                         bool ok = ((NiInterpolator*)interp)->Update1(t, (NiObjectNET*)target, (void*)o);  // class: RECORDED (receiver seen in the original game)
                         if (!ok) {
-                            wTrans -= rec->unk0C;
-                            wScale -= rec->unk0C;
+                            wTrans -= rec->weight;
+                            wScale -= rec->weight;
                         } else {
-                            w = rec->unk0C;
+                            w = rec->weight;
                             if (o[0] == INVALID) {
                                 wTrans -= w;
                             } else {
@@ -136,7 +136,7 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
                                     __m128 in = _mm_loadu_ps(&o[3]);
                                     __m128 tmp;
                                     __m128 r = *NiQuaternion_Conjugate(&in, &tmp);
-                                    w = rec->unk0C;
+                                    w = rec->weight;
                                     float tq[4];
                                     _mm_storeu_ps(tq, r);
                                     a = tq[0];

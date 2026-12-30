@@ -21,8 +21,8 @@ namespace {
 // Struct_141105a60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141105a60_a1 {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
-    int unk38;                          // 38
+    char* listeners;                        // 30  src: GUESS (medium)
+    int listenerCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141105a60_a1) == 0x40, "Struct_141105a60_a1 layout");
@@ -32,8 +32,8 @@ namespace {
 // Struct_141105a60_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141105a60_a2 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    float unk18;                        // 18
+    long long characterId;                    // 10  src: GUESS (medium)
+    float deltaTime;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0xF];
@@ -41,11 +41,11 @@ struct Struct_141105a60_a2 {
     unsigned char _pad_31[0xF];
     unsigned char unk40;  // 40
     unsigned char _pad_41[0xF];
-    void* unk50;                        // 50
-    int unk58;                          // 58
+    void* contacts;                        // 50  src: GUESS (medium)
+    int contactCount;                          // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* events;                        // 60  src: GUESS (medium)
+    int eventCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_141105a60_a2) == 0x70, "Struct_141105a60_a2 layout");
@@ -67,14 +67,14 @@ extern "C" void** DAT_1420bce08;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141105a60(Struct_141105a60_a1* self /* src: GUESS (medium) */, Struct_141105a60_a2* stepInfo /* src: GUESS (medium) */) {
-    Struct_141105150* element = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById((char*)self, stepInfo->unk10);
+    Struct_141105150* element = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById((char*)self, stepInfo->characterId);
     if (element) {
-        element->unkAC = stepInfo->unk18 + element->unkAC;
+        element->unkAC = stepInfo->deltaTime + element->unkAC;
         *(__m128*)((Struct_141105a60_v5*)element)->unkC0 = *(__m128*)&stepInfo->unk20;
         *(__m128*)((Struct_141105a60_v5*)element)->unkD0 = *(__m128*)&stepInfo->unk30;
         *(__m128*)((Struct_141105a60_v5*)element)->unkE0 = *(__m128*)&stepInfo->unk40;
 
-        int unk58 = stepInfo->unk58;
+        int unk58 = stepInfo->contactCount;
         int contactCapacity = element->unkFC & 0x3FFFFFFF;
         if (contactCapacity < unk58) {
             int doubledContacts = 2 * contactCapacity;
@@ -84,9 +84,9 @@ extern "C" void sub_141105a60(Struct_141105a60_a1* self /* src: GUESS (medium) *
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&element->unkF0, contactsNeeded, 0x30);
         }
         element->unkF8 = unk58;
-        hkString_memCpy((char*)element->unkF0, (char*)stepInfo->unk50, (char*)(uintptr_t)(unsigned int)(0x30 * stepInfo->unk58));
+        hkString_memCpy((char*)element->unkF0, (char*)stepInfo->contacts, (char*)(uintptr_t)(unsigned int)(0x30 * stepInfo->contactCount));
 
-        int unk68 = stepInfo->unk68;
+        int unk68 = stepInfo->eventCount;
         int eventCapacity = element->unk10C & 0x3FFFFFFF;
         if (eventCapacity < unk68) {
             int doubledEvents = 2 * eventCapacity;
@@ -96,21 +96,21 @@ extern "C" void sub_141105a60(Struct_141105a60_a1* self /* src: GUESS (medium) *
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&element->unk100, eventsNeeded, 0x30);
         }
         element->unk108 = unk68;
-        hkString_memCpy((char*)element->unk100, (char*)stepInfo->unk60, (char*)(uintptr_t)(unsigned int)(0x30 * stepInfo->unk68));
+        hkString_memCpy((char*)element->unk100, (char*)stepInfo->events, (char*)(uintptr_t)(unsigned int)(0x30 * stepInfo->eventCount));
 
         int index = 0;
-        if (self->unk38 > 0) {
+        if (self->listenerCount > 0) {
             int64_t offset = 0;
             do {
-                void* listener = *(void**)(self->unk30 + offset);
+                void* listener = *(void**)(self->listeners + offset);
                 (*(void(__fastcall**)(void*, char*, uint64_t, float))(*(char**)listener + 0x38))(
                     listener,
                     (char*)self,
-                    stepInfo->unk10,
-                    stepInfo->unk18);
+                    stepInfo->characterId,
+                    stepInfo->deltaTime);
                 ++index;
                 offset += 8;
-            } while (index < self->unk38);
+            } while (index < self->listenerCount);
         }
     }
 }

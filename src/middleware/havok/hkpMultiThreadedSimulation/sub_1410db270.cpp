@@ -15,7 +15,7 @@ namespace {
 // Struct_1410db270_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410db270_item {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;  // 12
+    unsigned char priority;  // 12  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410db270_item) == 0x13, "Struct_1410db270_item layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_1410db270_rdx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410db270_rdx {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float deltaTime;                        // 08  src: GUESS (low)
+    float invDeltaTime;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410db270_rdx) == 0x10, "Struct_1410db270_rdx layout");
 }
@@ -174,7 +174,7 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* sim /* src: GUESS (med
         do {
             Struct_1410db270_item* item = (Struct_1410db270_item*)*p;
             --p;
-            intptr_t bucket = (intptr_t)item->unk12 - 1;
+            intptr_t bucket = (intptr_t)item->priority - 1;
             int pos = infoArr[bucket + 6];
             *((void**)buf + pos) = item;
             infoArr[bucket + 6] = pos + 1;
@@ -227,8 +227,8 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     ctx.f30 = v22->dynamicsStepInfo.solverInfo.tauDivDamp * v22->dynamicsStepInfo.solverInfo.invDeltaTime;
     ctx.f34 = v22->dynamicsStepInfo.solverInfo.damping;
     ctx.f38 = v22->dynamicsStepInfo.solverInfo.frictionTauDivDamp * v22->dynamicsStepInfo.solverInfo.invDeltaTime;
-    ctx.f1c = rdx->unk08;
-    ctx.f20 = rdx->unk0C;
+    ctx.f1c = rdx->deltaTime;
+    ctx.f20 = rdx->invDeltaTime;
 
     __m128 v3e8 = _mm_load_ss((const float*)&((hkpWorld*)v22)->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd);
     ctx.f70 = _mm_shuffle_ps(v3e8, v3e8, 0);

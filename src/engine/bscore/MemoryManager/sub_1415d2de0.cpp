@@ -14,9 +14,9 @@ struct Struct_1415d2de0_srcRec {
     int unk04;                          // 04
     int unk08;                          // 08
     int unk0C;                          // 0C
-    float unk10;                        // 10
+    float fontSize;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
+    unsigned long long fontName;           // 18  src: GUESS (medium)
     char unk20;                         // 20
     char unk21;                         // 21
     char unk22;                         // 22
@@ -74,10 +74,10 @@ extern "C" float* sub_1415d2de0(float* out /* src: GUESS (medium) */,
     vec.v[1] = srcRec->unk04;
     vec.v[2] = srcRec->unk08;
     vec.v[3] = srcRec->unk0C;
-    vec.f = srcRec->unk10;
+    vec.f = srcRec->fontSize;
     {
         Rec rec;  // src: GUESS (low) (fixed-string record, released by destructor)
-        GString_ctor_fc640((GString*)&rec, &srcRec->unk18);  // src: GUESS (low)
+        GString_ctor_fc640((GString*)&rec, &srcRec->fontName);  // src: GUESS (low)
         rec.c0 = srcRec->unk20;
         rec.c1 = srcRec->unk21;
         rec.c2 = srcRec->unk22;

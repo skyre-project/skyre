@@ -314,15 +314,15 @@ struct TargetObj {
 namespace {
 // Struct_140af2d60_trans: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af2d60_trans {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int triggerEnterEventId;                          // 00  src: GUESS (medium)
+    int triggerExitEventId;                          // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int initiateEnterEventId;                          // 10  src: GUESS (medium)
+    int initiateExitEventId;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned long long unk28;           // 28
-    int unk30;                          // 30
-    int unk34;                          // 34
+    unsigned long long condition;           // 28  src: GUESS (medium)
+    int eventId;                          // 30  src: GUESS (medium)
+    int toStateId;                          // 34  src: GUESS (medium)
     unsigned char _pad_38[0xA];
     unsigned short flags;  // 42  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -337,7 +337,7 @@ struct Struct_140af2d60_stateInfo {
     unsigned char _pad_0[0x50];
     void* transitions;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x8];
-    unsigned long long unk60;  // 60
+    unsigned long long name;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af2d60_stateInfo) == 0x68, "Struct_140af2d60_stateInfo layout");
 }
@@ -1119,32 +1119,32 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
                         char* transBase = (char*)transitions->transitions.data;
                         Struct_140af2d60_trans* trans = (Struct_140af2d60_trans*)(transBase + transOffset);
                         const char* suffix = nullptr;
-                        if (trans->unk30 == -1) {
+                        if (trans->eventId == -1) {
                             hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
-                            hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->unk60 & ~1ULL));
+                            hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->name & ~1ULL));
                             hkStringBuf_add((char*)&msgBuf, " to state ");
-                            int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
+                            int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->toStateId, 0);
                             Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];  // src: GUESS (confidence: low) (read off the code: toState -> Struct_140af2d60_stateInfo)
-                            hkStringBuf_add((char*)&msgBuf, (const char*)(toState->unk60 & ~1ULL));
+                            hkStringBuf_add((char*)&msgBuf, (const char*)(toState->name & ~1ULL));
                             suffix = " should have a valid event.\n";
                         } else {
                             uint16_t flags = trans->flags;
-                            if (((flags & 1) != 0 && trans->unk00 == -1 && trans->unk04 == -1) ||
-                                ((flags & 2) != 0 && trans->unk10 == -1 && trans->unk14 == -1)) {
+                            if (((flags & 1) != 0 && trans->triggerEnterEventId == -1 && trans->triggerExitEventId == -1) ||
+                                ((flags & 2) != 0 && trans->initiateEnterEventId == -1 && trans->initiateExitEventId == -1)) {
                                 hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
-                                hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->unk60 & ~1ULL));
+                                hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->name & ~1ULL));
                                 hkStringBuf_add((char*)&msgBuf, " to state ");
-                                int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
+                                int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->toStateId, 0);
                                 Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];
-                                hkStringBuf_add((char*)&msgBuf, (const char*)(toState->unk60 & ~1ULL));
+                                hkStringBuf_add((char*)&msgBuf, (const char*)(toState->name & ~1ULL));
                                 suffix = " uses trigger interval times, not supported by Bethesda Game Studios.\n";
                             } else if ((flags & 0x4000) != 0) {
                                 hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
-                                hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->unk60 & ~1ULL));
+                                hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->name & ~1ULL));
                                 hkStringBuf_add((char*)&msgBuf, " to state ");
-                                int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
+                                int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->toStateId, 0);
                                 Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];
-                                hkStringBuf_add((char*)&msgBuf, (const char*)(toState->unk60 & ~1ULL));
+                                hkStringBuf_add((char*)&msgBuf, (const char*)(toState->name & ~1ULL));
                                 suffix = " uses abut at end of from generator, not supported by Bethesda Game Studios.\n";
                             }
                         }
@@ -1170,11 +1170,11 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
             u64 wcOffset = 0;
             do {
                 Struct_140af2d60_trans* trans = (Struct_140af2d60_trans*)((char*)wildcardTransitions->transitions.data + wcOffset);
-                if (trans->unk30 == -1 && trans->unk28 == 0) {
+                if (trans->eventId == -1 && trans->condition == 0) {
                     hkStringBuf_ctor_ad370((char*)&msgBuf, "Wildcard transition to state ");
-                    int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
+                    int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->toStateId, 0);
                     Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];
-                    hkStringBuf_add((char*)&msgBuf, (const char*)(toState->unk60 & ~1ULL));
+                    hkStringBuf_add((char*)&msgBuf, (const char*)(toState->name & ~1ULL));
                     hkStringBuf_add((char*)&msgBuf, " should have either have a valid event or a condition.\n");
                     hkStringBuf_add((char*)&errBuf, msgBuf.data);
                     msgBuf.dtor();

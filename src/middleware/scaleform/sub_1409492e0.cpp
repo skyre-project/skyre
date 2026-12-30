@@ -11,7 +11,7 @@ namespace {
 // Struct_1409492e0_DAT_1420aefb8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409492e0_DAT_1420aefb8 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* stringValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409492e0_DAT_1420aefb8) == 0x10, "Struct_1409492e0_DAT_1420aefb8 layout");
 }
@@ -22,7 +22,7 @@ struct Struct_1409492e0_a2 {
     unsigned char _pad_0[0x58];
     void* effects;  // 58
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1409492e0_a2) == 0x70, "Struct_1409492e0_a2 layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_1409492e0_baseEff: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409492e0_baseEff {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int effectFlags;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409492e0_baseEff) == 0x6C, "Struct_1409492e0_baseEff layout");
 }
@@ -161,7 +161,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
     uint32_t idx = 0;
     Struct_1409492e0_eff* eff = nullptr;
     if (magicItem) {
-        if (magicItem->unk68 > 0)
+        if (magicItem->effectCount > 0)
             eff = (Struct_1409492e0_eff*)*(char**)magicItem->effects;
         else
             eff = nullptr;
@@ -246,7 +246,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
         if (magicItem) {
             while (eff) {
                 Struct_1409492e0_baseEff* baseEff = (Struct_1409492e0_baseEff*)eff->baseEff;
-                if (((baseEff->unk68 >> 15) & 1) == 0) {
+                if (((baseEff->effectFlags >> 15) & 1) == 0) {
                     if (hasPrev)
                         strcat_s(destination, 0x800, ". ");
 
@@ -275,18 +275,18 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
                             float fl = (float)(int)d;
                             if (d - fl < 0.0f)
                                 fl = fl - 1.0f;
-                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHour_Setting)->unk08 : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHours_Setting)->unk08;
+                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHour_Setting)->stringValue : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHours_Setting)->stringValue;
                         } else if (d >= 60.0f) {
                             d = d * 0.016666668f;
                             float fl = (float)(int)d;
                             if (d - fl < 0.0f)
                                 fl = fl - 1.0f;
-                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMin_Setting)->unk08 : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMins_Setting)->unk08;
+                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMin_Setting)->stringValue : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMins_Setting)->stringValue;
                         } else {
                             float fl = (float)(int)d;
                             if (d - fl < 0.0f)
                                 fl = fl - 1.0f;
-                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySec_Setting)->unk08 : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySecs_Setting)->unk08;
+                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySec_Setting)->stringValue : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySecs_Setting)->stringValue;
                         }
                         crt_sprintf_s_18990(source, 0x800, " %s%.0f%s %s", g_strFontFaceEverywhereMediumFontSize20Color, (double)d, g_strFont, unitStr);
                         strcat_s(destination, 0x800, source);
@@ -295,7 +295,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
                     hasPrev = true;
                 }
 
-                if (idx < magicItem->unk68)
+                if (idx < magicItem->effectCount)
                     eff = (Struct_1409492e0_eff*)((char**)magicItem->effects)[idx];
                 else
                     eff = nullptr;

@@ -8,12 +8,12 @@ namespace {
 // Struct_140e14c00_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e14c00_p {
     unsigned char _pad_0[0x30];
-    int unk30;                          // 30
-    int unk34;                          // 34
-    unsigned int unk38;                 // 38
+    int threadFlags;                          // 30  src: GUESS (medium)
+    int suspendCount;                          // 34  src: GUESS (medium)
+    unsigned int stackSize;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0xC];
-    void* unk48;                        // 48
-    int unk50;                          // 50
+    void* threadHandle;                        // 48  src: GUESS (medium)
+    int exitCode;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140e14c00_p) == 0x58, "Struct_140e14c00_p layout");
@@ -32,26 +32,26 @@ extern "C" char sub_140e14c00(GThread* self, int startMode /* src: GUESS (medium
     Struct_140e14c00_p* p = (Struct_140e14c00_p*)self;
     if (!startMode)
         return 0;
-    if ((p->unk34 > 0 || ((unsigned int)p->unk30 & 1) != 0) && !GWaitable_Wait(self, -1))
+    if ((p->suspendCount > 0 || ((unsigned int)p->threadFlags & 1) != 0) && !GWaitable_Wait(self, -1))
         return 0;
-    void* h = p->unk48;
+    void* h = p->threadHandle;
     if (h) {
         CloseHandle(h);
-        p->unk48 = 0;
+        p->threadHandle = 0;
     }
     RefCountImpl_AddRef(self);
     GThreadList_AddRunningThread(self);
-    p->unk50 = 0;
-    p->unk34 = 0;
+    p->exitCode = 0;
+    p->suspendCount = 0;
     int v = 8;
     if (startMode == 1)
         v = 0;
-    p->unk30 = v;
-    uintptr_t t = crt_beginthreadex(nullptr, p->unk38, (void*)&GThread_Win32StartFn, self, 0, nullptr);
-    *(uintptr_t*)&p->unk48 = t;
+    p->threadFlags = v;
+    uintptr_t t = crt_beginthreadex(nullptr, p->stackSize, (void*)&GThread_Win32StartFn, self, 0, nullptr);
+    *(uintptr_t*)&p->threadHandle = t;
     if (t)
         return 1;
-    p->unk30 = 0;
+    p->threadFlags = 0;
     RefCountImpl_Release(self);
     GThreadList_RemoveRunningThread(self);
     return 0;

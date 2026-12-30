@@ -10,7 +10,7 @@
 namespace {
 // Struct_140bea990_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bea990_data_el {
-    int unk00;  // 00
+    int priority;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
 };
 static_assert(sizeof(Struct_140bea990_data_el) == 0x10, "Struct_140bea990_data_el layout");
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140bea990_data_el) == 0x10, "Struct_140bea990_data_e
 namespace {
 // Struct_140bea990_childPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bea990_childPtr {
-    int unk00;  // 00
+    int priority;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140bea990_childPtr) == 0x8, "Struct_140bea990_childPtr layout");
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140bea990_match_unk00) == 0xC, "Struct_140bea990_mat
 namespace {
 // Struct_140bea990_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bea990_match {
-    Struct_140bea990_match_unk00* unk00;  // 00
+    Struct_140bea990_match_unk00* key;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bea990_match) == 0x8, "Struct_140bea990_match layout");
 }
@@ -73,14 +73,14 @@ extern "C" unsigned char sub_140bea990(clib::BSTArray<void>* heap /* src: GUESS 
     char swapBuf[40];  // src: GUESS (medium)
     for (; index < count; ++index) {
         byteOff = 16ull * index;
-        if (*(int*)((char*)heap->data + byteOff + 0xC) == match->unk00->unk08 &&
-            *(unsigned long long*)((char*)heap->data + byteOff + 4) == *(unsigned long long*)match->unk00) {
+        if (*(int*)((char*)heap->data + byteOff + 0xC) == match->key->unk08 &&
+            *(unsigned long long*)((char*)heap->data + byteOff + 4) == *(unsigned long long*)match->key) {
             last = count - 1;
             if (index == last) {
                 heap->size = last;
                 goto LABEL_25;
             }
-            MemSwapViaTemp((char*)heap->data + byteOff, &((Struct_140bea990_data_el*)heap->data)[last].unk00, swapBuf, 16);
+            MemSwapViaTemp((char*)heap->data + byteOff, &((Struct_140bea990_data_el*)heap->data)[last].priority, swapBuf, 16);
             hole = index;
             newCount = heap->size - 1;
             heap->size = newCount;
@@ -100,12 +100,12 @@ extern "C" unsigned char sub_140bea990(clib::BSTArray<void>* heap /* src: GUESS 
                     while (1) {
                         child = 2 * hole + 1;
                         if (child < newCount - 1 &&
-                            ((Struct_140bea990_data_el*)heap->data)[2 * hole + 1].unk00 <
-                                ((Struct_140bea990_data_el*)heap->data)[2 * hole + 2].unk00) {
+                            ((Struct_140bea990_data_el*)heap->data)[2 * hole + 1].priority <
+                                ((Struct_140bea990_data_el*)heap->data)[2 * hole + 2].priority) {
                             child = 2 * hole + 2;
                         }
-                        childPtr = (Struct_140bea990_childPtr*)(&((Struct_140bea990_data_el*)heap->data)[child].unk00);
-                        if (childPtr->unk00 < (int)savedKey) goto LABEL_21;
+                        childPtr = (Struct_140bea990_childPtr*)(&((Struct_140bea990_data_el*)heap->data)[child].priority);
+                        if (childPtr->priority < (int)savedKey) goto LABEL_21;
                         holePtr = &((Struct_140bea990_holePtr*)heap->data)[hole];
                         if (!holePtr) goto LABEL_19;
                         if (!childPtr) break;
@@ -123,7 +123,7 @@ extern "C" unsigned char sub_140bea990(clib::BSTArray<void>* heap /* src: GUESS 
                     goto LABEL_20;
                 LABEL_21:
                     if (hole != index) {
-                        dstPtr = (char*)&((Struct_140bea990_data_el*)heap->data)[hole].unk00;
+                        dstPtr = (char*)&((Struct_140bea990_data_el*)heap->data)[hole].priority;
                         if (dstPtr) {
                             *(__m128i*)dstPtr = savedVec;
                         } else {

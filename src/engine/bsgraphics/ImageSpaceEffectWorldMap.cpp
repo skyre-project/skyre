@@ -33,10 +33,10 @@ namespace {
 // Struct_14156a140_srcBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156a140_srcBase {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
-    char unk98;                         // 98
+    unsigned char effect[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char isEnabled;                         // 98  src: GUESS (low)
     unsigned char _pad_99[0xAF];
-    int unk148;  // 148
+    int vsConstantCount;  // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
     int bufM;  // 160  src: GUESS (low)
 };
@@ -46,8 +46,8 @@ static_assert(sizeof(Struct_14156a140_srcBase) == 0x164, "Struct_14156a140_srcBa
 namespace {
 // Struct_14156a140_descr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14156a140_descr {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long texture;                    // 00  src: GUESS (low)
+    int renderTarget;                          // 08  src: GUESS (low)
     unsigned char unk0C[0x8];           // 0C
     int unk14;                          // 14
     char unk18;                         // 18
@@ -183,9 +183,9 @@ long long ImageSpaceEffectWorldMap::Setup(char* srcObj__p /* src: GUESS (low) */
         Struct_14156a140_srcBase* srcBase = (Struct_14156a140_srcBase*)(srcEntry - 0x90);  // src: GUESS (low)
         if (!srcEntry)
             srcBase = 0;
-        srcBase->unk98 = 1;
+        srcBase->isEnabled = 1;
         int bufM = srcBase->bufM;  // src: GUESS (low)
-        int bufNm1 = srcBase->unk148 - 1;  // src: GUESS (low)
+        int bufNm1 = srcBase->vsConstantCount - 1;  // src: GUESS (low)
         unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x21;
@@ -210,14 +210,14 @@ long long ImageSpaceEffectWorldMap::Setup(char* srcObj__p /* src: GUESS (low) */
         }
         paramSlot->unk00 = passTarget;
         this->SetEffectInputs(0, 1, 2, 0, 0);
-        char* srcPtr = (char*)&srcBase->unk90;  // src: GUESS (low)
+        char* srcPtr = (char*)&srcBase->effect;  // src: GUESS (low)
         if (!srcBase)
             srcPtr = 0;
         this->SetEffect(0, (__int64)srcPtr, passTarget, 0);
         Struct_14156a140_descr* descr = (Struct_14156a140_descr*)MMAlloc(0x20);  // src: GUESS (medium)
         if (descr) {
-            descr->unk00 = 0;
-            descr->unk08 = -1;
+            descr->texture = 0;
+            descr->renderTarget = -1;
             (*(long long*)&descr->unk0C) = 0;
             descr->unk14 = 0;
             descr->unk18 = 0;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1415d8370_unkB8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415d8370_unkB8 {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x7];  // 01  src: SHAPE (embedded object: address only)
+    unsigned char nextByte[0x7];  // 01  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d8370_unkB8) == 0x8, "Struct_1415d8370_unkB8 layout");
 }
@@ -53,7 +53,7 @@ extern "C" int sub_1415d8370(Struct_1415d5db0* self /* src: GUESS (medium) */) {
                 self->unkC0 = (char*)&self->unk38 + (long long)bytesRead;
             }
             ch = *(char*)self->unkB8;
-            self->unkB8 = ((Struct_1415d8370_unkB8*)self->unkB8)->unk01;
+            self->unkB8 = ((Struct_1415d8370_unkB8*)self->unkB8)->nextByte;
         }
         if (ch != Table_BufferedReader_MatchSignature8[index]) break;
         index = index + 1;

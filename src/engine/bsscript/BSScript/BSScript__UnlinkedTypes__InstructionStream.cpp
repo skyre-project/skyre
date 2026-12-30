@@ -318,7 +318,7 @@ namespace {
 // Struct_1414d74d0_lhs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d74d0_lhs {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int numInstructions;  // 08  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
 };
 static_assert(sizeof(Struct_1414d74d0_lhs) == 0xC, "Struct_1414d74d0_lhs layout");
 }
@@ -326,15 +326,15 @@ namespace {
 // Struct_1414d74d0_rhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d74d0_rhs {
     long long swapTmp;                    // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int numInstructions;                 // 08  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
+    unsigned int numArguments;                 // 0C  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
     unsigned char _pad_10[0x8];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long scrapBuffer;                    // 18  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
+    long long baseIntruction;                    // 20  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
+    long long currentInstruction;                    // 28  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
+    long long head;                    // 30  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
+    long long current;                    // 38  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
+    long long tail;                    // 40  src: GUESS (low) (field of BSScript__UnlinkedTypes__InstructionStream)
 };
 static_assert(sizeof(Struct_1414d74d0_rhs) == 0x48, "Struct_1414d74d0_rhs layout");
 }
@@ -871,30 +871,30 @@ void BSScript__UnlinkedTypes__InstructionStream::Swap(void* rhs__p) {
     long long swapTmp = rhs->swapTmp;  // src: GUESS (medium)
     rhs->swapTmp = *lhs;
     *lhs = swapTmp;
-    unsigned dwordAt8 = rhs->unk08;  // src: GUESS (medium)
-    rhs->unk08 = ((Struct_1414d74d0_lhs*)lhs)->unk08;
-    ((Struct_1414d74d0_lhs*)lhs)->unk08 = dwordAt8;
-    unsigned dwordAt12 = rhs->unk0C;  // src: GUESS (medium)
-    rhs->unk0C = *((unsigned*)lhs + 3);
+    unsigned dwordAt8 = rhs->numInstructions;  // src: GUESS (medium)
+    rhs->numInstructions = ((Struct_1414d74d0_lhs*)lhs)->numInstructions;
+    ((Struct_1414d74d0_lhs*)lhs)->numInstructions = dwordAt8;
+    unsigned dwordAt12 = rhs->numArguments;  // src: GUESS (medium)
+    rhs->numArguments = *((unsigned*)lhs + 3);
     *((unsigned*)lhs + 3) = dwordAt12;
     long long lhsQword24 = lhs[3];  // src: GUESS (medium)
-    long long rhsQword24 = rhs->unk18;  // src: GUESS (medium)
-    rhs->unk18 = lhsQword24;
+    long long rhsQword24 = rhs->scrapBuffer;  // src: GUESS (medium)
+    rhs->scrapBuffer = lhsQword24;
     lhs[3] = rhsQword24;
-    long long qwordTmp = rhs->unk20;  // src: GUESS (medium)
-    rhs->unk20 = lhs[4];
+    long long qwordTmp = rhs->baseIntruction;  // src: GUESS (medium)
+    rhs->baseIntruction = lhs[4];
     lhs[4] = qwordTmp;
-    qwordTmp = rhs->unk28;
-    rhs->unk28 = lhs[5];
+    qwordTmp = rhs->currentInstruction;
+    rhs->currentInstruction = lhs[5];
     lhs[5] = qwordTmp;
-    qwordTmp = rhs->unk30;
-    rhs->unk30 = lhs[6];
+    qwordTmp = rhs->head;
+    rhs->head = lhs[6];
     lhs[6] = qwordTmp;
-    qwordTmp = rhs->unk38;
-    rhs->unk38 = lhs[7];
+    qwordTmp = rhs->current;
+    rhs->current = lhs[7];
     lhs[7] = qwordTmp;
     long long lhsQword64 = lhs[8];  // src: GUESS (medium)
-    long long scratch = rhs->unk40;  // src: GUESS (medium)
-    rhs->unk40 = lhsQword64;
+    long long scratch = rhs->tail;  // src: GUESS (medium)
+    rhs->tail = lhsQword64;
     lhs[8] = scratch;
 }

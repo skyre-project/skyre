@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140905790_unk00_el) == 0x18, "Struct_140905790_unk00
 namespace {
 // Struct_140905790_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140905790_a1 {
-    Struct_140905790_unk00_el* unk00;   // 00
+    Struct_140905790_unk00_el* elements;   // 00  src: GUESS (medium)
     unsigned long long size;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140905790_a1) == 0x18, "Struct_140905790_a1 layout");
 }
@@ -33,10 +33,10 @@ static_assert(sizeof(Struct_140905790_a1) == 0x18, "Struct_140905790_a1 layout")
 namespace {
 // Struct_140905790_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140905790_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned int valueType;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long objectValue;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140905790_a2) == 0x18, "Struct_140905790_a2 layout");
 }
@@ -50,27 +50,27 @@ extern "C" unsigned long long sub_140905790(Struct_140905790_a1* object /* src: 
     unsigned long long newSize = unk08 + 1;
     unsigned long long grow;
     if (newSize >= unk08) {
-        if (newSize < object->unk10)
+        if (newSize < object->capacity)
             goto LABEL_7;
         grow = newSize + (newSize >> 2);
     } else {
-        ReleaseGFxValueArray((object->unk00)[newSize].unk00, 0xFFFFFFFFFFFFFFFFULL);
-        if (newSize >= (object->unk10 >> 1))
+        ReleaseGFxValueArray((object->elements)[newSize].unk00, 0xFFFFFFFFFFFFFFFFULL);
+        if (newSize >= (object->capacity >> 1))
             goto LABEL_7;
         grow = newSize;
     }
     BSTArrayBase_Resize_05c70(object, object, grow);
 LABEL_7: {
-    char* data = (char*)object->unk00;
+    char* data = (char*)object->elements;
     object->size = newSize;
     Struct_1405759c0* e = (Struct_1405759c0*)&((Struct_140905790_data_el*)data)[(newSize - 1)];
     *(void**)&e->unk00 = 0;
-    e->unk08 = val->unk08;
-    unsigned long long q = val->unk10;
+    e->unk08 = val->valueType;
+    unsigned long long q = val->objectValue;
     e->unk10 = q;
-    unsigned long long result = val->unk08 >> 6;
-    if ((val->unk08 & 0x40) != 0) {
-        void* unk00 = val->unk00;
+    unsigned long long result = val->valueType >> 6;
+    if ((val->valueType & 0x40) != 0) {
+        void* unk00 = val->objectInterface;
         *(void**)&e->unk00 = unk00;
         GFxValue_ObjectInterface_ObjectAddRef(unk00, e, (int*)q);
     }

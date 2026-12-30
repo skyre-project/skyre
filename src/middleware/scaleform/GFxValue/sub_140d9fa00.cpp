@@ -11,7 +11,7 @@ namespace {
 // Struct_140d9fa00_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d9fa00_r {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9fa00_r) == 0xC, "Struct_140d9fa00_r layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_140d9fa00_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9fa00_v3 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x2C];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9fa00_v3) == 0x40, "Struct_140d9fa00_v3 layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140d9fa00_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9fa00_v4 {
     unsigned char _pad_0[0x68];
-    char* unk68;  // 68
+    char* targetRef;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9fa00_v4) == 0x70, "Struct_140d9fa00_v4 layout");
 }
@@ -58,10 +58,10 @@ namespace {
 // Struct_140d9fa00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9fa00_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* thisObject;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* environment;                        // 30  src: GUESS (medium)
+    int argCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d9fa00_self) == 0x40, "Struct_140d9fa00_self layout");
@@ -70,9 +70,9 @@ static_assert(sizeof(Struct_140d9fa00_self) == 0x40, "Struct_140d9fa00_self layo
 namespace {
 // Struct_140d9fa00_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9fa00_v5 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_140d9fa00_r* unk08;  // 08
+    Struct_140d9fa00_r* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d9fa00_v5) == 0x10, "Struct_140d9fa00_v5 layout");
 }
@@ -92,37 +92,37 @@ extern "C" void sub_140d9fa00(void** fnCall /* src: GUESS (medium) */) {
         GASFnCall_ThisPtrError((char*)self, "Color", 0, 0);
         return;
     }
-    char* rax = (char*)self->unk10;
+    char* rax = (char*)self->thisObject;
     Struct_140d9fa00_v3* colorTarget = 0;
     Struct_140d9fa00_v4* colorObject = (Struct_140d9fa00_v4*)(rax - 0x20);
     if (!rax)
         colorObject = 0;
     if (colorObject) {
-        Struct_140d9fa00_v5* transformSlot = (Struct_140d9fa00_v5*)colorObject->unk68;
+        Struct_140d9fa00_v5* transformSlot = (Struct_140d9fa00_v5*)colorObject->targetRef;
         if (transformSlot) {
-            Struct_140d9fa00_r* r = transformSlot->unk08;
+            Struct_140d9fa00_r* r = transformSlot->character;
             if (r) {
                 colorTarget = (Struct_140d9fa00_v3*)r;
-                colorTarget->unk08 = r->unk08 + 1;
-                colorTarget->unk08 = colorTarget->unk08 + 1;
+                colorTarget->refCount = r->refCount + 1;
+                colorTarget->refCount = colorTarget->refCount + 1;
                 GRefCountNTSImpl_Release((char*)colorTarget);
             } else {
-                if (--transformSlot->unk00 == 0)
+                if (--transformSlot->refCount == 0)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, transformSlot);
-                colorObject->unk68 = (char*)colorTarget;
+                colorObject->targetRef = (char*)colorTarget;
             }
         }
-        if (self->unk38 >= 1) {
+        if (self->argCount >= 1) {
             if (!colorTarget)
                 return;
             char* argValue = GASFnCall_Arg(fnCall, 0);
-            double argNumber = GASValue_ToNumber((Val*)argValue, (char*)self->unk30);
+            double argNumber = GASValue_ToNumber((Val*)argValue, (char*)self->environment);
             long long c = argNumber;
             float r = (float)(unsigned char)((unsigned)c >> 16);
             float g = (float)(unsigned char)((unsigned)c >> 8);
             float b = (float)(unsigned char)c;
             Struct_140d9fa00_vt* vt = (Struct_140d9fa00_vt*)colorTarget->unk00;
-            float* p = (float*)&colorTarget->unk38;
+            float* p = (float*)&colorTarget->colorTransform;
             // retail rewrites both 16-byte lanes; the alpha terms (p[6], p[7]) keep their old values
             p[0] = 0;
             p[1] = r;

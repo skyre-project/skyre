@@ -9,7 +9,7 @@ namespace {
 // Struct_140cdf660_p: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140cdf660_p {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long nextSameSize;  // 18  src: GUESS (medium)
 };
 }
 
@@ -17,8 +17,8 @@ namespace {
 // Struct_140cdf660_node: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 3 accesses, class not known)
 struct Struct_140cdf660_node {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long left;           // 28  src: GUESS (medium)
+    unsigned long long right;           // 30  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140cdf660_n: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140cdf660_n {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long nextSameSize;  // 18  src: GUESS (medium)
 };
 }
 
@@ -34,8 +34,8 @@ namespace {
 // Struct_140cdf660_c: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140cdf660_c {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long right;           // 30  src: GUESS (medium)
+    unsigned long long parentAndColor;           // 38  src: GUESS (medium)
 };
 }
 
@@ -43,9 +43,9 @@ namespace {
 // Struct_140cdf660_par: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_140cdf660_par {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long left;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned long long unk38;  // 38
+    unsigned long long parentAndColor;  // 38  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ namespace {
 // Struct_140cdf660_nxt: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140cdf660_nxt {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long left;  // 28  src: GUESS (medium)
 };
 }
 
@@ -61,7 +61,7 @@ namespace {
 // Struct_140cdf660_140cdf660: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140cdf660_140cdf660 {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long left;  // 28  src: GUESS (medium)
 };
 }
 
@@ -69,7 +69,7 @@ namespace {
 // Struct_140cdf660_found: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140cdf660_found {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long prevBlock;  // 08  src: GUESS (medium)
 };
 }
 
@@ -77,7 +77,7 @@ namespace {
 // Struct_140cdf660_tail: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140cdf660_tail {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long prevBlock;  // 08  src: GUESS (medium)
 };
 }
 
@@ -85,7 +85,7 @@ namespace {
 // Struct_140cdf660_nb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdf660_nb {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prevBlock;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdf660_nb) == 0x10, "Struct_140cdf660_nb layout");
 }
@@ -170,7 +170,7 @@ unsigned long long* ScrapHeap::Allocate(size_t size /* src: GUESS (medium) */, u
                             found = p;
                             u64* cpos = p + 2;  // src: GUESS (low)
                             if (((al - 1) & (u64)(p + 2)) != 0) {
-                                p = (u64*)((Struct_140cdf660_p*)p)->unk18;
+                                p = (u64*)((Struct_140cdf660_p*)p)->nextSameSize;
                                 found = 0;  // none yet
                                 cpos = pos;
                             }
@@ -207,16 +207,16 @@ unsigned long long* ScrapHeap::Allocate(size_t size /* src: GUESS (medium) */, u
                     if (best == szr) break;
                     u64 s = *node & SZMASK;  // src: GUESS (low)
                     if (s < szr) {
-                        node = (u64*)((Struct_140cdf660_node*)node)->unk30;
+                        node = (u64*)((Struct_140cdf660_node*)node)->right;
                     } else {
                         if (s < best) {
                             best = s;
                             c = node;
                         }
                         if (szr < s)
-                            node = (u64*)((Struct_140cdf660_node*)node)->unk28;
+                            node = (u64*)((Struct_140cdf660_node*)node)->left;
                         else if (s < szr)
-                            node = (u64*)((Struct_140cdf660_node*)node)->unk30;
+                            node = (u64*)((Struct_140cdf660_node*)node)->right;
                     }
                 } while (node != 0);
 
@@ -238,27 +238,27 @@ unsigned long long* ScrapHeap::Allocate(size_t size /* src: GUESS (medium) */, u
                                     found = n;
                                 }
                             }
-                            n = (u64*)((Struct_140cdf660_n*)n)->unk18;
+                            n = (u64*)((Struct_140cdf660_n*)n)->nextSameSize;
                         } while (n != c);
                         lastHdr = *last;
 
                         // in-order successor of c in the tree
                         u64* nxt = 0;  // src: GUESS (medium)
                         if (c != 0) {
-                            nxt = (u64*)((Struct_140cdf660_c*)c)->unk30;
+                            nxt = (u64*)((Struct_140cdf660_c*)c)->right;
                             if (nxt == 0) {
-                                u64* par = (u64*)(((Struct_140cdf660_c*)c)->unk38 & 0xfffffffffffffffeULL);  // src: GUESS (medium)
+                                u64* par = (u64*)(((Struct_140cdf660_c*)c)->parentAndColor & 0xfffffffffffffffeULL);  // src: GUESS (medium)
                                 u64* cur = c;  // src: GUESS (medium)
                                 while (par != 0 && nxt == 0) {
-                                    if ((u64*)((Struct_140cdf660_par*)par)->unk28 == cur) {
+                                    if ((u64*)((Struct_140cdf660_par*)par)->left == cur) {
                                         nxt = par;
                                     } else {
                                         cur = par;
-                                        par = (u64*)(((Struct_140cdf660_par*)par)->unk38 & 0xfffffffffffffffeULL);
+                                        par = (u64*)(((Struct_140cdf660_par*)par)->parentAndColor & 0xfffffffffffffffeULL);
                                     }
                                 }
                             } else {
-                                for (u64* l = (u64*)((Struct_140cdf660_nxt*)nxt)->unk28; l != 0; l = (u64*)((Struct_140cdf660_140cdf660*)l)->unk28)  // src: GUESS (medium)
+                                for (u64* l = (u64*)((Struct_140cdf660_nxt*)nxt)->left; l != 0; l = (u64*)((Struct_140cdf660_140cdf660*)l)->left)  // src: GUESS (medium)
                                     nxt = l;
                             }
                         }
@@ -283,7 +283,7 @@ unsigned long long* ScrapHeap::Allocate(size_t size /* src: GUESS (medium) */, u
                     u64* lb = (u64*)this->lastBlock;  // src: GUESS (medium)
                     found = (u64*)((u64)lb + (*lb & SZMASK) + 0x10);
                     *found = (newEnd - (u64)found) - 0x10;
-                    ((Struct_140cdf660_found*)found)->unk08 = (u64)this->lastBlock;
+                    ((Struct_140cdf660_found*)found)->prevBlock = (u64)this->lastBlock;
                     this->lastBlock = found;
                     *(u64*)&this->commitEnd = newEnd;
                     pos = np;
@@ -327,13 +327,13 @@ unsigned long long* ScrapHeap::Allocate(size_t size /* src: GUESS (medium) */, u
                             nb = 0;
                         else
                             nb = (*hdr & SZMASK) + (u64)pos;
-                        ((Struct_140cdf660_nb*)nb)->unk08 = hdr;
+                        ((Struct_140cdf660_nb*)nb)->prevBlock = hdr;
                     }
                 }
                 if (sz - szr > 0x20) {
                     // trailing remainder
                     u64* tail = (u64*)(szr + (u64)pos);  // src: GUESS (medium)
-                    ((Struct_140cdf660_tail*)tail)->unk08 = (u64)hdr;
+                    ((Struct_140cdf660_tail*)tail)->prevBlock = (u64)hdr;
                     *tail = (sz - szr) - 0x10;
                     this->InsertFreeBlock(tail);
                     sz = szr;

@@ -24,7 +24,7 @@ namespace {
 // Struct_140374a30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140374a30_owner {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140374a30_owner) == 0x18, "Struct_140374a30_owner layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140374a30_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140374a30_blk {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int initEpoch;  // 2A08  src: GUESS (medium)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140374a30_blk) == 0x2A10, "Struct_140374a30_blk layout");
@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_140374a30_node) == 0x20, "Struct_140374a30_node layo
 namespace {
 // Struct_140374a30_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140374a30_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* match;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -79,17 +79,17 @@ namespace {
 struct Struct_140374a30_list {
     Struct_140374a30_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned short unk10;  // 10
+    unsigned short flags;  // 10  src: GUESS (low) (field of NiControllerManager)
     unsigned char _pad_12[0x2E];
-    void* unk40;  // 40
+    void* next;  // 40  src: GUESS (low) (field of NiControllerManager)
     unsigned char _pad_48[0x8];
-    void* unk50;  // 50
+    void* sequences;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2];
-    unsigned short unk5A;  // 5A
+    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
     unsigned char _pad_5C[0x20];
-    unsigned int unk7C;  // 7C
+    unsigned int capacity;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* buckets;  // 98  src: GUESS (low)
 };
@@ -146,14 +146,14 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
                 if ((char*)entry == NiControllerManager_ms_RTTI) goto found;
                 entry = entry->next;
             }
-            list = (Struct_140374a30_list*)list->unk40;
+            list = (Struct_140374a30_list*)list->next;
             if (!list) goto done;
         }
     found: {
         // lazy init guarded by a TLS-indexed block
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
         Struct_140374a30_blk* blk = (Struct_140374a30_blk*)tls[g_tls_index];
-        if (StatsMenu_InitSkills_guard > blk->unk2A08) {
+        if (StatsMenu_InitSkills_guard > blk->initEpoch) {
             crt_Init_thread_header(&StatsMenu_InitSkills_guard);
             if (StatsMenu_InitSkills_guard == -1) {
                 FixedStrings_ctor(g_FixedStrings);
@@ -167,12 +167,12 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
         BSCRC32_CRC_8Bytes(&hash, key[0]);
         buckets = (char*)list->buckets;
         if (buckets) {
-            size_t bucketIdx = (size_t)(list->unk7C - 1) & (size_t)hash;  // src: GUESS (low)
+            size_t bucketIdx = (size_t)(list->capacity - 1) & (size_t)hash;  // src: GUESS (low)
             bucket = (Struct_140374a30_bucket*)(buckets + bucketIdx * 24);
             if (bucket->next) {
-                while (bucket->unk00 != key[0]) {
+                while (bucket->key != key[0]) {
                     bucket = (Struct_140374a30_bucket*)bucket->next;
-                    if ((char*)bucket == (char*)list->unk88) goto LABEL_17;
+                    if ((char*)bucket == (char*)list->sentinel) goto LABEL_17;
                 }
                 match = (NiControllerSequence*)bucket->match;
             }
@@ -180,18 +180,18 @@ extern "C" char sub_140374a30(SCRIPT_PARAMETER* arg1 /* src: GUESS (low) */, SCR
     LABEL_17:
         BSFixedString_Release((clib::BSFixedString*)key);
         if (match) {
-            if (list->unk5A) {
+            if (list->sequenceCount) {
                 index = 0;
                 do {
-                    owner = (Struct_140374a30_owner*)((char**)list->unk50)[index];
-                    if (_stricmp(owner->unk10, animGroupInfo) != 0)
+                    owner = (Struct_140374a30_owner*)((char**)list->sequences)[index];
+                    if (_stricmp(owner->name, animGroupInfo) != 0)
                         (*(void (**)(void*, float, int))(*(char**)owner + 0x128))(owner, 0.0f, 0);
                     ++index;
-                } while (index < list->unk5A);
+                } while (index < list->sequenceCount);
             }
             match->Activate(0, 0, kFloat_1_copy10, 0.0f, nullptr, 0);
             *(unsigned int*)&match->offset = 0xFF7FFFFF;
-            list->unk10 |= 8;
+            list->flags |= 8;
         }
     done:;
     }

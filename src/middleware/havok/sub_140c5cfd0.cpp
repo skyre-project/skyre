@@ -10,8 +10,8 @@
 namespace {
 // Struct_140c5cfd0_map50: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c5cfd0_map50 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* dependentItem;                        // 00  src: GUESS (low)
+    int nextIndex;                          // 08  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140c5cfd0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5cfd0_i {
     unsigned char _pad_0[0xA];
-    short unk0A;  // 0A
+    short externalRefCount;  // 0A  src: GUESS (medium)
 };
 }
 
@@ -27,9 +27,9 @@ namespace {
 // Struct_140c5cfd0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5cfd0_v3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    unsigned char classMap[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char allocatedStrings[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char trackedObjects[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5cfd0_v3) == 0x98, "Struct_140c5cfd0_v3 layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_140c5cfd0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c5cfd0_obj {
     unsigned char _pad_0[0xA];
-    short unk0A;                        // 0A
-    int unk0C;                          // 0C
+    short externalRefCount;                        // 0A  src: GUESS (medium)
+    int refCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5cfd0_obj) == 0x10, "Struct_140c5cfd0_obj layout");
 }
@@ -150,12 +150,12 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
     int cap2 = pendingCap | 0x80000000;
 
     hkSerializeMultiMap_clear(&v3->unk20);
-    char* classTable = (char*)((Struct_140c5cfd0_v3*)v3)->unk08;
+    char* classTable = (char*)((Struct_140c5cfd0_v3*)v3)->classMap;
     v3->unk48 = 0;
 
     char valid = 0;
-    char* it = hkCachedHashMap_getIterator_b59a0((char*)((Struct_140c5cfd0_v3*)v3)->unk08);
-    hkCachedHashMap_isValid((char*)((Struct_140c5cfd0_v3*)v3)->unk08, &valid, it);
+    char* it = hkCachedHashMap_getIterator_b59a0((char*)((Struct_140c5cfd0_v3*)v3)->classMap);
+    hkCachedHashMap_isValid((char*)((Struct_140c5cfd0_v3*)v3)->classMap, &valid, it);
     if (valid) {
         char* map50 = (char*)&v3->unk50;
         do {
@@ -165,12 +165,12 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
             if (idx != -1) {
                 do {
                     int64_t off = 2LL * idx;
-                    void* item = ((Struct_140c5cfd0_map50*)(&((unsigned long long*)(*(char**)map50))[off]))->unk00;
+                    void* item = ((Struct_140c5cfd0_map50*)(&((unsigned long long*)(*(char**)map50))[off]))->dependentItem;
                     if (arr1.size == (arr1.capAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &arr1, 8);
                     }
                     arr1.data[arr1.size++] = item;
-                    idx = ((Struct_140c5cfd0_map50*)(&((unsigned long long*)(*(char**)map50))[off]))->unk08;
+                    idx = ((Struct_140c5cfd0_map50*)(&((unsigned long long*)(*(char**)map50))[off]))->nextIndex;
                 } while (idx != -1);
                 hkSerializeMultiMap_removeKey_621a0((long long*)map50, (unsigned long long)val);
             }
@@ -182,13 +182,13 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
     int count = arr1.size;
     for (int i = 0; i < count; ++i) {
         Struct_140c5cfd0_obj* obj = (Struct_140c5cfd0_obj*)arr1.data[i];
-        if (obj->unk0A > 0) {
+        if (obj->externalRefCount > 0) {
             void* stream[4];
             char strBuf[512];
             hkErrStream_ctor(stream, strBuf, 0x200);
             char* curObj = (char*)arr1.data[i];
             void* type = (*(void* (**)(char*))(*(char**)curObj + 0x10))(curObj);
-            int extCount = *(int16_t*)&((Struct_140c5cfd0_i*)arr1.data[i])->unk0A;
+            int extCount = *(int16_t*)&((Struct_140c5cfd0_i*)arr1.data[i])->externalRefCount;
             const char* className = (*(const char* (**)(void*))(*(char**)type + 0x10))(type);
             char* s1 = (char*)hkOstream_write_char_const((char*)stream, "The object of class ");
             char* s2 = (char*)hkOstream_write_char_const(s1, className);
@@ -204,19 +204,19 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
 
     for (int i = 0; i < arr1.size; ++i) {
         Struct_140c5cfd0_obj* obj = (Struct_140c5cfd0_obj*)arr1.data[i];
-        if (--(obj->unk0C) == 0) {
+        if (--(obj->refCount) == 0) {
             (*(void (**)(char*, int))(*(char**)obj))((char*)obj, 1);
         }
     }
 
     for (int i = 0; i < pendingCount; ++i) {
         Struct_140c5cfd0_obj* obj = (Struct_140c5cfd0_obj*)buf2[i];
-        if (--(obj->unk0C) == 0) {
+        if (--(obj->refCount) == 0) {
             (*(void (**)(char*, int))(*(char**)obj))((char*)obj, 1);
         }
     }
 
-    char* map90 = (char*)((Struct_140c5cfd0_v3*)v3)->unk90;
+    char* map90 = (char*)((Struct_140c5cfd0_v3*)v3)->trackedObjects;
     char valid2 = 0;
     char* it2 = hkCachedHashMap_getIterator_b59a0(map90);
     hkCachedHashMap_isValid(map90, &valid2, it2);
@@ -227,7 +227,7 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
         hkCachedHashMap_isValid(map90, &valid2, it2);
     }
 
-    char* map78 = (char*)((Struct_140c5cfd0_v3*)v3)->unk78;
+    char* map78 = (char*)((Struct_140c5cfd0_v3*)v3)->allocatedStrings;
     char valid3 = 0;
     char* it3 = hkCachedHashMap_getIterator_b59a0(map78);
     hkCachedHashMap_isValid(map78, &valid3, it3);

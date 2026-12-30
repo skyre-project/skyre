@@ -10,12 +10,12 @@ namespace {
 // Struct_1413ab230_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ab230_a1 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x38];         // 158  src: SHAPE (embedded object: address only)
+    unsigned char sessionHolder[0x38];         // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* taskQueues;                       // 190  src: GUESS (low)
-    void* unk198;                       // 198
+    void* callback;                       // 198  src: GUESS (medium)
     unsigned char _pad_1A0[0x8];
-    unsigned char unk1A8[0x10];         // 1A8  src: SHAPE (embedded object: address only)
-    unsigned char unk1B8;               // 1B8
+    unsigned char result[0x10];         // 1A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isCancelled;               // 1B8  src: GUESS (medium)
     unsigned char _pad_1B9[0x7];
 };
 static_assert(sizeof(Struct_1413ab230_a1) == 0x1C0, "Struct_1413ab230_a1 layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_1413ab230_cb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ab230_cb {
     unsigned char _pad_0[0x90];
-    unsigned long long unk90;  // 90
+    unsigned long long resultCode;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ab230_cb) == 0x98, "Struct_1413ab230_cb layout");
 }
@@ -34,10 +34,10 @@ namespace {
 // Struct_1413ab230_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ab230_v10 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char jobs[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* place;                        // 40  src: GUESS (low)
-    char* unk48;                        // 48
+    char* capacityEnd;                        // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ab230_v10) == 0x50, "Struct_1413ab230_v10 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1413ab230_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ab230_v11 {
     void* pendingCallback;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* deleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ab230_v11) == 0x10, "Struct_1413ab230_v11 layout");
 }
@@ -55,8 +55,8 @@ namespace {
 // Struct_1413ab230_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ab230_v4 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x1D98];        // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk1E18;              // 1E18
+    unsigned char result[0x1D98];        // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasResult;              // 1E18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ab230_v4) == 0x1E19, "Struct_1413ab230_v4 layout");
 }
@@ -129,11 +129,11 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* self /* src: GUESS (medium) *
     bnet_TokenUpgradeTask_HasUser(self);
     {
         SharedTemp tmp;
-        bnet_unknown_GetShared(&self->unk158, &tmp);
+        bnet_unknown_GetShared(&self->sessionHolder, &tmp);
         sub_141308510(tmp.ptr, 0);
     }
 
-    Struct_1413ab230_cb* cb = (Struct_1413ab230_cb*)self->unk198;
+    Struct_1413ab230_cb* cb = (Struct_1413ab230_cb*)self->callback;
     if (!cb) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 4)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 4) {
@@ -150,16 +150,16 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* self /* src: GUESS (medium) *
         return;
     }
 
-    if (self->unk1B8) {
-        cb->unk90 = 0x200000000000BULL;
+    if (self->isCancelled) {
+        cb->resultCode = 0x200000000000BULL;
     } else if (!(*(uint64_t (**)(void*))(*(void***)cb + 2))(cb)) {
-        Struct_1413ab230_v4* callbackObj = (Struct_1413ab230_v4*)self->unk198;
-        bnet_OwnedPointer_assign_a8960((long long*)&callbackObj->unk80, (long long*)&self->unk1A8);
-        callbackObj->unk1E18 = 1;
+        Struct_1413ab230_v4* callbackObj = (Struct_1413ab230_v4*)self->callback;
+        bnet_OwnedPointer_assign_a8960((long long*)&callbackObj->result, (long long*)&self->result);
+        callbackObj->hasResult = 1;
     }
 
-    void* pendingCallback = self->unk198;
-    self->unk198 = nullptr;
+    void* pendingCallback = self->callback;
+    self->callback = nullptr;
 
     CallbackPair pair;
     pair.obj = pendingCallback;
@@ -172,18 +172,18 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* self /* src: GUESS (medium) *
         void* cs2 = &taskQueues->unk50;
         LockCS(cs2);
         Struct_1413ab230_v10* queueShard = (Struct_1413ab230_v10*)((char*)taskQueues + ((int64_t)taskQueues->unk08 << 6));
-        LockCS(&queueShard->unk10);
+        LockCS(&queueShard->lock);
         Struct_1413ab230_v11* place = (Struct_1413ab230_v11*)queueShard->place;
-        if (queueShard->unk48 == (char*)place) {
-            std_vector_Emplace_reallocate_dbc10((__int64*)&queueShard->unk38, (char*)place, (unsigned long long*)&pair);
+        if (queueShard->capacityEnd == (char*)place) {
+            std_vector_Emplace_reallocate_dbc10((__int64*)&queueShard->jobs, (char*)place, (unsigned long long*)&pair);
         } else {
             place->pendingCallback = pendingCallback;
-            place->unk08 = (void*)bnet_DeleteObject_09e30;
+            place->deleter = (void*)bnet_DeleteObject_09e30;
             pair.obj = nullptr;
             pair.deleter = nullptr;
             queueShard->place += 0x10;
         }
-        UnlockCS(&queueShard->unk10);
+        UnlockCS(&queueShard->lock);
         UnlockCS(cs2);
         UnlockCS(cs1);
     } else {

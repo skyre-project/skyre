@@ -7,7 +7,7 @@ struct Struct_140de6fe0_dst {
     void* unk00;                        // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* sharedRef;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de6fe0_dst) == 0x20, "Struct_140de6fe0_dst layout");
 }
@@ -19,11 +19,11 @@ extern "C" void* sub_140de6fe0(Struct_140de6fe0_dst* dst /* src: GUESS (medium) 
     dst->unk00 = src->unk00;
     dst->unk08 = src->unk08;
     dst->unk10 = src->unk10;
-    if (src->unk18) {
-        RefCountImpl_AddRef(src->unk18);  // bump refcount before sharing the pointer
-        dst->unk18 = src->unk18;
+    if (src->sharedRef) {
+        RefCountImpl_AddRef(src->sharedRef);  // bump refcount before sharing the pointer
+        dst->sharedRef = src->sharedRef;
         return dst;  // src: GUESS (low)
     }
-    dst->unk18 = 0;
+    dst->sharedRef = 0;
     return dst;  // src: GUESS (low)
 }

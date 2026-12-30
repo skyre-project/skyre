@@ -15,7 +15,7 @@ namespace {
 // Struct_1414c56a0_freeNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c56a0_freeNode_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int mappedIndex;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* next;  // 10  src: GUESS (low)
 };
@@ -26,7 +26,7 @@ namespace {
 // Struct_1414c56a0_cand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c56a0_cand {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c56a0_cand) == 0x18, "Struct_1414c56a0_cand layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1414c56a0_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c56a0_iter {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c56a0_iter) == 0x18, "Struct_1414c56a0_iter layout");
 }
@@ -57,8 +57,8 @@ struct Struct_1414c56a0_node;
 namespace {
 // Struct_1414c56a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c56a0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_1414c56a0_node* next;  // 10  src: GUESS (medium)
 };
@@ -68,10 +68,10 @@ static_assert(sizeof(Struct_1414c56a0_node) == 0x18, "Struct_1414c56a0_node layo
 namespace {
 // Struct_1414c56a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c56a0_slot {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int mappedIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    Struct_1414c56a0_freeNode* unk10;  // 10
+    Struct_1414c56a0_freeNode* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c56a0_slot) == 0x18, "Struct_1414c56a0_slot layout");
 }
@@ -108,11 +108,11 @@ extern "C" char sub_1414c56a0(clib::BSTScatterTableBody* self /* src: GUESS (med
     }
     mask = self->capacity - 1;
     slot = (Struct_1414c56a0_slot*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (hash & (unsigned)mask));
-    if (slot->unk10) {
+    if (slot->next) {
         node = (Struct_1414c56a0_node*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (hash & (unsigned)(self->capacity - 1)));
         do {
-            if (node->unk00 == *key) {
-                node->unk08 = *value;
+            if (node->key == *key) {
+                node->mappedIndex = *value;
                 return 1;
             }
             node = node->next;
@@ -126,35 +126,35 @@ extern "C" char sub_1414c56a0(clib::BSTScatterTableBody* self /* src: GUESS (med
             freeIdx = (unsigned)mask & (freeIdx - 1);
             self->good = freeIdx;
             cand = (Struct_1414c56a0_cand*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (unsigned long long)freeIdx);
-            if (cand->unk10)
+            if (cand->next)
                 cand = (Struct_1414c56a0_cand*)freeNode;
             freeNode = (Struct_1414c56a0_freeNode_2*)cand;
         } while (!cand);
         self->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(&homeHash, slot->unk00);
+        BSCRC32_CRC_8Bytes(&homeHash, slot->key);
         home = (Struct_1414c56a0_home*)ARRAY_ELEMENT(Struct_Holder_cap_el, buckets, (unsigned long long)(homeHash & (unsigned)(self->capacity - 1)));
         if ((char*)slot == (char*)home) {
-            next = (char*)slot->unk10;
+            next = (char*)slot->next;
             BSFixedString_ctor_b1040(freeNode, key);
-            freeNode->unk08 = *value;
+            freeNode->mappedIndex = *value;
             freeNode->next = next;
-            *(char**)&slot->unk10 = (char*)freeNode;
+            *(char**)&slot->next = (char*)freeNode;
         } else {
-            for (iter = (Struct_1414c56a0_iter*)home->freeNode; (char*)iter != (char*)slot; iter = (Struct_1414c56a0_iter*)iter->unk10)
+            for (iter = (Struct_1414c56a0_iter*)home->freeNode; (char*)iter != (char*)slot; iter = (Struct_1414c56a0_iter*)iter->next)
                 home = (Struct_1414c56a0_home*)iter;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)slot));
-            *(unsigned long long*)&freeNode->next = (unsigned long long)slot->unk10;
+            *(unsigned long long*)&freeNode->next = (unsigned long long)slot->next;
             home->freeNode = (char*)freeNode;
             savedHead = (char*)self->sentinel;
             BSFixedString_ctor_b1040(slot, key);
-            slot->unk08 = *value;
-            *(char**)&slot->unk10 = savedHead;
+            slot->mappedIndex = *value;
+            *(char**)&slot->next = savedHead;
         }
     } else {
         oldHead = (char*)self->sentinel;
         BSFixedString_ctor_b1040(slot, key);
-        slot->unk08 = *value;
-        *(char**)&slot->unk10 = oldHead;
+        slot->mappedIndex = *value;
+        *(char**)&slot->next = oldHead;
         --*(int*)&self->free;
     }
     return 1;

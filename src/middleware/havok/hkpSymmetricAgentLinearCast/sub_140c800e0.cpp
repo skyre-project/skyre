@@ -11,12 +11,12 @@ namespace {
 // Struct_140c800e0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c800e0_base {
     unsigned char _pad_0[0x3020];
-    unsigned char unk3020[0x10];        // 3020  src: SHAPE (embedded object: address only)
-    float unk3030;                      // 3030
+    unsigned char toiNormal[0x10];        // 3020  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float toiTime;                      // 3030  src: GUESS (low)
     unsigned char _pad_3034[0xC];
-    unsigned short unk3040;             // 3040
-    unsigned short unk3042;             // 3042
-    unsigned short unk3044;             // 3044
+    unsigned short firstVertex;             // 3040  src: GUESS (low)
+    unsigned short secondVertex;             // 3042  src: GUESS (low)
+    unsigned short thirdVertex;             // 3044  src: GUESS (low)
     unsigned char _pad_3046[0x2];
 };
 static_assert(sizeof(Struct_140c800e0_base) == 0x3048, "Struct_140c800e0_base layout");
@@ -29,7 +29,7 @@ struct Opaque_140c800e0_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" char sub_140c800e0(Opaque_140c800e0_a1* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpProcessCollisionInput* input, __m128* result) {
     Struct_140c800e0_base* base = (Struct_140c800e0_base*)result;
     __m128* firstPoint = *(__m128**)result;
-    float unk3030 = base->unk3030;
+    float unk3030 = base->toiTime;
     unsigned char r = hkpBvTreeStreamAgent_processCollision(self, bodyB, bodyA, input, result);
     if ((uintptr_t)firstPoint < (uintptr_t)*(__m128**)result) {
         __m128* cursor = firstPoint + 1;
@@ -39,24 +39,24 @@ extern "C" char sub_140c800e0(Opaque_140c800e0_a1* self, hkpCdBody* bodyA, hkpCd
             cursor += 3;
         } while ((uintptr_t)(cursor - 1) < (uintptr_t)*(__m128**)result);
     }
-    if (unk3030 != base->unk3030) {
-        *(__m128*)base->unk3020 = _mm_xor_ps(*(__m128*)base->unk3020, *(const __m128*)kMask_SSS0);
+    if (unk3030 != base->toiTime) {
+        *(__m128*)base->toiNormal = _mm_xor_ps(*(__m128*)base->toiNormal, *(const __m128*)kMask_SSS0);
         unsigned char ch = ((unsigned char*)base)[0x3048];
         unsigned char savedCount = ((unsigned char*)base)[0x3049];
         unsigned char c = ((unsigned char*)base)[0x304a];
         ((unsigned char*)base)[0x304a] = ((c & 0xF) << 4) | (c >> 4);
         ((unsigned char*)base)[0x3049] = ch;
         ((unsigned char*)base)[0x3048] = savedCount;
-        unsigned short w = base->unk3040;
+        unsigned short w = base->firstVertex;
         int idx = (int)ch + (int)savedCount - 1;
-        base->unk3040 = ((unsigned short*)(&base->unk3040))[idx];
-        ((unsigned short*)(&base->unk3040))[idx] = w;
+        base->firstVertex = ((unsigned short*)(&base->firstVertex))[idx];
+        ((unsigned short*)(&base->firstVertex))[idx] = w;
         r = ((unsigned char*)base)[0x3048] & ((unsigned char*)base)[0x3049];
         if (r == 2) {
-            unsigned short w1 = base->unk3042;
-            unsigned short w2 = base->unk3044;
-            base->unk3042 = w2;
-            base->unk3044 = w1;
+            unsigned short w1 = base->secondVertex;
+            unsigned short w2 = base->thirdVertex;
+            base->secondVertex = w2;
+            base->thirdVertex = w1;
             r = w2;
         }
     }

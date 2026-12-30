@@ -26,8 +26,8 @@ namespace {
 // Struct_1408806e0_curCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408806e0_curCtx {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
-    Struct_1408806e0_unk158* unk158;    // 158
+    unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_1408806e0_unk158* behaviorController;    // 158  src: GUESS (medium)
 };
 }
 namespace {
@@ -47,7 +47,7 @@ namespace {
 // Struct_1408806e0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408806e0_ctx {
     unsigned char _pad_0[0x158];
-    Struct_1408806e0_ctx_unk158* unk158;  // 158
+    Struct_1408806e0_ctx_unk158* behaviorController;  // 158  src: GUESS (medium)
 };
 }
 namespace {
@@ -56,13 +56,13 @@ struct Struct_1408806e0_curState {
     unsigned char _pad_0[0x8];
     Struct_1408806e0_flagObj* flagObj;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (low) (field of CombatController)
+    unsigned int targetHandle;                 // 2C  src: GUESS (low) (field of CombatController)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
+    void* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
 };
 }
 namespace {
@@ -77,15 +77,15 @@ namespace {
 // Struct_1408806e0_actorState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408806e0_actorState {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* state;  // 08  src: GUESS (low) (field of CombatController)
     unsigned char _pad_10[0x18];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerHandle;                 // 28  src: GUESS (low) (field of CombatController)
+    unsigned int targetHandle;                 // 2C  src: GUESS (low) (field of CombatController)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
+    void* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
 };
 }
 extern "C" unsigned int _tls_index;
@@ -146,15 +146,15 @@ void CombatBehaviorBash::Enter() {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     void** ctxSlot = &tlsBlock->unk6A0;  // src: GUESS (medium)
     Struct_1408806e0_ctx* ctx = (Struct_1408806e0_ctx*)*ctxSlot;  // src: GUESS (low)
-    Struct_1408806e0_actorState* actorState = ctx->unk158->unk20;  // src: GUESS (low)
+    Struct_1408806e0_actorState* actorState = ctx->behaviorController->unk20;  // src: GUESS (low)
 
     char* ptr1;  // src: GUESS (low)
     unsigned int handle1;  // src: GUESS (low)
-    if (actorState->unkC8 != 0) {
-        ptr1 = (char*)actorState->unkD0;
+    if (actorState->cacheCount != 0) {
+        ptr1 = (char*)actorState->cachedAttacker;
         handle1 = 0;
     } else {
-        handle1 = actorState->unk28;
+        handle1 = actorState->attackerHandle;
         ptr1 = nullptr;
     }
 
@@ -172,14 +172,14 @@ void CombatBehaviorBash::Enter() {
         refPair1.ptr = ptr1;
     }
 
-    Struct_1408806e0_actorState* actorState2 = ctx->unk158->unk20;  // src: GUESS (low)
+    Struct_1408806e0_actorState* actorState2 = ctx->behaviorController->unk20;  // src: GUESS (low)
     char* ptr2;  // src: GUESS (low)
     unsigned int handle2;  // src: GUESS (low)
-    if (actorState2->unkC8 != 0) {
-        ptr2 = (char*)actorState2->unkD8;
+    if (actorState2->cacheCount != 0) {
+        ptr2 = (char*)actorState2->cachedTarget;
         handle2 = 0;
     } else {
-        handle2 = actorState2->unk2C;
+        handle2 = actorState2->targetHandle;
         ptr2 = nullptr;
     }
 
@@ -197,17 +197,17 @@ void CombatBehaviorBash::Enter() {
 
     if (Actor_CanBash(ptr1)) {
         Struct_1408806e0_curCtx* curCtx = (Struct_1408806e0_curCtx*)*ctxSlot;  // src: GUESS (low)
-        Struct_1408806e0_curState* curState = (curCtx->unk158)->unk20;  // src: GUESS (low)
+        Struct_1408806e0_curState* curState = (curCtx->behaviorController)->unk20;  // src: GUESS (low)
         Struct_1408806e0_flagObj* flagObj = curState->flagObj;  // src: GUESS (low)
         if (flagObj->unk05 != 0) {
-            RelPtr128 rel = *(RelPtr128*)&curCtx->unk128;  // src: GUESS (low)
+            RelPtr128 rel = *(RelPtr128*)&curCtx->currentContext;  // src: GUESS (low)
             Struct_1408b7d60* arg = nullptr;  // src: GUESS (low)
             if (rel.base) {
                 arg = (Struct_1408b7d60*)(*rel.base + rel.offset);
             }
             if (sub_1408b7d60((char*)arg)) {
                 Struct_1408806e0_ctx* ctxNow = (Struct_1408806e0_ctx*)*ctxSlot;  // src: GUESS (low)
-                CombatController* stateBits = (CombatController*)ctxNow->unk158->unk20;  // src: GUESS (low)
+                CombatController* stateBits = (CombatController*)ctxNow->behaviorController->unk20;  // src: GUESS (low)
                 CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, stateBits, 3, 0x1C, 0);
                 return;  // early exit: the action was dispatched, skip the fallback
             }

@@ -12,9 +12,9 @@ namespace {
 // Struct_140a62a00_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a62a00_unk30 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long paramType;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long nextParamType;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a62a00_unk30) == 0x20, "Struct_140a62a00_unk30 layout");
 }
@@ -24,11 +24,11 @@ namespace {
 struct Struct_140a62a00_nativeFn {
     unsigned char _pad_0[0x28];
     unsigned long long typeId;           // 28  src: GUESS (low)
-    char* unk30;                        // 30
+    char* paramTable;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0xA];
-    unsigned char unk42;  // 42
+    unsigned char _isLatent;  // 42  src: GUESS (low) (field of BSScript__NF_util__NativeFunctionBase)
     unsigned char _pad_43[0xD];
-    void* unk50;  // 50
+    void* callback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a62a00_nativeFn) == 0x58, "Struct_140a62a00_nativeFn layout");
 }
@@ -79,13 +79,13 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_Play, str_Sound_copy2, 0, 1);
             *(void**)nativeFn = vtbl_1419b14c0;
-            nativeFn->unk50 = (void*)Papyrus_Sound_Play;
+            nativeFn->callback = (void*)Papyrus_Sound_Play;
             unsigned prevTag = *tlsTag;  // src: GUESS (low)
             *tlsTag = 0x14;
             unsigned long long typeId = 0;  // src: GUESS (low)
             *(unsigned*)&typeId = 3;
             nativeFn->typeId = typeId;
-            ((Struct_140a62a00_unk30*)nativeFn->unk30)->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&typeId, (BSScript__IVirtualMachine*)*registrar);
+            ((Struct_140a62a00_unk30*)nativeFn->paramTable)->paramType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&typeId, (BSScript__IVirtualMachine*)*registrar);
             *tlsTag = prevTag;
         } else {
             nativeFn = 0;
@@ -99,13 +99,13 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_PlayAndWait, str_Sound_copy2, 0, 1);
             *(void**)nativeFn = vtbl_1419b1580;
-            nativeFn->unk50 = (void*)Papyrus_Sound_PlayAndWait;
+            nativeFn->callback = (void*)Papyrus_Sound_PlayAndWait;
             unsigned prevTag = *tlsTag;  // src: GUESS (low)
             *tlsTag = 0x14;
             unsigned long long typeId = 0;  // src: GUESS (low)
             *(unsigned*)&typeId = 5;
             nativeFn->typeId = typeId;
-            ((Struct_140a62a00_unk30*)nativeFn->unk30)->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&typeId, (BSScript__IVirtualMachine*)*registrar);
+            ((Struct_140a62a00_unk30*)nativeFn->paramTable)->paramType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&typeId, (BSScript__IVirtualMachine*)*registrar);
             *tlsTag = prevTag;
             *(void**)nativeFn = vtbl_1419b1640;
             {
@@ -113,7 +113,7 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
                 *(unsigned*)&typeId2 = 5;
                 nativeFn->typeId = typeId2;
             }  // src: GUESS (low)
-            nativeFn->unk42 = 1;
+            nativeFn->_isLatent = 1;
         } else {
             nativeFn = 0;
         }
@@ -126,14 +126,14 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_StopInstance, str_Sound_copy2, 1, 1);
             *(void**)nativeFn = vtbl_1419a1058;
-            nativeFn->unk50 = (void*)Papyrus_Sound_StopInstance;
+            nativeFn->callback = (void*)Papyrus_Sound_StopInstance;
             unsigned prevTag = *tlsTag;  // src: GUESS (low)
             *tlsTag = 0x14;
             nativeFn->typeId = 0;
             {
                 unsigned long long typeId = 0;
                 *(unsigned*)&typeId = 3;
-                ((Struct_140a62a00_unk30*)nativeFn->unk30)->unk08 = typeId;
+                ((Struct_140a62a00_unk30*)nativeFn->paramTable)->paramType = typeId;
             }  // src: GUESS (low)
             *tlsTag = prevTag;
         } else {
@@ -148,19 +148,19 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_SetInstanceVolume, str_Sound_copy2, 1, 2);
             *(void**)nativeFn = vtbl_1419b1700;
-            nativeFn->unk50 = (void*)Papyrus_Sound_SetInstanceVolume;
+            nativeFn->callback = (void*)Papyrus_Sound_SetInstanceVolume;
             unsigned prevTag = *tlsTag;  // src: GUESS (low)
             *tlsTag = 0x14;
             nativeFn->typeId = 0;
             {
                 unsigned long long typeId = 0;
                 *(unsigned*)&typeId = 3;
-                ((Struct_140a62a00_unk30*)nativeFn->unk30)->unk08 = typeId;
+                ((Struct_140a62a00_unk30*)nativeFn->paramTable)->paramType = typeId;
             }  // src: GUESS (low)
             {
                 unsigned long long typeId2 = 0;
                 *(unsigned*)&typeId2 = 4;
-                ((Struct_140a62a00_unk30*)nativeFn->unk30)->unk18 = typeId2;
+                ((Struct_140a62a00_unk30*)nativeFn->paramTable)->nextParamType = typeId2;
             }  // src: GUESS (low)
             *tlsTag = prevTag;
         } else {

@@ -13,7 +13,7 @@ namespace {
 // Struct_141237b70_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141237b70_block {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char grid[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk30[0x4];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x4];           // 38  src: SHAPE (embedded object: address only)
@@ -37,7 +37,7 @@ extern "C" long long sub_141237b70(Opaque_141237b70_block* block /* src: GUESS (
     typedef long long (*VF)(void*, void*);
     // slot 0 of the visitor's vtable is called once with the block before iteration
     (*(VF*)(visitor->unk00)->unk00)(visitor, block);
-    char* p = (char*)((Struct_141237b70_block*)block)->unk08;  // src: GUESS (medium)
+    char* p = (char*)((Struct_141237b70_block*)block)->grid;  // src: GUESS (medium)
     int outer = 5;  // src: GUESS (low)
     do {
         int inner = 2;  // src: GUESS (low)

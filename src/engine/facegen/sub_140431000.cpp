@@ -25,19 +25,19 @@ namespace {
 // Struct_140431000_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140431000_d {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    float unk0C;                        // 0C
+    int keyframeType;                          // 08  src: GUESS (low)
+    float weight;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140431000_d) == 0x10, "Struct_140431000_d layout");
 }
 extern "C" void* sub_140431000(Struct_140431000_d* dst /* src: GUESS (medium) */, Struct_140431000_d* src /* src: GUESS (medium) */) {
     Struct_140431000_d* d = dst;  // src: GUESS (medium)
     Struct_140431000_d* s = src;  // src: GUESS (medium)
-    if (d->unk08 == s->unk08) {
-        float srcValue = s->unk0C;  // src: GUESS (low)
+    if (d->keyframeType == s->keyframeType) {
+        float srcValue = s->weight;  // src: GUESS (low)
         // only write when the value actually changed
-        if (srcValue != d->unk0C)
-            d->unk0C = srcValue;
+        if (srcValue != d->weight)
+            d->weight = srcValue;
         Struct_140431000_dstVtbl* dstVtbl = (Struct_140431000_dstVtbl*)d->unk00;  // src: GUESS (medium)
         float srcFloat = (*(float (**)(void*))((Struct_140431000_unk00*)s->unk00)->unk80)(s);  // src: GUESS (low)
         (((void (*)(void*, float))dstVtbl->unk88))(d, srcFloat);

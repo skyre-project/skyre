@@ -19,12 +19,12 @@ static_assert(sizeof(Struct_14085efd0_extraRecord) == 0x18, "Struct_14085efd0_ex
 namespace {
 // Struct_14085efd0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085efd0_slot {
-    long long unk00;                    // 00
+    long long navmesh;                    // 00  src: GUESS (medium)
     unsigned short flags;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float locationX;                        // 10  src: GUESS (medium)
+    float locationY;                        // 14  src: GUESS (medium)
+    float locationZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     long long extraKey;                    // 20  src: GUESS (low)
     unsigned short extraFlags;               // 28  src: GUESS (low)
@@ -38,12 +38,12 @@ static_assert(sizeof(Struct_14085efd0_slot) == 0x38, "Struct_14085efd0_slot layo
 namespace {
 // Struct_14085efd0_srcRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085efd0_srcRecord {
-    long long unk00;                    // 00
+    long long navmesh;                    // 00  src: GUESS (medium)
     unsigned short flags;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float locationX;                        // 10  src: GUESS (medium)
+    float locationY;                        // 14  src: GUESS (medium)
+    float locationZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14085efd0_srcRecord) == 0x20, "Struct_14085efd0_srcRecord layout");
@@ -75,15 +75,15 @@ extern "C" unsigned sub_14085efd0(Struct_14085efd0* array /* src: GUESS (medium)
         unsigned short extraFlags = extraRecord->extraFlags;  // src: GUESS (low)
         unsigned int extraValue = extraRecord->extraValue;  // src: GUESS (low)
         unsigned short srcFlags = srcRecord->flags;  // src: GUESS (low)
-        float srcX = srcRecord->unk10;  // src: GUESS (low)
-        float srcY = srcRecord->unk14;  // src: GUESS (low)
-        float srcZ = srcRecord->unk18;  // src: GUESS (low)
+        float srcX = srcRecord->locationX;  // src: GUESS (low)
+        float srcY = srcRecord->locationY;  // src: GUESS (low)
+        float srcZ = srcRecord->locationZ;  // src: GUESS (low)
         Struct_14085efd0_slot* slot = &((Struct_14085efd0_slot*)array->unk08)[(size_t)index];  // src: GUESS (medium)
-        slot->unk00 = srcRecord->unk00;
+        slot->navmesh = srcRecord->navmesh;
         slot->flags = srcFlags;
-        slot->unk10 = srcX;
-        slot->unk14 = srcY;
-        slot->unk18 = srcZ;
+        slot->locationX = srcX;
+        slot->locationY = srcY;
+        slot->locationZ = srcZ;
         slot->extraKey = extraKey;
         slot->extraFlags = extraFlags;
         slot->extraValue = extraValue;

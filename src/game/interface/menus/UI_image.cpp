@@ -11,7 +11,7 @@ namespace {
 // Struct_1415ed6b0_entryArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ed6b0_entryArray {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char controlBlock[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ed6b0_entryArray) == 0x10, "Struct_1415ed6b0_entryArray layout");
 }
@@ -20,14 +20,14 @@ namespace {
 // Struct_1415ed6b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ed6b0_this {
     unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
+    void* picture;  // B8  src: GUESS (medium)
     unsigned char _pad_C0[0xB0];
-    void* unk170;  // 170
+    void* background;  // 170  src: GUESS (medium)
     unsigned char _pad_178[0xB0];
-    unsigned char unk228[0x100];        // 228  src: SHAPE (embedded object: address only)
-    char* unk328;                       // 328
+    unsigned char messageText[0x100];        // 228  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* handlers;                       // 328  src: GUESS (medium)
     unsigned char _pad_330[0x8];
-    unsigned int unk338;  // 338
+    unsigned int handlerCount;  // 338  src: GUESS (medium)
     unsigned char _pad_33C[0x4];
 };
 static_assert(sizeof(Struct_1415ed6b0_this) == 0x340, "Struct_1415ed6b0_this layout");
@@ -51,12 +51,12 @@ struct Rect16 {
 void UI_image::Destruct() {
     SKD_FN(1415ed6b0);
     void* vtable = UI_image_vftable;  // src: GUESS (medium) (vtable pointer restored at the end)
-    Struct_1415ed6b0_entryArray* entryArray = (Struct_1415ed6b0_entryArray*)((Struct_1415ed6b0_this*)this)->unk328;  // src: GUESS (medium) (array base at +0x328)
+    Struct_1415ed6b0_entryArray* entryArray = (Struct_1415ed6b0_entryArray*)((Struct_1415ed6b0_this*)this)->handlers;  // src: GUESS (medium) (array base at +0x328)
     if (entryArray) {
-        unsigned int entryCount = ((Struct_1415ed6b0_this*)this)->unk338;  // src: GUESS (high) (count at +0x338)
+        unsigned int entryCount = ((Struct_1415ed6b0_this*)this)->handlerCount;  // src: GUESS (high) (count at +0x338)
         if (entryCount) {
             // Each entry is 16 bytes; the pointer at +8 is released if set.
-            void** entry = (void**)&entryArray->unk08;  // src: GUESS (medium)
+            void** entry = (void**)&entryArray->controlBlock;  // src: GUESS (medium)
             size_t remaining = entryCount;  // src: GUESS (medium)
             do {
                 if (*entry)
@@ -65,15 +65,15 @@ void UI_image::Destruct() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&((Struct_1415ed6b0_this*)this)->unk328);
-        ((Struct_1415ed6b0_this*)this)->unk338 = 0;
+        BSTArrayHeapAllocator_Deallocate(&((Struct_1415ed6b0_this*)this)->handlers);
+        ((Struct_1415ed6b0_this*)this)->handlerCount = 0;
     }
-    ReleaseEntryArray_0bf00(&((Struct_1415ed6b0_this*)this)->unk328);
-    UI_Text_dtor_f4d50((UI_Text*)((Struct_1415ed6b0_this*)this)->unk228);
-    ((Struct_1415ed6b0_this*)this)->unk170 = vtable;
-    UI_element_dtor((UI_element*)&((Struct_1415ed6b0_this*)this)->unk170);
-    ((Struct_1415ed6b0_this*)this)->unkB8 = vtable;
-    UI_element_dtor((UI_element*)&((Struct_1415ed6b0_this*)this)->unkB8);
+    ReleaseEntryArray_0bf00(&((Struct_1415ed6b0_this*)this)->handlers);
+    UI_Text_dtor_f4d50((UI_Text*)((Struct_1415ed6b0_this*)this)->messageText);
+    ((Struct_1415ed6b0_this*)this)->background = vtable;
+    UI_element_dtor((UI_element*)&((Struct_1415ed6b0_this*)this)->background);
+    ((Struct_1415ed6b0_this*)this)->picture = vtable;
+    UI_element_dtor((UI_element*)&((Struct_1415ed6b0_this*)this)->picture);
     *(void**)this = vtable;
     this->UI_element::Destruct();
 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_14029c0b0_freeSlot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029c0b0_freeSlot_2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c0b0_freeSlot_2) == 0x10, "Struct_14029c0b0_freeSlot_2 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14029c0b0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c0b0_candidate {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c0b0_candidate) == 0x10, "Struct_14029c0b0_candidate layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_14029c0b0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c0b0_walk {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c0b0_walk) == 0x10, "Struct_14029c0b0_walk layout");
 }
@@ -54,9 +54,9 @@ struct Struct_14029c0b0_node;
 namespace {
 // Struct_14029c0b0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c0b0_freeSlot {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_14029c0b0_freeSlot* unk08;  // 08
+    Struct_14029c0b0_freeSlot* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c0b0_freeSlot) == 0x10, "Struct_14029c0b0_freeSlot layout");
 }
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_14029c0b0_freeSlot) == 0x10, "Struct_14029c0b0_freeS
 namespace {
 // Struct_14029c0b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c0b0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_14029c0b0_node* next;  // 08  src: GUESS (medium)
 };
@@ -74,9 +74,9 @@ static_assert(sizeof(Struct_14029c0b0_node) == 0x10, "Struct_14029c0b0_node layo
 namespace {
 // Struct_14029c0b0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14029c0b0_head {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c0b0_head) == 0x10, "Struct_14029c0b0_head layout");
 }
@@ -116,9 +116,9 @@ extern "C" char sub_14029c0b0(clib::BSTScatterTableBody* table /* src: GUESS (lo
     }
     mask = table->capacity - 1;
     head = (Struct_14029c0b0_head*)&((Struct_TES_interiorCell_el_2*)buckets)[((unsigned)hash & (unsigned)mask)];
-    if (head->unk08) {
+    if (head->next) {
         node = (Struct_14029c0b0_node*)&((Struct_TES_interiorCell_el_2*)buckets)[((unsigned)hash & (unsigned)(table->capacity - 1))];
-        while (node->unk00 != *key) {
+        while (node->key != *key) {
             node = node->next;
             if ((char*)node == (char*)table->sentinel) {
                 count = table->free;
@@ -130,32 +130,32 @@ extern "C" char sub_14029c0b0(clib::BSTScatterTableBody* table /* src: GUESS (lo
                     candidate = (Struct_14029c0b0_candidate*)&((Struct_TES_interiorCell_el_2*)buckets)[((unsigned)mask & (unsigned)(cursor - 1))];
                     cursor = mask & (cursor - 1);
                     table->good = cursor;
-                    if (candidate->unk08)
+                    if (candidate->next)
                         candidate = (Struct_14029c0b0_candidate*)freeSlot;
                     freeSlot = (Struct_14029c0b0_freeSlot_2*)candidate;
                 } while (!candidate);
                 table->free = count - 1;
-                BSCRC32_CRC_4Bytes(&tmpHash[0], head->unk00);
+                BSCRC32_CRC_4Bytes(&tmpHash[0], head->key);
                 homeBucket = (Struct_14029c0b0_homeBucket*)&((Struct_TES_interiorCell_el_2*)buckets)[((unsigned)tmpHash[0] & (unsigned)(table->capacity - 1))];
                 if ((char*)head == (char*)homeBucket) {
-                    freeSlot->unk08 = head->unk08;
+                    freeSlot->next = head->next;
                     *(unsigned*)freeSlot = *key;
-                    head->unk08 = freeSlot;
+                    head->next = freeSlot;
                 } else {
-                    for (walk = (Struct_14029c0b0_walk*)homeBucket->freeSlot; (char*)walk != (char*)head; walk = (Struct_14029c0b0_walk*)walk->unk08)
+                    for (walk = (Struct_14029c0b0_walk*)homeBucket->freeSlot; (char*)walk != (char*)head; walk = (Struct_14029c0b0_walk*)walk->next)
                         homeBucket = (Struct_14029c0b0_homeBucket*)walk;
                     *(Bucket16*)freeSlot = *(Bucket16*)head;  // swapfixA: whole 16-byte bucket (key + next link), retail MOVUPS
                     homeBucket->freeSlot = (char*)freeSlot;
                     tail = (Struct_14029c0b0_freeSlot*)*(char**)&table->sentinel;
-                    head->unk00 = *key;
-                    head->unk08 = tail;
+                    head->key = *key;
+                    head->next = tail;
                 }
                 return 1;
             }
         }
     } else {
-        head->unk08 = table->sentinel;
-        head->unk00 = *key;
+        head->next = table->sentinel;
+        head->key = *key;
         --*(int*)&table->free;
     }
     return 1;

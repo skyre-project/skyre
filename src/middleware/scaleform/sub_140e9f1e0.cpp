@@ -10,20 +10,20 @@ namespace {
 struct Struct_140e9f1e0_a1 {
     unsigned int TextureWidth;                 // 00
     unsigned int TextureHeight;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int textureCount;                 // 08  src: GUESS (medium)
     int maxSlotHeight;                          // 0C  src: GUESS (low)
     int slotPadding;                          // 10  src: GUESS (low)
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float scaleU;                        // 14  src: GUESS (medium)
+    float scaleV;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x53C];
     void* image;                       // 558  src: GUESS (low)
-    unsigned int unk560;                // 560
-    unsigned int unk564;                // 564
+    unsigned int updateWidth;                // 560  src: GUESS (medium)
+    unsigned int updateHeight;                // 564  src: GUESS (medium)
     unsigned long long unk568;          // 568
     unsigned int unk570;                // 570
     unsigned char _pad_574[0x514];
-    unsigned char unkA88[0xD0];         // A88  src: SHAPE (embedded object: address only)
-    unsigned char unkB58[0x8];          // B58  src: SHAPE (embedded object: address only)
+    unsigned char slotQueue[0xD0];         // A88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bands[0x8];          // B58  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9f1e0_a1) == 0xB60, "Struct_140e9f1e0_a1 layout");
 }
@@ -31,9 +31,9 @@ static_assert(sizeof(Struct_140e9f1e0_a1) == 0xB60, "Struct_140e9f1e0_a1 layout"
 namespace {
 // Struct_140e9f1e0_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9f1e0_v27 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long storage;                    // 00  src: GUESS (medium)
+    long long itemCount;                    // 08  src: GUESS (medium)
+    long long capacity;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9f1e0_v27) == 0x18, "Struct_140e9f1e0_v27 layout");
 }
@@ -69,9 +69,9 @@ extern "C" long long sub_140e9f1e0(Struct_140e9f1e0_a1* self, unsigned texWidth 
         unk08 = maxNumTextures;
     self->TextureWidth = 1u << widthShift;
     self->TextureHeight = 1u << i;
-    self->unk08 = unk08;
-    self->unk14 = 1.0f / (float)(long long)(1u << widthShift);
-    self->unk18 = 1.0f / (float)(long long)(1u << i);
+    self->textureCount = unk08;
+    self->scaleU = 1.0f / (float)(long long)(1u << widthShift);
+    self->scaleV = 1.0f / (float)(long long)(1u << i);
     void* imageMem = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x48, &slotPadding);
     unsigned unk564 = texUpdHeight;
     unsigned unk560 = texUpdWidth;
@@ -84,11 +84,11 @@ extern "C" long long sub_140e9f1e0(Struct_140e9f1e0_a1* self, unsigned texWidth 
     if (unk558)
         GRefCountNTSImpl_Release(unk558);
     self->image = image;
-    self->unk560 = unk560;
-    self->unk564 = unk564;
+    self->updateWidth = unk560;
+    self->updateHeight = unk564;
     self->unk568 = 0;
     self->unk570 = 0;
-    char* unkA88 = (char*)&self->unkA88;
+    char* unkA88 = (char*)&self->slotQueue;
     GFxGlyphSlotQueue_Clear(unkA88);
     unsigned* d = (unsigned*)unkA88;
     unsigned savedMaxSlotHeight = maxSlotHeight;
@@ -100,17 +100,17 @@ extern "C" long long sub_140e9f1e0(Struct_140e9f1e0_a1* self, unsigned texWidth 
     d[3] = texWidth;
     d[5] = savedMaxSlotHeight;
     d[6] = result;
-    Struct_140e9f1e0_v27* unkB58 = (Struct_140e9f1e0_v27*)&self->unkB58;
-    if ((unsigned long long)unk10 > (unsigned long long)unkB58->unk10) {
-        result = ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, unkB58->unk00);
-        unkB58->unk10 = unk10;
+    Struct_140e9f1e0_v27* unkB58 = (Struct_140e9f1e0_v27*)&self->bands;
+    if ((unsigned long long)unk10 > (unsigned long long)unkB58->capacity) {
+        result = ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, unkB58->storage);
+        unkB58->capacity = unk10;
         if (unk10) {
             maxSlotHeight = 0xC3;
             result = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (long long*)unkB58, (unsigned long long)unk10 * 0x50, &maxSlotHeight);
             unk00 = result;
         }
-        unkB58->unk00 = unk00;
+        unkB58->storage = unk00;
     }
-    unkB58->unk08 = unk10;
+    unkB58->itemCount = unk10;
     return result;
 }

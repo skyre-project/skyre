@@ -10,8 +10,8 @@ namespace {
 // Struct_140765490_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140765490_it {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    char* unk08;                        // 08
+    unsigned int handle;                 // 04  src: GUESS (medium)
+    char* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140765490_it) == 0x10, "Struct_140765490_it layout");
 }
@@ -22,7 +22,7 @@ struct Opaque_140765490_base;
 namespace {
 // Struct_140765490_arrPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140765490_arrPtr {
-    void* unk00;  // 00
+    void* references;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140765490_arrPtr) == 0x8, "Struct_140765490_arrPtr layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140765490_handleSet: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140765490_handleSet {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -42,10 +42,10 @@ namespace {
 // Struct_140765490_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140765490_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* refs;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140765490_arr) == 0x20, "Struct_140765490_arr layout");
@@ -87,33 +87,33 @@ extern "C" int sub_140765490(Struct_140765490_handleSet* handleSet /* src: GUESS
     char* entries = (char*)handleSet->entries;
     char* end;
     if (entries) {
-        last = entries + ((unsigned long long)handleSet->unk04 << 4);
+        last = entries + ((unsigned long long)handleSet->capacity << 4);
         bool found = false;
         it = (Struct_140765490_it*)entries;
         do {
             if ((char*)it >= last) break;
-            if (it->unk08 != nullptr)
+            if (it->next != nullptr)
                 found = true;
             else
                 ++it;
         } while (!found);
-        end = entries + ((unsigned long long)handleSet->unk04 << 4);
+        end = entries + ((unsigned long long)handleSet->capacity << 4);
     } else {
         end = nullptr;
     }
 
     while ((char*)it != end) {
         {
-            unsigned handle = it->unk04;
+            unsigned handle = it->handle;
             RefHolder ref;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref.p);
             TESObjectREFR* r = (TESObjectREFR*)(ref.p);
             if (r) {
                 Opaque_140765490_base* base = (Opaque_140765490_base*)TESObjectREFR_GetTeleport((char*)r);
                 if (base && DoorTeleportData_GetTeleportCell((char*)base) && (*(unsigned char*)(((char*)DoorTeleportData_GetTeleportCell((char*)base)) + 0x40) & 1) != 0) {
-                    Struct_140765490_arr* arr = (Struct_140765490_arr*)arrPtr->unk00;
+                    Struct_140765490_arr* arr = (Struct_140765490_arr*)arrPtr->references;
                     unsigned idx = 0xffffffffu;
-                    int hi = arr->unk18;
+                    int hi = arr->count;
                     bool insert = true;
                     if (hi == 0) {
                         idx = 0;
@@ -124,7 +124,7 @@ extern "C" int sub_140765490(Struct_140765490_handleSet* handleSet /* src: GUESS
                             for (;;) {
                                 if (idx != 0xffffffffu) break;
                                 unsigned mid = ((hi - lo) >> 1) + lo;
-                                TESObjectREFR* other = (TESObjectREFR*)(((char**)arr->unk08)[mid]);
+                                TESObjectREFR* other = (TESObjectREFR*)(((char**)arr->refs)[mid]);
                                 PlayerCharacter* player = g_pPlayer;
                                 float d = r->GetDistanceSqFromReference(player, false, false);
                                 d -= other->GetDistanceSqFromReference(player, false, false);
@@ -151,17 +151,17 @@ extern "C" int sub_140765490(Struct_140765490_handleSet* handleSet /* src: GUESS
                         bool ok;
                         {
                             Functor f = {vtbl_1417efb40, (char*)arr};
-                            ok = BSTArrayBase_InsertUninitialized((unsigned*)&arr->unk18, &f, (char*)arr->unk08,
-                                                                  arr->unk10, idx, 8);
+                            ok = BSTArrayBase_InsertUninitialized((unsigned*)&arr->count, &f, (char*)arr->refs,
+                                                                  arr->capacity, idx, 8);
                         }
-                        if (ok) ((char**)arr->unk08)[idx] = (char*)r;
+                        if (ok) ((char**)arr->refs)[idx] = (char*)r;
                     }
                 }
             }
         }
         do {
             ++it;
-        } while ((char*)it < last && it->unk08 == nullptr);
+        } while ((char*)it < last && it->next == nullptr);
     }
     return 1;
 }

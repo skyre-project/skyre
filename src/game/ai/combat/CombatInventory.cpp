@@ -56,7 +56,7 @@ namespace {
 // Struct_140824f90_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140824f90_self_h {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68
+    unsigned char variations[0x8];  // 68  src: GUESS (medium)
 };
 }
 
@@ -252,15 +252,15 @@ namespace {
 struct Struct_140823cf0_self {
     unsigned char _pad_0[0x8];
     unsigned char inventoryArray[0xA8];          // 08  src: SHAPE (embedded object: address only)
-    long long unkB0;                    // B0
+    long long primaryItemArray;                    // B0  src: GUESS (low) (field of CombatInventory)
     unsigned char _pad_B8[0x8];
     unsigned int unkC0;  // C0
     unsigned char _pad_C4[0x4];
-    long long unkC8;  // C8
+    long long secondaryItemArray;  // C8  src: GUESS (low) (field of CombatInventory)
     unsigned char _pad_D0[0x8];
     unsigned int unkD8;  // D8
     unsigned char _pad_DC[0x14];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char itemDataMap[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_F8[0x20];
     unsigned char desiredEquipment[0x8];  // 118  src: SHAPE (embedded object: address only)
     unsigned char _pad_120[0x28];
@@ -768,7 +768,7 @@ namespace {
 // Struct_140825f10_spellList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140825f10_spellList {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140825f10_spellList) == 0x18, "Struct_140825f10_spellList layout");
 }
@@ -776,11 +776,11 @@ namespace {
 // Struct_140825f10_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140825f10_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x75];
-    void* unk90;  // 90
+    void* enchantment;  // 90  src: GUESS (medium)
     unsigned char _pad_98[0x105];
-    unsigned char unk19D;  // 19D
+    unsigned char weaponType;  // 19D  src: GUESS (medium)
     unsigned char _pad_19E[0x2];
 };
 static_assert(sizeof(Struct_140825f10_form) == 0x1A0, "Struct_140825f10_form layout");
@@ -789,7 +789,7 @@ namespace {
 // Struct_140825f10_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140825f10_actor {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long race;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140825f10_actor) == 0x48, "Struct_140825f10_actor layout");
 }
@@ -797,7 +797,7 @@ namespace {
 // Struct_140825f10_actorCopy: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140825f10_actorCopy {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long race;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140825f10_actorCopy) == 0x48, "Struct_140825f10_actorCopy layout");
 }
@@ -805,7 +805,7 @@ namespace {
 // Struct_140825f10_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140825f10_elem {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long itemForm;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140825f10_elem) == 0x18, "Struct_140825f10_elem layout");
 }
@@ -821,7 +821,7 @@ namespace {
 // Struct_140825f10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140825f10_entry {
     unsigned long long itemKey;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long extraLists;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140825f10_entry) == 0x10, "Struct_140825f10_entry layout");
 }
@@ -840,9 +840,9 @@ namespace {
 // Struct_140825f10_raceSpells: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140825f10_raceSpells {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long spells;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int spellCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140825f10_raceSpells) == 0x28, "Struct_140825f10_raceSpells layout");
@@ -1512,21 +1512,21 @@ void CombatInventory::Destruct_140823cf0() {
     BSTArray_NiPointer_dtor_2b480(&self->equippedItemArray);
     ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->currentEquipment);
     ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->desiredEquipment);
-    CombatInventoryItemDataMap_dtor(&self->unkF0);
+    CombatInventoryItemDataMap_dtor(&self->itemDataMap);
     // BSTArray at +0xc8: free storage only when non-empty, then reset its count
-    if (self->unkC8 != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->unkC8);
+    if (self->secondaryItemArray != 0) {
+        BSTArrayHeapAllocator_Deallocate(&self->secondaryItemArray);
         self->unkD8 = 0;
     }
     BSTArrayBase_dtor_e0ca0(&self->unkD8);
-    ((void (*)(void* obj /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&self->unkC8);
+    ((void (*)(void* obj /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&self->secondaryItemArray);
     // BSTArray at +0xb0: same pattern, count at +0xc0
-    if (self->unkB0 != 0) {
-        BSTArrayHeapAllocator_Deallocate(&self->unkB0);
+    if (self->primaryItemArray != 0) {
+        BSTArrayHeapAllocator_Deallocate(&self->primaryItemArray);
         self->unkC0 = 0;
     }
     BSTArrayBase_dtor_e0ca0(&self->unkC0);
-    ((void (*)(void* obj /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&self->unkB0);
+    ((void (*)(void* obj /* src: GUESS (low) */))BSTArrayHeapAllocator_dtor)(&self->primaryItemArray);
     CRT_EHVectorDestructorIterator(&self->inventoryArray, 0x18, 7, (void*)BSTArray_NiPointer_dtor_2b3e0);
 }
 
@@ -1910,7 +1910,7 @@ float CombatInventory::CalculateItemScore(TESObjectWEAP* self /* src: GUESS (hig
         return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)self, 7);
     case FormType::kShout: {
         int idx = TESShout_GetHighestVariation((TESShout*)self);  // src: GUESS (medium)
-        CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)(((Struct_140824f90_self_el*)((Struct_140824f90_self_h*)self)->unk68)[(intptr_t)idx].unk00), 5);
+        CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)(((Struct_140824f90_self_el*)((Struct_140824f90_self_h*)self)->variations)[(intptr_t)idx].unk00), 5);
         return CombatInventoryItemMagic_CalculateScore_2e9f0((CombatController*)ctxPtr->unk00, (MagicItem*)self, 8);
     }
     default:
@@ -2318,7 +2318,7 @@ void CombatInventory::UpdateInventory() {
         for (uint32_t i = 0; i < *pCount; ++i) {
             uint64_t arrBase = *((uint64_t*)pCount - 2);
             Struct_140825f10_elem* elem = (Struct_140825f10_elem*)*(uint64_t*)(arrBase + 8ULL * i);
-            uint64_t key = elem->unk10;
+            uint64_t key = elem->itemForm;
             BSTScatterTable_Insert_2a7e0(&set, &key, &key, &chosenActor);
         }
         pCount += 6;
@@ -2345,9 +2345,9 @@ void CombatInventory::UpdateInventory() {
         if (spellCount) {
             do {
                 --spellCount;
-                if (spellList->unk10) {
+                if (spellList->next) {
                     EmptyFunction_2bfe0(spellList, (void*)((uint64_t)spellList + 8));
-                    spellList->unk10 = 0;
+                    spellList->next = 0;
                 }
                 ++spellList;
             } while (spellCount);
@@ -2438,8 +2438,8 @@ void CombatInventory::UpdateInventory() {
                 int count = InventoryEntryData_GetCountDelta((char*)entry);
                 Struct_140825f10_form* form = (Struct_140825f10_form*)entry->object;
                 if (entry->unk08) {
-                    if (form->unk1A == 0x29 && form->unk19D == 8) {
-                        float maxTime = MagicItem_CalculateTotalGoldValue((void**)form->unk90, nullptr);
+                    if (form->formType == 0x29 && form->weaponType == 8) {
+                        float maxTime = MagicItem_CalculateTotalGoldValue((void**)form->enchantment, nullptr);
                         for (Struct_1408272b0* m = (Struct_1408272b0*)entry->unk08; m; m = (Struct_1408272b0*)m->unk08) {
                             if (!m->object)
                                 break;
@@ -2513,12 +2513,12 @@ void CombatInventory::UpdateInventory() {
     }
 
     uint32_t raceSpellIdx = 0;
-    Struct_140825f10_raceForm* raceForm = (Struct_140825f10_raceForm*)((Struct_140825f10_actor*)actor)->unk40;  // src: GUESS (low)
+    Struct_140825f10_raceForm* raceForm = (Struct_140825f10_raceForm*)((Struct_140825f10_actor*)actor)->race;  // src: GUESS (low)
     while (true) {
         Struct_140825f10_raceSpells* raceSpells = (Struct_140825f10_raceSpells*)raceForm->raceSpells;  // src: GUESS (low)
-        if (!raceSpells || raceSpellIdx >= raceSpells->unk20)
+        if (!raceSpells || raceSpellIdx >= raceSpells->spellCount)
             break;
-        uint64_t spell = *(uint64_t*)(raceSpells->unk10 + 8ULL * raceSpellIdx);
+        uint64_t spell = *(uint64_t*)(raceSpells->spells + 8ULL * raceSpellIdx);
         uint32_t h = 0;
         BSCRC32_CRC_8Bytes(&h, spell);
         if (entries2) {

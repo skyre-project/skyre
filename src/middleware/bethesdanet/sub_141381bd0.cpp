@@ -40,9 +40,9 @@ namespace {
 // Struct_141381bd0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141381bd0_a3 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x1E20];        // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk1E30[0x8];         // 1E30  src: SHAPE (embedded object: address only)
+    unsigned char status[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char errorCode[0x1E20];        // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char errorBody[0x8];         // 1E30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141381bd0_a3) == 0x1E38, "Struct_141381bd0_a3 layout");
 }
@@ -51,8 +51,8 @@ namespace {
 // Struct_141381bd0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141381bd0_v9 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x650];         // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk6D0[0x8];          // 6D0  src: SHAPE (embedded object: address only)
+    unsigned char result[0x650];         // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasResponse[0x8];          // 6D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141381bd0_v9) == 0x6D8, "Struct_141381bd0_v9 layout");
 }
@@ -122,9 +122,9 @@ struct FixedString512 {
 extern "C" void** sub_141381bd0(Struct_141381bd0_a1_2* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_141381bd0_a3* object /* src: GUESS (low) */) {
     bnet_SessionRequest_StoreErrorMessage(self, object);
     long long errorCode = bnet_ResultFromCoreError(
-        *(int*)&object->unk0C,
-        *(int*)&object->unk10,
-        *(unsigned long long*)&object->unk1E30);
+        *(int*)&object->status,
+        *(int*)&object->errorCode,
+        *(unsigned long long*)&object->errorBody);
 
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(self) + 0x20))((char*)self, out, errorCode);
@@ -137,7 +137,7 @@ extern "C" void** sub_141381bd0(Struct_141381bd0_a1_2* self /* src: GUESS (mediu
 
         *reinterpret_cast<long long*>(*(char**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->unk23028) + 0x298) = errorCode;
         Struct_141381bd0_v9* operation = (Struct_141381bd0_v9*)*(char**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->unk23028);
-        FixedString512* dst = reinterpret_cast<FixedString512*>((char*)&operation->unk80);
+        FixedString512* dst = reinterpret_cast<FixedString512*>((char*)&operation->result);
 
         dst->len = 0;
         dst->buf[0] = 0;
@@ -169,7 +169,7 @@ extern "C" void** sub_141381bd0(Struct_141381bd0_a1_2* self /* src: GUESS (mediu
         tmp.buf[0] = 0;
         tmp.end = tmp.begin;
 
-        *(char*)&operation->unk6D0 = 1;
+        *(char*)&operation->hasResponse = 1;
         void* answerOperation = *(void**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->unk23028);
         *(void**)&(*(unsigned char(*)[8])((Struct_141381bd0_a1_3*)self)->unk23028) = nullptr;
         out[0] = answerOperation;

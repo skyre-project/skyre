@@ -11,7 +11,7 @@ struct Struct_141378800_a1 {
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
     unsigned long long unk18;           // 18
-    unsigned char unk20[0x20420];       // 20  src: SHAPE (embedded object: address only)
+    unsigned char headerPairs[0x20420];       // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk20440[0x1E8];      // 20440  src: SHAPE (embedded object: address only)
     unsigned char unk20628[0x1E8];      // 20628  src: SHAPE (embedded object: address only)
     unsigned char unk20810[0x1E8];      // 20810  src: SHAPE (embedded object: address only)
@@ -29,7 +29,7 @@ struct Struct_141378800_a2 {
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
     unsigned long long unk18;           // 18
-    unsigned char unk20[0x20420];       // 20  src: SHAPE (embedded object: address only)
+    unsigned char headerPairs[0x20420];       // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk20440[0x1E8];      // 20440  src: SHAPE (embedded object: address only)
     unsigned char unk20628[0x1E8];      // 20628  src: SHAPE (embedded object: address only)
     unsigned char unk20810[0x1E8];      // 20810  src: SHAPE (embedded object: address only)
@@ -57,7 +57,7 @@ extern "C" void* sub_141378800(Struct_141378800_a1* dest /* src: GUESS (medium) 
     dest->unk10 = other->unk10;
     dest->unk18 = other->unk18;
     {
-        HdrCopy h((char*)&dest->unk20, (char*)&other->unk20);
+        HdrCopy h((char*)&dest->headerPairs, (char*)&other->headerPairs);
         SubCopy c0((char*)&dest->unk20440, (char*)&other->unk20440);
         SubCopy c1((char*)&dest->unk20628, (char*)&other->unk20628);
         SubCopy c2((char*)&dest->unk20810, (char*)&other->unk20810);

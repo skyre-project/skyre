@@ -13,7 +13,7 @@ namespace {
 // Struct_14051d2a0_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051d2a0_stream {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051d2a0_stream) == 0x11, "Struct_14051d2a0_stream layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14051d2a0_stream) == 0x11, "Struct_14051d2a0_stream 
 namespace {
 // Struct_14051d2a0_outHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051d2a0_outHolder {
-    void* unk00;  // 00
+    void* holder;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051d2a0_outHolder) == 0x8, "Struct_14051d2a0_outHolder layout");
 }
@@ -121,20 +121,20 @@ extern "C" void sub_14051d2a0(Struct_14051d2a0_outHolder* streamPtr /* src: GUES
     (void)unusedArg3;
     TagScope tag(0x6C);  // src: GUESS (low)
 
-    Struct_14051d2a0_stream* stream = (Struct_14051d2a0_stream*)streamPtr->unk00;  // src: GUESS (medium)
-    _m_prefetchw(&stream->unk10);
+    Struct_14051d2a0_stream* stream = (Struct_14051d2a0_stream*)streamPtr->holder;  // src: GUESS (medium)
+    _m_prefetchw(&stream->flags);
     signed __int32 v;  // src: GUESS (low)
     do {
-        v = *(volatile signed __int32*)&stream->unk10;
-    } while (v != _InterlockedCompareExchange((volatile long*)&stream->unk10, v | 0xE, v));
+        v = *(volatile signed __int32*)&stream->flags;
+    } while (v != _InterlockedCompareExchange((volatile long*)&stream->flags, v | 0xE, v));
 
     if ((*(unsigned int (**)(void*))(*(uintptr_t*)stream + 0x8))(stream) == 0) {
         void* readHolder = nullptr;  // src: GUESS (medium)
         size_t bytesRead = 0;  // src: GUESS (medium)
         unsigned int byteSize;  // src: GUESS (medium)
 
-        stream = (Struct_14051d2a0_stream*)streamPtr->unk00;
-        if ((stream->unk10 & 1) == 0) {
+        stream = (Struct_14051d2a0_stream*)streamPtr->holder;
+        if ((stream->flags & 1) == 0) {
             (*(unsigned int (**)(void*, void*, unsigned int, uint64_t*))(*(uintptr_t*)stream + 0x30))(
                 stream, &byteSize, 4, &bytesRead);
         }
@@ -142,8 +142,8 @@ extern "C" void sub_14051d2a0(Struct_14051d2a0_outHolder* streamPtr /* src: GUES
         BitArray* bits = new BitArray(byteSize * 8);  // src: GUESS (medium)
 
         void* dstBuf = (bits->wordCount <= 1u) ? (void*)&bits->dataPtr : (void*)bits->dataPtr;  // src: GUESS (medium)
-        stream = (Struct_14051d2a0_stream*)streamPtr->unk00;
-        if ((stream->unk10 & 1) != 0 ||
+        stream = (Struct_14051d2a0_stream*)streamPtr->holder;
+        if ((stream->flags & 1) != 0 ||
             (*(unsigned int (**)(void*, void*, unsigned int, uint64_t*))(*(uintptr_t*)stream + 0x30))(
                 stream, dstBuf, byteSize, &bytesRead) != 0 ||
             bytesRead != byteSize) {
@@ -152,8 +152,8 @@ extern "C" void sub_14051d2a0(Struct_14051d2a0_outHolder* streamPtr /* src: GUES
         }
 
         readHolder = new Holder(bits);
-        outHolder->unk00 = readHolder;
+        outHolder->holder = readHolder;
 
-        StreamGuard sg{*(char**)&streamPtr->unk00};  // src: GUESS (low)
+        StreamGuard sg{*(char**)&streamPtr->holder};  // src: GUESS (low)
     }
 }

@@ -11,8 +11,8 @@ struct Struct_141293b10_p {
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentVersion[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk58;           // 58
     unsigned int unk60;                 // 60
     unsigned char _pad_64[0xC];
@@ -46,8 +46,8 @@ extern "C" void* sub_141293b10(void* self /* src: GUESS (medium) */) {
     p->unk00 = BSPlatform_BSBNETFile_download_vftable;
     p->unk08 = 0;
     p->unk10 = 0;
-    BSPlatform_ContentId_ctor_5ac80(&p->unk18);
-    BSPlatform_ContentVersion_ctor((Rec*)&p->unk40, 0, 0, 0);
+    BSPlatform_ContentId_ctor_5ac80(&p->contentId);
+    BSPlatform_ContentVersion_ctor((Rec*)&p->contentVersion, 0, 0, 0);
     p->unk58 = 0;
     p->unk60 = 0;
     p->unk70 = 0;

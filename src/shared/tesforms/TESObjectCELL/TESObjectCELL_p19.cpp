@@ -29,7 +29,7 @@ namespace {
 // Struct_1402ca230_capacity: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1402ca230_capacity {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long roomNode;  // 10  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_1402ca230_room: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1402ca230_room {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long occluderList;  // 28  src: GUESS (low)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_1402ca230_plVar21: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402ca230_plVar21 {
     unsigned char _pad_0[0x128];
-    long long unk128;  // 128
+    long long multiBound;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ca230_plVar21) == 0x130, "Struct_1402ca230_plVar21 layout");
 }
@@ -54,12 +54,12 @@ namespace {
 // Struct_1402ca230_local_c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ca230_local_c8 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* buckets;                        // 10  src: GUESS (medium)
+    unsigned int count;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* scrapHeap;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ca230_local_c8) == 0x28, "Struct_1402ca230_local_c8 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1402ca230_plVar23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ca230_plVar23 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ca230_plVar23) == 0xC, "Struct_1402ca230_plVar23 layout");
 }
@@ -90,16 +90,16 @@ struct Opaque_1402ca230_nx;
 namespace {
 // Struct_1402ca230_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ca230_chain {
-    long long unk00;  // 00
+    long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long occlusionPlane;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ca230_chain) == 0x18, "Struct_1402ca230_chain layout");
 }
 namespace {
 // Struct_1402ca230_pe: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ca230_pe {
-    long long unk00;                    // 00
+    long long next;                    // 00  src: GUESS (medium)
     unsigned int entryKey;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -202,11 +202,11 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
             long long* queuedTask = 0;
             char gatherMap[0x30];
             *(void**)gatherMap = vtbl_141824590;
-            ((Struct_1402ca230_local_c8*)gatherMap)->unk08 = 0x25;
+            ((Struct_1402ca230_local_c8*)gatherMap)->bucketCount = 0x25;
             Opaque_1402ca230_data* data = (Opaque_1402ca230_data*)heap->Allocate(0x128, 8);
-            ((Struct_1402ca230_local_c8*)gatherMap)->unk10 = data;
-            ((Struct_1402ca230_local_c8*)gatherMap)->unk18 = 0;
-            ((Struct_1402ca230_local_c8*)gatherMap)->unk20 = heap;  // the scrap heap the map frees through (dtor sub_1402d0cf0)
+            ((Struct_1402ca230_local_c8*)gatherMap)->buckets = data;
+            ((Struct_1402ca230_local_c8*)gatherMap)->count = 0;
+            ((Struct_1402ca230_local_c8*)gatherMap)->scrapHeap = heap;  // the scrap heap the map frees through (dtor sub_1402d0cf0)
             for (int z = 0; z < 0x128; ++z) ((char*)data)[z] = 0;
 
             TESObjectREFR* multiboundRef = ExtraDataList_GetMultiBoundRef((long long*)&targetRef->extraList);
@@ -265,7 +265,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                 long long* heldRoom = 0;
                 long long* handleSlot = roomEntry + 1;
                 unsigned roomHandle = *handleSlot;
-                Struct_1402ca230_plVar21* roomNode = (Struct_1402ca230_plVar21*)((Struct_1402ca230_capacity*)roomEntry)->unk10;
+                Struct_1402ca230_plVar21* roomNode = (Struct_1402ca230_plVar21*)((Struct_1402ca230_capacity*)roomEntry)->roomNode;
                 if ((long long*)roomNode != 0) {
                     _InterlockedExchangeAdd((long*)((long long*)roomNode + 1), 1);
                     heldRoom = (long long*)roomNode;
@@ -276,12 +276,12 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                     unsigned boundKey = *handleSlot;
                     int hashIndex = ((int (*)(long long*, unsigned int*))(*(NiTMapBase_vtbl**)multiboundMap)->KeyToHashIndex)((long long*)multiboundMap, &boundKey);
                     unsigned scanIndex = hashIndex + 1;
-                    if (scanIndex < multiboundMap->unk08) {
+                    if (scanIndex < multiboundMap->bucketCount) {
                         do {
                             roomEntry = ((long long**)(*(long long*)&((NiTObjectArray*)multiboundMap)->_capacity))[(unsigned long long)scanIndex];
                             if (roomEntry != 0) break;
                             scanIndex = scanIndex + 1;
-                        } while (scanIndex < multiboundMap->unk08);
+                        } while (scanIndex < multiboundMap->bucketCount);
                     }
                     if (roomEntry != 0 && ((long long**)(*(long long*)&((NiTObjectArray*)multiboundMap)->_capacity))[(unsigned long long)scanIndex] == 0) roomEntry = 0;
                 }
@@ -294,8 +294,8 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                     unsigned lookupHandle = roomHandle;
                     unsigned hidx = ((unsigned int (*)(char*, unsigned int*))(*(NiTMapBase_vtbl**)gatherMap)->KeyToHashIndex)(gatherMap, &lookupHandle);
                     bool found = false;
-                    for (Struct_1402ca230_pe* pe = (Struct_1402ca230_pe*)((long long**)(((Struct_1402ca230_local_c8*)gatherMap)->unk10))[(unsigned long long)hidx];
-                         pe != 0; pe = (Struct_1402ca230_pe*)pe->unk00) {
+                    for (Struct_1402ca230_pe* pe = (Struct_1402ca230_pe*)((long long**)(((Struct_1402ca230_local_c8*)gatherMap)->buckets))[(unsigned long long)hidx];
+                         pe != 0; pe = (Struct_1402ca230_pe*)pe->next) {
                         unsigned entryKey = pe->entryKey;
                         unsigned probeKey = boundHandle;
                         char cv = ((char (*)(char*, unsigned int*, unsigned int*))(*(const BSMapBase_vtbl**)gatherMap)->IsKeysEqual)(gatherMap, &probeKey, &entryKey);
@@ -311,7 +311,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                             relNi1(heldRoom);
                             goto afterSlot;
                         }
-                        long long lVar11b = roomNode->unk128;
+                        long long lVar11b = roomNode->multiBound;
                         if (lVar11b != 0) {
                             if (allowAsync == 0 && TESObjectREFR_QBoundInsideMultibound(targetRef, lVar11b) != 0) {
                                 unsigned roomKey = boundHandle;
@@ -396,15 +396,15 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                 long long* room = (long long*)TESObjectCELL_GetPortalGraph((long long)this);
                 savedMap = room;
                 targetObject = originalNode;
-                Struct_1402ca230_chain* chain = (Struct_1402ca230_chain*)((Struct_1402ca230_room*)room)->unk28;
+                Struct_1402ca230_chain* chain = (Struct_1402ca230_chain*)((Struct_1402ca230_room*)room)->occluderList;
                 bool multipleHits = false, bVar5 = false;
                 TESObjectCELL* plVar13b = 0;
                 if (chain == 0) {
                     goto defaultRoom;
                 } else {
                     do {
-                        Opaque_1402ca230_nx* nx = (Opaque_1402ca230_nx*)chain->unk00;
-                        TESObjectCELL* entry = (TESObjectCELL*)chain->unk10;
+                        Opaque_1402ca230_nx* nx = (Opaque_1402ca230_nx*)chain->next;
+                        TESObjectCELL* entry = (TESObjectCELL*)chain->occlusionPlane;
                         char cv = BSOcclusionPlane_TestIntersection((long long*)entry, (long long)&targetObject->worldBound);
                         if (cv != 0) {
                             if (bVar5) {

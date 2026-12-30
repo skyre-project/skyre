@@ -5,7 +5,7 @@ namespace {
 // Struct_140212160_left: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140212160_left {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int keyCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140212160_left) == 0x400, "Struct_140212160_left layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140212160_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140212160_node {
     unsigned char _pad_0[0x1F0];
-    long long unk1F0;  // 1F0
+    long long firstChild;  // 1F0  src: GUESS (medium)
     unsigned char _pad_1F8[0x204];
     unsigned int splitCount;  // 3FC  src: GUESS (low)
 };
@@ -35,7 +35,7 @@ namespace {
 // Struct_140212160_left_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140212160_left_a {
     unsigned char _pad_0[0x1F0];
-    long long unk1F0[1];  // 1F0
+    long long children[1];  // 1F0  src: GUESS (medium)
 };
 }
 
@@ -43,7 +43,7 @@ namespace {
 // Struct_140212160_node_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140212160_node_a {
     unsigned char _pad_0[0x1F0];
-    long long unk1F0[1];  // 1F0
+    long long children[1];  // 1F0  src: GUESS (medium)
 };
 }
 
@@ -53,7 +53,7 @@ extern "C" char sub_140212160(Struct_140212160_left* left /* src: GUESS (medium)
                               unsigned parentIdx /* src: GUESS (medium) */) {
     long long childVal = child;  // src: GUESS (low)
     s64* keyPtr = key;  // src: GUESS (low)
-    long long leftCount = left->unk3FC;  // src: GUESS (medium)
+    long long leftCount = left->keyCount;  // src: GUESS (medium)
     if ((unsigned)leftCount < 0x3e) {
         unsigned splitCount = (unsigned)(leftCount + 0x3e) >> 1;  // src: GUESS (low)
         long long keepCount = 0x3e - splitCount;  // src: GUESS (low)
@@ -80,11 +80,11 @@ extern "C" char sub_140212160(Struct_140212160_left* left /* src: GUESS (medium)
     l7:
         long long newLeftCount = (unsigned)(leftCount + 1);  // src: GUESS (low)
         leftCountPlus1 = leftCount + 1;
-        ((Struct_140212160_left_a*)left)->unk1F0[newLeftCount] = node->unk1F0;
+        ((Struct_140212160_left_a*)left)->children[newLeftCount] = node->firstChild;
         if ((unsigned)lastIdx >= pos) {
             if ((int)lastIdx == (int)pos) {
                 *parentSlot = *key;
-                node->unk1F0 = child;
+                node->firstChild = child;
                 BTreeNode_CopyKeysAndChildren((char*)left, newLeftCount, (char*)node, 0, keepCount - 1);
                 ++splitCount;
                 startPos = 0;
@@ -93,12 +93,12 @@ extern "C" char sub_140212160(Struct_140212160_left* left /* src: GUESS (medium)
                 newNodeCount = keepCount + leftCount;
             } else {
                 crt_memcpy_s_0c240(parentSlot, 8, &((long long*)node)[lastIdx], 8);
-                node->unk1F0 = ((Struct_140212160_node_a*)node)->unk1F0[keepCount];
+                node->firstChild = ((Struct_140212160_node_a*)node)->children[keepCount];
                 BTreeNode_CopyKeysAndChildren((char*)left, leftCountPlus1, (char*)node, 0, pos);
                 insertPos = leftCountPlus1 + pos;
                 ((long long*)left)[insertPos] = *keyPtr;
                 insertPos = (unsigned)(insertPos + 1);
-                ((Struct_140212160_left_a*)left)->unk1F0[(unsigned)insertPos] = childVal;
+                ((Struct_140212160_left_a*)left)->children[(unsigned)insertPos] = childVal;
                 BTreeNode_CopyKeysAndChildren((char*)left, insertPos, (char*)node, pos, lastIdx - pos);
                 endPos = 0x3e - splitCount;
                 moveLen = (unsigned)(leftCount + 0x3e) >> 1;
@@ -114,7 +114,7 @@ extern "C" char sub_140212160(Struct_140212160_left* left /* src: GUESS (medium)
                 *parentSlot = *nodeSlot;
             l13:
                 endPos = pos;
-                node->unk1F0 = ((Struct_140212160_node_a*)node)->unk1F0[keepCount];
+                node->firstChild = ((Struct_140212160_node_a*)node)->children[keepCount];
                 long long shift = pos - (unsigned)keepCount;  // src: GUESS (low)
                 sub_140210b70((char*)node, 0, keepCount, pos - (unsigned)keepCount);
                 startPos = (unsigned)(shift + 1);
@@ -122,11 +122,11 @@ extern "C" char sub_140212160(Struct_140212160_left* left /* src: GUESS (medium)
                 moveLen = 0x3e - pos;
                 ((long long*)node)[shift] = *keyPtr;
                 newNodeCount = keepCount + leftCount;
-                ((Struct_140212160_node_a*)node)->unk1F0[startPos] = childVal;
+                ((Struct_140212160_node_a*)node)->children[startPos] = childVal;
             l17:
                 sub_140210b70((char*)node, startPos, endPos, moveLen);
                 node->splitCount = splitCount;
-                left->unk3FC = newNodeCount;
+                left->keyCount = newNodeCount;
                 return 1;
             }
             *parentSlot = 0;

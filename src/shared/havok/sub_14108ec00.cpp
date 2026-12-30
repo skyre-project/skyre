@@ -12,16 +12,16 @@ namespace {
 struct Struct_14108ec00_self {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* phantom;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    unsigned char unk30[0x10];          // 30
-    unsigned char unk40[0x10];          // 40
-    unsigned char unk50[0x10];          // 50
-    unsigned char unk60[0x10];          // 60
+    unsigned char aabbMin[0x10];          // 30  src: GUESS (medium)
+    unsigned char aabbMax[0x10];          // 40  src: GUESS (medium)
+    unsigned char centerOffset[0x10];          // 50  src: GUESS (medium)
+    unsigned char lastPosition[0x10];          // 60  src: GUESS (medium)
     float thresh;                        // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
-    char unk78;                         // 78
-    char unk79;                         // 79
+    char isDeactivated;                         // 78  src: GUESS (low)
+    char useHalfThreshold;                         // 79  src: GUESS (low)
     unsigned char _pad_7A[0x6];
 };
 static_assert(sizeof(Struct_14108ec00_self) == 0x80, "Struct_14108ec00_self layout");
@@ -32,7 +32,7 @@ namespace {
 struct Struct_14108ec00_target3 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x138];
-    unsigned int unk140;  // 140
+    unsigned int headingOctant;  // 140  src: GUESS (medium)
     unsigned char _pad_144[0x9D];
     char unk1E1;  // 1E1
     unsigned char _pad_1E2[0x6];
@@ -141,16 +141,16 @@ extern "C" void sub_14108ec00(Struct_14108ec00_self* self, const __m128* pos /* 
     hkRotation_set((float*)xf, quat);
 
     __m128 disp;  // src: GUESS (medium)
-    hkVector4_setTransformedPos_a71c0(&disp, xf, (const __m128*)&self->unk50);
+    hkVector4_setTransformedPos_a71c0(&disp, xf, (const __m128*)&self->centerOffset);
 
     // Two candidate positions: offsets +0x30 and +0x40 shifted by disp.
     __m128 posPair[2];  // src: GUESS (medium)
-    __m128 newPos = _mm_add_ps((*(__m128*)&self->unk30), disp);  // src: GUESS (medium)
+    __m128 newPos = _mm_add_ps((*(__m128*)&self->aabbMin), disp);  // src: GUESS (medium)
     posPair[0] = newPos;
-    posPair[1] = _mm_add_ps((*(__m128*)&self->unk40), disp);
+    posPair[1] = _mm_add_ps((*(__m128*)&self->aabbMax), disp);
 
     __m128 curPos;  // src: GUESS (medium)
-    hkpAabbPhantom* target = (hkpAabbPhantom*)self->unk10;  // src: GUESS (medium) (the same pointer is handed to setAabb below)
+    hkpAabbPhantom* target = (hkpAabbPhantom*)self->phantom;  // src: GUESS (medium) (the same pointer is handed to setAabb below)
     if (target) {
         ahkpWorld* lockOwner = (*(ahkpWorld * (**)(char*))((uintptr_t)self->unk00 + 0x140))((char*)self);  // src: GUESS (medium) (slot 0x28 = GetWorld, as bhkRigidBody's)
         ReadLockGuard guard((char*)lockOwner);
@@ -165,7 +165,7 @@ extern "C" void sub_14108ec00(Struct_14108ec00_self* self, const __m128* pos /* 
         return;
     }
 
-    hkpAabbPhantom* target2 = (hkpAabbPhantom*)self->unk10;  // src: GUESS (medium)
+    hkpAabbPhantom* target2 = (hkpAabbPhantom*)self->phantom;  // src: GUESS (medium)
     if (!target2) {
         return;
     }
@@ -176,12 +176,12 @@ extern "C" void sub_14108ec00(Struct_14108ec00_self* self, const __m128* pos /* 
         hkpAabbPhantom_setAabb(target2, posPair);
     }
 
-    Struct_14108ec00_target3* target3 = (Struct_14108ec00_target3*)self->unk10;  // src: GUESS (medium)
+    Struct_14108ec00_target3* target3 = (Struct_14108ec00_target3*)self->phantom;  // src: GUESS (medium)
     if (!target3) {
         return;
     }
 
-    unsigned int oldOct = target3->unk140;  // src: GUESS (medium)
+    unsigned int oldOct = target3->headingOctant;  // src: GUESS (medium)
     float twoPi = kFloat_6p283185;  // src: GUESS (medium)
     if (angle > twoPi) {
         angle = fmodf(angle, twoPi);
@@ -190,9 +190,9 @@ extern "C" void sub_14108ec00(Struct_14108ec00_self* self, const __m128* pos /* 
     }
 
     unsigned int newOct = (unsigned int)(int)((angle + kFloat_0p3926991) * kFloat_1p273239);  // src: GUESS (medium)
-    target3->unk140 = newOct;
+    target3->headingOctant = newOct;
     if (newOct > 7) {
-        target3->unk140 = octant;
+        target3->headingOctant = octant;
     } else {
         octant = newOct;
     }
@@ -200,11 +200,11 @@ extern "C" void sub_14108ec00(Struct_14108ec00_self* self, const __m128* pos /* 
     // Skip the position update if the octant is unchanged and the move is within threshold.
     if (oldOct == octant) {
         float thresh = self->thresh;  // src: GUESS (medium)
-        if (self->unk79 != 0) {
+        if (self->useHalfThreshold != 0) {
             thresh *= 0.5f;
         }
         if (thresh > 0.0f) {
-            __m128 d = _mm_sub_ps(*pos, (*(__m128*)&self->unk60));  // src: GUESS (medium)
+            __m128 d = _mm_sub_ps(*pos, (*(__m128*)&self->lastPosition));  // src: GUESS (medium)
             __m128 squaredDelta = _mm_mul_ps(d, d);  // src: GUESS (medium)
             __m128 partialSum = _mm_add_ss(_mm_shuffle_ps(squaredDelta, squaredDelta, 0x55), squaredDelta);  // src: GUESS (medium)
             __m128 distSq = _mm_add_ss(_mm_shuffle_ps(squaredDelta, squaredDelta, 0xAA), partialSum);  // src: GUESS (medium)
@@ -216,9 +216,9 @@ extern "C" void sub_14108ec00(Struct_14108ec00_self* self, const __m128* pos /* 
         }
     }
 
-    (*(__m128*)&self->unk60) = *pos;
-    if (self->unk78 == 0) {
-        Struct_14108ec00_target3* t = (Struct_14108ec00_target3*)self->unk10;  // src: GUESS (medium)
+    (*(__m128*)&self->lastPosition) = *pos;
+    if (self->isDeactivated == 0) {
+        Struct_14108ec00_target3* t = (Struct_14108ec00_target3*)self->phantom;  // src: GUESS (medium)
         if (t->unk1E1 == 0) {
             (*(void (**)(char*))((uintptr_t)target3->unk00 + 0x78))((char*)target3);
         }

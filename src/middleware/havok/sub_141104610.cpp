@@ -7,19 +7,19 @@ namespace {
 // Struct_141104610_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141104610_b {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     long long sendFunc;                    // 18  src: GUESS (low)
-    long long unk20;                    // 20
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    long long unk30;                    // 30
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    long long unk40;                    // 40
-    unsigned char unk48[0x18];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x18];          // 60  src: SHAPE (embedded object: address only)
+    long long references;                    // 20  src: GUESS (low)
+    unsigned int referenceCount;                 // 28  src: GUESS (low)
+    unsigned int referenceCapacity;                 // 2C  src: GUESS (low)
+    long long entries;                    // 30  src: GUESS (low)
+    unsigned int entryCount;                 // 38  src: GUESS (low)
+    unsigned int entryCapacity;                 // 3C  src: GUESS (low)
+    long long ownedReference;                    // 40  src: GUESS (low)
+    unsigned char primaryMap[0x18];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondaryMap[0x18];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk78;                // 78
     unsigned char _pad_79[0x7];
 };
@@ -31,19 +31,19 @@ extern "C" char DAT_141a97e80[];
 
 extern "C" void* sub_141104610(Struct_141104610_b* self /* src: GUESS (medium) */, long long sendFunc /* name src: FO4_PDB */) {
     Struct_141104610_b* b = self;
-    b->unk08 = 0x1FFFF;
+    b->memSizeAndFlags = 0x1FFFF;
     b->sendFunc = sendFunc;
     b->unk00 = hkbBehaviorClient_vftable;
     b->unk10 = hkbBehaviorClient_vftable_10;
-    b->unk20 = 0;
-    b->unk28 = 0;
-    b->unk2C = 0x80000000u;
-    b->unk30 = 0;
-    b->unk38 = 0;
-    b->unk3C = 0x80000000u;
-    b->unk40 = 0;
-    hkCachedHashMap_ctor_b5560((void**)&b->unk48);
-    hkCachedHashMap_ctor_b5560((void**)&b->unk60);
+    b->references = 0;
+    b->referenceCount = 0;
+    b->referenceCapacity = 0x80000000u;
+    b->entries = 0;
+    b->entryCount = 0;
+    b->entryCapacity = 0x80000000u;
+    b->ownedReference = 0;
+    hkCachedHashMap_ctor_b5560((void**)&b->primaryMap);
+    hkCachedHashMap_ctor_b5560((void**)&b->secondaryMap);
     b->unk78 = 0;
     return self;
 }

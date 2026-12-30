@@ -52,7 +52,7 @@ namespace {
 // Struct_140952080_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140952080_v9 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* userEvent;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140952080_v9) == 0x20, "Struct_140952080_v9 layout");
 }
@@ -70,9 +70,9 @@ namespace {
 // Struct_140952080_v8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140952080_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refHandle;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long updatedForm;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140952080_v8) == 0x20, "Struct_140952080_v8 layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140952080_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140952080_v5 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long eventName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140952080_v5) == 0x18, "Struct_140952080_v5 layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_140952080_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140952080_v19 {
     unsigned char _pad_0[0x12];
-    unsigned char unk12;  // 12
+    unsigned char wordFlags;  // 12  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140952080_v19) == 0x13, "Struct_140952080_v19 layout");
 }
@@ -105,9 +105,9 @@ namespace {
 // Struct_140952080_cb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140952080_cb {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* menu;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140952080_cb) == 0x18, "Struct_140952080_cb layout");
 }
@@ -116,12 +116,12 @@ namespace {
 // Struct_140952080_v33: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140952080_v33 {
     void* movie;                        // 00  src: GUESS (low)
-    unsigned char unk08[0x18];          // 08
-    void* unk20;                        // 20
+    unsigned char listRoot[0x18];          // 08  src: GUESS (medium)
+    void* entryList;                        // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0xC];
-    unsigned char unk38[0x10];          // 38
-    unsigned char unk48[0x8];           // 48
+    unsigned char items[0x10];          // 38  src: GUESS (medium)
+    unsigned char itemCount[0x8];           // 48  src: GUESS (medium)
     unsigned char unk50;                // 50
     unsigned char _pad_51[0x7];
 };
@@ -624,13 +624,13 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                 movie = (GRefCountImplCore*)this->uiMovie;
             }
             newItemList->movie = movie;
-            GFxVal_140952080* unk08 = (GFxVal_140952080*)&newItemList->unk08;
+            GFxVal_140952080* unk08 = (GFxVal_140952080*)&newItemList->listRoot;
             unk08->p0 = nullptr;
             unk08->type = 0;
-            newItemList->unk20 = nullptr;
+            newItemList->entryList = nullptr;
             newItemList->unk28 = 0;
-            BSTArrayHeapAllocator_ctor((char*)&newItemList->unk38);
-            BSTArrayBase_ctor((char*)&newItemList->unk48);
+            BSTArrayHeapAllocator_ctor((char*)&newItemList->items);
+            BSTArrayBase_ctor((char*)&newItemList->itemCount);
             newItemList->unk50 = 0;
 
             GFxVal_140952080 oldEntryList;
@@ -650,7 +650,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                     GFxValue_ObjectInterface_ObjectAddRef(listObject, (char*)unk08, (int*)unk08->val);
                 }
             }
-            GFxValue_ObjectInterface_GetMember((void**)listValue.p0, (VObj*)listValue.val, "entryList", (char*)&newItemList->unk20, (listValue.type & 0x8F) == 8);
+            GFxValue_ObjectInterface_GetMember((void**)listValue.p0, (VObj*)listValue.val, "entryList", (char*)&newItemList->entryList, (listValue.type & 0x8F) == 8);
             if ((oldEntryList.type >> 6) & 1) {
                 GFxValue_ObjectInterface_ObjectRelease(oldEntryList.p0, (char*)&oldEntryList, (int*)oldEntryList.val);
             }
@@ -737,7 +737,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         Struct_140952080_v9* eventInfo = (Struct_140952080_v9*)*(char**)&message->data;
         if (!eventInfo)
             break;
-        Opaque_140952080_v10* unk18 = (Opaque_140952080_v10*)eventInfo->unk18;
+        Opaque_140952080_v10* unk18 = (Opaque_140952080_v10*)eventInfo->userEvent;
         UserEvents* strHolder = g_pUserEvents;
         if (unk18 == (void*)strHolder->yButton.data) {
             MagicFavoriteEntry* selectedItem = (MagicFavoriteEntry*)MagicItemList_GetSelectedItem((char*)this->itemList);
@@ -766,7 +766,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                         do {
                             Struct_140952080_v19* variant = (Struct_140952080_v19*)*cursor;
                             if (((bool (*)(char*))(*(const GFxMovieView_vtbl**)variant)->Invoke)((char*)variant) &&  // class: GUESS (confidence: medium) (read, not recorded)
-                                (variant->unk12 & 1) == 0) {
+                                (variant->wordFlags & 1) == 0) {
                                 hasKnownVariant = true;
                             }
                             cursor += 3;
@@ -798,18 +798,18 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
 
                                 Struct_140952080_cb* cb = (Struct_140952080_cb*)MemoryManager_Allocate_0b9f0(0x18);
                                 if (cb) {
-                                    cb->unk08 = 0;
+                                    cb->refCount = 0;
                                     cb->unk00 = vtbl_14197a868;
-                                    cb->unk10 = this;
+                                    cb->menu = this;
                                 } else {
                                     cb = nullptr;
                                 }
                                 if (cb)
-                                    _InterlockedIncrement((volatile long*)&cb->unk08);
+                                    _InterlockedIncrement((volatile long*)&cb->refCount);
 
                                 MessageBoxMenu_Create_62940((const char**)&str, (char**)&cb, false, 0x19, 0xa, arr);
 
-                                if (cb && _InterlockedExchangeAdd((volatile long*)&cb->unk08, -1) == 1) {
+                                if (cb && _InterlockedExchangeAdd((volatile long*)&cb->refCount, -1) == 1) {
                                     ((PolymorphicObject*)cb)->DeletingDtor(1);
                                 }
                                 BSTArray_BSString_dtor(arr);
@@ -885,7 +885,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
     }
     case 8: {
         Struct_140952080_v8* updateInfo = (Struct_140952080_v8*)*(char**)&message->data;
-        if (updateInfo && updateInfo->unk10 == hPlayer && updateInfo->unk18 == 0) {
+        if (updateInfo && updateInfo->refHandle == hPlayer && updateInfo->updatedForm == 0) {
             this->RebuildAddSpellList();
             this->UpdatePlayerInfo();
         }
@@ -895,7 +895,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         char* uiMessageInfo = (char*)message->data;
         if (!uiMessageInfo)
             break;
-        uint64_t eventName = ((Struct_140952080_v5*)uiMessageInfo)->unk10;
+        uint64_t eventName = ((Struct_140952080_v5*)uiMessageInfo)->eventName;
         if (eventName == g_strFavorites_2) {
             this->SelectCategory(0.0, uiMessageInfo + 0x18);
         } else if (eventName == g_strAll_4) {

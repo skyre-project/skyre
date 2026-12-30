@@ -16,7 +16,7 @@ namespace {
 // Struct_140adac20_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140adac20_d {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char isOwned;  // 08  src: GUESS (medium)
 };
 }
 
@@ -24,10 +24,10 @@ namespace {
 // Struct_140adac20_unk140: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140adac20_unk140 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    char* ownedBuffers;                        // 08  src: GUESS (medium)
+    char* localArrays;                        // 10  src: GUESS (medium)
+    void* criticalSection;                        // 18  src: GUESS (medium)
+    int entryCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140adac20_unk140) == 0x28, "Struct_140adac20_unk140 layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_140adac20_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140adac20_tls {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* heap;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140adac20_tls) == 0x60, "Struct_140adac20_tls layout");
 }
@@ -56,39 +56,39 @@ __forceinline void MMFree(void* p, unsigned int n) {
 }
 
 extern "C" __int64 sub_140adac20(Struct_140ad9980* self /* src: GUESS (high) */) {
-    if (((Struct_140adac20_unk140*)self->unk140)->unk20 > 0) {
+    if (((Struct_140adac20_unk140*)self->unk140)->entryCount > 0) {
         int i = 0;
         do {
-            hkLocalArray_void_dtor_d1920((char*)&((Struct_hkLifoAllocator_cur_el_9*)(((Struct_140adac20_unk140*)self->unk140)->unk10))[(__int64)i]);
+            hkLocalArray_void_dtor_d1920((char*)&((Struct_hkLifoAllocator_cur_el_9*)(((Struct_140adac20_unk140*)self->unk140)->localArrays))[(__int64)i]);
             ++i;
-        } while (i < ((Struct_140adac20_unk140*)self->unk140)->unk20);
+        } while (i < ((Struct_140adac20_unk140*)self->unk140)->entryCount);
 
-        MMFree(((Struct_140adac20_unk140*)self->unk140)->unk10,
-               ((Struct_140adac20_unk140*)self->unk140)->unk20 << 7);
+        MMFree(((Struct_140adac20_unk140*)self->unk140)->localArrays,
+               ((Struct_140adac20_unk140*)self->unk140)->entryCount << 7);
 
         int j = 0;
-        if (((Struct_140adac20_unk140*)self->unk140)->unk20 > 0) {
+        if (((Struct_140adac20_unk140*)self->unk140)->entryCount > 0) {
             __int64 off = 0;
             do {
-                char* d = ((Struct_140adac20_unk140*)self->unk140)->unk08;
-                if (*(char*)&((Struct_140adac20_d*)((char*)d + off))->unk08) {
+                char* d = ((Struct_140adac20_unk140*)self->unk140)->ownedBuffers;
+                if (*(char*)&((Struct_140adac20_d*)((char*)d + off))->isOwned) {
                     void* q = *(void**)(off + (__int64)d);
                     Struct_140adac20_tls* tls = (Struct_140adac20_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    hkMemoryAllocator_SizedHeaderFree(tls->unk58, q);
+                    hkMemoryAllocator_SizedHeaderFree(tls->heap, q);
                 }
                 ++j;
                 off += 0x10;
-            } while (j < ((Struct_140adac20_unk140*)self->unk140)->unk20);
+            } while (j < ((Struct_140adac20_unk140*)self->unk140)->entryCount);
         }
 
-        MMFree(((Struct_140adac20_unk140*)self->unk140)->unk08,
-               ((Struct_140adac20_unk140*)self->unk140)->unk20 << 4);
+        MMFree(((Struct_140adac20_unk140*)self->unk140)->ownedBuffers,
+               ((Struct_140adac20_unk140*)self->unk140)->entryCount << 4);
 
         MMFree(*(void**)self->unk140,
-               ((Struct_140adac20_unk140*)self->unk140)->unk20 * 0x50);
+               ((Struct_140adac20_unk140*)self->unk140)->entryCount * 0x50);
     }
 
-    void* cs = ((Struct_140adac20_unk140*)self->unk140)->unk18;
+    void* cs = ((Struct_140adac20_unk140*)self->unk140)->criticalSection;
     if (cs) {
         DeleteCriticalSection(cs);
         MMFree(cs, 0x28);

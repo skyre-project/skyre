@@ -5,7 +5,7 @@ namespace {
 // Struct_1404f6940_rec_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404f6940_rec_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char location[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f6940_rec_2) == 0x18, "Struct_1404f6940_rec_2 layout");
 }
@@ -22,10 +22,10 @@ static_assert(sizeof(Struct_1404f6940_unk00_el) == 0x50, "Struct_1404f6940_unk00
 namespace {
 // Struct_1404f6940_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1404f6940_rec {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned int unk0C;                 // 0C
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
+    unsigned int distance;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x2B];
     unsigned char unk3B;  // 3B
     unsigned char _pad_3C[0x4];
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1404f6940_rec) == 0x50, "Struct_1404f6940_rec layout
 namespace {
 // Struct_1404f6940_recordArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f6940_recordArray {
-    Struct_1404f6940_unk00_el* unk00;  // 00
+    Struct_1404f6940_unk00_el* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f6940_recordArray) == 0x8, "Struct_1404f6940_recordArray layout");
 }
@@ -54,14 +54,14 @@ extern "C" float DAT_14331c460;
 extern "C" void sub_1404f6940(Struct_1404f6940_recordArray* recordArray /* src: GUESS (medium) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (count) {
         unsigned int remaining = count;  // src: GUESS (medium)
-        Struct_1404f6940_rec* rec = (Struct_1404f6940_rec*)(recordArray->unk00)[startIndex].unk00;  // src: GUESS (medium)
+        Struct_1404f6940_rec* rec = (Struct_1404f6940_rec*)(recordArray->entries)[startIndex].unk00;  // src: GUESS (medium)
         do {
-            rec->unk00 = NiPoint3_ZERO;
-            rec->unk04 = g_HighProcessData_ctor_float;
-            rec->unk08 = g_HighProcessData_ctor_float_2;
+            rec->x = NiPoint3_ZERO;
+            rec->y = g_HighProcessData_ctor_float;
+            rec->z = g_HighProcessData_ctor_float_2;
             // 0x7F7FFFFF is FLT_MAX bit pattern, used as an "unset" sentinel
-            rec->unk0C = 0x7F7FFFFFu;
-            BSPathingLocation_ctor_b65c0(((Struct_1404f6940_rec_2*)rec)->unk10);
+            rec->distance = 0x7F7FFFFFu;
+            BSPathingLocation_ctor_b65c0(((Struct_1404f6940_rec_2*)rec)->location);
             rec->unk40 = 0x7F7FFFFFu;
             rec->unk44 = 0x7F7FFFFFu;
             rec->unk48 = 0x7F7FFFFFu;

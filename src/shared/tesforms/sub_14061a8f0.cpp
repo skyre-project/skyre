@@ -9,8 +9,8 @@ namespace {
 // Struct_14061a8f0_node_h: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14061a8f0_node_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08
-    unsigned char unk40[0x8];           // 40
+    unsigned char mappedValues[0x38];          // 08  src: GUESS (medium)
+    unsigned char children[0x8];           // 40  src: GUESS (medium)
 };
 }
 
@@ -18,15 +18,15 @@ namespace {
 // Struct_14061a8f0_newNode_h: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14061a8f0_newNode_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x38];          // 08
-    unsigned char unk40[0x8];           // 40
+    unsigned char mappedValues[0x38];          // 08  src: GUESS (medium)
+    unsigned char children[0x8];           // 40  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14061a8f0_node_el_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14061a8f0_node_el_b {
-    int unk00;                          // 00
+    int mappedValue;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -34,7 +34,7 @@ struct Struct_14061a8f0_node_el_b {
 namespace {
 // Struct_14061a8f0_newNode_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14061a8f0_newNode_el {
-    int unk00;                          // 00
+    int mappedValue;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -42,8 +42,8 @@ struct Struct_14061a8f0_newNode_el {
 namespace {
 // Struct_14061a8f0_node_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061a8f0_node_el {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long key;                    // 00  src: GUESS (medium)
+    int mappedValue;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14061a8f0_node_el) == 0x10, "Struct_14061a8f0_node_el layout");
@@ -53,7 +53,7 @@ namespace {
 // Struct_14061a8f0_newNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061a8f0_newNode {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char upperChildren[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061a8f0_newNode) == 0x50, "Struct_14061a8f0_newNode layout");
 }
@@ -62,8 +62,8 @@ namespace {
 // Struct_14061a8f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061a8f0_node {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x38];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char upperEntries[0x38];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char upperChildren[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int count;                 // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061a8f0_node) == 0x6C, "Struct_14061a8f0_node layout");
@@ -87,7 +87,7 @@ namespace {
 // Struct_14061a8f0_resultSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061a8f0_resultSlot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int wasInserted;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14061a8f0_resultSlot) == 0x10, "Struct_14061a8f0_resultSlot layout");
@@ -124,7 +124,7 @@ extern "C" bool sub_14061a8f0(
         __int64 target = *key;  // src: GUESS (medium) (search key)
         do {
             unsigned int mid = (high + low) >> 1;  // src: GUESS (high) (binary search midpoint)
-            __int64 midKey = ((Struct_14061a8f0_node_el*)node)[(size_t)mid].unk00;  // src: GUESS (high) (key at mid)
+            __int64 midKey = ((Struct_14061a8f0_node_el*)node)[(size_t)mid].key;  // src: GUESS (high) (key at mid)
             unsigned int nextHigh = mid;  // src: GUESS (high) (new upper bound)
             if (target > midKey) {
                 nextHigh = high;
@@ -135,13 +135,13 @@ extern "C" bool sub_14061a8f0(
             }
         } while (low < high);
 
-        if (high < count && ((Struct_14061a8f0_node_el*)node)[(size_t)high].unk00 == target) {
+        if (high < count && ((Struct_14061a8f0_node_el*)node)[(size_t)high].key == target) {
             // duplicate key: flag the result, then either reject or overwrite the value
-            resultSlot->unk08 = 0;
+            resultSlot->wasInserted = 0;
             if (insertOnly) {
                 return false;
             }
-            ((Struct_14061a8f0_node_el*)node)[(size_t)high].unk08 = *value;
+            ((Struct_14061a8f0_node_el*)node)[(size_t)high].mappedValue = *value;
             return true;
         }
     }
@@ -151,7 +151,7 @@ extern "C" bool sub_14061a8f0(
     localEntry.val = 0;
     localEntry.child = 0;
 
-    Opaque_14061a8f0_childNode* childNode = (Opaque_14061a8f0_childNode*)((char**)((Struct_14061a8f0_node_h*)node)->unk40)[(size_t)high];  // src: GUESS (medium) (child pointer slot)
+    Opaque_14061a8f0_childNode* childNode = (Opaque_14061a8f0_childNode*)((char**)((Struct_14061a8f0_node_h*)node)->children)[(size_t)high];  // src: GUESS (medium) (child pointer slot)
     if (childNode != nullptr) {
         bool childResult = sub_14061a8f0(allocator, (Struct_14061a8f0_node*)childNode, splitPending, &localEntry, key, value, resultSlot, insertOnly);  // src: GUESS (medium) (recursive insert result)
         if (*splitPending == 0) {
@@ -169,8 +169,8 @@ extern "C" bool sub_14061a8f0(
         sub_14061b730((char*)node, high, count);
         size_t idx = (size_t)high * 2;  // src: GUESS (medium) (slot index)
         ((__int64*)node)[idx] = localEntry.key;
-        ((Struct_14061a8f0_node_el_b*)((Struct_14061a8f0_node_h*)node)->unk08)[idx].unk00 = localEntry.val;
-        ((__int64*)((Struct_14061a8f0_node_h*)node)->unk40)[(size_t)(high + 1)] = localEntry.child;
+        ((Struct_14061a8f0_node_el_b*)((Struct_14061a8f0_node_h*)node)->mappedValues)[idx].mappedValue = localEntry.val;
+        ((__int64*)((Struct_14061a8f0_node_h*)node)->children)[(size_t)(high + 1)] = localEntry.child;
         node->count = count + 1;
         *splitPending = 0;
         return true;
@@ -182,10 +182,10 @@ extern "C" bool sub_14061a8f0(
         sub_14061b730((char*)node, high, 1);
         size_t idx = (size_t)high * 2;  // src: GUESS (medium) (slot index)
         ((__int64*)node)[idx] = localEntry.key;
-        ((Struct_14061a8f0_node_el_b*)((Struct_14061a8f0_node_h*)node)->unk08)[idx].unk00 = localEntry.val;
-        ((__int64*)((Struct_14061a8f0_node_h*)node)->unk40)[(size_t)(high + 1)] = localEntry.child;
-        crt_memcpy_s_0c240(newNode, 0x20, &node->unk20, 0x20);
-        crt_memcpy_s_0c240(((Struct_14061a8f0_newNode*)newNode)->unk48, 0x10, &node->unk58, 0x10);
+        ((Struct_14061a8f0_node_el_b*)((Struct_14061a8f0_node_h*)node)->mappedValues)[idx].mappedValue = localEntry.val;
+        ((__int64*)((Struct_14061a8f0_node_h*)node)->children)[(size_t)(high + 1)] = localEntry.child;
+        crt_memcpy_s_0c240(newNode, 0x20, &node->upperEntries, 0x20);
+        crt_memcpy_s_0c240(((Struct_14061a8f0_newNode*)newNode)->upperChildren, 0x10, &node->upperChildren, 0x10);
     } else {
         unsigned int rem = high - 2;  // src: GUESS (medium) (position relative to split)
         unsigned int copyOffset = 0;  // src: GUESS (medium) (copy start offset)
@@ -201,8 +201,8 @@ extern "C" bool sub_14061a8f0(
             copyOffset = rem;
             size_t idx = (size_t)prev * 2;  // src: GUESS (medium) (slot index)
             ((__int64*)newNode)[idx] = localEntry.key;
-            ((Struct_14061a8f0_newNode_el*)((Struct_14061a8f0_newNode_h*)newNode)->unk08)[idx].unk00 = localEntry.val;
-            ((__int64*)((Struct_14061a8f0_newNode_h*)newNode)->unk40)[(size_t)rem] = localEntry.child;
+            ((Struct_14061a8f0_newNode_el*)((Struct_14061a8f0_newNode_h*)newNode)->mappedValues)[idx].mappedValue = localEntry.val;
+            ((__int64*)((Struct_14061a8f0_newNode_h*)newNode)->children)[(size_t)rem] = localEntry.child;
             if (rem < 2) {
                 BSTBTreePolicy_CopyEntries((__int64)newNode, copyOffset, (__int64)node, copyOffset + 2, 2 - copyOffset);
             }

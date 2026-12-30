@@ -29,7 +29,7 @@ struct Struct_140b04330_data_b {
     unsigned char _pad_0[0x12];
     unsigned short unk12;  // 12
     unsigned char _pad_14[0x8];
-    unsigned char unk1C;  // 1C
+    unsigned char flags;  // 1C  src: GUESS (low)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140b04330_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b04330_entry {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* generator;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b04330_entry) == 0x38, "Struct_140b04330_entry layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140b04330_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b04330_data {
     unsigned char _pad_0[0x34];
-    short unk34;  // 34
+    short poseOffset;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b04330_data) == 0x36, "Struct_140b04330_data layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_140b04330_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b04330_raw {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b04330_raw) == 0xA, "Struct_140b04330_raw layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_140b04330_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b04330_v23 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int sectionCount;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b04330_v23) == 0x8, "Struct_140b04330_v23 layout");
 }
@@ -82,11 +82,11 @@ namespace {
 // Struct_140b04330_v29: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b04330_v29 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long parentIndices;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
     int ragdollBoneCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    long long unk38;  // 38
+    long long referencePose;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b04330_v29) == 0x40, "Struct_140b04330_v29 layout");
 }
@@ -193,15 +193,15 @@ extern "C" unsigned int sub_140b04330(hkbPoseMatchingGenerator* generator /* src
                             if ((void*)cur58->nodeTemplateToCloneMap.unk00 != nullptr) {
                                 clonedGraph = (hkbBehaviorGraph*)hkbBehaviorGraph_cloneShallow(context->behavior, 0);
                                 Struct_140b04330_entry* entry = (Struct_140b04330_entry*)((char**)generator->children.data)[i];
-                                hkbBehaviorGraph_setRootGenerator(clonedGraph, entry->unk30);
+                                hkbBehaviorGraph_setRootGenerator(clonedGraph, entry->generator);
                                 hkbBehaviorGraph_setData(clonedGraph, nullptr);
                             } else {
                                 hkMemoryRouter* tls1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                                 hkMemoryAllocator* heap1 = tls1->heap;
                                 Struct_140b04330_raw* raw = (Struct_140b04330_raw*)((void* (*)(hkMemoryAllocator*, uint64_t))(*(const hkMemoryAllocator_vtbl**)heap1)->blockAlloc)(heap1, 0x130);
-                                raw->unk08 = 0x130;
+                                raw->memSize = 0x130;
                                 Struct_140b04330_entry* entry = (Struct_140b04330_entry*)((char**)generator->children.data)[i];
-                                clonedGraph = (hkbBehaviorGraph*)hkbBehaviorGraph_hkbBehaviorGraph_FromGenerator((char*)raw, entry->unk30, nullptr);
+                                clonedGraph = (hkbBehaviorGraph*)hkbBehaviorGraph_hkbBehaviorGraph_FromGenerator((char*)raw, entry->generator, nullptr);
                             }
 
                             hkbBehaviorGraph* contextGraph = context->character->behaviorGraph;
@@ -218,19 +218,19 @@ extern "C" unsigned int sub_140b04330(hkbPoseMatchingGenerator* generator /* src
 
                             Struct_140b04330_v23* childOutput = (Struct_140b04330_v23*)buf.data;
                             int fixIndex = 0;
-                            if (childOutput->unk04 > 0) {
+                            if (childOutput->sectionCount > 0) {
                                 int64_t off = 0;
                                 do {
                                     *(uint32_t*)&((Struct_140b04330_v23_b*)((char*)childOutput + off))->unk18 = 0;
-                                    *(uint8_t*)&((Struct_140b04330_data_b*)((char*)buf.data + off))->unk1C &= ~1u;
+                                    *(uint8_t*)&((Struct_140b04330_data_b*)((char*)buf.data + off))->flags &= ~1u;
                                     childOutput = (Struct_140b04330_v23*)buf.data;
-                                    if ((*(uint8_t*)&((Struct_140b04330_data_b*)((char*)buf.data + off))->unk1C & 6) != 0) {
+                                    if ((*(uint8_t*)&((Struct_140b04330_data_b*)((char*)buf.data + off))->flags & 6) != 0) {
                                         *(uint16_t*)&((Struct_140b04330_data_b*)((char*)buf.data + off))->unk12 = 0;
                                         childOutput = (Struct_140b04330_v23*)buf.data;
                                     }
                                     ++fixIndex;
                                     off += 0x10;
-                                } while (fixIndex < childOutput->unk04);
+                                } while (fixIndex < childOutput->sectionCount);
                             }
 
                             hkbCharacter_setBehavior(context->character, contextGraph);
@@ -248,7 +248,7 @@ extern "C" unsigned int sub_140b04330(hkbPoseMatchingGenerator* generator /* src
                             hkaSkeletonUtils_transformLocalPoseToModelPose(
                                 animSkeleton->bones.size,
                                 (long long)animSkeleton->parentIndices.data,
-                                (__int64)(buf.data + ((Struct_140b04330_data*)buf.data)->unk34),
+                                (__int64)(buf.data + ((Struct_140b04330_data*)buf.data)->poseOffset),
                                 (__int64)localPose);
 
                             Struct_140b04330_v29* ragdollData = (Struct_140b04330_v29*)ragdollSetup->data;
@@ -265,11 +265,11 @@ extern "C" unsigned int sub_140b04330(hkbPoseMatchingGenerator* generator /* src
 
                             hkaSkeletonUtils_transformLocalPoseToModelPose(
                                 ragdollData->ragdollBoneCount,
-                                ragdollData->unk18,
-                                ragdollData->unk38,
+                                ragdollData->parentIndices,
+                                ragdollData->referencePose,
                                 (__int64)modelPose);
 
-                            hkaSkeletonMapper_mapPose_ecaa0(characterSetup->animationToRagdollSkeletonMapper, localPose, ragdollData->unk38, modelPose, 2);
+                            hkaSkeletonMapper_mapPose_ecaa0(characterSetup->animationToRagdollSkeletonMapper, localPose, ragdollData->referencePose, modelPose, 2);
                             hkaPoseMatchingUtility_addCandidatePose((char*)generator->poseMatchingUtility, modelPose, 0, 0.0f);
 
                             hkMemoryRouter* tls4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

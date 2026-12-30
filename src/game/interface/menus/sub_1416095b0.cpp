@@ -7,8 +7,8 @@ namespace {
 // Struct_1416095b0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416095b0_unk68 {
     unsigned char _pad_0[0xA4];
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned int colorGreen;                 // A4  src: GUESS (low)
+    unsigned int colorBlue;                 // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416095b0_unk68) == 0xAC, "Struct_1416095b0_unk68 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1416095b0_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416095b0_sub {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;  // A0
+    unsigned int colorRed;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_1416095b0_sub) == 0xA8, "Struct_1416095b0_sub layout");
@@ -80,9 +80,9 @@ extern "C" void sub_1416095b0(Struct_141609050* menu /* src: GUESS (low) */, boo
         Struct_1416095b0_sub* sub = (Struct_1416095b0_sub*)self->unk68;  // src: GUESS (medium) sub-object receiving 0.1f values
         // 0x3dcccccd is the IEEE-754 bit pattern of 0.1f.
         if (sub) {
-            sub->unkA0 = 0x3dcccccd;
-            ((Struct_1416095b0_unk68*)self->unk68)->unkA4 = 0x3dcccccd;
-            ((Struct_1416095b0_unk68*)self->unk68)->unkA8 = 0x3dcccccd;
+            sub->colorRed = 0x3dcccccd;
+            ((Struct_1416095b0_unk68*)self->unk68)->colorGreen = 0x3dcccccd;
+            ((Struct_1416095b0_unk68*)self->unk68)->colorBlue = 0x3dcccccd;
         }
     }
 }

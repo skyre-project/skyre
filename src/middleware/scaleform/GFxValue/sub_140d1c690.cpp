@@ -8,8 +8,8 @@
 namespace {
 // Struct_140d1c690_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1c690_a3 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* elements;                        // 00  src: GUESS (medium)
+    void* elementCount;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1c690_a3) == 0x10, "Struct_140d1c690_a3 layout");
 }
@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140d1c690_a3) == 0x10, "Struct_140d1c690_a3 layout")
 namespace {
 // Struct_140d1c690_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1c690_v5 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* elements;                        // 00  src: GUESS (medium)
+    void* elementCount;                        // 08  src: GUESS (medium)
+    void* capacity;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1c690_v5) == 0x18, "Struct_140d1c690_v5 layout");
 }
@@ -33,15 +33,15 @@ extern "C" void** sub_140d1c690(GASExecutionContext__WithStackHolder* self, void
         Struct_140d1c690_v5* pheapAddr = (Struct_140d1c690_v5*)(*(void* (**)(void*, int, int))(*(char**)heap + 0x50))(heap, 0x18, 0);
         Struct_140d1c690_v5* stackArray = pheapAddr;
         if (pheapAddr) {
-            pheapAddr->unk00 = 0;
-            pheapAddr->unk08 = 0;
-            pheapAddr->unk10 = 0;
-            unsigned long long unk08 = (unsigned long long)object->unk08;
-            void* unk00 = object->unk00;
+            pheapAddr->elements = 0;
+            pheapAddr->elementCount = 0;
+            pheapAddr->capacity = 0;
+            unsigned long long unk08 = (unsigned long long)object->elementCount;
+            void* unk00 = object->elements;
             if (unk08) {
                 GArrayDataBase_Reserve_175c0(pheapAddr, pheapAddr, unk08 + (unk08 >> 2));
-                void* destination = stackArray->unk00;
-                stackArray->unk08 = (void*)unk08;
+                void* destination = stackArray->elements;
+                stackArray->elementCount = (void*)unk08;
                 memcpy(destination, unk00, 0x10 * unk08);
             }
             self->unk08 = stackArray;

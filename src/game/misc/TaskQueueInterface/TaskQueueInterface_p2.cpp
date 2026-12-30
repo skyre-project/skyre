@@ -216,20 +216,20 @@ struct NiPoint3;
 namespace {
 // Struct_140668030_ev: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140668030_ev {
-    unsigned int unk00;  // 00
+    unsigned int taskType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned int unk08;  // 08
+    unsigned int actorHandle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    float unk10;  // 10
+    float damage;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    long long unk18;                    // 18
-    float unk20;                        // 20
+    long long source;                    // 18  src: GUESS (low)
+    float deathForce;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    float unk28;  // 28
+    float directionX;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    float unk30;  // 30
+    float directionY;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    float unk38;  // 38
+    float directionZ;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     unsigned char unk40;  // 40
     unsigned char _pad_41[0x7];
@@ -771,22 +771,22 @@ void TaskQueueInterface::QueueActorKill(Actor* actor /* src: GUESS (medium) */, 
     if (actor != nullptr && Actor_GetKillQueued(actor) == 0) {
         char ev[0x88];  // src: GUESS (medium) event record passed to sub_14066bfc0
         char tmp[8];  // src: GUESS (low) scratch buffer for sub_1402f60c0
-        ((Struct_140668030_ev*)ev)->unk00 = 10;
+        ((Struct_140668030_ev*)ev)->taskType = 10;
         unsigned* id = actor->GetHandle((unsigned*)tmp);  // src: GUESS (medium) form id pointer
-        ((Struct_140668030_ev*)ev)->unk08 = *id;
-        ((Struct_140668030_ev*)ev)->unk10 = value;
-        ((Struct_140668030_ev*)ev)->unk18 = extra;
+        ((Struct_140668030_ev*)ev)->actorHandle = *id;
+        ((Struct_140668030_ev*)ev)->damage = value;
+        ((Struct_140668030_ev*)ev)->source = extra;
         float scale;  // src: GUESS (medium) defaults to 1.0 without a process
         if (actor->currentProcess == nullptr)
             scale = 1.0f;
         else
             scale = AIProcess_GetDeathForce(actor->currentProcess);
-        ((Struct_140668030_ev*)ev)->unk20 = scale;
+        ((Struct_140668030_ev*)ev)->deathForce = scale;
         if (scale != 1.0f) {
             float* vec = (float*)AIProcess_GetDeathForceDirection(actor->currentProcess);  // src: GUESS (medium) vec3 source
-            ((Struct_140668030_ev*)ev)->unk28 = vec[0];
-            ((Struct_140668030_ev*)ev)->unk30 = vec[1];
-            ((Struct_140668030_ev*)ev)->unk38 = vec[2];
+            ((Struct_140668030_ev*)ev)->directionX = vec[0];
+            ((Struct_140668030_ev*)ev)->directionY = vec[1];
+            ((Struct_140668030_ev*)ev)->directionZ = vec[2];
         }
         ((Struct_140668030_ev*)ev)->unk40 = flag5;
         ((Struct_140668030_ev*)ev)->unk48 = flag6;

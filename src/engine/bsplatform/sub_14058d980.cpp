@@ -13,7 +13,7 @@ struct MarketplaceContentEntry;
 namespace {
 // Struct_14058d980_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14058d980_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x20];
 };
 static_assert(sizeof(Struct_14058d980_data_el) == 0x28, "Struct_14058d980_data_el layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_14058d980_desc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058d980_desc {
     unsigned char _pad_0[0x138];
-    unsigned long long unk138;  // 138
+    unsigned long long sizeDelta;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058d980_desc) == 0x140, "Struct_14058d980_desc layout");
 }
@@ -177,7 +177,7 @@ extern "C" void sub_14058d980(MarketplaceContent* self /* src: GUESS (medium) */
             bool match;
             {
                 RecGuard tmp(((const char*)desc));
-                Rec* elem = (Rec*)((Struct_14058d980_data_el*)self->unkE0.data)[idx].unk00;
+                Rec* elem = (Rec*)((Struct_14058d980_data_el*)self->unkE0.data)[idx].contentId;
                 const char* s_tmp = tmp.s1.s.data ? tmp.s1.s.data : def;
                 const char* s_elem_raw = elem->s1.data;
                 const char* s_elem = s_elem_raw ? s_elem_raw : def;
@@ -198,7 +198,7 @@ extern "C" void sub_14058d980(MarketplaceContent* self /* src: GUESS (medium) */
             AllocFunctorGuard af((char*)&self->unkE0.data);
             new_idx = BSTArrayBase_AddUninitialized(&self->unkE0.size, &af.f, self->unkE0.capacity, 0x28);
         }
-        Rec* dst = (Rec*)((Struct_14058d980_data_el*)self->unkE0.data)[new_idx].unk00;
+        Rec* dst = (Rec*)((Struct_14058d980_data_el*)self->unkE0.data)[new_idx].contentId;
         BSPlatform_ContentId_ContentId_Copy(dst, &tmp2);
     }
 
@@ -213,7 +213,7 @@ extern "C" void sub_14058d980(MarketplaceContent* self /* src: GUESS (medium) */
 
     StreamObj strm(&name_str);
     if (MarketplaceContent_RefreshFromLookup(strm.buf)) {
-        uint64_t next_pos = strm.fB0 + (const uint64_t)desc->unk138;
+        uint64_t next_pos = strm.fB0 + (const uint64_t)desc->sizeDelta;
         if (next_pos != strm.fB0) {
             MarketplaceContentEntry_SetSize((MarketplaceContentEntry*)strm.buf, next_pos);
             VecGuard vec;

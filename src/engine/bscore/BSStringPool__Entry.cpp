@@ -37,7 +37,7 @@ namespace {
 // Struct_140eb2570_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb2570_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCountAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb2570_entry) == 0xC, "Struct_140eb2570_entry layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140eb2570_bucketLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb2570_bucketLock {
     int threadId;                          // 00  src: GUESS (low)
-    int unk04;                          // 04
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb2570_bucketLock) == 0x8, "Struct_140eb2570_bucketLock layout");
 }
@@ -207,7 +207,7 @@ long long BSStringPool__Entry::release16() {
     if (!table->unk80100) {
         return value;  // src: GUESS (low)
     }
-    word = entry->unk08;
+    word = entry->refCountAndFlags;
     do {
         prevWord = word;
         refBits = word & 0x7FFF;
@@ -216,17 +216,17 @@ long long BSStringPool__Entry::release16() {
             threadId = GetCurrentThreadId();
             _mm_lfence();
             if (*(volatile long*)&bucketLock->threadId == (long)threadId) {
-                _InterlockedIncrement((volatile long*)&bucketLock->unk04);
+                _InterlockedIncrement((volatile long*)&bucketLock->lockCount);
             } else {
                 spins = 0;
-                if (_InterlockedCompareExchange((volatile long*)&bucketLock->unk04, 1, 0)) {
+                if (_InterlockedCompareExchange((volatile long*)&bucketLock->lockCount, 1, 0)) {
                     _mm_pause();
-                    if (_InterlockedCompareExchange((volatile long*)&bucketLock->unk04, 1, 0)) {
+                    if (_InterlockedCompareExchange((volatile long*)&bucketLock->lockCount, 1, 0)) {
                     LABEL_9:
                         ++spins;
                         for (backoff = 0;; backoff = 1) {
                             Sleep(backoff);
-                            if (!_InterlockedCompareExchange((volatile long*)&bucketLock->unk04, 1, 0))
+                            if (!_InterlockedCompareExchange((volatile long*)&bucketLock->lockCount, 1, 0))
                                 break;
                             if (spins < 0x2710)
                                 goto LABEL_9;
@@ -237,7 +237,7 @@ long long BSStringPool__Entry::release16() {
                 bucketLock->threadId = (long)threadId;
                 _mm_sfence();
             }
-            word2 = entry->unk08;
+            word2 = entry->refCountAndFlags;
             if ((word2 & 0x7FFF) == 1) {
                 // Unlink the entry from its bucket list under the bucket lock.
                 for (link = (s64*)(&((unsigned long long*)table)[(long long)(word >> 16)]);; link = (s64*)(*link)) {
@@ -254,23 +254,23 @@ long long BSStringPool__Entry::release16() {
                 }
                 done = true;
             } else {
-                word = _InterlockedCompareExchange((volatile long*)&entry->unk08, word2 - 1, word2);
+                word = _InterlockedCompareExchange((volatile long*)&entry->refCountAndFlags, word2 - 1, word2);
                 done = (word2 == word);
             }
             _mm_lfence();
             if (*(volatile long*)&bucketLock->threadId == (long)GetCurrentThreadId()) {
-                if (*(volatile long*)&bucketLock->unk04 == 1) {
+                if (*(volatile long*)&bucketLock->lockCount == 1) {
                     bucketLock->threadId = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&bucketLock->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&bucketLock->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&bucketLock->unk04);
+                    _InterlockedDecrement((volatile long*)&bucketLock->lockCount);
                 }
             }
         } else {
             if (refBits >= 0x7FFF)
                 break;
-            word = _InterlockedCompareExchange((volatile long*)&entry->unk08, word - 1, word);
+            word = _InterlockedCompareExchange((volatile long*)&entry->refCountAndFlags, word - 1, word);
             done = (word == prevWord);
         }
     } while (!done);

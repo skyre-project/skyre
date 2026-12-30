@@ -18,8 +18,8 @@ namespace {
 // Struct_140190fa0_xform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140190fa0_xform {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
-    unsigned int unk2C;                 // 2C
+    unsigned char translateXY[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int translateZ;                 // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140190fa0_xform) == 0x30, "Struct_140190fa0_xform layout");
 }
@@ -28,19 +28,19 @@ namespace {
 // Struct_140190fa0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140190fa0_obj {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
+    unsigned int halfExtentX;                 // 2C  src: GUESS (low)
+    unsigned int halfExtentY;                 // 30  src: GUESS (low)
+    unsigned int halfExtentZ;                 // 34  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
+    unsigned int rotationXX;                 // 40  src: GUESS (medium)
+    unsigned int rotationXY;                 // 44  src: GUESS (medium)
+    unsigned int rotationXZ;                 // 48  src: GUESS (medium)
+    unsigned int rotationYX;                 // 4C  src: GUESS (medium)
+    unsigned int rotationYY;                 // 50  src: GUESS (medium)
+    unsigned int rotationYZ;                 // 54  src: GUESS (medium)
+    unsigned int rotationZX;                 // 58  src: GUESS (medium)
+    unsigned int rotationZY;                 // 5C  src: GUESS (medium)
+    unsigned int rotationZZ;                 // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140190fa0_obj) == 0x64, "Struct_140190fa0_obj layout");
 }
@@ -79,34 +79,34 @@ extern "C" long long* sub_140190fa0(long long handleIn /* src: GUESS (low) */,
             BSMultiBoundOBB* effectMem = (BSMultiBoundOBB*)MMAlloc(0x68);  // src: GUESS (confidence: low) (read off the code: effectMem -> BSMultiBoundOBB)
             if (effectMem != 0) obj = (Struct_140190fa0_obj*)effectMem->Construct();
             unsigned* src = (unsigned*)ref->GetMultiBoundHalfExtent();
-            obj->unk2C = src[0];
-            obj->unk30 = src[1];
-            obj->unk34 = src[2];
+            obj->halfExtentX = src[0];
+            obj->halfExtentY = src[1];
+            obj->halfExtentZ = src[2];
             unsigned packedW = g_MovementTweenerArbiter_Update_float_3, u7 = g_MovementTweenerArbiter_Update_float_2, u6 = g_MovementTweenerArbiter_Update_float;
-            obj->unk40 = NiMatrix3_IDENTITY;
-            obj->unk44 = u6;
-            obj->unk48 = u7;
-            obj->unk4C = packedW;
+            obj->rotationXX = NiMatrix3_IDENTITY;
+            obj->rotationXY = u6;
+            obj->rotationXZ = u7;
+            obj->rotationYX = packedW;
             packedW = g_MovementTweenerArbiter_Update_float_6;
             u7 = g_MovementTweenerArbiter_Update_float_5;
             u6 = g_MovementTweenerArbiter_Update_float_4;
-            obj->unk50 = g_Sun_Update_float;
-            obj->unk54 = u6;
-            obj->unk58 = u7;
-            obj->unk5C = packedW;
-            obj->unk60 = g_Sun_Update_float_2;
+            obj->rotationYY = g_Sun_Update_float;
+            obj->rotationYZ = u6;
+            obj->rotationZX = u7;
+            obj->rotationZY = packedW;
+            obj->rotationZZ = g_Sun_Update_float_2;
             char xform[0x38];  // out NiTransform: sub_1402eee20 writes the scale at +0x30 (src: GUESS (low))
-            *(unsigned long long*)((Struct_140190fa0_xform*)xform)->unk24 = 0;
-            ((Struct_140190fa0_xform*)xform)->unk2C = 0;
+            *(unsigned long long*)((Struct_140190fa0_xform*)xform)->translateXY = 0;
+            ((Struct_140190fa0_xform*)xform)->translateZ = 0;
             ref->GetTransform(xform);  // src: GUESS (low)
             ((BSMultiBoundShape*)obj)->MoveToWorld(xform);
         } else {
             long long effectMem = MemoryManager_Allocate_0b9f0(0x40);
             if (effectMem != 0) obj = (Struct_140190fa0_obj*)BSMultiBoundAABB_ctor_cea20(effectMem);
             unsigned* src = (unsigned*)ref->GetMultiBoundHalfExtent();
-            obj->unk2C = src[0];
-            obj->unk30 = src[1];
-            obj->unk34 = src[2];
+            obj->halfExtentX = src[0];
+            obj->halfExtentY = src[1];
+            obj->halfExtentZ = src[2];
             ((BSMultiBoundShape*)obj)->SetCenter((void*)((long long)ref + 0x54));
         }
 

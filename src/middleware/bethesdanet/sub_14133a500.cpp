@@ -7,8 +7,8 @@ namespace {
 // Struct_14133a500_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133a500_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned short unk10;               // 10
+    char* name;                        // 08  src: GUESS (medium)
+    unsigned short nameLength;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_14133a500_a1) == 0x18, "Struct_14133a500_a1 layout");
@@ -19,7 +19,7 @@ namespace {
 struct Struct_14133a500_v3 {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* destroyFn;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
@@ -35,22 +35,22 @@ extern "C" void* sub_14133a500(Struct_14133a500_a1* self /* src: GUESS (medium) 
     char paramsStorage[1120];
     Struct_14133a500_v3* callbackParams = (Struct_14133a500_v3*)bnet_CallbackParams_ctor_34ba0(paramsStorage, other);
     const char* fallbackName = str_SearchBundlesAsync;
-    unsigned short unk10 = self->unk10;
+    unsigned short unk10 = self->nameLength;
     unsigned long long index;
     if (unk10 == 0xFFFF) {
         index = 0xFFFFFFFFFFFFFFFFull;
         do
             ++index;
-        while (((char*)self->unk08)[index]);
+        while (((char*)self->name)[index]);
     } else {
         index = unk10;
     }
     if ((unsigned)index) {
-        const char* p = self->unk08;
+        const char* p = self->name;
         fallbackName = p ? p : (const char*)str_Empty_19;
     }
     ProcessUserContentListRequest(callbackParams->unk00, callbackParams->unk08, callbackParams->unk18, &callbackParams->unk20, fallbackName);
-    void* result = callbackParams->unk10;
+    void* result = callbackParams->destroyFn;
     if (result)
         result = ((void* (*)(void*))result)(callbackParams->unk08);
     callbackParams->unk08 = 0;

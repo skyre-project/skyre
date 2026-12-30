@@ -7,8 +7,8 @@ namespace {
 // Struct_1411281e0_unk20: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411281e0_unk20 {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int indexB;                          // 04  src: GUESS (medium)
+    int indexC;                          // 08  src: GUESS (medium)
 };
 }
 
@@ -23,10 +23,10 @@ namespace {
 // Struct_1411281e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411281e0_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* vertices;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char* unk20;                        // 20
-    int unk28;                          // 28
+    char* triangles;                        // 20  src: GUESS (medium)
+    int triangleCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411281e0_a1) == 0x30, "Struct_1411281e0_a1 layout");
@@ -38,19 +38,19 @@ extern "C" char DAT_1420c2d38[];
 extern "C" int sub_1411281e0(Struct_1411281e0_a1* triSet /* src: GUESS (medium) */, int startIdx /* src: GUESS (medium) */) {
     char buf;
     int v = startIdx + 1;
-    if (v >= triSet->unk28)
+    if (v >= triSet->triangleCount)
         return -1;
     long long i = (long long)v << 4;
     do {
         char* r = hkpTriangleUtil_isDegenerate(&buf,
-                                               (char*)&((Struct_hkpCdBody_motion_el*)triSet->unk10)[*(int*)(triSet->unk20 + i)],
-                                               (char*)&((Struct_hkpCdBody_motion_el*)triSet->unk10)[((Struct_1411281e0_unk20*)((char*)triSet->unk20 + i))->unk04],
-                                               (char*)&((Struct_hkpCdBody_motion_el*)triSet->unk10)[((Struct_1411281e0_unk20*)((char*)triSet->unk20 + i))->unk08],
+                                               (char*)&((Struct_hkpCdBody_motion_el*)triSet->vertices)[*(int*)(triSet->triangles + i)],
+                                               (char*)&((Struct_hkpCdBody_motion_el*)triSet->vertices)[((Struct_1411281e0_unk20*)((char*)triSet->triangles + i))->indexB],
+                                               (char*)&((Struct_hkpCdBody_motion_el*)triSet->vertices)[((Struct_1411281e0_unk20*)((char*)triSet->triangles + i))->indexC],
                                                *(float*)hkDefaultTriangleDegeneracyTolerance);
         if (*r == 0)
             return v;
         ++v;
         i += 0x10;
-    } while (v < triSet->unk28);
+    } while (v < triSet->triangleCount);
     return -1;
 }

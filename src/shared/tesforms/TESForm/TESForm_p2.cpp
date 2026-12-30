@@ -415,10 +415,10 @@ namespace {
 // Struct_1401e6eb0_tbl2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e6eb0_tbl2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 0C  src: GUESS (medium)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -1163,15 +1163,15 @@ void TESForm::InitializeFormDataStructures() {
                 if (!shifts1--) break;
                 cap1 *= 2;
             } while (cap1 < 0x40000);
-            tbl1->unk04 = cap1;
-            tbl1->unk08 = cap1;
-            tbl1->unk0C = cap1;
-            tbl1->unk10 = g_TESForm_InitializeFormDataStructures_data_2;
+            tbl1->capacity = cap1;
+            tbl1->freeCount = cap1;
+            tbl1->lastFreeIndex = cap1;
+            tbl1->sentinel = g_TESForm_InitializeFormDataStructures_data_2;
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             unsigned long long* entries = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * cap1, 0, 0);  // src: GUESS (medium) (24-byte entry table)
             tbl1->entries = entries;
             if (entries) {
-                int remaining = tbl1->unk04;  // src: GUESS (medium) (entry count)
+                int remaining = tbl1->capacity;  // src: GUESS (medium) (entry count)
                 if (remaining) {
                     entries += 2;
                     do {
@@ -1196,15 +1196,15 @@ void TESForm::InitializeFormDataStructures() {
                 if (!shifts2--) break;
                 cap2 *= 2;
             } while (cap2 < 0xfa1);
-            tbl2->unk04 = cap2;
-            tbl2->unk08 = cap2;
-            tbl2->unk0C = cap2;
-            tbl2->unk10 = g_TESForm_InitializeFormDataStructures_data;
+            tbl2->capacity = cap2;
+            tbl2->freeCount = cap2;
+            tbl2->lastFreeIndex = cap2;
+            tbl2->sentinel = g_TESForm_InitializeFormDataStructures_data;
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             unsigned long long* entries = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * cap2, 0, 0);  // src: GUESS (medium) (24-byte entry table)
             tbl2->entries = entries;
             if (entries) {
-                int remaining = tbl2->unk04;  // src: GUESS (medium) (entry count)
+                int remaining = tbl2->capacity;  // src: GUESS (medium) (entry count)
                 if (remaining) {
                     entries += 2;
                     do {

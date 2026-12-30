@@ -49,8 +49,8 @@ static_assert(sizeof(Struct_1402f69f0_unk00) == 0x10, "Struct_1402f69f0_unk00 la
 namespace {
 // Struct_1402f69f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f69f0_node {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f69f0_node) == 0x8, "Struct_1402f69f0_node layout");
 }
@@ -65,7 +65,7 @@ struct Struct_1402f69f0_slot {
     unsigned char _pad_8[0x20];
     Struct_1402f69f0_tlsCache* tlsCache;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x4];
-    unsigned long unk34;  // 34
+    unsigned long lock;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f69f0_slot) == 0x38, "Struct_1402f69f0_slot layout");
 }
@@ -73,10 +73,10 @@ static_assert(sizeof(Struct_1402f69f0_slot) == 0x38, "Struct_1402f69f0_slot layo
 namespace {
 // Struct_1402f69f0_tlsCache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f69f0_tlsCache {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    Struct_1402f69f0_unk08_el* unk08;   // 08
-    long unk10;                         // 10
+    unsigned int capacity;                 // 00  src: GUESS (medium)
+    unsigned int tlsIndex;                 // 04  src: GUESS (medium)
+    Struct_1402f69f0_unk08_el* slots;   // 08  src: GUESS (medium)
+    long usedCount;                         // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f69f0_tlsCache) == 0x18, "Struct_1402f69f0_tlsCache layout");
 }
@@ -312,31 +312,31 @@ long long CheckWithinMultiBoundTask::Finish_1402f69f0() {
     unsigned slotIndex = (((int)this->unk10) >> 16) & 0xff;  // src: GUESS (low)
     Struct_1402f69f0_slot* slot = (Struct_1402f69f0_slot*)((void**)slotPool->queues)[slotIndex];  // src: GUESS (medium)
     Struct_1402f69f0_node* guardNode;  // src: GUESS (low)
-    BSAutoLock_BSSpinLock_ctor((void**)&guardNode, &slot->unk34);
+    BSAutoLock_BSSpinLock_ctor((void**)&guardNode, &slot->lock);
     Struct_1402f69f0_tlsCache* tlsCache = slot->tlsCache;  // src: GUESS (medium)
-    void* threadSlot = TlsGetValue(tlsCache->unk04);  // src: GUESS (medium)
+    void* threadSlot = TlsGetValue(tlsCache->tlsIndex);  // src: GUESS (medium)
     if (!threadSlot) {
         threadSlot = 0;
-        unsigned nextIndex = _InterlockedExchangeAdd(&tlsCache->unk10, 1);  // src: GUESS (medium)
-        if (nextIndex < tlsCache->unk00) {
+        unsigned nextIndex = _InterlockedExchangeAdd(&tlsCache->usedCount, 1);  // src: GUESS (medium)
+        if (nextIndex < tlsCache->capacity) {
             threadSlot = (*(void* (**)(void*, unsigned))(slot->unk00)->unk08)(slot, nextIndex);
             u64 pairIndex = 2ULL * nextIndex;  // src: GUESS (low)
-            *(void**)((char*)tlsCache->unk08 + 8 * pairIndex + 8) = threadSlot;
-            tlsCache->unk08[pairIndex].unk00 = GetCurrentThreadId();
-            TlsSetValue(tlsCache->unk04, threadSlot);
+            *(void**)((char*)tlsCache->slots + 8 * pairIndex + 8) = threadSlot;
+            tlsCache->slots[pairIndex].unk00 = GetCurrentThreadId();
+            TlsSetValue(tlsCache->tlsIndex, threadSlot);
         }
     }
     sub_14019d530(threadSlot, (void**)&selfRef);
     Struct_1402f69f0_node* node = guardNode;  // src: GUESS (medium)
     if (node) {
         _mm_lfence();
-        if ((DWORD)node->unk00 == GetCurrentThreadId()) {
-            if ((DWORD)node->unk04 == 1) {
-                node->unk00 = 0;
+        if ((DWORD)node->ownerThread == GetCurrentThreadId()) {
+            if ((DWORD)node->lockCount == 1) {
+                node->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&node->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&node->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&node->unk04);
+                _InterlockedDecrement((volatile long*)&node->lockCount);
             }
         }
     }

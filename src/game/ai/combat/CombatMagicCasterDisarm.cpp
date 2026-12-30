@@ -69,19 +69,19 @@ namespace {
 // Struct_140835d50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140835d50_this {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int targetHandle;  // 2C  src: GUESS (low) (field of CombatController)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    char* unkD0;                        // D0
-    char* unkD8;                        // D8
+    char* cachedAttacker;                        // D0  src: GUESS (low) (field of CombatController)
+    char* cachedTarget;                        // D8  src: GUESS (low) (field of CombatController)
 };
 }
 namespace {
 // Struct_140835d50_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140835d50_item {
     unsigned char _pad_0[0x1B0];
-    float unk1B0;  // 1B0
+    float targetDistance;  // 1B0  src: GUESS (low)
 };
 }
 // Opaque_14086afe0_params: an object the code only passes on; src: SHAPE (class not known)
@@ -89,8 +89,8 @@ struct Opaque_14086afe0_params;
 namespace {
 // Struct_140835d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140835d50_node {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* key;                        // 00  src: GUESS (medium)
+    unsigned int storageOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -99,12 +99,12 @@ namespace {
 // Struct_140835d50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140835d50_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* storage;                        // 30  src: GUESS (medium)
 };
 }
 extern "C" bool CombatController_IsFleeing(char* a);  // 140561300
@@ -266,15 +266,15 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
         float* entry = 0;  // src: GUESS (medium)
         char* buckets = (char*)table->buckets;  // src: GUESS (medium)
         if (buckets) {
-            Struct_140835d50_node* node = (Struct_140835d50_node*)(buckets + 0x18ull * (hashKey & (table->unk0C - 1)));  // src: GUESS (medium)
+            Struct_140835d50_node* node = (Struct_140835d50_node*)(buckets + 0x18ull * (hashKey & (table->mapCapacity - 1)));  // src: GUESS (medium)
             bool atEnd = node->next == nullptr;  // src: GUESS (medium)
             while (!atEnd) {
-                if (node->unk00 == MagicDisarmRestrictionTimerKey) {
-                    entry = (float*)((char*)table->unk30 + node->unk08);
+                if (node->key == MagicDisarmRestrictionTimerKey) {
+                    entry = (float*)((char*)table->storage + node->storageOffset);
                     break;
                 }
                 node = (Struct_140835d50_node*)node->next;
-                atEnd = (char*)node == (char*)table->unk18;
+                atEnd = (char*)node == (char*)table->sentinel;
             }
         }
         if (!entry) {
@@ -285,16 +285,16 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
             MagicItem* /* src: FO4_PDB */ target = owner->GetMagic();  // src: GUESS (low)
             HSrc src1;  // src: GUESS (medium)
             if (target->GetDelivery()) {
-                if (((Struct_140835d50_this*)self)->unkC8) {
-                    src1.p = ((Struct_140835d50_this*)self)->unkD8;
+                if (((Struct_140835d50_this*)self)->cacheCount) {
+                    src1.p = ((Struct_140835d50_this*)self)->cachedTarget;
                     src1.h = 0;
                 } else {
-                    src1.h = ((Struct_140835d50_this*)self)->unk2C;
+                    src1.h = ((Struct_140835d50_this*)self)->targetHandle;
                     src1.p = 0;
                 }
             } else {
-                if (((Struct_140835d50_this*)self)->unkC8) {
-                    src1.p = ((Struct_140835d50_this*)self)->unkD0;
+                if (((Struct_140835d50_this*)self)->cacheCount) {
+                    src1.p = ((Struct_140835d50_this*)self)->cachedAttacker;
                     src1.h = 0;
                 } else {
                     src1.h = self->itemSlot.unk08;
@@ -312,8 +312,8 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
             }
             if (handle && handle->GetDisarmableWeapon()) {
                 HSrc src2;  // src: GUESS (medium)
-                if (((Struct_140835d50_this*)self)->unkC8) {
-                    src2.p = ((Struct_140835d50_this*)self)->unkD0;
+                if (((Struct_140835d50_this*)self)->cacheCount) {
+                    src2.p = ((Struct_140835d50_this*)self)->cachedAttacker;
                     src2.h = 0;
                 } else {
                     src2.h = self->itemSlot.unk08;
@@ -326,7 +326,7 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
                 if (CombatMagicCaster_CheckCost((char*)self, (char**)owner) && ((bool (*)(char* a1, char* a2, char** a3))CombatMagicCaster_CheckTargetValid_33780)((char*)self, (char*)handle, (char**)owner)) {
                     TESBoundObject* magicVal = handle->GetCurrentWeapon(0);  // src: GUESS (low)
                     double value = CombatUtilities_CalculateItemMaxRange(handle, magicVal, 0);  // src: GUESS (low)
-                    result = (fCombatMagicDisarmDistance + (float)value) > ((Struct_140835d50_item*)self->item)->unk1B0;
+                    result = (fCombatMagicDisarmDistance + (float)value) > ((Struct_140835d50_item*)self->item)->targetDistance;
                 }
             }
         }

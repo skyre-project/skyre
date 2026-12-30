@@ -15,7 +15,7 @@ namespace {
 // Struct_140bde7b0_x40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bde7b0_x40 {
     unsigned char _pad_0[0x98];
-    unsigned long long unk98;  // 98
+    unsigned long long stringData;  // 98  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140bde7b0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bde7b0_item {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* graphData;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bde7b0_item) == 0x90, "Struct_140bde7b0_item layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140bde7b0_sub1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bde7b0_sub1 {
     unsigned char _pad_0[0x78];
-    char* unk78;  // 78
+    char* stringData;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bde7b0_sub1) == 0x80, "Struct_140bde7b0_sub1 layout");
 }
@@ -57,14 +57,14 @@ namespace {
 // Struct_140bde7b0_sub2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bde7b0_sub2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* eventNames;                        // 10  src: GUESS (medium)
+    int eventNameCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x14];
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* variableNames;                        // 30  src: GUESS (medium)
+    int variableNameCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* characterPropertyNames;                        // 40  src: GUESS (medium)
+    int characterPropertyCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140bde7b0_sub2) == 0x50, "Struct_140bde7b0_sub2 layout");
@@ -193,7 +193,7 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */
 
     uint64_t stringsPtr = (uint64_t)(**(uint64_t***)&(void*)((hkbCharacterData*)(*(uint64_t*)&character->setup->data))->stringData);
     (void)stringsPtr;
-    const void* masked = (const void*)(*(uint64_t*)&(unsigned long long)((hkbCharacterStringData*)(*(uint64_t*)&((Struct_140bde7b0_x40*)(*(uint64_t*)&character->setup->data))->unk98))->behaviorFilename._data & ~1ULL);
+    const void* masked = (const void*)(*(uint64_t*)&(unsigned long long)((hkbCharacterStringData*)(*(uint64_t*)&((Struct_140bde7b0_x40*)(*(uint64_t*)&character->setup->data))->stringData))->behaviorFilename._data & ~1ULL);
     BShkbUtils_BuildResourcePath(projectDir, masked, resolvedPath.buf);
 
     const char* s1 = resolvedPath.data ? resolvedPath.data : str_Empty_19;
@@ -252,21 +252,21 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */
             Struct_140bde7b0_item* item = (Struct_140bde7b0_item*)((char**)list->unk08)[i];
             if (!item)
                 continue;
-            Struct_140bde7b0_sub1* sub1 = (Struct_140bde7b0_sub1*)item->unk88;
+            Struct_140bde7b0_sub1* sub1 = (Struct_140bde7b0_sub1*)item->graphData;
             if (!sub1)
                 continue;
-            Struct_140bde7b0_sub2* sub2 = (Struct_140bde7b0_sub2*)sub1->unk78;
+            Struct_140bde7b0_sub2* sub2 = (Struct_140bde7b0_sub2*)sub1->stringData;
             if (!sub2)
                 continue;
 
             linkTarget = nullptr;
-            RefObj* r1 = (RefObj*)hkbSymbolLinker_link(variables, (unsigned long long*)sub2->unk30, sub2->unk38);
+            RefObj* r1 = (RefObj*)hkbSymbolLinker_link(variables, (unsigned long long*)sub2->variableNames, sub2->variableNameCount);
             linkTarget = r1;
-            RefObj* r2 = (RefObj*)hkbSymbolLinker_link(events, (unsigned long long*)sub2->unk10, sub2->unk18);
+            RefObj* r2 = (RefObj*)hkbSymbolLinker_link(events, (unsigned long long*)sub2->eventNames, sub2->eventNameCount);
             if (r1 && r1 != r2)
                 hkReferencedObject_RemoveReference(r1);
             linkTarget = r2;
-            RefObj* r3 = (RefObj*)hkbSymbolLinker_link(&linkTable.f0, (unsigned long long*)sub2->unk40, sub2->unk48);
+            RefObj* r3 = (RefObj*)hkbSymbolLinker_link(&linkTable.f0, (unsigned long long*)sub2->characterPropertyNames, sub2->characterPropertyCount);
             if (r2 && r2 != r3)
                 hkReferencedObject_RemoveReference(r2);
             if (r3)

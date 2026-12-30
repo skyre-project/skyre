@@ -10,8 +10,8 @@ namespace {
 // Struct_140e9e430_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9e430_base {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0xA0];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char slotList[0xA0];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char glyphTable[0x8];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9e430_base) == 0xF0, "Struct_140e9e430_base layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e9e430_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e9e430_unk00 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9e430_unk00) == 0x10, "Struct_140e9e430_unk00 layout");
 }
@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_140e9e430_a2c) == 0x10, "Struct_140e9e430_a2c layout
 namespace {
 // Struct_140e9e430_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9e430_v12 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* prev;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9e430_v12) == 0x10, "Struct_140e9e430_v12 layout");
 }
@@ -78,19 +78,19 @@ extern "C" GFxGlyphNode* sub_140e9e430(unsigned int* self, GFxGlyphParam* glyphP
         GFxGlyphNode* r = (GFxGlyphNode*)result;
         GFxGlyphParam* sourceParam = glyphParam;
         Struct_140e9e430_base* base = (Struct_140e9e430_base*)self;
-        Struct_140e9e430_v12* unk48 = (Struct_140e9e430_v12*)&base->unk48;
-        char* unkE8 = (char*)&base->unkE8;
+        Struct_140e9e430_v12* unk48 = (Struct_140e9e430_v12*)&base->slotList;
+        char* unkE8 = (char*)&base->glyphTable;
         _mm_storeu_si128((__m128i*)r, _mm_loadu_si128((const __m128i*)sourceParam));
         r->Origin = 0;
         r->unk32 = 0;
         Struct_140e9e430_v12* unk10 = (Struct_140e9e430_v12*)(void*)r->pSlot;
-        ((Struct_140e9e430_unk00*)unk10->unk00)->unk08 = unk10->unk08;
-        *(void**)unk10->unk08 = unk10->unk00;
-        void* unk00 = unk48->unk00;
-        unk10->unk08 = unk48;
-        unk10->unk00 = unk00;
-        ((Struct_140e9e430_unk00*)unk48->unk00)->unk08 = unk10;
-        unk48->unk00 = unk10;
+        ((Struct_140e9e430_unk00*)unk10->prev)->next = unk10->next;
+        *(void**)unk10->next = unk10->prev;
+        void* unk00 = unk48->prev;
+        unk10->next = unk48;
+        unk10->prev = unk00;
+        ((Struct_140e9e430_unk00*)unk48->prev)->next = unk10;
+        unk48->prev = unk10;
         if (!GFxGlyphRasterCache_GlyphTable_Get(unkE8, glyphParam)) {
             unsigned long long h = sourceParam->BlurY;
             h += h;

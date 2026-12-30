@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_1412ca550_v) == 0xA0, "Struct_1412ca550_v layout");
 namespace {
 // Struct_1412ca550_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ca550_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long begin;           // 00  src: GUESS (medium)
+    unsigned long long end;           // 08  src: GUESS (medium)
+    unsigned long long capacityEnd;           // 10  src: GUESS (medium)
+    unsigned long long count;           // 18  src: GUESS (medium)
+    unsigned char inlineItems[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412ca550_p) == 0x28, "Struct_1412ca550_p layout");
 }
@@ -46,10 +46,10 @@ extern "C" void sub_1412ca550(Struct_1412ca550_p* p) {
             __debugbreak();
         }
     }
-    if (p->unk00 == p->unk08) {
+    if (p->begin == p->end) {
         unsigned long long i = 0;
-        if (p->unk18) {
-            Struct_1412ca550_v* v = (Struct_1412ca550_v*)&p->unk20;
+        if (p->count) {
+            Struct_1412ca550_v* v = (Struct_1412ca550_v*)&p->inlineItems;
             do {
                 if (*(void**)v) {
                     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -60,20 +60,20 @@ extern "C" void sub_1412ca550(Struct_1412ca550_p* p) {
                 }
                 ++i;
                 ++v;
-            } while (i < p->unk18);
+            } while (i < p->count);
         }
     } else {
-        std_Destroy_range_cbdd0(p, (unsigned long long*)p->unk00, (unsigned long long*)p->unk08);
-        p->unk08 = p->unk00;
+        std_Destroy_range_cbdd0(p, (unsigned long long*)p->begin, (unsigned long long*)p->end);
+        p->end = p->begin;
     }
-    p->unk18 = 0;
-    if (p->unk00) {
-        std_Destroy_range_cbdd0(p, (unsigned long long*)p->unk00, (unsigned long long*)p->unk08);
+    p->count = 0;
+    if (p->begin) {
+        std_Destroy_range_cbdd0(p, (unsigned long long*)p->begin, (unsigned long long*)p->end);
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)p->unk00);
-        p->unk00 = 0;
-        p->unk08 = 0;
-        p->unk10 = 0;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)p->begin);
+        p->begin = 0;
+        p->end = 0;
+        p->capacityEnd = 0;
     }
     ((char*)p)[0x2a0] = 0;
 }

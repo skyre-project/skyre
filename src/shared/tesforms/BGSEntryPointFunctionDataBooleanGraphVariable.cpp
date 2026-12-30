@@ -14,7 +14,7 @@ namespace {
 // Struct_14038e660_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038e660_base {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memoryContext;  // 768  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038e660_base) == 0x76C, "Struct_14038e660_base layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_14038e660_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038e660_held {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14038e660_held) == 0x10, "Struct_14038e660_held layout");
@@ -33,7 +33,7 @@ namespace {
 // Struct_14038e660_apOwner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038e660_apOwner {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038e660_apOwner) == 0x1B, "Struct_14038e660_apOwner layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_14038e660_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14038e660_target {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* graphHolder;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038e660_target) == 0x40, "Struct_14038e660_target layout");
 }
@@ -53,8 +53,8 @@ struct Opaque_14038e660_entry;
 namespace {
 // Struct_14038e660_guard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038e660_guard {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038e660_guard) == 0x8, "Struct_14038e660_guard layout");
 }
@@ -64,13 +64,13 @@ namespace {
 struct Struct_14038e660_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    int unk40;  // 40
+    int capacity;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     void* items;                        // 48  src: GUESS (low)
-    unsigned int unk50;                 // 50
+    unsigned int count;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned long unkA0;  // A0
+    unsigned long lock;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038e660_list) == 0xA8, "Struct_14038e660_list layout");
 }
@@ -119,23 +119,23 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
     if (!apOwner)
         return;
     Struct_14038e660_target* target = 0;  // src: GUESS (medium)  -- refr only when its type byte at +0x1A is 0x3E
-    if (((Struct_14038e660_apOwner*)apOwner)->unk1A == 0x3E)
+    if (((Struct_14038e660_apOwner*)apOwner)->formType == 0x3E)
         target = (Struct_14038e660_target*)apOwner;
     if (target && apPerkEntry) {
         int entryId = apPerkEntry->unk10;  // src: GUESS (medium)
         void* listHolder = 0;  // src: GUESS (low)
-        if (((IAnimationGraphManagerHolder*)&target->unk38)->GetAnimationGraphManagerImpl(&listHolder)) {
+        if (((IAnimationGraphManagerHolder*)&target->graphHolder)->GetAnimationGraphManagerImpl(&listHolder)) {
             Struct_14038e660_list* list = (Struct_14038e660_list*)listHolder;  // src: GUESS (medium)
             ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
             Struct_14038e660_base* base = (Struct_14038e660_base*)tls[g_tls_index];
-            int* tlsSlot = &base->unk768;  // src: GUESS (medium)  -- thread-local dispatch flag
+            int* tlsSlot = &base->memoryContext;  // src: GUESS (medium)  -- thread-local dispatch flag
             int savedSlot = *tlsSlot;  // src: GUESS (medium)
             *tlsSlot = 0x3A;
             Struct_14038e660_guard* guard = 0;  // src: GUESS (medium)
-            BSAutoLock_BSSpinLock_ctor((void**)&guard, &list->unkA0);  // BSAutoLock<BSSpinLock>
-            for (unsigned idx = 0; idx < list->unk50; ++idx) {
+            BSAutoLock_BSSpinLock_ctor((void**)&guard, &list->lock);  // BSAutoLock<BSSpinLock>
+            for (unsigned idx = 0; idx < list->count; ++idx) {
                 char* items = (char*)&list->items;  // src: GUESS (low)
-                if (list->unk40 >= 0)
+                if (list->capacity >= 0)
                     items = (char*)list->items;
                 Opaque_14038e660_entry* entry = (Opaque_14038e660_entry*)((void**)items)[idx];  // src: GUESS (low)
                 if (entry)
@@ -144,13 +144,13 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
             Struct_14038e660_guard* guardOwner = guard;  // src: GUESS (medium)
             if (guardOwner) {
                 _mm_lfence();
-                if (guardOwner->unk00 == GetCurrentThreadId()) {
-                    if (guardOwner->unk04 == 1) {
-                        guardOwner->unk00 = 0;
+                if (guardOwner->owningThread == GetCurrentThreadId()) {
+                    if (guardOwner->lockCount == 1) {
+                        guardOwner->owningThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&guardOwner->unk04, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&guardOwner->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&guardOwner->unk04);
+                        _InterlockedDecrement((volatile long*)&guardOwner->lockCount);
                     }
                 }
             }
@@ -158,7 +158,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable::ApplyOnAdd(char* apOwner /* 
         }
         Struct_14038e660_held* held = (Struct_14038e660_held*)listHolder;  // src: GUESS (medium)
         if (listHolder) {
-            if (_InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
                 ((PolymorphicObject*)held)->DeletingDtor(1);
         }
     }

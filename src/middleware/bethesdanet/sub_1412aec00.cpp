@@ -9,9 +9,9 @@ namespace {
 // Struct_1412aec00_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412aec00_v4 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    void* callable;                        // 08  src: GUESS (medium)
+    void* destroyFn;                        // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk78;                        // 78
     void* unk80;                        // 80
     void* unk88;                        // 88
@@ -54,7 +54,7 @@ extern "C" void** sub_1412aec00(void** source /* src: GUESS (medium) */, void** 
     unsigned char cleanupFlags;
     void* unk08;
     if (callable) {
-        slot = (Slot*)((VCall5)(*(void***)callable)[2])(callable, &s2, &newCallback->unk18, 0x60, 0);
+        slot = (Slot*)((VCall5)(*(void***)callable)[2])(callable, &s2, &newCallback->inlineStorage, 0x60, 0);
         cleanupFlags = 4;
         unk08 = slot->p;
     } else {
@@ -63,8 +63,8 @@ extern "C" void** sub_1412aec00(void** source /* src: GUESS (medium) */, void** 
         cleanupFlags = 8;
         unk08 = 0;
     }
-    newCallback->unk08 = unk08;
-    newCallback->unk10 = slot->q;
+    newCallback->callable = unk08;
+    newCallback->destroyFn = slot->q;
     slot->p = 0;
     slot->q = 0;
     if ((cleanupFlags & 8) != 0) {

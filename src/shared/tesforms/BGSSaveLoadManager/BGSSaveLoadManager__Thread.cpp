@@ -19,7 +19,7 @@ namespace {
 // Struct_14062a300_g_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062a300_g_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char eventSource[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062a300_g_2) == 0x20, "Struct_14062a300_g_2 layout");
 }
@@ -37,8 +37,8 @@ namespace {
 // Struct_14062a300_g: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062a300_g {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
+    unsigned int mapCapacity;                 // 7C  src: GUESS (low)
+    unsigned int mapFreeCount;                 // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062a300_g) == 0x84, "Struct_14062a300_g layout");
 }
@@ -64,12 +64,12 @@ struct Struct_14062a300_msg {
     unsigned char _pad_0[0xC];
     unsigned int type;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* fileEntry;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x100];
-    void* unk120;  // 120
+    void* fileName;  // 120  src: GUESS (medium)
     unsigned char _pad_128[0x8];
-    unsigned char unk130[0x18];         // 130
-    void* unk148;                       // 148
+    unsigned char saveDataRequest[0x18];         // 130  src: GUESS (medium)
+    void* saveEntry;                       // 148  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062a300_msg) == 0x150, "Struct_14062a300_msg layout");
 }
@@ -201,14 +201,14 @@ void BGSSaveLoadManager__Thread::ProcessMessage(char** msgRef /* src: GUESS (med
         break;
     }
     case 0x40000001: {
-        void* obj = msg->unk148;  // src: GUESS (low)
+        void* obj = msg->saveEntry;  // src: GUESS (low)
         {
             Temp38 tmp;
             BGSSaveLoadManager_VerifySaveHeaderAndLoad(obj, &tmp);
             BGSSaveGameBuffer_CompressAndWriteBlock(obj);
             BSWin32SaveDataSystemUtility* mgr = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
             ((void (*)(void*, void**, char*, void*, unsigned int))(*(BSWin32SaveDataSystemUtility_vtbl**)(mgr))->Unk_0D)(
-                mgr, &obj, (char*)&msg->unk130, tmp.ptr40, tmp.val50);
+                mgr, &obj, (char*)&msg->saveDataRequest, tmp.ptr40, tmp.val50);
         }
         if (obj) {
             ((PolymorphicObject*)obj)->DeletingDtor(1);
@@ -219,21 +219,21 @@ void BGSSaveLoadManager__Thread::ProcessMessage(char** msgRef /* src: GUESS (med
         char dest[0x104];  // src: GUESS (medium)
         memset(dest, 0, 0x104);
         BSWin32SaveDataSystemUtility* mgr1 = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-        const char* str = (const char*)msg->unk120;  // src: GUESS (low)
+        const char* str = (const char*)msg->fileName;  // src: GUESS (low)
         if (!str) {
             str = str_Empty_19;
         }
         ((void (*)(void*, const char*, char*, unsigned int, bool))(*(BSWin32SaveDataSystemUtility_vtbl**)(mgr1))->PrepareFileSavePath)(
             mgr1, str, dest, 0, false);
         BSWin32SaveDataSystemUtility* mgr2 = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-        mgr2->Unk_0F(dest, &msg->unk130);
+        mgr2->Unk_0F(dest, &msg->saveDataRequest);
         break;
     }
     case 0x50000008: {
         Struct_14062a300_g* g = (Struct_14062a300_g*)pSaveLoadManager;  // src: GUESS (medium)
         uint16_t flag1 = 4;  // src: GUESS (low)
-        BSTEventSource_BGSSaveLoadManagerEvent_Notify((char*)((Struct_14062a300_g_2*)g)->unk18, &flag1);
-        if (g->unk7C == g->unk80) {
+        BSTEventSource_BGSSaveLoadManagerEvent_Notify((char*)((Struct_14062a300_g_2*)g)->eventSource, &flag1);
+        if (g->mapCapacity == g->mapFreeCount) {
             char dest[0x104];  // src: GUESS (medium)
             memset(dest, 0, 0x104);
             BSWin32SaveDataSystemUtility* mgr = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
@@ -244,15 +244,15 @@ void BGSSaveLoadManager__Thread::ProcessMessage(char** msgRef /* src: GUESS (med
             sub_14062ac20(dest, (void**)&g_ptr);
         }
         uint16_t flag2 = 0x104;  // src: GUESS (low)
-        BSTEventSource_BGSSaveLoadManagerEvent_Notify((char*)((Struct_14062a300_g_2*)g)->unk18, &flag2);
+        BSTEventSource_BGSSaveLoadManagerEvent_Notify((char*)((Struct_14062a300_g_2*)g)->eventSource, &flag2);
         break;
     }
     case 0x50000020: {
-        BGSSaveLoadManager_WriteSaveFile(pSaveLoadManager, (int*)&msg->unk18);
+        BGSSaveLoadManager_WriteSaveFile(pSaveLoadManager, (int*)&msg->fileEntry);
         break;
     }
     case 0x50001000: {
-        BGSSaveLoadFileEntry_LoadGame(msg->unk18);
+        BGSSaveLoadFileEntry_LoadGame(msg->fileEntry);
         break;
     }
     default:

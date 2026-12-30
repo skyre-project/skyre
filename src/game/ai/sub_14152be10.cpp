@@ -14,7 +14,7 @@ struct Struct_14152be10_dst {
     unsigned char _pad_0[0x18];
     char* camera;  // 18
     unsigned char _pad_20[0x8C];
-    unsigned int customCullPlanes;                 // AC  src: GUESS (low) (field of BSParabolicCullingProcess)
+    unsigned int firstPlaneX;                 // AC  src: GUESS (low)
     unsigned int firstPlaneY;                 // B0  src: GUESS (low)
     unsigned int firstPlaneZ;                 // B4  src: GUESS (low)
     unsigned int firstPlaneDistance;                 // B8  src: GUESS (low)
@@ -111,7 +111,7 @@ extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, S
         if (src->doCustomCullPlanes) {
             // copy 28 dwords of custom cull planes into dst+0xac..0x118
             unsigned int* customPlanes = (unsigned int*)src->customPlanes;  // src: GUESS (low)
-            dst->customCullPlanes = customPlanes[0];
+            dst->firstPlaneX = customPlanes[0];
             dst->firstPlaneY = customPlanes[1];
             dst->firstPlaneZ = customPlanes[2];
             dst->firstPlaneDistance = customPlanes[3];

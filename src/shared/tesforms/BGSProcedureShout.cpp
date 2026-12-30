@@ -42,7 +42,7 @@ namespace {
 // Struct_140483b70_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140483b70_p {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -133,9 +133,9 @@ namespace {
 // Struct_140483b70_shouts: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140483b70_shouts {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shouts;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int shoutCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140483b70_shouts) == 0x28, "Struct_140483b70_shouts layout");
@@ -468,7 +468,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
         BSPointerHandleManagerInterface_GetSmartPointer(&state->targetHandle, &target.p);
         if (((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsInSameSpaceAs)(state->shoutLocation, actor) &&  // class: GUESS (confidence: medium) (read, not recorded)
             ((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsInSameSpaceAs)(state->shoutLocation, target.p) && target.p) {  // class: GUESS (confidence: medium) (read, not recorded)
-            _InterlockedIncrement((volatile long*)&((Struct_140483b70_p*)target.p)->unk28[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_140483b70_p*)target.p)->refCount[0]);
             lookTarget.p = target.p;
         }
         unsigned int castState = Actor_GetCurrentVoiceState((char*)actor);
@@ -564,7 +564,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
             process->SetTarget(actor, &targetHandle);
             if (((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsInSameSpaceAs)(state->shoutLocation, actor) &&  // class: GUESS (confidence: medium) (read, not recorded)
                 ((ActorTestFn)((const IAIWorldLocation_vtbl*)(VTable(state->shoutLocation)))->IsInSameSpaceAs)(state->shoutLocation, target.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                _InterlockedIncrement((volatile long*)&((Struct_140483b70_p*)target.p)->unk28[0]);
+                _InterlockedIncrement((volatile long*)&((Struct_140483b70_p*)target.p)->refCount[0]);
                 lookTarget.p = target.p;
             }
 
@@ -590,9 +590,9 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                 Struct_140483b70_base* base = (Struct_140483b70_base*)actor->data.objectReference;
                 for (unsigned int i = 0;; ++i) {
                     Struct_140483b70_shouts* shouts = (Struct_140483b70_shouts*)base->shouts;  // src: GUESS (low) (shout list of the actor base)
-                    if (!shouts || i >= shouts->unk20)
+                    if (!shouts || i >= shouts->shoutCount)
                         break;
-                    void* shout = ((void**)shouts->unk10)[i];
+                    void* shout = ((void**)shouts->shouts)[i];
                     if (TESPackage_FormMatchesPackageObjectType(shout, 0x1C)) {
                         state->unk28 = (TESShout*)shout;
                         break;

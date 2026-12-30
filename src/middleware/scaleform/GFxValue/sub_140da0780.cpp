@@ -13,8 +13,8 @@ namespace {
 // Struct_140da0780_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASGlobalContext, field names from there)
 struct Struct_140da0780_a2 {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x498];         // 68  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x20];         // 500  src: SHAPE (embedded object: address only)
+    unsigned char className[0x498];         // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char classRegistry[0x20];         // 500  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pHeap;                       // 520
     unsigned char _pad_528[0x28];
     char* pGlobal;  // 550
@@ -26,7 +26,7 @@ namespace {
 // Struct_140da0780_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da0780_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da0780_v8) == 0x14, "Struct_140da0780_v8 layout");
 }
@@ -44,7 +44,7 @@ struct Struct_140da0780_v7 {
     void* pProto;  // 30
     unsigned char _pad_38[0x30];
     long long unk68;                    // 68
-    void* unk70;                        // 70
+    void* prototypeBase;                        // 70  src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     unsigned char unk88;                // 88
@@ -139,7 +139,7 @@ extern "C" long long* sub_140da0780(GASFunctionRef* functionRef, Struct_140da078
             GASValue_dtor(vals);
         }
         if (prototype)
-            prototype->unk10 = (prototype->unk10 + 1) & 0x8fffffff;
+            prototype->refCount = (prototype->refCount + 1) & 0x8fffffff;
         relRef((char*)pthis->pProto);
         pthis->pProto = prototype;
         pthis->unk88 = 0;
@@ -151,13 +151,13 @@ extern "C" long long* sub_140da0780(GASFunctionRef* functionRef, Struct_140da078
         pthis->unkA8 = 0;
         pthis->__vftable = vtbl_141a30950;
         pthis->objectInterfaceVtable = vtbl_141a30998;
-        pthis->unk70 = vtbl_141a30a40;
-        GASObject_SetConstMemberRaw((char*)&pthis->unk70, (char*)pthis, &ref, functionRef);
+        pthis->prototypeBase = vtbl_141a30a40;
+        GASObject_SetConstMemberRaw((char*)&pthis->prototypeBase, (char*)pthis, &ref, functionRef);
         flags.b = 1;
         pthis->__vftable = vtbl_141a30a48;
         pthis->objectInterfaceVtable = vtbl_141a30a90;
-        pthis->unk70 = vtbl_141a30b38;
-        GASPrototypeBase_InitFunctionMembers((char*)&pthis->unk70, (char*)pthis, &ref, DAT_141a307e0, &flags);
+        pthis->prototypeBase = vtbl_141a30b38;
+        GASPrototypeBase_InitFunctionMembers((char*)&pthis->prototypeBase, (char*)pthis, &ref, DAT_141a307e0, &flags);
         pthis->RefCount = (pthis->RefCount + 1) & 0x8fffffff;
     } else {
         pthis = 0;
@@ -166,14 +166,14 @@ extern "C" long long* sub_140da0780(GASFunctionRef* functionRef, Struct_140da078
     propertyFlags.i = 0xb;
     vals[0] = (long long)&propertyFlags;
     vals[1] = (long long)&flags;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, vals, 0xB8908FFCB768F010ull);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->classRegistry, (char*)&object->classRegistry, vals, 0xB8908FFCB768F010ull);
     relRef(flags.p);
 
     GASCFunctionObject* unk550 = (GASCFunctionObject*)object->pGlobal;
     propertyFlags.b = 0;
     Struct_140d17a90* vt2 = (Struct_140d17a90*)unk550->objectInterfaceVtable;
     unsigned char* value = GASValue_ctor_0baa0(vals, functionRef);
-    ((void (*)(char*, void*, char*, void*, void*))vt2->unk50)((char*)&unk550->objectInterfaceVtable, &ref, (char*)&object->unk68, value, &propertyFlags);
+    ((void (*)(char*, void*, char*, void*, void*))vt2->unk50)((char*)&unk550->objectInterfaceVtable, &ref, (char*)&object->className, value, &propertyFlags);
     GASValue_dtor(vals);
     relRef((char*)pthis);
     return (long long*)functionRef;

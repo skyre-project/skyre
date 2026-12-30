@@ -77,7 +77,7 @@ namespace {
 // Struct_1411d8460_unk90: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1411d8460_unk90 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];           // 38
+    unsigned char tangent[0x8];           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d8460_unk90) == 0x40, "Struct_1411d8460_unk90 layout");
 }
@@ -263,7 +263,7 @@ struct Struct_1411d8460_unk90_a_e0 {
 static_assert(sizeof(Struct_1411d8460_unk90_a_e0) == 0x48, "Struct_1411d8460_unk90_a_e0 layout");
 // Struct_1411d8460_unk90_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1411d8460_unk90_a {
-    Struct_1411d8460_unk90_a_e0 unk00[1];// 00
+    Struct_1411d8460_unk90_a_e0 controlPoints[1];// 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -289,24 +289,24 @@ float BSPathingSolution::ComputeDistanceBetweenParameters(float lo /* src: GUESS
     if (loIndex == hiIndex) {
         BSPathingSpline_ctor(segment);
         BSPathingSpline_SetKeys(segment,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->unk00[(size_t)(unsigned)loIndex].unk00,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->unk00[(size_t)(unsigned)loIndex].unk38,
+            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(unsigned)loIndex].unk00,
+            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(unsigned)loIndex].unk38,
             (float*)((char*)self->unk90 + nextOff),
             (float*)((char*)self->unk90 + nextOff + 0x38));
         return PathCurve_GetSegmentLength(segment, lo - (float)(long long)loIndex, hi - (float)(long long)loIndex, 2);
     } else {
         BSPathingSpline_ctor(segment);
         BSPathingSpline_SetKeys(segment,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->unk00[(size_t)(unsigned)loIndex].unk00,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->unk00[(size_t)(unsigned)loIndex].unk38,
+            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(unsigned)loIndex].unk00,
+            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(unsigned)loIndex].unk38,
             (float*)((char*)self->unk90 + nextOff),
             (float*)((char*)self->unk90 + nextOff + 0x38));
         float total = PathCurve_GetSegmentLength(segment, lo - (float)(long long)loIndex, 1.0f, 2);  // src: GUESS (medium) integral accumulator
         BSPathingSpline_SetKeys(segment,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->unk00[(size_t)hiIndex].unk00,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->unk00[(size_t)hiIndex].unk38,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->unk00[(size_t)(hiIndex + 1)].unk00,
-            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->unk00[(size_t)(hiIndex + 1)].unk38);
+            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)hiIndex].unk00,
+            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)hiIndex].unk38,
+            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(hiIndex + 1)].unk00,
+            (float*)((Struct_1411d8460_unk90_a*)self->unk90)->controlPoints[(size_t)(hiIndex + 1)].unk38);
         total = total + PathCurve_GetSegmentLength(segment, 0.0f, hi - (float)(long long)hiIndex, 2);  // src: GUESS (low)
         if (nextIndex < hiIndex) {
             size_t afterOff = 0x48 * (size_t)(unsigned)(loIndex + 2);  // src: GUESS (medium) byte offset of loIndex+2
@@ -314,9 +314,9 @@ float BSPathingSolution::ComputeDistanceBetweenParameters(float lo /* src: GUESS
             do {
                 BSPathingSpline_SetKeys(segment,
                     (float*)(nextOff + (char*)self->unk90),
-                    (float*)(nextOff + ((Struct_1411d8460_unk90*)self->unk90)->unk38),
+                    (float*)(nextOff + ((Struct_1411d8460_unk90*)self->unk90)->tangent),
                     (float*)(afterOff + (char*)self->unk90),
-                    (float*)(afterOff + ((Struct_1411d8460_unk90*)self->unk90)->unk38));
+                    (float*)(afterOff + ((Struct_1411d8460_unk90*)self->unk90)->tangent));
                 nextOff += 0x48;
                 total = total + PathCurve_GetSegmentLength(segment, 0.0f, 1.0f, 2);  // src: GUESS (low)
                 afterOff += 0x48;

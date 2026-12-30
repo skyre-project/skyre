@@ -748,11 +748,11 @@ namespace {
 // Struct_14021bde0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021bde0_d {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
+    unsigned char capacity[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int good;                          // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021bde0_d) == 0x28, "Struct_14021bde0_d layout");
 }
@@ -760,17 +760,17 @@ namespace {
 // Struct_14021bde0_d_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021bde0_d_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
+    unsigned char capacity[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int good;                          // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;                    // 20
-    int unk28;                          // 28
-    unsigned char unk2C;                // 2C
+    long long entries;                    // 20  src: GUESS (medium)
+    int copyType;                          // 28  src: GUESS (low)
+    unsigned char appendChar;                // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
     int unk30;                          // 30
-    int unk34;                          // 34
-    int unk38;                          // 38
+    int scaleY;                          // 34  src: GUESS (low)
+    int scaleZ;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x2C];
     long long unk68;  // 68
 };
@@ -881,7 +881,7 @@ namespace {
 // Struct_14021c210_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021c210_b {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021c210_b) == 0x18, "Struct_14021c210_b layout");
 }
@@ -889,7 +889,7 @@ namespace {
 // Struct_14021c210_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021c210_o {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldTransform[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021c210_o) == 0x80, "Struct_14021c210_o layout");
 }
@@ -897,7 +897,7 @@ namespace {
 // Struct_14021c210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021c210_self {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x4];  // 7C  src: SHAPE (embedded object: address only)
+    unsigned char world[0x4];  // 7C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSFlattenedBoneTree)
 };
 static_assert(sizeof(Struct_14021c210_self) == 0x80, "Struct_14021c210_self layout");
 }
@@ -905,7 +905,7 @@ namespace {
 // Struct_14021c210_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021c210_obj {
     unsigned char _pad_0[0x130];
-    char* unk130;  // 130
+    char* boneEntries;  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021c210_obj) == 0x138, "Struct_14021c210_obj layout");
 }
@@ -913,7 +913,7 @@ namespace {
 // Struct_14021c210_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021c210_child {
     unsigned char _pad_0[0x124];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021c210_child) == 0x126, "Struct_14021c210_child layout");
 }
@@ -921,8 +921,8 @@ namespace {
 // Struct_14021c210_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021c210_e {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0x3C];          // 34  src: SHAPE (embedded object: address only)
-    Struct_14021c210_o* unk70;          // 70
+    unsigned char worldTransform[0x3C];          // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_14021c210_o* boneNode;          // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021c210_e) == 0x78, "Struct_14021c210_e layout");
 }
@@ -930,7 +930,7 @@ namespace {
 // Struct_14021c210_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021c210_t {
     unsigned char _pad_0[0x8];
-    Struct_14021c210_t* unk08;  // 08
+    Struct_14021c210_t* parent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021c210_t) == 0x10, "Struct_14021c210_t layout");
 }
@@ -945,7 +945,7 @@ namespace {
 // Struct_14021c210_geom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021c210_geom {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x118];
     Struct_14021c210_skin* skin;  // 130  src: GUESS (low)
 };
@@ -963,11 +963,11 @@ namespace {
 // Struct_14021c210_skin: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021c210_skin {
     unsigned char _pad_0[0x10];
-    Struct_14021c210_skin_unk10* unk10;  // 10
+    Struct_14021c210_skin_unk10* skinData;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* skinner;                        // 20  src: GUESS (low)
     void* bones;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* boneTransforms;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021c210_skin) == 0x38, "Struct_14021c210_skin layout");
 }
@@ -2265,18 +2265,18 @@ NiAVObject* BipedAnim::CloneHelmet(void* data__p, BSFadeNode* ref /* src: GUESS 
     GuardA A;
     GuardB B;
     Opaque_14021bde0_outTemp* outTemp;  // src: GUESS (low) out-parameter for sub_140edc920
-    *(long long*)((Struct_14021bde0_d*)A.d)->unk04 = 0;
-    ((Struct_14021bde0_d*)A.d)->unk0C = 0;
-    ((Struct_14021bde0_d*)A.d)->unk10 = g_TESBoundObject_Clone3D_77e20_data_2;
-    ((Struct_14021bde0_d*)A.d)->unk20 = 0;
-    *(long long*)((Struct_14021bde0_d_2*)B.d)->unk04 = 0;
-    ((Struct_14021bde0_d_2*)B.d)->unk0C = 0;
-    ((Struct_14021bde0_d_2*)B.d)->unk10 = g_TESBoundObject_Clone3D_77e20_data;
-    ((Struct_14021bde0_d_2*)B.d)->unk20 = 0;
-    ((Struct_14021bde0_d_2*)B.d)->unk28 = g_TES_ctor_int_3;
-    ((Struct_14021bde0_d_2*)B.d)->unk2C = g_TESBoundObject_Clone3D_77e20_flag;
-    ((Struct_14021bde0_d_2*)B.d)->unk38 = 0x3f800000;
-    ((Struct_14021bde0_d_2*)B.d)->unk34 = 0x3f800000;
+    *(long long*)((Struct_14021bde0_d*)A.d)->capacity = 0;
+    ((Struct_14021bde0_d*)A.d)->good = 0;
+    ((Struct_14021bde0_d*)A.d)->sentinel = g_TESBoundObject_Clone3D_77e20_data_2;
+    ((Struct_14021bde0_d*)A.d)->entries = 0;
+    *(long long*)((Struct_14021bde0_d_2*)B.d)->capacity = 0;
+    ((Struct_14021bde0_d_2*)B.d)->good = 0;
+    ((Struct_14021bde0_d_2*)B.d)->sentinel = g_TESBoundObject_Clone3D_77e20_data;
+    ((Struct_14021bde0_d_2*)B.d)->entries = 0;
+    ((Struct_14021bde0_d_2*)B.d)->copyType = g_TES_ctor_int_3;
+    ((Struct_14021bde0_d_2*)B.d)->appendChar = g_TESBoundObject_Clone3D_77e20_flag;
+    ((Struct_14021bde0_d_2*)B.d)->scaleZ = 0x3f800000;
+    ((Struct_14021bde0_d_2*)B.d)->scaleY = 0x3f800000;
     ((Struct_14021bde0_d_2*)B.d)->unk30 = 0x3f800000;
     ((Struct_14021bde0_d_2*)B.d)->unk68 = 0;
     NiAVObject* node;  // src: GUESS (medium) node taken from ref; used with raw byte offsets
@@ -2381,7 +2381,7 @@ void BipedAnim::AttachToSkeleton(void* self__p, void* geom__p, void** skinner /*
     if (vc<void*, 0x38>(geom)) {
         Struct_14021c210_skin* skin = geom->skin;
         if (skin) {
-            unsigned n = skin->unk10->unk58;
+            unsigned n = skin->skinData->unk58;
             Opaque_14021c210_bones* bones = (Opaque_14021c210_bones*)skin->bones;
             if (n) {
                 unsigned long long off = 0;
@@ -2391,26 +2391,26 @@ void BipedAnim::AttachToSkeleton(void* self__p, void* geom__p, void** skinner /*
                     BoneHit hit;
                     hit.obj = 0;
                     hit.idx = -1;
-                    if (BSFlattenedBoneTree_GetBoneByName(self, &b->unk10, &hit)) {
+                    if (BSFlattenedBoneTree_GetBoneByName(self, &b->name, &hit)) {
                         if (hit.idx < 0) {
                             *(char**)((char*)skin->bones + off) = hit.obj;
-                            *(char**)((char*)skin->unk30 + off) = hit.obj ? hit.obj + 0x7c : 0;
+                            *(char**)((char*)skin->boneTransforms + off) = hit.obj ? hit.obj + 0x7c : 0;
                         } else {
                             char* xf = NiTransform_IDENTITY;
                             if (hit.obj) {
-                                Struct_14021c210_e* e = (Struct_14021c210_e*)(((Struct_14021c210_obj*)hit.obj)->unk130 + ((long long)hit.idx << 7));
-                                Struct_14021c210_o* o = e->unk70;
-                                xf = o ? (char*)&o->unk7C : (char*)&e->unk34;
+                                Struct_14021c210_e* e = (Struct_14021c210_e*)(((Struct_14021c210_obj*)hit.obj)->boneEntries + ((long long)hit.idx << 7));
+                                Struct_14021c210_o* o = e->boneNode;
+                                xf = o ? (char*)&o->worldTransform : (char*)&e->worldTransform;
                             }
                             *(char**)((char*)skin->bones + off) = 0;
-                            *(char**)((char*)skin->unk30 + off) = xf;
+                            *(char**)((char*)skin->boneTransforms + off) = xf;
                         }
                     } else {
                         *(char**)((char*)skin->bones + off) = (char*)self;
-                        *(char**)((char*)skin->unk30 + off) = self ? (char*)&self->unk7C : 0;
+                        *(char**)((char*)skin->boneTransforms + off) = self ? (char*)&self->world : 0;
                         if (checkNames) {
                             const char* bn = *(const char**)(*(char**)((char*)bones + off) + 0x10);
-                            _strnicmp((const char*)geom->unk10, bn, strlen(bn));
+                            _strnicmp((const char*)geom->name, bn, strlen(bn));
                         }
                     }
                 }
@@ -2435,7 +2435,7 @@ void BipedAnim::AttachToSkeleton(void* self__p, void* geom__p, void** skinner /*
         if (!child) continue;
         Opaque_14021c210_sub* sub = (Opaque_14021c210_sub*)vc<void*, 0x18>(child);
         bool flag;
-        for (Struct_14021c210_t* t = (Struct_14021c210_t*)vc<char*, 0x10>(node); t; t = t->unk08) {
+        for (Struct_14021c210_t* t = (Struct_14021c210_t*)vc<char*, 0x10>(node); t; t = t->parent) {
             if ((char*)t == BSFadeNode_ms_RTTI) {
                 if (sub) {
                     flag = true;
@@ -2450,7 +2450,7 @@ void BipedAnim::AttachToSkeleton(void* self__p, void* geom__p, void** skinner /*
             BipedAnim_AttachToSkeleton(self, (Struct_14021c210_geom*)child, skinner, flag);
             continue;
         }
-        if (!warned && sub && child->unk124) {
+        if (!warned && sub && child->childCount) {
             DebugPrint_Stripped_1fe70(
                 "Body part '%s'->'%s' for skeleton '%s' was exported incorectly.\r\nHide the skeleton before you export "
                 "body parts.",

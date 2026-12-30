@@ -8,13 +8,13 @@ namespace {
 // Struct_141303a90_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141303a90_p {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk10;                    // 10
     long long unk18;                    // 18
     long long unk20;                    // 20
     char unk28;                         // 28
     unsigned char _pad_29[0x7];
-    long long unk30;  // 30
+    long long expireTime;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     long long unk40;                    // 40
     char unk48;                         // 48
@@ -48,7 +48,7 @@ extern "C" void* sub_141303a90(void* self) {
     p->unk00 = bnet_Player_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_PlayerCount, 1);
     p->unk00 = bnet_Player_vftable;
-    bnet_SharedMutex_ctor(&p->unk08);
+    bnet_SharedMutex_ctor(&p->lock);
     p->unk10 = 0;
     p->unk18 = 0;
     p->unk20 = 0;
@@ -56,7 +56,7 @@ extern "C" void* sub_141303a90(void* self) {
     long long timeoutMs = g_bnet_TelemetryPlayerTimeoutMs;
     long long freq = crt_Query_perf_frequency();
     long long counter = crt_Query_perf_counter();
-    p->unk30 = 1000000 * timeoutMs + 1000000000LL * (counter % freq) / freq + 1000000000LL * (counter / freq);
+    p->expireTime = 1000000 * timeoutMs + 1000000000LL * (counter % freq) / freq + 1000000000LL * (counter / freq);
     p->unk40 = 0;
     p->unk48 = 0;
     p->unk148 = 0;

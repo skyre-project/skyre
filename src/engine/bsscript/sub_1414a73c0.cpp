@@ -17,7 +17,7 @@ namespace {
 // Struct_1414a73c0_candidate: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1414a73c0_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_1414a73c0_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 2 accesses, class not known)
 struct Struct_1414a73c0_prev {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_1414a73c0_scan: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_1414a73c0_scan {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_1414a73c0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a73c0_freeSlot {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mappedEntry;           // 08  src: GUESS (low)
     unsigned long long nextLink;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a73c0_freeSlot) == 0x18, "Struct_1414a73c0_freeSlot layout");
@@ -50,9 +50,9 @@ static_assert(sizeof(Struct_1414a73c0_freeSlot) == 0x18, "Struct_1414a73c0_freeS
 namespace {
 // Struct_1414a73c0_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a73c0_home {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedEntry;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a73c0_home) == 0x18, "Struct_1414a73c0_home layout");
 }
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_1414a73c0_home) == 0x18, "Struct_1414a73c0_home layo
 namespace {
 // Struct_1414a73c0_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a73c0_probe {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long next;  // 10  src: GUESS (medium)
 };
@@ -79,10 +79,10 @@ retry:
     if (!entries) goto grow;
     mask = tbl->capacity - 1;
     home = (Struct_1414a73c0_home*)&((Struct_Holder_cap_el*)entries)[(hashCopy & mask)];
-    if (home->unk10) {
+    if (home->next) {
         Struct_1414a73c0_probe* probe = (Struct_1414a73c0_probe*)&((Struct_Holder_cap_el*)entries)[(hashCopy & (tbl->capacity - 1))];  // src: GUESS (medium)
         do {
-            if (probe->unk00 == *key) return false;
+            if (probe->key == *key) return false;
             probe = (Struct_1414a73c0_probe*)probe->next;
         } while ((unsigned long long*)probe != (unsigned long long*)tbl->sentinel);
         int freeCnt = tbl->free;  // src: GUESS (medium)
@@ -93,37 +93,37 @@ retry:
                 idx = mask & (idx - 1);
                 tbl->good = idx;
                 unsigned long long* candidate = (unsigned long long*)&((Struct_Holder_cap_el*)entries)[idx];  // src: GUESS (low)
-                if (((Struct_1414a73c0_candidate*)candidate)->unk10) candidate = (unsigned long long*)freeSlot;
+                if (((Struct_1414a73c0_candidate*)candidate)->next) candidate = (unsigned long long*)freeSlot;
                 freeSlot = (Struct_1414a73c0_freeSlot*)candidate;
             } while (!freeSlot);
             tbl->free = freeCnt - 1;
         }
         if (!freeSlot) goto grow;
         unsigned homeHash;  // src: GUESS (low)
-        BSCRC32_CRC_8Bytes(&homeHash, home->unk00);
+        BSCRC32_CRC_8Bytes(&homeHash, home->key);
         unsigned long long* prev = (unsigned long long*)&((Struct_Holder_cap_el*)entries)[(homeHash & (tbl->capacity - 1))];  // src: GUESS (low)
         if ((unsigned long long*)home == prev) {
-            unsigned long long nextLink = home->unk10;  // src: GUESS (low)
+            unsigned long long nextLink = home->next;  // src: GUESS (low)
             BSFixedString_ctor_b1040(freeSlot, key);
-            freeSlot->unk08 = *val;
+            freeSlot->mappedEntry = *val;
             freeSlot->nextLink = nextLink;
-            home->unk10 = (unsigned long long)freeSlot;
+            home->next = (unsigned long long)freeSlot;
         } else {
-            for (unsigned long long* scan = (unsigned long long*)((Struct_1414a73c0_prev*)prev)->unk10; scan != (unsigned long long*)home; scan = (unsigned long long*)((Struct_1414a73c0_scan*)scan)->unk10) prev = scan;  // src: GUESS (low)
+            for (unsigned long long* scan = (unsigned long long*)((Struct_1414a73c0_prev*)prev)->next; scan != (unsigned long long*)home; scan = (unsigned long long*)((Struct_1414a73c0_scan*)scan)->next) prev = scan;  // src: GUESS (low)
             __m128i tmp = _mm_loadu_si128((const __m128i*)home);  // src: GUESS (low)
             _mm_storeu_si128((__m128i*)freeSlot, tmp);
-            freeSlot->nextLink = home->unk10;
-            ((Struct_1414a73c0_prev*)prev)->unk10 = (unsigned long long)freeSlot;
+            freeSlot->nextLink = home->next;
+            ((Struct_1414a73c0_prev*)prev)->next = (unsigned long long)freeSlot;
             unsigned long long nextLink = (unsigned long long)tbl->sentinel;  // src: GUESS (low)
             BSFixedString_ctor_b1040(home, key);
-            home->unk08 = *val;
-            home->unk10 = nextLink;
+            home->mappedEntry = *val;
+            home->next = nextLink;
         }
     } else {
         unsigned long long nextLink = (unsigned long long)tbl->sentinel;  // src: GUESS (low)
         BSFixedString_ctor_b1040(home, key);
-        home->unk08 = *val;
-        home->unk10 = nextLink;
+        home->mappedEntry = *val;
+        home->next = nextLink;
         --*(int*)&tbl->free;
     }
     return true;

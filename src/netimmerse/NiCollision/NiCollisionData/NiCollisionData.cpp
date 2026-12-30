@@ -45,17 +45,17 @@ namespace {
 // Struct_140f23db0_parentNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f23db0_parentNode {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* collisionObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x34];
-    float unk7C;                        // 7C
-    float unk80;                        // 80
-    float unk84;                        // 84
-    float unk88;                        // 88
-    float unk8C;                        // 8C
-    float unk90;                        // 90
-    float unk94;                        // 94
-    float unk98;                        // 98
-    float unk9C;                        // 9C
+    float rotXx;                        // 7C  src: GUESS (medium)
+    float rotXy;                        // 80  src: GUESS (medium)
+    float rotXz;                        // 84  src: GUESS (medium)
+    float rotYx;                        // 88  src: GUESS (medium)
+    float rotYy;                        // 8C  src: GUESS (medium)
+    float rotYz;                        // 90  src: GUESS (medium)
+    float rotZx;                        // 94  src: GUESS (medium)
+    float rotZy;                        // 98  src: GUESS (medium)
+    float rotZz;                        // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f23db0_parentNode) == 0xA0, "Struct_140f23db0_parentNode layout");
 }
@@ -385,7 +385,7 @@ void NiCollisionData::UpdateWorldData() {
         Struct_140f23db0_parentNode* parentNode = (Struct_140f23db0_parentNode*)*(char**)&sceneObj->parent;  // src: GUESS (medium) (parent of scene object)
         if (parentNode) {
             if (!sceneObj) goto L14;
-            NiNode* updateRoot = (NiNode*)(parentNode->unk40 ? (char*)parentNode : (char*)NiCollisionData_FindAncestorWithCollisionData(this, parentNode));  // src: GUESS (low) (node whose data supplies the parent transform)
+            NiNode* updateRoot = (NiNode*)(parentNode->collisionObject ? (char*)parentNode : (char*)NiCollisionData_FindAncestorWithCollisionData(this, parentNode));  // src: GUESS (low) (node whose data supplies the parent transform)
             float* parentWorld = 0;  // src: GUESS (low) (transform block used for the offset)
             if (updateRoot) parentWorld = (float*)updateRoot->collisionObject;
             if (parentWorld) {
@@ -393,9 +393,9 @@ void NiCollisionData::UpdateWorldData() {
                 float x = this->localVelocity.x;  // src: GUESS (high) (local vector x)
                 float y = this->localVelocity.y;  // src: GUESS (high) (local vector y)
                 float z = this->localVelocity.z;  // src: GUESS (high) (local vector z)
-                float worldX = (y * parentNode->unk80 + x * parentNode->unk7C) + z * parentNode->unk84;  // src: GUESS (medium) (transformed x)
-                float worldY = (x * parentNode->unk88 + y * parentNode->unk8C) + z * parentNode->unk90;  // src: GUESS (medium) (transformed y)
-                float worldZ = (x * parentNode->unk94 + y * parentNode->unk98) + z * parentNode->unk9C;  // src: GUESS (medium) (transformed z)
+                float worldX = (y * parentNode->rotXy + x * parentNode->rotXx) + z * parentNode->rotXz;  // src: GUESS (medium) (transformed x)
+                float worldY = (x * parentNode->rotYx + y * parentNode->rotYy) + z * parentNode->rotYz;  // src: GUESS (medium) (transformed y)
+                float worldZ = (x * parentNode->rotZx + y * parentNode->rotZy) + z * parentNode->rotZz;  // src: GUESS (medium) (transformed z)
                 this->worldVelocity.x = worldX;
                 this->worldVelocity.y = worldY;
                 this->worldVelocity.z = worldZ;
@@ -407,9 +407,9 @@ void NiCollisionData::UpdateWorldData() {
                 float x = this->localVelocity.x;  // src: GUESS (high) (local vector x)
                 float y = this->localVelocity.y;  // src: GUESS (high) (local vector y)
                 float z = this->localVelocity.z;  // src: GUESS (high) (local vector z)
-                float worldX = (y * parentNode->unk80 + x * parentNode->unk7C) + z * parentNode->unk84;  // src: GUESS (medium) (transformed x)
-                float worldY = (x * parentNode->unk88 + y * parentNode->unk8C) + z * parentNode->unk90;  // src: GUESS (medium) (transformed y)
-                float worldZ = (x * parentNode->unk94 + y * parentNode->unk98) + z * parentNode->unk9C;  // src: GUESS (medium) (transformed z)
+                float worldX = (y * parentNode->rotXy + x * parentNode->rotXx) + z * parentNode->rotXz;  // src: GUESS (medium) (transformed x)
+                float worldY = (x * parentNode->rotYx + y * parentNode->rotYy) + z * parentNode->rotYz;  // src: GUESS (medium) (transformed y)
+                float worldZ = (x * parentNode->rotZx + y * parentNode->rotZy) + z * parentNode->rotZz;  // src: GUESS (medium) (transformed z)
                 this->worldVelocity.x = worldX;
                 this->worldVelocity.y = worldY;
                 this->worldVelocity.z = worldZ;

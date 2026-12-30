@@ -8,7 +8,7 @@ namespace {
 // Struct_140bf86f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf86f0_v2 {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[0x8];  // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char entriesEnd[0x8];  // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf86f0_v2) == 0x2B8, "Struct_140bf86f0_v2 layout");
 }
@@ -26,19 +26,19 @@ namespace {
 // Struct_140bf86f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf86f0_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* jobQueueState;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x48];
-    unsigned char unk78;  // 78
+    unsigned char hwSetup;  // 78  src: GUESS (medium)
     unsigned char _pad_79[0x1F];
-    char unk98;  // 98
+    char hasSemaphores;  // 98  src: GUESS (low)
     unsigned char _pad_99[0x7];
-    unsigned char unkA0;  // A0
+    unsigned char semaphores;  // A0  src: GUESS (medium)
     unsigned char _pad_A1[0x27];
-    int unkC8;  // C8
+    int semaphoreCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x344];
-    void* unk410;                       // 410
-    int unk418;                         // 418
-    int unk41C;                         // 41C
+    void* jobEntries;                       // 410  src: GUESS (low)
+    int jobEntryCount;                         // 418  src: GUESS (low)
+    int jobCapacityAndFlags;                         // 41C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bf86f0_a1) == 0x420, "Struct_140bf86f0_a1 layout");
 }
@@ -51,10 +51,10 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_1420bce08;
 
 extern "C" void sub_140bf86f0(Struct_140bf86f0_a1* self) {
-    Struct_140bf86f0_v2* unk28 = (Struct_140bf86f0_v2*)self->unk28;
+    Struct_140bf86f0_v2* unk28 = (Struct_140bf86f0_v2*)self->jobQueueState;
     if (unk28) {
         int remaining = 0x1a;
-        char* unk2B0 = (char*)&unk28->unk2B0;
+        char* unk2B0 = (char*)&unk28->entriesEnd;
         do {
             unk2B0 -= 0x18;
             hkQueue_hkJobQueue_JobQueueEntry_releaseMemory(unk2B0);
@@ -64,10 +64,10 @@ extern "C" void sub_140bf86f0(Struct_140bf86f0_a1* self) {
         void* obj = tls[11];
         ((hkMemoryAllocator*)obj)->blockFree(unk28, 0x2b0u);
     }
-    if (self->unk98) {
+    if (self->hasSemaphores) {
         int index = 0;
-        if (self->unkC8 > 0) {
-            char** unkA0 = (char**)&self->unkA0;
+        if (self->semaphoreCount > 0) {
+            char** unkA0 = (char**)&self->semaphores;
             do {
                 char* semaphore = *unkA0;
                 if (semaphore) {
@@ -78,19 +78,19 @@ extern "C" void sub_140bf86f0(Struct_140bf86f0_a1* self) {
                 }
                 ++index;
                 ++unkA0;
-            } while (index < self->unkC8);
+            } while (index < self->semaphoreCount);
         }
     }
-    int unk41C = self->unk41C;
-    self->unk418 = 0;
+    int unk41C = self->jobCapacityAndFlags;
+    self->jobEntryCount = 0;
     if (unk41C >= 0) {
         (*(void (**)(void*, void*, unsigned int))((Struct_140bf86f0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
             &hkContainerHeapAllocator_s_alloc,
-            self->unk410,
+            self->jobEntries,
             12u * ((unsigned int)unk41C & 0x3fffffffu));
     }
-    self->unk410 = 0;
-    self->unk41C = 0x80000000u;
-    hkJobQueueHwSetup_dtor((char*)&self->unk78);
+    self->jobEntries = 0;
+    self->jobCapacityAndFlags = 0x80000000u;
+    hkJobQueueHwSetup_dtor((char*)&self->hwSetup);
     DeleteCriticalSection(self);
 }

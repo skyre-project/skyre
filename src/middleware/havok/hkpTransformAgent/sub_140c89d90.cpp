@@ -16,7 +16,7 @@ namespace {
 // Struct_140c89d90_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c89d90_shape {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* childShape;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c89d90_shape) == 0x30, "Struct_140c89d90_shape layout");
 }
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140c89d90_shape) == 0x30, "Struct_140c89d90_shape la
 namespace {
 // Struct_140c89d90_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c89d90_cur {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* label;                        // 00  src: GUESS (medium)
+    unsigned int timeStamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -36,9 +36,9 @@ namespace {
 // Struct_140c89d90_mon: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c89d90_mon {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long timerEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c89d90_mon) == 0x20, "Struct_140c89d90_mon layout");
 }
@@ -80,12 +80,12 @@ inline __m128 QuatMulKeep(__m128 q, __m128 r)  // retail's inlined hkQuaternion:
 
 extern "C" void sub_140c89d90(hkpTransformAgent* self, void** bodyA, hkpCdBody* bodyB, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* output) {
     Struct_140c89d90_mon* mon = (Struct_140c89d90_mon*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c89d90_cur* cur = (Struct_140c89d90_cur*)mon->unk08;
-    if ((unsigned long long)cur < mon->unk18) {
-        cur->unk00 = "TtTransform";
+    Struct_140c89d90_cur* cur = (Struct_140c89d90_cur*)mon->timerCursor;
+    if ((unsigned long long)cur < mon->timerEnd) {
+        cur->label = "TtTransform";
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        mon->unk08 = (unsigned long long)&cur->unk10;
+        cur->timeStamp = t;
+        mon->timerCursor = (unsigned long long)&cur->unk10;
     }
 
     CdBody child;
@@ -112,16 +112,16 @@ extern "C" void sub_140c89d90(hkpTransformAgent* self, void** bodyA, hkpCdBody* 
     ms.objectRadius = *(float*)&src[10];
     child.motion = &ms;
     child.parent = bodyA;
-    child.shape = ((Struct_140c89d90_shape*)shape)->unk28;
+    child.shape = ((Struct_140c89d90_shape*)shape)->childShape;
     child.shapeKey = 0;
     childAgent->processCollision((hkpCdBody*)&child, bodyB, input, output);
 
     mon = (Struct_140c89d90_mon*)TlsGetValue(hkMonitorStream_m_instance);
-    cur = (Struct_140c89d90_cur*)mon->unk08;
-    if ((unsigned long long)cur < mon->unk18) {
-        cur->unk00 = str_Et;
+    cur = (Struct_140c89d90_cur*)mon->timerCursor;
+    if ((unsigned long long)cur < mon->timerEnd) {
+        cur->label = str_Et;
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        mon->unk08 = (unsigned long long)&cur->unk10;
+        cur->timeStamp = t;
+        mon->timerCursor = (unsigned long long)&cur->unk10;
     }
 }

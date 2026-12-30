@@ -12,7 +12,7 @@
 namespace {
 // Struct_140bf0bb0_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bf0bb0_unk00_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char settingsRecord[0x30];  // 00  src: GUESS (low)
 };
 }
 
@@ -30,9 +30,9 @@ namespace {
 // Struct_140bf0bb0_sk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf0bb0_sk {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* parentIndices;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140bf0bb0_sk) == 0x38, "Struct_140bf0bb0_sk layout");
@@ -114,14 +114,14 @@ extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, h
             for (long long k = cnt; k; --k) *p++ = 0xFFFF;
         self->unk68 = bodyCount;
         Struct_140bf0bb0_sk* sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
-        if (sk->unk30 > 0) {
+        if (sk->boneCount > 0) {
             long long off = 0;
             do {
                 off += 2;
                 ++i;
-                *(unsigned short*)(off + (char*)self->unk60 - 2) = *(unsigned short*)(off + sk->unk18 - 2);
+                *(unsigned short*)(off + (char*)self->unk60 - 2) = *(unsigned short*)(off + sk->parentIndices - 2);
                 sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
-            } while (i < sk->unk30);
+            } while (i < sk->boneCount);
         }
     } else {
         int c = flags & 0x3fffffff;
@@ -135,7 +135,7 @@ extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, h
             for (long long k = cnt; k; --k) *p++ = 0xFFFF;
         self->unk68 = bodyCount;
         Struct_140bf0bb0_sk* sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
-        if (sk->unk30 > 0) {
+        if (sk->boneCount > 0) {
             long long off = 0;
             do {
                 char* tbl = (char*)ragdoll->boneToRigidBodyMap.data;
@@ -144,7 +144,7 @@ extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, h
                     long long cur = i;
                     int mappedIndex = 0xFFFF;
                     do {
-                        cur = ((short*)sk->unk18)[(int)cur];
+                        cur = ((short*)sk->parentIndices)[(int)cur];
                         if ((int)cur < 0) break;
                         mappedIndex = ((int*)tbl)[cur];
                     } while (mappedIndex < 0);
@@ -153,7 +153,7 @@ extern "C" char* sub_140bf0bb0(Struct_140bf0bb0* self /* src: GUESS (high) */, h
                 sk = (Struct_140bf0bb0_sk*)*(char**)&ragdoll->skeleton;
                 ++i;
                 off += 4;
-            } while (i < sk->unk30);
+            } while (i < sk->boneCount);
         }
     }
     self->unk20 = bodyCount;

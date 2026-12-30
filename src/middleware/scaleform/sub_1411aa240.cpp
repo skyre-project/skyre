@@ -7,10 +7,10 @@ namespace {
 // Struct_1411aa240_entries: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_1411aa240_entries {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
+    unsigned short green;               // 02  src: GUESS (medium)
+    unsigned short blue;               // 04  src: GUESS (medium)
+    unsigned short alpha;               // 06  src: GUESS (medium)
+    unsigned short frequency;               // 08  src: GUESS (medium)
 };
 }
 
@@ -94,20 +94,20 @@ extern "C" void sub_1411aa240(Struct_141196a30* png, PngInfoStruct* info, unsign
             unsigned char* nx;
             if (splt.depth == 8) {
                 *(unsigned short*)(splt.entries + off) = ((unsigned char*)q)[0];
-                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->unk02 = ((unsigned char*)q)[1];
-                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->unk04 = ((unsigned char*)q)[2];
+                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->green = ((unsigned char*)q)[1];
+                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->blue = ((unsigned char*)q)[2];
                 nx = (unsigned char*)&q->unk04;
-                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->unk06 = ((unsigned char*)q)[3];
+                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->alpha = ((unsigned char*)q)[3];
             } else {
                 *(unsigned short*)(splt.entries + off) = (unsigned short)((unsigned char*)q)[0] * 0x100 + (unsigned short)((unsigned char*)q)[1];
-                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->unk02 = (unsigned short)((unsigned char*)q)[2] * 0x100 + (unsigned short)((unsigned char*)q)[3];
-                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->unk04 = (unsigned short)*(unsigned char*)&q->unk04 * 0x100 + (unsigned short)((unsigned char*)q)[5];
-                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->unk06 = (unsigned short)((unsigned char*)q)[6] * 0x100 + (unsigned short)((unsigned char*)q)[7];
+                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->green = (unsigned short)((unsigned char*)q)[2] * 0x100 + (unsigned short)((unsigned char*)q)[3];
+                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->blue = (unsigned short)*(unsigned char*)&q->unk04 * 0x100 + (unsigned short)((unsigned char*)q)[5];
+                ((Struct_1411aa240_entries*)((char*)splt.entries + off))->alpha = (unsigned short)((unsigned char*)q)[6] * 0x100 + (unsigned short)((unsigned char*)q)[7];
                 nx = (unsigned char*)&q->unk08;
             }
             i++;
             q = (Struct_1411aa240_q*)(nx + 2);
-            ((Struct_1411aa240_entries*)((char*)splt.entries + off))->unk08 = (unsigned short)nx[0] * 0x100 + (unsigned short)nx[1];
+            ((Struct_1411aa240_entries*)((char*)splt.entries + off))->frequency = (unsigned short)nx[0] * 0x100 + (unsigned short)nx[1];
             off += 10;
         } while (i < splt.n);
     }

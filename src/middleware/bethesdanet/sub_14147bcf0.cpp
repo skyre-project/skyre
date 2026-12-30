@@ -7,9 +7,9 @@ namespace {
 // Struct_14147bcf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147bcf0_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* socketHandle;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xB0];
-    void* unkF8;  // F8
+    void* eventHandle;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14147bcf0_a1) == 0x100, "Struct_14147bcf0_a1 layout");
 }
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_14147bcf0_a1) == 0x100, "Struct_14147bcf0_a1 layout"
 namespace {
 // Struct_14147bcf0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147bcf0_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* url;                        // 00  src: GUESS (medium)
+    unsigned int urlLength;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14147bcf0_a2) == 0x10, "Struct_14147bcf0_a2 layout");
@@ -92,8 +92,8 @@ struct ScopedAddrInfo {
 }  // namespace
 
 extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* self /* src: GUESS (medium) */, Struct_14147bcf0_a2* rec /* src: GUESS (low) */, unsigned short port /* src: GUESS (medium) */) {
-    *(u64*)self->unk40 = socket(2, 1, 0);
-    if (*(u64*)self->unk40 == ~0ULL) {
+    *(u64*)self->socketHandle = socket(2, 1, 0);
+    if (*(u64*)self->socketHandle == ~0ULL) {
         long long err = bnet_ErrorFromLastWinSockError();
         ConnectOperation_Fail((unsigned long long*)self, err, (long long)"Socket init");
         return;
@@ -104,16 +104,16 @@ extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* self /* src: GUESS (medium) *
             bnet_Log_BDK_Network_f8170(
                 (void*)1,
                 "Socket - Starting Get Addr Info (url= %.*ls, port= %d)",
-                rec->unk08,
-                (const wchar_t*)rec->unk00,
+                rec->urlLength,
+                (const wchar_t*)rec->url,
                 (unsigned int)port);
         }
         if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
             bnet_ReportLog_bdk_network_f81e0(
                 (void*)1,
                 "Socket - Starting Get Addr Info (url= %.*ls, port= %d)",
-                rec->unk08,
-                (const wchar_t*)rec->unk00,
+                rec->urlLength,
+                (const wchar_t*)rec->url,
                 (unsigned int)port);
         }
     }
@@ -127,7 +127,7 @@ extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* self /* src: GUESS (medium) *
     }
 
     __int64 urlView[2];
-    urlView[0] = (long long)rec->unk00;
+    urlView[0] = (long long)rec->url;
     urlView[1] = *(__int64*)((__int64)rec + 8);
 
     ScopedAddrInfo addrResult;
@@ -135,7 +135,7 @@ extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* self /* src: GUESS (medium) *
 
     AddrInfoNode* ai = addrResult.ptr;
     if (ai) {
-        if (WSAEventSelect(*(u64*)self->unk40, self->unkF8, 0x10) == -1) {
+        if (WSAEventSelect(*(u64*)self->socketHandle, self->eventHandle, 0x10) == -1) {
             u64 err = bnet_ErrorFromLastWinSockError();
             ConnectOperation_Fail((unsigned long long*)self, err, (long long)"Event select");
         } else {
@@ -168,7 +168,7 @@ extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* self /* src: GUESS (medium) *
                 }
             }
 
-            if (connect(*(u64*)self->unk40, ai->ai_addr, ai->ai_addrlen) == -1) {
+            if (connect(*(u64*)self->socketHandle, ai->ai_addr, ai->ai_addrlen) == -1) {
                 int wsaErr = WSAGetLastError();
                 if (wsaErr != 10035) {
                     u64 err = ErrorFromWinSock(wsaErr);

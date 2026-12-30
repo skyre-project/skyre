@@ -297,7 +297,7 @@ namespace {
 // Struct_14024bdd0_linked: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024bdd0_linked {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionFilter;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024bdd0_linked) == 0x50, "Struct_14024bdd0_linked layout");
 }
@@ -305,7 +305,7 @@ namespace {
 // Struct_14024bdd0_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024bdd0_node_2 {
     unsigned char _pad_0[0x74];
-    unsigned int unk74;  // 74
+    unsigned int translateZ;  // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024bdd0_node_2) == 0x78, "Struct_14024bdd0_node_2 layout");
 }
@@ -316,10 +316,10 @@ struct Struct_14024bdd0_node {
     unsigned char _pad_8[0x38];
     long long ownerRef;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x24];
-    unsigned int unk6C;                 // 6C
-    long long unk70;                    // 70
+    unsigned int translateX;                 // 6C  src: GUESS (low)
+    long long translateY;                    // 70  src: GUESS (low)
     unsigned char _pad_78[0xA0];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -331,7 +331,7 @@ namespace {
 struct Struct_14024bdd0_baseForm {
     long long unk00;  // 00
     unsigned char _pad_8[0x18];
-    Struct_14024bdd0_unk20* unk20;  // 20
+    Struct_14024bdd0_unk20* body;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024bdd0_baseForm) == 0x28, "Struct_14024bdd0_baseForm layout");
 }
@@ -773,25 +773,25 @@ unsigned char RagDollData::UpdateRagDollDataFromNode(void* node__p, unsigned* in
             ((VFc)((long long*)baseForm->unk00)[0x30])(baseForm) != 0) {
             long long flagsA = ((VFq)((long long*)node->unk00)[5])(node);  // src: GUESS (low)
             if (flagsA != 0) return 1;
-            long long linked = baseForm->unk20->unk10;  // src: GUESS (low)
+            long long linked = baseForm->body->unk10;  // src: GUESS (low)
             unsigned char bits = 0;  // src: GUESS (low)
             unsigned long long idx;  // src: GUESS (medium)
             long long entries;  // src: GUESS (medium)
             if (mode == 0) {
-                if (linked != 0 && linked != -0x20) bits = ((Struct_14024bdd0_linked*)linked)->unk4C >> 8;
+                if (linked != 0 && linked != -0x20) bits = ((Struct_14024bdd0_linked*)linked)->collisionFilter >> 8;
                 idx = *index;
                 entries = (long long)ctx->boneArray;
                 if (*(unsigned char*)(idx * 0x1c + entries) != (bits & 0x1f)) return 0;
             } else {
-                if (linked != 0 && linked != -0x20) bits = ((Struct_14024bdd0_linked*)linked)->unk4C >> 8;
+                if (linked != 0 && linked != -0x20) bits = ((Struct_14024bdd0_linked*)linked)->collisionFilter >> 8;
                 *(unsigned char*)((unsigned long long)*index * 0x1c + (long long)ctx->boneArray) = bits & 0x1f;
                 idx = *index;
                 entries = (long long)ctx->boneArray;
             }
             long long offset = idx * 0x1c;  // src: GUESS (medium)
-            *(unsigned*)(offset + 4 + entries) = node->unk6C;
-            *(int*)(offset + 8 + entries) = node->unk70;
-            *(unsigned*)(offset + 0xc + entries) = ((Struct_14024bdd0_node_2*)node)->unk74;
+            *(unsigned*)(offset + 4 + entries) = node->translateX;
+            *(int*)(offset + 8 + entries) = node->translateY;
+            *(unsigned*)(offset + 0xc + entries) = ((Struct_14024bdd0_node_2*)node)->translateZ;
             offset = (unsigned long long)*index * 0x1c;
             entries = (long long)ctx->boneArray;
             NiMatrix3_ToEulerAnglesXYZ((long long*)node + 9, (void*)(entries + 0x10 + offset), (void*)(entries + 0x14 + offset), (void*)(entries + 0x18 + offset));
@@ -803,7 +803,7 @@ unsigned char RagDollData::UpdateRagDollDataFromNode(void* node__p, unsigned* in
         if (childCount != 0) {
             unsigned nextIdx;  // src: GUESS (low)
             do {
-                s64* child = *(long long**)(childPtrOff + node->unk118);  // src: GUESS (medium)
+                s64* child = *(long long**)(childPtrOff + node->children);  // src: GUESS (medium)
                 if (child != 0) {
                     long long childNode = ((VFq)((long long*)(*child))[3])(child);  // src: GUESS (medium)
                     if (childNode != 0) {

@@ -13,7 +13,7 @@ namespace {
 // Struct_140ba0d80_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba0d80_base_el {
     unsigned char _pad_0[0x30];
-    char* unk30;                        // 30
+    char* collidable;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];         // 38
 };
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_140ba0d80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba0d80_obj {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char ownerType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba0d80_obj) == 0x29, "Struct_140ba0d80_obj layout");
 }
@@ -42,10 +42,10 @@ namespace {
 // Struct_140ba0d80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba0d80_self {
     unsigned char _pad_0[0x8];
-    Struct_140ba0d80_unk08_el* unk08;   // 08
-    int unk10;                          // 10
+    Struct_140ba0d80_unk08_el* manifold;   // 08  src: GUESS (medium)
+    int manifoldCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
-    void* unk28;                        // 28
+    void* phantoms;                        // 28  src: GUESS (medium)
     int count;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
@@ -55,17 +55,17 @@ extern "C" void hkpPhantom_removePhantomListener(char* self, void* key);  // 140
 
 extern "C" void sub_140ba0d80(Struct_140ba0d80_self* self, char* phantom) {
     hkpPhantom_removePhantomListener(phantom, ((char*)self - 0x18) ? (char*)self : 0);
-    int i = self->unk10 - 1;
+    int i = self->manifoldCount - 1;
     for (long long k = i; k >= 0; --k, --i) {
-        char* base = (char*)self->unk08;
-        Struct_140ba0d80_obj* obj = (Struct_140ba0d80_obj*)((Struct_140ba0d80_base_el*)base)[k].unk30;
-        char* owner = (obj->unk28 == 2) ? (char*)obj + obj->unk20 : 0;
+        char* base = (char*)self->manifold;
+        Struct_140ba0d80_obj* obj = (Struct_140ba0d80_obj*)((Struct_140ba0d80_base_el*)base)[k].collidable;
+        char* owner = (obj->ownerType == 2) ? (char*)obj + obj->ownerOffset : 0;
         if (owner == phantom) {
-            self->unk10 -= 1;
-            int last = self->unk10;
+            self->manifoldCount -= 1;
+            int last = self->manifoldCount;
             if (last != i) {
-                long long* dst = (long long*)(self->unk08)[k].unk00;
-                long long* src = (long long*)(self->unk08)[(long long)last].unk00;
+                long long* dst = (long long*)(self->manifold)[k].unk00;
+                long long* src = (long long*)(self->manifold)[(long long)last].unk00;
                 for (int q = 0; q < 8; ++q) dst[q] = src[q];
             }
         }
@@ -73,7 +73,7 @@ extern "C" void sub_140ba0d80(Struct_140ba0d80_self* self, char* phantom) {
     long long n = self->count;
     int idx = 0;
     if (n > 0) {
-        void** arr = (void**)self->unk28;
+        void** arr = (void**)self->phantoms;
         for (long long j = 0; j < n; ++j, ++idx)
             if (arr[j] == phantom) goto found;
     }
@@ -82,7 +82,7 @@ found:
     self->count -= 1;
     int cnt = self->count;
     if (cnt != idx) {
-        void** arr = (void**)self->unk28;
+        void** arr = (void**)self->phantoms;
         arr[idx] = arr[cnt];
     }
 }

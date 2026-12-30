@@ -6,8 +6,8 @@
 namespace {
 // Struct_141331670_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141331670_rsi {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long callable;                    // 00  src: GUESS (medium)
+    long long destroyFn;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141331670_rsi) == 0x10, "Struct_141331670_rsi layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_141331670_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141331670_v4 {
     void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk78;                    // 78
     long long unk80;                    // 80
     long long unk88;                    // 88
@@ -51,7 +51,7 @@ extern "C" void* bnet_DeleteObject_31db0(void* p);  // 141331db0
 extern "C" long long* sub_141331670(long long* out /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
     Struct_141331670_v4* newCallback = (Struct_141331670_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_ListBundlesResponse_bnet_HttpResponseInfo_vftable;
-    Struct_141331670_rsi* rsi = (Struct_141331670_rsi*)&newCallback->unk08;
+    Struct_141331670_rsi* rsi = (Struct_141331670_rsi*)&newCallback->callable;
     long long callable = source[1];
     Tmp t1;
     Tmp t2;
@@ -59,7 +59,7 @@ extern "C" long long* sub_141331670(long long* out /* src: GUESS (medium) */, lo
     unsigned char cleanupFlags;
     long long unk00;
     if (callable) {
-        value = (long long*)(*(void* (**)(void*, void*, void*, unsigned, unsigned))(*(char**)callable + 0x10))((void*)callable, &t2.val, &newCallback->unk18, 0x60, 0);
+        value = (long long*)(*(void* (**)(void*, void*, void*, unsigned, unsigned))(*(char**)callable + 0x10))((void*)callable, &t2.val, &newCallback->inlineStorage, 0x60, 0);
         cleanupFlags = 2;
         unk00 = *value;
     } else {
@@ -68,8 +68,8 @@ extern "C" long long* sub_141331670(long long* out /* src: GUESS (medium) */, lo
         cleanupFlags = 4;
         unk00 = 0;
     }
-    rsi->unk00 = unk00;
-    rsi->unk08 = value[1];
+    rsi->callable = unk00;
+    rsi->destroyFn = value[1];
     value[0] = 0;
     value[1] = 0;
     if (cleanupFlags & 4) {

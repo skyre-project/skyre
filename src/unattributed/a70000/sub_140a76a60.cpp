@@ -10,8 +10,8 @@ struct Struct_140a76a60_entry {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk48;                 // 48
+    unsigned char strings[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int contentId;                 // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
     char* entryName;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x20];
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140a76a60_entry) == 0xA0, "Struct_140a76a60_entry la
 namespace {
 // Struct_140a76a60_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a76a60_key {
-    unsigned int unk00;  // 00
+    unsigned int kind;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* keyName;  // 08  src: GUESS (low)
 };
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140a76a60_key) == 0x10, "Struct_140a76a60_key layout
 namespace {
 // Struct_140a76a60_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a76a60_list {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -56,7 +56,7 @@ extern "C" void sub_140a76a60(Struct_140a76a60_key* key /* src: GUESS (medium) *
     unsigned int index = 0;  // src: GUESS (high)
     if (list->count) {
         for (;;) {
-            Struct_140a76a60_entry* entry = (Struct_140a76a60_entry*)((char**)list->unk00)[index];  // src: GUESS (medium)
+            Struct_140a76a60_entry* entry = (Struct_140a76a60_entry*)((char**)list->entries)[index];  // src: GUESS (medium)
             const char* entryName = str_Empty_19;  // src: GUESS (medium)
             if (entry->entryName)
                 entryName = entry->entryName;
@@ -65,20 +65,20 @@ extern "C" void sub_140a76a60(Struct_140a76a60_key* key /* src: GUESS (medium) *
             if (keyName)
                 keyNameStr = keyName;
             bool namesMatch = entryName ? (_stricmp(keyNameStr, entryName) == 0) : (keyName == 0);  // src: GUESS (medium)
-            if (namesMatch && key->unk00 == entry->unk48) {
+            if (namesMatch && key->kind == entry->contentId) {
                 unsigned int count = list->count;  // src: GUESS (medium)
                 if (count == 1) {
-                    if (list->unk00)
+                    if (list->entries)
                         list->count = 0;
                 } else {
-                    BSTArrayBase_MoveItems(&list->count, list->unk00, index, index + 1, count - index - 1, 8);
+                    BSTArrayBase_MoveItems(&list->count, list->entries, index, index + 1, count - index - 1, 8);
                     --list->count;
                 }
                 if (entry) {
                     FreeBlockAndNull(&entry->unk98);
                     FreeBlockAndNull_Member08(&entry->unk78);
-                    BSPlatform_ContentId_dtor(&entry->unk48);
-                    BSTArray_BSFixedString_dtor(&entry->unk30);
+                    BSPlatform_ContentId_dtor(&entry->contentId);
+                    BSTArray_BSFixedString_dtor(&entry->strings);
                     FreeBlockAndNull(&entry->unk20);
                     FreeBlockAndNull(&entry->unk10);
                     FreeBlockAndNull(entry);

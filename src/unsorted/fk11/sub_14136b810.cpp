@@ -8,8 +8,8 @@ namespace {
 // Struct_14136b810_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136b810_dst_2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x210];         // A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char message[0x210];         // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char details[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136b810_dst_2) == 0x2B8, "Struct_14136b810_dst_2 layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_14136b810_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136b810_dst {
     unsigned char _pad_0[0x98];
-    int unk98;                          // 98
-    int unk9C;                          // 9C
+    int status;                          // 98  src: GUESS (medium)
+    int code;                          // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136b810_dst) == 0xA0, "Struct_14136b810_dst layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_14136b810_dst_s1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136b810_dst_s1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136b810_dst_s1) == 0x10, "Struct_14136b810_dst_s1 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14136b810_dst_s2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136b810_dst_s2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136b810_dst_s2) == 0x10, "Struct_14136b810_dst_s2 layout");
 }
@@ -56,8 +56,8 @@ static_assert(sizeof(Struct_14136b810_dst_s2) == 0x10, "Struct_14136b810_dst_s2 
 namespace {
 // Struct_14136b810_span: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14136b810_span {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136b810_span) == 0x10, "Struct_14136b810_span layout");
 }
@@ -124,8 +124,8 @@ extern "C" __int64 sub_14136b810(Struct_14136b810_a1* client /* src: GUESS (medi
     tmp.len = 0;
     tmp.buf[0] = 0;
 
-    const char* p = (const char*)span->unk00;
-    const char* end = p + span->unk08;
+    const char* p = (const char*)span->text;
+    const char* end = p + span->length;
     bool esc = false;
 
     while (p != end) {
@@ -176,18 +176,18 @@ extern "C" __int64 sub_14136b810(Struct_14136b810_a1* client /* src: GUESS (medi
         ErrRecord rec(reply->status, reply->code, tmp.buf, cur_len);
 
         Struct_14136b810_dst* dst = (Struct_14136b810_dst*)client->unk23028;
-        dst->unk98 = rec.f0;
-        dst->unk9C = rec.f4;
+        dst->status = rec.f0;
+        dst->code = rec.f4;
 
-        Struct_14136b810_dst_s1* dst_s1 = (Struct_14136b810_dst_s1*)((Struct_14136b810_dst_2*)dst)->unkA0;
-        dst_s1->unk08 = 0;
+        Struct_14136b810_dst_s1* dst_s1 = (Struct_14136b810_dst_s1*)((Struct_14136b810_dst_2*)dst)->message;
+        dst_s1->length = 0;
         ((char*)dst_s1)[0x10] = 0;
         FixedString_Append_8baf0((char*)dst_s1, rec.s1.buf, rec.s1.len);
         rec.s1.len = 0;
         rec.s1.buf[0] = 0;
 
-        Struct_14136b810_dst_s2* dst_s2 = (Struct_14136b810_dst_s2*)((Struct_14136b810_dst_2*)dst)->unk2B0;
-        dst_s2->unk08 = 0;
+        Struct_14136b810_dst_s2* dst_s2 = (Struct_14136b810_dst_s2*)((Struct_14136b810_dst_2*)dst)->details;
+        dst_s2->length = 0;
         ((char*)dst_s2)[0x10] = 0;
         FixedString_Append_8baf0((char*)dst_s2, rec.s2.buf, rec.s2.len);
     }

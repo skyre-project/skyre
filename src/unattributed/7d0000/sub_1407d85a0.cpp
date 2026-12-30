@@ -19,7 +19,7 @@ namespace {
 // Struct_1407d85a0_obj: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407d85a0_obj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_1407d85a0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d85a0_actor {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d85a0_actor) == 0x1B, "Struct_1407d85a0_actor layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1407d85a0_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d85a0_node2 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407d85a0_node2) == 0xF8, "Struct_1407d85a0_node2 layout");
 }
@@ -152,7 +152,7 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
             char* obj = arr[idx].obj18;  // src: GUESS (medium)
             if (obj) {
                 arr[idx].obj18 = nullptr;
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_1407d85a0_obj*)obj)->unk08[0], -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&((Struct_1407d85a0_obj*)obj)->refCount[0], -1) == 1) {
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 }
             }
@@ -170,13 +170,13 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
                 char* obj = arr[idx].obj18;  // src: GUESS (medium)
                 if (obj) {
                     arr[idx].obj18 = nullptr;
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_1407d85a0_obj*)obj)->unk08[0], -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_1407d85a0_obj*)obj)->refCount[0], -1) == 1) {
                         ((PolymorphicObject*)obj)->DeletingDtor(1);
                     }
                 }
 
                 BipedAnimPtr biped;
-                TESObjectREFR* chr = (TESObjectREFR*)((actor->unk1A == 0x3E) ? (char*)actor : nullptr);  // src: GUESS (low)
+                TESObjectREFR* chr = (TESObjectREFR*)((actor->formType == 0x3E) ? (char*)actor : nullptr);  // src: GUESS (low)
                 if (chr) {
                     Struct_1407d85a0_pBiped* pBiped = (Struct_1407d85a0_pBiped*)chr->GetBiped2();  // src: GUESS (low)
                     char* newBiped = (char*)pBiped->biped;  // src: GUESS (medium)
@@ -218,7 +218,7 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
                 if (!arr3[idx].flag20) {
                     Struct_1407d85a0_node2* node2 = (Struct_1407d85a0_node2*)arr3[idx].node10;  // src: GUESS (medium)
                     if (node2) {
-                        node2->unkF4 |= 1u;  // flag set on the node
+                        node2->flags |= 1u;  // flag set on the node
                     }
                 }
                 if (refGuard.ptr == TESObjectREFR_pPlayerRefr) {

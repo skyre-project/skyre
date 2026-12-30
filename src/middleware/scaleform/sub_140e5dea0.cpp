@@ -8,9 +8,9 @@
 namespace {
 // Struct_140e5dea0_arrData_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e5dea0_arrData_el {
-    int unk00;  // 00
+    int instructionOffset;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long instructionTime;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5dea0_arrData_el) == 0x10, "Struct_140e5dea0_arrData_el layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140e5dea0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5dea0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* functionStats;                        // 10  src: GUESS (medium)
     unsigned long long size;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5dea0_a1) == 0x20, "Struct_140e5dea0_a1 layout");
@@ -80,9 +80,9 @@ extern "C" void sub_140e5dea0(Struct_140e5dea0_a1* container /* src: GUESS (low)
 
     uint64_t newSize = count;
     uint64_t oldSize = container->size;
-    BSTArray_Resize_5fe30(&container->unk10, &container->unk10, newSize);
+    BSTArray_Resize_5fe30(&container->functionStats, &container->functionStats, newSize);
     if (newSize > oldSize) {
-        void* base = container->unk10;
+        void* base = container->functionStats;
         memset(&((unsigned long long*)base)[oldSize], 0, (newSize - oldSize) * 8);
     }
 
@@ -107,12 +107,12 @@ extern "C" void sub_140e5dea0(Struct_140e5dea0_a1* container /* src: GUESS (low)
             obj = nullptr;
         }
 
-        Elem** slot = &((Elem**)container->unk10)[i];
+        Elem** slot = &((Elem**)container->functionStats)[i];
         if (*slot)
             RefCountImpl_Release((RefObj*)*slot);
         *slot = obj;
 
-        Elem* cur = ((Elem**)container->unk10)[i];
+        Elem* cur = ((Elem**)container->functionStats)[i];
 
         int32_t v31 = 0;
         stream->Read(&v31, 4);
@@ -133,11 +133,11 @@ extern "C" void sub_140e5dea0(Struct_140e5dea0_a1* container /* src: GUESS (low)
         for (uint64_t j = 0; j < cur->arrSize; ++j) {
             int32_t v27 = 0;
             stream->Read(&v27, 4);
-            ((Struct_140e5dea0_arrData_el*)cur->arrData)[j].unk00 = v27;
+            ((Struct_140e5dea0_arrData_el*)cur->arrData)[j].instructionOffset = v27;
 
             int64_t v29 = 0;
             stream->Read(&v29, 8);
-            ((Struct_140e5dea0_arrData_el*)cur->arrData)[j].unk08 = v29;
+            ((Struct_140e5dea0_arrData_el*)cur->arrData)[j].instructionTime = v29;
         }
     }
 }

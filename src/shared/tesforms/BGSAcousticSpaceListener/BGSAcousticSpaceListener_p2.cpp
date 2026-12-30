@@ -76,7 +76,7 @@ namespace {
 // Struct_1403f60f0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f60f0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f60f0_entry) == 0x10, "Struct_1403f60f0_entry layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_1403f60f0_chainNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403f60f0_chainNode {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f60f0_chainNode) == 0x10, "Struct_1403f60f0_chainNode layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_1403f60f0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f60f0_prev {
     unsigned char _pad_0[0x8];
-    Struct_1403f60f0_prev* unk08;  // 08
+    Struct_1403f60f0_prev* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f60f0_prev) == 0x10, "Struct_1403f60f0_prev layout");
 }
@@ -142,10 +142,10 @@ namespace {
 // Struct_1403f60f0_outObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f60f0_outObject {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* handleBase;                        // 20  src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f60f0_outObject) == 0x48, "Struct_1403f60f0_outObject layout");
 }
@@ -154,10 +154,10 @@ namespace {
 // Struct_1403f60f0_object: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f60f0_object {
     unsigned char _pad_0[0x20];
-    Struct_1403f60f0_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_1403f60f0_unk20* handleBase;      // 20  src: GUESS (low)
+    long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x14];
-    void* unk40;  // 40
+    void* baseForm;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f60f0_object) == 0x48, "Struct_1403f60f0_object layout");
 }
@@ -392,7 +392,7 @@ long long BGSAcousticSpaceListener::Update() {
         do {
             if ((unsigned long long)entry >= tableEnd)
                 break;
-            if (entry->unk08)
+            if (entry->next)
                 found = 1;
             else
                 ++entry;
@@ -417,16 +417,16 @@ long long BGSAcousticSpaceListener::Update() {
                 ((unsigned*)entry)[1] = newRefs;
             do
                 ++entry;
-            while ((unsigned long long)entry < tableEnd && !entry->unk08);
+            while ((unsigned long long)entry < tableEnd && !entry->next);
         } else {
             if (entry) {
-                chainNode = (Struct_1403f60f0_chainNode*)*(unsigned**)&entry->unk08;
+                chainNode = (Struct_1403f60f0_chainNode*)*(unsigned**)&entry->next;
                 if (chainNode) {
                     if ((unsigned*)chainNode == (unsigned*)this->pendingRemovals.sentinel) {
                         BSCRC32_CRC_4Bytes(&bucketIndex, *(unsigned*)entry);
                         bucketHead = &((Struct_1403f60f0_bucketHead*)this->pendingRemovals.entries)[(bucketIndex & (unsigned)(this->pendingRemovals.capacity - 1))];
                         if ((unsigned*)bucketHead != (unsigned*)entry) {
-                            for (prev = bucketHead->prev; (unsigned*)prev != (unsigned*)entry; prev = prev->unk08)
+                            for (prev = bucketHead->prev; (unsigned*)prev != (unsigned*)entry; prev = prev->next)
                                 bucketHead = (Struct_1403f60f0_bucketHead*)prev;
                             *(void**)&bucketHead->prev = this->pendingRemovals.sentinel;
                         }
@@ -435,18 +435,18 @@ long long BGSAcousticSpaceListener::Update() {
                     } else {
                         ((unsigned*)entry)[0] = ((unsigned*)chainNode)[0];
                         ((unsigned*)entry)[1] = ((unsigned*)chainNode)[1];
-                        *(void**)&entry->unk08 = chainNode->unk08;
+                        *(void**)&entry->next = chainNode->next;
                         if ((unsigned*)chainNode < (unsigned*)entry)
                             ++entry;
                     }
-                    chainNode->unk08 = 0;
+                    chainNode->next = 0;
                     ++this->pendingRemovals.free;
                 }
                 found = 0;
                 do {
                     if ((unsigned long long)entry >= tableEnd)
                         break;
-                    if (entry->unk08)
+                    if (entry->next)
                         found = 1;
                     else
                         ++entry;
@@ -456,10 +456,10 @@ long long BGSAcousticSpaceListener::Update() {
             BSPointerHandleManagerInterface_GetSmartPointer(&key, (char**)&outObject);
             object = (Struct_1403f60f0_object*)outObject;
             if (object)
-                TESAudio_ClearAcousticSpace(object->unk40);
+                TESAudio_ClearAcousticSpace(object->baseForm);
             if (object) {
-                if ((_InterlockedDecrement(&object->unk28) & 0x3FF) == 0)
-                    ((NiRefObject*)&object->unk20)->DeleteThis();
+                if ((_InterlockedDecrement(&object->refCount) & 0x3FF) == 0)
+                    ((NiRefObject*)&object->handleBase)->DeleteThis();
             }
         }
     }

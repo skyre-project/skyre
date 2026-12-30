@@ -12,10 +12,10 @@ namespace {
 // Struct_140cdca30_file: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140cdca30_file {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int loopCount;  // 1C  src: GUESS (medium)
     unsigned char _pad_20[0xC];
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int loopStart;                 // 2C  src: GUESS (medium)
+    unsigned int loopEnd;                 // 30  src: GUESS (medium)
 };
 }
 
@@ -23,13 +23,13 @@ namespace {
 // Struct_140cdca30_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdca30_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int dataOffset;                 // 08  src: GUESS (medium)
+    unsigned int dataSize;                 // 0C  src: GUESS (medium)
+    unsigned int seekTableOffset;                 // 10  src: GUESS (medium)
+    unsigned int seekTableCount;                 // 14  src: GUESS (medium)
+    unsigned int loopStart;                 // 18  src: GUESS (medium)
+    unsigned int loopEnd;                 // 1C  src: GUESS (medium)
+    unsigned int flags;                 // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdca30_rec) == 0x24, "Struct_140cdca30_rec layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_140cdca30(unsigned* file /* src: GUESS (high) */, unsigned f
     if (!file) return;
     bool chunksOk = true;  // src: GUESS (medium)
     if (fileSize <= 0x2E) return;
-#define FL (*(unsigned*)&((Struct_140cdca30_rec*)rec)->unk20)
+#define FL (*(unsigned*)&((Struct_140cdca30_rec*)rec)->flags)
     {
         unsigned f = FL;  // src: GUESS (medium)
         f = (*file == 0x52494646) ? (f | 8) : (f & 0xFFFFFFF7u);
@@ -107,8 +107,8 @@ extern "C" void sub_140cdca30(unsigned* file /* src: GUESS (high) */, unsigned f
                 }
             } else if (id == 0x61746164) {
                 if (FL & 2) {
-                    ((Struct_140cdca30_rec*)rec)->unk08 = payloadPos;
-                    ((Struct_140cdca30_rec*)rec)->unk0C = chunk[1];
+                    ((Struct_140cdca30_rec*)rec)->dataOffset = payloadPos;
+                    ((Struct_140cdca30_rec*)rec)->dataSize = chunk[1];
                     if (FL & 8) {
                         unsigned short t = **(unsigned short**)rec;  // src: GUESS (medium)
                         if (t != 0x166 && t != 0x161)
@@ -118,21 +118,21 @@ extern "C" void sub_140cdca30(unsigned* file /* src: GUESS (high) */, unsigned f
                     chunksOk = false;
                 }
             } else if (id == 0x6C706D73) {
-                unsigned loopCount = ((Struct_140cdca30_file*)((char*)file + payloadPos))->unk1C;  // src: GUESS (medium)
+                unsigned loopCount = ((Struct_140cdca30_file*)((char*)file + payloadPos))->loopCount;  // src: GUESS (medium)
                 if (FL & 8) loopCount = bswap32(loopCount);
                 if (loopCount) {
                     if (FL & 8) {
-                        ((Struct_140cdca30_file*)((char*)file + payloadPos))->unk2C = bswap32(((Struct_140cdca30_file*)((char*)file + payloadPos))->unk2C);
-                        ((Struct_140cdca30_file*)((char*)file + payloadPos))->unk30 = bswap32(((Struct_140cdca30_file*)((char*)file + payloadPos))->unk30);
+                        ((Struct_140cdca30_file*)((char*)file + payloadPos))->loopStart = bswap32(((Struct_140cdca30_file*)((char*)file + payloadPos))->loopStart);
+                        ((Struct_140cdca30_file*)((char*)file + payloadPos))->loopEnd = bswap32(((Struct_140cdca30_file*)((char*)file + payloadPos))->loopEnd);
                     }
                     unsigned f = FL;  // src: GUESS (medium)
-                    ((Struct_140cdca30_rec*)rec)->unk18 = ((Struct_140cdca30_file*)((char*)file + payloadPos))->unk2C;
-                    ((Struct_140cdca30_rec*)rec)->unk1C = ((Struct_140cdca30_file*)((char*)file + payloadPos))->unk30;
+                    ((Struct_140cdca30_rec*)rec)->loopStart = ((Struct_140cdca30_file*)((char*)file + payloadPos))->loopStart;
+                    ((Struct_140cdca30_rec*)rec)->loopEnd = ((Struct_140cdca30_file*)((char*)file + payloadPos))->loopEnd;
                     FL = f | 4;
                 }
             } else if (id == 0x73647064) {
-                ((Struct_140cdca30_rec*)rec)->unk10 = payloadPos;
-                ((Struct_140cdca30_rec*)rec)->unk14 = chunk[1] >> 2;
+                ((Struct_140cdca30_rec*)rec)->seekTableOffset = payloadPos;
+                ((Struct_140cdca30_rec*)rec)->seekTableCount = chunk[1] >> 2;
                 if (FL & 8) {
                     unsigned* src = (unsigned*)((char*)file + payloadPos);  // src: GUESS (medium)
                     if (src) {
@@ -157,8 +157,8 @@ extern "C" void sub_140cdca30(unsigned* file /* src: GUESS (high) */, unsigned f
         }
     }
     bool ok;  // src: GUESS (medium)
-    if (chunksOk && (FL & 2) && ((Struct_140cdca30_rec*)rec)->unk0C &&
-        (**(unsigned short**)rec != 0x161 || ((Struct_140cdca30_rec*)rec)->unk14))
+    if (chunksOk && (FL & 2) && ((Struct_140cdca30_rec*)rec)->dataSize &&
+        (**(unsigned short**)rec != 0x161 || ((Struct_140cdca30_rec*)rec)->seekTableCount))
         ok = true;
     else
         ok = false;

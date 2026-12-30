@@ -12,7 +12,7 @@ namespace {
 // Struct_1409b39a0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b39a0_node {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char fragmentMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b39a0_node) == 0x28, "Struct_1409b39a0_node layout");
 }
@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_1409b39a0_node) == 0x28, "Struct_1409b39a0_node layo
 namespace {
 // Struct_1409b39a0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b39a0_lock {
-    unsigned int unk00;                 // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b39a0_lock) == 0x8, "Struct_1409b39a0_lock layout");
 }
@@ -38,7 +38,7 @@ struct Opaque_1409b39a0_srcB;
 namespace {
 // Struct_1409b39a0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b39a0_record {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_1409b39a0_record) == 0x10, "Struct_1409b39a0_record 
 namespace {
 // Struct_1409b39a0_recordRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b39a0_recordRef {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
@@ -99,11 +99,11 @@ extern "C" unsigned sub_1409b39a0(clib::SkyrimScript__FragmentSystem* self /* sr
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     volatile Struct_1409b39a0_record* record = (Struct_1409b39a0_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
-    volatile Struct_1409b39a0_recordRef* recordRef = (Struct_1409b39a0_recordRef*)&record->unk00;  // src: GUESS (medium)
+    volatile Struct_1409b39a0_recordRef* recordRef = (Struct_1409b39a0_recordRef*)&record->refCount;  // src: GUESS (medium)
     Opaque_1409b39a0_recordOut* recordOut = (Opaque_1409b39a0_recordOut*)record;  // src: GUESS (low)
     void* refPair[2];  // src: GUESS (low)
     if (record) {
-        record->unk00 = 0;
+        record->refCount = 0;
         refPair[0] = (char*)&record->unk08;
         BSFixedString_ctor_b1040((void**)&record->unk08, (void* const*)srcA);
         refPair[0] = (char*)&recordRef->unk10;
@@ -113,10 +113,10 @@ extern "C" unsigned sub_1409b39a0(clib::SkyrimScript__FragmentSystem* self /* sr
     }
     refPair[0] = (void*)recordRef;
     if (recordRef)
-        _InterlockedIncrement(&recordRef->unk00);
-    BSScatterTable_Insert_b64f0(((Struct_1409b39a0_node*)node)->unk20, &flags, &refPair[0], (void**)&recordOut);
+        _InterlockedIncrement(&recordRef->refCount);
+    BSScatterTable_Insert_b64f0(((Struct_1409b39a0_node*)node)->fragmentMap, &flags, &refPair[0], (void**)&recordOut);
     if (recordRef) {
-        if (_InterlockedExchangeAdd(&recordRef->unk00, -1) == 1) {
+        if (_InterlockedExchangeAdd(&recordRef->refCount, -1) == 1) {
             BSFixedString_Release((clib::BSFixedString*)&recordRef->unk10);
             BSFixedString_Release((clib::BSFixedString*)&recordRef->unk08);
             operator_delete_sized((void*)recordRef, 0x18);
@@ -125,13 +125,13 @@ extern "C" unsigned sub_1409b39a0(clib::SkyrimScript__FragmentSystem* self /* sr
     ReleaseRefCountedObject_b90e0(node);
     if (lock) {
         _mm_lfence();
-        if (*(volatile unsigned int*)&lock->unk00 == (unsigned)GetCurrentThreadId()) {
-            if (*(volatile unsigned int*)&lock->unk04 == 1) {
-                lock->unk00 = 0;
+        if (*(volatile unsigned int*)&lock->ownerThread == (unsigned)GetCurrentThreadId()) {
+            if (*(volatile unsigned int*)&lock->lockCount == 1) {
+                lock->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lock->unk04);
+                _InterlockedDecrement((volatile long*)&lock->lockCount);
             }
         }
     }

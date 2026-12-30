@@ -7,8 +7,8 @@
 namespace {
 // Struct_141544680_rectWords: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141544680_rectWords {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long lowHalf;           // 00  src: GUESS (medium)
+    unsigned long long highHalf;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141544680_rectWords) == 0x10, "Struct_141544680_rectWords layout");
 }
@@ -16,15 +16,15 @@ static_assert(sizeof(Struct_141544680_rectWords) == 0x10, "Struct_141544680_rect
 namespace {
 // Struct_141544680_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141544680_state {
-    void* unk00;  // 00
+    void* shader;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char unk10;  // 10
+    char isEnabled;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x3];
-    unsigned char unk14[0x10];          // 14
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    unsigned char rect[0x10];          // 14  src: GUESS (medium)
+    float clearRed;                        // 24  src: GUESS (medium)
+    float clearGreen;                        // 28  src: GUESS (medium)
+    float clearBlue;                        // 2C  src: GUESS (medium)
+    float clearAlpha;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141544680_state) == 0x38, "Struct_141544680_state layout");
@@ -43,24 +43,24 @@ extern "C" unsigned DAT_143335600;
 
 extern "C" unsigned sub_141544680(Struct_141544680_state* state /* src: GUESS (medium) */, unsigned disabledResult /* src: GUESS (medium) */, unsigned enabledResult /* src: GUESS (medium) */) {
     __m128 rect;  // src: GUESS (low) 16-byte value copied from state+0x14
-    if (!state->unk10)
+    if (!state->isEnabled)
         return disabledResult;  // src: GUESS (low)
-    float* rectSrc = (float*)&state->unk14;  // src: GUESS (medium) four floats
+    float* rectSrc = (float*)&state->rect;  // src: GUESS (medium) four floats
     if (rectSrc) {
         _mm_storeu_ps((float*)&rect, _mm_loadu_ps(rectSrc));
     } else {
         // Null source: zero the vector and raise the invalid-parameter path.
         Struct_141544680_rectWords* rectWords = (Struct_141544680_rectWords*)&rect;  // src: GUESS (low)
-        rectWords->unk00 = (unsigned long long)rectSrc;
-        rectWords->unk08 = (unsigned long long)rectSrc;
+        rectWords->lowHalf = (unsigned long long)rectSrc;
+        rectWords->highHalf = (unsigned long long)rectSrc;
         *_errno() = 0x16;
         _invalid_parameter_noinfo();
     }
-    sub_14158c3a0(state->unk00, &rect);
-    BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, state->unk24, state->unk28,
-                                      state->unk2C, state->unk30);
+    sub_14158c3a0(state->shader, &rect);
+    BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, state->clearRed, state->clearGreen,
+                                      state->clearBlue, state->clearAlpha);
     BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, enabledResult, 0, 1);  // src: GUESS (low)
-    BSImagespaceShader_Render_65090(state->unk00, 0);
+    BSImagespaceShader_Render_65090(state->shader, 0);
     BSGraphics_Renderer_RestorePreviousClearColor(&BSGraphics_gRenderer);
     // BSGraphics::Renderer::SetRenderTarget
     BSGraphics_Renderer_SetRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3, 1);

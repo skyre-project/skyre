@@ -56,7 +56,7 @@ namespace {
 // Struct_140e57a40_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e57a40_s {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e57a40_s) == 0xC, "Struct_140e57a40_s layout");
 }
@@ -223,7 +223,7 @@ extern "C" void* sub_140e57a40(GFxAmpProfileFrame* self) {
             s[4] = 0;
             s[5] = 0;
             *(void**)s = vtbl_1418ef390;
-            ((Struct_140e57a40_s*)s)->unk08 = 1;
+            ((Struct_140e57a40_s*)s)->refCount = 1;
             *(void**)s = vtbl_141a3fa50;
             s[2] = 0;
             s[3] = 0;
@@ -244,7 +244,7 @@ extern "C" void* sub_140e57a40(GFxAmpProfileFrame* self) {
             s[4] = 0;
             s[5] = 0;
             *(void**)s = vtbl_1418ef390;
-            ((Struct_140e57a40_s*)s)->unk08 = 1;
+            ((Struct_140e57a40_s*)s)->refCount = 1;
             *(void**)s = vtbl_141a3fa80;
             s[2] = 0;
             s[3] = 0;
@@ -266,7 +266,7 @@ extern "C" void* sub_140e57a40(GFxAmpProfileFrame* self) {
             s[5] = 0;
             s[6] = 0;
             *(void**)s = vtbl_1418ef390;
-            ((Struct_140e57a40_s*)s)->unk08 = 1;
+            ((Struct_140e57a40_s*)s)->refCount = 1;
             *(void**)s = vtbl_141a3fa70;
             GStringLH_ctor_fd1b0(s + 2);
             s[3] = 0;

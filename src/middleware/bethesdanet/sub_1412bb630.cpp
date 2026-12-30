@@ -7,9 +7,9 @@ namespace {
 // Struct_1412bb630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bb630_self {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
+    unsigned long long callable;           // 08  src: GUESS (medium)
+    unsigned long long destroyFn;           // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk78;           // 78
     unsigned char unk80;                // 80
     unsigned char _pad_81[0x7];
@@ -63,7 +63,7 @@ extern "C" void* sub_1412bb630(unsigned long long* source /* src: GUESS (medium)
         void* obj = (void*)source[1];
         if (obj) {
             copiedOwner = (unsigned long long*)(*(void* (**)(void*, void*, void*, unsigned long long))(*(char**)obj + 0x10))(
-                obj, &t.s2.a, &self->unk18, 0x60);
+                obj, &t.s2.a, &self->inlineStorage, 0x60);
             t.v5 = 1;
             unk08 = *copiedOwner;
         } else {
@@ -72,8 +72,8 @@ extern "C" void* sub_1412bb630(unsigned long long* source /* src: GUESS (medium)
             t.v5 = 2;
             unk08 = 0;
         }
-        self->unk08 = unk08;
-        self->unk10 = copiedOwner[1];
+        self->callable = unk08;
+        self->destroyFn = copiedOwner[1];
         copiedOwner[0] = 0;
         copiedOwner[1] = 0;
     }

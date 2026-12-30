@@ -125,7 +125,7 @@ namespace {
 // Struct_1408d3e80_s2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3e80_s2_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3e80_s2_2) == 0x10, "Struct_1408d3e80_s2_2 layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_1408d3e80_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3e80_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3e80_unk158) == 0x28, "Struct_1408d3e80_unk158 layout");
 }
@@ -149,7 +149,7 @@ namespace {
 // Struct_1408d3e80_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3e80_mgr {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* behaviorController;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3e80_mgr) == 0x160, "Struct_1408d3e80_mgr layout");
 }
@@ -157,11 +157,11 @@ namespace {
 // Struct_1408d3e80_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3e80_ctx {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* combatState;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     char* cached;  // D0  src: GUESS (medium)
 };
@@ -171,8 +171,8 @@ namespace {
 // Struct_1408d3e80_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3e80_sub {
     unsigned char _pad_0[0x24];
-    float unk24;                        // 24
-    float unk28;                        // 28
+    float coverStartTime;                        // 24  src: GUESS (low)
+    float lastHitTime;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3e80_sub) == 0x2C, "Struct_1408d3e80_sub layout");
 }
@@ -180,9 +180,9 @@ namespace {
 // Struct_1408d3e80_ctx2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3e80_ctx2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int targetHandle;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0xC];
     void* cached;  // D8  src: GUESS (medium)
 };
@@ -311,7 +311,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
         if ((unsigned)(state - 1) > 2 && pathRef) {
             coverNode->path = nullptr;
             if (pathRef) {
-                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d3e80_s2_2*)pathRef)->unk08, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)((Struct_1408d3e80_s2_2*)pathRef)->refCount, -1) == 1) {
                     ((NiRefObject*)pathRef)->DeleteThis();
                 }
             }
@@ -329,21 +329,21 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
         *(uint32_t*)&coverNode->attackTimer.targetTime = 0x3E800000u;
 
         Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
-        Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->unk158)->unk20;
-        Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->unk08;
+        Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
+        Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->combatState;
         float now2 = AITimer_fTimer;
-        if (now2 - sub->unk24 >= fCombatCoverAttackMaxWaitTime ||
-            now2 - sub->unk28 < kFloat_0p5_copy3) {
+        if (now2 - sub->coverStartTime >= fCombatCoverAttackMaxWaitTime ||
+            now2 - sub->lastHitTime < kFloat_0p5_copy3) {
             CombatBehaviorThread_Ascend((char*)mgr);
             return;
         }
 
         HandlePair speakerPair;
-        if (ctx->unkC8 != 0) {
+        if (ctx->cacheCount != 0) {
             speakerPair.cached = ctx->cached;
             speakerPair.handle = 0;
         } else {
-            speakerPair.handle = ctx->unk28;
+            speakerPair.handle = ctx->attackerHandle;
             speakerPair.cached = nullptr;
         }
 
@@ -358,13 +358,13 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
             speakerGuard.ptr = (char*)speakerRef;
         }
 
-        Struct_1408d3e80_ctx2* ctx2 = (Struct_1408d3e80_ctx2*)((Struct_1408d3e80_unk158*)mgr->unk158)->unk20;
+        Struct_1408d3e80_ctx2* ctx2 = (Struct_1408d3e80_ctx2*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
         HandlePair targetPair;
-        if (ctx2->unkC8 != 0) {
+        if (ctx2->cacheCount != 0) {
             targetPair.cached = (char*)ctx2->cached;
             targetPair.handle = 0;
         } else {
-            targetPair.handle = ctx2->unk2C;
+            targetPair.handle = ctx2->targetHandle;
             targetPair.cached = nullptr;
         }
 
@@ -389,18 +389,18 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
             return;
         }
         Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
-        Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->unk158)->unk20;
-        Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->unk08;
-        if (now - sub->unk24 > elapsed) {
+        Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
+        Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->combatState;
+        if (now - sub->coverStartTime > elapsed) {
             return;
         }
 
         HandlePair waitPair;
-        if (ctx->unkC8 != 0) {
+        if (ctx->cacheCount != 0) {
             waitPair.cached = ctx->cached;
             waitPair.handle = 0;
         } else {
-            waitPair.handle = ctx->unk28;
+            waitPair.handle = ctx->attackerHandle;
             waitPair.cached = nullptr;
         }
 

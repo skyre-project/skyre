@@ -14,20 +14,20 @@ namespace {
 // Struct_1410942c0_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 8 accesses, class not known)
 struct Struct_1410942c0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* bodyA;                        // 08  src: GUESS (medium)
+    void* bodyB;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* contactPoint;                        // 28  src: GUESS (medium)
+    void* contactProperties;                        // 30  src: GUESS (low)
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* shapeKeys;  // 50  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1410942c0_pair_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410942c0_pair_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char shapeKey[0x4];  // 00  src: GUESS (low)
 };
 }
 
@@ -35,8 +35,8 @@ namespace {
 // Struct_1410942c0_first: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1410942c0_first {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x119];         // 20
-    signed char unk139;                 // 139
+    unsigned char collidable[0x119];         // 20  src: GUESS (medium)
+    signed char shapeKeyCount;                 // 139  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410942c0_first) == 0x13A, "Struct_1410942c0_first layout");
 }
@@ -95,23 +95,23 @@ __int64 bhkBackfaceContactListener::contactPointCallback(void** pair /* src: GUE
     SKD_FN(1410942c0);
     FOCollisionListener* self /* src: GUESS (low) */ = (FOCollisionListener*)this;
     // Stage 1: test the first shape against the second body, using the first shape's extra data if flagged.
-    Struct_1410942c0_first* first = (Struct_1410942c0_first*)((Struct_1410942c0_a1*)pair)->unk08;  // src: GUESS (low)
+    Struct_1410942c0_first* first = (Struct_1410942c0_first*)((Struct_1410942c0_a1*)pair)->bodyA;  // src: GUESS (low)
     void* firstExtra = 0;  // src: GUESS (low)
-    if (first->unk139)
-        firstExtra = ((Struct_1410942c0_a1*)pair)->unk50;
-    if (bhkBackfaceContactListener_CheckBackface(first->unk20, (char*)((Struct_1410942c0_a1*)pair)->unk28 + 0x10, true, firstExtra))
+    if (first->shapeKeyCount)
+        firstExtra = ((Struct_1410942c0_a1*)pair)->shapeKeys;
+    if (bhkBackfaceContactListener_CheckBackface(first->collidable, (char*)((Struct_1410942c0_a1*)pair)->contactPoint + 0x10, true, firstExtra))
         goto L7;
     // Stage 2: fall back to the second shape; a failed test here rejects the pair.
-    Struct_1410942c0_first* second = (Struct_1410942c0_first*)((Struct_1410942c0_a1*)pair)->unk10;  // src: GUESS (low)
+    Struct_1410942c0_first* second = (Struct_1410942c0_first*)((Struct_1410942c0_a1*)pair)->bodyB;  // src: GUESS (low)
     Opaque_1410942c0_secondExtra* secondExtra = 0;  // src: GUESS (low)
-    if (second->unk139)
-        secondExtra = (Opaque_1410942c0_secondExtra*)&((Struct_1410942c0_pair_el*)((Struct_1410942c0_a1*)pair)->unk50)[(unsigned char)((char*)((Struct_1410942c0_a1*)pair)->unk08)[0x139]];
-    unsigned char result = bhkBackfaceContactListener_CheckBackface(second->unk20, (char*)((Struct_1410942c0_a1*)pair)->unk28 + 0x10, false, secondExtra);  // src: GUESS (low)
+    if (second->shapeKeyCount)
+        secondExtra = (Opaque_1410942c0_secondExtra*)&((Struct_1410942c0_pair_el*)((Struct_1410942c0_a1*)pair)->shapeKeys)[(unsigned char)((char*)((Struct_1410942c0_a1*)pair)->bodyA)[0x139]];
+    unsigned char result = bhkBackfaceContactListener_CheckBackface(second->collidable, (char*)((Struct_1410942c0_a1*)pair)->contactPoint + 0x10, false, secondExtra);  // src: GUESS (low)
     if (!result)
         return result;
 L7: {
     // Success path: set the 0x08 flag bit in the object at pair[6].
-    Struct_1410942c0* target = (Struct_1410942c0*)((Struct_1410942c0_a1*)pair)->unk30;  // src: GUESS (medium)
+    Struct_1410942c0* target = (Struct_1410942c0*)((Struct_1410942c0_a1*)pair)->contactProperties;  // src: GUESS (medium)
     target->unk13 |= 8;
     return (__int64)target;
 }

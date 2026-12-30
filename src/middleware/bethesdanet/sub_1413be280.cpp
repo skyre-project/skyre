@@ -9,7 +9,7 @@ namespace {
 // Struct_1413be280_unk23028: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413be280_unk23028 {
     unsigned char _pad_0[0x88];
-    long long unk88;  // 88
+    long long resultCode;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413be280_unk23028) == 0x90, "Struct_1413be280_unk23028 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1413be280_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413be280_v11 {
     unsigned char _pad_0[0x88];
-    long long unk88;  // 88
+    long long resultCode;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413be280_v11) == 0x90, "Struct_1413be280_v11 layout");
 }
@@ -36,8 +36,8 @@ namespace {
 // Struct_1413be280_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413be280_v12 {
     unsigned char _pad_0[0x2A8];
-    unsigned char unk2A8[0x8];          // 2A8  src: SHAPE (embedded object: address only)
-    long long unk2B0;                   // 2B0
+    unsigned char errorMessage[0x8];          // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long errorMessageLength;                   // 2B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413be280_v12) == 0x2B8, "Struct_1413be280_v12 layout");
 }
@@ -70,7 +70,7 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
         char* unk23028 = self->unk23028;
         unk23028[0x80] = 0;
         unk23028[0x4C0] = 1;
-        ((Struct_1413be280_unk23028*)self->unk23028)->unk88 = unk1E30;
+        ((Struct_1413be280_unk23028*)self->unk23028)->resultCode = unk1E30;
         char* earlyOperation = self->unk23028;
         self->unk23028 = 0;
         out[0] = earlyOperation;
@@ -80,7 +80,7 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
         int r = bnet_JsonNode_ReadBool(json, "valid", &validFlag);
         Struct_1413be280_v11* unk23028 = (Struct_1413be280_v11*)self->unk23028;
         if (r == 0) {
-            unk23028->unk88 = unk1E30;
+            unk23028->resultCode = unk1E30;
             char* resultOperation = self->unk23028;
             resultOperation[0x80] = validFlag;
             resultOperation[0x4C0] = 1;
@@ -92,11 +92,11 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
             ((char*)unk23028)[0x80] = 0;
             ((char*)unk23028)[0x4C0] = 1;
             Struct_1413be280_v12* errorOperation = (Struct_1413be280_v12*)self->unk23028;
-            if (!errorOperation->unk2B0) {
-                errorOperation->unk2B0 = 0;
+            if (!errorOperation->errorMessageLength) {
+                errorOperation->errorMessageLength = 0;
                 ((char*)errorOperation)[0x2B8] = 0;
                 unsigned long long stringLength = bnet_StringLength(str_validNotFoundInJson);
-                FixedString_Append_8baf0((char*)&errorOperation->unk2A8, str_validNotFoundInJson, stringLength);
+                FixedString_Append_8baf0((char*)&errorOperation->errorMessage, str_validNotFoundInJson, stringLength);
             }
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned)g_bnet_LogCategory_BdkInternal) <= 1)
@@ -104,7 +104,7 @@ extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium)
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)1, str_JSONResponseErrorIn_2);
             }
-            ((Struct_1413be280_unk23028*)self->unk23028)->unk88 = 0x1000000010001LL;
+            ((Struct_1413be280_unk23028*)self->unk23028)->resultCode = 0x1000000010001LL;
             char* finalOperation = self->unk23028;
             self->unk23028 = 0;
             out[0] = finalOperation;

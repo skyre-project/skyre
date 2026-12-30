@@ -10,7 +10,7 @@ namespace {
 // Struct_140b8bb80_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8bb80_v8 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char limits[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bb80_v8) == 0x18, "Struct_140b8bb80_v8 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_140b8bb80_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b8bb80_b {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
-    unsigned int unk2C;                 // 2C
+    unsigned char commands[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int commandCount;                          // 28  src: GUESS (medium)
+    unsigned int commandCapacity;                 // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bb80_b) == 0x30, "Struct_140b8bb80_b layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140b8bb80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b8bb80_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* scheme;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b8bb80_a1) == 0x10, "Struct_140b8bb80_a1 layout");
 }
@@ -48,24 +48,24 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 extern "C" unsigned sub_140b8bb80(Struct_140b8bb80_a1* self, unsigned char linearAxisId, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */) {
-    Struct_140b8bb80_b* b = (Struct_140b8bb80_b*)self->unk08;
-    if (b->unk28 == (int)(b->unk2C & 0x3fffffffu))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&b->unk20, 4);
+    Struct_140b8bb80_b* b = (Struct_140b8bb80_b*)self->scheme;
+    if (b->commandCount == (int)(b->commandCapacity & 0x3fffffffu))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&b->commands, 4);
     {
-        ArrData* d = (ArrData*)&b->unk20;
+        ArrData* d = (ArrData*)&b->commands;
         ((unsigned*)d->data)[d->count++] = 0x10;
     }
 
-    b = (Struct_140b8bb80_b*)self->unk08;
-    if (b->unk28 == (int)(b->unk2C & 0x3fffffffu))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&b->unk20, 4);
+    b = (Struct_140b8bb80_b*)self->scheme;
+    if (b->commandCount == (int)(b->commandCapacity & 0x3fffffffu))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&b->commands, 4);
     {
-        ArrData* d = (ArrData*)&b->unk20;
+        ArrData* d = (ArrData*)&b->commands;
         ((unsigned*)d->data)[d->count++] = linearAxisId;
     }
 
-    Struct_140b8bb80_v8* unk08 = (Struct_140b8bb80_v8*)self->unk08;
-    ArrData* d2 = (ArrData*)&unk08->unk10;
+    Struct_140b8bb80_v8* unk08 = (Struct_140b8bb80_v8*)self->scheme;
+    ArrData* d2 = (ArrData*)&unk08->limits;
     __m128 z = _mm_setzero_ps();
     __m128 limitVector = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(value0), z),
                                          _mm_unpacklo_ps(_mm_set_ss(value1), z));
@@ -74,7 +74,7 @@ extern "C" unsigned sub_140b8bb80(Struct_140b8bb80_a1* self, unsigned char linea
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d2, 0x10);
     ((__m128*)d2->data)[d2->count++] = limitVector;
 
-    int* p = (int*)self->unk08;
+    int* p = (int*)self->scheme;
     p[1] += 0x40;
     ++p[2];
     ++p[3];

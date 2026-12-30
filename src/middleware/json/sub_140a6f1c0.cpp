@@ -19,7 +19,7 @@ namespace {
 // Struct_140a6f1c0_fobj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a6f1c0_fobj {
     unsigned char _pad_0[0x108];
-    char* unk108;                       // 108
+    char* longPath;                       // 108  src: GUESS (low)
     int unk110;                         // 110
     unsigned char _pad_114[0x4];
 };
@@ -30,9 +30,9 @@ namespace {
 // Struct_140a6f1c0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a6f1c0_entry {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x20];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x28];          // 50  src: SHAPE (embedded object: address only)
-    char unk78;                         // 78
+    unsigned char versionText[0x20];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char files[0x28];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isAchievementSafe;                         // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6f1c0_entry) == 0x79, "Struct_140a6f1c0_entry layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140a6f1c0_d: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a6f1c0_d {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* versionText;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6f1c0_d) == 0x10, "Struct_140a6f1c0_d layout");
 }
@@ -251,16 +251,16 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* catalog /* src: GUESS (medium) *
         const char* first = files.data[0];
         st_mtime = 0;
         char fobj[0x120];
-        ((Struct_140a6f1c0_fobj*)fobj)->unk108 = 0;
+        ((Struct_140a6f1c0_fobj*)fobj)->longPath = 0;
         ((Struct_140a6f1c0_fobj*)fobj)->unk110 = 0;
         BSString_Format_c9390(fobj, "%s%s", (const char*)((char*)BSGameDataSystemUtility_QInstance() + 0x454), "data/");
         BSString_Append_bacf0(fobj, first);
         const char* path = Default;
-        if (((Struct_140a6f1c0_fobj*)fobj)->unk108) path = ((Struct_140a6f1c0_fobj*)fobj)->unk108;
+        if (((Struct_140a6f1c0_fobj*)fobj)->longPath) path = ((Struct_140a6f1c0_fobj*)fobj)->longPath;
         if (_access(path, 0) != -1) {
             struct _stat64i32 st;
             const char* path2 = Default;
-            if (((Struct_140a6f1c0_fobj*)fobj)->unk108) path2 = ((Struct_140a6f1c0_fobj*)fobj)->unk108;
+            if (((Struct_140a6f1c0_fobj*)fobj)->longPath) path2 = ((Struct_140a6f1c0_fobj*)fobj)->longPath;
             if (!_stat64i32(path2, &st)) st_mtime = st.st_mtime;
         }
         changed = st_mtime != 0;
@@ -284,12 +284,12 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* catalog /* src: GUESS (medium) *
         Struct_140a6d280* entry = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey((char*)catalog, &k2);  // by-value key: destroyed by the callee
         if (entry) {
             entry->unk28 = *(unsigned*)ver.d;
-            BSString_Set_0d710(entry->unk30, ((Struct_140a6f1c0_d*)ver.d)->unk08 ? ((Struct_140a6f1c0_d*)ver.d)->unk08 : Default, 0);
+            BSString_Set_0d710(entry->unk30, ((Struct_140a6f1c0_d*)ver.d)->versionText ? ((Struct_140a6f1c0_d*)ver.d)->versionText : Default, 0);
             BSString_Set_0d710(&entry->unk40, title.data ? title.data : Default, 0);
             BSTArray_BSFixedString_assign(&files, entry->unk50);
             entry->unk68 = filesSize;
             entry->unk70 = st_mtime;
-            ((Struct_140a6f1c0_entry*)entry)->unk78 = ach;
+            ((Struct_140a6f1c0_entry*)entry)->isAchievementSafe = ach;
         } else {
             char recCopy[0x18];
             Rec_ctor_e7ac0(recCopy, ver.d);

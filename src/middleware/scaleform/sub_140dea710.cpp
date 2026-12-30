@@ -10,7 +10,7 @@ namespace {
 // Struct_140dea710_tbl_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dea710_tbl_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char values[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140dea710_tbl: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dea710_tbl {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -26,14 +26,14 @@ namespace {
 // Struct_140dea710_tableData_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140dea710_tableData_el {
     unsigned char unk00[0x10];          // 00
-    unsigned char unk10[0x10];          // 10
+    unsigned char nextInChain[0x10];          // 10  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140dea710_tbl_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dea710_tbl_el {
-    unsigned long long unk00;           // 00
+    unsigned long long lineTimings;           // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -50,9 +50,9 @@ static_assert(sizeof(Struct_140dea710_tableData) == 0x10, "Struct_140dea710_tabl
 namespace {
 // Struct_140dea710_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dea710_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextInChain;           // 00  src: GUESS (medium)
+    unsigned long long hashValue;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dea710_entry) == 0x18, "Struct_140dea710_entry layout");
 }
@@ -60,8 +60,8 @@ static_assert(sizeof(Struct_140dea710_entry) == 0x18, "Struct_140dea710_entry la
 namespace {
 // Struct_140dea710_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dea710_slot {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long lineTimings;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dea710_slot) == 0x10, "Struct_140dea710_slot layout");
 }
@@ -105,7 +105,7 @@ extern "C" void* sub_140dea710(int64_t self /* src: GUESS (medium) */, uint32_t 
 
     uint64_t* tbl = it.tablePtr;
     int64_t idx;
-    if (!tbl || !*tbl || (idx = it.index, idx > *(int64_t*)&((Struct_140dea710_tbl*)(*tbl))->unk08)) {
+    if (!tbl || !*tbl || (idx = it.index, idx > *(int64_t*)&((Struct_140dea710_tbl*)(*tbl))->sizeMask)) {
         int statId = 2;
         GMemoryHeap* heap = GMemory_pGlobalHeap;
         RefObj* obj = (RefObj*)heap->vtbl->AllocAutoHeap_E(heap, (const void*)self, 0x28, &statId);
@@ -145,31 +145,31 @@ extern "C" void* sub_140dea710(int64_t self /* src: GUESS (medium) */, uint32_t 
             uint64_t mask = tableData->mask;
             uint64_t bucket = hash & mask;
             int64_t cur = bucket;
-            Struct_140dea710_entry* entry = (Struct_140dea710_entry*)&((Struct_140dea710_tableData_el*)tableData)[bucket].unk10[0];
-            if ((int64_t)entry->unk00 == -2 || (uint64_t)entry->unk08 != bucket)
+            Struct_140dea710_entry* entry = (Struct_140dea710_entry*)&((Struct_140dea710_tableData_el*)tableData)[bucket].nextInChain[0];
+            if ((int64_t)entry->nextInChain == -2 || (uint64_t)entry->hashValue != bucket)
                 goto insert_new;
 
-            while ((uint64_t)entry->unk08 != bucket || (uint64_t)entry->unk10 != key) {
-                cur = entry->unk00;
+            while ((uint64_t)entry->hashValue != bucket || (uint64_t)entry->key != key) {
+                cur = entry->nextInChain;
                 if (cur == -1)
                     goto insert_new;
-                entry = (Struct_140dea710_entry*)&((Struct_140dea710_tableData_el*)tableData)[cur].unk10[0];
+                entry = (Struct_140dea710_entry*)&((Struct_140dea710_tableData_el*)tableData)[cur].nextInChain[0];
             }
 
             if (cur >= 0) {
                 Struct_140dea710_slot* slot = (Struct_140dea710_slot*)&((Struct_140dea710_tableData_el*)tableData)[(cur + 1)];
-                slot->unk00 = key;
+                slot->key = key;
                 RefObj* v = val;
                 if (v) {
                     RefCountImpl_AddRef((char*)v);
                     v = val;
                 }
-                RefObj* old = (RefObj*)slot->unk08;
+                RefObj* old = (RefObj*)slot->lineTimings;
                 if (old) {
                     RefCountImpl_Release(old);
                     v = val;
                 }
-                slot->unk08 = (uint64_t)v;
+                slot->lineTimings = (uint64_t)v;
                 goto after_insert;
             }
         }
@@ -187,5 +187,5 @@ extern "C" void* sub_140dea710(int64_t self /* src: GUESS (medium) */, uint32_t 
         tbl = it.tablePtr;
     }
 
-    return (char*)(*(uint64_t*)&((Struct_140dea710_tbl_el*)((Struct_140dea710_tbl_h*)(*tbl))->unk28)[idx].unk00) + 0x10;
+    return (char*)(*(uint64_t*)&((Struct_140dea710_tbl_el*)((Struct_140dea710_tbl_h*)(*tbl))->values)[idx].lineTimings) + 0x10;
 }

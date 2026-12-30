@@ -7,10 +7,10 @@ namespace {
 // Struct_141331530_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141331530_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x450];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callable[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* destroyFn;                        // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x450];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk4C8;               // 4C8
     unsigned char _pad_4C9[0x7];
 };
@@ -21,10 +21,10 @@ namespace {
 // Struct_141331530_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141331530_v4 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x450];         // 78  src: SHAPE (embedded object: address only)
+    void* callable;                        // 08  src: GUESS (medium)
+    void* destroyFn;                        // 10  src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x450];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk4C8;               // 4C8
     unsigned char _pad_4C9[0x7];
 };
@@ -51,21 +51,21 @@ struct Out {
 extern "C" void** sub_141331530(void** a1, Struct_141331530_a2* object /* src: GUESS (low) */) {
     Struct_141331530_v4* newCallback = (Struct_141331530_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
-    newCallback->unk08 = 0;
-    newCallback->unk10 = 0;
-    char* unk08 = (char*)&object->unk08;
-    if ((char*)&newCallback->unk08 != (char*)&object->unk08) {
+    newCallback->callable = 0;
+    newCallback->destroyFn = 0;
+    char* unk08 = (char*)&object->callable;
+    if ((char*)&newCallback->callable != (char*)&object->callable) {
         void* sourceCallable = *(void**)unk08;
-        if (sourceCallable && sourceCallable == (char*)&object->unk18) {
+        if (sourceCallable && sourceCallable == (char*)&object->inlineStorage) {
             void* copiedCallable;
             {
                 Out out;
                 copiedCallable = (*(void* (**)(void*, Out*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(
-                    sourceCallable, &out, &newCallback->unk18, 0x60);
-                bnet_OwnedPointer_assign_372f0((long long*)&newCallback->unk08, (long long*)copiedCallable);
+                    sourceCallable, &out, &newCallback->inlineStorage, 0x60);
+                bnet_OwnedPointer_assign_372f0((long long*)&newCallback->callable, (long long*)copiedCallable);
             }
-            void (*unk10)(void*) = (void (*)(void*))object->unk10;
-            object->unk10 = 0;
+            void (*unk10)(void*) = (void (*)(void*))object->destroyFn;
+            object->destroyFn = 0;
             void* count = *(void**)unk08;
             *(void**)unk08 = 0;
             if (unk10) {
@@ -73,10 +73,10 @@ extern "C" void** sub_141331530(void** a1, Struct_141331530_a2* object /* src: G
                 unk10(0);
             }
         } else {
-            bnet_OwnedPointer_assign_372f0((long long*)&newCallback->unk08, (long long*)&object->unk08);
+            bnet_OwnedPointer_assign_372f0((long long*)&newCallback->callable, (long long*)&object->callable);
         }
     }
-    bnet_CallbackParams_ctor_34b20((char*)&newCallback->unk78, (char*)&object->unk78);
+    bnet_CallbackParams_ctor_34b20((char*)&newCallback->params, (char*)&object->params);
     newCallback->unk4C8 = object->unk4C8;
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
     *a1 = newCallback;

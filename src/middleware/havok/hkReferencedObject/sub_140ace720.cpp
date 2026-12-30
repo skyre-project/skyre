@@ -9,7 +9,7 @@ namespace {
 // Struct_140ace720_140ace720: the fields this code uses; src: SHAPE (16 accesses, class not known)
 struct Struct_140ace720_140ace720 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
     int unk18;                          // 18
@@ -23,9 +23,9 @@ struct Struct_140ace720_140ace720 {
     long long unk40;                    // 40
     int unk48;                          // 48
     unsigned int unk4C;                 // 4C
-    long long unk50;                    // 50
-    int unk58;                          // 58
-    unsigned int unk5C;                 // 5C
+    long long stateMachines;                    // 50  src: GUESS (low)
+    int stateMachineCount;                          // 58  src: GUESS (low)
+    unsigned int stateMachineHashMask;                 // 5C  src: GUESS (low)
 };
 }
 
@@ -62,7 +62,7 @@ extern "C" void sub_140ace720(hkbBehaviorGraph* self, void*, void*, void*) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* heap = *(void**)&tls->heap;
         char* o = ((char* (*)(void*, unsigned))VT_(heap, 8))(heap, 0x60);
-        *(unsigned*)&((Struct_140ace720_140ace720*)o)->unk08 = 0x1ffff;
+        *(unsigned*)&((Struct_140ace720_140ace720*)o)->memSize = 0x1ffff;
         F_(void*, o, 0) = vtbl_1419c09d0;
         ((Struct_140ace720_140ace720*)o)->unk10 = 0;
         ((Struct_140ace720_140ace720*)o)->unk18 = 0;
@@ -76,9 +76,9 @@ extern "C" void sub_140ace720(hkbBehaviorGraph* self, void*, void*, void*) {
         ((Struct_140ace720_140ace720*)o)->unk40 = 0;
         ((Struct_140ace720_140ace720*)o)->unk48 = 0;
         *(unsigned*)&((Struct_140ace720_140ace720*)o)->unk4C = 0xffffffffu;
-        ((Struct_140ace720_140ace720*)o)->unk50 = 0;
-        ((Struct_140ace720_140ace720*)o)->unk58 = 0;
-        *(unsigned*)&((Struct_140ace720_140ace720*)o)->unk5C = 0xffffffffu;
+        ((Struct_140ace720_140ace720*)o)->stateMachines = 0;
+        ((Struct_140ace720_140ace720*)o)->stateMachineCount = 0;
+        *(unsigned*)&((Struct_140ace720_140ace720*)o)->stateMachineHashMask = 0xffffffffu;
         RefObj* prev = ((RefObj*)self->globalTransitionData.unk00);
         if (prev != 0 && (char*)prev != o) hkReferencedObject_RemoveReference(prev);
         self->globalTransitionData.unk00 = o;
